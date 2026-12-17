@@ -1,0 +1,977 @@
+{
+ "bike": "Tomos APN family",
+ "generated_by": "tools: research/tomos/apn/_scripts/build_deliverables.py (python3 -I); facts hand-read from page images/text",
+ "notes": [
+  "Factory sources give no steering-head angle, trail, swingarm length or seat height for any APN model; the estimated entries come from the 1998 catalogue cover line drawing and must be replaced by owner measurements.",
+  "Photo calibration: use the 2.50-18 dynamic tyre OD 570 mm (OM-APN4 p.11) for 18 in. bikes (APN 4, APN 6 1981-86) and the wheelbase 1180/1175 mm as a second scale.",
+  "All Commons/leaflet photos in references/ are 3/4 views or perspective - not usable for mm/px without a perspective correction; only the 1998 line drawings are near-orthographic."
+ ],
+ "entries": [
+  {
+   "key": "vehicle.wheelbase",
+   "component": "vehicle",
+   "value": 1180,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN-APN6",
+    "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+    "note": "p.2 'Medosna razdalja 1180 mm' (6 V / 18 in. APN 6)"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "vehicle",
+   "value": 1175,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM-APN6S-ALP",
+    "url": "https://dvotaktol.com/images/katalogi/2025/navodilo_za_uporabo_tomos_apn_6s_alpino/navodilo_za_uporabo_tomos_apn_6s_alpino.html",
+    "note": "p.7 'medosna razdalja 1175 mm'"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6s",
+    "apn_6_alpino_1988"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "vehicle",
+   "value": 1450,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "BR-1976",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-0MZHJFCF",
+    "note": "Tricikel table"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "tricikel_1976"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "vehicle.length",
+   "component": "vehicle",
+   "value": 1820,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN-APN6",
+    "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+    "note": "p.2"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6",
+    "apn_6s",
+    "apn_6_alpino_1988"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "vehicle.length",
+   "component": "vehicle",
+   "value": 1810,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LF-APN4M-1981",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-MN9BGCRL",
+    "note": "tech table"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_4m_ms"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "vehicle.length",
+   "component": "vehicle",
+   "value": 1810,
+   "unit": "mm",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS-2015",
+    "url": "(see research/tomos/SOURCES-HUB.md)",
+    "note": "Appendix Table 4: 1810x625x990"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "colibri_a_on",
+    "apn_4",
+    "apn_4h",
+    "apn_4k_ks",
+    "apn_4m_ms"
+   ],
+   "note": "verify-apn: TMS Appendix Table 4 prints 1810 x 625 x 990 in all three APN-4-family columns",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "vehicle.width",
+   "component": "vehicle",
+   "value": 625,
+   "unit": "mm",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS-2015",
+    "url": "(see research/tomos/SOURCES-HUB.md)",
+    "note": "Appendix Table 4"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "colibri_a_on",
+    "apn_4",
+    "apn_4h",
+    "apn_4k_ks",
+    "apn_4m_ms"
+   ],
+   "note": "verify-apn: TMS Appendix Table 4 prints 1810 x 625 x 990 in all three APN-4-family columns",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "vehicle.height",
+   "component": "vehicle",
+   "value": 990,
+   "unit": "mm",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS-2015",
+    "url": "(see research/tomos/SOURCES-HUB.md)",
+    "note": "Appendix Table 4"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "colibri_a_on",
+    "apn_4",
+    "apn_4h",
+    "apn_4k_ks",
+    "apn_4m_ms"
+   ],
+   "note": "verify-apn: TMS Appendix Table 4 prints 1810 x 625 x 990 in all three APN-4-family columns",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "vehicle.length",
+   "component": "vehicle",
+   "value": 1850,
+   "unit": "mm",
+   "source": {
+    "type": "community",
+    "doc": "TFW-4L-TECH",
+    "url": "https://wiki.tomosforum.nl/index.php?title=4L_Exploded_View_en_technische_gegevens",
+    "note": "Dutch 4L: length 1850, width 680, height 1150 (small handlebar)"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "related:tomos_4l"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "vehicle.length",
+   "component": "vehicle",
+   "value": 2350,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "BR-1976",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-0MZHJFCF",
+    "note": "Tricikel: 2350 x 1000 x 1030, platform 1000x1000"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "tricikel_1976"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "vehicle.mass_dry",
+   "component": "vehicle",
+   "value": 55,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN-APN6",
+    "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+    "note": "p.2"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6",
+    "apn_6s",
+    "apn_6_alpino_1988",
+    "apn_4",
+    "apn_4m"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel",
+   "value": "2 1/2-18",
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN-APN6",
+    "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+    "note": "p.2"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel",
+   "value": "2 1/2-18",
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN-APN6",
+    "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+    "note": "p.2"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6",
+    "apn_4"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel",
+   "value": "2 1/2-17 33J (226736)",
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6S-ALP",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6S%20Alpino.pdf",
+    "note": "PDF p.43 row 19"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6s",
+    "apn_6_alpino_1988"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel",
+   "value": "2 3/4-17 38J (226737)",
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6S-ALP",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6S%20Alpino.pdf",
+    "note": "PDF p.49 row 35"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6s",
+    "apn_6_alpino_1988"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel",
+   "value": "2 1/2-17 (044.967); tube 2 3/4-17",
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6.pdf",
+    "note": "PDF p.36"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6 (late 12 V / 17 in.)"
+   ],
+   "pageCorrected": "verify-apn 2026-12-17: PC-APN6 pages were image indices (0-based); now 1-based PDF pages",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "wheel.tyre.od",
+   "component": "wheel",
+   "value": 570,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM-APN4",
+    "url": "https://dvotaktol.com/images/katalogi/2025/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h.html",
+    "note": "p.11 'dinamični premer 570 mm' (2.50-18) - use as photo calibration scale for 18 in. bikes"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_4",
+    "apn_4h",
+    "apn_6"
+   ],
+   "appliesNote": "measured figure is for the APN 4 (OM-APN4 p.11); use for the early APN 6 only by inference (same 2 1/2-18 size, TN p.2)",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "wheel.tyre.od",
+   "component": "wheel",
+   "value": 560,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "doc": "derived",
+    "url": null,
+    "note": "2 1/2-17: 431.8 mm rim + 2 x ~64 mm section height (2.5 in. x ~1.0 aspect) = ~560 mm; not measured"
+   },
+   "verified": false,
+   "verification": "estimated; arithmetic re-checked by verify-apn (431.8 + 2 x 64 = 559.8); section height not documented",
+   "tol": 15,
+   "applies": [
+    "apn_6s",
+    "apn_6_alpino_1988"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "wheel.hub.tube.size",
+   "component": "wheel",
+   "value": "3.00/3.25-16 tube; front rim 1.85-16",
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-A8-HIPHOP-2010",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20Hip%20Hop.pdf",
+    "note": "ZRAČNICA 3.00/3.25-16; KOLO PRED AR-WF-1.85-16"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "hip_hop"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "wheel.spokes",
+   "component": "wheel",
+   "value": "36 per wheel, Ø2.75 x 178 mm (APN 4); 36 spokes 219.462 (APN 6)",
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM-APN4",
+    "url": "https://dvotaktol.com/images/katalogi/2025/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h.html",
+    "note": "p.11; PC-APN6 PDF p.36 and p.38"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_4",
+    "apn_6"
+   ],
+   "pageCorrected": "verify-apn 2026-12-17: PC-APN6 pages were image indices (0-based); now 1-based PDF pages",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "brake.front.drum.diameter",
+   "component": "brake",
+   "value": 105,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM-APN4",
+    "url": "https://dvotaktol.com/images/katalogi/2025/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h.html",
+    "note": "p.11, shoes 25 mm wide; BR-1976 105x25"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_4",
+    "apn_6"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "brake.front.disc.diameter",
+   "component": "brake",
+   "value": 230,
+   "unit": "mm",
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-A8-HIPHOP-2010",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20Hip%20Hop.pdf",
+    "note": "KOLUT ZAVORNI D230"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "hip_hop"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "engine.bore",
+   "component": "engine",
+   "value": 38,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN-APN6",
+    "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+    "note": "p.2"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "all APN"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "engine.stroke",
+   "component": "engine",
+   "value": 43,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN-APN6",
+    "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+    "note": "p.2"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "all APN"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "engine.piston",
+   "component": "engine",
+   "value": "Ø38 x 55 mm, pin Ø10; oversize Ø38.5 (202420)",
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6S-ALP",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6S%20Alpino.pdf",
+    "note": "PDF p.7 'BAT Ø38X55/10 KPL' 207405"
+   },
+   "verified": true,
+   "verification": "quoted from the source page",
+   "applies": [
+    "apn_6",
+    "apn_6s"
+   ]
+  },
+  {
+   "key": "engine.small_end_bush",
+   "component": "engine",
+   "value": "10 x 14 x 13",
+   "unit": "mm",
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6.pdf",
+    "note": "PDF p.8 211.641"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6"
+   ],
+   "pageCorrected": "verify-apn 2026-12-17: PC-APN6 pages were image indices (0-based); now 1-based PDF pages",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "engine.main_bearings",
+   "component": "engine",
+   "value": "2 x 17x40x12 (035.074/035070)",
+   "unit": "mm",
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6.pdf",
+    "note": "PDF p.8; also A6G 2010 035070"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6",
+    "apn_6s",
+    "alpino_45"
+   ],
+   "pageCorrected": "verify-apn 2026-12-17: PC-APN6 pages were image indices (0-based); now 1-based PDF pages",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "chassis.head.bearing_balls",
+   "component": "chassis",
+   "value": "42 balls Ø5 mm (044.535) total",
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6.pdf",
+    "note": "PDF p.30"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6"
+   ],
+   "pageCorrected": "verify-apn 2026-12-17: PC-APN6 pages were image indices (0-based); now 1-based PDF pages",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "drive.sprocket.front.teeth",
+   "component": "drive",
+   "value": 12,
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM-APN4",
+    "url": "https://dvotaktol.com/images/katalogi/2025/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h.html",
+    "note": "p.10"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_4",
+    "apn_4h"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "drive.sprocket.rear.teeth",
+   "component": "drive",
+   "value": 34,
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM-APN4",
+    "url": "https://dvotaktol.com/images/katalogi/2025/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h.html",
+    "note": "p.10"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_4",
+    "apn_4h"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "drive.sprocket.front.teeth",
+   "component": "drive",
+   "value": 13,
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6.pdf",
+    "note": "PDF p.12 'Verižno kolo Z = 13' 207.130"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6"
+   ],
+   "pageCorrected": "verify-apn 2026-12-17",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "drive.sprocket.rear.teeth",
+   "component": "drive",
+   "value": 32,
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6.pdf",
+    "note": "PDF p.38 'Verižno kolo Z= 32' 207.797; also 6S PDF p.47"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6",
+    "apn_6s"
+   ],
+   "pageCorrected": "verify-apn 2026-12-17",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "drive.chain.links",
+   "component": "drive",
+   "value": 94,
+   "unit": "rollers",
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6.pdf",
+    "note": "PDF p.40 'Veriga - 94 valjčkov' 200.633; chain size 1/2 x 3/16 in. from OM-APN4 p.10 / 4L wiki, not PC-APN6"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6"
+   ],
+   "pageCorrected": "verify-apn 2026-12-17: PC-APN6 pages were image indices (0-based); now 1-based PDF pages",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "drive.chain.length",
+   "component": "drive",
+   "value": 1193.8,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "doc": "derived",
+    "url": null,
+    "note": "94 x 12.7 mm pitch"
+   },
+   "verified": false,
+   "verification": "derived; arithmetic re-checked by verify-apn (94 x 12.7 = 1193.8)",
+   "tol": 0,
+   "applies": [
+    "apn_6"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "drive.sprocket.front.teeth",
+   "component": "drive",
+   "value": 12,
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-A6G-ALPINO-2010",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20Alpino.pdf",
+    "note": "VERIŽNIK Z12 206303"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "alpino_45",
+    "hip_hop"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "drive.sprocket.rear.teeth",
+   "component": "drive",
+   "value": 33,
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-A6G-ALPINO-2010",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20Alpino.pdf",
+    "note": "VERIŽNIK Z33 231349"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "alpino_45"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "drive.sprocket.rear.teeth",
+   "component": "drive",
+   "value": 37,
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-A8-HIPHOP-2010",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20Hip%20Hop.pdf",
+    "note": "VERIŽNIK Z37 232937"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "hip_hop"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "suspension.front.travel",
+   "component": "suspension",
+   "value": 60,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN-APN6",
+    "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+    "note": "p.2 (APN 6); APN 4 = 65 (OM-APN4 p.11); 6S/Alpino = 70 (OM-APN6S-ALP p.7)"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "suspension.rear.travel",
+   "component": "suspension",
+   "value": 60,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN-APN6",
+    "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+    "note": "p.2 (APN 6, APN 4); 6S/Alpino = 56 (OM-APN6S-ALP p.7)"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6",
+    "apn_4"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "suspension.rear.shock.length",
+   "component": "suspension",
+   "value": 298,
+   "unit": "mm",
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-A6G-ALPINO-2010",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20Alpino.pdf",
+    "note": "'VZMETNI BLAŽILEC L=298-črn ščitnik vzmeti' 226601 (eye-to-eye assumed)"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "alpino_45"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "lighting.headlight.diameter",
+   "component": "electrical",
+   "value": 105,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN-APN6",
+    "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+    "note": "p.2 round headlamp Ø105 (APN 6, APN 4); 6S/Alpino rectangular"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6",
+    "apn_4"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "controls.speedo_cable.length",
+   "component": "controls",
+   "value": "700 (Alpino C/D) / 780 (PTT E; A6G 2010) / 900 (Hip Hop)",
+   "unit": "mm",
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6S-ALP",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6S%20Alpino.pdf",
+    "note": "PDF p.41; A6G 2010; Hip Hop 2010"
+   },
+   "verified": true,
+   "verification": "quoted from the source page"
+  },
+  {
+   "key": "fuel.tank_capacity",
+   "component": "fuel",
+   "value": 4,
+   "unit": "l",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN-APN6",
+    "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+    "note": "p.2 (with reserve); 6S 5.8 / Alpino 4.8 (OM-APN6S-ALP p.7); APN 4 5.5 (OM-APN4 p.11)"
+   },
+   "verified": true,
+   "verification": "quoted from the source page | verify-apn: value re-read on the cited page",
+   "applies": [
+    "apn_6"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "chassis.head.angle",
+   "component": "chassis",
+   "value": 27,
+   "unit": "deg from vertical",
+   "source": {
+    "type": "estimated",
+    "doc": "derived",
+    "url": null,
+    "note": "line drawing on the cover of PC-APN6S-ALP (1998), APN 6S (top figure), right side; image references/apn6s_alpino_1998_catalogue_cover_lineart.jpg (1240x1754 px). Read by eye on a 2x crop. Rear axle ~(217,985) px, front axle ~(627,990) px -> 410 px; scale = 1175 mm / 410 px = 2.87 mm/px. The drawing is not to scale: the front wheel measures ~207 px = ~595 mm vs ~560 mm for a 2 1/2-17 tyre, so expect 5-7 % error. Fork-leg line from ~(540,825) to axle (627,990) px."
+   },
+   "verified": false,
+   "verification": "estimated; verify-apn re-measured the PC98 cover line art: axle points (217,985)/(627,990) px confirmed, fork line 27.8 deg from vertical, both wheels ~205-210 px (= ~600 mm at 2.87 mm/px, ~7 % too big). If scaled by the wheels instead of the wheelbase (2.70 mm/px), heights drop by ~6 % (seat ~810 mm). Keep the tolerances.",
+   "tol": 3,
+   "applies": [
+    "apn_6s"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "chassis.swingarm.pivot",
+   "component": "chassis",
+   "value": {
+    "x_fwd_of_rear_axle": 360,
+    "z_above_rear_axle": 25
+   },
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "doc": "derived",
+    "url": null,
+    "note": "line drawing on the cover of PC-APN6S-ALP (1998), APN 6S (top figure), right side; image references/apn6s_alpino_1998_catalogue_cover_lineart.jpg (1240x1754 px). Read by eye on a 2x crop. Rear axle ~(217,985) px, front axle ~(627,990) px -> 410 px; scale = 1175 mm / 410 px = 2.87 mm/px. The drawing is not to scale: the front wheel measures ~207 px = ~595 mm vs ~560 mm for a 2 1/2-17 tyre, so expect 5-7 % error. Pivot read at ~(342,977) px."
+   },
+   "verified": false,
+   "verification": "estimated; verify-apn re-measured the PC98 cover line art: axle points (217,985)/(627,990) px confirmed, fork line 27.8 deg from vertical, both wheels ~205-210 px (= ~600 mm at 2.87 mm/px, ~7 % too big). If scaled by the wheels instead of the wheelbase (2.70 mm/px), heights drop by ~6 % (seat ~810 mm). Keep the tolerances.",
+   "tol": 40,
+   "applies": [
+    "apn_6s"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "engine.crank_centre",
+   "component": "engine",
+   "value": {
+    "x_fwd_of_rear_axle": 575,
+    "z_above_rear_axle": 35
+   },
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "doc": "derived",
+    "url": null,
+    "note": "line drawing on the cover of PC-APN6S-ALP (1998), APN 6S (top figure), right side; image references/apn6s_alpino_1998_catalogue_cover_lineart.jpg (1240x1754 px). Read by eye on a 2x crop. Rear axle ~(217,985) px, front axle ~(627,990) px -> 410 px; scale = 1175 mm / 410 px = 2.87 mm/px. The drawing is not to scale: the front wheel measures ~207 px = ~595 mm vs ~560 mm for a 2 1/2-17 tyre, so expect 5-7 % error. Crank centre = centre of the round right-hand cover ~(417,972) px."
+   },
+   "verified": false,
+   "verification": "estimated; verify-apn re-measured the PC98 cover line art: axle points (217,985)/(627,990) px confirmed, fork line 27.8 deg from vertical, both wheels ~205-210 px (= ~600 mm at 2.87 mm/px, ~7 % too big). If scaled by the wheels instead of the wheelbase (2.70 mm/px), heights drop by ~6 % (seat ~810 mm). Keep the tolerances.",
+   "tol": 40,
+   "applies": [
+    "apn_6s"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "chassis.head.top",
+   "component": "chassis",
+   "value": {
+    "x_fwd_of_rear_axle": 915,
+    "z_above_rear_axle": 525
+   },
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "doc": "derived",
+    "url": null,
+    "note": "line drawing on the cover of PC-APN6S-ALP (1998), APN 6S (top figure), right side; image references/apn6s_alpino_1998_catalogue_cover_lineart.jpg (1240x1754 px). Read by eye on a 2x crop. Rear axle ~(217,985) px, front axle ~(627,990) px -> 410 px; scale = 1175 mm / 410 px = 2.87 mm/px. The drawing is not to scale: the front wheel measures ~207 px = ~595 mm vs ~560 mm for a 2 1/2-17 tyre, so expect 5-7 % error. Top of head tube ~(536,802) px."
+   },
+   "verified": false,
+   "verification": "estimated; verify-apn re-measured the PC98 cover line art: axle points (217,985)/(627,990) px confirmed, fork line 27.8 deg from vertical, both wheels ~205-210 px (= ~600 mm at 2.87 mm/px, ~7 % too big). If scaled by the wheels instead of the wheelbase (2.70 mm/px), heights drop by ~6 % (seat ~810 mm). Keep the tolerances.",
+   "tol": 40,
+   "applies": [
+    "apn_6s"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "seat.top.height",
+   "component": "seat",
+   "value": 850,
+   "unit": "mm above ground",
+   "source": {
+    "type": "estimated",
+    "doc": "derived",
+    "url": null,
+    "note": "line drawing on the cover of PC-APN6S-ALP (1998), APN 6S (top figure), right side; image references/apn6s_alpino_1998_catalogue_cover_lineart.jpg (1240x1754 px). Read by eye on a 2x crop. Rear axle ~(217,985) px, front axle ~(627,990) px -> 410 px; scale = 1175 mm / 410 px = 2.87 mm/px. The drawing is not to scale: the front wheel measures ~207 px = ~595 mm vs ~560 mm for a 2 1/2-17 tyre, so expect 5-7 % error. Seat top ~y 790 px, axle line ~y 987 px -> 565 mm above axle + ~280 mm axle height."
+   },
+   "verified": false,
+   "verification": "estimated; verify-apn re-measured the PC98 cover line art: axle points (217,985)/(627,990) px confirmed, fork line 27.8 deg from vertical, both wheels ~205-210 px (= ~600 mm at 2.87 mm/px, ~7 % too big). If scaled by the wheels instead of the wheelbase (2.70 mm/px), heights drop by ~6 % (seat ~810 mm). Keep the tolerances.",
+   "tol": 60,
+   "applies": [
+    "apn_6s"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "handlebar.top.height",
+   "component": "controls",
+   "value": 1060,
+   "unit": "mm above ground",
+   "source": {
+    "type": "estimated",
+    "doc": "derived",
+    "url": null,
+    "note": "line drawing on the cover of PC-APN6S-ALP (1998), APN 6S (top figure), right side; image references/apn6s_alpino_1998_catalogue_cover_lineart.jpg (1240x1754 px). Read by eye on a 2x crop. Rear axle ~(217,985) px, front axle ~(627,990) px -> 410 px; scale = 1175 mm / 410 px = 2.87 mm/px. The drawing is not to scale: the front wheel measures ~207 px = ~595 mm vs ~560 mm for a 2 1/2-17 tyre, so expect 5-7 % error. Grip top ~y 722 px."
+   },
+   "verified": false,
+   "verification": "estimated; verify-apn re-measured the PC98 cover line art: axle points (217,985)/(627,990) px confirmed, fork line 27.8 deg from vertical, both wheels ~205-210 px (= ~600 mm at 2.87 mm/px, ~7 % too big). If scaled by the wheels instead of the wheelbase (2.70 mm/px), heights drop by ~6 % (seat ~810 mm). Keep the tolerances.",
+   "tol": 70,
+   "applies": [
+    "apn_6s"
+   ],
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel",
+   "value": "2 3/4-17 (044.969); tube 2 3/4-17 (044.968)",
+   "unit": null,
+   "source": {
+    "type": "oem-catalogue",
+    "doc": "PC-APN6",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6.pdf",
+    "note": "PDF p.38 rows 34-35 'Zračnica 2 3/4 - 17' / 'Plašč 2 3/4 - 17'"
+   },
+   "verified": true,
+   "verification": "verify-apn: read on PDF p.38 (image p-037); entry was missing",
+   "verifiedBy": "verify-apn 2026-12-17",
+   "applies": [
+    "apn_6 (late 12 V / 17 in.)"
+   ]
+  }
+ ],
+ "totals": {
+  "entries": 50,
+  "verified": 42,
+  "estimated_or_derived": 8,
+  "reReadByVerifier": 48
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "slug": "fs-510227-suzuki-gixxer150-idle",
+ "segments": [
+  {
+   "file": "510227-hq.ogg",
+   "durationS": 119.37,
+   "segmentS": [
+    20.0,
+    24.0
+   ],
+   "firingsPerCycle": 1,
+   "firingFreqHz": 17.3,
+   "cycleFreqHz": 17.3,
+   "rpm": 2076,
+   "cycleHarmonics_dB": [
+    -32.2,
+    -26.5,
+    0.0,
+    -17.6
+   ],
+   "cycleHarmonicsSNR_dB": [
+    2.9,
+    4.5,
+    20.3,
+    -5.9
+   ],
+   "nonFiringOverFiring_dB": -200.0,
+   "centroid60_8k_Hz": 162,
+   "tilt_dB_re_60_200": {
+    "200-500": -13.4,
+    "500-1000": -16.5,
+    "1000-2000": -20.0,
+    "2000-4000": -24.5,
+    "4000-8000": -28.6
+   },
+   "slug": "fs-510227-suzuki-gixxer150-idle",
+   "script": "research/sounds/scripts/orders_multicyl.py"
+  }
+ ]
+}

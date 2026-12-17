@@ -1,0 +1,2679 @@
+{
+ "bike": "Aprilia SX 125 (4T, 2018-on)",
+ "colourCodeSystem": "No official paint codes found. Piaggio catalogue part numbers of painted/moulded parts do not carry the colour; ex-Derbi parts use a suffix W0N (black), W0B (white, \"Blnc\"), W5R (red), WNA (unknown, footrests). Graphics are decal kits (2H00xxxx) per colour scheme and year. Hex values below are photo estimates only.",
+ "sources": [
+  {
+   "id": "PR2019",
+   "type": "oem-brochure",
+   "title": "Piaggio Group press release 5 Nov 2019 \"Aprilia SX and RX 125\" (MY2020, Euro 4)",
+   "url": "https://press.piaggiogroup.com/en_EN/post/show/171485/",
+   "local": "raw/press-piaggio/171485.html (text/press-171485.txt)"
+  },
+  {
+   "id": "PR2021",
+   "type": "oem-brochure",
+   "title": "Piaggio Group press release 5 Mar 2021 \"New Aprilia SX and RX 125\" (Euro 5)",
+   "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+   "local": "raw/press-piaggio/203579.html (text/press-203579.txt)"
+  },
+  {
+   "id": "PR2024",
+   "type": "oem-brochure",
+   "title": "Piaggio Group press release 5 Nov 2024 \"Aprilia SX and RX 125\" (MY2025, Euro 5+)",
+   "url": "https://press.piaggiogroup.com/en_EN/post/show/309135/",
+   "local": "raw/press-piaggio/309135.html (text/press-309135.txt)"
+  },
+  {
+   "id": "WIDE2018",
+   "type": "oem-brochure",
+   "title": "Piaggio Wide (group magazine) June 2018 \"Aprilia SX and RX 125: pure fun\"",
+   "url": "https://wide.piaggiogroup.com/en/articles/products/aprilia-sx-and-rx-125-pure-fun/index.html",
+   "local": null
+  },
+  {
+   "id": "WIDE2022",
+   "type": "oem-brochure",
+   "title": "Piaggio Wide 3 Mar 2022 \"New 2022 Aprilia products finally land at dealerships\"",
+   "url": "https://wide.piaggiogroup.com/en/articles/products/new-2022-aprilia-products-finally-land-at-dealerships/index.html",
+   "local": null
+  },
+  {
+   "id": "YM2023",
+   "type": "press-test",
+   "title": "Young Machine (JP) 5 Apr 2023, 2023 RX 125/SX 125 Japan launch, spec table",
+   "url": "https://young-machine.com/2023/04/05/448943/",
+   "local": null
+  },
+  {
+   "id": "YM2024",
+   "type": "press-test",
+   "title": "Young Machine (JP) model page SX125 (2024 spec table)",
+   "url": "https://young-machine.com/motorcycle/aprilia/sx125/",
+   "local": null
+  },
+  {
+   "id": "YM2026",
+   "type": "press-test",
+   "title": "Young Machine (JP) 16 May 2026, 2026 SX 125 Tarantula Blue, spec table",
+   "url": "https://young-machine.com/2026/05/16/728160/",
+   "local": null
+  },
+  {
+   "id": "MSP",
+   "type": "dealer-fiche",
+   "title": "motorcyclespareparts.eu reproduction of the Aprilia parts catalogue, SX 125 E4/E5 2018-2024 and RX 125",
+   "url": "https://www.motorcyclespareparts.eu/en/aprilia-parts/off-road",
+   "local": "raw/msp/<variant>/<assembly>.html"
+  }
+ ],
+ "modelYearColours": [
+  {
+   "year": 2018,
+   "gen": "E4",
+   "schemes": [
+    "Red Fun",
+    "Black Drift"
+   ],
+   "source": "WIDE2018",
+   "note": "fiche 2018 decal set names include \"BLACK DRIFT\"",
+   "url": "https://wide.piaggiogroup.com/en/articles/products/aprilia-sx-and-rx-125-pure-fun/index.html",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Piaggio Wide June 2018: \"Aprilia SX 125 is available in the graphic variations Red Fun and Black Drift, while the RX 125 will be available in Red Fun.\" MSP E4 decal/saddle rows also carry \"Colour:BLACK DRIFT[Black]\" (2H00234x set, saddle 2R000387)"
+  },
+  {
+   "year": 2019,
+   "gen": "E4",
+   "schemes": [
+    "(carry-over 2018 / not documented)"
+   ],
+   "source": null,
+   "note": "no 2019 colour announcement found; Japan launch 2019 (Young Machine)",
+   "verified": false
+  },
+  {
+   "year": 2020,
+   "gen": "E4",
+   "schemes": [
+    "Red Raceway",
+    "Silver Speedway"
+   ],
+   "source": "PR2019",
+   "url": "https://press.piaggiogroup.com/en_EN/post/show/171485/",
+   "verified": true,
+   "verification": "automated: scheme names found in saved press text [2026-12-17 res-aprilia-sx125]"
+  },
+  {
+   "year": 2021,
+   "gen": "E5",
+   "schemes": [
+    "Red Raceway",
+    "Silver Speedway",
+    "Rally Tribute"
+   ],
+   "source": "PR2021",
+   "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+   "verified": true,
+   "verification": "automated: scheme names found in saved press text [2026-12-17 res-aprilia-sx125]"
+  },
+  {
+   "year": 2022,
+   "gen": "E5",
+   "schemes": [
+    "Red Flash",
+    "Silver Alien",
+    "Yellow Stark"
+   ],
+   "source": "WIDE2022",
+   "url": "https://wide.piaggiogroup.com/en/articles/products/new-2022-aprilia-products-finally-land-at-dealerships/index.html",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Piaggio Wide 3 Mar 2022: SX in Red Flash, Silver Alien or Yellow Stark; RX in Red Flash or Silver Alien"
+  },
+  {
+   "year": 2023,
+   "gen": "E5",
+   "schemes": [
+    "Yellow Stark (new for 2023 in Japan)",
+    "Silver Alien (carry-over)",
+    "Red Flash (carry-over)"
+   ],
+   "source": "YM2023",
+   "note": "Japanese market. Young Machine 5 Apr 2023: \"黒×赤×黄、黒×銀、黒×赤\" = Yellow Stark (new), Silver Alien and Red Flash (carried over). Corrected by verify-aprilia-sx125: the earlier list had \"White Wonder (late 2023)\", which no source supports.",
+   "url": "https://young-machine.com/2023/04/05/448943/",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125]"
+  },
+  {
+   "year": 2024,
+   "gen": "E5",
+   "schemes": [
+    "White Wonder",
+    "Black Spider"
+   ],
+   "source": "YM2024",
+   "note": "Japanese market names. EU 2024 colour list not found; MSP EU 2024 pages list the same decal sets as 2022-2023 (three 2H0047xx sticker sets plus two 2H0059xx sets; which set is which scheme is not stated).",
+   "url": "https://young-machine.com/motorcycle/aprilia/sx125/",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Young Machine SX125 model page (2024): ホワイトワンダー / ブラックスパイダー; Japan market only"
+  },
+  {
+   "year": 2025,
+   "gen": "E5+",
+   "schemes": [
+    "Cubozoa White",
+    "Varanus Black"
+   ],
+   "source": "PR2024",
+   "url": "https://press.piaggiogroup.com/en_EN/post/show/309135/",
+   "verified": true,
+   "verification": "automated: scheme names found in saved press text [2026-12-17 res-aprilia-sx125]"
+  },
+  {
+   "year": 2026,
+   "gen": "E5+",
+   "schemes": [
+    "Cubozoa White",
+    "Varanus Black",
+    "Tarantula Blue (JP)"
+   ],
+   "source": "YM2026",
+   "url": "https://young-machine.com/2026/05/16/728160/",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Young Machine 16 May 2026: タランチュラブルー new; black and white carried over"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "red_raceway",
+   "name": "Red Raceway",
+   "years": [
+    2020,
+    2021
+   ],
+   "description": "black base, red seat cover and red shroud/side graphics, Italian tricolour on shroud, brushed steel silencer",
+   "reference": "raw/press-piaggio/img/203579_11.jpg",
+   "estimatedHex": {
+    "red": {
+     "hex": "#D92D31",
+     "tag": "estimated",
+     "tol": "about +/- 15 per channel (studio light, JPEG, decal vs paint unknown)",
+     "method": "median of 1836 masked pixels in raw/press-piaggio/img/203579_11.jpg box (60, 60, 560, 250)"
+    },
+    "black": {
+     "hex": "#131111",
+     "tag": "estimated",
+     "tol": "about +/- 15 per channel (studio light, JPEG, decal vs paint unknown)",
+     "method": "median of 16234 masked pixels in raw/press-piaggio/img/203579_11.jpg box (60, 60, 560, 250)"
+    }
+   }
+  },
+  {
+   "id": "rally_tribute",
+   "name": "Rally Tribute",
+   "years": [
+    2021
+   ],
+   "description": "white panels with red/blue Aprilia off-road heritage graphics, red seat",
+   "reference": "raw/press-piaggio/img/203579_5.jpg",
+   "estimatedHex": {
+    "red": {
+     "hex": "#DC3234",
+     "tag": "estimated",
+     "tol": "about +/- 15 per channel (studio light, JPEG, decal vs paint unknown)",
+     "method": "median of 1405 masked pixels in raw/press-piaggio/img/203579_5.jpg box (60, 60, 560, 250)"
+    },
+    "blue": null,
+    "white": {
+     "hex": "#FFFFFF",
+     "tag": "estimated",
+     "tol": "about +/- 15 per channel (studio light, JPEG, decal vs paint unknown)",
+     "method": "median of 3567 masked pixels in raw/press-piaggio/img/203579_5.jpg box (90, 120, 200, 175)"
+    }
+   }
+  },
+  {
+   "id": "silver_speedway",
+   "name": "Silver Speedway",
+   "years": [
+    2020,
+    2021
+   ],
+   "description": "black base with silver/grey shroud and tank cover graphics",
+   "reference": "raw/press-piaggio/img/171485_7.jpg (MY2020 SX, black/grey/silver graphics; PR2019 lists only Red Raceway and Silver Speedway for the SX, and this bike is not red, so Silver Speedway by elimination)",
+   "estimatedHex": {
+    "grey": {
+     "hex": "#91918F",
+     "tag": "estimated",
+     "tol": "about +/- 15 per channel (studio light, JPEG, decal vs paint unknown)",
+     "method": "median of 2881 masked pixels in raw/press-piaggio/img/171485_7.jpg box (380, 100, 560, 200)"
+    }
+   }
+  },
+  {
+   "id": "varanus_black",
+   "name": "Varanus Black",
+   "years": [
+    2025,
+    2026
+   ],
+   "description": "black body with large red \"aprilia\" lettering, black silencer cover",
+   "reference": "raw/press-piaggio/img/309135_16.jpg",
+   "estimatedHex": {
+    "black": {
+     "hex": "#161615",
+     "tag": "estimated",
+     "tol": "about +/- 15 per channel (studio light, JPEG, decal vs paint unknown)",
+     "method": "median of 14978 masked pixels in raw/press-piaggio/img/309135_16.jpg box (60, 60, 560, 250)"
+    },
+    "red": {
+     "hex": "#EE1B1A",
+     "tag": "estimated",
+     "tol": "about +/- 15 per channel (studio light, JPEG, decal vs paint unknown)",
+     "method": "median of 3137 masked pixels in raw/press-piaggio/img/309135_16.jpg box (60, 60, 560, 250)"
+    }
+   }
+  },
+  {
+   "id": "cubozoa_white",
+   "name": "Cubozoa White",
+   "years": [
+    2025,
+    2026
+   ],
+   "description": "white body with purple graphics and red details (PR2024: \"white body with purple graphics and red details\")",
+   "reference": "raw/press-piaggio/img/309135_12.jpg",
+   "estimatedHex": {
+    "purple": {
+     "hex": "#764788",
+     "tag": "estimated",
+     "tol": "about +/- 15 per channel (studio light, JPEG, decal vs paint unknown)",
+     "method": "median of 890 masked pixels in raw/press-piaggio/img/309135_12.jpg box (60, 60, 560, 250)"
+    },
+    "red": {
+     "hex": "#EA1111",
+     "tag": "estimated",
+     "tol": "about +/- 15 per channel (studio light, JPEG, decal vs paint unknown)",
+     "method": "median of 1006 masked pixels in raw/press-piaggio/img/309135_12.jpg box (60, 60, 560, 250)"
+    },
+    "white": {
+     "hex": "#FFFFFF",
+     "tag": "estimated",
+     "tol": "about +/- 15 per channel (studio light, JPEG, decal vs paint unknown)",
+     "method": "median of 3463 masked pixels in raw/press-piaggio/img/309135_12.jpg box (60, 120, 180, 160)"
+    }
+   }
+  },
+  {
+   "id": "red_fun",
+   "name": "Red Fun",
+   "years": [
+    2018
+   ],
+   "description": "no public image saved",
+   "estimatedHex": null
+  },
+  {
+   "id": "black_drift",
+   "name": "Black Drift",
+   "years": [
+    2018
+   ],
+   "description": "no public image saved; fiche decal kit naming",
+   "estimatedHex": null
+  },
+  {
+   "id": "red_flash",
+   "name": "Red Flash",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "description": "\"bright red dominates\" (Piaggio Wide 2022)",
+   "estimatedHex": null,
+   "yearsNote": "2022 (Piaggio Wide, EU) and 2023 (Young Machine, Japan) confirmed; 2024 inferred from identical MSP 2024 decal sets"
+  },
+  {
+   "id": "silver_alien",
+   "name": "Silver Alien",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "description": "silver highlighted by glossy black (Piaggio Wide 2022)",
+   "estimatedHex": null,
+   "yearsNote": "2022 (Piaggio Wide, EU) and 2023 (Young Machine, Japan) confirmed; 2024 inferred from identical MSP 2024 decal sets"
+  },
+  {
+   "id": "yellow_stark",
+   "name": "Yellow Stark",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "description": "\"the most striking and sporty\" (Piaggio Wide 2022); JP: black x red x yellow",
+   "estimatedHex": null,
+   "yearsNote": "2022 (Piaggio Wide, EU) and 2023 (Young Machine, Japan) confirmed; 2024 inferred from identical MSP 2024 decal sets"
+  },
+  {
+   "id": "white_wonder",
+   "name": "White Wonder",
+   "years": [
+    2024
+   ],
+   "description": "Japanese-market name (ホワイトワンダー), Young Machine 2024 model page; 2023 introduction not confirmed",
+   "estimatedHex": null
+  },
+  {
+   "id": "black_spider",
+   "name": "Black Spider",
+   "years": [
+    2024
+   ],
+   "description": "Japanese-market name (ブラックスパイダー)",
+   "estimatedHex": null
+  },
+  {
+   "id": "tarantula_blue",
+   "name": "Tarantula Blue",
+   "years": [
+    2026
+   ],
+   "description": "Japanese-market name (タランチュラブルー), English rendering not official",
+   "estimatedHex": null
+  }
+ ],
+ "colourSuffixParts": [
+  {
+   "assembly": "FRONT BODY",
+   "partNo": "86596000W0B",
+   "suffix": "W0B",
+   "name": "Cover",
+   "years": [
+    2021
+   ],
+   "models": [
+    "SX 125",
+    "RX 125"
+   ]
+  },
+  {
+   "assembly": "FRONT BODY",
+   "partNo": "86596000W0N",
+   "suffix": "W0N",
+   "name": "Tapa Lat.Dr.Dpsto.Ngr.Dr",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "models": [
+    "SX 125",
+    "RX 125"
+   ]
+  },
+  {
+   "assembly": "FRONT BODY",
+   "partNo": "86596100W0B",
+   "suffix": "W0B",
+   "name": "Tapa Lat.Iz.Dpsto.Blnc.D",
+   "years": [
+    2021
+   ],
+   "models": [
+    "SX 125",
+    "RX 125"
+   ]
+  },
+  {
+   "assembly": "FRONT BODY",
+   "partNo": "86596100W0N",
+   "suffix": "W0N",
+   "name": "Cto.Top Lat.Iz.Dpsto.Ngr.DRD125 09",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "models": [
+    "SX 125",
+    "RX 125"
+   ]
+  },
+  {
+   "assembly": "FRONT BODY",
+   "partNo": "86693000W0N",
+   "suffix": "W0N",
+   "name": "Front Mudguard. Black",
+   "years": [
+    2018,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "models": [
+    "SX 125"
+   ]
+  },
+  {
+   "assembly": "FRONT BODY",
+   "partNo": "86693000W5R",
+   "suffix": "W5R",
+   "name": "Front Mudguard. Red",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "models": [
+    "SX 125",
+    "RX 125"
+   ]
+  },
+  {
+   "assembly": "REAR BODY",
+   "partNo": "86596200W0B",
+   "suffix": "W0B",
+   "name": "Cto.Colin Sillin Blnc.DRD125 09",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "models": [
+    "SX 125",
+    "RX 125"
+   ]
+  },
+  {
+   "assembly": "REAR BODY",
+   "partNo": "86596200W0N",
+   "suffix": "W0N",
+   "name": "Cto.Colin Sillin Ngr.DRD125 09",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "models": [
+    "SX 125",
+    "RX 125"
+   ]
+  },
+  {
+   "assembly": "LIGHTS",
+   "partNo": "86420600W0N",
+   "suffix": "W0N",
+   "name": "Headlight Windshield Black",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "models": [
+    "SX 125",
+    "RX 125"
+   ]
+  }
+ ],
+ "decalsAndEmblems": [
+  {
+   "ref": "1",
+   "partNo": "2H002320",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "1",
+   "partNo": "2H003581",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "2",
+   "partNo": "2H002321",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "2",
+   "partNo": "2H002343",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "2",
+   "partNo": "2H003582",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "2",
+   "partNo": "2H003599",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "2",
+   "partNo": "2H004073",
+   "name": "Front Mudguard Right Decal",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "2",
+   "partNo": "2H004721",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "2",
+   "partNo": "2H004737",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "2",
+   "partNo": "2H004753",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "2",
+   "partNo": "2H005908",
+   "name": "Aufkleber Kotflã¼gel Vor",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "2",
+   "partNo": "2H005929",
+   "name": "Aufkleber Kotflã¼gel Vor",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "3",
+   "partNo": "2H002322",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "3",
+   "partNo": "2H002344",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "3",
+   "partNo": "2H003583",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "3",
+   "partNo": "2H003600",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "3",
+   "partNo": "2H004074",
+   "name": "Front Mudguard Left Decal",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "3",
+   "partNo": "2H004722",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "3",
+   "partNo": "2H004738",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "3",
+   "partNo": "2H004754",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "3",
+   "partNo": "2H005909",
+   "name": "Aufkleber Kotflã¼gel Vor",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "3",
+   "partNo": "2H005930",
+   "name": "Aufkleber Kotflã¼gel Vor",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "4",
+   "partNo": "2H002323",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "4",
+   "partNo": "2H002345",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "4",
+   "partNo": "2H003584",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "4",
+   "partNo": "2H004075",
+   "name": "Number Plate Central Decal",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "4",
+   "partNo": "2H004723",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "4",
+   "partNo": "2H004739",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "4",
+   "partNo": "2H004755",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "4",
+   "partNo": "2H005910",
+   "name": "Aufkleber Mit Nummer",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "4",
+   "partNo": "2H005931",
+   "name": "Aufkleber Mit Nummer",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "5",
+   "partNo": "2H002324",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "5",
+   "partNo": "2H002346",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "5",
+   "partNo": "2H003585",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "5",
+   "partNo": "2H003601",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "5",
+   "partNo": "2H004076",
+   "name": "Number Plate Right Sx",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "5",
+   "partNo": "2H004724",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "5",
+   "partNo": "2H004740",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "5",
+   "partNo": "2H004756",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "5",
+   "partNo": "2H005911",
+   "name": "Nummernhalter Re.",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "5",
+   "partNo": "2H005932",
+   "name": "Nummernhalter Re.",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "6",
+   "partNo": "2H002325",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "6",
+   "partNo": "2H002347",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "6",
+   "partNo": "2H003586",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "6",
+   "partNo": "2H003602",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "6",
+   "partNo": "2H004077",
+   "name": "Number Plate Left Decal",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "6",
+   "partNo": "2H004725",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "6",
+   "partNo": "2H004741",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "6",
+   "partNo": "2H004757",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "6",
+   "partNo": "2H005912",
+   "name": "Nummernhalter Li.",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "6",
+   "partNo": "2H005933",
+   "name": "Nummernhalter Li.",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "7",
+   "partNo": "2H002327",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "7",
+   "partNo": "2H002349",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "7",
+   "partNo": "2H003603",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "7",
+   "partNo": "2H004136",
+   "name": "Sticker",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "7",
+   "partNo": "2H004726",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "7",
+   "partNo": "2H004742",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "7",
+   "partNo": "2H004758",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "7",
+   "partNo": "2H005913",
+   "name": "Aufkleber Luftleitblech",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "7",
+   "partNo": "2H005934",
+   "name": "Aufkleber Luftleitblech",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "8",
+   "partNo": "2H002328",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "8",
+   "partNo": "2H002350",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "8",
+   "partNo": "2H003604",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "8",
+   "partNo": "2H004137",
+   "name": "Sticker",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "8",
+   "partNo": "2H004727",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "8",
+   "partNo": "2H004743",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "8",
+   "partNo": "2H004759",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "8",
+   "partNo": "2H005914",
+   "name": "Linkes Leitblech, Deko",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "8",
+   "partNo": "2H005935",
+   "name": "Linkes Leitblech, Deko",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "9",
+   "partNo": "2H002329",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "9",
+   "partNo": "2H002351",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "9",
+   "partNo": "2H003605",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "9",
+   "partNo": "2H004138",
+   "name": "Sticker",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "9",
+   "partNo": "2H004728",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "9",
+   "partNo": "2H004744",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "9",
+   "partNo": "2H004760",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "9",
+   "partNo": "2H005915",
+   "name": "Aufkleber Dreieck Re",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "9",
+   "partNo": "2H005936",
+   "name": "Aufkleber Dreieck Re",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "10",
+   "partNo": "2H002330",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "10",
+   "partNo": "2H002352",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "10",
+   "partNo": "2H003606",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "10",
+   "partNo": "2H004729",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "10",
+   "partNo": "2H004745",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "10",
+   "partNo": "2H004761",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "10",
+   "partNo": "2H005916",
+   "name": "Aufkleber Dreieck Li",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "10",
+   "partNo": "2H005937",
+   "name": "Aufkleber Dreieck Li",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "11",
+   "partNo": "2H002331",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "11",
+   "partNo": "2H002353",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "11",
+   "partNo": "2H003587",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "11",
+   "partNo": "2H003607",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "11",
+   "partNo": "2H004078",
+   "name": "Right Side Cover Sx Lower Deca",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "11",
+   "partNo": "2H004730",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "11",
+   "partNo": "2H004746",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "11",
+   "partNo": "2H004762",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "11",
+   "partNo": "2H005917",
+   "name": "Aufkleber Luftleitblech",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "11",
+   "partNo": "2H005938",
+   "name": "Aufkleber Luftleitblech",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "12",
+   "partNo": "2H002332",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "12",
+   "partNo": "2H002354",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "12",
+   "partNo": "2H003588",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "12",
+   "partNo": "2H003608",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "12",
+   "partNo": "2H004079",
+   "name": "Left Side Cover Sx Lower Decal",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "12",
+   "partNo": "2H004731",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "12",
+   "partNo": "2H004747",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "12",
+   "partNo": "2H004763",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "12",
+   "partNo": "2H005918",
+   "name": "Linkes Leitblech, Deko",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "12",
+   "partNo": "2H005939",
+   "name": "Linkes Leitblech, Deko",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "13",
+   "partNo": "2H002335",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "13",
+   "partNo": "2H003589",
+   "name": "Deko",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "13",
+   "partNo": "2H004080",
+   "name": "Rear Tail Sx 125 Right Decal",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "13",
+   "partNo": "2H004082",
+   "name": "Rear Tail Right Upper Decal",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "14",
+   "partNo": "2H002336",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "14",
+   "partNo": "2H003590",
+   "name": "Deko",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "14",
+   "partNo": "2H004081",
+   "name": "Rear Tail Sx 125 Left Decal",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "14",
+   "partNo": "2H004083",
+   "name": "Rear Tail Left Upper Decal",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "15",
+   "partNo": "2H002333",
+   "name": "Dekor, Rechts",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "15",
+   "partNo": "2H002335",
+   "name": "Deko",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "15",
+   "partNo": "2H003589",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "15",
+   "partNo": "2H004082",
+   "name": "Rear Tail Right Upper Decal",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "15",
+   "partNo": "2H004732",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "15",
+   "partNo": "2H004748",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "15",
+   "partNo": "2H005919",
+   "name": "Aufkleber Heckteil Recht",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "15",
+   "partNo": "2H005940",
+   "name": "Aufkleber Heckteil Recht",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "16",
+   "partNo": "2H002334",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "16",
+   "partNo": "2H002336",
+   "name": "Deko",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "16",
+   "partNo": "2H003590",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "16",
+   "partNo": "2H004083",
+   "name": "Rear Tail Left Upper Decal",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "16",
+   "partNo": "2H004733",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "16",
+   "partNo": "2H004749",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "16",
+   "partNo": "2H005919",
+   "name": "Aufkleber Heckteil Recht",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "16",
+   "partNo": "2H005941",
+   "name": "Aufkleber Heckteil Links",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "17",
+   "partNo": "2H002337",
+   "name": "Deko",
+   "years": [
+    2018
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "17",
+   "partNo": "2H002355",
+   "name": "Deko",
+   "years": [
+    2018
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "17",
+   "partNo": "2H004734",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "17",
+   "partNo": "2H004750",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "17",
+   "partNo": "2H004764",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "17",
+   "partNo": "2H005921",
+   "name": "Aufkleber Heckteil",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "17",
+   "partNo": "2H005942",
+   "name": "Aufkleber Heckteil",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "18",
+   "partNo": "2H002338",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "18",
+   "partNo": "2H003592",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "18",
+   "partNo": "2H003610",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "18",
+   "partNo": "2H004085",
+   "name": "Right Sleeve Guard Abs Decal",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "18",
+   "partNo": "2H004735",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "18",
+   "partNo": "2H004751",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "18",
+   "partNo": "2H004765",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "18",
+   "partNo": "2H005922",
+   "name": "Aufkleber Schaftschutz R",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "18",
+   "partNo": "2H005943",
+   "name": "Aufkleber Schaftschutz R",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "19",
+   "partNo": "2H002339",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "19",
+   "partNo": "2H003593",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "19",
+   "partNo": "2H003611",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020,
+    2021
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "19",
+   "partNo": "2H004086",
+   "name": "Left Sleeve Guard Abs Decal",
+   "years": [
+    2021
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "19",
+   "partNo": "2H004736",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "19",
+   "partNo": "2H004752",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "19",
+   "partNo": "2H004766",
+   "name": "Sticker",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "19",
+   "partNo": "2H005923",
+   "name": "Aufkleber Schaftschutz L",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "19",
+   "partNo": "2H005944",
+   "name": "Aufkleber Schaftschutz L",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "20",
+   "partNo": "2B005030",
+   "name": "Deko",
+   "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "ref": "21",
+   "partNo": "2Q000349QK",
+   "name": "RX-SX 125 4T E4 Eu 18 Itdefresennl",
+   "years": [
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "21",
+   "partNo": "2Q000350",
+   "name": "El Da Fi Jp",
+   "years": [
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  },
+  {
+   "ref": "21",
+   "partNo": "2Q000442QK",
+   "name": "RX-SX 125 E5 Itdefresennl",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "21",
+   "partNo": "2Q000443",
+   "name": "Lum Sxr 125-160 RX-SX 125 E5 Eldafija",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "gens": [
+    "E5"
+   ]
+  },
+  {
+   "ref": "22",
+   "partNo": "2R000539",
+   "name": "Deko",
+   "years": [
+    2019,
+    2020
+   ],
+   "gens": [
+    "E4"
+   ]
+  }
+ ],
+ "nonBodyFinishes": [
+  {
+   "part": "frame, engine, swingarm, wheels (rims/hubs), handlebar",
+   "finish": "glossy black (from 2021)",
+   "source": "PR2021",
+   "quote": "The frame, as well as the engine, the swingarm, the wheels and the double-section aluminium handlebar are painted an attractive glossy black",
+   "verified": true
+  },
+  {
+   "part": "silencer E5 2021-2024",
+   "finish": "brushed stainless steel with Aprilia logo",
+   "source": "PR2021",
+   "quote": "a new steel silencer, refined by the Aprilia logo",
+   "verified": true
+  },
+  {
+   "part": "silencer E5+ 2025+",
+   "finish": "matte black cover",
+   "source": "PR2024",
+   "quote": "a new exhaust that is shorter and comes with a matte black cover",
+   "verified": true
+  },
+  {
+   "part": "engine covers E4 2018-2020",
+   "finish": "silver/natural engine (press photo 171485_7 shows silver cylinder and covers)",
+   "source": "PR2019",
+   "quote": null
+  }
+ ],
+ "notes": [
+  "Colour names are marketing names; no RAL/maker codes published.",
+  "Japanese names: マットブラック etc. not used; Japanese 2023 article lists combos only."
+ ],
+ "totals": {
+  "schemes": 13,
+  "modelYears": 9,
+  "decalRows": 161,
+  "suffixParts": 9,
+  "hexEstimates": 10
+ },
+ "verificationPass": {
+  "id": "verify-aprilia-sx125",
+  "date": "2026-12-17",
+  "report": "VERIFICATION.md",
+  "checked": "all 9 model-year entries (3 against saved press text, 6 re-fetched), 3 reference photos viewed, MSP colour annotations re-extracted"
+ }
+}

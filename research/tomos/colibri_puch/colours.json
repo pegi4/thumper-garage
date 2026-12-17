@@ -1,0 +1,752 @@
+{
+ "family": "colibri_puch",
+ "date": "2026-12-17",
+ "generated_by": "_scripts/build_specs.py",
+ "conventions": "DATA-MODEL §4.5/§4.9: slots = paint_body / paint_frame / rim / hub / seat / plastic_trim; every approxHex is estimated (no OEM RGB or paint codes found for any member).",
+ "paintCodes": "none found: no RAL / factory codes printed in the leaflets, owner's manuals or parts catalogues read",
+ "schemes": [
+  {
+   "member": "colibri_vs50",
+   "label": "Puch MS 50 L 1956: red",
+   "years": "1956",
+   "slots": {
+    "paint_body": {
+     "name": "rot (red)",
+     "approxHex": "#B3202A",
+     "finish": "gloss"
+    },
+    "paint_frame": {
+     "name": "rot (red)",
+     "approxHex": "#B3202A",
+     "finish": "gloss"
+    },
+    "rim": {
+     "name": "chrome",
+     "approxHex": "#C8C8C8",
+     "finish": "chrome"
+    },
+    "hub": {
+     "name": "chrome",
+     "approxHex": "#C8C8C8",
+     "finish": "chrome"
+    }
+   },
+   "src": {
+    "doc": "PUCH-PROG-1956",
+    "page": 4
+   },
+   "quote": "Lackierung rot, türkis oder lindgrün ... Felgen und Naben verchromt",
+   "referenceImages": [
+    "references/puch_graz_1956_programme_p4.jpg"
+   ],
+   "confidence": "medium",
+   "note": "Puch (Austrian) parent model; Tomos colours for VS 50 not printed",
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "applicability": "Steyr-Daimler-Puch (Werk Freilassing, DE market) colours of the parent model; NOT evidence of Tomos-built Colibri / Galeb colours",
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "corrected",
+    "note": "page 5 -> 4 (MS 50 L and RL-RLA 125 are on viewer p.4; p.5 = 175 SV/SVS); colour words 'rot, türkis oder lindgrün' / 'Farbe lindgrün, Laufräder und Reserverad beige' re-read"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "colibri_vs50",
+   "label": "Puch MS 50 L 1956: turquoise",
+   "years": "1956",
+   "slots": {
+    "paint_body": {
+     "name": "türkis",
+     "approxHex": "#3FA7A3",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "PUCH-PROG-1956",
+    "page": 4
+   },
+   "quote": "türkis",
+   "referenceImages": [
+    "references/puch_graz_1956_programme_p4.jpg"
+   ],
+   "confidence": "medium",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "applicability": "Steyr-Daimler-Puch (Werk Freilassing, DE market) colours of the parent model; NOT evidence of Tomos-built Colibri / Galeb colours",
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "corrected",
+    "note": "page 5 -> 4 (MS 50 L and RL-RLA 125 are on viewer p.4; p.5 = 175 SV/SVS); colour words 'rot, türkis oder lindgrün' / 'Farbe lindgrün, Laufräder und Reserverad beige' re-read"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "colibri_vs50",
+   "label": "Puch MS 50 L 1956: lime green",
+   "years": "1956",
+   "slots": {
+    "paint_body": {
+     "name": "lindgrün (lime/linden green)",
+     "approxHex": "#9DBB7A",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "PUCH-PROG-1956",
+    "page": 4
+   },
+   "quote": "lindgrün",
+   "referenceImages": [
+    "references/puch_graz_1956_programme_p4.jpg"
+   ],
+   "confidence": "medium",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "applicability": "Steyr-Daimler-Puch (Werk Freilassing, DE market) colours of the parent model; NOT evidence of Tomos-built Colibri / Galeb colours",
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "corrected",
+    "note": "page 5 -> 4 (MS 50 L and RL-RLA 125 are on viewer p.4; p.5 = 175 SV/SVS); colour words 'rot, türkis oder lindgrün' / 'Farbe lindgrün, Laufräder und Reserverad beige' re-read"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "colibri_vs50",
+   "label": "Colibri 50 leaflet cover: maroon red body, cream/white trim",
+   "years": "c.1957-58",
+   "slots": {
+    "paint_body": {
+     "name": "maroon red",
+     "approxHex": "#8E1B24",
+     "finish": "gloss"
+    },
+    "plastic_trim": {
+     "name": "cream",
+     "approxHex": "#EDE6CF",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "LF-VS50",
+    "page": 1
+   },
+   "quote": "(illustration, no colour name)",
+   "referenceImages": [
+    "references/colibri_50_leaflet_cover_colour_p1.jpg"
+   ],
+   "confidence": "low",
+   "note": "stylised illustration",
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "colibri_01_04",
+   "label": "Colibri 50 ccm EN leaflet photo: red-orange with cream (two-colour 02/04/12 type)",
+   "years": "c.1959-61",
+   "slots": {
+    "paint_body": {
+     "name": "red-orange",
+     "approxHex": "#D4502E",
+     "finish": "gloss"
+    },
+    "paint_frame": {
+     "name": "cream",
+     "approxHex": "#E8E0C8",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "LF-COL50-EN",
+    "page": 1
+   },
+   "quote": "(photo; leaflet text: 'one colour' 01/03/11, 'two-coloured' 02/04, 'many-coloured' 12)",
+   "referenceImages": [
+    "references/colibri_50ccm_en_leaflet_colour_photo_p1.jpg"
+   ],
+   "confidence": "low",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "verified",
+    "note": "LF-COL50-EN p.2 confirms variant colour schemes (01/03/11 one colour, 02/04 two-coloured, 12 many-coloured); hex is a by-eye estimate"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "colibri_01_04",
+   "label": "Colibri 50 ccm EN leaflet photo: pale turquoise-green with cream",
+   "years": "c.1959-61",
+   "slots": {
+    "paint_body": {
+     "name": "pale turquoise-green",
+     "approxHex": "#8FC3B0",
+     "finish": "gloss"
+    },
+    "paint_frame": {
+     "name": "cream",
+     "approxHex": "#E8E0C8",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "LF-COL50-EN",
+    "page": 1
+   },
+   "quote": "(photo)",
+   "referenceImages": [
+    "references/colibri_50ccm_en_leaflet_colour_photo_p1.jpg"
+   ],
+   "confidence": "low",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "verified",
+    "note": "LF-COL50-EN p.2 confirms variant colour schemes (01/03/11 one colour, 02/04 two-coloured, 12 many-coloured); hex is a by-eye estimate"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "colibri_a_os",
+   "label": "Colibri A-OS 1972: light green",
+   "years": "1972",
+   "slots": {
+    "paint_body": {
+     "name": "light green",
+     "approxHex": "#7CC36B",
+     "finish": "gloss"
+    },
+    "paint_frame": {
+     "name": "light green",
+     "approxHex": "#7CC36B",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "LF-AOS",
+    "page": 1
+   },
+   "quote": "(photo, no colour name)",
+   "referenceImages": [
+    "references/colibri_a_os_leaflet_colour_p1.jpg"
+   ],
+   "confidence": "medium",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "verified",
+    "note": "photo colours checked on pages/colibri_a_os_leaflet_p1.jpg / colibri_a_on_leaflet_p2.jpg (A-OS green, A-ON red); hex estimated"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "colibri_a_os",
+   "label": "Colibri A-ON 1972: red",
+   "years": "1972",
+   "slots": {
+    "paint_body": {
+     "name": "red",
+     "approxHex": "#C0282D",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "LF-AOS",
+    "page": 2
+   },
+   "quote": "(photo, no colour name)",
+   "referenceImages": [
+    "pages/colibri_a_on_leaflet_p2.jpg"
+   ],
+   "confidence": "low",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "verified",
+    "note": "photo colours checked on pages/colibri_a_os_leaflet_p1.jpg / colibri_a_on_leaflet_p2.jpg (A-OS green, A-ON red); hex estimated"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "colibri_t12",
+   "label": "Colibri T12 - no factory colour list found",
+   "years": "1962-71",
+   "slots": {},
+   "src": {
+    "doc": "CAT61-EN / CAT72-T12",
+    "page": "-"
+   },
+   "quote": "parts catalogues list painted parts without colour suffixes",
+   "referenceImages": [],
+   "confidence": "low",
+   "note": "decals: CAT61 044.690/044.691/044.692/044.693 (tank); CAT72 204.569 'Nalepka TOMOS - par', 202.438 'Zaščitni znak TOMOS' (headlamp shell badge)",
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "nl_silverstreak_2l_3l",
+   "label": "Silverstreak 1963: silver and black",
+   "years": "1963",
+   "slots": {
+    "paint_body": {
+     "name": "silver",
+     "approxHex": "#B9BCBF",
+     "finish": "metallic"
+    },
+    "paint_frame": {
+     "name": "black",
+     "approxHex": "#141414",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "P66H",
+    "page": "web"
+   },
+   "quote": "Silverstreak (zilver met zwart)",
+   "referenceImages": [],
+   "confidence": "medium",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "nl_silverstreak_2l_3l",
+   "label": "NL Tomos 1960s-70s palette (general)",
+   "years": "1960s-1970s",
+   "slots": {
+    "options": [
+     {
+      "name": "zwart",
+      "approxHex": "#141414",
+      "finish": "gloss"
+     },
+     {
+      "name": "zilver metallic",
+      "approxHex": "#B9BCBF",
+      "finish": "metallic"
+     },
+     {
+      "name": "lichtblauw met crème",
+      "approxHex": "#9EC3E0",
+      "finish": "gloss"
+     },
+     {
+      "name": "rood met crème",
+      "approxHex": "#C0282D",
+      "finish": "gloss"
+     },
+     {
+      "name": "blauw metallic",
+      "approxHex": "#2F5D9A",
+      "finish": "metallic"
+     },
+     {
+      "name": "baksteenrood",
+      "approxHex": "#9C3B2A",
+      "finish": "gloss"
+     },
+     {
+      "name": "wit",
+      "approxHex": "#F2F2EE",
+      "finish": "gloss"
+     },
+     {
+      "name": "grijs antraciet",
+      "approxHex": "#3A3D40",
+      "finish": "gloss"
+     },
+     {
+      "name": "effen donkergroen",
+      "approxHex": "#1F4D2E",
+      "finish": "gloss"
+     }
+    ]
+   },
+   "src": {
+    "doc": "P66H",
+    "page": "web"
+   },
+   "quote": "zwart, zilver metallic, lichtblauw met crème, rood met crème, blauw metallic, baksteenrood, wit, grijs antraciet, effen donkergroen",
+   "referenceImages": [],
+   "confidence": "medium",
+   "note": "not tied to individual models/years",
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "puch_sg_250",
+   "label": "Tomos SG-250 EN leaflet: maroon red, chrome tank panels, black seat",
+   "years": "c.1956-59",
+   "slots": {
+    "paint_body": {
+     "name": "maroon red",
+     "approxHex": "#8A1F2E",
+     "finish": "gloss"
+    },
+    "paint_frame": {
+     "name": "maroon red",
+     "approxHex": "#8A1F2E",
+     "finish": "gloss"
+    },
+    "seat": {
+     "name": "black",
+     "approxHex": "#141414",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "LF-SG250-EN",
+    "page": 1
+   },
+   "quote": "(colour photo)",
+   "referenceImages": [
+    "references/tomos_sg250_en_leaflet_colour_p1.jpg"
+   ],
+   "confidence": "medium",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "puch_sg_250",
+   "label": "Puch 250 SG 1956: black or turquoise",
+   "years": "1956",
+   "slots": {
+    "options": [
+     {
+      "name": "schwarz",
+      "approxHex": "#141414",
+      "finish": "gloss"
+     },
+     {
+      "name": "türkis",
+      "approxHex": "#3FA7A3",
+      "finish": "gloss"
+     }
+    ]
+   },
+   "src": {
+    "doc": "PUCH-PROG-1956",
+    "page": 6
+   },
+   "quote": "Lackierung schwarz oder türkis",
+   "referenceImages": [],
+   "confidence": "medium",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "applicability": "Steyr-Daimler-Puch DE-market colours of the parent model; Tomos-built colours not documented",
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "verified",
+    "note": "colour words re-read on viewer p.5 (SV lindgrün, SVS rot) and p.6 (SG schwarz oder türkis, SGA sepia-metalisé)"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "puch_sg_250",
+   "label": "Puch 250 SGA / SGSA 1956: sepia metallic",
+   "years": "1956",
+   "slots": {
+    "paint_body": {
+     "name": "sepia-metalisé",
+     "approxHex": "#6B4E3A",
+     "finish": "metallic"
+    }
+   },
+   "src": {
+    "doc": "PUCH-PROG-1956",
+    "page": "6-7"
+   },
+   "quote": "Lackierung sepia-metalise",
+   "referenceImages": [],
+   "confidence": "medium",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "applicability": "Steyr-Daimler-Puch DE-market colours of the parent model; Tomos-built colours not documented",
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "verified",
+    "note": "colour words re-read on viewer p.5 (SV lindgrün, SVS rot) and p.6 (SG schwarz oder türkis, SGA sepia-metalisé)"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "puch_sg_250",
+   "label": "Puch 250 SGS 1956: red, chromed rims",
+   "years": "1956",
+   "slots": {
+    "paint_body": {
+     "name": "rot",
+     "approxHex": "#B3202A",
+     "finish": "gloss"
+    },
+    "rim": {
+     "name": "chrome",
+     "approxHex": "#C8C8C8",
+     "finish": "chrome"
+    }
+   },
+   "src": {
+    "doc": "PUCH-PROG-1956",
+    "page": 7
+   },
+   "quote": "Lackierung rot, Felgen verchromt",
+   "referenceImages": [],
+   "confidence": "medium",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "applicability": "Steyr-Daimler-Puch DE-market colours of the parent model; Tomos-built colours not documented",
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "verified",
+    "note": "colour words re-read on viewer p.5 (SV lindgrün, SVS rot) and p.6 (SG schwarz oder türkis, SGA sepia-metalisé)"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "puch_sv_175",
+   "label": "Tomos SV-175 EN leaflet: light blue",
+   "years": "c.1956-59",
+   "slots": {
+    "paint_body": {
+     "name": "light blue",
+     "approxHex": "#7FB6DC",
+     "finish": "gloss"
+    },
+    "paint_frame": {
+     "name": "light blue",
+     "approxHex": "#7FB6DC",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "LF-SV175-EN",
+    "page": 1
+   },
+   "quote": "(colour photo)",
+   "referenceImages": [
+    "references/tomos_sv175_en_leaflet_colour_p1.jpg"
+   ],
+   "confidence": "medium",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "puch_sv_175",
+   "label": "Puch 175 SV 1956: lime green; 175 SVS: red",
+   "years": "1956",
+   "slots": {
+    "options": [
+     {
+      "name": "lindgrün (SV)",
+      "approxHex": "#9DBB7A",
+      "finish": "gloss"
+     },
+     {
+      "name": "rot (SVS)",
+      "approxHex": "#B3202A",
+      "finish": "gloss"
+     }
+    ]
+   },
+   "src": {
+    "doc": "PUCH-PROG-1956",
+    "page": 5
+   },
+   "quote": "Lackierung lindgrün ... (SVS) Lackierung rot",
+   "referenceImages": [],
+   "confidence": "medium",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "applicability": "Steyr-Daimler-Puch DE-market colours of the parent model; Tomos-built colours not documented",
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "verified",
+    "note": "colour words re-read on viewer p.5 (SV lindgrün, SVS rot) and p.6 (SG schwarz oder türkis, SGA sepia-metalisé)"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "puch_rl_125_galeb",
+   "label": "Puch RL 125 1956: lime green body, beige wheels",
+   "years": "1956",
+   "slots": {
+    "paint_body": {
+     "name": "lindgrün",
+     "approxHex": "#9DBB7A",
+     "finish": "gloss"
+    },
+    "rim": {
+     "name": "beige",
+     "approxHex": "#D8C9A3",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "PUCH-PROG-1956",
+    "page": 4
+   },
+   "quote": "Farbe lindgrün, Laufräder und Reserverad beige",
+   "referenceImages": [
+    "references/puch_graz_1956_programme_p4.jpg"
+   ],
+   "confidence": "medium",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "applicability": "Steyr-Daimler-Puch (Werk Freilassing, DE market) colours of the parent model; NOT evidence of Tomos-built Colibri / Galeb colours",
+   "verification": {
+    "by": "verify-colibri_puch 2026-12-17",
+    "status": "corrected",
+    "note": "page 5 -> 4 (MS 50 L and RL-RLA 125 are on viewer p.4; p.5 = 175 SV/SVS); colour words 'rot, türkis oder lindgrün' / 'Farbe lindgrün, Laufräder und Reserverad beige' re-read"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "norton_tn750_fastback",
+   "label": "Norton Commando Fastback: British racing green tank/tail, silver oil tank and side cover, black frame",
+   "years": "1969-70",
+   "slots": {
+    "paint_body": {
+     "name": "British racing green",
+     "approxHex": "#004225",
+     "finish": "gloss"
+    },
+    "plastic_trim": {
+     "name": "silver",
+     "approxHex": "#B9BCBF",
+     "finish": "metallic"
+    },
+    "paint_frame": {
+     "name": "black",
+     "approxHex": "#141414",
+     "finish": "gloss"
+    }
+   },
+   "src": {
+    "doc": "WIKI-COMMANDO",
+    "page": "history"
+   },
+   "quote": "British racing green ... silver oil tank and side cover",
+   "referenceImages": [],
+   "confidence": "low",
+   "note": "Norton factory colours; the Tomos-sold units' colours not documented",
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "hexVerified": false
+  },
+  {
+   "member": "norton_tn750_fastback",
+   "label": "Norton Commando 1969: Fireflake Silver",
+   "years": "1969",
+   "slots": {
+    "paint_body": {
+     "name": "Fireflake Silver",
+     "approxHex": "#A9ADB1",
+     "finish": "metallic"
+    }
+   },
+   "src": {
+    "doc": "WIKI-COMMANDO",
+    "page": "history"
+   },
+   "quote": "Fireflake Silver",
+   "referenceImages": [],
+   "confidence": "low",
+   "note": null,
+   "hexSource": {
+    "tag": "estimated",
+    "tol_deltaE": 15,
+    "note": "approxHex picked by eye from the scan / named colour; no OEM RGB or paint code found"
+   },
+   "hexVerified": false
+  }
+ ],
+ "counts": {
+  "schemes": 20,
+  "namedColours": 44,
+  "verification": {
+   "by": "verify-colibri_puch 2026-12-17",
+   "note": "no colour hex can be verified (no paint codes or colour chips exist in any source read); names and page refs checked"
+  }
+ }
+}

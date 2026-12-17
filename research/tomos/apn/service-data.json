@@ -1,0 +1,5098 @@
+{
+ "bike": "Tomos APN family (A-ON, APN 4/4H/4K/KS/4M/MS, APN 6, APN 6S, Alpino, Alpino 45/A6G, Hip Hop, Tricikel)",
+ "generated_by": "tools: research/tomos/apn/_scripts/build_deliverables.py (python3 -I); facts hand-read from page images/text",
+ "conventions": {
+  "value": "as printed (decimal comma converted); ranges as [min,max]",
+  "kind": "oem-manual | oem-catalogue | oem-brochure | secondary | community",
+  "applies": "lineup.json member ids (apn_4m/apn_4ms split where the source splits them; related:* = sibling model, cross-check only)",
+  "page": "printed page of the document, or flipbook/PDF page where stated"
+ },
+ "sources": [
+  {
+   "id": "TN-APN6",
+   "title": "Tehnično navodilo Tomos APN 6 (owner technical instructions, 6 V points / 18 in. era)",
+   "type": "oem-manual",
+   "lang": "sl",
+   "url": "https://dvotaktol.com/images/katalogi/tehnicno_navodilo_tomos_apn_6/tehnicno_navodilo_tomos_apn_6.html",
+   "local": "raw/dvotaktol/apn6_tn/p001-p015.jpg",
+   "pages": 15
+  },
+  {
+   "id": "OM-APN6S-ALP",
+   "title": "Navodilo za uporabo Tomos APN 6S Alpino (owner manual, 12 V electronic / 17 in.)",
+   "type": "oem-manual",
+   "lang": "sl",
+   "url": "https://dvotaktol.com/images/katalogi/2025/navodilo_za_uporabo_tomos_apn_6s_alpino/navodilo_za_uporabo_tomos_apn_6s_alpino.html",
+   "local": "raw/dvotaktol/apn6s_alpino_om/",
+   "pages": 27
+  },
+  {
+   "id": "OM-APN4",
+   "title": "Navodila za uporabo in vzdrževanje motornega kolesa Tomos 14 TLS, 14 TLC, APN 4, APN 4H",
+   "type": "oem-manual",
+   "lang": "sl",
+   "url": "https://dvotaktol.com/images/katalogi/2025/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h/navodila_za_uporabo_in_vzdrzevanje_motornega_kolesa_tomos_14tls_14_tlc_apn4_apn4h.html",
+   "local": "raw/dvotaktol/apn4_om/",
+   "pages": 47
+  },
+  {
+   "id": "PC-APN6",
+   "title": "Katalog nadomestnih delov Tomos APN 6 (late 12 V / 17 in. APN 6, points magneto, Bing 1/12/346)",
+   "type": "oem-parts-catalogue",
+   "lang": "sl",
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6.pdf",
+   "local": "raw/obnovi/APN6.pdf",
+   "pages": 44
+  },
+  {
+   "id": "PC-APN6S-ALP",
+   "title": "Katalog rezervnih delov / Spare parts catalogue APN 6 S, ALPINO, 1998 (models A-E, SL/EN/SR)",
+   "type": "oem-parts-catalogue",
+   "lang": "sl/en/sr",
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN6S%20Alpino.pdf",
+   "local": "raw/obnovi/APN6S_Alpino.pdf",
+   "pages": 57
+  },
+  {
+   "id": "PC-A6G-ALPINO-2010",
+   "title": "A6G-ALPINO Katalog rezervnih delov (c) 2010 Tomos d.o.o. (model A6G ALPINO B)",
+   "type": "oem-parts-catalogue",
+   "lang": "sl",
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20Alpino.pdf",
+   "local": "raw/obnovi/Alpino.pdf",
+   "pages": 34
+  },
+  {
+   "id": "PC-A8-HIPHOP-2010",
+   "title": "A8-HIP HOP PTT Katalog rezervnih delov (c) 2010 (type 241040), incl. colour-code/RAL table",
+   "type": "oem-parts-catalogue",
+   "lang": "sl",
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20Hip%20Hop.pdf",
+   "local": "raw/obnovi/Hip_Hop.pdf",
+   "pages": 42
+  },
+  {
+   "id": "PC-APN4-4H",
+   "title": "Katalog nadomestnih delov Tomos APN-4, APN-4 H (flipbook, SL/SR)",
+   "type": "oem-parts-catalogue",
+   "lang": "sl/sr",
+   "url": "https://dvotaktol.com/images/katalogi/2025/katalog_nadomestnih_delov_tomos_apn_4_apn_4_h/katalog_nadomestnih_delov_tomos_apn_4_apn_4_h.html",
+   "local": "raw/dvotaktol/apn4_4h_cat/",
+   "pages": 83
+  },
+  {
+   "id": "PC-APN4-OBNOVI",
+   "title": "Katalog rezervnih delov Tomos APN4 (scan, not transcribed)",
+   "type": "oem-parts-catalogue",
+   "lang": "sl",
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20APN4.pdf",
+   "local": "raw/obnovi/APN4.pdf",
+   "pages": 56
+  },
+  {
+   "id": "PC-COLIBRI-APN4",
+   "title": "Katalog nadomestnih delov za moped Colibri APN 4 (flipbook, not transcribed)",
+   "type": "oem-parts-catalogue",
+   "lang": "sl",
+   "url": "https://dvotaktol.com/images/katalogi/2025/katalog_nadomestnih_delov_za_moped_colibri_apn_4/katalog_nadomestnih_delov_za_moped_colibri_apn_4.html",
+   "local": "raw/dvotaktol/colibri_apn4_cat/",
+   "pages": 82
+  },
+  {
+   "id": "TF-APN6S-EXPL",
+   "title": "tomosforum wiki 'APN_6_Exploded_V.pdf' = 'APN 6 S (227.110) REZERVNI DELI' (CCITT scan)",
+   "type": "oem-parts-catalogue",
+   "lang": "sl",
+   "url": "https://wiki.tomosforum.nl/images/7/7b/APN_6_Exploded_V.pdf",
+   "local": "raw/tomosforum/APN_6_Exploded_V.pdf",
+   "pages": 42
+  },
+  {
+   "id": "TF-APN4-EXPL",
+   "title": "tomosforum wiki 'APN_4_Exploded_V.pdf'",
+   "type": "oem-parts-catalogue",
+   "lang": "sl",
+   "url": "https://wiki.tomosforum.nl/images/7/70/APN_4_Exploded_V.pdf",
+   "local": "raw/tomosforum/APN_4_Exploded_V.pdf",
+   "pages": 56
+  },
+  {
+   "id": "LF-APN6-1986-SL",
+   "title": "Leaflet 'Tomos APN 6', print code T-01-038-SL, Gorenjski tisk Kranj 1986 (dLib IMG-TRJJISDI)",
+   "type": "oem-brochure",
+   "lang": "sl",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-TRJJISDI",
+   "local": "../_hub/raw/dlib_txt/IMG-TRJJISDI.txt",
+   "pages": 2
+  },
+  {
+   "id": "LF-APN6-1986-POSTER",
+   "title": "'Tomos APN 6 poster' (1986 leaflet, colour photos; dvotaktol watermark)",
+   "type": "oem-brochure",
+   "lang": "sh",
+   "url": "https://dvotaktol.com/images/katalogi/2025/tomos_apn_6_poster/tomos_apn_6_poster.html",
+   "local": "raw/dvotaktol/apn6_poster/",
+   "pages": 2
+  },
+  {
+   "id": "LF-APN4M-1981",
+   "title": "Leaflet 'Tomos vozila: APN 4 M / 4 MS', Pot 1/1981 (dLib IMG-MN9BGCRL)",
+   "type": "oem-brochure",
+   "lang": "sh",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-MN9BGCRL",
+   "local": "../_hub/raw/dlib_txt/IMG-MN9BGCRL.txt",
+   "pages": 2
+  },
+  {
+   "id": "BR-1976",
+   "title": "Range brochure 'Tomos' 1976 (APN 4/4H/4K, Tricikel...), Pot 5/1976 (dLib IMG-0MZHJFCF)",
+   "type": "oem-brochure",
+   "lang": "sl",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-0MZHJFCF",
+   "local": "../_hub/raw/dlib_txt/IMG-0MZHJFCF.txt",
+   "pages": null
+  },
+  {
+   "id": "LF-AOS-AON",
+   "title": "Leaflet 'Colibri A-OS, A-ON kolo s pomožnim motorjem'",
+   "type": "oem-brochure",
+   "lang": "sl",
+   "url": "https://dvotaktol.com/images/katalogi/2025/colibri_aos_aon_kolo_s_pomoznim_motorjem/colibri_aos_aon_kolo_s_pomoznim_motorjem.html",
+   "local": "raw/dvotaktol/a_on_leaflet/",
+   "pages": 2
+  },
+  {
+   "id": "TMS-2015",
+   "title": "Brovinsky, 'Motorcycles from Koper' (Tehniški muzej Slovenije 2015), Appendix Table 4",
+   "type": "secondary",
+   "lang": "en",
+   "url": "(see research/tomos/SOURCES-HUB.md)",
+   "local": "../raw/dlib/brovinsky-2015-motorcycles-from-koper.text",
+   "pages": null
+  },
+  {
+   "id": "TFW-4L-TECH",
+   "title": "wiki.tomosforum.nl '4L Exploded View en technische gegevens' (Dutch Tomos 4L, same 38x43 4-speed engine family)",
+   "type": "community",
+   "lang": "nl",
+   "url": "https://wiki.tomosforum.nl/index.php?title=4L_Exploded_View_en_technische_gegevens",
+   "local": "raw/web/tfw_4L_Exploded_View_en_technische_gegevens.json",
+   "pages": null
+  },
+  {
+   "id": "SLWIKI-APN6",
+   "title": "sl.wikipedia Tomos APN 6",
+   "type": "secondary",
+   "lang": "sl",
+   "url": "https://sl.wikipedia.org/wiki/Tomos_APN_6",
+   "local": null,
+   "pages": null
+  },
+  {
+   "id": "COMMONS",
+   "title": "Wikimedia Commons photos of APN-family bikes (CC BY-SA / CC0)",
+   "type": "photo",
+   "lang": "-",
+   "url": "https://commons.wikimedia.org/wiki/Category:Tomos_mopeds",
+   "local": "references/commons/",
+   "pages": null
+  }
+ ],
+ "sections": {
+  "engine": [
+   {
+    "item": "engine.type",
+    "value": "enovaljni dvotaktni, zračno hlajen",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2 (flipbook p004)",
+     "quote": "Motor: enovaljni dvotaktni, zračno hlajen"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.displacement",
+    "value": 49,
+    "unit": "cm3",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Delovna prostornina: 49 cm3"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.bore",
+    "value": 38,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Premer valja: 38 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.stroke",
+    "value": 43,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Hod bata: 43 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.compression_ratio",
+    "value": 6.5,
+    "unit": ":1",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Kompresijsko razmerje: 6,5 : 1"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.power",
+    "value": 1.85,
+    "unit": "kW",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Moč motorja: 1,85 KW pri 5000 min-1"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.torque",
+    "value": 4.02,
+    "unit": "N·m (printed 'J')",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Navor: 4,02 J pri 3500 min-1"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.type",
+    "value": "single cylinder, two-stroke air cooled",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7 (flipbook p009)",
+     "quote": "Engine: single cylinder, two - stroke air cooled"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.displacement",
+    "value": 49,
+    "unit": "cm3",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Piston displacment: 49 ccm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.bore",
+    "value": 38,
+    "unit": "mm",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Bore: 38 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.stroke",
+    "value": 43,
+    "unit": "mm",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Stroke: 43 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.compression_ratio",
+    "value": 9,
+    "unit": ":1",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Compression ratio: 9:1"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "note": "APN 6 (TN) and 1986 leaflet: 6,5:1 - different head/cylinder or different measuring convention (6.5 likely 'effective' after exhaust-port closing, 9 geometric) - unresolved",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.power",
+    "value": 1.8,
+    "unit": "kW",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Engine output: 1.8 kW at 6000 r.p.m."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.torque",
+    "value": 4.02,
+    "unit": "N·m",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Torque: 4.02 Nm at 3500 r.p.m."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.type",
+    "value": "single-cylinder two-stroke, reverse-flow (loop/Schnürle) scavenging, fan (puhalo) cooling, integral flywheel magneto, kick-start (APN 4 K) / pedals (APN 4)",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Motor enovaljni, dvotaktni z vzratnim tokom izplakovanja, opremljen s puhalom za hlajenje, prigrajen magnetni vztrajnik in nožni zaganjač."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.bore",
+    "value": 38,
+    "unit": "mm",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Premer valja ... 38 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.stroke",
+    "value": 43,
+    "unit": "mm",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Hod bata ... 43 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.displacement",
+    "value": 49,
+    "unit": "cm3",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Delovna prostornina ... 49 cm3"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.compression_ratio",
+    "value": 6.5,
+    "unit": ":1",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Kompresijsko razmerje ... 9 : 1 (14 TLS) ... 6,5 : 1 (APN 4, APN 4 H)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.power",
+    "value": 2.5,
+    "unit": "KM",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Največja moč motorja ... 2,5 KM pri 5000 vrt/min"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.torque",
+    "value": 41,
+    "unit": "kp·cm (= 4.02 N·m)",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Navor ... 41 kpcm pri 3500 vrt/min"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.cylinder_material",
+    "value": "SL zlitina (grey cast iron, 'siva litina')",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Valj ... SL zlitina"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "note": "'SL' read as siva litina (grey cast iron) - interpretation",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.head_material",
+    "value": "AL alloy",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Glava motorja ... AL zlitina"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.power",
+    "value": 2.25,
+    "unit": "KM (metric hp)",
+    "applies": [
+     "colibri_a_on"
+    ],
+    "source": {
+     "doc": "LF-AOS-AON",
+     "page": "p2 (A-ON panel)",
+     "quote": "le da je njegova moč povečana na 2,25 KM. Hlajen je zračno z ventilatorjem."
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "engine.bore",
+    "value": 38,
+    "unit": "mm",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Boring: 38 mm"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.stroke",
+    "value": 43,
+    "unit": "mm",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Slag: 43 mm"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.displacement",
+    "value": 49,
+    "unit": "cm3",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Cylinderinhoud: 49 cc"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.compression_ratio",
+    "value": 7.0,
+    "unit": ":1",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Compressieverhouding: 7,0 : 1"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.torque",
+    "value": 29.3,
+    "unit": "kgcm@3500",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Max. koppel: 29,3 kgcm bij 3500 omw./min."
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.max_rpm",
+    "value": 6500,
+    "unit": "rpm",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Max. toerental: 6500 omw./min."
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.cylinder_material",
+    "value": "cast iron (gietijzer); head aluminium",
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Cylinder: gietijzer / Cylinderkop: aluminium"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.displacement",
+    "value": 49,
+    "unit": "cm3",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "Gibna prostornina / Premer valja / Gib bata ... 49 cm3 38 mm 43 mm",
+     "quoteNote": "verify-apn: original quote was a paraphrase ('Vrtina/gib', 'Prostornina'); value unchanged"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.bore",
+    "value": 38,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "Gibna prostornina / Premer valja / Gib bata ... 49 cm3 38 mm 43 mm",
+     "quoteNote": "verify-apn: original quote was a paraphrase ('Vrtina/gib', 'Prostornina'); value unchanged"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.stroke",
+    "value": 43,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "Gibna prostornina / Premer valja / Gib bata ... 49 cm3 38 mm 43 mm",
+     "quoteNote": "verify-apn: original quote was a paraphrase ('Vrtina/gib', 'Prostornina'); value unchanged"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.compression_ratio",
+    "value": 6.5,
+    "unit": ":1",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "Kompresijsko razmerje 6,5:1"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.power",
+    "value": 1.85,
+    "unit": "kW@5000rpm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "1,85 kW pri 5000 min-1"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.torque",
+    "value": 4.02,
+    "unit": "N·m@3500rpm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "4,02 J pri 3500 min-1"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.compression_ratio",
+    "value": 6.5,
+    "unit": ":1",
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "kompresija 6,5:1"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.power",
+    "value": 1.84,
+    "unit": "kW@5000rpm",
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "1,84 kW pri 5000"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.torque",
+    "value": 4.02,
+    "unit": "N·m@3500rpm",
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "4,02 J pri 3500"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.compression_ratio",
+    "value": 6.5,
+    "unit": ":1",
+    "applies": [
+     "apn_4"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "APN 4 table",
+     "quote": "kompresija 6,5"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.power",
+    "value": 2.5,
+    "unit": "KS@5000rpm",
+    "applies": [
+     "apn_4"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "APN 4 table",
+     "quote": "2,5 KS pri 5000"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.compression_ratio",
+    "value": 8,
+    "unit": ":1",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "kompresija 8:1"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.power",
+    "value": 2.4,
+    "unit": "KS@5000rpm",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "2,4 KS pri 5000"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.power",
+    "value": 2.25,
+    "unit": "KM",
+    "applies": [
+     "colibri_a_on"
+    ],
+    "source": {
+     "doc": "TMS-2015",
+     "page": "Appendix Table 4",
+     "quote": "A-ON ... 2.25 KM"
+    },
+    "kind": "secondary",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read in the museum book text, Appendix Table 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine.compression_ratio",
+    "value": 5.5,
+    "unit": ":1",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "SLWIKI-APN6",
+     "page": "infobox",
+     "quote": "Kompresijsko razmerje 5.5:1"
+    },
+    "kind": "secondary",
+    "verified": false,
+    "verification": "secondary/community source, quoted verbatim; not a factory document",
+    "note": "unsourced on the wiki; contradicted by factory 6,5:1"
+   }
+  ],
+  "carburettor": [
+   {
+    "item": "carburettor",
+    "value": "Dell'Orto (marking 'DELL' visible) with choke lever A/B on side (fig. 4)",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "12 (fig. 4)",
+     "quote": "sl./fig. 4 (drawing, lever A / B)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "carb.model",
+    "value": "Bing 1/12/226",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9",
+     "quote": "Znamke ... Bing 1/12/226 (APN 4, APN 4 H); Bing 1/13/11 (14 TLS)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "carb.bore",
+    "value": 12,
+    "unit": "mm",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9",
+     "quote": "Premer sesalnega grla ... Ø 12 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "carb.main_jet",
+    "value": 64,
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9",
+     "quote": "Glavna šoba ... 64 (APN 4); 70 (14 TLS)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "carb.needle_clip",
+    "value": 2,
+    "unit": "groove from top",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9",
+     "quote": "Iglo šobe vodi vzmetna podloška v drugem žlebu od zgoraj."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "carb.features",
+    "value": "automatic cold-start device; dry-type air cleaner built into the frame",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9",
+     "quote": "Uplinjač je opremljen z avtomatsko napravo za mrzlo zaganjanje in s čistilcem zraka suhega tipa, ki je vgrajen v okvir motornega kolesa."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "carb_dellorto",
+    "value": "226727 UPLINJAČ DELL'ORTO SHA 14-12P (z deli 2-39 in 46) on models B,C,D,E (model A has Bing 1/12/346 219999, frame 223074 'za Bing'); main jet 49 (217879) and slide 230149 'S POŠEVNIM DNOM' (slanted base) on C,D (Alpino); main jet 51 (219581) and slide 219580 'Z RAVNIM DNOM' (flat base) on B,E (APN 6S, PTT); needle 219589; intake tube 226662",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 23,
+     "quote": "1 226727 UPLINJAČ DELL'ORTO SHA 14-12P [X X X X under B-E] / 2 217879 GLAVNA ŠOBA 49 . X X . / 2 219581 GLAVNA ŠOBA 51 X . . X"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page; carb page has only 4 applicability marks per row, read as columns B-E because model A is the Bing version"
+   },
+   {
+    "item": "carb_bing",
+    "value": "219999 UPLINJAČ BING 1/12/346 (model A, frame 223074 'za Bing')",
+    "unit": null,
+    "applies": [
+     "apn_6",
+     "apn_6s"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 21,
+     "quote": "1 219999 UPLINJAČ BING 1/12/346 CARBURETOR BING 1/12/346"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "carb.model",
+    "value": "Bing 12 (older) / Dell'Orto 14-12 (newer)",
+    "unit": null,
+    "applies": [
+     "apn_6",
+     "apn_6s"
+    ],
+    "source": {
+     "doc": "SLWIKI-APN6",
+     "page": "text",
+     "quote": "Bing 12 ... Dell'orto 14-12"
+    },
+    "kind": "secondary",
+    "verified": false,
+    "verification": "secondary/community source, quoted verbatim; not a factory document",
+    "note": "confirmed by PC-APN6S-ALP p.21/23"
+   }
+  ],
+  "ignition": [
+   {
+    "item": "ignition.type",
+    "value": "magnetni vžigalnik 6 V 17 W (contact breaker / points)",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Vžig: magnetni vžigalnik 6 V 17 W"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.timing_btdc",
+    "value": 1.5,
+    "unit": "mm piston travel BTDC",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2; maint. table item 22 p.8",
+     "quote": "Predvžig: 1,5 mm pred GMT"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.points_gap",
+    "value": [
+     0.35,
+     0.45
+    ],
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2; p.8 item 21",
+     "quote": "Zev med kontaktoma prekinjevalnika: 0,35 — 0,45 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.spark_plug",
+    "value": "BOSNA F 70 or equivalent",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Svečka: BOSNA F 70 ali ustrezna druge znamke"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.plug_gap",
+    "value": 0.5,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2; p.8 item 24",
+     "quote": "Zev med elektrodama svečke: 0,5 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.type",
+    "value": "electronic 12 V 50 W (generator 12V 50W + 'vžigalna elektronika' CDI module + A.C. regulator 12V 60W)",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7, 24",
+     "quote": "Ignition: electronic 12V 50W"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.timing_btdc",
+    "value": 1.5,
+    "unit": "mm piston travel BTDC",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7, 20 item 16",
+     "quote": "Ignition advance: 1,5 mm before TDC"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.spark_plug",
+    "value": "BOSNA F 70 or suitable of other brand",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Spark plug: BOSNA F 70 or suitable of other brand"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.plug_gap",
+    "value": 0.5,
+    "unit": "mm",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "20 item 18",
+     "quote": "Spark plug points gap (0.5 mm)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "ignition.timing_btdc",
+    "value": 1.5,
+    "unit": "mm piston travel BTDC",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Predvžig ... 1,5 mm pred GMT"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.points_gap",
+    "value": [
+     0.35,
+     0.45
+    ],
+    "unit": "mm",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10",
+     "quote": "Razdalja med platinskima kontaktoma prekinjevalnika 0,35 do 0,45 mm."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.spark_plug",
+    "value": "BOSNA F 70 or equivalent heat value (APN 4); BOSCH 225 T-1 / BOSNA F-75 for 14 TLS",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10",
+     "quote": "Svečica BOSNA F 70 ali druge znamke ustrezajoče toplotne vrednosti za APN 4. Razdalja med elektrodama 0,5 mm."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.type",
+    "value": "Bosch flywheel magneto 6 V 17 W",
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Ontsteking: Bosch vliegwielmagneet 6 Volt: 17 Watt"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition.spark_plug",
+    "value": "BOSNA F 70",
+    "unit": null,
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "BOSNA F 70"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   }
+  ],
+  "transmission": [
+   {
+    "item": "gearbox.max_speed_per_gear",
+    "value": [
+     15,
+     25,
+     35,
+     48
+    ],
+    "unit": "km/h",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "5",
+     "quote": "APN 6  I. 15  II. 25  III. 35  IV. 48 (km/h)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "gearbox.shift_pattern",
+    "value": "1st = lever down; 2nd, 3rd, 4th = lever up (1-N-2-3-4 implied; neutral selected from 1st)",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "5",
+     "quote": "prestavite v prvo prestavo (vzvod navzdol) ... v 2 prestavo (vzvod navzgor) ... Na isti način prestavite v III. in IV."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17",
+    "note": "TN gives the pattern only, not the side of the lever (see 'starting' note)."
+   },
+   {
+    "item": "gearbox.oil",
+    "value": "EPOL 52 (INA) gear oil or SAE 30 engine oil",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "6",
+     "quote": "V menjalniku uporabljajte olje za menjalnike EPOL 52 (INA) ali pa motorno olje viskoznosti SAE 30."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "gearbox.oil_capacity",
+    "value": 400,
+    "unit": "cm3",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "7, 9",
+     "quote": "Menjava olja v menjalniku (400 cm3) ... nalijte približno 400 cm3 olja"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "gearbox.gears",
+    "value": 4,
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Gear: 4"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "gearbox.oil_capacity",
+    "value": 400,
+    "unit": "cm3",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "15",
+     "quote": "nalijte približno 400 cm3 olja skozi odprtino za merilno palico"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "gearbox.gears",
+    "value": 4,
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9",
+     "quote": "Štiri prestave. ... Pretikanje prek nožnega vzvoda na levi strani motorja."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "gearbox.shift_side",
+    "value": "left",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9",
+     "quote": "Pretikanje prek nožnega vzvoda na levi strani motorja"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "clutch.type",
+    "value": "wet multiplate on the right-hand end of the crankshaft (primary-side clutch), 3 outer + 5 inner plates",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9-10",
+     "quote": "Sklopka je prigrajena neposredno na desno stran motorne gredi in potopljena v olje ... (tri zunanje in pet notranjih lamel)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "gearbox.oil_capacity",
+    "value": 400,
+    "unit": "cm3",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9",
+     "quote": "Mazanje menjalnika in primarnega pogona skupno. Količina olja v menjalniku — 400 cm3."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "gearbox.overall_ratio",
+    "value": [
+     50,
+     26,
+     18.5,
+     14.3
+    ],
+    "unit": "engine rev per rear-wheel rev (i = 1:x)",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9",
+     "quote": "APN 4: I i = 1:50 ... II i = 1:26 ... III i = 1:18,50 ... IV i = 1:14,30"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "gearbox.speed_per_1000rpm",
+    "value": [
+     2.15,
+     4.1,
+     5.86,
+     7.5
+    ],
+    "unit": "km/h per 1000 rpm",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9",
+     "quote": "Hitrost motornega kolesa pri 1000 vrt/min ... APN 4 v = 2,15 / 4,10 / 5,86 / 7,50 km/h"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "gearbox.gears",
+    "value": 4,
+    "unit": null,
+    "applies": [
+     "colibri_a_on"
+    ],
+    "source": {
+     "doc": "LF-AOS-AON",
+     "page": "p2",
+     "quote": "Štiri prestave, ki jih voznik po volji izbira s pomočjo nožnega pretikala"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "gearbox.overall_ratio",
+    "value": "59,91 / 31,34 / 21,99 / 17,14",
+    "unit": ":1",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "1e versnelling 59,91 : 1 ... 4e versnelling 17,14 : 1"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "gearbox_endfloat",
+    "value": "main shaft 0.1-0.3; kickstart shaft 0.2-0.5; selector fork shaft 0.1-0.3; layshaft 0.1-0.3",
+    "unit": "mm",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Hoofdas axiale speling: 0.1 t/m 0.3 mm ..."
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "clutch.plates",
+    "value": "3 outer + 5 inner",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10",
+     "quote": "prek sklopke (tri zunanje in pet notranjih lamel)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "verify-apn: read on OM-APN4 p.10",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "clutch.plates",
+    "value": "outer 200.114 x2; inner 208.014 x2 + 208.015 x2; segment 209.581 x3; clutch springs 207.409 x4",
+    "unit": null,
+    "applies": [
+     "apn_6 (late 12 V / 17 in.)"
+    ],
+    "source": {
+     "doc": "PC-APN6",
+     "page": 10,
+     "quote": "38 208.014 2 Notranja lamela / 39 200.114 2 Zunanja lamela / 40 209.581 3 Segment / 42 208.015 2 Notranja lamela"
+    },
+    "kind": "oem-catalogue",
+    "note": "added by verify-apn: the APN 6 parts list does NOT match the APN 4 '3 outer + 5 inner'; qty of 208.014 is faint ('2'). Count the plates on a real engine.",
+    "verified": true,
+    "verification": "verify-apn: read on PDF p.10 (image p-009)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   }
+  ],
+  "final_drive": [
+   {
+    "item": "drive.chain.slack",
+    "value": 10,
+    "unit": "mm up / 10 mm down",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "10, 8 item 28",
+     "quote": "Veriga mora biti napeta toliko, da jo lahko potisnete za 10 mm navzdol ali navzgor"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "drive.chain.slack",
+    "value": 10,
+    "unit": "mm up / 10 mm down",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "17",
+     "quote": "allow a 10 mm up and down sag (fig 7)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "drive.sprocket.front.teeth",
+    "value": 12,
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10",
+     "quote": "Verižno kolo pri APN 4 na zadnjem kolesu ima 34, na motorju pa 12 zob."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "drive.sprocket.rear.teeth",
+    "value": 34,
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10",
+     "quote": "na zadnjem kolesu ima 34"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "drive.chain.size",
+    "value": "1/2\" x 3/16\" (chain on the left side)",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10",
+     "quote": "prenos prek verižnega zobnika in verige, ki je prigrajena na levo stran. Veriga dimenzije 1/2\" x 3/16\"."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "drive.chain.size",
+    "value": "1/2 x 3/16 in",
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Ketting: 1/2 x 3/16 (inch)"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "drive.sprocket.rear.options",
+    "value": "34 T (205.759), 32 T (207.797) or 30 T (207.777)",
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "15 205.759 Tandwiel 34 tands / 15 207.797 Tandwiel 32 tands / 15 207.777 Tandwiel 30 tands"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "re-read on the live wiki page; 30 T option added by verify-apn",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "rear_sprocket",
+    "value": "207797 VERIŽNIK Z32",
+    "unit": null,
+    "applies": [
+     "apn_6",
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 47,
+     "quote": "15 207797 VERIŽNIK Z32 CHAIN SPROCKET 32"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   }
+  ],
+  "suspension": [
+   {
+    "item": "suspension.front.travel",
+    "value": 60,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Hod prednjih vilic: 60 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "suspension.rear.travel",
+    "value": 60,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Hod zadnjih blažilcev: 60 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "suspension.front.oil",
+    "value": 40,
+    "unit": "cm3 per leg",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "9",
+     "quote": "Za prednje vilice uporabljajte olje SAE 30 po 40 cm3 v vsak krak"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "suspension.rear.oil",
+    "value": 48,
+    "unit": "cm3 per damper",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "9",
+     "quote": "za zadnje blažilce pa AMORTIZOL ali UKA 2 (po 48 cm3 v vsak krak)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "suspension.front.travel",
+    "value": 70,
+    "unit": "mm",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Front forks travel: 70 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "suspension.rear.travel",
+    "value": 56,
+    "unit": "mm",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Rear shock absorbers travel: 56 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "suspension.front.type",
+    "value": "telescopic fork with mechanical-hydraulic damping, oil in each leg",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10-11",
+     "quote": "teleskopske vilice z mehanično — hidravličnim blaženjem udarcev; samostojno mazanje notranjih drsnih površin z oljem v vsakem kraku."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "suspension.front.travel",
+    "value": 65,
+    "unit": "mm",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "11",
+     "quote": "Hod teleskopskih blažilcev: Spredaj 65 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "suspension.rear.travel",
+    "value": 60,
+    "unit": "mm",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "11",
+     "quote": "Zadaj 60 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "suspension.front.oil",
+    "value": 40,
+    "unit": "cm3 per leg SAE 30",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "19",
+     "quote": "nalijte skozi odprtino 80 cm3 olja SAE 30 pri 14 TLS in 40 cm3 pri APN 4 v vsak krak"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "suspension.front.travel",
+    "value": 65,
+    "unit": "mm",
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "hod prednje viljuške 65"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "suspension.rear.travel",
+    "value": 60,
+    "unit": "mm",
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "zadnje 60"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   }
+  ],
+  "brakes": [
+   {
+    "item": "brake.shoe_width",
+    "value": 25,
+    "unit": "mm",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "11",
+     "quote": "Širina zavornih čeljusti ... 25 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "brake.drum_diameter",
+    "value": 105,
+    "unit": "mm",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "11",
+     "quote": "Premer bobna zavor ... 105 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "brake.controls",
+    "value": "front: lever on right of handlebar, cable adjustable at hub; rear: cable and foot pedal on the right, adjusted at hub",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "11",
+     "quote": "Prednja zavora deluje prek ročice na desni strani krmila ... Zadnja zavora pa deluje prek bovdena in nožnega vzvoda na desni strani."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "brake_light_switches",
+    "value": "222002 front (ročaj A3) and 217385 rear (nožno) on B-E; none on A",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 51,
+     "quote": "18 222002 ZAVORNO STIKALO (ROČAJ A3) . X X X X"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "brake.drum",
+    "value": "105 x 25 mm drums front and rear",
+    "unit": "mm",
+    "applies": [
+     "apn_4"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "APN 4 table",
+     "quote": "zavore 105x25"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "brake.drum",
+    "value": "105 mm on all three wheels; foot brake on front pair, hand brake on rear",
+    "unit": "mm",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "bobnaste 105 mm"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   }
+  ],
+  "wheels_tyres": [
+   {
+    "item": "tyre.front.pressure",
+    "value": 1.7,
+    "unit": "bar",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Tlak v prednji zračnici: 1,7 bar"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.rear.pressure",
+    "value": 2.2,
+    "unit": "bar",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Tlak v zadnji zračnici: 2,2 bar"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.front.size",
+    "value": "2 1/2 - 18",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Dimenzije plaščev: spredaj: 2½ – 18"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.rear.size",
+    "value": "2 1/2 - 18",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "zadaj: 2½ – 18"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.front.pressure",
+    "value": 1.7,
+    "unit": "bar",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Pressure front tyre: 1,7 bar"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.rear.pressure",
+    "value": 2.1,
+    "unit": "bar",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Pressure rear tyre: 2,1 bar"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.front.size",
+    "value": "2 1/2 - 17",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "front: 2½-17"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "note": "TMS table: front 2,25 x 17 for APN 6S model 1996/1998 and Alpino 1988",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.rear.size",
+    "value": "2 3/4 - 17",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "rear: 2¾-17"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "wheel.hub",
+    "value": "hub cast in Al alloy with steel brake liner; plug-in (removable) axles",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "11",
+     "quote": "Pesto kolesa z jeklenim notranjim obročem je vlito iz Al zlitine ... Kolesa z vtičnimi osmi."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.size",
+    "value": "2.50\"-18\" tyre and tube",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "11",
+     "quote": "Plašč in notranja guma 2,50\"—18\""
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.dynamic_od",
+    "value": 570,
+    "unit": "mm",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "11",
+     "quote": "Dinamični zunanji premer 570 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "wheel.rim",
+    "value": "steel-sheet rim",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "11",
+     "quote": "Platišče iz jeklene pločevine"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "wheel.spokes",
+    "value": 36,
+    "unit": "spokes per wheel",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "11",
+     "quote": "Špice — Ø 2,75 x 178 mm (2 x 36 kosov)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.front.pressure",
+    "value": 1.75,
+    "unit": "kg/cm2",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "19",
+     "quote": "na prednjem kolesu 1,75 kg/cm2"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.rear.pressure",
+    "value": [
+     2.0,
+     2.25
+    ],
+    "unit": "kg/cm2",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "19",
+     "quote": "na zadnjem kolesu od 2 do 2,25 kg/cm2"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.size",
+    "value": "2,50-18 (22 x 2 x 2,50)",
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Velgmaat: 18 \" Bandenmaat: 22 x 2 X 2,50"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "wheel.spokes",
+    "value": "3 mm x 178 mm",
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Spaken: 3 mm -178 mm lang"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyres",
+    "value": "front 226736 PLAŠČ 2 1/2-17 33J; rear 226737 PLAŠČ 2 3/4-17 38J (older 044968 2 3/4-17)",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": "43-49",
+     "quote": "19 226736 PLAŠČ 2 1/2 - 17 33J / 35 226737 PLAŠČ 2 3/4 - 17 38J"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "tyre.front.pressure",
+    "value": 1.7,
+    "unit": "bar",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "1,7/2,2 bar"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.rear.pressure",
+    "value": 2.2,
+    "unit": "bar",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "1,7/2,2 bar"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.size",
+    "value": "18\" x 2,50\" front and rear",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "18\" x 2,50\""
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.front.size",
+    "value": "8\" x 3,5\" (two front wheels)",
+    "unit": null,
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "spredaj 8\"x3,5\""
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.rear.size",
+    "value": "16\" x 2,75\"",
+    "unit": null,
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "zadaj 16\"x2,75\""
+    },
+    "kind": "oem-brochure",
+    "verified": false,
+    "verification": "verify-apn: dLib OCR text is cut after 'zadnja guma 16'' - the 2,75 width could not be re-read; page image not checked",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.front.size",
+    "value": "2.25 x 17",
+    "unit": null,
+    "applies": [
+     "apn_6s"
+    ],
+    "source": {
+     "doc": "TMS-2015",
+     "page": "Appendix Table 4",
+     "quote": "front 2.25x17"
+    },
+    "kind": "secondary",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read in the museum book text, Appendix Table 4",
+    "note": "model 1996; OM says 2 1/2-17",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.rear.size",
+    "value": "2.75 x 17",
+    "unit": null,
+    "applies": [
+     "apn_6s"
+    ],
+    "source": {
+     "doc": "TMS-2015",
+     "page": "Appendix Table 4",
+     "quote": "rear 2.75x17"
+    },
+    "kind": "secondary",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read in the museum book text, Appendix Table 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.front.size",
+    "value": "2 1/2 - 17 (044.967); tube 2 3/4 - 17 (044.969 as printed)",
+    "unit": null,
+    "applies": [
+     "apn_6 (late 12 V / 17 in.)"
+    ],
+    "source": {
+     "doc": "PC-APN6",
+     "page": 36,
+     "quote": "19 044.967 1 Plašč 2 1/2 - 17 / 20 044.969 1 Zračnica 2 3/4 - 17"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "verify-apn: read on PDF p.36 (image p-035)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "tyre.rear.size",
+    "value": "2 3/4 - 17 (044.969); tube 2 3/4 - 17 (044.968)",
+    "unit": null,
+    "applies": [
+     "apn_6 (late 12 V / 17 in.)"
+    ],
+    "source": {
+     "doc": "PC-APN6",
+     "page": 38,
+     "quote": "34 044.968 1 Zračnica 2 3/4 - 17 / 35 044.969 1 Plašč 2 3/4 - 17"
+    },
+    "kind": "oem-catalogue",
+    "note": "added by verify-apn: the late APN 6 has a 2 3/4-17 REAR tyre, same sizes as the 1998 APN 6S (2 1/2-17 / 2 3/4-17). The front-wheel list prints 044.969 for the front tube, the rear list prints 044.969 for the rear tyre (catalogue inconsistency, as printed).",
+    "verified": true,
+    "verification": "verify-apn: read on PDF p.38 (image p-037)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   }
+  ],
+  "electrical": [
+   {
+    "item": "lighting.headlight",
+    "value": 105,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Žaromet: Ø 105 mm 6 V 15 W/15 W"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "lighting.tail",
+    "value": "6 V, 3 W",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Zadnja luč: 6 V, 3 W"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "lighting.dipped_beam_reach",
+    "value": 40,
+    "unit": "m",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "9",
+     "quote": "Svetlobni snop kratke luči sme cestišče pri obteženem vozilu osvetljevati le do 40 m."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "electrical.wiring",
+    "value": "Sl. 7 ELEKTROSHEMA APN 6: flywheel magneto (lighting coil, ignition primary + contact breaker + condenser, HT coil external), headlight bilux, tail lamp, horn (sirena), left combination switch (sirena button, stop/kill button, light switch O/K/D = off/dipped/main)",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "12",
+     "quote": "Sl. 7 ELEKTROSHEMA APN 6"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "lighting.headlight",
+    "value": "12 V 25/25 W + 12 V 3 W parking (wiring: 'Glavna luč 12V 25/25W', 'Pozicijska luč 12V 4W')",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7, 24",
+     "quote": "Headlamp: 12 V 25/25 W + 12 V 3 W"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "lighting.tail",
+    "value": "12 V 5 W + 12 V 15 W (wiring: 'Stop luč 12V 10W', 'Pozicijska luč 12V 5W')",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7, 24",
+     "quote": "Tail light: 12 V 5 W + 12V 15W"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "instruments",
+    "value": "APN (6S): no speedometer on bars (headlamp nacelle only); ALPINO: round speedometer with odometer set in headlamp shell top (item 6 'Merilec hitrosti s števcem kilometrov (Alpino)')",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "8 (sl./fig. 1)",
+     "quote": "6. Speedometer (Alpino)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "headlight.shape",
+    "value": "square/rectangular headlamp in a shell with top bracket; same outline on APN 6S and Alpino in fig. 1",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "8 (fig. 1)",
+     "quote": "(drawing)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "electrical.wire_colours",
+    "value": "plava=blue, bela=white, rjava=brown, siva=grey, rumena=yellow, zelena=green, črna=black. Headlamp: PLAV/BEL high/low, RJAV + SIV position; Generator 12V 50W: RUMEN + ČRN to A.C. regulator 12V 60W; ignition electronics: ČRN (kill); brake light switches front+rear: ZELEN/RUMEN; stop lamp ZELEN; tail position SIV; horn RJAV/RUMEN",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "24",
+     "quote": "ELEKTRIČNA SHEMA / WIRING DIAGRAM ... GENERATOR 12V 50W ... A.C. REGULATOR 12V 60W ... VŽIGALNA ELEKTRONIKA"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "electrical.generator",
+    "value": "ISKRA AC flywheel magneto, 6 V, 17 W at 3200 rpm",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10",
+     "quote": "Dinama ISKRA, izmenični tok, magnetni vztrajnik. Jakost dinama pri 3.200 vrt/min 17 W, Napetost dinama 6 V"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "lighting.headlight",
+    "value": 105,
+    "unit": "mm",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10",
+     "quote": "Premer žarometa ... Ø 105 mm ... Žarnica za žaromet z dvema nitkama 6 V/15 W"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "lighting.tail",
+    "value": "6 V 2.4 W",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10",
+     "quote": "Zadnja luč 6 V, 2,4 W."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "electrical.horn",
+    "value": "electric horn 6 V 17 W built into the headlamp shell",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10",
+     "quote": "Električna sirena 6 V 17 W vgrajena v okrov žarometa."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "headlamp",
+    "value": "226488 ŽAROMET KPL on A,B,D,E; 226741 ŽAROMET KPL (with insert 227101, 12V 4W pilot, green control lamp 221863) on C only; bulb 044701 12V 25/25W on all",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 51,
+     "quote": "1 226488 ŽAROMET KPL (Z DELOM 2) X X . X X"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "tail_lamp",
+    "value": "222068 (no stop lamp) on A; 222063 with 12V 15W stop bulb on B-E; cover 217121; position bulb 12V 5W",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 51,
+     "quote": "8 222068 ZADNJA SVETILKA (Z DELI 9,10) X . . . ."
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "indicators",
+    "value": "219552 / 222515 / 222516 SMERNA SVETILKA (12V 10W) only on C (Alpino 226730)",
+    "unit": null,
+    "applies": [
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 51,
+     "quote": "34 219552 SMERNA SVETILKA (Z DELOM 35) . . X . ."
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "regulator",
+    "value": "221582 REGULATOR NAPETOSTI all models",
+    "unit": null,
+    "applies": [
+     "apn_6",
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 51,
+     "quote": "16 221582 REGULATOR NAPETOSTI X X X X X"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "horn",
+    "value": "227699 SIRENA (replaces 226698 or 223233)",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 51,
+     "quote": "13 227699 SIRENA (ZAMENJAVA 226698 ALI 223233)"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "speedometer",
+    "value": "226748 MERILNIK HITROSTI KPL on C,D; 226712 on E; none on A,B; cable 214837 L700 (C,D) / 226554 L780 (E); bulb 12V 1,2W; FACOMSA or CEV bulb holder",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 41,
+     "quote": "26 226748 MERILNIK HITROSTI KPL (Z DELI 27-33) . . X X ."
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "electrical.generator",
+    "value": "magneto 6 V 17 W",
+    "unit": null,
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "magnet 6 V 17 W"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "lighting.headlight",
+    "value": "bilux 6 V 15/15 W",
+    "unit": null,
+    "applies": [
+     "apn_4"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "APN 4 table",
+     "quote": "bilux 6V 15/15W"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "lighting.tail",
+    "value": "6 V 2,4 W",
+    "unit": null,
+    "applies": [
+     "apn_4"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "APN 4 table",
+     "quote": "zadnja 6V 2,4W"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "electrical.generator",
+    "value": "6 V / 21 W magneto",
+    "unit": null,
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "TMS-2015",
+     "page": "Appendix Table 4",
+     "quote": "APN 4 M/MS ... 6V/21W"
+    },
+    "kind": "secondary",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read in the museum book text, Appendix Table 4",
+    "note": "conflicts with 1981 leaflet 6 V 17 W",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "electrical.generator",
+    "value": "12 V / 50 W magneto, platinum (points) or electronic",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TMS-2015",
+     "page": "Appendix Table 4",
+     "quote": "APN 6 ... 12V/50W platinum or electronic"
+    },
+    "kind": "secondary",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read in the museum book text, Appendix Table 4",
+    "verifiedBy": "verify-apn 2026-12-17",
+    "note": "TMS column 'APN 6 1986, 1989': '12V / 50W platinum or electronic'; the APN 6S/Alpino column of the same table prints '6V / 17W, electronic', which contradicts OM-APN6S-ALP p.7 (electronic 12V 50W). Secondary source; prefer the OMs."
+   }
+  ],
+  "fuel": [
+   {
+    "item": "fuel.tank_capacity",
+    "value": 4,
+    "unit": "l",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Rezervoar: 4 l z rezervo"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "note": "including reserve",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel.mix",
+    "value": "2T oil + 86-octane petrol 1:25 (4 % oil), also during running-in",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "4",
+     "quote": "Gorivo je mešanica olja za dvotaktne motorje in 86 oktanskega bencina v razmerju 1 : 25 (4% olja)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel.tank_capacity",
+    "value": 5.8,
+    "unit": "l",
+    "applies": [
+     "apn_6s"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Fuel tank: APN 5,8 liters with reserve"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "note": "with reserve",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel.tank_capacity",
+    "value": 4.8,
+    "unit": "l",
+    "applies": [
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "ALPINO 4,8 liters with reserve"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "note": "with reserve",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel.mix",
+    "value": "oil-petrol 4 % (1:25), oil SAE 40-50 or Dvotaktol, 86-octane petrol",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "mešanica olje-bencin (4 %) olje SAE 40—50 ali Dvotaktol (1 : 25/4 %) bencin 86 okt."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel.tank",
+    "value": 5.5,
+    "unit": "l",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "11",
+     "quote": "Izdelan iz jeklene pločevine. Konstrukcija zavarjena iz dveh delov. ... 5,5 l z rezervo pri APN 4"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel.tank_capacity",
+    "value": 5.5,
+    "unit": "l",
+    "applies": [
+     "colibri_a_on"
+    ],
+    "source": {
+     "doc": "LF-AOS-AON",
+     "page": "p2",
+     "quote": "rezervoarjem, ki vsebuje 5,5 l goriva"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "fuel.tank_capacity",
+    "value": 5.5,
+    "unit": "l",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Tankinhoud: 5,5 liter (waarvan 0,5 liter reserve)"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel_tank",
+    "value": "217575 REZERVOAR (z delom 2) on A,B,E (APN 6S); 226756 REZERVOAR-LAKIRAN on C,D (Alpino) with rear tank cover 226754 painted or 226753 plastic",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 31,
+     "quote": "1 217575 REZERVOAR (Z DELOM 2) X X . . X / 21 226756 REZERVOAR-LAKIRAN . . X X .",
+     "pageNote": "corrected by verify-apn: list is on PDF p.31 (1-based); p.30 is the diagram"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "fuel_tap",
+    "value": "217577 APN 6S; 223759 Alpino",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 31,
+     "quote": "9 217577 PIPICA GORIVA X X . . X / 23 223759 PIPICA GORIVA . . X X .",
+     "pageNote": "corrected by verify-apn: list is on PDF p.31 (1-based); p.30 is the diagram"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "fuel_hose_length",
+    "value": {
+     "A": 0.14,
+     "B": 0.14,
+     "C": 0.21,
+     "D": 0.21,
+     "E": 0.14
+    },
+    "unit": "m",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 31,
+     "quote": "11 044531 CEV GORIVA -V METRIH 0,14 0,14 0,21 0,21 0,14",
+     "pageNote": "corrected by verify-apn: list is on PDF p.31 (1-based); p.30 is the diagram"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "fuel.tank_capacity",
+    "value": 4,
+    "unit": "l",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "rezervoar 4 l z rezervo"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel.tank_capacity",
+    "value": 5.4,
+    "unit": "l",
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "5,4 l sa rezervom"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel.mix",
+    "value": "1:25, 86-octane petrol",
+    "unit": null,
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "mješavina 1:25, 86 oktana"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel.tank_capacity",
+    "value": 5.5,
+    "unit": "l",
+    "applies": [
+     "apn_4"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "APN 4 table",
+     "quote": "rezervoar iz prešane pločevine 5,5 l"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel.tank_capacity",
+    "value": 11,
+    "unit": "l",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "11 l (rezerva 2 l)"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fuel.tank_capacity",
+    "value": 5.8,
+    "unit": "l",
+    "applies": [
+     "apn_6s"
+    ],
+    "source": {
+     "doc": "TMS-2015",
+     "page": "Appendix Table 4",
+     "quote": "Model 1996: 5.8 l tank"
+    },
+    "kind": "secondary",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read in the museum book text, Appendix Table 4",
+    "note": "model 1996",
+    "verifiedBy": "verify-apn 2026-12-17"
+   }
+  ],
+  "fluids_lubrication": [
+   {
+    "item": "lubrication.grease",
+    "value": "SAE 30 engine oil and LIS 2 grease or LIS 2 with MoS2",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "9",
+     "quote": "priporočamo uporabo motornega olja SAE 30 in masti LIS 2 ali trajnejše masti LIS 2 z MoS2"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "rear_damper_oil",
+    "value": 48,
+    "unit": "cm3",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Inh. achterschokbreker: 48 cc schokbrekerolie SAE 20 (per poot)"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "fork_oil",
+    "value": 60,
+    "unit": "cm3",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Inh. voorvorkpoot: 60 cc schokbrekerolie SAE 40 (per poot)"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   }
+  ],
+  "maintenance_adjustment": [
+   {
+    "item": "running_in",
+    "value": 500,
+    "unit": "km",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "6",
+     "quote": "Do prvih prevoženih 500 km to je v času utekanja motorja ne smete prepogosto obremeniti s polnim plinom"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "maintenance.interval_km",
+    "value": [
+     500,
+     1500,
+     3000,
+     6000,
+     9000,
+     12000,
+     15000,
+     18000
+    ],
+    "unit": "km",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "7-8",
+     "quote": "TABELA VZDRŽEVANJA ... na km 500 1500 3000 6000 9000 12000 15000 18000"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "controls.lever_free_play",
+    "value": [
+     10,
+     15
+    ],
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "10",
+     "quote": "ročici na krmilu 10 – 15 mm prostega hoda in je med objemko in ročico reža širine približno 3 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "controls.lever_gap",
+    "value": 3,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "10",
+     "quote": "reža širine približno 3 mm (sl. 5)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "torque.flywheel_nut",
+    "value": [
+     28,
+     30
+    ],
+    "unit": "N·m",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "8 item 31",
+     "quote": "Zategniti magnetni vztrajnik (28÷30 Nm)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "exhaust.service",
+    "value": "undo the nut at the end of the exhaust pipe, remove the end-piece (končnik) and the baffle (dušilnik) and clean them; clean exhaust port in cylinder and pipe inlet",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "9",
+     "quote": "Odvijte matico na koncu izpušne cevi, snemite končnik in dušilnik in ju očistite."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "maintenance.interval_km",
+    "value": [
+     300,
+     1500,
+     3000,
+     6000
+    ],
+    "unit": "km",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "19-20",
+     "quote": "km 300 1500 3000 6000"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "controls.lever_free_play",
+    "value": [
+     10,
+     15
+    ],
+    "unit": "mm",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "17",
+     "quote": "10 - 15 mm slobodnog hoda ... razmak širine oko 3 mm (sl. 6)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "main_bearing_type",
+    "value": "Steyer / NSK / SKF type L17",
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Krukaslagers: Steyer / NSK / SKF type L17"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "main_bearing_clearance",
+    "value": "0,04-0,12",
+    "unit": "mm",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Krukaslagerspeling: tussen 0,04: 0,12 mm"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "needle_clip",
+    "value": "2nd groove from top",
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Naaldstand: in tweede gleuf van boven"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "main_jet",
+    "value": 66,
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Sproeiermaat: 66"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "ignition_timing",
+    "value": "1,8-2,0",
+    "unit": "mm BTDC",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Voorontsteking: 1,8: 2,0 mm voor B.D.P."
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "points_gap",
+    "value": "0,35-0,45",
+    "unit": "mm",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Kontaktpuntafstand: 0,35: 0,45 mm"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "spark_plug",
+    "value": "Bosch W 225 T1, gap 0,5 mm",
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Bougie: Bosch W 225 T1 / Elektrodenafstand: 0,5 mm"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   }
+  ],
+  "vehicle": [
+   {
+    "item": "vehicle.vmax",
+    "value": 48,
+    "unit": "km/h",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Največja hitrost: 48 km/h"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.fuel_consumption",
+    "value": 2.2,
+    "unit": "l/100km",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Poraba goriva: 2,2 l/100 km"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.wheelbase",
+    "value": 1180,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Medosna razdalja: 1180 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.length",
+    "value": 1820,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Celotna dolžina vozila: 1820 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.mass_dry",
+    "value": 55,
+    "unit": "kg",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Teža vozila: 55 kg"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.payload",
+    "value": 150,
+    "unit": "kg",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "2",
+     "quote": "Nosilnost: 150 kg"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.vmax",
+    "value": 49,
+    "unit": "km/h",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Top speed: 49 km/h"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.fuel_consumption",
+    "value": 2.2,
+    "unit": "l/100km",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Fuel consumption: 2,2 liters /100 km"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.wheelbase",
+    "value": 1175,
+    "unit": "mm",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Wheelbase: 1175 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.length",
+    "value": 1820,
+    "unit": "mm",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Overal lenght: 1820 mm"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.mass_dry",
+    "value": 55,
+    "unit": "kg",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Weight: 55 kg"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.payload",
+    "value": 150,
+    "unit": "kg",
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "OM-APN6S-ALP",
+     "page": "7",
+     "quote": "Carrying capacity: 150 kg"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN6S-ALP p.7 tech-data page (flipbook p009, re-fetched live, sha256 identical) and p.17-20",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.fuel_consumption",
+    "value": 2.0,
+    "unit": "l/100km",
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Poraba goriva ... 2 l na 100/km"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.length",
+    "value": 1850,
+    "unit": "mm",
+    "applies": [
+     "colibri_14tls (drawing)"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9 (Sl. 1, drawing of 14 TLS)",
+     "quote": "1850 (dimension on drawing)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "note": "Sl. 1 draws the 14 TLS, not the APN 4; APN 4 = 1810 per TMS table / 1981 leaflet",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.width",
+    "value": 660,
+    "unit": "mm",
+    "applies": [
+     "colibri_14tls (drawing)"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9 (Sl. 1)",
+     "quote": "660 (handlebar width on drawing)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.height",
+    "value": 960,
+    "unit": "mm",
+    "applies": [
+     "colibri_14tls (drawing)"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "9 (Sl. 1)",
+     "quote": "960 (height on drawing)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.vmax",
+    "value": 48,
+    "unit": "km/h",
+    "applies": [
+     "colibri_a_on"
+    ],
+    "source": {
+     "doc": "LF-AOS-AON",
+     "page": "p2",
+     "quote": "Največja hitrost, ki jo zagotavlja motor, znaša 48 km/h"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "vehicle.fuel_consumption",
+    "value": 2.2,
+    "unit": "l/100km",
+    "applies": [
+     "colibri_a_on"
+    ],
+    "source": {
+     "doc": "LF-AOS-AON",
+     "page": "p2",
+     "quote": "porabi le 2,2 l goriva na 100 km"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "dry_mass",
+    "value": 57,
+    "unit": "kg",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Ledig gewicht: 57 kg"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "length",
+    "value": 1850,
+    "unit": "mm",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Lengte: 1850 mm"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "width",
+    "value": 680,
+    "unit": "mm",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Breedte: 680 mm"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "height",
+    "value": 1150,
+    "unit": "mm",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Hoogte: 1150 mm (met klein stuurtje !)"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.vmax",
+    "value": 48,
+    "unit": "km/h",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "48 km/h"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.fuel_consumption",
+    "value": 2.2,
+    "unit": "l/100km",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "2,2 l/100 km"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.length",
+    "value": 1820,
+    "unit": "mm",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "Celotna dolžina vozila ... 1820 mm"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.mass_dry",
+    "value": 55,
+    "unit": "kg",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "Teža vozila brez goriva ... 55 kg"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.payload",
+    "value": 150,
+    "unit": "kg",
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "tech table",
+     "quote": "Nosilnost ... 150 kg"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.vmax",
+    "value": 48,
+    "unit": "km/h",
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "48 km/h"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.length",
+    "value": 1810,
+    "unit": "mm",
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "dužina 1810"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.mass_dry",
+    "value": 55,
+    "unit": "kg",
+    "applies": [
+     "apn_4m"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "55 kg (APN 4 M)"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.mass_dry",
+    "value": 61,
+    "unit": "kg",
+    "applies": [
+     "apn_4ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "tech table",
+     "quote": "61 kg (APN 4 MS)"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.gradeability",
+    "value": 25,
+    "unit": "%",
+    "applies": [
+     "apn_4"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "APN 4 table",
+     "quote": "vzpon 25 %"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.mass_dry",
+    "value": 62,
+    "unit": "kg",
+    "applies": [
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "APN 4 H",
+     "quote": "62 kg"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.vmax",
+    "value": 40,
+    "unit": "km/h",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "40 km/h"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.gradeability",
+    "value": 32,
+    "unit": "%",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "32 %"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.mass_dry",
+    "value": 100,
+    "unit": "kg",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "100 kg"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.payload",
+    "value": 150,
+    "unit": "kg",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "nosilnost 150"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.length",
+    "value": 2350,
+    "unit": "mm",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "dolžina 2350"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.width",
+    "value": 1000,
+    "unit": "mm",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "širina 1000"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.height",
+    "value": 1030,
+    "unit": "mm",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "višina 1030"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.wheelbase",
+    "value": 1450,
+    "unit": "mm",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "medosna razdalja 1450"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "cargo.platform",
+    "value": "1000 x 1000",
+    "unit": "mm",
+    "applies": [
+     "tricikel_1976"
+    ],
+    "source": {
+     "doc": "BR-1976",
+     "page": "Tricikel table",
+     "quote": "platforma 1000x1000"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the 1976 brochure (IMG-0MZHJFCF)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "vehicle.length",
+    "value": 1810,
+    "unit": "mm",
+    "applies": [
+     "colibri_a_on",
+     "apn_4",
+     "apn_4h",
+     "apn_4k_ks",
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "TMS-2015",
+     "page": "Appendix Table 4",
+     "quote": "1810x625x990"
+    },
+    "kind": "secondary",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read in the museum book text, Appendix Table 4",
+    "verifiedBy": "verify-apn 2026-12-17",
+    "note": "verify-apn: Appendix Table 4 prints '1810 x 625 x 990' in all three columns (A-ON; APN 4/4H/4K/4KS; APN 4 M/MS)"
+   },
+   {
+    "item": "vehicle.width",
+    "value": 625,
+    "unit": "mm",
+    "applies": [
+     "colibri_a_on",
+     "apn_4",
+     "apn_4h",
+     "apn_4k_ks",
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "TMS-2015",
+     "page": "Appendix Table 4",
+     "quote": "1810x625x990"
+    },
+    "kind": "secondary",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read in the museum book text, Appendix Table 4",
+    "verifiedBy": "verify-apn 2026-12-17",
+    "note": "verify-apn: Appendix Table 4 prints '1810 x 625 x 990' in all three columns (A-ON; APN 4/4H/4K/4KS; APN 4 M/MS)"
+   },
+   {
+    "item": "vehicle.height",
+    "value": 990,
+    "unit": "mm",
+    "applies": [
+     "colibri_a_on",
+     "apn_4",
+     "apn_4h",
+     "apn_4k_ks",
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "TMS-2015",
+     "page": "Appendix Table 4",
+     "quote": "1810x625x990"
+    },
+    "kind": "secondary",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read in the museum book text, Appendix Table 4",
+    "verifiedBy": "verify-apn 2026-12-17",
+    "note": "verify-apn: Appendix Table 4 prints '1810 x 625 x 990' in all three columns (A-ON; APN 4/4H/4K/4KS; APN 4 M/MS)"
+   },
+   {
+    "item": "vehicle.mass_dry",
+    "value": 55,
+    "unit": "kg",
+    "applies": [
+     "colibri_a_on"
+    ],
+    "source": {
+     "doc": "TMS-2015",
+     "page": "Appendix Table 4",
+     "quote": "55 kg"
+    },
+    "kind": "secondary",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read in the museum book text, Appendix Table 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   }
+  ],
+  "identification": [
+   {
+    "item": "frame_number_location",
+    "value": "right side of frame above swingarm pivot",
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Framenummer: rechts in frame boven scharnierpunt van de achterbrug"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "engine_number_location",
+    "value": "right side of crankcase below cylinder",
+    "unit": null,
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Motornummer: rechts in het carter onder cylinder"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "model_codes",
+    "value": "APN6S 226600=A; APN6S 226660=B; ALPINO 226730=C; ALPINO 226740=D; APN 6 S (PTT) 226700=E",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 3,
+     "quote": "Ta katalog rezervnih delov je veljaven za sledeče modele: APN6S 226 600 A / APN6S 226 660 B / ALPINO 226 730 C / ALPINO 226 740 D / APN 6 S (PTT) 226 700 E"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "frame_by_model",
+    "value": "A 223074 OKVIR-GRUNDIRAN (ZA BING UPLINJAČ); B 226664; C 226793; D 226778; E 226684 (all primed)",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 29,
+     "quote": "1 223074 OKVIR-GRUNDIRAN (ZA BING UPLINJAČ) X . . . ."
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   }
+  ],
+  "equipment_layout_notes": [
+   {
+    "item": "starting",
+    "value": "kick lever (vzvod za zaganjanje motorja, item 20 Fig.2) - side NOT stated in TN; carburettor tickler (pritiskač uplinjača) and cold-start button (gumb za zagon hladnega motorja) on carburettor; fuel tap positions 1 closed / 2 open / 3 reserve",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "3-5",
+     "quote": "S pritiskom na vzvod (20, sl. 2) zaženete motor ... 1. zaprto 2. odprto 3. rezerva"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "re-read TN p.3 (callout list) and p.4 (Fig.2); side claim removed",
+    "verifiedBy": "verify-apn 2026-12-17",
+    "verifiedBy_side": "verify-apn 2026-12-17",
+    "note": "verify-apn: the earlier value said 'on the left'. TN p.3-5 gives no side; Fig.2 is a RIGHT-side view and labels 16 gear lever, 17 rear brake pedal, 20 kick lever on it, so the side is unverifiable from TN (OM-APN4 p.9 states the gear lever is on the LEFT for the APN 4 only). Check on the real bike."
+   },
+   {
+    "item": "layout.fig2_callouts",
+    "value": "Fig.2 side view (right side): 6 cold-start button on carb, 7 fuel tap, 8 front brake adjuster, 9 horn (sirena, under headlight on fork), 10 headlight, 11 fuel tank (TOMOS script), 12 seat, 13 carrier, 14 rear brake adjuster, 15 carburettor, 16 gear lever, 17 rear brake pedal, 18 oil drain plug, 19 oil dipstick, 20 kick-start lever, 21 chain tensioner, 22 tool bag (under seat), 23 lock (zapiralo); side cover badge 'APN6'",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "TN-APN6",
+     "page": "3-4 (Sl. 1, Sl. 2)",
+     "quote": "Tehnični opis (sl. 1, 2) 1. Vijak za nastavitev višine žarometa ... 23. Zapiralo"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on TN p.2/3/5/7-9 page images (dvotaktol flipbook p004-p011); live page 4 and 7 re-fetched 2026-12-17, sha256 identical to raw copy",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "frame.construction",
+    "value": "welded steel-sheet closed-section ('zaprtega profila') with reinforcements",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "10",
+     "quote": "Izdelan iz jeklene pločevine — varjena konstrukcija zaprtega profila z ojačanji."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "seat",
+    "value": "single seat (APN 4); 4 H: seat with backrest",
+    "unit": null,
+    "applies": [
+     "apn_4",
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8, 11",
+     "quote": "APN 4 pa za eno osebo ... Sedež z naslonom"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "equipment.apn4",
+    "value": "APN 4: folding pedals, rear brake by foot lever, foot gear change, single seat, 5.5 l tank, tubular handlebar, Ø105 headlamp, 4 speeds, open chain guard; mass 55 kg; total permissible load 205 kg",
+    "unit": null,
+    "applies": [
+     "apn_4"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "Motorno kolo TOMOS APN 4 preklopna pedala ... odprt ščitnik verige. Teža vozila 55 kg. Skupna dopustna obremenitev 205 kg."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "equipment.apn4h",
+    "value": "APN 4 H adds: high handlebar, mirrors, 'Domino' levers, speedometer, horn, luggage carrier, seat with backrest, set of bags (panniers); mass 62 kg",
+    "unit": null,
+    "applies": [
+     "apn_4h"
+    ],
+    "source": {
+     "doc": "OM-APN4",
+     "page": "8",
+     "quote": "— Visoko krmilo — Ogledala — Ročke Domino — Merilnik hitrosti — Sirena — Prtljažnik — Sedež z naslonom — Garnitura torbic. Teža vozila 62 kg."
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read on OM-APN4 p.8-11 and p.19 page images (flipbook p007-p010, p018; p011 re-fetched live, sha256 identical)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "equipment",
+    "value": "pedals (pedal start), foot gear change, single seat (sprung saddle), 'kolo s pomožnim motorjem' (cycle with auxiliary motor)",
+    "unit": null,
+    "applies": [
+     "colibri_a_on"
+    ],
+    "source": {
+     "doc": "LF-AOS-AON",
+     "page": "p2",
+     "quote": "Opremljen je s pedali, nožnim pretikalom, rezervoarjem ... in s sedežem za eno osebo."
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "look.colour_photo",
+    "value": "Leaflet photos: A-ON all red (frame, tank, mudguards, chain guard, fork legs), chrome handlebar, chrome headlamp rim in red nacelle, black saddle, silver engine with grille fan cover; A-OS all pale green",
+    "unit": null,
+    "applies": [
+     "colibri_a_on"
+    ],
+    "source": {
+     "doc": "LF-AOS-AON",
+     "page": "p1-p2 photos",
+     "quote": "(photo)"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass"
+   },
+   {
+    "item": "fluids_lubrication.gearbox_oil",
+    "value": 400,
+    "unit": "cm3",
+    "applies": [
+     "related:tomos_4l"
+    ],
+    "source": {
+     "doc": "TFW-4L-TECH",
+     "page": "wiki page '4L Exploded View en technische gegevens'",
+     "quote": "Inhoud versnellingsbak: 400 cc motorolie SAE 30"
+    },
+    "kind": "community",
+    "verified": true,
+    "verification": "secondary/community source, quoted verbatim; not a factory document | re-read on the live wiki page (action=raw, 2026-12-17)",
+    "note": "Dutch Tomos 4L (same 38x43 4-speed engine family); use only as a cross-check for APN 4",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "front_mudguard",
+    "value": "217442 A-D; 226690 E (PTT)",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 29,
+     "quote": "4 217442 PREDNJI BLATNIK X X X X ."
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "side_cover_plastic",
+    "value": "217581 PLASTIČNI POKROV, all models (same no. as APN 6)",
+    "unit": null,
+    "applies": [
+     "apn_6",
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 29,
+     "quote": "9 217581 PLASTIČNI POKROV X X X X X"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "rear_mudguard",
+    "value": "217452 A,B,D,E; 226729 ZADNJI BLATNIK (D12) C",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 29,
+     "quote": "10 226729 ZADNJI BLATNIK (D12) . . X . ."
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "carrier",
+    "value": "226504 PRTLAŽNIK-LAK.ČRN (luggage carrier painted black), all",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988",
+     "alpino_45"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 29,
+     "quote": "12 226504 PRTLAŽNIK-LAK.ČRN LUGAGGE CARRIER - BLACK X X X X X"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "seat",
+    "value": "227752 SEDEŽ / 226604 SEDEŽ KPL (z deli 14-20), all models; hinges 217641",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 31,
+     "quote": "13 227752 SEDEŽ X X X X X",
+     "pageNote": "corrected by verify-apn: list is on PDF p.31 (1-based); p.30 is the diagram"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "decals",
+    "value": "227112 NALEPKA 'APN-6S' (A,B,E); 226746 NALEPKA 'ALPINO' (C,D); 226757 NALEPKA 'ON-OFF-RES.' (C,D)",
+    "unit": null,
+    "applies": [
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 31,
+     "quote": "- 227112 NALEPKA 'APN-6S' X X . . X",
+     "pageNote": "corrected by verify-apn: list is on PDF p.31 (1-based); p.30 is the diagram"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "exhaust",
+    "value": "217748 IZPUŠNI GLUŠNIK KPL (z deli 1-10) identical for A-E: shell 209712, pipe 217749, cords 205316/205315, ring 203706, baffle 213280 ZASLONKA, tail end 211697 KONČNIK, holder 205896, gasket 227149",
+    "unit": null,
+    "applies": [
+     "apn_6",
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 27,
+     "quote": "- 217748 IZPUŠNI GLUŠNIK KPL (Z DELI 1-10) X X X X X"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "handlebar",
+    "value": "214810 KRMILO all models; mirror 223255 all; grips 217438/217437",
+    "unit": null,
+    "applies": [
+     "apn_6",
+     "apn_6s",
+     "apn_6_alpino_1988"
+    ],
+    "source": {
+     "doc": "PC-APN6S-ALP",
+     "page": 41,
+     "quote": "15 214810 KRMILO X X X X X"
+    },
+    "kind": "oem-catalogue",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass",
+    "note": "read visually from page image (obnovi APN6S_Alpino.pdf, cover dated 1998); pdf page"
+   },
+   {
+    "item": "equipment",
+    "value": "large rear lamp, drum brakes, large luggage carrier, single seat with a small tool compartment beneath it",
+    "unit": null,
+    "applies": [
+     "apn_6"
+    ],
+    "source": {
+     "doc": "LF-APN6-1986-SL",
+     "page": "text",
+     "quote": "Velika zadnja luč ... bobnaste zavore. Velik prtljažnik. Pod sedežno klopjo za eno osebo je predalček za priročno orodje."
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-TRJJISDI)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   },
+   {
+    "item": "frame.construction",
+    "value": "pressed steel sheet frame; 4 MS leg shield doubles as footrest",
+    "unit": null,
+    "applies": [
+     "apn_4m_ms"
+    ],
+    "source": {
+     "doc": "LF-APN4M-1981",
+     "page": "text",
+     "quote": "okvir od presovanog čeličnog lima"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "read directly from the source page/text in this pass | re-read in the dLib text of the leaflet (IMG-MN9BGCRL)",
+    "verifiedBy": "verify-apn 2026-12-17"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "item": "engine.compression_ratio",
+   "values": {
+    "6.5:1": "TN-APN6 p.2; LF-APN6-1986-SL; LF-APN4M-1981; OM-APN4 p.8; BR-1976",
+    "9:1": "OM-APN6S-ALP p.7 (6S/Alpino)",
+    "10:1": "tomos.si 2012 Alpino 45 page (lineup.json)",
+    "7.0:1": "TFW-4L-TECH (Dutch 4L)",
+    "5.5:1": "SLWIKI-APN6 (unsourced)"
+   },
+   "resolution": "unresolved: the 6,5:1 figure is consistent across all 1970s-80s factory papers for the 6 V APN 4/APN 6; the 9:1 (1990s 6S/Alpino OM) and 10:1 (2006+ A6G engine with A56 cylinder 233701) belong to later heads/cylinders. Different measuring convention (trapped vs geometric) is also possible. Model per variant."
+  },
+  {
+   "item": "vehicle.wheelbase",
+   "values": {
+    "1180 mm": "TN-APN6 p.2 (18 in. wheels)",
+    "1175 mm": "OM-APN6S-ALP p.7 (17 in. wheels)"
+   },
+   "resolution": "both valid: different wheel size/fork generation"
+  },
+  {
+   "item": "fuel.tank_capacity APN 6S",
+   "values": {
+    "5.8 l": "OM-APN6S-ALP p.7, TMS-2015 (model 1996)",
+    "4 l": "TN-APN6, LF-APN6-1986 (APN 6)"
+   },
+   "resolution": "PC-APN6S-ALP p.31 shows the APN 6S uses the same tank part 217575 as the APN 6 (PC-APN6 PDF p.26) and the 2010 Alpino; so either 4 l is quoted without reserve/to a different fill level or the 5.8 l figure is wrong. Unresolved - measure a real tank."
+  },
+  {
+   "item": "tank Alpino 1988-1998",
+   "values": {
+    "4.8 l": "OM-APN6S-ALP p.7",
+    "4 l": "TMS-2015"
+   },
+   "resolution": "Alpino uses a different painted tank 226756 + rear cover 226754/226753 (PC-APN6S-ALP p.31); OM value preferred"
+  },
+  {
+   "item": "magneto output APN 4 M/MS",
+   "values": {
+    "6 V 17 W": "LF-APN4M-1981",
+    "6 V 21 W": "TMS-2015"
+   },
+   "resolution": "factory leaflet preferred"
+  },
+  {
+   "item": "APN 6 electrical system / wheel size",
+   "values": {
+    "6 V 17 W points, 2 1/2-18": "TN-APN6, LF-APN6-1986",
+    "12 V 25/25 W bulb, regulator 221582, Bing, 2 1/2-17 tyres, still points + Bosch HT coil": "PC-APN6 (PDF p.18, p.20, p.36, p.38, p.42); rear tyre is 2 3/4-17"
+   },
+   "resolution": "two APN 6 sub-variants: early 6 V/18 in. (1981-86) and late 12 V/17 in. (c.1987-89, matches TMS \"12V/50W platinum or electronic\" for 1989). verify-apn: the split is supported by the documents, but the year ranges (1981-86 / c.1987-89) are inferred: no document dates the change. TMS-2015 still prints 18 x 2.5 for the APN 6."
+  },
+  {
+   "item": "final drive",
+   "values": {
+    "12/34": "OM-APN4 p.10 (APN 4)",
+    "13/32 + 94-roller chain": "PC-APN6 PDF p.12 (Z13 207.130), p.38 (Z32 207.797), p.40 (chain 200.633)",
+    "12/33": "PC-A6G-ALPINO-2010",
+    "12/37": "PC-A8-HIPHOP-2010",
+    "32 or 34 rear": "TFW-4L-TECH (also a 30 T 207.777 listed)"
+   },
+   "resolution": "per-variant gearing; all valid"
+  },
+  {
+   "item": "APN 6 introduction year",
+   "values": {
+    "1981": "TMS-2015 (Zagreb Fair 1981), sl.wiki, en.wiki",
+    "1975": "cyclechaos / bikez-type databases"
+   },
+   "resolution": "1981 (factory-history sources)"
+  },
+  {
+   "item": "PC-APN6S-ALP 226684 double use",
+   "values": {
+    "frame, primed, model E": "PDF p.29 pos 2a",
+    "prop stand, primed, model E": "PDF p.33 pos 13"
+   },
+   "resolution": "both printed so in the 1998 catalogue (checked on the page images); one is a misprint. Do not use 226684 as a unique key."
+  }
+ ],
+ "gaps": [
+  "No factory port timing (inlet/transfer/exhaust degrees) found for any APN engine; no factory port map",
+  "No factory workshop manual for APN 6/6S found online (only owner manuals); the 4L Werkplaats Handleiding scans on wiki.tomosforum.nl cover the sibling 4L engine",
+  "No squish/head volume, piston-to-port data; piston is 38 x 55 mm, pin 10 (PC-APN6S-ALP p.7) only",
+  "Carburettor settings for Dell'Orto SHA 14-12P beyond main jet (49/51) not in the catalogue; PHVA 14 (2010 Alpino/Hip Hop): MJ 52, needle A07, needle jet 209 GA, idle 25"
+ ],
+ "totals": {
+  "engine": 46,
+  "carburettor": 9,
+  "ignition": 14,
+  "transmission": 17,
+  "final_drive": 8,
+  "suspension": 12,
+  "brakes": 6,
+  "wheels_tyres": 27,
+  "electrical": 24,
+  "fuel": 17,
+  "fluids_lubrication": 3,
+  "maintenance_adjustment": 15,
+  "vehicle": 46,
+  "identification": 4,
+  "equipment_layout_notes": 19,
+  "all_rows": 267
+ },
+ "verification": {
+  "pass": "verify-apn 2026-12-17",
+  "report": "VERIFICATION.md",
+  "pageConvention": "PC-APN6 and PC-APN6S-ALP pages are 1-based PDF pages (image file raw/img/<book>/p-NNN.jpg = PDF page NNN+1)."
+ }
+}

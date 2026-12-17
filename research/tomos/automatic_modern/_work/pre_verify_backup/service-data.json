@@ -1,0 +1,1448 @@
+{
+ "bike": {
+  "id": "automatic_modern",
+  "name": "Tomos late automatic mopeds A52 / A55 (1998-2018)",
+  "members": [
+   "flexer",
+   "standard",
+   "luxe",
+   "quadro",
+   "classic_xl",
+   "pack_r",
+   "sport_r",
+   "youngst_r",
+   "funtastic",
+   "revival_ts",
+   "streetmate",
+   "arrow",
+   "racing",
+   "sprint_a55",
+   "st_lx_a55",
+   "roadie",
+   "street_soul",
+   "xl45_taxxity"
+  ]
+ },
+ "generated": "2026-12-17",
+ "sources": [
+  {
+   "id": "OM-SM",
+   "type": "oem-manual",
+   "title": "Tomos Streetmate User's manual (US, A55; filed on the wiki as 'workshop manual' but is the owner's manual), scans p.1-25",
+   "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+   "local": "pages/streetmate_workshop_manual/"
+  },
+  {
+   "id": "OM-REV",
+   "type": "oem-manual",
+   "title": "Tomos Revival User's manual (US, 'REVIVAL Standard, Full optional', A35-era Revival, multilingual), scans",
+   "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomosrevivalom)",
+   "local": "pages/revival_owners_manual/"
+  },
+  {
+   "id": "TSI-SM45",
+   "type": "oem-manual",
+   "title": "Tomos spare parts catalogue STREETMATE 45 (236260 A26BBC), EN",
+   "url": "https://web.archive.org/web/20180820134151/http://www.tomos.si:80/wp-content/uploads/2016/12/236260-A26BBC-STREETMATE-45-Spare-parts-manuals.pdf?x80001",
+   "local": "raw/tomos-si-prenosi/236260-A26BBC-STREETMATE-45-Spare-parts-manuals.pdf"
+  },
+  {
+   "id": "TSI-RACSI",
+   "type": "oem-manual",
+   "title": "Tomos katalog rezervnih delov RACING 45 / RACING 25 (236810/236815 A26BAF), SI",
+   "url": "https://web.archive.org/web/20180820134208/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A26BAF00-RACING-SLO.pdf?x80001",
+   "local": "raw/tomos-si-prenosi/TOMOS-A26BAF00-RACING-SLO.pdf"
+  },
+  {
+   "id": "TSI-CXL",
+   "type": "oem-manual",
+   "title": "Tomos spare parts catalogue CLASSIC-XL 45 K / 25 P / 20 P (237340/237355/237360 A34BAE/A34DAE) \"NEW LIGHT\", EN",
+   "url": "https://web.archive.org/web/20180820133920/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A34BAE-CLASSIC-XL-Spare-parts-manuals-NEW-LIGHT.pdf?x80001",
+   "local": "raw/tomos-si-prenosi/TOMOS-A34BAE-CLASSIC-XL-Spare-parts-manuals-NEW-LIGHT.pdf"
+  },
+  {
+   "id": "TSI-KAT16",
+   "type": "oem-brochure",
+   "title": "TOMOS product catalogue 2016 (KATALOG-2016.pdf), SI, spec table p.18-19 + colour list",
+   "url": "https://web.archive.org/web/20180820134026/http://www.tomos.si:80/wp-content/uploads/2016/12/KATALOG-2016.pdf?x80001",
+   "local": "raw/tomos-si-prenosi/KATALOG-2016.pdf"
+  },
+  {
+   "id": "NL-KAT11",
+   "type": "oem-brochure",
+   "title": "Tomos Nederland product catalogue 2011/2012 (Katalog_NL_2011_LR.pdf), NL, 19 pp, spec table p.16 + colour overview p.17",
+   "url": "https://web.archive.org/web/2014/http://admin.tomos.si/static//Content/DownloadItem/Katalog_NL_2011_LR.pdf",
+   "local": "raw/nl-katalog/Katalog_NL_2011_LR.pdf"
+  },
+  {
+   "id": "TSI-WEB17",
+   "type": "oem-brochure",
+   "title": "tomos.si model pages 2017-2018 (WordPress, \"/en/moped/<slug>/\"), via Wayback",
+   "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+   "local": "raw/tomos-si-2017/"
+  },
+  {
+   "id": "TUSA-04",
+   "type": "oem-brochure",
+   "title": "tomosusa.com 2004 Street Line pages (techdata / colors / features), via Wayback",
+   "url": "https://web.archive.org/web/20041113094156/http://www.tomosusa.com:80/models/street/index.php?area=techdata&model=streetmate",
+   "local": "raw/tomosusa/"
+  },
+  {
+   "id": "TF-SMTUNE",
+   "type": "owner-measured",
+   "title": "Tomos Streetmate A52/A55 Information & Tuning Manual v1.3.1 (Marctraider, tomosforum.nl; community, 29 pp)",
+   "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+   "local": "raw/tomosforum/Streetmate_A55_Info_Tuning.pdf"
+  },
+  {
+   "id": "MD-A55",
+   "type": "aftermarket-spec",
+   "title": "Moped Division: Tomos A55 Technical and Tuning",
+   "url": "https://www.mopeddivision.com/tomos-a55-technical-and-tuning/",
+   "local": "raw/web/mopeddivision_a55_tech.html"
+  },
+  {
+   "id": "MD-AIRSAL",
+   "type": "aftermarket-spec",
+   "title": "Moped Division: Tomos A55 70cc Airsal Cylinder Kit with Head (product page)",
+   "url": "https://www.mopeddivision.com/products/tomos-a55-70cc-airsal-cylinder-kit-with-head.html",
+   "local": "raw/web/mopeddivision_airsal70.html"
+  },
+  {
+   "id": "MYR-A55V",
+   "type": "aftermarket-spec",
+   "title": "Myron's Mopeds: Tomos parts (A55 16 engine versions, priced A55 parts list)",
+   "url": "https://www.myronsmopeds.com/2020/11/tomos-parts/",
+   "local": "raw/web/myron_a55_16versions.html"
+  },
+  {
+   "id": "MYR-BASICS",
+   "type": "aftermarket-spec",
+   "title": "Myron's Mopeds: owner's manual supplement (A55 2007-on basics)",
+   "url": "https://www.myronsmopeds.com/2010/01/owners-manual-supplement/",
+   "local": "raw/web/myron_basics_a55_2007on.html"
+  },
+  {
+   "id": "MYR-VIN",
+   "type": "aftermarket-spec",
+   "title": "Myron's Mopeds: Tomos vehicle identification numbers / US models & colours by VIN code",
+   "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+   "local": "raw/web/myron_usa_models_vin.html"
+  },
+  {
+   "id": "OBN-FLXXL",
+   "type": "oem-manual",
+   "title": "Tomos spare parts catalogue FLEXER 25-XL (237210 A24D), EN (obnovi.si mirror)",
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20Flexer%2025%20XL.pdf",
+   "local": "raw/obnovi/Katalog_Flexer_25_XL.pdf"
+  },
+  {
+   "id": "TSI-YXL",
+   "type": "oem-manual",
+   "title": "Tomos spare parts catalogue YOUNGST'R 45-XL / 25-XL / 20-XL PEDAL (237385/237390/237395 A26BAC/A26DAC), EN",
+   "url": "https://web.archive.org/web/20180820133915/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A26BAC-YOUNGSTR-XL-Spare-parts-manual.pdf?x80001",
+   "local": "raw/tomos-si-prenosi/TOMOS-A26BAC-YOUNGSTR-XL-Spare-parts-manual.pdf"
+  }
+ ],
+ "note": "No factory WORKSHOP manual for the A55/A52 was found online (only owner's manuals, parts catalogues and community tuning docs). kind: oem | community | aftermarket | gap.",
+ "sections": {
+  "engine": [
+   {
+    "item": "engine type",
+    "applies": "A55 (Streetmate class)",
+    "value": "single-cylinder two-stroke, air-cooled, 49 cc, 2-speed automatic (centrifugal clutches)",
+    "unit": null,
+    "standard": "single-cylinder two-stroke, air-cooled, 49 cc, 2-speed automatic (centrifugal clutches)",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.24-25",
+     "quote": "single-cylinder, two-stroke air - cooled ... Transmission Automatic centrifugal clutch"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "bore x stroke",
+    "applies": "all members",
+    "value": "38 x 43",
+    "unit": "mm",
+    "standard": "38 x 43",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.24",
+     "quote": "Cylinder bore diameter 38 mm, Piston stroke 43 mm"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "compression ratio 45 km/h / US",
+    "applies": "A55 (Streetmate class)",
+    "value": "10 (+-1):1",
+    "unit": null,
+    "standard": "10 (+-1):1",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.24",
+     "quote": "Compression ratio 10 (+ - 1) : 1"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "compression ratio 25 km/h (A56-D, Revival TS/Racing/Funtastic)",
+    "applies": "Funtastic, Revival TS 25, Racing 25",
+    "value": "8.0:1",
+    "unit": null,
+    "standard": "8.0:1",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-KAT16",
+     "url": "https://web.archive.org/web/20180820134026/http://www.tomos.si:80/wp-content/uploads/2016/12/KATALOG-2016.pdf?x80001",
+     "page": "p.18",
+     "quote": "8,0 : 1 (25 km/h)"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "compression ratio 25 km/h (A5-type SHA models)",
+    "applies": "Flexer, Standard, Luxe, Quadro, Classic XL, Roadie, Sprint Sport",
+    "value": "6.0:1",
+    "unit": null,
+    "standard": "6.0:1",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-KAT16",
+     "url": "https://web.archive.org/web/20180820134026/http://www.tomos.si:80/wp-content/uploads/2016/12/KATALOG-2016.pdf?x80001",
+     "page": "p.18",
+     "quote": "6,0 : 1 (25 km/h)"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "power 45 km/h (EURO 4 homologation) / US",
+    "applies": "A55 (Streetmate class)",
+    "value": "2.3 kW at 5700 rpm",
+    "unit": "kW",
+    "standard": "2.3 kW at 5700 rpm",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.24",
+     "quote": "2.3 kW at 5700 min-1"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "power 45 km/h (EURO 2, SHA models)",
+    "applies": "SHA-carb models 2017",
+    "value": "1.7",
+    "unit": "kW",
+    "standard": "1.7",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-WEB17",
+     "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+     "page": "en/moped/standard",
+     "quote": "Power EURO 2 1,7 kW (45km/h) | 1,0 kW (25km/h)"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "power 25 km/h",
+    "applies": "all 25 km/h",
+    "value": "1.0",
+    "unit": "kW",
+    "standard": "1.0",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-WEB17",
+     "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+     "page": "en/moped/*",
+     "quote": "1,0 kW (25km/h)"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "power 25 km/h Streetmate",
+    "applies": "Streetmate 25",
+    "value": "1 kW at 2950-2970 rpm",
+    "unit": "kW",
+    "standard": "1 kW at 2950-2970 rpm",
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.1",
+     "quote": "Engine Power: 1KW, 2950-2970 RPM. Compression Ratio: 8:1"
+    },
+    "kind": "community",
+    "verified": false
+   },
+   {
+    "item": "torque 45 / US",
+    "applies": "A55 (Streetmate class)",
+    "value": "4.7 Nm at 3800 rpm",
+    "unit": "Nm",
+    "standard": "4.7 Nm at 3800 rpm",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.24",
+     "quote": "4.7 Nm at 3800 min-1"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "power/torque A35-era Revival (US 30 mph)",
+    "applies": "Revival (2002-04, A35)",
+    "value": "1.5 kW at 5000 rpm; 3.5 Nm at 2800 rpm",
+    "unit": null,
+    "standard": "1.5 kW at 5000 rpm; 3.5 Nm at 2800 rpm",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-REV",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomosrevivalom)",
+     "page": "p.4",
+     "quote": "1.5 kW at 5000 min-1 ... 3.5 Nm at 2800 min-1"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "power/torque ST 2004 (US, A35)",
+    "applies": "ST 2004",
+    "value": "1.8 kW at 5200 rpm; 3.5 Nm at 3500 rpm",
+    "unit": null,
+    "standard": "1.8 kW at 5200 rpm; 3.5 Nm at 3500 rpm",
+    "service_limit": null,
+    "source": {
+     "doc": "TUSA-04",
+     "url": "https://web.archive.org/web/20041113094156/http://www.tomosusa.com:80/models/street/index.php?area=techdata&model=streetmate",
+     "page": "techdata tomos-st",
+     "quote": "1.8 kW at 5200 r.p.m. ... 3.5 Nm at 3500 r.p.m."
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "intake type A55",
+    "applies": "A55 (Streetmate class)",
+    "value": "piston-port, closed piston (A35 used reed valve)",
+    "unit": null,
+    "standard": "piston-port, closed piston (A35 used reed valve)",
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.17-18",
+     "quote": "The standard piston shipped with the A55 engine is a closed piston without ports ... The first A3 engine was piston controlled, while the A35 engine was reed valve controlled."
+    },
+    "kind": "community",
+    "verified": false,
+    "note": "MD-A55 also: \"Piston port intake\""
+   },
+   {
+    "item": "piston-to-wall / ring gap (new A55)",
+    "applies": "A55 (Streetmate class)",
+    "value": "0.005 in ring gap",
+    "unit": "in",
+    "standard": "0.005 in ring gap",
+    "service_limit": null,
+    "source": {
+     "doc": "MYR-VIN",
+     "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+     "page": "Shaun’s Streetmate",
+     "quote": "A new Tomos A55 cylinder with a new piston ring has a 0.005″ ring gap."
+    },
+    "kind": "community",
+    "verified": false
+   },
+   {
+    "item": "piston diameter A55",
+    "applies": "A55 (Streetmate class)",
+    "value": "37.95",
+    "unit": "mm",
+    "standard": "37.95",
+    "service_limit": null,
+    "source": {
+     "doc": "MYR-A55V",
+     "url": "https://www.myronsmopeds.com/2020/11/tomos-parts/",
+     "page": "ref 26",
+     "quote": "piston A55 ’06-18 37.95 rectangular rings"
+    },
+    "kind": "aftermarket",
+    "verified": false
+   },
+   {
+    "item": "cylinder base gasket",
+    "applies": "A55 (Streetmate class)",
+    "value": "0.4 (A56; 3 gaskets recommended on 2003-04 cylinders per TF-SMTUNE)",
+    "unit": "mm",
+    "standard": "0.4 (A56; 3 gaskets recommended on 2003-04 cylinders per TF-SMTUNE)",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-SM45",
+     "url": "https://web.archive.org/web/20180820134151/http://www.tomos.si:80/wp-content/uploads/2016/12/236260-A26BBC-STREETMATE-45-Spare-parts-manuals.pdf?x80001",
+     "page": "p.5 ref 19",
+     "quote": "CYLINDER GASKET-0,4 mm"
+    },
+    "kind": "oem",
+    "verified": true,
+    "note": "TF-SMTUNE p.3/7: \"Added three base gaskets to enhance port timing\""
+   },
+   {
+    "item": "head gasket",
+    "applies": "A55 (Streetmate class)",
+    "value": "A56-0.25 (45) / A56-1.20 (25)",
+    "unit": "mm",
+    "standard": "A56-0.25 (45) / A56-1.20 (25)",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-RACSI",
+     "url": "https://web.archive.org/web/20180820134208/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A26BAF00-RACING-SLO.pdf?x80001",
+     "page": "p.5 ref 22x",
+     "quote": "TESNILO GLAVE VALJA A56-0,25 ... A56-1,20"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "squish clearance",
+    "applies": "A55 (Streetmate class)",
+    "value": ">= 0.6 (0.8 recommended)",
+    "unit": "mm",
+    "standard": ">= 0.6 (0.8 recommended)",
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.18",
+     "quote": "This margin should not be less than 0.6mm ... at least 0.8mm"
+    },
+    "kind": "community",
+    "verified": false
+   },
+   {
+    "item": "port timing (degrees)",
+    "applies": "A55 (Streetmate class)",
+    "value": null,
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.7",
+     "quote": "no degree values published; only that 2003-04 cylinders may leave exhaust/transfer partially covered at BDC"
+    },
+    "kind": "gap",
+    "verified": false,
+    "note": "NOT FOUND in public sources - measure on a cylinder"
+   }
+  ],
+  "fuel_carburettor": [
+   {
+    "item": "carburettor 45 (A55)",
+    "applies": "Streetmate/Revival TS/Racing 45",
+    "value": "Dell'Orto PHVA 14 (233730)",
+    "unit": null,
+    "standard": "Dell'Orto PHVA 14 (233730)",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-SM45",
+     "url": "https://web.archive.org/web/20180820134151/http://www.tomos.si:80/wp-content/uploads/2016/12/236260-A26BBC-STREETMATE-45-Spare-parts-manuals.pdf?x80001",
+     "page": "p.13",
+     "quote": "CARBURATOR DELL'ORTO PHVA 14"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "carburettor 25 (A55)",
+    "applies": "Racing/Revival TS 25",
+    "value": "Dell'Orto PHVA 10 (233750)",
+    "unit": null,
+    "standard": "Dell'Orto PHVA 10 (233750)",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-RACSI",
+     "url": "https://web.archive.org/web/20180820134208/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A26BAF00-RACING-SLO.pdf?x80001",
+     "page": "UPLINJAČ",
+     "quote": "UPLINJAČ DELL'ORTO PHVA 10"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "carburettor A5-type",
+    "applies": "Classic XL/Flexer/Standard/Quadro/Youngst'R XL",
+    "value": "Dell'Orto SHA 14-12 (45, 236212) / SHA 14-9 (25, 236202)",
+    "unit": null,
+    "standard": "Dell'Orto SHA 14-12 (45, 236212) / SHA 14-9 (25, 236202)",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-CXL",
+     "url": "https://web.archive.org/web/20180820133920/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A34BAE-CLASSIC-XL-Spare-parts-manuals-NEW-LIGHT.pdf?x80001",
+     "page": "carburettor page",
+     "quote": "CARBURETOR 236212 (B) / 236202 (C,E)"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "main jet PHVA14 45",
+    "applies": "A55 (Streetmate class)",
+    "value": 55,
+    "unit": null,
+    "standard": 55,
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-SM45",
+     "url": "https://web.archive.org/web/20180820134151/http://www.tomos.si:80/wp-content/uploads/2016/12/236260-A26BBC-STREETMATE-45-Spare-parts-manuals.pdf?x80001",
+     "page": "p.13 ref 4",
+     "quote": "MAIN JET 55"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "main jet PHVA10 25",
+    "applies": "A55 (Streetmate class)",
+    "value": 53,
+    "unit": null,
+    "standard": 53,
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-RACSI",
+     "url": "https://web.archive.org/web/20180820134208/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A26BAF00-RACING-SLO.pdf?x80001",
+     "page": "ref 4",
+     "quote": "GLAVNA ŠOBA 53"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "idle (pilot) jet PHVA",
+    "applies": "A55 (Streetmate class)",
+    "value": 25,
+    "unit": null,
+    "standard": 25,
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-RACSI",
+     "url": "https://web.archive.org/web/20180820134208/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A26BAF00-RACING-SLO.pdf?x80001",
+     "page": "ref 5",
+     "quote": "ŠOBA PROSTEGA TEKA 25"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "starter (choke) jet PHVA",
+    "applies": "A55 (Streetmate class)",
+    "value": 40,
+    "unit": null,
+    "standard": 40,
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-RACSI",
+     "url": "https://web.archive.org/web/20180820134208/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A26BAF00-RACING-SLO.pdf?x80001",
+     "page": "ref 6",
+     "quote": "ŠOBA HLADNEGA ZAGONA 40"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "atomiser PHVA14",
+    "applies": "A55 (Streetmate class)",
+    "value": "209 GA",
+    "unit": null,
+    "standard": "209 GA",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-SM45",
+     "url": "https://web.archive.org/web/20180820134151/http://www.tomos.si:80/wp-content/uploads/2016/12/236260-A26BBC-STREETMATE-45-Spare-parts-manuals.pdf?x80001",
+     "page": "p.13 ref 3",
+     "quote": "JET 209 GA"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "needle / clip PHVA14",
+    "applies": "A55 (Streetmate class)",
+    "value": "A07 (catalogue); clip position 5 (45) / 4 (25)",
+    "unit": null,
+    "standard": "A07 (catalogue); clip position 5 (45) / 4 (25)",
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.1",
+     "quote": "Needle: Tapered, E-clip 5 position (Needle raised) ... Needle position: 4"
+    },
+    "kind": "community",
+    "verified": false
+   },
+   {
+    "item": "main jet SHA 14-12 (45)",
+    "applies": "A5-type 45",
+    "value": 51,
+    "unit": null,
+    "standard": 51,
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-CXL",
+     "url": "https://web.archive.org/web/20180820133920/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A34BAE-CLASSIC-XL-Spare-parts-manuals-NEW-LIGHT.pdf?x80001",
+     "page": "carburettor ref 2",
+     "quote": "JET 51 (B)"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "main jet SHA 14-9 (25)",
+    "applies": "A5-type 25",
+    "value": 49,
+    "unit": null,
+    "standard": 49,
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-CXL",
+     "url": "https://web.archive.org/web/20180820133920/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A34BAE-CLASSIC-XL-Spare-parts-manuals-NEW-LIGHT.pdf?x80001",
+     "page": "carburettor ref 2",
+     "quote": "JET 49 (C,E)"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "US recall jetting 2002-05",
+    "applies": "US A55 2002-05",
+    "value": "main 52->56, pilot 29->25 (243221), starter 50->40 (243222); new head 233702",
+    "unit": null,
+    "standard": "main 52->56, pilot 29->25 (243221), starter 50->40 (243222); new head 233702",
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.3",
+     "quote": "Main Jet from 52 to 56 - Pilot Jet from 29 to 25 (Part Nr. 243221) - Started Jet from 50 to 40"
+    },
+    "kind": "community",
+    "verified": false
+   },
+   {
+    "item": "air mixture screw (recall setting)",
+    "applies": "A55 (Streetmate class)",
+    "value": "1 3/4 turns out (from 2 1/2)",
+    "unit": "turns",
+    "standard": "1 3/4 turns out (from 2 1/2)",
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.3",
+     "quote": "re-set the air mixture screw from 2½ to 1¾"
+    },
+    "kind": "community",
+    "verified": false
+   },
+   {
+    "item": "fuel",
+    "applies": "all",
+    "value": "unleaded, 2-stroke oil injection (Dell'Orto pump) or 1:50 premix on Mix models",
+    "unit": null,
+    "standard": "unleaded, 2-stroke oil injection (Dell'Orto pump) or 1:50 premix on Mix models",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-WEB17",
+     "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+     "page": "Oil Injection",
+     "quote": "STANDARD: Mix | STANDARD XL: Dell’Orto oil pump"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "premix ratio (Sprint US)",
+    "applies": "Sprint US",
+    "value": "50:1 (2.5 oz/gal)",
+    "unit": null,
+    "standard": "50:1 (2.5 oz/gal)",
+    "service_limit": null,
+    "source": {
+     "doc": "MYR-BASICS",
+     "url": "https://www.myronsmopeds.com/2010/01/owners-manual-supplement/",
+     "page": "gasoline",
+     "quote": "Only Sprint model is pre-mixed with oil 50:1 or 2.5 ounces per gallon"
+    },
+    "kind": "aftermarket",
+    "verified": false
+   },
+   {
+    "item": "premix ratio (OM Revival)",
+    "applies": "Revival",
+    "value": "1:50 (2 %)",
+    "unit": null,
+    "standard": "1:50 (2 %)",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-REV",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomosrevivalom)",
+     "page": "p.9",
+     "quote": "Regular + two-stroke engine oil, in the ratio 1:50 (2%)"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "oil pump",
+    "applies": "A55 (Streetmate class)",
+    "value": "Dell'Orto (PLA S24 per TF-SMTUNE)",
+    "unit": null,
+    "standard": "Dell'Orto (PLA S24 per TF-SMTUNE)",
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.29",
+     "quote": "Dell’Orto oil pump"
+    },
+    "kind": "community",
+    "verified": false
+   },
+   {
+    "item": "fuel tank",
+    "applies": "all",
+    "value": "3.5 l incl. 0.5 l reserve (Flexer/Funtastic/Racing/Streetmate/Revival); 4.0 l incl. 0.5 l (1080-frame models)",
+    "unit": "l",
+    "standard": "3.5 l incl. 0.5 l reserve (Flexer/Funtastic/Racing/Streetmate/Revival); 4.0 l incl. 0.5 l (1080-frame models)",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-KAT16",
+     "url": "https://web.archive.org/web/20180820134026/http://www.tomos.si:80/wp-content/uploads/2016/12/KATALOG-2016.pdf?x80001",
+     "page": "p.18",
+     "quote": "3,5 l, od tega 0,5 l rezerva / 4,0 l, od tega 0,5 l rezerva"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "oil tank",
+    "applies": "all",
+    "value": "0.8 l (Flexer XL/EX, Racing, Funtastic, Streetmate, Revival TS, Pack'R) / 1.0 l (Standard XL, Luxe EX, Quadro EX, Classic XL)",
+    "unit": "l",
+    "standard": "0.8 l (Flexer XL/EX, Racing, Funtastic, Streetmate, Revival TS, Pack'R) / 1.0 l (Standard XL, Luxe EX, Quadro EX, Classic XL)",
+    "service_limit": null,
+    "source": {
+     "doc": "NL-KAT11",
+     "url": "https://web.archive.org/web/2014/http://admin.tomos.si/static//Content/DownloadItem/Katalog_NL_2011_LR.pdf",
+     "page": "p.16",
+     "quote": "Inhoud van de olietank 0,8 l ... 1,0 l"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "fuel consumption",
+    "applies": "all",
+    "value": "1.8 l/100 km (45) / 2.5 l/100 km (25)",
+    "unit": "l/100km",
+    "standard": "1.8 l/100 km (45) / 2.5 l/100 km (25)",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-KAT16",
+     "url": "https://web.archive.org/web/20180820134026/http://www.tomos.si:80/wp-content/uploads/2016/12/KATALOG-2016.pdf?x80001",
+     "page": "p.18",
+     "quote": "1,8 l / 100km (45km/h) 2,5 l / 100km (25km/h)"
+    },
+    "kind": "oem",
+    "verified": true
+   }
+  ],
+  "ignition_electrical": [
+   {
+    "item": "ignition",
+    "applies": "A55 (Streetmate class)",
+    "value": "ISKRA CDI, magneto 12 V 80 W (4 coils, Hall sensor)",
+    "unit": null,
+    "standard": "ISKRA CDI, magneto 12 V 80 W (4 coils, Hall sensor)",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.25",
+     "quote": "Magneto 12V 80W ... Spark advance preset"
+    },
+    "kind": "oem",
+    "verified": true,
+    "note": "coil count/Hall sensor: TF-SMTUNE p.1/24"
+   },
+   {
+    "item": "ignition timing A55 45",
+    "applies": "A55 (Streetmate class)",
+    "value": "~1.5 mm BTDC (stator mark 1-2 mm below upper mark; restricted ~1.2 mm / lower mark)",
+    "unit": "mm BTDC",
+    "standard": "~1.5 mm BTDC (stator mark 1-2 mm below upper mark; restricted ~1.2 mm / lower mark)",
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.1, p.5",
+     "quote": "default pre-ignition timing should be approx. 1.5mm before TDC for the A55 engines"
+    },
+    "kind": "community",
+    "verified": false
+   },
+   {
+    "item": "ignition timing Revival (A35-era OM)",
+    "applies": "Revival (A35)",
+    "value": 1.5,
+    "unit": "mm BTDC",
+    "standard": 1.5,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-REV",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomosrevivalom)",
+     "page": "p.5",
+     "quote": "Spark advance 1.5 mm prior to TDC"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "spark plug A56 45",
+    "applies": "A55 (Streetmate class)",
+    "value": "NGK BR8ES (Bosch Super FE80R)",
+    "unit": null,
+    "standard": "NGK BR8ES (Bosch Super FE80R)",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-SM45",
+     "url": "https://web.archive.org/web/20180820134151/http://www.tomos.si:80/wp-content/uploads/2016/12/236260-A26BBC-STREETMATE-45-Spare-parts-manuals.pdf?x80001",
+     "page": "p.5 ref 23",
+     "quote": "SPARK PLUG BR8ES, B.SUPER FE80R"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "spark plug A56 25",
+    "applies": "A55 (Streetmate class)",
+    "value": "NGK BR6ES (Bosch Super FE70CR)",
+    "unit": null,
+    "standard": "NGK BR6ES (Bosch Super FE70CR)",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-RACSI",
+     "url": "https://web.archive.org/web/20180820134208/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A26BAF00-RACING-SLO.pdf?x80001",
+     "page": "ref 23",
+     "quote": "SVEČKA NGK BR6ES, B.SUPER FE70CR"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "spark plug A5-type",
+    "applies": "A5-type",
+    "value": "Bosna F75 / Bosch W7AC / Champion L86",
+    "unit": null,
+    "standard": "Bosna F75 / Bosch W7AC / Champion L86",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-CXL",
+     "url": "https://web.archive.org/web/20180820133920/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A34BAE-CLASSIC-XL-Spare-parts-manuals-NEW-LIGHT.pdf?x80001",
+     "page": "p.5 ref 23",
+     "quote": "SPARK PLUG (BOSNA- F75, BOSCH-W7AC,CHAMPION-L86)"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "spark plug gap",
+    "applies": "A55 (Streetmate class)",
+    "value": 0.8,
+    "unit": "mm",
+    "standard": 0.8,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.25",
+     "quote": "Spark plug electrode clear. 0.8 mm"
+    },
+    "kind": "oem",
+    "verified": true,
+    "note": "MD-A55: \".85mm\"; TF-SMTUNE: 0.8-1.0"
+   },
+   {
+    "item": "headlight bulb",
+    "applies": "A55 (Streetmate class)",
+    "value": "12 V 35/35 W BA20D (+ 12 V 4 W position)",
+    "unit": null,
+    "standard": "12 V 35/35 W BA20D (+ 12 V 4 W position)",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.25",
+     "quote": "12V 35W/35W + 12V/4W position lamp"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "tail/stop",
+    "applies": "A55 (Streetmate class)",
+    "value": "12 V 5 W + 12 V 10 W",
+    "unit": null,
+    "standard": "12 V 5 W + 12 V 10 W",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.25",
+     "quote": "12V 5W + 12V/10W stop lamp"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "battery / fuse",
+    "applies": "A55 (Streetmate class)",
+    "value": "12 V 4 Ah / 8 A",
+    "unit": null,
+    "standard": "12 V 4 Ah / 8 A",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.25",
+     "quote": "Battery 12V 4Ah, Fuse 8A"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "starter motor",
+    "applies": "Revival / Racing (catalogue)",
+    "value": "12 V 170 W",
+    "unit": null,
+    "standard": "12 V 170 W",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-REV",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomosrevivalom)",
+     "page": "p.4",
+     "quote": "Electric (FULL OPTIONAL) 12V 170W"
+    },
+    "kind": "oem",
+    "verified": true
+   }
+  ],
+  "drive": [
+   {
+    "item": "gearbox oil type",
+    "applies": "A55 (Streetmate class)",
+    "value": "ATF A or ATF F",
+    "unit": null,
+    "standard": "ATF A or ATF F",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.11 (manual p.14)",
+     "quote": "For the gearbox apply the automatic gearbox oil: ATF A or ATF F."
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "gearbox oil quantity",
+    "applies": "A55 (Streetmate class)",
+    "value": "approx. 10 fl oz (~300 ml)",
+    "unit": "fl oz",
+    "standard": "approx. 10 fl oz (~300 ml)",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.11 (manual p.14)",
+     "quote": "pour approx. 10 fluid ounces of oil through the refilling opening"
+    },
+    "kind": "oem",
+    "verified": true,
+    "note": "300 ml = derived conversion; check level at control plug"
+   },
+   {
+    "item": "engine sprocket",
+    "applies": "all",
+    "value": "Z26 (209078); Z20 (236345) for 20 km/h",
+    "unit": "teeth",
+    "standard": "Z26 (209078); Z20 (236345) for 20 km/h",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-CXL",
+     "url": "https://web.archive.org/web/20180820133920/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A34BAE-CLASSIC-XL-Spare-parts-manuals-NEW-LIGHT.pdf?x80001",
+     "page": "COUNTERSHAFT ref 17",
+     "quote": "FRONT SPROCKET Z=26 / Z=20"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "rear sprocket Streetmate 45",
+    "applies": "Streetmate 45",
+    "value": 31,
+    "unit": "teeth",
+    "standard": 31,
+    "service_limit": null,
+    "source": {
+     "doc": "MD-A55",
+     "url": "https://www.mopeddivision.com/tomos-a55-technical-and-tuning/",
+     "page": "Technical",
+     "quote": "Front Sprocket: 26T Rear Sprocket: 31T"
+    },
+    "kind": "aftermarket",
+    "verified": false,
+    "note": "MD also says \"Replace the larger 27T rear sprocket\" (US 30-mph spec?) - conflict"
+   },
+   {
+    "item": "rear sprocket Streetmate 25",
+    "applies": "Streetmate 25",
+    "value": 37,
+    "unit": "teeth",
+    "standard": 37,
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.1",
+     "quote": "Rear Tooth Sprocket: 37"
+    },
+    "kind": "community",
+    "verified": false
+   },
+   {
+    "item": "rear sprocket Racing",
+    "applies": "Racing",
+    "value": "Z26 (45) / Z31 (25), Gd25",
+    "unit": "teeth",
+    "standard": "Z26 (45) / Z31 (25), Gd25",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-RACSI",
+     "url": "https://web.archive.org/web/20180820134208/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A26BAF00-RACING-SLO.pdf?x80001",
+     "page": "ZADNJE KOLO ref 17",
+     "quote": "VERIŽNIK'Z26-Gd25 / VERIŽNIK'Z31-Gd25"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "rear sprocket Flexer 25-XL",
+    "applies": "Flexer 25-XL",
+    "value": "Z33 (alt. Z22)",
+    "unit": "teeth",
+    "standard": "Z33 (alt. Z22)",
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-FLXXL",
+     "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20Flexer%2025%20XL.pdf",
+     "page": "REAR WHEEL ref 21",
+     "quote": "REAR SPROCKET Z=33"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "drive chain",
+    "applies": "Streetmate",
+    "value": "415, 104 rollers (Streetmate; 106 alt.)",
+    "unit": null,
+    "standard": "415, 104 rollers (Streetmate; 106 alt.)",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-SM45",
+     "url": "https://web.archive.org/web/20180820134151/http://www.tomos.si:80/wp-content/uploads/2016/12/236260-A26BBC-STREETMATE-45-Spare-parts-manuals.pdf?x80001",
+     "page": "REAR WHEEL ref 32",
+     "quote": "CHAIN 104 ROLLERS"
+    },
+    "kind": "oem",
+    "verified": true,
+    "note": "415 pitch: MD-A55 \"Chain Size 415 x 104 links\""
+   },
+   {
+    "item": "drive chain other",
+    "applies": "see dimensions.json for per-catalogue rows",
+    "value": "Youngst'R 95 (45)/100 (25,20); Racing 98 (45)/101 (25); Classic XL 90 (45)/95 (25)/92 (20); Flexer XL 93",
+    "unit": "rollers",
+    "standard": "Youngst'R 95 (45)/100 (25,20); Racing 98 (45)/101 (25); Classic XL 90 (45)/95 (25)/92 (20); Flexer XL 93",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-YXL",
+     "url": "https://web.archive.org/web/20180820133915/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A26BAC-YOUNGSTR-XL-Spare-parts-manual.pdf?x80001",
+     "page": "REAR WHEEL ref 40",
+     "quote": "CHAIN 95 / CHAIN 100"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "starter (pedal) chain",
+    "applies": "A55 (Streetmate class)",
+    "value": "32 rollers ANSI #35 3/8 x 3/16, sprocket Z25",
+    "unit": null,
+    "standard": "32 rollers ANSI #35 3/8 x 3/16, sprocket Z25",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-SM45",
+     "url": "https://web.archive.org/web/20180820134151/http://www.tomos.si:80/wp-content/uploads/2016/12/236260-A26BBC-STREETMATE-45-Spare-parts-manuals.pdf?x80001",
+     "page": "STARTER ref 5-6",
+     "quote": "CHAIN SPROCKET Z=25, CHAIN (32 ROLLERS)"
+    },
+    "kind": "oem",
+    "verified": true,
+    "note": "#35 width: MYR-A55V note 2"
+   },
+   {
+    "item": "chain slack",
+    "applies": "A55 (Streetmate class)",
+    "value": "10-15 mm up/down",
+    "unit": "mm",
+    "standard": "10-15 mm up/down",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.16",
+     "quote": "chain tension ... yields 10 - 15 mm (fig.)"
+    },
+    "kind": "oem",
+    "verified": false,
+    "note": "read from page image; Revival OM p.17 says \"chain yields 10 mm up or down\""
+   },
+   {
+    "item": "primary / internal gear ratios",
+    "applies": "all",
+    "value": null,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": null,
+     "url": null,
+     "page": null,
+     "quote": "not published in any public source found"
+    },
+    "kind": "gap",
+    "verified": false,
+    "note": "GAP"
+   }
+  ],
+  "chassis": [
+   {
+    "item": "front fork travel",
+    "applies": "Streetmate",
+    "value": "2.8 in (71 mm)",
+    "unit": "in",
+    "standard": "2.8 in (71 mm)",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.25",
+     "quote": "Front forks travel 2.8 inches"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "rear shock travel",
+    "applies": "Streetmate",
+    "value": "1.6 in (41 mm)",
+    "unit": "in",
+    "standard": "1.6 in (41 mm)",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.25",
+     "quote": "Rear shock absorber travel 1.6 inches"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "fork travel Revival",
+    "applies": "Revival",
+    "value": "70 / 40",
+    "unit": "mm",
+    "standard": "70 / 40",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-REV",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomosrevivalom)",
+     "page": "p.5",
+     "quote": "Front shock absorber travel 70 mm, Rear 40 mm"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "tyre pressure Streetmate",
+    "applies": "Streetmate",
+    "value": "34 PSI front / 37 PSI rear",
+    "unit": "psi",
+    "standard": "34 PSI front / 37 PSI rear",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.25",
+     "quote": "Front tire inflation pressure 34 PSI, Rear 37 PSI"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "tyre pressure Revival",
+    "applies": "Revival",
+    "value": "41 / 41",
+    "unit": "psi",
+    "standard": "41 / 41",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-REV",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomosrevivalom)",
+     "page": "p.5",
+     "quote": "Front tire inflation pressure 41 PSI, Rear 41 PSI"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "brake lever free play",
+    "applies": "A55 (Streetmate class)",
+    "value": "10-15 mm",
+    "unit": "mm",
+    "standard": "10-15 mm",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.16",
+     "quote": "free play 10-15 mm (fig.)"
+    },
+    "kind": "oem",
+    "verified": false,
+    "note": "read from page image (Revival OM p.17 shows 10-15 mm & 3 mm)"
+   },
+   {
+    "item": "brakes",
+    "applies": "all",
+    "value": "disc 230 + drum 105 (Streetmate/Revival TS); disc 190 + drum 110 (12-inch); drums 105/105 (16-inch)",
+    "unit": "mm",
+    "standard": "disc 230 + drum 105 (Streetmate/Revival TS); disc 190 + drum 110 (12-inch); drums 105/105 (16-inch)",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-KAT16",
+     "url": "https://web.archive.org/web/20180820134026/http://www.tomos.si:80/wp-content/uploads/2016/12/KATALOG-2016.pdf?x80001",
+     "page": "p.18",
+     "quote": "kolut (230 mm) / boben (105 mm) / kolut (190 mm) / boben (110 mm)"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "max total weight",
+    "applies": "A55 (Streetmate class)",
+    "value": "~170 kg without driver (frame)",
+    "unit": "kg",
+    "standard": "~170 kg without driver (frame)",
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.25",
+     "quote": "The maximum allowed weight is about ~170kg calculated without driver."
+    },
+    "kind": "community",
+    "verified": false
+   }
+  ],
+  "maintenance": [
+   {
+    "item": "service intervals US",
+    "applies": "Revival US",
+    "value": "300 / 1000 / 2000 / 3000 mi (2/3/6/12 months) schedule table",
+    "unit": null,
+    "standard": "300 / 1000 / 2000 / 3000 mi (2/3/6/12 months) schedule table",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-REV",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomosrevivalom)",
+     "page": "p.19",
+     "quote": "MAINTENANCE SCHEDULE Interval (miles) 300 1000 2000 3000"
+    },
+    "kind": "oem",
+    "verified": false,
+    "note": "Streetmate OM p.17: 250/1,100/2,200/4,500 mi - read from page image, verify"
+   },
+   {
+    "item": "greases",
+    "applies": "A55 (Streetmate class)",
+    "value": "SAE 30 engine oil and LIS 2 grease for other components",
+    "unit": null,
+    "standard": "SAE 30 engine oil and LIS 2 grease for other components",
+    "service_limit": null,
+    "source": {
+     "doc": "OM-SM",
+     "url": "https://wiki.tomosforum.nl/index.php?title=Speciaal:Bestanden (prefix Tomos_streetmate_workshop_manual)",
+     "page": "p.11",
+     "quote": "application of SAE 30 grade engine oil and LIS 2 grease is recommended"
+    },
+    "kind": "oem",
+    "verified": true
+   },
+   {
+    "item": "engine oil (injection)",
+    "applies": "A55 (Streetmate class)",
+    "value": "two-stroke oil, check at each refuel; ~13 oz tank (US)",
+    "unit": null,
+    "standard": "two-stroke oil, check at each refuel; ~13 oz tank (US)",
+    "service_limit": null,
+    "source": {
+     "doc": "MYR-BASICS",
+     "url": "https://www.myronsmopeds.com/2010/01/owners-manual-supplement/",
+     "page": "oil tank",
+     "quote": "Oil tank is under the seat ... 13"
+    },
+    "kind": "aftermarket",
+    "verified": false
+   }
+  ],
+  "tuning": [
+   {
+    "item": "cylinder kit Airsal 70cc A55 with head",
+    "applies": "A55",
+    "value": "USD 225.00",
+    "unit": "USD",
+    "standard": "USD 225.00",
+    "service_limit": null,
+    "source": {
+     "doc": "MD-AIRSAL",
+     "url": "https://www.mopeddivision.com/products/tomos-a55-70cc-airsal-cylinder-kit-with-head.html",
+     "page": "product page",
+     "quote": "Tomos A55 70cc Airsal Cylinder Kit with Head $225.00 ... all Tomos mopeds that come with the A55 engine"
+    },
+    "kind": "aftermarket",
+    "verified": true
+   },
+   {
+    "item": "cylinder kit Airsal 65cc 44 mm A55",
+    "applies": "A55",
+    "value": "listed by tomoshop.nl / maxiscoot (price not retrieved; site blocked automated fetch)",
+    "unit": null,
+    "standard": "listed by tomoshop.nl / maxiscoot (price not retrieved; site blocked automated fetch)",
+    "service_limit": null,
+    "source": {
+     "doc": null,
+     "url": null,
+     "page": null,
+     "quote": "search snippet only"
+    },
+    "kind": "aftermarket",
+    "verified": false
+   },
+   {
+    "item": "expansion chambers A55",
+    "applies": "A55",
+    "value": "Biturbo A55 (25 mm), Tecno Bullet (26), Tecnigas Next R (28), RS cigar (28), Tecno STD Speedy (26), Imperial Blitz; Tecno Funtastic (flange 22 mm)",
+    "unit": null,
+    "standard": "Biturbo A55 (25 mm), Tecno Bullet (26), Tecnigas Next R (28), RS cigar (28), Tecno STD Speedy (26), Imperial Blitz; Tecno Funtastic (flange 22 mm)",
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.23",
+     "quote": "Tecno Funtastic Exhaust (Exhaust Flange diameter: 22mm ...)"
+    },
+    "kind": "aftermarket",
+    "verified": false,
+    "note": "sizes from josdijkman/tomoshop search snippets; links in SOURCES.md"
+   },
+   {
+    "item": "derestriction (MD)",
+    "applies": "US A55",
+    "value": "rear sprocket 22T (top speed) or 24T (all-round) instead of 27T; A55 speed kit (filter + jets); performance pipe",
+    "unit": null,
+    "standard": "rear sprocket 22T (top speed) or 24T (all-round) instead of 27T; A55 speed kit (filter + jets); performance pipe",
+    "service_limit": null,
+    "source": {
+     "doc": "MD-A55",
+     "url": "https://www.mopeddivision.com/tomos-a55-technical-and-tuning/",
+     "page": "Tuning",
+     "quote": "Replace the larger 27T rear sprocket with a 22T or 24T"
+    },
+    "kind": "aftermarket",
+    "verified": true
+   },
+   {
+    "item": "carb upgrade",
+    "applies": "A55",
+    "value": "PHVA 12-17.5 fits same mounts; 12 mm+ recommended with a fast exhaust",
+    "unit": null,
+    "standard": "PHVA 12-17.5 fits same mounts; 12 mm+ recommended with a fast exhaust",
+    "service_limit": null,
+    "source": {
+     "doc": "TF-SMTUNE",
+     "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+     "page": "p.10, p.19",
+     "quote": "If a fast exhaust is assembled on the vehicle, it is recommended to upgrade to a 12mm+ carburetor"
+    },
+    "kind": "community",
+    "verified": false
+   },
+   {
+    "item": "25 -> 45 parts (factory differences)",
+    "applies": "Racing / Streetmate",
+    "value": "PHVA10->PHVA14, MJ53->55, head gasket 1.20->0.25, BR6ES->BR8ES, rear sprocket Z31->Z26 (Racing), intake rubber 9->14 mm, exhaust S-bend 17 mm -> straight 20 mm",
+    "unit": null,
+    "standard": "PHVA10->PHVA14, MJ53->55, head gasket 1.20->0.25, BR6ES->BR8ES, rear sprocket Z31->Z26 (Racing), intake rubber 9->14 mm, exhaust S-bend 17 mm -> straight 20 mm",
+    "service_limit": null,
+    "source": {
+     "doc": "TSI-RACSI",
+     "url": "https://web.archive.org/web/20180820134208/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A26BAF00-RACING-SLO.pdf?x80001",
+     "page": "col A vs B",
+     "quote": "see catalogue rows"
+    },
+    "kind": "oem",
+    "verified": true,
+    "note": "legal status varies by country; for modelling only"
+   }
+  ]
+ },
+ "totals": {
+  "rows": 79,
+  "verified": 56
+ }
+}

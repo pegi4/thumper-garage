@@ -1,0 +1,48 @@
+{
+ "slug": "fs-815139-kawasaki-versys650-start-stop",
+ "segments": [
+  {
+   "file": "815139-hq.ogg",
+   "durationS": 28.91,
+   "segmentS": [
+    18.5,
+    21.5
+   ],
+   "firingsPerCycle": 2,
+   "firingFreqHz": 36.52,
+   "cycleFreqHz": 18.26,
+   "rpm": 2191,
+   "cycleHarmonics_dB": [
+    0.0,
+    -9.5,
+    -9.9,
+    -0.8,
+    -5.6,
+    -21.3,
+    -17.3,
+    -22.2
+   ],
+   "cycleHarmonicsSNR_dB": [
+    38.5,
+    28.9,
+    27.8,
+    35.3,
+    30.9,
+    19.0,
+    19.7,
+    16.2
+   ],
+   "nonFiringOverFiring_dB": 1.6,
+   "centroid60_8k_Hz": 411,
+   "tilt_dB_re_60_200": {
+    "200-500": -7.5,
+    "500-1000": -10.4,
+    "1000-2000": -11.2,
+    "2000-4000": -15.0,
+    "4000-8000": -14.9
+   },
+   "slug": "fs-815139-kawasaki-versys650-start-stop",
+   "script": "research/sounds/scripts/orders_multicyl.py"
+  }
+ ]
+}

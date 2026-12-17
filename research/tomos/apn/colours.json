@@ -1,0 +1,221 @@
+{
+ "bike": "Tomos APN family",
+ "generated_by": "tools: research/tomos/apn/_scripts/build_deliverables.py (python3 -I); facts hand-read from page images/text",
+ "colourCodeSystem": {
+  "source": "PC-A8-HIPHOP-2010 front matter (colour table) + PC-A6G-ALPINO-2010 legend",
+  "quote": "Barvna koda / Vrsta zaščite / Barva / Colour / Niansa barve / RAL podobno: LAK vse vse ALL; GRU temeljna siva gray; KOM vse kombin.; M71 kovinska srebrna silver standard 9006; S91 navadna črna black standard 9017; S92 navadna črna black mat 9017; S01 navadna bela white standard 9003; C51 KROMIRANO svetla; Z51 CINKANO svetla",
+  "codes": {
+   "M71": {
+    "name": "silver metallic",
+    "ral_similar": "RAL 9006"
+   },
+   "S91": {
+    "name": "black",
+    "ral_similar": "RAL 9017"
+   },
+   "S92": {
+    "name": "matt black",
+    "ral_similar": "RAL 9017"
+   },
+   "S01": {
+    "name": "white",
+    "ral_similar": "RAL 9003"
+   },
+   "C51": {
+    "name": "bright chrome",
+    "printedColour": "'modra' (bluish) bright chrome"
+   },
+   "Z51": {
+    "name": "bright zinc plating",
+    "printedColour": "'modra' (bluish) bright zinc"
+   },
+   "GRU": {
+    "name": "grey primer"
+   },
+   "LAK": {
+    "name": "painted - colour to be stated on the order"
+   },
+   "KOM": {
+    "name": "combination"
+   }
+  },
+  "verified": true,
+  "note": "Codes from the 2010 catalogues; no older (1970s-90s) paint codes found. Frame/tank colours of the 1981-1998 bikes are not coded in any catalogue (parts listed as primed \"GRUNDIRAN\" or \"lakiran\").",
+  "verifiedBy": "verify-apn 2026-12-17",
+  "verification": "verify-apn: all 9 codes and 4 RAL values re-read in the Hip Hop 2010 PDF text layer (colour table)"
+ },
+ "sources": [
+  "LF-APN6-1986-POSTER",
+  "LF-AOS-AON",
+  "PC-APN6",
+  "PC-APN6S-ALP",
+  "PC-A6G-ALPINO-2010",
+  "PC-A8-HIPHOP-2010",
+  "COMMONS",
+  "TMS-2015"
+ ],
+ "modelYearColours": [
+  {
+   "model": "colibri_a_on",
+   "year": 1972,
+   "colour": "red (frame, tank, mudguards, chain guard, fork legs); chrome handlebar; black saddle; silver engine",
+   "source": "LF-AOS-AON photo",
+   "verified": true,
+   "note": "TMS-2015: A-ON \"monochrome\". Sister A-OS photographed pale green.",
+   "reference": "references/colibri_aon_aos_leaflet_p1.jpg"
+  },
+  {
+   "model": "apn_4k_ks",
+   "year": 1977,
+   "colour": "K monochrome; KS two-colour",
+   "source": "TMS-2015 Appendix Table 4",
+   "verified": true,
+   "note": "actual colours not named"
+  },
+  {
+   "model": "apn_6",
+   "year": 1986,
+   "colour": "orange-red frame, swingarm and fork legs; black tank with grey \"TOMOS\" script; black seat; black plastic front mudguard and black side shroud with \"APN 6\" decal; silver engine/fan cowl; black silencer with chrome end; chrome carrier and handlebar; large rectangular red tail lamp; round headlamp Ø105 with chrome rim",
+   "source": "LF-APN6-1986-POSTER p.1 photo (factory leaflet)",
+   "verified": true,
+   "reference": "references/apn6_1986_leaflet_rightside_colour.jpg",
+   "verification": "verify-apn: photo re-viewed - red/orange-red frame, swingarm and fork legs; black tank with grey TOMOS script; black seat, front mudguard and side shroud; silver engine; black silencer with chrome end; chrome carrier, bars and rims; red rectangular tail lamp. Printed colour, not a paint code.",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "model": "apn_6s / apn_6_alpino_1988",
+   "year": 1998,
+   "colour": "not stated; carrier 226504 painted black (\"PRTLAŽNIK-LAK.ČRN\"); frames supplied primed; decals APN-6S (227112), ALPINO (226746), ON-OFF-RES (226757)",
+   "source": "PC-APN6S-ALP PDF p.29, p.31",
+   "verified": true
+  },
+  {
+   "model": "alpino_45",
+   "year": 2010,
+   "colour": "frame 242306LAK 'OKVIR A6G-ALPINO-PL.R.' (painted, colour to be stated); side shields 231236S91/231237S91 black; cover plate 231245S91 black; silencer heat shield 242153S91 black; handlebar 242199S91 black; carrier 226504 black; wheels 'srebrno' (silver); headlamp brackets 233166 chromed; seat hinges / plate Z51 zinc; mirror black; rear shocks black spring covers",
+   "source": "PC-A6G-ALPINO-2010",
+   "verified": true,
+   "note": "'PL.R.' in the frame name not decoded"
+  },
+  {
+   "model": "hip_hop",
+   "year": 2010,
+   "colour": "covers 241056/57/58 LAK (colour to be stated - postal fleets ordered their own colour); footrests painted black; front carrier 241071LAK",
+   "source": "PC-A8-HIPHOP-2010",
+   "verified": true
+  }
+ ],
+ "observedOnSurvivors": [
+  {
+   "model": "apn_4m",
+   "colour": "bright green frame and mudguards, silver-grey tank/leg covers",
+   "file": "references/commons/Tomos_APN_4M.JPG",
+   "licence": "CC BY-SA 2.5 si, Mich973 (sl.wikipedia)",
+   "caption": "TOMOS APN 4M moped (1981 production)"
+  },
+  {
+   "model": "apn_4m_ms",
+   "colour": "mid blue, TOMOS tank decal, leg shield",
+   "file": "references/commons/Tomos_APN_-_4MS.jpg",
+   "licence": "CC BY-SA 4.0, Shabicht"
+  },
+  {
+   "model": "apn_4",
+   "colour": "mid blue with panniers and indicators",
+   "file": "references/commons/Tomos_APN4.jpg",
+   "licence": "CC BY-SA 4.0, Shabicht"
+  },
+  {
+   "model": "apn_4",
+   "colour": "pale blue (Colibri APN-4)",
+   "file": "references/commons/Tomos_Colibri_APN4.jpg",
+   "licence": "CC BY-SA 4.0, Shabicht"
+  },
+  {
+   "model": "apn_6",
+   "colour": "silver/white frame with black tank (TOMOS) and black mudguard",
+   "file": "references/commons/Tomos_APN_6.jpg",
+   "licence": "CC BY-SA 4.0, Shabicht"
+  },
+  {
+   "model": "apn_6_alpino",
+   "colour": "red frame, black tank with 'Alpino' script, black side panels (file titled 'APN 4 Alpino')",
+   "file": "references/commons/Tomos_APN_4_Alpino.jpg",
+   "licence": "CC BY-SA 4.0, Shabicht"
+  },
+  {
+   "model": "apn_7",
+   "colour": "blue frame, chrome tank with TOMOS badge, 'APN 7' decal on side cover; also red and black examples",
+   "file": "references/commons/Tomos_APN7.jpg, Tomos_APN_-_7.jpg, Tomos_APN7-1.jpg",
+   "licence": "CC0, Shabicht"
+  }
+ ],
+ "perPartAllocation": {
+  "note": "which parts carry body colour on the 1986 APN 6 (from the leaflet photo): frame, swingarm, fork sliders (painted/primed pairs 223.085/086, 223.088/089), headlamp brackets (222.531-534 painted/primed). Black: tank 217575, seat, plastic side cover 217581, front mudguard 217442 (plastic), silencer shell. Chrome: handlebar, carrier, rims, spokes."
+ },
+ "nonBodyFinishes": {
+  "engine": "natural aluminium / silver crankcase and fan cowl",
+  "exhaust": "black silencer shell 209.712 with bright end-piece 211.697",
+  "rims": "chrome steel (APN 4/6); silver (Alpino 2010)"
+ },
+ "decalsAndEmblems": [
+  {
+   "part": "217.579",
+   "text": "APN 6",
+   "qty": 2,
+   "where": "plastic side cover, both sides",
+   "source": "PC-APN6 PDF p.24",
+   "style": "white/red lettering on black (leaflet photo)",
+   "verifiedBy": "verify-apn 2026-12-17"
+  },
+  {
+   "part": "227112",
+   "text": "APN-6S",
+   "models": "A,B,E",
+   "source": "PC-APN6S-ALP PDF p.31"
+  },
+  {
+   "part": "226746",
+   "text": "ALPINO",
+   "models": "C,D",
+   "source": "PC-APN6S-ALP PDF p.31"
+  },
+  {
+   "part": "226757",
+   "text": "ON-OFF-RES.",
+   "models": "C,D",
+   "source": "PC-APN6S-ALP PDF p.31",
+   "where": "by the fuel tap"
+  },
+  {
+   "part": "232930",
+   "text": "TOMOS",
+   "qty": 2,
+   "models": "A6G Alpino 2010",
+   "source": "PC-A6G-ALPINO-2010"
+  },
+  {
+   "part": "241065",
+   "text": "HIP HOP (kit)",
+   "source": "PC-A8-HIPHOP-2010"
+  },
+  {
+   "part": "206.717",
+   "text": "TOMOS",
+   "qty": 2,
+   "models": "APN 4/4H tank, plus trim strips 200.957/200.959",
+   "source": "PC-APN4-4H flipbook p.41"
+  }
+ ],
+ "notes": [
+  "No factory colour charts or paint codes for 1972-1998 were found; colours of those years come from factory photos only.",
+  "Survivor photos may be repainted; they show which colours exist, not which were factory options.",
+  "verify-apn: of the three 'APN 7' Commons files (CC0, Shabicht), Tomos_APN7.jpg is only 664x458 and looks like a copy of a sales-ad photo (the others are 960x720 and 1710x1945); the CC0 'own work' claim cannot be checked. 'APN 7' lettering on the frame is visible. Use them as evidence that the badge exists, not as licensed textures."
+ ],
+ "totals": {
+  "modelYearEntries": 6,
+  "survivorObservations": 7,
+  "colourCodes": 9,
+  "decals": 7
+ }
+}

@@ -1,0 +1,1193 @@
+{
+ "schema": "thumper-recordings-friends/1",
+ "date": "2026-12-17",
+ "task": "multicyl-sound",
+ "note": "No freely licensed recording of a BMW F 900 XR/R, Yamaha FZ6, Aprilia SX 125 or Husqvarna SM 610 i.e. was found (Freesound HTML search and Wikimedia Commons API, 2026-12-17). All entries are proxies or contrasts. Uploader handles are not copied (no-personal-names rule); they appear in each URL and on the page and must be credited for CC BY / BY-SA files at ship time.",
+ "recordings": [
+  {
+   "slug": "fs-855305-yamaha-r6-ride",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/855305/",
+   "file": "research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg",
+   "targetBike": "yamaha-fz6-fazer",
+   "relation": "I4-600-family",
+   "bike": "Yamaha YZF-R6 (year not stated; the FZ6 engine is derived from the 2003 R6)",
+   "engine": "599 cc inline-4, flat-plane 180 deg crank, DOHC 16V",
+   "exhaust": "presumably stock",
+   "scenario": "start, stop, 61 min ride (Tascam DR-05X)",
+   "durationS": 3676.08,
+   "sampleRate": 48000,
+   "channels": 1,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"sports_motorbike_motor_engine_r6\" - https://freesound.org/s/855305/ (CC0 1.0)",
+   "qualityNotes": "Best shippable FZ6 proxy. Fast idle 1514-1586 rpm at 388-504 s (stable 116 s); steady cruise 4470-4970 rpm at 2024-2316 s. Mic placement not stated; wind on riding parts. R6 cams/intake/exhaust differ from the FZ6.",
+   "analysis": {
+    "json": "research/sounds/analysis/friends/fs-855305-yamaha-r6-ride.orders.json",
+    "script": "research/sounds/scripts/orders_multicyl.py",
+    "segments": [
+     {
+      "segmentS": [
+       420.0,
+       424.0
+      ],
+      "firingsPerCycle": 4,
+      "rpm": 1586,
+      "cycleHarmonics_dB": [
+       -47.2,
+       -45.6,
+       -32.6,
+       0.0,
+       -37.7,
+       -35.6,
+       -44.7,
+       -22.1,
+       -38.9,
+       -40.4,
+       -44.1,
+       -15.9,
+       -43.7,
+       -18.7,
+       -32.5,
+       -18.7
+      ],
+      "nonFiringOverFiring_dB": -18.3,
+      "centroid60_8k_Hz": 245,
+      "tilt_dB_re_60_200": {
+       "200-500": 3.0,
+       "500-1000": -18.1,
+       "1000-2000": -22.2,
+       "2000-4000": -30.9,
+       "4000-8000": -40.9
+      }
+     },
+     {
+      "segmentS": [
+       460.0,
+       464.0
+      ],
+      "firingsPerCycle": 4,
+      "rpm": 1514,
+      "cycleHarmonics_dB": [
+       -34.7,
+       -41.8,
+       -30.9,
+       0.0,
+       -29.0,
+       -28.8,
+       -38.1,
+       -16.1,
+       -36.4,
+       -38.6,
+       -33.2,
+       -11.8,
+       -28.1,
+       -18.4,
+       -25.2,
+       -12.6
+      ],
+      "nonFiringOverFiring_dB": -16.8,
+      "centroid60_8k_Hz": 246,
+      "tilt_dB_re_60_200": {
+       "200-500": 3.1,
+       "500-1000": -17.9,
+       "1000-2000": -22.4,
+       "2000-4000": -30.2,
+       "4000-8000": -42.0
+      }
+     },
+     {
+      "segmentS": [
+       2180.0,
+       2184.0
+      ],
+      "firingsPerCycle": 4,
+      "rpm": 4966,
+      "cycleHarmonics_dB": [
+       -17.1,
+       -24.9,
+       -33.4,
+       0.0,
+       -26.5,
+       -12.5,
+       -26.2,
+       -2.4,
+       -25.2,
+       -15.3,
+       -22.1,
+       -8.2,
+       -26.7,
+       -17.4,
+       -26.8,
+       -31.4
+      ],
+      "nonFiringOverFiring_dB": -10.7,
+      "centroid60_8k_Hz": 339,
+      "tilt_dB_re_60_200": {
+       "200-500": 2.2,
+       "500-1000": -5.5,
+       "1000-2000": -13.2,
+       "2000-4000": -20.1,
+       "4000-8000": -27.6
+      }
+     },
+     {
+      "segmentS": [
+       2030.0,
+       2034.0
+      ],
+      "firingsPerCycle": 4,
+      "rpm": 4471,
+      "cycleHarmonics_dB": [
+       -28.6,
+       -21.3,
+       -36.2,
+       0.0,
+       -31.0,
+       -13.6,
+       -31.9,
+       -16.8,
+       -30.1,
+       -20.5,
+       -22.1,
+       -6.0,
+       -34.7,
+       -26.5,
+       -26.8,
+       -19.7
+      ],
+      "nonFiringOverFiring_dB": -12.3,
+      "centroid60_8k_Hz": 316,
+      "tilt_dB_re_60_200": {
+       "200-500": -0.3,
+       "500-1000": -10.0,
+       "1000-2000": -16.5,
+       "2000-4000": -22.8,
+       "4000-8000": -30.8
+      }
+     }
+    ]
+   },
+   "listedIn": "research/yamaha-fz6-fazer/MODELING-SHEET.md §7 (analysed here)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "fs-211668-kawasaki-zx6r-start-idle",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/211668/",
+   "file": "research/sounds/raw/friends/fs-211668-kawasaki-zx6r-start-idle/211668-hq.ogg",
+   "targetBike": "yamaha-fz6-fazer",
+   "relation": "I4-600",
+   "bike": "Kawasaki ZX-6R (year not stated)",
+   "engine": "599/636 cc inline-4, flat-plane, DOHC 16V",
+   "exhaust": "not stated (presumably stock)",
+   "scenario": "start and idle",
+   "durationS": 16.89,
+   "sampleRate": 48000,
+   "channels": 2,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"KawasakiZX6RStart.wav\" - https://freesound.org/s/211668/ (CC0 1.0)",
+   "qualityNotes": "Clean idle at 1144 rpm (8.5-11.5 s). Firing harmonics dominate; sub-firing orders -13 dB, strongest at k = 6 and 14 (k = 2 mod 4): pair/branch asymmetry signature.",
+   "analysis": {
+    "json": "research/sounds/analysis/friends/fs-211668-kawasaki-zx6r-start-idle.orders.json",
+    "script": "research/sounds/scripts/orders_multicyl.py",
+    "segments": [
+     {
+      "segmentS": [
+       8.5,
+       11.5
+      ],
+      "firingsPerCycle": 4,
+      "rpm": 1144,
+      "cycleHarmonics_dB": [
+       -33.6,
+       -35.8,
+       -28.6,
+       -1.8,
+       -25.1,
+       -17.1,
+       -21.0,
+       -1.6,
+       -25.2,
+       -28.8,
+       -23.0,
+       0.0,
+       -19.0,
+       -11.7,
+       -19.4,
+       -2.7
+      ],
+      "nonFiringOverFiring_dB": -13.3,
+      "centroid60_8k_Hz": 135,
+      "tilt_dB_re_60_200": {
+       "200-500": -6.7,
+       "500-1000": -27.0,
+       "1000-2000": -30.7,
+       "2000-4000": -35.2,
+       "4000-8000": -39.9
+      }
+     }
+    ]
+   },
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "wc-kawasaki-zx6r-2014-lextek-xp13c",
+   "source": "commons.wikimedia.org",
+   "url": "https://commons.wikimedia.org/wiki/File:Lextek_XP13C_Exhaust_Sound-_Kawasaki_ZX-6R_2014.ogg",
+   "file": "research/sounds/raw/friends/wc-kawasaki-zx6r-2014-lextek-xp13c/file.ogg",
+   "targetBike": "yamaha-fz6-fazer",
+   "relation": "I4-600 aftermarket",
+   "bike": "Kawasaki ZX-6R (2014) with Lextek XP13C slip-on silencer",
+   "engine": "636 cc inline-4, flat-plane",
+   "exhaust": "AFTERMARKET slip-on (Lextek XP13C)",
+   "scenario": "idle, blips to high rpm, close to the can",
+   "durationS": 51.8,
+   "sampleRate": 44100,
+   "channels": 2,
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "shippableInApp": true,
+   "attribution": "\"Lextek XP13C Exhaust Sound- Kawasaki ZX-6R 2014\" - https://commons.wikimedia.org/wiki/File:Lextek_XP13C_Exhaust_Sound-_Kawasaki_ZX-6R_2014.ogg (CC BY 3.0); credit the uploader handle shown on the page (not copied here: no-personal-names rule)",
+   "qualityNotes": "Only freely licensed inline-4 600 with a named aftermarket can. Idle 1306-1658 rpm: sub-firing orders only -3 to -6 dB below firing orders (stock ZX-6R: -13 dB). Promotional clip of the can maker; extracted audio of a video.",
+   "analysis": {
+    "json": "research/sounds/analysis/friends/wc-kawasaki-zx6r-2014-lextek-xp13c.orders.json",
+    "script": "research/sounds/scripts/orders_multicyl.py",
+    "segments": [
+     {
+      "segmentS": [
+       40.0,
+       43.0
+      ],
+      "firingsPerCycle": 4,
+      "rpm": 1658,
+      "cycleHarmonics_dB": [
+       -28.6,
+       -24.9,
+       -10.0,
+       -0.5,
+       -5.9,
+       -14.5,
+       -15.9,
+       0.0,
+       -11.7,
+       -19.3,
+       -15.5,
+       -4.5,
+       -17.9,
+       -20.7,
+       -24.4,
+       -11.6
+      ],
+      "nonFiringOverFiring_dB": -6.2,
+      "centroid60_8k_Hz": 610,
+      "tilt_dB_re_60_200": {
+       "200-500": -5.7,
+       "500-1000": -1.9,
+       "1000-2000": -8.4,
+       "2000-4000": -9.1,
+       "4000-8000": -14.4
+      }
+     },
+     {
+      "segmentS": [
+       46.0,
+       49.0
+      ],
+      "firingsPerCycle": 4,
+      "rpm": 1306,
+      "cycleHarmonics_dB": [
+       -33.3,
+       -28.9,
+       -13.5,
+       -5.0,
+       -1.1,
+       -7.7,
+       -7.9,
+       -1.8,
+       -11.3,
+       -13.0,
+       -13.1,
+       -1.1,
+       -17.1,
+       -22.1,
+       -15.9,
+       0.0
+      ],
+      "nonFiringOverFiring_dB": -3.0,
+      "centroid60_8k_Hz": 669,
+      "tilt_dB_re_60_200": {
+       "200-500": -5.4,
+       "500-1000": -0.4,
+       "1000-2000": -6.3,
+       "2000-4000": -9.5,
+       "4000-8000": -11.3
+      }
+     }
+    ]
+   },
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Wikimedia Commons original file"
+  },
+  {
+   "slug": "fs-181161-honda-hornet600-onboard",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/181161/",
+   "file": "research/sounds/raw/friends/fs-181161-honda-hornet600-onboard/181161-hq.ogg",
+   "targetBike": "yamaha-fz6-fazer",
+   "relation": "I4-600",
+   "bike": "Honda Hornet 600 (CB600F)",
+   "engine": "599 cc inline-4, flat-plane (CBR600F-derived)",
+   "exhaust": "not stated",
+   "scenario": "onboard, binaural mics inside the helmet, about half the rpm range",
+   "durationS": 141.66,
+   "sampleRate": 48000,
+   "channels": 1,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"motorbike hornet 600 onboard.clip 0005.N3.F.wav\" - https://freesound.org/s/181161/ (CC0 1.0)",
+   "qualityNotes": "Rider (helmet) perspective: target for the \"rider\" listener preset. Non-stationary riding; not order-analysed.",
+   "analysis": null,
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "fs-83155-honda-hornet600-passes",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/83155/",
+   "file": "research/sounds/raw/friends/fs-83155-honda-hornet600-passes/83155-hq.ogg",
+   "targetBike": "yamaha-fz6-fazer",
+   "relation": "I4-600",
+   "bike": "Honda Hornet 600",
+   "engine": "599 cc inline-4, flat-plane",
+   "exhaust": "not stated",
+   "scenario": "repeated fast pass-bys and pull-aways",
+   "durationS": 533.21,
+   "sampleRate": 48000,
+   "channels": 1,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"motorbike hornet600 passes mostly fast'-clip 0004.mp3\" - https://freesound.org/s/83155/ (CC0 1.0)",
+   "qualityNotes": "Pass-by / high-rpm reference (9 min). Doppler and distance; for the side/pass-by listener and high-rpm \"howl\" level.",
+   "analysis": null,
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "fs-734195-suzuki-bandit650-leovince-onboard",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/734195/",
+   "file": "research/sounds/raw/friends/fs-734195-suzuki-bandit650-leovince-onboard/734195-hq.ogg",
+   "targetBike": "yamaha-fz6-fazer",
+   "relation": "I4-650 aftermarket",
+   "bike": "Suzuki Bandit 650 S with LeoVince silencer, power-restricted (\"bridee\")",
+   "engine": "656 cc inline-4, flat-plane, 4-into-1",
+   "exhaust": "AFTERMARKET LeoVince (model not stated)",
+   "scenario": "51 min trip, wireless lavalier under the seat",
+   "durationS": 3090.81,
+   "sampleRate": 48000,
+   "channels": 1,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"Suzuki Bandit650s trip\" - https://freesound.org/s/734195/ (CC0 1.0)",
+   "qualityNotes": "Uploader states the wireless mic saturates at loud moments and the file was normalised (+8 dB). Idle 1404 rpm: sub-firing orders -15.5 dB. Cruise segment gave odd-k dominance (unreliable: mic under the seat near the airbox, clipping).",
+   "analysis": {
+    "json": "research/sounds/analysis/friends/fs-734195-suzuki-bandit650-leovince-onboard.orders.json",
+    "script": "research/sounds/scripts/orders_multicyl.py",
+    "segments": [
+     {
+      "segmentS": [
+       50.0,
+       54.0
+      ],
+      "firingsPerCycle": 4,
+      "rpm": 1404,
+      "cycleHarmonics_dB": [
+       -36.9,
+       -37.9,
+       -32.7,
+       -4.8,
+       -22.2,
+       -23.7,
+       -27.3,
+       0.0,
+       -20.6,
+       -22.7,
+       -29.0,
+       -11.9,
+       -23.0,
+       -23.9,
+       -24.8,
+       -13.6
+      ],
+      "nonFiringOverFiring_dB": -15.5,
+      "centroid60_8k_Hz": 127,
+      "tilt_dB_re_60_200": {
+       "200-500": -9.2,
+       "500-1000": -22.9,
+       "1000-2000": -28.0,
+       "2000-4000": -30.9,
+       "4000-8000": -41.4
+      }
+     },
+     {
+      "segmentS": [
+       3030.0,
+       3034.0
+      ],
+      "firingsPerCycle": 4,
+      "rpm": 4715,
+      "cycleHarmonics_dB": [
+       -6.2,
+       -8.8,
+       0.0,
+       -3.4,
+       -18.7,
+       -16.8,
+       -12.6,
+       -24.9,
+       -26.9,
+       -37.0,
+       -35.2,
+       -32.1,
+       -32.4,
+       -25.8,
+       -27.0,
+       -32.4
+      ],
+      "nonFiringOverFiring_dB": 5.0,
+      "centroid60_8k_Hz": 165,
+      "tilt_dB_re_60_200": {
+       "200-500": -7.2,
+       "500-1000": -17.5,
+       "1000-2000": -23.2,
+       "2000-4000": -27.5,
+       "4000-8000": -36.9
+      }
+     }
+    ]
+   },
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "fs-211667-suzuki-bandit1250-start-idle",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/211667/",
+   "file": "research/sounds/raw/friends/fs-211667-suzuki-bandit1250-start-idle/211667-hq.ogg",
+   "targetBike": "yamaha-fz6-fazer",
+   "relation": "I4-big (contrast)",
+   "bike": "Suzuki Bandit 1250",
+   "engine": "1255 cc inline-4, flat-plane, long stroke",
+   "exhaust": "not stated",
+   "scenario": "start and idle",
+   "durationS": 24.27,
+   "sampleRate": 48000,
+   "channels": 2,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"Suzuki1250BanditStart.wav\" - https://freesound.org/s/211667/ (CC0 1.0)",
+   "qualityNotes": "Idle 1168 rpm: sub-firing orders -23.8 dB (cleanest inline-4 idle in the set). Larger, softer engine than the FZ6.",
+   "analysis": {
+    "json": "research/sounds/analysis/friends/fs-211667-suzuki-bandit1250-start-idle.orders.json",
+    "script": "research/sounds/scripts/orders_multicyl.py",
+    "segments": [
+     {
+      "segmentS": [
+       13.75,
+       16.75
+      ],
+      "firingsPerCycle": 4,
+      "rpm": 1168,
+      "cycleHarmonics_dB": [
+       -39.4,
+       -56.8,
+       -34.7,
+       0.0,
+       -33.4,
+       -23.9,
+       -36.4,
+       -2.0,
+       -29.9,
+       -37.5,
+       -38.6,
+       -17.8,
+       -38.8,
+       -41.0,
+       -42.9,
+       -29.2
+      ],
+      "nonFiringOverFiring_dB": -23.8,
+      "centroid60_8k_Hz": 95,
+      "tilt_dB_re_60_200": {
+       "200-500": -14.4,
+       "500-1000": -29.7,
+       "1000-2000": -29.4,
+       "2000-4000": -32.2,
+       "4000-8000": -39.0
+      }
+     }
+    ]
+   },
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "fs-428191-kawasaki-zx6r-burnout-limiter",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/428191/",
+   "file": "research/sounds/raw/friends/fs-428191-kawasaki-zx6r-burnout-limiter/428191-hq.ogg",
+   "targetBike": "yamaha-fz6-fazer",
+   "relation": "I4-600",
+   "bike": "Kawasaki Ninja ZX-6R",
+   "engine": "inline-4 600, flat-plane",
+   "exhaust": "not stated",
+   "scenario": "burnout (engine held high, tyre noise), limiter per tags",
+   "durationS": 32.78,
+   "sampleRate": 44100,
+   "channels": 2,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"Kawasaki Ninja Burnout\" - https://freesound.org/s/428191/ (CC0 1.0)",
+   "qualityNotes": "High-rpm/limiter texture reference only; tyre squeal overlaps; rpm estimate ambiguous (octave).",
+   "analysis": null,
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "fs-361403-suzuki-1000-sportsbike-flyby",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/361403/",
+   "file": null,
+   "targetBike": "yamaha-fz6-fazer",
+   "relation": "I4-big (high rpm)",
+   "bike": "Suzuki 1000 cc sports bike (tags: suzuki, 1000cc, limiter)",
+   "engine": "inline-4 1000, flat-plane (GSX-R1000 class, unverified)",
+   "exhaust": "not stated",
+   "scenario": "race-track fly-by at speed, Zoom H1",
+   "durationS": null,
+   "sampleRate": null,
+   "channels": null,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"Sportsbike Flyby\" - https://freesound.org/s/361403/ (CC0 1.0)",
+   "qualityNotes": "High-rpm pass-by reference; second take fs-361404. Not downloaded.",
+   "analysis": null,
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "not downloaded (link only)"
+  },
+  {
+   "slug": "fs-146428-yamaha-fazer-600",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/146428/",
+   "file": null,
+   "targetBike": "yamaha-fz6-fazer",
+   "relation": "I4-600 (Fazer family?)",
+   "bike": "\"Motor Yamaha Fazer 2 600 cm3\" (FZS600 or FZ6 S2, unverified)",
+   "engine": "600 inline-4",
+   "exhaust": "not stated",
+   "scenario": "engine running",
+   "durationS": null,
+   "sampleRate": null,
+   "channels": null,
+   "licence": "CC BY-NC 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/3.0/",
+   "shippableInApp": false,
+   "attribution": "\"Motor Yamaha Fz 600.wav\" - https://freesound.org/s/146428/ (CC BY-NC 3.0); credit the uploader handle shown on the page (not copied here: no-personal-names rule)",
+   "qualityNotes": "Non-commercial: analysis only, never ship.",
+   "analysis": null,
+   "listedIn": "research/yamaha-fz6-fazer/MODELING-SHEET.md §7",
+   "downloadedVariant": "not downloaded (link only)"
+  },
+  {
+   "slug": "fs-825379-royal-enfield-continental-gt650",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/825379/",
+   "file": "research/sounds/raw/friends/fs-825379-royal-enfield-continental-gt650/825379-hq.ogg",
+   "targetBike": "bmw-f900xr",
+   "relation": "T270",
+   "bike": "Royal Enfield Continental GT 650",
+   "engine": "648 cc parallel twin, 270 deg crank (same engine as Interceptor 650)",
+   "exhaust": "presumably stock twin peashooters (2-into-2)",
+   "scenario": "start/idle",
+   "durationS": 14.83,
+   "sampleRate": 48000,
+   "channels": 2,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"Vehicles, Motorcycle, Royal Enfield - Continental GT 650_take 2\" - https://freesound.org/s/825379/ (CC0 1.0)",
+   "qualityNotes": "Idle 1469 rpm: odd/even cycle-harmonic energy -2.9 dB, k5 -3.6 / k7 -6.8 dB: clear 270 deg (half-order) signature. Complements fs-544617 (Interceptor).",
+   "analysis": {
+    "json": "research/sounds/analysis/friends/fs-825379-royal-enfield-continental-gt650.orders.json",
+    "script": "research/sounds/scripts/orders_multicyl.py",
+    "segments": [
+     {
+      "segmentS": [
+       2.75,
+       5.75
+      ],
+      "firingsPerCycle": 2,
+      "rpm": 1469,
+      "cycleHarmonics_dB": [
+       -26.6,
+       -17.0,
+       -17.3,
+       -11.5,
+       -3.6,
+       0.0,
+       -6.8,
+       -6.7
+      ],
+      "nonFiringOverFiring_dB": -2.9,
+      "centroid60_8k_Hz": 178,
+      "tilt_dB_re_60_200": {
+       "200-500": -11.2,
+       "500-1000": -23.5,
+       "1000-2000": -19.7,
+       "2000-4000": -20.2,
+       "4000-8000": -24.9
+      }
+     }
+    ]
+   },
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "fs-881965",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/881965/",
+   "file": "research/bmw-f900xr/raw/sounds/fs-881965/",
+   "targetBike": "bmw-f900xr",
+   "relation": "T270",
+   "bike": "CFMOTO 450MT (270 deg twin)",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "shippableInApp": true,
+   "qualityNotes": "CC BY 4.0; best 270 rhythm reference (odd/even +5.3 dB)",
+   "analysis": {
+    "json": "research/bmw-f900xr/references/sound-analysis/fs-881965.orders.json"
+   },
+   "listedIn": "research/bmw-f900xr/references/sound/RECORDINGS.json (summary only here)"
+  },
+  {
+   "slug": "fs-544617",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/544617/",
+   "file": "research/bmw-f900xr/raw/sounds/fs-544617/",
+   "targetBike": "bmw-f900xr",
+   "relation": "T270",
+   "bike": "Royal Enfield Interceptor 650 (270 deg twin)",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "96 kHz, close; odd/even -1.6 dB",
+   "analysis": {
+    "json": "research/bmw-f900xr/references/sound-analysis/fs-544617.orders.json"
+   },
+   "listedIn": "research/bmw-f900xr/references/sound/RECORDINGS.json (summary only here)"
+  },
+  {
+   "slug": "fs-515105",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/515105/",
+   "file": "research/bmw-f900xr/raw/sounds/fs-515105/",
+   "targetBike": "bmw-f900xr",
+   "relation": "T270",
+   "bike": "Honda CRF1000L Africa Twin (270 deg)",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "short",
+   "analysis": {
+    "json": "research/bmw-f900xr/references/sound-analysis/fs-515105.orders.json"
+   },
+   "listedIn": "research/bmw-f900xr/references/sound/RECORDINGS.json (summary only here)"
+  },
+  {
+   "slug": "fs-515106",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/515106/",
+   "file": "research/bmw-f900xr/raw/sounds/fs-515106/",
+   "targetBike": "bmw-f900xr",
+   "relation": "T270",
+   "bike": "Honda CRF1000L Africa Twin (270 deg)",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "short",
+   "analysis": {
+    "json": "research/bmw-f900xr/references/sound-analysis/fs-515106.orders.json"
+   },
+   "listedIn": "research/bmw-f900xr/references/sound/RECORDINGS.json (summary only here)"
+  },
+  {
+   "slug": "fs-622420",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/622420/",
+   "file": "research/bmw-f900xr/raw/sounds/fs-622420/",
+   "targetBike": "bmw-f900xr",
+   "relation": "T270",
+   "bike": "Triumph Bonneville Speedmaster 1200 (270 deg), onboard",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "wind-dominated",
+   "analysis": {
+    "json": "research/bmw-f900xr/references/sound-analysis/fs-622420.orders.json"
+   },
+   "listedIn": "research/bmw-f900xr/references/sound/RECORDINGS.json (summary only here)"
+  },
+  {
+   "slug": "fs-641223",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/641223/",
+   "file": "research/bmw-f900xr/raw/sounds/fs-641223/",
+   "targetBike": "bmw-f900xr",
+   "relation": "T360 (contrast)",
+   "bike": "BMW F 800 GS (360 deg twin) - CONTRAST",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "odd/even -26.4 dB",
+   "analysis": {
+    "json": "research/bmw-f900xr/references/sound-analysis/fs-641223.orders.json"
+   },
+   "listedIn": "research/bmw-f900xr/references/sound/RECORDINGS.json (summary only here)"
+  },
+  {
+   "slug": "fs-724080",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/724080/",
+   "file": "research/bmw-f900xr/raw/sounds/fs-724080/",
+   "targetBike": "bmw-f900xr",
+   "relation": "T360 (contrast)",
+   "bike": "BMW F 800 GS Adventure (360 deg) - CONTRAST",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "phone at outlet",
+   "analysis": {
+    "json": "research/bmw-f900xr/references/sound-analysis/fs-724080.orders.json"
+   },
+   "listedIn": "research/bmw-f900xr/references/sound/RECORDINGS.json (summary only here)"
+  },
+  {
+   "slug": "fs-815139-kawasaki-versys650-start-stop",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/815139/",
+   "file": "research/sounds/raw/friends/fs-815139-kawasaki-versys650-start-stop/815139-hq.ogg",
+   "targetBike": "bmw-f900xr",
+   "relation": "T180 (contrast)",
+   "bike": "Kawasaki Versys 650 (2007)",
+   "engine": "649 cc parallel twin, 180 deg crank (180/540 firing)",
+   "exhaust": "stock (owner recording)",
+   "scenario": "start, idle, revs, stop (Tascam DR-05X)",
+   "durationS": 28.91,
+   "sampleRate": 48000,
+   "channels": 2,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"Kawasaki Versys 650cc '07 - Engine Work (Start / Stop)\" - https://freesound.org/s/815139/ (CC0 1.0)",
+   "qualityNotes": "Fast idle about 2190 rpm if the 18.2 Hz line is the cycle frequency (spectral line spacing 18.2 Hz); then k2 -9.5 and k6 -21 dB are the dips a 180 deg comb predicts. Octave not fully certain. Contrast: \"what a 180 deg twin sounds like\".",
+   "analysis": {
+    "json": "research/sounds/analysis/friends/fs-815139-kawasaki-versys650-start-stop.orders.json",
+    "script": "research/sounds/scripts/orders_multicyl.py",
+    "segments": [
+     {
+      "segmentS": [
+       18.5,
+       21.5
+      ],
+      "firingsPerCycle": 2,
+      "rpm": 2191,
+      "cycleHarmonics_dB": [
+       0.0,
+       -9.5,
+       -9.9,
+       -0.8,
+       -5.6,
+       -21.3,
+       -17.3,
+       -22.2
+      ],
+      "nonFiringOverFiring_dB": 1.6,
+      "centroid60_8k_Hz": 411,
+      "tilt_dB_re_60_200": {
+       "200-500": -7.5,
+       "500-1000": -10.4,
+       "1000-2000": -11.2,
+       "2000-4000": -15.0,
+       "4000-8000": -14.9
+      }
+     }
+    ]
+   },
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "wc-kawasaki-er5-start",
+   "source": "commons.wikimedia.org",
+   "url": "https://commons.wikimedia.org/wiki/File:Kawasaki_ER-5.oga",
+   "file": "research/sounds/raw/friends/wc-kawasaki-er5-start/file.oga",
+   "targetBike": "bmw-f900xr",
+   "relation": "T180? (contrast)",
+   "bike": "Kawasaki ER-5 (1997)",
+   "engine": "498 cc parallel twin (crank phasing not verified here)",
+   "exhaust": "not stated",
+   "scenario": "warm start-up and idle",
+   "durationS": 18.47,
+   "sampleRate": 44100,
+   "channels": 2,
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+   "shippableInApp": true,
+   "attribution": "\"Kawasaki ER-5\" - https://commons.wikimedia.org/wiki/File:Kawasaki_ER-5.oga (CC BY-SA 3.0); credit the uploader handle shown on the page (not copied here: no-personal-names rule); share-alike applies to derivatives",
+   "qualityNotes": "Idle 1561 rpm (if the comb lock is right): k2 -31 dB but k6 0 dB, so the 180 deg comb does not fit cleanly: inconclusive, contrast only.",
+   "analysis": {
+    "json": "research/sounds/analysis/friends/wc-kawasaki-er5-start.orders.json",
+    "script": "research/sounds/scripts/orders_multicyl.py",
+    "segments": [
+     {
+      "segmentS": [
+       12.0,
+       16.0
+      ],
+      "firingsPerCycle": 2,
+      "rpm": 1561,
+      "cycleHarmonics_dB": [
+       -31.7,
+       -31.4,
+       -10.1,
+       -21.1,
+       -21.4,
+       0.0,
+       -5.4,
+       -12.3
+      ],
+      "nonFiringOverFiring_dB": -4.4,
+      "centroid60_8k_Hz": 700,
+      "tilt_dB_re_60_200": {
+       "200-500": -6.7,
+       "500-1000": -4.2,
+       "1000-2000": -4.5,
+       "2000-4000": -8.7,
+       "4000-8000": -15.8
+      }
+     }
+    ]
+   },
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Wikimedia Commons original file"
+  },
+  {
+   "slug": "fs-429491-yamaha-mt09-triple-flyby",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/429491/",
+   "file": "research/sounds/raw/friends/fs-429491-yamaha-mt09-triple-flyby/429491-hq.ogg",
+   "targetBike": "bmw-f900xr",
+   "relation": "X (contrast, triple)",
+   "bike": "Yamaha MT-09 (FZ-09)",
+   "engine": "847 cc inline-3, 120 deg crank",
+   "exhaust": "not stated",
+   "scenario": "race-track fly-by, single bike",
+   "durationS": 24.65,
+   "sampleRate": 48000,
+   "channels": 2,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"Three cylinder motorcycle flyby\" - https://freesound.org/s/429491/ (CC0 1.0)",
+   "qualityNotes": "Contrast only (not a twin).",
+   "analysis": null,
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "fs-463842-bmw-r1200gs-idle-rev",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/463842/",
+   "file": null,
+   "targetBike": "bmw-f900xr",
+   "relation": "X (contrast, boxer)",
+   "bike": "BMW R 1200 GS",
+   "engine": "1170 cc boxer twin (360 deg firing)",
+   "exhaust": "not stated",
+   "scenario": "ignition, idle, revving",
+   "durationS": null,
+   "sampleRate": null,
+   "channels": null,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"motorcytle-idle-and-reving-BMW.aif\" - https://freesound.org/s/463842/ (CC0 1.0)",
+   "qualityNotes": "Contrast: BMW boxer, even firing. Not downloaded.",
+   "analysis": null,
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "not downloaded (link only)"
+  },
+  {
+   "slug": "fs-510227-suzuki-gixxer150-idle",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/510227/",
+   "file": "research/sounds/raw/friends/fs-510227-suzuki-gixxer150-idle/510227-hq.ogg",
+   "targetBike": "aprilia-sx125",
+   "relation": "S-small",
+   "bike": "Suzuki Gixxer 150",
+   "engine": "155 cc single, air-cooled SOHC 2V",
+   "exhaust": "not stated (stock)",
+   "scenario": "close idle (2 min), blips, on/off; MixPre-3 96 kHz, NTG2 shotgun",
+   "durationS": 119.37,
+   "sampleRate": 96000,
+   "channels": 2,
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "attribution": "\"Suzuki_Gixxer_150cc Engine_Close_Idle_Turn On_Off_acceleration.wav\" - https://freesound.org/s/510227/ (CC0 1.0)",
+   "qualityNotes": "Cleanest small-single close idle found (96 kHz, 2 min); idle about 2076 rpm. 2-valve air-cooled, so mechanical noise differs from the SX 125 (4V, liquid).",
+   "analysis": {
+    "json": "research/sounds/analysis/friends/fs-510227-suzuki-gixxer150-idle.orders.json",
+    "script": "research/sounds/scripts/orders_multicyl.py",
+    "segments": [
+     {
+      "segmentS": [
+       20.0,
+       24.0
+      ],
+      "firingsPerCycle": 1,
+      "rpm": 2076,
+      "cycleHarmonics_dB": [
+       -32.2,
+       -26.5,
+       0.0,
+       -17.6
+      ],
+      "nonFiringOverFiring_dB": -200.0,
+      "centroid60_8k_Hz": 162,
+      "tilt_dB_re_60_200": {
+       "200-500": -13.4,
+       "500-1000": -16.5,
+       "1000-2000": -20.0,
+       "2000-4000": -24.5,
+       "4000-8000": -28.6
+      }
+     }
+    ]
+   },
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "fs-156465",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/156465/",
+   "targetBike": "aprilia-sx125",
+   "relation": "S125",
+   "bike": "Yamaha YBR125 (2V air)",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "shippableInApp": true,
+   "qualityNotes": "short",
+   "listedIn": "research/aprilia-sx125/sound.json"
+  },
+  {
+   "slug": "fs-574325",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/574325/",
+   "targetBike": "aprilia-sx125",
+   "relation": "S125",
+   "bike": "Honda 125 (model not stated)",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "moving",
+   "listedIn": "research/aprilia-sx125/sound.json"
+  },
+  {
+   "slug": "fs-575651",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/575651/",
+   "targetBike": "aprilia-sx125",
+   "relation": "S125",
+   "bike": "Honda XR125 without muffler",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "open-header extreme",
+   "listedIn": "research/aprilia-sx125/sound.json"
+  },
+  {
+   "slug": "fs-331895",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/331895/",
+   "targetBike": "aprilia-sx125",
+   "relation": "S125",
+   "bike": "Rieju MRT 125 (2T or 4T unverified)",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "engine type unverified",
+   "listedIn": "research/aprilia-sx125/sound.json"
+  },
+  {
+   "slug": "fs-760506",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/760506/",
+   "targetBike": "aprilia-sx125",
+   "relation": "S125",
+   "bike": "KTM Duke 200, custom exhaust (4V liquid)",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "shippableInApp": false,
+   "qualityNotes": "closest engine type; NC: analysis only",
+   "listedIn": "research/aprilia-sx125/sound.json"
+  },
+  {
+   "slug": "fs-499236",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/499236/",
+   "targetBike": "aprilia-sx125",
+   "relation": "S125",
+   "bike": "Yamaha YBR125 long idle",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "98 s steady idle (in RECORDINGS.json)",
+   "listedIn": "research/sounds/RECORDINGS.json"
+  },
+  {
+   "slug": "fs-368214-yamaha-mt03-660-passby",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/368214/",
+   "file": "research/sounds/raw/friends/fs-368214-yamaha-mt03-660-passby/368214-hq.ogg",
+   "targetBike": "husqvarna-sm610ie",
+   "relation": "S-big",
+   "bike": "Yamaha MT-03 (2006-14, XT660 engine)",
+   "engine": "660 cc single, liquid-cooled SOHC 4V",
+   "exhaust": "not stated",
+   "scenario": "pass-by, Tascam DR-40 XY",
+   "durationS": 9.77,
+   "sampleRate": 44100,
+   "channels": 2,
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+   "shippableInApp": true,
+   "attribution": "\"Motorcycle passing by (Yamaha MT-03) 8\" - https://freesound.org/s/368214/ (CC BY 3.0); credit the uploader handle shown on the page (not copied here: no-personal-names rule)",
+   "qualityNotes": "Liquid-cooled 4-valve 660 single on the road: closest engine class to the SM 610 found with a free licence. Short pass-by (9.8 s); not order-analysed.",
+   "analysis": null,
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "fs-192399-yamaha-yz450f-jumping",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/192399/",
+   "file": "research/sounds/raw/friends/fs-192399-yamaha-yz450f-jumping/192399-hq.ogg",
+   "targetBike": "husqvarna-sm610ie",
+   "relation": "S-big (race)",
+   "bike": "Yamaha YZ450F (year not stated)",
+   "engine": "450 cc single, liquid-cooled DOHC (4V or 5V by year)",
+   "exhaust": "not stated (MX)",
+   "scenario": "MX track, jump (7.4 s)",
+   "durationS": 7.45,
+   "sampleRate": 44100,
+   "channels": 2,
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "shippableInApp": true,
+   "attribution": "\"YZ450F-Jumping.mp3\" - https://freesound.org/s/192399/ (CC BY 4.0); credit the uploader handle shown on the page (not copied here: no-personal-names rule)",
+   "qualityNotes": "Open MX single at high rpm; texture only.",
+   "analysis": null,
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "Freesound public HQ preview (OGG), no login"
+  },
+  {
+   "slug": "fs-653314-bmw-g650gs-running",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/653314/",
+   "file": null,
+   "targetBike": "husqvarna-sm610ie",
+   "relation": "S-big",
+   "bike": "BMW \"GS Adventure Series 650cc\" (G 650 GS-class 652 cc single, unverified)",
+   "engine": "652 cc single, 4V (if G 650 GS)",
+   "exhaust": "not stated",
+   "scenario": "running in a garage (Zoom H6 + boom); also fs-653313 starting",
+   "durationS": null,
+   "sampleRate": null,
+   "channels": null,
+   "licence": "CC BY-NC 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+   "shippableInApp": false,
+   "attribution": "\"BMW GS Adventure Series 650cc running.wav\" - https://freesound.org/s/653314/ (CC BY-NC 4.0); credit the uploader handle shown on the page (not copied here: no-personal-names rule)",
+   "qualityNotes": "Non-commercial: analysis only. Garage reverberation. Not downloaded.",
+   "analysis": null,
+   "listedIn": "this file (new, 2026-12-17)",
+   "downloadedVariant": "not downloaded (link only)"
+  },
+  {
+   "slug": "fs-499265",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/499265/",
+   "targetBike": "husqvarna-sm610ie",
+   "relation": "S-big",
+   "bike": "BMW F650GS (652 cc Rotax 4V single if 2000-07)",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "in RECORDINGS.json",
+   "listedIn": "research/sounds/RECORDINGS.json"
+  },
+  {
+   "slug": "fs-671044",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/671044/",
+   "targetBike": "husqvarna-sm610ie",
+   "relation": "S-big",
+   "bike": "Suzuki DR-Z400S (4V liquid single)",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "in RECORDINGS.json",
+   "listedIn": "research/sounds/RECORDINGS.json"
+  },
+  {
+   "slug": "fs-361407",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/361407/",
+   "targetBike": "husqvarna-sm610ie",
+   "relation": "S-big",
+   "bike": "Honda CRF250 + LeoVince (onboard)",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "only free aftermarket-can single; in RECORDINGS.json",
+   "listedIn": "research/sounds/RECORDINGS.json"
+  },
+  {
+   "slug": "fs-815156",
+   "source": "freesound.org",
+   "url": "https://freesound.org/s/815156/",
+   "targetBike": "husqvarna-sm610ie",
+   "relation": "S-big",
+   "bike": "Polish Supermoto Championship (mixed 450 race singles)",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "shippableInApp": true,
+   "qualityNotes": "ambience; in RECORDINGS.json",
+   "listedIn": "research/sounds/RECORDINGS.json"
+  }
+ ]
+}

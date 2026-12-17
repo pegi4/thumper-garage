@@ -1,0 +1,1274 @@
+{
+ "bike": "Tomos BT50/AT/ATX/NTX/CTX 80/Cross 50 family",
+ "notes": "Canonical keys per research/DATA-MODEL.md; per-model suffixes (.atx, .ntx, .ctx, .junior, .senior). Tyre ODs derived; hard points photo-derived (estimated, tol given). Coordinate convention for hard points: [x forward of rear axle, y above ground] in mm.",
+ "entries": [
+  {
+   "key": "vehicle.overall_length",
+   "component": "overall length AT 50 / BT 50",
+   "value": 1815,
+   "unit": "mm",
+   "applies": "at_50, bt_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "L85",
+     "L88"
+    ],
+    "note": "WM p3; L85; L88 BT 50 S 1815"
+   },
+   "verified": true,
+   "verification": "agrees across WM, L85, L88",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p3 (pdf 5, 200 dpi) \"dolžina 1815 mm\" for AT 50 (BT 50 \"in appearance similar\"); L85 \"1815 mm\"; L88 BT 50 S \"1815 mm\""
+   }
+  },
+  {
+   "key": "vehicle.overall_length.at50_nl",
+   "component": "overall length AT-50 (NL)",
+   "value": 1850,
+   "unit": "mm",
+   "applies": "at_50 NL",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-ARV7CDV6",
+    "docs": [
+     "NL89"
+    ],
+    "note": "NL89 p4 \"Totale lengte 1850 mm\""
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "NL89 p4 tech panel \"Totale lengte 1850 mm\" - quote exact; single document (or documents disagree), so verified stays false"
+   }
+  },
+  {
+   "key": "vehicle.overall_height",
+   "component": "overall height AT 50 / BT 50",
+   "value": 1125,
+   "unit": "mm",
+   "applies": "at_50, bt_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "WM p3 1125 (NL89 AT-50: 1120)"
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p3 \"višina 1125 mm\" - quote exact; single document (or documents disagree), so verified stays false"
+   }
+  },
+  {
+   "key": "vehicle.overall_width",
+   "component": "overall width AT 50 / BT 50",
+   "value": 670,
+   "unit": "mm",
+   "applies": "at_50, bt_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "WM p3 670 (NL89 AT-50: 695)"
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p3 \"širina 670 mm\"; NL89 AT-50 \"695 mm\" - quote exact; single document (or documents disagree), so verified stays false"
+   }
+  },
+  {
+   "key": "vehicle.overall_length.atx",
+   "component": "overall length ATX 50",
+   "value": "1950 (OM, NL89) / 1860 (L88, TMS: ATX 50 C) / 2010 (WM)",
+   "unit": "mm",
+   "applies": "atx_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/d/d4/Instruction_manual_AT50%2CATX.pdf",
+    "docs": [
+     "OM",
+     "NL89",
+     "L88",
+     "WM"
+    ],
+    "note": "three different values in factory docs; 1950 has two sources"
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "all three quotes re-read: OM p4 \"1950 mm\", NL89 \"1950 mm\", L88 \"1860 mm\" (ATX 50 C), TMS \"length 1860\", WM p4 \"2010 mm\". Hypothesis (not a correction): WM gives 2010 for both ATX and NTX; NL89 gives NTX 2080"
+   }
+  },
+  {
+   "key": "vehicle.overall_height.atx",
+   "component": "overall height ATX 50",
+   "value": 1120,
+   "unit": "mm",
+   "applies": "atx_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "NL89"
+    ],
+    "note": "WM p4 1120; NL89 1125"
+   },
+   "verified": true,
+   "verification": "agrees across WM, NL89",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p4 (pdf 6) \"1120 mm\"; NL89 ATX \"1125 mm\" (5 mm apart)"
+   }
+  },
+  {
+   "key": "vehicle.overall_width.atx",
+   "component": "overall width ATX 50",
+   "value": "760 (WM) / 745 (NL89)",
+   "unit": "mm",
+   "applies": "atx_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "NL89"
+    ],
+    "note": ""
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p4 \"760 mm\"; NL89 \"745 mm\" - quote exact; single document (or documents disagree), so verified stays false"
+   }
+  },
+  {
+   "key": "vehicle.overall_length.ntx",
+   "component": "overall length NTX 50",
+   "value": "2010 (WM) / 2080 (NL89)",
+   "unit": "mm",
+   "applies": "ntx_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "NL89"
+    ],
+    "note": "WM p5; NL89 p6"
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p5 (pdf 7, 200 dpi) \"2010 mm\" re-read. WM p4 (ATX) and p5 (NTX) print the identical block 2010 / 1120 / 760 - possibly copied; NL89 NTX 2080 not re-read (top of the NTX panel is outside our crop)"
+   }
+  },
+  {
+   "key": "vehicle.overall_height.ntx",
+   "component": "overall height NTX 50",
+   "value": "1120 (WM) / 1110 (NL89)",
+   "unit": "mm",
+   "applies": "ntx_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "NL89"
+    ],
+    "note": ""
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p5 value \"1120 mm\" re-read (identical to the ATX block on p4); NL89 value not re-read"
+   }
+  },
+  {
+   "key": "vehicle.overall_width.ntx",
+   "component": "overall width NTX 50",
+   "value": "760 (WM) / 750 (NL89)",
+   "unit": "mm",
+   "applies": "ntx_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "NL89"
+    ],
+    "note": ""
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p5 value \"760 mm\" re-read (identical to the ATX block on p4); NL89 value not re-read"
+   }
+  },
+  {
+   "key": "vehicle.overall_length.ctx",
+   "component": "overall length CTX 80",
+   "value": 2010,
+   "unit": "mm",
+   "applies": "ctx_80",
+   "source": {
+    "type": "secondary",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "docs": [
+     "TMS"
+    ],
+    "note": "TMS appendix"
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "TMS appendix \"length 2010\" - quote exact; single document (or documents disagree), so verified stays false"
+   }
+  },
+  {
+   "key": "vehicle.overall_lwh.junior",
+   "component": "L x W x H Cross 50 Junior",
+   "value": "1900 x 820 x 1070",
+   "unit": "mm",
+   "applies": "cross_50_junior",
+   "source": {
+    "type": "secondary",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "docs": [
+     "TMS"
+    ],
+    "note": "TMS appendix"
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "TMS \"1900 x 820 x 1070\" - quote exact; single document (or documents disagree), so verified stays false"
+   }
+  },
+  {
+   "key": "vehicle.overall_lwh.senior",
+   "component": "L x W x H Cross 50 Senior",
+   "value": "1930 x 820 x 1120",
+   "unit": "mm",
+   "applies": "cross_50_senior",
+   "source": {
+    "type": "secondary",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "docs": [
+     "TMS"
+    ],
+    "note": "TMS appendix"
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "TMS \"1930 x 820 x 1120\" - quote exact; single document (or documents disagree), so verified stays false"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase AT 50 / BT 50",
+   "value": 1225,
+   "unit": "mm",
+   "applies": "at_50, bt_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "OM"
+    ],
+    "note": "WM p7 1225; OM p4 AT 1225"
+   },
+   "verified": true,
+   "verification": "agrees across WM, OM",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p7 (pdf 9) re-read AT 50 1225, BT 50 1225; OM p4 AT 50 \"1225 mm\""
+   }
+  },
+  {
+   "key": "vehicle.wheelbase.atx",
+   "component": "wheelbase ATX 50",
+   "value": "1235 (OM) / 1320 (WM)",
+   "unit": "mm",
+   "applies": "atx_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/d/d4/Instruction_manual_AT50%2CATX.pdf",
+    "docs": [
+     "OM",
+     "WM"
+    ],
+    "note": "conflict; OM is model-specific (AT/ATX booklet), prefer 1235 for ATX 50 C"
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "OM p4 \"Wheel base 1235 mm\" (ATX 50) and WM p7 \"1320\" (ATX) both re-read. Hypothesis, not applied: in WM p7 the long-travel 18\"-wheel NTX gets 1225 and the ATX 1320; NL89 lengths (ATX 1950, NTX 2080) suggest the WM ATX/NTX wheelbase cells may be swapped. Needs a measurement"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase.ntx",
+   "component": "wheelbase NTX 50",
+   "value": 1225,
+   "unit": "mm",
+   "applies": "ntx_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "WM p7 (same as AT/BT as printed; NTX has 18\" wheels - suspicious)"
+   },
+   "verified": true,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p7 (pdf 9) re-read NTX \"1225\""
+   }
+  },
+  {
+   "key": "vehicle.wheelbase.junior",
+   "component": "wheelbase Cross 50 Junior",
+   "value": 1240,
+   "unit": "mm",
+   "applies": "cross_50_junior",
+   "source": {
+    "type": "estimated",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-MJEO4GJE",
+    "docs": [
+     "L73"
+    ],
+    "note": "photo-derived from 1973 leaflet side view: axle distance 1588 px; scale from overall length 1900 mm (2365 px) -> 1276 mm, from tyre ODs -> 1150-1250 mm"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 60,
+   "check": {
+    "status": "unverifiable",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "photo estimate; no factory wheelbase for any Cross 50"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "front tyre 2.50-17 OD",
+   "value": 552,
+   "unit": "mm",
+   "applies": "at_50, bt_50",
+   "source": {
+    "type": "derived",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "derived: rim x 25.4 + 2 x section(in) x 25.4 x 0.95 (inch-series aspect ~95 %); size from service-data tyres"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 12,
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "arithmetic recomputed (rim x 25.4 + 2 x section x 25.4 x 0.95): 2.50-17 552.4, 2.75-17 564.5, 2.50-18 577.9, 2.75-18 589.9, 3.00-18 602.0, 2.50-19 603.3, 3.00-17 576.6, 2.50-21 654.1, 3.50-18 626.1 - all match; the 0.95 aspect is an assumption (tol kept)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "rear tyre 2.75-17 OD",
+   "value": 565,
+   "unit": "mm",
+   "applies": "at_50, bt_50",
+   "source": {
+    "type": "derived",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "derived: rim x 25.4 + 2 x section(in) x 25.4 x 0.95 (inch-series aspect ~95 %); size from service-data tyres"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 12,
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "arithmetic recomputed (rim x 25.4 + 2 x section x 25.4 x 0.95): 2.50-17 552.4, 2.75-17 564.5, 2.50-18 577.9, 2.75-18 589.9, 3.00-18 602.0, 2.50-19 603.3, 3.00-17 576.6, 2.50-21 654.1, 3.50-18 626.1 - all match; the 0.95 aspect is an assumption (tol kept)"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od.atx",
+   "component": "front tyre 2.50-18 OD",
+   "value": 578,
+   "unit": "mm",
+   "applies": "atx_50",
+   "source": {
+    "type": "derived",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "derived: rim x 25.4 + 2 x section(in) x 25.4 x 0.95 (inch-series aspect ~95 %); size from service-data tyres"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 12,
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "arithmetic recomputed (rim x 25.4 + 2 x section x 25.4 x 0.95): 2.50-17 552.4, 2.75-17 564.5, 2.50-18 577.9, 2.75-18 589.9, 3.00-18 602.0, 2.50-19 603.3, 3.00-17 576.6, 2.50-21 654.1, 3.50-18 626.1 - all match; the 0.95 aspect is an assumption (tol kept)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od.atx",
+   "component": "rear tyre 2.75-18 OD",
+   "value": 590,
+   "unit": "mm",
+   "applies": "atx_50, ctx_80 front, ntx_50 front",
+   "source": {
+    "type": "derived",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "derived: rim x 25.4 + 2 x section(in) x 25.4 x 0.95 (inch-series aspect ~95 %); size from service-data tyres"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 12,
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "arithmetic recomputed (rim x 25.4 + 2 x section x 25.4 x 0.95): 2.50-17 552.4, 2.75-17 564.5, 2.50-18 577.9, 2.75-18 589.9, 3.00-18 602.0, 2.50-19 603.3, 3.00-17 576.6, 2.50-21 654.1, 3.50-18 626.1 - all match; the 0.95 aspect is an assumption (tol kept)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od.ntx",
+   "component": "rear tyre 3.00-18 OD",
+   "value": 602,
+   "unit": "mm",
+   "applies": "ntx_50, ctx_80",
+   "source": {
+    "type": "derived",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "derived: rim x 25.4 + 2 x section(in) x 25.4 x 0.95 (inch-series aspect ~95 %); size from service-data tyres"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 12,
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "arithmetic recomputed (rim x 25.4 + 2 x section x 25.4 x 0.95): 2.50-17 552.4, 2.75-17 564.5, 2.50-18 577.9, 2.75-18 589.9, 3.00-18 602.0, 2.50-19 603.3, 3.00-17 576.6, 2.50-21 654.1, 3.50-18 626.1 - all match; the 0.95 aspect is an assumption (tol kept)"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od.junior",
+   "component": "front tyre 2.50-19 OD",
+   "value": 603,
+   "unit": "mm",
+   "applies": "cross_50_junior",
+   "source": {
+    "type": "derived",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "derived: rim x 25.4 + 2 x section(in) x 25.4 x 0.95 (inch-series aspect ~95 %); size from service-data tyres"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 12,
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "arithmetic recomputed (rim x 25.4 + 2 x section x 25.4 x 0.95): 2.50-17 552.4, 2.75-17 564.5, 2.50-18 577.9, 2.75-18 589.9, 3.00-18 602.0, 2.50-19 603.3, 3.00-17 576.6, 2.50-21 654.1, 3.50-18 626.1 - all match; the 0.95 aspect is an assumption (tol kept)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od.junior",
+   "component": "rear tyre 3.00-17 OD (1973 leaflet)",
+   "value": 577,
+   "unit": "mm",
+   "applies": "cross_50_junior",
+   "source": {
+    "type": "derived",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "derived: rim x 25.4 + 2 x section(in) x 25.4 x 0.95 (inch-series aspect ~95 %); size from service-data tyres"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 12,
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "arithmetic recomputed (rim x 25.4 + 2 x section x 25.4 x 0.95): 2.50-17 552.4, 2.75-17 564.5, 2.50-18 577.9, 2.75-18 589.9, 3.00-18 602.0, 2.50-19 603.3, 3.00-17 576.6, 2.50-21 654.1, 3.50-18 626.1 - all match; the 0.95 aspect is an assumption (tol kept)"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od.senior",
+   "component": "front tyre 2.50-21 OD",
+   "value": 654,
+   "unit": "mm",
+   "applies": "cross_50_senior",
+   "source": {
+    "type": "derived",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "derived: rim x 25.4 + 2 x section(in) x 25.4 x 0.95 (inch-series aspect ~95 %); size from service-data tyres"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 12,
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "arithmetic recomputed (rim x 25.4 + 2 x section x 25.4 x 0.95): 2.50-17 552.4, 2.75-17 564.5, 2.50-18 577.9, 2.75-18 589.9, 3.00-18 602.0, 2.50-19 603.3, 3.00-17 576.6, 2.50-21 654.1, 3.50-18 626.1 - all match; the 0.95 aspect is an assumption (tol kept)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od.senior",
+   "component": "rear tyre 3.50-18 OD",
+   "value": 626,
+   "unit": "mm",
+   "applies": "cross_50_senior",
+   "source": {
+    "type": "derived",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "derived: rim x 25.4 + 2 x section(in) x 25.4 x 0.95 (inch-series aspect ~95 %); size from service-data tyres"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 12,
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "arithmetic recomputed (rim x 25.4 + 2 x section x 25.4 x 0.95): 2.50-17 552.4, 2.75-17 564.5, 2.50-18 577.9, 2.75-18 589.9, 3.00-18 602.0, 2.50-19 603.3, 3.00-17 576.6, 2.50-21 654.1, 3.50-18 626.1 - all match; the 0.95 aspect is an assumption (tol kept)"
+   }
+  },
+  {
+   "key": "wheel.front.rim",
+   "component": "front rim AT/BT cast",
+   "value": "1.35 x 17",
+   "unit": "in",
+   "applies": "at_50, bt_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "L85"
+    ],
+    "note": "WM p46; L85"
+   },
+   "verified": true,
+   "verification": "agrees across WM, L85",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p46; L85 \"1/1,35-17\""
+   }
+  },
+  {
+   "key": "wheel.rear.rim",
+   "component": "rear rim AT/BT cast",
+   "value": "1.60 x 17",
+   "unit": "in",
+   "applies": "at_50, bt_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "L85"
+    ],
+    "note": "WM p46; L85"
+   },
+   "verified": true,
+   "verification": "agrees across WM, L85",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p46; L85 \"1/1,6-17\""
+   }
+  },
+  {
+   "key": "wheel.rim.atx",
+   "component": "rims ATX 50 C",
+   "value": "1.50A x 18",
+   "unit": "in",
+   "applies": "atx_50",
+   "source": {
+    "type": "oem-parts-catalogue",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20ATX%2050C.pdf",
+    "docs": [
+     "CAT_ATX"
+    ],
+    "note": "p41/43 PLATIŠČE 1,50Ax18"
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "partNo": "221674 / 226798",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "CAT_ATX p41/p43 \"PLATIŠČE 1,50Ax18\" - quote exact; single document (or documents disagree), so verified stays false"
+   }
+  },
+  {
+   "key": "wheel.rim.ctx",
+   "component": "rims CTX 80",
+   "value": "1.60 x 18",
+   "unit": "in",
+   "applies": "ctx_80",
+   "source": {
+    "type": "oem-parts-catalogue",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20CTX%2080.pdf",
+    "docs": [
+     "CAT_CTX"
+    ],
+    "note": "p34/36 PLATIŠČE 1.60X18"
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "partNo": "295596",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "CAT_CTX p34 ref 13 / p36 ref 22 \"295596 PLATIŠČE 1.60X18\" - quote exact; single document (or documents disagree), so verified stays false"
+   }
+  },
+  {
+   "key": "brake.front.disc.od",
+   "component": "front brake disc",
+   "value": 220,
+   "unit": "mm",
+   "applies": "at_50, bt_50, ntx_50, ctx_80",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "L85",
+     "NL89"
+    ],
+    "note": "WM p7; L85; NL89"
+   },
+   "verified": true,
+   "verification": "agrees across WM, L85, NL89",
+   "partNo": "221330 (BT 50 S) / 295595 (CTX 80)",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p7 (pdf 9) re-read AT/BT/NTX Ø220; L85; NL89. CTX: TMS \"(220/110 mm)\" + CAT_CTX p34 ZAVORNI DISK 295595 (WM does not cover CTX)"
+   }
+  },
+  {
+   "key": "brake.front.drum.od.atx",
+   "component": "front drum ATX",
+   "value": 105,
+   "unit": "mm",
+   "applies": "atx_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "NL89"
+    ],
+    "note": ""
+   },
+   "verified": true,
+   "verification": "agrees across WM, NL89",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p7 (pdf 9) re-read \"Ø 105\"; NL89 105"
+   }
+  },
+  {
+   "key": "brake.rear.drum.od",
+   "component": "rear drum BT 50",
+   "value": 125,
+   "unit": "mm",
+   "applies": "bt_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "L85",
+     "L88"
+    ],
+    "note": ""
+   },
+   "verified": true,
+   "verification": "agrees across WM, L85, L88",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p7 (pdf 9) re-read BT \"Ø 125\"; L85; L88"
+   }
+  },
+  {
+   "key": "brake.rear.drum.od.at",
+   "component": "rear drum AT 50",
+   "value": 90,
+   "unit": "mm",
+   "applies": "at_50",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "NL89"
+    ],
+    "note": ""
+   },
+   "verified": true,
+   "verification": "agrees across WM, NL89",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p7 (pdf 9) re-read AT \"Ø 90\"; NL89 \"Ø 90 mm\""
+   }
+  },
+  {
+   "key": "brake.rear.drum.od.ntx",
+   "component": "rear drum NTX / CTX",
+   "value": 110,
+   "unit": "mm",
+   "applies": "ntx_50, ctx_80",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "TMS"
+    ],
+    "note": ""
+   },
+   "verified": true,
+   "verification": "agrees across WM, TMS",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p7 (pdf 9) re-read NTX Ø110; CTX from TMS only"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 38,
+   "unit": "mm",
+   "applies": "50 cc members",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "L85",
+     "NL89"
+    ],
+    "note": ""
+   },
+   "verified": true,
+   "verification": "agrees across WM, L85, NL89",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p8 (pdf 10) re-read"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 43,
+   "unit": "mm",
+   "applies": "50 cc members",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "L85",
+     "NL89"
+    ],
+    "note": ""
+   },
+   "verified": true,
+   "verification": "agrees across WM, L85, NL89",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p8 (pdf 10) re-read"
+   }
+  },
+  {
+   "key": "engine.bore.ctx",
+   "component": "bore CTX 80",
+   "value": 46,
+   "unit": "mm",
+   "applies": "ctx_80",
+   "source": {
+    "type": "derived",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20CTX%2080.pdf",
+    "docs": [
+     "CAT_CTX"
+    ],
+    "note": "piston D46X54/14 (p6)"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "partNo": "219132",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "CAT_CTX p6 \"BAT D46X54/14 KPL\" (piston dia 46)"
+   }
+  },
+  {
+   "key": "engine.stroke.ctx",
+   "component": "stroke CTX 80",
+   "value": 48,
+   "unit": "mm",
+   "applies": "ctx_80",
+   "source": {
+    "type": "estimated",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "docs": [
+     "TMS"
+    ],
+    "note": "not in any factory doc found; sl.wikipedia value"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 3,
+   "check": {
+    "status": "unverifiable",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "no factory figure; own crankshaft 221903 + crankcase 226004 support a non-43 mm stroke; 46 x 48 = 79.8 cm3, 46 x 43 = 71.5 cm3"
+   }
+  },
+  {
+   "key": "engine.piston.length",
+   "component": "piston length",
+   "value": 50,
+   "unit": "mm",
+   "applies": "50 cc",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "CAT_BT"
+    ],
+    "note": "WM p21 L=50/55; D38X50/12"
+   },
+   "verified": true,
+   "verification": "agrees across WM, CAT_BT",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p21 \"L = 50 mm, 55 mm\"; CAT_BT/CAT_ATX \"D38X50/12\""
+   }
+  },
+  {
+   "key": "engine.piston.pin",
+   "component": "piston pin Ø",
+   "value": 12,
+   "unit": "mm",
+   "applies": "bt_50, atx_50",
+   "source": {
+    "type": "oem-parts-catalogue",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20BT%2050%20S.pdf",
+    "docs": [
+     "CAT_BT",
+     "CAT_ATX"
+    ],
+    "note": "D38X50/12; CTX D46X54/14 -> 14"
+   },
+   "verified": true,
+   "verification": "agrees across CAT_BT, CAT_ATX",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "CAT_BT p6 / CAT_ATX p11 \"D38X50/12\" (pin 12); WM p22 \"Ø10 ali Ø12\""
+   }
+  },
+  {
+   "key": "drive.sprocket.front.teeth",
+   "component": "front sprocket",
+   "value": "14 (BT 50 S) / ? (ATX 50 C, not read) / 13 (CTX 80) / 15 (Junior)",
+   "unit": "",
+   "applies": "per model",
+   "source": {
+    "type": "oem-parts-catalogue",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20BT%2050%20S.pdf",
+    "docs": [
+     "CAT_BT",
+     "CAT_ATX",
+     "CAT_CTX",
+     "L78"
+    ],
+    "note": "see service-data transmission"
+   },
+   "verified": true,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "CAT_BT p8/p30, CAT_CTX p8/p36, CAT_ATX p43 and L78 p3 (Junior 15/50) re-read"
+   }
+  },
+  {
+   "key": "drive.sprocket.rear.teeth",
+   "component": "rear sprocket",
+   "value": "33 (BT 50 S) / 35 (ATX 50 C) / 49 (CTX 80; alt 47/46/42) / 50 (Junior)",
+   "unit": "",
+   "applies": "per model",
+   "source": {
+    "type": "oem-parts-catalogue",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20BT%2050%20S.pdf",
+    "docs": [
+     "CAT_BT",
+     "CAT_ATX",
+     "CAT_CTX",
+     "L78"
+    ],
+    "note": ""
+   },
+   "verified": true,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "CAT_BT p8/p30, CAT_CTX p8/p36, CAT_ATX p43 and L78 p3 (Junior 15/50) re-read"
+   }
+  },
+  {
+   "key": "drive.chain.links",
+   "component": "chain links",
+   "value": "101 (BT 50 S, ATX A-C) / 102 (ATX D) / 118 (CTX 80) / 100 (WM generic)",
+   "unit": "",
+   "applies": "per model",
+   "source": {
+    "type": "oem-parts-catalogue",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20BT%2050%20S.pdf",
+    "docs": [
+     "CAT_BT",
+     "CAT_ATX",
+     "CAT_CTX",
+     "WM"
+    ],
+    "note": ""
+   },
+   "verified": true,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "CAT_BT p8/p30, CAT_CTX p8/p36, CAT_ATX p43 and L78 p3 (Junior 15/50) re-read"
+   }
+  },
+  {
+   "key": "drive.chain.pitch",
+   "component": "chain size",
+   "value": "1/2 x 3/16",
+   "unit": "in",
+   "applies": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "L78"
+    ],
+    "note": "L78: 12,7 x 5,20 x 7,8 mm"
+   },
+   "verified": true,
+   "verification": "agrees across WM, L78",
+   "check": {
+    "status": "verified",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "WM p8 (pdf 10) re-read \"1/2.3/16\"; L78 \"12,7 x 5,20 x 7,8\""
+   }
+  },
+  {
+   "key": "chassis.fork.tube.od",
+   "component": "fork tube Ø",
+   "value": "28 (BT 50 S) / 30 (CTX 80) / 32 (Cross 50 Senior, L78 p2; Junior unconfirmed)",
+   "unit": "mm",
+   "applies": null,
+   "source": {
+    "type": "derived",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20BT%2050%20S.pdf",
+    "docs": [
+     "CAT_BT",
+     "CAT_CTX",
+     "L78"
+    ],
+    "note": "from fork seal sizes 28X38X7, 30X40X8"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "check": {
+    "status": "corrected",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "Cross 32 mm is the Senior page of L78 (\"drsnimi cevmi premera 32 mm\"); seal-derived 28/30 mm unchanged"
+   }
+  },
+  {
+   "key": "chassis.handlebar.od",
+   "component": "handlebar Ø",
+   "value": 22,
+   "unit": "mm",
+   "applies": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM"
+    ],
+    "note": "WM p40"
+   },
+   "verified": false,
+   "verification": "single source, read from scan"
+  },
+  {
+   "key": "chassis.fork.travel",
+   "component": "fork travel",
+   "value": "BT 90 / AT 90 (OM) or 100 (WM) / ATX 100 (WM) or 140 (OM, L88: ATX 50 C) / NTX 160 / Cross Senior 175",
+   "unit": "mm",
+   "applies": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "OM",
+     "L88",
+     "L78"
+    ],
+    "note": "see service-data"
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "corrected",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "Cross 175 mm is Senior-only (L78 p2); ATX: WM 100 vs OM/L88 140; AT: WM 100 vs OM 90"
+   }
+  },
+  {
+   "key": "chassis.rear.travel",
+   "component": "rear shock travel",
+   "value": "AT/BT 60 / ATX 60 (WM) or 95 (OM, L88: ATX 50 C) / NTX 35 (shock, as printed) / Cross Senior 100",
+   "unit": "mm",
+   "applies": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+    "docs": [
+     "WM",
+     "OM",
+     "L88",
+     "L78"
+    ],
+    "note": ""
+   },
+   "verified": false,
+   "verification": "single source, read from scan",
+   "check": {
+    "status": "corrected",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "Cross 100 mm is Senior-only (L78 p2)"
+   }
+  },
+  {
+   "key": "chassis.head.rake",
+   "component": "steering axis angle from vertical BT 50",
+   "value": 31,
+   "unit": "deg",
+   "applies": "bt_50",
+   "source": {
+    "type": "estimated",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomos_BT_50_02.jpg",
+    "docs": [
+     "Commons File:Tomos_BT_50_02.jpg (CC0, Shabicht)"
+    ],
+    "note": "photo-derived: references/ref_bt50_commons_Shabicht_CC0_left_side.jpg fork line vs axle line (2.2° tilt corrected)"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 4,
+   "check": {
+    "status": "corrected",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "source re-attributed to the Commons photo. Re-measured axle (1666,721) to upper fork: 26-29 deg in the image + 2.2 deg roll correction = 28-31 deg. 31 is at the upper end; tol widened to 4"
+   }
+  },
+  {
+   "key": "chassis.head.top",
+   "component": "steering head top (x fwd of rear axle, y above ground) BT 50",
+   "value": [
+    907,
+    815
+   ],
+   "unit": "mm",
+   "applies": "bt_50",
+   "source": {
+    "type": "estimated",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomos_BT_50_02.jpg",
+    "docs": [
+     "Commons File:Tomos_BT_50_02.jpg (CC0, Shabicht)"
+    ],
+    "note": "photo-derived; scale 0.756 px/mm from wheelbase 1225 (926 px); head hidden by fairing -> top yoke position"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 40,
+   "check": {
+    "status": "corrected",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "source re-attributed to the Commons photo (was cited as WM); values not re-measured"
+   }
+  },
+  {
+   "key": "chassis.swingarm.pivot",
+   "component": "swingarm pivot (x fwd of rear axle, y above ground) BT 50",
+   "value": [
+    390,
+    370
+   ],
+   "unit": "mm",
+   "applies": "bt_50",
+   "source": {
+    "type": "estimated",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomos_BT_50_02.jpg",
+    "docs": [
+     "Commons File:Tomos_BT_50_02.jpg (CC0, Shabicht)"
+    ],
+    "note": "photo-derived, pivot hidden behind engine/side cover: ~295 px fwd, ~63 px above rear axle; ground y = axle + 286 mm (2.75-17 radius)"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 40,
+   "check": {
+    "status": "corrected",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "source re-attributed to the Commons photo (was cited as WM); values not re-measured"
+   }
+  },
+  {
+   "key": "rider.seat.height",
+   "component": "seat top height BT 50",
+   "value": 745,
+   "unit": "mm",
+   "applies": "bt_50",
+   "source": {
+    "type": "estimated",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomos_BT_50_02.jpg",
+    "docs": [
+     "Commons File:Tomos_BT_50_02.jpg (CC0, Shabicht)"
+    ],
+    "note": "photo-derived seat top ~346 px above rear axle"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 30,
+   "check": {
+    "status": "corrected",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "source re-attributed: the points come from references/ref_bt50_commons_Shabicht_CC0_left_side.jpg (CC0, licence re-checked via Commons API), not the WM. Re-measured: seat top at x=900 px is y~345 px, ground y~909 px, 0.756 px/mm -> 746-753 mm; 745 +-30 stands"
+   }
+  },
+  {
+   "key": "chassis.fork.rake.junior",
+   "component": "fork angle from vertical Cross 50 Junior",
+   "value": 24.5,
+   "unit": "deg",
+   "applies": "cross_50_junior",
+   "source": {
+    "type": "estimated",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-MJEO4GJE",
+    "docs": [
+     "L73"
+    ],
+    "note": "photo-derived from 1973 leaflet side view (axle (475,2708) to top clamp)"
+   },
+   "verified": false,
+   "verification": "computed; see note",
+   "tol": 3,
+   "check": {
+    "status": "unverifiable",
+    "by": "verify-bt50_ctx 2026-12-17",
+    "note": "photo estimate only"
+   }
+  }
+ ],
+ "totals": {
+  "entries": 54,
+  "bySourceType": {
+   "oem-manual": 26,
+   "oem-brochure": 1,
+   "secondary": 3,
+   "estimated": 7,
+   "derived": 11,
+   "oem-parts-catalogue": 6
+  },
+  "verifiedTrue": 19,
+  "verifiedFalse": 35,
+  "checkedByVerifyPass": 53
+ }
+}

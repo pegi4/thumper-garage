@@ -1,0 +1,641 @@
+{
+ "bike": "Aprilia SX 125 (4T, 2018-on)",
+ "notFound": "No freely licensed recording of an Aprilia SX 125 / RX 125 4T (or the shared RS/Tuono 125 / Derbi 125 4T engine) on Freesound (searched aprilia, aprilia rs/rx/sx, rs4, derbi, derbi senda, supermoto 125, motard, 125cc 4 stroke ...). Wikimedia Commons: none found. YouTube: walk-around / exhaust comparison videos exist (links only, not downloaded).",
+ "engineForSound": {
+  "cylinders": 1,
+  "cycle": "4-stroke",
+  "firingIntervalDeg": 720,
+  "crank": "single-throw, plain main bushings, gear-driven single balancer countershaft (SSM ENG-188)",
+  "boreMm": 58,
+  "strokeMm": 47,
+  "displacementCc": 124.2,
+  "compression": {
+   "E4": "12.0 +/- 0.5 (SSM)",
+   "E5": "12.0-12.6 (2021 data sheet)"
+  },
+  "valves": "DOHC 4V, bucket tappets; E4 cam lobe height IN 31.488 / EX 30.864 mm; timing degrees and lift not published",
+  "idleRpm": {
+   "v": 1900,
+   "tol": 100,
+   "src": "SSM CHAR-12",
+   "appliesTo": "E4"
+  },
+  "ratedPowerRpm": {
+   "E4": 10700,
+   "E5": 10000,
+   "E5+": 10500
+  },
+  "peakTorqueRpm": {
+   "E4": 8000,
+   "E5": 8000,
+   "E5+": 8500
+  },
+  "redlineRpm": null,
+  "redlineNote": "not published; RDW Vmax 110 km/h and gearing imply ~10,300-10,600 rpm at Vmax in 6th",
+  "firingFrequencyHz": {
+   "idle_1900": 15.83,
+   "torque_8000": 66.67,
+   "power_10000": 83.33,
+   "power_10700": 89.17
+  },
+  "primaryRatio": {
+   "v": 2.3793,
+   "teeth": "29/69",
+   "src": "Visordown 2021 (secondary)",
+   "tag": "oem-brochure",
+   "verified": false
+  },
+  "gearRatios": [
+   3.0,
+   2.0,
+   1.5,
+   1.2,
+   1.08,
+   0.9565
+  ],
+  "finalRatio": {
+   "v": 4.7692,
+   "teeth": "13/62",
+   "src": "MSP fiche + Visordown"
+  },
+  "kmhPer1000rpm": {
+   "1": 3.3,
+   "2": 4.95,
+   "3": 6.59,
+   "4": 8.24,
+   "5": 9.16,
+   "6": 10.34
+  },
+  "kmhPer1000rpmNote": "derived: rear tyre 130/70-17 nominal circumference x 0.97 rolling = 1.870 m; primary unverified",
+  "intake": "single 32 mm Marelli throttle body, airbox behind steering head under seat/tank (fiche 2B004169 E4 / 2B007500 E5); E5 throttle body raised for a straighter tract (PR2021)",
+  "ignitionTrigger": "flywheel tooth wheel with 2 missing teeth (SSM ELE SYS-129)",
+  "homologationNoise": {
+   "KT": {
+    "stationary_dB": [
+     "88"
+    ],
+    "at_rpm": [
+     "5000"
+    ],
+    "driveby_dB": [
+     "76",
+     "77"
+    ]
+   },
+   "XS": {
+    "stationary_dB": [
+     "86"
+    ],
+    "at_rpm": [
+     "5250"
+    ],
+    "driveby_dB": [
+     "76"
+    ]
+   },
+   "KX1": {
+    "stationary_dB": [
+     "85"
+    ],
+    "at_rpm": [
+     "5350"
+    ],
+    "driveby_dB": [
+     "77"
+    ]
+   }
+  }
+ },
+ "exhaust": {
+  "stock": [
+   {
+    "id": "stock_e4",
+    "appliesTo": "SX 125 E4 2018-2020",
+    "layout": "1-into-1: header from front exhaust port, down and back under engine right side into a catalytic collector, then up to a high right-side upswept silencer under the side panel",
+    "parts": {
+     "collector": "2B004713 (exhaust collector, catalyst)",
+     "silencer": "2B004244",
+     "lambda": "B044699",
+     "heatShield": "2B004444"
+    },
+    "ports": 1,
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "muffler_volume_l": null
+    },
+    "geometry_notes": {
+     "all": {
+      "pm": null,
+      "basis": "not published; E4 silencer visually similar to E5 steel can in 2020 press photos (171485_7)",
+      "source": "PR2019 photos"
+     }
+    },
+    "dB": {
+     "value": 85,
+     "method": "RDW stationary at 5350 rpm (type KX1); drive-by 77 dB",
+     "source": "RDW"
+    },
+    "weightKg": null
+   },
+   {
+    "id": "stock_e5",
+    "appliesTo": "SX 125 E5 2021-2024",
+    "layout": "same routing; new pipe with new catalysis system, new steel silencer with Aprilia logo",
+    "parts": {
+     "completePipe": "2B007781",
+     "silencer": "2B007007",
+     "silencerProtection": "2B008359",
+     "gasket": "2B007065",
+     "clamp": "2B007855"
+    },
+    "ports": 1,
+    "geometry": {
+     "canister_len_mm": 615,
+     "outlet_x_mm": -172,
+     "outlet_y_mm": 818,
+     "upsweep_deg": 35
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 40,
+      "basis": "press photo 203579_11 scaled on wheelbase 1430 mm",
+      "source": "PHOTO2021"
+     },
+     "outlet": {
+      "pm": 40,
+      "basis": "same photo; X from rear axle, Y above ground",
+      "source": "PHOTO2021"
+     }
+    },
+    "materials": "stainless steel silencer (PR2021 \"new steel silencer\"; motorradonline \"Edelstahl\")",
+    "weightKg": {
+     "v": 5.58,
+     "tag": "derived",
+     "basis": "LeoVince 14422EU 2.55 kg \"-3.03 kg vs the OEM\" (slip-on vs OEM silencer)"
+    },
+    "dB": {
+     "value": 88,
+     "method": "RDW stationary at 5000 rpm (type KT); drive-by 77 dB (76 dB from approval extension 02)",
+     "source": "RDW"
+    }
+   },
+   {
+    "id": "stock_e5plus",
+    "appliesTo": "SX 125 E5+ 2025+",
+    "layout": "shorter exhaust with matte black cover, integrated into the new side panels",
+    "geometry": {
+     "canister_len_mm": 461,
+     "outlet_x_mm": -53,
+     "outlet_y_mm": 804
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 40,
+      "basis": "press photo 309135_16 scaled on wheelbase",
+      "source": "PHOTO2025"
+     }
+    },
+    "dB": {
+     "value": 86,
+     "method": "RDW stationary at 5250 rpm (type XS); drive-by 76 dB",
+     "source": "RDW"
+    },
+    "parts": null,
+    "weightKg": null
+   }
+  ],
+  "options": [
+   {
+    "id": "arrow_thunder_e4",
+    "brand": "Arrow",
+    "model": "Off-Road Thunder (alu / alu dark, carbon or inox end cap)",
+    "codes": [
+     "52509AO",
+     "52509AKN"
+    ],
+    "type": "slip-on",
+    "fits": "SX/RX 125 E4 2018-2020",
+    "status": "sold out at easyparts (2026-12)",
+    "collectors": {
+     "racing": "52001PD",
+     "catalytic": "52001PZ"
+    },
+    "geometry": null,
+    "dB": null,
+    "urls": [
+     "https://www.easyparts.com/Muffler-ARROW-Off-Road-Thunder-Alu.Dark-C-Aprilia-SX-RX-125i-E4-2018-2020-p33535118"
+    ],
+    "confidence": "catalogue listing only"
+   },
+   {
+    "id": "arrow_thunder_e5",
+    "brand": "Arrow",
+    "model": "Thunder aluminium / aluminium dark, end cap inox or carbon",
+    "codes": [
+     "52510AO",
+     "52510AON",
+     "52510AKN"
+    ],
+    "type": "slip-on",
+    "fits": "SX 125 4T 2021-2024",
+    "homologation": "European and Swiss approval EURO 5; removable dB killer",
+    "collectors": {
+     "racing": "52002PD (EUR 195.08)"
+    },
+    "priceEUR": [
+     346.14,
+     422.12
+    ],
+    "urls": [
+     "https://www.m4tuning.com/en/aprilia-sx-125-4t-2021-2023/222145-arrow-aprilia-sx-125-4t-52510ao-52510aon-52510akn-thunder.html"
+    ],
+    "geometry": null,
+    "dB": null,
+    "confidence": "shop listing"
+   },
+   {
+    "id": "gpr_furore_evo4_nero_e4",
+    "brand": "GPR",
+    "model": "Furore Evo4 Nero (homologated slip-on)",
+    "codes": [
+     "E4.A.70.FNE4",
+     "E4.A.70.CAT.FNE4"
+    ],
+    "type": "slip-on (CAT version incl. catalysed link)",
+    "fits": "SX 125 2018-2020",
+    "urls": [
+     "https://moto-vision.com/en/article/55302-slip-on-homologuated-gpr-furore-evo4-nero-aprilia-sx-125-2018-2020"
+    ],
+    "confidence": "listing"
+   },
+   {
+    "id": "gpr_furore_racing_e4",
+    "brand": "GPR",
+    "model": "Furore Nero racing",
+    "codes": [
+     "A.70.RACEDB.FUNE"
+    ],
+    "type": "slip-on, not homologated",
+    "fits": "SX 125 2018-2020",
+    "confidence": "listing"
+   },
+   {
+    "id": "gpr_furore_evo4_nero_e5",
+    "brand": "GPR",
+    "model": "Furore Evo4 Nero",
+    "codes": [
+     "E5.A.76.CAT.FNE4",
+     "A.76.DBHOM.FNE4"
+    ],
+    "type": "homologated (with cat)",
+    "fits": "SX 125 2021-2024",
+    "priceEUR": 524.11,
+    "urls": [
+     "https://www.m4tuning.com/en/aprilia-sx-125-4t-2021-2023/222145-arrow-aprilia-sx-125-4t-52510ao-52510aon-52510akn-thunder.html"
+    ],
+    "confidence": "shop listing"
+   },
+   {
+    "id": "gpr_furore_evo4_poppy_e5",
+    "brand": "GPR",
+    "model": "Furore Evo4 Poppy",
+    "codes": [
+     "E5.A.76.CAT.FP4"
+    ],
+    "type": "homologated",
+    "fits": "SX 125 2021-2024",
+    "priceEUR": 524.11,
+    "urls": [
+     "https://www.m4tuning.com/en/aprilia-sx-125-4t-2021-2023/222145-arrow-aprilia-sx-125-4t-52510ao-52510aon-52510akn-thunder.html"
+    ]
+   },
+   {
+    "id": "gpr_albus_evo4_e5",
+    "brand": "GPR",
+    "model": "Albus Evo4 (ceramic white)",
+    "codes": [
+     "E5.A.76.CAT.ALBE4"
+    ],
+    "type": "homologated",
+    "fits": "SX 125 2021-2024",
+    "priceEUR": 548.51,
+    "urls": [
+     "https://www.m4tuning.com/en/aprilia-sx-125-4t-2021-2023/222145-arrow-aprilia-sx-125-4t-52510ao-52510aon-52510akn-thunder.html"
+    ]
+   },
+   {
+    "id": "gpr_albus_racing_e5",
+    "brand": "GPR",
+    "model": "Albus Ceramic racing",
+    "codes": [
+     "A.76.RACEDB.ALB"
+    ],
+    "type": "slip-on racing",
+    "fits": "SX 125 2021-2024",
+    "priceEUR": 391.38,
+    "urls": [
+     "https://www.m4tuning.com/en/aprilia-sx-125-4t-2021-2023/222145-arrow-aprilia-sx-125-4t-52510ao-52510aon-52510akn-thunder.html"
+    ]
+   },
+   {
+    "id": "gpr_furore_racing_e5",
+    "brand": "GPR",
+    "model": "Furore Nero racing",
+    "codes": [
+     "A.76.RACEDB.FUNE"
+    ],
+    "type": "slip-on racing",
+    "fits": "SX 125 2021-2024",
+    "priceEUR": 366.98,
+    "urls": [
+     "https://www.m4tuning.com/en/aprilia-sx-125-4t-2021-2023/222145-arrow-aprilia-sx-125-4t-52510ao-52510aon-52510akn-thunder.html"
+    ]
+   },
+   {
+    "id": "gpr_penta_ti_e5",
+    "brand": "GPR",
+    "model": "Penta Adventure Full Titanium",
+    "codes": [
+     "A.76.PNFT"
+    ],
+    "type": "road-legal (per shop text)",
+    "fits": "SX 125 2021-2024",
+    "priceEUR": 438.22,
+    "materials": "titanium",
+    "urls": [
+     "https://www.m4tuning.com/en/aprilia-sx-125-4t-2021-2023/222145-arrow-aprilia-sx-125-4t-52510ao-52510aon-52510akn-thunder.html"
+    ]
+   },
+   {
+    "id": "gpr_decat_e5",
+    "brand": "GPR",
+    "model": "decat pipe",
+    "codes": [
+     "A.76.DECAT"
+    ],
+    "type": "cat-delete link pipe, racing only",
+    "fits": "SX 125 2021-2024",
+    "sim": {
+     "note": "removes catalyst - louder, more bark"
+    }
+   },
+   {
+    "id": "leovince_lv_one_evo_e5",
+    "brand": "LeoVince",
+    "model": "LV One Evo",
+    "codes": [
+     "14422EU",
+     "14422EBU"
+    ],
+    "type": "slip-on, not homologated",
+    "fits": "SX 125 2021-2024",
+    "status": "discontinued",
+    "materials": "AISI 304 sleeve, full carbon end cap and strap, packing rated 1650 F",
+    "weightKg": 2.55,
+    "weightNote": "\"-3.03 kg vs the OEM\"",
+    "priceEUR": 418.7,
+    "urls": [
+     "https://leovince.com/en-se/product/14422eu-lv-one-evo-aprilia-sx-125-2021-2024",
+     "https://www.m4tuning.com/en/aprilia-sx-125-4t-2021-2023/222145-arrow-aprilia-sx-125-4t-52510ao-52510aon-52510akn-thunder.html"
+    ],
+    "geometry": null
+   },
+   {
+    "id": "giannelli_ipersport_e4",
+    "brand": "Giannelli",
+    "model": "Ipersport Black Line full system",
+    "codes": [
+     "73831B6KZ"
+    ],
+    "type": "full system with EU certificate, removable dB killer",
+    "fits": "SX/RX 125 E4 2018-2020 (VIN ZD4KXB00 / ZD4KXJA0)",
+    "materials": "black anodised aluminium can, stainless headers",
+    "priceEUR": 532.32,
+    "urls": [
+     "https://www.easyparts.com/Exhaust-GIANNELLI-IPERSPORT-Black-Line-Aprilia-SX-RX-125i-E4-2018-2019-p33530017"
+    ]
+   }
+  ],
+  "not_found": "No Akrapovic, Yoshimura, SC-Project or HGS product for the SX 125 4T found. No maker publishes geometry (length/diameter) or dB for any option; GPR/Arrow technical drawings are not public."
+ },
+ "recordings": [
+  {
+   "file": "raw/freesound/156465-hq.mp3",
+   "slug": "fs-156465-yamaha-ybr125",
+   "source": "freesound.org",
+   "bike": "Yamaha YBR125 - proxy (125 cc 4T single, air-cooled SOHC 2V)",
+   "relation": "C",
+   "engineCc": 124,
+   "engine": "4-stroke single, air-cooled, SOHC 2-valve",
+   "exhaust": "stock (presumed)",
+   "scenario": "idle/revs, stationary",
+   "licence": "CC BY 4.0",
+   "licenceUrls": [
+    "https://creativecommons.org/licenses/by/4.0/"
+   ],
+   "author": null,
+   "attribution": "\"Yamaha_YBR125_sound.wav\" - freesound.org/s/156465/ (CC BY 4.0); uploader handle is shown on the sound page (not copied here by the no-personal-names rule)",
+   "url": "https://freesound.org/s/156465/",
+   "downloadedVariant": "Freesound public HQ MP3 preview (no login); lossless original needs login",
+   "qualityNotes": "short; commuter engine, softer than SX",
+   "shippableInApp": true,
+   "analysis": null,
+   "durationS": 10.89,
+   "sampleRate": 48000,
+   "channels": 2,
+   "codec": "mp3"
+  },
+  {
+   "file": "raw/freesound/574325-hq.mp3",
+   "slug": "fs-574325-honda-125-follow-rideoff",
+   "source": "freesound.org",
+   "bike": "Honda 125 cc motorcycle (model not stated) - proxy",
+   "relation": "C",
+   "engineCc": 125,
+   "engine": "4-stroke single (presumed), air-cooled",
+   "exhaust": "not stated",
+   "scenario": "slow follow then ride-off",
+   "licence": "CC0 1.0",
+   "licenceUrls": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "author": null,
+   "attribution": "\"Honda 125 slow follow & ride off\" - freesound.org/s/574325/ (CC0 1.0); uploader handle is shown on the sound page (not copied here by the no-personal-names rule)",
+   "url": "https://freesound.org/s/574325/",
+   "downloadedVariant": "Freesound public HQ MP3 preview (no login); lossless original needs login",
+   "qualityNotes": "moving source",
+   "shippableInApp": true,
+   "analysis": null,
+   "durationS": 20.34,
+   "sampleRate": 48000,
+   "channels": 2,
+   "codec": "mp3"
+  },
+  {
+   "file": "raw/freesound/575651-hq.mp3",
+   "slug": "fs-575651-honda-xr125-no-muffler",
+   "source": "freesound.org",
+   "bike": "Honda XR125 without muffler - proxy (open pipe)",
+   "relation": "C",
+   "engineCc": 124,
+   "engine": "4-stroke single, air-cooled SOHC 2V",
+   "exhaust": "NO muffler (open header)",
+   "scenario": "idle/revs, windy",
+   "licence": "CC0 1.0",
+   "licenceUrls": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "author": null,
+   "attribution": "\"motorcycle-xr-125-without-muffler\" - freesound.org/s/575651/ (CC0 1.0); uploader handle is shown on the sound page (not copied here by the no-personal-names rule)",
+   "url": "https://freesound.org/s/575651/",
+   "downloadedVariant": "Freesound public HQ MP3 preview (no login); lossless original needs login",
+   "qualityNotes": "wind noise; useful only as \"decat/open\" extreme",
+   "shippableInApp": true,
+   "analysis": null,
+   "durationS": 13.56,
+   "sampleRate": 44100,
+   "channels": 2,
+   "codec": "mp3"
+  },
+  {
+   "file": "raw/freesound/331895-hq.mp3",
+   "slug": "fs-331895-rieju-mrt125",
+   "source": "freesound.org",
+   "bike": "Rieju MRT 125 (per description) - proxy",
+   "relation": "?",
+   "engineCc": 125,
+   "engine": "125 cc, engine type not stated in recording (MRT 125 exists as 2T and 4T)",
+   "exhaust": "not stated",
+   "scenario": "ride / pass",
+   "licence": "CC0 1.0",
+   "licenceUrls": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "author": null,
+   "attribution": "\"Motorcycle (Rieju MRT 125 AC)\" - freesound.org/s/331895/ (CC0 1.0); uploader handle is shown on the sound page (not copied here by the no-personal-names rule)",
+   "url": "https://freesound.org/s/331895/",
+   "downloadedVariant": "Freesound public HQ MP3 preview (no login); lossless original needs login",
+   "qualityNotes": "engine type unverified",
+   "shippableInApp": true,
+   "analysis": null,
+   "durationS": 21.83,
+   "sampleRate": 44100,
+   "channels": 2,
+   "codec": "mp3"
+  },
+  {
+   "file": "raw/freesound/760506-hq.mp3",
+   "slug": "fs-760506-ktm-duke200-custom",
+   "source": "freesound.org",
+   "bike": "KTM Duke 200 with custom exhaust - proxy (liquid-cooled DOHC 4V single, closest engine type)",
+   "relation": "C",
+   "engineCc": 199,
+   "engine": "4-stroke single, liquid-cooled DOHC 4-valve",
+   "exhaust": "custom (aftermarket)",
+   "scenario": "start, idle, revs",
+   "licence": "CC BY-NC 4.0",
+   "licenceUrls": [
+    "https://creativecommons.org/licenses/by-nc/4.0/"
+   ],
+   "author": null,
+   "attribution": "\"KTM Duke 200cc with custom exhaust.\" - freesound.org/s/760506/ (CC BY-NC 4.0); uploader handle is shown on the sound page (not copied here by the no-personal-names rule)",
+   "url": "https://freesound.org/s/760506/",
+   "downloadedVariant": "Freesound public HQ MP3 preview (no login); lossless original needs login",
+   "qualityNotes": "NC licence: not shippable in a commercial app",
+   "shippableInApp": false,
+   "analysis": null,
+   "durationS": 12.75,
+   "sampleRate": 48000,
+   "channels": 2,
+   "codec": "mp3"
+  },
+  {
+   "file": "raw/freesound/517605-hq.mp3",
+   "slug": "fs-517605-honda-crf250m-contact",
+   "source": "freesound.org",
+   "bike": "Honda CRF250M (supermoto) exhaust contact mics - proxy",
+   "relation": "B",
+   "engineCc": 249,
+   "engine": "4-stroke single, liquid-cooled DOHC 4V",
+   "exhaust": "stock (presumed)",
+   "scenario": "start, revs, stop - contact mics on pipe",
+   "licence": "CC0 1.0",
+   "licenceUrls": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "author": null,
+   "attribution": "\"Single cylinder motorcycle exhaust through contact mics\" - freesound.org/s/517605/ (CC0 1.0); uploader handle is shown on the sound page (not copied here by the no-personal-names rule)",
+   "url": "https://freesound.org/s/517605/",
+   "downloadedVariant": "Freesound public HQ MP3 preview (no login); lossless original needs login",
+   "qualityNotes": "structure-borne, not airborne; good for pulse shape",
+   "shippableInApp": true,
+   "analysis": null,
+   "durationS": 19.44,
+   "sampleRate": 48000,
+   "channels": 2,
+   "codec": "mp3"
+  },
+  {
+   "file": "raw/freesound/361407-hq.mp3",
+   "slug": "fs-361407-honda-crf250-leovince-onboard",
+   "source": "freesound.org",
+   "bike": "Honda CRF250 with LeoVince exhaust, onboard - proxy",
+   "relation": "B",
+   "engineCc": 249,
+   "engine": "4-stroke single, liquid-cooled",
+   "exhaust": "LeoVince aftermarket",
+   "scenario": "start up and ride off, onboard (backpack mics)",
+   "licence": "CC0 1.0",
+   "licenceUrls": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "author": null,
+   "attribution": "\"Single Cylinder Motorcycle\" - freesound.org/s/361407/ (CC0 1.0); uploader handle is shown on the sound page (not copied here by the no-personal-names rule)",
+   "url": "https://freesound.org/s/361407/",
+   "downloadedVariant": "Freesound public HQ MP3 preview (no login); lossless original needs login",
+   "qualityNotes": "longest clip (76 s), riding through gears",
+   "shippableInApp": true,
+   "analysis": null,
+   "durationS": 76.02,
+   "sampleRate": 48000,
+   "channels": 2,
+   "codec": "mp3"
+  },
+  {
+   "file": "raw/freesound/815156-hq.mp3",
+   "slug": "fs-815156-supermoto-championship-mixed",
+   "source": "freesound.org",
+   "bike": "Polish Supermoto Championship field recording (mixed bikes, classes unknown)",
+   "relation": "X",
+   "engineCc": null,
+   "engine": "mixed",
+   "exhaust": "mixed race exhausts",
+   "scenario": "race ambience",
+   "licence": "CC0 1.0",
+   "licenceUrls": [
+    "http://creativecommons.org/publicdomain/zero/1.0/"
+   ],
+   "author": null,
+   "attribution": "\"Supermoto Polish Championship - May 2025 - vol.12\" - freesound.org/s/815156/ (CC0 1.0); uploader handle is shown on the sound page (not copied here by the no-personal-names rule)",
+   "url": "https://freesound.org/s/815156/",
+   "downloadedVariant": "Freesound public HQ MP3 preview (no login); lossless original needs login",
+   "qualityNotes": "ambience only; bigger bikes",
+   "shippableInApp": false,
+   "analysis": null,
+   "durationS": 37.36,
+   "sampleRate": 48000,
+   "channels": 2,
+   "codec": "mp3"
+  }
+ ],
+ "totals": {
+  "recordings": 8,
+  "shippable": 6,
+  "exhaustOptions": 13,
+  "stockVariants": 3
+ }
+}

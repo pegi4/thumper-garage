@@ -1,0 +1,4073 @@
+{
+ "bike": "Tomos Automatic A3 / A35 / Colibri family (2-speed automatic mopeds, 1968-2006)",
+ "generated_by": "_scripts/build_data.py",
+ "compiled": "2026-12-17",
+ "conventions": "Values as printed (mm unless unit says otherwise). 'applies' names the models/markets of the source. verified=true: read by this task in the named factory document (page image or text layer); verified=false: OCR layer only, secondary web source or derived.",
+ "sources": {
+  "WM-A35": {
+   "title": "TOMOS COLIBRI / A 35 workshop manual (Tovarna motornih vozil Tomos Koper, Slovenia; printed for PROMO d.o.o. Koper; US dealer stamp www.1977mopeds.com)",
+   "lang": "en",
+   "pages": 52,
+   "url": "https://archive.org/download/manualzilla-id-6026062/6026062.pdf",
+   "local": "raw/archiveorg/colibri_a35_wm.pdf",
+   "text": "text/colibri_a35_wm.txt",
+   "nature": "oem-manual"
+  },
+  "WPB-A3-NL": {
+   "title": "Werkplaatshandboek TOMOS A3 (Tomos Nederland B.V.)",
+   "lang": "nl",
+   "pages": 19,
+   "url": "https://wiki.tomosforum.nl/images/5/5f/Tomos_A3_werkplaatsboek.pdf",
+   "local": "raw/tomosforum/Tomos_A3_werkplaatsboek.pdf",
+   "nature": "oem-manual (importer edition; scan on the tomosforum.nl wiki)"
+  },
+  "US-A3-ERM": {
+   "title": "Workshop manual for models Tomos Automatic Bullet A3 SP / Silver Bullet A3 GM ... (US; 'Tomos A3 Engine Repair Manual')",
+   "lang": "en",
+   "pages": 31,
+   "url": "http://www.luckymopedmanuals.com/manuals/tomos/TomosA3EngineRepairManual.pdf",
+   "local": "raw/lucky/TomosA3EngineRepairManual.pdf",
+   "nature": "oem-manual (dealer-hosted scan)"
+  },
+  "US-BULLET-OM": {
+   "title": "Tomos A3 Bullet / Bullet TT / Golden Bullet / Golden Bullet TT LX owner's manual (US)",
+   "lang": "en",
+   "pages": 25,
+   "url": "http://www.luckymopedmanuals.com/manuals/tomos/TomosBulletOwnersManual.pdf",
+   "local": "raw/lucky/TomosBulletOwnersManual.pdf",
+   "nature": "oem-manual (dealer-hosted scan)"
+  },
+  "KOK-1976": {
+   "title": "Tomos range brochure 1976 (sr-hr), Osrednja knjižnica Koper, dLib URN:NBN:SI:IMG-0MZHJFCF",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-0MZHJFCF",
+   "local": "raw/dlib/IMG-0MZHJFCF.txt (OCR)",
+   "nature": "oem-brochure"
+  },
+  "KOK-A3M-1984": {
+   "title": "Automatic 3 M leaflet (EN/UK, Dwek International), print code T-01-026-A, Tiskarna Jadran Koper 1984",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-NDHROROQ",
+   "local": "raw/dlib/IMG-NDHROROQ.{pdf,txt}",
+   "nature": "oem-brochure"
+  },
+  "KOK-A3MS-1984": {
+   "title": "Automatic 3 MS leaflet (EN/UK), T-01-023-A, 1984",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-PMBP4IWB",
+   "local": "raw/dlib/IMG-PMBP4IWB.{pdf,txt}",
+   "nature": "oem-brochure"
+  },
+  "KOK-A3ML-1984": {
+   "title": "Automatic 3 ML leaflet (EN/UK), T-01-024-A, 1984",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-16W0GYAI",
+   "local": "raw/dlib/IMG-16W0GYAI.{pdf,txt}",
+   "nature": "oem-brochure"
+  },
+  "KOK-A3MS-1986UK": {
+   "title": "Automatic 3MS leaflet (EN, Tomos Nederland B.V. U.K. Division Manchester), T-01-023-A, 1986",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-2F0YMPIT",
+   "local": "raw/dlib/IMG-2F0YMPIT.{pdf,txt}",
+   "nature": "oem-brochure"
+  },
+  "KOK-A3MS-1986EX": {
+   "title": "Automatic 3MS export leaflet (EN), T-01-036-A, Gorenjski tisk Kranj 1986",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-HVEFETHT",
+   "local": "raw/dlib/IMG-HVEFETHT.{pdf,txt}",
+   "nature": "oem-brochure"
+  },
+  "KOK-A3ML-1986EX": {
+   "title": "Automatic 3ML export leaflet (EN), T-01-037-A, Gorenjski tisk Kranj 1986",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-SIPK2BWW",
+   "local": "raw/dlib/IMG-SIPK2BWW.{pdf,txt}",
+   "nature": "oem-brochure"
+  },
+  "KOK-A3ML-1987UK": {
+   "title": "Automatic 3ML leaflet (EN, Tomos Nederland U.K. Division), T-01-024-A, Gorenjski tisk Kranj 1987",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-OARWCZET",
+   "local": "raw/dlib/IMG-OARWCZET.{pdf,txt}",
+   "nature": "oem-brochure"
+  },
+  "KOK-A3-IT-1987": {
+   "title": "Tomos Automatic A3 AR / AL / BK / BS / GB leaflet (IT, Vitalco s.r.l. Milano), 1987",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-5BETKIIO",
+   "local": "raw/dlib/IMG-5BETKIIO.{pdf,txt}",
+   "nature": "oem-brochure"
+  },
+  "KOK-A3ENS-IT-1987": {
+   "title": "Tomos Automatic A3 E / A3 N / A3 S leaflet (IT, Vitalco), T-01-032-1, Tiskarna Jadran Koper 1987",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-RKFMUU9N",
+   "local": "raw/dlib/IMG-RKFMUU9N.{pdf,txt}",
+   "nature": "oem-brochure"
+  },
+  "KOK-NL-1989": {
+   "title": "Tomos Snorfiets A3 DG Disco / A3 B / ATX leaflet (NL), dLib year 1989",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-ARV7CDV6",
+   "local": "raw/dlib/IMG-ARV7CDV6.{pdf,txt}",
+   "nature": "oem-brochure"
+  },
+  "KOK-COLIBRI-1989": {
+   "title": "Tomos COLIBRÌ leaflet (sl, Giugiaro design), 1989",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-EPZCKUKE",
+   "local": "raw/dlib/IMG-EPZCKUKE.{pdf,txt}",
+   "nature": "oem-brochure"
+  },
+  "OBN-A3MS-1985": {
+   "title": "TOMOS A3MS / A3ML spare parts catalogue, edition 1985",
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20A3MS%20A3ML.pdf",
+   "local": "raw/obnovi/A3MS_A3ML.pdf",
+   "nature": "oem-manual"
+  },
+  "OBN-A3SLLS": {
+   "title": "TOMOS A3SL / A3L / A3S rezervni deli",
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20A3%20SL%20L%20S.pdf",
+   "local": "raw/obnovi/A3_SL_L_S.pdf",
+   "nature": "oem-manual"
+  },
+  "OBN-A35SLSL": {
+   "title": "A 35 S / A 35 L / A 35 SL spare parts catalogue",
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20A35S%20A35L%20A35SL.pdf",
+   "local": "raw/obnovi/A35S_A35L_A35SL.pdf",
+   "nature": "oem-manual"
+  },
+  "OBN-SPRINT-TARGA-2001": {
+   "title": "Sprint / Targa / Targa LX spare parts catalogue (2001)",
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20Sprint%20Targa%20Targa.pdf",
+   "local": "raw/obnovi/Sprint_Targa_Targa.pdf",
+   "nature": "oem-manual"
+  },
+  "RDW": {
+   "title": "RDW open data, Gekentekende voertuigen (Dutch register), merk=TOMOS, aggregated by the sources-hub task",
+   "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json?merk=TOMOS",
+   "local": "../_hub/raw/rdw/tomos_type_variants.json",
+   "nature": "homologation register (secondary to the type approval itself)"
+  },
+  "LINEUP": {
+   "title": "research/tomos/lineup.json (TMS Brovinsky 2015 Appendix Table 5; tomos.si model archive 2004)",
+   "local": "../lineup.json",
+   "nature": "secondary compilation of factory/museum data (see its own sources)"
+  },
+  "MYRONS": {
+   "title": "Myron's Mopeds, 'Tomos Models' / VIN page (US dealer; colours 'from Tomos parts and owners manuals up to 2002')",
+   "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+   "nature": "secondary (dealer)"
+  },
+  "TOMOSHOP": {
+   "title": "tomoshop.nl (Dutch Tomos parts dealer) listings",
+   "url": "https://www.tomoshop.nl/en-gb/tomos-a35-cylinders",
+   "nature": "aftermarket-spec"
+  }
+ },
+ "sections": {
+  "engine_general": [
+   {
+    "item": "Engine type",
+    "value": "single cylinder two-stroke, air-cooled, 2-speed automatic gearbox with two centrifugal clutches",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-A3ML-1986EX",
+     "page": "p.2 (OCR)"
+    },
+    "quote": "A driving engine with 2-speed automatic gearbox and two centrifugal clutches renders possible automatic gear change.",
+    "kind": "oem-brochure",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line IMG-HVEFETHT line 3"
+    }
+   },
+   {
+    "item": "Bore",
+    "value": 38,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6 'Technische gegevens'"
+    },
+    "quote": "Boring - 38 mm",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Stroke",
+    "value": 43,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Slag - 43 mm",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Displacement",
+    "value": 49,
+    "unit": "cm3",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Cilinderinhoud - 49 ccm",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens'); WM-A35 pdf p.4"
+    }
+   },
+   {
+    "item": "Displacement (exact, Italian leaflet)",
+    "value": 48.7,
+    "unit": "cm3",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-A3-IT-1987",
+     "page": "p.1 (OCR)"
+    },
+    "quote": "Motore: monocilindrico a due tempi da 48,7 cm3",
+    "kind": "oem-brochure",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line IMG-5BETKIIO and IMG-RKFMUU9N ('48,7 cm3'); IMG-RKFMUU9N p.2 also read on the page image"
+    }
+   },
+   {
+    "item": "Compression ratio",
+    "value": "8.5:1",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Kompressieverhouding - 8,5 : 1",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Compression ratio (NL snorfiets, single-speed 25 km/h version)",
+    "value": "6:1",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-NL-1989",
+     "page": "p.2-3 (OCR)"
+    },
+    "quote": "TECHNISCHE GEGEVENS SNORFIETS ... 49 cc 38 mm 43 mm 6 -1 ... Automatisch werkende versnelling",
+    "kind": "oem-brochure",
+    "applies": "Tomos Snorfiets (NL, A3-type, 1 speed)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "confidence": "medium (OCR '6 -1')",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-NL-1989 (IMG-ARV7CDV6) p.2 page image re-read: A3 B and Snorfiets spec boxes"
+    }
+   },
+   {
+    "item": "Max power (1976)",
+    "value": "2 KS at 5500 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-1976",
+     "page": "Automatic 3 paragraph (OCR line 44)"
+    },
+    "quote": "maksimalna snaga motora 2 KS kod 5500 obrt./min, maksimalna brzina 45 km/h",
+    "kind": "oem-brochure",
+    "applies": "Automatic 3 (1976)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+    }
+   },
+   {
+    "item": "Max power (UK 1984-87)",
+    "value": "1.5 kW at 5500 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-A3M-1984",
+     "page": "p.1 (OCR)"
+    },
+    "quote": "ENGINE POWER ... 1,5 kW AT 5500 r.p.m.",
+    "kind": "oem-brochure",
+    "applies": "Automatic 3 M / 3 MS / 3 ML (UK)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line IMG-NDHROROQ / PMBP4IWB / 16W0GYAI / 2F0YMPIT / OARWCZET: '1,5 kW AT 5500 r.p.m.'"
+    }
+   },
+   {
+    "item": "Max power (Italy 1987, A3 AR/AL/BK/BS/GB)",
+    "value": "1.05 kW (1.43 CV) at 4500 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-A3-IT-1987",
+     "page": "p.1 (OCR)"
+    },
+    "quote": "Potenza massima effettiva: kW 1,05 (cv 1,43) a 4500 giri al minuto",
+    "kind": "oem-brochure",
+    "applies": "Italian-market A3 (restricted 'ciclomotore')",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line IMG-5BETKIIO line 23"
+    }
+   },
+   {
+    "item": "Max power (Italy 1987, A3 E/N/S)",
+    "value": "1.09 kW (1.48 CV) at 4800 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-A3ENS-IT-1987",
+     "page": "p.1 (OCR)"
+    },
+    "quote": "POTENZA MAX EFFETTIVA: kW 1,09 (CV 1,48) A 4.800 GIRI AL MINUTO",
+    "kind": "oem-brochure",
+    "applies": "Italian-market A3 E / A3 N / A3 S",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "IMG-RKFMUU9N p.2 page image: 'kW 1,09 (CV 1,48) a 4.800 giri'"
+    }
+   },
+   {
+    "item": "Max power (US Bullet)",
+    "value": "1.8 hp at 5500 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.8 (booklet p.4)"
+    },
+    "quote": "Max. engine output 1.8 Hp at 5500 r.p.m.",
+    "kind": "oem-manual",
+    "applies": "US A3 Bullet family",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Max speed (US)",
+    "value": "30 mph",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.8"
+    },
+    "quote": "Max. speed 30 MPH",
+    "kind": "oem-manual",
+    "applies": "US A3 Bullet family",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Gradeability",
+    "value": "20 % with 80 kg load",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.8"
+    },
+    "quote": "Max. climbing ability with 80 kg (177 lb) load 20%",
+    "kind": "oem-manual",
+    "applies": null,
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "2nd gear engages at",
+    "value": "about 18-20 km/h (UK leaflets); about 18 km/h (export leaflets)",
+    "unit": "km/h",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-A3M-1984",
+     "page": "p.1 (OCR)"
+    },
+    "quote": "SPEEDING UP TO AROUND 18/20 km/h WILL AUTOMATICALLY ENGAGE SECOND GEAR",
+    "kind": "oem-brochure",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line: UK '18/20 km/h', export 1986 'apx. 18 km/h'"
+    }
+   },
+   {
+    "item": "Engine type",
+    "value": "single cylinder, two cycle with reed valve, air cooled",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.4 (manual p.3)"
+    },
+    "quote": "Engine: single cylinder, two cycle with reed valve, air cooled",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.4 (manual p.3 'Technical data')"
+    }
+   },
+   {
+    "item": "Bore x stroke",
+    "value": "38 x 43",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.4"
+    },
+    "quote": "Bore * Stroke: 38 x 43 mm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.4 (manual p.3 'Technical data')"
+    }
+   },
+   {
+    "item": "Displacement",
+    "value": 49,
+    "unit": "cm3",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.4"
+    },
+    "quote": "Piston displacement: 49 ccm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens'); WM-A35 pdf p.4"
+    }
+   },
+   {
+    "item": "Compression ratio",
+    "value": "9.1:1",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.4"
+    },
+    "quote": "Compression ratio: 9,1 : 1",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Max power",
+    "value": "1.45 kW at 5200 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.4"
+    },
+    "quote": "Brake horse power: 1,45 kW (5200 min-1)",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.4 (manual p.3 'Technical data')"
+    }
+   },
+   {
+    "item": "Max torque",
+    "value": "3.5 Nm at 3500 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.4"
+    },
+    "quote": "Torque: 3,5 Nm (3500 min-1)",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.4 (manual p.3 'Technical data')"
+    }
+   },
+   {
+    "item": "Max power (factory archive, Colibri/Targa LX/Classic)",
+    "value": "1.8 kW (2.4 KM) at 5200 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "LINEUP",
+     "page": "facts colibri_1989/targa/classic_1999 (tomos.si archive 2004; TMS Table 5)"
+    },
+    "quote": "1,8 (2,4)@ 5200 /min-1",
+    "kind": "oem-brochure",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "verified by the lineup task in the factory web archive / TMS table; conflicts with WM-A35 1.45 kW (different market tunes?)",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "tomos.si archive 2004 re-fetched from the Wayback Machine (raw/verify/tomos_si_arhiv_2004.html): 'Colibri (1989, 1997) ... 1,8 (2,4)@ 5200 /min-1 Masa 57 kg', 'Targa LX (1997/98) ... Masa 51 kg', 'Classic (1999) ... Masa 51 kg'. Conflicts with WM-A35 '1,45 kW (5200)': keep both, the WM figure is the engineering value"
+    }
+   },
+   {
+    "item": "Intake",
+    "value": "reed valve (lamelni ventil) in the intake",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-COLIBRI-1989",
+     "page": "p.2-3 (OCR)"
+    },
+    "quote": "Lamelni ventil v sesalnem delu sesalno-izpušnega sistema preprečuje izgube eksplozivne zmesi",
+    "kind": "oem-brochure",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line IMG-EPZCKUKE line 14 ('Lamelni ventil v sesalnem delu ...')"
+    }
+   },
+   {
+    "item": "A35 definition",
+    "value": "A35 = A3 frame and swinging arm + A5 (Colibri) driving unit; front suspension identical on A3, A5 and A35",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.51 'A35 - special features'"
+    },
+    "quote": "The A-35 motorcycle is a combination of the A-3 models (frame and swinging leg) ... and the A-5 (Colibri) (driving unit). The front suspension is identical for all 3 models.",
+    "kind": "oem-manual",
+    "applies": null,
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.51 'Special features'"
+    }
+   },
+   {
+    "item": "Engine (Automatic NT, Anker Laura)",
+    "value": "40 x 38 mm, CR 6.7:1, 1.8 KS at 4500 rpm, 40 km/h, single speed centrifugal clutch",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-1976",
+     "page": "Automatic NT paragraph (OCR lines 35-43)"
+    },
+    "quote": "Prečnik cilindra 40 mm, hod klipa 38 mm, radna zapremina 43 ccm [sic, OCR], stepen kompresije 6,7 : 1, maksimalna snaga motora 1,8 KS kod 4500 obrt./min, maksimalna brzina 40 km/h",
+    "kind": "oem-brochure",
+    "applies": "Automatic N / NT (Laura engine)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read. Internally inconsistent as printed: 40 x 38 mm = 47.8 cm3, '43 ccm' does not match; the tomos.si 2004 archive (re-fetched) says 'Automatic N / NT ... 48 cm3 ... 1,3 (1,8) @ 4500 ... Masa 43 kg'"
+    }
+   }
+  ],
+  "port_timing_cylinder": [
+   {
+    "item": "Two piston/cylinder versions",
+    "value": "50 km/h (30 mph) - fig. 20; 40 km/h (25 mph) - fig. 21, 'with their own function diagram'",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38 (manual p.37)"
+    },
+    "quote": "Upon the request of the market there are available two different pistons: 50 km/h (30 m.p.h.) - fig. 20 and 40 km/h (25 m.p.h.) - fig. 21",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 text"
+    }
+   },
+   {
+    "item": "Exhaust port open duration (50 km/h version)",
+    "value": 135,
+    "unit": "deg crank",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38 fig. 20 (timing diagram, read at 220 dpi)"
+    },
+    "quote": "EXHAUST 135°",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Transfer port open duration (50 km/h version)",
+    "value": 94,
+    "unit": "deg crank",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38 fig. 20"
+    },
+    "quote": "TRANSFER 94°",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Intake duration (50 km/h version)",
+    "value": 180.0,
+    "unit": "deg crank",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38 fig. 20"
+    },
+    "quote": "INTAKE 180.0°",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "confidence": "high for the printed figure; meaning (piston-controlled window vs. reed opening) not stated",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Ignition advance (50 km/h version)",
+    "value": 20,
+    "unit": "deg BTDC",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38 fig. 20"
+    },
+    "quote": "IGNITION ADVANCE 20°",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Exhaust port open duration (40 km/h version)",
+    "value": 130,
+    "unit": "deg crank",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.39 fig. 21"
+    },
+    "quote": "EXHAUST 130°",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Transfer port open duration (40 km/h version)",
+    "value": 88,
+    "unit": "deg crank",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.39 fig. 21"
+    },
+    "quote": "TRANSFER 88°",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Intake duration (40 km/h version)",
+    "value": 141,
+    "unit": "deg crank",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.39 fig. 21"
+    },
+    "quote": "INTAKE 141°; a second angle '14.0°' is printed next to the intake arc (meaning unclear)",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "confidence": "medium",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Ignition advance (40 km/h version)",
+    "value": 17,
+    "unit": "deg BTDC",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.39 fig. 21"
+    },
+    "quote": "IGNITION ADVANCE 17°",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Piston skirt windows (50 km/h piston)",
+    "value": "two slots 13 mm high x 7 mm wide (R3.5), 13 mm apart, top 5 mm below ring land; piston length 36.5 (to pin axis datum as drawn)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38 fig. 20 (piston drawing)"
+    },
+    "quote": "13 / 7 / R 3.5 / 5 / 36.5",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "confidence": "medium (dimension meaning read from the drawing)",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20"
+    }
+   },
+   {
+    "item": "Piston (40 km/h piston)",
+    "value": "single hole Ø5 at 4 mm below land, 6.5 mm off axis; drilled boost passage at 30°",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.39 fig. 21"
+    },
+    "quote": "6.5 / 5 / 4 / 30°",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "confidence": "medium",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.39 fig. 21"
+    }
+   },
+   {
+    "item": "Cylinder port map: cylinder height",
+    "value": 67.0,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38-39 port development"
+    },
+    "quote": "67.0",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Cylinder port map: exhaust port height",
+    "value": 10.0,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38 port development (220 dpi crop)"
+    },
+    "quote": "10.0 (exhaust window, roof radii R25 / R40, corner R3)",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Cylinder port map: exhaust roof above base reference",
+    "value": 34,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38"
+    },
+    "quote": "34",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "confidence": "medium: datum line (dashed) assumed to be the piston crown at BDC",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Cylinder port map: exhaust-to-transfer opening step (blowdown height)",
+    "value": 5.5,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38"
+    },
+    "quote": "5.5",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Cylinder port map: transfer port height",
+    "value": 7,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38"
+    },
+    "quote": "7 (two side transfers, R2 corners)",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 fig. 20 / p.39 fig. 21 cropped at 300 dpi: exhaust 135/130, transfer 94/88, intake 180.0/141, ignition 20/17 deg; port map 67.0, 10.0, 34, 5.5, 7, 26.0"
+    }
+   },
+   {
+    "item": "Cylinder port map: intake/boost window width",
+    "value": 26.0,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.38"
+    },
+    "quote": "26.0 (two windows with a centre bridge; below them a lower window with R3 corners whose top is 10.5 and bottom 3.5 above the dashed datum line, i.e. ~7 mm high; R100 rear wall)",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "corrected",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.38 port development at 300 dpi: the '10.5' dimension runs from the dashed datum line (cylinder base) to the TOP of the lower window, and a separate '3.5' gives the gap from the datum to its bottom, so the lower window is about 7 mm high, top 10.5 above the datum"
+    }
+   },
+   {
+    "item": "Check: port step vs timing",
+    "value": "5.5 mm step between exhaust (135°) and transfer (94°) opening matches a 43 mm stroke with a ~85 mm rod (computed 5.6 mm)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "derived",
+     "page": "this task"
+    },
+    "quote": null,
+    "kind": "derived",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": false,
+    "verification": "geometry check by this task; rod length not found in any document",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "recomputed: x(th)=r(1-cos th)+l-sqrt(l^2-r^2 sin^2 th), r=21.5, l=85: exhaust opens at 112.5 deg ATDC (135 dur), transfer at 133 deg; piston drop difference 5.6 mm vs 5.5 printed. Rod length is still an assumption"
+    }
+   }
+  ],
+  "ignition": [
+   {
+    "item": "Ignition (Dutch A3)",
+    "value": "BOSCH RB 1 flywheel magneto 6 V / 17 W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Ontsteking - BOSCH RB 1 - vliegwielmagneet 6 V/17 W",
+    "kind": "oem-manual",
+    "applies": "A3 (NL)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Ignition advance (Dutch A3)",
+    "value": "1.8-2.0",
+    "unit": "mm BTDC",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Voorontsteking - 1,8 tot 2,- mm v. B.D.P.",
+    "kind": "oem-manual",
+    "applies": "A3 (NL)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Contact breaker gap",
+    "value": "0.35-0.45",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Kontaktpuntenafstand - 0,35 tot 0,45 mm",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens'); WM-A35 pdf p.4"
+    }
+   },
+   {
+    "item": "Spark plug (Dutch A3)",
+    "value": "BOSCH W 225 T1 or equivalent heat range",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Bougie - BOSCH W 225 TI of ander merk met dezelfde warmtegraad",
+    "kind": "oem-manual",
+    "applies": "A3 (NL)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Spark plug gap",
+    "value": 0.5,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Elektrodenafstand - 0,5 mm",
+    "kind": "oem-manual",
+    "applies": null,
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Ignition (1976 YU)",
+    "value": "Iskra magneto 6 V / 17 W; plug Bosna F 75",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-1976",
+     "page": "Automatic 3 paragraph (OCR line 45)"
+    },
+    "quote": "magnetni upaljač Iskra 6 V/17 W ... svećica Bosna F 75",
+    "kind": "oem-brochure",
+    "applies": "Automatic 3 (1976)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+    }
+   },
+   {
+    "item": "Ignition (US Bullet)",
+    "value": "flywheel magneto 12 V 28 W (Bullet); 12 V 75 W (Bullet TT LX, Golden Bullet); 12 V 50 W (Bullet TT)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Flywheel magneto 12 V 28 W - (BULLET), 12 V 75 W (BULLET TT LX and GOLDEN BULLET), 12 V 50 W - (BULLET TT)",
+    "kind": "oem-manual",
+    "applies": "US Bullet family",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Ignition timing (US Bullet)",
+    "value": "1.8-2 mm BTDC (0.07-0.08 in or 24° BTDC)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Ignition timing 1,8 - 2 mm BTDC (0.07 - 0.08 in or 24° BTDC)",
+    "kind": "oem-manual",
+    "applies": "US Bullet family",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Spark plug (US Bullet)",
+    "value": "BOSNA F75, CHAMPION L85, NGK B6H, BOSCH W7AC; gap 0.5 mm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Spark plug BOSNA F 75, CHAMPION L 85, NGK B6H, BOSCH W7AC",
+    "kind": "oem-manual",
+    "applies": null,
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Ignition (NL A3 B)",
+    "value": "Iskra magneto, 12 V / 50 W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-NL-1989",
+     "page": "p.2 (OCR)"
+    },
+    "quote": "Iskra, magneetontsteking 12 V/50 W",
+    "kind": "oem-brochure",
+    "applies": "A3 B (NL)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-NL-1989 (IMG-ARV7CDV6) p.2 page image re-read: A3 B and Snorfiets spec boxes"
+    }
+   },
+   {
+    "item": "Ignition (A3S/L/SL)",
+    "value": "magneto 6V/20W or 12V/50W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "LINEUP",
+     "page": "automatic_a3s_l_sl facts (TMS Table 5)"
+    },
+    "quote": "magneto, 6V/20W or 12V/50W",
+    "kind": "oem-brochure",
+    "applies": "A3 S / L / SL",
+    "verified": true,
+    "verification": "verified by the lineup task in TMS Table 5",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "unverifiable",
+     "how": "TMS 2015 table not re-opened in this pass (secondary); the A3 S/L/SL catalogue OCR row 'MAGNETNI VŽIGALNIK 12 V 50 W ISKRA' supports 12 V/50 W only"
+    }
+   },
+   {
+    "item": "Magneto (A3S/L/SL catalogue)",
+    "value": "MAGNETNI VŽIGALNIK 12 V 50 W ISKRA",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A3SLLS",
+     "page": "pdf p.12 (OCR)"
+    },
+    "quote": "MAGNETNT vZtcaLNIK 12 v 50 w ISKRA",
+    "kind": "oem-manual",
+    "applies": "A3 S / L / SL",
+    "verified": false,
+    "verification": "OCR layer only",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "unverifiable",
+     "how": "OCR layer only; not re-read on the page image in this pass (consistent with the verified A3MS / Sprint rows)"
+    }
+   },
+   {
+    "item": "Ignition advance",
+    "value": "1.5 +/- 0.2 mm BTDC (max. 1.7 mm when rechecked)",
+    "unit": "mm",
+    "standard": "1.5",
+    "service_limit": "1.7 max",
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.4 and p.29"
+    },
+    "quote": "Ignition advance: 1,5 + 0,2 mm B.T.D.C.",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.4 (manual p.3 'Technical data')"
+    }
+   },
+   {
+    "item": "Contact breaker gap",
+    "value": "0.35-0.45",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.4"
+    },
+    "quote": "Contact breaker gap: 0,35-0,45 mm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens'); WM-A35 pdf p.4"
+    }
+   },
+   {
+    "item": "Spark plug",
+    "value": "BOSNA F 80, BOSCH W 4A2, CHAMPION L82, NGK B?HS (OCR 'NGK HS'), EYQUEM 755, AC C42F; gap 0.5 mm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.4"
+    },
+    "quote": "Sparkplug: BOSNA F 80, BOSCH W 4A2, CHAMPION L82, NGK HS, EYQUEM 755, AC.C.42F",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "confidence": "NGK heat range digit lost in the scan",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.4 (manual p.3 'Technical data')"
+    }
+   },
+   {
+    "item": "Flywheel run-out limits",
+    "value": "axial 0.1 mm, radial 0.3 mm",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.31"
+    },
+    "quote": "The maximum permissible axial deflection amounts to 0.1 mm and radial deflection to 0.3 mm.",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.31, sentence re-read"
+    }
+   },
+   {
+    "item": "Electrical system (A35/Colibri wiring diagram)",
+    "value": "generator 12 V 80 W; A.C. regulator 12 V 60 W; headlamp 12 V 25/25 W; tail 12 V 4 W; stop 12 V 10 W; indicators 12 V 10 W; indicator-warning / neutral / high-beam lamps 12 V 1.2 W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.32-33 wiring diagrams (text layer)"
+    },
+    "quote": "GENERATOR 12V 80W ... A.C. REGULATOR 12V 60W ... HEAD LAMP 12V 25/25W",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "confidence": "medium (OCR of diagram labels)",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "corrected",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.32 (Colibri, 'Wiring harness 31') and p.33 (A35, 'Wiring harness 32') at 400 dpi: the GENERATOR is labelled 12V 80W; 12V 60W is the A.C. REGULATOR label"
+    }
+   }
+  ],
+  "carburettor_intake": [
+   {
+    "item": "Carburettor (Dutch A3)",
+    "value": "Encarwi A 85, main jet 48",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Carburateur - encarwi A 85 / Sproeier - 48",
+    "kind": "oem-manual",
+    "applies": "A3 (NL)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Carburettor (A3MS/A3ML 1985)",
+    "value": "Dell'Orto SHA 14-12, main jet 51 (219.581)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A3MS-1985",
+     "page": "pdf p.16 refs 1, 3"
+    },
+    "quote": "Uplinjač DELL'ORTO SHA 14 - 12 / Šoba glavna 51 / Main jet 51",
+    "kind": "oem-manual",
+    "applies": "A3MS, A3ML",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), OBN-A3MS-1985 pdf p.16 (row 28 219.594 re-read on the same page)"
+    }
+   },
+   {
+    "item": "Carburettor (A3 S/L/SL)",
+    "value": "Dell'Orto SHA 14-12",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A3SLLS",
+     "page": "pdf p.14 (OCR)"
+    },
+    "quote": "UPLINJAE OELL, ORTO SEI.A 14-12",
+    "kind": "oem-manual",
+    "applies": "A3 S / L / SL",
+    "verified": false,
+    "verification": "OCR layer only",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "unverifiable",
+     "how": "OCR layer only; not re-read on the page image in this pass (consistent with the verified A3MS / Sprint rows)"
+    }
+   },
+   {
+    "item": "Carburettor (Sprint/Targa 2001)",
+    "value": "Dell'Orto SHA 14-12 (230260); main jet 53 (229827), alternative 54 (217940)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-SPRINT-TARGA-2001",
+     "page": "pdf p.19 (OCR)"
+    },
+    "quote": "230260 UPLINJAČ DELL'ORTO SHA 14-12 ... 229827 GLAVNA ŠOBA 53 / JET 53 ... Z 217940 GLAVNA ŠOBA 54 / JET 54",
+    "kind": "oem-manual",
+    "applies": "Sprint, Targa, Targa LX",
+    "verified": true,
+    "verification": "OCR layer only (text clean)",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "corrected",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), OBN-SPRINT-TARGA-2001 rows cropped from the page images p.19: '1 230260 UPLINJAČ DELL'ORTO SHA 14-12 (Z DELI 2-41)'; also '2 229827 GLAVNA ŠOBA 53 / JET 53' and '2 Z 217940 GLAVNA ŠOBA 54 / JET 54' (Z = interchangeable)"
+    }
+   },
+   {
+    "item": "Carburettor (US A3 Bullet)",
+    "value": "ENCARVI (manual chapter 'Dismantling and reassembling the carburettor Encarvi')",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-A3-ERM",
+     "page": "pdf p.4 contents"
+    },
+    "quote": "DISMANTLING AND REASSEMBLING THE CARBURETTOR »ENCARVI«",
+    "kind": "oem-manual",
+    "applies": "US A3 Bullet",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "US-A3-ERM contents page (pdf p.4) text: 'DISMANTLING AND REASSEMBLING THE CARBURETTOR »ENCARVI«' (spelling as printed; the NL book writes 'encarwi')"
+    }
+   },
+   {
+    "item": "Carburettor (A35, secondary)",
+    "value": "Dellorto SHA 14/12, #53 main jet",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "mopeddivision",
+     "page": "https://www.mopeddivision.com/tomos-a35-technical-and-tuning/"
+    },
+    "quote": "Dellorto SHA 14/12 Carburetor (#53 main jet)",
+    "kind": "aftermarket-spec",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": false,
+    "verification": "secondary web page",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "mopeddivision page not re-fetched; the factory A35 S/L/SL index (OBN-A35SLSL p.19, page image) confirms the carburettor family: '227 506 F UPLINJAČ DELL'ORTO SHA 14-12 P / CARBURETTOR DELL'ORTO SHA 14-12 P'. Jet #53 stays secondary"
+    }
+   },
+   {
+    "item": "Intake silencer",
+    "value": "separate intake silencer box between the frame angle supports and the engine; must remove engine to replace (Colibri)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.34"
+    },
+    "quote": "The intake silencer remains between the angle supports and engine thus is necessary to remove the engine to replace it.",
+    "kind": "oem-manual",
+    "applies": "Colibri",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.34"
+    }
+   },
+   {
+    "item": "Intake silencer (A3MS/ML)",
+    "value": "Dušilnik sesalnih šumov 219.373 + dušilka 214.330, air filter 219.376, junction sleeve 219.374",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A3MS-1985",
+     "page": "pdf p.18 refs 37-41"
+    },
+    "quote": null,
+    "kind": "oem-manual",
+    "applies": "A3MS, A3ML",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "transcription a3ms_p16_18.json; rows 28 (p.16) and 43 (p.18) re-read on the page images"
+    }
+   },
+   {
+    "item": "Carburettor (A35 S/L/SL, factory index)",
+    "value": "Dell'Orto SHA 14-12 P (227 506)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A35SLSL",
+     "page": "pdf p.19 index (page image, 220 dpi)"
+    },
+    "quote": "227 506 F UPLINJAČ DELL'ORTO SHA 14-12 P / CARBURETTOR DELL'ORTO SHA 14-12 P",
+    "kind": "oem-manual",
+    "applies": "A35 S / L / SL",
+    "verified": true,
+    "verification": "added by verify-automatic_a3; read on the index page image",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "added; OBN-A35SLSL p.19 page image"
+    }
+   }
+  ],
+  "transmission_drive": [
+   {
+    "item": "Gearbox",
+    "value": "automatic 2-steps with two centrifugal clutches",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.4"
+    },
+    "quote": "Gearbox: automatic 2-steps. with two centrifugal cluthes",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.4 (manual p.3 'Technical data')"
+    }
+   },
+   {
+    "item": "Gear ratio 1st speed",
+    "value": "66/17 = 3.8823",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.5 (manual p.4)"
+    },
+    "quote": "(66/17) i = 3.8823",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.5 (manual p.4) drawing and table; Z=26 is drawn on the mainshaft line, Z=22 on the wheel axis; 16.1189 x 0.846 = 13.637 (printed 13.631)"
+    }
+   },
+   {
+    "item": "Gear ratio 2nd speed",
+    "value": "53/24 = 2.4615",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.5"
+    },
+    "quote": "(53/24) i = 2.4615",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.5 (manual p.4) drawing and table; Z=26 is drawn on the mainshaft line, Z=22 on the wheel axis; 16.1189 x 0.846 = 13.637 (printed 13.631)"
+    }
+   },
+   {
+    "item": "Countershaft to mainshaft gear",
+    "value": "72/11 (Z=11 pinion on countershaft, Z=72 on mainshaft)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.5 drawing"
+    },
+    "quote": "Z=11 ... Z=72",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.5 (manual p.4) drawing and table; Z=26 is drawn on the mainshaft line, Z=22 on the wheel axis; 16.1189 x 0.846 = 13.637 (printed 13.631)"
+    }
+   },
+   {
+    "item": "Gearbox ratio 1st",
+    "value": 25.4117,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.5"
+    },
+    "quote": "(3.88 * 72/11) i = 25.4117",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.5 (manual p.4) drawing and table; Z=26 is drawn on the mainshaft line, Z=22 on the wheel axis; 16.1189 x 0.846 = 13.637 (printed 13.631)"
+    }
+   },
+   {
+    "item": "Gearbox ratio 2nd",
+    "value": 16.1189,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.5"
+    },
+    "quote": "(2.46 * 72/11) i = 16.1189",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.5 (manual p.4) drawing and table; Z=26 is drawn on the mainshaft line, Z=22 on the wheel axis; 16.1189 x 0.846 = 13.637 (printed 13.631)"
+    }
+   },
+   {
+    "item": "Chain transmission (secondary)",
+    "value": "mainshaft sprocket Z=26, rear wheel sprocket Z=22, ratio 22/26 = 0.846; chain 96 rollers",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.5"
+    },
+    "quote": "Chain transmission 96 rollers ... (22/26) i = 0,846",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.5 (manual p.4) drawing and table; Z=26 is drawn on the mainshaft line, Z=22 on the wheel axis; 16.1189 x 0.846 = 13.637 (printed 13.631)"
+    }
+   },
+   {
+    "item": "Total ratio 1st",
+    "value": 21.502,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.5"
+    },
+    "quote": "(25,4117*0.846) i = 21.502",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.5 (manual p.4) drawing and table; Z=26 is drawn on the mainshaft line, Z=22 on the wheel axis; 16.1189 x 0.846 = 13.637 (printed 13.631)"
+    }
+   },
+   {
+    "item": "Total ratio 2nd",
+    "value": 13.631,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.5"
+    },
+    "quote": "(16.11/0.846) i = 13.631 [printed '/' means '*']",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.5 (manual p.4) drawing and table; Z=26 is drawn on the mainshaft line, Z=22 on the wheel axis; 16.1189 x 0.846 = 13.637 (printed 13.631)"
+    }
+   },
+   {
+    "item": "Rear sprocket (A3MS/A3ML 1985)",
+    "value": "Z=22 (209.261)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A3MS-1985",
+     "page": "pdf p.36 ref 11"
+    },
+    "quote": "Verižno kolo Z=22 / Chain sprocket Z=22",
+    "kind": "oem-manual",
+    "applies": "A3MS, A3ML",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "transcription a3ms_p34_36.json matches the catalogue page (spot-checked rows on pp.16, 18, 28, 30, 38)"
+    }
+   },
+   {
+    "item": "Chain (A3MS/A3ML 1985)",
+    "value": "90 rollers (207.012) + master link 202.268",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A3MS-1985",
+     "page": "pdf p.36 refs 29-30"
+    },
+    "quote": "Veriga - 90 valjčkov / Chain - 90 rollers",
+    "kind": "oem-manual",
+    "applies": "A3MS, A3ML; also A3 S/L/SL and Sprint/Targa (same 207.012)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), OBN-A3MS-1985 pdf p.36 (group 13 list): 209.261 'Verižno kolo Z=22', 044.228 'Kroglični ležaj 6001 Z' x2, 207.059 rim, 219.135 spokes x36, 044.925 tube 2 1/4-16, 044.924 'Plašč 2 1/4-16', 207.012 'Veriga - 90 valjčkov', 202.268 master link"
+    }
+   },
+   {
+    "item": "Chain (Dutch A3)",
+    "value": "1/2 x 3/16 in, 91 links",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Ketting - 1/2 X 3/16 - 91 schakels",
+    "kind": "oem-manual",
+    "applies": "A3 (NL)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Chain (US Bullet)",
+    "value": "1/2 x 3/16 in",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Power is transmitted from engine to rear wheel by chain 1/2 x 3/16\".",
+    "kind": "oem-manual",
+    "applies": null,
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Rear sprocket US A3 SP vs A3 GM",
+    "value": "SP Z=22; GM Z=24",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-A3-ERM",
+     "page": "pdf p.5 note"
+    },
+    "quote": "Chain sprocket on the wheel Z = 22 | Z = 24",
+    "kind": "oem-manual",
+    "applies": "US A3 SP (30 mph) / A3 GM (25 mph)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.5 'NOTE' box"
+    }
+   },
+   {
+    "item": "Rear sprocket (Sprint/Targa 2001)",
+    "value": "Z22 (222586); rear wheel assemblies 'ZADNJE KOLO Z22-SREBRN.'",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-SPRINT-TARGA-2001",
+     "page": "pdf p.43 (OCR)"
+    },
+    "quote": "222586 VERIZNIK Z22 / CHAIN SPROCKET",
+    "kind": "oem-manual",
+    "applies": "Sprint, Targa, Targa LX",
+    "verified": true,
+    "verification": "OCR layer only",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), OBN-SPRINT-TARGA-2001 rows cropped from the page images p.43 row 18 '222586 VERIŽNIK Z22 / CHAIN SPROCKET' 1 x6"
+    }
+   },
+   {
+    "item": "Starter chain sprocket / gearbox sprocket (Sprint/Targa)",
+    "value": "gearbox chain sprocket 209078 'VERIŽNIK Z26'; starter sprocket 217584 'Z25'",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-SPRINT-TARGA-2001",
+     "page": "pdf p.11, p.15 (OCR)"
+    },
+    "quote": "209078 VERIZNTK 226 / GEARBOX CHAIN SPROCKET",
+    "kind": "oem-manual",
+    "applies": null,
+    "verified": true,
+    "verification": "OCR ('226' read as Z26)",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), OBN-SPRINT-TARGA-2001 rows cropped from the page images p.11 row 17 '209078 VERIŽNIK Z26 / GEARBOX CHAIN SPROCKET' (starter Z25 not re-read)"
+    }
+   },
+   {
+    "item": "Gearbox oil (A3)",
+    "value": "220 cm3 ATF type A suffix A (Matic type A, Valvomatic Type A)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-1976",
+     "page": "Automatic 3 paragraph (OCR lines 50-52)"
+    },
+    "quote": "Količina ulja u menjaču - 220 ccm. Vrsta ulja: ATF tip A suffix A, Matic tip A suffix A ili Valvomatic Type A suffix A.",
+    "kind": "oem-brochure",
+    "applies": "Automatic 3 (1976)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+    }
+   },
+   {
+    "item": "Gearbox oil (Dutch A3)",
+    "value": "220 cm3 automatic transmission fluid, Shell Donax T6",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Versnellingsbakinhoud - 220 ccm / automatic Transmissie vloeistof / Shell Donax T6",
+    "kind": "oem-manual",
+    "applies": "A3 (NL)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Gearbox oil (A35/Colibri)",
+    "value": "300 cm3 Valvomatic type A suffix A - SAE 10W-30",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.4"
+    },
+    "quote": "Gearbox oil quantity: Valvomatic type A Suffix A - SAE 10 W 30 ccm 300",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.4 (manual p.3 'Technical data')"
+    }
+   },
+   {
+    "item": "Clutch shoe to drum clearance",
+    "value": "approx. 0.4",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.25"
+    },
+    "quote": "Clearance between shoes and clutch drum rim is approx. 0,4 mm.",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.25"
+    }
+   },
+   {
+    "item": "Clutch drum axial clearance",
+    "value": "0.1-0.3 (shims 0.3 / 0.5 mm)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.25"
+    },
+    "quote": "Axial clearance of the clutch drum is from 0.1 m to 0.3 mm by means of inserting in the adjusting thrust washer of 0.3 mm or 0.5 mm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.25"
+    }
+   },
+   {
+    "item": "Clutch shoes",
+    "value": "3 shoes per clutch, retained by brake strips and a ring spring; 1st-speed driven gear has a self-locking roller clutch (body 223.463); clutch drum has a pressed needle (one-way) clutch",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.25"
+    },
+    "quote": "all three shoes can be removed ... replace the body (223.463) ... A new needle clutch is pressed with special tool no. 737.536",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.25; OBN-A35SLSL index p.18 image lists 223463 'VENEC PROSTEGA TEKA KPL / CAGE' (freewheel cage)"
+    }
+   }
+  ],
+  "torque_A35": [
+   {
+    "item": "Tightening torque: Spark plug",
+    "value": 18,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Spark plug M14x1.25 18 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: Cylinder cover (head)",
+    "value": 12,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Cylinder cover (head) M7 12 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: Cylinder stud bolts",
+    "value": 15,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Cylinder stud bolts M7 15 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: Magneto flywheel",
+    "value": 30,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Magneto flywheel M10x1 30 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: Clutch of 1st speed",
+    "value": 25,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Clutch of 1st speed M10x1 25 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: 2nd speed driven gear",
+    "value": 80,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "2nd speed driven gear M14x1 80 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: Engine-frame fastening bolts",
+    "value": 25,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Engine-frame fastening bolts M8x1 25 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: RH engine cover",
+    "value": 7,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "RH engine cover M6 7 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: LH engine cover",
+    "value": 6,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "LH engine cover M6 6 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: Crankcase",
+    "value": 10,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Crankcase M6 10 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: Mainshaft chain sprocket",
+    "value": 60,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Mainshaft chain sprocket M22 60 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: Swinging arm fastening screw",
+    "value": 35,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Swinging arm fastening screw M12x1.25 35 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: Rear shock absorber",
+    "value": 25,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Rear shock absorber M10 25 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: Top fork lug",
+    "value": 35,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Top fork lug M12 35 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   },
+   {
+    "item": "Tightening torque: Front and rear wheel spindle",
+    "value": 32,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.6 (manual p.5)"
+    },
+    "quote": "Front and rear wheel spindle M11x1 (OCR 'M l 1*1') 32 Nm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.6 (manual p.5) torque table: all 15 Nm values and threads match"
+    }
+   }
+  ],
+  "bearings_seals_A35": [
+   {
+    "item": "Crankshaft ball bearing",
+    "value": "6203-C3, 17 x 40 x 12, Tomos 035.070, x2",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.7"
+    },
+    "quote": "Crankshaft 035.070 x 2 6203-C3 17 x 40 x 12",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.7 (manual p.6) 'Standard elements' table"
+    }
+   },
+   {
+    "item": "Crankshaft bearing (2)",
+    "value": "608, 8 x 22 x 7, Tomos 035.202",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.7"
+    },
+    "quote": "Crankshaft 035.202 608 8 x 22 x 7",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.7 (manual p.6) 'Standard elements' table"
+    }
+   },
+   {
+    "item": "Countershaft bearing",
+    "value": "6201, 12 x 32 x 10, Tomos 035.031 (035.072 also listed)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.7"
+    },
+    "quote": "Countershaft 035.031 6201 12 x 32 x 10",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.7 table re-read (035.072 / 035.031, 6201, 12x32x10). CONFLICT flagged: OBN-SPRINT-TARGA-2001 p.11 row 16 (page image) lists '035031 KROGLIČNI LEŽAJ 6000*10X26X8' in the countershaft/mainshaft group, so 035.031 may be a 6000 (10x26x8) and only 035.072 the 6201; unresolved"
+    },
+    "conflict": "OBN-SPRINT-TARGA-2001 p.11: 035031 = ball bearing 6000 10x26x8"
+   },
+   {
+    "item": "Mainshaft bearing",
+    "value": "6006, 30 x 55 x 13, Tomos 035.037",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.7"
+    },
+    "quote": "Mainshaft 035.037 6006 30 x 55 x 13",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.7 (manual p.6) 'Standard elements' table"
+    }
+   },
+   {
+    "item": "Wheel axle bearings",
+    "value": "6201-Z, 12 x 32 x 10, Tomos 044.225 x2",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.7"
+    },
+    "quote": "Wheel axle 044.225x2 6201-Z 12x32x10",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.7 (manual p.6) 'Standard elements' table"
+    }
+   },
+   {
+    "item": "Crankshaft seal",
+    "value": "17 x 35 x 7, Tomos 036.554, 2 pcs",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.7"
+    },
+    "quote": "Crankshaft 036.554 17x35x7 2",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.7 (manual p.6) 'Standard elements' table"
+    }
+   },
+   {
+    "item": "Mainshaft seal",
+    "value": "35 x 47 x 7, Tomos 036.620",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.7"
+    },
+    "quote": "Mainshaft 036.620 35 x 47 x 7 1",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.7 (manual p.6) 'Standard elements' table"
+    }
+   },
+   {
+    "item": "Wheel bearings (A3MS/A3ML 1985)",
+    "value": "6001 Z (044.228), 2 per wheel",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A3MS-1985",
+     "page": "pdf p.34 ref 10, p.36 ref 20"
+    },
+    "quote": "Kroglični ležaj 6001 Z",
+    "kind": "oem-manual",
+    "applies": "A3MS, A3ML",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), OBN-A3MS-1985 pdf p.36 (group 13 list): 209.261 'Verižno kolo Z=22', 044.228 'Kroglični ležaj 6001 Z' x2, 207.059 rim, 219.135 spokes x36, 044.925 tube 2 1/4-16, 044.924 'Plašč 2 1/4-16', 207.012 'Veriga - 90 valjčkov', 202.268 master link"
+    }
+   }
+  ],
+  "cylinder_piston": [
+   {
+    "item": "Cylinder bore, standard (cast iron, US A3)",
+    "value": "group a 38.010-38.020; group b 38.020-38.030",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-A3-ERM",
+     "page": "pdf p.10 (manual p.9) 'Table of Cast Iron Cylinders'"
+    },
+    "quote": "Standard Ø38 ... a from 38.010 ... to 38.020 ... b from 38.020 ... to 38.030",
+    "kind": "oem-manual",
+    "applies": "A3 (US)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.10 (manual p.9) tables; note D1 is at the skirt bottom and D4 at the top land (fig. 15)"
+    }
+   },
+   {
+    "item": "Cylinder bore, 1st oversize 38.5",
+    "value": "group a 38.510-38.520; group b 38.520-38.530",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-A3-ERM",
+     "page": "pdf p.10"
+    },
+    "quote": "1 st oversize Ø38.5 ... a from 38.510 ... b from 38.520 ... to 38.530",
+    "kind": "oem-manual",
+    "applies": "A3 (US)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.10 (manual p.9) tables; note D1 is at the skirt bottom and D4 at the top land (fig. 15)"
+    }
+   },
+   {
+    "item": "Cylinder ovality / taper limit",
+    "value": 0.006,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-A3-ERM",
+     "page": "pdf p.10"
+    },
+    "quote": "Allowable maximum ovalness and taper of cylinder bore is 0.006 mm, larger dia at the bottom.",
+    "kind": "oem-manual",
+    "applies": "A3 (US)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.10 (manual p.9) tables; note D1 is at the skirt bottom and D4 at the top land (fig. 15)"
+    }
+   },
+   {
+    "item": "Cylinder hardness",
+    "value": "HB 195-250 (5/750/30)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-A3-ERM",
+     "page": "pdf p.10"
+    },
+    "quote": "Hardness of cylinder material should be within 195-250 kg. p. sq. mm HB 5/750/30, measured on cylinder top.",
+    "kind": "oem-manual",
+    "applies": "A3 (US)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.10 (manual p.9) tables; note D1 is at the skirt bottom and D4 at the top land (fig. 15)"
+    }
+   },
+   {
+    "item": "Piston diameter group A at D1/D2/D3/D4",
+    "value": "37.95-37.96 / 37.91-37.92 / 37.87-37.88 / 37.85-37.86",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-A3-ERM",
+     "page": "pdf p.10 'Table of Pistons'"
+    },
+    "quote": null,
+    "kind": "oem-manual",
+    "applies": "A3 (US)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.10 (manual p.9) tables; note D1 is at the skirt bottom and D4 at the top land (fig. 15)"
+    }
+   },
+   {
+    "item": "Piston diameter group B at D1/D2/D3/D4",
+    "value": "37.96-37.97 / 37.92-37.93 / 37.88-37.89 / 37.86-37.87",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-A3-ERM",
+     "page": "pdf p.10"
+    },
+    "quote": null,
+    "kind": "oem-manual",
+    "applies": "A3 (US)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.10 (manual p.9) tables; note D1 is at the skirt bottom and D4 at the top land (fig. 15)"
+    }
+   },
+   {
+    "item": "Piston ring",
+    "value": "Ø38, tangential stress 0.63 kg +/-10 %",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-A3-ERM",
+     "page": "pdf p.10"
+    },
+    "quote": "Piston rings Dia 38 (1.496 in) Tangential stress 0.63 kg ± 10%",
+    "kind": "oem-manual",
+    "applies": "A3 (US)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.10 (manual p.9) tables; note D1 is at the skirt bottom and D4 at the top land (fig. 15)"
+    }
+   },
+   {
+    "item": "Piston length US A3 SP vs A3 GM",
+    "value": "SP 50 mm; GM 52.5 mm",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-A3-ERM",
+     "page": "pdf p.5 note"
+    },
+    "quote": "Length of piston 50 (2 in) | 52,5 (2.06 in)",
+    "kind": "oem-manual",
+    "applies": "US A3 SP (30 mph) / A3 GM (25 mph)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.5 'NOTE' box"
+    }
+   },
+   {
+    "item": "Piston groups (A35)",
+    "value": "group A d1 37.955 / d2 37.865 / d3 37.775; group B d1 37.965 / d2 37.875 / d3 37.785; ovality 0.045",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.37 fig. 19 (text layer)"
+    },
+    "quote": "A 37,955 37,865 37,775 0,045 / B 37,965 37,875 37,785 0,045",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "confidence": "medium (table partly garbled in the text layer)",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 p.37 text layer table (A 37,955/37,865/37,775; B 37,965/37,875/37,785; 0,045)"
+    }
+   },
+   {
+    "item": "Bore taper (A35)",
+    "value": "D max. 0.012",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.37"
+    },
+    "quote": "Bore taper and come-shaped: D, = max. 0,012 mm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 p.37 text layer"
+    }
+   },
+   {
+    "item": "Pistons offered (Sprint/Targa 2001)",
+    "value": "38.0 x 50 mm (223747) and 38.5 x 50 mm (227334), with parts 27-29",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-SPRINT-TARGA-2001",
+     "page": "pdf p.7 (OCR)"
+    },
+    "quote": "BAT 38,0 X 50 mm ... BAT 38,5 X 50 mm",
+    "kind": "oem-manual",
+    "applies": "Sprint, Targa, Targa LX",
+    "verified": true,
+    "verification": "OCR layer only (text clean)",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), OBN-SPRINT-TARGA-2001 rows cropped from the page images p.7 rows 26: '223747 BAT 38,0 X 50 mm (Z DELI 27-29)', 'Z 227334 BAT 38,5 X 50 mm'"
+    }
+   },
+   {
+    "item": "Cylinder base gasket (Sprint/Targa 2001)",
+    "value": "1.0 mm (223796)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-SPRINT-TARGA-2001",
+     "page": "pdf p.7 (OCR)"
+    },
+    "quote": "223796 TESNILO VALJA-1,0 mm",
+    "kind": "oem-manual",
+    "applies": null,
+    "verified": true,
+    "verification": "OCR layer only",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), OBN-SPRINT-TARGA-2001 rows cropped from the page images p.7 row 19 '223796 TESNILO VALJA-1,0 mm / CYLINDER GASKET'"
+    }
+   },
+   {
+    "item": "Piston (A3MS/A3ML 1985)",
+    "value": "Ø38 cpl. 207.403; 1st oversize 202.420; rings 044.754 / oversize 044.751; gudgeon pin 201.627",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A3MS-1985",
+     "page": "pdf p.6 refs 23-25 (OCR, clean)"
+    },
+    "quote": "Bat Ø 38 kpl. ... Bat 1. nadmera",
+    "kind": "oem-manual",
+    "applies": "A3MS, A3ML",
+    "verified": false,
+    "verification": "OCR layer; numbers found in the catalogue index",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), OBN-A3MS-1985 pdf p.6 row 23 '207.403 1 1 Bat Ø 38 kpl. / Piston Ø 38 cpl.' (rows 21-23 read)"
+    }
+   },
+   {
+    "item": "Conrod check (A35)",
+    "value": "bending checked with two calipers; needle bearing clearance at both ends",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.41"
+    },
+    "quote": null,
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.41 (procedure only, no numbers)"
+    }
+   },
+   {
+    "item": "Crankshaft run-out (A35)",
+    "value": "0.02 at check points 2; 0.01 at points 1 and 4",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.43"
+    },
+    "quote": "Permissible out-of-round should be within 0.02 mm ... at check points 2 and 0.01 mm ... at check points 1 and 4.",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.43"
+    }
+   },
+   {
+    "item": "Piston (A35 S/L/SL, factory index)",
+    "value": "standard 223 747 'BAT D38x50/12 KPL'; 1st oversize 227 334 'BAT D38,5x50/12 KPL 1. NADMERA'; ring 1st oversize 227 758; gudgeon pin 227 501",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A35SLSL",
+     "page": "pdf p.19 index (page image)"
+    },
+    "quote": "223747 A BAT D38×50/12 KPL. / PISTON D38×50/12 CPL.",
+    "kind": "oem-manual",
+    "applies": "A35 S / L / SL",
+    "verified": true,
+    "verification": "added by verify-automatic_a3. Reading of the code: diameter 38 x length 50 / pin 12 mm (length 50 matches the US A3 SP piston, US-A3-ERM p.5)",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "added; OBN-A35SLSL p.19 page image"
+    }
+   }
+  ],
+  "chassis_wheels_brakes": [
+   {
+    "item": "Frame (A3)",
+    "value": "welded steel-sheet (pressed), fuel tank integral (4 l incl. 0.5 l reserve)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-A3-IT-1987",
+     "page": "p.1 (OCR)"
+    },
+    "quote": "Telaio: struttura aperta in lamiera stampata con serbatoio incorporato.",
+    "kind": "oem-brochure",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line IMG-5BETKIIO line 27"
+    }
+   },
+   {
+    "item": "Frame (Colibri)",
+    "value": "rectangular steel tube; engine carried in the rear swinging arm with a hydraulic monoshock",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.46"
+    },
+    "quote": "The frame is rectangular steel tube construction type ... Engine is peculiarly incorporated with supports in rear swinging arm with hydraulic monoshock absorber",
+    "kind": "oem-manual",
+    "applies": "Colibri 1989-97",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.46"
+    }
+   },
+   {
+    "item": "Swinging arm bearing (A3)",
+    "value": "sintered slide bushes",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-1976",
+     "page": "Automatic 3 paragraph"
+    },
+    "quote": "Zadnja njihajuča viljuška uležajena u kliznim sintranim čaurama",
+    "kind": "oem-brochure",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+    }
+   },
+   {
+    "item": "Front fork travel (1976)",
+    "value": 60,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-1976",
+     "page": "Automatic 3 paragraph"
+    },
+    "quote": "Hod prednje viljuške 60 mm, hod opružnih amortizera 40 mm.",
+    "kind": "oem-brochure",
+    "applies": "Automatic 3 (1976)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+    }
+   },
+   {
+    "item": "Rear shock travel (1976)",
+    "value": 40,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-1976",
+     "page": "Automatic 3 paragraph"
+    },
+    "quote": "hod opružnih amortizera 40 mm",
+    "kind": "oem-brochure",
+    "applies": "Automatic 3 (1976)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+    }
+   },
+   {
+    "item": "Front fork play/travel (US Bullet)",
+    "value": 70,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Front forks play 70 mm (2 3/8 in)",
+    "kind": "oem-manual",
+    "applies": "US Bullet",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Rear shock travel (US Bullet)",
+    "value": 40,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Heavy duty shock absorbers play 40 mm (1 9/16 in)",
+    "kind": "oem-manual",
+    "applies": "US Bullet",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Fork spring free length (A35/Colibri)",
+    "value": 215,
+    "unit": "mm",
+    "standard": "215",
+    "service_limit": "200",
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.48"
+    },
+    "quote": "Lenght of new spring: L = 215 mm / Wear limit: L = 200 mm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.48 (215 / 200 mm); WM p.51 says the front suspension is identical on A3, A5 and A35"
+    }
+   },
+   {
+    "item": "Brake drum inside diameter",
+    "value": 90,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Brake drums dia 90 mm (3 17/32 in)",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Brake shoe width",
+    "value": 18,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Brake shoes width 18 mm (23/32 in)",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Brake drum (A35)",
+    "value": "90 (+0.5/-1.5 as printed), max. wear 90.10",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.49"
+    },
+    "quote": "Inside diameter (new one) 90 ... Max. wear diameter 90,10 mm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "confidence": "medium (tolerance print garbled)",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.49 image: '90 +0,5 / -1,5 mm' is really printed so (likely a misprint for +0.05/-0.15, since the wear limit is 90.10)"
+    }
+   },
+   {
+    "item": "Brake lining (A35)",
+    "value": "4 mm new, limit 2.2 mm; braking surface 28.8 cm2 per shoe set",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.49"
+    },
+    "quote": "Breaking surface 28,8 cm2 / Brake lining thickness (new one) 4 mm / Max. wear thickness 2.2 mm",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 p.49 text layer"
+    }
+   },
+   {
+    "item": "Brakes (1976)",
+    "value": "drum, cable operated, front lever RH, rear lever LH on the handlebar",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-1976",
+     "page": "Automatic 3 paragraph"
+    },
+    "quote": "Ručice prednje kočnice sa desne strane a zadnja kočnica ima ručicu sa leve strane upravljača.",
+    "kind": "oem-brochure",
+    "applies": "Automatic 3 (1976, pedal start)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+    }
+   },
+   {
+    "item": "Rear brake (kick-start models)",
+    "value": "foot pedal (A3K, A3MS/ML pipe carrier group 14 'Vzvod nožne zavore')",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-1976",
+     "page": "Automatic 3 K paragraph"
+    },
+    "quote": "TOMOS AUTOMATIC 3 K opremljen je nožnim pokretačem ... nožnom polugom za zadnju kočnicu",
+    "kind": "oem-brochure",
+    "applies": "A3K and kick models",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+    }
+   },
+   {
+    "item": "Tyre size designation (A3 1976, UK 1984-87)",
+    "value": "20 x 2.25\" (overall-diameter style designation = 2 1/4-16 tyre)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Size of tires 2 1/4 - 16 (20 x 2.25\")",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "the US manual prints both designations side by side; resolves the '20 x 2,25' of the leaflets vs '2 1/4-16' of the catalogues",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4); the same '20 x 2,25\"' is printed in the UK leaflets (KOK-A3ML-1984, KOK-A3MS-1986UK, KOK-A3ML-1987UK) and the 1976 range brochure (A3 and NT)"
+    }
+   },
+   {
+    "item": "Tyre (A3MS/A3ML 1985)",
+    "value": "2 1/4-16 (044.924), tube 044.925, rim 207.059, 36 spokes",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A3MS-1985",
+     "page": "pdf p.34 refs 21-25, p.36 refs 23-28"
+    },
+    "quote": "Plašč 2 1/4 - 16 / Tire 2 1/4 - 16",
+    "kind": "oem-manual",
+    "applies": "A3MS, A3ML",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), OBN-A3MS-1985 pdf p.36 (group 13 list): 209.261 'Verižno kolo Z=22', 044.228 'Kroglični ležaj 6001 Z' x2, 207.059 rim, 219.135 spokes x36, 044.925 tube 2 1/4-16, 044.924 'Plašč 2 1/4-16', 207.012 'Veriga - 90 valjčkov', 202.268 master link. APPLICABILITY: this 1985 book lists only the 36-spoke wheel for both MS and ML, and the 1986 export A3ML leaflet photo shows spokes and chrome mudguards; the UK 1984 and 1987 A3ML leaflets show cast wheels (and in 1987 a fairing and red-painted mudguards)"
+    }
+   },
+   {
+    "item": "Tyre (Dutch A3, early)",
+    "value": "20\" x 2.00\" (OD-style designation)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Bandenmaat - 20\" x 2.00\"",
+    "kind": "oem-manual",
+    "applies": "A3 (NL, early)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Tyre (NL A3 B)",
+    "value": "16 x 2,25",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-NL-1989",
+     "page": "p.2 (OCR)"
+    },
+    "quote": "Bandenmaat ... 16x2,25",
+    "kind": "oem-brochure",
+    "applies": "A3 B (NL)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-NL-1989 (IMG-ARV7CDV6) p.2 page image re-read: A3 B and Snorfiets spec boxes"
+    }
+   },
+   {
+    "item": "Tyre (Sprint/Targa 2001)",
+    "value": "2.25-16, SAVA MC2 31P (229079) or SAVA B8 26P (227771)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-SPRINT-TARGA-2001",
+     "page": "pdf p.41/43 (OCR)"
+    },
+    "quote": "229079 PLAŠČ 2.25 - 16 (31P SAVA MC2) / 227771 PLAŠČ 2.25 - 16 (26P SAVA B8)",
+    "kind": "oem-manual",
+    "applies": "Sprint, Targa, Targa LX",
+    "verified": true,
+    "verification": "OCR layer only (text clean)",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "corrected",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), OBN-SPRINT-TARGA-2001 rows cropped from the page images p.41 rows 19/1 and 19/2: '229079 PLAŠČ 2.25 - 16 (31P SAVA MC2)' and '227771 PLAŠČ 2.25 - 16 (26P SAVA B8)': the second tyre is SAVA B8, not 'BB'"
+    }
+   },
+   {
+    "item": "Tyre (A35 S/L/SL)",
+    "value": "2 1/4-16 (044924)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A35SLSL",
+     "page": "index p.17 (OCR)"
+    },
+    "quote": "044924 L,M PLASC 2 1/4-16 TYRE 2 1/4-16",
+    "kind": "oem-manual",
+    "applies": "A35 S/L/SL",
+    "verified": false,
+    "verification": "OCR of index",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "unverifiable",
+     "how": "OCR layer only; not re-read on the page image in this pass (consistent with the verified A3MS / Sprint rows)"
+    }
+   },
+   {
+    "item": "Tyre pressure",
+    "value": "front 1.5 atm, rear 2.2 atm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Bandenspanning - voor 1,5 atm.; achter 2,2 atm.",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Tyre pressure (US)",
+    "value": "front 1.5 atm (21 psi), rear 2.2 atm (31 psi)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Tire pressure: front 1.5 atm (21 lb/psi) rear 2.2 atm (31 lb/psi)",
+    "kind": "oem-manual",
+    "applies": null,
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Wheels (Colibri/A35)",
+    "value": "cast aluminium alloy",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.49"
+    },
+    "quote": "Wheels are cast aluminium alloy type.",
+    "kind": "oem-manual",
+    "applies": "Colibri, A35",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 p.49 text; also OBN-A35SLSL index p.19 image: wheels 'KOLO AL ČRNO' (A35 S/L) and 'KOLO AL BELO' (A35 SL), so every A35 S/L/SL has cast alloy wheels"
+    }
+   },
+   {
+    "item": "Wheels by Italian model 1987",
+    "value": "A3 AR: spoked wheels, pedal start; A3 AL, BK, BS, GB: alloy wheels; BK/BS/GB kick start, speedometer, large tail lamp, front mask; BS/GB stop lamp and indicators; GB separate lubrication (oil pump)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-A3-IT-1987",
+     "page": "p.2 (OCR)"
+    },
+    "quote": "A3 AR Ruote a raggi Avviamento a pedali ... A3 GB ... Lubrificazione separata",
+    "kind": "oem-brochure",
+    "applies": "A3 (Italy 1987)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line IMG-5BETKIIO lines 41-67"
+    }
+   }
+  ],
+  "fuel_lubrication": [
+   {
+    "item": "Fuel tank (A3, in frame)",
+    "value": "4 l incl. 0.5 l reserve",
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Tankinhoud - 4 liter waarvan 0,5 liter reserve",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Fuel tank (NL A3 B / snorfiets)",
+    "value": 4.5,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-NL-1989",
+     "page": "p.2 (OCR)"
+    },
+    "quote": "Inhoud tank 4.50 liter",
+    "kind": "oem-brochure",
+    "applies": "A3 B / Snorfiets (NL)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-NL-1989 (IMG-ARV7CDV6) p.2 page image re-read: A3 B and Snorfiets spec boxes"
+    }
+   },
+   {
+    "item": "Fuel tank (US Golden Bullet / Bullet TT LX)",
+    "value": "separate tank 6.7 l (reserve 0.5 l) plus oil tank and oil pump",
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Fuel tank separate from frame, capacity 6,7 litres (reserve 0,5 litre)",
+    "kind": "oem-manual",
+    "applies": "US Bullet TT, Golden Bullet, Golden Bullet TT LX",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Fuel tank (Automatic NT)",
+    "value": 5.4,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-1976",
+     "page": "Automatic NT paragraph"
+    },
+    "quote": "zapremina rezervoara 5,4 l",
+    "kind": "oem-brochure",
+    "applies": "Automatic NT",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+    }
+   },
+   {
+    "item": "Mixture (1976, Dutch A3)",
+    "value": "1:25 (4 %)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Smering/mengverhouding - 1 : 25 (4%)",
+    "kind": "oem-manual",
+    "applies": "A3 (early)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Mixture (UK 1984-87, US Bullet, NL 1989)",
+    "value": "2 % (50:1)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.7"
+    },
+    "quote": "Pre-Mix regular Gas and Oil for two stroke engine in the ratio 50 : 1 (2%) also during running-in.",
+    "kind": "oem-manual",
+    "applies": "A3 1980s",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Mixture (Colibri)",
+    "value": "1 % (2 % with poorer oil), 86-octane petrol",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-COLIBRI-1989",
+     "page": "p.2 (OCR)"
+    },
+    "quote": "Za pogon motorja uporabljamo 1 % mešanico kvalitetnega olja ... (ob slabšem olju priporočamo 2 % mešanico) in 86 oktanskega (navadnega) bencina.",
+    "kind": "oem-brochure",
+    "applies": "Colibri 1989",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line IMG-EPZCKUKE line 12; consumption '1,8 litra ... na 100' line 14"
+    }
+   },
+   {
+    "item": "Oil pump (A35)",
+    "value": "driven from the magneto nut by a special clutch; oil tank under the seat; bleed, then run 1 l of 1:50 mix for 5 min",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.50"
+    },
+    "quote": "The pump is connected to the magneto nut on the crankshaft by a special clutch",
+    "kind": "oem-manual",
+    "applies": "A35 models with oil pump",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.50"
+    }
+   },
+   {
+    "item": "Fuel consumption",
+    "value": "2 l/100 km (UK, US); 1.7 l/100 km CUNA (Italy); 1.8 l/100 km (Colibri)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-A3-IT-1987",
+     "page": "p.1 (OCR)"
+    },
+    "quote": "Consumo (norme CUNA): 1,7 lt. X 100 km",
+    "kind": "oem-brochure",
+    "applies": null,
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line (IT 'Consumo (norme CUNA): 1,7'; export '2 litres/100 km'); US-BULLET-OM p.8 image '2l/100 km'"
+    }
+   }
+  ],
+  "exhaust": [
+   {
+    "item": "Exhaust (A35/Colibri)",
+    "value": "one-piece welded steel pipe with removable baffle (flat screwdriver)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM-A35",
+     "page": "pdf p.36"
+    },
+    "quote": "The exhaust system is one-piece welded steel pipe with removable baffle",
+    "kind": "oem-manual",
+    "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "WM-A35 text layer p.36"
+    }
+   },
+   {
+    "item": "Exhaust (A3MS/A3ML 1985)",
+    "value": "silencer 209.180 with baffle tube 207.102 sealed by asbestos cord 207.103, retained by sheet screw A3.5x6.5 (044.588); flange gasket 203.862; 2 cylinder studs",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A3MS-1985",
+     "page": "pdf p.20 refs 1-9"
+    },
+    "quote": null,
+    "kind": "oem-manual",
+    "applies": "A3MS, A3ML",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "transcription a3ms_p20.json; A3MS p.36 and p.38 rows of the same transcription batch re-read"
+    }
+   },
+   {
+    "item": "Exhaust (A35 S/L/SL)",
+    "value": "assembly 227 571 incl. baffle tube 227 565 and cord 207 103; gasket 227 149",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OBN-A35SLSL",
+     "page": "pdf p.9 (labels read by eye)"
+    },
+    "quote": null,
+    "kind": "oem-manual",
+    "applies": "A35 S/L/SL",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "transcription a35_p09_exhaust.json; A35 labels on p.8/p.10/p.12 re-read on page images in the same pass"
+    }
+   },
+   {
+    "item": "Exhaust pipe diameter US A3 SP vs GM",
+    "value": "SP Ø26 mm; GM Ø22 mm (restricted)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-A3-ERM",
+     "page": "pdf p.5 note"
+    },
+    "quote": "Exhaust pipe Ø 26 (1 in) | Ø 22 (0.86 in)",
+    "kind": "oem-manual",
+    "applies": "US A3 SP / A3 GM",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.5 'NOTE' box"
+    }
+   }
+  ],
+  "vehicle": [
+   {
+    "item": "Wheelbase (A3, Italy 1987)",
+    "value": 1080,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KOK-A3-IT-1987",
+     "page": "p.1 (OCR)"
+    },
+    "quote": "Passo: 1080 mm",
+    "kind": "oem-brochure",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line IMG-5BETKIIO line 30 'Passo: 1080 mm'; IMG-RKFMUU9N p.2 image 'PASSO 1.080 mm'"
+    }
+   },
+   {
+    "item": "Wheelbase (US Bullet)",
+    "value": 1080,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "US-BULLET-OM",
+     "page": "pdf p.8"
+    },
+    "quote": "Wheelbase 1080 mm (42 1/2 in)",
+    "kind": "oem-manual",
+    "applies": "US Bullet family",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+    }
+   },
+   {
+    "item": "Overall length",
+    "value": 1640,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Lengte - 1640 mm",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+    }
+   },
+   {
+    "item": "Overall width",
+    "value": "620 (NL WM, IT A3 E/N/S); 680 (IT A3 AR..GB)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Breedte - 620 mm",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens'); IT leaflets OCR text re-read (620 A3 E/N/S, 680 A3 AR..GB)"
+    }
+   },
+   {
+    "item": "Overall height",
+    "value": "1020 (NL WM); 1040 (IT A3 E/N/S); 1050 (IT A3 AR..GB)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Hoogte - 1020 mm",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens'); IT leaflets (1040 / 1050)"
+    }
+   },
+   {
+    "item": "Dry mass",
+    "value": "44 kg (A3, A3M/MS UK 1984, A3ML 1986, NL WM); 45 kg (A3ML UK 1987); 47 kg (A3MS UK 1986); 43 kg (IT A3 E/N/S); 46-52 kg (US Bullet range)",
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Eigen gewicht - 44 kg",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens'); UK/export/IT/NL leaflet texts re-read (44/45/47/43 kg); US-BULLET-OM p.8 image (46-52 kg)"
+    }
+   },
+   {
+    "item": "Permissible total mass / carrying capacity",
+    "value": "150 kg total (NL); 105 kg (UK) or 113 kg (export 1986) carrying capacity",
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6"
+    },
+    "quote": "Toelaatbaar totaalgewicht - 150 kg",
+    "kind": "oem-manual",
+    "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens'); UK leaflets 105 kg, export 1986 113 kg"
+    }
+   },
+   {
+    "item": "Dutch type approval (rijkskeurnummer)",
+    "value": "NL B 1234 (A3, WM); K 0014 (A3 B); S 0004 (Snorfiets)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WPB-A3-NL",
+     "page": "pdf p.6; KOK-NL-1989 p.2"
+    },
+    "quote": "Rijkskeurnummer - NL B 1234",
+    "kind": "oem-manual",
+    "applies": "NL",
+    "verified": true,
+    "verification": "read in the document page by this task [2026-12-17]",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "verified",
+     "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens'); KOK-NL-1989 p.2 image: A3 B 'K 0014', Snorfiets 'S 0004'"
+    }
+   },
+   {
+    "item": "EU type approval (RDW register)",
+    "value": "e12*92/61*0011*00..03 and e12*92/61*0012*02..03 (+ e13*168/2013*00254*00); wheelbase 108 cm; empty mass 45-56 kg (name 'A3'), up to 59 kg (Quadro E-start); design speed 25 or 45 km/h",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "RDW",
+     "page": "aggregated rows (tomos_type_variants.json)"
+    },
+    "quote": "handelsbenaming A3, typegoedkeuringsnummer e12*92/61*0011*02, wielbasis 108",
+    "kind": "homologation",
+    "applies": "Tomos vehicle type 'A3' with EU approval (A3 pressed-steel frame + A35 engine, mid-1990s to 2010s; NL registrations)",
+    "verified": true,
+    "verification": "read in the RDW API aggregate saved by the hub task",
+    "verifierCheck": {
+     "by": "verify-automatic_a3",
+     "date": "2026-12-17",
+     "result": "corrected",
+     "how": "re-aggregated ../_hub/raw/rdw/tomos_type_variants.json: 136 variant rows with type or commercial name A3 (25 564 vehicles). Wheelbase 108 in 128 rows (8 rows say 164 = data-entry error, probably the 1640 length). Empty mass 45-56 kg for commercial name 'A3', 45-59 kg for all type-A3 rows (STANDARD 52, LUXE 53, QUADRO E-START 59). Approvals are e12*92/61 (e12 = issued by Austria) plus 7 rows e13*168/2013. APPLICABILITY: 92/61/EEC approvals date from the mid-1990s on, so these are A35-engined A3-type frames (Standard, Luxe, Quadro, Classic), NOT the 1970s-80s A3 engine family"
+    }
+   }
+  ]
+ },
+ "verification": {
+  "by": "verify-automatic_a3",
+  "date": "2026-12-17",
+  "doc": "VERIFICATION.md",
+  "note": "rows with a 'verifierCheck' object were re-checked against the cited source by an independent pass; result verified / corrected / unverifiable"
+ }
+}

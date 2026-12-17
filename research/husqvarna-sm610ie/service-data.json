@@ -1,0 +1,5192 @@
+{
+ "bike": "Husqvarna SM 610 i.e. (Cagiva/MV Agusta-era, MY2007-2009, 576 cc EFI supermoto; TE 610 i.e. values given where the shared manual lists them)",
+ "generated_by": "_scripts/build_service_data.py",
+ "conventions": "mm unless unit says otherwise; value may be a [min,max] range; 'standard'/'service_limit' as printed. Page refs = printed section page + pdf page of the ManualsLib mirror. kind: oem-manual | oem-brochure | aftermarket-spec | derived | estimated. 'verified' = value read in two languages of the same page and/or agrees with a second OEM document.",
+ "sources": [
+  {
+   "id": "WM",
+   "title": "Husqvarna Workshop Manual SM 610 / TE 610 I.E. (MV Agusta Motor S.p.A.), five languages IT/EN/FR/DE/ES",
+   "edition": "Part No. 8000 A7918, 1st edition 02-2007",
+   "language": "it/en/fr/de/es",
+   "url": "https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html",
+   "file": "text/wm2007-8000A7918.paged.txt (text layer of all 503 pages, from raw/manualslib-mx-wm2007/pages/pNNN.json)",
+   "pages": 503,
+   "nature": "oem-manual (manual archive mirror, page text layer + page images)",
+   "page_ref_format": "printed section page (e.g. A.4) + pdf page",
+   "validity": "SM 610/2007 39 kW VIN ZCGA1AFEKP7V400000-, SM 610/2007 22 kW ZCGA101AB7006000-, TE 610 E 39 kW ZCGA1EAEKP7V300000-, TE 610 E 22 kW ZCGA101AA7006000- (page a.1, pdf 3)"
+  },
+  {
+   "id": "OM",
+   "title": "Husqvarna owner's manual TE 610 i.e. / SM 610 i.e. (five languages)",
+   "edition": "print stamp 26-09-2007 (MY2008 issue; catalogue no. for 2008-09 owner's manual 8000B0836, for 2007 8000A7920 per fiche)",
+   "language": "it/en/fr/de/es",
+   "url": "https://www.manualslib.com/manual/1072625/Husqvarna-Dual-Purpose-Te-610-I-E.html",
+   "file": null,
+   "pages": 306,
+   "nature": "oem-manual (manual archive site; read online pages 8, 9, 10, 64, 68, 190, 191; no local copy - download needs captcha)"
+  },
+  {
+   "id": "BR08",
+   "title": "Husqvarna 2008 Supermotard brochure, English ('Folder SM ING', Nov 2007)",
+   "edition": "MY2008",
+   "language": "en",
+   "url": "https://web.archive.org/web/2008/http://www.husqvarna-motorcycles.com/cataloghi/22_29_3.pdf",
+   "file": "raw/wayback-husqvarna-motorcycles-com/cataloghi/22_29_3.pdf",
+   "pages": 16,
+   "nature": "oem-brochure"
+  },
+  {
+   "id": "BR08de",
+   "title": "Husqvarna 2008 Enduro/Dual-purpose brochure, German (TE 610 i.e. data)",
+   "edition": "MY2008",
+   "language": "de",
+   "url": "https://web.archive.org/web/2008/http://www.husqvarna-motorcycles.com/cataloghi/20_25_3.pdf",
+   "file": "raw/wayback-husqvarna-motorcycles-com/cataloghi/20_25_3.pdf",
+   "nature": "oem-brochure"
+  },
+  {
+   "id": "WEB08",
+   "title": "husqvarna-motorcycles.com official SM 610 i.e. model page (EN/IT), archived 2008-03-27 and 2009-01-17",
+   "url": "https://web.archive.org/web/20080327164345/http://www.husqvarna-motorcycles.com/ver/_vti_g5_41.html",
+   "file": "raw/wayback-husqvarna-motorcycles-com/ver__vti_g5_41_20080327164345.html (+ _g3_41 IT, _g5_41_20090117)",
+   "nature": "oem-brochure (factory web page)"
+  },
+  {
+   "id": "PC",
+   "title": "Husqvarna parts fiche (c8software dealer microfiche, Hunter Valley Motorsports AU): 2007 TE-E Dual Purpose / SM-S IE 610, 2008 + 2009 TE-SM IE 610",
+   "url": "https://www.huntervalleymotorsports.com.au/c8/husqvarna/2009/te-sm-ie-610/",
+   "file": "parts/c8-2007.json, parts/c8-2008.json, parts/c8-2009.json; parts.json",
+   "nature": "oem-parts-catalogue (dealer fiche reproduction of Husqvarna catalogue, incl. diagram images in fiche/)"
+  },
+  {
+   "id": "OM06",
+   "title": "Husqvarna owner's manual SM 610 S / TE 610 (carburettor model, 2006)",
+   "url": "https://web.archive.org/web/2008/http://www.husqvarna-motorcycles.com/cataloghi/15_15_3.pdf",
+   "file": "raw/wayback-husqvarna-motorcycles-com/cataloghi/15_15_3.pdf",
+   "nature": "oem-manual (predecessor, used only for cross-checks)"
+  }
+ ],
+ "sections": {
+  "general_dimensions": [
+   {
+    "item": "Wheelbase - SM 610",
+    "value": 1485,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e.",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Wheelbase - TE 610",
+    "value": 1505,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "TE 610 i.e. (for comparison)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Overall length - SM 610",
+    "value": 2080,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e.",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Overall length - TE 610",
+    "value": 2200,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "TE 610 i.e. (for comparison)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Overall width (max., handlebar) - SM 610",
+    "value": 820,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e.",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Overall width (max., handlebar) - TE 610",
+    "value": 820,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "TE 610 i.e. (for comparison)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Overall height (max.) - SM 610",
+    "value": 1190,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e.",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Overall height (max.) - TE 610",
+    "value": 1240,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "TE 610 i.e. (for comparison)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Seat height - SM 610",
+    "value": 910,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e.",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Seat height - TE 610",
+    "value": 940,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "TE 610 i.e. (for comparison)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Ground clearance (min.) - SM 610",
+    "value": 245,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e.",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Ground clearance (min.) - TE 610",
+    "value": 295,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25, dimensioned photo)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8-9 IT / p.190-191 DE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "TE 610 i.e. (for comparison)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Weight, kerb without fuel - SM 610",
+    "value": 142.5,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.9 IT 'Peso a secco'"
+     },
+     {
+      "doc": "BR08",
+      "page": "spec page 'kerb weight'"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e.",
+    "verified": true,
+    "verification": "WM: 'Kerb weight, without fuel ... SM 610 kg 142,5'; OM labels the same 142,5 kg 'Peso a secco'/'Trockengewicht' (dry); BR08 'kerb weight' [2026-12-17]",
+    "note": "label conflict: WM = kerb weight without fuel, OM = dry weight. Same number in all three."
+   },
+   {
+    "item": "Weight, kerb without fuel - TE 610",
+    "value": 140.5,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.15 (pdf 25)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.9"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "TE 610 i.e.",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   }
+  ],
+  "engine_general": [
+   {
+    "item": "Engine type",
+    "value": "4-stroke, single cylinder, liquid cooled, SOHC 4 valves (rocker arms), balancer shaft",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.4 (pdf 14); N.4 (pdf 453); H.33 (pdf 232)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Bore",
+    "value": 98,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.4 (pdf 14)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]",
+    "note": "BR08 spec table prints 97 x 76.4 mm - typo (576 cm3 needs 98 mm)"
+   },
+   {
+    "item": "Stroke",
+    "value": 76.4,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.4 (pdf 14)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Displacement",
+    "value": 576.28,
+    "unit": "cm3",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.4 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Compression ratio",
+    "value": "11:1",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.4 (pdf 14)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Valve angle to cylinder axis, intake",
+    "value": 20,
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.4 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve angle to cylinder axis, exhaust",
+    "value": 20,
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.4 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Fuel system",
+    "value": "indirect electronic injection (Mikuni), single injector, M.A.Q.S. sensor block (manifold pressure + TPS + air temperature), closed-loop lambda",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.4, A.14 (pdf 14, 24)"
+     },
+     {
+      "doc": "WEB08",
+      "page": "EN model page"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM 'indirect electronic injection feed'; WEB08 'developed in collaboration with Mikuni', 'closed loop lambda probe' [2026-12-17]"
+   },
+   {
+    "item": "Throttle body bore",
+    "value": 42,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "BR08",
+      "page": "spec page (Ø 42 mm)"
+     },
+     {
+      "doc": "BR08de",
+      "page": "TE 610 data"
+     }
+    ],
+    "kind": "oem-brochure",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "both 2008 brochures (EN SM, DE TE) print the same throttle-body diameter [2026-12-17]; not stated in WM text"
+   },
+   {
+    "item": "Throttle body part no.",
+    "value": "8000A6761",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC",
+     "page": "2007/2009 throttle-body"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "same number in 2007 and 2008-09 fiche [2026-12-17]"
+   },
+   {
+    "item": "Injector part no.",
+    "value": "8000A9264",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC",
+     "page": "throttle-body"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "fiche [2026-12-17]"
+   },
+   {
+    "item": "Lubrication",
+    "value": "forced, twin lobe pump (delivery + scavenge), two mesh filters + cartridge filter, oil in crankcase/gearbox (common)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.4 (pdf 14); O.1-O.3 (pdf 456-458)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Cooling",
+    "value": "liquid, double radiator, electric fan, expansion tank; water pump impeller on camshaft",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.4 (pdf 14); H.29 (pdf 228)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Thermostat opening (approx.)",
+    "value": 75,
+    "unit": "degC",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "N.4 (pdf 453)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "'cooling liquid reaches about 75°C ... passes in the heat exchangers'"
+   },
+   {
+    "item": "Electric fan switch-on (approx.)",
+    "value": 90,
+    "unit": "degC",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "N.4 (pdf 453)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Ignition",
+    "value": "electronic inductive discharge, digitally controlled variable advance (ECU-integrated)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.4 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Starting",
+    "value": "electric",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.4 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Spark plug",
+    "value": "NGK CPR8E",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.4 (pdf 14)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Spark plug gap",
+    "value": [
+     0.55,
+     0.65
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.4 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Idle speed",
+    "value": 1600,
+    "unit": "rpm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "D.8 (pdf 68)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "EN 'until the idle condition of 1,600 r.p.m. is reached' (idle screw right side behind air filter box)"
+   },
+   {
+    "item": "Tachometer full-scale / MAX ENGINE r.p.m. warning light",
+    "value": 8250,
+    "unit": "rpm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.34 (pdf 395)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "'MAX ENGINE r.p.m. warning light ... 8250 r.p.m. approx.' - closest published redline figure; no official rev-limit value in text"
+   },
+   {
+    "item": "Run-in limit (first 1500 km)",
+    "value": 5500,
+    "unit": "rpm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.34 (pdf 395)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Compression pressure, minimum",
+    "value": 8,
+    "unit": "bar",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "D.7 (pdf 67)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "113 psi; wide-open throttle, electric starter"
+   },
+   {
+    "item": "Power (homologation versions)",
+    "value": "39 kW and 22 kW (A2/learner) versions",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "a.1 validity (pdf 3)"
+     },
+     {
+      "doc": "PC",
+      "page": "wiring-harness ECU rows 'SM EUR 22 KW'"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM validity list + fiche ECU variants [2026-12-17]",
+    "note": "39 kW = 53 PS. No power/torque curve published in WM/OM/BR08. Secondary sites quote 36-44 kW / 50-53 Nm - unverified, not used."
+   },
+   {
+    "item": "Maximum power (factory brochure)",
+    "value": null,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "BR08",
+     "page": "spec page"
+    },
+    "kind": "oem-brochure",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": false,
+    "verification": null,
+    "note": "BR08 spec table (pages/brochure2008-sm-en-spec-15.png) has no power or torque row; no OEM power curve found. Only the 39 kW / 22 kW homologation classes are documented."
+   },
+   {
+    "item": "Cam lobe height H, intake (new / limit)",
+    "value": 33.41,
+    "unit": "mm",
+    "standard": 33.41,
+    "service_limit": 33.1,
+    "source": {
+     "doc": "WM",
+     "page": "G.26 (pdf 177)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Cam lobe height H, exhaust (new / limit)",
+    "value": 33.198,
+    "unit": "mm",
+    "standard": 33.198,
+    "service_limit": 32.9,
+    "source": {
+     "doc": "WM",
+     "page": "G.26 (pdf 177)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve timing (degrees)",
+    "value": null,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "H.27 (pdf 226)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": false,
+    "verification": null,
+    "note": "not published as degrees: WM aligns cam-gear notch with head-cover face (figure only, page image pages/wm2007-p226.jpg). Not found in any public source."
+   }
+  ],
+  "valves_guides_springs": [
+   {
+    "item": "Valve clearance cold, intake",
+    "value": 0.05,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.4 (pdf 14); D.5 (pdf 65)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Valve clearance cold, exhaust",
+    "value": 0.05,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.4 (pdf 14); D.5 (pdf 65)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve seat contact width W",
+    "value": [
+     1.0,
+     1.2
+    ],
+    "unit": "mm",
+    "standard": [
+     1.0,
+     1.2
+    ],
+    "service_limit": [
+     1.6,
+     1.8
+    ],
+    "source": {
+     "doc": "WM",
+     "page": "G.8 (pdf 159)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "'W=1,6÷1,8 mm (a nuovo 1,0÷1,2 mm)'"
+   },
+   {
+    "item": "Valve stem protrusion Y, intake",
+    "value": [
+     38.85,
+     38.87
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.11 (pdf 162)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve stem protrusion Y, exhaust",
+    "value": [
+     38.84,
+     38.86
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.11 (pdf 162)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve seat interference fit, intake",
+    "value": [
+     0.119,
+     0.16
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.13 (pdf 164)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "oversize seats +0.03 (white) / +0.06 (red)"
+   },
+   {
+    "item": "Valve seat interference fit, exhaust",
+    "value": [
+     0.11,
+     0.16
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.13 (pdf 164)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve stem-guide clearance, intake",
+    "value": [
+     0.02,
+     0.046
+    ],
+    "unit": "mm",
+    "standard": [
+     0.02,
+     0.046
+    ],
+    "service_limit": 0.09,
+    "source": {
+     "doc": "WM",
+     "page": "G.14 (pdf 165)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve stem-guide clearance, exhaust",
+    "value": [
+     0.03,
+     0.056
+    ],
+    "unit": "mm",
+    "standard": [
+     0.03,
+     0.056
+    ],
+    "service_limit": 0.11,
+    "source": {
+     "doc": "WM",
+     "page": "G.14 (pdf 165)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve guide outer diameter",
+    "value": 12,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.15 (pdf 166)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "interference 0.022-0.051; oversize +0.025 (red) / +0.050 (blue)"
+   },
+   {
+    "item": "Valve guide installed height C (intake and exhaust)",
+    "value": 47,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.15 (pdf 166)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve spring free length, inner",
+    "value": 36.5,
+    "unit": "mm",
+    "standard": 36.5,
+    "service_limit": 34,
+    "source": {
+     "doc": "WM",
+     "page": "G.18 (pdf 169)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve spring free length, outer",
+    "value": 43.1,
+    "unit": "mm",
+    "standard": 43.1,
+    "service_limit": 42,
+    "source": {
+     "doc": "WM",
+     "page": "G.18 (pdf 169)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve spring squareness, max",
+    "value": 1.5,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.18 (pdf 169)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Valve stem run-out / head run-out limits",
+    "value": "0.05 / 0.03",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.17 (pdf 168)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "two 'Limite di servizio' values on the page (0,05 mm; 0,03 mm); figure assigns them"
+   }
+  ],
+  "camshaft_rocker_cylinder_head": [
+   {
+    "item": "Cylinder head distortion limit",
+    "value": 0.05,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.7 (pdf 158)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Camshaft run-out limit",
+    "value": 0.1,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.26 (pdf 177)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Rocker shaft clearance, max",
+    "value": 0.1,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.22 (pdf 173)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Rocker arm end play",
+    "value": [
+     0.1,
+     0.3
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "H.30 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "shims 0.3/0.4/0.5/0.6 mm"
+   },
+   {
+    "item": "Valve play indicating worn rocker needle bearing pin",
+    "value": [
+     0.15,
+     0.2
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.25 (pdf 176)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   }
+  ],
+  "cylinder_piston_rings": [
+   {
+    "item": "Cylinder bore measuring height A (from top)",
+    "value": 10,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.30 (pdf 181)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Cylinder taper / ovality, wear limit",
+    "value": 0.05,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.28 (pdf 179)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Piston diameter measuring height B (from skirt base)",
+    "value": 14,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.31 (pdf 182)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Piston-to-cylinder clearance",
+    "value": [
+     0.04,
+     0.06
+    ],
+    "unit": "mm",
+    "standard": [
+     0.04,
+     0.06
+    ],
+    "service_limit": 0.12,
+    "source": {
+     "doc": "WM",
+     "page": "G.31 (pdf 182)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "cylinder and piston supplied matched"
+   },
+   {
+    "item": "Piston pin to con-rod small-end bush clearance",
+    "value": [
+     0.012,
+     0.027
+    ],
+    "unit": "mm",
+    "standard": [
+     0.012,
+     0.027
+    ],
+    "service_limit": 0.055,
+    "source": {
+     "doc": "WM",
+     "page": "G.33 (pdf 184)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Ring end gap, compression rings",
+    "value": [
+     0.3,
+     0.5
+    ],
+    "unit": "mm",
+    "standard": [
+     0.3,
+     0.5
+    ],
+    "service_limit": 0.9,
+    "source": {
+     "doc": "WM",
+     "page": "G.35 (pdf 186)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Ring end gap, oil scraper",
+    "value": [
+     0.2,
+     0.7
+    ],
+    "unit": "mm",
+    "standard": [
+     0.2,
+     0.7
+    ],
+    "service_limit": 0.9,
+    "source": {
+     "doc": "WM",
+     "page": "G.35 (pdf 186)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Ring thickness A (top)",
+    "value": [
+     0.97,
+     0.99
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.35 (pdf 186)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Ring thickness B (2nd)",
+    "value": [
+     1.47,
+     1.49
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.35 (pdf 186)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Ring thickness C (oil)",
+    "value": [
+     1.85,
+     2.0
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.35 (pdf 186)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Ring side clearance A / B",
+    "value": [
+     0.02,
+     0.06
+    ],
+    "unit": "mm",
+    "standard": [
+     0.02,
+     0.06
+    ],
+    "service_limit": 0.2,
+    "source": {
+     "doc": "WM",
+     "page": "G.36 (pdf 187)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Ring side clearance C (oil)",
+    "value": [
+     0.01,
+     0.18
+    ],
+    "unit": "mm",
+    "standard": [
+     0.01,
+     0.18
+    ],
+    "service_limit": 0.4,
+    "source": {
+     "doc": "WM",
+     "page": "G.36 (pdf 187)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   }
+  ],
+  "conrod_crankshaft_balancer": [
+   {
+    "item": "Con-rod big-end radial play",
+    "value": [
+     0.026,
+     0.036
+    ],
+    "unit": "mm",
+    "standard": [
+     0.026,
+     0.036
+    ],
+    "service_limit": 0.08,
+    "source": {
+     "doc": "WM",
+     "page": "G.37 (pdf 188)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Con-rod big-end axial play",
+    "value": [
+     0.5,
+     0.7
+    ],
+    "unit": "mm",
+    "standard": [
+     0.5,
+     0.7
+    ],
+    "service_limit": 0.8,
+    "source": {
+     "doc": "WM",
+     "page": "G.37 (pdf 188)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Small-end bush interference in rod",
+    "value": [
+     0.049,
+     0.095
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.40 (pdf 191)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Small-end bush reamed ID (= piston pin dia. class)",
+    "value": [
+     24.0,
+     24.021
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.40 (pdf 191)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "implies 24 mm piston pin"
+   },
+   {
+    "item": "Crankshaft run-out",
+    "value": "< 0.02",
+    "unit": "mm",
+    "standard": "< 0.02",
+    "service_limit": 0.05,
+    "source": {
+     "doc": "WM",
+     "page": "G.39 (pdf 190)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Balancer shaft journal wear limits ØA / ØB / ØC / ØD",
+    "value": "16.945 / 19.965 / 19.965 / 19.960",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.38 (pdf 189)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "max alignment error 0.02 mm"
+   },
+   {
+    "item": "Balancer timing",
+    "value": "key on crankshaft, drive gear; marks on crank gear and balancer gear must coincide",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "H.33 (pdf 232)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "gear-driven single balancer shaft; image pages/wm2007-p232.jpg"
+   },
+   {
+    "item": "Connecting rod length (centre distance)",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "G.37-G.40"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": false,
+    "verification": null,
+    "note": "not published in WM text; not found in public sources"
+   },
+   {
+    "item": "Crank layout / firing",
+    "value": "single cylinder: one firing per 720 deg crank; single gear-driven balancer",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.4; H.33"
+    },
+    "kind": "derived",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "derived from single-cylinder 4-stroke + balancer listing [2026-12-17]"
+   }
+  ],
+  "transmission_drive": [
+   {
+    "item": "Clutch",
+    "value": "multi-plate in oil bath, cable operated",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.6 (pdf 16)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Primary drive teeth",
+    "value": "32/75",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.7 (pdf 17)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Primary ratio",
+    "value": 2.343,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.7 (pdf 17)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Gear ratio 1",
+    "value": 2.615,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.7 (pdf 17)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]",
+    "note": "teeth z 34/13"
+   },
+   {
+    "item": "Gear ratio 2",
+    "value": 1.812,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.7 (pdf 17)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]",
+    "note": "teeth z 29/16"
+   },
+   {
+    "item": "Gear ratio 3",
+    "value": 1.35,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.7 (pdf 17)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]",
+    "note": "teeth z 27/20"
+   },
+   {
+    "item": "Gear ratio 4",
+    "value": 1.091,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.7 (pdf 17)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]",
+    "note": "teeth z 24/22"
+   },
+   {
+    "item": "Gear ratio 5",
+    "value": 0.916,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.7 (pdf 17)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]",
+    "note": "teeth z 22/24"
+   },
+   {
+    "item": "Gear ratio 6",
+    "value": 0.769,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.7 (pdf 17)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]",
+    "note": "teeth z 20/26"
+   },
+   {
+    "item": "Final drive (std)",
+    "value": "15/45 = 3.000",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.7 (pdf 17)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "PC 2008-09 lists SM rear sprockets 43T (8A00A4859) and 44T (8B00A4859) for SM, 45T as STD (8G0096837) - conflict: WM says 45"
+   },
+   {
+    "item": "Total drive ratio 1",
+    "value": 18.389,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.7 (pdf 17)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Total drive ratio 2",
+    "value": 12.744,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.7 (pdf 17)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Total drive ratio 3",
+    "value": 9.492,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.7 (pdf 17)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Total drive ratio 4",
+    "value": 7.67,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.7 (pdf 17)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Total drive ratio 5",
+    "value": 6.445,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.7 (pdf 17)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Total drive ratio 6",
+    "value": 5.409,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.7 (pdf 17)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Drive chain",
+    "value": "5/8 x 1/4 in (520) O-ring; SM 112 links, TE 114 links",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.7 (pdf 17)"
+     },
+     {
+      "doc": "PC",
+      "page": "rear-wheel ref 19"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM + fiche chain rows REGINA 135ORNX112 / DID 5/8X6.5-112 [2026-12-17]"
+   },
+   {
+    "item": "Clutch lever-to-crankcase setting L",
+    "value": [
+     110.5,
+     112.5
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "D.19 (pdf 79)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Clutch lever free play",
+    "value": [
+     3,
+     5
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "D.20 (pdf 80)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "EN '0.12 ÷ 0.20 in. idle stroke'"
+   }
+  ],
+  "electrical": [
+   {
+    "item": "Generator",
+    "value": "12 V 340 W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.14 (pdf 24); M.8 (pdf 369)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Starter motor",
+    "value": "12 V 700 W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.14 (pdf 24); M.8 (pdf 369)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Battery",
+    "value": "12 V 12 Ah",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.14 (pdf 24); M.8 (pdf 369)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Fuses",
+    "value": "4 x 15 A + 1 x 20 A",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.14 (pdf 24); M.8 (pdf 369)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Headlamp SM",
+    "value": "halogen two-filament 12 V 55/60 W (H4) + 12 V 5 W parking",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.14 (pdf 24); M.8 (pdf 369)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Tail / stop / plate",
+    "value": "12 V 5/21 W, plate 12 V 5 W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.14 (pdf 24); M.8 (pdf 369)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Turn signals",
+    "value": "12 V 10 W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.14 (pdf 24); M.8 (pdf 369)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Injection system components",
+    "value": "ECU, coolant temp sensor, lambda (O2) sensor with heater, gear-position sensor, M.A.Q.S. (pressure + TPS + air temp), tilt sensor (SM 610 only), injector, fuel pump in tank",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.14 (pdf 24); M.76 (pdf 437)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "ECU variants",
+    "value": "CCG/CCB: EUR, EUR 22 kW, USA, AUS, JPN, JPN 22 kW",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC",
+     "page": "2009 wiring-harness ref 23 (8000B1867 family)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "fiche [2026-12-17]"
+   },
+   {
+    "item": "Regulated voltage (>3000 rpm)",
+    "value": [
+     12.5,
+     15.1
+    ],
+    "unit": "V",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.14 (pdf 375)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Pick-up coil resistance",
+    "value": 100,
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.14 (pdf 375)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "+/-20% at 20°C"
+   },
+   {
+    "item": "Stator winding resistance (each pair of 3 wires)",
+    "value": 0.21,
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.14 (pdf 375)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "+/-15% at 20°C"
+   },
+   {
+    "item": "Ignition coil primary resistance",
+    "value": 4.5,
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.26 (pdf 387)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "+/-15%"
+   },
+   {
+    "item": "Ignition coil secondary resistance",
+    "value": 19.5,
+    "unit": "kohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.26 (pdf 387)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "+/-20%, without cap"
+   },
+   {
+    "item": "Plug cap resistance",
+    "value": 5,
+    "unit": "kohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.26 (pdf 387)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Starter free-running check",
+    "value": "11.5 V, 22 A, 7000 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.18 (pdf 379)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Fuel reserve sensor resistance",
+    "value": 1.3,
+    "unit": "kohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.84 (pdf 445)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Relay coil resistance",
+    "value": 80,
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.85 (pdf 446)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Diagnosis software kit",
+    "value": "8000 A9634 (PC-ECU cable; TPS idle adjustment + feedback adjustment after throttle-body replacement)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.76 (pdf 437)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Fuel reserve warning",
+    "value": 3,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "M.34 (pdf 395)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "instrument warning light; capacities table says reserve 3.6 l"
+   }
+  ],
+  "frame_steering": [
+   {
+    "item": "Frame",
+    "value": "single-beam steel round tubes splitting near the exhaust (double cradle closed), light-alloy bolt-on rear subframe",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19); Y.3 (pdf 476)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM A.9/Y.3; OM IT says rear subframe 'in tubi a sezione quadrata in lega leggera' (square-section alloy tubes) [2026-12-17]"
+   },
+   {
+    "item": "Steering lock angle",
+    "value": 39,
+    "unit": "deg each side",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "re-read WM A.9 (pdf 19) IT/EN/FR columns; the OM spec table (ManualsLib 1072625 p.8) has NO rake/trail/steering-lock row, so the earlier 'agrees with OM' note was wrong [verify 2026-12-17]"
+   },
+   {
+    "item": "Steering axis angle (rake) SM",
+    "value": 27,
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "re-read WM A.9 (pdf 19) IT/EN/FR columns; the OM spec table (ManualsLib 1072625 p.8) has NO rake/trail/steering-lock row, so the earlier 'agrees with OM' note was wrong [verify 2026-12-17]"
+   },
+   {
+    "item": "Steering axis angle (rake) TE",
+    "value": 28,
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "TE 610",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Steering axis angle, bare frame check",
+    "value": 29,
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "Y.4-Y.5 (pdf 477-478)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "frame alignment drawing value (frame alone, not running geometry)"
+   },
+   {
+    "item": "Trail SM",
+    "value": 70,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "re-read WM A.9 (pdf 19) IT/EN/FR columns; the OM spec table (ManualsLib 1072625 p.8) has NO rake/trail/steering-lock row, so the earlier 'agrees with OM' note was wrong [verify 2026-12-17]"
+   },
+   {
+    "item": "Trail TE",
+    "value": 98,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "TE 610",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Steering stem nut torque",
+    "value": [
+     78.4,
+     88.3
+    ],
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "D.26 (pdf 86)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Steering head clamp screws (4)",
+    "value": [
+     22.5,
+     26.5
+    ],
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "D.26 (pdf 86)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   }
+  ],
+  "front_suspension": [
+   {
+    "item": "Fork",
+    "value": "Marzocchi upside-down, 45 mm stanchions, leading axle, compression + rebound adjustable",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Fork travel on leg axis SM",
+    "value": 250,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Fork travel TE",
+    "value": 300,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "TE 610",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Fork oil",
+    "value": "AGIP FORK 7.5 (SAE 7.5; SAE 5 cold climate)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.16 (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Fork oil level A",
+    "value": 100,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.16 (pdf 26), A.18"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Fork spring (SM)",
+    "value": "K = 5.0 N/mm (8000A2228)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC",
+     "page": "2007 front-fork ref 12"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "fiche row 'SPRING, FRONT FORK K=5.0 N/MM' [2026-12-17]"
+   }
+  ],
+  "rear_suspension": [
+   {
+    "item": "Rear suspension",
+    "value": "light-alloy swing arm, progressive linkage, Sachs mono-shock with coil spring; preload, compression (high+low speed) and rebound adjustable",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Rear wheel travel SM",
+    "value": 290,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Rear wheel travel TE",
+    "value": 320,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "TE 610",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Shock oil",
+    "value": "AGIP FORK 2.5",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.16 (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Rear sag, cold shock",
+    "value": 90,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "D.31 (pdf 91)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "85-87 mm with warm shock"
+   },
+   {
+    "item": "Shock spring installed length L",
+    "value": [
+     234.5,
+     237.5
+    ],
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "D.33 (pdf 93)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   }
+  ],
+  "brakes": [
+   {
+    "item": "Front brake SM",
+    "value": "floating drilled disc Ø320 mm, fixed caliper, pad area 39.6 cm2",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Front brake TE",
+    "value": "fixed drilled disc Ø260 mm, floating caliper, pad area 32.4 cm2",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "TE 610",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Rear brake",
+    "value": "floating disc Ø220 mm, floating caliper, pad area 29.5 cm2; pedal + pump on right side",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.8"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]",
+    "note": "BR08 (2008 SM brochure) prints rear disc 240 mm - conflict; fiche disc 8000A0692 has no size in name"
+   },
+   {
+    "item": "Brake fluid",
+    "value": "AGIP BRAKE 4 (DOT 4)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.16 (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Rear brake pedal free play",
+    "value": 5,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "D.24 (pdf 84)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Front caliper / disc side (SM)",
+    "value": "LEFT (single Ø320 floating disc and Brembo 4-piston radial-mount caliper on the left fork leg; axle inserted from the right)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "Y.12 (pdf 485): 'Inserire dal lato destro il perno ruota ... vite (3) sul lato sinistro della forcella'; SM photo shows screw 3 with disc and caliper on that leg"
+     },
+     {
+      "doc": "BR08",
+      "page": "img-011 (faces left, 'brembo' and decal lettering read correctly)"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "[verify 2026-12-17] WM text + workshop photo + un-mirrored brochure photo agree",
+    "note": "Caliper piston count/type read from photo only (4-piston radial Brembo look); WM A.9 says only 'fixed caliper'."
+   }
+  ],
+  "wheels_tyres": [
+   {
+    "item": "Front rim SM",
+    "value": "Sanremo light alloy 3.50 x 17",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "PC",
+      "page": "front-wheel-sm610 ref 2 'RIM 3.5X17'"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Rear rim SM",
+    "value": "Sanremo light alloy 4.25 x 17",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "PC",
+      "page": "rear-wheel ref 12 'RIM 4.25X17'"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Front tyre SM",
+    "value": "120/70-17 Pirelli MTR 21 Diablo / Dunlop D208 F",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.9"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Rear tyre SM",
+    "value": "150/60-17 Pirelli MTR 22 Diablo / Dunlop D208",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.9 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "WM IT+EN [2026-12-17]",
+    "note": "OM (2008 issue) prints rear 'Pirelli MTR 01 Diablo' - model-year tyre change or OM typo"
+   },
+   {
+    "item": "TE rims / tyres",
+    "value": "Takasago Excel 1.6x21 / 2.5x18 (PC 2009: 2.15x18); Metzeler MCE Karoo or Pirelli MT21 90/90-21, 140/80-18",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "PC",
+      "page": "rear-wheel ref 12 TE"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "TE 610",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Cold pressure SM front, solo",
+    "value": 1.8,
+    "unit": "kg/cm2 (bar)",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.9"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Cold pressure SM front, with passenger",
+    "value": 2.0,
+    "unit": "kg/cm2 (bar)",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.9"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Cold pressure SM rear, solo",
+    "value": 2.0,
+    "unit": "kg/cm2 (bar)",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.9"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Cold pressure SM rear, with passenger",
+    "value": 2.2,
+    "unit": "kg/cm2 (bar)",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.9"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Cold pressure SM front, racing",
+    "value": 1.4,
+    "unit": "kg/cm2 (bar)",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.9"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Cold pressure SM rear, racing",
+    "value": 1.6,
+    "unit": "kg/cm2 (bar)",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.9 (pdf 19)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.9"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Wheel axle run-out (per 100 mm)",
+    "value": "< 0.1",
+    "unit": "mm",
+    "standard": "< 0.1",
+    "service_limit": 0.2,
+    "source": {
+     "doc": "WM",
+     "page": "Y.24 (pdf 497)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Rim lateral / radial run-out",
+    "value": "< 0.5 / < 0.8",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 2,
+    "source": {
+     "doc": "WM",
+     "page": "Y.26 (pdf 499)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   }
+  ],
+  "capacities": [
+   {
+    "item": "Fuel tank incl. reserve",
+    "value": 12.5,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.16 (pdf 26)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.9"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]",
+    "note": "unleaded 98 RON"
+   },
+   {
+    "item": "Fuel reserve",
+    "value": 3.6,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "A.16 (pdf 26)"
+     },
+     {
+      "doc": "OM",
+      "page": "p.9"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM value agrees with OM spec table (IT p.8-9, DE p.190-191, EN p.68) [2026-12-17]"
+   },
+   {
+    "item": "Engine/gearbox oil with filter change",
+    "value": 2.0,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.16 (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "AGIP RACING 4T SAE 10W-60"
+   },
+   {
+    "item": "Engine/gearbox oil, oil only",
+    "value": 1.8,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.16 (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Coolant",
+    "value": 1.35,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "A.16 (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "AGIP COOL"
+   }
+  ],
+  "exhaust_intake": [
+   {
+    "item": "Exhaust ports",
+    "value": "2 exhaust ports -> two front pipes LH (8000A5251) + RH (8000A5252) -> central Y pipe 'exhaust muffler pipe fitting' 8000A7907 with O2 sensor 8000A6741 -> single silencer",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "E.8 (pdf 103)"
+     },
+     {
+      "doc": "PC",
+      "page": "exhaust-system refs 1-15"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "WM removal text (front pipes 12+13, central pipe 14, silencer) + fiche [2026-12-17]"
+   },
+   {
+    "item": "Silencer (homologated, Euro 3, with catalyst)",
+    "value": "8000A7909",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "PC",
+      "page": "exhaust-system ref 15"
+     },
+     {
+      "doc": "WEB08",
+      "page": "'catalyser redesigned ... Euro 3'"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "fiche + factory page [2026-12-17] | [verify 2026-12-17] fiche row ref 15 8000A7909 'SILENCER, EXHAUST' re-read in raw HTML; factory page text 'catalyser ... Euro 3' re-read"
+   },
+   {
+    "item": "Silencer FULL POWER (off-road)",
+    "value": "8000A8485",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC",
+     "page": "exhaust-system ref 15 note 'FULL POWER'"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "fiche [2026-12-17] | [verify 2026-12-17] fiche row ref 15 8000A8485 note 'FULL POWER' re-read in raw HTML"
+   },
+   {
+    "item": "Silencer side",
+    "value": "LEFT, high under the left side panel (same side as chain, side stand and gear lever); high confidence",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "E.8 (pdf 103) exhaust removal photo"
+     },
+     {
+      "doc": "WM",
+      "page": "D.15 (pdf 75) R.H. side panel removal photo (no silencer on the right)"
+     },
+     {
+      "doc": "BR08",
+      "page": "img-014 close-up"
+     },
+     {
+      "doc": "PC",
+      "page": "exhaust-system diagram 051023"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "[verify 2026-12-17] 4 independent un-mirrored images agree",
+    "note": "RESOLVED in the verify pass. Un-mirrored evidence for LEFT: (1) WM E.8 (pdf 103) workshop photo, bike faces left, front pipes + central pipe + silencer + chain + side stand on the near side; (2) BR08 img-014, faces left, chain, rear sprocket, side stand, silencer on the near side, 'SM 610' decal and SACHS label read correctly; (3) WM D.15 (pdf 75) photo captioned 'Remove the R.H. side panel', bike faces right, RH side panel fully visible with NO silencer; (4) fiche exhaust-system diagram drawn from the left with the heat guards on the near side. The right-facing studio photos (WM A.15 pdf 25, BR08 img-005) show the silencer AND the chain on the near side, so they are horizontally mirrored left-side photos (decal lettering was evidently retouched). Do not take side information from them."
+   },
+   {
+    "item": "Exhaust fastening torques",
+    "value": "front pipes to head M6 10.4 Nm; silencer screw M6 10.4 Nm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8-X.9 (pdf 471-472)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Intake",
+    "value": "air box with foam filter (800092948) -> rubber intake duct (8000A8143) -> 42 mm throttle body -> intake manifold 8000A6762 on head (2 screws 12 Nm)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "PC",
+      "page": "intake / throttle-body / cylinder-head"
+     },
+     {
+      "doc": "WM",
+      "page": "H.31 (pdf 230)"
+     },
+     {
+      "doc": "BR08",
+      "page": "Ø42"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "fiche + WM [2026-12-17]",
+    "note": "2007 fiche cylinder-head ref 11 still lists 'CARBURETOR UNION TC610 KEIHIN' 8000A9603 - likely carry-over text; 2008-09 'MANIFOLD, INTAKE' 8000A6762"
+   },
+   {
+    "item": "Header pipe diameters / lengths, silencer dimensions",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WM",
+      "page": "E.8"
+     },
+     {
+      "doc": "PC",
+      "page": "exhaust-system"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": false,
+    "verification": null,
+    "note": "not published. Photo estimate in dimensions.json (silencer ~0.52 m long) tagged estimated."
+   }
+  ],
+  "model_year_changes": [
+   {
+    "item": "MY2007",
+    "value": "first SM 610 i.e. (Euro 3, Mikuni EFI); fiche set 047 'TE-E Dual Purpose - SM-S IE 610'; graphics black-white-red, gray, yellow-blue",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "PC",
+      "page": "2007 index"
+     },
+     {
+      "doc": "WM",
+      "page": "a.1 (pdf 3) validity 2007 VINs"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "fiche + WM [2026-12-17]"
+   },
+   {
+    "item": "MY2008",
+    "value": "Tommaselli tapered handlebar without crossbar, new risers on clamps; new frame 8A00B0844 (2007: 8A00A7801); new seat; colours red/white and dark grey",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "WEB08",
+      "page": "EN/IT 2008 page"
+     },
+     {
+      "doc": "PC",
+      "page": "2008 diff vs 2007 (parts.json yearDifferences)"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "factory page text + fiche part-number differences [2026-12-17]"
+   },
+   {
+    "item": "MY2009",
+    "value": "carry-over: fiche 2009 identical to 2008 (set 051, re-compared row by row from raw HTML: 35 pages, 1129 rows, 0 differences); factory promo pages archived 2009-05-22 (red/white, list EUR 7,920) and 2010-01-15 (black, list EUR 8,019) still name the model 'SM 610IE 2008'",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": [
+     {
+      "doc": "PC",
+      "page": "2008 vs 2009 comparison"
+     },
+     {
+      "doc": "WEB08",
+      "page": "promo pages _vti_g3_SM610IE(b)"
+     }
+    ],
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parts lists identical part-by-part [2026-12-17] | [verify 2026-12-17] raw HTML of both promo pages re-read"
+   },
+   {
+    "item": "MY2010",
+    "value": "no SM 610 i.e. in AU 2010 fiche (TE/SMS 630 replaces it). Some secondary sites list a 2010 SM 610 i.e. - unconfirmed",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC",
+     "page": "2010 index"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": false,
+    "verification": "[verify 2026-12-17] the 2010 c8 index was not saved locally and returns HTTP 403 on re-fetch; claim not re-verifiable"
+   }
+  ],
+  "tightening_torque_engine": [
+   {
+    "item": "Cylinder head fastening nut (M8x1,25)",
+    "value": "25",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Cylinder head and cylinder fastening nut (M10x1,5, +MOLIKOTE HSC)",
+    "value": "37 +90°",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Cylinder head and cylinder fastening screw (M6x1)",
+    "value": "11",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Coolant draining screw (M6x1)",
+    "value": "9.3",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rocker arm fastening screw (M6x1)",
+    "value": "3.5",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Valve adjustment cover fastening screw (M6x1)",
+    "value": "7",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Valve adjustment screw locking nut (M6x0,75)",
+    "value": "7.8",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Oil decantation plate fastening screw (M5x0,8, +LOCTITE 272)",
+    "value": "5",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Layshaft counterweight fastening nut (M18x1,25)",
+    "value": "70",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]",
+    "note": "manual prints 70 Nm with 0.72 Kgm / 5.2 ft-lb in the same row (internal inconsistency; 70 Nm = 7.1 Kgm)"
+   },
+   {
+    "item": "Layshaft gear fastening nut (M16x1,25)",
+    "value": "70",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]",
+    "note": "manual prints 70 Nm with 0.72 Kgm / 5.2 ft-lb in the same row (internal inconsistency; 70 Nm = 7.1 Kgm)"
+   },
+   {
+    "item": "Connecting rod big end oil hole plug (M22x1, +LOCTITE 243)",
+    "value": "20",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Primary drive driving gear fastening nut (M24x1,25)",
+    "value": "100",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Timing chain tensioner fastening screw (M6x1)",
+    "value": "4.5",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Timing chain slider fastening screw (M8x1,25)",
+    "value": "12",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Timing chain spring fastening plug (M6x1)",
+    "value": "5",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.2 (pdf 465)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Engine oil valve fastening screw (M4x0,7, +LOCTITE 243)",
+    "value": "3",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Oil seal plate fastening screw (M6x1, +LOCTITE 243)",
+    "value": "9",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "R.H. cover seal ring plate fastening screw (M5x0,8, +LOCTITE 243)",
+    "value": "6",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Ignition advance checking cover fastening screw (M6x1)",
+    "value": "7",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Main shaft bearing plate fastening screw (M6x1, +LOCTITE 243)",
+    "value": "9",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Oil filters plate fastening screw on the L.H. crankcase (M5x0,8, +LOCTITE 243)",
+    "value": "8",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Crankshaft L.H. seal ring plate fastening screw (M5x0,8)",
+    "value": "8",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Ignition cover fastening screw (M6x1)",
+    "value": "8",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Oil filter cartridge cover fastening screw (M6x1)",
+    "value": "9.3",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Engine oil drain plug (M14x1,5)",
+    "value": "24",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Engine oil drain plug (M22x1,5)",
+    "value": "60",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Engine oil breathing union on the crankcase (M14x1,5)",
+    "value": "36",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Oil hose fastening screw (cylinder head-transmission cover) (M10x1)",
+    "value": "20",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Carburetor union fastening screw (M8x1,25)",
+    "value": "12",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Alternator fastening nut (M16x1,25)",
+    "value": "130",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Stator plate fastening screw (M6x1, +LOCTITE 272)",
+    "value": "6",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.3 (pdf 466)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Spark plug (M10x1)",
+    "value": "see note (*): 10-12 Nm twice",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Flywheel Rotor-Free wheel outer ring fastening screw (M6x1, +LOCTITE 601)",
+    "value": "20",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Clutch hub and disc housing fastening nut (M18x1)",
+    "value": "61.7",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Clutch hub and disc pressure plate fastening screw (M6x1)",
+    "value": "10",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Clutch adjusting screw (M6x1)",
+    "value": "3",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Gear shift sprocket plate fastening screw (M6x1)",
+    "value": "10",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Gearbox forks driving shaft fastening screw (M8x1,25, +LOCTITE 243)",
+    "value": "28",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Gear control click fastening screw (M6x1, +LOCTITE 243)",
+    "value": "9",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Neutral position sensor fastening screw (M5x0,8, +LOCTITE 243)",
+    "value": "8",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Water pump rotor fastening nut (M5x0,8, +LOCTITE 243)",
+    "value": "5",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Union on the water pump body (M6x1)",
+    "value": "3.9",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Camshaft gear screws (2)",
+    "value": 25,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "H.27 (pdf 226)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "+LOCTITE 242"
+   },
+   {
+    "item": "Cylinder head cover screws",
+    "value": 9,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "H.31 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Intake manifold to head screws",
+    "value": 12,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "H.31 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "Spark plug (twice)",
+    "value": [
+     10,
+     12
+    ],
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.4 (pdf 467)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]",
+    "note": "MOLIKOTE HSC on thread; tighten, loosen, re-tighten"
+   }
+  ],
+  "tightening_torque_chassis": [
+   {
+    "item": "Rear frame lower fastening screw (M8x1,25)",
+    "value": "25.5",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear chain roller fastening screw (M8x1,25)",
+    "value": "26.95",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Side stand fastening screw (M8x1,25, +LOCTITE 243)",
+    "value": "11.75",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear frame upper fastening screw (M8x1,25)",
+    "value": "25.5",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Frame to engine plate fastening screw (M8x1,25, +LOCTITE 270)",
+    "value": "35.3",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Engine lower fastening screw (M8x1,25)",
+    "value": "35.3",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Clutch and front brake controls clamp fastening screw (M6x1)",
+    "value": "4.9",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Throttle control holders fastening screw (M6x1)",
+    "value": "4.9",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front brake hose fastening screw (M10x1)",
+    "value": "19",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear brake control pedal fastening screw (M10x1,25, +LOCTITE 243)",
+    "value": "41.65",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear brake pump fastening screw (M6x1)",
+    "value": "10.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear brake fluid tank fastening screw (M6x1)",
+    "value": "2.45",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear stop control switch (M10x1)",
+    "value": "19",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear brake pedal adjusting cam fastening screw (M6x1)",
+    "value": "14.7",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front brake hose guide plate fastening screw (M6x1)",
+    "value": "6",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.5 (pdf 468)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front fork legs fastening screw (M8x1,25)",
+    "value": "25",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Steering bearings adjusting ring nut (M25x1)",
+    "value": "3.45",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Steering pivot fastening nut (M24x1)",
+    "value": "83.3",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Handlebar upper clamp (M8x1,25)",
+    "value": "28.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Handlebar holder fastening screw (M10x1,5)",
+    "value": "21.1",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front fork legs guard fastening screw (M5x0,8)",
+    "value": "7.85",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front fork legs ring guard fastening screw (M5x0,8)",
+    "value": "2.45",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear swing arm axle fastening nut (M16x1,5, +LOCTITE 243)",
+    "value": "122.5",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear swing arm to rocker arm fastening nut (M12x1,25)",
+    "value": "80",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Tie rod to rocker arm fastening nut (M12x1,25)",
+    "value": "80",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Frame to tie rod fastening nut (M12x1,25)",
+    "value": "80",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rocker arm to tie rod lubricator (M6x1)",
+    "value": "2.95",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear shock absorber to frame fastening pivot (M10x1,25)",
+    "value": "52.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rocker arm to frame fastening pivot (M10x1,25)",
+    "value": "52.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Chain guide bracket to rear swing arm fastening screw (M8x1,25)",
+    "value": "25",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Chain guide to rear swing arm rear fastening screw (M6x1, +LOCTITE 243)",
+    "value": "10.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Bracket to chain guide fastening screw (M6x1, +LOCTITE 243)",
+    "value": "2",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.6 (pdf 469)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear brake hose clamp lower fastening screw (M5x0,8)",
+    "value": "4.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Chain guard fastening screw (M5x0,8)",
+    "value": "4.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Chain adjuster fastening nut (M8x1,25)",
+    "value": "4.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Spoiler to fuel tank fastening screw (M6x1)",
+    "value": "6",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear shock absorber guard fastening screw (M6x1)",
+    "value": "6",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear fender front fastening screw (M6x1)",
+    "value": "10.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear fender rear fastening screw (M6x1)",
+    "value": "6",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front fender fastening screw (M6x1)",
+    "value": "10.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front fender fastening screw to the headlamp holder (SM) (M6x1)",
+    "value": "10.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Radiator guard fastening screw (M6x1)",
+    "value": "6",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Side panel fastening screw (M6x1)",
+    "value": "6",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear reflector fastening nut (M4x0,7)",
+    "value": "1.9",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Turn signals fastening screw (M6x1)",
+    "value": "6",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front headlamp fastening screw (TE) (M6x1)",
+    "value": "6",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Electric start remote control switch cables fastening screw (M6x1)",
+    "value": "10.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Fuel tank front fastening screw (M6x1)",
+    "value": "10.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.7 (pdf 470)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Fuel cock fastening screw (ø5,5)",
+    "value": "2.45",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Air filter box fastening screw (M6x1)",
+    "value": "10.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Air filter box cover fastening screw (M6x1)",
+    "value": "10.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Air filter box flange fastening nut (M5x0,8)",
+    "value": "3.45",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front brake caliper fastening screw (TE) (M8x1,25)",
+    "value": "25.5",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front brake caliper fastening screw (SM) (M10x1,5)",
+    "value": "25.5",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Brake caliper holding plate to front fork (SM) (M10x1,5)",
+    "value": "25.5",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front wheel axle fastening screw (M20x1,5)",
+    "value": "51.45",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front brake disc fastening screw (TE) (M6x1, +LOCTITE 243)",
+    "value": "14.7",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "lb Vite fiss. disco freno anteriore (SM) (M8x1,25)",
+    "value": "34.7",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear brake disc fastening screw (M6x1, +LOCTITE 243)",
+    "value": "14.7",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Front wheel nipple (M4,07x0,75)",
+    "value": "4.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear wheel nipple (M4,5x0,75)",
+    "value": "4.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear wheel sprocket fastening nut (M8x1,25, +LOCTITE 243)",
+    "value": "34.3",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Rear wheel axle fastening nut (M20x1,5)",
+    "value": "142.1",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Drive sprocket cover fastening screw (M6x1)",
+    "value": "9.3",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Exhaust silencer fastening screw (M6x1)",
+    "value": "10.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.8 (pdf 471)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Exhaust pipes to cylinder head fastening screw (M6x1)",
+    "value": "10.4",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.9 (pdf 472)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Instrument fastening nut (ø4,8)",
+    "value": "3.45",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.9 (pdf 472)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   },
+   {
+    "item": "Radiator fastening screw (M6x1)",
+    "value": "7",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.9 (pdf 472)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "parsed from WM X-table text layer, IT/EN names on same row [2026-12-17]"
+   }
+  ],
+  "torque_chart_generic": [
+   {
+    "item": "M4 steel on steel",
+    "value": 3,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.10 (pdf 473)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "M5 steel on steel",
+    "value": 6,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.10 (pdf 473)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "M6 steel on steel",
+    "value": 10.5,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.10 (pdf 473)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "M8 steel on steel",
+    "value": 26,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.10 (pdf 473)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "M10 steel on steel",
+    "value": 52,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.10 (pdf 473)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "M12 steel on steel",
+    "value": 100,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.10 (pdf 473)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "M14 steel on steel",
+    "value": 145,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.10 (pdf 473)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "M6 steel on aluminium/brass/copper",
+    "value": 6.5,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.10 (pdf 473)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "M8 steel on aluminium/brass/copper",
+    "value": 16,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.10 (pdf 473)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "M5 steel on plastic with metal spacer",
+    "value": 4,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.10 (pdf 473)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   },
+   {
+    "item": "M6 steel on plastic with metal spacer",
+    "value": 6.5,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "X.10 (pdf 473)"
+    },
+    "kind": "oem-manual",
+    "applies": "SM 610 i.e. 2007-2009 (and TE 610 i.e. unless stated)",
+    "verified": true,
+    "verification": "value read in the IT and EN columns of the same WM page (two languages agree) [2026-12-17]"
+   }
+  ]
+ },
+ "totals": {
+  "rows": 303,
+  "verifiedTrue": 298,
+  "bySection": {
+   "general_dimensions": 14,
+   "engine_general": 28,
+   "valves_guides_springs": 15,
+   "camshaft_rocker_cylinder_head": 5,
+   "cylinder_piston_rings": 12,
+   "conrod_crankshaft_balancer": 9,
+   "transmission_drive": 19,
+   "electrical": 20,
+   "frame_steering": 9,
+   "front_suspension": 6,
+   "rear_suspension": 6,
+   "brakes": 6,
+   "wheels_tyres": 13,
+   "capacities": 5,
+   "exhaust_intake": 7,
+   "model_year_changes": 4,
+   "tightening_torque_engine": 46,
+   "tightening_torque_chassis": 68,
+   "torque_chart_generic": 11
+  }
+ }
+}

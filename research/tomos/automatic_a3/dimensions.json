@@ -1,0 +1,2082 @@
+{
+ "bike": "Tomos Automatic A3 / A35 / Colibri family",
+ "compiled": "2026-12-17",
+ "generatedBy": "_scripts/build_data.py",
+ "notes": [
+  "Every entry has a source doc (see service-data.json 'sources') and a tag (oem-manual | oem-brochure | homologation | aftermarket-spec | derived | estimated).",
+  "Tyre designations: '20 x 2.25 in' in 1970s-80s leaflets is the overall-diameter style name of the 2 1/4-16 tyre (US Bullet OM p.7 prints both). The TMS table's '17 x 2.25' for A3 S/L/SL conflicts with the A3 S/L/SL catalogue (tyre 044924 = 2 1/4-16) - catalogue preferred."
+ ],
+ "entries": [
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase",
+   "value": 1080,
+   "unit": "mm",
+   "source": {
+    "doc": "KOK-A3-IT-1987",
+    "page": "p.1"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+   "quote": "Passo: 1080 mm",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase",
+   "value": 1080,
+   "unit": "mm",
+   "source": {
+    "doc": "US-BULLET-OM",
+    "page": "pdf p.8"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "US A3 Bullet (also Golden Bullet/TT)",
+   "quote": "Wheelbase 1080 mm",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase (EU type approval A3)",
+   "value": 1080,
+   "unit": "mm",
+   "source": {
+    "doc": "RDW",
+    "page": "wielbasis 108 (cm)"
+   },
+   "tag": "homologation",
+   "verified": true,
+   "applies": "EU-approved Tomos type 'A3' (A3 frame + A35 engine, mid-1990s on); the 1080 mm A3 wheelbase is confirmed independently by KOK-A3-IT-1987 and US-BULLET-OM",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "applicability narrowed: 92/61/EEC approvals are post-1992 A35-era vehicles; 128 of 136 type-A3 RDW rows say 108 cm (8 say 164, a data error)"
+   }
+  },
+  {
+   "key": "vehicle.length",
+   "component": "overall length",
+   "value": 1640,
+   "unit": "mm",
+   "source": {
+    "doc": "WPB-A3-NL",
+    "page": "pdf p.6"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A3 engine family (Automatic 3/3K, 3M/MS/ML, 3S/L/SL, A3 B, US A3/Bullet to 1989)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+   }
+  },
+  {
+   "key": "vehicle.length",
+   "component": "overall length",
+   "value": 1640,
+   "unit": "mm",
+   "source": {
+    "doc": "US-BULLET-OM",
+    "page": "pdf p.8"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "US Bullet",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+   }
+  },
+  {
+   "key": "vehicle.length",
+   "component": "overall length",
+   "value": 1640,
+   "unit": "mm",
+   "source": {
+    "doc": "KOK-A3ML-1986EX",
+    "page": "p.2"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3MS/A3ML export 1986",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.width",
+   "component": "overall width",
+   "value": 620,
+   "unit": "mm",
+   "source": {
+    "doc": "WPB-A3-NL",
+    "page": "pdf p.6"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A3 (NL)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+   }
+  },
+  {
+   "key": "vehicle.width",
+   "component": "overall width",
+   "value": 620,
+   "unit": "mm",
+   "source": {
+    "doc": "KOK-A3ENS-IT-1987",
+    "page": "p.1"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3 E/N/S (IT)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.width",
+   "component": "overall width",
+   "value": 680,
+   "unit": "mm",
+   "source": {
+    "doc": "KOK-A3-IT-1987",
+    "page": "p.1"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3 AR/AL/BK/BS/GB (IT; wider bars/mirrors?)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.height",
+   "component": "overall height",
+   "value": 1020,
+   "unit": "mm",
+   "source": {
+    "doc": "WPB-A3-NL",
+    "page": "pdf p.6"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A3 (NL)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+   }
+  },
+  {
+   "key": "vehicle.height",
+   "component": "overall height",
+   "value": 1040,
+   "unit": "mm",
+   "source": {
+    "doc": "KOK-A3ENS-IT-1987",
+    "page": "p.1"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3 E/N/S (IT)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.height",
+   "component": "overall height",
+   "value": 1050,
+   "unit": "mm",
+   "source": {
+    "doc": "KOK-A3-IT-1987",
+    "page": "p.1"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3 AR..GB (IT)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 44,
+   "unit": "kg",
+   "source": {
+    "doc": "WPB-A3-NL",
+    "page": "spec block"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A3 (NL)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 44,
+   "unit": "kg",
+   "source": {
+    "doc": "KOK-A3M-1984",
+    "page": "spec block"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3M UK 1984",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 44,
+   "unit": "kg",
+   "source": {
+    "doc": "KOK-A3MS-1986EX",
+    "page": "spec block"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3MS export 1986",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 44,
+   "unit": "kg",
+   "source": {
+    "doc": "KOK-A3ML-1986EX",
+    "page": "spec block"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3ML export 1986",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 45,
+   "unit": "kg",
+   "source": {
+    "doc": "KOK-A3ML-1987UK",
+    "page": "spec block"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3ML UK 1987",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 47,
+   "unit": "kg",
+   "source": {
+    "doc": "KOK-A3MS-1986UK",
+    "page": "spec block"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3MS UK 1986",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 44,
+   "unit": "kg",
+   "source": {
+    "doc": "KOK-A3-IT-1987",
+    "page": "spec block"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3 AR..GB IT 1987",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 43,
+   "unit": "kg",
+   "source": {
+    "doc": "KOK-A3ENS-IT-1987",
+    "page": "spec block"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3 E/N/S IT 1987",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 44,
+   "unit": "kg",
+   "source": {
+    "doc": "KOK-NL-1989",
+    "page": "spec block"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "A3 B NL",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 45,
+   "unit": "kg",
+   "source": {
+    "doc": "KOK-NL-1989",
+    "page": "spec block"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "Snorfiets NL (1 speed)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line / page image where noted in VERIFICATION.md"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 44,
+   "unit": "kg",
+   "source": {
+    "doc": "KOK-1976",
+    "page": "spec block"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "Automatic 3 1976",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass (fuel excluded)",
+   "value": 42,
+   "unit": "kg",
+   "source": {
+    "doc": "KOK-1976",
+    "page": "spec block"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "Automatic NT 1976",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass range",
+   "value": [
+    46,
+    52
+   ],
+   "unit": "kg",
+   "source": {
+    "doc": "US-BULLET-OM",
+    "page": "pdf p.8"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "US Bullet range ('depends on model')",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass",
+   "value": 57,
+   "unit": "kg",
+   "source": {
+    "doc": "LINEUP",
+    "page": "colibri_1989 (tomos.si archive 2004)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "Colibri 1989-97",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "tomos.si 2004 archive re-fetched (raw/verify/tomos_si_arhiv_2004.html): Colibri 57 kg; Targa LX 51 kg; Classic 51 kg. Sprint 51 kg is TMS-only (secondary, not re-opened)"
+   }
+  },
+  {
+   "key": "vehicle.mass.dry",
+   "component": "dry mass",
+   "value": 51,
+   "unit": "kg",
+   "source": {
+    "doc": "LINEUP",
+    "page": "targa / sprint_a35 / classic_1999 (archive 2004, TMS Table 5)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "Targa LX, Sprint, Classic",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "tomos.si 2004 archive re-fetched (raw/verify/tomos_si_arhiv_2004.html): Colibri 57 kg; Targa LX 51 kg; Classic 51 kg. Sprint 51 kg is TMS-only (secondary, not re-opened)"
+   }
+  },
+  {
+   "key": "vehicle.mass.empty_rdw",
+   "component": "empty mass per RDW variant",
+   "value": [
+    45,
+    56
+   ],
+   "unit": "kg",
+   "source": {
+    "doc": "RDW",
+    "page": "massa_ledig_voertuig over A3 rows"
+   },
+   "tag": "homologation",
+   "verified": true,
+   "applies": "EU-approved type 'A3' (A35 engine era): commercial name 'A3' 45-56 kg; STANDARD 52, LUXE 53, QUADRO E-START 59 kg",
+   "note": "range [45, 56] is for commercial name 'A3' only; all type-A3 rows span 45-59 kg",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "re-aggregated the RDW rows; applicability narrowed"
+   }
+  },
+  {
+   "key": "vehicle.speed.max",
+   "component": "design max speed",
+   "value": [
+    25,
+    45
+   ],
+   "unit": "km/h",
+   "source": {
+    "doc": "RDW",
+    "page": "maximale_constructiesnelheid"
+   },
+   "tag": "homologation",
+   "verified": true,
+   "applies": "NL snor (25) / brom (45)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "RDW rows: maximale_constructiesnelheid 25 or 45"
+   }
+  },
+  {
+   "key": "vehicle.seat_height",
+   "component": "seat top above ground (A3ML 1987 photo)",
+   "value": 800,
+   "unit": "mm",
+   "source": {
+    "doc": "references/leaflets/a3ml_1987_uk_p1.jpg",
+    "page": "photo-scaled: seat top y=970 px, ground y=1560 px, 1.36 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "slight 3/4 perspective; scale from wheelbase 1080 = 795 px",
+   "tol": 40,
+   "applies": "A3ML 1987",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo/drawing scaled; no OEM figure exists"
+   }
+  },
+  {
+   "key": "chassis.fork.travel",
+   "component": "front fork travel",
+   "value": 60,
+   "unit": "mm",
+   "source": {
+    "doc": "KOK-1976",
+    "page": "A3 paragraph"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "applies": "Automatic 3 1976",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "KOK-1976 (dLib IMG-0MZHJFCF): only the library's OCR .txt was downloaded (no PDF in raw/), so this is an OCR-text check, not a page-image check; text re-read"
+   }
+  },
+  {
+   "key": "chassis.fork.travel",
+   "component": "front fork travel ('play')",
+   "value": 70,
+   "unit": "mm",
+   "source": {
+    "doc": "US-BULLET-OM",
+    "page": "pdf p.7"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "US Bullet",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+   }
+  },
+  {
+   "key": "chassis.shock.travel",
+   "component": "rear shock travel",
+   "value": 40,
+   "unit": "mm",
+   "source": {
+    "doc": "US-BULLET-OM",
+    "page": "pdf p.7"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+   }
+  },
+  {
+   "key": "chassis.fork.spring.free_length",
+   "component": "fork spring free length",
+   "value": 215,
+   "unit": "mm",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.48"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "note": "limit 200 mm",
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "chassis.swingarm.pivot_bolt",
+   "component": "swinging-arm pivot bolt",
+   "value": "M12 x 1.25 x 120",
+   "unit": "mm",
+   "source": {
+    "doc": "OBN-A3MS-1985",
+    "page": "pdf p.26 ref 2 (026.083)"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A3MS/A3ML (A3 frame)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS 1985 transcription spot-checked against page images (pp.16, 18, 28, 30, 38); row cited not individually re-read"
+   }
+  },
+  {
+   "key": "chassis.shock.mount_bolt",
+   "component": "rear shock mounting screws",
+   "value": "M10 x 35 (025.409, x4)",
+   "unit": "mm",
+   "source": {
+    "doc": "OBN-A3MS-1985",
+    "page": "pdf p.26 ref 11"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A3MS/A3ML",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS 1985 transcription spot-checked against page images (pp.16, 18, 28, 30, 38); row cited not individually re-read"
+   }
+  },
+  {
+   "key": "chassis.steering.balls",
+   "component": "steering-head balls",
+   "value": "Ø5 mm (044.535), qty printed 42",
+   "unit": "mm",
+   "source": {
+    "doc": "OBN-A3MS-1985",
+    "page": "pdf p.28 ref 19"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "note": "qty as printed; likely both races together",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS 1985 transcription spot-checked against page images (pp.16, 18, 28, 30, 38); row cited not individually re-read"
+   }
+  },
+  {
+   "key": "controls.grip.dia",
+   "component": "handlebar grip covers",
+   "value": "Ø23 (throttle side) / Ø21",
+   "unit": "mm",
+   "source": {
+    "doc": "OBN-A3MS-1985",
+    "page": "pdf p.32 refs 13-14"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "note": "implies 22 mm / 7/8 in bar on the RH throttle tube and ~20 mm on LH - inference not in the source",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS 1985 transcription spot-checked against page images (pp.16, 18, 28, 30, 38); row cited not individually re-read"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "tyre size",
+   "value": "2 1/4-16",
+   "unit": null,
+   "source": {
+    "doc": "OBN-A3MS-1985",
+    "page": "pdf p.34 ref 24, p.36 ref 28"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A3MS/A3ML 1985, A3S/L/SL, A35, Sprint/Targa",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS 1985 transcription spot-checked against page images (pp.16, 18, 28, 30, 38); row cited not individually re-read"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "tyre size",
+   "value": "2 1/4-16",
+   "unit": null,
+   "source": {
+    "doc": "OBN-A3MS-1985",
+    "page": "pdf p.34 ref 24, p.36 ref 28"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "same",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS 1985 transcription spot-checked against page images (pp.16, 18, 28, 30, 38); row cited not individually re-read"
+   }
+  },
+  {
+   "key": "wheel.rim.bead_seat_dia",
+   "component": "16 in rim bead seat diameter (ETRTO 406)",
+   "value": 406.4,
+   "unit": "mm",
+   "source": {
+    "doc": "derived",
+    "page": "16 in nominal"
+   },
+   "tag": "derived",
+   "verified": true,
+   "note": "standard 16 in rim; ETRTO 406",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic re-done"
+   }
+  },
+  {
+   "key": "wheel.tyre.od",
+   "component": "tyre outside diameter 2.25-16 (section height taken = section width)",
+   "value": 520.7,
+   "unit": "mm",
+   "source": {
+    "doc": "derived",
+    "page": "406.4 + 2 x 57.2"
+   },
+   "tag": "derived",
+   "verified": false,
+   "note": "moped tyres of this era are ~100 % aspect; cross-check: printed designation '20 x 2.25 in' = 508 mm nominal OD; photo check 505 mm (A3ML 1987 leaflet)",
+   "tol": 15,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "no OEM outside diameter exists in any document found; the designation '20 x 2.25 in' implies about 508 mm and the A3ML 1987 photo gives 505 +/-25, so 520.7 (100 % aspect) is an upper estimate. Keep tol >= 15 mm"
+   }
+  },
+  {
+   "key": "wheel.tyre.od_photo",
+   "component": "front tyre OD measured on A3ML 1987 leaflet photo",
+   "value": 505,
+   "unit": "mm",
+   "source": {
+    "doc": "references/leaflets/a3ml_1987_uk_p1.jpg",
+    "page": "372 px x 1.36 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "tol": 25,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo/drawing scaled; no OEM figure exists"
+   }
+  },
+  {
+   "key": "wheel.tyre.rolling_circumference",
+   "component": "rolling circumference (assumed dynamic OD 515 mm)",
+   "value": 1618,
+   "unit": "mm",
+   "source": {
+    "doc": "derived",
+    "page": "pi x 515"
+   },
+   "tag": "derived",
+   "verified": false,
+   "tol": 40,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo/drawing scaled; no OEM figure exists"
+   }
+  },
+  {
+   "key": "wheel.spokes",
+   "component": "spokes per wheel (spoked versions)",
+   "value": 36,
+   "unit": null,
+   "source": {
+    "doc": "OBN-A3MS-1985",
+    "page": "pdf p.34 ref 25, p.36 ref 24"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS 1985 transcription spot-checked against page images (pp.16, 18, 28, 30, 38); row cited not individually re-read"
+   }
+  },
+  {
+   "key": "wheel.bearing",
+   "component": "wheel bearing (A3MS/ML)",
+   "value": "6001 Z (12x28x8)",
+   "unit": null,
+   "source": {
+    "doc": "OBN-A3MS-1985",
+    "page": "pdf p.34 ref 10"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "note": "dimensions are the ISO 6001 standard, not printed",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS 1985 transcription spot-checked against page images (pp.16, 18, 28, 30, 38); row cited not individually re-read"
+   }
+  },
+  {
+   "key": "wheel.bearing",
+   "component": "wheel bearing (A35/Colibri)",
+   "value": "6201-Z 12x32x10",
+   "unit": null,
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.7"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "brake.drum.id",
+   "component": "brake drum inside diameter (front and rear)",
+   "value": 90,
+   "unit": "mm",
+   "source": {
+    "doc": "US-BULLET-OM",
+    "page": "pdf p.7"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+   }
+  },
+  {
+   "key": "brake.shoe.width",
+   "component": "brake shoe width",
+   "value": 18,
+   "unit": "mm",
+   "source": {
+    "doc": "US-BULLET-OM",
+    "page": "pdf p.7"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-BULLET-OM pdf p.7 (booklet p.3) / p.8 (booklet p.4)"
+   }
+  },
+  {
+   "key": "drive.chain.pitch",
+   "component": "chain 1/2 x 3/16 in (415-type)",
+   "value": 12.7,
+   "unit": "mm",
+   "source": {
+    "doc": "WPB-A3-NL",
+    "page": "pdf p.6"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+   }
+  },
+  {
+   "key": "drive.chain.links",
+   "component": "chain rollers",
+   "value": 90,
+   "unit": null,
+   "source": {
+    "doc": "OBN-A3MS-1985",
+    "page": "pdf p.36 ref 29"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A3MS/A3ML 1985, A3S/L/SL, Sprint/Targa",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS 1985 transcription spot-checked against page images (pp.16, 18, 28, 30, 38); row cited not individually re-read"
+   }
+  },
+  {
+   "key": "drive.chain.links",
+   "component": "chain links",
+   "value": 91,
+   "unit": null,
+   "source": {
+    "doc": "WPB-A3-NL",
+    "page": "pdf p.6"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A3 (NL)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+   }
+  },
+  {
+   "key": "drive.chain.links",
+   "component": "chain rollers",
+   "value": 96,
+   "unit": null,
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.5"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "Colibri/A35 (WM drawing)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "drive.sprocket.front.teeth",
+   "component": "mainshaft chain sprocket",
+   "value": 26,
+   "unit": null,
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.5"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 pdf p.5: Z=26 on the mainshaft line, Z=22 on the wheel axis; Sprint/Targa 2001 OCR '209078 VERIŽNIK Z26 / GEARBOX CHAIN SPROCKET' agrees"
+   }
+  },
+  {
+   "key": "drive.sprocket.rear.teeth",
+   "component": "rear wheel sprocket",
+   "value": 22,
+   "unit": null,
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.5"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 50 km/h; A3MS/ML 1985; US A3 SP",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "drive.sprocket.rear.teeth",
+   "component": "rear wheel sprocket (restricted)",
+   "value": 24,
+   "unit": null,
+   "source": {
+    "doc": "US-A3-ERM",
+    "page": "pdf p.5"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "US A3 GM (25 mph)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.5 note box"
+   }
+  },
+  {
+   "key": "drive.sprocket.rear.teeth",
+   "component": "rear sprocket for 25 km/h (dealer)",
+   "value": 33,
+   "unit": null,
+   "source": {
+    "doc": "TOMOSHOP",
+    "page": "https://www.tomoshop.nl/en-gb/info-center/tomos-sprocket-ratio"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "applies": "A3/A35 NL 25 km/h",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "dealer page not re-fetched in this pass (aftermarket, secondary)"
+   }
+  },
+  {
+   "key": "drive.speed_per_1000rpm.2nd",
+   "component": "road speed per 1000 rpm in 2nd (26/22, 2.25-16)",
+   "value": 7.12,
+   "unit": "km/h",
+   "source": {
+    "doc": "derived",
+    "page": "1000/13.631 x 1.618 m x 60/1000"
+   },
+   "tag": "derived",
+   "verified": false,
+   "note": "5200 rpm -> about 37 km/h; 45 km/h needs ~6300 rpm or a lower overall ratio: the A3 and A35 boxes may differ, check",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "recomputed: 1000/13.631 x 1.618 m x 0.06 = 7.12 km/h (arithmetic only; uses the A35 ratios)"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 38,
+   "unit": "mm",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.4"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 43,
+   "unit": "mm",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.4"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.crank.throw",
+   "component": "crank radius",
+   "value": 21.5,
+   "unit": "mm",
+   "source": {
+    "doc": "derived",
+    "page": "stroke / 2"
+   },
+   "tag": "derived",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "43 / 2"
+   }
+  },
+  {
+   "key": "engine.rod_cc",
+   "component": "conrod centre distance",
+   "value": null,
+   "unit": "mm",
+   "source": {
+    "doc": "not found",
+    "page": "-"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "no document gives it; port-height vs timing check suggests about 85 mm (see service-data port_timing_cylinder)",
+   "tol": 5,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "no source prints it"
+   }
+  },
+  {
+   "key": "engine.cylinder.height",
+   "component": "cylinder height (port map)",
+   "value": 67.0,
+   "unit": "mm",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.38"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.port.exhaust.height",
+   "component": "exhaust port height",
+   "value": 10.0,
+   "unit": "mm",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.38"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.port.transfer.height",
+   "component": "transfer port height",
+   "value": 7,
+   "unit": "mm",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.38"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.port.blowdown",
+   "component": "exhaust-to-transfer step",
+   "value": 5.5,
+   "unit": "mm",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.38"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.port.intake.width",
+   "component": "intake window width (two windows + bridge)",
+   "value": 26.0,
+   "unit": "mm",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.38"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.port.exhaust.duration",
+   "component": "exhaust duration 50/40 km/h",
+   "value": [
+    135,
+    130
+   ],
+   "unit": "deg",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.38-39"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.port.transfer.duration",
+   "component": "transfer duration 50/40 km/h",
+   "value": [
+    94,
+    88
+   ],
+   "unit": "deg",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.38-39"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.port.intake.duration",
+   "component": "intake duration 50/40 km/h",
+   "value": [
+    180,
+    141
+   ],
+   "unit": "deg",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.38-39"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.ignition.advance",
+   "component": "ignition advance 50/40 km/h",
+   "value": [
+    20,
+    17
+   ],
+   "unit": "deg BTDC",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.38-39"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.ignition.advance_mm",
+   "component": "ignition advance",
+   "value": 1.5,
+   "unit": "mm BTDC",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.4"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "tol": 0.2,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "engine.ignition.advance_mm",
+   "component": "ignition advance",
+   "value": [
+    1.8,
+    2.0
+   ],
+   "unit": "mm BTDC",
+   "source": {
+    "doc": "WPB-A3-NL",
+    "page": "pdf p.6"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A3",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+   }
+  },
+  {
+   "key": "engine.compression_ratio",
+   "component": "compression ratio",
+   "value": 8.5,
+   "unit": ":1",
+   "source": {
+    "doc": "WPB-A3-NL",
+    "page": "pdf p.6"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A3",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+   }
+  },
+  {
+   "key": "engine.compression_ratio",
+   "component": "compression ratio",
+   "value": 9.1,
+   "unit": ":1",
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.4"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "exhaust.pipe.od",
+   "component": "exhaust pipe diameter",
+   "value": 26,
+   "unit": "mm",
+   "source": {
+    "doc": "US-A3-ERM",
+    "page": "pdf p.5"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "US A3 SP (30 mph)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.5 note box"
+   }
+  },
+  {
+   "key": "exhaust.pipe.od",
+   "component": "exhaust pipe diameter (restricted)",
+   "value": 22,
+   "unit": "mm",
+   "source": {
+    "doc": "US-A3-ERM",
+    "page": "pdf p.5"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "US A3 GM (25 mph)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.5 note box"
+   }
+  },
+  {
+   "key": "exhaust.pipe.od_aftermarket",
+   "component": "aftermarket A3/A35 exhaust header sizes offered",
+   "value": [
+    26,
+    28
+   ],
+   "unit": "mm",
+   "source": {
+    "doc": "TOMOSHOP",
+    "page": "exhaust listings (Biturbo 28 mm, LeoVince Sito Plus 26 mm)"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "dealer pages not re-fetched (aftermarket)"
+   }
+  },
+  {
+   "key": "piston.length",
+   "component": "piston length",
+   "value": [
+    50,
+    52.5
+   ],
+   "unit": "mm",
+   "source": {
+    "doc": "US-A3-ERM",
+    "page": "pdf p.5"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "US A3 SP / GM",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), US-A3-ERM pdf p.5 note box"
+   }
+  },
+  {
+   "key": "piston.code",
+   "component": "piston size code in catalogue",
+   "value": "D38 x 50 / 12 (std) and D38.5 x 50 / 12 (1st oversize)",
+   "unit": "mm",
+   "source": {
+    "doc": "OBN-SPRINT-TARGA-2001",
+    "page": "pdf p.7 (OCR)"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "Sprint/Targa (A35)",
+   "note": "code = diameter x piston length / pin diameter (length 50 = US A3 SP piston length, US-A3-ERM p.5)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "confirmed on OBN-A35SLSL index image; meaning of '50' and '12' made explicit"
+   }
+  },
+  {
+   "key": "piston.pin.dia",
+   "component": "gudgeon pin diameter (A35-engined Sprint/Targa)",
+   "value": 12,
+   "unit": "mm",
+   "source": {
+    "doc": "OBN-A35SLSL",
+    "page": "pdf p.19 index (page image): 223747 'BAT D38x50/12 KPL', 227334 'BAT D38,5x50/12 KPL 1. NADMERA'"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "note": "12 mm pin confirmed in the factory A35 index; also printed in the Sprint/Targa 2001 OCR layer. A3 (pre-1989) pin size still not printed",
+   "applies": "A35 engine (A35 S/L/SL, Sprint/Targa)",
+   "quote": "207448 BATNI SORNIK 12mm (+0,001,-0,002) / 227501 BATNI SORNIK 12mm (+0,002,-0,005)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "upgraded from OCR-only to verified with a second factory source read on the page image"
+   }
+  },
+  {
+   "key": "bearing.crank",
+   "component": "crankshaft main bearings",
+   "value": "6203-C3 17x40x12 (x2)",
+   "unit": null,
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.7"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "bearing.mainshaft",
+   "component": "mainshaft bearing",
+   "value": "6006 30x55x13",
+   "unit": null,
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.7"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "bearing.countershaft",
+   "component": "countershaft bearing",
+   "value": "6201 12x32x10",
+   "unit": null,
+   "source": {
+    "doc": "WM-A35",
+    "page": "pdf p.7"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "applies": "A35 / Colibri (A5) engine (reed valve): Colibri 1989-97, A35 S/L/SL, Targa, Sprint, ST/LX, TT Classic, Classic, Revival, Funky, TX 50/Super Tom",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WM-A35 (pp.4-7, 38-39, 48 re-read)"
+   }
+  },
+  {
+   "key": "fuel.tank.capacity",
+   "component": "fuel tank (A3 frame tank)",
+   "value": 4.0,
+   "unit": "l",
+   "source": {
+    "doc": "WPB-A3-NL",
+    "page": "pdf p.6"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "note": "reserve 0.5 l",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-opened the PDF and read the rendered page image (pdftoppm 110-300 dpi), WPB-A3-NL pdf p.6 (booklet p.8 'Technische gegevens')"
+   }
+  },
+  {
+   "key": "gearbox.oil",
+   "component": "gearbox oil quantity",
+   "value": [
+    220,
+    300
+   ],
+   "unit": "cm3",
+   "source": {
+    "doc": "WPB-A3-NL / WM-A35",
+    "page": "pdf p.6 / pdf p.4"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "note": "220 A3, 300 A35/Colibri"
+  },
+  {
+   "key": "ref.photo.scale",
+   "component": "A3ML 1987 UK leaflet p.1 photo (RH side, slight 3/4)",
+   "value": 1.36,
+   "unit": "mm/px",
+   "source": {
+    "doc": "references/leaflets/a3ml_1987_uk_p1.jpg",
+    "page": "rear axle ~(235,1340) px, front axle ~(1030,1382) px in the 1231x1742 JPEG; wheelbase 1080 mm"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "tol": 0.07
+  },
+  {
+   "key": "ref.photo.scale",
+   "component": "Commons 'Tomos A35 ... right side view' (shows LH chain side; camera high, oblique)",
+   "value": 1.36,
+   "unit": "mm/px",
+   "source": {
+    "doc": "references/commons/Tomos_A35_50cc_moped_(black,_with_high-rise_handlebars)_-_right_side_view.jpg",
+    "page": "front hub ~(490,680), rear hub ~(1285,615) in the 1920x887 file"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "perspective: front tyre reads 576 mm; use only for proportions",
+   "tol": 0.14
+  },
+  {
+   "key": "hp.rear_axle",
+   "component": "rear axle centre",
+   "value": [
+    0,
+    259
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "x=0 by convention; y = tyre radius",
+   "tol": 10,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.front_axle",
+   "component": "front axle centre",
+   "value": [
+    1080,
+    259
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "wheelbase from OEM; y from drawing (74 px)",
+   "tol": 10,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.steering_head.top",
+   "component": "steering head (top of head tube)",
+   "value": [
+    814,
+    784
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "px (165,187)",
+   "tol": 30,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.steering_head.bottom",
+   "component": "steering head (bottom of head tube)",
+   "value": [
+    866,
+    616
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "px (150,235)",
+   "tol": 30,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.swingarm_pivot",
+   "component": "swingarm pivot (nut on the arm, ahead of the rear wheel)",
+   "value": [
+    429,
+    259
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "px (275,337); low confidence: the hexagon may be the rear engine mount",
+   "tol": 40,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.cylinder_head",
+   "component": "cylinder head centre (cylinder near-horizontal, pointing forward)",
+   "value": [
+    674,
+    354
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "px (205,310)",
+   "tol": 30,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.seat.front",
+   "component": "seat front top",
+   "value": [
+    394,
+    788
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "px (285,186)",
+   "tol": 30,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.seat.rear",
+   "component": "seat rear end",
+   "value": [
+    -51,
+    760
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "px (412,~194)",
+   "tol": 30,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.handlebar.grip",
+   "component": "handlebar grip centre",
+   "value": [
+    700,
+    941
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "px (197,142)",
+   "tol": 40,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.headlamp",
+   "component": "headlamp centre",
+   "value": [
+    954,
+    756
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "px (125,195)",
+   "tol": 30,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.carrier.rear_end",
+   "component": "luggage carrier rear end / top rail",
+   "value": [
+    -322,
+    630
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "px (490,231)",
+   "tol": 30,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.tail_lamp",
+   "component": "tail lamp centre",
+   "value": [
+    -298,
+    451
+   ],
+   "unit": "mm [x fwd of rear axle, y above ground]",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "US-BULLET-OM fig. 4 (pdf p.5-6), scaled 3.50 mm/px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "px (482,282)",
+   "tol": 30,
+   "applies": "US A3 Bullet (A3 pressed-steel frame; same frame family as A3M/MS/ML)",
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "hp.rake",
+   "component": "steering axis angle from vertical",
+   "value": 25,
+   "unit": "deg",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "fork tube line in fig. 4"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "fork legs read 22-30 deg depending on the line used; no OEM caster/trail figure found",
+   "tol": 5,
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  },
+  {
+   "key": "vehicle.seat_height",
+   "component": "seat top above ground (US Bullet drawing)",
+   "value": 788,
+   "unit": "mm",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "fig. 4 scaled"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "tol": 30,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   },
+   "viewSide": "LH (front to the left)"
+  },
+  {
+   "key": "ref.photo.scale",
+   "component": "US Bullet OM fig. 4 line drawing",
+   "value": 3.5,
+   "unit": "mm/px",
+   "source": {
+    "doc": "references/us_bullet_om_fig4_a3_bullet_sideview_RH.png",
+    "page": "wheelbase 308.5 px"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "tyre and overall-length cross-checks within 1-2 %",
+   "tol": 0.05,
+   "viewSide": "LH (front to the left)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "US-BULLET-OM fig. 4 is drawn with the FRONT TO THE LEFT, so it shows the bike's LEFT (chain) side, not the right side as the file name says; fig. 5 (file '..._LH') faces right and shows the RIGHT side with the exhaust silencer. Hub points (89,338)/(397.5,336) and ground y=411 re-checked on the image: they sit on the hub centres. x/y hard points are unaffected (side-view projection), the z side is"
+   }
+  }
+ ],
+ "totals": {
+  "entries": 103,
+  "verifiedTrue": 78,
+  "verifiedFalse": 25,
+  "byTag": {
+   "aftermarket-spec": 2,
+   "derived": 5,
+   "estimated": 20,
+   "homologation": 3,
+   "oem-brochure": 20,
+   "oem-manual": 53
+  },
+  "verifierChecked": 100,
+  "verifierResults": {
+   "verified": 74,
+   "corrected": 5,
+   "unverifiable": 21
+  }
+ }
+}

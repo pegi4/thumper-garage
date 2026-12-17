@@ -1,0 +1,3758 @@
+{
+ "bike": "BMW F 900 XR (K84), 2020-2027: types 0K21 (EU 77 kW), 0K41 (EU A2 70/35 kW), 0K23 (USA), 0K24; model revision 2025+: 0R01 (EU), 0R11 (A2), 0R03 (USA), 0R04",
+ "generated_by": "_scripts/build_service_data.py",
+ "conventions": "Units as given. kind: oem-manual | oem-brochure | aftermarket-spec | owner-measured | derived | estimated. source.pdfPage = PDF page of the cited file (printed page = pdfPage - 2 in RM 11/2019). verified = quote found verbatim by script. presentIn/quoteNotFoundIn = other editions in which the same quote (or a listed wording variant) was / was not found; not-found can mean a wording/layout change, not necessarily a different value.",
+ "sources": [
+  {
+   "id": "RM-0K21-1119",
+   "title": "BMW Motorrad Rider's Manual F 900 XR, EU, edition 11/2019 (type 0K21/0K41), EN",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+   "file": "raw/bmw-rm-0K21/F_0K21_RM_1119_01.pdf",
+   "text": "text/F_0K21_RM_1119_01.raw.txt"
+  },
+  {
+   "id": "RM-0K21-0520",
+   "title": "Rider's Manual F 900 XR, EU, edition 05/2020 (\"07.2020 onward\"), EN",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_0520_01.pdf",
+   "file": "raw/bmw-rm-0K21/F_0K21_RM_0520_01.pdf",
+   "text": "text/F_0K21_RM_0520_01.raw.txt"
+  },
+  {
+   "id": "RM-0K21-0321",
+   "title": "Rider's Manual F 900 XR, EU, edition 03/2021 (\"08.2021 onward\"), EN",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_0321_01.pdf",
+   "file": "raw/bmw-rm-0K21/F_0K21_RM_0321_01.pdf",
+   "text": "text/F_0K21_RM_0321_01.raw.txt"
+  },
+  {
+   "id": "RM-0K21-0622",
+   "title": "Rider's Manual F 900 XR, EU, edition 06/2022 (\"06/2022 onward\"), EN",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_0622_01.pdf",
+   "file": "raw/bmw-rm-0K21/F_0K21_RM_0622_01.pdf",
+   "text": "text/F_0K21_RM_0622_01.raw.txt"
+  },
+  {
+   "id": "RM-0K21-0623",
+   "title": "Rider's Manual F 900 XR, EU, edition 06/2023 (\"06.2023 onward\"), EN",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_0623_01.pdf",
+   "file": "raw/bmw-rm-0K21/F_0K21_RM_0623_01.pdf",
+   "text": "text/F_0K21_RM_0623_01.raw.txt"
+  },
+  {
+   "id": "RM-0K23-1119-US",
+   "title": "Rider's Manual F 900 XR, USA (type 0K23), edition 11/2019, US English",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K23_RM_1119_07.pdf",
+   "file": "raw/bmw-rm-us/F_0K23_RM_1119_07.pdf",
+   "text": "text/F_0K23_RM_1119_07.raw.txt"
+  },
+  {
+   "id": "RM-0K23-0520-US",
+   "title": "Rider's Manual F 900 XR, USA (type 0K23), edition 05/2020, US English",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K23_RM_0520_07.pdf",
+   "file": "raw/bmw-rm-us/F_0K23_RM_0520_07.pdf",
+   "text": "text/F_0K23_RM_0520_07.raw.txt"
+  },
+  {
+   "id": "RM-0K21-0623-US",
+   "title": "Rider's Manual F 900 XR, USA (0K23, file 0K21), edition 06/2023, US English",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_0623_07.pdf",
+   "file": "raw/bmw-rm-us/F_0K21_RM_0623_07.pdf",
+   "text": "text/F_0K21_RM_0623_07.raw.txt"
+  },
+  {
+   "id": "RM-0R01-1124",
+   "title": "Rider's Manual F 900 XR (model revision, type 0R01/0R11), edition 11/2024 (\"From October 2024\"), EN",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0R01_RM_1124_01.pdf",
+   "file": "raw/bmw-rm-0R01/F_0R01_RM_1124_01.pdf",
+   "text": "text/F_0R01_RM_1124_01.raw.txt"
+  },
+  {
+   "id": "RM-0R01-0725",
+   "title": "Rider's Manual F 900 XR (0R01/0R11), edition 07/2025 (\"From August 2025\"), EN",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0R01_RM_0725_01.pdf",
+   "file": "raw/bmw-rm-0R01/F_0R01_RM_0725_01.pdf",
+   "text": "text/F_0R01_RM_0725_01.raw.txt"
+  },
+  {
+   "id": "RM-0R01-0326",
+   "title": "Rider's Manual F 900 XR (0R01/0R11), edition 03/2026 (\"08.2026 onward\"), EN",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0R01_RM_0326_01.pdf",
+   "file": "raw/bmw-rm-0R01/F_0R01_RM_0326_01.pdf",
+   "text": "text/F_0R01_RM_0326_01.raw.txt"
+  },
+  {
+   "id": "RM-0R03-0326-US",
+   "title": "Rider's Manual F 900 XR, USA (type 0R03), edition 03/2026, US English",
+   "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0R03_RM_0326_07.pdf",
+   "file": "raw/bmw-rm-us/F_0R03_RM_0326_07.pdf",
+   "text": "text/F_0R03_RM_0326_07.raw.txt"
+  },
+  {
+   "id": "PK2019",
+   "title": "BMW Group press kit \"The new BMW F 900 R and F 900 XR\", 11/2019, EN, 41 pp (technical specifications p.37-38, output/torque chart p.36)",
+   "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+   "file": "raw/press-global-2019-T0301997/press-kit-2019-EN.pdf",
+   "text": "text/presskit-2019-EN.raw.txt"
+  },
+  {
+   "id": "PK2024",
+   "title": "BMW Group press kit \"The new BMW F 900 R and F 900 XR\", 11/2024 (MY2025 model revision), EN, 18 pp",
+   "url": "https://press.bmwgroup.com/global/article/detail/T0446319EN/bmw-motorrad-presents-the-new-bmw-f-900-r-and-f-900-xr",
+   "file": "raw/press-global-2024-T0446319/press-2024.pdf",
+   "text": "text/presskit-2024-EN.raw.txt"
+  },
+  {
+   "id": "PR-MY2027",
+   "title": "BMW Group press release \"BMW Motorrad model update for model year 2027\" (T0458673EN), PDF",
+   "url": "https://www.press.bmwgroup.com/global/article/detail/T0458673EN/bmw-motorrad-model-update-for-model-year-2027",
+   "file": "raw/press-modelyear/T0458673EN.pdf",
+   "text": "text/press-MY2027-T0458673EN.raw.txt"
+  },
+  {
+   "id": "SIB-111121",
+   "title": "BMW Motorrad USA Service Information Bulletin 11 11 21 \"Inaccurate oil level reading on dipstick\" (2021-11-22), via NHTSA",
+   "url": "https://static.nhtsa.gov/odi/tsbs/2021/MC-10205097-9999.pdf",
+   "file": "raw/nhtsa/MC-10205097-9999.pdf",
+   "text": "text/nhtsa-MC-10205097-9999.raw.txt"
+  }
+ ],
+ "sections": {
+  "identity": [
+   {
+    "item": "Engine type code (2020-2024)",
+    "value": "A24A09A",
+    "applies": "0K21/0K23/0K41 MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 220,
+     "quote": "Engine type A24A09A"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 220 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0K23-1119-US"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Engine type code (2025+ model revision)",
+    "value": "A24A09B",
+    "applies": "0R01/0R03/0R11 MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 230,
+     "quote": "Engine type A24A09B"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Engine number location",
+    "value": "crankcase top section, near oil/coolant heat exchanger",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 220,
+     "quote": "Engine number location Crankcase top section, near oil/coolant heat ex-changer"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 220 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Type plate location",
+    "value": "frame, front left at steering head",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 223,
+     "quote": "Type plate location Frame, front left at steering head"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 223 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "VIN location",
+    "value": "frame, front right",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 223,
+     "quote": "Position of the vehicle identification number Frame, front right"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 223 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Frame type",
+    "value": "monocoque bridge-type steel frame",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 223,
+     "quote": "Frame type Monocoque bridge-type steel frame"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 223 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Frame type (press)",
+    "value": "steel bridge frame in monocoque design, load-bearing engine",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 38,
+     "quote": "Steel bridge frame in monocoque design, load-bearing engine"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 38 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Frame (press 2024)",
+    "value": "bridge-type steel frame in shell construction, load-bearing engine",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 18,
+     "quote": "Bridge-type steel frame in shell construction, load-bearing engine"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 18 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   }
+  ],
+  "engine": [
+   {
+    "item": "Design",
+    "value": "water-cooled 2-cylinder 4-stroke in-line, 4 valves/cyl via rocker arms (cam followers), DOHC, dry sump",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 220,
+     "quote": "Water-cooled, 2-cylinder 4-stroke engine with four valves per cylinder operated via rocker arms, two overhead camshafts and dry-sump lubrication"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 220 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Displacement",
+    "value": 895,
+    "unit": "cm3",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 220,
+     "quote": "Displacement 895 cm3"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 220 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Bore",
+    "value": 86,
+    "unit": "mm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "note": "2025+ manuals omit bore/stroke; press kit 11/2024 still gives 86/77",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 220,
+     "quote": "Cylinder bore 86 mm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 220 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Stroke",
+    "value": 77,
+    "unit": "mm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 220,
+     "quote": "Piston stroke 77 mm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 220 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Bore/stroke (press 2024)",
+    "value": "86/77",
+    "unit": "mm",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 17,
+     "quote": "Bore/stroke mm 86/77"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 17 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Compression ratio",
+    "value": 13.1,
+    "unit": ":1",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 220,
+     "quote": "Compression ratio 13.1:1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 220 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "quoteNotFoundIn": [
+     "RM-0K21-0623"
+    ],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Compression ratio (2025+ manual)",
+    "value": 13.1,
+    "unit": ":1",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 230,
+     "quote": "Compression ratio 13.1 : 1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Firing interval",
+    "value": "270/450",
+    "unit": "deg crank",
+    "applies": "all",
+    "kind": "oem-brochure",
+    "note": "BMW wording: \"a crankshaft with 90 degree offset crankpins and an ignition distance of 270/450 degrees\"; repeated in PK2024 (\"270/450 degree firing interval\")",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 4,
+     "quote": "an ignition distance of 270/450 degrees"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 4 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Crankpin offset",
+    "value": 90,
+    "unit": "deg",
+    "applies": "all",
+    "kind": "oem-brochure",
+    "note": "90 deg pin offset (equivalently a \"270-degree\" crank). Which cylinder fires first is not published (gap).",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 10,
+     "quote": "a crankshaft with 90 degree offset crankpins"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 10 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Firing interval (2024 kit)",
+    "value": "270/450",
+    "unit": "deg crank",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 8,
+     "quote": "With a 270/450 degree firing interval"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 8 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Balancing",
+    "value": "two counterbalance shafts, in front of and behind the crankshaft",
+    "applies": "all",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 10,
+     "quote": "two counterweight shafts in front of and behind the crankshaft"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 10 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Cam drive",
+    "value": "toothed chain, two overhead camshafts, cam followers",
+    "applies": "all",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 10,
+     "quote": "two overhead camshafts which are powered by a toothed chain"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 10 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Pistons",
+    "value": "forged (previously cast on F 850)",
+    "applies": "all",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 9,
+     "quote": "new forged pistons were used (previously cast pistons)"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 9 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Intake valve head diameter",
+    "value": 33.5,
+    "unit": "mm",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 37,
+     "quote": "Ø intake/outlet mm 33.5/27.2"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 37 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Exhaust valve head diameter",
+    "value": 27.2,
+    "unit": "mm",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "note": "PK2024 prints 27.3 mm for the same engine (see next row); rounding or re-measure, unresolved",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 37,
+     "quote": "Ø intake/outlet mm 33.5/27.2"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 37 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Exhaust valve head diameter (press 2024)",
+    "value": 27.3,
+    "unit": "mm",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 17,
+     "quote": "Ø intake/outlet mm 33.5/27.3"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 17 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Throttle valve diameter",
+    "value": 48,
+    "unit": "mm",
+    "applies": "all",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 37,
+     "quote": "Ø throttle valve mm 48"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 37 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Throttle valve diameter (2024 kit)",
+    "value": 48,
+    "unit": "mm",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 17,
+     "quote": "Ø throttle valve mm 48"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 17 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Engine control unit",
+    "value": "BMS-M",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 37,
+     "quote": "Engine control BMS-M"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 37 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Engine control unit (2024 kit)",
+    "value": "BMS-ME",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 17,
+     "quote": "Engine control BMS-ME"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 17 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rated power (EU 0K21)",
+    "value": 77,
+    "unit": "kW @ 8500 rpm",
+    "applies": "EU MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 221,
+     "quote": "Nominal capacity 77 kW, at engine speed: 8500 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 221 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rated power (EU, regular-fuel OE, national)",
+    "value": 73,
+    "unit": "kW @ 8500 rpm",
+    "applies": "EU MY2020-2024 option \"with regular-grade fuel\"",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 221,
+     "quote": "73 kW, (control is national-market-specific) at en-gine speed: 8500 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 221 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Peak torque (EU 0K21)",
+    "value": 92,
+    "unit": "Nm @ 6500 rpm",
+    "applies": "EU MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 221,
+     "quote": "Torque 92 Nm, at engine speed: 6500 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 221 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Peak torque (EU, regular-fuel OE, national)",
+    "value": 88,
+    "unit": "Nm @ 6750 rpm",
+    "applies": "EU MY2020-2024 option",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 221,
+     "quote": "88 Nm, (control is national-market-specific) at en-gine speed: 6750 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 221 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rated power (A2 0K41)",
+    "value": 70,
+    "unit": "kW @ 8000 rpm",
+    "applies": "A2 type 0K41 MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "Nominal capacity 70 kW, at engine speed: 8000 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rated power (A2 0K41, 35 kW reduction OE)",
+    "value": 35,
+    "unit": "kW @ 6500 rpm",
+    "applies": "A2 0K41",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "35 kW, at engine speed: 6500 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Peak torque (A2 0K41)",
+    "value": 88,
+    "unit": "Nm @ 6750 rpm",
+    "applies": "A2 0K41",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "Torque 88 Nm, at engine speed: 6750 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Peak torque (A2 0K41, 35 kW)",
+    "value": 66,
+    "unit": "Nm @ 4500 rpm",
+    "applies": "A2 0K41 35 kW",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "66 Nm, at engine speed: 4500 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rated power (USA 0K23)",
+    "value": 73,
+    "unit": "kW (99 hp) @ 8500 rpm",
+    "applies": "USA MY2020",
+    "kind": "oem-manual",
+    "note": "USA 05/2020 and 06/2023 editions print \"98 hp (73 kW)\"",
+    "source": {
+     "doc": "RM-0K23-1119-US",
+     "pdfPage": 208,
+     "quote": "Nominal capacity 99 hp (73 kW), at engine speed: 8500 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 208 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rated power (USA 0K23, later editions)",
+    "value": 73,
+    "unit": "kW (98 hp) @ 8500 rpm",
+    "applies": "USA MY2021-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K23-0520-US",
+     "pdfPage": 215,
+     "quote": "Nominal capacity 98 hp (73 kW), at engine speed: 8500 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 215 by build_service_data.py [2026-12-17]",
+    "presentIn": [],
+    "quoteNotFoundIn": [
+     "RM-0K21-0623-US"
+    ],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Peak torque (USA 0K23)",
+    "value": 88,
+    "unit": "Nm (65 lb-ft) @ 6750 rpm",
+    "applies": "USA MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K23-1119-US",
+     "pdfPage": 208,
+     "quote": "Torque 65 lb/ft (88 Nm), at engine speed: 6750 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 208 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K23-0520-US",
+     "RM-0K21-0623-US"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rated power (2025+ 0R01)",
+    "value": 77,
+    "unit": "kW @ 8500 rpm",
+    "applies": "EU MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 231,
+     "quote": "Nominal capacity 77 kW, at rpm: 8500 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 231 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Peak torque (2025+ 0R01)",
+    "value": 93,
+    "unit": "Nm @ 6750 rpm",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 231,
+     "quote": "Torque 93 Nm, at rpm: 6750 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 231 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rated power (2025+ A2 0R11)",
+    "value": 70,
+    "unit": "kW @ 7500 rpm",
+    "applies": "A2 0R11 MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 231,
+     "quote": "Nominal capacity 70 kW, at rpm: 7500 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 231 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rated power (USA 2025+ 0R03)",
+    "value": 77,
+    "unit": "kW (103 hp) @ 8500 rpm",
+    "applies": "USA MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R03-0326-US",
+     "pdfPage": 231,
+     "quote": "Nominal capacity 103 hp (77 kW), at RPM: 8500 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 231 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Peak torque (USA 2025+ 0R03)",
+    "value": 93,
+    "unit": "Nm (69 lb-ft) @ 6750 rpm",
+    "applies": "USA MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R03-0326-US",
+     "pdfPage": 231,
+     "quote": "Torque 69 lb/ft (93 Nm), at RPM: 6750 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 231 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Maximum engine speed (2020-2024)",
+    "value": 9000,
+    "unit": "rpm",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 155,
+     "quote": "Maximum engine speed max 9000 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 155 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0K23-1119-US"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Maximum engine speed (2025+)",
+    "value": 9250,
+    "unit": "rpm",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 157,
+     "quote": "Maximum engine speed max. 9250 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 157 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326",
+     "RM-0R03-0326-US"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Idle speed",
+    "value": 1250,
+    "unit": "rpm ±50, engine warm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 155,
+     "quote": "Idle speed 1250±50 min-1"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 155 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Power output (press 2019 short version)",
+    "value": 77,
+    "unit": "kW @ 8750 rpm",
+    "applies": "MY2020",
+    "kind": "oem-brochure",
+    "note": "CONFLICT: the same kit says 8 500 rpm in ch.2 and in the spec table, and the chart peak is at ~8 450-8 500 rpm; 8 750 is a press-kit typo",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 6,
+     "quote": "77 kW (105 hp) at 8 750 rpm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 6 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Torque spread (press)",
+    "value": ">87 Nm from 4500 to 8500 rpm",
+    "applies": "MY2020",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 6,
+     "quote": "More than 87 Nm torque in the relevant lower speed range from 4 500 to 8 500 rpm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 6 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "A2 type code note",
+    "value": "separate 70 kW type code required to throttle to 35 kW; no later change between 70 and 77 kW versions",
+    "applies": "EU",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 10,
+     "quote": "A subsequent change between the 70 kW (95 hp) and 77 kW (105 hp) versions is not possible"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 10 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Silencer (press)",
+    "value": "new underfloor silencer system of stainless steel",
+    "applies": "MY2020+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 10,
+     "quote": "The sound is rounded off by a completely new and very sporty underfloor silencer system made of stainless steel"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 10 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Emission control (2019)",
+    "value": "closed-loop three-way catalytic converter, EU-5",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 37,
+     "quote": "Closed-loop three-way catalytic converter, exhaust standard EU-5"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 37 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Emission control (2024)",
+    "value": "closed-loop three-way catalytic converter, EU-5+",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 17,
+     "quote": "Closed-loop three-way catalytic converter, exhaust standard EU-5+"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 17 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Spark plug (MY2020 first edition)",
+    "value": "NGK LMAR8J-9E",
+    "applies": "RM 11/2019 (EU and US)",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 227,
+     "quote": "Spark plugs, manufacturer and designation NGK LMAR8J-9E"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 227 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K23-1119-US"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Spark plug (editions 05/2020-06/2023)",
+    "value": "NGK LMAR9J-9E",
+    "applies": "MY2021-2024 manuals",
+    "kind": "oem-manual",
+    "note": "heat range one step colder than the 11/2019 edition",
+    "source": {
+     "doc": "RM-0K21-0520",
+     "pdfPage": 231,
+     "quote": "Spark plugs, manufacturer and designation NGK LMAR9J-9E"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 231 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0K23-0520-US",
+     "RM-0K21-0623-US"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Spark plug (2025+)",
+    "value": "NGK LMAR8J-9E",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 234,
+     "quote": "Spark plugs, manufacturer and designation NGK LMAR8J-9E"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 234 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326",
+     "RM-0R03-0326-US"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   }
+  ],
+  "fuel_oil_coolant": [
+   {
+    "item": "Fuel grade (recommended)",
+    "value": "premium unleaded 95 RON / 90 AKI, max 15 % ethanol",
+    "applies": "EU 0K21",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 136,
+     "quote": "Premium unleaded (maximum 15% ethanol, E15) 95 ROZ/RON 90 AKI"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 136 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Fuel tank capacity",
+    "value": 15.5,
+    "unit": "l",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 137,
+     "quote": "Fuel tank capacity approx. 15.5 l"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 137 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Reserve fuel (2020-2024)",
+    "value": 3.5,
+    "unit": "l",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 60,
+     "quote": "Reserve fuel approx. 3.5 l"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 60 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Reserve fuel (2025+)",
+    "value": 4,
+    "unit": "l",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 67,
+     "quote": "Reserve fuel approx. 4 l"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 67 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Fuel consumption WMTC",
+    "value": 4.2,
+    "unit": "l/100 km",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 218,
+     "quote": "Fuel consumption 4.2 l/100 km, according to WMTC"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 218 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "CO2 WMTC",
+    "value": 99,
+    "unit": "g/km",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 218,
+     "quote": "CO2 emission 99 g/km, according to WMTC"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 218 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Exhaust emissions standard (RM)",
+    "value": "EU 5",
+    "applies": "all (RM 2025+ still prints \"EU 5\"; PK2024 says EU-5+)",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 218,
+     "quote": "Exhaust emissions standard EU 5"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 218 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Plastic fuel tank mass",
+    "value": 2.8,
+    "unit": "kg",
+    "applies": "MY2020+",
+    "kind": "oem-brochure",
+    "note": "welded plastic tank, world first (press)",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 14,
+     "quote": "The XR tank weighs only 2.8 kg"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 14 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Engine oil capacity with filter change",
+    "value": 3.0,
+    "unit": "l",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 219,
+     "quote": "Engine oil, capacity approx. 3.0 l, with filter change"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 219 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Engine oil specification",
+    "value": "SAE 5W-40, API SL / JASO MA2",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 219,
+     "quote": "Specification SAE 5W-40, API SL / JASO MA2"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 219 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Engine oil top-up MIN to MAX",
+    "value": 0.5,
+    "unit": "l",
+    "applies": "MY2025+ (also 06/2023 EU)",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 230,
+     "quote": "Engine oil, quantity for topping up max. 0.5 l, Difference between MIN and MAX"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Max total oil permitted (dipstick SIB)",
+    "value": 4,
+    "unit": "l",
+    "applies": "K84 built before 2021-09-13 (engine 3721116N)",
+    "kind": "oem-manual",
+    "note": "dry-sump engine without separate oil tank; an expander plug between sumps was deleted from engine no. 3721116N on",
+    "source": {
+     "doc": "SIB-111121",
+     "pdfPage": 1,
+     "quote": "Up to a total or 4 liters of oil maximum is allowed in this engine"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 1 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Coolant MIN-MAX quantity",
+    "value": 0.2,
+    "unit": "l",
+    "applies": "MY2023+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-0623",
+     "pdfPage": 237,
+     "quote": "Coolant topping up quantity 0.2 l, Difference between MIN and MAX marks"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 237 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Coolant circuit total",
+    "value": 1.8,
+    "unit": "l",
+    "applies": "MY2023+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-0623",
+     "pdfPage": 237,
+     "quote": "1.8 l, Coolant circuit, total"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 237 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   }
+  ],
+  "drivetrain": [
+   {
+    "item": "Clutch",
+    "value": "multi-plate oil-bath, anti-hopping, cable",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "Clutch type Multi-plate oil-bath (anti-hopping)"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Gearbox",
+    "value": "claw-shifted 6-speed integrated in engine housing",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "Claw-shifted 6-speed manual gearbox integrated in the engine housing"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Primary ratio",
+    "value": 1.821,
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "1.821, Primary transmission ratio"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "quoteNotFoundIn": [
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Gear 1 ratio",
+    "value": 2.833,
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "1:2.833, 1st gear"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "quoteNotFoundIn": [
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Gear 2 ratio",
+    "value": 2.067,
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "1:2.067, 2nd gear"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "quoteNotFoundIn": [
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Gear 3 ratio",
+    "value": 1.6,
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "1:1.600, 3rd gear"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "quoteNotFoundIn": [
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Gear 4 ratio",
+    "value": 1.308,
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "1:1.308, 4th gear"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "quoteNotFoundIn": [
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Gear 5 ratio",
+    "value": 1.103,
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "1:1.103, 5th gear"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "quoteNotFoundIn": [
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Gear 6 ratio",
+    "value": 0.968,
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 222,
+     "quote": "1:0.968, 6th gear"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "quoteNotFoundIn": [
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Gear ratios (press 2024)",
+    "value": "2.833/2.067/1.600/1.308/1.103/0.968, primary 1.821",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 17,
+     "quote": "Primary ratio 1.821"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 17 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Final drive sprockets",
+    "value": "17/44",
+    "unit": "teeth",
+    "applies": "MY2020-2022 manuals",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 223,
+     "quote": "Final drive, number of teeth (Pinion / sprocket) 17/44"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 223 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Final drive ratio",
+    "value": 2.588,
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 232,
+     "quote": "Gear ratio of the final drive 2.588 (44/17 teeth)"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 232 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Secondary drive (press)",
+    "value": "endless O-ring chain with jerk damping in rear hub",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 37,
+     "quote": "Endless O-ring chain with jerk damping in the rear wheel hub"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 37 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "M Endurance chain",
+    "value": "part of Comfort Package factory option from MY2027",
+    "applies": "MY2027",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PR-MY2027",
+     "pdfPage": 1,
+     "quote": "Factory option: Comfort Package with new content M Endurance Chain"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 1 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Chain deflection (sag)",
+    "value": "35...45",
+    "unit": "mm",
+    "applies": "all, standard suspension",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 189,
+     "quote": "35...45 mm (Motorcycle with no weight applied, supported on its side stand)"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 189 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Chain deflection, lowered suspension",
+    "value": "30...40",
+    "unit": "mm",
+    "applies": "low-slung OE",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 189,
+     "quote": "30...40 mm (Motorcycle with no weight applied, supported on its side stand)"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 189 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Chain wear limit (10 rivets)",
+    "value": 144,
+    "unit": "mm max",
+    "applies": "MY2023+",
+    "kind": "oem-manual",
+    "note": "10 pitches of 15.875 mm = 158.75 mm, so \"10 rivets\" here is not 10 pitches: 144 mm = 9 pitches x 16.0 mm (0.8 % stretch). Pitch 525 inferred, see dimensions.json",
+    "source": {
+     "doc": "RM-0K21-0623",
+     "pdfPage": 198,
+     "quote": "max 144 mm (measured from the centre of 10 rivets, chain pulled taut)"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 198 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Chain lubrication interval",
+    "value": 800,
+    "unit": "km max",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 189,
+     "quote": "Lubricate the drive chain every 800 km at the latest"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 189 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   }
+  ],
+  "chassis": [
+   {
+    "item": "Front suspension (RM)",
+    "value": "telescopic forks",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 223,
+     "quote": "Type of front suspension Telescopic forks"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 223 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front suspension (RM 2025)",
+    "value": "upside-down telescopic fork",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 232,
+     "quote": "Type of front suspension Upside-down telescopic fork"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 232 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Fork tube diameter",
+    "value": 43,
+    "unit": "mm",
+    "applies": "all",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 38,
+     "quote": "USD telescopic fork Ø 43 mm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 38 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front wheel travel",
+    "value": 170,
+    "unit": "mm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 223,
+     "quote": "Spring travel, front 170 mm, at front wheel"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 223 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front wheel travel, lowered",
+    "value": 150,
+    "unit": "mm",
+    "applies": "low-slung OE",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 223,
+     "quote": "150 mm, at front wheel"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 223 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear wheel travel",
+    "value": 172,
+    "unit": "mm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 224,
+     "quote": "Spring travel at rear wheel 172 mm, at rear wheel"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 224 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear wheel travel, lowered",
+    "value": 152,
+    "unit": "mm",
+    "applies": "low-slung OE",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 224,
+     "quote": "152 mm, at rear wheel"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 224 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear suspension",
+    "value": "cast aluminium double swinging arm, central strut with coil spring, adjustable rebound and preload",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 224,
+     "quote": "Central spring strut with coil spring, adjustable rebound stage damping and spring preload"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 224 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Wheelbase (2019 kit)",
+    "value": 1521,
+    "unit": "mm",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "note": "table columns F 800 R / F 900 R / F 900 XR; spec table p.38 \"Wheelbase mm 1,518 1,521\"",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 15,
+     "quote": "Wheelbase 1 526 mm 1 518 mm 1 521 mm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 15 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Wheelbase (2024 kit)",
+    "value": 1535,
+    "unit": "mm",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "note": "CONFLICT: motorradundreisen.de database gives 1 523 mm for 2025-2027; side-photo calibration gives 1 531 ±10 mm",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 18,
+     "quote": "Wheelbase mm 1,514 1,535"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 18 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)",
+    "valueNote": "secondary sources: 1000ps.com 1535, motorcyclespecs.co.za 1534, motorradundreisen.de 1523; photo 1531-1541"
+   },
+   {
+    "item": "Steering head angle (2019 kit)",
+    "value": 60.5,
+    "unit": "deg (from horizontal)",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "note": "See VERIFICATION/dimensions: 60.5 deg with 31 mm offset and 105.2 mm trail is geometrically inconsistent (would give ~134 mm trail)",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 38,
+     "quote": "Steering head angle ° 60.5"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 38 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)",
+    "valueNote": "quote correct but value disputed: BMW offset/trail data and both studio photos give ~65 deg; see dimensions.json chassis.head_angle_model and VERIFICATION.md"
+   },
+   {
+    "item": "Steering head angle (2024 kit)",
+    "value": 64,
+    "unit": "deg",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 18,
+     "quote": "Steering head angle ° 64"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 18 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Fork offset (2019 kit)",
+    "value": 31,
+    "unit": "mm",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "note": "columns F 800 R / F 900 R / F 900 XR",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 15,
+     "quote": "Fork offset 42.5 mm 23 mm 31 mm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 15 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Trail (castor) 2019 kit",
+    "value": 105.2,
+    "unit": "mm",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 38,
+     "quote": "Wheel castor mm 114.3 105.2"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 38 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Trail (castor) 2024 kit",
+    "value": 105,
+    "unit": "mm",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 18,
+     "quote": "Wheel castor mm 114 105"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 18 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   }
+  ],
+  "brakes": [
+   {
+    "item": "Front brake",
+    "value": "twin floating discs Ø 320 mm, 4-piston radial calipers",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 38,
+     "quote": "Hydraulically activated twin disc brake, floating brake discs, Ø 320 mm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 38 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front brake (2024 kit)",
+    "value": "twin floating discs Ø 320 mm, 4-piston radial calipers",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 18,
+     "quote": "floating brake discs, Ø 320 mm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 18 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear brake",
+    "value": "single disc Ø 265 mm, 1-piston floating caliper",
+    "applies": "all",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 38,
+     "quote": "Hydraulically activated single disc brake, Ø 265 mm, 1-piston floating caliper"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 38 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front disc thickness new",
+    "value": 4.5,
+    "unit": "mm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "standard": 4.5,
+    "service_limit": 4.0,
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 224,
+     "quote": "Brake disc thickness, front 4.5 mm, When new"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 224 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front disc thickness wear limit",
+    "value": 4.0,
+    "unit": "mm min",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 224,
+     "quote": "min 4.0 mm, Wear limit"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 224 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear disc thickness new",
+    "value": 5.0,
+    "unit": "mm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "standard": 5.0,
+    "service_limit": 4.5,
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 225,
+     "quote": "Brake disc thickness, rear 5.0 mm, When new"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 225 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear disc thickness wear limit",
+    "value": 4.5,
+    "unit": "mm min",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 225,
+     "quote": "min 4.5 mm, Wear limit"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 225 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Brake-pad wear limit front/rear (friction material only)",
+    "value": 1.0,
+    "unit": "mm min",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 163,
+     "quote": "min 1.0 mm (Friction pad only, without backing plate"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 163 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front pad material",
+    "value": "sintered metal",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 224,
+     "quote": "Brake-pad material, front Sintered metal"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 224 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear pad material",
+    "value": "organic",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 225,
+     "quote": "Brake-pad material, rear Organic material"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 225 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front brake lever play",
+    "value": "0.7...1.7",
+    "unit": "mm at piston",
+    "applies": "MY2020",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 224,
+     "quote": "Play of brake controls (Front brake) 0.7...1.7 mm, measured at piston"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 224 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Footbrake lever clearance",
+    "value": "2.0...3.0",
+    "unit": "mm",
+    "applies": "MY2020",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 225,
+     "quote": "Blow-by clearance of the footbrake lever 2.0...3.0 mm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 225 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Brake fluid",
+    "value": "DOT4",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 165,
+     "quote": "Brake fluid, DOT4"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 165 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   }
+  ],
+  "wheels_tyres": [
+   {
+    "item": "Front rim",
+    "value": "3.50 x 17 cast aluminium",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 226,
+     "quote": "Front-wheel rim size 3.50\" x 17\""
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear rim",
+    "value": "5.50 x 17 cast aluminium",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 226,
+     "quote": "Rear wheel rim size 5.50\" x 17\""
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front tyre",
+    "value": "120/70 ZR 17",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 226,
+     "quote": "Tyre designation, front 120/70 ZR 17"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear tyre",
+    "value": "180/55 ZR 17",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 226,
+     "quote": "Tyre designation, rear 180/55 ZR 17"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front load index",
+    "value": 58,
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 226,
+     "quote": "Load index, front tyre 58"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear load index",
+    "value": 73,
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 226,
+     "quote": "Load index, rear tyre 73"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Speed category",
+    "value": "W (>= 270 km/h)",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 225,
+     "quote": "Speed category, front/rear tyres W, required at least: 270 km/h"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 225 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Tyre pressure front (cold)",
+    "value": 2.5,
+    "unit": "bar",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 226,
+     "quote": "Tyre pressure, front 2.5 bar, tyre cold"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Tyre pressure rear (cold)",
+    "value": 2.9,
+    "unit": "bar",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 226,
+     "quote": "Tyre pressure, rear 2.9 bar, tyre cold"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front wheel imbalance max",
+    "value": 5,
+    "unit": "g",
+    "applies": "MY2020",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 226,
+     "quote": "Permissible front-wheel imbalance max 5 g"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear wheel imbalance max",
+    "value": 45,
+    "unit": "g",
+    "applies": "MY2020",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 226,
+     "quote": "Permissible rear-wheel imbalance max 45 g"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Wheels 2025 lighter",
+    "value": "approx. 1.8 kg lighter than the 2020-24 wheels",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 3,
+     "quote": "They weigh around 1.8 kg less than the previous models"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 3 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)",
+    "valueNote": "corrected in verify pass 2026-12-17: the earlier text \"(from S 1000 R per US press)\" has no source in this folder and was removed"
+   }
+  ],
+  "electrical": [
+   {
+    "item": "Alternator (2019 kit)",
+    "value": 416,
+    "unit": "W",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 37,
+     "quote": "Alternator W 416"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 37 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Alternator (2024 kit)",
+    "value": 420,
+    "unit": "W",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 17,
+     "quote": "Alternator W 420"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 17 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Starter",
+    "value": 0.9,
+    "unit": "kW",
+    "applies": "all",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 37,
+     "quote": "Starter kW 0.9"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 37 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Battery (2020-2024)",
+    "value": "12 V 12 Ah AGM",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 227,
+     "quote": "Battery rated capacity 12 Ah"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 227 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Battery (2025+)",
+    "value": "12 V 9 Ah AGM, 0.8 kg lighter",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 234,
+     "quote": "Battery rated capacity 9 Ah"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 234 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)",
+    "valueNote": "\"12 V\" and \"AGM\" are in the same RM table; \"0.8 kg lighter\" is from PK2024 (\"New battery, approx. 0.8 kg lighter\"), not from the RM"
+   },
+   {
+    "item": "Main fuse",
+    "value": 40,
+    "unit": "A",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 227,
+     "quote": "Main fuse 40 A, Voltage regulator"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 227 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Fuse slot 1",
+    "value": 10,
+    "unit": "A",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 227,
+     "quote": "10 A, Slot 1: instrument cluster"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 227 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Fuse slot 2",
+    "value": 7.5,
+    "unit": "A",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 227,
+     "quote": "7.5 A, Slot 2: multifunction switch left"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 227 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "On-board sockets rating",
+    "value": 5,
+    "unit": "A",
+    "applies": "MY2020",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 227,
+     "quote": "Electrical rating of on-board sockets 5 A"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 227 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Keyless Ride key battery",
+    "value": "CR 2032",
+    "applies": "OE",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 227,
+     "quote": "with Keyless RideOE CR 2032"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 227 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Alarm (DWA) battery",
+    "value": "CR 123 A",
+    "applies": "OE",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 228,
+     "quote": "Battery type CR 123 A"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 228 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Lighting",
+    "value": "all LED",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 234,
+     "quote": "All light sources LED"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 234 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   }
+  ],
+  "dimensions_weights": [
+   {
+    "item": "Length over rear wheel",
+    "value": 2160,
+    "unit": "mm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 229,
+     "quote": "Length of motorcycle 2160 mm, over rear wheel"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 229 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Length, lowered",
+    "value": 2150,
+    "unit": "mm",
+    "applies": "MY2020-2024 low-slung OE",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 229,
+     "quote": "2150 mm, over rear wheel"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 229 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Height over windscreen (2020-2024)",
+    "value": "1320...1420",
+    "unit": "mm",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 229,
+     "quote": "Height of motorcycle 1320...1420 mm, over windscreen, at DIN unladen weight"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 229 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Height over windscreen, lowered (2020-2024)",
+    "value": "1300...1400",
+    "unit": "mm",
+    "applies": "low-slung OE",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 229,
+     "quote": "1300...1400 mm, over windscreen, at DIN unladen weight"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 229 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Height without mirrors (2025+)",
+    "value": 1416,
+    "unit": "mm",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 235,
+     "quote": "Height of motorcycle 1416 mm, without mirrors, at DIN unladen weight"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 235 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Width with hand lever (2020-2024)",
+    "value": 860,
+    "unit": "mm",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 229,
+     "quote": "Width of motorcycle 860 mm, using the hand lever"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 229 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Width with cases (OA)",
+    "value": 1000,
+    "unit": "mm",
+    "applies": "MY2021-2024 accessory cases",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-0321",
+     "pdfPage": 236,
+     "quote": "with caseOA 1000 mm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 236 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Width with hand protectors (2025+)",
+    "value": 920,
+    "unit": "mm",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 235,
+     "quote": "Width of motorcycle 920 mm, with hand protectors"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 235 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Width incl. mirrors (2024 kit)",
+    "value": 920,
+    "unit": "mm",
+    "applies": "MY2025+",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2024",
+     "pdfPage": 18,
+     "quote": "Total width including mirrors mm 870 920"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 18 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Seat height (2020-2024)",
+    "value": 825,
+    "unit": "mm",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 229,
+     "quote": "Height of rider's seat 825 mm, without rider, at DIN unladen weight"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 229 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Seat height, low seat OE",
+    "value": 795,
+    "unit": "mm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 229,
+     "quote": "795 mm, without rider, at DIN unladen weight"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 229 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Seat height, lowered suspension OE",
+    "value": 775,
+    "unit": "mm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 229,
+     "quote": "775 mm, without rider, at DIN unladen weight"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 229 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Seat height (2025+)",
+    "value": 820,
+    "unit": "mm",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 235,
+     "quote": "Height of rider's seat 820 mm, without rider, at DIN unladen weight"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 235 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Seat height, high seat OE (2025+)",
+    "value": 845,
+    "unit": "mm",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 235,
+     "quote": "845 mm, without rider, at DIN unladen weight"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 235 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Inside-leg arc (2020-2024)",
+    "value": 1840,
+    "unit": "mm",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 229,
+     "quote": "Rider's inside-leg arc, heel to heel 1840 mm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 229 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Inside-leg arc (2025+)",
+    "value": 1830,
+    "unit": "mm",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 235,
+     "quote": "Rider's inside-leg arc, heel to heel 1830 mm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 235 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Kerb weight DIN, 90 % fuel (2020-2024)",
+    "value": 219,
+    "unit": "kg",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 230,
+     "quote": "Vehicle kerb weight 219 kg, DIN unladen weight, ready for road, 90 % load of fuel"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Kerb weight DIN, 90 % fuel (2025+)",
+    "value": 216,
+    "unit": "kg",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 236,
+     "quote": "Vehicle kerb weight 216 kg, DIN unladen weight, ready for road, 90 % load of fuel"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 236 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front wheel load, unladen",
+    "value": 112,
+    "unit": "kg",
+    "applies": "MY2020-2022",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 230,
+     "quote": "Wheel load, front, at unladen weight 112 kg"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear wheel load, unladen",
+    "value": 107,
+    "unit": "kg",
+    "applies": "MY2020-2022",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 230,
+     "quote": "Wheel load, rear, at unladen weight 107 kg"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Permissible front wheel load",
+    "value": 180,
+    "unit": "kg",
+    "applies": "MY2020",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 230,
+     "quote": "Permissible wheel load, front max 180 kg"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Permissible rear wheel load",
+    "value": 300,
+    "unit": "kg",
+    "applies": "MY2020",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 230,
+     "quote": "Permissible wheel load, rear max 300 kg"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Permissible gross weight",
+    "value": 438,
+    "unit": "kg",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 230,
+     "quote": "Permissible gross vehicle weight 438 kg"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Max payload (2020-2024)",
+    "value": 219,
+    "unit": "kg",
+    "applies": "MY2020-2024",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 230,
+     "quote": "Maximum payload 219 kg"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Max payload (2025+)",
+    "value": 222,
+    "unit": "kg",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 236,
+     "quote": "Maximum payload 222 kg"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 236 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Top speed",
+    "value": ">200",
+    "unit": "km/h",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 230,
+     "quote": "Top speed >200 km/h"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "0-100 km/h (press)",
+    "value": 3.6,
+    "unit": "s",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "note": "columns F 900 R / F 900 XR",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 38,
+     "quote": "Acceleration 0-100 km/h s 3.7 3.6"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 38 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Seat-height range with all options (press)",
+    "value": "775-870",
+    "unit": "mm",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 16,
+     "quote": "extends from 770 to 865 mm for the F 900 R and 775 to 870 mm for the F 900 XR"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 16 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Ergonomics vs F 900 R (press)",
+    "value": "handlebar 30 mm higher and 85 mm further back; footrests 45 mm lower and 45 mm further forward",
+    "applies": "MY2020-2024",
+    "kind": "oem-brochure",
+    "source": {
+     "doc": "PK2019",
+     "pdfPage": 16,
+     "quote": "the handlebars are 30 mm higher and 85 mm further back, while the footrests are 45 mm lower and 45 mm further forward"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 16 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   }
+  ],
+  "torques": [
+   {
+    "item": "Front wheel-speed sensor to fork leg, M6x16 (replace, micro-encapsulated)",
+    "value": 8,
+    "unit": "Nm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 216,
+     "quote": "M6 x 16, Replace screw micro-encapsulated 8 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 216 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front-wheel cover to fork, M5x14 (replace)",
+    "value": 2,
+    "unit": "Nm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 216,
+     "quote": "M5 x 14, Replace screw micro-encapsulated 2 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 216 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front brake caliper to fork, M10x65",
+    "value": 38,
+    "unit": "Nm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 216,
+     "quote": "M10 x 65 38 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 216 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Front quick-release axle clamp, M8x35 (tighten 6x alternately)",
+    "value": 19,
+    "unit": "Nm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 216,
+     "quote": "M8 x 35 Tightening sequence: Tighten screws six times in alternate sequence 19 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 216 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Axle screw in front quick-release axle, M20x1.5",
+    "value": 50,
+    "unit": "Nm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 216,
+     "quote": "M20 x 1.5 50 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 216 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear wheel-speed sensor to caliper carrier, M6x16",
+    "value": 8,
+    "unit": "Nm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 217,
+     "quote": "brake caliper carrier M6 x 16, Replace screw micro-encapsulated 8 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 217 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear quick-release axle in swinging arm, M24x1.5 (manuals 11/2019-03/2021)",
+    "value": 100,
+    "unit": "Nm",
+    "applies": "manual editions 11/2019, 05/2020, 03/2021",
+    "kind": "oem-manual",
+    "note": "thread-locking compound \"mechanical\"",
+    "source": {
+     "doc": "RM-0K21-0520",
+     "pdfPage": 223,
+     "quote": "M24 x 1.5 mechanical 100 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 223 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0321"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Rear quick-release axle in swinging arm, M24x1.5 (manuals 06/2022+)",
+    "value": 125,
+    "unit": "Nm",
+    "applies": "manual editions 06/2022 onward (incl. 2025+)",
+    "kind": "oem-manual",
+    "note": "torque raised from 100 to 125 Nm between the 03/2021 and 06/2022 editions; reason not stated",
+    "source": {
+     "doc": "RM-0K21-0622",
+     "pdfPage": 194,
+     "quote": "M24 x 1.5 125 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 194 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Mirror locknut to clamping piece, M10x1.25 LH thread",
+    "value": 22,
+    "unit": "Nm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 217,
+     "quote": "M10 x 1.25 Left-hand thread, 22 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 217 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Mirror adapter to clamping block, M10x14-4.8",
+    "value": 25,
+    "unit": "Nm",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-1119",
+     "pdfPage": 217,
+     "quote": "M10 x 14 - 4.8 25 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 217 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0K21-1119",
+     "RM-0K21-0623",
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [
+     "RM-0K21-0520",
+     "RM-0K21-0321",
+     "RM-0K21-0622"
+    ],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Wiring harness to battery, M6x13.5",
+    "value": 5,
+    "unit": "Nm",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 194,
+     "quote": "M6 x 13.5 5 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 194 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Battery holder to rear-wheel cover, M5x12",
+    "value": 2,
+    "unit": "Nm",
+    "applies": "MY2025+",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0R01-1124",
+     "pdfPage": 195,
+     "quote": "M5 x 12 2 Nm"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 195 by build_service_data.py [2026-12-17]",
+    "presentIn": [
+     "RM-0R01-1124",
+     "RM-0R01-0725",
+     "RM-0R01-0326"
+    ],
+    "quoteNotFoundIn": [],
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   }
+  ],
+  "maintenance": [
+   {
+    "item": "Oil change with filter",
+    "value": "every 10 000 km or annually",
+    "applies": "all",
+    "kind": "oem-manual",
+    "note": "schedule chart p.245 (rendered pages/rm0623-p245_maintenance-schedule-251.png): items 2,3 every 10 000 km",
+    "source": {
+     "doc": "RM-0K21-0623",
+     "pdfPage": 251,
+     "quote": "annually or every 10000 km (whichever comes first)"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 251 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   },
+   {
+    "item": "Running-in check",
+    "value": "500-1200 km",
+    "applies": "all",
+    "kind": "oem-manual",
+    "note": "column \"500 - 1200 km\" in chart",
+    "source": {
+     "doc": "RM-0K21-0623",
+     "pdfPage": 251,
+     "quote": "BMW Motorrad running-in check (including oil change and oil filter change)"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 251 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: interval read from the chart image pages/rm0623-p245_maintenance-schedule-251.png (text layer holds only the legend): running-in 500-1200 km; items 4-6 at 20/40/60/80/100 thousand km; item 7 at 30/60/90 thousand km"
+   },
+   {
+    "item": "Valve clearance check",
+    "value": "every 20 000 km (chart)",
+    "applies": "all",
+    "kind": "oem-manual",
+    "note": "chart marks item 4 at 20 000/40 000/60 000/80 000/100 000 km (read from page image; value not in text layer). Clearance values are NOT published in the RM (gap)",
+    "source": {
+     "doc": "RM-0K21-0623",
+     "pdfPage": 251,
+     "quote": "Check valve clearances"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 251 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: interval read from the chart image pages/rm0623-p245_maintenance-schedule-251.png (text layer holds only the legend): running-in 500-1200 km; items 4-6 at 20/40/60/80/100 thousand km; item 7 at 30/60/90 thousand km"
+   },
+   {
+    "item": "Spark plugs replace",
+    "value": "every 20 000 km (chart)",
+    "applies": "all",
+    "kind": "oem-manual",
+    "note": "item 5 at 20 000 km steps (image)",
+    "source": {
+     "doc": "RM-0K21-0623",
+     "pdfPage": 251,
+     "quote": "Replace all spark plugs"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 251 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: interval read from the chart image pages/rm0623-p245_maintenance-schedule-251.png (text layer holds only the legend): running-in 500-1200 km; items 4-6 at 20/40/60/80/100 thousand km; item 7 at 30/60/90 thousand km"
+   },
+   {
+    "item": "Air filter element replace",
+    "value": "every 20 000 km (chart)",
+    "applies": "all",
+    "kind": "oem-manual",
+    "note": "item 6 at 20 000 km steps (image)",
+    "source": {
+     "doc": "RM-0K21-0623",
+     "pdfPage": 251,
+     "quote": "Replace air-filter element"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 251 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: interval read from the chart image pages/rm0623-p245_maintenance-schedule-251.png (text layer holds only the legend): running-in 500-1200 km; items 4-6 at 20/40/60/80/100 thousand km; item 7 at 30/60/90 thousand km"
+   },
+   {
+    "item": "Fork oil change",
+    "value": "every 30 000 km (chart)",
+    "applies": "all",
+    "kind": "oem-manual",
+    "note": "item 7 at 30 000/60 000/90 000 km (image)",
+    "source": {
+     "doc": "RM-0K21-0623",
+     "pdfPage": 251,
+     "quote": "Oil change in the tele-scopic forks"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 251 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: interval read from the chart image pages/rm0623-p245_maintenance-schedule-251.png (text layer holds only the legend): running-in 500-1200 km; items 4-6 at 20/40/60/80/100 thousand km; item 7 at 30/60/90 thousand km"
+   },
+   {
+    "item": "Brake fluid change",
+    "value": "after 1 year, then every 2 years",
+    "applies": "all",
+    "kind": "oem-manual",
+    "source": {
+     "doc": "RM-0K21-0623",
+     "pdfPage": 251,
+     "quote": "for the first time after one year, then every two years"
+    },
+    "verified": true,
+    "verification": "quote found on pdf page 251 by build_service_data.py [2026-12-17]",
+    "adversarialCheck": "verify pass 2026-12-17: quote independently re-found on the cited PDF page with pdftotext -raw (whitespace/soft-hyphen normalised)"
+   }
+  ]
+ },
+ "totals": {
+  "rows": 188,
+  "verified": 188,
+  "byKind": {
+   "oem-brochure": 45,
+   "oem-manual": 143
+  }
+ },
+ "adversarialVerification": {
+  "pass": "verify pass 2026-12-17",
+  "rowsRequoted": 188,
+  "rowsQuoteOnCitedPage": 188,
+  "note": "185 exact matches; 3 differ only by a line-break hyphen (\"ex-changer\", \"en-gine\"). Values cross-read against the quote for all rows; corrections: 1 unsupported annotation removed (Wheels 2025 lighter). Head angle 60.5 flagged as disputed."
+ }
+}

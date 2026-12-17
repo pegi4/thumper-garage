@@ -1,0 +1,881 @@
+{
+ "bike": "Husqvarna SM 610 i.e. MY2007-2009",
+ "generated_by": "_scripts/build_sound.py",
+ "date": "2026-12-17",
+ "purpose": "bike-local inputs for the sound simulator (SYNTH-DESIGN section 11) and research/sounds EXHAUSTS schema; research/sounds files not edited",
+ "engine": {
+  "cylinders": {
+   "v": 1,
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.4",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "cycle": {
+   "v": "4-stroke",
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.4",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "bore": {
+   "v": 98.0,
+   "unit": "mm",
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.4 (pdf 14); OM p.8",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "stroke": {
+   "v": 76.4,
+   "unit": "mm",
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.4 (pdf 14); OM p.8",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "displacement": {
+   "v": 576.28,
+   "unit": "cm3",
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.4",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "compressionRatio": {
+   "v": 11.0,
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.4; OM p.8",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "firing": {
+   "v": "single cylinder: one power stroke every 720 deg crank (even interval)",
+   "unit": null,
+   "src": "derived from single-cylinder 4-stroke",
+   "tag": "derived",
+   "verified": true
+  },
+  "crankLayout": {
+   "v": "single crankpin, built-up crank (flywheel halves), gear-driven single balancer shaft (contralbero)",
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) F.22-F.25, G.38, H.33",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "conrodLength": {
+   "v": null,
+   "unit": "mm",
+   "src": "not published",
+   "tag": "oem-manual",
+   "verified": false,
+   "note": "not in WM text or public sources"
+  },
+  "pistonPin": {
+   "v": 24,
+   "unit": "mm",
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) G.40 (small-end bush ID 24.000-24.021)",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "valvetrain": {
+   "v": "SOHC, chain driven, rocker arms with screw/locknut adjusters, 4 valves, 20 deg in / 20 deg ex to cylinder axis",
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.4, D.5, G.22-G.26",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "valveClearanceCold": {
+   "v": {
+    "in": 0.05,
+    "ex": 0.05
+   },
+   "unit": "mm",
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.4",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "camLobeHeight": {
+   "v": {
+    "in": 33.41,
+    "ex": 33.198
+   },
+   "unit": "mm",
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) G.26",
+   "tag": "oem-manual",
+   "verified": true,
+   "note": "lobe height incl. base circle; lift not published"
+  },
+  "valveHeadDiameters": {
+   "v": null,
+   "unit": "mm",
+   "src": "not published",
+   "tag": "oem-manual",
+   "verified": false
+  },
+  "valveTiming": {
+   "v": null,
+   "unit": "deg",
+   "src": "not published (timing by marks only, WM H.27 figure)",
+   "tag": "oem-manual",
+   "verified": false
+  },
+  "idleRpm": {
+   "v": 1600,
+   "unit": "rpm",
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) D.8 (pdf 68)",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "redlineRpm": {
+   "v": 8250,
+   "unit": "rpm",
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) M.34 (pdf 395): MAX ENGINE r.p.m. warning light / LED tachometer full scale 'approx. 8250'",
+   "tag": "oem-manual",
+   "verified": true,
+   "note": "no published rev-limiter value. WM M.34 (pdf 395): LED tachometer bar full scale / shift-warning at 'ca. 8250 giri/1'' - a display threshold, used here as redline"
+  },
+  "runInLimitRpm": {
+   "v": 5500,
+   "unit": "rpm",
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) M.34",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "throttleBody": {
+   "v": 42,
+   "unit": "mm",
+   "src": "2008 SM brochure EN + 2008 enduro brochure DE (TE 610 i.e.)",
+   "tag": "oem-brochure",
+   "verified": true
+  },
+  "induction": {
+   "v": "Mikuni EFI, single injector, M.A.Q.S. (MAP+TPS+IAT, speed-density), closed-loop lambda; foam filter air box under seat -> rubber duct -> throttle body -> manifold",
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.14, M.76; fiche intake/throttle-body; factory page",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "ignition": {
+   "v": "ECU digital inductive, NGK CPR8E",
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.4",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "primaryRatio": {
+   "v": 2.343,
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.7 (32/75)",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "gearRatios": {
+   "v": [
+    2.615,
+    1.812,
+    1.35,
+    1.091,
+    0.916,
+    0.769
+   ],
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.7; OM p.8",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "finalDrive": {
+   "v": "15/45 = 3.000 (WM A.7); fiche ref 20 lists 45T as 'STD' and 43T/44T as SM options",
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.7; fiche rear-wheel ref 20",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "overallRatios": {
+   "v": [
+    18.389,
+    12.744,
+    9.492,
+    7.67,
+    6.445,
+    5.409
+   ],
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) A.7",
+   "tag": "oem-manual",
+   "verified": true
+  },
+  "power": {
+   "v": "39 kW full version; 22 kW restricted version (ECU variant)",
+   "unit": null,
+   "src": "WM 8000 A7918 (https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html) a.1 (pdf 3); fiche ECU rows",
+   "tag": "oem-manual",
+   "verified": true,
+   "note": "no OEM power or torque curve published; secondary claims 36-44 kW / 50-53 Nm not verified"
+  },
+  "powerCurve": {
+   "v": null,
+   "unit": null,
+   "src": "not found",
+   "tag": "oem-manual",
+   "verified": false
+  },
+  "torqueCurve": {
+   "v": null,
+   "unit": null,
+   "src": "not found",
+   "tag": "oem-manual",
+   "verified": false
+  },
+  "derived": {
+   "meanPistonSpeedAtRedline_mps": 21.01,
+   "firingFreqIdle_Hz": 13.33,
+   "firingFreqRedline_Hz": 68.75,
+   "boreStrokeRatio": 1.283,
+   "tag": "derived"
+  }
+ },
+ "exhaust": {
+  "stock": {
+   "layout": "two exhaust ports -> two front header pipes (LH 8000A5251, RH 8000A5252) joined by springs to a central Y pipe (8000A7907, O2 sensor 8000A6741 boss) -> single high silencer with catalyst on the LEFT side (high confidence after verify pass; see service-data exhaust_intake 'Silencer side')",
+   "silencerHomologated": "8000A7909 (Euro 3, catalyst in silencer, closed-loop lambda)",
+   "silencerFullPower": "8000A8485 'FULL POWER' (off-road)",
+   "geometry": {
+    "header_od_mm": null,
+    "header_len_mm": null,
+    "canister_len_mm": 515,
+    "canister_od_mm": 120,
+    "outlet_mm": null,
+    "geometry_notes": "canister length/diameter estimated from the WM A.15 photo (a mirrored left-side photo; dimensions unaffected), +/-25 mm; header sizes not published"
+   },
+   "airbox": "under-seat airbox, foam filter 800092948, snorkel behind right side panel area; volume not published",
+   "sources": [
+    "WM E.8 (pdf 103)",
+    "fiche exhaust-system 2007/2009",
+    "factory page 2008 ('closed loop lambda', 'catalyser ... Euro 3')"
+   ]
+  },
+  "options": [
+   {
+    "id": "gpr-furore-nero-slipon",
+    "brand": "GPR",
+    "model": "Furore Nero slip-on (HU.20.FUNE)",
+    "type": "slip-on",
+    "fits": "TE 610 E / SM 610 2007-2009",
+    "status": "current-listing",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "both race and homologated ('HOM') versions are sold under this name; dimensions not published",
+    "materials": "not verified: research note said black-coated stainless canister; a 2026-12-17 search snippet of the GPR listing says 'matte black aluminum body, CNC caps'. Both shop pages returned HTTP 429 on re-fetch",
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://sixty61.com/products/husqvarna-te-610-e-sm-610-2007-2009-exhaust-gpr-slip-on-furore-nero",
+     "https://gprexhaustsdirect.com/products/husqvarna-te610e-sm610-2007-2009-exhaust-gpr-furore-nero-slip-on-race"
+    ],
+    "price": "USD 555 (gprexhaustsdirect listing, per search snippet 2026-12-17); sixty61 lists the same SKU at USD 444.96",
+    "photo": null,
+    "sim": null,
+    "confidence": "medium"
+   },
+   {
+    "id": "gpr-furore-poppy-slipon",
+    "brand": "GPR",
+    "model": "Furore Poppy slip-on (HU.20.FUPO)",
+    "type": "slip-on",
+    "fits": "TE 610 E / SM 610 2007-2009",
+    "status": "current-listing",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": "satin stainless (poppy) canister, removable dB killer",
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://gprexhaustsdirect.com/products/husqvarna-te610e-sm610-2007-2009-exhaust-gpr-furore-poppy-slip-on-race",
+     "https://www.brixiamoto.com/en/gpr-motorcycle-exhaust-silencer-hu-20-fupo-1599586.html"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "medium"
+   },
+   {
+    "id": "gpr-furore-poppy-midfull",
+    "brand": "GPR",
+    "model": "Furore Poppy mid-full system 2-into-1 (HU.21.FUPO)",
+    "type": "mid-pipe + silencer (replaces central Y pipe)",
+    "fits": "TE 610 E / SM 610 2007-2009",
+    "status": "current-listing",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "deletes the OEM catalyst silencer and Y pipe (race)",
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://gprexhaustsdirect.com/products/husqvarna-te610e-sm610-2007-2009-exhaust-gpr-furore-poppy-mid-full-system-race",
+     "https://www.sixty61.com/products/husqvarna-te-610-e-sm-610-2007-2009-exhaust-gpr-mid-line-furore-poppy"
+    ],
+    "price": "USD 682 (listing)",
+    "photo": null,
+    "sim": null,
+    "confidence": "medium"
+   },
+   {
+    "id": "gpr-gpe-ann-titanium",
+    "brand": "GPR",
+    "model": "GPE Anniversary titanium (slip-on and mid-line)",
+    "type": "slip-on / mid-line",
+    "fits": "TE 610 E / SM 610 2007-2009",
+    "status": "current-listing",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": "titanium canister",
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://sixty61.com/products/husqvarna-te-610-e-sm-610-2007-2009-exhaust-gpr-slip-on-gpe-ann-titanium",
+     "https://sixty61.com/products/husqvarna-te-610-e-sm-610-2007-2009-exhaust-gpr-mid-line-gpe-ann-titanium"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "medium"
+   },
+   {
+    "id": "gpr-gpe-ann-poppy",
+    "brand": "GPR",
+    "model": "GPE Anniversary poppy (slip-on and mid-line)",
+    "type": "slip-on / mid-line",
+    "fits": "TE 610 E / SM 610 2007-2009",
+    "status": "current-listing",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": "satin stainless canister",
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://sixty61.com/products/husqvarna-te-610-e-sm-610-2007-2009-exhaust-gpr-slip-on-gpe-ann-poppy",
+     "https://sixty61.com/products/husqvarna-te-610-e-sm-610-2007-2009-exhaust-gpr-mid-line-gpe-ann-poppy"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "medium"
+   },
+   {
+    "id": "virex-sport",
+    "brand": "Virex",
+    "model": "sport exhaust",
+    "type": "slip-on",
+    "fits": "Husqvarna SM 610 2005-on (shop listing)",
+    "status": "dead-link",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "verify 2026-12-17: the saved copy raw/shops/p11.html is the shop's 404 page and the URL still returns 404; the earlier 'EUR 427' price and the fitment cannot be verified",
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://m4tuning.com/en/husqvarna-sm-610/62878-virex.html"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "very low"
+   },
+   {
+    "id": "leovince-x3",
+    "brand": "LeoVince",
+    "model": "X3 (as heard in owner videos)",
+    "type": "slip-on",
+    "fits": "SM 610 i.e. (owner fitment)",
+    "status": "video-evidence-only",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.youtube.com/watch?v=VIkUJHIpQUM"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   },
+   {
+    "id": "akrapovic",
+    "brand": "Akrapovic",
+    "model": "slip-on/full (owner videos)",
+    "type": "slip-on",
+    "fits": "SM/TE 610 i.e. (owner fitment)",
+    "status": "video-evidence-only",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.youtube.com/watch?v=cb2zmG-KchA",
+     "https://www.youtube.com/watch?v=mJH_QwrO6p0",
+     "https://www.youtube.com/watch?v=NIwpxE6f7jY",
+     "https://www.youtube.com/watch?v=PoGCG5KEokg"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   },
+   {
+    "id": "arrow",
+    "brand": "Arrow",
+    "model": "full titanium (owner videos)",
+    "type": "full system",
+    "fits": "SM 610 i.e. (owner fitment)",
+    "status": "video-evidence-only",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.youtube.com/watch?v=Gr_69H1h5sQ",
+     "https://www.youtube.com/watch?v=O-Uw8Fm19Ok",
+     "https://www.youtube.com/watch?v=dcewAX7bWWA",
+     "https://www.youtube.com/watch?v=ielP300yVGA"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   },
+   {
+    "id": "quat-d",
+    "brand": "Quat-D",
+    "model": "full system (owner videos)",
+    "type": "full system",
+    "fits": "SM 610 i.e. (owner fitment)",
+    "status": "video-evidence-only",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.youtube.com/watch?v=1onErBYLlxU",
+     "https://www.youtube.com/watch?v=46J4BOVTexI"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   },
+   {
+    "id": "xracing-ti",
+    "brand": "unknown small maker ('xRacing')",
+    "model": "titanium silencer (owner video)",
+    "type": "slip-on",
+    "fits": "SM 610 i.e.",
+    "status": "video-evidence-only",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.youtube.com/watch?v=f2MQnYZSwEA"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   }
+  ],
+  "intake": []
+ },
+ "recordings": {
+  "freelyLicensed": [],
+  "freelyLicensedSearch": "Freesound and Wikimedia Commons searched (queries: husqvarna 610, sm610, te610, husqvarna supermoto, husqvarna single); no SM/TE 610 recording found. Nearest hits were unrelated (Husqvarna 125 two-stroke 1991, lawn mower, Honda CB400, Yamaha YZ450F 7 s clip CC-BY).",
+  "linksOnly": [
+   {
+    "url": "https://www.youtube.com/watch?v=QGy9nUGBFwU",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "stock bike raw sound, idle + revs",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=zw2U4k7vuGQ",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "pure sound, revving",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=HR4f4h3Q1uc",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "cold start-up",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=lmOe86DhWKg",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "test drive / riding",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=jvXWJupcz_g",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "2008 review (magazine-style)",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=ulwIkm_66ic",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "2009 model clip",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=u-fuxHA2DPw",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "exhaust sound",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=PbZ8JTR4q30",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Dynojet tuning on dyno",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Pwvq5igtvao",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "dyno run",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=8xNUvZoi1X8",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "dyno, A2 (restricted) version",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=IyK-J13NWU4",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "2008 engine disassembly (mechanical reference)",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Gr_69H1h5sQ",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Arrow full titanium exhaust",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=O-Uw8Fm19Ok",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Arrow exhaust",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=dcewAX7bWWA",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Arrow exhaust",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=ielP300yVGA",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Arrow exhaust",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=1onErBYLlxU",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Quat-D full system",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=46J4BOVTexI",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "QD exhaust",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=PoGCG5KEokg",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "TE 610 with Akrapovic",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=cb2zmG-KchA",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "SM 610 with Akrapovic",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=mJH_QwrO6p0",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "SM 610 i.e. Akrapovic, flames on overrun",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=NIwpxE6f7jY",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Akrapovic sound check",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=VIkUJHIpQUM",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "LeoVince X3",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=biZ5aVldNi4",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "SM 610 i.e. owner clip",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=FOe475Pj_PI",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "SM 610 i.e. owner clip",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=5i3GPmvWu9Y",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "SM 610 i.e. owner clip",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=HOObwkpmgdc",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "SM 610 i.e. owner clip",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title names the i.e. (EFI) model or its year"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=83ETnX4Ol9w",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "SM 610 i.e. owner clip",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=E1bBFGY2Yjg",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "SM 610 i.e. owner clip",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=f2MQnYZSwEA",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "titanium aftermarket silencer",
+    "notes": null,
+    "linkCheck2026_12_17": "resolves (oEmbed)",
+    "generationCheck": "title does not say 'i.e.' or a 2007-09 year: could be the carburettor SM/TE 610 (2000-2006) - confirm on video before using as reference"
+   }
+  ],
+  "excluded": [
+   {
+    "url": "https://www.youtube.com/watch?v=uxfzAOUiW90",
+    "reason": "SM 610 2005 carburettor model, not i.e."
+   }
+  ],
+  "note": "titles paraphrased; titles naming private persons omitted",
+  "verifyNote": "2026-12-17: all 29 links resolve; 14 titles confirm the i.e. model, 15 do not (see generationCheck)"
+ },
+ "totals": {
+  "exhaustOptions": 11,
+  "recordingLinks": 29,
+  "freelyLicensedRecordings": 0
+ }
+}

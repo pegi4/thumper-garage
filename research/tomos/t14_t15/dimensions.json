@@ -1,0 +1,2844 @@
+{
+ "family": "Tomos Colibri 14 / 15 new generation, Sprint, 90 Electronic, Dutch 4L (1969-1983)",
+ "members": [
+  "colibri_14v",
+  "colibri_14vn_14",
+  "colibri_14tl",
+  "colibri_14tls",
+  "tomos_14tlc",
+  "tomos_14tl_1980",
+  "colibri_15_touring_sport",
+  "colibri_15tl",
+  "colibri_15sl",
+  "colibri_15slh",
+  "tomos_15_sprint",
+  "tomos_15slc",
+  "tomos_ptt_77",
+  "tomos_90_electronic",
+  "nl_4l",
+  "st50_nl"
+ ],
+ "notes": [
+  "entry = {key, models[], value|value_text, unit, tag, verified, confidence, source{type,doc,title,url,file,loc,quote}}; DATA-MODEL fact record {v,unit,src,tag,verified} maps value->v, source->src",
+  "verified=true: value read by this task directly from the cited factory page image (or TMS table image); verified=false: OCR text layer, community transcription (4L) or drawing estimate",
+  "page numbers \"p.N\" for dvotaktol manuals = printed page; file NNN.jpg in raw/dvotaktol/<slug>/ is the flipbook page image",
+  "conflicts are kept as separate entries and explained in note; see VERIFICATION.md",
+  "st50_nl: no data beyond the image-only ST50 parts catalogue (raw/dvotaktol/katalog-st50, not transcribed) - treat as nl_4l derivative until read",
+  "verify-t14_t15 (2026-12-17): every entry has verification{status, method}; see VERIFICATION.md. colibri_15_touring_sport merges two factory specs - read entry.variant (Colibri 15 Touring 4.2 KM vs Colibri 15 Sport 5.3 KM)."
+ ],
+ "entries": [
+  {
+   "key": "suspension.front.oil",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14VN",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 14 VN (covers 14 VN, Colibri A-ON, Colibri 15 Touring)",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn/NNN.jpg",
+    "loc": "p.7 (file 007)",
+    "quote": "Prednje vilice polniti z motornim oljem SAE 30, in sicer vsak krak z 80 cm3 pri 14 VN in Touring"
+   },
+   "value_text": "80 cm3 SAE 30 per leg",
+   "note": "verify-t14_t15: added; Colibri 15 Touring variant only (Sport: 110 cm3 SAE 20)",
+   "variant": "Colibri 15 Touring (per OM14VN)",
+   "verification": {
+    "status": "added",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "see note"
+   }
+  },
+  {
+   "key": "vehicle.vmax",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": 76,
+   "unit": "km/h",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFC15T",
+    "title": "Colibri 15 / Colibri 14 Touring leaflet (sl + sr-hr, c.1971-72)",
+    "url": "https://dvotaktol.com/letak-colibri-15-14-touring",
+    "file": "references/leaflet_c15_14touring_00N.jpg (= raw/dvotaktol/letak-colibri-15-14-touring/)",
+    "loc": "leaflet_c15_14touring_004.jpg",
+    "quote": "NAJVEČJA HITROST 76 KM/H"
+   },
+   "note": "verify-t14_t15: added; TMS 76",
+   "variant": "Colibri 15 Touring",
+   "verification": {
+    "status": "added",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "see note"
+   }
+  },
+  {
+   "key": "suspension.front.travel",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": 65,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFC15T",
+    "title": "Colibri 15 / Colibri 14 Touring leaflet (sl + sr-hr, c.1971-72)",
+    "url": "https://dvotaktol.com/letak-colibri-15-14-touring",
+    "file": "references/leaflet_c15_14touring_00N.jpg (= raw/dvotaktol/letak-colibri-15-14-touring/)",
+    "loc": "leaflet_c15_14touring_005.jpg",
+    "quote": "NAPRED 65 MM, POZADI 60 MM"
+   },
+   "note": "verify-t14_t15: added (Sport: 90 mm)",
+   "variant": "Colibri 15 Touring",
+   "verification": {
+    "status": "added",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "see note"
+   }
+  },
+  {
+   "key": "brake.front.drum_dia",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": 105,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFC15T",
+    "title": "Colibri 15 / Colibri 14 Touring leaflet (sl + sr-hr, c.1971-72)",
+    "url": "https://dvotaktol.com/letak-colibri-15-14-touring",
+    "file": "references/leaflet_c15_14touring_00N.jpg (= raw/dvotaktol/letak-colibri-15-14-touring/)",
+    "loc": "leaflet_c15_14touring_005.jpg",
+    "quote": "KOČNICE: Ø 105 MM NAPRED"
+   },
+   "note": "verify-t14_t15: added; TMS 105 (Sport 140/125)",
+   "variant": "Colibri 15 Touring",
+   "verification": {
+    "status": "added",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "see note"
+   }
+  },
+  {
+   "key": "wheel.tyre",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFC15T",
+    "title": "Colibri 15 / Colibri 14 Touring leaflet (sl + sr-hr, c.1971-72)",
+    "url": "https://dvotaktol.com/letak-colibri-15-14-touring",
+    "file": "references/leaflet_c15_14touring_00N.jpg (= raw/dvotaktol/letak-colibri-15-14-touring/)",
+    "loc": "leaflet_c15_14touring_005.jpg",
+    "quote": "PROFILIRANE GUME, 2,5\" x 18\""
+   },
+   "value_text": "2.50-18 (front and rear)",
+   "note": "verify-t14_t15: added",
+   "variant": "Colibri 15 Touring",
+   "verification": {
+    "status": "added",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "see note"
+   }
+  },
+  {
+   "key": "vehicle.dims_lwh",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": "1850 x 650 x 1020",
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFC15T",
+    "title": "Colibri 15 / Colibri 14 Touring leaflet (sl + sr-hr, c.1971-72)",
+    "url": "https://dvotaktol.com/letak-colibri-15-14-touring",
+    "file": "references/leaflet_c15_14touring_00N.jpg (= raw/dvotaktol/letak-colibri-15-14-touring/)",
+    "loc": "leaflet_c15_14touring_005.jpg",
+    "quote": "DUŽINA 1850 MM, VISINA 1020 MM, ŠIRINA 650 MM"
+   },
+   "note": "verify-t14_t15: added; TMS prints 1850 x 610 x 960 for 15 Touring (= Sport figures)",
+   "variant": "Colibri 15 Touring",
+   "verification": {
+    "status": "added",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "see note"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "colibri_14vn_14"
+   ],
+   "value": 60,
+   "unit": "kg",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFC15T",
+    "title": "Colibri 15 / Colibri 14 Touring leaflet (sl + sr-hr, c.1971-72)",
+    "url": "https://dvotaktol.com/letak-colibri-15-14-touring",
+    "file": "references/leaflet_c15_14touring_00N.jpg (= raw/dvotaktol/letak-colibri-15-14-touring/)",
+    "loc": "leaflet_c15_14touring_005.jpg, \"Colibri-14 Touring\"",
+    "quote": "COLIBRI-14 TOURING MOTOR: ČETIRI BRZINE, MAKSIMALNA BRZINA 72 KM/H, NORMALNA POTROŠNJA GORIVA 2,4 L NA 100 KM. TEŽINA BEZ GORIVA 60 KG. SVI OSTALI TEHNIČKI PODACI SU JEDNAKI KAO KOD COLIBRI-15 TOURING"
+   },
+   "note": "verify-t14_t15: added; matches TMS Colibri 14 (60 dry, 4-speed, 68 (72) km/h)",
+   "variant": "Colibri 14 (Touring) - TMS \"Colibri 14\" row",
+   "verification": {
+    "status": "added",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "see note"
+   }
+  },
+  {
+   "key": "vehicle.vmax",
+   "models": [
+    "colibri_14vn_14"
+   ],
+   "value": 72,
+   "unit": "km/h",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFC15T",
+    "title": "Colibri 15 / Colibri 14 Touring leaflet (sl + sr-hr, c.1971-72)",
+    "url": "https://dvotaktol.com/letak-colibri-15-14-touring",
+    "file": "references/leaflet_c15_14touring_00N.jpg (= raw/dvotaktol/letak-colibri-15-14-touring/)",
+    "loc": "leaflet_c15_14touring_005.jpg, \"Colibri-14 Touring\"",
+    "quote": "MAKSIMALNA BRZINA 72 KM/H"
+   },
+   "note": "verify-t14_t15: added; TMS Colibri 14: 68 (72)",
+   "variant": "Colibri 14 (Touring)",
+   "verification": {
+    "status": "added",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "see note"
+   }
+  },
+  {
+   "key": "chassis.frame",
+   "models": [
+    "colibri_14v",
+    "colibri_14vn_14",
+    "colibri_14tl",
+    "colibri_14tls",
+    "colibri_15_touring_sport",
+    "colibri_15tl",
+    "colibri_15sl",
+    "colibri_15slh",
+    "tomos_ptt_77"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14TLS",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Tomos 14 TLS, 14 TLC, APN 4, APN 4 H",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H/NNN.jpg",
+    "loc": "p.10",
+    "quote": "Izdelan iz jeklene pločevine — varjena konstrukcija zaprtega profila z ojačanji"
+   },
+   "value_text": "pressed steel sheet, welded closed-profile spine with reinforcements (Puch MS 50 lineage)",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14tls_p6_7.jpg, 14tls_p8_9.jpg, 14tls_p10.jpg"
+   }
+  },
+  {
+   "key": "chassis.frame",
+   "models": [
+    "tomos_14tlc",
+    "tomos_14tl_1980",
+    "tomos_15_sprint",
+    "tomos_15slc",
+    "tomos_90_electronic"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMSPRINT",
+    "title": "Navodilo za uporabo in vzdrževanje motornega kolesa Tomos Sprint (typewritten)",
+    "url": "https://dvotaktol.com/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint",
+    "file": "raw/dvotaktol/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint/NNN.jpg",
+    "loc": "p.3",
+    "quote": "z okvirjem iz zvarjenega sklopa cevi, na katerega je viseče pritrjen motor"
+   },
+   "value_text": "welded steel tube",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/sprint_p4_5.jpg",
+    "remark": "quote is the Sprint manual; tube frame of 14 TLC and 90 E is in BR1976, of 14 TL 1980 in LF14TL80 (\"lahki cevni konstrukciji\"), of 15 SLC in the OM15SL Dodatek (\"cevni okvir\") - all re-read"
+   }
+  },
+  {
+   "key": "chassis.head_angle",
+   "models": [
+    "colibri_14vn_14"
+   ],
+   "value": 65,
+   "unit": "deg (from horizontal)",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14VN",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 14 VN (covers 14 VN, Colibri A-ON, Colibri 15 Touring)",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn/NNN.jpg",
+    "loc": "p.7",
+    "quote": "Vpadni kot krmila 65°"
+   },
+   "note": "rake = 25 deg",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14vn_p4_5.jpg, 14vn_p6_7.jpg"
+   }
+  },
+  {
+   "key": "chassis.head_angle",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": 63,
+   "unit": "deg (from horizontal)",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMC15",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 15",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15/NNN.jpg",
+    "loc": "p.7 (OM15SL file 008)",
+    "quote": "Vpadni kot krmila 63°"
+   },
+   "note": "rake = 27 deg",
+   "variant": "Colibri 15 Sport (OMC15 \"Colibri 15\", 5.3 KM) - not the 15 Touring",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/c15om_p4_5.jpg; OM15SL raw/render/15sl_p5_6.jpg, 15sl_p7_8.jpg (same text)"
+   }
+  },
+  {
+   "key": "chassis.trail",
+   "models": [
+    "colibri_14vn_14",
+    "colibri_15_touring_sport"
+   ],
+   "value": 85,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14VN",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 14 VN (covers 14 VN, Colibri A-ON, Colibri 15 Touring)",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn/NNN.jpg",
+    "loc": "p.7",
+    "quote": "Zaostajanje prednjega kolesa 85 mm"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14vn_p4_5.jpg, 14vn_p6_7.jpg"
+   }
+  },
+  {
+   "key": "suspension.front.travel",
+   "models": [
+    "colibri_14vn_14",
+    "colibri_14tls",
+    "tomos_14tl_1980",
+    "tomos_ptt_77"
+   ],
+   "value": 65,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14TLS",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Tomos 14 TLS, 14 TLC, APN 4, APN 4 H",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H/NNN.jpg",
+    "loc": "p.11",
+    "quote": "Hod teleskopskih blažilcev: Spredaj 65 mm, Zadaj 60 mm"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14tls_p6_7.jpg, 14tls_p8_9.jpg, 14tls_p10.jpg"
+   }
+  },
+  {
+   "key": "suspension.front.travel",
+   "models": [
+    "colibri_15_touring_sport",
+    "colibri_15sl",
+    "tomos_15_sprint",
+    "tomos_15slc"
+   ],
+   "value": 90,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMSPRINT",
+    "title": "Navodilo za uporabo in vzdrževanje motornega kolesa Tomos Sprint (typewritten)",
+    "url": "https://dvotaktol.com/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint",
+    "file": "raw/dvotaktol/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Hod sprednjih vilic 90 mm"
+   },
+   "variant": "colibri_15_touring_sport: Colibri 15 Sport only",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/sprint_p4_5.jpg"
+   }
+  },
+  {
+   "key": "suspension.front.travel",
+   "models": [
+    "tomos_90_electronic"
+   ],
+   "value": 105,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "BR1976",
+    "title": "Tomos range brochure, POT 5/1976 (sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-0MZHJFCF",
+    "file": "../raw/dlib/items/IMG-0MZHJFCF.txt + raw/dvotaktol/brosura-tomos-1976/",
+    "loc": "p.4",
+    "quote": "Hod prednje viljuške 105 mm"
+   },
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read (../raw/dlib/items/IMG-0MZHJFCF.txt); model blocks and layout matched to the brochure page image raw/render/br76_34.jpg (digits too small to read at 100 dpi)"
+   }
+  },
+  {
+   "key": "suspension.rear.travel",
+   "models": [
+    "colibri_14vn_14",
+    "colibri_14tls",
+    "colibri_15_touring_sport",
+    "tomos_15_sprint",
+    "tomos_15slc",
+    "tomos_14tl_1980",
+    "tomos_90_electronic",
+    "tomos_ptt_77"
+   ],
+   "value": 60,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMSPRINT",
+    "title": "Navodilo za uporabo in vzdrževanje motornega kolesa Tomos Sprint (typewritten)",
+    "url": "https://dvotaktol.com/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint",
+    "file": "raw/dvotaktol/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Hod vzmetnih blažilcev 60 mm"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/sprint_p4_5.jpg"
+   }
+  },
+  {
+   "key": "suspension.front.oil",
+   "models": [
+    "colibri_14vn_14"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14VN",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 14 VN (covers 14 VN, Colibri A-ON, Colibri 15 Touring)",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn/NNN.jpg",
+    "loc": "p.7",
+    "quote": "vsak krak z 80 cm3 pri 14 VN in Touring"
+   },
+   "value_text": "80 cm3 SAE 30 per leg",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14vn_p4_5.jpg, 14vn_p6_7.jpg"
+   }
+  },
+  {
+   "key": "suspension.front.oil",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMC15",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 15",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15/NNN.jpg",
+    "loc": "p.7",
+    "quote": "Vsak krak prednjih vilic polniti s 110 cm3 motornega olja SAE 20"
+   },
+   "value_text": "110 cm3 SAE 20 per leg",
+   "variant": "Colibri 15 Sport (OMC15 \"Colibri 15\", 5.3 KM) - not the 15 Touring",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/c15om_p4_5.jpg; OM15SL raw/render/15sl_p5_6.jpg, 15sl_p7_8.jpg (same text)"
+   }
+  },
+  {
+   "key": "suspension.rear.oil",
+   "models": [
+    "colibri_14vn_14",
+    "colibri_15_touring_sport"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMC15",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 15",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15/NNN.jpg",
+    "loc": "p.7",
+    "quote": "polniti z 48 ± 1 cm3 olja za hidravlične amortizerje Amortizel, UK — 2 ali 3"
+   },
+   "value_text": "48 ± 1 cm3 per shock (Amortizol UK-2/3)",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/c15om_p4_5.jpg; OM15SL raw/render/15sl_p5_6.jpg, 15sl_p7_8.jpg (same text)"
+   }
+  },
+  {
+   "key": "suspension.front.oil",
+   "models": [
+    "nl_4l"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "community",
+   "verified": false,
+   "confidence": "medium",
+   "source": {
+    "type": "community",
+    "doc": "WIKI4L",
+    "title": "tomosforum wiki \"4L Exploded View en technische gegevens\" (typed from factory/importer documents)",
+    "url": "https://wiki.tomosforum.nl/index.php?title=4L_Exploded_View_en_technische_gegevens",
+    "file": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext",
+    "loc": "Technische gegevens",
+    "quote": "Inh. voorvorkpoot: 60 cc schokbrekerolie SAE 40"
+   },
+   "value_text": "60 cm3 SAE 40 per leg",
+   "verification": {
+    "status": "community-text",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext re-read; community transcription"
+   }
+  },
+  {
+   "key": "brake.front.drum_dia",
+   "models": [
+    "colibri_14v",
+    "colibri_14vn_14",
+    "colibri_14tl",
+    "colibri_14tls",
+    "tomos_14tl_1980"
+   ],
+   "value": 105,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14TLS",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Tomos 14 TLS, 14 TLC, APN 4, APN 4 H",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H/NNN.jpg",
+    "loc": "p.11",
+    "quote": "Premer bobna zavor 105 mm; Širina zavornih čeljusti 25 mm"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14tls_p6_7.jpg, 14tls_p8_9.jpg, 14tls_p10.jpg"
+   }
+  },
+  {
+   "key": "brake.front.drum_dia",
+   "models": [
+    "colibri_15_touring_sport",
+    "colibri_15sl",
+    "tomos_15_sprint",
+    "tomos_ptt_77",
+    "tomos_90_electronic",
+    "tomos_15slc"
+   ],
+   "value": 140,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMSPRINT",
+    "title": "Navodilo za uporabo in vzdrževanje motornega kolesa Tomos Sprint (typewritten)",
+    "url": "https://dvotaktol.com/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint",
+    "file": "raw/dvotaktol/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Premer zavornih bobnov Ø 140 spredaj, Ø 125 zadaj"
+   },
+   "variant": "colibri_15_touring_sport: Colibri 15 Sport only",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/sprint_p4_5.jpg"
+   }
+  },
+  {
+   "key": "brake.rear.drum_dia",
+   "models": [
+    "colibri_15_touring_sport",
+    "colibri_15sl",
+    "tomos_15_sprint",
+    "tomos_ptt_77",
+    "tomos_90_electronic",
+    "tomos_15slc"
+   ],
+   "value": 125,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMSPRINT",
+    "title": "Navodilo za uporabo in vzdrževanje motornega kolesa Tomos Sprint (typewritten)",
+    "url": "https://dvotaktol.com/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint",
+    "file": "raw/dvotaktol/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Ø 125 zadaj"
+   },
+   "variant": "colibri_15_touring_sport: Colibri 15 Sport only",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/sprint_p4_5.jpg"
+   }
+  },
+  {
+   "key": "brake.shoe_width",
+   "models": [
+    "colibri_14tls",
+    "colibri_15_touring_sport"
+   ],
+   "value": 25,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMC15",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 15",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15/NNN.jpg",
+    "loc": "p.7",
+    "quote": "Širina zavornih čeljusti 25 mm"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/c15om_p4_5.jpg; OM15SL raw/render/15sl_p5_6.jpg, 15sl_p7_8.jpg (same text)"
+   }
+  },
+  {
+   "key": "wheel.tyre",
+   "models": [
+    "colibri_14v",
+    "colibri_14vn_14",
+    "colibri_14tl",
+    "colibri_14tls",
+    "colibri_15_touring_sport",
+    "colibri_15tl",
+    "colibri_15sl",
+    "colibri_15slh"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14TLS",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Tomos 14 TLS, 14 TLC, APN 4, APN 4 H",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H/NNN.jpg",
+    "loc": "p.11",
+    "quote": "Plašč in notranja guma 2,50\" — 18\""
+   },
+   "value_text": "2.50-18 (front and rear)",
+   "note": "TMS lists 23\" x 2.5\" for 14 VN - not supported by the 14 VN manual (2,50\"-18\")",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14tls_p6_7.jpg, 14tls_p8_9.jpg, 14tls_p10.jpg"
+   }
+  },
+  {
+   "key": "wheel.tyre_dynamic_od",
+   "models": [
+    "colibri_14vn_14",
+    "colibri_14tls",
+    "colibri_15_touring_sport"
+   ],
+   "value": 570,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14TLS",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Tomos 14 TLS, 14 TLC, APN 4, APN 4 H",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H/NNN.jpg",
+    "loc": "p.11",
+    "quote": "Dinamični zunanji premer 570 mm"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14tls_p6_7.jpg, 14tls_p8_9.jpg, 14tls_p10.jpg"
+   }
+  },
+  {
+   "key": "wheel.spokes",
+   "models": [
+    "colibri_14vn_14",
+    "colibri_14tls"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14TLS",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Tomos 14 TLS, 14 TLC, APN 4, APN 4 H",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H/NNN.jpg",
+    "loc": "p.11",
+    "quote": "Špice — Ø 2,75 x 178 mm (2 x 36 kosov)"
+   },
+   "value_text": "Ø2.75 x 178 mm, 2 x 36",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14tls_p6_7.jpg, 14tls_p8_9.jpg, 14tls_p10.jpg"
+   }
+  },
+  {
+   "key": "wheel.spokes",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMC15",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 15",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15/NNN.jpg",
+    "loc": "p.7",
+    "quote": "Špice — Ø 2,75 x 150 mm (2 x 36 kosov)"
+   },
+   "value_text": "Ø2.75 x 150 mm, 2 x 36",
+   "note": "shorter spokes: larger-diameter 140/125 mm hubs",
+   "variant": "Colibri 15 Sport (OMC15 \"Colibri 15\", 5.3 KM) - not the 15 Touring",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/c15om_p4_5.jpg; OM15SL raw/render/15sl_p5_6.jpg, 15sl_p7_8.jpg (same text)"
+   }
+  },
+  {
+   "key": "wheel.rim",
+   "models": [
+    "colibri_14tls",
+    "colibri_15_touring_sport"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMC15",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 15",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15/NNN.jpg",
+    "loc": "p.7",
+    "quote": "Pesto kolesa z jeklenim notranjim obročem je vlito iz AL zlitine ... Kolesa z vtičnimi osmi; Platišče iz jeklene pločevine"
+   },
+   "value_text": "steel sheet rim, cast Al hub with steel liner, plug-in axles",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/c15om_p4_5.jpg; OM15SL raw/render/15sl_p5_6.jpg, 15sl_p7_8.jpg (same text)"
+   }
+  },
+  {
+   "key": "wheel.tyre",
+   "models": [
+    "tomos_15_sprint"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMSPRINT",
+    "title": "Navodilo za uporabo in vzdrževanje motornega kolesa Tomos Sprint (typewritten)",
+    "url": "https://dvotaktol.com/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint",
+    "file": "raw/dvotaktol/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Dimenzije plaščev 2,75\" x 16\""
+   },
+   "value_text": "2.75-16 (front and rear)",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/sprint_p4_5.jpg"
+   }
+  },
+  {
+   "key": "wheel.tyre",
+   "models": [
+    "tomos_14tlc"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "BR1976",
+    "title": "Tomos range brochure, POT 5/1976 (sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-0MZHJFCF",
+    "file": "../raw/dlib/items/IMG-0MZHJFCF.txt + raw/dvotaktol/brosura-tomos-1976/",
+    "loc": "p.3 14 TLC (dLib OCR)",
+    "quote": "Veličina spoljašnjih guma 16\" X 2,75\""
+   },
+   "value_text": "2.75-16 (front and rear)",
+   "note": "verify-t14_t15: was cited to the Sprint manual; 14 TLC value is in BR1976 and TMS Table 3 (16\" x 2.75\")",
+   "verification": {
+    "status": "corrected",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "see note"
+   }
+  },
+  {
+   "key": "wheel.tyre.front",
+   "models": [
+    "tomos_14tl_1980",
+    "tomos_15slc"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN14M",
+    "title": "Tomos 14 M / 15 SLC tehnično navodilo (owner/technical manual, sl/sr/en/de)",
+    "url": "https://dvotaktol.com/tehnicno-navodilo-tomos-14-m-15-slc",
+    "file": "raw/dvotaktol/tehnicno-navodilo-tomos-14-m-15-slc/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Dimenzije gum - spredaj 2,50\"X17\", zadaj 2,75\"X17\""
+   },
+   "value_text": "2.50-17",
+   "note": "TMS Table 3 says 16\" x 2.75\" for 14 TL 1980 and 15 SLC - contradicted by TN, PC14TL80 (044.967 Plašč 2,5 x 17\") and OM15SL 15 SLC supplement",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tn_p3.jpg (printed p.4)"
+   }
+  },
+  {
+   "key": "wheel.tyre.rear",
+   "models": [
+    "tomos_14tl_1980",
+    "tomos_15slc"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN14M",
+    "title": "Tomos 14 M / 15 SLC tehnično navodilo (owner/technical manual, sl/sr/en/de)",
+    "url": "https://dvotaktol.com/tehnicno-navodilo-tomos-14-m-15-slc",
+    "file": "raw/dvotaktol/tehnicno-navodilo-tomos-14-m-15-slc/NNN.jpg",
+    "loc": "p.4",
+    "quote": "zadaj 2,75\"X17\""
+   },
+   "value_text": "2.75-17",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tn_p3.jpg (printed p.4)"
+   }
+  },
+  {
+   "key": "wheel.tyre.front",
+   "models": [
+    "tomos_ptt_77"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-brochure",
+   "verified": false,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFPTT77",
+    "title": "Motorno kolo Tomos PTT '77 leaflet (sl/sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-X3F9TXED",
+    "file": "../_hub/raw/dlib_txt/IMG-X3F9TXED.txt (OCR)",
+    "loc": "text",
+    "quote": "plašč spredaj 2,5\" x 17\", plašč zadaj 2,75\" x 17\""
+   },
+   "value_text": "2.50-17",
+   "note": "TMS says 18\" x 2.5\"",
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read; the Slovene and Serbo-Croatian halves give the same figure; no local page image, so verified=false by this file's definition",
+    "remark": "verified flag set false by the verifier (OCR only); confidence kept"
+   }
+  },
+  {
+   "key": "wheel.tyre.rear",
+   "models": [
+    "tomos_ptt_77"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-brochure",
+   "verified": false,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFPTT77",
+    "title": "Motorno kolo Tomos PTT '77 leaflet (sl/sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-X3F9TXED",
+    "file": "../_hub/raw/dlib_txt/IMG-X3F9TXED.txt (OCR)",
+    "loc": "text",
+    "quote": "plašč zadaj 2,75\" x 17\""
+   },
+   "value_text": "2.75-17",
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read; the Slovene and Serbo-Croatian halves give the same figure; no local page image, so verified=false by this file's definition",
+    "remark": "verified flag set false by the verifier (OCR only); confidence kept"
+   }
+  },
+  {
+   "key": "wheel.tyre",
+   "models": [
+    "tomos_90_electronic"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "BR1976",
+    "title": "Tomos range brochure, POT 5/1976 (sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-0MZHJFCF",
+    "file": "../raw/dlib/items/IMG-0MZHJFCF.txt + raw/dvotaktol/brosura-tomos-1976/",
+    "loc": "p.4",
+    "quote": "Napred i pozadi spoljne gume veličine 17\" x 2,75\""
+   },
+   "value_text": "2.75-17 (front and rear; catalogue lists 2.5x17 front)",
+   "note": "PCE90 group 13 ref 37 044.967 Plašč 2,5\" x 17\" (front) - conflict",
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read (../raw/dlib/items/IMG-0MZHJFCF.txt); model blocks and layout matched to the brochure page image raw/render/br76_34.jpg (digits too small to read at 100 dpi)"
+   }
+  },
+  {
+   "key": "wheel.tyre",
+   "models": [
+    "nl_4l"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "community",
+   "verified": false,
+   "confidence": "medium",
+   "source": {
+    "type": "community",
+    "doc": "WIKI4L",
+    "title": "tomosforum wiki \"4L Exploded View en technische gegevens\" (typed from factory/importer documents)",
+    "url": "https://wiki.tomosforum.nl/index.php?title=4L_Exploded_View_en_technische_gegevens",
+    "file": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext",
+    "loc": "Technische gegevens",
+    "quote": "Velgmaat: 18\"; Bandenmaat: 22 x 2 X 2,50"
+   },
+   "value_text": "2.50-18 (22 x 2 x 2.50)",
+   "verification": {
+    "status": "community-text",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext re-read; community transcription"
+   }
+  },
+  {
+   "key": "wheel.spokes",
+   "models": [
+    "nl_4l"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "community",
+   "verified": false,
+   "confidence": "medium",
+   "source": {
+    "type": "community",
+    "doc": "WIKI4L",
+    "title": "tomosforum wiki \"4L Exploded View en technische gegevens\" (typed from factory/importer documents)",
+    "url": "https://wiki.tomosforum.nl/index.php?title=4L_Exploded_View_en_technische_gegevens",
+    "file": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext",
+    "loc": "Technische gegevens",
+    "quote": "Spaken: 3 mm -178 mm lang"
+   },
+   "value_text": "Ø3 x 178 mm",
+   "verification": {
+    "status": "community-text",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext re-read; community transcription"
+   }
+  },
+  {
+   "key": "wheel.tyre_pressure",
+   "models": [
+    "tomos_15_sprint"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMSPRINT",
+    "title": "Navodilo za uporabo in vzdrževanje motornega kolesa Tomos Sprint (typewritten)",
+    "url": "https://dvotaktol.com/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint",
+    "file": "raw/dvotaktol/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Tlak v prednji zračnici 1,8 atm; v zadnji 2 atm; 2,8 atm s sovoznikom"
+   },
+   "value_text": "front 1.8 atm, rear 2.0 atm (2.8 with pillion)",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/sprint_p4_5.jpg"
+   }
+  },
+  {
+   "key": "wheel.tyre_pressure",
+   "models": [
+    "tomos_14tl_1980",
+    "tomos_15slc"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN14M",
+    "title": "Tomos 14 M / 15 SLC tehnično navodilo (owner/technical manual, sl/sr/en/de)",
+    "url": "https://dvotaktol.com/tehnicno-navodilo-tomos-14-m-15-slc",
+    "file": "raw/dvotaktol/tehnicno-navodilo-tomos-14-m-15-slc/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Pritisk v prednji gumi 1,7 bar; v zadnji gumi 2,1 bar"
+   },
+   "value_text": "front 1.7 bar, rear 2.1 bar",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tn_p3.jpg (printed p.4)",
+    "remark": "14 M column applied to the 1980 14 TL via the lineup alias"
+   }
+  },
+  {
+   "key": "wheel.bearings.front",
+   "models": [
+    "tomos_14tl_1980",
+    "tomos_15slc",
+    "colibri_15_touring_sport"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "PC14TL80",
+    "title": "Tomos 14 TL parts catalogue 1980 (obnovi.si)",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%2014TL%20.pdf",
+    "file": "raw/obnovi/tomos_14TL.pdf",
+    "loc": "group 15 ref 7 (page image verified)",
+    "quote": "Kroglični ležaj 12 x 32 x 10, qty 2"
+   },
+   "value_text": "2 x 6201 (12x32x10)",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page p.44 was image-checked by the researcher; 035.072 (6201) also printed in PC15SLC80, PCE90, PC14TLS, PCC15 and TF4L"
+   }
+  },
+  {
+   "key": "wheel.bearings.rear",
+   "models": [
+    "tomos_15slc",
+    "nl_4l",
+    "colibri_15_touring_sport"
+   ],
+   "value": null,
+   "unit": null,
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "PC15SLC80",
+    "title": "Tomos 15 SLC parts catalogue 1980",
+    "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%2015%20SLC.pdf",
+    "file": "raw/obnovi/tomos_15_SLC.pdf",
+    "loc": "p.46 group 16 refs 2 (044.226, qty 1), 8 (044.225, qty 2)",
+    "quote": "Kroglični ležaj 6203-2 Z; Kroglični ležaj 6201-Z"
+   },
+   "value_text": "6203-2Z (17x40x12) + 6201-Z",
+   "note": "verify-t14_t15: page image read; same codes in TF4L (4L rear wheel refs 2, 8) and 044.226 in PCC15 p.67 (OCR)",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/PC15SLC80/p-46.png, p-48.png"
+   }
+  },
+  {
+   "key": "vehicle.length",
+   "models": [
+    "colibri_14vn_14",
+    "colibri_14tls",
+    "colibri_15_touring_sport",
+    "colibri_15sl",
+    "tomos_15_sprint",
+    "tomos_14tl_1980",
+    "tomos_15slc",
+    "tomos_ptt_77"
+   ],
+   "value": 1850,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14TLS",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Tomos 14 TLS, 14 TLC, APN 4, APN 4 H",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H/NNN.jpg",
+    "loc": "p.9 sl.1",
+    "quote": "dimensioned drawing 1850"
+   },
+   "note": "verify-t14_t15: 1850 also printed in OM14VN p.5, OMC15 p.5, LF15SL73, OMSPRINT p.4, TN14M p.4 (14 M + 15 SLC), LFPTT77",
+   "verification": {
+    "status": "corrected",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "nl_4l removed from models (it was cited to a factory document that does not cover the Dutch 4L; 4L now has its own WIKI4L row); values for the remaining models re-read: raw/render/14tls_p6_7.jpg, 14tls_p8_9.jpg, 14tls_p10.jpg"
+   }
+  },
+  {
+   "key": "vehicle.length",
+   "models": [
+    "nl_4l"
+   ],
+   "value": 1850,
+   "unit": "mm",
+   "tag": "community",
+   "verified": false,
+   "confidence": "medium",
+   "source": {
+    "type": "community",
+    "doc": "WIKI4L",
+    "title": "tomosforum wiki \"4L Exploded View en technische gegevens\" (typed from factory/importer documents)",
+    "url": "https://wiki.tomosforum.nl/index.php?title=4L_Exploded_View_en_technische_gegevens",
+    "file": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext",
+    "loc": "Technische gegevens",
+    "quote": "Lengte: 1850 mm"
+   },
+   "verification": {
+    "status": "community-text",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext re-read; community transcription"
+   }
+  },
+  {
+   "key": "vehicle.width",
+   "models": [
+    "colibri_14vn_14",
+    "colibri_14tls"
+   ],
+   "value": 660,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14TLS",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Tomos 14 TLS, 14 TLC, APN 4, APN 4 H",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H/NNN.jpg",
+    "loc": "p.9 sl.1",
+    "quote": "front-view dimension 660"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14tls_p6_7.jpg, 14tls_p8_9.jpg, 14tls_p10.jpg"
+   }
+  },
+  {
+   "key": "vehicle.height",
+   "models": [
+    "colibri_14vn_14",
+    "colibri_14tls"
+   ],
+   "value": 960,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14TLS",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Tomos 14 TLS, 14 TLC, APN 4, APN 4 H",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H/NNN.jpg",
+    "loc": "p.9 sl.1",
+    "quote": "front-view dimension 960"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14tls_p6_7.jpg, 14tls_p8_9.jpg, 14tls_p10.jpg"
+   }
+  },
+  {
+   "key": "vehicle.width",
+   "models": [
+    "colibri_15_touring_sport",
+    "colibri_15sl",
+    "tomos_15_sprint"
+   ],
+   "value": 610,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMC15",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 15",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15/NNN.jpg",
+    "loc": "p.4 front view",
+    "quote": "610"
+   },
+   "variant": "colibri_15_touring_sport: Colibri 15 Sport only",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/c15om_p4_5.jpg; OM15SL raw/render/15sl_p5_6.jpg, 15sl_p7_8.jpg (same text)"
+   }
+  },
+  {
+   "key": "vehicle.height",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": 930,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMC15",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 15",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15/NNN.jpg",
+    "loc": "p.5 sl.1",
+    "quote": "930"
+   },
+   "note": "same manual p.7 \"višina vozila 960 mm\"; 15 SL leaflet 960; Sprint 960; TMS Sprint 930",
+   "variant": "Colibri 15 Sport (OMC15 \"Colibri 15\", 5.3 KM) - not the 15 Touring",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/c15om_p4_5.jpg; OM15SL raw/render/15sl_p5_6.jpg, 15sl_p7_8.jpg (same text)"
+   }
+  },
+  {
+   "key": "vehicle.height",
+   "models": [
+    "colibri_15sl",
+    "tomos_15_sprint"
+   ],
+   "value": 960,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LF15SL73",
+    "title": "Colibri 15 SL leaflet, POT 3/73",
+    "url": "https://dvotaktol.com/letak-colibri-15-sl",
+    "file": "raw/dvotaktol/letak-colibri-15-sl/",
+    "loc": "p.3",
+    "quote": "dolžina 1850 mm, višina 960 mm, širina 610 mm"
+   },
+   "note": "verify-t14_t15: Sprint 960 is printed in OMSPRINT p.4 (\"Višina 960 mm\"); TMS prints 1850 x 610 x 930 for the Sprint (conflict, factory doc preferred)",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/15sl_leaf_34.jpg"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "models": [
+    "tomos_14tl_1980",
+    "tomos_15slc"
+   ],
+   "value": 1160,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN14M",
+    "title": "Tomos 14 M / 15 SLC tehnično navodilo (owner/technical manual, sl/sr/en/de)",
+    "url": "https://dvotaktol.com/tehnicno-navodilo-tomos-14-m-15-slc",
+    "file": "raw/dvotaktol/tehnicno-navodilo-tomos-14-m-15-slc/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Medosna razdalja 1160 mm (14 M and 15 SLC)"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tn_p3.jpg (printed p.4)",
+    "remark": "1160 mm is printed for 14 M and 15 SLC; applied to the 1980 14 TL through the lineup alias \"14 TL (1980) / 14 M\" - no 14 TL wheelbase is printed anywhere"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "models": [
+    "tomos_ptt_77"
+   ],
+   "value": 1185,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "verified": false,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFPTT77",
+    "title": "Motorno kolo Tomos PTT '77 leaflet (sl/sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-X3F9TXED",
+    "file": "../_hub/raw/dlib_txt/IMG-X3F9TXED.txt (OCR)",
+    "loc": "text",
+    "quote": "medosje 1185 mm"
+   },
+   "note": "PTT 77 = 14 TLS pressed-steel chassis - best factory wheelbase for the pressed-steel 14/15 frame",
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read; the Slovene and Serbo-Croatian halves give the same figure; no local page image, so verified=false by this file's definition",
+    "remark": "verified flag set false by the verifier (OCR only); confidence kept"
+   }
+  },
+  {
+   "key": "vehicle.width",
+   "models": [
+    "tomos_ptt_77"
+   ],
+   "value": 810,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "verified": false,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFPTT77",
+    "title": "Motorno kolo Tomos PTT '77 leaflet (sl/sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-X3F9TXED",
+    "file": "../_hub/raw/dlib_txt/IMG-X3F9TXED.txt (OCR)",
+    "loc": "text",
+    "quote": "največja širina pri krmilu 810 mm, širina pri torbah 620 mm in višina pri krmilu 980 mm"
+   },
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read; the Slovene and Serbo-Croatian halves give the same figure; no local page image, so verified=false by this file's definition",
+    "remark": "verified flag set false by the verifier (OCR only); confidence kept"
+   }
+  },
+  {
+   "key": "vehicle.height",
+   "models": [
+    "tomos_ptt_77"
+   ],
+   "value": 980,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "verified": false,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFPTT77",
+    "title": "Motorno kolo Tomos PTT '77 leaflet (sl/sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-X3F9TXED",
+    "file": "../_hub/raw/dlib_txt/IMG-X3F9TXED.txt (OCR)",
+    "loc": "text",
+    "quote": "višina pri krmilu 980 mm"
+   },
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read; the Slovene and Serbo-Croatian halves give the same figure; no local page image, so verified=false by this file's definition",
+    "remark": "verified flag set false by the verifier (OCR only); confidence kept"
+   }
+  },
+  {
+   "key": "vehicle.length",
+   "models": [
+    "tomos_90_electronic"
+   ],
+   "value": 1880,
+   "unit": "mm",
+   "tag": "secondary",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS",
+    "title": "Brovinsky, Motorcycles from Koper (TMS 2015), Appendix Table 3 \"Tomos mopeds and light motorcycles of the so-called new generation\"",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "file": "../raw/dlib/brovinsky-2015-motorcycles-from-koper.pdf",
+    "loc": "Table 3",
+    "quote": "1880 x 800 x 980"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tms-72.png, tms-73.png"
+   }
+  },
+  {
+   "key": "vehicle.width",
+   "models": [
+    "tomos_90_electronic"
+   ],
+   "value": 800,
+   "unit": "mm",
+   "tag": "secondary",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS",
+    "title": "Brovinsky, Motorcycles from Koper (TMS 2015), Appendix Table 3 \"Tomos mopeds and light motorcycles of the so-called new generation\"",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "file": "../raw/dlib/brovinsky-2015-motorcycles-from-koper.pdf",
+    "loc": "Table 3",
+    "quote": "1880 x 800 x 980"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tms-72.png, tms-73.png"
+   }
+  },
+  {
+   "key": "vehicle.height",
+   "models": [
+    "tomos_90_electronic"
+   ],
+   "value": 980,
+   "unit": "mm",
+   "tag": "secondary",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS",
+    "title": "Brovinsky, Motorcycles from Koper (TMS 2015), Appendix Table 3 \"Tomos mopeds and light motorcycles of the so-called new generation\"",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "file": "../raw/dlib/brovinsky-2015-motorcycles-from-koper.pdf",
+    "loc": "Table 3",
+    "quote": "1880 x 800 x 980"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tms-72.png, tms-73.png"
+   }
+  },
+  {
+   "key": "vehicle.dims_lwh",
+   "models": [
+    "colibri_14v"
+   ],
+   "value": "1850 x 650 x 960",
+   "unit": "mm",
+   "tag": "secondary",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS",
+    "title": "Brovinsky, Motorcycles from Koper (TMS 2015), Appendix Table 3 \"Tomos mopeds and light motorcycles of the so-called new generation\"",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "file": "../raw/dlib/brovinsky-2015-motorcycles-from-koper.pdf",
+    "loc": "Table 3",
+    "quote": "1850 x 650 x 960"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tms-72.png, tms-73.png"
+   }
+  },
+  {
+   "key": "vehicle.dims_lwh",
+   "models": [
+    "colibri_14tl"
+   ],
+   "value": "1850 x 650 x 1020",
+   "unit": "mm",
+   "tag": "secondary",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS",
+    "title": "Brovinsky, Motorcycles from Koper (TMS 2015), Appendix Table 3 \"Tomos mopeds and light motorcycles of the so-called new generation\"",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "file": "../raw/dlib/brovinsky-2015-motorcycles-from-koper.pdf",
+    "loc": "Table 3",
+    "quote": "1850 x 650 x 1020"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tms-72.png, tms-73.png"
+   }
+  },
+  {
+   "key": "vehicle.dims_lwh",
+   "models": [
+    "colibri_15tl"
+   ],
+   "value": "1850 x 610 x 950",
+   "unit": "mm",
+   "tag": "secondary",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS",
+    "title": "Brovinsky, Motorcycles from Koper (TMS 2015), Appendix Table 3 \"Tomos mopeds and light motorcycles of the so-called new generation\"",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "file": "../raw/dlib/brovinsky-2015-motorcycles-from-koper.pdf",
+    "loc": "Table 3",
+    "quote": "1850 x 610 x 950"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tms-72.png, tms-73.png"
+   }
+  },
+  {
+   "key": "vehicle.dims_lwh",
+   "models": [
+    "tomos_14tlc"
+   ],
+   "value": "1850 x 650 x 1020",
+   "unit": "mm",
+   "tag": "secondary",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS",
+    "title": "Brovinsky, Motorcycles from Koper (TMS 2015), Appendix Table 3 \"Tomos mopeds and light motorcycles of the so-called new generation\"",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "file": "../raw/dlib/brovinsky-2015-motorcycles-from-koper.pdf",
+    "loc": "Table 3",
+    "quote": "1850 x 650 x 1020"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tms-72.png, tms-73.png"
+   }
+  },
+  {
+   "key": "vehicle.dims_lwh",
+   "models": [
+    "tomos_15_sprint"
+   ],
+   "value": "1850 x 610 x 930",
+   "unit": "mm",
+   "tag": "secondary",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS",
+    "title": "Brovinsky, Motorcycles from Koper (TMS 2015), Appendix Table 3 \"Tomos mopeds and light motorcycles of the so-called new generation\"",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "file": "../raw/dlib/brovinsky-2015-motorcycles-from-koper.pdf",
+    "loc": "Table 3",
+    "quote": "1850 x 610 x 930"
+   },
+   "note": "Sprint OM: 1850 / 610 / 960",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tms-72.png, tms-73.png"
+   }
+  },
+  {
+   "key": "vehicle.dims_lwh",
+   "models": [
+    "tomos_15slc"
+   ],
+   "value": "1850 x 650 x 1020",
+   "unit": "mm",
+   "tag": "secondary",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "secondary",
+    "doc": "TMS",
+    "title": "Brovinsky, Motorcycles from Koper (TMS 2015), Appendix Table 3 \"Tomos mopeds and light motorcycles of the so-called new generation\"",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+    "file": "../raw/dlib/brovinsky-2015-motorcycles-from-koper.pdf",
+    "loc": "Table 3",
+    "quote": "1850 x 650 x 1020"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tms-72.png, tms-73.png"
+   }
+  },
+  {
+   "key": "vehicle.dims_lwh",
+   "models": [
+    "nl_4l"
+   ],
+   "value": "1850 x 680 x 1150 (with small handlebar)",
+   "unit": "mm",
+   "tag": "community",
+   "verified": false,
+   "confidence": "medium",
+   "source": {
+    "type": "community",
+    "doc": "WIKI4L",
+    "title": "tomosforum wiki \"4L Exploded View en technische gegevens\" (typed from factory/importer documents)",
+    "url": "https://wiki.tomosforum.nl/index.php?title=4L_Exploded_View_en_technische_gegevens",
+    "file": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext",
+    "loc": "Technische gegevens",
+    "quote": "Lengte 1850; Breedte 680; Hoogte 1150 mm (met klein stuurtje !)"
+   },
+   "verification": {
+    "status": "community-text",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext re-read; community transcription"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "colibri_14vn_14"
+   ],
+   "value": 65,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14VN",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 14 VN (covers 14 VN, Colibri A-ON, Colibri 15 Touring)",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Teža vozila 65 kg; Skupna dopustna obremenitev 205 kg"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14vn_p4_5.jpg, 14vn_p6_7.jpg"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "colibri_14tls"
+   ],
+   "value": 65,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14TLS",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Tomos 14 TLS, 14 TLC, APN 4, APN 4 H",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-14tls-14tlc-apn4-apn4H/NNN.jpg",
+    "loc": "p.8",
+    "quote": "Teža vozila 65 kg. Skupna dopustna obremenitev 220 kg"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14tls_p6_7.jpg, 14tls_p8_9.jpg, 14tls_p10.jpg"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": 65,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMC15",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 15",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15/NNN.jpg",
+    "loc": "p.4 (file 004)",
+    "quote": "Motorno kolo COLIBRI 15 ... Teža vozila 65 kg. Skupna dopustna obremenitev 210 kg"
+   },
+   "note": "verify-t14_t15: split from a combined \"60 / 65\" text row",
+   "variant": "Colibri 15 Sport",
+   "verification": {
+    "status": "corrected",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "see note"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": 61,
+   "unit": "kg",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFC15T",
+    "title": "Colibri 15 / Colibri 14 Touring leaflet (sl + sr-hr, c.1971-72)",
+    "url": "https://dvotaktol.com/letak-colibri-15-14-touring",
+    "file": "references/leaflet_c15_14touring_00N.jpg (= raw/dvotaktol/letak-colibri-15-14-touring/)",
+    "loc": "leaflet_c15_14touring_005.jpg",
+    "quote": "TEŽINA BEZ GORIVA 61 KG, DOZVOLJENO OPTEREĆENJE 205 KG, DUŽINA 1850 MM, VISINA 1020 MM, ŠIRINA 650 MM"
+   },
+   "note": "verify-t14_t15: OM14VN p.4 prints 60 kg for \"Colibri 15 Touring\" (= leaflet Colibri-14 Touring weight); TMS 61 dry",
+   "variant": "Colibri 15 Touring",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: references/leaflet_c15_14touring_004.jpg, _005.jpg"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "colibri_15sl"
+   ],
+   "value": 65,
+   "unit": "kg",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LF15SL73",
+    "title": "Colibri 15 SL leaflet, POT 3/73",
+    "url": "https://dvotaktol.com/letak-colibri-15-sl",
+    "file": "raw/dvotaktol/letak-colibri-15-sl/",
+    "loc": "p.3",
+    "quote": "teža 65 kg, nosilnost 150 kg"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/15sl_leaf_34.jpg"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "tomos_15_sprint"
+   ],
+   "value": 67,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMSPRINT",
+    "title": "Navodilo za uporabo in vzdrževanje motornega kolesa Tomos Sprint (typewritten)",
+    "url": "https://dvotaktol.com/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint",
+    "file": "raw/dvotaktol/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Teža 67 kg ... Dovoljena skupna obremenitev 220 kg"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/sprint_p4_5.jpg"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "tomos_14tl_1980"
+   ],
+   "value": 62,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN14M",
+    "title": "Tomos 14 M / 15 SLC tehnično navodilo (owner/technical manual, sl/sr/en/de)",
+    "url": "https://dvotaktol.com/tehnicno-navodilo-tomos-14-m-15-slc",
+    "file": "raw/dvotaktol/tehnicno-navodilo-tomos-14-m-15-slc/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Teža vozila 62 kg (14 M); 65 kg (15 SLC)"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tn_p3.jpg (printed p.4)",
+    "remark": "14 TL 1980 value is the 14 M column; LF14TL80 and TMS also give 62 kg for the 1980 14 TL"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "tomos_15slc"
+   ],
+   "value": 65,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "TN14M",
+    "title": "Tomos 14 M / 15 SLC tehnično navodilo (owner/technical manual, sl/sr/en/de)",
+    "url": "https://dvotaktol.com/tehnicno-navodilo-tomos-14-m-15-slc",
+    "file": "raw/dvotaktol/tehnicno-navodilo-tomos-14-m-15-slc/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Teža vozila 65 kg"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/tn_p3.jpg (printed p.4)",
+    "remark": "14 TL 1980 value is the 14 M column; LF14TL80 and TMS also give 62 kg for the 1980 14 TL"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "tomos_ptt_77"
+   ],
+   "value": 75,
+   "unit": "kg",
+   "tag": "oem-brochure",
+   "verified": false,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFPTT77",
+    "title": "Motorno kolo Tomos PTT '77 leaflet (sl/sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-X3F9TXED",
+    "file": "../_hub/raw/dlib_txt/IMG-X3F9TXED.txt (OCR)",
+    "loc": "text",
+    "quote": "Teža vozila brez goriva 75 kg ... Največja dovoljena skupna teža 230 kg"
+   },
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read; the Slovene and Serbo-Croatian halves give the same figure; no local page image, so verified=false by this file's definition",
+    "remark": "verified flag set false by the verifier (OCR only); confidence kept"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "tomos_90_electronic"
+   ],
+   "value": 70,
+   "unit": "kg",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "BR1976",
+    "title": "Tomos range brochure, POT 5/1976 (sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-0MZHJFCF",
+    "file": "../raw/dlib/items/IMG-0MZHJFCF.txt + raw/dvotaktol/brosura-tomos-1976/",
+    "loc": "p.4",
+    "quote": "bez goriva 70 kg, maksimalna dozvoljena ukupna težina 230 kg"
+   },
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read (../raw/dlib/items/IMG-0MZHJFCF.txt); model blocks and layout matched to the brochure page image raw/render/br76_34.jpg (digits too small to read at 100 dpi)"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "tomos_14tlc"
+   ],
+   "value": 63,
+   "unit": "kg",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "BR1976",
+    "title": "Tomos range brochure, POT 5/1976 (sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-0MZHJFCF",
+    "file": "../raw/dlib/items/IMG-0MZHJFCF.txt + raw/dvotaktol/brosura-tomos-1976/",
+    "loc": "p.3",
+    "quote": "Težina vozila bez goriva je 63 kg"
+   },
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read (../raw/dlib/items/IMG-0MZHJFCF.txt); model blocks and layout matched to the brochure page image raw/render/br76_34.jpg (digits too small to read at 100 dpi)"
+   }
+  },
+  {
+   "key": "vehicle.mass",
+   "models": [
+    "nl_4l"
+   ],
+   "value": 57,
+   "unit": "kg",
+   "tag": "community",
+   "verified": false,
+   "confidence": "medium",
+   "source": {
+    "type": "community",
+    "doc": "WIKI4L",
+    "title": "tomosforum wiki \"4L Exploded View en technische gegevens\" (typed from factory/importer documents)",
+    "url": "https://wiki.tomosforum.nl/index.php?title=4L_Exploded_View_en_technische_gegevens",
+    "file": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext",
+    "loc": "Technische gegevens",
+    "quote": "Ledig gewicht: 57 kg"
+   },
+   "verification": {
+    "status": "community-text",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "raw/tomosforum/4L_exploded_technische_gegevens.wikitext re-read; community transcription"
+   }
+  },
+  {
+   "key": "vehicle.vmax",
+   "models": [
+    "colibri_14vn_14"
+   ],
+   "value": 68,
+   "unit": "km/h",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OM14VN",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 14 VN (covers 14 VN, Colibri A-ON, Colibri 15 Touring)",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-tomos-colibri-14-vn/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Največja hitrost 68 km/h"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/14vn_p4_5.jpg, 14vn_p6_7.jpg"
+   }
+  },
+  {
+   "key": "vehicle.vmax",
+   "models": [
+    "colibri_14tls"
+   ],
+   "value": 70,
+   "unit": "km/h",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "BR1976",
+    "title": "Tomos range brochure, POT 5/1976 (sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-0MZHJFCF",
+    "file": "../raw/dlib/items/IMG-0MZHJFCF.txt + raw/dvotaktol/brosura-tomos-1976/",
+    "loc": "p.3",
+    "quote": "maksimalna brzina 70 km/h"
+   },
+   "note": "TMS 72",
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read (../raw/dlib/items/IMG-0MZHJFCF.txt); model blocks and layout matched to the brochure page image raw/render/br76_34.jpg (digits too small to read at 100 dpi)",
+    "remark": "TMS prints 72 km/h for 14 TLS (BR1976: 70) - factory brochure preferred"
+   }
+  },
+  {
+   "key": "vehicle.vmax",
+   "models": [
+    "tomos_14tlc",
+    "tomos_14tl_1980"
+   ],
+   "value": 72,
+   "unit": "km/h",
+   "tag": "oem-brochure",
+   "verified": false,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LF14TL80",
+    "title": "Tomos 14 TL leaflet, Pot 8/1980 (sl/sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-VCL7IJQH",
+    "file": "../raw/dlib/items/IMG-VCL7IJQH.txt (OCR)",
+    "loc": "text",
+    "quote": "Največja hitrost vožnje je 72 km na uro"
+   },
+   "note": "TN14M gives 75 km/h for 14 M",
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read; the Slovene and Serbo-Croatian halves give the same figure; no local page image, so verified=false by this file's definition",
+    "remark": "verified flag set false by the verifier (OCR only); confidence kept"
+   }
+  },
+  {
+   "key": "vehicle.vmax",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": 80,
+   "unit": "km/h",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMC15",
+    "title": "Navodila za uporabo in vzdrževanje motornega kolesa Colibri 15",
+    "url": "https://dvotaktol.com/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15",
+    "file": "raw/dvotaktol/navodila-za-uporabo-in-vzdrzevanje-motornega-kolesa-Colibri-15/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Največja hitrost 80 km/h"
+   },
+   "variant": "Colibri 15 Sport (OMC15 \"Colibri 15\", 5.3 KM) - not the 15 Touring",
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/c15om_p4_5.jpg; OM15SL raw/render/15sl_p5_6.jpg, 15sl_p7_8.jpg (same text)"
+   }
+  },
+  {
+   "key": "vehicle.vmax",
+   "models": [
+    "colibri_15sl",
+    "tomos_15_sprint",
+    "tomos_15slc"
+   ],
+   "value": 85,
+   "unit": "km/h",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMSPRINT",
+    "title": "Navodilo za uporabo in vzdrževanje motornega kolesa Tomos Sprint (typewritten)",
+    "url": "https://dvotaktol.com/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint",
+    "file": "raw/dvotaktol/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Max. hitrost 85 km/h"
+   },
+   "verification": {
+    "status": "verified",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "page image re-read by the verifier: raw/render/sprint_p4_5.jpg"
+   }
+  },
+  {
+   "key": "vehicle.vmax",
+   "models": [
+    "tomos_ptt_77"
+   ],
+   "value": 65,
+   "unit": "km/h",
+   "tag": "oem-brochure",
+   "verified": false,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "LFPTT77",
+    "title": "Motorno kolo Tomos PTT '77 leaflet (sl/sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-X3F9TXED",
+    "file": "../_hub/raw/dlib_txt/IMG-X3F9TXED.txt (OCR)",
+    "loc": "text",
+    "quote": "največja hitrost 65 km/h"
+   },
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read; the Slovene and Serbo-Croatian halves give the same figure; no local page image, so verified=false by this file's definition",
+    "remark": "verified flag set false by the verifier (OCR only); confidence kept"
+   }
+  },
+  {
+   "key": "vehicle.vmax",
+   "models": [
+    "tomos_90_electronic"
+   ],
+   "value": 100,
+   "unit": "km/h",
+   "tag": "oem-brochure",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "BR1976",
+    "title": "Tomos range brochure, POT 5/1976 (sr-hr)",
+    "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-0MZHJFCF",
+    "file": "../raw/dlib/items/IMG-0MZHJFCF.txt + raw/dvotaktol/brosura-tomos-1976/",
+    "loc": "p.4",
+    "quote": "maksimalna brzina 100 km/h"
+   },
+   "note": "TMS text 104 km/h",
+   "verification": {
+    "status": "verified-ocr",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "dLib OCR text re-read (../raw/dlib/items/IMG-0MZHJFCF.txt); model blocks and layout matched to the brochure page image raw/render/br76_34.jpg (digits too small to read at 100 dpi)",
+    "remark": "TMS prints 72 km/h for 14 TLS (BR1976: 70) - factory brochure preferred"
+   }
+  },
+  {
+   "key": "vehicle.gradeability",
+   "models": [
+    "colibri_14tls",
+    "tomos_15_sprint"
+   ],
+   "value": 25,
+   "unit": "%",
+   "tag": "oem-manual",
+   "verified": true,
+   "confidence": "high",
+   "source": {
+    "type": "oem-manual",
+    "doc": "OMSPRINT",
+    "title": "Navodilo za uporabo in vzdrževanje motornega kolesa Tomos Sprint (typewritten)",
+    "url": "https://dvotaktol.com/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint",
+    "file": "raw/dvotaktol/navodilo-za-uporabo-in-vzdrzevanje-motornega-kolesa-tomos-sprint/NNN.jpg",
+    "loc": "p.4",
+    "quote": "Maksimalni vzpon 25 %"
+   },
+   "note": "verify-t14_t15: 14 TLS value is in BR1976 p.3 (\"savlađivanje uspona 25% kod opterećenja 80 kg\") and TMS, not in OMSPRINT",
+   "verification": {
+    "status": "corrected",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "see note"
+   }
+  },
+  {
+   "key": "drawing.scale",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": 1.64,
+   "unit": "mm/px",
+   "tag": "estimated",
+   "verified": false,
+   "confidence": "medium",
+   "source": {
+    "type": "estimated",
+    "doc": "EST",
+    "title": "read off a factory line drawing with a pixel grid (raw/render/g_*.jpg); tol given",
+    "url": null,
+    "file": null,
+    "loc": "OMC15 file 005.jpg (1357x1920), 1850 mm arrow x 140->1261 px; 930 mm arrow y 127->700 px",
+    "quote": "1850/1121 = 1.650; 930/573 = 1.623"
+   },
+   "tol": "±2 %",
+   "variant": "Colibri 15 Sport (OMC15 \"Colibri 15\", 5.3 KM) - not the 15 Touring",
+   "verification": {
+    "status": "unverifiable",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "drawing estimate, not re-measured by the verifier"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": 1186,
+   "unit": "mm",
+   "tag": "estimated",
+   "verified": false,
+   "confidence": "medium",
+   "source": {
+    "type": "estimated",
+    "doc": "EST",
+    "title": "read off a factory line drawing with a pixel grid (raw/render/g_*.jpg); tol given",
+    "url": null,
+    "file": null,
+    "loc": "OMC15 005.jpg axles (320,520) and (1043,516) px x 1.64",
+    "quote": "axle-to-axle 723 px"
+   },
+   "tol": 25,
+   "note": "agrees with PTT 77 factory 1185 mm (same pressed-steel chassis)",
+   "variant": "Colibri 15 Sport (OMC15 \"Colibri 15\", 5.3 KM) - not the 15 Touring",
+   "verification": {
+    "status": "unverifiable",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "drawing estimate, not re-measured by the verifier"
+   }
+  },
+  {
+   "key": "chassis.seat_top_height",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": 820,
+   "unit": "mm",
+   "tag": "estimated",
+   "verified": false,
+   "confidence": "low",
+   "source": {
+    "type": "estimated",
+    "doc": "EST",
+    "title": "read off a factory line drawing with a pixel grid (raw/render/g_*.jpg); tol given",
+    "url": null,
+    "file": null,
+    "loc": "OMC15 005.jpg seat top y≈200 px, ground y≈700 px",
+    "quote": "(700-200) x 1.64"
+   },
+   "tol": 30,
+   "variant": "Colibri 15 Sport (OMC15 \"Colibri 15\", 5.3 KM) - not the 15 Touring",
+   "verification": {
+    "status": "unverifiable",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "drawing estimate, not re-measured by the verifier"
+   }
+  },
+  {
+   "key": "chassis.steering_head.top",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": [
+    1185,
+    853
+   ],
+   "unit": "mm [x from rear axle, y above ground]",
+   "tag": "estimated",
+   "verified": false,
+   "confidence": "low",
+   "source": {
+    "type": "estimated",
+    "doc": "EST",
+    "title": "read off a factory line drawing with a pixel grid (raw/render/g_*.jpg); tol given",
+    "url": null,
+    "file": null,
+    "loc": "OMC15 005.jpg head-tube top ≈(496,180) px",
+    "quote": "x=(1043-496)*1.64 forward of rear axle, y=(700-180)*1.64"
+   },
+   "tol": 30,
+   "variant": "Colibri 15 Sport (OMC15 \"Colibri 15\", 5.3 KM) - not the 15 Touring",
+   "verification": {
+    "status": "unverifiable",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "drawing estimate, not re-measured by the verifier"
+   }
+  },
+  {
+   "key": "chassis.swingarm_pivot",
+   "models": [
+    "colibri_15_touring_sport"
+   ],
+   "value": [
+    454,
+    372
+   ],
+   "unit": "mm [x from rear axle, y above ground]",
+   "tag": "estimated",
+   "verified": false,
+   "confidence": "low",
+   "source": {
+    "type": "estimated",
+    "doc": "EST",
+    "title": "read off a factory line drawing with a pixel grid (raw/render/g_*.jpg); tol given",
+    "url": null,
+    "file": null,
+    "loc": "OMC15 005.jpg pivot ≈(767,473) px",
+    "quote": "(1043-767)*1.64, (700-473)*1.64"
+   },
+   "tol": 30,
+   "variant": "Colibri 15 Sport (OMC15 \"Colibri 15\", 5.3 KM) - not the 15 Touring",
+   "verification": {
+    "status": "unverifiable",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "drawing estimate, not re-measured by the verifier"
+   }
+  },
+  {
+   "key": "drawing.scale",
+   "models": [
+    "tomos_15slc"
+   ],
+   "value": 2.33,
+   "unit": "mm/px",
+   "tag": "estimated",
+   "verified": false,
+   "confidence": "medium",
+   "source": {
+    "type": "estimated",
+    "doc": "EST",
+    "title": "read off a factory line drawing with a pixel grid (raw/render/g_*.jpg); tol given",
+    "url": null,
+    "file": null,
+    "loc": "TN14M file 005.jpg (1920x971) sl.3, axles (1158,368)/(1655,363) px, wheelbase 1160 mm",
+    "quote": "1160/497 = 2.334"
+   },
+   "tol": "±3 %",
+   "note": "tyre OD in the drawing ≈260 px -> 607 mm vs nominal 2.75-17 ≈570 mm: drawing not strictly to scale",
+   "verification": {
+    "status": "unverifiable",
+    "by": "verify-t14_t15",
+    "date": "2026-12-17",
+    "method": "drawing estimate, not re-measured by the verifier"
+   }
+  }
+ ],
+ "tmsTable3": {
+  "source": {
+   "type": "secondary",
+   "doc": "TMS",
+   "title": "Brovinsky, Motorcycles from Koper (TMS 2015), Appendix Table 3 \"Tomos mopeds and light motorcycles of the so-called new generation\"",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+   "loc": "PDF pp.72-73 (Appendix Table 3)",
+   "note": "read from page images; values as printed; conflicts with factory docs flagged in entries"
+  },
+  "rows": [
+   {
+    "model": "colibri_14v",
+    "year": 1969,
+    "power_kW_KM": "2 (2.7)",
+    "rpm": null,
+    "gears": 4,
+    "ignition": "magneto 6V/17W",
+    "brakes_mm": "105 drum",
+    "frame": "steel sheet",
+    "tyres": "18x2.5",
+    "weight_kg": "64 wet",
+    "LxWxH_mm": "1850x650x960",
+    "vmax_kmh": 65,
+    "extras": "tank 13 l"
+   },
+   {
+    "model": "colibri_14vn_14",
+    "year": 1971,
+    "power_kW_KM": "2.6 (3.5)",
+    "rpm": null,
+    "gears": 4,
+    "ignition": null,
+    "brakes_mm": "105",
+    "frame": null,
+    "tyres": "23\"x2.5\" (sic)",
+    "weight_kg": "64 wet",
+    "LxWxH_mm": "1810x660x960",
+    "vmax_kmh": 68,
+    "extras": "tank 13 l"
+   },
+   {
+    "model": "colibri_14vn_14",
+    "year": 1971,
+    "power_kW_KM": "2.6 (3.5); 3 (4.2) from 1972",
+    "rpm": null,
+    "gears": 4,
+    "ignition": null,
+    "brakes_mm": "105",
+    "frame": null,
+    "tyres": "18x2.5",
+    "weight_kg": "60 dry",
+    "LxWxH_mm": "1850x650x1020",
+    "vmax_kmh": "68 (72)",
+    "extras": "Colibri 14 row; tank 11 l"
+   },
+   {
+    "model": "colibri_15_touring_sport",
+    "year": 1971,
+    "power_kW_KM": "3 (4.2)",
+    "rpm": null,
+    "gears": 5,
+    "ignition": null,
+    "brakes_mm": "105",
+    "frame": null,
+    "tyres": "18x2.5",
+    "weight_kg": "61 dry",
+    "LxWxH_mm": "1850x610x960",
+    "vmax_kmh": 76,
+    "extras": "15 Touring row; 11 l"
+   },
+   {
+    "model": "colibri_15_touring_sport",
+    "year": 1971,
+    "power_kW_KM": "3.9 (5.3)",
+    "rpm": null,
+    "gears": 5,
+    "ignition": null,
+    "brakes_mm": "140/125",
+    "frame": null,
+    "tyres": "18x2.5",
+    "weight_kg": "65 wet",
+    "LxWxH_mm": "1850x610x960",
+    "vmax_kmh": 80,
+    "extras": "15 Sport row; new forks, handlebar, headlight, open chain guard"
+   },
+   {
+    "model": "colibri_14tl",
+    "year": 1973,
+    "power_kW_KM": "3 (4.2)",
+    "rpm": 6500,
+    "gears": 4,
+    "ignition": null,
+    "brakes_mm": "105",
+    "frame": null,
+    "tyres": "18x2.5",
+    "weight_kg": "61 dry",
+    "LxWxH_mm": "1850x650x1020",
+    "vmax_kmh": 72,
+    "extras": "2.4 l/100 km; load 160 kg"
+   },
+   {
+    "model": "colibri_14tls",
+    "year": "1973-77",
+    "power_kW_KM": "3 (4.2)",
+    "rpm": 6500,
+    "gears": "5 (sic; factory docs: 4)",
+    "ignition": null,
+    "brakes_mm": "105",
+    "frame": null,
+    "tyres": null,
+    "weight_kg": "65",
+    "LxWxH_mm": "1850x650x1020",
+    "vmax_kmh": 72,
+    "extras": "2.2 l/100 km; leg shield"
+   },
+   {
+    "model": "colibri_15tl",
+    "year": 1973,
+    "power_kW_KM": "3 (4.2)",
+    "rpm": 6500,
+    "gears": 5,
+    "ignition": null,
+    "brakes_mm": "105",
+    "frame": null,
+    "tyres": null,
+    "weight_kg": "61 dry",
+    "LxWxH_mm": "1850x610x950",
+    "vmax_kmh": 78,
+    "extras": null
+   },
+   {
+    "model": "colibri_15sl",
+    "year": "1973-77",
+    "power_kW_KM": "4.4 (6)",
+    "rpm": 8200,
+    "gears": 5,
+    "ignition": null,
+    "brakes_mm": "140/125",
+    "frame": null,
+    "tyres": "18x2.5",
+    "weight_kg": "65",
+    "LxWxH_mm": "1850x610x960",
+    "vmax_kmh": 85,
+    "extras": "2.8 l/100 km; load 150 kg"
+   },
+   {
+    "model": "colibri_15slh",
+    "year": 1974,
+    "power_kW_KM": "4.4 (6)",
+    "rpm": 8200,
+    "gears": 5,
+    "ignition": null,
+    "brakes_mm": "140/125",
+    "frame": null,
+    "tyres": null,
+    "weight_kg": "73",
+    "LxWxH_mm": "L 1850",
+    "vmax_kmh": 85,
+    "extras": "semi-rise bars, mirror, panniers, backrest"
+   },
+   {
+    "model": "tomos_14tlc",
+    "year": "1974-76",
+    "power_kW_KM": "3 (4.2)",
+    "rpm": null,
+    "gears": 4,
+    "ignition": "magneto 6V/20-15W",
+    "brakes_mm": "136 drum",
+    "frame": "tubular",
+    "tyres": "16x2.75",
+    "weight_kg": "63",
+    "LxWxH_mm": "1850x650x1020",
+    "vmax_kmh": 72,
+    "extras": "load 160 kg"
+   },
+   {
+    "model": "tomos_15_sprint",
+    "year": "1975-76",
+    "power_kW_KM": "4.4 (6)",
+    "rpm": null,
+    "gears": 5,
+    "ignition": "electronic 6V 25/18W",
+    "brakes_mm": "136",
+    "frame": "tubular",
+    "tyres": "16x2.75",
+    "weight_kg": "67 dry",
+    "LxWxH_mm": "1850x610x930",
+    "vmax_kmh": 85,
+    "extras": "11 l"
+   },
+   {
+    "model": "tomos_ptt_77",
+    "year": 1977,
+    "power_kW_KM": "3 (4.2)",
+    "rpm": null,
+    "gears": 4,
+    "ignition": "magneto 6V/20W",
+    "brakes_mm": "136",
+    "frame": "steel sheet",
+    "tyres": "18x2.5",
+    "weight_kg": "75 dry",
+    "LxWxH_mm": "1850x810x980",
+    "vmax_kmh": 65,
+    "extras": "5.5 l APN tank; load 155"
+   },
+   {
+    "model": "tomos_90_electronic",
+    "year": "1976-77",
+    "power_kW_KM": "6.6 (9)",
+    "rpm": 7500,
+    "gears": 5,
+    "ignition": "thyristor 6V 25/20W",
+    "brakes_mm": "140/125",
+    "frame": "tubular",
+    "tyres": "17x2.75",
+    "weight_kg": "70 dry",
+    "LxWxH_mm": "1880x800x980",
+    "vmax_kmh": 100,
+    "extras": "90 cc 48x48; 3.7 l/100; load 160; 11.6 l"
+   },
+   {
+    "model": "tomos_14tl_1980",
+    "year": 1980,
+    "power_kW_KM": "3 (4.2)",
+    "rpm": null,
+    "gears": 4,
+    "ignition": "magneto 12V/50W",
+    "brakes_mm": "105",
+    "frame": "tubular",
+    "tyres": "16x2.75",
+    "weight_kg": "62 dry",
+    "LxWxH_mm": "1850x650x1020",
+    "vmax_kmh": 72,
+    "extras": null
+   },
+   {
+    "model": "tomos_15slc",
+    "year": 1981,
+    "power_kW_KM": "4.4 (6)",
+    "rpm": null,
+    "gears": 5,
+    "ignition": "magneto 12V/50W",
+    "brakes_mm": "140/125",
+    "frame": "tubular",
+    "tyres": "16x2.75",
+    "weight_kg": "65 dry",
+    "LxWxH_mm": "1850x650x1020",
+    "vmax_kmh": 85,
+    "extras": "headlight 130 mm; forks/tank/engine as 15 SL"
+   }
+  ]
+ },
+ "totals": {
+  "entries": 90,
+  "bySourceType": {
+   "oem-manual": 44,
+   "oem-brochure": 25,
+   "community": 6,
+   "secondary": 9,
+   "estimated": 6
+  },
+  "verifiedTrue": 70,
+  "verifiedFalse": 20,
+  "perModel": {
+   "colibri_14v": 4,
+   "colibri_14vn_14": 18,
+   "colibri_14tl": 4,
+   "colibri_14tls": 15,
+   "tomos_14tlc": 5,
+   "tomos_14tl_1980": 12,
+   "colibri_15_touring_sport": 33,
+   "colibri_15tl": 3,
+   "colibri_15sl": 10,
+   "colibri_15slh": 2,
+   "tomos_15_sprint": 14,
+   "tomos_15slc": 16,
+   "tomos_ptt_77": 13,
+   "tomos_90_electronic": 11,
+   "nl_4l": 7,
+   "st50_nl": 0
+  },
+  "verification": {
+   "added": 8,
+   "verified": 52,
+   "verified-ocr": 14,
+   "community-text": 6,
+   "corrected": 4,
+   "unverifiable": 6
+  }
+ }
+}

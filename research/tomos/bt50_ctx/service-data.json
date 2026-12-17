@@ -1,0 +1,4490 @@
+{
+ "bike": "Tomos BT 50 / AT 50 / ATX 50 / NTX 50 / CTX 80 / Cross 50 Junior & Senior (5-speed sport & enduro, 1973-1999)",
+ "generated_by": "_scripts/build_data.py (values hand-read from page images; no OCR)",
+ "conventions": "Units as given. source.quote = the cell or phrase as read from the scan image (transcribed or abbreviated, not byte-exact OCR). 'standard'/'service_limit' only where the WM gives them. source.page = printed manual/leaflet page (WM: = pdf page - 2). kind: oem-manual | oem-brochure | oem-parts-catalogue | secondary | derived | estimated. verified=true only when >=2 independent documents agree; conflictsWith records disagreeing documents. applies uses LINEUP member ids. VERIFY PASS: rows carrying \"check\" were re-read on the page image by verify-bt50_ctx 2026-12-17 (status verified | corrected | unverifiable). verified=true now means: >=2 independent documents agree, OR the verify pass re-read the value on the cited page and found it exact.",
+ "sources": [
+  {
+   "id": "WM",
+   "title": "TOMOS Navodilo za popravilo / Workshop manual AT 50, BT 50, ATX 50, NTX 50 (factory, SL+EN)",
+   "lang": "sl/en",
+   "pages": 62,
+   "url": "https://wiki.tomosforum.nl/images/8/83/Workshopmanual_NTX_ATX.pdf",
+   "localPath": "raw/tomosforum/Workshopmanual_NTX_ATX.pdf",
+   "nature": "oem-manual",
+   "note": "page numbers below are the manual page numbers printed on the sheet (= pdf page - 2); key pages copied to pages/wm_*"
+  },
+  {
+   "id": "OM",
+   "title": "TOMOS AT 50 / ATX 50 Instruction manual (EN)",
+   "lang": "en",
+   "pages": 11,
+   "url": "https://wiki.tomosforum.nl/images/d/d4/Instruction_manual_AT50%2CATX.pdf",
+   "localPath": "raw/tomosforum/Instruction_manual_AT50,ATX.pdf",
+   "nature": "oem-manual"
+  },
+  {
+   "id": "L85",
+   "title": "TOMOS BT 50 leaflet T-01-030-SH (1985, sr-hr)",
+   "lang": "sh",
+   "pages": 2,
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-FLKE8JYG",
+   "localPath": "raw/dlib/bt50_1985_T-01-030-SH.pdf",
+   "nature": "oem-brochure"
+  },
+  {
+   "id": "L88",
+   "title": "TOMOS BT 50 S - ATX 50 C leaflet T-01-044-SL (1988, sl)",
+   "lang": "sl",
+   "pages": 2,
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-WXYNCRAW",
+   "localPath": "raw/dlib/bt50s_atx50c_1988_T-01-044-SL.pdf",
+   "nature": "oem-brochure"
+  },
+  {
+   "id": "L73",
+   "title": "TOMOS Cross 50 Junior launch leaflet (Primorski tisk Koper 1973, sr-hr text)",
+   "lang": "sh",
+   "pages": 2,
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-MJEO4GJE",
+   "localPath": "raw/dlib/cross50junior_1973.pdf",
+   "nature": "oem-brochure",
+   "note": "text is Serbo-Croatian (ekavian), not Slovenian (verify pass)"
+  },
+  {
+   "id": "L78",
+   "title": "TOMOS Cross 50 Junior / Senior leaflet \"Pot 3/1978\" (Soča Nova Gorica, sl)",
+   "lang": "sl",
+   "pages": 4,
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-DXZFWZHH",
+   "localPath": "raw/dlib/cross50_junior_senior_1978.pdf",
+   "nature": "oem-brochure"
+  },
+  {
+   "id": "NL89",
+   "title": "Tomos Nederland (Epe) snorfiets/bromfiets brochure 1989 (A3, AT 50, ATX, NTX; nl)",
+   "lang": "nl",
+   "pages": 7,
+   "url": "https://www.dlib.si/details/URN:NBN:SI:IMG-ARV7CDV6",
+   "localPath": "raw/dlib/nl_snorfiets_a3_atx_1989.pdf",
+   "nature": "oem-brochure (importer)"
+  },
+  {
+   "id": "TMS",
+   "title": "Brovinsky B. (2015) Motorcycles from Koper, Technical Museum of Slovenia, ISBN 978-961-6464-45-1 (appendix spec tables)",
+   "lang": "en",
+   "url": "https://www.dlib.si/details/URN:NBN:SI:DOC-8N2BUC8S",
+   "localPath": "../raw/dlib/brovinsky.txt",
+   "nature": "secondary (museum, from factory brochures)"
+  },
+  {
+   "id": "CAT_CTX",
+   "title": "TOMOS CTX 80 (221.900) Rezervni deli",
+   "lang": "sl",
+   "pages": 38,
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20CTX%2080.pdf",
+   "localPath": "raw/obnovi/katalog_CTX_80.pdf",
+   "nature": "oem-parts-catalogue"
+  },
+  {
+   "id": "CAT_BT",
+   "title": "TOMOS BT 50 S Rezervni deli",
+   "lang": "sl",
+   "pages": 32,
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20BT%2050%20S.pdf",
+   "localPath": "raw/obnovi/katalog_BT_50_S.pdf",
+   "nature": "oem-parts-catalogue"
+  },
+  {
+   "id": "CAT_ATX",
+   "title": "TOMOS ATX 50 C Katalog rezervnih delov (models A-D, sl/en/hr)",
+   "lang": "sl/en/hr",
+   "pages": 48,
+   "url": "https://obnovi.si/katalogi/Katalog%20rezervnih%20delov%20Tomos%20ATX%2050C.pdf",
+   "localPath": "raw/obnovi/katalog_ATX_50C.pdf",
+   "nature": "oem-parts-catalogue"
+  }
+ ],
+ "sections": {
+  "engine": [
+   {
+    "item": "Bore",
+    "value": 38,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "38 x 43 mm"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50, at_50, atx_50, ntx_50, cross_50_junior, cross_50_senior",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "38 x 43"
+     },
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "38 x 43"
+     },
+     {
+      "doc": "NL89",
+      "page": "4-6",
+      "quote": "Boring Ø 38 mm"
+     },
+     {
+      "doc": "L73",
+      "page": "2",
+      "quote": "38 x 43"
+     }
+    ],
+    "verification": "agrees across 5 sources: WM, L85, L88, NL89, L73",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read; also L85, L88, NL89, L73, L78 p2/p3"
+    }
+   },
+   {
+    "item": "Stroke",
+    "value": 43,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "38 x 43 mm"
+    },
+    "kind": "oem-manual",
+    "applies": "all 50 cc members",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "NL89",
+      "page": "4-6",
+      "quote": "Slag 43 mm"
+     },
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "38 x 43"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, NL89, L85",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read; L85, NL89, L73, L78"
+    }
+   },
+   {
+    "item": "Displacement",
+    "value": 49,
+    "unit": "cm3",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "49 cm3"
+    },
+    "kind": "oem-manual",
+    "applies": "all 50 cc members",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "49 ccm"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, L85",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"49 cm3\"; L85, L88"
+    }
+   },
+   {
+    "item": "Bore (CTX 80)",
+    "value": 46,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "6",
+     "quote": "BAT D46X54/14 KPL 219132 (piston Ø46, length 54, pin Ø14)"
+    },
+    "kind": "derived",
+    "applies": "ctx_80",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "note": "derived from piston designation; same convention as BT 50 S \"BAT D38X50/12\" whose bore 38 is confirmed by WM",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_CTX p6 ref 9 \"219132 BAT D46X54/14 KPL\" re-read (piston designation, single document)"
+    }
+   },
+   {
+    "item": "Stroke (CTX 80)",
+    "value": 48,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "TMS",
+     "page": "appendix CTX 80 table",
+     "quote": "bore/stroke cells left blank in TMS table; 48 mm only on sl.wikipedia (see LINEUP.md)"
+    },
+    "kind": "estimated",
+    "applies": "ctx_80",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "note": "UNVERIFIED: no factory document found; 46 x 48 = 79.8 cm3 consistent with \"80 cm3\"",
+    "check": {
+     "status": "unverifiable",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "No factory document gives the stroke. Supporting evidence only: CTX 80 has its own crankshaft (CAT_CTX p6 ref 13 \"221903 MOTORNA GRED\" vs BT 50 S 207131, ATX 50 C 221962) and its own crankcase (226004 vs BT 50 S 221669), so a stroke different from 43 mm is plausible. Arithmetic: 46 x 48 mm = 79.8 cm3 (matches \"80\"); 46 x 43 mm would be only 71.5 cm3. Keep 48 as unverified"
+    }
+   },
+   {
+    "item": "Compression ratio BT 50 (YU)",
+    "value": "11:1",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "BT 50 YU 4 kW 8000 11:1 80 km/h"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "kompresija 11:1"
+     },
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "BT 50 S 11:1"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, L85, L88",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi; L85 \"11 : 1\"; L88 \"11:1\""
+    }
+   },
+   {
+    "item": "Compression ratio AT/ATX/NTX GB, N, YU",
+    "value": "9:1",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "1.6 kW 5000 9:1 50 km/h"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50 (GB, N), atx_50 (GB, N, YU), ntx_50 (GB, N)",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "OM",
+      "page": "3",
+      "quote": "9:1"
+     },
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "ATX 50 C 9:1"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, OM, L88",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi: the 9:1 row is \"AT 50 GB, N / ATX 50 GB, N, YU / NTX 50 GB, N\" - only the ATX is listed for YU; applies narrowed"
+    }
+   },
+   {
+    "item": "Compression ratio AT 50 NL",
+    "value": "7.5:1",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "AT 50 NL 1.3 kW 4750 7.5:1 40 km/h"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50 NL",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "conflictsWith": "NL89 p4 prints 7:1 for AT-50",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi \"AT 50 NL 1,3 4750 7,5:1 40\"; NL89 p4 prints 7:1 (conflict kept)"
+    }
+   },
+   {
+    "item": "Compression ratio ATX/NTX NL, AT/NTX I",
+    "value": "7:1",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "ATX 50 NL, NTX 50 NL 1.3 kW 4500 7:1"
+    },
+    "kind": "oem-manual",
+    "applies": "atx_50 NL, ntx_50 NL, at_50 I, ntx_50 I",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "NL89",
+      "page": "4-6",
+      "quote": "Compressieverh. 7:1"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, NL89",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi; NL89 ATX 7:1"
+    }
+   },
+   {
+    "item": "Compression ratio Cross 50 Junior",
+    "value": "10:1",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L73",
+     "page": "2",
+     "quote": "kompresija 10:1"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_junior",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L78",
+      "page": "2",
+      "quote": "kompresijsko razmerje 10:1"
+     }
+    ],
+    "verification": "agrees across 2 sources: L73, L78",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L73 p2 \"stepen kompresije 10 : 1\"; L78 p3 \"10 : 1\""
+    }
+   },
+   {
+    "item": "Compression ratio Cross 50 Senior",
+    "value": "12:1",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "kompresija 12:1"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 (Senior text) \"12 : 1\""
+    }
+   },
+   {
+    "item": "Power BT 50 (YU)",
+    "value": 4.0,
+    "unit": "kW",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "4 kW / 8000"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "4 kW pri 8000 o/min"
+     },
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "4 kW / 8000"
+     },
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "4 kW/8000"
+     }
+    ],
+    "verification": "agrees across 4 sources: WM, L85, L88, TMS",
+    "note": "rpm 8000",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi \"4 8000\"; L85 \"4 kW kod 8000\"; L88; TMS"
+    }
+   },
+   {
+    "item": "Power AT/ATX/NTX GB, N, YU",
+    "value": 1.6,
+    "unit": "kW",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "1.6 kW 5000"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50 (GB, N), atx_50 (GB, N, YU), ntx_50 (GB, N)",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "ATX 50 C 1,6 kW / 5500"
+     },
+     {
+      "doc": "OM",
+      "page": "3",
+      "quote": "1.63 kW @ 5500"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, L88, OM",
+    "note": "rpm: WM 5000, OM and L88 5500",
+    "conflictsWith": "rpm: WM p6 5000 vs OM p3, L88, TMS 5500 (OM: 1.63 kW)",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi \"1,6 kW 5000 min-1\"; but OM p3 \"1.63 KW at 5500 R.P.M.\" (AT 50, ATX 50), L88 \"1,6 kW pri 5500 min-1\" (ATX 50 C) and TMS \"1.6 kW/5500\" give 5500 rpm. kW confirmed; rpm conflict recorded"
+    }
+   },
+   {
+    "item": "Power AT 50 NL / ATX 50 NL / NTX 50 NL",
+    "value": 1.3,
+    "unit": "kW",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "ATX 50 NL, NTX 50 NL 1.3 kW 4500; AT 50 NL 1.3 kW 4750"
+    },
+    "kind": "oem-manual",
+    "applies": "NL versions (40 km/h)",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi"
+    }
+   },
+   {
+    "item": "Power AT 50 I / NTX 50 I",
+    "value": 1.09,
+    "unit": "kW",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "AT 50 I, NTX 50 I 1.09 kW 4500 7:1 40 km/h"
+    },
+    "kind": "oem-manual",
+    "applies": "Italy versions",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi \"1,09 4500 7:1 40\""
+    }
+   },
+   {
+    "item": "Power CTX 80",
+    "value": 5.5,
+    "unit": "kW",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "TMS",
+     "page": "appendix CTX 80",
+     "quote": "5.5 kW / 6000"
+    },
+    "kind": "secondary",
+    "applies": "ctx_80",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "note": "rpm 6000",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "TMS appendix \"5.5 kW/6000\" re-read in raw/dlib/brovinsky.txt - quote correct, but TMS is a secondary source and the only one: kept verified=false"
+    }
+   },
+   {
+    "item": "Power Cross 50 Junior (1973)",
+    "value": 7.5,
+    "unit": "KS (hp)",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L73",
+     "page": "2",
+     "quote": "7,5 KS pri 7500 o/min"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_junior 1973",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "5.51 kW 7.5 KM/7500 (7.8 KM)"
+     }
+    ],
+    "verification": "agrees across 2 sources: L73, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L73 p2 \"7,5 KS kod 7500 obr./min\"; TMS \"5.51 kW 7.5 KM / 7500\""
+    }
+   },
+   {
+    "item": "Power Cross 50 Junior (1978)",
+    "value": 5.7,
+    "unit": "kW",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "3",
+     "quote": "5,7 kW (7,8 KM) pri 8000 o/min"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_junior 1978",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "value correct (\"5,7 kW (7,8 KM) pri 8000 vrt./min\"), but it is on L78 page 3 (Junior page), not page 2"
+    }
+   },
+   {
+    "item": "Power Cross 50 Senior",
+    "value": 7.8,
+    "unit": "kW",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "7,8 kW (10,6 KM) pri 9800 o/min"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "7.8 (10.6)/9800"
+     }
+    ],
+    "verification": "agrees across 2 sources: L78, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 \"7,8 kW (10,6 KM) pri 9800\"; TMS \"7.8 (10.6) / 9800\""
+    }
+   },
+   {
+    "item": "Torque BT 50",
+    "value": 5,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L85",
+     "page": "2",
+     "quote": "5 Nm pri 7500 o/min"
+    },
+    "kind": "oem-brochure",
+    "applies": "bt_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "note": "rpm 7500",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L85 p2 \"5 Nm kod 7500 min-1\""
+    }
+   },
+   {
+    "item": "Torque AT 50 / ATX 50",
+    "value": 3.39,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "3",
+     "quote": "3.39 Nm at 3000 rpm"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, atx_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "note": "rpm 3000",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "OM p3 (rotated page, 170 dpi) \"3.39 Nm at 3000 R.P.M.\" for AT 50 and ATX 50"
+    }
+   },
+   {
+    "item": "Fuel/oil mixture BT 50",
+    "value": "1:25",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "BT 1:25"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "mešanica 4 %"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, L88",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"1 : 25 za BT 50\"; L85 \"4 %\""
+    }
+   },
+   {
+    "item": "Fuel/oil mixture AT/ATX/NTX",
+    "value": "1:50",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "AT, ATX, NTX 1:50"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, atx_50, ntx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "NL89",
+      "page": "4-6",
+      "quote": "Mengverhouding 1:50"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, NL89",
+    "conflictsWith": "L88 prints 25:1 (4 %) for ATX 50 C",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"1 : 50 za AT 50, ATX 50 in NTX 50\"; NL89 \"1 : 50\" (L88 prints 25:1 for ATX 50 C - conflict kept)"
+    }
+   },
+   {
+    "item": "Fuel/oil mixture Cross 50 Junior",
+    "value": "1:25",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L73",
+     "page": "2",
+     "quote": "super bencin 98-100 oktanov, mešanica 1:25"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_junior",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L73 p2 \"1 : 25 (4 %)\"; L78 p3 \"1 : 25 (4%)\""
+    }
+   },
+   {
+    "item": "Port timing",
+    "value": null,
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "-",
+     "quote": "not given in any document found"
+    },
+    "kind": "estimated",
+    "applies": "all",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "note": "GAP: no factory port timing; Junior got its extra power \"via port timing and a larger main jet\" (TMS narrative)",
+    "check": {
+     "status": "unverifiable",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "confirmed absent: no port timing on WM p6-p8, p21-p24 or p36, nor in L73/L78/L85/L88/NL89/OM; TMS only says the Junior gained power by \"modification of the timing (the opening and closing of channels)\""
+    }
+   }
+  ],
+  "cylinder_piston": [
+   {
+    "item": "Cylinder bore class A",
+    "value": "38.01 +0.01",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "21",
+     "quote": "A 38,01 +0,01"
+    },
+    "kind": "oem-manual",
+    "applies": "50 cc (38 mm) engines",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p21 (pdf 23) \"38,01 +0,01\""
+    }
+   },
+   {
+    "item": "Cylinder bore class B",
+    "value": "38.02 +0.01",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "21",
+     "quote": "B 38,02 +0,01"
+    },
+    "kind": "oem-manual",
+    "applies": "50 cc (38 mm) engines",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p21 \"38,02 +0,01\""
+    }
+   },
+   {
+    "item": "Cylinder taper/out-of-round max",
+    "value": 0.012,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.012,
+    "source": {
+     "doc": "WM",
+     "page": "21",
+     "quote": "max 0,012; ovalnost 0,006"
+    },
+    "kind": "oem-manual",
+    "applies": "50 cc",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "note": "ovality 0.006",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p21 \"D max 0,012 mm; ovalnost 0,006\""
+    }
+   },
+   {
+    "item": "Piston Ø d1 / d2 / d3 / d4, class a",
+    "value": "37.95 / 37.91 / 37.86 / 37.84",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "21",
+     "quote": "a 37,95 37,91 37,86 37,84"
+    },
+    "kind": "oem-manual",
+    "applies": "50 cc",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p21 table row a"
+    }
+   },
+   {
+    "item": "Piston Ø d1 / d2 / d3 / d4, class b",
+    "value": "37.95 / 37.92 / 37.87 / 37.85",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "21",
+     "quote": "b 37,95 37,92 37,87 37,85"
+    },
+    "kind": "oem-manual",
+    "applies": "50 cc",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p21 table row b"
+    }
+   },
+   {
+    "item": "Piston length L",
+    "value": "50 / 55",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "21",
+     "quote": "L = 50 / 55"
+    },
+    "kind": "oem-manual",
+    "applies": "50 cc",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "note": "50 mm piston = \"D38X50/12\" in CAT_BT/CAT_ATX",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p21 \"L = 50 mm, 55 mm\""
+    }
+   },
+   {
+    "item": "1st oversize",
+    "value": 38.5,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "21",
+     "quote": "1. nadmera Ø38,50; A 38,51 / B 38,52"
+    },
+    "kind": "oem-manual",
+    "applies": "50 cc",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "CAT_BT",
+      "page": "6",
+      "quote": "BAT D38,5X50/12 KPL 1.NADMERA 208075"
+     },
+     {
+      "doc": "CAT_ATX",
+      "page": "11",
+      "quote": "221743 / 208075"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, CAT_BT, CAT_ATX",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p21 \"Bat I. nadmera - Ø38,50 mm; A 38,51 / B 38,52\"; CAT_BT p6 208075, CAT_ATX p11 221743 / 208075 \"D38,5x50/12 1.NADMERA\""
+    }
+   },
+   {
+    "item": "Small-end bush / pin",
+    "value": "10 or 12 (+0.01/+0.02)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "22",
+     "quote": "Ø10 ali Ø12"
+    },
+    "kind": "oem-manual",
+    "applies": "50 cc",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "note": "BT 50 S, ATX: pin 12 (D38X50/12); CTX 80 pin 14"
+   },
+   {
+    "item": "Crankshaft run-out",
+    "value": "0.01 (pts 1,4) / 0.02 (pts 2,3)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.01/0.02",
+    "source": {
+     "doc": "WM",
+     "page": "22",
+     "quote": "0,01 / 0,02"
+    },
+    "kind": "oem-manual",
+    "applies": "all",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   },
+   {
+    "item": "Crankshaft axial clearance",
+    "value": "0.1-0.3",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "24",
+     "quote": "0,1 - 0,3"
+    },
+    "kind": "oem-manual",
+    "applies": "all",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p24 (pdf 26) \"0,1-0,3 mm\""
+    }
+   },
+   {
+    "item": "Piston (BT 50 S / ATX D)",
+    "value": "208207 D38X50/12",
+    "unit": "partNo",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_BT",
+     "page": "6",
+     "quote": "BAT D38X50/12 KPL 208207"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "bt_50, atx_50 D",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "CAT_ATX",
+      "page": "11",
+      "quote": "model D 208207"
+     }
+    ],
+    "verification": "agrees across 2 sources: CAT_BT, CAT_ATX",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_BT p6 and CAT_ATX p11 (column D) re-read"
+    }
+   },
+   {
+    "item": "Piston (ATX 50 C A-C)",
+    "value": "221456 D38x50/12",
+    "unit": "partNo",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_ATX",
+     "page": "11",
+     "quote": "BAT D38x50/12 KPL 221456 (A,B,C)"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "atx_50 A-C",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_ATX p11 ref 9 \"221456 BAT D38x50/12 KPL\" qty A,B,C"
+    }
+   },
+   {
+    "item": "Cylinder+piston kit",
+    "value": "211640 (BT 50 S, ATX D) / 221715 (ATX A-C) / 226005 (CTX 80)",
+    "unit": "partNo",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_BT",
+     "page": "6",
+     "quote": "VALJ Z BATOM KPL 211640"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "bt_50, atx_50, ctx_80",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "CAT_ATX",
+      "page": "11",
+      "quote": "221715 A-C; 211640 D"
+     },
+     {
+      "doc": "CAT_CTX",
+      "page": "6",
+      "quote": "VALJ Z BATOM KPL 226005"
+     }
+    ],
+    "verification": "agrees across 3 sources: CAT_BT, CAT_ATX, CAT_CTX",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_CTX p6 ref 1 226005; CAT_ATX p11 ref 1 221715 (A-C) / 211640 (D)"
+    }
+   }
+  ],
+  "carburettor_intake": [
+   {
+    "item": "Carburettor AT/ATX/NTX",
+    "value": "BING 18/12/110",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "36",
+     "quote": "BING 18/12/110, 12 mm"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, atx_50, ntx_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "note": "venturi 12 mm",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p36 (pdf 38) SL \"BING 18/12/110\", EN prints \"BING 18/12/10\" (EN typo); venturi 12 mm"
+    }
+   },
+   {
+    "item": "Main jet AT/ATX/NTX",
+    "value": 58,
+    "unit": "",
+    "standard": "58",
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "36",
+     "quote": "glavna šoba 58 (56, 60, 62, 64, 66, 68)"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, atx_50, ntx_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "note": "optional 56/60/62/64/66/68",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p36 \"58 standard; 56, 60, 62, 64, 66, 68 dodatne\""
+    }
+   },
+   {
+    "item": "Carburettor BT 50 (WM)",
+    "value": "BING 1/19/23",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "36",
+     "quote": "BT 50: BING 1/19/23, 18 mm, glavna šoba 75"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "conflictsWith": "CAT_BT p16: BING 1/18/109/II",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p36 \"BING 1/19/23, premer difuzorja 18 mm\" (BT 50; catalogue BT 50 S differs - conflict kept)"
+    }
+   },
+   {
+    "item": "Main jet BT 50 (WM)",
+    "value": 75,
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "36",
+     "quote": "glavna šoba 75"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "conflictsWith": "CAT_BT p16: GLAVNA ŠOBA 88",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p36 \"Glavna šoba - 75\""
+    }
+   },
+   {
+    "item": "Carburettor BT 50 S (catalogue)",
+    "value": "BING 1/18/109/II (221504)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_BT",
+     "page": "16",
+     "quote": "UPLINJAČ BING 1/18/109/II 221504"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "bt_50 S",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_BT p16 (bt_hi/p-16) row \"- 221504 1 UPLINJAČ BING 1/18/109/II\""
+    }
+   },
+   {
+    "item": "Main jet BT 50 S",
+    "value": 88,
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_BT",
+     "page": "16",
+     "quote": "GLAVNA ŠOBA 88 (221682)"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "bt_50 S",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_BT p16 ref 12 \"221682 GLAVNA ŠOBA 88\""
+    }
+   },
+   {
+    "item": "Idle jet BT 50 S",
+    "value": 40,
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_BT",
+     "page": "16",
+     "quote": "ŠOBA PROSTEGA TEKA 40"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "bt_50 S",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_BT p16 ref 9 \"208042 ŠOBA PROSTEGA TEKA 40\""
+    }
+   },
+   {
+    "item": "Slide BT 50 S",
+    "value": "No. 5 (219018)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_BT",
+     "page": "16",
+     "quote": "DRSNIK ŠT. 5"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "bt_50 S",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_BT p16 ref 6 \"219018 DRSNIK ŠT. 5\""
+    }
+   },
+   {
+    "item": "Carburettor CTX 80",
+    "value": "BING 21/20/128 (221898)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "16",
+     "quote": "UPLINJAČ BING 21/20/128"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "ctx_80",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "note": "20 mm bore",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_CTX p16 (ctx_hi/p-16) \"221898 UPLINJAČ BING 21/20/128\""
+    }
+   },
+   {
+    "item": "Main jet CTX 80",
+    "value": "(ST.6203) as printed",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "16",
+     "quote": "GLAVNA ŠOBA (ST.6203) 226015"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "ctx_80",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "note": "size not legible as a plain jet number",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_CTX p16 ref 1 \"226015 GLAVNA ŠOBA (ST.6203)\" - printed exactly so; jet size not decodable"
+    }
+   },
+   {
+    "item": "Idle jet CTX 80",
+    "value": 40,
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "16",
+     "quote": "ŠOBA PROSTEGA TEKA (ST.40) 226017"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "ctx_80",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_CTX p16 ref 5 \"(ST.40)\""
+    }
+   },
+   {
+    "item": "Carburettor Cross 50 Senior",
+    "value": "Dell'Orto VHB 26 BS (26 mm)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "uplinjač Dell'Orto VHB 26 BS"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 \"Dell'orto VHB 26 BS, premer difuzorja 26 mm\""
+    }
+   },
+   {
+    "item": "Main jet Cross 50 Senior",
+    "value": 105,
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "glavna šoba 105 (95, 100)"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "note": "alternatives 95, 100",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 \"glavna šoba 105 (95, 100)\""
+    }
+   },
+   {
+    "item": "Idle mixture screw",
+    "value": "1 1/4 - 1 1/2 turns out",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "36",
+     "quote": "1 1/4 - 1 1/2 obrata"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50 (printed under BT 50); at/atx/ntx by inference",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p36 \"zatisniti in potem odviti za 1 1/4 do 1 1/2 obrata\" - printed under the BT 50 carburettor heading; applying it to AT/ATX/NTX (BING 18/12) is an inference"
+    }
+   },
+   {
+    "item": "Air filter element",
+    "value": "Donit paper, 221017",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "36",
+     "quote": "filter 221017 Donit"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, bt_50, atx_50, ntx_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "note": "intake silencer PVC",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p36 \"Tip - 221017 Donit; Material - papir\""
+    }
+   }
+  ],
+  "ignition_electrical": [
+   {
+    "item": "Magneto options",
+    "value": "CEV contact 100641 50W/12V; ISKRA contact AVJ 1207 50W/12V; ISKRA breakerless AVJ 5106 90W/12V",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "26",
+     "quote": "as listed"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, bt_50, atx_50, ntx_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p26 (pdf 28) re-read"
+    }
+   },
+   {
+    "item": "Magneto BT 50 / BT 50 S",
+    "value": "ISKRA AVJ 5106 12V 90W (221640)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_BT",
+     "page": "14",
+     "quote": "MAGNETNI VŽIGALNIK 12V 90W ISKRA AVJ 5106"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "elektronski 12V 90W"
+     },
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "elektronski 12V 90W"
+     }
+    ],
+    "verification": "agrees across 3 sources: CAT_BT, L85, L88",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_BT p14 221640 \"12V 90W ISKRA AVJ 5106\"; L85 \"elektronsko 12 V 90 W bezkontaktno\"; L88 \"elektronski 12 V 90 W\""
+    }
+   },
+   {
+    "item": "Magneto ATX 50 C",
+    "value": "12V 50W contact",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L88",
+     "page": "2",
+     "quote": "magnetni vžig 12V 50W"
+    },
+    "kind": "oem-brochure",
+    "applies": "atx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "NL89",
+      "page": "5",
+      "quote": "C.E.V. Magneetontsteking met spanningsregelaar 12 V/50 W"
+     }
+    ],
+    "verification": "agrees across 2 sources: L88, NL89",
+    "conflictsWith": "OM p4: 12V 90W for AT/ATX",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L88 \"magnetni vžigalnik 12 V 50 W\"; NL89 ATX \"C.E.V. Magneetontsteking ... 12 V/50 W\"; OM p4 \"12 V 90 W\" for AT/ATX (conflict kept); TMS \"magneto 12V50W\""
+    }
+   },
+   {
+    "item": "Magneto CTX 80",
+    "value": "ISKRA AVJ 1217 12V 80W (222704)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "14",
+     "quote": "MAGNETNI VŽIGALNIK 12V 80W ISKRA AVJ 1217"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "ctx_80",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "magneto 12V 80W"
+     }
+    ],
+    "verification": "agrees across 2 sources: CAT_CTX, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_CTX p14 row 222704; TMS \"magneto 12V 80W\""
+    }
+   },
+   {
+    "item": "Ignition Cross 50 Junior 1978",
+    "value": "DUCATI capacitor (breakerless) magneto",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "3",
+     "quote": "kondenzatorski vžig DUCATI brez prekinjala"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_junior",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "value correct (\"kondenzatorske naprave DUCATI brez prekinjevalca\"), page is L78 p3 (Junior page), not p2"
+    }
+   },
+   {
+    "item": "Ignition Cross 50 Senior",
+    "value": "DUCATI thyristor",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "tiristorski vžig DUCATI"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 \"brezkontaktna thyristorska naprava DUCATI (Ø 100)\""
+    }
+   },
+   {
+    "item": "Ignition timing, contact-breaker",
+    "value": "1.8 ± 0.1",
+    "unit": "mm BTDC",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "28",
+     "quote": "1,8 ± 0,1 mm pred GMT"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, atx_50, ntx_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "conflictsWith": "OM p4: 1.5 ± 0.1 mm BTDC",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p28 (pdf 30) \"1,8 +-0,1 mm pred G.M.T.\" (contact-breaker section); OM p4 1.5 +-0.1 (conflict kept)"
+    }
+   },
+   {
+    "item": "Ignition timing, breakerless BT 50",
+    "value": "0.8 ± 0.25",
+    "unit": "mm BTDC",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "30",
+     "quote": "0,8 ± 0,25 mm"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "WM",
+      "page": "31",
+      "quote": "fig. 1,8±0,1 / 0,8±0,25"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, WM",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p30 (pdf 32) \"0.8 +- 0,25 mm za BT 50\" (SL and EN columns are the same document, so this is a single source re-read, not 2 documents)"
+    }
+   },
+   {
+    "item": "Contact-breaker gap",
+    "value": "0.35-0.45",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "26",
+     "quote": "0,35 - 0,45"
+    },
+    "kind": "oem-manual",
+    "applies": "contact magnetos",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p26 \"0,35-0,45 mm\"; WM p28 same"
+    }
+   },
+   {
+    "item": "Spark plug 1.09-1.3 kW",
+    "value": "BOSNA F75 / BOSCH W5AC T1 / MARELLI CV225",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "26",
+     "quote": "as listed"
+    },
+    "kind": "oem-manual",
+    "applies": "restricted versions",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p26"
+    }
+   },
+   {
+    "item": "Spark plug 1.6 kW",
+    "value": "BOSNA F80 / BOSCH W4AC",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "26",
+     "quote": "F80 / W4AC"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, atx_50, ntx_50 (1.6 kW)",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "OM",
+      "page": "4",
+      "quote": "BOSNA F80"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, OM",
+    "conflictsWith": "CAT_ATX p11: F75 for models A-C",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p26; OM p4 \"BOSNA F 80\""
+    }
+   },
+   {
+    "item": "Spark plug BT 50 / CTX 80 / ATX D",
+    "value": "BOSNA F100 / BOSCH W3AC",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "26",
+     "quote": "F100 / W3AC for 4 kW"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50, ctx_80, atx_50 D",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "CAT_BT",
+      "page": "6",
+      "quote": "SVEČKA BOSNA F 100"
+     },
+     {
+      "doc": "CAT_CTX",
+      "page": "6",
+      "quote": "SVEČKA BOSNA F 100"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, CAT_BT, CAT_CTX",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p26 \"F 100 / W 3 AC za modele od 4 kW\"; CAT_CTX p6 ref 6 044513 \"SVEČKA BOSNA F 100\"; CAT_ATX p11 ref 6 (D)"
+    }
+   },
+   {
+    "item": "Spark plug Cross 50 Senior",
+    "value": "BOSCH 260 T1",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "svečka BOSCH 260 T1"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 \"svečke BOSCH 260 T 1\""
+    }
+   },
+   {
+    "item": "Spark plug gap",
+    "value": 0.5,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "26",
+     "quote": "0,5 mm"
+    },
+    "kind": "oem-manual",
+    "applies": "all",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "OM",
+      "page": "4",
+      "quote": "0.5 mm"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, OM",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p26 \"0,5 mm\"; OM p4"
+    }
+   },
+   {
+    "item": "Headlamp bulb",
+    "value": "15W / 25/25W / 45/40W (square \"E\")",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "26",
+     "quote": "žarnica 15W, 25/25W ali 45/40W"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx by market",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p26 \"glavna žarnica 12 V 15 W ali 25/25 W ali 45 W/40 W; pozicijska 3 W, 5 W, 15 W\""
+    }
+   },
+   {
+    "item": "Headlamp BT 50 / BT 50 S",
+    "value": "12V 45/40W + 3W",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L85",
+     "page": "2",
+     "quote": "45/40W + 3W"
+    },
+    "kind": "oem-brochure",
+    "applies": "bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "45/40 + 3 W"
+     },
+     {
+      "doc": "CAT_BT",
+      "page": "32",
+      "quote": "ŽARNICA 12V 45/40W"
+     }
+    ],
+    "verification": "agrees across 3 sources: L85, L88, CAT_BT",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L85 p2 and L88 p2 \"12 V 45/40 W + 12 V 3 W\""
+    }
+   },
+   {
+    "item": "Headlamp ATX 50 C / CTX 80",
+    "value": "12V 25/25W",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L88",
+     "page": "2",
+     "quote": "ATX 50 C 25/25 + 3 W"
+    },
+    "kind": "oem-brochure",
+    "applies": "atx_50, ctx_80, at_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "OM",
+      "page": "4",
+      "quote": "CEV 25/25W"
+     },
+     {
+      "doc": "CAT_CTX",
+      "page": "38",
+      "quote": "ŽARNICA 12V 25/25W"
+     }
+    ],
+    "verification": "agrees across 3 sources: L88, OM, CAT_CTX",
+    "sourcesPerModel": {
+     "atx_50": "L88 p2",
+     "at_50": "OM p4",
+     "ctx_80": "CAT_CTX p38 ref 6 044701"
+    },
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L88 prints 12 V 25/25 W + 3 W for ATX 50 C only. AT 50 support is OM p4 \"CEV 25/25 W\"; CTX 80 support is CAT_CTX p38 ref 6 \"044701 ŽARNICA 12V 25/25W\". Sources re-attributed per model"
+    }
+   },
+   {
+    "item": "Tail / stop bulbs",
+    "value": "4-5 W / 10-15 W",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "26",
+     "quote": "zadnja 4/5W, stop 10/15W"
+    },
+    "kind": "oem-manual",
+    "applies": "all road models",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "OM",
+      "page": "4",
+      "quote": "tail 12V 4W / stop 10W"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, OM",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p26 \"12 V 4 W, 12 V 5 W / STOP 12 V 10 W, 12 V 15 W\"; OM p4 \"12 V 4 W, STOP 10 W\"; L85/L88 \"12 V 5 W + 12 V 15 W (stop)\""
+    }
+   },
+   {
+    "item": "Indicator bulbs",
+    "value": "12V 10W BA15S",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "26",
+     "quote": "smerniki 10W"
+    },
+    "kind": "oem-manual",
+    "applies": "all road models",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "OM",
+      "page": "4",
+      "quote": "12V 10W BA15S"
+     },
+     {
+      "doc": "CAT_CTX",
+      "page": "38",
+      "quote": "4x ŽARNICA 12V 10W"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, OM, CAT_CTX",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p26 \"12 V 10 W\"; OM p4 \"12 V 10 W BA 15 S\""
+    }
+   }
+  ],
+  "transmission": [
+   {
+    "item": "Gearbox",
+    "value": "5-speed, foot shift",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "4 ali 5 prestav"
+    },
+    "kind": "oem-manual",
+    "applies": "all members (WM also lists 4-speed variants)",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "NL89",
+      "page": "4-6",
+      "quote": "5 versnellingen voetschakeling"
+     },
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "5 prestav"
+     },
+     {
+      "doc": "L73",
+      "page": "2",
+      "quote": "5 prestav nožno"
+     }
+    ],
+    "verification": "agrees across 4 sources: WM, NL89, L85, L73",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"število prestav: 4 ali 5\"; L85 \"5 stepena\"; L88 \"pet-stopenjski\"; NL89; L73 \"Pet nožnih stepena\"; L78"
+    }
+   },
+   {
+    "item": "Primary ratio",
+    "value": "61:15 = 4.066",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "61:15 = 4,066"
+    },
+    "kind": "oem-manual",
+    "applies": "all 50 cc",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L78",
+      "page": "2",
+      "quote": "15-61 i = 4,066"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, L78",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"61 : 15 i = 4,066\"; L78 p2 \"15-61 i = 4,066\""
+    }
+   },
+   {
+    "item": "1st gear",
+    "value": "38:10 = 3.800",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "38:10 = 3,800"
+    },
+    "kind": "oem-manual",
+    "applies": "5-speed",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L78",
+      "page": "2",
+      "quote": "10-38 = 3,80"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, L78",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"38 : 10 i = 3,800\"; L78 p2 1:3,80"
+    }
+   },
+   {
+    "item": "2nd gear",
+    "value": "34:15 = 2.266",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "34:15 = 2,266"
+    },
+    "kind": "oem-manual",
+    "applies": "5-speed",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L78",
+      "page": "2",
+      "quote": "15-34 = 2,27"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, L78",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"34 : 15 i = 2,266\"; L78 1:2,27"
+    }
+   },
+   {
+    "item": "3rd gear",
+    "value": "35:22 = 1.590",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "35:22 = 1,590"
+    },
+    "kind": "oem-manual",
+    "applies": "5-speed",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L78",
+      "page": "2",
+      "quote": "22-35 = 1,59"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, L78",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"35 : 22 i = 1,590\"; L78 1:1,59"
+    }
+   },
+   {
+    "item": "4th gear",
+    "value": "31:25 = 1.240",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "31:25 = 1,240"
+    },
+    "kind": "oem-manual",
+    "applies": "5-speed",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L78",
+      "page": "2",
+      "quote": "25-31 = 1,24"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, L78",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"31 : 25 i = 1,240\"; L78 1:1,24"
+    }
+   },
+   {
+    "item": "5th gear",
+    "value": "29:27 = 1.074",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "29:27 = 1,074"
+    },
+    "kind": "oem-manual",
+    "applies": "5-speed",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L78",
+      "page": "2",
+      "quote": "27-29 = 1,073"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, L78",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"29 : 27 i = 1,074\"; L78 prints 1:1,073 (rounding; 29/27 = 1.0741)"
+    }
+   },
+   {
+    "item": "Gearbox shafts CTX = BT 50 S",
+    "value": "same gear part numbers (205639, 206118, 206121, 209994, 205655, 205656, 206120, 206124)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "8",
+     "quote": "group 3"
+    },
+    "kind": "derived",
+    "applies": "ctx_80, bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "CAT_BT",
+      "page": "8",
+      "quote": "group 3"
+     }
+    ],
+    "verification": "agrees across 2 sources: CAT_CTX, CAT_BT",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "not re-read gear by gear; supporting evidence: CTX and BT clutch/primary parts also match (CAT_CTX p6 refs 20-44 = CAT_ATX p11 refs 20-45 part numbers 221917, 205620, 221922, 221924, 221925 ...)"
+    }
+   },
+   {
+    "item": "Clutch",
+    "value": "wet multi-plate, 3 friction plates, 4 or 6 springs",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "trolamelna v olju, 4 ali 6 vzmeti"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "trolamelna v oljni kopeli"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, L85",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"torna, 3 lamelna, mokra s 4 ali 6 potisnih vzmeti\"; L85 \"3 lamelno u ulju\""
+    }
+   },
+   {
+    "item": "Clutch Cross",
+    "value": "4 inner + 3 outer plates",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "4 notranje + 3 zunanje lamele"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior (Junior probably the same, unconfirmed)",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 \"Lamelna sklopka v olju s štirimi notranjimi in tremi zunanjimi lamelami\" is in the power-transmission box on the Senior page (p2); Junior not confirmed"
+    }
+   },
+   {
+    "item": "Gearbox oil",
+    "value": "SAE 30, 400 cm3",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "SAE 30, 400 cm3"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"SAE 30 400 cm3\"; WM p24 \"400 cm3 olja SAE 30\""
+    }
+   },
+   {
+    "item": "Chain",
+    "value": "1/2 x 3/16 in, 100 links",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "1/2\" x 3/16\", 100 členov"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx (generic)",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "conflictsWith": "catalogues: BT 50 S 101, ATX A-C 101, ATX D 102, CTX 118 rollers",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"1/2.3/16, 100 links\" (= 1/2 x 3/16 in)"
+    }
+   },
+   {
+    "item": "Chain BT 50 S",
+    "value": "101 rollers (221836)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_BT",
+     "page": "30",
+     "quote": "VERIGA 101 VALJČEK"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "bt_50 S",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_BT p30 ref 30 \"221836 VERIGA 101 VALJČEK\""
+    }
+   },
+   {
+    "item": "Chain ATX 50 C",
+    "value": "101 rollers (A-C) / 102 (D)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_ATX",
+     "page": "43",
+     "quote": "VERIGA -101 VALJČEK 221836; -102 221711"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "atx_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_ATX p43 rows ref 27"
+    }
+   },
+   {
+    "item": "Chain CTX 80",
+    "value": "118 rollers (221723)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "36",
+     "quote": "VERIGA 118 VALJČKOV"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "ctx_80",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_CTX p36 ref 28 \"221723 VERIGA 118 VALJČKOV\""
+    }
+   },
+   {
+    "item": "Chain Cross",
+    "value": "12.7 x 5.20 x 7.8",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "veriga 12,7 x 5,20 x 7,8"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior (Junior unconfirmed)",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 \"členkasto verigo 12,7 x 5,20 x 7,8\" (Senior page)"
+    }
+   },
+   {
+    "item": "Front sprocket range",
+    "value": "Z10-15",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "Z 10-15"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"Z = 10, 11, 12, 13, 14, 15\""
+    }
+   },
+   {
+    "item": "Rear sprocket range",
+    "value": "Z30-33",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "8",
+     "quote": "Z 30-33"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "conflictsWith": "ATX 50 C catalogue Z35",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p8 (pdf 10) re-read \"Z = 30, 31, 32, 33\""
+    }
+   },
+   {
+    "item": "Sprockets BT 50 S",
+    "value": "14 / 33",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_BT",
+     "page": "8",
+     "quote": "VERIŽNIK Z14 207829"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "bt_50 S",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "CAT_BT",
+      "page": "30",
+      "quote": "VERIŽNIK Z33 221595"
+     }
+    ],
+    "verification": "agrees across 2 sources: CAT_BT, CAT_BT",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_BT p8 ref 20 \"207829 VERIŽNIK Z14\"; CAT_BT p30 ref 11 \"221595 VERIŽNIK Z33\""
+    }
+   },
+   {
+    "item": "Rear sprocket ATX 50 C",
+    "value": "Z35 (206461)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_ATX",
+     "page": "43",
+     "quote": "VERIŽNIK Z35 206461"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "atx_50",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "note": "front sprocket not read (ATX group 3 not transcribed). \"POGONSKI ZOBNIK Z15 221972\" on p11 is the 15-tooth PRIMARY pinion (61:15), not the chain sprocket",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_ATX p43 ref 21 \"206461 VERIŽNIK Z35\" qty 1 A-D (transcription row; ATX front sprocket not transcribed)"
+    }
+   },
+   {
+    "item": "Sprockets CTX 80",
+    "value": "13 / 49 (alt. 47, 46, 42)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "8",
+     "quote": "VERIŽNIK Z13 207130"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "ctx_80",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "CAT_CTX",
+      "page": "36",
+      "quote": "VERIŽNIK Z49; Z47; Z46; Z42"
+     }
+    ],
+    "verification": "agrees across 2 sources: CAT_CTX, CAT_CTX",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_CTX p8 \"207130 VERIŽNIK Z13\"; CAT_CTX p36 Z49 295602 (alt Z47 295664, Z46 295611, Z42 295559)"
+    }
+   },
+   {
+    "item": "Sprockets Cross 50 Junior",
+    "value": "15 / 50 (i = 3.33)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "3",
+     "quote": "verižnika 15/50 = 1:3,33, ~75 km/h; 6 dodatnih verižnikov za 12 kombinacij"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_junior",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "value correct (\"s15 zobmi ... 50 zobmi ... 1 : 3,33 ... ca. 75 km/h. Dodatna oprema 6 verižnih zobnikov omogoča 12 kombinacij\"), page is L78 p3 not p2"
+    }
+   },
+   {
+    "item": "Sprockets Cross 50 (factory race)",
+    "value": "12 / 50",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "tovarniško 12:50"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior (as read)",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 (Senior page) \"Tovarniško je vgrajeno prestavno razmerje 12 : 50\""
+    }
+   }
+  ],
+  "chassis_suspension": [
+   {
+    "item": "Frame",
+    "value": "welded square-section tube",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "40",
+     "quote": "okvir iz varjenih kvadratnih cevi"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "note": "L85: \"cevni profilirani okvir\"; Cross: Imperl frame (TMS narrative)"
+   },
+   {
+    "item": "Handlebar diameter",
+    "value": 22,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "40",
+     "quote": "krmilo Ø22"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   },
+   {
+    "item": "Fork",
+    "value": "Marzocchi telescopic, oil 2 x 130 cm3 SAE 30",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "42",
+     "quote": "Marzocchi, olje 2 x 130 cm3 SAE 30"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p42 (pdf 44) \"Marzocchi, oljno vzmetne; Olje 2 x 130 cm3 SAE 30\""
+    }
+   },
+   {
+    "item": "Fork travel BT 50",
+    "value": 90,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "BT 90"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "WM",
+      "page": "42",
+      "quote": "BT 90"
+     },
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "hod 90 mm"
+     },
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "BT 50 S 90"
+     }
+    ],
+    "verification": "agrees across 4 sources: WM, WM, L85, L88",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi \"BT 50 90\"; WM p42; L85 \"hod = 90 mm\"; L88 \"gib = 90 mm\""
+    }
+   },
+   {
+    "item": "Fork travel AT 50",
+    "value": "100 (WM) / 90 (OM)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "AT/ATX 100"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "OM",
+      "page": "3",
+      "quote": "AT 90"
+     }
+    ],
+    "verification": "read from scan image; single source",
+    "conflictsWith": "WM 100 vs OM 90",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi \"AT, ATX 50 100\"; OM p3 AT 50 \"90 mm\" (conflict kept)"
+    }
+   },
+   {
+    "item": "Fork travel ATX 50",
+    "value": "140 (OM, L88) / 100 (WM)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "3",
+     "quote": "ATX 140"
+    },
+    "kind": "oem-manual",
+    "applies": "atx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "ATX 50 C 140"
+     },
+     {
+      "doc": "WM",
+      "page": "6",
+      "quote": "AT/ATX 100"
+     }
+    ],
+    "verification": "read from scan image; single source",
+    "conflictsWith": "WM probably describes early ATX; ATX 50 C = 140",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "OM p3 \"140 mm\"; L88 \"gib = 140 mm\"; WM p6/p42 100 (conflict kept)"
+    }
+   },
+   {
+    "item": "Fork travel NTX 50",
+    "value": 160,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "NTX 160"
+    },
+    "kind": "oem-manual",
+    "applies": "ntx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "WM",
+      "page": "42",
+      "quote": "NTX 160"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, WM",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi \"160\"; WM p42 \"160 mm za NTX 50\""
+    }
+   },
+   {
+    "item": "Fork tube diameter BT 50 S",
+    "value": 28,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_BT",
+     "page": "24",
+     "quote": "TESNILNI OBROČ 28X38X7"
+    },
+    "kind": "derived",
+    "applies": "bt_50",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "derived from fork seal 226113 \"TESNILNI OBROČ 28X38X7\" (CAT_BT p24 transcription row); derivation sound, single document"
+    }
+   },
+   {
+    "item": "Fork tube diameter CTX 80",
+    "value": 30,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "28",
+     "quote": "TESNILNI OBROČ 30X40X8"
+    },
+    "kind": "derived",
+    "applies": "ctx_80",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "derived from fork seal 295620 \"30X40X8\" (CAT_CTX p28 transcription row); single document"
+    }
+   },
+   {
+    "item": "Fork Cross 50",
+    "value": "32 mm sliding tubes, max travel 175 mm",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "hod do 175 mm"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior (Junior unconfirmed)",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 \"Prednje vilice so telehidravlične z drsnimi cevmi premera 32 mm in maksimalnim gibom do 175 mm\" - on the Senior page; Junior travel not stated in L73 or L78 p3"
+    }
+   },
+   {
+    "item": "Rear suspension AT/BT/ATX",
+    "value": "twin Marzocchi shocks, 60 mm travel",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "60 mm"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, bt_50, atx_50 (early)",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "WM",
+      "page": "44",
+      "quote": "60 mm"
+     },
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "hod 60 mm"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, WM, L85",
+    "conflictsWith": "OM p3 and L88: ATX 95 mm",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi \"AT 50, BT 50, ATX 50: par, oljno vzmetna, hod: 60 mm\""
+    }
+   },
+   {
+    "item": "Rear shock travel ATX 50 C",
+    "value": 95,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "3",
+     "quote": "ATX 95"
+    },
+    "kind": "oem-manual",
+    "applies": "atx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "ATX 50 C 95"
+     }
+    ],
+    "verification": "agrees across 2 sources: OM, L88",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "OM p3 \"95 mm\"; L88 \"gib = 95 mm\""
+    }
+   },
+   {
+    "item": "Rear suspension NTX",
+    "value": "central (mono) shock, 35 mm travel (as printed)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "centralni 35 mm"
+    },
+    "kind": "oem-manual",
+    "applies": "ntx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "WM",
+      "page": "44",
+      "quote": "35 mm"
+     },
+     {
+      "doc": "NL89",
+      "page": "6",
+      "quote": "mono-vering, traploos verstelbaar"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, WM, NL89",
+    "note": "35 mm is probably shock stroke, not wheel travel",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi \"NTX 50: centralno oljno vzmetni, hod: 35 mm\" (35 mm is probably shock-stroke, not wheel travel)"
+    }
+   },
+   {
+    "item": "Rear suspension CTX 80",
+    "value": "single central shock 295515 (\"SINGLE SHOCK\" decal)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "20",
+     "quote": "BLAŽILEC 295515 x1"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "ctx_80",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "centrally sprung rear"
+     }
+    ],
+    "verification": "agrees across 2 sources: CAT_CTX, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_CTX p20 BLAŽILEC 295515 x1; TMS \"centrally sprung rear suspension\""
+    }
+   },
+   {
+    "item": "Rear shocks Cross 50",
+    "value": "2 x pneumo-hydraulic, 100 mm, 12° inclined, 5-step",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "nagnjena 12°, hod 100 mm, 5-stopenjska"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior (Junior unconfirmed)",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 \"pod kotom 12° ... gib do 100 mm ... pnevmo-hidravlične ... petstopenjske nastavitve\" - Senior page"
+    }
+   },
+   {
+    "item": "Shock mounting bolts torque",
+    "value": 35,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "44",
+     "quote": "35 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   },
+   {
+    "item": "Swingarm pivot nut torque",
+    "value": 50,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "40",
+     "quote": "50 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   }
+  ],
+  "wheels_brakes": [
+   {
+    "item": "Tyres AT 50 / BT 50",
+    "value": "F 2.50-17, R 2.75-17",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "2,5x17 / 2,75x17"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "2,5x17 / 2,75x17"
+     },
+     {
+      "doc": "NL89",
+      "page": "4",
+      "quote": "Voor 17 x 2,5 Achter 17 x 2,75"
+     },
+     {
+      "doc": "CAT_BT",
+      "page": "28/30",
+      "quote": "PLAŠČ 2 1/2-17; 2 3/4-17"
+     }
+    ],
+    "verification": "agrees across 4 sources: WM, L85, NL89, CAT_BT",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read; WM p46; L85; L88; NL89 AT-50 \"17 x 2,5 / 17 x 2,75\"; CAT_BT p28/p30 PLAŠČ 2 1/2-17 / 2 3/4-17"
+    }
+   },
+   {
+    "item": "Tyres ATX 50 C",
+    "value": "F 2.50-18, R 2.75-18",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "3",
+     "quote": "ATX 2.5x18 / 2.75x18"
+    },
+    "kind": "oem-manual",
+    "applies": "atx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "2,5x18 / 2,75x18"
+     },
+     {
+      "doc": "CAT_ATX",
+      "page": "41/43",
+      "quote": "295053 2.50-18; 295054 2.75-18"
+     }
+    ],
+    "verification": "agrees across 3 sources: OM, L88, CAT_ATX",
+    "conflictsWith": "WM p7 prints 2.5x17 / 2.75x17 for ATX",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "OM p3 \"2.5 x 18 / 2.75 x 18\"; L88 \"plašč 2,5 x 18 / 2,75 x 18\"; TMS; WM p7/p46 print 17\" for ATX (conflict kept)"
+    }
+   },
+   {
+    "item": "Tyres NTX 50",
+    "value": "F 2.75-18, R 3.00-18",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "2,75x18 / 3,00x18"
+    },
+    "kind": "oem-manual",
+    "applies": "ntx_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read \"2,75 x 18 / 3,00 x 18\"; WM p46"
+    }
+   },
+   {
+    "item": "Tyres CTX 80",
+    "value": "F 2.75-18, R 3.00-18",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "34",
+     "quote": "PLAŠČ 2.75-18"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "ctx_80",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "CAT_CTX",
+      "page": "36",
+      "quote": "PLAŠČ 3.00-18"
+     },
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "2.75x18 / 3x18"
+     }
+    ],
+    "verification": "agrees across 3 sources: CAT_CTX, CAT_CTX, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_CTX p34 \"PLAŠČ 2.75 - 18\"; CAT_CTX p36 \"PLAŠČ 3.00 - 18\"; TMS"
+    }
+   },
+   {
+    "item": "Tyres Cross 50 Junior",
+    "value": "F 2.50-19, R 3.00-17 (1973) / 3.00-18 (TMS)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L73",
+     "page": "2",
+     "quote": "2,5\" x 19\" spredaj, 3\" x 17\" zadaj"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_junior",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "19\"x2.5 / 18\"x3"
+     }
+    ],
+    "verification": "read from scan image; single source",
+    "conflictsWith": "rear 17 vs 18 in",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L73 p2 \"2,5 x 19 spreda i 3 x 17 pozadi\"; TMS \"rear: 18 x 3\" (conflict kept; L78 Junior page gives no tyre size)"
+    }
+   },
+   {
+    "item": "Tyres Cross 50 Senior",
+    "value": "F 2.50-21, R 3.50-18",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "2,50x21 / 3,50x18"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "21\"x2.5 / 18\"x3.5"
+     }
+    ],
+    "verification": "agrees across 2 sources: L78, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 \"2,50 x 21 ... 3,50 x 18\"; TMS"
+    }
+   },
+   {
+    "item": "Rims AT/BT (cast alloy)",
+    "value": "F 1.35x17, R 1.60x17",
+    "unit": "in",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "46",
+     "quote": "lito 1/1,35x17; 1/1,6x17"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "1/1,35-17; 1/1,6-17"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, L85",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p46 (pdf 48) \"lito platišče 1/1,35 x 17 / 1/1,6 x 17\" (front line says \"za tip ATX in BT 50\", a misprint for AT); L85 \"1/1,35-17, 1/1,6-17\""
+    }
+   },
+   {
+    "item": "Rims ATX 50 C (spoked)",
+    "value": "1.50A x 18 front and rear",
+    "unit": "in",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_ATX",
+     "page": "41/43",
+     "quote": "PLATIŠČE 1,50Ax18 221674 / 226798"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "atx_50",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "note": "36 spokes Ø2.75 (A,B) / Ø3.00 (C,D)",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_ATX p41/p43 \"PLATIŠČE 1,50Ax18\" 221674 (A,B) / 226798 (C,D). WM p46 prints ATX rolled rims \"2,5 x 17\" / \"2,75 x 17\" = tyre sizes, a WM misprint for the early 17\" ATX"
+    }
+   },
+   {
+    "item": "Rims NTX / CTX (spoked)",
+    "value": "1.60 x 18 (NTX front, WM; CTX front+rear, CAT_CTX); NTX rear unknown",
+    "unit": "in",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "46",
+     "quote": "NTX 1,6x18"
+    },
+    "kind": "oem-manual",
+    "applies": "ntx_50, ctx_80",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "CAT_CTX",
+      "page": "34",
+      "quote": "PLATIŠČE 1.60X18"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, CAT_CTX",
+    "note": "NL89: NTX Velgen Aluminium",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p46 gives \"valjano platišče 1,6 x 18 za tip NTX 50\" for the FRONT only; the NTX REAR rim is printed \"2,75 x 18\" (a tyre size, WM misprint; NTX rear rim size unknown). CTX 80: CAT_CTX p34 ref 13 and p36 ref 22 \"295596 PLATIŠČE 1.60X18\" front and rear (same part number)"
+    }
+   },
+   {
+    "item": "Spokes CTX 80",
+    "value": "F 36 x 3.5x193; R 18 x 3.5x173 + 18 x 3.5x205",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CAT_CTX",
+     "page": "34/36",
+     "quote": "NAPERA 3,5X193 / 3,5X173 / 3,5X205"
+    },
+    "kind": "oem-parts-catalogue",
+    "applies": "ctx_80",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "CAT_CTX p36 refs 26/27 \"ŠPICA S PRIVOJKO 3,5X173 x18 / 3,5X205 x18\""
+    }
+   },
+   {
+    "item": "Tyre pressure front / rear",
+    "value": "1.7 / 1.9 (2.1 two-up)",
+    "unit": "bar",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "46",
+     "quote": "1,7 / 1,9 (2,1)"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "OM",
+      "page": "3",
+      "quote": "1.7 / 1.9"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, OM",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p46 \"1,7 bar / 1,9 bar (2,1 bar za dve osebi)\"; OM p3 1.7 / 1.9"
+    }
+   },
+   {
+    "item": "Tyre pressure Cross Junior",
+    "value": "1.2 / 1.4",
+    "unit": "atm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L73",
+     "page": "2",
+     "quote": "1,2 / 1,4 atm"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_junior",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L73 p2 \"1,2 atm / 1,4 atm\""
+    }
+   },
+   {
+    "item": "Tyre pressure Cross Senior",
+    "value": "1.2 / 1.0",
+    "unit": "at",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "1,2 at / 1 at"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_senior",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 \"1,2 At / 1 At\""
+    }
+   },
+   {
+    "item": "Front brake AT/BT/NTX/CTX",
+    "value": "hydraulic disc Ø220",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "disk Ø220"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, bt_50, ntx_50, ctx_80",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "hidravlična disk Ø220"
+     },
+     {
+      "doc": "NL89",
+      "page": "4",
+      "quote": "Schijfrem Ø 220 mm"
+     },
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "CTX disc 220"
+     }
+    ],
+    "verification": "agrees across 4 sources: WM, L85, NL89, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read disc Ø220 AT, BT, NTX; L85 \"disk promera Ø220 mm\"; L88; NL89 AT-50 \"Schijfrem Ø 220 mm\". CTX 80 is NOT in the WM: CTX support = TMS \"disc (hydraulic) ... (220/110 mm)\" + CAT_CTX p34 ref 5 \"295595 ZAVORNI DISK\""
+    }
+   },
+   {
+    "item": "Front brake ATX",
+    "value": "drum Ø105",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "boben 105"
+    },
+    "kind": "oem-manual",
+    "applies": "atx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "NL89",
+      "page": "5",
+      "quote": "Voor en achter Ø 105 mm"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, NL89",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read \"boben Drum Ø 105\"; NL89 \"Voor en achter Ø 105 mm\""
+    }
+   },
+   {
+    "item": "Rear brake AT 50",
+    "value": "drum Ø90",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "boben Ø90"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "NL89",
+      "page": "4",
+      "quote": "Trommelrem Ø 90 mm"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, NL89",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read \"Ø 90\"; NL89 AT-50 \"Trommelrem Ø 90 mm\""
+    }
+   },
+   {
+    "item": "Rear brake BT 50",
+    "value": "drum Ø125",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "boben 125"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "Ø125"
+     },
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "125"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, L85, L88",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read \"Ø 125\"; L85 \"doboš Ø125 mm\"; L88 \"bobnasta Ø 125 mm\""
+    }
+   },
+   {
+    "item": "Rear brake ATX",
+    "value": "drum Ø125 (WM) / Ø105 (NL89)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "125"
+    },
+    "kind": "oem-manual",
+    "applies": "atx_50",
+    "verified": false,
+    "alsoIn": [
+     {
+      "doc": "NL89",
+      "page": "5",
+      "quote": "Voor en achter Ø 105 mm"
+     }
+    ],
+    "verification": "read from scan image; single source",
+    "conflictsWith": "NL89 p5 105 mm front and rear; L88 gives no diameter",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read \"boben Drum Ø 125\" for ATX rear; L88 prints only \"bobnasta\" (no diameter), so L88 does not support 125; NL89 \"Voor en achter Ø 105 mm\" (conflict kept)"
+    }
+   },
+   {
+    "item": "Rear brake NTX / CTX",
+    "value": "drum Ø110",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "NTX boben 110"
+    },
+    "kind": "oem-manual",
+    "applies": "ntx_50, ctx_80",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "CTX drum 110"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read NTX \"boben Drum Ø 110\"; CTX not in WM - CTX support is TMS \"(220/110 mm)\" only"
+    }
+   },
+   {
+    "item": "Brakes Cross 50",
+    "value": "drums: Junior 136 (TMS) ; Senior F125 / R136",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L78",
+     "page": "2",
+     "quote": "bobni 125 / 136"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "drum 136 / 125/136"
+     }
+    ],
+    "verification": "agrees across 2 sources: L78, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L78 p2 (Senior) \"zavoro premera 125 mm, zadnje pa 136 mm\"; TMS Junior \"foot-operated drum (136 mm)\""
+    }
+   },
+   {
+    "item": "Brake lining area front / rear",
+    "value": "21 / 24",
+    "unit": "cm2",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "50",
+     "quote": "21 cm2 / 24 cm2"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   },
+   {
+    "item": "Brake lining thickness",
+    "value": "4 new / 2 min",
+    "unit": "mm",
+    "standard": "4",
+    "service_limit": "2",
+    "source": {
+     "doc": "WM",
+     "page": "50",
+     "quote": "4 mm / min 2 mm"
+    },
+    "kind": "oem-manual",
+    "applies": "all",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   },
+   {
+    "item": "Brake disc scoring limit",
+    "value": 0.3,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.3,
+    "source": {
+     "doc": "WM",
+     "page": "50",
+     "quote": "raze do 0,3 mm"
+    },
+    "kind": "oem-manual",
+    "applies": "disc models",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   },
+   {
+    "item": "Brake fluid",
+    "value": "U2 (as printed)",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "50",
+     "quote": "zavorna tekočina U2"
+    },
+    "kind": "oem-manual",
+    "applies": "disc models",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   },
+   {
+    "item": "Brake pipe union torque",
+    "value": 25,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "52",
+     "quote": "25 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "disc models",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p52 (pdf 54) \"cevni priključki prednje zavore 25 Nm\""
+    }
+   },
+   {
+    "item": "Caliper screws torque",
+    "value": "10 (M6) / 20 (M8)",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "52",
+     "quote": "M6 10 / M8 20 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "disc models",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p52 \"M6 10 Nm / M8 20 Nm\""
+    }
+   },
+   {
+    "item": "Disc screws torque",
+    "value": 12,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "48",
+     "quote": "12 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "disc models",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   },
+   {
+    "item": "Wheel axle nuts torque",
+    "value": "50-55",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "48",
+     "quote": "50 - 55 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   },
+   {
+    "item": "Rear sprocket screws torque",
+    "value": "15-18",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "48",
+     "quote": "15 - 18 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   }
+  ],
+  "engine_torques": [
+   {
+    "item": "Crankcase screws M6",
+    "value": 10,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "24",
+     "quote": "M6 10 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "all 50 cc",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p24 \"M6 - 10 Nm\""
+    }
+   },
+   {
+    "item": "Cylinder head nuts M7",
+    "value": "12-15",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "24",
+     "quote": "M7 12-15 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "all 50 cc",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p24 \"M7 - 12-15 Nm\""
+    }
+   },
+   {
+    "item": "Magneto rotor nut",
+    "value": 30,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "24",
+     "quote": "30 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "all 50 cc",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p24 \"matica magneta - 30 Nm\""
+    }
+   },
+   {
+    "item": "Clutch nut",
+    "value": 30,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "24",
+     "quote": "30 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "all 50 cc",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p24 \"matica sklopke - 30 Nm\""
+    }
+   },
+   {
+    "item": "Front sprocket nut",
+    "value": 35,
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "24",
+     "quote": "35 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "all 50 cc",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p24 \"matica verižnega kolesa - 35 Nm\" (EN \"chain sprocket nut 3.5 kgf m\")"
+    }
+   },
+   {
+    "item": "Engine mounting bolts",
+    "value": "20-25",
+    "unit": "Nm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "24",
+     "quote": "20 - 25 Nm"
+    },
+    "kind": "oem-manual",
+    "applies": "all 50 cc",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p24 \"pritrdilni vijaki motorja - 20-25 Nm\""
+    }
+   }
+  ],
+  "adjustments": [
+   {
+    "item": "Chain slack",
+    "value": "±10",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "54",
+     "quote": "±10 mm"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   },
+   {
+    "item": "Brake/clutch lever free play",
+    "value": "10-15",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "54",
+     "quote": "10 - 15 mm"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": false,
+    "verification": "read from scan image; single source"
+   },
+   {
+    "item": "Ignition check interval",
+    "value": 6000,
+    "unit": "km",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "28",
+     "quote": "vsakih 6000 km"
+    },
+    "kind": "oem-manual",
+    "applies": "contact magnetos",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p28 \"vsakih 6000 km\""
+    }
+   }
+  ],
+  "capacities_performance": [
+   {
+    "item": "Fuel tank AT/BT/ATX",
+    "value": 9.5,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "9,5 l"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, bt_50, atx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "WM",
+      "page": "52",
+      "quote": "9,5 / 16 l"
+     },
+     {
+      "doc": "OM",
+      "page": "3",
+      "quote": "9.5 l (reserve 0.5)"
+     },
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "9,5 l"
+     },
+     {
+      "doc": "NL89",
+      "page": "4-5",
+      "quote": "9,5 dm3"
+     }
+    ],
+    "verification": "agrees across 5 sources: WM, WM, OM, L88, NL89",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read; WM p52; OM p3; L85; L88; NL89"
+    }
+   },
+   {
+    "item": "Fuel tank NTX",
+    "value": 16,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "16 l"
+    },
+    "kind": "oem-manual",
+    "applies": "ntx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "NL89",
+      "page": "6",
+      "quote": "16 Liter"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, NL89",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read \"16\"; WM p52; NL89 \"16 Liter\""
+    }
+   },
+   {
+    "item": "Fuel tank CTX 80",
+    "value": 19,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "TMS",
+     "page": "appendix CTX 80",
+     "quote": "19 l"
+    },
+    "kind": "secondary",
+    "applies": "ctx_80",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "note": "CTX uses its own tank 221792 (not the NTX one?) - not cross-checked",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "TMS appendix \"fuel tank volume of 19 l\" (single secondary source) - quote correct, but TMS is a secondary source and the only one: kept verified=false"
+    }
+   },
+   {
+    "item": "Fuel tank Cross 50",
+    "value": 8,
+    "unit": "l",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L73",
+     "page": "2",
+     "quote": "rezervoar 8 l"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_junior, cross_50_senior",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L78",
+      "page": "2",
+      "quote": "~8 l"
+     },
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "8 l"
+     }
+    ],
+    "verification": "agrees across 3 sources: L73, L78, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L73 p2 \"Sadržaj rezervoara 8 l\"; L78 p2 (Senior) \"ca. 8 l\"; TMS Junior/Senior 8 l"
+    }
+   },
+   {
+    "item": "Top speed BT 50",
+    "value": 80,
+    "unit": "km/h",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "80 km/h"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "80 km/h"
+     },
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "80 km/h"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, L85, L88",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi \"80\"; L85; L88"
+    }
+   },
+   {
+    "item": "Top speed AT/ATX/NTX 1.6 kW (GB/N/YU)",
+    "value": 50,
+    "unit": "km/h",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "50 km/h"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50, atx_50, ntx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "ATX 50 C 50 km/h"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, L88",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi \"50\"; L88 ATX 50 C \"50 km/h\""
+    }
+   },
+   {
+    "item": "Top speed NL / I versions",
+    "value": 40,
+    "unit": "km/h",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "6",
+     "quote": "40 km/h"
+    },
+    "kind": "oem-manual",
+    "applies": "NL, I versions",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p6 (pdf 8) re-read at 170 dpi"
+    }
+   },
+   {
+    "item": "Top speed CTX 80",
+    "value": 85,
+    "unit": "km/h",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "TMS",
+     "page": "appendix",
+     "quote": "85 km/h"
+    },
+    "kind": "secondary",
+    "applies": "ctx_80",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "TMS appendix \"85\" - quote correct, but TMS is a secondary source and the only one: kept verified=false"
+    }
+   },
+   {
+    "item": "Top speed Cross 50 Junior",
+    "value": "75 (L73, L78; std 15/50 sprockets; TMS: ~80) / up to 110 with road sprockets (TMS only)",
+    "unit": "km/h",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L73",
+     "page": "2",
+     "quote": "75 km/h"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_junior",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L78",
+      "page": "2",
+      "quote": "~75 km/h"
+     },
+     {
+      "doc": "TMS",
+      "page": "narrative",
+      "quote": "up to 110 km/h with road sprockets"
+     }
+    ],
+    "verification": "agrees across 3 sources: L73, L78, TMS",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L73 p2 \"maksimalna brzina 75 km/h\"; L78 p3 \"ca. 75 km/h\" (std 15/50); TMS says \"about 80 km/h\" (factory data) and \"110 km/h\" only with road sprockets. The 110 is TMS-only (not in L73/L78)"
+    }
+   },
+   {
+    "item": "Fuel consumption BT 50",
+    "value": 2.8,
+    "unit": "l/100km",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L85",
+     "page": "2",
+     "quote": "~2,8 l"
+    },
+    "kind": "oem-brochure",
+    "applies": "bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "2,8"
+     }
+    ],
+    "verification": "agrees across 2 sources: L85, L88",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L85 \"cca 2,8 l/100 km\"; L88 \"2,8 l/100 km\""
+    }
+   },
+   {
+    "item": "Fuel consumption ATX 50 C",
+    "value": 2.1,
+    "unit": "l/100km",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L88",
+     "page": "2",
+     "quote": "2,1"
+    },
+    "kind": "oem-brochure",
+    "applies": "atx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "2.1 l"
+     }
+    ],
+    "verification": "agrees across 2 sources: L88, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L88 \"2,1 l/100 km\"; TMS 2.1"
+    }
+   },
+   {
+    "item": "Fuel consumption CTX 80",
+    "value": 3.3,
+    "unit": "l/100km",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "TMS",
+     "page": "appendix",
+     "quote": "3.3 l"
+    },
+    "kind": "secondary",
+    "applies": "ctx_80",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "TMS \"3.3\" - quote correct, but TMS is a secondary source and the only one: kept verified=false"
+    }
+   },
+   {
+    "item": "Climbing ability",
+    "value": "BT 30 %, ATX 25 %, CTX 35 %, Junior 80 %, Senior 100 %",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "TMS",
+     "page": "appendix",
+     "quote": "as listed"
+    },
+    "kind": "secondary",
+    "applies": "per model",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L73",
+      "page": "2",
+      "quote": "Junior 80 %"
+     }
+    ],
+    "verification": "agrees across 2 sources: TMS, L73",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "TMS appendix (BT 30, ATX 25, CTX 35, Junior 80, Senior 100); L73 \"do 80 %\""
+    }
+   }
+  ],
+  "weights_loads": [
+   {
+    "item": "Dry weight AT 50",
+    "value": 68,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "68"
+    },
+    "kind": "oem-manual",
+    "applies": "at_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "OM",
+      "page": "4",
+      "quote": "68"
+     },
+     {
+      "doc": "NL89",
+      "page": "4",
+      "quote": "Eigengewicht 68 kg"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, OM, NL89",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read \"68\"; OM p4 \"68 kg\"; NL89 \"68 kg\""
+    }
+   },
+   {
+    "item": "Dry weight BT 50",
+    "value": 70,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "70"
+    },
+    "kind": "oem-manual",
+    "applies": "bt_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "~70"
+     },
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "70"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, L85, L88",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read \"70\"; L85 \"cca 70 kg\"; L88 \"70 kg\""
+    }
+   },
+   {
+    "item": "Dry weight ATX 50",
+    "value": 70,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "70"
+    },
+    "kind": "oem-manual",
+    "applies": "atx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "OM",
+      "page": "4",
+      "quote": "70"
+     },
+     {
+      "doc": "L88",
+      "page": "2",
+      "quote": "70"
+     },
+     {
+      "doc": "NL89",
+      "page": "5",
+      "quote": "70 kg"
+     }
+    ],
+    "verification": "agrees across 4 sources: WM, OM, L88, NL89",
+    "note": "TMS: 70 (75)",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read \"70\"; OM p4; L88; NL89 \"70 kg\""
+    }
+   },
+   {
+    "item": "Dry weight NTX 50",
+    "value": 74,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "74"
+    },
+    "kind": "oem-manual",
+    "applies": "ntx_50",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "NL89",
+      "page": "6",
+      "quote": "74 kg"
+     }
+    ],
+    "verification": "agrees across 2 sources: WM, NL89",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read \"74\"; NL89 \"74 kg\""
+    }
+   },
+   {
+    "item": "Dry weight CTX 80",
+    "value": 74,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "TMS",
+     "page": "appendix",
+     "quote": "74 kg"
+    },
+    "kind": "secondary",
+    "applies": "ctx_80",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "TMS \"74\" - quote correct, but TMS is a secondary source and the only one: kept verified=false"
+    }
+   },
+   {
+    "item": "Dry weight Cross 50 Junior",
+    "value": 65,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L73",
+     "page": "2",
+     "quote": "65 kg"
+    },
+    "kind": "oem-brochure",
+    "applies": "cross_50_junior",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "L78",
+      "page": "2",
+      "quote": "65 kg"
+     },
+     {
+      "doc": "TMS",
+      "page": "appendix",
+      "quote": "65 kg"
+     }
+    ],
+    "verification": "agrees across 3 sources: L73, L78, TMS",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L73 p2 \"65 kg bez goriva\"; L78 p3 \"65 kg\"; TMS 65"
+    }
+   },
+   {
+    "item": "Dry weight Cross 50 Senior",
+    "value": 67,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "TMS",
+     "page": "appendix",
+     "quote": "67 kg"
+    },
+    "kind": "secondary",
+    "applies": "cross_50_senior",
+    "verified": false,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "TMS \"67\" - quote correct, but TMS is a secondary source and the only one: kept verified=false"
+    }
+   },
+   {
+    "item": "Payload",
+    "value": 150,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WM",
+     "page": "7",
+     "quote": "150"
+    },
+    "kind": "oem-manual",
+    "applies": "at/bt/atx/ntx",
+    "verified": true,
+    "alsoIn": [
+     {
+      "doc": "OM",
+      "page": "4",
+      "quote": "150"
+     },
+     {
+      "doc": "L85",
+      "page": "2",
+      "quote": "150"
+     }
+    ],
+    "verification": "agrees across 3 sources: WM, OM, L85",
+    "note": "Junior 100, Senior 133 (TMS)",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "WM p7 (pdf 9) re-read \"150\"; OM p4; L85; L88"
+    }
+   },
+   {
+    "item": "Gross vehicle weight",
+    "value": "220 (BT 50, L85) / 225 (ATX, NTX NL, NL89)",
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "L85",
+     "page": "2",
+     "quote": "220"
+    },
+    "kind": "oem-brochure",
+    "applies": "per model",
+    "verified": false,
+    "alsoIn": [
+     {
+      "doc": "NL89",
+      "page": "5-6",
+      "quote": "Toelaatbaar totaal gewicht 225 kg"
+     }
+    ],
+    "verification": "agrees across 2 sources: L85, NL89",
+    "check": {
+     "status": "corrected",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "L85 \"NAJVEĆA UKUPNA DOZVOLJENA TEŽINA 220 kg\" (BT 50); NL89 \"Toelaatbaar totaal gewicht 225 kg\" appears in the ATX and NTX panels only - the AT-50 panel (p4) has no such line"
+    }
+   },
+   {
+    "item": "NL type approval numbers",
+    "value": "AT-50 K 0012, ATX K 0013, NTX K 0018",
+    "unit": "",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "NL89",
+     "page": "4-6",
+     "quote": "Rijkskeurnummer K 0012 / K 0013 / K 0018"
+    },
+    "kind": "oem-brochure",
+    "applies": "NL versions",
+    "verified": true,
+    "verification": "read from scan image; single source",
+    "check": {
+     "status": "verified",
+     "by": "verify-bt50_ctx 2026-12-17",
+     "note": "NL89 tech panels \"Rijkskeurnummer K 0012 / K 0013 / K 0018\""
+    }
+   }
+  ]
+ },
+ "totals": {
+  "rows": 173,
+  "verifiedTrue": 136,
+  "checkedByVerifyPass": 158,
+  "correctedByVerifyPass": 14
+ }
+}

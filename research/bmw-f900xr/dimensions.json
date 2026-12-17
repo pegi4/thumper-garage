@@ -1,0 +1,2490 @@
+{
+ "bike": "BMW F 900 XR (K84) MY2020-2027",
+ "notes": [
+  "Coordinates: metres, +X forward, +Y up, +Z rider right; rear axle x=0, ground y=0 (DATA-MODEL.md).",
+  "OEM rows are copied from service-data.json, whose quotes were machine-verified in the extracted PDF text.",
+  "sideview2025.* are photo estimates of the 2025 model (P90579160). For 2020-24 use the same hard points except fork/wheels (geometry very similar).",
+  "Chassis geometry (verify pass 2026-12-17): model with head angle 65 +/-1 deg (chassis.head_angle_model), offset 31 mm, trail 105 mm for both generations; wheelbase 1521 (2020-24) and 1535 (2025+). PK2019 60.5 deg is rejected (see VERIFICATION.md)."
+ ],
+ "entries": [
+  {
+   "key": "vehicle.length",
+   "component": "vehicle",
+   "value": 2160,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.229: \"Length of motorcycle 2160 mm, over rear wheel\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Length over rear wheel\": quote found on pdf page 229 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "vehicle.length_lowered",
+   "component": "vehicle",
+   "value": 2150,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.229: \"2150 mm, over rear wheel\"; applies: MY2020-2024 low-slung OE"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Length, lowered\": quote found on pdf page 229 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "vehicle.height_windscreen_2020_24",
+   "component": "vehicle",
+   "value": [
+    1320,
+    1420
+   ],
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.229: \"Height of motorcycle 1320...1420 mm, over windscreen, at DIN unladen weight\"; range = windscreen positions; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Height over windscreen (2020-2024)\": quote found on pdf page 229 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "vehicle.height_wo_mirrors_2025",
+   "component": "vehicle",
+   "value": 1416,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0R01_RM_1124_01.pdf",
+    "note": "RM-0R01-1124 pdf p.235: \"Height of motorcycle 1416 mm, without mirrors, at DIN unladen weight\"; applies: MY2025+"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Height without mirrors (2025+)\": quote found on pdf page 235 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "vehicle.width_hand_lever_2020_24",
+   "component": "vehicle",
+   "value": 860,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.229: \"Width of motorcycle 860 mm, using the hand lever\"; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Width with hand lever (2020-2024)\": quote found on pdf page 229 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "vehicle.width_hand_protectors_2025",
+   "component": "vehicle",
+   "value": 920,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0R01_RM_1124_01.pdf",
+    "note": "RM-0R01-1124 pdf p.235: \"Width of motorcycle 920 mm, with hand protectors\"; applies: MY2025+"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Width with hand protectors (2025+)\": quote found on pdf page 235 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "vehicle.width_with_cases",
+   "component": "vehicle",
+   "value": 1000,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_0321_01.pdf",
+    "note": "RM-0K21-0321 pdf p.236: \"with caseOA 1000 mm\"; applies: MY2021-2024 accessory cases"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Width with cases (OA)\": quote found on pdf page 236 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "vehicle.seat_height_2020_24",
+   "component": "seat",
+   "value": 825,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.229: \"Height of rider's seat 825 mm, without rider, at DIN unladen weight\"; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Seat height (2020-2024)\": quote found on pdf page 229 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "vehicle.seat_height_2025",
+   "component": "seat",
+   "value": 820,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0R01_RM_1124_01.pdf",
+    "note": "RM-0R01-1124 pdf p.235: \"Height of rider's seat 820 mm, without rider, at DIN unladen weight\"; applies: MY2025+"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Seat height (2025+)\": quote found on pdf page 235 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "vehicle.seat_height_low_seat",
+   "component": "seat",
+   "value": 795,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.229: \"795 mm, without rider, at DIN unladen weight\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Seat height, low seat OE\": quote found on pdf page 229 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "vehicle.seat_height_lowered",
+   "component": "seat",
+   "value": 775,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.229: \"with low-slungOE 775 mm, without rider, at DIN unladen weight\" (2020-24: lowered suspension with standard seat). RM-0R01-1124 pdf p.235: 775 mm is listed for \"with low-slungOE with seat, lowOE\" (2025+: lowered suspension AND low seat)"
+   },
+   "verified": true,
+   "verification": "both quotes re-read on the cited pages [verify pass 2026-12-17]; applicability corrected"
+  },
+  {
+   "key": "vehicle.seat_height_high_2025",
+   "component": "seat",
+   "value": 845,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0R01_RM_1124_01.pdf",
+    "note": "RM-0R01-1124 pdf p.235: \"845 mm, without rider, at DIN unladen weight\"; applies: MY2025+"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Seat height, high seat OE (2025+)\": quote found on pdf page 235 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "vehicle.inside_leg_arc_2020_24",
+   "component": "seat",
+   "value": 1840,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.229: \"Rider's inside-leg arc, heel to heel 1840 mm\"; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Inside-leg arc (2020-2024)\": quote found on pdf page 229 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "vehicle.inside_leg_arc_2025",
+   "component": "seat",
+   "value": 1830,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0R01_RM_1124_01.pdf",
+    "note": "RM-0R01-1124 pdf p.235: \"Rider's inside-leg arc, heel to heel 1830 mm\"; applies: MY2025+"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Inside-leg arc (2025+)\": quote found on pdf page 235 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "vehicle.mass_kerb_2020_24",
+   "component": "vehicle",
+   "value": 219,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.230: \"Vehicle kerb weight 219 kg, DIN unladen weight, ready for road, 90 % load of fuel\"; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Kerb weight DIN, 90 % fuel (2020-2024)\": quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows); 112 + 107 = 219 kg wheel-load sum checks"
+  },
+  {
+   "key": "vehicle.mass_kerb_2025",
+   "component": "vehicle",
+   "value": 216,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0R01_RM_1124_01.pdf",
+    "note": "RM-0R01-1124 pdf p.236: \"Vehicle kerb weight 216 kg, DIN unladen weight, ready for road, 90 % load of fuel\"; applies: MY2025+"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Kerb weight DIN, 90 % fuel (2025+)\": quote found on pdf page 236 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "vehicle.wheel_load_front",
+   "component": "vehicle",
+   "value": 112,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.230: \"Wheel load, front, at unladen weight 112 kg\"; applies: MY2020-2022"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Front wheel load, unladen\": quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "vehicle.wheel_load_rear",
+   "component": "vehicle",
+   "value": 107,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.230: \"Wheel load, rear, at unladen weight 107 kg\"; applies: MY2020-2022"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Rear wheel load, unladen\": quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "vehicle.gvw",
+   "component": "vehicle",
+   "value": 438,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.230: \"Permissible gross vehicle weight 438 kg\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Permissible gross weight\": quote found on pdf page 230 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "fuel.tank_capacity",
+   "component": "fuel tank",
+   "value": 15.5,
+   "unit": "l",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.137: \"Fuel tank capacity approx. 15.5 l\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Fuel tank capacity\": quote found on pdf page 137 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "fuel.tank_mass",
+   "component": "fuel tank",
+   "value": 2.8,
+   "unit": "kg",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2019 pdf p.14: \"The XR tank weighs only 2.8 kg\"; applies: MY2020+"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Plastic fuel tank mass\": quote found on pdf page 14 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "chassis.wheelbase_2020_24",
+   "component": "chassis",
+   "value": 1521,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2019 pdf p.15: \"Wheelbase 1 526 mm 1 518 mm 1 521 mm\"; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Wheelbase (2019 kit)\": quote found on pdf page 15 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "chassis.wheelbase_2025",
+   "component": "chassis",
+   "value": 1535,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://press.bmwgroup.com/global/article/detail/T0446319EN/bmw-motorrad-presents-the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2024 pdf p.18: \"Wheelbase mm 1,514 1,535\"; applies: MY2025+"
+   },
+   "verified": true,
+   "verification": "quote re-found on PK2024 pdf p.18 [verify pass 2026-12-17]. Best-supported 2025+ value: matches 1000ps.com (1535), motorcyclespecs.co.za (1534) and the photo (1531-1541)."
+  },
+  {
+   "key": "chassis.head_angle_2020_24",
+   "component": "chassis",
+   "value": 60.5,
+   "unit": "deg",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2019 pdf p.38: \"Steering head angle ° 60.5\"; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "quote re-found on PK2019 pdf p.38 and in the p.15 table (F 900 R and XR both 60.5) [verify pass 2026-12-17]. VALUE DISPUTED: with BMW's own offsets/trails (R 23 mm/114.3 mm, XR 31 mm/105.2 mm) and the nominal 120/70 ZR17 radius both bikes solve to a head angle of 65.0 deg, not 60.5; both studio photos show the fork front edge at ~24 deg from vertical; PK2024 gives 64. Treat 60.5 as a press-kit error or a different convention. Do not model with it; use chassis.head_angle_model.",
+   "modellingUse": "do not use; see chassis.head_angle_model"
+  },
+  {
+   "key": "chassis.head_angle_2025",
+   "component": "chassis",
+   "value": 64,
+   "unit": "deg",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://press.bmwgroup.com/global/article/detail/T0446319EN/bmw-motorrad-presents-the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2024 pdf p.18: \"Steering head angle ° 64\"; applies: MY2025+"
+   },
+   "verified": true,
+   "verification": "quote re-found on PK2024 pdf p.18 [verify pass 2026-12-17]; the same value (64 deg, trail 105 mm) is on 1000ps.com and motorradundreisen.de for MY2025-27 (fetched 2026-12-17). Consistent with the photo (fork ~24-25.6 deg from vertical)."
+  },
+  {
+   "key": "chassis.fork_offset_2020_24",
+   "component": "chassis",
+   "value": 31,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2019 pdf p.15: \"Fork offset 42.5 mm 23 mm 31 mm\"; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Fork offset (2019 kit)\": quote found on pdf page 15 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "chassis.trail_2020_24",
+   "component": "chassis",
+   "value": 105.2,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2019 pdf p.38: \"Wheel castor mm 114.3 105.2\"; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Trail (castor) 2019 kit\": quote found on pdf page 38 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "chassis.trail_2025",
+   "component": "chassis",
+   "value": 105,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://press.bmwgroup.com/global/article/detail/T0446319EN/bmw-motorrad-presents-the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2024 pdf p.18: \"Wheel castor mm 114 105\"; applies: MY2025+"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Trail (castor) 2024 kit\": quote found on pdf page 18 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "chassis.travel_front",
+   "component": "suspension",
+   "value": 170,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.223: \"Spring travel, front 170 mm, at front wheel\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Front wheel travel\": quote found on pdf page 223 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "chassis.travel_rear",
+   "component": "suspension",
+   "value": 172,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.224: \"Spring travel at rear wheel 172 mm, at rear wheel\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Rear wheel travel\": quote found on pdf page 224 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "chassis.travel_front_lowered",
+   "component": "suspension",
+   "value": 150,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.223: \"150 mm, at front wheel\"; applies: low-slung OE"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Front wheel travel, lowered\": quote found on pdf page 223 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "chassis.travel_rear_lowered",
+   "component": "suspension",
+   "value": 152,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.224: \"152 mm, at rear wheel\"; applies: low-slung OE"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Rear wheel travel, lowered\": quote found on pdf page 224 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "fork.tube_diameter",
+   "component": "front fork",
+   "value": 43,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2019 pdf p.38: \"USD telescopic fork Ø 43 mm\"; USD; 2020-24 non-adjustable (gold or black tubes per style), 2025+ adjustable; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Fork tube diameter\": quote found on pdf page 38 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "chassis.geometry_check.offset_for_trail105_at_60.5",
+   "component": "chassis",
+   "value": 56.1,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "total fork offset that gives 105.2 mm trail with R = 299.9 mm (nominal 120/70 ZR17) at head angle 60.5 deg (from horizontal): d = R sin(eps) - t cos(eps). BMW states offset 31 mm (PK2019) -> 60.5 deg/31 mm/105.2 mm are mutually inconsistent (60.5 deg would give ~134 mm trail). Photo of 2025 bike: fork ~27.6 deg from vertical (= 62.4 deg)."
+   },
+   "verified": true,
+   "verification": "computed by build_dimensions.py"
+  },
+  {
+   "key": "chassis.geometry_check.offset_for_trail105_at_62.4",
+   "component": "chassis",
+   "value": 45.7,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "total fork offset that gives 105.2 mm trail with R = 299.9 mm (nominal 120/70 ZR17) at head angle 62.4 deg (from horizontal): d = R sin(eps) - t cos(eps). BMW states offset 31 mm (PK2019) -> 60.5 deg/31 mm/105.2 mm are mutually inconsistent (60.5 deg would give ~134 mm trail). Photo of 2025 bike: fork ~27.6 deg from vertical (= 62.4 deg)."
+   },
+   "verified": true,
+   "verification": "computed by build_dimensions.py; arithmetic re-checked [verify pass 2026-12-17]. NOTE: the 62.4 deg photo angle in the source note was not reproduced (re-measured ~65 deg, see chassis.fork_angle_photo_2025)"
+  },
+  {
+   "key": "chassis.geometry_check.offset_for_trail105_at_64.0",
+   "component": "chassis",
+   "value": 36.9,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "total fork offset that gives 105.2 mm trail with R = 299.9 mm (nominal 120/70 ZR17) at head angle 64.0 deg (from horizontal): d = R sin(eps) - t cos(eps). BMW states offset 31 mm (PK2019) -> 60.5 deg/31 mm/105.2 mm are mutually inconsistent (60.5 deg would give ~134 mm trail). Photo of 2025 bike: fork ~27.6 deg from vertical (= 62.4 deg)."
+   },
+   "verified": true,
+   "verification": "computed by build_dimensions.py"
+  },
+  {
+   "key": "chassis.wheelbase_photo_2025",
+   "component": "chassis",
+   "value": 1531,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "axle distance on calibrated studio photo P90579160 (2025 model); scale from nominal tyre ODs"
+   },
+   "verified": false,
+   "verification": "circle fits sd < 1 px. verify pass 2026-12-17: tyre-to-tyre length on the same scale is 2146 mm vs RM 2160 mm (-0.65 %); rescaled to 2160 the wheelbase would be 1541 mm. Photo range 1531-1541 supports PK2024 1535, not 1523.",
+   "tol": 10
+  },
+  {
+   "key": "chassis.wheelbase_secondary_2025",
+   "component": "chassis",
+   "value": 1523,
+   "unit": "mm",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.motorradundreisen.de/motorraddatenbank/bmw/f-900-xr-11334.html",
+    "note": "motorradundreisen.de model database (secondary, press-derived)"
+   },
+   "verified": false,
+   "verification": "page re-fetched 2026-12-17: \"1.523 mm\" for MY2025-2027 and \"1.521 mm\" for MY2020-2024 (also 60,5 deg / 105 mm for 2020-24, 64 deg / 105 mm for 2025+). Conflicts with PK2024 1535 (also 1000ps.com 1535; motorcyclespecs.co.za 1534) and with the photo. Do not use."
+  },
+  {
+   "key": "chassis.fork_angle_photo_2025",
+   "component": "chassis",
+   "value": 65.2,
+   "unit": "deg",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 (2025, RH): front edge of the RH fork outer tube against the white background, image rows 1413-1553, 24.0 deg from vertical (two sub-windows both 24.0); front edge of the RH fork leg against the red mudguard, rows 1613-1812, 25.6 deg (residual sd 0.35 px). Mean 24.8 deg from vertical = 65.2 deg from horizontal. Cross-check on P90373128 (2020, gold tube): front edge 23.8-24.3 deg (sd 0.3 px)."
+   },
+   "verified": false,
+   "verification": "re-measured in verify pass 2026-12-17. The earlier value 62.4 deg (27.6 deg from vertical, rows 1455-1545) was NOT reproduced on either photo. Tube taper and render perspective not modelled -> tol 1.5 deg.",
+   "tol": 1.5
+  },
+  {
+   "key": "wheel.front_rim",
+   "component": "front wheel",
+   "value": "3.50x17",
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.226: \"Front-wheel rim size 3.50\" x 17\"\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Front rim\": quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "wheel.rear_rim",
+   "component": "rear wheel",
+   "value": "5.50x17",
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.226: \"Rear wheel rim size 5.50\" x 17\"\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Rear rim\": quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "tyre.front",
+   "component": "front tyre",
+   "value": "120/70 ZR17",
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.226: \"Tyre designation, front 120/70 ZR 17\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Front tyre\": quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "tyre.rear",
+   "component": "rear tyre",
+   "value": "180/55 ZR17",
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.226: \"Tyre designation, rear 180/55 ZR 17\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Rear tyre\": quote found on pdf page 226 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "wheel.bead_seat_diameter",
+   "component": "wheels",
+   "value": 431.8,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "17 in x 25.4"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "wheel.front_rim_width",
+   "component": "front wheel",
+   "value": 88.9,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "3.50 in x 25.4"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "wheel.rear_rim_width",
+   "component": "rear wheel",
+   "value": 139.7,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "5.50 in x 25.4"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "tyre.front_od_nominal",
+   "component": "front tyre",
+   "value": 599.8,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "431.8 + 2 x 0.70 x 120 (ETRTO nominal; real tyres +/-1 %)"
+   },
+   "verified": true,
+   "verification": "arithmetic",
+   "tol": 6
+  },
+  {
+   "key": "tyre.rear_od_nominal",
+   "component": "rear tyre",
+   "value": 629.8,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "431.8 + 2 x 0.55 x 180"
+   },
+   "verified": true,
+   "verification": "arithmetic",
+   "tol": 6
+  },
+  {
+   "key": "tyre.front_width_nominal",
+   "component": "front tyre",
+   "value": 120,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": null,
+    "note": "section width from designation 120/70 ZR17"
+   },
+   "verified": true,
+   "verification": "see tyre.front"
+  },
+  {
+   "key": "tyre.rear_width_nominal",
+   "component": "rear tyre",
+   "value": 180,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": null,
+    "note": "section width from designation 180/55 ZR17"
+   },
+   "verified": true,
+   "verification": "see tyre.rear"
+  },
+  {
+   "key": "brake.front_disc_od",
+   "component": "front brake",
+   "value": 320,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": null,
+    "note": "twin floating discs, 4-piston radial calipers"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Front brake\"",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "brake.rear_disc_od",
+   "component": "rear brake",
+   "value": 265,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": null,
+    "note": "single disc, 1-piston floating caliper"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Rear brake\"",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "brake.front_disc_thickness",
+   "component": "front brake",
+   "value": 4.5,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.224: \"Brake disc thickness, front 4.5 mm, When new\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Front disc thickness new\": quote found on pdf page 224 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "brake.rear_disc_thickness",
+   "component": "rear brake",
+   "value": 5.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.225: \"Brake disc thickness, rear 5.0 mm, When new\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Rear disc thickness new\": quote found on pdf page 225 by build_service_data.py [2026-12-17]"
+  },
+  {
+   "key": "wheel.front_bearing",
+   "component": "front wheel",
+   "value": "25x47",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": null,
+    "note": "fiche 36_2476 ref 05 Grooved ball bearing 25X47 (qty 2) -> front axle 25 mm"
+   },
+   "verified": true,
+   "verification": "catalogue size string re-found in parts.json / cached dealer HTML [verify pass 2026-12-17]. The journal/axle diameter is an interpretation of the shell/bearing size code, not a stated dimension."
+  },
+  {
+   "key": "engine.bore",
+   "component": "engine",
+   "value": 86,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.220: \"Cylinder bore 86 mm\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Bore\": quote found on pdf page 220 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.stroke",
+   "component": "engine",
+   "value": 77,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.220: \"Piston stroke 77 mm\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Stroke\": quote found on pdf page 220 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.displacement",
+   "component": "engine",
+   "value": 895,
+   "unit": "cm3",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.220: \"Displacement 895 cm3\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Displacement\": quote found on pdf page 220 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.compression_ratio",
+   "component": "engine",
+   "value": 13.1,
+   "unit": ":1",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.220: \"Compression ratio 13.1:1\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Compression ratio\": quote found on pdf page 220 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.valve_inlet",
+   "component": "engine",
+   "value": 33.5,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2019 pdf p.37: \"Ø intake/outlet mm 33.5/27.2\"; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Intake valve head diameter\": quote found on pdf page 37 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.valve_exhaust",
+   "component": "engine",
+   "value": 27.2,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2019 pdf p.37: \"Ø intake/outlet mm 33.5/27.2\"; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Exhaust valve head diameter\": quote found on pdf page 37 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.throttle_diameter",
+   "component": "intake",
+   "value": 48,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2019 pdf p.37: \"Ø throttle valve mm 48\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Throttle valve diameter\": quote found on pdf page 37 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.crankpin_offset",
+   "component": "engine",
+   "value": 90,
+   "unit": "deg",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2019 pdf p.10: \"a crankshaft with 90 degree offset crankpins\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Crankpin offset\": quote found on pdf page 10 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.firing_interval",
+   "component": "engine",
+   "value": "270/450",
+   "unit": "deg crank",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://www.press.bmwgroup.com/global/article/detail/T0301997EN/the-new-bmw-f-900-r-and-f-900-xr",
+    "note": "PK2019 pdf p.4: \"an ignition distance of 270/450 degrees\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Firing interval\": quote found on pdf page 4 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.rpm_max_2020_24",
+   "component": "engine",
+   "value": 9000,
+   "unit": "rpm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.155: \"Maximum engine speed max 9000 min-1\"; applies: MY2020-2024"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Maximum engine speed (2020-2024)\": quote found on pdf page 155 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.rpm_max_2025",
+   "component": "engine",
+   "value": 9250,
+   "unit": "rpm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0R01_RM_1124_01.pdf",
+    "note": "RM-0R01-1124 pdf p.157: \"Maximum engine speed max. 9250 min-1\"; applies: MY2025+"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Maximum engine speed (2025+)\": quote found on pdf page 157 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.rpm_idle",
+   "component": "engine",
+   "value": 1250,
+   "unit": "rpm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.155: \"Idle speed 1250±50 min-1\"; +/-50; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Idle speed\": quote found on pdf page 155 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "engine.main_bearing_journal",
+   "component": "crankshaft",
+   "value": 38,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": null,
+    "note": "fiche 11_6698 main bearing shells \"D38X2\" (journal Ø, nominal)"
+   },
+   "verified": true,
+   "verification": "catalogue size string re-found in parts.json / cached dealer HTML [verify pass 2026-12-17]. The journal/axle diameter is an interpretation of the shell/bearing size code, not a stated dimension."
+  },
+  {
+   "key": "engine.big_end_journal",
+   "component": "connecting rod",
+   "value": 42,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": null,
+    "note": "fiche 11_6699 con-rod bearing \"D42X1.5\""
+   },
+   "verified": true,
+   "verification": "catalogue size string re-found in parts.json / cached dealer HTML [verify pass 2026-12-17]. The journal/axle diameter is an interpretation of the shell/bearing size code, not a stated dimension."
+  },
+  {
+   "key": "engine.balancer_bearing",
+   "component": "balance shafts",
+   "value": 24,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": null,
+    "note": "fiche 11_6758 bearing shells \"D=24\" (two balance shafts; con-rod bolt also listed in this diagram)"
+   },
+   "verified": true,
+   "verification": "catalogue size string re-found in parts.json / cached dealer HTML [verify pass 2026-12-17]. The journal/axle diameter is an interpretation of the shell/bearing size code, not a stated dimension."
+  },
+  {
+   "key": "engine.conrod_bolt",
+   "component": "connecting rod",
+   "value": "M9x1x47",
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": null,
+    "note": "fiche 11_6699"
+   },
+   "verified": true,
+   "verification": "parts.json"
+  },
+  {
+   "key": "engine.displacement_per_cyl",
+   "component": "engine",
+   "value": 447.3,
+   "unit": "cm3",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "pi/4 x 8.6^2 x 7.7 (2 cyl = 894.6 cm3, matches 895)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "engine.bore_stroke_ratio",
+   "component": "engine",
+   "value": 1.117,
+   "unit": null,
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "86/77"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "engine.clearance_volume_per_cyl",
+   "component": "engine",
+   "value": 37.0,
+   "unit": "cm3",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "Vd/(CR-1)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "engine.mean_piston_speed_1250",
+   "component": "engine",
+   "value": 3.21,
+   "unit": "m/s",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "2 x stroke x rpm/60"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "engine.mean_piston_speed_6500",
+   "component": "engine",
+   "value": 16.68,
+   "unit": "m/s",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "2 x stroke x rpm/60"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "engine.mean_piston_speed_8500",
+   "component": "engine",
+   "value": 21.82,
+   "unit": "m/s",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "2 x stroke x rpm/60"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "engine.mean_piston_speed_9000",
+   "component": "engine",
+   "value": 23.1,
+   "unit": "m/s",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "2 x stroke x rpm/60"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "engine.mean_piston_speed_9250",
+   "component": "engine",
+   "value": 23.74,
+   "unit": "m/s",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "2 x stroke x rpm/60"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.cycle_freq_1250",
+   "component": "sound",
+   "value": 10.42,
+   "unit": "Hz",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "half engine order (720-deg cycle) = rpm/120; dominant \"lope\" fundamental of the 270/450 twin"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.mean_firing_freq_1250",
+   "component": "sound",
+   "value": 20.83,
+   "unit": "Hz",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "2 firings per 720 deg = rpm/60 (1st engine order)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.firing_gaps_ms_1250",
+   "component": "sound",
+   "value": [
+    36.0,
+    60.0
+   ],
+   "unit": "ms",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "270 and 450 deg at rpm: t = deg/(6 x rpm)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.cycle_freq_3000",
+   "component": "sound",
+   "value": 25.0,
+   "unit": "Hz",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "half engine order (720-deg cycle) = rpm/120; dominant \"lope\" fundamental of the 270/450 twin"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.mean_firing_freq_3000",
+   "component": "sound",
+   "value": 50.0,
+   "unit": "Hz",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "2 firings per 720 deg = rpm/60 (1st engine order)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.firing_gaps_ms_3000",
+   "component": "sound",
+   "value": [
+    15.0,
+    25.0
+   ],
+   "unit": "ms",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "270 and 450 deg at rpm: t = deg/(6 x rpm)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.cycle_freq_6500",
+   "component": "sound",
+   "value": 54.17,
+   "unit": "Hz",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "half engine order (720-deg cycle) = rpm/120; dominant \"lope\" fundamental of the 270/450 twin"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.mean_firing_freq_6500",
+   "component": "sound",
+   "value": 108.33,
+   "unit": "Hz",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "2 firings per 720 deg = rpm/60 (1st engine order)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.firing_gaps_ms_6500",
+   "component": "sound",
+   "value": [
+    6.92,
+    11.54
+   ],
+   "unit": "ms",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "270 and 450 deg at rpm: t = deg/(6 x rpm)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.cycle_freq_9000",
+   "component": "sound",
+   "value": 75.0,
+   "unit": "Hz",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "half engine order (720-deg cycle) = rpm/120; dominant \"lope\" fundamental of the 270/450 twin"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.mean_firing_freq_9000",
+   "component": "sound",
+   "value": 150.0,
+   "unit": "Hz",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "2 firings per 720 deg = rpm/60 (1st engine order)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.firing_gaps_ms_9000",
+   "component": "sound",
+   "value": [
+    5.0,
+    8.33
+   ],
+   "unit": "ms",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "270 and 450 deg at rpm: t = deg/(6 x rpm)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.cycle_freq_9250",
+   "component": "sound",
+   "value": 77.08,
+   "unit": "Hz",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "half engine order (720-deg cycle) = rpm/120; dominant \"lope\" fundamental of the 270/450 twin"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.mean_firing_freq_9250",
+   "component": "sound",
+   "value": 154.17,
+   "unit": "Hz",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "2 firings per 720 deg = rpm/60 (1st engine order)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "sound.firing_gaps_ms_9250",
+   "component": "sound",
+   "value": [
+    4.86,
+    8.11
+   ],
+   "unit": "ms",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "270 and 450 deg at rpm: t = deg/(6 x rpm)"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "engine.curve_3000rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 24.2,
+    "Nm": 76.9
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_3500rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 28.5,
+    "Nm": 78.0
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_4000rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 34.2,
+    "Nm": 81.7
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_4500rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 40.9,
+    "Nm": 87.1
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_5000rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 46.4,
+    "Nm": 88.9
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_5500rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 51.7,
+    "Nm": 90.1
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_6000rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 55.5,
+    "Nm": 89.0
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_6500rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 62.4,
+    "Nm": 92.0
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_7000rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 66.5,
+    "Nm": 90.9
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_7500rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 69.9,
+    "Nm": 89.2
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_8000rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 75.1,
+    "Nm": 89.9
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_8500rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 76.9,
+    "Nm": 86.7
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "engine.curve_9000rpm",
+   "component": "engine output (2020-2024, EU 77 kW)",
+   "value": {
+    "kW": 74.5,
+    "Nm": 79.2
+   },
+   "unit": "kW / Nm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "digitised from PK2019 p.36 chart (references/power-torque-presskit2019-digitised.json)"
+   },
+   "verified": true,
+   "verification": "calibrated against gridlines; peaks 76.9 kW @ 8438, 92.0 Nm @ 6506 match spec; max |P - T*omega| 0.4 kW; spot-read off pages/presskit2019-EN-p36 at 3000/6000/6500/9000 rpm within 0.5 Nm/0.4 kW, P = T*omega holds within 0.4 kW [verify pass 2026-12-17]",
+   "tol": {
+    "kW": 0.4,
+    "Nm": 0.5,
+    "rpm": 25
+   },
+   "applies": "MY2020-2024 (A24A09A, 77 kW/92 Nm). MY2025+ has 93 Nm @ 6750 rpm (RM 0R01): curve not published"
+  },
+  {
+   "key": "drive.primary_ratio",
+   "component": "transmission",
+   "value": 1.821,
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.222: \"1.821, Primary transmission ratio\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Primary ratio\": quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "drive.gear_1",
+   "component": "transmission",
+   "value": 2.833,
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.222: \"1:2.833, 1st gear\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Gear 1 ratio\": quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "drive.gear_2",
+   "component": "transmission",
+   "value": 2.067,
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.222: \"1:2.067, 2nd gear\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Gear 2 ratio\": quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "drive.gear_3",
+   "component": "transmission",
+   "value": 1.6,
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.222: \"1:1.600, 3rd gear\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Gear 3 ratio\": quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "drive.gear_4",
+   "component": "transmission",
+   "value": 1.308,
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.222: \"1:1.308, 4th gear\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Gear 4 ratio\": quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "drive.gear_5",
+   "component": "transmission",
+   "value": 1.103,
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.222: \"1:1.103, 5th gear\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Gear 5 ratio\": quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "drive.gear_6",
+   "component": "transmission",
+   "value": 0.968,
+   "unit": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.222: \"1:0.968, 6th gear\"; applies: all"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Gear 6 ratio\": quote found on pdf page 222 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "drive.final_sprockets",
+   "component": "final drive",
+   "value": "17/44",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://manuals.bmw-motorrad.com/manuals/BA-Extern/IN/BA-INTERNET-COM/PDF/F_0K21_RM_1119_01.pdf",
+    "note": "RM-0K21-1119 pdf p.223: \"Final drive, number of teeth (Pinion / sprocket) 17/44\"; applies: MY2020-2022 manuals"
+   },
+   "verified": true,
+   "verification": "service-data.json row \"Final drive sprockets\": quote found on pdf page 223 by build_service_data.py [2026-12-17]",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "drive.chain_links",
+   "component": "final drive",
+   "value": 122,
+   "unit": "links",
+   "source": {
+    "type": "oem-manual",
+    "url": null,
+    "note": "fiche 33_2083 ref 01 Chain \"122\" / M Endurance chain \"122GL\""
+   },
+   "verified": true,
+   "verification": "parts.json",
+   "adversarialCheck": "verify pass 2026-12-17: live page bobsmotorcycles.com .../33/33_2083/ re-fetched: \"Chain 122\", \"M Endurance chain 122GL\", \"Sprocket Z=44\""
+  },
+  {
+   "key": "drive.chain_pitch",
+   "component": "final drive",
+   "value": 15.875,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "525 chain assumed (5/8 in pitch) - pitch not stated in public BMW documents; RM wear limit 144 mm is quoted for \"10 rivets\""
+   },
+   "verified": false,
+   "verification": "unverified assumption",
+   "tol": 0
+  },
+  {
+   "key": "drive.overall_1",
+   "component": "transmission",
+   "value": 13.352,
+   "unit": ":1",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "1.821 x 2.833 x 44/17"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "drive.kmh_per_1000rpm_1",
+   "component": "transmission",
+   "value": 8.62,
+   "unit": "km/h",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "rolling circumference = pi x 629.8 mm x 0.97 (dynamic radius factor assumed)"
+   },
+   "verified": false,
+   "verification": "arithmetic; 3 % tyre uncertainty",
+   "tol": 0.03
+  },
+  {
+   "key": "drive.overall_2",
+   "component": "transmission",
+   "value": 9.742,
+   "unit": ":1",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "1.821 x 2.067 x 44/17"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "drive.kmh_per_1000rpm_2",
+   "component": "transmission",
+   "value": 11.82,
+   "unit": "km/h",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "rolling circumference = pi x 629.8 mm x 0.97 (dynamic radius factor assumed)"
+   },
+   "verified": false,
+   "verification": "arithmetic; 3 % tyre uncertainty",
+   "tol": 0.03
+  },
+  {
+   "key": "drive.overall_3",
+   "component": "transmission",
+   "value": 7.541,
+   "unit": ":1",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "1.821 x 1.6 x 44/17"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "drive.kmh_per_1000rpm_3",
+   "component": "transmission",
+   "value": 15.27,
+   "unit": "km/h",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "rolling circumference = pi x 629.8 mm x 0.97 (dynamic radius factor assumed)"
+   },
+   "verified": false,
+   "verification": "arithmetic; 3 % tyre uncertainty",
+   "tol": 0.03
+  },
+  {
+   "key": "drive.overall_4",
+   "component": "transmission",
+   "value": 6.165,
+   "unit": ":1",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "1.821 x 1.308 x 44/17"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "drive.kmh_per_1000rpm_4",
+   "component": "transmission",
+   "value": 18.68,
+   "unit": "km/h",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "rolling circumference = pi x 629.8 mm x 0.97 (dynamic radius factor assumed)"
+   },
+   "verified": false,
+   "verification": "arithmetic; 3 % tyre uncertainty",
+   "tol": 0.03
+  },
+  {
+   "key": "drive.overall_5",
+   "component": "transmission",
+   "value": 5.199,
+   "unit": ":1",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "1.821 x 1.103 x 44/17"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "drive.kmh_per_1000rpm_5",
+   "component": "transmission",
+   "value": 22.15,
+   "unit": "km/h",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "rolling circumference = pi x 629.8 mm x 0.97 (dynamic radius factor assumed)"
+   },
+   "verified": false,
+   "verification": "arithmetic; 3 % tyre uncertainty",
+   "tol": 0.03
+  },
+  {
+   "key": "drive.overall_6",
+   "component": "transmission",
+   "value": 4.562,
+   "unit": ":1",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "1.821 x 0.968 x 44/17"
+   },
+   "verified": true,
+   "verification": "arithmetic"
+  },
+  {
+   "key": "drive.kmh_per_1000rpm_6",
+   "component": "transmission",
+   "value": 25.24,
+   "unit": "km/h",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "rolling circumference = pi x 629.8 mm x 0.97 (dynamic radius factor assumed)"
+   },
+   "verified": false,
+   "verification": "arithmetic; 3 % tyre uncertainty",
+   "tol": 0.03
+  },
+  {
+   "key": "sideview2025.rear_axle",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.0,
+    0.3153
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, circle fit"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.005
+  },
+  {
+   "key": "sideview2025.front_axle",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    1.5309,
+    0.2995
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, circle fit"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.02
+  },
+  {
+   "key": "sideview2025.front_tyre_front_extreme",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    1.8294,
+    0.2995
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, front axle + fitted radius"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.023
+  },
+  {
+   "key": "sideview2025.rear_tyre_rear_extreme",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    -0.3164,
+    0.3153
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, rear axle - fitted radius"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.008
+  },
+  {
+   "key": "sideview2025.swingarm_pivot_est",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.5901,
+    0.3531
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, round boss with dark centre inside the silver footrest-plate casting, assumed pivot shaft end"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.02
+  },
+  {
+   "key": "sideview2025.silencer_outlet_end_cap_centre",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.0402,
+    0.4113
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, dark faceted end cap at rear-upper end of silencer, right side"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.022
+  },
+  {
+   "key": "sideview2025.silencer_body_rear_upper_corner",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.1203,
+    0.4441
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, silver body upper edge at end-cap joint"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.016
+  },
+  {
+   "key": "sideview2025.silencer_body_front_lower",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.5427,
+    0.1601
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, front-lower end of silver silencer body where it meets the under-engine pre-silencer"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.02
+  },
+  {
+   "key": "sideview2025.pre_silencer_box_rear",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.7466,
+    0.1928
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, silver under-engine box (pre-silencer/catalyst housing), rear end"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.022
+  },
+  {
+   "key": "sideview2025.pre_silencer_box_front",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    1.0015,
+    0.1928
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, same, front end"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.025
+  },
+  {
+   "key": "sideview2025.header_lowest_bend",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    1.1545,
+    0.2256
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, front headers turn rearward"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.022
+  },
+  {
+   "key": "sideview2025.header_front_vertical_run_top",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    1.1836,
+    0.4405
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, headers leave the exhaust ports (front of cylinder head), visible below fairing"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.026
+  },
+  {
+   "key": "sideview2025.clutch_cover_centre_RH",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.8049,
+    0.3822
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, large round cover with BMW logo (RH)"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.019
+  },
+  {
+   "key": "sideview2025.water_pump_cover_centre_RH",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.987,
+    0.3531
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, smaller round cover ahead of clutch cover"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.021
+  },
+  {
+   "key": "sideview2025.seat_lowest_point_top_surface",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.5136,
+    0.8155
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, rider seat"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.016
+  },
+  {
+   "key": "sideview2025.tank_top",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.783,
+    1.0122
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, highest point of tank/cover"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.019
+  },
+  {
+   "key": "sideview2025.hand_guard_outer_end",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.7175,
+    1.0886
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, hand protector end (std from 2025)"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.022
+  },
+  {
+   "key": "sideview2025.mirror_top",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    0.7794,
+    1.318
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, RH mirror top"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.019
+  },
+  {
+   "key": "sideview2025.windscreen_top",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    1.2564,
+    1.3545
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, standard screen, low position as photographed"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.023
+  },
+  {
+   "key": "sideview2025.fairing_nose_front",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    1.5186,
+    0.8265
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, front fairing tip / headlight"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.026
+  },
+  {
+   "key": "sideview2025.front_fender_front_tip",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    1.6206,
+    0.4914
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, beak of front mudguard"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.031
+  },
+  {
+   "key": "sideview2025.tail_tip_top",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    -0.2438,
+    0.8556
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, tail/indicator unit rear tip"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.017
+  },
+  {
+   "key": "sideview2025.licence_plate_holder_lowest",
+   "component": "side view (rear axle x=0, ground y=0, +x forward)",
+   "value": [
+    -0.2802,
+    0.7136
+   ],
+   "unit": "m",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "P90579160 right side, number-plate holder bottom, no plate fitted"
+   },
+   "verified": false,
+   "verification": "scale 0.72828 mm/px from tyre ODs; seat point 816 vs spec 820 mm",
+   "tol": 0.017
+  },
+  {
+   "key": "exhaust.header_od_mm",
+   "component": "exhaust (stock)",
+   "value": 42,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "photo proportion vs 120/70 front tyre; BMW publishes no pipe sizes"
+   },
+   "verified": false,
+   "verification": "",
+   "tol": 4
+  },
+  {
+   "key": "exhaust.header_len_mm",
+   "component": "exhaust (stock)",
+   "value": 650,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "photo: port (approx. x 1.20, y 0.50 m) -> vertical run -> lowest bend (1.155, 0.226) -> box front (1.00, 0.19); per pipe to the box"
+   },
+   "verified": false,
+   "verification": "",
+   "tol": 150
+  },
+  {
+   "key": "exhaust.collector_box_len_mm",
+   "component": "exhaust (stock)",
+   "value": 255,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "pre_silencer_box_front/rear points x 1.002 / 0.747 m"
+   },
+   "verified": false,
+   "verification": "",
+   "tol": 40
+  },
+  {
+   "key": "exhaust.link_pipe_od_mm",
+   "component": "exhaust (stock)",
+   "value": 51,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "fiche 18_1765 ref 11 Clamp D=53MM (clamp nominal diameter); pipe OD assumed ~2 mm under clamp size"
+   },
+   "verified": false,
+   "verification": "",
+   "tol": 3
+  },
+  {
+   "key": "exhaust.canister_len_mm",
+   "component": "exhaust (stock)",
+   "value": 510,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "silencer_body_front_lower (0.543, 0.160) to rear_upper_corner (0.120, 0.444): 0.509 m along its axis"
+   },
+   "verified": false,
+   "verification": "",
+   "tol": 40
+  },
+  {
+   "key": "exhaust.canister_od_mm",
+   "component": "exhaust (stock)",
+   "value": 140,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "faceted non-round body; equivalent round diameter from side-view height"
+   },
+   "verified": false,
+   "verification": "",
+   "tol": 25
+  },
+  {
+   "key": "exhaust.outlet_mm",
+   "component": "exhaust (stock)",
+   "value": 50,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "end cap opening not measurable in side view"
+   },
+   "verified": false,
+   "verification": "",
+   "tol": 10
+  },
+  {
+   "key": "exhaust.muffler_volume_l",
+   "component": "exhaust (stock)",
+   "value": 6.0,
+   "unit": "l",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "pi/4 x 0.14^2 x 0.45 m internal, minus walls"
+   },
+   "verified": false,
+   "verification": "",
+   "tol": 2.0
+  },
+  {
+   "key": "exhaust.silencer_mass",
+   "component": "exhaust (stock)",
+   "value": 6.8,
+   "unit": "kg",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://mivv.com/en/exhaust/b-037-lc4t-bmw-f-900-xr-2025/",
+    "note": "SC-Project and Mivv product pages state OEM rear silencer 6.8 kg (2025 model)"
+   },
+   "verified": false,
+   "verification": "",
+   "tol": 0.4
+  },
+  {
+   "key": "exhaust.manifold_clamp",
+   "component": "exhaust (stock)",
+   "value": 53,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": null,
+    "note": "fiche 18_1765 ref 11 Clamp D=53MM"
+   },
+   "verified": true,
+   "verification": "parts.json",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "intake.airbox_clamp",
+   "component": "intake",
+   "value": 61,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": null,
+    "note": "fiche 13_1962 / 11_6779 Muffler clamp D=61MM, B=9MM (intake manifold to airbox)"
+   },
+   "verified": true,
+   "verification": "parts.json",
+   "adversarialCheck": "verify pass 2026-12-17: value re-read in the cited document page (pdftotext -raw per page, or live dealer page for fiche rows)"
+  },
+  {
+   "key": "chassis.geometry_check.head_angle_for_xr2019_offset_trail",
+   "component": "chassis",
+   "value": 65.1,
+   "unit": "deg",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "head angle (from horizontal) that makes PK2019 offset 31 mm give PK2019 trail 105.2 mm with R = 299.9 mm (nominal 120/70 ZR17): solve t = (R cos(eps) - d)/sin(eps)"
+   },
+   "verified": true,
+   "verification": "computed by _scripts/verify_update.py [verify pass 2026-12-17]"
+  },
+  {
+   "key": "chassis.geometry_check.head_angle_for_r2019_offset_trail",
+   "component": "chassis",
+   "value": 65.0,
+   "unit": "deg",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "head angle (from horizontal) that makes PK2019 offset 23 mm give PK2019 trail 114.3 mm with R = 299.9 mm (nominal 120/70 ZR17): solve t = (R cos(eps) - d)/sin(eps)"
+   },
+   "verified": true,
+   "verification": "computed by _scripts/verify_update.py [verify pass 2026-12-17]"
+  },
+  {
+   "key": "chassis.geometry_check.trail_at_60.5_offset31",
+   "component": "chassis",
+   "value": 134.1,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "trail implied by PK2019 head angle 60.5 deg and offset 31 mm, R = 299.9 mm; BMW states 105.2 mm"
+   },
+   "verified": true,
+   "verification": "computed by _scripts/verify_update.py [verify pass 2026-12-17]"
+  },
+  {
+   "key": "chassis.head_angle_model",
+   "component": "chassis",
+   "value": 65.0,
+   "unit": "deg",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "modelling value for BOTH generations: PK2019 offset/trail pairs of F 900 R and XR both solve to 65.0 deg; photos 2020 and 2025 give 64.4-66.0 deg; PK2024 states 64 deg. With offset 31 mm this gives 105.7 mm trail (BMW: 105.2 / 105). PK2019 60.5 deg rejected."
+   },
+   "verified": false,
+   "verification": "derived in verify pass 2026-12-17; no BMW drawing available",
+   "tol": 1.0
+  }
+ ],
+ "totals": {
+  "entries": 167,
+  "byType": {
+   "oem-manual": 55,
+   "oem-brochure": 16,
+   "derived": 61,
+   "estimated": 33,
+   "aftermarket-spec": 2
+  },
+  "verified": 124,
+  "verifiedFalse": 43,
+  "withTol": 57,
+  "adversarialChecked": 45
+ }
+}

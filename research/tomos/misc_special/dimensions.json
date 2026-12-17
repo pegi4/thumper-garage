@@ -1,0 +1,6096 @@
+{
+ "family": "misc_special",
+ "bike": "Tomos misc_special family (scooters, electric, kids off-road, 125 4T, racers, prototypes)",
+ "compiled": "2026-12-17",
+ "generatedBy": "research/tomos/misc_special/_scripts/build_outputs.py",
+ "notes": [
+  "Every entry: source {doc,page} (doc ids in SOURCES.md / service-data.json 'sources'), tag (oem-manual | oem-brochure | press-test | derived | estimated), verified flag and the quoted text.",
+  "verified=true means the quote was re-read in the local copy of the source on 2026-12-17 by the compiling agent (no independent verifier pass yet).",
+  "Derived tyre ODs are nominal geometry; inch-section sizes (2.50-10, 2.00-18 ...) assume ~100 % aspect.",
+  "'applies' = lineup member id, optionally ':submodel'. Conflicting values from other sources are kept in 'conflict'.",
+  "No source gives steering-head angle, trail, swingarm pivot or engine position for any member: see MODELING-SHEET.md gaps.",
+  "verifierCheck = independent pass by verify-misc_special 2026-12-17 (see VERIFICATION.md). TMS-2015 rows keep tag oem-brochure for schema reasons but carry sourceNature = museum monograph."
+ ],
+ "entries": [
+  {
+   "key": "vehicle.overall_length",
+   "component": "overall length",
+   "value": 1800,
+   "unit": "mm",
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Length 1800 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "vehicle.overall_width",
+   "component": "overall width",
+   "value": 700,
+   "unit": "mm",
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Width 700 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "vehicle.overall_height",
+   "component": "overall height",
+   "value": 1125,
+   "unit": "mm",
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Height 1125 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase",
+   "value": 1300,
+   "unit": "mm",
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Wheel base 1300 mm",
+   "note": "same on SI-WEB-NITRO50/125-2012 'Medosna razdalja 1300 mm'",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 760,
+   "unit": "mm",
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "SI-WEB-NITRO50-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Višina sedeža | 760 mm",
+   "note": "same on SI-WEB-NITRO125-2012",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "mass.net",
+   "component": "net weight",
+   "value": 96,
+   "unit": "kg",
+   "applies": "nitro_twister:nitro_50",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": 54
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Net Weight 96 kg",
+   "conflict": "SI-WEB-NITRO50-2012 'Teža vozila 92 kg'; NL-WEB-NITRO-2010 'Gewicht: 92 kg'",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54"
+   }
+  },
+  {
+   "key": "mass.net",
+   "component": "net weight",
+   "value": 106,
+   "unit": "kg",
+   "applies": "nitro_twister:nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": 55
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Net Weight 106 kg",
+   "conflict": "SI-WEB-NITRO125-2012 'Teža vozila 102 kg'",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 55"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "120/70-12",
+   "unit": null,
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Front tire 120/70-12 56J",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 472.8,
+   "unit": "mm",
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 120/70-12 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "120/70-12",
+   "unit": null,
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Rear tire 120/70-12 56J",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 472.8,
+   "unit": "mm",
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 120/70-12 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.front.rim",
+   "component": "front rim",
+   "value": "2.75 x 12 aluminium",
+   "unit": null,
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Aluminum rim front 2,75X12˝, rear 3,00 x 12˝",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "wheel.rear.rim",
+   "component": "rear rim",
+   "value": "3.00 x 12 aluminium",
+   "unit": null,
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Aluminum rim front 2,75X12˝, rear 3,00 x 12˝",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front brake disc diameter",
+   "value": 180,
+   "unit": "mm",
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Front brake Disk type (Ø180 mm)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear brake drum diameter",
+   "value": 110,
+   "unit": "mm",
+   "applies": "nitro_twister:nitro_50",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": 54
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Rear brake Drum type (Ø110 mm)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear brake drum diameter",
+   "value": 130,
+   "unit": "mm",
+   "applies": "nitro_twister:nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": 55
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Rear brake Drum type (Ø130 mm)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 55"
+   }
+  },
+  {
+   "key": "fuel.tank_capacity",
+   "component": "fuel tank",
+   "value": 5.11,
+   "unit": "l",
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Fuel tank capacity 1.35 gallon",
+   "note": "1.35 US gal = 5.11 l; NL-WEB-NITRO-2010 'Tankinhoud: 5 liter'",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "suspension.rear.layout",
+   "component": "rear suspension layout",
+   "value": "single shock (Nitro 50) / twin shocks (Nitro 125)",
+   "unit": null,
+   "applies": "nitro_twister:nitro_50+nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Rear shock absorber Single swing arm (50) / Swing arm,with two obsorber (125)",
+   "note": "Manual literally says 'Single swing arm' (Nitro 50) and 'Swing arm,with two obsorber' (Nitro 125); the single shock of the 50 comes from SI-WEB-NITRO50-2012 'nihajna vilica z enojnim blažilcem'. The SI web page says the same for the 125 - conflict, manual preferred.",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; quote is a composite, note made explicit",
+    "what": "note"
+   }
+  },
+  {
+   "key": "vehicle.overall_length",
+   "component": "overall length",
+   "value": 1986,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Length 1986mm",
+   "conflict": "SI-WEB-TWISTER50/125-2012 'Skupna dolžina 2000 mm'",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "vehicle.overall_width",
+   "component": "overall width",
+   "value": 690,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Width 690mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "vehicle.overall_height",
+   "component": "overall height",
+   "value": 1137,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Height 1137mm (1340mm, if with a replacement of handle visor)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "vehicle.overall_height_with_visor",
+   "component": "overall height with optional visor",
+   "value": 1340,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Height 1137mm (1340mm, if with a replacement of handle visor)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase",
+   "value": 1355,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Wheel base 1355mm",
+   "conflict": "SI-WEB-TWISTER50/125-2012 'Medosna razdalja 1300 mm' (likely copied from the Nitro page; 16-inch wheels and 1986 mm length favour 1355)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 780,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "SI-WEB-TWISTER50-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Višina sedeža | 780 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "mass.net",
+   "component": "net weight",
+   "value": 100,
+   "unit": "kg",
+   "applies": "nitro_twister:twister_50",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": 54
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Net Weight 100 kg (Front: 40 kg Rear: 60 kg)",
+   "conflict": "SI-WEB-TWISTER50-2012 'Teža vozila 97 kg'",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54"
+   }
+  },
+  {
+   "key": "mass.net",
+   "component": "net weight",
+   "value": 109,
+   "unit": "kg",
+   "applies": "nitro_twister:twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": 55
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Net Weight 109kg (Front: 43kg Rear: 66kg)",
+   "conflict": "SI-WEB-TWISTER125-2012 'Teža vozila 106 kg'",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 55"
+   }
+  },
+  {
+   "key": "mass.axle_load.front",
+   "component": "front axle load (net)",
+   "value": 40,
+   "unit": "kg",
+   "applies": "nitro_twister:twister_50",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": 54
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "(Front: 40 kg Rear: 60 kg)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54"
+   }
+  },
+  {
+   "key": "mass.axle_load.rear",
+   "component": "rear axle load (net)",
+   "value": 60,
+   "unit": "kg",
+   "applies": "nitro_twister:twister_50",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": 54
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "(Front: 40 kg Rear: 60 kg)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54"
+   }
+  },
+  {
+   "key": "mass.axle_load.front",
+   "component": "front axle load (net)",
+   "value": 43,
+   "unit": "kg",
+   "applies": "nitro_twister:twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": 55
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "(Front: 43kg Rear: 66kg)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 55"
+   }
+  },
+  {
+   "key": "mass.axle_load.rear",
+   "component": "rear axle load (net)",
+   "value": 66,
+   "unit": "kg",
+   "applies": "nitro_twister:twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": 55
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "(Front: 43kg Rear: 66kg)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 55"
+   }
+  },
+  {
+   "key": "mass.cg_x_from_rear_axle",
+   "component": "centre of mass, horizontal distance ahead of rear axle (unladen)",
+   "value": 542.0,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_50",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": 54
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "x = wheelbase * Ffront / Ftotal = 1355 * 40/100",
+   "tol": 15,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "mass.cg_x_from_rear_axle",
+   "component": "centre of mass, horizontal distance ahead of rear axle (unladen)",
+   "value": 535.0,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": 55
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "x = 1355 * 43/109",
+   "tol": 15,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "90/80-16",
+   "unit": null,
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Front tire 90/80-16 51J",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 550.4,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 90/80-16 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "90/80-16",
+   "unit": null,
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Rear tire 90/80-16 51J",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 550.4,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 90/80-16 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rim",
+   "component": "rims front/rear",
+   "value": "1.85 x 16 aluminium",
+   "unit": null,
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Rim type Aluminum rim, 1,85X16˝",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front disc",
+   "value": 226,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Front brake Disk type (Ø 226 mm)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 130,
+   "unit": "mm",
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Rear brake Drum type (Ø 130 mm)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "fuel.tank_capacity",
+   "component": "fuel tank",
+   "value": 4.8,
+   "unit": "l",
+   "applies": "nitro_twister:twister_50+twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": "54-55"
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Fuel tank capacity 4.80L",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54-55"
+   }
+  },
+  {
+   "key": "engine.displacement",
+   "component": "displacement",
+   "value": 49.5,
+   "unit": "cm3",
+   "applies": "nitro_twister:nitro_50",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": 54
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Displacement 49.5 c.c.",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54"
+   }
+  },
+  {
+   "key": "engine.displacement",
+   "component": "displacement",
+   "value": 125,
+   "unit": "cm3",
+   "applies": "nitro_twister:nitro_125",
+   "source": {
+    "doc": "OM-NITRO",
+    "page": 55
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Displacement 125 c.c",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 55"
+   }
+  },
+  {
+   "key": "engine.displacement",
+   "component": "displacement",
+   "value": 49.9,
+   "unit": "cm3",
+   "applies": "nitro_twister:twister_50",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": 54
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Displacement 49,9 c.c.",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 54"
+   }
+  },
+  {
+   "key": "engine.displacement",
+   "component": "displacement",
+   "value": 125,
+   "unit": "cm3",
+   "applies": "nitro_twister:twister_125",
+   "source": {
+    "doc": "OM-TWISTER",
+    "page": 55
+   },
+   "tag": "oem-manual",
+   "verified": true,
+   "quote": "Displacement 125 c.c.",
+   "conflict": "SI-WEB-TWISTER125-2012 '124,6cc'",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 55"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase",
+   "value": 1170,
+   "unit": "mm",
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Medosna razdalja | 1170 mm",
+   "note": "identical on SI-WEB-ELITE45-2014",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "vehicle.overall_length",
+   "component": "overall length",
+   "value": 1665,
+   "unit": "mm",
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Skupna dolžina | 1665 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "vehicle.handlebar_height",
+   "component": "handlebar height above ground",
+   "value": 1005,
+   "unit": "mm",
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Višina (krmilo) | 1005 mm",
+   "note": "AM-2011-12: 'Višina krmila od tal: 1.005 mm'",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "vehicle.overall_width",
+   "component": "overall width",
+   "value": 630,
+   "unit": "mm",
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Širina | 630 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "mass.net",
+   "component": "vehicle mass",
+   "value": 63,
+   "unit": "kg",
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Teža | 63 kg",
+   "note": "NL-WEB-ELITE-2011 'Gewicht: 63 Kg'",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "mass.gross",
+   "component": "gross vehicle mass",
+   "value": 163,
+   "unit": "kg",
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Skupna teža | 163 kg",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "mass.battery",
+   "component": "battery pack mass (one)",
+   "value": 8.5,
+   "unit": "kg",
+   "applies": "e_lite",
+   "source": {
+    "doc": "ELITE-CAT-SLO",
+    "page": 2
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Teža baterije: 8,5 kg",
+   "conflict": "SI-WEB-ELITE-EN-2017 gives 10 kg (not re-read; that page has copy-paste errors)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 2"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "80/100-10",
+   "unit": null,
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Prednja pnevmatika | 80/100-10",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 414.0,
+   "unit": "mm",
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 80/100-10 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "80/100-10",
+   "unit": null,
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Zadnja pnevmatika | 80/100-10",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 414.0,
+   "unit": "mm",
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 80/100-10 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front drum",
+   "value": 80,
+   "unit": "mm",
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Prednja zavora | Boben (80mm)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 95,
+   "unit": "mm",
+   "applies": "e_lite",
+   "source": {
+    "doc": "SI-WEB-ELITE-2012"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Zadnja zavora | Boben (95mm)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "chassis.frame.type",
+   "component": "frame",
+   "value": "steel tube",
+   "unit": null,
+   "applies": "e_lite",
+   "source": {
+    "doc": "AM-2011-12",
+    "page": 1
+   },
+   "tag": "press-test",
+   "verified": true,
+   "quote": "Okvir: jeklen cevni.",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 1"
+   }
+  },
+  {
+   "key": "vehicle.overall_length",
+   "component": "overall length",
+   "value": 1770,
+   "unit": "mm",
+   "applies": "tsr_50",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 69
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dimension length x width x height (mm) ... 1770 x 660 x 1080",
+   "note": "TMS Table 1 (museum transcription of factory data)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "vehicle.overall_width",
+   "component": "overall width",
+   "value": 660,
+   "unit": "mm",
+   "applies": "tsr_50",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 69
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "1770 x 660 x 1080",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "vehicle.overall_height",
+   "component": "overall height",
+   "value": 1080,
+   "unit": "mm",
+   "applies": "tsr_50",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 69
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "1770 x 660 x 1080",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "dry weight",
+   "value": 78,
+   "unit": "kg",
+   "applies": "tsr_50",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 69
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "78 (dry weight)",
+   "note": "SI-ARH-2004/2017: 'Masa 78 kg (brez goriva)'",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.tyre.size",
+   "component": "tyre size (both)",
+   "value": "3.50-10",
+   "unit": null,
+   "applies": "tsr_50",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 69
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Tyre size 10” x 3.5”",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.tyre.od",
+   "component": "tyre OD (both, nominal)",
+   "value": 431.8,
+   "unit": "mm",
+   "applies": "tsr_50",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 69
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 3.50-10 (inch-section, aspect ~100 %)",
+   "tol": 12,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "fuel.tank_capacity",
+   "component": "fuel tank",
+   "value": 4.8,
+   "unit": "l",
+   "applies": "tsr_50",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 69
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "fuel tank 4.8 l",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 41,
+   "unit": "mm",
+   "applies": "tsr_50",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 69
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Bore and stroke (mm) 41 x 37.4",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 37.4,
+   "unit": "mm",
+   "applies": "tsr_50",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 69
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "41 x 37.4",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.displacement",
+   "component": "displacement",
+   "value": 49.4,
+   "unit": "cm3",
+   "applies": "tsr_50",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 69
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Engine capacity (cm3) 49.4",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase",
+   "value": 950,
+   "unit": "mm",
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Wheelbase 37.4\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 546,
+   "unit": "mm",
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Seat Height 21.5\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "vehicle.ground_clearance",
+   "component": "ground clearance",
+   "value": 147,
+   "unit": "mm",
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Ground Clearance 5.8\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "dry weight",
+   "value": 44.0,
+   "unit": "kg",
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dry Weight 97 Lbs.",
+   "note": "converted from lb",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "suspension.front.travel",
+   "component": "fork travel",
+   "value": 51,
+   "unit": "mm",
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "2.0\" travel",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "suspension.rear.travel",
+   "component": "rear wheel travel",
+   "value": 0,
+   "unit": "mm",
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Single shock; no travel",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "3.00-10",
+   "unit": null,
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Front Tire 3.00-10",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 406.4,
+   "unit": "mm",
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 3.00-10 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "3.00-10",
+   "unit": null,
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Rear Tire 3.00-10",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 406.4,
+   "unit": "mm",
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 3.00-10 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase",
+   "value": 1029,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Wheelbase 40.5\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 625,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Seat Height 24.6\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "vehicle.ground_clearance",
+   "component": "ground clearance",
+   "value": 208,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Ground Clearance 8.2\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "dry weight",
+   "value": null,
+   "unit": "kg",
+   "applies": "mc_series:mc50_junior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": false,
+   "quote": "Dry Weight 197 Lbs.",
+   "note": "197 lb (89 kg) is a misprint (Senior 101 lb, MC36 97 lb); SI-OFFROAD-2005 gives 48 kg, NL web 44 kg",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "suspension.front.travel",
+   "component": "fork travel",
+   "value": 114,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "4.5\" travel",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "suspension.rear.travel",
+   "component": "rear wheel travel",
+   "value": 43,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "1.7\" travel",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "2.50-10",
+   "unit": null,
+   "applies": "mc_series:mc50_junior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Front Tire 2.50-10",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 381.0,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.50-10 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "2.50-10",
+   "unit": null,
+   "applies": "mc_series:mc50_junior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Rear Tire 2.50-10",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 381.0,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.50-10 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase",
+   "value": 1110,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Wheelbase 43.7\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 719,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Seat Height 28.3\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "vehicle.ground_clearance",
+   "component": "ground clearance",
+   "value": 305,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Ground Clearance 12.0\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "dry weight",
+   "value": 45.8,
+   "unit": "kg",
+   "applies": "mc_series:mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dry Weight 101 Lbs.",
+   "note": "converted from lb",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "suspension.front.travel",
+   "component": "fork travel",
+   "value": 124,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "4.9\" travel",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "suspension.rear.travel",
+   "component": "rear wheel travel",
+   "value": 43,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "1.7\" travel",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "2.50-14",
+   "unit": null,
+   "applies": "mc_series:mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Front Tire 2.50-14",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 482.6,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.50-14 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "3.00-12",
+   "unit": null,
+   "applies": "mc_series:mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Rear Tire 3.00-12",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 457.2,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 3.00-12 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase",
+   "value": 1110,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Wheelbase 43.7\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 719,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Seat Height 28.3\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "vehicle.ground_clearance",
+   "component": "ground clearance",
+   "value": 305,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Ground Clearance 12.0\"",
+   "note": "converted from inches",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "dry weight",
+   "value": 46.7,
+   "unit": "kg",
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dry Weight 103 Lbs.",
+   "note": "converted from lb",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "suspension.front.travel",
+   "component": "fork travel",
+   "value": 124,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "4.9\" travel",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "suspension.rear.travel",
+   "component": "rear wheel travel",
+   "value": 43,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "1.7\" travel",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "2.50-14",
+   "unit": null,
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Front Tire 2.50-14",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 482.6,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.50-14 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "3.00-12",
+   "unit": null,
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Rear Tire 3.00-12",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 457.2,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 3.00-12 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "fuel.tank_capacity",
+   "component": "fuel tank incl. reserve",
+   "value": 2.5,
+   "unit": "l",
+   "applies": "mc_series (all, US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "0.66 gallons, including 0.13-gallon reserve",
+   "note": "0.66 US gal = 2.50 l",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front/rear drum",
+   "value": 90,
+   "unit": "mm",
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Drum (90 mm)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front/rear drum",
+   "value": 95,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior+mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Drum (95 mm)",
+   "conflict": "SI-OFFROAD-2005 p.10: MC50 Junior/Senior/Senior X 'boben 80 mm' front and rear (US 2003: 95 mm front and rear)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; conflict with SI 2005 added",
+    "what": "conflict"
+   }
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front and rear hydraulic disc",
+   "value": 180,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Single hydraulic disc (180 mm)",
+   "conflict": "SI-OFFROAD-2005: 180 front / 160 rear",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 7"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 630,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Višina sedeža 630 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 10"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "weight",
+   "value": 48,
+   "unit": "kg",
+   "applies": "mc_series:mc50_junior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Teža 48 kg",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 10"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "2.50-10",
+   "unit": null,
+   "applies": "mc_series:mc50_junior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dimenzije gum spredaj 2,5 - 10”",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "value correct; quote made verbatim (the table prints \"2,5 - 10”\", \"3,0 - 12”\")",
+    "what": "quote"
+   },
+   "quoteAsResearched": "Dimenzije gum spredaj 2,50 - 10”"
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 381.0,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.50-10 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "2.50-10",
+   "unit": null,
+   "applies": "mc_series:mc50_junior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dimenzije gum zadaj 2,5 - 10”",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "value correct; quote made verbatim (the table prints \"2,5 - 10”\", \"3,0 - 12”\")",
+    "what": "quote"
+   },
+   "quoteAsResearched": "Dimenzije gum zadaj 2,50 - 10”"
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 381.0,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.50-10 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 720,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Višina sedeža 720 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 10"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "weight",
+   "value": 49,
+   "unit": "kg",
+   "applies": "mc_series:mc50_senior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Teža 49 kg",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 10"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "2.50-14",
+   "unit": null,
+   "applies": "mc_series:mc50_senior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dimenzije gum spredaj 2,5 - 14”",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "value correct; quote made verbatim (the table prints \"2,5 - 10”\", \"3,0 - 12”\")",
+    "what": "quote"
+   },
+   "quoteAsResearched": "Dimenzije gum spredaj 2,50 - 14”"
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 482.6,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.50-14 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "3.00-12",
+   "unit": null,
+   "applies": "mc_series:mc50_senior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dimenzije gum zadaj 3,0 - 12”",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "value correct; quote made verbatim (the table prints \"2,5 - 10”\", \"3,0 - 12”\")",
+    "what": "quote"
+   },
+   "quoteAsResearched": "Dimenzije gum zadaj 3,00 - 12”"
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 457.2,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 3.00-12 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 720,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_x (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Višina sedeža 720 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 10"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "weight",
+   "value": 49,
+   "unit": "kg",
+   "applies": "mc_series:mc50_senior_x (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Teža 49 kg",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 10"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "2.50-14",
+   "unit": null,
+   "applies": "mc_series:mc50_senior_x (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dimenzije gum spredaj 2,5 - 14”",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "value correct; quote made verbatim (the table prints \"2,5 - 10”\", \"3,0 - 12”\")",
+    "what": "quote"
+   },
+   "quoteAsResearched": "Dimenzije gum spredaj 2,50 - 14”"
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 482.6,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_x (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.50-14 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "3.00-12",
+   "unit": null,
+   "applies": "mc_series:mc50_senior_x (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dimenzije gum zadaj 3,0 - 12”",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "value correct; quote made verbatim (the table prints \"2,5 - 10”\", \"3,0 - 12”\")",
+    "what": "quote"
+   },
+   "quoteAsResearched": "Dimenzije gum zadaj 3,00 - 12”"
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 457.2,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_x (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 3.00-12 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 720,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Višina sedeža 720 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 10"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "weight",
+   "value": 50,
+   "unit": "kg",
+   "applies": "mc_series:mc50_senior_pro (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Teža 50 kg",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 10"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "2.50-14",
+   "unit": null,
+   "applies": "mc_series:mc50_senior_pro (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dimenzije gum spredaj 2,5 - 14”",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "value correct; quote made verbatim (the table prints \"2,5 - 10”\", \"3,0 - 12”\")",
+    "what": "quote"
+   },
+   "quoteAsResearched": "Dimenzije gum spredaj 2,50 - 14”"
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 482.6,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.50-14 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "3.00-12",
+   "unit": null,
+   "applies": "mc_series:mc50_senior_pro (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dimenzije gum zadaj 3,0 - 12”",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "value correct; quote made verbatim (the table prints \"2,5 - 10”\", \"3,0 - 12”\")",
+    "what": "quote"
+   },
+   "quoteAsResearched": "Dimenzije gum zadaj 3,00 - 12”"
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 457.2,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 3.00-12 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 820,
+   "unit": "mm",
+   "applies": "mc_series:mc80 (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Višina sedeža 820 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 10"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "weight",
+   "value": 60,
+   "unit": "kg",
+   "applies": "mc_series:mc80 (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Teža 60 kg",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 10"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "2.50-16",
+   "unit": null,
+   "applies": "mc_series:mc80 (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dimenzije gum spredaj 2,5 - 16”",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "value correct; quote made verbatim (the table prints \"2,5 - 10”\", \"3,0 - 12”\")",
+    "what": "quote"
+   },
+   "quoteAsResearched": "Dimenzije gum spredaj 2,50 - 16”"
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 533.4,
+   "unit": "mm",
+   "applies": "mc_series:mc80 (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.50-16 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "3.00-14",
+   "unit": null,
+   "applies": "mc_series:mc80 (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dimenzije gum zadaj 3,0 - 14”",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "value correct; quote made verbatim (the table prints \"2,5 - 10”\", \"3,0 - 12”\")",
+    "what": "quote"
+   },
+   "quoteAsResearched": "Dimenzije gum zadaj 3,00 - 14”"
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 508.0,
+   "unit": "mm",
+   "applies": "mc_series:mc80 (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 3.00-14 (inch-section: rim*25.4 + 2*section (aspect ~100 %))",
+   "tol": 10,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "brake.rear.disc_d",
+   "component": "rear disc",
+   "value": 160,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "hidravlične disk zavore 180 mm / 160 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; conflict with US 2003 added",
+    "what": "conflict"
+   },
+   "conflict": "US-OFFROAD-2003 p.7 Senior Pro: 'Rear Brake Single hydraulic disc (180 mm)'"
+  },
+  {
+   "key": "mass.dry",
+   "component": "weight",
+   "value": 44,
+   "unit": "kg",
+   "applies": "mc_series:mc50_junior (NL 2003/2005)",
+   "source": {
+    "doc": "NL-WEB-MC50J-2003"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gewicht: 44 kg",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "weight",
+   "value": 46,
+   "unit": "kg",
+   "applies": "mc_series:mc50_senior_pro (NL 2005)",
+   "source": {
+    "doc": "NL-WEB-MC50SP-2005"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gewicht: 46 kg",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 630,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior (NL)",
+   "source": {
+    "doc": "NL-WEB-MC50J-2003"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Zithoogte is 63 cm.",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 720,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (NL)",
+   "source": {
+    "doc": "NL-WEB-MC50SP-2005"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Zithoogte is 72 cm.",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "90/90-21",
+   "unit": null,
+   "applies": "se_sm_125:se_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SE125F-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "dim. prednje pnevmatike: 90/90 - 21 ali 80/90 - 21 • dim. zadnje pnevmatike: 110/80 - 18",
+   "note": "alternative 80/90-21",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 695.4,
+   "unit": "mm",
+   "applies": "se_sm_125:se_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SE125F-2008"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 90/90-21 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "110/80-18",
+   "unit": null,
+   "applies": "se_sm_125:se_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SE125F-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "dim. prednje pnevmatike: 90/90 - 21 ali 80/90 - 21 • dim. zadnje pnevmatike: 110/80 - 18",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   },
+   "note": "SI-OFFROAD-2005 (2005 SE 125) prints 120/80 - 18”"
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 633.2,
+   "unit": "mm",
+   "applies": "se_sm_125:se_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SE125F-2008"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 110/80-18 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "mass.net",
+   "component": "weight",
+   "value": 108,
+   "unit": "kg",
+   "applies": "se_sm_125:se_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SE125F-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "teža: 108 kg",
+   "conflict": "SM125F-BR / SM125RC-BR p.2 '_dry weight: 116 kg'; SI-OFFROAD-2005 p.10 'Teža 107 kg' (2005 SE/SM 125)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "Wayback capture re-fetched and read; conflicting brochure / 2005 values added",
+    "what": "conflict"
+   }
+  },
+  {
+   "key": "fuel.tank_capacity",
+   "component": "fuel tank + reserve",
+   "value": 10.5,
+   "unit": "l",
+   "applies": "se_sm_125:se_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SE125F-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "posoda za gorivo: 9,5l+1l",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "100/90-17",
+   "unit": null,
+   "applies": "se_sm_125:sm_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125F-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "dim. prednje pnevmatike: 100/90 - 17 • dim. zadnje pnevmatike: 130/70 - 17",
+   "note": "SM125F-BR (EN brochure) gives front 100/80-17",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "value is what the 2008 web page prints; conflict added (brochure and 2005 table say 100/80-17)",
+    "what": "conflict"
+   },
+   "conflict": "SM125F-BR p.2 'front 100/80 - 17\"' and SI-OFFROAD-2005 SM 125 '100/80 - 17”' (2 of 3 sources say 100/80-17; OD would be 591.8 mm)",
+   "confidence": "low"
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 611.8,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125F-2008"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 100/90-17 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "130/70-17",
+   "unit": null,
+   "applies": "se_sm_125:sm_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125F-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "dim. prednje pnevmatike: 100/90 - 17 • dim. zadnje pnevmatike: 130/70 - 17",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 613.8,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125F-2008"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 130/70-17 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "mass.net",
+   "component": "weight",
+   "value": 108,
+   "unit": "kg",
+   "applies": "se_sm_125:sm_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125F-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "teža: 108 kg",
+   "conflict": "SM125F-BR / SM125RC-BR p.2 '_dry weight: 116 kg'; SI-OFFROAD-2005 p.10 'Teža 107 kg' (2005 SE/SM 125)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "Wayback capture re-fetched and read; conflicting brochure / 2005 values added",
+    "what": "conflict"
+   }
+  },
+  {
+   "key": "fuel.tank_capacity",
+   "component": "fuel tank + reserve",
+   "value": 10.5,
+   "unit": "l",
+   "applies": "se_sm_125:sm_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125F-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "posoda za gorivo: 9,5l+1l",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "120/70-17",
+   "unit": null,
+   "applies": "se_sm_125:sm_125_replica_cup (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125RC-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "dim. prednje pnevmatike: 120/70 - 17 • dim. zadnje pnevmatike: 150/60 - 17",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre outside diameter (nominal)",
+   "value": 599.8,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125_replica_cup (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125RC-2008"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 120/70-17 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "150/60-17",
+   "unit": null,
+   "applies": "se_sm_125:sm_125_replica_cup (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125RC-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "dim. prednje pnevmatike: 120/70 - 17 • dim. zadnje pnevmatike: 150/60 - 17",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre outside diameter (nominal)",
+   "value": 611.8,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125_replica_cup (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125RC-2008"
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 150/60-17 (metric: rim*25.4 + 2*width*aspect)",
+   "tol": 6,
+   "note": "nominal geometric OD; real tyres differ by a few mm (inch-section racing/kids tyres more)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "mass.net",
+   "component": "weight",
+   "value": 108,
+   "unit": "kg",
+   "applies": "se_sm_125:sm_125_replica_cup (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125RC-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "teža: 108 kg",
+   "conflict": "SM125F-BR / SM125RC-BR p.2 '_dry weight: 116 kg'; SI-OFFROAD-2005 p.10 'Teža 107 kg' (2005 SE/SM 125)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "Wayback capture re-fetched and read; conflicting brochure / 2005 values added",
+    "what": "conflict"
+   }
+  },
+  {
+   "key": "fuel.tank_capacity",
+   "component": "fuel tank + reserve",
+   "value": 10.5,
+   "unit": "l",
+   "applies": "se_sm_125:sm_125_replica_cup (2008)",
+   "source": {
+    "doc": "SI-WEB-SM125RC-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "posoda za gorivo: 9,5l+1l",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front disc",
+   "value": 260,
+   "unit": "mm",
+   "applies": "se_sm_125:se_125_f (2008)",
+   "source": {
+    "doc": "SI-WEB-SE125F-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "hidravlične kolutne zavore: spredaj 260 mm; zadaj 220 mm",
+   "conflict": "SI-OFFROAD-2005 SE 125: 240 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front disc (radial caliper)",
+   "value": 300,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125_f",
+   "source": {
+    "doc": "SI-WEB-SM125F-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "spredaj 300 mm, radialna;  zadaj 220 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front floating disc",
+   "value": 315,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125_replica_cup",
+   "source": {
+    "doc": "SI-WEB-SM125RC-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "spredaj plavajoči kolut 315 mm; zadaj 220 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "brake.rear.disc_d",
+   "component": "rear disc",
+   "value": 220,
+   "unit": "mm",
+   "applies": "se_sm_125 (all)",
+   "source": {
+    "doc": "SI-WEB-SM125F-2008"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "zadaj 220 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Wayback capture re-fetched (id_) 2026-12-17 and read"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 880,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125_f+replica_cup (brochures)",
+   "source": {
+    "doc": "SM125F-BR",
+    "page": 2
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "_seat hight: 880 mm",
+   "conflict": "SI-OFFROAD-2005 'Višina sedeža 950 mm' (SE/SM 125, 2005 generation)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 2"
+   }
+  },
+  {
+   "key": "rider.seat_height",
+   "component": "seat height",
+   "value": 950,
+   "unit": "mm",
+   "applies": "se_sm_125:se_125+sm_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Višina sedeža ... 950 mm  950 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 10"
+   }
+  },
+  {
+   "key": "suspension.front.fork_d",
+   "component": "USD fork tube diameter",
+   "value": 40,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125_f+replica_cup",
+   "source": {
+    "doc": "SM125F-BR",
+    "page": 2
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "_front suspension: hydraulic USD 40 mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 2"
+   }
+  },
+  {
+   "key": "suspension.front.fork_d",
+   "component": "USD fork tube diameter",
+   "value": 35,
+   "unit": "mm",
+   "applies": "se_sm_125:se_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "hidravlične USD sprednje vilice, 35mm",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 5"
+   }
+  },
+  {
+   "key": "engine.displacement",
+   "component": "displacement",
+   "value": 123.7,
+   "unit": "cm3",
+   "applies": "se_sm_125 (2007-08)",
+   "source": {
+    "doc": "SM125F-BR",
+    "page": 2
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "_123,7 cc, single cylinder, 4-stroke air cooled",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; page 2"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore (assumed Yamaha YBR125)",
+   "value": 54,
+   "unit": "mm",
+   "applies": "se_sm_125",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "estimated",
+   "verified": false,
+   "quote": "Yamaha YBR 125 E (engine named by Tomos); 54 x 54 mm gives 123.7 cm3",
+   "tol": 0.5,
+   "note": "bore/stroke not printed in any Tomos source; YBR125 data must be confirmed from a Yamaha manual",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "estimate or secondary/aggregator value; no primary source to check against"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke (assumed Yamaha YBR125)",
+   "value": 54,
+   "unit": "mm",
+   "applies": "se_sm_125",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "estimated",
+   "verified": false,
+   "quote": "pi/4*5.4^2*5.4 = 123.7 cm3 matches the brochure",
+   "tol": 0.5,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "estimate or secondary/aggregator value; no primary source to check against"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 38.5,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d3 (1959)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(bore and stroke-mm) (38.5 x 43.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 43.0,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d3 (1959)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(38.5 x 43.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "front tyre",
+   "value": "2.00-19",
+   "unit": null,
+   "applies": "racer_colibri_special_d3_d5:d3 (1959)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Conti 2.00/19",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "rear tyre",
+   "value": "2.00-19",
+   "unit": null,
+   "applies": "racer_colibri_special_d3_d5:d3 (1959)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Conti 2.00/19",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "front tyre OD (nominal)",
+   "value": 584.2,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d3 (1959)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-19",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "rear tyre OD (nominal)",
+   "value": 584.2,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d3 (1959)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-19",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front drum",
+   "value": 105,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d3 (1959)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum (105/105)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 105,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d3 (1959)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum (105/105)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "mass.gross",
+   "component": "'gross weight' (as printed; probably dry)",
+   "value": "~ 47",
+   "unit": "kg",
+   "applies": "racer_colibri_special_d3_d5:d3 (1959)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gross weight (kg) ~ 47",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 38.5,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d5 (1960/61)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(bore and stroke-mm) (38.5 x 43.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 43.0,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d5 (1960/61)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(38.5 x 43.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "front tyre",
+   "value": "2.00-19",
+   "unit": null,
+   "applies": "racer_colibri_special_d3_d5:d5 (1960/61)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Conti –1st ver.; AVON –2nd ver. 2.00/19",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "rear tyre",
+   "value": "2.00-19",
+   "unit": null,
+   "applies": "racer_colibri_special_d3_d5:d5 (1960/61)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Conti –1st ver.; AVON –2nd ver. 2.00/19",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "front tyre OD (nominal)",
+   "value": 584.2,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d5 (1960/61)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-19",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "rear tyre OD (nominal)",
+   "value": 584.2,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d5 (1960/61)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-19",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front drum",
+   "value": 105,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d5 (1960/61)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum (105/105)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 105,
+   "unit": "mm",
+   "applies": "racer_colibri_special_d3_d5:d5 (1960/61)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum (105/105)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "mass.gross",
+   "component": "'gross weight' (as printed; probably dry)",
+   "value": "~ 50 / ~ 52",
+   "unit": "kg",
+   "applies": "racer_colibri_special_d3_d5:d5 (1960/61)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gross weight (kg) ~ 50 / ~ 52",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 42.0,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d7 (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(bore and stroke-mm) (42.0 x 36.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 36.0,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d7 (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(42.0 x 36.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "front tyre",
+   "value": "2.00-19",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:d7 (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "AVON 2.00/19",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "rear tyre",
+   "value": "2.00-19",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:d7 (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "AVON 2.00/19",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "front tyre OD (nominal)",
+   "value": 584.2,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d7 (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-19",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "rear tyre OD (nominal)",
+   "value": 584.2,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d7 (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-19",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front drum",
+   "value": 140,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d7 (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum (140/105)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 105,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d7 (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum (140/105)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "mass.gross",
+   "component": "'gross weight' (as printed; probably dry)",
+   "value": "~ 48",
+   "unit": "kg",
+   "applies": "racer_d6_d7_d9_dm:d7 (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gross weight (kg) ~ 48",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 38.0,
+   "unit": "mm",
+   "applies": "racer_d5s (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(bore and stroke-mm) (38.0 x 43.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 43.0,
+   "unit": "mm",
+   "applies": "racer_d5s (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(38.0 x 43.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "front tyre",
+   "value": "2.00-19",
+   "unit": null,
+   "applies": "racer_d5s (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Conti 2.00/19; 2.25/19",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "rear tyre",
+   "value": "2.25-19",
+   "unit": null,
+   "applies": "racer_d5s (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Conti 2.00/19; 2.25/19",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "front tyre OD (nominal)",
+   "value": 584.2,
+   "unit": "mm",
+   "applies": "racer_d5s (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-19",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "rear tyre OD (nominal)",
+   "value": 596.9,
+   "unit": "mm",
+   "applies": "racer_d5s (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.25-19",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front drum",
+   "value": 105,
+   "unit": "mm",
+   "applies": "racer_d5s (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum (105/105)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 105,
+   "unit": "mm",
+   "applies": "racer_d5s (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum (105/105)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "mass.gross",
+   "component": "'gross weight' (as printed; probably dry)",
+   "value": "~ 50",
+   "unit": "kg",
+   "applies": "racer_d5s (1962)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gross weight (kg) ~ 50",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 42.0,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d9 (1965)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(bore and stroke-mm) (42.0 x 36.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 36.0,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d9 (1965)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(42.0 x 36.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "front tyre",
+   "value": "2.00-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:d9 (1965)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dunlop 2.00/18",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "rear tyre",
+   "value": "2.00-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:d9 (1965)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dunlop 2.00/18",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "front tyre OD (nominal)",
+   "value": 558.8,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d9 (1965)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "rear tyre OD (nominal)",
+   "value": 558.8,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d9 (1965)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "mass.gross",
+   "component": "'gross weight' (as printed; probably dry)",
+   "value": "39 - lean",
+   "unit": "kg",
+   "applies": "racer_d6_d7_d9_dm:d9 (1965)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 78
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gross weight (kg) 39 - lean",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 38.0,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 (1967-69)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(bore and stroke-mm) (38.0 x 43.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 43.0,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 (1967-69)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(38.0 x 43.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "front tyre",
+   "value": "2.00-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:d6 (1967-69)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dunlop 2.00/18",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "rear tyre",
+   "value": "2.00-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:d6 (1967-69)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dunlop 2.00/18",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "front tyre OD (nominal)",
+   "value": 558.8,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 (1967-69)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "rear tyre OD (nominal)",
+   "value": 558.8,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 (1967-69)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front drum",
+   "value": 105,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 1st-2nd ver. (1967-68)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum 1st and 2nd ver.: (105/105), 3rd ver.: (140/125)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column; table gives 105/105 only for the 1st and 2nd versions",
+    "what": "applicability"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 105,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 1st-2nd ver. (1967-68)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum 1st and 2nd ver.: (105/105), 3rd ver.: (140/125)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "corrected",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column; table gives 105/105 only for the 1st and 2nd versions",
+    "what": "applicability"
+   }
+  },
+  {
+   "key": "mass.gross",
+   "component": "'gross weight' (as printed; probably dry)",
+   "value": "~ 55",
+   "unit": "kg",
+   "applies": "racer_d6_d7_d9_dm:d6 (1967-69)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gross weight (kg) ~ 55",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 40.0,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 (1971-72, GP71/72)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(bore and stroke-mm) (40.0 x 39.6)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 39.6,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 (1971-72, GP71/72)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(40.0 x 39.6)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "front tyre",
+   "value": "2.00-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:d6 (1971-72, GP71/72)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dunlop 2,00 x 18",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "rear tyre",
+   "value": "2.00-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:d6 (1971-72, GP71/72)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dunlop 2,00 x 18",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "front tyre OD (nominal)",
+   "value": 558.8,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 (1971-72, GP71/72)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "rear tyre OD (nominal)",
+   "value": 558.8,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 (1971-72, GP71/72)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front drum",
+   "value": 140,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 (1971-72, GP71/72)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum (140/125)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 125,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 (1971-72, GP71/72)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum (140/125)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "mass.gross",
+   "component": "'gross weight' (as printed; probably dry)",
+   "value": "~ 55",
+   "unit": "kg",
+   "applies": "racer_d6_d7_d9_dm:d6 (1971-72, GP71/72)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gross weight (kg) ~ 55",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 38.0,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dms (1976-77)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(bore and stroke-mm) (38.0 x 43.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 43.0,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dms (1976-77)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(38.0 x 43.0)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "front tyre",
+   "value": "2.00-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:dms (1976-77)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dunlop 2.00 /18; 2.25/18˝",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "rear tyre",
+   "value": "2.25-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:dms (1976-77)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dunlop 2.00 /18; 2.25/18˝",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "front tyre OD (nominal)",
+   "value": 558.8,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dms (1976-77)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "rear tyre OD (nominal)",
+   "value": 571.5,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dms (1976-77)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.25-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "mass.gross",
+   "component": "'gross weight' (as printed; probably dry)",
+   "value": "~ 55",
+   "unit": "kg",
+   "applies": "racer_d6_d7_d9_dm:dms (1976-77)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gross weight (kg) ~ 55",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 40.0,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dm_gp2 (1977)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(bore and stroke-mm) (40.0 x 39.7)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 39.7,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dm_gp2 (1977)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(40.0 x 39.7)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "front tyre",
+   "value": "2.00-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:dm_gp2 (1977)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dunlop 2.00 /18; 2.25/18˝",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "rear tyre",
+   "value": "2.25-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:dm_gp2 (1977)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Dunlop 2.00 /18; 2.25/18˝",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "front tyre OD (nominal)",
+   "value": 558.8,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dm_gp2 (1977)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "rear tyre OD (nominal)",
+   "value": 571.5,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dm_gp2 (1977)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.25-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "mass.gross",
+   "component": "'gross weight' (as printed; probably dry)",
+   "value": "~ 55",
+   "unit": "kg",
+   "applies": "racer_d6_d7_d9_dm:dm_gp2 (1977)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gross weight (kg) ~ 55",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 40.0,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dm_gp (1978-80)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(bore and stroke-mm) (40.0 x 39.7)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 39.7,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dm_gp (1978-80)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(40.0 x 39.7)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "front tyre",
+   "value": "2.00-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:dm_gp (1978-80)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Michelin 2.00/18; 2.25/18",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "rear tyre",
+   "value": "2.25-18",
+   "unit": null,
+   "applies": "racer_d6_d7_d9_dm:dm_gp (1978-80)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Michelin 2.00/18; 2.25/18",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "front tyre OD (nominal)",
+   "value": 558.8,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dm_gp (1978-80)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.00-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "rear tyre OD (nominal)",
+   "value": 571.5,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dm_gp (1978-80)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 2.25-18",
+   "tol": 10,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic recomputed (ISO / inch-section tyre OD, axle-load CG)"
+   }
+  },
+  {
+   "key": "mass.gross",
+   "component": "'gross weight' (as printed; probably dry)",
+   "value": "~ 55",
+   "unit": "kg",
+   "applies": "racer_d6_d7_d9_dm:dm_gp (1978-80)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Gross weight (kg) ~ 55",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front double hydraulic disc",
+   "value": 180,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dms+dm_gp2",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "double hydraulic disc / drum (Φ 180 / Φ 125)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 125,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dms+dm_gp2",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "(Φ 180 / Φ 125)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front and rear hydraulic disc",
+   "value": 200,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:dm_gp (1978-80)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "hydraulic disc / hydraulic disc (Φ 200)",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "wheelbase (photo estimate)",
+   "value": 1220,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 3rd ver. (Parlotti 1969-70, 'D6S 50 GP')",
+   "source": {
+    "doc": "references/commons_Tomos_D6S_50_GP.jpg"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "quote": "axle centres ~(240,480) and ~(1020,610) px on the 1280 px image = ~790 px; scale from tyre heights (front 370 px, rear 355 px) at 558.8 mm OD (Dunlop 2.00/18) = 1.51-1.57 mm/px",
+   "tol": 120,
+   "note": "oblique left-side view (front wheel nearer the camera); only a sanity value until a true side view is found",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "estimate or secondary/aggregator value; no primary source to check against"
+   }
+  },
+  {
+   "key": "mass.net",
+   "component": "weight",
+   "value": 65,
+   "unit": "kg",
+   "applies": "meri_4",
+   "source": {
+    "doc": "SLWIKI"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "quote": "65 kg (sl.wiki list)",
+   "tol": 10,
+   "note": "single secondary source; Meri 4 identity unverified (Tori-built scooter)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "estimate or secondary/aggregator value; no primary source to check against"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "weight",
+   "value": 55,
+   "unit": "kg",
+   "applies": "whizzrd_50",
+   "source": {
+    "doc": "BIKEZ"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "quote": "bikez: 55 kg",
+   "tol": 10,
+   "note": "aggregator only",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "estimate or secondary/aggregator value; no primary source to check against"
+   }
+  },
+  {
+   "key": "wheel.tyre.od",
+   "component": "Colibri Scooter tyre OD (context for proto_scooter_1961, not the prototype itself)",
+   "value": 470,
+   "unit": "mm",
+   "applies": "proto_scooter_1961 (context only)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 27
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "only the smaller tyres (470mm diameter) and the legshield gave it any scooter-like characteristics",
+   "note": "this is the Puch-licence Colibri Scooter, which the 1961 CVT prototype was meant to replace",
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front drum",
+   "value": 140,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 3rd ver. (1969)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum ... 3rd ver.: (140/125)",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column; added by verifier"
+   },
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure"
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 125,
+   "unit": "mm",
+   "applies": "racer_d6_d7_d9_dm:d6 3rd ver. (1969)",
+   "source": {
+    "doc": "TMS-2015",
+    "page": 79
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "drum / drum ... 3rd ver.: (140/125)",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "TMS-2015 PDF (dLib) pages 69 / 78-79 re-extracted with pdftotext -layout and read column by column; added by verifier"
+   },
+   "sourceNature": "museum monograph (TMS 2015 transcription of factory data), not a factory brochure"
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 90,
+   "unit": "mm",
+   "applies": "mc_series:mc36 (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Rear Brake Drum (90 mm)",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 95,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior+mc50_senior (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Rear Brake Drum (95 mm)",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "brake.rear.disc_d",
+   "component": "rear disc",
+   "value": 180,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (US 2003)",
+   "source": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Rear Brake Single hydraulic disc (180 mm)",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front drum",
+   "value": 80,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior+mc50_senior+mc50_senior_x (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Zavore spredaj boben 80 mm",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 80,
+   "unit": "mm",
+   "applies": "mc_series:mc50_junior+mc50_senior+mc50_senior_x (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Zavore zadaj boben 80 mm",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front disc",
+   "value": 180,
+   "unit": "mm",
+   "applies": "mc_series:mc50_senior_pro (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "hidravlične disk zavore 180 mm",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "brake.front.drum_d",
+   "component": "front drum",
+   "value": 105,
+   "unit": "mm",
+   "applies": "mc_series:mc80 (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Zavore spredaj boben 105 mm",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "brake.rear.drum_d",
+   "component": "rear drum",
+   "value": 105,
+   "unit": "mm",
+   "applies": "mc_series:mc80 (SI 2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 10
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "Zavore zadaj boben 105 mm",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front disc",
+   "value": 240,
+   "unit": "mm",
+   "applies": "se_sm_125:se_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "hidravlične disk zavore: spredaj 240 mm; zadaj 220 mm",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front disc (radial)",
+   "value": 300,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "hidravlične disk zavore: spredaj RADIALNE 300 mm; zadaj 220 mm",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "suspension.front.fork_d",
+   "component": "USD fork tube diameter",
+   "value": 40,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "hidravlične USD sprednje vilice, 40 mm",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "90/90-21",
+   "unit": null,
+   "applies": "se_sm_125:se_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "dim. gum: 90/90-21˝ spredaj 120/80-18˝ zadaj",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre OD",
+   "value": 695.4,
+   "unit": "mm",
+   "applies": "se_sm_125:se_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 90/90-21 (metric: rim*25.4 + 2*width*aspect)",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "120/80-18",
+   "unit": null,
+   "applies": "se_sm_125:se_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "dim. gum: 90/90-21˝ spredaj 120/80-18˝ zadaj",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre OD",
+   "value": 649.2,
+   "unit": "mm",
+   "applies": "se_sm_125:se_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 120/80-18 (metric: rim*25.4 + 2*width*aspect)",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "100/80-17",
+   "unit": null,
+   "applies": "se_sm_125:sm_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "dim. gum: 100/80-17˝ spredaj 130/70-17˝ zadaj",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre OD",
+   "value": 591.8,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 100/80-17 (metric: rim*25.4 + 2*width*aspect)",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "wheel rear tyre size",
+   "value": "130/70-17",
+   "unit": null,
+   "applies": "se_sm_125:sm_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "dim. gum: 100/80-17˝ spredaj 130/70-17˝ zadaj",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "wheel rear tyre OD",
+   "value": 613.8,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 130/70-17 (metric: rim*25.4 + 2*width*aspect)",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "wheel front tyre size",
+   "value": "100/80-17",
+   "unit": null,
+   "applies": "se_sm_125:sm_125_f (2007 brochure)",
+   "source": {
+    "doc": "SM125F-BR",
+    "page": 2
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "_tyre dimensions: front 100/80 - 17\"",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "wheel front tyre OD",
+   "value": 591.8,
+   "unit": "mm",
+   "applies": "se_sm_125:sm_125_f (2007 brochure)",
+   "source": {
+    "doc": "SM125F-BR",
+    "page": 2
+   },
+   "tag": "derived",
+   "verified": false,
+   "quote": "derived from 100/80-17 (metric: rim*25.4 + 2*width*aspect)",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "arithmetic"
+   }
+  },
+  {
+   "key": "mass.net",
+   "component": "weight",
+   "value": 107,
+   "unit": "kg",
+   "applies": "se_sm_125:se_125+sm_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "teža: 107 kg",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "mass.dry",
+   "component": "dry weight",
+   "value": 116,
+   "unit": "kg",
+   "applies": "se_sm_125:sm_125_f+replica_cup (brochures)",
+   "source": {
+    "doc": "SM125F-BR",
+    "page": 2
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "_dry weight: 116 kg",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  },
+  {
+   "key": "fuel.tank_capacity",
+   "component": "fuel tank",
+   "value": 10,
+   "unit": "l",
+   "applies": "se_sm_125:se_125+sm_125 (2005)",
+   "source": {
+    "doc": "SI-OFFROAD-2005",
+    "page": 5
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "quote": "posoda za gorivo: 10 l",
+   "addedBy": "verify-misc_special",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "re-downloaded from the cited Wayback URL on 2026-12-17 (byte-identical to the researcher copy, sha256 checked), text re-extracted with pdftotext / HTML parse; read by hand; added by verifier"
+   }
+  }
+ ],
+ "totals": {
+  "entries": 291,
+  "byTag": {
+   "oem-manual": 36,
+   "oem-brochure": 191,
+   "derived": 58,
+   "press-test": 1,
+   "estimated": 5
+  },
+  "verifiedTrue": 227,
+  "verifiedFalse": 64,
+  "byMember": {
+   "nitro_twister": 44,
+   "e_lite": 14,
+   "tsr_50": 10,
+   "mc_series": 87,
+   "se_sm_125": 45,
+   "racer_colibri_special_d3_d5": 18,
+   "racer_d6_d7_d9_dm": 61,
+   "racer_d5s": 9,
+   "meri_4": 1,
+   "whizzrd_50": 1,
+   "proto_scooter_1961": 1
+  },
+  "verifierChecked": 291,
+  "verifierResults": {
+   "verified": 267,
+   "corrected": 19,
+   "unverifiable": 5
+  }
+ }
+}

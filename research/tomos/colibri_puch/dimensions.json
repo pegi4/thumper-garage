@@ -1,0 +1,3345 @@
+{
+ "family": "colibri_puch",
+ "date": "2026-12-17",
+ "generated_by": "_scripts/build_specs.py",
+ "conventions": "DATA-MODEL §4.6 params {v, unit, src, tag, verified, tol}. 'estimated' values carry tol (mm). Photo-scaled points use x = distance rearward from the front axle centre, z = height above ground, in mm.",
+ "calibrations": [
+  {
+   "image": "references/colibri_vs50s_ms50_leaflet_p5.jpg",
+   "view": "pure side drawing (Colibri MS 50, top half of page)",
+   "front_axle_px": [
+    190,
+    490
+   ],
+   "rear_axle_px": [
+    860,
+    485
+   ],
+   "ground_y_px": 662,
+   "tyre_dia_px": 340,
+   "mm_per_px": 1.718,
+   "basis": "tyre dynamic OD 584 mm (OM1965 printed p.12) / 340 px",
+   "check": "axle-to-axle 670 px x 1.718 = 1151 mm vs 1160 mm (OM1965 wheelbase for 03/12/T12): -0.8 %; seat top 830 mm reproduced (see rider.seat_low_point)"
+  },
+  {
+   "image": "references/colibri_03_12_T12_side_views_cat1961_p13.jpg",
+   "view": "Colibri 12 (lower photo) - slightly oblique 3/4 view; Colibri 03/T03 (upper) strongly oblique",
+   "tyre_dia_px_vertical": 290,
+   "mm_per_px": 2.01,
+   "basis": "vertical tyre height (least foreshortened) of the front wheel",
+   "check": "axle-to-axle ~600 px x 2.01 = 1206 mm vs 1160 (+4 %): use for proportions only, tol +-5 %",
+   "tag": "estimated"
+  },
+  {
+   "image": "references/colibri_vs50_photo_leaflet_p6.jpg",
+   "view": "VS 50 photo, near side view with lens perspective (front wheel appears smaller)",
+   "rear_tyre_dia_px": 400,
+   "front_tyre_dia_px_approx": 378,
+   "mm_per_px": 1.46,
+   "basis": "rear tyre 584 mm / 400 px",
+   "check": "axle-to-axle 804 px x 1.46 = 1174 mm (+1 % vs 1160)",
+   "tag": "estimated"
+  },
+  {
+   "image": "references/puch_graz_1956_programme_p5.jpg (rotate 90 deg clockwise; upper bike = 175 SV)",
+   "view": "near side photo, rear of bike cut by page edge",
+   "axle_to_axle_px": 705,
+   "front_tyre_dia_px": 330,
+   "mm_per_px": 1.79,
+   "basis": "SV-175 wheelbase 1265 mm (LF-SV175-EN p.2) / 705 px (rotated crop of y 520-1600)",
+   "check": "implied 3.25-16 tyre OD 592 mm (plausible)",
+   "tag": "estimated"
+  },
+  {
+   "image": "references/colibri_T03/T11/T12/T13_silhouette_om1965_p5..p8.jpg",
+   "view": "stylised silhouettes",
+   "mm_per_px": null,
+   "check": "wheelbase/tyre-OD ratio ~2.2 vs real 1.99 - NOT to scale, do not use for calibration",
+   "tag": "estimated"
+  },
+  {
+   "image": "references/tomos_sv175_en_leaflet_colour_p1.jpg, tomos_sg250_en_leaflet_colour_p1.jpg, colibri_50ccm_en_leaflet_colour_photo_p1.jpg, colibri_a_os_leaflet_colour_p1.jpg",
+   "view": "front 3/4 perspective photos / collage",
+   "mm_per_px": null,
+   "check": "colour references only",
+   "tag": "estimated"
+  }
+ ],
+ "members": {
+  "colibri_vs50": {
+   "vehicle.length": {
+    "v": 1790,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 6,
+     "quote": "Dužina 1.790 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/vs50_ms50_leaflet_spec_p6.jpg: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 625,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 6,
+     "quote": "širina 625 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/vs50_ms50_leaflet_spec_p6.jpg: value and quote match"
+    }
+   },
+   "vehicle.height": {
+    "v": 990,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 6,
+     "quote": "visina 990 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/vs50_ms50_leaflet_spec_p6.jpg: value and quote match"
+    }
+   },
+   "vehicle.ground_clearance": {
+    "v": 140,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 6,
+     "quote": "slobodna visina 140 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/vs50_ms50_leaflet_spec_p6.jpg: value and quote match"
+    }
+   },
+   "rider.seat_low_point": {
+    "v": 830,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 6,
+     "quote": "najniža visina sedla 830 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/vs50_ms50_leaflet_spec_p6.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.size": {
+    "v": "23 x 2.25",
+    "unit": null,
+    "src": {
+     "doc": "LF-VS50",
+     "page": 6,
+     "quote": "Dimenzije guma 23\" x 2,25\""
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/vs50_ms50_leaflet_spec_p6.jpg: value and quote match"
+    }
+   },
+   "wheel.rear.tyre.size": {
+    "v": "23 x 2.25",
+    "unit": null,
+    "src": {
+     "doc": "LF-VS50",
+     "page": 6,
+     "quote": "Dimenzije guma 23\" x 2,25\""
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/vs50_ms50_leaflet_spec_p6.jpg: value and quote match"
+    }
+   },
+   "vehicle.wheelbase": {
+    "v": 1151,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 5,
+     "quote": "photo-scaled MS 50 side drawing"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 25,
+    "note": "no printed VS 50 wheelbase found; later 03/12/T12 = 1160 mm (OM1965); measured on the Colibri MS 50 line drawing (single sprung saddle), applied to the VS 50: same pressed-steel frame with rear swinging fork and strut (strut visible in the drawing), but the seat/tank points differ for VS 50 S",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "pixel coordinates re-checked on references/colibri_vs50s_ms50_leaflet_p5.jpg (axles ~ (190,490)/(855,480), tyre ~330-340 px); still an estimate"
+    }
+   },
+   "chassis.head_angle_deg": {
+    "v": 63.4,
+    "unit": "deg",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 5,
+     "quote": "fork-leg line hub (190,490) -> crown (290,300) px"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 2,
+    "note": "agrees with OM1965 63 deg for the later Colibri; measured on the Colibri MS 50 line drawing (single sprung saddle), applied to the VS 50: same pressed-steel frame with rear swinging fork and strut (strut visible in the drawing), but the seat/tank points differ for VS 50 S",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "pixel coordinates re-checked on references/colibri_vs50s_ms50_leaflet_p5.jpg (axles ~ (190,490)/(855,480), tyre ~330-340 px); still an estimate"
+    }
+   },
+   "chassis.head.bottom": {
+    "v": [
+     172,
+     622
+    ],
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 5,
+     "quote": "fork crown / lower head bearing"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 30,
+    "note": "photo-scaled from references/colibri_vs50s_ms50_leaflet_p5.jpg at 1.718 mm/px; frame: x = rearward from front axle centre (+ = toward rear), z = up from ground; measured on the Colibri MS 50 line drawing (single sprung saddle), applied to the VS 50: same pressed-steel frame with rear swinging fork and strut (strut visible in the drawing), but the seat/tank points differ for VS 50 S",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "pixel coordinates re-checked on references/colibri_vs50s_ms50_leaflet_p5.jpg (axles ~ (190,490)/(855,480), tyre ~330-340 px); still an estimate"
+    }
+   },
+   "chassis.head.top": {
+    "v": [
+     220,
+     734
+    ],
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 5,
+     "quote": "top of steering head under handlebar clamp"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 30,
+    "note": "photo-scaled from references/colibri_vs50s_ms50_leaflet_p5.jpg at 1.718 mm/px; frame: x = rearward from front axle centre (+ = toward rear), z = up from ground; measured on the Colibri MS 50 line drawing (single sprung saddle), applied to the VS 50: same pressed-steel frame with rear swinging fork and strut (strut visible in the drawing), but the seat/tank points differ for VS 50 S",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "pixel coordinates re-checked on references/colibri_vs50s_ms50_leaflet_p5.jpg (axles ~ (190,490)/(855,480), tyre ~330-340 px); still an estimate"
+    }
+   },
+   "chassis.swingarm.pivot": {
+    "v": [
+     713,
+     338
+    ],
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 5,
+     "quote": "swinging-arm pivot behind the engine (chain-case front end)"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 40,
+    "note": "photo-scaled from references/colibri_vs50s_ms50_leaflet_p5.jpg at 1.718 mm/px; frame: x = rearward from front axle centre (+ = toward rear), z = up from ground; measured on the Colibri MS 50 line drawing (single sprung saddle), applied to the VS 50: same pressed-steel frame with rear swinging fork and strut (strut visible in the drawing), but the seat/tank points differ for VS 50 S",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "pixel coordinates re-checked on references/colibri_vs50s_ms50_leaflet_p5.jpg (axles ~ (190,490)/(855,480), tyre ~330-340 px); still an estimate"
+    }
+   },
+   "engine.fan_cover_centre": {
+    "v": [
+     593,
+     313
+    ],
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 5,
+     "quote": "centre of the round fan-cover grille"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 25,
+    "note": "photo-scaled from references/colibri_vs50s_ms50_leaflet_p5.jpg at 1.718 mm/px; frame: x = rearward from front axle centre (+ = toward rear), z = up from ground; measured on the Colibri MS 50 line drawing (single sprung saddle), applied to the VS 50: same pressed-steel frame with rear swinging fork and strut (strut visible in the drawing), but the seat/tank points differ for VS 50 S",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "pixel coordinates re-checked on references/colibri_vs50s_ms50_leaflet_p5.jpg (axles ~ (190,490)/(855,480), tyre ~330-340 px); still an estimate"
+    }
+   },
+   "rider.seat_top": {
+    "v": [
+     859,
+     828
+    ],
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 5,
+     "quote": "saddle top (check: 828 mm vs printed 830)"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 20,
+    "note": "photo-scaled from references/colibri_vs50s_ms50_leaflet_p5.jpg at 1.718 mm/px; frame: x = rearward from front axle centre (+ = toward rear), z = up from ground; measured on the Colibri MS 50 line drawing (single sprung saddle), applied to the VS 50: same pressed-steel frame with rear swinging fork and strut (strut visible in the drawing), but the seat/tank points differ for VS 50 S",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "pixel coordinates re-checked on references/colibri_vs50s_ms50_leaflet_p5.jpg (axles ~ (190,490)/(855,480), tyre ~330-340 px); still an estimate"
+    }
+   },
+   "fuel.tank.outline": {
+    "v": [
+     [
+      326,
+      768
+     ],
+     [
+      610,
+      639
+     ]
+    ],
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 5,
+     "quote": "tank box: front-top and rear-bottom corners"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 30,
+    "note": "photo-scaled from references/colibri_vs50s_ms50_leaflet_p5.jpg at 1.718 mm/px; frame: x = rearward from front axle centre (+ = toward rear), z = up from ground; measured on the Colibri MS 50 line drawing (single sprung saddle), applied to the VS 50: same pressed-steel frame with rear swinging fork and strut (strut visible in the drawing), but the seat/tank points differ for VS 50 S",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "pixel coordinates re-checked on references/colibri_vs50s_ms50_leaflet_p5.jpg (axles ~ (190,490)/(855,480), tyre ~330-340 px); still an estimate"
+    }
+   },
+   "rider.grip": {
+    "v": [
+     412,
+     1008
+    ],
+    "unit": "mm",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 5,
+     "quote": "handlebar grip top"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 30,
+    "note": "photo-scaled from references/colibri_vs50s_ms50_leaflet_p5.jpg at 1.718 mm/px; frame: x = rearward from front axle centre (+ = toward rear), z = up from ground; measured on the Colibri MS 50 line drawing (single sprung saddle), applied to the VS 50: same pressed-steel frame with rear swinging fork and strut (strut visible in the drawing), but the seat/tank points differ for VS 50 S",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "pixel coordinates re-checked on references/colibri_vs50s_ms50_leaflet_p5.jpg (axles ~ (190,490)/(855,480), tyre ~330-340 px); still an estimate"
+    }
+   }
+  },
+  "colibri_01_04": {
+   "vehicle.wheelbase": {
+    "v": 1160,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Odstojanje točkova 1160 (03 T 03 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.length": {
+    "v": 1810,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna dužina 1810 (03 T 03 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 725,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna širina 725 (03 T 03 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.height": {
+    "v": 1003,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna visina 1003 (03 T 03 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.ground_clearance": {
+    "v": 145,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Najniža tačka iznad tla 145 (03 T 03 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "chassis.head_angle_deg": {
+    "v": 63,
+    "unit": "deg",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Vpadni kot krmila 63° / Radni ugao upravljača 63°"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "angle of the steering axis to the horizontal; caster (rake from vertical) = 27 deg (derived)",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "chassis.caster_deg": {
+    "v": 27,
+    "unit": "deg",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "derived 90 - 63"
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "medium"
+   },
+   "chassis.trail": {
+    "v": 85,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Konvergenca sprednjega kolesa 85 mm / Konvergenca (zatur) prednjeg točka 85 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "medium",
+    "note": "'zatur' (SR) = trail; interpretation as ground trail",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "suspension.front.travel": {
+    "v": 60,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Spredaj 60 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "suspension.rear.travel": {
+    "v": 40,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Zadaj 40 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.od": {
+    "v": 584,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Dinamični zunanji premer 584 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.rear.tyre.od": {
+    "v": 584,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Dinamični zunanji premer 584 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.size": {
+    "v": "23 x 2.25",
+    "unit": null,
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "23\" x 2,25"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.spokes": {
+    "v": 36,
+    "unit": "count",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-88 (viewer 91)",
+     "quote": "Spoke 201.047 qty 36"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high"
+   },
+   "wheel.rear.spokes": {
+    "v": 36,
+    "unit": "count",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-92 (viewer 95)",
+     "quote": "Spoke 201.047 qty 36"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   },
+   "wheel.spoke.length": {
+    "v": 190,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Žbice 2,5 Ø x 190 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "CAT61 prints 198 (front list) / 189 (rear list) for 201.047",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.spoke.dia": {
+    "v": 2.5,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "2,5 Ø"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.rim.nominal": {
+    "v": "19 in",
+    "unit": null,
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-92 (viewer 95, rear wheel ref 7a); front list 1 MP-88/90",
+     "quote": "044.507 Rim protective rubber ribbon 19\" DIN 7815"
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "medium",
+    "note": "rim size inferred from the rim-ribbon size; 23 x 2.25 is the old inch designation of a 2.25-19 tyre",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "corrected",
+     "note": "tag oem-manual -> derived: no rim size is printed; 19 in is inferred from the rim-tape size (consistent with 23 x 2.25 = 2.25-19)"
+    }
+   },
+   "wheel.rim.bead_seat_dia": {
+    "v": 482.6,
+    "unit": "mm",
+    "src": {
+     "doc": "derived",
+     "page": "-",
+     "quote": "19 in x 25.4"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 10,
+    "note": "nominal 19 in; ISO/ETRTO BSD of moped 19 in rims not printed in any Tomos source"
+   },
+   "brake.front.drum_dia": {
+    "v": 105,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Premer pesta zavor 105 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "brake.rear.drum_dia": {
+    "v": 105,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Premer pesta zavor 105 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "brake.lining_width": {
+    "v": 25,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Širina oblog 25 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "rider.seat_low_point": {
+    "v": 830,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Najnižji položaj navadnega sedeža 830 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "drive.chain.pitch": {
+    "v": 12.7,
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-94 (viewer 97)",
+     "quote": "Driving chain 1/2\" x 3/16\""
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "1/2 in = 12.7 mm",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   },
+   "drive.chain.roller_width": {
+    "v": 4.76,
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-94 (viewer 97)",
+     "quote": "3/16\""
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "high"
+   },
+   "chassis.swingarm.pivot_bolt_length": {
+    "v": "195 (silencer under-slung) / 228 (silencer aside)",
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-66 (viewer 69)",
+     "quote": "Bearing bolt 195 long 200.520 / 228 long 203.139 (a = for mopeds with exhaust silencer aside)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "CAT61 1 MP-66: 200.520 195 long for 03/12/T03; 203.139 228 long (footnote a: 'For mopeds with exhaust silencer aside') for 03/T03/T12 - T12 uses only the 228 mm bolt",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on viewer page 69"
+    }
+   },
+   "starter.pedal_crank": {
+    "v": 135,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Dolžina ročice pedala 135 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "steering.balls": {
+    "v": "42 x dia 5",
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-70 (viewer 73)",
+     "quote": "044.535 Ball 5 dia DIN 5401, qty 42"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high"
+   },
+   "vehicle.length.leaflet": {
+    "v": 1810,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-COL50-EN",
+     "page": 2,
+     "quote": "length 1810 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/colibri50ccm_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "vehicle.width.leaflet": {
+    "v": 625,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-COL50-EN",
+     "page": 2,
+     "quote": "width 625 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "note": "OM1965 prints 725 (with wider handlebar / legshield?) - not reconciled",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/colibri50ccm_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "vehicle.height.leaflet": {
+    "v": 990,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-COL50-EN",
+     "page": 2,
+     "quote": "height 990 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/colibri50ccm_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "vehicle.ground_clearance.leaflet": {
+    "v": 140,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-COL50-EN",
+     "page": 2,
+     "quote": "ground clearance 140 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/colibri50ccm_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "drive.sprocket.rear.teeth": {
+    "v": 34,
+    "unit": "teeth",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-92 (viewer 95)",
+     "quote": "z = 34"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   },
+   "drive.sprocket.front.teeth": {
+    "v": 11,
+    "unit": "teeth",
+    "src": {
+     "doc": "LF-VS50",
+     "page": 6,
+     "quote": "34:11 (VS 50); OM1965 03 overall ratios reproduce 58/16 x (28/10, 23/16) x 34/11"
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "medium"
+   },
+   "drive.chain.links": {
+    "v": 94,
+    "unit": "rollers",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-94 (viewer 97)",
+     "quote": "94 rollers"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   }
+  },
+  "colibri_t03": {
+   "vehicle.wheelbase": {
+    "v": 1160,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Odstojanje točkova 1160 (03 T 03 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.length": {
+    "v": 1810,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna dužina 1810 (03 T 03 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 725,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna širina 725 (03 T 03 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.height": {
+    "v": 1003,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna visina 1003 (03 T 03 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.ground_clearance": {
+    "v": 145,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Najniža tačka iznad tla 145 (03 T 03 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "chassis.head_angle_deg": {
+    "v": 63,
+    "unit": "deg",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Vpadni kot krmila 63° / Radni ugao upravljača 63°"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "angle of the steering axis to the horizontal; caster (rake from vertical) = 27 deg (derived)",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "chassis.caster_deg": {
+    "v": 27,
+    "unit": "deg",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "derived 90 - 63"
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "medium"
+   },
+   "chassis.trail": {
+    "v": 85,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Konvergenca sprednjega kolesa 85 mm / Konvergenca (zatur) prednjeg točka 85 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "medium",
+    "note": "'zatur' (SR) = trail; interpretation as ground trail",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "suspension.front.travel": {
+    "v": 60,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Spredaj 60 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "suspension.rear.travel": {
+    "v": 40,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Zadaj 40 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.od": {
+    "v": 584,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Dinamični zunanji premer 584 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.rear.tyre.od": {
+    "v": 584,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Dinamični zunanji premer 584 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.size": {
+    "v": "23 x 2.25",
+    "unit": null,
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "23\" x 2,25"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.spokes": {
+    "v": 36,
+    "unit": "count",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-88 (viewer 91)",
+     "quote": "Spoke 201.047 qty 36"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high"
+   },
+   "wheel.rear.spokes": {
+    "v": 36,
+    "unit": "count",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-92 (viewer 95)",
+     "quote": "Spoke 201.047 qty 36"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   },
+   "wheel.spoke.length": {
+    "v": 190,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Žbice 2,5 Ø x 190 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "CAT61 prints 198 (front list) / 189 (rear list) for 201.047",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.spoke.dia": {
+    "v": 2.5,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "2,5 Ø"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.rim.nominal": {
+    "v": "19 in",
+    "unit": null,
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-92 (viewer 95, rear wheel ref 7a); front list 1 MP-88/90",
+     "quote": "044.507 Rim protective rubber ribbon 19\" DIN 7815"
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "medium",
+    "note": "rim size inferred from the rim-ribbon size; 23 x 2.25 is the old inch designation of a 2.25-19 tyre",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "corrected",
+     "note": "tag oem-manual -> derived: no rim size is printed; 19 in is inferred from the rim-tape size (consistent with 23 x 2.25 = 2.25-19)"
+    }
+   },
+   "wheel.rim.bead_seat_dia": {
+    "v": 482.6,
+    "unit": "mm",
+    "src": {
+     "doc": "derived",
+     "page": "-",
+     "quote": "19 in x 25.4"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 10,
+    "note": "nominal 19 in; ISO/ETRTO BSD of moped 19 in rims not printed in any Tomos source"
+   },
+   "brake.front.drum_dia": {
+    "v": 105,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Premer pesta zavor 105 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "brake.rear.drum_dia": {
+    "v": 105,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Premer pesta zavor 105 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "brake.lining_width": {
+    "v": 25,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Širina oblog 25 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "rider.seat_low_point": {
+    "v": 830,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Najnižji položaj navadnega sedeža 830 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "drive.chain.pitch": {
+    "v": 12.7,
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-94 (viewer 97)",
+     "quote": "Driving chain 1/2\" x 3/16\""
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "1/2 in = 12.7 mm",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   },
+   "drive.chain.roller_width": {
+    "v": 4.76,
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-94 (viewer 97)",
+     "quote": "3/16\""
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "high"
+   },
+   "chassis.swingarm.pivot_bolt_length": {
+    "v": "195 (silencer under-slung) / 228 (silencer aside)",
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-66 (viewer 69)",
+     "quote": "Bearing bolt 195 long 200.520 / 228 long 203.139 (a = for mopeds with exhaust silencer aside)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "CAT61 1 MP-66: 200.520 195 long for 03/12/T03; 203.139 228 long (footnote a: 'For mopeds with exhaust silencer aside') for 03/T03/T12 - T12 uses only the 228 mm bolt",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on viewer page 69"
+    }
+   },
+   "starter.pedal_crank": {
+    "v": 135,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Dolžina ročice pedala 135 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "steering.balls": {
+    "v": "42 x dia 5",
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-70 (viewer 73)",
+     "quote": "044.535 Ball 5 dia DIN 5401, qty 42"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high"
+   },
+   "drive.sprocket.rear.teeth": {
+    "v": 34,
+    "unit": "teeth",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-92 (viewer 95)",
+     "quote": "z = 34 (T03)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   }
+  },
+  "colibri_11_12": {
+   "vehicle.wheelbase": {
+    "v": 1160,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Odstojanje točkova 1160 (12 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.length": {
+    "v": 1810,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna dužina 1810 (12 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 725,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna širina 725 (12 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.height": {
+    "v": 1003,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna visina 1003 (12 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.ground_clearance": {
+    "v": 130,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Najniža tačka iznad tla 130 (12 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "chassis.head_angle_deg": {
+    "v": 63,
+    "unit": "deg",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Vpadni kot krmila 63° / Radni ugao upravljača 63°"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "angle of the steering axis to the horizontal; caster (rake from vertical) = 27 deg (derived)",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "chassis.caster_deg": {
+    "v": 27,
+    "unit": "deg",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "derived 90 - 63"
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "medium"
+   },
+   "chassis.trail": {
+    "v": 85,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Konvergenca sprednjega kolesa 85 mm / Konvergenca (zatur) prednjeg točka 85 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "medium",
+    "note": "'zatur' (SR) = trail; interpretation as ground trail",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "suspension.front.travel": {
+    "v": 60,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Spredaj 60 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "suspension.rear.travel": {
+    "v": 40,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Zadaj 40 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.od": {
+    "v": 584,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Dinamični zunanji premer 584 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.rear.tyre.od": {
+    "v": 584,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Dinamični zunanji premer 584 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.size": {
+    "v": "23 x 2.25",
+    "unit": null,
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "23\" x 2,25"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.spokes": {
+    "v": 36,
+    "unit": "count",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-88 (viewer 91)",
+     "quote": "Spoke 201.047 qty 36"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high"
+   },
+   "wheel.rear.spokes": {
+    "v": 36,
+    "unit": "count",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-92 (viewer 95)",
+     "quote": "Spoke 201.047 qty 36"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   },
+   "wheel.spoke.length": {
+    "v": 190,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Žbice 2,5 Ø x 190 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "CAT61 prints 198 (front list) / 189 (rear list) for 201.047",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.spoke.dia": {
+    "v": 2.5,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "2,5 Ø"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.rim.nominal": {
+    "v": "19 in",
+    "unit": null,
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-92 (viewer 95, rear wheel ref 7a); front list 1 MP-88/90",
+     "quote": "044.507 Rim protective rubber ribbon 19\" DIN 7815"
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "medium",
+    "note": "rim size inferred from the rim-ribbon size; 23 x 2.25 is the old inch designation of a 2.25-19 tyre",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "corrected",
+     "note": "tag oem-manual -> derived: no rim size is printed; 19 in is inferred from the rim-tape size (consistent with 23 x 2.25 = 2.25-19)"
+    }
+   },
+   "wheel.rim.bead_seat_dia": {
+    "v": 482.6,
+    "unit": "mm",
+    "src": {
+     "doc": "derived",
+     "page": "-",
+     "quote": "19 in x 25.4"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 10,
+    "note": "nominal 19 in; ISO/ETRTO BSD of moped 19 in rims not printed in any Tomos source"
+   },
+   "brake.front.drum_dia": {
+    "v": 105,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Premer pesta zavor 105 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "brake.rear.drum_dia": {
+    "v": 105,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Premer pesta zavor 105 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "brake.lining_width": {
+    "v": 25,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Širina oblog 25 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "rider.seat_low_point": {
+    "v": 830,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Najnižji položaj navadnega sedeža 830 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "drive.chain.pitch": {
+    "v": 12.7,
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-94 (viewer 97)",
+     "quote": "Driving chain 1/2\" x 3/16\""
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "1/2 in = 12.7 mm",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   },
+   "drive.chain.roller_width": {
+    "v": 4.76,
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-94 (viewer 97)",
+     "quote": "3/16\""
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "high"
+   },
+   "chassis.swingarm.pivot_bolt_length": {
+    "v": "195 (silencer under-slung) / 228 (silencer aside)",
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-66 (viewer 69)",
+     "quote": "Bearing bolt 195 long 200.520 / 228 long 203.139 (a = for mopeds with exhaust silencer aside)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "CAT61 1 MP-66: 200.520 195 long for 03/12/T03; 203.139 228 long (footnote a: 'For mopeds with exhaust silencer aside') for 03/T03/T12 - T12 uses only the 228 mm bolt",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on viewer page 69"
+    }
+   },
+   "starter.pedal_crank": {
+    "v": 135,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Dolžina ročice pedala 135 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "steering.balls": {
+    "v": "42 x dia 5",
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-70 (viewer 73)",
+     "quote": "044.535 Ball 5 dia DIN 5401, qty 42"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high"
+   },
+   "drive.sprocket.rear.teeth": {
+    "v": 31,
+    "unit": "teeth",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-92 (viewer 95)",
+     "quote": "z = 31 (12)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   },
+   "drive.chain.links": {
+    "v": 92,
+    "unit": "rollers",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-94 (viewer 97)",
+     "quote": "92 rollers (12)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   }
+  },
+  "colibri_t12": {
+   "vehicle.wheelbase": {
+    "v": 1160,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Odstojanje točkova 1160 (T-12 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.length": {
+    "v": 1810,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna dužina 1810 (T-12 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 725,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna širina 725 (T-12 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.height": {
+    "v": 1003,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Ukupna visina 1003 (T-12 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "vehicle.ground_clearance": {
+    "v": 130,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Najniža tačka iznad tla 130 (T-12 column)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "chassis.head_angle_deg": {
+    "v": 63,
+    "unit": "deg",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Vpadni kot krmila 63° / Radni ugao upravljača 63°"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "angle of the steering axis to the horizontal; caster (rake from vertical) = 27 deg (derived)",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "chassis.caster_deg": {
+    "v": 27,
+    "unit": "deg",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "derived 90 - 63"
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "medium"
+   },
+   "chassis.trail": {
+    "v": 85,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Konvergenca sprednjega kolesa 85 mm / Konvergenca (zatur) prednjeg točka 85 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "medium",
+    "note": "'zatur' (SR) = trail; interpretation as ground trail",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "suspension.front.travel": {
+    "v": 60,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Spredaj 60 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "suspension.rear.travel": {
+    "v": 40,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Zadaj 40 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.od": {
+    "v": 584,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Dinamični zunanji premer 584 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.rear.tyre.od": {
+    "v": 584,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Dinamični zunanji premer 584 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.size": {
+    "v": "23 x 2.25",
+    "unit": null,
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "23\" x 2,25"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.front.spokes": {
+    "v": 36,
+    "unit": "count",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-88 (viewer 91)",
+     "quote": "Spoke 201.047 qty 36"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high"
+   },
+   "wheel.rear.spokes": {
+    "v": 36,
+    "unit": "count",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-92 (viewer 95)",
+     "quote": "Spoke 201.047 qty 36"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   },
+   "wheel.spoke.length": {
+    "v": 190,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Žbice 2,5 Ø x 190 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "CAT61 prints 198 (front list) / 189 (rear list) for 201.047",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.spoke.dia": {
+    "v": 2.5,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "2,5 Ø"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "wheel.rim.nominal": {
+    "v": "19 in",
+    "unit": null,
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-92 (viewer 95, rear wheel ref 7a); front list 1 MP-88/90",
+     "quote": "044.507 Rim protective rubber ribbon 19\" DIN 7815"
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "medium",
+    "note": "rim size inferred from the rim-ribbon size; 23 x 2.25 is the old inch designation of a 2.25-19 tyre",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "corrected",
+     "note": "tag oem-manual -> derived: no rim size is printed; 19 in is inferred from the rim-tape size (consistent with 23 x 2.25 = 2.25-19)"
+    }
+   },
+   "wheel.rim.bead_seat_dia": {
+    "v": 482.6,
+    "unit": "mm",
+    "src": {
+     "doc": "derived",
+     "page": "-",
+     "quote": "19 in x 25.4"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "medium",
+    "tol": 10,
+    "note": "nominal 19 in; ISO/ETRTO BSD of moped 19 in rims not printed in any Tomos source"
+   },
+   "brake.front.drum_dia": {
+    "v": 105,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Premer pesta zavor 105 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "brake.rear.drum_dia": {
+    "v": 105,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Premer pesta zavor 105 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "brake.lining_width": {
+    "v": 25,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 11 (viewer 12)",
+     "quote": "Širina oblog 25 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "rider.seat_low_point": {
+    "v": 830,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 12 (viewer 13)",
+     "quote": "Najnižji položaj navadnega sedeža 830 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "drive.chain.pitch": {
+    "v": 12.7,
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-94 (viewer 97)",
+     "quote": "Driving chain 1/2\" x 3/16\""
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "1/2 in = 12.7 mm",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on catalogue viewer page: value and quote match"
+    }
+   },
+   "drive.chain.roller_width": {
+    "v": 4.76,
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-94 (viewer 97)",
+     "quote": "3/16\""
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "high"
+   },
+   "chassis.swingarm.pivot_bolt_length": {
+    "v": "195 (silencer under-slung) / 228 (silencer aside)",
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-66 (viewer 69)",
+     "quote": "Bearing bolt 195 long 200.520 / 228 long 203.139 (a = for mopeds with exhaust silencer aside)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "CAT61 1 MP-66: 200.520 195 long for 03/12/T03; 203.139 228 long (footnote a: 'For mopeds with exhaust silencer aside') for 03/T03/T12 - T12 uses only the 228 mm bolt",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on viewer page 69"
+    }
+   },
+   "starter.pedal_crank": {
+    "v": 135,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "Dolžina ročice pedala 135 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/om1965_tech_viewerp012-015.jpg: value and quote match"
+    }
+   },
+   "steering.balls": {
+    "v": "42 x dia 5",
+    "unit": "mm",
+    "src": {
+     "doc": "CAT61-EN",
+     "page": "1 MP-70 (viewer 73)",
+     "quote": "044.535 Ball 5 dia DIN 5401, qty 42"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high"
+   },
+   "drive.sprocket.rear.teeth": {
+    "v": 34,
+    "unit": "teeth",
+    "src": {
+     "doc": "CAT72-T12",
+     "page": 83,
+     "quote": "Verižno kolo z=34 (alt. z=31, z=35)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pdf pages 83/87 rendered at 150 dpi: value and quote match"
+    }
+   },
+   "drive.chain.links": {
+    "v": 94,
+    "unit": "rollers",
+    "src": {
+     "doc": "CAT72-T12",
+     "page": 87,
+     "quote": "Veriga 1/2\"x3/16\" 94 valjčkov (alt. 92)"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pdf pages 83/87 rendered at 150 dpi: value and quote match"
+    }
+   },
+   "wheel.bearing": {
+    "v": "6002 (15x32x9), 2 per wheel",
+    "unit": null,
+    "src": {
+     "doc": "CAT72-T12",
+     "page": "77, 83",
+     "quote": "Kroglični ležaj 6002"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "note": "CAT61 (1 MP-88) prints 'Ball bearing 6002 15/32/9 DIN 625'",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pdf pages 83/87 rendered at 150 dpi: value and quote match"
+    }
+   },
+   "fuel.tank.capacity": {
+    "v": 8.5,
+    "unit": "l",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 2",
+     "quote": "8,5 l (horizontal tank)"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.length.tms": {
+    "v": 1810,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 2 Colibri T 12",
+     "quote": "1810 x 725 x 1003"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   }
+  },
+  "colibri_t11": {
+   "vehicle.length": {
+    "v": 1810,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 2 Colibri T 11",
+     "quote": "1810 x 725 x 1003"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 725,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 2",
+     "quote": "1810 x 725 x 1003"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.height": {
+    "v": 1003,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 2",
+     "quote": "1810 x 725 x 1003"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   }
+  },
+  "colibri_t13": {
+   "vehicle.length": {
+    "v": 1810,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 2 Colibri T 13 / T 03",
+     "quote": "1810 x 625 x 990"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 625,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 2",
+     "quote": "1810 x 625 x 990"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.height": {
+    "v": 990,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 2",
+     "quote": "1810 x 625 x 990"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.wheelbase": {
+    "v": 1160,
+    "unit": "mm",
+    "src": {
+     "doc": "OM1965",
+     "page": "printed 14 (viewer 15)",
+     "quote": "1160 (all columns 03/T03/12/T-12)"
+    },
+    "tag": "derived",
+    "verified": true,
+    "confidence": "medium",
+    "note": "T 13 is not a column in the OM1965 table (03 T03 | 12 | T-12); 1160 assumed from the shared Colibri frame",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "assumption flagged; value is derived, not printed for T13"
+    }
+   }
+  },
+  "colibri_scooter": {
+   "vehicle.length": {
+    "v": 1680,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 2 Colibri Scooter",
+     "quote": "1680 x 580"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 580,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 2",
+     "quote": "1680 x 580"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "wheel.tyre.size": {
+    "v": "12 x 3",
+    "unit": null,
+    "src": {
+     "doc": "TMS",
+     "page": "Table 2",
+     "quote": "12 x 3"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   }
+  },
+  "colibri_a_os": {
+   "note": "no dimensions printed in LF-AOS; TMS Table 2 gives mass only"
+  },
+  "puch_sg_250": {
+   "vehicle.length": {
+    "v": 1985,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-SG250-EN",
+     "page": 2,
+     "quote": "length 1985 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sg250_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 645,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-SG250-EN",
+     "page": 2,
+     "quote": "width 645 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sg250_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "vehicle.height": {
+    "v": 920,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-SG250-EN",
+     "page": 2,
+     "quote": "height 920 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sg250_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "rider.seat_low_point": {
+    "v": 735,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-SG250-EN",
+     "page": 2,
+     "quote": "seat height 735 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "note": "YU leaflet 710 mm",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sg250_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.size": {
+    "v": "3.50-16",
+    "unit": null,
+    "src": {
+     "doc": "LF-SG250-EN",
+     "page": 2,
+     "quote": "3.50\"-16"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sg250_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "wheel.rear.tyre.size": {
+    "v": "3.50-16",
+    "unit": null,
+    "src": {
+     "doc": "LF-SG250-EN",
+     "page": 2,
+     "quote": "3.50\"-16"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sg250_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "suspension.front.travel": {
+    "v": 120,
+    "unit": "mm",
+    "src": {
+     "doc": "PUCH-PROG-1956",
+     "page": 6,
+     "quote": "120 mm Federweg"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on viewer page 6 (SG: Telegabel 120 mm, Federweg 90 mm): value and quote match"
+    }
+   },
+   "suspension.rear.travel": {
+    "v": 90,
+    "unit": "mm",
+    "src": {
+     "doc": "PUCH-PROG-1956",
+     "page": 6,
+     "quote": "90 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on viewer page 6 (SG: Telegabel 120 mm, Federweg 90 mm): value and quote match"
+    }
+   },
+   "vehicle.wheelbase": {
+    "v": null,
+    "note": "not printed in any document read; calibrate from references/puch_graz_1956_programme_p6.jpg (rotated side photo) once a scale is known, or from the 1956/1959 parts catalogues (frame drawings)",
+    "unit": "mm",
+    "src": {
+     "doc": null,
+     "page": null,
+     "quote": null
+    },
+    "tag": "gap",
+    "verified": false,
+    "confidence": null,
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "unverifiable",
+     "note": "not printed in LF-SG250-EN p.2, LF-SG-YU p.6, PUCH-PROG-1956 p.6-7 or TMS Table 1 (all re-read); value intentionally null"
+    }
+   },
+   "rider.seat_low_point.yu": {
+    "v": 710,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-SG-YU",
+     "page": 6,
+     "quote": "visina sedla 710 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "note": "EN leaflet 735 mm (rider.seat_low_point)",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "added",
+     "note": "read on pages/sg_sga_sgs_sgsa_yu_leaflet_spec_p6.jpg"
+    }
+   }
+  },
+  "puch_sv_175": {
+   "vehicle.length": {
+    "v": 1925,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-SV175-EN",
+     "page": 2,
+     "quote": "length 1925"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sv175_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "vehicle.height": {
+    "v": 925,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-SV175-EN",
+     "page": 2,
+     "quote": "height 925"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sv175_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 685,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-SV175-EN",
+     "page": 2,
+     "quote": "width 685"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sv175_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "vehicle.wheelbase": {
+    "v": 1265,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-SV175-EN",
+     "page": 2,
+     "quote": "wheelbase 1265 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sv175_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "vehicle.ground_clearance": {
+    "v": 120,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-SV175-EN",
+     "page": 2,
+     "quote": "ground clearance 120"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sv175_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "rider.seat_low_point": {
+    "v": 705,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-SV175-EN",
+     "page": 2,
+     "quote": "seat height 705"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sv175_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.size": {
+    "v": "3.25-16",
+    "unit": null,
+    "src": {
+     "doc": "LF-SV175-EN",
+     "page": 2,
+     "quote": "3.25\"-16"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/sv175_en_leaflet_spec_p2.jpg: value and quote match"
+    }
+   },
+   "wheel.front.tyre.od": {
+    "v": 592,
+    "unit": "mm",
+    "src": {
+     "doc": "PUCH-PROG-1956",
+     "page": 5,
+     "quote": "photo-scaled 330 px x 1.794 mm/px"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "low",
+    "tol": 20
+   }
+  },
+  "puch_rl_125_galeb": {
+   "vehicle.length": {
+    "v": 1970,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 1 RL 125",
+     "quote": "1970 x 700 x 905"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 700,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 1",
+     "quote": "1970 x 700 x 905"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.height": {
+    "v": 905,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 1",
+     "quote": "1970 x 700 x 905"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "wheel.tyre.size": {
+    "v": "3.25-12",
+    "unit": null,
+    "src": {
+     "doc": "LF-RL125",
+     "page": 8,
+     "quote": "3,25-12"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/puch_rl_rla125_leaflet_tech_p8.jpg: value and quote match"
+    }
+   },
+   "suspension.front.travel": {
+    "v": 70,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-RL125",
+     "page": 8,
+     "quote": "vorne 70 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/puch_rl_rla125_leaflet_tech_p8.jpg: value and quote match"
+    }
+   },
+   "suspension.rear.travel": {
+    "v": 80,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-RL125",
+     "page": 8,
+     "quote": "hinten 80 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/puch_rl_rla125_leaflet_tech_p8.jpg: value and quote match"
+    }
+   },
+   "brake.drum_dia": {
+    "v": 125,
+    "unit": "mm",
+    "src": {
+     "doc": "LF-RL125",
+     "page": 8,
+     "quote": "125 mm"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/puch_rl_rla125_leaflet_tech_p8.jpg: value and quote match"
+    }
+   }
+  },
+  "puch_sr_150_galeb": {
+   "vehicle.length": {
+    "v": 1900,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 1 SR/SRA 150",
+     "quote": "1900 x 650 x 940"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 650,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 1",
+     "quote": "1900 x 650 x 940"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.height": {
+    "v": 940,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 1",
+     "quote": "1900 x 650 x 940"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "wheel.tyre.size": {
+    "v": "3.25-12",
+    "unit": null,
+    "src": {
+     "doc": "OM-PUCH-ROLLER",
+     "page": "printed 11 (viewer 12)",
+     "quote": "3,25-12"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/puch_roller_sr150_manual_tech_viewerp011-012.jpg: value and quote match"
+    }
+   },
+   "suspension.front.travel": {
+    "v": 120,
+    "unit": "mm",
+    "src": {
+     "doc": "OM-PUCH-ROLLER",
+     "page": "printed 10 (viewer 11)",
+     "quote": "vorne 120 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/puch_roller_sr150_manual_tech_viewerp011-012.jpg: value and quote match"
+    }
+   },
+   "suspension.rear.travel": {
+    "v": 90,
+    "unit": "mm",
+    "src": {
+     "doc": "OM-PUCH-ROLLER",
+     "page": "printed 10 (viewer 11)",
+     "quote": "hinten 90 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/puch_roller_sr150_manual_tech_viewerp011-012.jpg: value and quote match"
+    }
+   },
+   "brake.drum_dia": {
+    "v": 160,
+    "unit": "mm",
+    "src": {
+     "doc": "OM-PUCH-ROLLER",
+     "page": "printed 11 (viewer 12)",
+     "quote": "160 mm"
+    },
+    "tag": "oem-manual",
+    "verified": true,
+    "confidence": "medium",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read on pages/puch_roller_sr150_manual_tech_viewerp011-012.jpg: value and quote match"
+    }
+   }
+  },
+  "norton_tn750_fastback": {
+   "vehicle.length": {
+    "v": 2210,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 1 Norton",
+     "quote": "2210 x 650"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.width": {
+    "v": 650,
+    "unit": "mm",
+    "src": {
+     "doc": "TMS",
+     "page": "Table 1",
+     "quote": "2210 x 650"
+    },
+    "tag": "oem-brochure",
+    "verified": true,
+    "confidence": "high",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "re-read in TMS Appendix Tables 1-2 text: value and quote match"
+    }
+   },
+   "vehicle.wheelbase": {
+    "v": 1441,
+    "unit": "mm",
+    "src": {
+     "doc": "WIKI-COMMANDO",
+     "page": "specs",
+     "quote": "56.75 in"
+    },
+    "tag": "aftermarket-spec",
+    "verified": true,
+    "confidence": "medium",
+    "note": "56.75 in x 25.4",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "Wikipedia infobox '56.75 in (1,441 mm)' re-fetched 2026-12-17 (generic Commando, not Fastback-specific)"
+    }
+   },
+   "rider.seat_low_point": {
+    "v": 851,
+    "unit": "mm",
+    "src": {
+     "doc": "WIKI-COMMANDO",
+     "page": "specs",
+     "quote": "33.5 in (33-34 in)"
+    },
+    "tag": "estimated",
+    "verified": false,
+    "confidence": "low",
+    "tol": 15,
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "verified",
+     "note": "Wikipedia infobox '(nominal) 33 - 34 in (838.2 - 863.6 mm)' re-fetched; 851 = midpoint, estimate"
+    }
+   },
+   "wheel.front.tyre.size": {
+    "v": "3.00-19",
+    "unit": null,
+    "src": {
+     "doc": "TMS",
+     "page": "Table 1, Tomos Norton TN 750 Fastback",
+     "quote": "front 19\" x 3\", rear 19\" x 3.5\""
+    },
+    "tag": "secondary",
+    "verified": true,
+    "confidence": "high",
+    "note": "Wikipedia: launch spec 3.00/3.50-19; after the 1969 TT 3.60/4.10-19 - 1970 fitment unconfirmed",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "corrected",
+     "note": "source moved from Wikipedia (launch spec) to TMS Table 1"
+    }
+   },
+   "wheel.rear.tyre.size": {
+    "v": "3.50-19",
+    "unit": null,
+    "src": {
+     "doc": "TMS",
+     "page": "Table 1, Tomos Norton TN 750 Fastback",
+     "quote": "front 19\" x 3\", rear 19\" x 3.5\""
+    },
+    "tag": "secondary",
+    "verified": true,
+    "confidence": "high",
+    "note": "Wikipedia: launch spec 3.00/3.50-19; after the 1969 TT 3.60/4.10-19 - 1970 fitment unconfirmed",
+    "verification": {
+     "by": "verify-colibri_puch 2026-12-17",
+     "status": "corrected",
+     "note": "source moved from Wikipedia (launch spec) to TMS Table 1"
+    }
+   }
+  },
+  "nl_standaard_supersport": {
+   "note": "no dimensions found; Standaard = Puch VS 50 L based (P66H) -> use colibri_vs50 / colibri_01_04 chassis"
+  },
+  "nl_silverstreak_2l_3l": {
+   "note": "no dimensions found; Colibri 03/T03-derived (P66H) -> use colibri_01_04 / colibri_t03 chassis; differences: high handlebar, small headlamp, pressed-steel carrier, no side panels"
+  },
+  "colibri_mosco": {
+   "note": "unverified model; no data"
+  }
+ },
+ "counts": {
+  "values": 191,
+  "members": 17,
+  "calibrations": 6,
+  "verification": {
+   "by": "verify-colibri_puch 2026-12-17",
+   "verified": 161,
+   "corrected": 6,
+   "added": 1,
+   "unverifiable": 1
+  }
+ }
+}

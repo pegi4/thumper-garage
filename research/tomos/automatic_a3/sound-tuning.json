@@ -1,0 +1,275 @@
+{
+ "compiled": "2026-12-17",
+ "recordings": [
+  {
+   "slug": "fs-787922-tomos-automatic-passing",
+   "url": "https://freesound.org/people/klankbeeld/sounds/787922/",
+   "author": "klankbeeld",
+   "licence": "CC BY 4.0",
+   "attribution": "\"moped tomos automatic passing 259 PM 170218_1087\" by klankbeeld (freesound.org/s/787922/), CC BY 4.0",
+   "bike": "Tomos automatic (tags 'Tomos-automatic'; exact model not stated - in NL most likely an A3/A35 snor- or bromfiets)",
+   "scenario": "pass-by at ~50 m on a polder road, 's-Hertogenbosch NL, 2017-02-18",
+   "original": "48 kHz 24 bit stereo, 58.6 s; Sennheiser MKH30/50 MS",
+   "file": "research/tomos/sounds/raw/automatic_a3/fs-787922-tomos-automatic-passing-hq.ogg (Freesound HQ preview, Vorbis ~190 kb/s, 48 kHz)",
+   "analysis": {
+    "method": "_scripts/analyse_f0.py (harmonic sum, 0.5 s frames)",
+    "f0_p10_p50_p90_Hz": [
+     44.0,
+     53.5,
+     69.8
+    ],
+    "rpm_if_2stroke": [
+     2640,
+     3210,
+     4188
+    ],
+    "reading": "stable 53.5-54 Hz for most of the pass = 3210-3240 rpm (2-stroke, one firing per rev). In 2nd gear (13.63 overall, 1.62 m roll-out) that is about 23 km/h: consistent with a 25 km/h snorfiets cruising. Derived, not verified.",
+    "verifierNote": "pitch-to-rpm assumes one firing per revolution and that the strongest periodicity is the firing rate; not re-run by the verifier (derived)"
+   },
+   "shippableInApp": true,
+   "conditions": "attribution string in credits",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Freesound page re-fetched (raw/verify/fs_787922.html): licence link creativecommons.org/licenses/by/4.0/, author klankbeeld, description 'Moped passes 50 meters across a polder road ... 's-Hertogenbosch ... February 18th 2017', MKH30/50 MS"
+   }
+  },
+  {
+   "slug": "fs-699628-old-tomos",
+   "url": "https://freesound.org/people/dibko/sounds/699628/",
+   "author": "dibko",
+   "licence": "CC BY 4.0",
+   "attribution": "\"Old Tomos.wav\" by dibko (freesound.org/s/699628/), CC BY 4.0",
+   "bike": "'old Tomos motorcycle' (model unknown - could be APN/Colibri as well as an Automatic)",
+   "scenario": "Lokanja vas (SI), passing/revving, ZOOM H5",
+   "original": "44.1 kHz 16 bit stereo, 27.9 s",
+   "file": "research/tomos/sounds/raw/colibri_puch/fs_699628_preview-hq.mp3 (downloaded by the colibri_puch task; not duplicated)",
+   "analysis": {
+    "f0_p10_p50_p90_Hz": [
+     85.5,
+     88.5,
+     90.0
+    ],
+    "rpm_if_2stroke": [
+     5130,
+     5310,
+     5400
+    ],
+    "reading": "about 89 Hz = 5300 rpm if a 2-stroke single (near the A3 power peak of 5500)",
+    "verifierNote": "pitch-to-rpm assumes one firing per revolution and that the strongest periodicity is the firing rate; not re-run by the verifier (derived)"
+   },
+   "shippableInApp": "attribution required; author asks not to redistribute the raw file as stock material",
+   "conditions": "use in-app as part of the work, never as a raw download",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Freesound page re-fetched (raw/verify/fs_699628.html): CC BY 4.0, author dibko, 'Lokanja vas ... The sound of an old Tomos motorcycle', ZOOM H5; the author's request not to redistribute as stock is in the description"
+   }
+  },
+  {
+   "slug": "fs-22041-brommer",
+   "url": "https://freesound.org/people/Charel%20Sytze/sounds/22041/",
+   "licence": "CC BY 3.0",
+   "bike": "unknown Dutch moped ('brommer'), neighbour leaving on a rainy day",
+   "downloaded": false,
+   "note": "brand unknown; listed only as a generic NL moped reference",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Freesound page re-fetched (raw/verify/fs_22041.html): CC BY 3.0, Charel Sytze, 'One of my neighbours leaving home on his moped on a rainy day' (brand not stated)"
+   }
+  }
+ ],
+ "linksOnly": [
+  {
+   "note": "YouTube/social clips are links only (never downloaded). None were curated by this task; search terms that work: 'Tomos A3 automatic start', 'Tomos A35 Targa sound', 'Tomos automatik zvok', 'Tomos A35 70cc'."
+  }
+ ],
+ "soundRelevantFacts": [
+  "A3: CR 8.5, 2 KM at 5500 rpm (1976); NL A3 Encarwi A85 jet 48; A3MS/ML 1985 Dell'Orto SHA 14-12 jet 51 (service-data.json carburettor_intake).",
+  "A35/Colibri: reed valve, CR 9.1, 1.45 kW at 5200 rpm, 3.5 Nm at 3500 rpm; port durations exhaust 135 / transfer 94 / intake 180 deg (50 km/h version), 130 / 88 / 141 deg (40 km/h).",
+  "Exhaust: one-piece welded pipe + silencer with removable perforated baffle tube (A3MS 207.102, A35 227 565) sealed with asbestos cord; US A3 SP Ø26 pipe vs GM Ø22 (restricted).",
+  "Two centrifugal clutches: idle disengaged; 1st engages off idle, 2nd at ~18-20 km/h; no gear lever, so rpm pattern = clutch slip, then 2nd-gear shift drop.",
+  "Intake silencer box behind the carb (219.373 / 214.330) - part of the intake sound path."
+ ],
+ "tuning": {
+  "note": "Aftermarket parts for the A3/A35 bottom end (A35, A52 and A55 differ; check fitment). Prices EUR incl. VAT as listed on 2026-12-17.",
+  "cylinders": [
+   {
+    "brand": "Airsal",
+    "bore_mm": 44,
+    "cc": 65,
+    "material": "aluminium",
+    "pin_mm": "10 or 12 (mofakult also lists a 10 mm pin version; check)",
+    "altSrc": "https://www.mofakult.de/en/airsal-44-mm-cylinder-kit-tuning-10-mm-kobo-tomos-a35-16827",
+    "price_eur": 99.95,
+    "fits": "A35 / A52",
+    "src": "https://www.tomoshop.nl/en-gb/tomos-a35-cylinders"
+   },
+   {
+    "brand": "Airsal (Maxiscoot listing)",
+    "bore_mm": 44,
+    "cc": 63.7,
+    "material": "aluminium",
+    "fits": "A35",
+    "src": "https://www.maxiscoot.com/en/product/cylinder-d.44mm-airsal-alu-65cc-tomos-a35-81021",
+    "note": "title says 65 cc"
+   },
+   {
+    "brand": "Alukit",
+    "bore_mm": 44,
+    "cc": 65,
+    "material": "aluminium",
+    "price_eur": 129.5,
+    "fits": "A35 / A52",
+    "src": "https://www.tomoshop.nl/en-gb/tomos-a35-cylinders"
+   },
+   {
+    "brand": "Alukit",
+    "bore_mm": 45,
+    "cc": 70,
+    "material": "aluminium",
+    "pin_mm": 12,
+    "weight_g": 900,
+    "fits": "A35 / A52",
+    "src": "https://www.tomoshop.nl/en-gb/cylinder/cylinder-tomos-a35-a52-70cc-45mm-alukit-aluminium.html"
+   },
+   {
+    "brand": "Parmakit",
+    "bore_mm": 45,
+    "cc": 70,
+    "material": "aluminium, Nikasil",
+    "pin_mm": 12,
+    "fits": "A35 / A52 (mofakult: 'Tomos A3 and A35')",
+    "src": "https://mofakult.de/en/parmakit-45-mm-cylinder-kit-tuning-12-mm-kobo-tomos-a35-20245"
+   },
+   {
+    "brand": "GPO",
+    "bore_mm": 45,
+    "pin_mm": 12,
+    "ring_height_mm": 1.5,
+    "fits": "A35",
+    "src": "https://www.mofakult.de/en/gpo-45-mm-cylinder-kit-12-mm-kobo-tomos-a35-34720"
+   },
+   {
+    "brand": "DMP",
+    "bore_mm": 44,
+    "cc": 65,
+    "material": "aluminium",
+    "price_eur": 79.9,
+    "fits": "A35 / A52",
+    "src": "https://www.tomoshop.nl/en-gb/tomos-a35-cylinders"
+   },
+   {
+    "brand": "DMP",
+    "bore_mm": 38,
+    "cc": 50,
+    "material": "cast iron or aluminium, 25 and 45 km/h versions",
+    "price_eur": [
+     43.9,
+     78.9
+    ],
+    "fits": "A35 / A52",
+    "src": "https://www.tomoshop.nl/en-gb/tomos-a35-cylinders"
+   },
+   {
+    "brand": "Maxwell / Fast Arrow / Power1",
+    "bore_mm": 44,
+    "cc": 65,
+    "price_eur": [
+     64.9,
+     124.95
+    ],
+    "fits": "A35 / A52",
+    "src": "https://www.tomoshop.nl/en-gb/tomos-a35-cylinders"
+   }
+  ],
+  "exhausts": [
+   {
+    "brand": "Biturbo",
+    "model": "Gold (chrome, alu silencer)",
+    "pipe_mm": 28,
+    "type": "expansion chamber",
+    "price_eur": 45.9,
+    "fits": "A3 / A35",
+    "src": "https://www.tomoshop.nl/exhaust-biturbo.html"
+   },
+   {
+    "brand": "LeoVince",
+    "model": "Sito Plus 730 (EU homologated)",
+    "pipe_mm": 26,
+    "price_eur": 73.9,
+    "fits": "A3 / A35",
+    "src": "https://tomoshop.nl/en-gb/exhaust-tomos-a3-a35-26mm-leovince-sito-plus-730-black-eu.html"
+   },
+   {
+    "brand": "Homoet",
+    "model": "P4 chrome exclusive (hand-made NL, 50-65 cc)",
+    "pipe_mm": 28,
+    "price_eur": 349.5,
+    "fits": "A3 / A35",
+    "src": "https://www.tomoshop.nl/en-gb/exhaust-tomos-a3-a35-28mm-homoet-p4-chrome-exclusive.html"
+   },
+   {
+    "brand": "MLM",
+    "model": "Silent Ninja (hidden expansion chamber)",
+    "pipe_mm": 28,
+    "price_eur": 189.67,
+    "fits": "A3 / A35",
+    "src": "https://www.tomoshop.nl/en-gb/exhaust-tomos-a3-a35-28mm-mlm-silent-ninja-hidden-expansion.html"
+   },
+   {
+    "brand": "Tecno",
+    "model": "Bullet (blank, alu silencer) / Estoril / Circuit",
+    "pipe_mm": 28,
+    "fits": "A3 / A35",
+    "src": "https://www.tomoshop.nl/en-gb/bullet-exhaust-blank.html ; https://mopeddivision.com/tomos-a3-and-a35-tecno-estoril-performance-exhaust"
+   }
+  ],
+  "carburettors": [
+   {
+    "stock": "Encarwi A85 (A3 NL), Dell'Orto SHA 14-12 jet 51 (A3MS/ML 1985), SHA 14/12 jet 53 (A35, secondary)",
+    "src": "service-data.json carburettor_intake"
+   },
+   {
+    "upgrade": "Dell'Orto SHA 15 / SHA 16 / PHBG 17.5 (sold as kits with Airsal 65 cc)",
+    "src": "https://www.tomoshop.nl/en-gb/tomos-a35-cylinders"
+   }
+  ],
+  "gearing": [
+   {
+    "setup": "26 front / 22 rear",
+    "use": "original 45 km/h ratio A3/A35",
+    "src": "https://www.tomoshop.nl/en-gb/info-center/tomos-sprocket-ratio (dealer) ; WM-A35 p.5 (factory)"
+   },
+   {
+    "setup": "26 / 33",
+    "use": "25 km/h (NL snor)",
+    "src": "https://www.tomoshop.nl/en-gb/info-center/tomos-sprocket-ratio"
+   },
+   {
+    "setup": "26 / 24, 26 / 26, 26 / 31",
+    "use": "intermediate; US A3 GM used Z=24 rear",
+    "src": "tomoshop sprocket-set listings; US-A3-ERM p.5"
+   },
+   {
+    "setup": "27 front",
+    "use": "possible only after grinding the crankcase",
+    "src": "tomoshop sprocket page (search summary)"
+   }
+  ],
+  "variator": "Not applicable: the A3/A35 is a 2-speed automatic with two centrifugal clutches, no variator. Tuning levers are clutch springs, sprockets, cylinder/exhaust/carb, restrictor removal (25->45 km/h conversion sets EUR 129.50-178.95 on tomoshop).",
+  "otherTuningSources": [
+   "wiki.tomosforum.nl category 'Opvoeren' (port maps, timing measurement, squish, 14/15 mm carbs, Puch cylinder on Tomos) - community, images downloaded to raw/tomosforum/ (Poortmap*, Timing*)"
+  ],
+  "verifierCheck": {
+   "by": "verify-automatic_a3",
+   "date": "2026-12-17",
+   "result": "unverifiable",
+   "how": "aftermarket dealer pages and prices not re-fetched in this pass; the factory main jet 53 (and 54 alternative) for the A35 is now confirmed by OBN-SPRINT-TARGA-2001 p.19"
+  }
+ }
+}

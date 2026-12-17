@@ -1,0 +1,1039 @@
+{
+ "bike": "Aprilia SX 125 (4T, 2018-on)",
+ "notes": [
+  "value may be a number or [min,max]; tol = +/- (required for estimated)",
+  "coordinate convention for photo values: metres in DATA-MODEL, here mm; +X forward from rear axle centre, +Y up from ground, right side = exhaust side",
+  "RDW values are per type code (KX1 = E4, KT = E5, XS = E5+); press values are per data sheet year",
+  "parts-catalogue thread/size dimensions are in service-data.json section parts_catalogue_dimensions and parts.json stdSpec"
+ ],
+ "entries": [
+  {
+   "key": "vehicle.overall_length.e4",
+   "component": "overall length",
+   "value": 2060,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KX1 (E4 (2018-2020 model; NL registrations 2019-2021)), approval e1*168/2013*00127*00; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E4 (2018-2020 model; NL registrations 2019-2021)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.overall_width.e4",
+   "component": "overall width",
+   "value": 820,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KX1 (E4 (2018-2020 model; NL registrations 2019-2021)), approval e1*168/2013*00127*00; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E4 (2018-2020 model; NL registrations 2019-2021)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.overall_height.e4",
+   "component": "overall height",
+   "value": 1140,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KX1 (E4 (2018-2020 model; NL registrations 2019-2021)), approval e1*168/2013*00127*00; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E4 (2018-2020 model; NL registrations 2019-2021)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.wheelbase.e4",
+   "component": "wheelbase",
+   "value": 1410,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KX1 (E4 (2018-2020 model; NL registrations 2019-2021)), approval e1*168/2013*00127*00; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E4 (2018-2020 model; NL registrations 2019-2021)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)",
+   "note": "RDW KX1 (E4) 141 cm vs KT/XS 143 cm. No E4 maker figure found to confirm the 20 mm difference (Bennetts 2018 gives no wheelbase). Kept as RDW-declared."
+  },
+  {
+   "key": "vehicle.mass_empty.e4",
+   "component": "mass empty (ledig)",
+   "value": 127,
+   "unit": "kg",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KX1; RDW massa_rijklaar for this type = press \"kerb weight with full tank\" (134 kg E4/E5, 136 kg E5+)"
+   },
+   "applies": "E4 (2018-2020 model; NL registrations 2019-2021)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.mass_running_order.e4",
+   "component": "mass in running order (RDW massa_rijklaar)",
+   "value": 134,
+   "unit": "kg",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KX1; RDW massa_rijklaar for this type = press \"kerb weight with full tank\" (134 kg E4/E5, 136 kg E5+)"
+   },
+   "applies": "E4 (2018-2020 model; NL registrations 2019-2021)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.overall_length.e5",
+   "component": "overall length",
+   "value": 2080,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KT (E5 (2021-2024)), approval e49*168/2013*00062*00, e49*168/2013*00062*01, e49*168/2013*00062*02; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E5 (2021-2024)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.overall_width.e5",
+   "component": "overall width",
+   "value": 820,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KT (E5 (2021-2024)), approval e49*168/2013*00062*00, e49*168/2013*00062*01, e49*168/2013*00062*02; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E5 (2021-2024)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.overall_height.e5",
+   "component": "overall height",
+   "value": 1140,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KT (E5 (2021-2024)), approval e49*168/2013*00062*00, e49*168/2013*00062*01, e49*168/2013*00062*02; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E5 (2021-2024)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.wheelbase.e5",
+   "component": "wheelbase",
+   "value": 1430,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KT (E5 (2021-2024)), approval e49*168/2013*00062*00, e49*168/2013*00062*01, e49*168/2013*00062*02; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E5 (2021-2024)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.mass_empty.e5",
+   "component": "mass empty (ledig)",
+   "value": 127,
+   "unit": "kg",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KT; RDW massa_rijklaar for this type = press \"kerb weight with full tank\" (134 kg E4/E5, 136 kg E5+)"
+   },
+   "applies": "E5 (2021-2024)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.mass_running_order.e5",
+   "component": "mass in running order (RDW massa_rijklaar)",
+   "value": 134,
+   "unit": "kg",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type KT; RDW massa_rijklaar for this type = press \"kerb weight with full tank\" (134 kg E4/E5, 136 kg E5+)"
+   },
+   "applies": "E5 (2021-2024)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.overall_length.e5plus",
+   "component": "overall length",
+   "value": 2050,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type XS (E5+ (2025+)), approval e24*168/2013*00116*00; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E5+ (2025+)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.overall_width.e5plus",
+   "component": "overall width",
+   "value": 820,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type XS (E5+ (2025+)), approval e24*168/2013*00116*00; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E5+ (2025+)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.overall_height.e5plus",
+   "component": "overall height",
+   "value": 1140,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type XS (E5+ (2025+)), approval e24*168/2013*00116*00; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E5+ (2025+)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.wheelbase.e5plus",
+   "component": "wheelbase",
+   "value": 1430,
+   "unit": "mm",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type XS (E5+ (2025+)), approval e24*168/2013*00116*00; RDW stores cm, x10 here (resolution 10 mm)"
+   },
+   "tol": 5,
+   "applies": "E5+ (2025+)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.mass_empty.e5plus",
+   "component": "mass empty (ledig)",
+   "value": 129,
+   "unit": "kg",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type XS; RDW massa_rijklaar for this type = press \"kerb weight with full tank\" (134 kg E4/E5, 136 kg E5+)"
+   },
+   "applies": "E5+ (2025+)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.mass_running_order.e5plus",
+   "component": "mass in running order (RDW massa_rijklaar)",
+   "value": 136,
+   "unit": "kg",
+   "source": {
+    "type": "homologation",
+    "url": "https://opendata.rdw.nl/resource/m9d7-ebf2.json",
+    "note": "RDW type XS; RDW massa_rijklaar for this type = press \"kerb weight with full tank\" (134 kg E4/E5, 136 kg E5+)"
+   },
+   "applies": "E5+ (2025+)",
+   "verified": true,
+   "verification": "automated aggregation of saved RDW JSON [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "tagNote": "manufacturer-declared type-approval data, read from the RDW register (official, not a brochure)"
+  },
+  {
+   "key": "vehicle.overall_length.e5.press",
+   "component": "overall length",
+   "value": 2075,
+   "unit": "mm",
+   "source": {
+    "type": "press",
+    "url": "https://visordown.com/news/new-bikes/new-125cc-motorcycles-2021-aprilia-rx-125-and-sx-125-enduro-supermotard",
+    "note": "Visordown \"New 125cc motorcycles: 2021 Aprilia RX 125 and SX 125\" (reproduces the 2021 Aprilia data sheet); 2021 data sheet; Young Machine 2023/2024 same"
+   },
+   "applies": "E5",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Visordown 2021 spec list: SX length 2075 mm (RX 2145); Young Machine 2023/2024 SX 2,075 mm",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "vehicle.overall_width.e5.press",
+   "component": "overall width",
+   "value": 820,
+   "unit": "mm",
+   "source": {
+    "type": "press",
+    "url": "https://visordown.com/news/new-bikes/new-125cc-motorcycles-2021-aprilia-rx-125-and-sx-125-enduro-supermotard",
+    "note": "Visordown \"New 125cc motorcycles: 2021 Aprilia RX 125 and SX 125\" (reproduces the 2021 Aprilia data sheet)"
+   },
+   "applies": "E5",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Visordown 2021: width 820 mm (both)",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "vehicle.overall_height.e5.press",
+   "component": "overall height",
+   "value": 1140,
+   "unit": "mm",
+   "source": {
+    "type": "press",
+    "url": "https://visordown.com/news/new-bikes/new-125cc-motorcycles-2021-aprilia-rx-125-and-sx-125-enduro-supermotard",
+    "note": "Visordown \"New 125cc motorcycles: 2021 Aprilia RX 125 and SX 125\" (reproduces the 2021 Aprilia data sheet)"
+   },
+   "applies": "E5",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Visordown 2021: SX height 1140 mm (RX 1180)",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "vehicle.wheelbase.e5.press",
+   "component": "wheelbase",
+   "value": 1425,
+   "unit": "mm",
+   "source": {
+    "type": "press",
+    "url": "https://visordown.com/news/new-bikes/new-125cc-motorcycles-2021-aprilia-rx-125-and-sx-125-enduro-supermotard",
+    "note": "Visordown \"New 125cc motorcycles: 2021 Aprilia RX 125 and SX 125\" (reproduces the 2021 Aprilia data sheet); RDW KT gives 143 cm"
+   },
+   "applies": "E5",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Visordown 2021: SX wheelbase 1425 mm (RX 1430); Young Machine 2023/2024 SX 1,425 mm",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "vehicle.seat_height.e5",
+   "component": "seat height",
+   "value": 880,
+   "unit": "mm",
+   "source": {
+    "type": "press",
+    "url": "https://visordown.com/news/new-bikes/new-125cc-motorcycles-2021-aprilia-rx-125-and-sx-125-enduro-supermotard",
+    "note": "Visordown \"New 125cc motorcycles: 2021 Aprilia RX 125 and SX 125\" (reproduces the 2021 Aprilia data sheet); Young Machine 2023/2024/2026 same"
+   },
+   "applies": "E5/E5+",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Visordown 2021: SX 880 mm (RX 905); Young Machine 2023/2024/2026: 880 mm",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "vehicle.seat_height.e4",
+   "component": "seat height",
+   "value": 870,
+   "unit": "mm",
+   "source": {
+    "type": "press",
+    "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/aprilia/aprilia-rx125-and-sx125-review",
+    "note": "Bennetts BikeSocial \"Aprilia SX125 & RX125 (2018) review\" spec table"
+   },
+   "applies": "E4",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Bennetts 2018 spec table: \"SX125: 870mm\" / \"RX125: 905mm\" (SX value, not RX)",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "vehicle.kerb_mass.e5",
+   "component": "kerb weight, full tank",
+   "value": 134,
+   "unit": "kg",
+   "source": {
+    "type": "press",
+    "url": "https://visordown.com/news/new-bikes/new-125cc-motorcycles-2021-aprilia-rx-125-and-sx-125-enduro-supermotard",
+    "note": "Visordown \"New 125cc motorcycles: 2021 Aprilia RX 125 and SX 125\" (reproduces the 2021 Aprilia data sheet)"
+   },
+   "applies": "E5",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Visordown 2021: 134 kg kerb with full tank (both); Young Machine 2023: 134 kg",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "vehicle.wet_mass.e4",
+   "component": "wet weight (claimed)",
+   "value": 135,
+   "unit": "kg",
+   "source": {
+    "type": "press",
+    "url": "https://www.bennetts.co.uk/bikesocial/reviews/bikes/aprilia/aprilia-rx125-and-sx125-review",
+    "note": "Bennetts BikeSocial \"Aprilia SX125 & RX125 (2018) review\" spec table; RDW KX1 rijklaar 134"
+   },
+   "applies": "E4",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Bennetts 2018: \"Wet weight (claimed) 135kg\" (both models)",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "vehicle.overall_length.e5plus.press",
+   "component": "overall length",
+   "value": 2050,
+   "unit": "mm",
+   "source": {
+    "type": "press",
+    "url": "https://young-machine.com/2026/05/16/728160/",
+    "note": "Young Machine (JP) 16 May 2026, 2026 SX 125 Tarantula Blue, spec table; RDW XS 205 cm"
+   },
+   "applies": "E5+",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Young Machine 16 May 2026: \"2050mm / 820mm / 1140mm\"",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "vehicle.wheelbase.e5plus.press",
+   "component": "wheelbase",
+   "value": 1430,
+   "unit": "mm",
+   "source": {
+    "type": "press",
+    "url": "https://young-machine.com/2026/05/16/728160/",
+    "note": "Young Machine (JP) 16 May 2026, 2026 SX 125 Tarantula Blue, spec table"
+   },
+   "applies": "E5+",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Young Machine 16 May 2026: \"880mm / 1430mm\" (seat / wheelbase)",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "vehicle.kerb_mass.e5plus",
+   "component": "kerb weight",
+   "value": 136,
+   "unit": "kg",
+   "source": {
+    "type": "press",
+    "url": "https://young-machine.com/2026/05/16/728160/",
+    "note": "Young Machine (JP) 16 May 2026, 2026 SX 125 Tarantula Blue, spec table; RDW XS rijklaar 136"
+   },
+   "applies": "E5+",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Young Machine 16 May 2026: \"136kg\"",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "wheel.front.rim",
+   "component": "front rim 2.50 x 17 in (width)",
+   "value": 63.5,
+   "unit": "mm",
+   "source": {
+    "type": "press",
+    "url": "https://young-machine.com/motorcycle/aprilia/sx125/",
+    "note": "Young Machine (JP) model page SX125 (2024 spec table); 2.50 in"
+   },
+   "applies": "all",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Young Machine 2024 SX table \"(F)2.50 x 17\"; Bennetts 2018 \"SX125: 2.5 x 17in\"; Visordown 2021 \"2.5 x 17 in\" (SX)",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "wheel.rear.rim",
+   "component": "rear rim 3.50 x 17 in (width)",
+   "value": 88.9,
+   "unit": "mm",
+   "source": {
+    "type": "press",
+    "url": "https://young-machine.com/motorcycle/aprilia/sx125/",
+    "note": "Young Machine (JP) model page SX125 (2024 spec table); 3.50 in"
+   },
+   "applies": "all",
+   "verified": true,
+   "verification": "re-fetched by the verifier on 2026-12-17 and the value matches the page text [2026-12-17 verify-aprilia-sx125] - Young Machine 2024 \"(R)3.50 x 17\"; Bennetts 2018 \"SX125: 3.5 x 17in\"; OEM fiche 2R000434 \"Hinterrad 3.5x17'\" (all SX variant-years 2018-2024)",
+   "tag": "oem-brochure",
+   "tagNote": "SECONDARY: magazine reproduction of the maker data sheet / claimed figures; prefer RDW or press-release values"
+  },
+  {
+   "key": "brake.front.disc_d",
+   "component": "front disc diameter",
+   "value": 300,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Piaggio Group press release 5 Mar 2021 \"New Aprilia SX and RX 125\" (Euro 5) - \"The SX’s 300 mm front disc\""
+   },
+   "verified": true,
+   "verification": "automated: quote found in saved press text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure"
+  },
+  {
+   "key": "brake.rear.disc_d",
+   "component": "rear disc diameter",
+   "value": 220,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Piaggio Group press release 5 Mar 2021 \"New Aprilia SX and RX 125\" (Euro 5) - \"is assisted by a 220 mm rear\""
+   },
+   "verified": true,
+   "verification": "automated: quote found in saved press text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "conflict": "Young Machine 2026 prints rear disc 218 mm (Young Machine 2024 prints 220). The RS 125 E4 SSM also gives 218 mm for the RS. Piaggio PR2019/2021/2024 and Bennetts 2018 give 220 mm for the SX. Fiche part 864732 has no size. Use 220 (+/- 2)."
+  },
+  {
+   "key": "fork.stanchion_d",
+   "component": "fork stanchion diameter",
+   "value": 41,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Piaggio Group press release 5 Mar 2021 \"New Aprilia SX and RX 125\" (Euro 5) - \"the powerful 41 mm upside down telescopic fork\""
+   },
+   "verified": true,
+   "verification": "automated: quote found in saved press text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure"
+  },
+  {
+   "key": "fork.travel",
+   "component": "front wheel travel",
+   "value": 240,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Piaggio Group press release 5 Mar 2021 \"New Aprilia SX and RX 125\" (Euro 5) - \"wheel travel of 240 mm\""
+   },
+   "verified": true,
+   "verification": "automated: quote found in saved press text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure"
+  },
+  {
+   "key": "rear.travel.e5",
+   "component": "rear wheel travel E5/E5+",
+   "value": 210,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Piaggio Group press release 5 Mar 2021 \"New Aprilia SX and RX 125\" (Euro 5) - \"the 210 mm wheel travel\""
+   },
+   "verified": true,
+   "verification": "automated: quote found in saved press text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure",
+   "conflict": "Young Machine 16 May 2026 (2026 SX, Japan) prints rear travel 220 mm; Piaggio PR2021 and PR2024 both say 210 mm. Use 210 (maker press releases) for E5/E5+; 220 is the E4 value."
+  },
+  {
+   "key": "rear.travel.e4",
+   "component": "rear wheel travel E4",
+   "value": 220,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/171485/",
+    "note": "Piaggio Group press release 5 Nov 2019 \"Aprilia SX and RX 125\" (MY2020, Euro 4) - \"with a wheel travel of 220 mm\""
+   },
+   "verified": true,
+   "verification": "automated: quote found in saved press text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-brochure"
+  },
+  {
+   "key": "tyre.front.od",
+   "component": "front tyre 100/80-17 nominal outer diameter",
+   "value": 591.8,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "17 in rim 431.8 mm + 2 x 100 x 80% sidewall; real tyre (CST) may differ +/- 1-2 %"
+   },
+   "tol": 8,
+   "verified": true,
+   "verification": "arithmetic [2026-12-17 res-aprilia-sx125]",
+   "tag": "derived"
+  },
+  {
+   "key": "tyre.front.width",
+   "component": "front tyre 100/80-17 nominal section width",
+   "value": 100,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "ISO size designation"
+   },
+   "tol": 5,
+   "verified": true,
+   "verification": "arithmetic [2026-12-17 res-aprilia-sx125]",
+   "tag": "derived"
+  },
+  {
+   "key": "tyre.rear.od",
+   "component": "rear tyre 130/70-17 nominal outer diameter",
+   "value": 613.8,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "17 in rim 431.8 mm + 2 x 130 x 70% sidewall; real tyre (CST) may differ +/- 1-2 %"
+   },
+   "tol": 8,
+   "verified": true,
+   "verification": "arithmetic [2026-12-17 res-aprilia-sx125]",
+   "tag": "derived"
+  },
+  {
+   "key": "tyre.rear.width",
+   "component": "rear tyre 130/70-17 nominal section width",
+   "value": 130,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "ISO size designation"
+   },
+   "tol": 5,
+   "verified": true,
+   "verification": "arithmetic [2026-12-17 res-aprilia-sx125]",
+   "tag": "derived"
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 58,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.todomecanica.com/component/k2/download/9138_d210b1ff9ab222a70e64d68316ca71db.html",
+    "note": "Piaggio/Aprilia Service Station Manual 2Q000273 \"RS 125 - Tuono 125 - Euro 4\" (c) 2017, 378 pp, English, pdf 12 (CHAR - 12) - \"Bore x stroke (58 x 47) mm\""
+   },
+   "applies": "E4 engine (RS/Tuono/SX)",
+   "verified": true,
+   "verification": "automated: quote found in SSM text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-manual"
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 47,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.todomecanica.com/component/k2/download/9138_d210b1ff9ab222a70e64d68316ca71db.html",
+    "note": "Piaggio/Aprilia Service Station Manual 2Q000273 \"RS 125 - Tuono 125 - Euro 4\" (c) 2017, 378 pp, English, pdf 12 (CHAR - 12) - \"Bore x stroke (58 x 47) mm\""
+   },
+   "applies": "E4 engine (RS/Tuono/SX)",
+   "verified": true,
+   "verification": "automated: quote found in SSM text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-manual"
+  },
+  {
+   "key": "engine.piston_pin_d",
+   "component": "piston pin diameter",
+   "value": 15.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.todomecanica.com/component/k2/download/9138_d210b1ff9ab222a70e64d68316ca71db.html",
+    "note": "Piaggio/Aprilia Service Station Manual 2Q000273 \"RS 125 - Tuono 125 - Euro 4\" (c) 2017, 378 pp, English, pdf 215 (ENG - 215) - \"Standard diameter: 15.0000 +0/-0.0030 mm\""
+   },
+   "applies": "E4 engine (RS/Tuono/SX)",
+   "verified": true,
+   "verification": "automated: quote found in SSM text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-manual"
+  },
+  {
+   "key": "engine.valve_stem_d",
+   "component": "valve stem diameter (nominal, guide 4.012)",
+   "value": 4.0,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "https://www.todomecanica.com/component/k2/download/9138_d210b1ff9ab222a70e64d68316ca71db.html",
+    "note": "Derived, not printed: SSM 2Q000273 ENG-209 \"Intake guide - standard diameter 4.012 mm\" and ENG-206 \"Minimum diameter allowed - Intake 3.96 mm / Exhaust 3.95 mm\"; the nominal stem is therefore ~4.0 mm"
+   },
+   "applies": "E4 engine (RS/Tuono/SX)",
+   "verified": true,
+   "verification": "bounds re-read on SSM pdf pages 206 and 209; value is an inference between them [2026-12-17 verify-aprilia-sx125]",
+   "tag": "derived",
+   "tol": 0.05
+  },
+  {
+   "key": "engine.head_bolt",
+   "component": "cylinder head bolts M8 x 166 (4)",
+   "value": 166,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.todomecanica.com/component/k2/download/9138_d210b1ff9ab222a70e64d68316ca71db.html",
+    "note": "Piaggio/Aprilia Service Station Manual 2Q000273 \"RS 125 - Tuono 125 - Euro 4\" (c) 2017, 378 pp, English, pdf 54 (CHAR - 54) - \"Head fastener screw M8x166 4 27 Nm\""
+   },
+   "applies": "E4 engine (RS/Tuono/SX)",
+   "verified": true,
+   "verification": "automated: quote found in SSM text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-manual"
+  },
+  {
+   "key": "engine.main_journal_d",
+   "component": "crankshaft main journal diameter",
+   "value": 32.48,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.todomecanica.com/component/k2/download/9138_d210b1ff9ab222a70e64d68316ca71db.html",
+    "note": "Piaggio/Aprilia Service Station Manual 2Q000273 \"RS 125 - Tuono 125 - Euro 4\" (c) 2017, 378 pp, English, pdf 194 (ENG - 194) - \"Class 1 MIN 32.480 mm\""
+   },
+   "applies": "E4 engine (RS/Tuono/SX)",
+   "verified": true,
+   "verification": "automated: quote found in SSM text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-manual",
+   "note": "class 1 minimum; class 1 = 32.480-32.485, class 2 = 32.485-32.490 mm (SSM ENG-194, re-read)"
+  },
+  {
+   "key": "engine.cam_bearing_d",
+   "component": "camshaft bearing A diameter",
+   "value": 19.97,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.todomecanica.com/component/k2/download/9138_d210b1ff9ab222a70e64d68316ca71db.html",
+    "note": "Piaggio/Aprilia Service Station Manual 2Q000273 \"RS 125 - Tuono 125 - Euro 4\" (c) 2017, 378 pp, English, pdf 205 (ENG - 205) - \"Standard diameter - Bearing A 19.980 - 19.959 mm\""
+   },
+   "applies": "E4 engine (RS/Tuono/SX)",
+   "verified": true,
+   "verification": "automated: quote found in SSM text [2026-12-17 res-aprilia-sx125]",
+   "tag": "oem-manual",
+   "note": "value is the midpoint of the printed range 19.959-19.980 mm (SSM ENG-205)"
+  },
+  {
+   "key": "photo2021.seat_top_lowest",
+   "component": "seat top at its lowest point (rider position), height above ground",
+   "value": 892,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Press photo 203579 #11 (SX 125 2021 Red Raceway, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; y=160 px at x=320 px; press 880 mm; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 30,
+   "applies": "E5 2021-2024",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2021.handlebar_clamp_h",
+   "component": "handlebar clamp height above ground",
+   "value": 1136,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Press photo 203579 #11 (SX 125 2021 Red Raceway, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; clamp at (395,95) px; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 35,
+   "applies": "E5 2021-2024",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2021.mirror_top_h",
+   "component": "mirror top above ground",
+   "value": 1395,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Press photo 203579 #11 (SX 125 2021 Red Raceway, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; y=26 px; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 40,
+   "applies": "E5 2021-2024",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2021.tail_top_h",
+   "component": "tail top above ground",
+   "value": 986,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Press photo 203579 #11 (SX 125 2021 Red Raceway, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; y=135 px; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 35,
+   "applies": "E5 2021-2024",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2021.overall_length",
+   "component": "overall length check",
+   "value": 2093,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Press photo 203579 #11 (SX 125 2021 Red Raceway, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; press 2075, RDW 2080; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 40,
+   "applies": "E5 2021-2024",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2021.silencer_outlet_x",
+   "component": "silencer outlet centre X (from rear axle, +forward)",
+   "value": -172,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Press photo 203579 #11 (SX 125 2021 Red Raceway, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; outlet ~ (85,180) px; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 40,
+   "applies": "E5 2021-2024",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2021.silencer_outlet_y",
+   "component": "silencer outlet centre Y (above ground)",
+   "value": 818,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Press photo 203579 #11 (SX 125 2021 Red Raceway, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; ; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 40,
+   "applies": "E5 2021-2024",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2021.silencer_length",
+   "component": "silencer can length (E5 steel silencer 2B007007)",
+   "value": 615,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Press photo 203579 #11 (SX 125 2021 Red Raceway, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; upswept ~35 deg, right side; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 40,
+   "applies": "E5 2021-2024",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2021.swingarm_pivot_x",
+   "component": "swingarm pivot X from rear axle",
+   "value": 428,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Press photo 203579 #11 (SX 125 2021 Red Raceway, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; (245,285) px; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 40,
+   "applies": "E5 2021-2024",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2021.swingarm_pivot_y",
+   "component": "swingarm pivot Y above ground",
+   "value": 424,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/203579/new-aprilia-sx-and-rx-125.html",
+    "note": "Press photo 203579 #11 (SX 125 2021 Red Raceway, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; ; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 40,
+   "applies": "E5 2021-2024",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2025.silencer_outlet_x",
+   "component": "silencer outlet centre X (E5+ short exhaust)",
+   "value": -53,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/309135/",
+    "note": "Press photo 309135 #16 (SX 125 2025 Varanus Black, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; outlet ~ (118,180) px; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 40,
+   "applies": "E5+ 2025+",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2025.silencer_outlet_y",
+   "component": "silencer outlet centre Y (E5+)",
+   "value": 804,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/309135/",
+    "note": "Press photo 309135 #16 (SX 125 2025 Varanus Black, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; ; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 40,
+   "applies": "E5+ 2025+",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2025.silencer_length",
+   "component": "silencer length incl. matte black cover (E5+)",
+   "value": 461,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/309135/",
+    "note": "Press photo 309135 #16 (SX 125 2025 Varanus Black, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; ; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 40,
+   "applies": "E5+ 2025+",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "photo2025.overall_length",
+   "component": "overall length check",
+   "value": 2073,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "https://press.piaggiogroup.com/en_EN/post/show/309135/",
+    "note": "Press photo 309135 #16 (SX 125 2025 Varanus Black, right side, 640 px public preview), scaled on RDW wheelbase 1430 mm; RDW 2050; scale 3.75 mm/px (2021) / 3.81 mm/px (2025); slight 3/4 perspective"
+   },
+   "tol": 40,
+   "applies": "E5+ 2025+",
+   "verified": false,
+   "verification": "photo measurement, tag estimated; tol is the 1-sigma guess [2026-12-17 res-aprilia-sx125]",
+   "tag": "estimated"
+  },
+  {
+   "key": "sprocket.front.teeth",
+   "component": "front sprocket teeth",
+   "value": 13,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.motorcyclespareparts.eu/en/aprilia-parts/off-road",
+    "note": "fiche \"Pinion Z=13\" B044264 (E4) / 1A011741 (E5)"
+   },
+   "verified": true,
+   "verification": "raw MSP HTML re-read: \"Pinion Z=13\" B044264 (E4 pages) and 1A011741 (E5 pages); Visordown 2021 data sheet \"13/62\" (SX) agrees [2026-12-17 verify-aprilia-sx125]",
+   "tag": "oem-manual"
+  },
+  {
+   "key": "sprocket.rear.teeth",
+   "component": "rear sprocket teeth",
+   "value": 62,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.motorcyclespareparts.eu/en/aprilia-parts/off-road",
+    "note": "fiche \"Zahnkranz Z=62\" 2R000371"
+   },
+   "verified": true,
+   "verification": "raw MSP HTML re-read: \"Zahnkranz Z=62\" 2R000371 on all 10 SX variant-year rear-wheel pages 2018-2024; RX pages list 2R000478 \"L. Zahnkranz 58\" instead [2026-12-17 verify-aprilia-sx125]",
+   "tag": "oem-manual"
+  }
+ ],
+ "totals": {
+  "entries": 64,
+  "verified": 50,
+  "estimated": 14,
+  "verifiedTrue": 50,
+  "verifiedFalse": 14
+ },
+ "verificationPass": {
+  "id": "verify-aprilia-sx125",
+  "date": "2026-12-17",
+  "report": "VERIFICATION.md",
+  "script": "_scripts/verify_update.py"
+ }
+}

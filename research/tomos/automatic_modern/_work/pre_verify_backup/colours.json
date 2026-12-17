@@ -1,0 +1,4184 @@
+{
+ "bike": {
+  "id": "automatic_modern",
+  "name": "Tomos late automatic mopeds A52 / A55 (1998-2018)",
+  "members": [
+   "flexer",
+   "standard",
+   "luxe",
+   "quadro",
+   "classic_xl",
+   "pack_r",
+   "sport_r",
+   "youngst_r",
+   "funtastic",
+   "revival_ts",
+   "streetmate",
+   "arrow",
+   "racing",
+   "sprint_a55",
+   "st_lx_a55",
+   "roadie",
+   "street_soul",
+   "xl45_taxxity"
+  ]
+ },
+ "generated": "2026-12-17",
+ "colourCodeSystem": "Tomos 2010-12 catalogues append a 3-character finish code to painted/plated parts (e.g. 242349LAK frame painted, 237153S91 stand black, 242170C51 carrier chromed). LAK = body colour, ordered by naming the vehicle colour - so the catalogues do NOT encode the actual paint colour. Paint names come from brochures/web pages; the only Tomos colour numbers found are 070 (Streetmate silver) and 064 (Revival TS red) in a community document. No OEM RGB/RAL for body colours was found.",
+ "sources": [
+  {
+   "id": "TSI-CXL",
+   "type": "oem-manual",
+   "title": "Tomos spare parts catalogue CLASSIC-XL 45 K / 25 P / 20 P (237340/237355/237360 A34BAE/A34DAE) \"NEW LIGHT\", EN",
+   "url": "https://web.archive.org/web/20180820133920/http://www.tomos.si:80/wp-content/uploads/2016/12/TOMOS-A34BAE-CLASSIC-XL-Spare-parts-manuals-NEW-LIGHT.pdf?x80001",
+   "local": "raw/tomos-si-prenosi/TOMOS-A34BAE-CLASSIC-XL-Spare-parts-manuals-NEW-LIGHT.pdf"
+  },
+  {
+   "id": "TSI-KAT16",
+   "type": "oem-brochure",
+   "title": "TOMOS product catalogue 2016 (KATALOG-2016.pdf), SI, spec table p.18-19 + colour list",
+   "url": "https://web.archive.org/web/20180820134026/http://www.tomos.si:80/wp-content/uploads/2016/12/KATALOG-2016.pdf?x80001",
+   "local": "raw/tomos-si-prenosi/KATALOG-2016.pdf"
+  },
+  {
+   "id": "NL-KAT11",
+   "type": "oem-brochure",
+   "title": "Tomos Nederland product catalogue 2011/2012 (Katalog_NL_2011_LR.pdf), NL, 19 pp, spec table p.16 + colour overview p.17",
+   "url": "https://web.archive.org/web/2014/http://admin.tomos.si/static//Content/DownloadItem/Katalog_NL_2011_LR.pdf",
+   "local": "raw/nl-katalog/Katalog_NL_2011_LR.pdf"
+  },
+  {
+   "id": "TNL-WEB",
+   "type": "oem-brochure",
+   "title": "tomos.nl model pages 2005-2012 (\"/pages/model/<slug>\"), via Wayback",
+   "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+   "local": "raw/tomos-nl/"
+  },
+  {
+   "id": "TSI-WEB17",
+   "type": "oem-brochure",
+   "title": "tomos.si model pages 2017-2018 (WordPress, \"/en/moped/<slug>/\"), via Wayback",
+   "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+   "local": "raw/tomos-si-2017/"
+  },
+  {
+   "id": "TUSA-04",
+   "type": "oem-brochure",
+   "title": "tomosusa.com 2004 Street Line pages (techdata / colors / features), via Wayback",
+   "url": "https://web.archive.org/web/20041113094156/http://www.tomosusa.com:80/models/street/index.php?area=techdata&model=streetmate",
+   "local": "raw/tomosusa/"
+  },
+  {
+   "id": "TUSA-07",
+   "type": "oem-brochure",
+   "title": "tomosusa.com 2007 model pages (\"/pages/model/<slug>\"), via Wayback",
+   "url": "https://web.archive.org/web/2007*/http://www.tomosusa.com/pages/model/*",
+   "local": "raw/tomosusa/"
+  },
+  {
+   "id": "MYR-VIN",
+   "type": "aftermarket-spec",
+   "title": "Myron's Mopeds: Tomos vehicle identification numbers / US models & colours by VIN code",
+   "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+   "local": "raw/web/myron_usa_models_vin.html"
+  },
+  {
+   "id": "TF-SMTUNE",
+   "type": "owner-measured",
+   "title": "Tomos Streetmate A52/A55 Information & Tuning Manual v1.3.1 (Marctraider, tomosforum.nl; community, 29 pp)",
+   "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+   "local": "raw/tomosforum/Streetmate_A55_Info_Tuning.pdf"
+  }
+ ],
+ "colourCodes": [
+  {
+   "code": "LAK",
+   "rawCodes": [
+    "LAK"
+   ],
+   "maker": "Tomos",
+   "name": "colour painted - state the vehicle colour when ordering (\"241000LAK - color painted parts; please provide information of color\")",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "gloss (vehicle colour)",
+   "ralSimilar": null,
+   "approxHex": null,
+   "hexSource": null,
+   "material": null
+  },
+  {
+   "code": "GRU",
+   "rawCodes": [
+    "GRU"
+   ],
+   "maker": "Tomos",
+   "name": "ground coat (basis, grey)",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "primer grey",
+   "ralSimilar": null,
+   "approxHex": null,
+   "hexSource": null,
+   "material": null
+  },
+  {
+   "code": "KOM",
+   "rawCodes": [
+    "KOM"
+   ],
+   "maker": "Tomos",
+   "name": "combination (all colours)",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "combination",
+   "ralSimilar": null,
+   "approxHex": null,
+   "hexSource": null,
+   "material": null
+  },
+  {
+   "code": "M71",
+   "rawCodes": [
+    "M71"
+   ],
+   "maker": "Tomos",
+   "name": "metal silver, standard tone",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "metallic",
+   "ralSimilar": "9006",
+   "approxHex": "#a5a5a5",
+   "hexSource": "estimated (RAL nominal)",
+   "material": {
+    "baseColor": "#a5a5a5",
+    "metalness": 0.6,
+    "roughness": 0.35,
+    "clearcoat": 1.0
+   }
+  },
+  {
+   "code": "M73",
+   "rawCodes": [
+    "M73"
+   ],
+   "maker": "Tomos",
+   "name": "not in the catalogue colour table; seen once (Revival TS rear fork 242071M73) - presumably another metallic",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "metallic?",
+   "ralSimilar": null,
+   "approxHex": null,
+   "hexSource": null,
+   "material": null
+  },
+  {
+   "code": "S91",
+   "rawCodes": [
+    "S91"
+   ],
+   "maker": "Tomos",
+   "name": "black, normal protection, standard (gloss) tone",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "gloss",
+   "ralSimilar": "9017",
+   "approxHex": "#1e1e1e",
+   "hexSource": "estimated (RAL nominal)",
+   "material": {
+    "baseColor": "#1e1e1e",
+    "metalness": 0,
+    "roughness": 0.25,
+    "clearcoat": 1.0
+   }
+  },
+  {
+   "code": "S92",
+   "rawCodes": [
+    "S92"
+   ],
+   "maker": "Tomos",
+   "name": "black, normal protection, matt tone",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "matte",
+   "ralSimilar": "9017",
+   "approxHex": "#1e1e1e",
+   "hexSource": "estimated (RAL nominal)",
+   "material": {
+    "baseColor": "#1e1e1e",
+    "metalness": 0,
+    "roughness": 0.75
+   }
+  },
+  {
+   "code": "S01",
+   "rawCodes": [
+    "S01"
+   ],
+   "maker": "Tomos",
+   "name": "white, standard tone",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "gloss",
+   "ralSimilar": "9003",
+   "approxHex": "#f4f4f4",
+   "hexSource": "estimated (RAL nominal)",
+   "material": {
+    "baseColor": "#1e1e1e",
+    "metalness": 0,
+    "roughness": 0.25,
+    "clearcoat": 1.0
+   }
+  },
+  {
+   "code": "S51",
+   "rawCodes": [
+    "S51"
+   ],
+   "maker": "Tomos",
+   "name": "not in the catalogue colour table; seen on handlebars 242199S51/242320S51 - presumably a silver/satin finish",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "?",
+   "ralSimilar": null,
+   "approxHex": null,
+   "hexSource": null,
+   "material": null
+  },
+  {
+   "code": "X91",
+   "rawCodes": [
+    "X91"
+   ],
+   "maker": "Tomos",
+   "name": "black, temperature-resistant paint (\"241000X91 - black painted parts; black-temperature resistant color\")",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "heat-resistant black",
+   "ralSimilar": null,
+   "approxHex": null,
+   "hexSource": null,
+   "material": null
+  },
+  {
+   "code": "C51",
+   "rawCodes": [
+    "C51"
+   ],
+   "maker": "Tomos",
+   "name": "chromed, blue-light tone (\"241000C51 - chromed\")",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "chrome",
+   "ralSimilar": null,
+   "approxHex": null,
+   "hexSource": null,
+   "material": {
+    "baseColor": "#d8d8d8",
+    "metalness": 1.0,
+    "roughness": 0.08
+   }
+  },
+  {
+   "code": "Z51",
+   "rawCodes": [
+    "Z51"
+   ],
+   "maker": "Tomos",
+   "name": "zinc plated, blue-light tone",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "zinc",
+   "ralSimilar": null,
+   "approxHex": null,
+   "hexSource": null,
+   "material": {
+    "baseColor": "#b8bcc0",
+    "metalness": 1.0,
+    "roughness": 0.35
+   }
+  },
+  {
+   "code": "SS",
+   "rawCodes": [
+    "SS"
+   ],
+   "maker": "Tomos",
+   "name": "suffix on stud 205386SS (not in table; possibly stainless/special steel)",
+   "nameSource": "catalogue colour table (all 2010-12 catalogues)",
+   "finish": "?",
+   "ralSimilar": null,
+   "approxHex": null,
+   "hexSource": null,
+   "material": null
+  }
+ ],
+ "colourCharts": {
+  "si2017_swatches": {
+   "Tomos_Colors3": {
+    "name": "črna / black",
+    "swatchHex": "#242427",
+    "evidence": "classic_02, flexer_xl, funtastic_00, luxe_01, quadro_02, sprint_00 = black bikes"
+   },
+   "Tomos_Colors5": {
+    "name": "modra / blue (dark)",
+    "swatchHex": "#003f90",
+    "evidence": "flexer_ex_07, standard_00 = blue bikes"
+   },
+   "Tomos_Colors25": {
+    "name": "baby blue (light blue)",
+    "swatchHex": "#3f71c5",
+    "evidence": "quadro_00 = light grey-blue bike; swatch rendered darker than paint"
+   },
+   "Tomos_Colors24": {
+    "name": "zelena / green (lime)",
+    "swatchHex": "#3ab916",
+    "evidence": "racing_01 = lime green"
+   },
+   "Tomos_Colors14": {
+    "name": "oranžna / orange",
+    "swatchHex": "#e87e04",
+    "evidence": "racing_00, funtastic_03 = orange"
+   },
+   "Tomos_Colors11": {
+    "name": "slonokoščena / ivory",
+    "swatchHex": "#e9e6df",
+    "evidence": "flexer_ex_01 = ivory"
+   },
+   "Tomos_Colors18": {
+    "name": "srebrna / silver",
+    "swatchHex": "#e1e2e3",
+    "evidence": "luxe_03 = silver/white"
+   },
+   "Tomos_Colors16": {
+    "name": "rdeča / red",
+    "swatchHex": null,
+    "evidence": "standard_04 = red (swatch file not archived)"
+   },
+   "Tomos_Colors23": {
+    "name": "mint zelena / mint green",
+    "swatchHex": null,
+    "evidence": "classic_03 = mint (swatch not archived)"
+   },
+   "Tomos_Colors22": {
+    "name": "white? (not in 2016 colour list)",
+    "swatchHex": null,
+    "evidence": "sprint_04 = white (swatch not archived)"
+   },
+   "Tomos_Colors": {
+    "name": "unknown (swatch and photo not archived)",
+    "swatchHex": null,
+    "evidence": ""
+   },
+   "Tomos_Colors17": {
+    "name": "unknown (swatch and photo not archived)",
+    "swatchHex": null,
+    "evidence": ""
+   }
+  },
+  "si2017_tabs": [
+   {
+    "slug": "classic",
+    "member": "classic_xl",
+    "swatch": "Tomos_Colors3",
+    "colourName": "črna / black",
+    "swatchHex": "#242427",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/classic_02.png",
+    "localPhoto": "references/tomos_si_2017/classic_02.jpg"
+   },
+   {
+    "slug": "classic",
+    "member": "classic_xl",
+    "swatch": "Tomos_Colors",
+    "colourName": "unknown (swatch and photo not archived)",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/classic_01.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "classic",
+    "member": "classic_xl",
+    "swatch": "Tomos_Colors23",
+    "colourName": "mint zelena / mint green",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/classic_03.png",
+    "localPhoto": "references/tomos_si_2017/classic_03.jpg"
+   },
+   {
+    "slug": "flexer",
+    "member": "flexer",
+    "swatch": "Tomos_Colors3",
+    "colourName": "črna / black",
+    "swatchHex": "#242427",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_xl.png",
+    "localPhoto": "references/tomos_si_2017/flexer_xl.jpg"
+   },
+   {
+    "slug": "flexer",
+    "member": "flexer",
+    "swatch": "Tomos_Colors5",
+    "colourName": "modra / blue (dark)",
+    "swatchHex": "#003f90",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_07.png",
+    "localPhoto": "references/tomos_si_2017/flexer_ex_07.jpg"
+   },
+   {
+    "slug": "flexer",
+    "member": "flexer",
+    "swatch": "Tomos_Colors25",
+    "colourName": "baby blue (light blue)",
+    "swatchHex": "#3f71c5",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_02.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "flexer",
+    "member": "flexer",
+    "swatch": "Tomos_Colors24",
+    "colourName": "zelena / green (lime)",
+    "swatchHex": "#3ab916",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_04.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "flexer",
+    "member": "flexer",
+    "swatch": "Tomos_Colors11",
+    "colourName": "slonokoščena / ivory",
+    "swatchHex": "#e9e6df",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_01.png",
+    "localPhoto": "references/tomos_si_2017/flexer_ex_01.jpg"
+   },
+   {
+    "slug": "flexer",
+    "member": "flexer",
+    "swatch": "Tomos_Colors14",
+    "colourName": "oranžna / orange",
+    "swatchHex": "#e87e04",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_05.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "flexer",
+    "member": "flexer",
+    "swatch": "Tomos_Colors18",
+    "colourName": "srebrna / silver",
+    "swatchHex": "#e1e2e3",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_03.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "funtastic",
+    "member": "funtastic",
+    "swatch": "Tomos_Colors3",
+    "colourName": "črna / black",
+    "swatchHex": "#242427",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_00.png",
+    "localPhoto": "references/tomos_si_2017/funtastic_00.jpg"
+   },
+   {
+    "slug": "funtastic",
+    "member": "funtastic",
+    "swatch": "Tomos_Colors25",
+    "colourName": "baby blue (light blue)",
+    "swatchHex": "#3f71c5",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_04.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "funtastic",
+    "member": "funtastic",
+    "swatch": "Tomos_Colors24",
+    "colourName": "zelena / green (lime)",
+    "swatchHex": "#3ab916",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_05.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "funtastic",
+    "member": "funtastic",
+    "swatch": "Tomos_Colors14",
+    "colourName": "oranžna / orange",
+    "swatchHex": "#e87e04",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_03.png",
+    "localPhoto": "references/tomos_si_2017/funtastic_03.jpg"
+   },
+   {
+    "slug": "funtastic",
+    "member": "funtastic",
+    "swatch": "Tomos_Colors17",
+    "colourName": "unknown (swatch and photo not archived)",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_02.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "funtastic",
+    "member": "funtastic",
+    "swatch": "Tomos_Colors22",
+    "colourName": "white? (not in 2016 colour list)",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_01.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "luxe",
+    "member": "luxe",
+    "swatch": "Tomos_Colors3",
+    "colourName": "črna / black",
+    "swatchHex": "#242427",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/luxe_01.png",
+    "localPhoto": "references/tomos_si_2017/luxe_01.jpg"
+   },
+   {
+    "slug": "luxe",
+    "member": "luxe",
+    "swatch": "Tomos_Colors5",
+    "colourName": "modra / blue (dark)",
+    "swatchHex": "#003f90",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/luxe_02.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "luxe",
+    "member": "luxe",
+    "swatch": "Tomos_Colors",
+    "colourName": "unknown (swatch and photo not archived)",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/luxe_00.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "luxe",
+    "member": "luxe",
+    "swatch": "Tomos_Colors18",
+    "colourName": "srebrna / silver",
+    "swatchHex": "#e1e2e3",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/luxe_03.png",
+    "localPhoto": "references/tomos_si_2017/luxe_03.jpg"
+   },
+   {
+    "slug": "quadro",
+    "member": "quadro",
+    "swatch": "Tomos_Colors3",
+    "colourName": "črna / black",
+    "swatchHex": "#242427",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/quadro_02.png",
+    "localPhoto": "references/tomos_si_2017/quadro_02.jpg"
+   },
+   {
+    "slug": "quadro",
+    "member": "quadro",
+    "swatch": "Tomos_Colors5",
+    "colourName": "modra / blue (dark)",
+    "swatchHex": "#003f90",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/quadro_01.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "quadro",
+    "member": "quadro",
+    "swatch": "Tomos_Colors25",
+    "colourName": "baby blue (light blue)",
+    "swatchHex": "#3f71c5",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/quadro_00.png",
+    "localPhoto": "references/tomos_si_2017/quadro_00.jpg"
+   },
+   {
+    "slug": "quadro",
+    "member": "quadro",
+    "swatch": "Tomos_Colors18",
+    "colourName": "srebrna / silver",
+    "swatchHex": "#e1e2e3",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/11/quadro_oil.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "quadro",
+    "member": "quadro",
+    "swatch": "Tomos_Colors22",
+    "colourName": "white? (not in 2016 colour list)",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/quadro_03.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "racing-tt",
+    "member": "racing",
+    "swatch": "Tomos_Colors3",
+    "colourName": "črna / black",
+    "swatchHex": "#242427",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/racing_02.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "racing-tt",
+    "member": "racing",
+    "swatch": "Tomos_Colors24",
+    "colourName": "zelena / green (lime)",
+    "swatchHex": "#3ab916",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/racing_01.png",
+    "localPhoto": "references/tomos_si_2017/racing_01.jpg"
+   },
+   {
+    "slug": "racing-tt",
+    "member": "racing",
+    "swatch": "Tomos_Colors14",
+    "colourName": "oranžna / orange",
+    "swatchHex": "#e87e04",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/racing_00.png",
+    "localPhoto": "references/tomos_si_2017/racing_00.jpg"
+   },
+   {
+    "slug": "roadie",
+    "member": "roadie",
+    "swatch": "Tomos_Colors3",
+    "colourName": "črna / black",
+    "swatchHex": "#242427",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/11/Roadie4.jpg",
+    "localPhoto": null
+   },
+   {
+    "slug": "roadie",
+    "member": "roadie",
+    "swatch": "Tomos_Colors",
+    "colourName": "unknown (swatch and photo not archived)",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/11/Roadie2-1.jpg",
+    "localPhoto": null
+   },
+   {
+    "slug": "roadie",
+    "member": "roadie",
+    "swatch": "Tomos_Colors23",
+    "colourName": "mint zelena / mint green",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/11/Roadie1.jpg",
+    "localPhoto": null
+   },
+   {
+    "slug": "roadie",
+    "member": "roadie",
+    "swatch": "Tomos_Colors16",
+    "colourName": "rdeča / red",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/11/Roadie3.jpg",
+    "localPhoto": null
+   },
+   {
+    "slug": "sprint-sport",
+    "member": "sprint_a55",
+    "swatch": "Tomos_Colors3",
+    "colourName": "črna / black",
+    "swatchHex": "#242427",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/sprint_00.png",
+    "localPhoto": "references/tomos_si_2017/sprint_00.jpg"
+   },
+   {
+    "slug": "sprint-sport",
+    "member": "sprint_a55",
+    "swatch": "Tomos_Colors5",
+    "colourName": "modra / blue (dark)",
+    "swatchHex": "#003f90",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/sprint_03.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "sprint-sport",
+    "member": "sprint_a55",
+    "swatch": "Tomos_Colors25",
+    "colourName": "baby blue (light blue)",
+    "swatchHex": "#3f71c5",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/sprint_01.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "sprint-sport",
+    "member": "sprint_a55",
+    "swatch": "Tomos_Colors18",
+    "colourName": "srebrna / silver",
+    "swatchHex": "#e1e2e3",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/sprint_02.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "sprint-sport",
+    "member": "sprint_a55",
+    "swatch": "Tomos_Colors22",
+    "colourName": "white? (not in 2016 colour list)",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/sprint_04.png",
+    "localPhoto": "references/tomos_si_2017/sprint_04.jpg"
+   },
+   {
+    "slug": "standard",
+    "member": "standard",
+    "swatch": "Tomos_Colors3",
+    "colourName": "črna / black",
+    "swatchHex": "#242427",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/standard_01.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "standard",
+    "member": "standard",
+    "swatch": "Tomos_Colors5",
+    "colourName": "modra / blue (dark)",
+    "swatchHex": "#003f90",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/standard_00.png",
+    "localPhoto": "references/tomos_si_2017/standard_00.jpg"
+   },
+   {
+    "slug": "standard",
+    "member": "standard",
+    "swatch": "Tomos_Colors25",
+    "colourName": "baby blue (light blue)",
+    "swatchHex": "#3f71c5",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/standard_02.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "standard",
+    "member": "standard",
+    "swatch": "Tomos_Colors24",
+    "colourName": "zelena / green (lime)",
+    "swatchHex": "#3ab916",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/standard_03.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "standard",
+    "member": "standard",
+    "swatch": "Tomos_Colors16",
+    "colourName": "rdeča / red",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/standard_04.png",
+    "localPhoto": "references/tomos_si_2017/standard_04.jpg"
+   },
+   {
+    "slug": "standard",
+    "member": "standard",
+    "swatch": "Tomos_Colors18",
+    "colourName": "srebrna / silver",
+    "swatchHex": "#e1e2e3",
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/standard_05.png",
+    "localPhoto": null
+   },
+   {
+    "slug": "standard",
+    "member": "standard",
+    "swatch": "Tomos_Colors22",
+    "colourName": "white? (not in 2016 colour list)",
+    "swatchHex": null,
+    "photo": "http://www.tomos.si/wp-content/uploads/2016/12/standard_06.png",
+    "localPhoto": null
+   }
+  ]
+ },
+ "modelYearColours": [
+  {
+   "member": "flexer",
+   "years": "2005",
+   "market": "NL",
+   "colourName": "magic silver metallic; zwart",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/flexer 20051013",
+    "quote": "magic silver metallic; zwart"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "flexer",
+   "years": "2008-2011",
+   "market": "NL",
+   "colourName": "zwart (Flexer XL)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/flexerxl 20080713/20111231",
+    "quote": "zwart (Flexer XL)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "flexer",
+   "years": "2010-2011",
+   "market": "NL",
+   "colourName": "zwart (Flexer EX)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/flexerex",
+    "quote": "zwart (Flexer EX)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "standard",
+   "years": "2005",
+   "market": "NL",
+   "colourName": "zwart; ultrablauw; magic silver metallic; knalrood (25 km/h)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/standard 20051013",
+    "quote": "zwart; ultrablauw; magic silver metallic; knalrood (25 km/h)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "standard",
+   "years": "2012",
+   "market": "NL",
+   "colourName": "zwart; magic silver metallic; magic blue metallic (25 km/h)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/standard 20120104",
+    "quote": "zwart; magic silver metallic; magic blue metallic (25 km/h)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "standard",
+   "years": "2010-2012",
+   "market": "NL",
+   "colourName": "zwart; magic blue metallic (25) - Standard XL",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/standardxl",
+    "quote": "zwart; magic blue metallic (25) - Standard XL"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "luxe",
+   "years": "2005",
+   "market": "NL",
+   "colourName": "magic red metallic; magic blue metallic (25-Luxe)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/25luxe 20051013",
+    "quote": "magic red metallic; magic blue metallic (25-Luxe)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "luxe",
+   "years": "2006-2009",
+   "market": "NL",
+   "colourName": "magic blue metallic (white parts incl. basket); copper metallic (black parts incl. basket) - Luxe e-start",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/25luxeestart",
+    "quote": "magic blue metallic (white parts incl. basket); copper metallic (black parts incl. basket) - Luxe e-start"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "luxe",
+   "years": "2010-2012",
+   "market": "NL",
+   "colourName": "zwart; polar blue; copper metallic",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/luxeestart",
+    "quote": "zwart; polar blue; copper metallic"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "quadro",
+   "years": "2005",
+   "market": "NL",
+   "colourName": "blue metallic; magic silver metallic (euro-2)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/quadroestart 20051013",
+    "quote": "blue metallic; magic silver metallic (euro-2)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "quadro",
+   "years": "2012",
+   "market": "NL",
+   "colourName": "zwart; polar blue; graphito",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/quadroestart 20120104",
+    "quote": "zwart; polar blue; graphito"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "quadro",
+   "years": "2010-2011",
+   "market": "NL",
+   "colourName": "zwart; graphito (Quadro EX)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/quadroex",
+    "quote": "zwart; graphito (Quadro EX)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "classic_xl",
+   "years": "2005-2006",
+   "market": "NL",
+   "colourName": "blue metallic / chroom (Classic, euro-2, pre-XL)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/classic",
+    "quote": "blue metallic / chroom (Classic, euro-2, pre-XL)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "classic_xl",
+   "years": "2011-2012",
+   "market": "NL",
+   "colourName": "zwart; lichtblauw",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/classicxl",
+    "quote": "zwart; lichtblauw"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "pack_r",
+   "years": "2005",
+   "market": "NL",
+   "colourName": "knalrood; silver-black",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/packrestart 20051013",
+    "quote": "knalrood; silver-black"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "pack_r",
+   "years": "2009-2012",
+   "market": "NL",
+   "colourName": "graphito; magic blue metallic",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/packrestart/packrex",
+    "quote": "graphito; magic blue metallic"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "sport_r",
+   "years": "2007",
+   "market": "NL",
+   "colourName": "knalrood (Sport'R 25)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/sportr 20071026",
+    "quote": "knalrood (Sport'R 25)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "sport_r",
+   "years": "2007-2009",
+   "market": "NL",
+   "colourName": "zwart (FunSport'R e-start 25)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/funsportrestart",
+    "quote": "zwart (FunSport'R e-start 25)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "youngst_r",
+   "years": "2005",
+   "market": "NL",
+   "colourName": "magic silver metallic/copper metallic combination; zwart",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/youngstr 20051013",
+    "quote": "magic silver metallic/copper metallic combination; zwart"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "youngst_r",
+   "years": "2012",
+   "market": "NL",
+   "colourName": "zwart; magic blue metallic (25 km/h)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/youngstr 20120126",
+    "quote": "zwart; magic blue metallic (25 km/h)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "youngst_r",
+   "years": "2009",
+   "market": "NL",
+   "colourName": "magic white pearl effect with black components (Youngst'R EX 25)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/25youngstrex",
+    "quote": "magic white pearl effect with black components (Youngst'R EX 25)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "funtastic",
+   "years": "2006-2010",
+   "market": "NL",
+   "colourName": "orange; zwart",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/funtastic",
+    "quote": "orange; zwart"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "revival_ts",
+   "years": "2005",
+   "market": "NL",
+   "colourName": "magic red metallic (Revival TS); blue metallic (Revival)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/revivalts/revival 20051013",
+    "quote": "magic red metallic (Revival TS); blue metallic (Revival)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "revival_ts",
+   "years": "2012",
+   "market": "NL",
+   "colourName": "magic red metallic; blue metallic",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/revivalts 20120104",
+    "quote": "magic red metallic; blue metallic"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "streetmate",
+   "years": "2005-2012",
+   "market": "NL",
+   "colourName": "magic silver metallic",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/streetmate",
+    "quote": "magic silver metallic"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "xl45_taxxity",
+   "years": "2005-2008",
+   "market": "NL",
+   "colourName": "zwart; magic blue metallic",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TNL-WEB",
+    "url": "https://web.archive.org/web/*/http://www.tomos.nl/pages/model/*",
+    "loc": "tomos.nl /pages/model/taxxity",
+    "quote": "zwart; magic blue metallic"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "flexer",
+   "years": "2011-2012",
+   "market": "NL",
+   "colourName": "Zwart (Flexer XL, Flexer EX 25)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "NL-KAT11",
+    "url": "https://web.archive.org/web/2014/http://admin.tomos.si/static//Content/DownloadItem/Katalog_NL_2011_LR.pdf",
+    "loc": "model pages p.4-14 + KLEURENOVERZICHT p.17",
+    "quote": "Zwart (Flexer XL, Flexer EX 25)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": "references/katalog_nl_2011/"
+  },
+  {
+   "member": "standard",
+   "years": "2011-2012",
+   "market": "NL",
+   "colourName": "Zwart; Magic silver; Magic blue (Standard); Zwart; Magic blue (Standard XL)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "NL-KAT11",
+    "url": "https://web.archive.org/web/2014/http://admin.tomos.si/static//Content/DownloadItem/Katalog_NL_2011_LR.pdf",
+    "loc": "model pages p.4-14 + KLEURENOVERZICHT p.17",
+    "quote": "Zwart; Magic silver; Magic blue (Standard); Zwart; Magic blue (Standard XL)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": "references/katalog_nl_2011/"
+  },
+  {
+   "member": "luxe",
+   "years": "2011-2012",
+   "market": "NL",
+   "colourName": "Zwart; Copper; Polar blue (Luxe 25, Luxe EX 25)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "NL-KAT11",
+    "url": "https://web.archive.org/web/2014/http://admin.tomos.si/static//Content/DownloadItem/Katalog_NL_2011_LR.pdf",
+    "loc": "model pages p.4-14 + KLEURENOVERZICHT p.17",
+    "quote": "Zwart; Copper; Polar blue (Luxe 25, Luxe EX 25)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": "references/katalog_nl_2011/"
+  },
+  {
+   "member": "quadro",
+   "years": "2011-2012",
+   "market": "NL",
+   "colourName": "Zwart; Graphito; Polar blue (Quadro); Zwart; Graphito (Quadro EX)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "NL-KAT11",
+    "url": "https://web.archive.org/web/2014/http://admin.tomos.si/static//Content/DownloadItem/Katalog_NL_2011_LR.pdf",
+    "loc": "model pages p.4-14 + KLEURENOVERZICHT p.17",
+    "quote": "Zwart; Graphito; Polar blue (Quadro); Zwart; Graphito (Quadro EX)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": "references/katalog_nl_2011/"
+  },
+  {
+   "member": "pack_r",
+   "years": "2011-2012",
+   "market": "NL",
+   "colourName": "Graphito; Magic blue (Pack'R EX 25)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "NL-KAT11",
+    "url": "https://web.archive.org/web/2014/http://admin.tomos.si/static//Content/DownloadItem/Katalog_NL_2011_LR.pdf",
+    "loc": "model pages p.4-14 + KLEURENOVERZICHT p.17",
+    "quote": "Graphito; Magic blue (Pack'R EX 25)"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": "references/katalog_nl_2011/"
+  },
+  {
+   "member": "classic_xl",
+   "years": "2011-2012",
+   "market": "NL",
+   "colourName": "Zwart; Baby blue",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "NL-KAT11",
+    "url": "https://web.archive.org/web/2014/http://admin.tomos.si/static//Content/DownloadItem/Katalog_NL_2011_LR.pdf",
+    "loc": "model pages p.4-14 + KLEURENOVERZICHT p.17",
+    "quote": "Zwart; Baby blue"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": "references/katalog_nl_2011/"
+  },
+  {
+   "member": "revival_ts",
+   "years": "2011-2012",
+   "market": "NL",
+   "colourName": "Blue metallic",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "NL-KAT11",
+    "url": "https://web.archive.org/web/2014/http://admin.tomos.si/static//Content/DownloadItem/Katalog_NL_2011_LR.pdf",
+    "loc": "model pages p.4-14 + KLEURENOVERZICHT p.17",
+    "quote": "Blue metallic"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": "references/katalog_nl_2011/"
+  },
+  {
+   "member": "all",
+   "years": "2016",
+   "market": "SI",
+   "colourName": "range colours: modra, rdeča, slonokoščena, zelena, oranžna, mint zelena, baby blue, črna, srebrna",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-KAT16",
+    "url": "https://web.archive.org/web/20180820134026/http://www.tomos.si:80/wp-content/uploads/2016/12/KATALOG-2016.pdf?x80001",
+    "loc": "p.19 \"BARVE\"",
+    "quote": "Modra RDEČA SLONOKOŠČENA ZELENA ORANŽNA MINT ZELENA BABY BLUE ČRNA SREBRNA"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "per-model colour dots on each model page (references/katalog2016/)",
+   "referencePhoto": "references/katalog2016/"
+  },
+  {
+   "member": "streetmate",
+   "years": "2004",
+   "market": "US",
+   "colourName": "Magic Metallic Silver",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TUSA-04",
+    "url": "https://web.archive.org/web/20041113094156/http://www.tomosusa.com:80/models/street/index.php?area=techdata&model=streetmate",
+    "loc": "colors&model=streetmate",
+    "quote": "Magic Metallic Silver"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "revival_ts",
+   "years": "2004",
+   "market": "US",
+   "colourName": "Diamond Metallic Black",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TUSA-04",
+    "url": "https://web.archive.org/web/20041113094156/http://www.tomosusa.com:80/models/street/index.php?area=techdata&model=streetmate",
+    "loc": "colors&model=revival-ts",
+    "quote": "Diamond Metallic Black"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "arrow",
+   "years": "2004-05",
+   "market": "US",
+   "colourName": "Silver / Black; Silver / Red",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TUSA-04",
+    "url": "https://web.archive.org/web/20041113094156/http://www.tomosusa.com:80/models/street/index.php?area=techdata&model=streetmate",
+    "loc": "colors&model=arrow",
+    "quote": "Silver / Black; Silver / Red"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "st_lx_a55",
+   "years": "2004 (A35)",
+   "market": "US",
+   "colourName": "ST: Classic Black, Laser Red, Ultra Blue",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TUSA-04",
+    "url": "https://web.archive.org/web/20041113094156/http://www.tomosusa.com:80/models/street/index.php?area=techdata&model=streetmate",
+    "loc": "colors&model=tomos-st",
+    "quote": "ST: Classic Black, Laser Red, Ultra Blue"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "arrow",
+   "years": "2007",
+   "market": "US",
+   "colourName": "Arrow R: Orange, Red, Black",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TUSA-07",
+    "url": "https://web.archive.org/web/2007*/http://www.tomosusa.com/pages/model/*",
+    "loc": "pages/model/arrowr",
+    "quote": "Arrow R: Orange, Red, Black"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "st_lx_a55",
+   "years": "2007",
+   "market": "US",
+   "colourName": "LX: Black, Silver, Red; ST: Red, Black, Blue",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TUSA-07",
+    "url": "https://web.archive.org/web/2007*/http://www.tomosusa.com/pages/model/*",
+    "loc": "pages/model/lx, st",
+    "quote": "LX: Black, Silver, Red; ST: Red, Black, Blue"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "revival_ts",
+   "years": "2007",
+   "market": "US",
+   "colourName": "Midnight blue, Black",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TUSA-07",
+    "url": "https://web.archive.org/web/2007*/http://www.tomosusa.com/pages/model/*",
+    "loc": "pages/model/revivalts",
+    "quote": "Midnight blue, Black"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "sprint_a55",
+   "years": "2007",
+   "market": "US",
+   "colourName": "Black",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TUSA-07",
+    "url": "https://web.archive.org/web/2007*/http://www.tomosusa.com/pages/model/*",
+    "loc": "pages/model/sprint",
+    "quote": "Black"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "streetmate",
+   "years": "2007",
+   "market": "US",
+   "colourName": "Streetmate: Silver, Copper, Black; Streetmate R: Black, Red, Blue",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TUSA-07",
+    "url": "https://web.archive.org/web/2007*/http://www.tomosusa.com/pages/model/*",
+    "loc": "pages/model/streetmate, streetmater",
+    "quote": "Streetmate: Silver, Copper, Black; Streetmate R: Black, Red, Blue"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "arrow",
+   "years": "2005",
+   "market": "US",
+   "colourName": "silver/black; silver/red (VIN 78)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "MYR-VIN",
+    "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+    "loc": "A55 colour table",
+    "quote": "silver/black; silver/red (VIN 78)"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "arrow",
+   "years": "2006-08",
+   "market": "US",
+   "colourName": "Arrow-R: matte black 2006-07, gloss black 2008; orange 06-08; 99 yellow 06-07; red 2008 (VIN 76/77)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "MYR-VIN",
+    "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+    "loc": "A55 colour table",
+    "quote": "Arrow-R: matte black 2006-07, gloss black 2008; orange 06-08; 99 yellow 06-07; red 2008 (VIN 76/77)"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "streetmate",
+   "years": "2005-11",
+   "market": "US",
+   "colourName": "silver (VIN 79/80); copper 2007-08; black 2007 matte / 2008 gloss",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "MYR-VIN",
+    "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+    "loc": "A55 colour table",
+    "quote": "silver (VIN 79/80); copper 2007-08; black 2007 matte / 2008 gloss"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "streetmate",
+   "years": "2008-13",
+   "market": "US",
+   "colourName": "Streetmate-R: black, sky blue (silver wheels); red (black wheels); silver (black wheels) 2011-13 (VIN 93/94)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "MYR-VIN",
+    "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+    "loc": "A55 colour table",
+    "quote": "Streetmate-R: black, sky blue (silver wheels); red (black wheels); silver (black wheels) 2011-13 (VIN 93/94)"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "revival_ts",
+   "years": "2004-11",
+   "market": "US",
+   "colourName": "midnight blue sparkle 04-11; burgundy red 04-05; dark gray sparkle 06-08 (VIN 81/82)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "MYR-VIN",
+    "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+    "loc": "A55 colour table",
+    "quote": "midnight blue sparkle 04-11; burgundy red 04-05; dark gray sparkle 06-08 (VIN 81/82)"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "sprint_a55",
+   "years": "2007-13",
+   "market": "US",
+   "colourName": "black (silver wheels); silver (silver/black wheels) 2008-13 (VIN 87/88)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "MYR-VIN",
+    "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+    "loc": "A55 colour table",
+    "quote": "black (silver wheels); silver (silver/black wheels) 2008-13 (VIN 87/88)"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "st_lx_a55",
+   "years": "2007-12",
+   "market": "US",
+   "colourName": "ST: black (silver/black wheels); red, ultra blue (VIN 89/90)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "MYR-VIN",
+    "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+    "loc": "A55 colour table",
+    "quote": "ST: black (silver/black wheels); red, ultra blue (VIN 89/90)"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "st_lx_a55",
+   "years": "2007-13",
+   "market": "US",
+   "colourName": "LX: black (silver wheels); red, silver, ultra blue (VIN 91/92)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "MYR-VIN",
+    "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+    "loc": "A55 colour table",
+    "quote": "LX: black (silver wheels); red, silver, ultra blue (VIN 91/92)"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "sprint_a55",
+   "years": "2017-18",
+   "market": "US",
+   "colourName": "Sprint: black (black aluminium wheels); Sprint Classic: ivory (chrome spoke wheels) (VIN B1)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "MYR-VIN",
+    "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+    "loc": "A55 colour table",
+    "quote": "Sprint: black (black aluminium wheels); Sprint Classic: ivory (chrome spoke wheels) (VIN B1)"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "racing",
+   "years": "2017-18",
+   "market": "US",
+   "colourName": "Racing TT (US): light green (VIN B1)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "MYR-VIN",
+    "url": "https://www.myronsmopeds.com/2018/01/tomos-vehicle-identification-numbers/",
+    "loc": "A55 colour table",
+    "quote": "Racing TT (US): light green (VIN B1)"
+   },
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "classic_xl",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "črna / black",
+   "approxHex": "#242427",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/classic CHOOSE YOUR COLOR tab Tomos_Colors3",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/classic_02.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/classic_02.jpg"
+  },
+  {
+   "member": "classic_xl",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "unknown (swatch and photo not archived)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/classic CHOOSE YOUR COLOR tab Tomos_Colors",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/classic_01.png"
+   },
+   "tag": "oem-brochure",
+   "verified": false,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "classic_xl",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "mint zelena / mint green",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/classic CHOOSE YOUR COLOR tab Tomos_Colors23",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/classic_03.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/classic_03.jpg"
+  },
+  {
+   "member": "flexer",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "črna / black",
+   "approxHex": "#242427",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/flexer CHOOSE YOUR COLOR tab Tomos_Colors3",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_xl.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/flexer_xl.jpg"
+  },
+  {
+   "member": "flexer",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "modra / blue (dark)",
+   "approxHex": "#003f90",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/flexer CHOOSE YOUR COLOR tab Tomos_Colors5",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_07.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/flexer_ex_07.jpg"
+  },
+  {
+   "member": "flexer",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "baby blue (light blue)",
+   "approxHex": "#3f71c5",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/flexer CHOOSE YOUR COLOR tab Tomos_Colors25",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_02.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "flexer",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "zelena / green (lime)",
+   "approxHex": "#3ab916",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/flexer CHOOSE YOUR COLOR tab Tomos_Colors24",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_04.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "flexer",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "slonokoščena / ivory",
+   "approxHex": "#e9e6df",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/flexer CHOOSE YOUR COLOR tab Tomos_Colors11",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_01.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/flexer_ex_01.jpg"
+  },
+  {
+   "member": "flexer",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "oranžna / orange",
+   "approxHex": "#e87e04",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/flexer CHOOSE YOUR COLOR tab Tomos_Colors14",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_05.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "flexer",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "srebrna / silver",
+   "approxHex": "#e1e2e3",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/flexer CHOOSE YOUR COLOR tab Tomos_Colors18",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/flexer_ex_03.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "funtastic",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "črna / black",
+   "approxHex": "#242427",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/funtastic CHOOSE YOUR COLOR tab Tomos_Colors3",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_00.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/funtastic_00.jpg"
+  },
+  {
+   "member": "funtastic",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "baby blue (light blue)",
+   "approxHex": "#3f71c5",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/funtastic CHOOSE YOUR COLOR tab Tomos_Colors25",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_04.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "funtastic",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "zelena / green (lime)",
+   "approxHex": "#3ab916",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/funtastic CHOOSE YOUR COLOR tab Tomos_Colors24",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_05.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "funtastic",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "oranžna / orange",
+   "approxHex": "#e87e04",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/funtastic CHOOSE YOUR COLOR tab Tomos_Colors14",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_03.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/funtastic_03.jpg"
+  },
+  {
+   "member": "funtastic",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "unknown (swatch and photo not archived)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/funtastic CHOOSE YOUR COLOR tab Tomos_Colors17",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_02.png"
+   },
+   "tag": "oem-brochure",
+   "verified": false,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "funtastic",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "white? (not in 2016 colour list)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/funtastic CHOOSE YOUR COLOR tab Tomos_Colors22",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/funtastic_01.png"
+   },
+   "tag": "oem-brochure",
+   "verified": false,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "luxe",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "črna / black",
+   "approxHex": "#242427",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/luxe CHOOSE YOUR COLOR tab Tomos_Colors3",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/luxe_01.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/luxe_01.jpg"
+  },
+  {
+   "member": "luxe",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "modra / blue (dark)",
+   "approxHex": "#003f90",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/luxe CHOOSE YOUR COLOR tab Tomos_Colors5",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/luxe_02.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "luxe",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "unknown (swatch and photo not archived)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/luxe CHOOSE YOUR COLOR tab Tomos_Colors",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/luxe_00.png"
+   },
+   "tag": "oem-brochure",
+   "verified": false,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "luxe",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "srebrna / silver",
+   "approxHex": "#e1e2e3",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/luxe CHOOSE YOUR COLOR tab Tomos_Colors18",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/luxe_03.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/luxe_03.jpg"
+  },
+  {
+   "member": "quadro",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "črna / black",
+   "approxHex": "#242427",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/quadro CHOOSE YOUR COLOR tab Tomos_Colors3",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/quadro_02.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/quadro_02.jpg"
+  },
+  {
+   "member": "quadro",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "modra / blue (dark)",
+   "approxHex": "#003f90",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/quadro CHOOSE YOUR COLOR tab Tomos_Colors5",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/quadro_01.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "quadro",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "baby blue (light blue)",
+   "approxHex": "#3f71c5",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/quadro CHOOSE YOUR COLOR tab Tomos_Colors25",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/quadro_00.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/quadro_00.jpg"
+  },
+  {
+   "member": "quadro",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "srebrna / silver",
+   "approxHex": "#e1e2e3",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/quadro CHOOSE YOUR COLOR tab Tomos_Colors18",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/11/quadro_oil.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "quadro",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "white? (not in 2016 colour list)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/quadro CHOOSE YOUR COLOR tab Tomos_Colors22",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/quadro_03.png"
+   },
+   "tag": "oem-brochure",
+   "verified": false,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "racing",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "črna / black",
+   "approxHex": "#242427",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/racing-tt CHOOSE YOUR COLOR tab Tomos_Colors3",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/racing_02.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "racing",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "zelena / green (lime)",
+   "approxHex": "#3ab916",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/racing-tt CHOOSE YOUR COLOR tab Tomos_Colors24",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/racing_01.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/racing_01.jpg"
+  },
+  {
+   "member": "racing",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "oranžna / orange",
+   "approxHex": "#e87e04",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/racing-tt CHOOSE YOUR COLOR tab Tomos_Colors14",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/racing_00.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/racing_00.jpg"
+  },
+  {
+   "member": "roadie",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "črna / black",
+   "approxHex": "#242427",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/roadie CHOOSE YOUR COLOR tab Tomos_Colors3",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/11/Roadie4.jpg"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "roadie",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "unknown (swatch and photo not archived)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/roadie CHOOSE YOUR COLOR tab Tomos_Colors",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/11/Roadie2-1.jpg"
+   },
+   "tag": "oem-brochure",
+   "verified": false,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "roadie",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "mint zelena / mint green",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/roadie CHOOSE YOUR COLOR tab Tomos_Colors23",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/11/Roadie1.jpg"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "roadie",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "rdeča / red",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/roadie CHOOSE YOUR COLOR tab Tomos_Colors16",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/11/Roadie3.jpg"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "sprint_a55",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "črna / black",
+   "approxHex": "#242427",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/sprint-sport CHOOSE YOUR COLOR tab Tomos_Colors3",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/sprint_00.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/sprint_00.jpg"
+  },
+  {
+   "member": "sprint_a55",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "modra / blue (dark)",
+   "approxHex": "#003f90",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/sprint-sport CHOOSE YOUR COLOR tab Tomos_Colors5",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/sprint_03.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "sprint_a55",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "baby blue (light blue)",
+   "approxHex": "#3f71c5",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/sprint-sport CHOOSE YOUR COLOR tab Tomos_Colors25",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/sprint_01.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "sprint_a55",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "srebrna / silver",
+   "approxHex": "#e1e2e3",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/sprint-sport CHOOSE YOUR COLOR tab Tomos_Colors18",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/sprint_02.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "sprint_a55",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "white? (not in 2016 colour list)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/sprint-sport CHOOSE YOUR COLOR tab Tomos_Colors22",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/sprint_04.png"
+   },
+   "tag": "oem-brochure",
+   "verified": false,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/sprint_04.jpg"
+  },
+  {
+   "member": "standard",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "črna / black",
+   "approxHex": "#242427",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/standard CHOOSE YOUR COLOR tab Tomos_Colors3",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/standard_01.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "standard",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "modra / blue (dark)",
+   "approxHex": "#003f90",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/standard CHOOSE YOUR COLOR tab Tomos_Colors5",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/standard_00.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/standard_00.jpg"
+  },
+  {
+   "member": "standard",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "baby blue (light blue)",
+   "approxHex": "#3f71c5",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/standard CHOOSE YOUR COLOR tab Tomos_Colors25",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/standard_02.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "standard",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "zelena / green (lime)",
+   "approxHex": "#3ab916",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/standard CHOOSE YOUR COLOR tab Tomos_Colors24",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/standard_03.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "standard",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "rdeča / red",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/standard CHOOSE YOUR COLOR tab Tomos_Colors16",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/standard_04.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": "references/tomos_si_2017/standard_04.jpg"
+  },
+  {
+   "member": "standard",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "srebrna / silver",
+   "approxHex": "#e1e2e3",
+   "hexSource": "estimated",
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/standard CHOOSE YOUR COLOR tab Tomos_Colors18",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/standard_05.png"
+   },
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "standard",
+   "years": "2017-2018",
+   "market": "SI/EU",
+   "colourName": "white? (not in 2016 colour list)",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TSI-WEB17",
+    "url": "https://web.archive.org/web/20170105005102/http://www.tomos.si/en/moped/roadie/ (and sibling slugs)",
+    "loc": "en/moped/standard CHOOSE YOUR COLOR tab Tomos_Colors22",
+    "quote": "http://www.tomos.si/wp-content/uploads/2016/12/standard_06.png"
+   },
+   "tag": "oem-brochure",
+   "verified": false,
+   "note": "colour name inferred from swatch file + matching studio photo (tab order); hex sampled from 50x50 web swatch (approx.)",
+   "referencePhoto": null
+  },
+  {
+   "member": "streetmate",
+   "years": "2003-2013",
+   "market": "all",
+   "colourName": "Tomos colour number 070 = Streetmate Silver (metallic); dull grey variant exists",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TF-SMTUNE",
+    "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+    "loc": "p.25",
+    "quote": "Tomos Streetmate Silver: 070"
+   },
+   "tag": "owner-measured",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  },
+  {
+   "member": "revival_ts",
+   "years": "2004-2013",
+   "market": "all",
+   "colourName": "Tomos colour number 064 = Revival TS Red",
+   "approxHex": null,
+   "hexSource": null,
+   "source": {
+    "id": "TF-SMTUNE",
+    "url": "https://www.tomosforum.nl/uploads/Pim/Tomos_Streetmate_A55_-_Information_and_Tuning_Manual.pdf",
+    "loc": "p.25",
+    "quote": "Tomos Revival TS Red: 064"
+   },
+   "tag": "owner-measured",
+   "verified": false,
+   "note": null,
+   "referencePhoto": null
+  }
+ ],
+ "perPartAllocation": {
+  "streetmate45": [
+   {
+    "partNo": "242170C51",
+    "name": "LUGGAGE CARRIER",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "242153S91",
+    "name": "EXHAUST GUARD",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242148S91",
+    "name": "FOOTREST SUPPORT -RIGHT",
+    "colourCode": "S91",
+    "flag": "1"
+   },
+   {
+    "partNo": "242149S91",
+    "name": "FUTTREST SUPPORT -LEFT",
+    "colourCode": "S91",
+    "flag": "2"
+   },
+   {
+    "partNo": "242167LAK",
+    "name": "FRONT FENDER PAINTED",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242168LAK",
+    "name": "REAR FENDER PAINTED",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242046S91",
+    "name": "PROTECTOR PAINTED BLACK",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "242083C51",
+    "name": "RH SIDE COVER CROME",
+    "colourCode": "C51",
+    "flag": "1C"
+   },
+   {
+    "partNo": "242094C51",
+    "name": "RH SIDE COVER CROMED",
+    "colourCode": "C51",
+    "flag": "2C"
+   },
+   {
+    "partNo": "242084C51",
+    "name": "LH SIDE COVER CROME",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "242085C51",
+    "name": "CHAIN GUARD CROME",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "242184C51",
+    "name": "RH REFLECTOR PANEL CROME",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242185C51",
+    "name": "LH REFLECTOR PANEL CROME",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242349LAK",
+    "name": "FRAME PAINTED",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242071LAK",
+    "name": "REAR FORK PAINTED",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "237153S91",
+    "name": "KICKSTAND",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242198S91",
+    "name": "SUPPORT BRACKET PAINTED BLACK",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242178S91",
+    "name": "SEAT SUPPORT PAINTED",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242165LAK",
+    "name": "TANK COVER RIGHT",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242166LAK",
+    "name": "TANK COVER LEFT",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242169LAK",
+    "name": "TANK COVER UP",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "243141",
+    "name": "FORK BUTTOM RH",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "232907",
+    "name": "FORK LUG",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "232908",
+    "name": "UPPER YOKE",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "232909",
+    "name": "HANDLEBAR CARRIER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "236416C51",
+    "name": "HANDLEBAR",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242081C51",
+    "name": "SPEEDOMETER HOUSING BOTTOM",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242082C51",
+    "name": "SPEEDOMETER HOUSING HOLDER",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242035S91",
+    "name": "HEADLIGHT HOLDER BLACK",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "242034C51",
+    "name": "TURN SIGNAL HOLDER CROME",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "236756",
+    "name": "HORN COVER",
+    "colourCode": null,
+    "flag": "C"
+   }
+  ],
+  "racing45_en": [
+   {
+    "partNo": "242083LAK",
+    "name": "RH SIDE COVER",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242084LAK",
+    "name": "LH SIDE COVER",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "232579",
+    "name": "CONTROL CABLE COVER PAINTED",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242269Z51",
+    "name": "SEAT HOLDER",
+    "colourCode": "Z51",
+    "flag": null
+   },
+   {
+    "partNo": "242268Z51",
+    "name": "SEAT BLOCK",
+    "colourCode": "Z51",
+    "flag": null
+   },
+   {
+    "partNo": "242271LAK",
+    "name": "FAIRING PAINTED",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242265LAK",
+    "name": "LUGGAGE PLATE` RACING",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242154LAK",
+    "name": "PAINTED",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242264LAK",
+    "name": "REAR FANDER-FRAME",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242267S92",
+    "name": "BACK HOLDER",
+    "colourCode": "S92",
+    "flag": null
+   },
+   {
+    "partNo": "242275S92",
+    "name": "FENDER HOLDER REAR",
+    "colourCode": "S92",
+    "flag": null
+   },
+   {
+    "partNo": "242266LAK",
+    "name": "ELECTRIC GUIDE",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242361LAK",
+    "name": "FRAME",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242160LAK",
+    "name": "STAND",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242158LAK",
+    "name": "SWING ARM PAINTED",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242161LAK",
+    "name": "SUPPORT TUBE",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "206109",
+    "name": "FOOTPEG (BLACK)",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243187",
+    "name": "FRONT FORK OUTSIDE TUBE RD",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243188",
+    "name": "FRONT FORK OUTSIDE TUBE LH",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243189",
+    "name": "FORK LUG TOP",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243192",
+    "name": "HANDLEBER CLIP",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242226LAK",
+    "name": "LAMP HOLDER RH PAINTED",
+    "colourCode": "LAK",
+    "flag": "1"
+   },
+   {
+    "partNo": "242227LAK",
+    "name": "LAMP HOLDER LH PAINTED",
+    "colourCode": "LAK",
+    "flag": "2"
+   },
+   {
+    "partNo": "242224C51",
+    "name": "HANDELBAR",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "242081C51",
+    "name": "(BOTTOM ONLY)",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "242082C51",
+    "name": "SPEEDOMETER HOLDER",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "242260LAK",
+    "name": "FRONT WHEEL BALL BEARING 12X32X10 (6201-",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242159LAK",
+    "name": "REAR WHEEL HOLDER",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242261LAK",
+    "name": "REAR WHEEL",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242228LAK",
+    "name": "BULB HOLDER",
+    "colourCode": "LAK",
+    "flag": null
+   }
+  ],
+  "racing_si": [
+   {
+    "partNo": "242083LAK",
+    "name": "DESNI ŠČITNIK-lakiran",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242084LAK",
+    "name": "LEVI ŠČITNIK-lakiran",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "232579",
+    "name": "ŠČITNIK BOVDENOV-lakiran",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242269Z51",
+    "name": "PANT SEDEŽA",
+    "colourCode": "Z51",
+    "flag": null
+   },
+   {
+    "partNo": "242268Z51",
+    "name": "ZAPORA SEDEŽA",
+    "colourCode": "Z51",
+    "flag": null
+   },
+   {
+    "partNo": "242271LAK",
+    "name": "MASKA'RACING",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242265LAK",
+    "name": "PLOČEVINA PRTLJAŽNIKA",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242154LAK",
+    "name": "PREDNJI BLATNIK",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242264LAK",
+    "name": "ZADNJI BLATNIK -OKVIRJA",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242267S92",
+    "name": "NOSILEC ZADKA",
+    "colourCode": "S92",
+    "flag": null
+   },
+   {
+    "partNo": "242275S92",
+    "name": "NOSILEC BLATNIKA ZADNJI",
+    "colourCode": "S92",
+    "flag": null
+   },
+   {
+    "partNo": "242266LAK",
+    "name": "VODILO SPLETA EL.",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242361LAK",
+    "name": "OKVIR",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242160LAK",
+    "name": "STOJALO-lakirano črno",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242158LAK",
+    "name": "ZADNJE VILICE-lakirane",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242161LAK",
+    "name": "NOSILNA CEV-lakirana",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "206109",
+    "name": "NOŽNA OPORA-lakirana črno",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243187",
+    "name": "DESNA NOGA PRED.VILIC-črna.",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243188",
+    "name": "LEVA NOGA PRED.VILIC-črna",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243189",
+    "name": "ZGORNJA VILIČNA VEZ-črna",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243192",
+    "name": "SPONA KRMILA -črna",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242226LAK",
+    "name": "NOSILEC ŽAROMETA DESNI",
+    "colourCode": "LAK",
+    "flag": "1"
+   },
+   {
+    "partNo": "242227LAK",
+    "name": "NOSILEC ŽAROMETA LEVI",
+    "colourCode": "LAK",
+    "flag": "2"
+   },
+   {
+    "partNo": "242224C51",
+    "name": "KRMILO",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "242081C51",
+    "name": "DNO OKROVA MERILNIKA HITROSTI",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "242082C51",
+    "name": "NOSILEC MERILNIKA HITROSTI",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "242260LAK",
+    "name": "KOLO PREDNJE",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242159LAK",
+    "name": "NOSILEC ZADNJEGA KOLESA",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242261LAK",
+    "name": "ZADNJE KOLO",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242228LAK",
+    "name": "NOSILEC ŽAROMETA",
+    "colourCode": "LAK",
+    "flag": null
+   }
+  ],
+  "revival_ts45": [
+   {
+    "partNo": "242147C51",
+    "name": "LUGGAGE CARRIER",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "242153S91",
+    "name": "EXHAUST GUARD",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242148S91",
+    "name": "FOOTREST SUPPORT -right",
+    "colourCode": "S91",
+    "flag": "1"
+   },
+   {
+    "partNo": "242149S91",
+    "name": "FOOTREST SUPPORT -left",
+    "colourCode": "S91",
+    "flag": "2"
+   },
+   {
+    "partNo": "242088LAK",
+    "name": "FRONT FENDER",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242089LAK",
+    "name": "REAR FENDER",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242046S91",
+    "name": "PROTECTOR",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "242083C51",
+    "name": "RH SIDE COVER",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242084C51",
+    "name": "LH SIDE COVER",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242085C51",
+    "name": "CHAIN GUARD",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242184C51",
+    "name": "RH REFLECTOR PANEL",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242185C51",
+    "name": "LH REFLECTOR PANEL",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242351LAK",
+    "name": "FRAME",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242071M73",
+    "name": "REAR FORK",
+    "colourCode": "M73",
+    "flag": "L"
+   },
+   {
+    "partNo": "237153S91",
+    "name": "KICKSTAND",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242033S91",
+    "name": "SUPPORT BRACKET",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "242093S91",
+    "name": "SUPPORT BRACKET",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "206109",
+    "name": "FOOTREST",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242032S91",
+    "name": "SEAT SUPPORT",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "242045C51",
+    "name": "FAUX CAP",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "242074LAK",
+    "name": "RH FAUX TANK",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242075LAK",
+    "name": "LH FAUX TANK",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "243141",
+    "name": "FORK BUTTOM RH",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "232907",
+    "name": "FORK LUG",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "232908",
+    "name": "UPPER YOKE",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "232909",
+    "name": "HANDLEBAR CARRIER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242042C51",
+    "name": "HANDLEBAR",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242081C51",
+    "name": "SPEEDOMETER HOUSING BOTTOM",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242082C51",
+    "name": "SPEEDOMETER HOUSING HOLDER",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242035S91",
+    "name": "Headlight holder black",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "242034C51",
+    "name": "Turn signal holder crome",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "236756",
+    "name": "horn cover",
+    "colourCode": null,
+    "flag": "C"
+   }
+  ],
+  "flexer25_si": [
+   {
+    "partNo": "242256Z51",
+    "name": "POKROVČEK OKROVA MOTORJA",
+    "colourCode": "Z51",
+    "flag": null
+   },
+   {
+    "partNo": "242083LAK",
+    "name": "DESNI ŠČITNIK-lakiran",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242084LAK",
+    "name": "LEVI ŠČITNIK-lakiran",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242153S91",
+    "name": "ŠČITNIK GLUŠNIKA",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242280LAK",
+    "name": "PREDNJI BLATNIK",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242056LAK",
+    "name": "NOSILEC PREDNJEGA BLATNIKA",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242300LAK",
+    "name": "ZADNJI BLATNIK",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242065LAK",
+    "name": "OKVIR",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242097S91",
+    "name": "STOJALO-lakirano črno-visoko",
+    "colourCode": "S91",
+    "flag": "2/L"
+   },
+   {
+    "partNo": "242314LAK",
+    "name": "ZADNJE VILICE S PUŠO",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "236839",
+    "name": "21,27) PREDNJE VILICE-BRIGHT S.-sreb. (z deli 1 do",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "236730",
+    "name": "21,27)",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243184",
+    "name": "DESNANOGA PRED.VILIC-sreb.",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243185",
+    "name": "LEVA NOGA PRED.VILIC-sreb.",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243197",
+    "name": "SPODNJA VILIČNA VEZ-grundirana",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "232907",
+    "name": "SPODNJA VILIČNA VEZ-sreb.",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243194",
+    "name": "SPODNJA VILIČNA VEZ-črna",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243196",
+    "name": "ZGORNJA VILIČNA VEZ -grundirana",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243190",
+    "name": "ZGORNJA VILIČNA VEZ -sreb.",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243191",
+    "name": "ZGORNJA VILIČNA VEZ -črna",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243198",
+    "name": "SPONA KRMILA-grundirana",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243145",
+    "name": "SPONA KRMILA -sreb.",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243192",
+    "name": "SPONA KRMILA-črna",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242057Z51",
+    "name": "NOSILEC MERILNIKA-cinkan",
+    "colourCode": "Z51",
+    "flag": null
+   },
+   {
+    "partNo": "242199S51",
+    "name": "KRMILO",
+    "colourCode": "S51",
+    "flag": null
+   }
+  ],
+  "flexer25xl": [
+   {
+    "partNo": "205386SS",
+    "name": "CYLINDER STUD BOLT M7X115",
+    "colourCode": "SS",
+    "flag": null
+   },
+   {
+    "partNo": "242083LAK",
+    "name": "RNNING BOARD PAINTED RH",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242084LAK",
+    "name": "RUNNING BOARD PAINTED LH",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242310S92",
+    "name": "SEAT HOLDER",
+    "colourCode": "S92",
+    "flag": "L"
+   },
+   {
+    "partNo": "242153S91",
+    "name": "EXHAUST SHIELD",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242280LAK",
+    "name": "FRONT MUDGUARD",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242056LAK",
+    "name": "FRONT MUDGUARD HOLDER",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242189LAK",
+    "name": "REAR MUDGUARD-FRAME",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242222LAK",
+    "name": "REAR MUDGUARD-FRAME",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242319",
+    "name": "FRAME",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "237153S91",
+    "name": "CENTRAL STAND",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "242338LAK",
+    "name": "REAR FORK",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "227050",
+    "name": "BRACKET SUPPORT",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "206109",
+    "name": "FOOT SUPPORT",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243184",
+    "name": "RH FRONT FORK SILVER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243185",
+    "name": "LH FRONT FORK SILVER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243197",
+    "name": "FORK LUG grund",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243196",
+    "name": "UPPER YOKE GRUND",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243198",
+    "name": "HANDLEBAR CARRIER grund",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "242282LAK",
+    "name": "LAMP HOLDER-RIGHT",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242283LAK",
+    "name": "LAMP HOLDER-LEFT",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242098S91",
+    "name": "SPEEDOMETER HOUSING",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242081S91",
+    "name": "SPEEDOMETER HOUSING BOTTOM",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242082S91",
+    "name": "SPEEDOMETER HOUSING HOLDER",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242320S51",
+    "name": "HANDLEBAR",
+    "colourCode": "S51",
+    "flag": null
+   }
+  ],
+  "youngstr_xl": [
+   {
+    "partNo": "205386SS",
+    "name": "CYLINDER STUD BOLT M7X115",
+    "colourCode": "SS",
+    "flag": "2"
+   },
+   {
+    "partNo": "242083LAK",
+    "name": "RNNING BOARD PAINTED RH",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242094LAK",
+    "name": "RNNING BOARD PAINTED RH",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242084LAK",
+    "name": "RUNNING BOARD PAINTED LH",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242310S92",
+    "name": "SEAT HOLDER",
+    "colourCode": "S92",
+    "flag": "L"
+   },
+   {
+    "partNo": "242153S91",
+    "name": "EXHAUST SHIELD",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242280LAK",
+    "name": "FRONT MUDGUARD",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242189LAK",
+    "name": "REAR MUDGUARD-FRAME",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242319",
+    "name": "FRAME",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242160S91",
+    "name": "CENTRAL STAND",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "242158LAK",
+    "name": "REAR FORK",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242198S91",
+    "name": "BRACKET SUPPORT",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "206109",
+    "name": "FOOT SUPPORT",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243184",
+    "name": "RH FRONT FORK SILVER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243185",
+    "name": "LH FRONT FORK SILVER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243197",
+    "name": "FORK LUG grund",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243196",
+    "name": "UPPER YOKE GRUND",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243198",
+    "name": "HANDLEBAR CARRIER grund",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "242194LAK",
+    "name": "LAMP HOLDER",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242098C51",
+    "name": "SPEEDOMETER HOUSING",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242081C51",
+    "name": "SPEEDOMETER HOUSING BOTTOM",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242082C51",
+    "name": "SPEEDOMETER HOUSING HOLDER",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242042C51",
+    "name": "HANDLEBAR",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242260LAK",
+    "name": "FRONT WHEEL",
+    "colourCode": "LAK",
+    "flag": null
+   },
+   {
+    "partNo": "242159LAK",
+    "name": "REAR WHEEL HOLDER",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242261LAK",
+    "name": "REAR WHEEL",
+    "colourCode": "LAK",
+    "flag": "L"
+   }
+  ],
+  "classic_xl": [
+   {
+    "partNo": "205386SS",
+    "name": "CYLINDER STUD BOLT M7X115",
+    "colourCode": "SS",
+    "flag": null
+   },
+   {
+    "partNo": "229836",
+    "name": "RNNING BOARD PAINTED RH",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242039LAK",
+    "name": "RUNNING BOARD PAINTED LH",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242153C51",
+    "name": "EXHAUST SHIELD",
+    "colourCode": "C51",
+    "flag": null
+   },
+   {
+    "partNo": "237213C51",
+    "name": "FRONT MUDGUARD",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "242056C51",
+    "name": "FRONT MUDGUARD HOLDER",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "222299",
+    "name": "REAR MUDGUARD",
+    "colourCode": null,
+    "flag": "C"
+   },
+   {
+    "partNo": "211838",
+    "name": "PLATE",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242333LAK",
+    "name": "FRAME",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "237153S91",
+    "name": "CENTRAL STAND",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "242338LAK",
+    "name": "REAR FORK",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242364C51",
+    "name": "LUGAGGE- black",
+    "colourCode": "C51",
+    "flag": "C"
+   },
+   {
+    "partNo": "243184",
+    "name": "RH FRONT FORK SILVER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243185",
+    "name": "LH FRONT FORK SILVER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243197",
+    "name": "FORK LUG grund",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243196",
+    "name": "UPPER YOKE GRUND",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243198",
+    "name": "HANDLEBAR CARRIER grund",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "242304LAK",
+    "name": "LAMP HOLDER-RIGHT",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242305LAK",
+    "name": "LAMP HOLDER-LEFT",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242042C51",
+    "name": "HANDLEBAR",
+    "colourCode": "C51",
+    "flag": "C"
+   }
+  ],
+  "standard25xl": [
+   {
+    "partNo": "205386SS",
+    "name": "CYLINDER STUD BOLT M7X115",
+    "colourCode": "SS",
+    "flag": null
+   },
+   {
+    "partNo": "229836",
+    "name": "RNNING BOARD PAINTED RH",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242039LAK",
+    "name": "RUNNING BOARD PAINTED LH",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242331LAK",
+    "name": "RUNNING BOARD PAINTED LH",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242153S91",
+    "name": "EXHAUST SHIELD",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242280LAK",
+    "name": "FRONT MUDGUARD",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242056LAK",
+    "name": "FRONT MUDGUARD HOLDER",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "230598",
+    "name": "REAR MUDGUARD",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "211838",
+    "name": "PLATE",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242333LAK",
+    "name": "FRAME",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "229094",
+    "name": "CENTRAL STAND",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242338LAK",
+    "name": "REAR FORK",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "229065",
+    "name": "LUGAGGE- black",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242364S91",
+    "name": "LUGAGGE- black",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "243184",
+    "name": "RH FRONT FORK SILVER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243185",
+    "name": "LH FRONT FORK SILVER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243197",
+    "name": "FORK LUG grund",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243196",
+    "name": "UPPER YOKE GRUND",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243198",
+    "name": "HANDLEBAR CARRIER grund",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "242282LAK",
+    "name": "LAMP HOLDER-RIGHT",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242283LAK",
+    "name": "LAMP HOLDER-LEFT",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242098S91",
+    "name": "SPEEDOMETER HOUSING",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242081S91",
+    "name": "SPEEDOMETER HOUSING BOTTOM",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242082S91",
+    "name": "SPEEDOMETER HOUSING HOLDER",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242263S91",
+    "name": "SPEEDOMETER HOUSING HOLDER",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242320S51",
+    "name": "HANDLEBAR",
+    "colourCode": "S51",
+    "flag": null
+   }
+  ],
+  "quadro25ex": [
+   {
+    "partNo": "205386SS",
+    "name": "CYLINDER STUD BOLT M7X115",
+    "colourCode": "SS",
+    "flag": null
+   },
+   {
+    "partNo": "229836",
+    "name": "RNNING BOARD PAINTED RH",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242331LAK",
+    "name": "RUNNING BOARD PAINTED LH",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242153S91",
+    "name": "EXHAUST SHIELD",
+    "colourCode": "S91",
+    "flag": null
+   },
+   {
+    "partNo": "242280LAK",
+    "name": "FRONT MUDGUARD",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242056LAK",
+    "name": "FRONT MUDGUARD HOLDER",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "230598",
+    "name": "REAR MUDGUARD",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "211838",
+    "name": "PLATE",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242333LAK",
+    "name": "FRAME",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "237153S91",
+    "name": "CENTRAL STAND",
+    "colourCode": "S91",
+    "flag": "L"
+   },
+   {
+    "partNo": "242338LAK",
+    "name": "REAR FORK",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "229065",
+    "name": "LUGAGGE- black",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "229065",
+    "name": "LUGAGGE- black",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243184",
+    "name": "RH FRONT FORK SILVER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243185",
+    "name": "LH FRONT FORK SILVER",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "243197",
+    "name": "FORK LUG grund",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243196",
+    "name": "UPPER YOKE GRUND",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "243198",
+    "name": "HANDLEBAR CARRIER grund",
+    "colourCode": null,
+    "flag": "G"
+   },
+   {
+    "partNo": "242282LAK",
+    "name": "LAMP HOLDER-RIGHT",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "242283LAK",
+    "name": "LAMP HOLDER-LEFT",
+    "colourCode": "LAK",
+    "flag": "L"
+   },
+   {
+    "partNo": "223529",
+    "name": "FRONT MASK-lakirana",
+    "colourCode": null,
+    "flag": "L"
+   },
+   {
+    "partNo": "242320S91",
+    "name": "HANDLEBAR",
+    "colourCode": "S91",
+    "flag": null
+   }
+  ]
+ },
+ "notes": [
+  "approxHex values are estimates (web swatch / RAL nominal); tag estimated.",
+  "Reference photos: references/tomos_si_2017/*.jpg (1000x869, studio 3/4 front-right views, colour-accurate web renders), references/tomos_nl/*.jpg, references/katalog_nl_2011/, references/katalog2016/, references/usa_brochure_2004/."
+ ],
+ "totals": {
+  "modelYearColourEntries": 99,
+  "distinctNames": 66,
+  "colourCodes": 13,
+  "si2017Tabs": 44
+ }
+}

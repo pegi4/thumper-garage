@@ -1,0 +1,647 @@
+{
+ "bike": "Husqvarna SM 610 i.e. MY2007-2009",
+ "colourCodeSystem": "No paint codes are published for this Cagiva/MV-era Husqvarna. Colour is encoded in the plastic part number: the same base number carries a colour prefix (e.g. cowling A4716: 80A0 = BLACK, 80B0 = BLUE; front fender A4711: 8000 = YELLOW, 80C0 = WHITE; radiator cover 096816: 80B0 = BLUE, 80D0 = RED). The prefix letter is per base part, not a global colour code. The dark-grey scheme uses separate base numbers (8000A61xx 'SM GREY'). Graphics are sold as decal kits per scheme (fiche assemblies 'GRAPHIC ...').",
+ "sources": [
+  {
+   "id": "PC",
+   "title": "c8 dealer fiche 2007 / 2008 / 2009 (catalogue colour notes in row text)",
+   "url": "https://www.huntervalleymotorsports.com.au/c8/husqvarna/2009/te-sm-ie-610/",
+   "also": "https://www.huntervalleymotorsports.com.au/c8/husqvarna/2007/te-e-dual-purpose-sm-s-ie-610/"
+  },
+  {
+   "id": "WEB08",
+   "title": "official model page EN/IT (archived 2008-03-27)",
+   "url": "https://web.archive.org/web/20080327164345/http://www.husqvarna-motorcycles.com/ver/_vti_g5_41.html",
+   "also": "https://web.archive.org/web/20080327221304/http://www.husqvarna-motorcycles.com/ver/_vti_g3_41.html"
+  },
+  {
+   "id": "PROMO",
+   "title": "official 2009-2010 promo price pages 'SM 610IE 2008 ROSSO/BIANCO' and 'SM 610IE 2008 NERO'",
+   "url": "https://web.archive.org/web/20090522102932/http://www.husqvarna-motorcycles.com/_vti_g3_SM610IE.html",
+   "also": "https://web.archive.org/web/20100115040218/http://www.husqvarna-motorcycles.com/_vti_g3_SM610IEb.html"
+  },
+  {
+   "id": "BR08",
+   "title": "2008 SM brochure photos (references/brochure2008-sm-en/): img-005 red/white, faces right but is a horizontally MIRRORED left-side photo (silencer + chain on the near side); img-011 dark grey, front 3/4 of the LEFT side (faces left, lettering reads correctly); img-014 dark grey, LEFT rear (faces left)",
+   "url": "https://web.archive.org/web/2008/http://www.husqvarna-motorcycles.com/cataloghi/22_29_3.pdf"
+  },
+  {
+   "id": "WM-A15",
+   "title": "workshop manual A.15 photo of 2007 SM 610 (red/black/white)",
+   "url": "https://www.manualslib.mx/manual/246578/Husqvarna-Sm-610.html?page=25"
+  }
+ ],
+ "colourCharts": [],
+ "modelYearColours": [
+  {
+   "year": 2007,
+   "schemes": [
+    {
+     "name": "black-white-red (red shrouds, black side panels and cowling, white fenders)",
+     "graphicKit": "GRAPHIC SM610S BLACK-WHITE-RED",
+     "evidence": "PC 2007 assembly 'graphic-sm610s-black-white-red'; WM A.15 photo"
+    },
+    {
+     "name": "gray",
+     "graphicKit": "GRAPHIC SM610S GRAY",
+     "evidence": "PC 2007 'graphic-sm610s-gray'; parts noted SM GREY"
+    },
+    {
+     "name": "yellow-blue (Husqvarna classic)",
+     "graphicKit": "GRAPHIC SM610S YELLOW-BLUE",
+     "evidence": "PC 2007 'graphic-sm610s-yellow-blue'; parts noted YELLOW / BLUE"
+    }
+   ],
+   "verified": true,
+   "verification": "three SM graphic kits listed in 2007 fiche index [2026-12-17]",
+   "note": "official 2007 colour names not found (2007 factory pages not archived); names here are the fiche kit names"
+  },
+  {
+   "year": "2008-2009",
+   "schemes": [
+    {
+     "name": "red/white ('rosso/bianco', replica of the 2007 Supermoto world-championship team bike)",
+     "graphicKit": "GRAPHIC SM610 BLACK/WHITE/RED",
+     "evidence": "WEB08 EN 'the classic red/white'; IT 'la classica bianca/rossa'; PROMO 'SM 610IE 2008 ROSSO/BIANCO' list price EUR 7,920"
+    },
+    {
+     "name": "dark grey (EN 'dark grey', IT 'grigio scura'; IT price list calls it 'NERO')",
+     "graphicKit": "GRAPHIC SM610 BLACK",
+     "evidence": "WEB08 EN 'A dark grey colour scheme will also be available'; PROMO 'SM 610IE 2008 NERO' EUR 8,019; BR08 img-011"
+    }
+   ],
+   "verified": true,
+   "verification": "factory page EN + IT and price list agree on two schemes; fiche lists two SM graphic kits [2026-12-17]"
+  }
+ ],
+ "perPartAllocation": {
+  "basis": "fiche colour notes (2009 = 2008) matched to brochure photos; allocation of each part to a scheme is inferred from the photos (verified flag per row)",
+  "MY2008_09_red_white": [
+   {
+    "partNo": "80C0A4711",
+    "oemName": "FRONT FENDER",
+    "catalogueColour": "SM WHITE",
+    "ref": "11",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "white front fender in BR08 img-005"
+   },
+   {
+    "partNo": "80D096816",
+    "oemName": "COVER RADIATOR RIGHT",
+    "catalogueColour": "RED",
+    "ref": "3",
+    "assembly": "fuel-tank",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "red shrouds in BR08 img-005"
+   },
+   {
+    "partNo": "80D096815",
+    "oemName": "COVER RADIATOR LEFT",
+    "catalogueColour": "RED",
+    "ref": "33",
+    "assembly": "fuel-tank",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "red shrouds in BR08 img-005"
+   },
+   {
+    "partNo": "80A0A4716",
+    "oemName": "COWLING ASSY (headlamp mask)",
+    "catalogueColour": "SM BLACK",
+    "ref": "4",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "black mask in BR08 img-005"
+   },
+   {
+    "partNo": "80A0A4738",
+    "oemName": "COVER, FRAME RH (side panel)",
+    "catalogueColour": "BLACK",
+    "ref": "16",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": false,
+    "verification": "[verify 2026-12-17] RH panel not visible in any un-mirrored 2008 red/white photo; fiche note BLACK only"
+   },
+   {
+    "partNo": "80A0A4739",
+    "oemName": "COVER, FRAME LH (side panel)",
+    "catalogueColour": "BLACK",
+    "ref": "23",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "[verify 2026-12-17] black LH side panel in img-005 (mirrored left-side photo)"
+   },
+   {
+    "partNo": "80C0A8483",
+    "oemName": "FENDER, REAR (tail section)",
+    "catalogueColour": "WHITE",
+    "ref": "40",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "white tail in img-005"
+   },
+   {
+    "partNo": "80A0A4815",
+    "oemName": "FENDER, REAR (inner mudguard under seat)",
+    "catalogueColour": "BLACK",
+    "ref": "26",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": false,
+    "verification": "inner part, not visible in photos"
+   },
+   {
+    "partNo": "800095696",
+    "oemName": "GUARD FORK TUBE, LH",
+    "catalogueColour": "SM BLACK",
+    "ref": "30",
+    "assembly": "front-fork",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "black guards in img-005/img-011"
+   }
+  ],
+  "MY2008_09_dark_grey": [
+   {
+    "partNo": "8000A6154",
+    "oemName": "FRONT FENDER",
+    "catalogueColour": "SM GREY",
+    "ref": "11",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "grey fender in BR08 img-011"
+   },
+   {
+    "partNo": "8000A6162",
+    "oemName": "COVER RADIATOR RIGHT",
+    "catalogueColour": "SM GREY",
+    "ref": "3",
+    "assembly": "fuel-tank",
+    "catalogue": "2009",
+    "verified": false,
+    "verification": "[verify 2026-12-17] img-011 shows the LEFT side, not the right; right cover grey by symmetry/fiche note only"
+   },
+   {
+    "partNo": "8000A6161",
+    "oemName": "COVER RADIATOR LEFT",
+    "catalogueColour": "SM GREY",
+    "ref": "33",
+    "assembly": "fuel-tank",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "[verify 2026-12-17] grey LEFT radiator cover visible in img-011 (left side view)"
+   },
+   {
+    "partNo": "8000A6156",
+    "oemName": "COWLING ASSY",
+    "catalogueColour": "SM GREY",
+    "ref": "4",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "img-011"
+   },
+   {
+    "partNo": "8000A6168",
+    "oemName": "COVER FRAME RH",
+    "catalogueColour": "SM GREY",
+    "ref": "16",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": false,
+    "verification": "fiche note"
+   },
+   {
+    "partNo": "8000A6167",
+    "oemName": "COVER FRAME LH",
+    "catalogueColour": "SM GREY",
+    "ref": "23",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "grey panel in img-014"
+   },
+   {
+    "partNo": "8000A8484",
+    "oemName": "FENDER, REAR (tail)",
+    "catalogueColour": "SM GREY",
+    "ref": "40",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": true,
+    "verification": "img-014"
+   },
+   {
+    "partNo": "8000A6187",
+    "oemName": "FENDER, REAR (inner)",
+    "catalogueColour": "SM GREY",
+    "ref": "26",
+    "assembly": "body",
+    "catalogue": "2009",
+    "verified": false,
+    "verification": "fiche note"
+   }
+  ],
+  "MY2007_extra_colour_parts": [
+   {
+    "partNo": "8000A4711",
+    "oemName": "FRONT FENDER",
+    "catalogueColour": "SM YELLOW",
+    "ref": "11",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "80B0A4716",
+    "oemName": "COWLING ASSY",
+    "catalogueColour": "SM BLUE",
+    "ref": "6",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "8000A4738",
+    "oemName": "COVER FRAME RH",
+    "catalogueColour": "YELLOW",
+    "ref": "14",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "8000A4739",
+    "oemName": "COVER FRAME LH",
+    "catalogueColour": "YELLOW",
+    "ref": "22",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "80C0A4738",
+    "oemName": "COVER FRAME RH",
+    "catalogueColour": "WHITE",
+    "ref": "14",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "80C0A4739",
+    "oemName": "COVER FRAME LH",
+    "catalogueColour": "WHITE",
+    "ref": "22",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "8000A4815",
+    "oemName": "FENDER, REAR",
+    "catalogueColour": "YELLOW",
+    "ref": "25",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "80C0A4815",
+    "oemName": "FENDER, REAR",
+    "catalogueColour": "WHITE",
+    "ref": "25",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "8000A8483",
+    "oemName": "FENDER, REAR",
+    "catalogueColour": "YELLOW",
+    "ref": "35",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "80B096816",
+    "oemName": "COVER RADIATOR RIGHT",
+    "catalogueColour": "BLUE",
+    "ref": "3",
+    "assembly": "fuel-tank",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "80B096815",
+    "oemName": "COVER RADIATOR LEFT",
+    "catalogueColour": "BLUE",
+    "ref": "33",
+    "assembly": "fuel-tank",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "8000A7928",
+    "oemName": "SEAT ASSY",
+    "catalogueColour": "BLUE",
+    "ref": "18",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "8000A8412",
+    "oemName": "SEAT ASSY",
+    "catalogueColour": "GREY",
+    "ref": "18",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "8A00A7928",
+    "oemName": "SEAT ASSY",
+    "catalogueColour": "BLACK",
+    "ref": "18",
+    "assembly": "body",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "80G069338",
+    "oemName": "GUARD FORK TUBE, RH",
+    "catalogueColour": "BLUE",
+    "ref": "7",
+    "assembly": "front-fork",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "80A095696",
+    "oemName": "GUARD FORK TUBE, LH",
+    "catalogueColour": "BLUE",
+    "ref": "10",
+    "assembly": "front-fork",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "8000A0633",
+    "oemName": "PLATE",
+    "catalogueColour": "BLUE",
+    "ref": "16",
+    "assembly": "front-fork",
+    "catalogue": "2007"
+   },
+   {
+    "partNo": "80A0A0633",
+    "oemName": "PLATE",
+    "catalogueColour": "BLACK",
+    "ref": "16",
+    "assembly": "front-fork",
+    "catalogue": "2007"
+   }
+  ],
+  "MY2007_note": "2007 shares SM GREY / RED / BLACK parts with 2008-09 (8000A6154/56/61/62/67/68/87, 8000A8484, 80D09681x, 80A0A4716). Seat in 2007 came in BLUE/GREY/BLACK; 2008-09 single seat 8000B0899 (black in photos)."
+ },
+ "approxColours_estimated": [
+  {
+   "what": "red shroud (red/white 2008)",
+   "hex": "#cf2b2b",
+   "src": "BR08 img-005 median of red pixels"
+  },
+  {
+   "what": "white plastics",
+   "hex": "#f2f0ed",
+   "src": "BR08 img-005 front fender"
+  },
+  {
+   "what": "black side panel / mask",
+   "hex": "#080c0f",
+   "src": "BR08 img-005"
+  },
+  {
+   "what": "dark grey plastics (dark grey scheme)",
+   "hex": "#696b6f",
+   "src": "BR08 img-011 shroud (lit side); shaded parts #434c51"
+  },
+  {
+   "what": "frame (grey-silver paint)",
+   "hex": "#7b8084",
+   "src": "BR08 img-005 frame tube"
+  },
+  {
+   "what": "swing arm (natural aluminium)",
+   "hex": "#8c9296",
+   "src": "BR08 img-005"
+  },
+  {
+   "what": "silencer sleeve (satin aluminium)",
+   "hex": "#727679",
+   "src": "BR08 img-005"
+  }
+ ],
+ "approxColours_note": "estimated from studio JPEGs (lighting dependent) - tag estimated, verified false",
+ "nonBodyFinishes": [
+  {
+   "part": "frame",
+   "finish": "grey/silver painted steel",
+   "evidence": "BR08 img-005/011, WM A.15",
+   "verified": false
+  },
+  {
+   "part": "rear subframe",
+   "finish": "light alloy, natural/grey",
+   "evidence": "WM A.9",
+   "verified": false
+  },
+  {
+   "part": "swing arm",
+   "finish": "light alloy, natural (brushed)",
+   "evidence": "BR08 img-005",
+   "verified": false
+  },
+  {
+   "part": "fork",
+   "finish": "Marzocchi USD, black outer tubes, black guards; top clamp natural aluminium",
+   "evidence": "BR08 img-011",
+   "verified": false
+  },
+  {
+   "part": "front disc carrier / caliper",
+   "finish": "gold-anodised floating disc carrier, gold Brembo radial caliper behind the LEFT fork leg (side confirmed: WM Y.12 text + photo, BR08 img-011)",
+   "evidence": "BR08 img-011",
+   "verified": true
+  },
+  {
+   "part": "rims",
+   "finish": "Sanremo alloy rims, natural/silver with spokes; black anodised hubs not confirmed",
+   "evidence": "BR08 img-005/011",
+   "verified": false
+  },
+  {
+   "part": "engine",
+   "finish": "dark grey/black crankcase covers, silver cylinder/head",
+   "evidence": "BR08 img-011, WM A.15",
+   "verified": false
+  },
+  {
+   "part": "exhaust headers",
+   "finish": "polished stainless twin headers, satin aluminium silencer sleeve, heat guard",
+   "evidence": "BR08 img-011/014",
+   "verified": false
+  },
+  {
+   "part": "seat",
+   "finish": "black cover (2008-09)",
+   "evidence": "BR08 img-005",
+   "verified": true
+  }
+ ],
+ "decals": {
+  "MY2008_09_SM610_BLACK_WHITE_RED": [
+   {
+    "ref": "1",
+    "partNo": "8000B0898",
+    "name": "EMBLEM, FRAME COVER RH"
+   },
+   {
+    "ref": "2",
+    "partNo": "8000H0092",
+    "name": "EMBLEM RADIATOR COVER RH"
+   },
+   {
+    "ref": "3",
+    "partNo": "8000B0896",
+    "name": "EMBLEM RADIATOR COVER RH"
+   },
+   {
+    "ref": "4",
+    "partNo": "8000B0912",
+    "name": "EMBLEM COWLING"
+   },
+   {
+    "ref": "5",
+    "partNo": "8000A6202",
+    "name": "EMBLEM COWLING RH"
+   },
+   {
+    "ref": "6",
+    "partNo": "8000A3577",
+    "name": "STICKERS FOR FRONT FENDER"
+   },
+   {
+    "ref": "7",
+    "partNo": "8000B0872",
+    "name": "EMBLEM REAR FENDER"
+   },
+   {
+    "ref": "8",
+    "partNo": "8000A6203",
+    "name": "EMBLEM COWLING LH"
+   },
+   {
+    "ref": "9",
+    "partNo": "8000B0895",
+    "name": "EMBLEM RADIATOR COVER LH"
+   },
+   {
+    "ref": "10",
+    "partNo": "8000H0091",
+    "name": "EMBLEM RADIATOR COVER LH"
+   },
+   {
+    "ref": "11",
+    "partNo": "8000B0897",
+    "name": "EMBLEM, FRAME COVER LH"
+   }
+  ],
+  "MY2008_09_SM610_BLACK": [
+   {
+    "ref": "1",
+    "partNo": "80A0B0872",
+    "name": "EMBLEM, REAR FENDER"
+   },
+   {
+    "ref": "2",
+    "partNo": "8000B0936",
+    "name": "EMBLEM, FRAME COVER RH"
+   },
+   {
+    "ref": "3",
+    "partNo": "8000B0935",
+    "name": "EMBLEM, FRAME COVER LH"
+   },
+   {
+    "ref": "4",
+    "partNo": "8000H0092",
+    "name": "EMBLEM RADIATOR COVER RH"
+   },
+   {
+    "ref": "5",
+    "partNo": "8000H0091",
+    "name": "EMBLEM RADIATOR COVER LH"
+   },
+   {
+    "ref": "6",
+    "partNo": "80A0B0896",
+    "name": "EMBLEM RADIATOR COVER RH"
+   },
+   {
+    "ref": "7",
+    "partNo": "80A0B0895",
+    "name": "EMBLEM RADIATOR COVER LH"
+   },
+   {
+    "ref": "8",
+    "partNo": "80A0B0912",
+    "name": "EMBLEM COWLING"
+   },
+   {
+    "ref": "9",
+    "partNo": "8000A4713",
+    "name": "EMBLEM, FRONT FENDER"
+   }
+  ],
+  "MY2007_SM610S_BLACK_WHITE_RED": [
+   "8000A8391",
+   "80A0A9090",
+   "80A0A9089",
+   "80A0A4728",
+   "80A0A4729",
+   "8000A8624",
+   "8000A6203",
+   "8000A6202",
+   "8000A4915"
+  ],
+  "MY2007_SM610S_GRAY": [
+   "8000A8391",
+   "8000A9092",
+   "8000A9091",
+   "8000A6164",
+   "8000A6163",
+   "80A0A8624",
+   "8000A4713"
+  ],
+  "MY2007_SM610S_YELLOW_BLUE": [
+   "8000A8391",
+   "8000A9090",
+   "8000A4728",
+   "8000A4729",
+   "80A0A6203",
+   "80A0A6202",
+   "8000A3195"
+  ],
+  "diagrams": "fiche/*graphic*_MY2008-09.jpg and *_MY2007.jpg"
+ },
+ "notes": [
+  "The official 2008 page names the red/white scheme after a named 2007 world-championship rider's bike; the name is omitted here.",
+  "2009 sold as 'SM 610IE 2008' in the IT price list; no new 2009 colours found.",
+  "No factory colour codes or paint names (RAL/manufacturer) are public; hex values are photo estimates only.",
+  "verify 2026-12-17: hex values and photo allocations re-read; side labels of brochure images corrected (img-011 and img-014 are left-side views; img-005 is mirrored)."
+ ],
+ "totals": {
+  "schemes": 5,
+  "schemesByYear": {
+   "2007": 3,
+   "2008-2009": 2
+  },
+  "colourAllocatedParts": 35,
+  "decalPartNumbers": 43,
+  "approxHex": 7
+ }
+}

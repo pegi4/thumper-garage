@@ -32,13 +32,12 @@ LOGIN="$(gh api user --jq .login)"; ID="$(gh api user --jq .id)"
 git -C "$PUB" add -A
 if git -C "$PUB" diff --cached --quiet; then echo "nothing to publish"; exit 0; fi
 git -C "$PUB" -c user.name="$LOGIN" -c user.email="$ID+$LOGIN@users.noreply.github.com" commit -q -m "$MSG"
-git -C "$PUB" push -q origin main
-
-# GitHub Pages: build with the repo base path and force-push the static site to gh-pages.
+# GitHub Pages: build FIRST (a failing build aborts before anything is pushed), then push main and gh-pages.
 # (Branch deploy instead of an Actions workflow, so the token needs no `workflow` scope.)
 ln -s "$SRC/node_modules" "$PUB/node_modules"
 (cd "$PUB" && BASE_PATH="/${REPO#*/}/" npx vite build --logLevel error --outDir "$WORK/site")
 touch "$WORK/site/.nojekyll"
+git -C "$PUB" push -q origin main
 git -C "$WORK/site" init -q -b gh-pages
 git -C "$WORK/site" add -A
 git -C "$WORK/site" -c user.name="$LOGIN" -c user.email="$ID+$LOGIN@users.noreply.github.com" commit -q -m "Site build of $(git -C "$PUB" rev-parse --short HEAD)"

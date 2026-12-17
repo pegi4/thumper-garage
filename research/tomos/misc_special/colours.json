@@ -1,0 +1,403 @@
+{
+ "family": "misc_special",
+ "compiled": "2026-12-17",
+ "generatedBy": "research/tomos/misc_special/_scripts/build_outputs.py",
+ "colourCodeSystem": {
+  "scooters_2010": "Nitro/Twister catalogues use supplier paint codes (e.g. R010CA, BK5560, CY419S, Y7499C, S880S, BU298). Body panels are listed once with a colour list in brackets, e.g. 'FR. Cover(white/silver/black/gray)'.",
+  "others": "No paint codes found for E-lite, MC, SE/SM 125, TSR or the racers."
+ },
+ "codes": [
+  {
+   "code": "R010CA",
+   "name": "Red / Rdeča",
+   "models": [
+    "twister_50",
+    "twister_125",
+    "nitro (web swatch)"
+   ],
+   "src": {
+    "doc": "TOMOS-TWISTER50-KRD-2010",
+    "page": 1
+   },
+   "quote": "Barvna paleta Red R010CA ... Rdeča R010CA",
+   "approxHex": "#a70143",
+   "hexSource": "estimated from the factory web swatch image (raw/img/sw_*.jpg / .png), median pixel; screen colour, not a paint standard",
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Twister 50 p.1 and Twister 125 p.1 palette re-read; swatch file names on the re-fetched SI 2012 pages"
+   }
+  },
+  {
+   "code": "BK5560",
+   "name": "Black / Črna",
+   "models": [
+    "twister_50",
+    "twister_125",
+    "nitro",
+    "e_lite"
+   ],
+   "src": {
+    "doc": "TOMOS-TWISTER50-KRD-2010",
+    "page": 1
+   },
+   "quote": "Black BK5560 ... Črna BK5560",
+   "approxHex": "#1f1f21",
+   "hexSource": "estimated from the factory web swatch image (raw/img/sw_*.jpg / .png), median pixel; screen colour, not a paint standard",
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Twister 50 p.1 and Twister 125 p.1 palette re-read; swatch file names on the re-fetched SI 2012 pages"
+   }
+  },
+  {
+   "code": "CY419S",
+   "name": "Graphito grey / Grafitno siva",
+   "models": [
+    "twister_50",
+    "twister_125"
+   ],
+   "src": {
+    "doc": "TOMOS-TWISTER50-KRD-2010",
+    "page": 1
+   },
+   "quote": "Graphito grey CY419S",
+   "approxHex": "#656565",
+   "hexSource": "estimated from the factory web swatch image (raw/img/sw_*.jpg / .png), median pixel; screen colour, not a paint standard",
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Twister 50 p.1 and Twister 125 p.1 palette re-read; swatch file names on the re-fetched SI 2012 pages"
+   }
+  },
+  {
+   "code": "Y7499C",
+   "name": "Ivory white / Koščeno bela",
+   "models": [
+    "twister_50",
+    "twister_125"
+   ],
+   "src": {
+    "doc": "TOMOS-TWISTER50-KRD-2010",
+    "page": 1
+   },
+   "quote": "Ivory white Y7499C",
+   "approxHex": "#f8f6f7",
+   "hexSource": "estimated from the factory web swatch image (raw/img/sw_*.jpg / .png), median pixel; screen colour, not a paint standard",
+   "tag": "oem-manual",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "Twister 50 p.1 and Twister 125 p.1 palette re-read; swatch file names on the re-fetched SI 2012 pages"
+   }
+  },
+  {
+   "code": "S880S",
+   "name": "silver (Nitro web swatch)",
+   "models": [
+    "nitro_50",
+    "nitro_125"
+   ],
+   "src": {
+    "doc": "SI-WEB-NITRO50-2012"
+   },
+   "quote": "swatch file name sw_silver_S880S",
+   "approxHex": "#cecfcf",
+   "hexSource": "estimated from the factory web swatch image (raw/img/sw_*.jpg / .png), median pixel; screen colour, not a paint standard",
+   "tag": "oem-brochure",
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "swatch file name present on re-fetched SI-WEB-NITRO50/125-2012 pages (ProductColor/S880S); code is a file name, not a printed code"
+   }
+  },
+  {
+   "code": "BU298",
+   "name": "blue metallic (Nitro web swatch)",
+   "models": [
+    "nitro_50",
+    "nitro_125"
+   ],
+   "src": {
+    "doc": "SI-WEB-NITRO50-2012"
+   },
+   "quote": "swatch file name sw_blueBU298; NL: 'Leverbaar in de kleuren zwart en blue metallic'",
+   "approxHex": "#094a8c",
+   "hexSource": "estimated from the factory web swatch image (raw/img/sw_*.jpg / .png), median pixel; screen colour, not a paint standard",
+   "tag": "oem-brochure",
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "swatch file name present on re-fetched SI-WEB-NITRO50/125-2012 pages (ProductColor/BU298); code is a file name, not a printed code"
+   }
+  }
+ ],
+ "factoryColoursByModel": [
+  {
+   "model": "twister_50 / twister_125",
+   "years": "c.2010-2016",
+   "colours": [
+    "red R010CA",
+    "black BK5560",
+    "graphite grey CY419S",
+    "ivory white Y7499C"
+   ],
+   "src": {
+    "doc": "TOMOS-TWISTER50-KRD-2010",
+    "page": 1
+   },
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "source re-read (re-fetched page / re-downloaded PDF)"
+   }
+  },
+  {
+   "model": "nitro_50 / nitro_125",
+   "years": "2010-2016",
+   "colours": [
+    "black BK5560",
+    "red R010CA",
+    "silver S880S",
+    "blue BU298 (metallic)"
+   ],
+   "src": {
+    "doc": "SI-WEB-NITRO50-2012"
+   },
+   "verified": false,
+   "note": "web swatches; NL 2011 news: black and blue metallic only",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "source re-read (re-fetched page / re-downloaded PDF)"
+   }
+  },
+  {
+   "model": "twister_50 (parts catalogue body-panel rows)",
+   "colours": [
+    "white",
+    "silver",
+    "black",
+    "gray"
+   ],
+   "src": {
+    "doc": "TOMOS-TWISTER50-KRD-2010",
+    "page": 21
+   },
+   "quote": "FR. Cover(white/silver/black/gray)",
+   "verified": true,
+   "note": "pp.20-24 panel rows list white/silver/black/gray, which does not match the p.1 palette (red, black, graphite grey, ivory white): probably the supplier's base list; treat the p.1 palette as the sold colours",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "source re-read (re-fetched page / re-downloaded PDF)"
+   }
+  },
+  {
+   "model": "e_lite",
+   "years": "2011-2018",
+   "colours": [
+    "black/white",
+    "blue/white",
+    "silver/white",
+    "beige/white"
+   ],
+   "src": {
+    "doc": "SI-WEB-ELITE45-2014"
+   },
+   "verified": false,
+   "swatches": {
+    "elite_MODRA (blue)": "#55a0bf",
+    "elite_SREB (silver)": "#cdcdcd",
+    "elite_BEZ (beige)": "#e3d4bf"
+   },
+   "hexSource": "estimated from the factory web swatch image (raw/img/sw_*.jpg / .png), median pixel; screen colour, not a paint standard",
+   "note": "two-tone with white; AM-2011-12 mentions black, blue and pink ('rožnati kombinaciji') combinations; 2017 photos named elite_blue / elite_yellow (the 'yellow' is beige)",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "source re-read (re-fetched page / re-downloaded PDF)"
+   }
+  },
+  {
+   "model": "mc_series (MC36, MC50 Junior/Senior/Senior Pro)",
+   "years": "2003-2005",
+   "colours": [
+    "blue/silver"
+   ],
+   "src": {
+    "doc": "US-OFFROAD-2003",
+    "page": 7
+   },
+   "quote": "Color Blue/Silver",
+   "verified": true,
+   "note": "NL-WEB-MC50J-2003: 'Leverbaar in blauw/zilver'. MC50 Senior X / MC80 colours not stated.",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "source re-read (re-fetched page / re-downloaded PDF)"
+   }
+  },
+  {
+   "model": "se_sm_125:sm_125_f",
+   "years": "2007-08",
+   "colours": [
+    "black"
+   ],
+   "src": {
+    "doc": "SI-WEB-SM125F-2008"
+   },
+   "quote": "Barvna izvedba: črna",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "source re-read (re-fetched page / re-downloaded PDF)"
+   }
+  },
+  {
+   "model": "se_sm_125:se_125_f",
+   "years": "2007-08",
+   "colours": [
+    "blue",
+    "black"
+   ],
+   "src": {
+    "doc": "SI-WEB-SE125F-2008"
+   },
+   "quote": "Barvna izvedba: modra in črna",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "source re-read (re-fetched page / re-downloaded PDF)"
+   }
+  },
+  {
+   "model": "se_sm_125:sm_125_replica_cup",
+   "years": "2007-08",
+   "colours": [
+    "black (carbon-look)"
+   ],
+   "src": {
+    "doc": "SI-WEB-SM125RC-2008"
+   },
+   "quote": "Barvna izvedba: črna",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "source re-read (re-fetched page / re-downloaded PDF)"
+   }
+  },
+  {
+   "model": "tsr_50",
+   "colours": [],
+   "note": "no colour information found; the only archived product photo (TSR-50.jpg) was never captured as an image"
+  }
+ ],
+ "racerLiveriesFromPhotos": [
+  {
+   "model": "d6 3rd ver. (Parlotti 1969-70, Commons 'Tomos D6S 50 GP')",
+   "photo": "references/commons_Tomos_D6S_50_GP.jpg",
+   "slots": {
+    "frame + swingarm + fender": "#b32618 (orange-red)",
+    "tank": "#060118 (black, white TOMOS lettering)",
+    "fairing / side panel": "#c3c1d4 (silver-grey), white number disc with black '7'"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "note": "median of small boxes on a 2007 outdoor photo; restored bike",
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo-estimated; Colibri D3 photo viewed and matches (red, tan seat, gold script)"
+   }
+  },
+  {
+   "model": "d6s (museum, Commons 'Tomos D6S')",
+   "photo": "references/commons_Tomos_D6S.jpg",
+   "slots": {
+    "frame": "orange",
+    "fairing / tank": "white with TOMOS lettering, black '10' number board"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo-estimated; Colibri D3 photo viewed and matches (red, tan seat, gold script)"
+   }
+  },
+  {
+   "model": "d6 GP 1972 (Commons)",
+   "photo": "references/commons_Tomos_D6_GP_1972.jpg",
+   "slots": {
+    "fairing": "white",
+    "accents / front fender": "light blue",
+    "frame": "silver"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo-estimated; Colibri D3 photo viewed and matches (red, tan seat, gold script)"
+   }
+  },
+  {
+   "model": "colibri_special d3 (Commons, museum)",
+   "photo": "references/commons_Tomos_Colibri_D3.jpg",
+   "slots": {
+    "tank / fenders / headlamp shell": "#e4303b (red)",
+    "seat": "tan leather",
+    "badge": "gold 'Colibri' script"
+   },
+   "tag": "estimated",
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-misc_special",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo-estimated; Colibri D3 photo viewed and matches (red, tan seat, gold script)"
+   }
+  }
+ ],
+ "gaps": [
+  "No paint codes or names for E-lite (only swatch images), MC series, SE/SM 125, TSR 50, Meri 4, Whizzr'd 50 or the prototypes.",
+  "Racer liveries vary by year and restoration; only photo-estimated hues.",
+  "Twister/Nitro decal artwork must come from photos; catalogue decal rows exist (see parts.json group bodywork)."
+ ],
+ "verification": {
+  "by": "verify-misc_special",
+  "date": "2026-12-17",
+  "doc": "VERIFICATION.md"
+ }
+}

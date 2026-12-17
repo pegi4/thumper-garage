@@ -1,0 +1,1673 @@
+{
+ "bike": "Yamaha FZ6-S Fazer S1 (target 2005 5VX6)",
+ "notes": [
+  "Coordinates: +X forward, +Y up, +Z right, ground y=0, rear axle x=0 (project standard).",
+  "OEM values from the FZ6-SS 2004 service manual (base manual for all S1 models; 2005-2007 supplements change no dimension used here). Dimensions of EU FZ6-S identical in OM 2004 (8-1).",
+  "Photo-scaled entries are estimates with tol; the reference is a US-market 2008 FZ6 which kept the S1 Fazer body (longer US licence-plate bracket - do not use its rear overhang).",
+  "Gaps: rod length, cylinder tilt, head tube points, shock eye positions, clamp offset, disc ID/PCD - none published in obtained documents."
+ ],
+ "entries": [
+  {
+   "key": "vehicle.length",
+   "component": "vehicle",
+   "value": 2095,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-1",
+    "pdf_page": 28,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Overall length                           2,095 mm (82.5 in)                       SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-028.png"
+  },
+  {
+   "key": "vehicle.width",
+   "component": "vehicle",
+   "value": 750,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-1",
+    "pdf_page": 28,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Overall width                            750 mm (29.5 in)                         SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-028.png"
+  },
+  {
+   "key": "vehicle.height",
+   "component": "vehicle",
+   "value": 1215,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-1",
+    "pdf_page": 28,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Overall height                           1,215 mm (47.8 in)                       SSS"
+   },
+   "notes": "FZ6-S (half fairing, to screen top). FZ6-N naked: 1085 mm (SM04N). Photo check: screen top of a US FZ6 on centre stand scales to ~1225 mm.",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-028.png"
+  },
+  {
+   "key": "vehicle.seat_height",
+   "component": "vehicle",
+   "value": 795,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-1",
+    "pdf_page": 28,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Seat height                              795 mm (31.3 in)                         SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-028.png"
+  },
+  {
+   "key": "vehicle.wheelbase",
+   "component": "vehicle",
+   "value": 1440,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-1",
+    "pdf_page": 28,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Wheelbase                                1,440 mm (56.7 in)                       SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-028.png"
+  },
+  {
+   "key": "vehicle.ground_clearance",
+   "component": "vehicle",
+   "value": 145,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-1",
+    "pdf_page": 28,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Minimum ground clearance                 145 mm (5.71 in)                         SSS"
+   },
+   "notes": "Brochure 3MC-IMB07001-04E prints 130 mm; manuals (SM04 2-1, OM04 8-1) give 145 mm - use 145.",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-028.png"
+  },
+  {
+   "key": "vehicle.turning_radius",
+   "component": "vehicle",
+   "value": 2800,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-1",
+    "pdf_page": 28,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Minimum turning radius                   2,800 mm (110.2 in)                      SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-028.png"
+  },
+  {
+   "key": "vehicle.mass_wet",
+   "component": "vehicle",
+   "value": 207,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-1",
+    "pdf_page": 28,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Wet (with oil and a full fuel tank)      207 kg (456 lb) (USA except for CAL)     SSS / 208 kg (459 lb) (CAL)                    SSS"
+   },
+   "notes": "FZ6-SA ABS 212 kg (SM06A); FZ6-N 201 kg (SM04N); dry 187 kg (brochure) / 186 kg (press)",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-028.png"
+  },
+  {
+   "key": "vehicle.mass_dry",
+   "component": "vehicle",
+   "value": 187,
+   "unit": "kg",
+   "tag": "oem-brochure",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "Yamaha FZ6 Fazer 2004 brochure (English, Yamaha Motor Europe) 3MC-IMB07001-04E",
+    "docId": "BRO04",
+    "page": null,
+    "pdf_page": 1,
+    "url": "https://www.fazer-hispania.com/historico_versiones/2004-fz6_fazer-english.pdf",
+    "quote": "Dry weight 187 kg"
+   },
+   "verified": true,
+   "verification": "re-read (verify-yamaha-fz6-fazer 2026-12-17) in text/brochure_2004_fz6_fazer_english.txt 'Dry weight 187 kg'; press PR03/PR03a give 186 kg (conflict kept)"
+  },
+  {
+   "key": "vehicle.weight_distribution_front",
+   "component": "vehicle",
+   "value": 51,
+   "unit": "%",
+   "tag": "oem-brochure",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "Yamaha Motor Co. press information, Tokyo Motor Show 2003 (FZ6-S Fazer / FZ6-N spec table) ",
+    "docId": "PR03",
+    "page": null,
+    "pdf_page": null,
+    "url": "https://global.yamaha-motor.com/news/2003/1022/tms-03.html",
+    "quote": "optimized front-rear weight distribution (front 51%)"
+   },
+   "verified": true,
+   "verification": "re-read (verify-yamaha-fz6-fazer 2026-12-17) in the saved HTML: PR03 'optimized front-rear weight distribution (front 51%)' and PR03a '51% share of the weight distribution (49% on existing Fazer)'"
+  },
+  {
+   "key": "layout.battery_position",
+   "component": "electrical",
+   "value": "under the fuel tank, just behind the head pipe",
+   "unit": null,
+   "tag": "oem-brochure",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "Yamaha Motor Co. news release 21 Aug 2003 (PR03a)",
+    "docId": "PR03a",
+    "url": "https://global.yamaha-motor.com/news/2003/0821/fz6.html",
+    "quote": "the movement of the battery farther forward (under the fuel tank, short of the head pipe) has made it possible to give the front wheel a 51% share"
+   },
+   "verified": true,
+   "verification": "verify-yamaha-fz6-fazer 2026-12-17: read in raw/yamaha-global-press/2003_0821_fz6.html"
+  },
+  {
+   "key": "chassis.caster_deg",
+   "component": "frame",
+   "value": 25.0,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-10",
+    "pdf_page": 37,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Caster angle                  25_                                        SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-037.png"
+  },
+  {
+   "key": "chassis.trail",
+   "component": "frame",
+   "value": 97.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-10",
+    "pdf_page": 37,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Trail                         97.5 mm (3.84 in)                          SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-037.png"
+  },
+  {
+   "key": "chassis.frame_type",
+   "component": "frame",
+   "value": "Diamond (die-cast aluminium \"CF\" main frame per press PR03)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-10",
+    "pdf_page": 37,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Frame type                    Diamond                                    SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-037.png"
+  },
+  {
+   "key": "chassis.fork.stanchion_dia",
+   "component": "front fork",
+   "value": 43,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-12",
+    "pdf_page": 39,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Inner tube outer diameter            43 mm (1.69 in)                         SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-039.png"
+  },
+  {
+   "key": "chassis.fork.travel",
+   "component": "front fork",
+   "value": 130,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-12",
+    "pdf_page": 39,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Front fork travel                    130 mm (5.12 in)                        SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-039.png"
+  },
+  {
+   "key": "chassis.fork.spring_free_length",
+   "component": "front fork",
+   "value": 354.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-12",
+    "pdf_page": 39,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Free length                         354.0 mm (13.94 in)                     347 mm / (13.66 in)"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-039.png"
+  },
+  {
+   "key": "chassis.fork.oil_quantity",
+   "component": "front fork",
+   "value": 0.467,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-12",
+    "pdf_page": 39,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Quantity (each front fork leg)      0.467 L (0.41 lmp qt, 0.49 US qt)       SSS"
+   },
+   "verified": true,
+   "verification": "visual (verify-yamaha-fz6-fazer 2026-12-17): page image pages/SM-5VX-28197-10_p-039.png, row 'Quantity (each front fork leg) 0.467 L'",
+   "notes": "per fork leg. Was filed as chassis.fork.oil_level (wrong key) before verification."
+  },
+  {
+   "key": "chassis.fork.oil_level",
+   "component": "front fork",
+   "value": 134,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-12",
+    "pdf_page": 39,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Level (from the top of the inner tube, with the inner tube fully compressed, and without the fork spring) 134 mm (5.28 in)"
+   },
+   "verified": true,
+   "verification": "visual (verify-yamaha-fz6-fazer 2026-12-17): page image pages/SM-5VX-28197-10_p-039.png"
+  },
+  {
+   "key": "chassis.rear.wheel_travel",
+   "component": "rear suspension",
+   "value": 130,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-10",
+    "pdf_page": 37,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Wheel travel                  130 mm (5.12 in)                           SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-037.png"
+  },
+  {
+   "key": "chassis.shock.stroke",
+   "component": "rear shock",
+   "value": 50,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-13",
+    "pdf_page": 40,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Rear shock absorber assembly         50 mm (1.97 in)                            SSS / travel"
+   },
+   "notes": "130 mm wheel travel / 50 mm shock stroke -> mean linkage ratio ~2.6 (derived)",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-040.png"
+  },
+  {
+   "key": "chassis.shock.spring_free_length",
+   "component": "rear shock",
+   "value": 185.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-13",
+    "pdf_page": 40,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Free length                        185.0 mm (7.28 in)                         SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-040.png"
+  },
+  {
+   "key": "chassis.shock.spring_installed_length",
+   "component": "rear shock",
+   "value": 172.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-13",
+    "pdf_page": 40,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Installed length                   172.0 mm (6.77 in)                         SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-040.png"
+  },
+  {
+   "key": "engine.bore",
+   "component": "cylinder",
+   "value": 65.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-2",
+    "pdf_page": 29,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Bore × stroke 65.5 × 44.5 mm (2.58 × 1.75 in)"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: read on page image pages/SM-5VX-28197-10_p-029.png"
+  },
+  {
+   "key": "engine.stroke",
+   "component": "crankshaft",
+   "value": 44.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-2",
+    "pdf_page": 29,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Bore × stroke 65.5 × 44.5 mm (2.58 × 1.75 in)"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: read on page image pages/SM-5VX-28197-10_p-029.png"
+  },
+  {
+   "key": "engine.displacement",
+   "component": "engine",
+   "value": 600,
+   "unit": "cm3",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-2",
+    "pdf_page": 29,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Displacement 600 cm3 (36.61 cu.in)"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: read on page image pages/SM-5VX-28197-10_p-029.png"
+  },
+  {
+   "key": "engine.compression_ratio",
+   "component": "engine",
+   "value": 12.2,
+   "unit": ":1",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-2",
+    "pdf_page": 29,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Compression ratio 12.2 : 1"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: read on page image pages/SM-5VX-28197-10_p-029.png"
+  },
+  {
+   "key": "engine.crank.width_B",
+   "component": "crankshaft",
+   "value": 269.4,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-8",
+    "pdf_page": 35,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Width B                              268.8 X 270.0 mm (10.58 X 10.63 in)     SSS"
+   },
+   "notes": "268.8-270.0 mm, crankshaft overall width (SM 2-8 figure \"Width B\")",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-035.png"
+  },
+  {
+   "key": "engine.valve.intake.head_dia",
+   "component": "valve",
+   "value": 25.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-5",
+    "pdf_page": 32,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Intake                                24.9 X 25.1 mm (0.9803 X 0.9882 in)       SSS"
+   },
+   "notes": "24.9-25.1 mm",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-032.png"
+  },
+  {
+   "key": "engine.valve.exhaust.head_dia",
+   "component": "valve",
+   "value": 22.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-5",
+    "pdf_page": 32,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Exhaust                               21.9 X 22.1 mm (0.8622 X 0.8701 in)       SSS"
+   },
+   "notes": "21.9-22.1 mm",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-032.png"
+  },
+  {
+   "key": "engine.cam.lobe_height_A",
+   "component": "camshaft",
+   "value": 32.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-4",
+    "pdf_page": 31,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Measurement A                     32.45 X 32.55 mm (1.278 X 1.282 in)       32.40 mm / (1,276 in)"
+   },
+   "notes": "32.45-32.55 mm (intake); exhaust same",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-031.png"
+  },
+  {
+   "key": "engine.cam.lobe_base_B",
+   "component": "camshaft",
+   "value": 25.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-4",
+    "pdf_page": 31,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Measurement B                     24.95 X 25.05 mm (0.982 X 0.986 in)       24.90 mm / (0.980 in)"
+   },
+   "notes": "24.95-25.05 mm; lobe lift ~ A-B = 7.5 mm (derived)",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-031.png"
+  },
+  {
+   "key": "engine.throttle_body",
+   "component": "intake",
+   "value": "Mikuni 36EIDW x2 (dual-bore bodies, 36 mm), throttle valve #50",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-3",
+    "pdf_page": 30,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Model (manufacturer)        quantity   CR9EK (NGK)     4                       SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-030.png"
+  },
+  {
+   "key": "engine.radiator.core_width",
+   "component": "cooling",
+   "value": 300,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-3",
+    "pdf_page": 30,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Width                                 300 mm (11.81 in)                       SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-030.png"
+  },
+  {
+   "key": "engine.radiator.core_height",
+   "component": "cooling",
+   "value": 188,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-3",
+    "pdf_page": 30,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Height                                188 mm (7.4 in)                         SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-030.png"
+  },
+  {
+   "key": "engine.radiator.core_depth",
+   "component": "cooling",
+   "value": 24,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-3",
+    "pdf_page": 30,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Depth                                 24 mm (0.94 in)                         SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-030.png"
+  },
+  {
+   "key": "engine.fuel_tank.capacity",
+   "component": "fuel tank",
+   "value": 19.4,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-2",
+    "pdf_page": 29,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Total (including reserve) 19.4 L"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: read on page image pages/SM-5VX-28197-10_p-029.png"
+  },
+  {
+   "key": "engine.oil.total",
+   "component": "lubrication",
+   "value": 3.4,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-2",
+    "pdf_page": 29,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Quantity Total amount 3.4 L"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: read on page image pages/SM-5VX-28197-10_p-029.png"
+  },
+  {
+   "key": "engine.rod_cc",
+   "component": "connecting rod",
+   "value": null,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "type": "none"
+   },
+   "notes": "GAP",
+   "verified": null,
+   "verification": "not published in any obtained FZ6 document (SM gives only bearing clearances); value must come from a measured/aftermarket rod spec"
+  },
+  {
+   "key": "engine.cyl_tilt_deg",
+   "component": "engine",
+   "value": null,
+   "unit": "deg",
+   "tag": "estimated",
+   "source": {
+    "type": "none"
+   },
+   "notes": "GAP",
+   "verified": null,
+   "verification": "not published; no dimensioned engine side drawing found"
+  },
+  {
+   "key": "drive.primary.ratio",
+   "component": "primary drive",
+   "value": 1.955,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-9",
+    "pdf_page": 36,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Primary reduction ratio                   86/44 (1.955)                             SSS"
+   },
+   "notes": "86/44",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-036.png"
+  },
+  {
+   "key": "drive.sprocket.front.teeth",
+   "component": "sprocket",
+   "value": 16,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-9",
+    "pdf_page": 36,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Secondary reduction ratio                 46/16 (2.875)                             SSS"
+   },
+   "notes": "46/16 (2.875)",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-036.png"
+  },
+  {
+   "key": "drive.sprocket.rear.teeth",
+   "component": "sprocket",
+   "value": 46,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-9",
+    "pdf_page": 36,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Secondary reduction ratio                 46/16 (2.875)                             SSS"
+   },
+   "notes": "46/16 (2.875)",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-036.png"
+  },
+  {
+   "key": "drive.gear.1.ratio",
+   "component": "transmission",
+   "value": 2.846,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-9",
+    "pdf_page": 36,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "1st gear                                 37/13 (2.846)                             SSS"
+   },
+   "notes": "37/13 (2.846)",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-036.png"
+  },
+  {
+   "key": "drive.gear.2.ratio",
+   "component": "transmission",
+   "value": 1.947,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-9",
+    "pdf_page": 36,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "2nd gear                                 37/19 (1.947)                             SSS"
+   },
+   "notes": "37/19 (1.947)",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-036.png"
+  },
+  {
+   "key": "drive.gear.3.ratio",
+   "component": "transmission",
+   "value": 1.556,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-9",
+    "pdf_page": 36,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "3rd gear                                 28/18 (1.556)                             SSS"
+   },
+   "notes": "28/18 (1.556)",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-036.png"
+  },
+  {
+   "key": "drive.gear.4.ratio",
+   "component": "transmission",
+   "value": 1.333,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-9",
+    "pdf_page": 36,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "4th gear                                 32/24 (1.333)                             SSS"
+   },
+   "notes": "32/24 (1.333)",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-036.png"
+  },
+  {
+   "key": "drive.gear.5.ratio",
+   "component": "transmission",
+   "value": 1.19,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-9",
+    "pdf_page": 36,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "5th gear                                 25/21 (1.190)                             SSS"
+   },
+   "notes": "25/21 (1.190)",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-036.png"
+  },
+  {
+   "key": "drive.gear.6.ratio",
+   "component": "transmission",
+   "value": 1.083,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-9",
+    "pdf_page": 36,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "6th gear                                 26/24 (1.083)                             SSS"
+   },
+   "notes": "26/24 (1.083)",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-036.png"
+  },
+  {
+   "key": "drive.chain.model",
+   "component": "chain",
+   "value": "DAIDO 50V4 (530 / 5/8 in pitch)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-10",
+    "pdf_page": 37,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Model (manufacturer)          BT020F GG (BRIDGESTONE)                    SSS / D252F (DUNLOP)"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-037.png"
+  },
+  {
+   "key": "drive.chain.links",
+   "component": "chain",
+   "value": 118,
+   "unit": "links",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-13",
+    "pdf_page": 40,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Link quantity                        118                                        SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-040.png"
+  },
+  {
+   "key": "drive.chain.pitch",
+   "component": "chain",
+   "value": 15.875,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "doc": "530 (50) chain = 5/8 in pitch, ANSI/ISO 50",
+    "quote": "50V4"
+   },
+   "verified": true,
+   "verification": "standard pitch of size-50/530 chain"
+  },
+  {
+   "key": "drive.sprocket.front.pcd",
+   "component": "sprocket",
+   "value": 81.37,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "formula": "p/sin(180/N)"
+   },
+   "verified": true,
+   "verification": "computed from pitch 15.875 and 16 T"
+  },
+  {
+   "key": "drive.sprocket.rear.pcd",
+   "component": "sprocket",
+   "value": 232.63,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "formula": "p/sin(180/N)"
+   },
+   "verified": true,
+   "verification": "computed from pitch 15.875 and 46 T"
+  },
+  {
+   "key": "drive.countershaft_to_axle",
+   "component": "chain",
+   "value": 686.4,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "formula": "C = p/8 [2L-N1-N2 + sqrt((2L-N1-N2)^2 - 8/pi^2 (N2-N1)^2)], L=118, N1=16, N2=46"
+   },
+   "tol": "+-10 mm",
+   "verified": true,
+   "verification": "tight-chain centre distance; real value at 45-55 mm slack slightly shorter (chain sag) and depends on adjuster position"
+  },
+  {
+   "key": "wheel.front.tyre.od",
+   "component": "tyre",
+   "value": 599.8,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "doc": "nominal from size 120/70 ZR17 (SM04 2-10)",
+    "formula": "431.8 + 2*0.70*120"
+   },
+   "tol": "+-8 mm",
+   "verified": true,
+   "verification": "nominal ETRTO geometry; real tyres ~1-2 % smaller; photo scale check 591 mm"
+  },
+  {
+   "key": "wheel.rear.tyre.od",
+   "component": "tyre",
+   "value": 629.8,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "doc": "nominal from size 180/55 ZR17 (SM04 2-11)",
+    "formula": "431.8 + 2*0.55*180"
+   },
+   "tol": "+-10 mm",
+   "verified": true,
+   "verification": "nominal; club speed table uses the same 629.8 mm; photo scale check 620 mm"
+  },
+  {
+   "key": "wheel.front.tyre.size",
+   "component": "tyre",
+   "value": "120/70 ZR17 M/C (58W) - BT020F GG / D252F",
+   "unit": "",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-10",
+    "pdf_page": 37,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Size                          120/70 ZR17 M/C (58W)                      SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-037.png"
+  },
+  {
+   "key": "wheel.rear.tyre.size",
+   "component": "tyre",
+   "value": "180/55 ZR17 M/C (73W) - BT020R GG / D252",
+   "unit": "",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-11",
+    "pdf_page": 38,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Size                                180/55 ZR17 M/C (73W)                       SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-038.png"
+  },
+  {
+   "key": "wheel.front.rim.size",
+   "component": "rim",
+   "value": "17 M/C x MT3.50 cast aluminium",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-10",
+    "pdf_page": 37,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Size                         17 M/C    MT3.50                           SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-037.png"
+  },
+  {
+   "key": "wheel.rear.rim.size",
+   "component": "rim",
+   "value": "17 M/C x MT5.50 cast aluminium",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-10",
+    "pdf_page": 37,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Size                         17 M/C    MT5.50                           SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-037.png"
+  },
+  {
+   "key": "wheel.front.rim.bead_seat_dia",
+   "component": "rim",
+   "value": 431.8,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "doc": "17 in nominal rim diameter"
+   },
+   "verified": true,
+   "verification": "17 x 25.4"
+  },
+  {
+   "key": "wheel.rear.rim.bead_seat_dia",
+   "component": "rim",
+   "value": 431.8,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "doc": "17 in nominal rim diameter"
+   },
+   "verified": true,
+   "verification": "17 x 25.4"
+  },
+  {
+   "key": "wheel.front.rim.width",
+   "component": "rim",
+   "value": 88.9,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "doc": "MT3.50 = 3.50 in"
+   },
+   "verified": true,
+   "verification": "3.50 x 25.4"
+  },
+  {
+   "key": "wheel.rear.rim.width",
+   "component": "rim",
+   "value": 139.7,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "doc": "MT5.50 = 5.50 in"
+   },
+   "verified": true,
+   "verification": "5.50 x 25.4"
+  },
+  {
+   "key": "wheel.front.spokes",
+   "component": "wheel",
+   "value": "cast, 5 Y-split spokes (photo)",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "type": "estimated",
+    "doc": "press photos raw/fazer-hispania-historico + Commons side view"
+   },
+   "tol": "n/a",
+   "verified": null,
+   "verification": "counted on photos",
+   "notes": "Reference photo is a US 2008 FZ6. Like the EU 2007 5VXL it very likely carries the 2007 underpinnings (frame 4S8-21110-xx, header 4S8-14610-00 with O2 sensor, catalyst 4S8-14740-00) and a dark-grey frame / black engine finish; 2005 5VX6 press photos show a silver frame and silver engine. Use the photo for geometry only, never for finishes or exhaust-header routing. (verify-yamaha-fz6-fazer 2026-12-17)"
+  },
+  {
+   "key": "brake.front.disc.od",
+   "component": "brake",
+   "value": 298,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-11",
+    "pdf_page": 38,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Diameter     thickness             298     5 mm (11.73     0.20 in)            SSS"
+   },
+   "notes": "298 x 5 mm, dual discs, floating per press",
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-038.png; \"×\" glyph restored by reading the image"
+  },
+  {
+   "key": "brake.front.disc.thk",
+   "component": "brake",
+   "value": 5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-11",
+    "pdf_page": 38,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Diameter     thickness             298     5 mm (11.73     0.20 in)            SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-038.png; \"×\" glyph restored by reading the image"
+  },
+  {
+   "key": "brake.front.disc.bolts",
+   "component": "front brake disc",
+   "value": 5,
+   "unit": "bolts per disc",
+   "tag": "oem-manual",
+   "source": {
+    "type": "dealer-fiche",
+    "doc": "Yamaha parts catalogue 1D5VX-352S1 (5VX6) FIG 30 + CMSNL 5VX6 block 0032",
+    "docId": "PC05",
+    "quote": "1 5VX-2581T-00 DISCO DE FRENO 2 / 2 90109-064G6 PERNO 10",
+    "crossCheck": "SM04 2-21 (pdf 48): 'Front brake disc and front wheel M6 18 Nm'"
+   },
+   "notes": "10 bolts for 2 discs = 5 per disc, M6. PCD and disc ID still unknown.",
+   "verified": true,
+   "verification": "verify-yamaha-fz6-fazer 2026-12-17: PDF text line + CMSNL partReferences re-read"
+  },
+  {
+   "key": "brake.rear.disc.od",
+   "component": "brake",
+   "value": 245,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-11",
+    "pdf_page": 38,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Diameter     thickness             245     5 mm (9.65     0.20 in)             SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-038.png; \"×\" glyph restored by reading the image"
+  },
+  {
+   "key": "brake.rear.disc.thk",
+   "component": "brake",
+   "value": 5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-11",
+    "pdf_page": 38,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Diameter     thickness             245     5 mm (9.65     0.20 in)             SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-038.png; \"×\" glyph restored by reading the image"
+  },
+  {
+   "key": "brake.rear.disc.bolts",
+   "component": "rear brake disc",
+   "value": 5,
+   "unit": "bolts",
+   "tag": "oem-manual",
+   "source": {
+    "type": "dealer-fiche",
+    "doc": "CMSNL 5VX6 block 0034 REAR BRAKE CALIPER (= PDF FIG 32)",
+    "docId": "CMSNL:5VX6",
+    "quote": "01 5VX-2582W-00 DISC, REAR BRAKE 2 qty 1 / 02 90109-08045 BOLT qty 5",
+    "crossCheck": "SM04 2-21: 'Rear brake disc and rear wheel M8 30 Nm'"
+   },
+   "notes": "5 x M8. PCD and disc ID unknown.",
+   "verified": true,
+   "verification": "verify-yamaha-fz6-fazer 2026-12-17: parts.json rows + SM torque table"
+  },
+  {
+   "key": "brake.front.caliper.pistons",
+   "component": "brake",
+   "value": "4-piston: 30.2 mm and 25.4 mm",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-11",
+    "pdf_page": 38,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Caliper cylinder inside diameter    30.2 mm and 25.4 mm (1.19 in and 1.00 in)   SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-038.png"
+  },
+  {
+   "key": "brake.rear.caliper.piston",
+   "component": "brake",
+   "value": "1-piston 38.1 mm",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha FZ6-SS/FZ6-SSC Service Manual LIT-11616-17-50 (5VX-28197-10)",
+    "docId": "SM04",
+    "page": "2-11",
+    "pdf_page": 38,
+    "url": "https://www.fazer-hispania.com/manuales/5vx-28197-10.zip",
+    "quote": "Caliper cylinder inside diameter   38.1 mm (1.5 in)                            SSS"
+   },
+   "verified": true,
+   "verification": "visual 2026-12-17: transcribed row compared with page image pages/SM-5VX-28197-10_p-038.png"
+  },
+  {
+   "key": "chassis.fork_offset_total",
+   "component": "steering",
+   "value": 38.4,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "formula": "offset = R sin(caster) - trail cos(caster), R = 299.9 mm (nominal front tyre radius), caster 25 deg, trail 97.5 mm"
+   },
+   "tol": "+-5 mm",
+   "verified": null,
+   "verification": "derived; real loaded radius ~293 mm would give 35.6 mm"
+  },
+  {
+   "key": "chassis.steer_axis.ground_x",
+   "component": "steering",
+   "value": 1537.5,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "type": "derived",
+    "formula": "front axle x (1440) + trail"
+   },
+   "verified": true,
+   "verification": "rear axle at x=0; contact patch assumed directly below the axle"
+  },
+  {
+   "key": "chassis.swingarm.length",
+   "component": "swingarm",
+   "value": 590,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "Yamaha Motor Co. news release 21 Aug 2003 \"Release of the 2004 Yamaha Sports FZ6-S Fazer and FZ6-N FZ6\"",
+    "url": "https://global.yamaha-motor.com/news/2003/0821/fz6.html",
+    "localPath": "raw/yamaha-global-press/2003_0821_fz6.html",
+    "quote": "The rear arm has been lengthened from 516.5mm to 590mm."
+   },
+   "notes": "OEM figure; photo estimate 597 +-30 agrees. Pivot-to-axle presumably (not stated) - axle position depends on chain adjuster.",
+   "verified": true,
+   "verification": "quote read in saved HTML text"
+  },
+  {
+   "key": "chassis.fork_spacing",
+   "component": "front fork",
+   "value": 210,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "Yamaha Motor Co. news release 21 Aug 2003 \"Release of the 2004 Yamaha Sports FZ6-S Fazer and FZ6-N FZ6\"",
+    "url": "https://global.yamaha-motor.com/news/2003/0821/fz6.html",
+    "localPath": "raw/yamaha-global-press/2003_0821_fz6.html",
+    "quote": "the pitch in the fork has been increased from 190mm to 210mm"
+   },
+   "verified": true,
+   "verification": "quote read in saved HTML text"
+  },
+  {
+   "key": "chassis.steering_lock_deg",
+   "component": "steering",
+   "value": 35,
+   "unit": "deg",
+   "tag": "oem-brochure",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "Yamaha Motor Co. news release 21 Aug 2003 \"Release of the 2004 Yamaha Sports FZ6-S Fazer and FZ6-N FZ6\"",
+    "url": "https://global.yamaha-motor.com/news/2003/0821/fz6.html",
+    "localPath": "raw/yamaha-global-press/2003_0821_fz6.html",
+    "quote": "the handle bar turning angle is expanded to a generous 35 degrees"
+   },
+   "verified": true,
+   "verification": "quote read in saved HTML text"
+  },
+  {
+   "key": "chassis.rear.suspension_type",
+   "component": "rear suspension",
+   "value": "Monocross, link-less (shock direct to swingarm)",
+   "unit": null,
+   "tag": "oem-brochure",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "Yamaha Motor Co. news release 21 Aug 2003 \"Release of the 2004 Yamaha Sports FZ6-S Fazer and FZ6-N FZ6\"",
+    "url": "https://global.yamaha-motor.com/news/2003/0821/fz6.html",
+    "localPath": "raw/yamaha-global-press/2003_0821_fz6.html",
+    "quote": "Although it is a link-less type was chosen, optimizing the designs of the damper valve and the oil passages ..."
+   },
+   "verified": true,
+   "verification": "quote read in saved HTML text"
+  },
+  {
+   "key": "chassis.frame.construction",
+   "component": "frame",
+   "value": "CF aluminium die-cast main frame, two halves (L/R) bolted at head pipe and pivot; engine rigid-mounted at 5 points (4 crankcase, 1 left side of head)",
+   "unit": null,
+   "tag": "oem-brochure",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "Yamaha Motor Co. news release 21 Aug 2003 \"Release of the 2004 Yamaha Sports FZ6-S Fazer and FZ6-N FZ6\"",
+    "url": "https://global.yamaha-motor.com/news/2003/0821/fz6.html",
+    "localPath": "raw/yamaha-global-press/2003_0821_fz6.html",
+    "quote": "a simple two-part (right-left) structure that is bolted together at two points, the head pipe assembly in the front and the pivot assembly in the rear. The engine is mounted to the frame by means of a 5-point rigid mount system"
+   },
+   "verified": true,
+   "verification": "quote read in saved HTML text"
+  },
+  {
+   "key": "engine.crank_position_vs_FZS600",
+   "component": "engine",
+   "value": "crank axis 10 mm further rearward and 5 mm higher than FZS600 Fazer",
+   "unit": null,
+   "tag": "oem-brochure",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "Yamaha Motor Co. news release 21 Aug 2003 \"Release of the 2004 Yamaha Sports FZ6-S Fazer and FZ6-N FZ6\"",
+    "url": "https://global.yamaha-motor.com/news/2003/0821/fz6.html",
+    "localPath": "raw/yamaha-global-press/2003_0821_fz6.html",
+    "quote": "The new engine position brings the crank axis 10mm farther to the rear and 5mm higher than that of the existing model"
+   },
+   "verified": true,
+   "verification": "quote read in saved HTML text"
+  },
+  {
+   "key": "vehicle.width_FZ6N",
+   "component": "vehicle",
+   "value": 755,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "Yamaha Motor Co. news release 21 Aug 2003 \"Release of the 2004 Yamaha Sports FZ6-S Fazer and FZ6-N FZ6\"",
+    "url": "https://global.yamaha-motor.com/news/2003/0821/fz6.html",
+    "localPath": "raw/yamaha-global-press/2003_0821_fz6.html",
+    "quote": "2,095mm x 750mm x 1,215mm [2,095mm x 755mm x 1,085mm]"
+   },
+   "notes": "bracketed = FZ6-N",
+   "verified": true,
+   "verification": "quote read in saved HTML text"
+  },
+  {
+   "key": "layout.side.exhaust",
+   "component": "exhaust",
+   "value": "4-into-2-into-1 under-engine collector, catalyst pipe rising behind engine on the right, underseat \"up-muffler\" (shell-type silencer) with a protector giving a twin-pipe appearance; balance pipe between No.2 and No.3 header pipes",
+   "unit": null,
+   "tag": "oem-brochure",
+   "source": {
+    "type": "oem-brochure",
+    "doc": "Yamaha Motor Co. news release 21 Aug 2003 \"Release of the 2004 Yamaha Sports FZ6-S Fazer and FZ6-N FZ6\"",
+    "url": "https://global.yamaha-motor.com/news/2003/0821/fz6.html",
+    "localPath": "raw/yamaha-global-press/2003_0821_fz6.html",
+    "quote": "4-into-2-into-1 \"up-muffler\" ... features a connecting pipe between the No. 2 and No. 3 pipes ... the silencer adopts a shell type structure and is outfitted with a protector with a twin pipe appearance"
+   },
+   "verified": true,
+   "verification": "quote read in saved HTML text"
+  },
+  {
+   "key": "chassis.swingarm.pivot",
+   "component": "swingarm",
+   "value": {
+    "x": 583,
+    "y": 438
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "type": "estimated",
+    "doc": "references/commons/2009-02-10_2008_Yamaha_FZ6_on_stand.jpg (1920x1280, CC BY-SA 4.0; US FZ6 2008 with S1 body/chassis, right side, on centre stand)",
+    "method": "scale 1.271 mm/px from wheelbase 1440 mm between tyre-outline centres (u=411, u=1544); ground line through both contact patches; near-side features corrected for perspective with magnification m = 1 + dz/1.9 m (camera distance calibrated from axle-nut parallax)"
+   },
+   "tol": "+-25 mm",
+   "verified": null,
+   "verification": "photo-scaled; pivot bolt cap visible behind gearbox at px (870,795)",
+   "notes": "Reference photo is a US 2008 FZ6. Like the EU 2007 5VXL it very likely carries the 2007 underpinnings (frame 4S8-21110-xx, header 4S8-14610-00 with O2 sensor, catalyst 4S8-14740-00) and a dark-grey frame / black engine finish; 2005 5VX6 press photos show a silver frame and silver engine. Use the photo for geometry only, never for finishes or exhaust-header routing. (verify-yamaha-fz6-fazer 2026-12-17)"
+  },
+  {
+   "key": "chassis.swingarm.length_photo",
+   "component": "swingarm",
+   "value": 597,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "type": "estimated",
+    "doc": "references/commons/2009-02-10_2008_Yamaha_FZ6_on_stand.jpg (1920x1280, CC BY-SA 4.0; US FZ6 2008 with S1 body/chassis, right side, on centre stand)",
+    "method": "scale 1.271 mm/px from wheelbase 1440 mm between tyre-outline centres (u=411, u=1544); ground line through both contact patches; near-side features corrected for perspective with magnification m = 1 + dz/1.9 m (camera distance calibrated from axle-nut parallax)"
+   },
+   "tol": "+-30 mm",
+   "verified": null,
+   "verification": "from rear axle (0,311) to pivot estimate; cross-check of OEM 590 mm"
+  },
+  {
+   "key": "drive.countershaft",
+   "component": "sprocket",
+   "value": {
+    "x": 674,
+    "y": 440
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "type": "estimated",
+    "doc": "references/commons/2009-02-10_2008_Yamaha_FZ6_on_stand.jpg (1920x1280, CC BY-SA 4.0; US FZ6 2008 with S1 body/chassis, right side, on centre stand)",
+    "method": "scale 1.271 mm/px from wheelbase 1440 mm between tyre-outline centres (u=411, u=1544); ground line through both contact patches; near-side features corrected for perspective with magnification m = 1 + dz/1.9 m (camera distance calibrated from axle-nut parallax)"
+   },
+   "tol": "+-30 mm",
+   "verified": null,
+   "verification": "photo-scaled; hidden on left side; placed on the 686.4 mm chain-centre circle around the rear axle at ~pivot height (typical layout)",
+   "notes": "Reference photo is a US 2008 FZ6. Like the EU 2007 5VXL it very likely carries the 2007 underpinnings (frame 4S8-21110-xx, header 4S8-14610-00 with O2 sensor, catalyst 4S8-14740-00) and a dark-grey frame / black engine finish; 2005 5VX6 press photos show a silver frame and silver engine. Use the photo for geometry only, never for finishes or exhaust-header routing. (verify-yamaha-fz6-fazer 2026-12-17)"
+  },
+  {
+   "key": "engine.crank_centre",
+   "component": "crankshaft",
+   "value": {
+    "x": 880,
+    "y": 350
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "type": "estimated",
+    "doc": "references/commons/2009-02-10_2008_Yamaha_FZ6_on_stand.jpg (1920x1280, CC BY-SA 4.0; US FZ6 2008 with S1 body/chassis, right side, on centre stand)",
+    "method": "scale 1.271 mm/px from wheelbase 1440 mm between tyre-outline centres (u=411, u=1544); ground line through both contact patches; near-side features corrected for perspective with magnification m = 1 + dz/1.9 m (camera distance calibrated from axle-nut parallax)"
+   },
+   "tol": "+-40 mm",
+   "verified": null,
+   "verification": "photo-scaled; assumed = centre of small round right-side cover (pickup-coil cover at the crank end) at px (1103,862); identification of the cover not confirmed",
+   "notes": "Reference photo is a US 2008 FZ6. Like the EU 2007 5VXL it very likely carries the 2007 underpinnings (frame 4S8-21110-xx, header 4S8-14610-00 with O2 sensor, catalyst 4S8-14740-00) and a dark-grey frame / black engine finish; 2005 5VX6 press photos show a silver frame and silver engine. Use the photo for geometry only, never for finishes or exhaust-header routing. (verify-yamaha-fz6-fazer 2026-12-17)"
+  },
+  {
+   "key": "rider.seat_low_point",
+   "component": "seat",
+   "value": {
+    "x": 444,
+    "y": 790
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "type": "estimated",
+    "doc": "references/commons/2009-02-10_2008_Yamaha_FZ6_on_stand.jpg (1920x1280, CC BY-SA 4.0; US FZ6 2008 with S1 body/chassis, right side, on centre stand)",
+    "method": "scale 1.271 mm/px from wheelbase 1440 mm between tyre-outline centres (u=411, u=1544); ground line through both contact patches; near-side features corrected for perspective with magnification m = 1 + dz/1.9 m (camera distance calibrated from axle-nut parallax)"
+   },
+   "tol": "+-20 mm",
+   "verified": null,
+   "verification": "photo-scaled; photo y 790 vs OEM seat height 795 (consistency check)",
+   "notes": "Reference photo is a US 2008 FZ6. Like the EU 2007 5VXL it very likely carries the 2007 underpinnings (frame 4S8-21110-xx, header 4S8-14610-00 with O2 sensor, catalyst 4S8-14740-00) and a dark-grey frame / black engine finish; 2005 5VX6 press photos show a silver frame and silver engine. Use the photo for geometry only, never for finishes or exhaust-header routing. (verify-yamaha-fz6-fazer 2026-12-17)"
+  },
+  {
+   "key": "rider.footpeg",
+   "component": "footrest",
+   "value": {
+    "x": 473,
+    "y": 352
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "type": "estimated",
+    "doc": "references/commons/2009-02-10_2008_Yamaha_FZ6_on_stand.jpg (1920x1280, CC BY-SA 4.0; US FZ6 2008 with S1 body/chassis, right side, on centre stand)",
+    "method": "scale 1.271 mm/px from wheelbase 1440 mm between tyre-outline centres (u=411, u=1544); ground line through both contact patches; near-side features corrected for perspective with magnification m = 1 + dz/1.9 m (camera distance calibrated from axle-nut parallax)"
+   },
+   "tol": "+-35 mm",
+   "verified": null,
+   "verification": "photo-scaled; right footpeg, perspective-corrected (dz~190 mm)",
+   "notes": "Reference photo is a US 2008 FZ6. Like the EU 2007 5VXL it very likely carries the 2007 underpinnings (frame 4S8-21110-xx, header 4S8-14610-00 with O2 sensor, catalyst 4S8-14740-00) and a dark-grey frame / black engine finish; 2005 5VX6 press photos show a silver frame and silver engine. Use the photo for geometry only, never for finishes or exhaust-header routing. (verify-yamaha-fz6-fazer 2026-12-17)"
+  },
+  {
+   "key": "rider.grip",
+   "component": "handlebar",
+   "value": {
+    "x": 953,
+    "y": 1045
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "type": "estimated",
+    "doc": "references/commons/2009-02-10_2008_Yamaha_FZ6_on_stand.jpg (1920x1280, CC BY-SA 4.0; US FZ6 2008 with S1 body/chassis, right side, on centre stand)",
+    "method": "scale 1.271 mm/px from wheelbase 1440 mm between tyre-outline centres (u=411, u=1544); ground line through both contact patches; near-side features corrected for perspective with magnification m = 1 + dz/1.9 m (camera distance calibrated from axle-nut parallax)"
+   },
+   "tol": "+-50 mm",
+   "verified": null,
+   "verification": "photo-scaled; right grip centre, perspective-corrected (dz~330 mm)",
+   "notes": "Reference photo is a US 2008 FZ6. Like the EU 2007 5VXL it very likely carries the 2007 underpinnings (frame 4S8-21110-xx, header 4S8-14610-00 with O2 sensor, catalyst 4S8-14740-00) and a dark-grey frame / black engine finish; 2005 5VX6 press photos show a silver frame and silver engine. Use the photo for geometry only, never for finishes or exhaust-header routing. (verify-yamaha-fz6-fazer 2026-12-17)"
+  },
+  {
+   "key": "layout.side.exhaust.muffler_rear_end",
+   "component": "muffler",
+   "value": {
+    "x": -249,
+    "y": 887
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "type": "estimated",
+    "doc": "references/commons/2009-02-10_2008_Yamaha_FZ6_on_stand.jpg (1920x1280, CC BY-SA 4.0; US FZ6 2008 with S1 body/chassis, right side, on centre stand)",
+    "method": "scale 1.271 mm/px from wheelbase 1440 mm between tyre-outline centres (u=411, u=1544); ground line through both contact patches; near-side features corrected for perspective with magnification m = 1 + dz/1.9 m (camera distance calibrated from axle-nut parallax)"
+   },
+   "tol": "+-40 mm",
+   "verified": null,
+   "verification": "photo-scaled; underseat muffler rear end-cap centre (twin outlets), right side; side panel visible from x~-250 to x~-60",
+   "notes": "Reference photo is a US 2008 FZ6. Like the EU 2007 5VXL it very likely carries the 2007 underpinnings (frame 4S8-21110-xx, header 4S8-14610-00 with O2 sensor, catalyst 4S8-14740-00) and a dark-grey frame / black engine finish; 2005 5VX6 press photos show a silver frame and silver engine. Use the photo for geometry only, never for finishes or exhaust-header routing. (verify-yamaha-fz6-fazer 2026-12-17)"
+  },
+  {
+   "key": "layout.side.exhaust.collector_low",
+   "component": "exhaust",
+   "value": {
+    "x": 939,
+    "y": 159
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "type": "estimated",
+    "doc": "references/commons/2009-02-10_2008_Yamaha_FZ6_on_stand.jpg (1920x1280, CC BY-SA 4.0; US FZ6 2008 with S1 body/chassis, right side, on centre stand)",
+    "method": "scale 1.271 mm/px from wheelbase 1440 mm between tyre-outline centres (u=411, u=1544); ground line through both contact patches; near-side features corrected for perspective with magnification m = 1 + dz/1.9 m (camera distance calibrated from axle-nut parallax)"
+   },
+   "tol": "+-25 mm",
+   "verified": null,
+   "verification": "photo-scaled; lowest point of header/collector under the engine (OEM ground clearance 145 mm)",
+   "notes": "Reference photo is a US 2008 FZ6. Like the EU 2007 5VXL it very likely carries the 2007 underpinnings (frame 4S8-21110-xx, header 4S8-14610-00 with O2 sensor, catalyst 4S8-14740-00) and a dark-grey frame / black engine finish; 2005 5VX6 press photos show a silver frame and silver engine. Use the photo for geometry only, never for finishes or exhaust-header routing. (verify-yamaha-fz6-fazer 2026-12-17)"
+  },
+  {
+   "key": "vehicle.screen_top",
+   "component": "windscreen",
+   "value": {
+    "x": 1222,
+    "y": 1225
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "type": "estimated",
+    "doc": "references/commons/2009-02-10_2008_Yamaha_FZ6_on_stand.jpg (1920x1280, CC BY-SA 4.0; US FZ6 2008 with S1 body/chassis, right side, on centre stand)",
+    "method": "scale 1.271 mm/px from wheelbase 1440 mm between tyre-outline centres (u=411, u=1544); ground line through both contact patches; near-side features corrected for perspective with magnification m = 1 + dz/1.9 m (camera distance calibrated from axle-nut parallax)"
+   },
+   "tol": "+-30 mm",
+   "verified": null,
+   "verification": "photo-scaled; screen top; consistent with overall height 1215",
+   "notes": "Reference photo is a US 2008 FZ6. Like the EU 2007 5VXL it very likely carries the 2007 underpinnings (frame 4S8-21110-xx, header 4S8-14610-00 with O2 sensor, catalyst 4S8-14740-00) and a dark-grey frame / black engine finish; 2005 5VX6 press photos show a silver frame and silver engine. Use the photo for geometry only, never for finishes or exhaust-header routing. (verify-yamaha-fz6-fazer 2026-12-17)"
+  }
+ ],
+ "verification": {
+  "entries": 94,
+  "oemVerifiedTrue": 63,
+  "derived": 12,
+  "estimated": 13,
+  "photoCalibrationChecks": {
+   "seat_height_photo_vs_oem": "790 vs 795 mm",
+   "front_tyre_od_photo_vs_nominal": "591 vs 599.8 mm",
+   "rear_tyre_od_photo_vs_nominal": "620 vs 629.8 mm",
+   "screen_top_vs_overall_height": "1225 vs 1215 mm"
+  },
+  "verifiedTrue": 80,
+  "verifiedFalse": 0,
+  "adversarialPass": {
+   "date": "2026-12-17",
+   "doc": "VERIFICATION.md",
+   "corrections": [
+    "chassis.fork.oil_level (0.467 L) renamed chassis.fork.oil_quantity; new chassis.fork.oil_level = 134 mm",
+    "photo-scaled entries: source.type owner-measured -> estimated, 2008-US-photo caveat added"
+   ],
+   "added": [
+    "brake.front.disc.bolts",
+    "brake.rear.disc.bolts",
+    "layout.battery_position"
+   ]
+  }
+ },
+ "totals": {}
+}

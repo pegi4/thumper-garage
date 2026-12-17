@@ -1,0 +1,763 @@
+{
+ "bike": "Tomos Automatic A3 / A35 / Colibri family",
+ "compiled": "2026-12-17",
+ "generatedBy": "_scripts/build_data.py",
+ "colourCodeSystem": {
+  "1970s-1990s": "No paint codes found. The 1985 A3MS/A3ML and A3 S/L/SL catalogues list painted parts twice ('lakiran' = painted in body colour, 'grundiran' = primed) and chrome parts as 'kromiran'; the colour itself is not encoded in the 6-digit code.",
+  "2001+": "Sprint/Targa 2001 catalogue p.2: 9-character codes 241000-242999 for painted parts; '241000 lak' painted (state colour), '241000 gru' primed, '241000x91' black heat-resistant, '241000c51' bright chrome.",
+  "sourceForCodes": "OBN-SPRINT-TARGA-2001 p.2 (OCR, read)"
+ },
+ "factoryColoursByModel": [
+  {
+   "model": "Automatic 3 MS (UK, Tomos Nederland U.K. Division)",
+   "year": 1986,
+   "colours": [
+    "blue",
+    "red",
+    "metalized silver"
+   ],
+   "src": {
+    "doc": "KOK-A3MS-1986UK",
+    "page": "p.1 (OCR)"
+   },
+   "quote": "Automatics are available in the following colours: -blue - red - metalized silver",
+   "tag": "oem-brochure",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line (colour sentences re-read)"
+   }
+  },
+  {
+   "model": "Automatic 3 ML (UK)",
+   "year": 1987,
+   "colours": [
+    "blue",
+    "red",
+    "black"
+   ],
+   "src": {
+    "doc": "KOK-A3ML-1987UK",
+    "page": "p.2 (OCR)"
+   },
+   "quote": "Automatics are available in the following colours: - blue - red - black",
+   "tag": "oem-brochure",
+   "verified": true,
+   "photo": "references/leaflets/a3ml_1987_uk_p1.jpg (red)",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line (colour sentences re-read)"
+   }
+  },
+  {
+   "model": "A3 AR (IT)",
+   "year": 1987,
+   "colours": [
+    "bianco (white)",
+    "silver"
+   ],
+   "src": {
+    "doc": "KOK-A3-IT-1987",
+    "page": "p.2 (OCR)"
+   },
+   "quote": "A3 AR Ruote a raggi ... Colori disponibili: bianco - silver",
+   "tag": "oem-brochure",
+   "verified": true,
+   "photo": "references/leaflets/a3_it_1987_models_p2.jpg",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line (colour sentences re-read)"
+   }
+  },
+  {
+   "model": "A3 AL (IT)",
+   "year": 1987,
+   "colours": [
+    "bianco (white)",
+    "silver"
+   ],
+   "src": {
+    "doc": "KOK-A3-IT-1987",
+    "page": "p.2 (OCR)"
+   },
+   "quote": "A3 AL Ruote in lega ... Colori disponibili: bianco - silver",
+   "tag": "oem-brochure",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line (colour sentences re-read)"
+   }
+  },
+  {
+   "model": "A3 BK (IT)",
+   "year": 1987,
+   "colours": [
+    "bianco metallizzato (metallic white)",
+    "blu (blue)"
+   ],
+   "src": {
+    "doc": "KOK-A3-IT-1987",
+    "page": "p.2 (OCR)"
+   },
+   "quote": "A3 BK ... Colori disponibili: bianco metallizzato -blu",
+   "tag": "oem-brochure",
+   "verified": true,
+   "note": "OCR line break: either 'metallic white and blue' or 'metallic white-blue' two-tone",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "OCR text: 'Colori disponibili: bianco metallizzato' / next line '-blu'; the line break leaves 'metallic white and blue' vs 'metallic white-blue' open (unresolved)"
+   }
+  },
+  {
+   "model": "A3 BS (IT)",
+   "year": 1987,
+   "colours": [
+    "silver-rosso (silver / red)"
+   ],
+   "src": {
+    "doc": "KOK-A3-IT-1987",
+    "page": "p.2 (OCR)"
+   },
+   "quote": "Colori disponibili: silver-rosso",
+   "tag": "oem-brochure",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line (colour sentences re-read)"
+   }
+  },
+  {
+   "model": "A3 GB (IT, oil pump)",
+   "year": 1987,
+   "colours": [
+    "nero (black)"
+   ],
+   "src": {
+    "doc": "KOK-A3-IT-1987",
+    "page": "p.2 (OCR)"
+   },
+   "quote": "Colore disponibile: nero",
+   "tag": "oem-brochure",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "dLib OCR text (raw/dlib/*.txt) re-read line by line (colour sentences re-read)"
+   }
+  },
+  {
+   "model": "A3 B (NL bromfiets)",
+   "year": "c.1989",
+   "colours": [
+    "metallic rood",
+    "Ontario blauw",
+    "zwart",
+    "wit"
+   ],
+   "src": {
+    "doc": "KOK-NL-1989",
+    "page": "p.2 (OCR)"
+   },
+   "quote": "KLEUR Metallic rood Ontario blauw Zwart Wit",
+   "tag": "oem-brochure",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "KOK-NL-1989 (IMG-ARV7CDV6) p.2 page image re-read: A3 B and Snorfiets spec boxes ('KLEUR' boxes). Leaflet year: undated; it also shows the ATX 50 (from 1988), so c.1988-89"
+   }
+  },
+  {
+   "model": "Tomos Snorfiets (NL 25 km/h, 1 speed)",
+   "year": "c.1989",
+   "colours": [
+    "bleu-clair",
+    "metallic rood",
+    "wit"
+   ],
+   "src": {
+    "doc": "KOK-NL-1989",
+    "page": "p.3 (OCR)"
+   },
+   "quote": "KLEUR Bleu-Clair Metallic rood Wit",
+   "tag": "oem-brochure",
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "KOK-NL-1989 (IMG-ARV7CDV6) p.2 page image re-read: A3 B and Snorfiets spec boxes ('KLEUR' boxes). Leaflet year: undated; it also shows the ATX 50 (from 1988), so c.1988-89"
+   }
+  },
+  {
+   "model": "Colibri (Giugiaro)",
+   "year": 1989,
+   "colours": [
+    "light blue / white (leaflet photo)"
+   ],
+   "src": {
+    "doc": "KOK-COLIBRI-1989",
+    "page": "p.3-4 photos"
+   },
+   "tag": "oem-brochure (photo)",
+   "verified": false,
+   "note": "colour read from the photo only; no colour list in the text",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "colour read from a photo only"
+   }
+  },
+  {
+   "model": "Automatic 3 M (UK)",
+   "year": 1984,
+   "colours": [
+    "white with red/blue stripes (leaflet photo)"
+   ],
+   "src": {
+    "doc": "KOK-A3M-1984",
+    "page": "p.1 photo"
+   },
+   "tag": "oem-brochure (photo)",
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "colour read from a photo only"
+   }
+  },
+  {
+   "model": "Automatic 3 MS (UK)",
+   "year": 1984,
+   "colours": [
+    "silver (leaflet photo)"
+   ],
+   "src": {
+    "doc": "KOK-A3MS-1984",
+    "page": "p.1 photo"
+   },
+   "tag": "oem-brochure (photo)",
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "colour read from a photo only"
+   }
+  },
+  {
+   "model": "Automatic 3 ML (UK)",
+   "year": 1984,
+   "colours": [
+    "red (leaflet photo)"
+   ],
+   "src": {
+    "doc": "KOK-A3ML-1984",
+    "page": "p.1 photo"
+   },
+   "tag": "oem-brochure (photo)",
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "colour read from a photo only"
+   }
+  },
+  {
+   "model": "A3 E (IT, spoked, pedal start)",
+   "year": 1987,
+   "colours": [
+    "blue (swatch; photo shows light blue)",
+    "red (swatch)"
+   ],
+   "src": {
+    "doc": "KOK-A3ENS-IT-1987",
+    "page": "p.2 colour swatches 'COLORI DISPONIBILI' (page image)"
+   },
+   "tag": "oem-brochure (swatch)",
+   "verified": true,
+   "note": "swatches have no names; colour words are the verifier's reading of the printed swatches. Leaflet code T-01-032-I, printed 1987",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "added by the verifier from the page image"
+   }
+  },
+  {
+   "model": "A3 N (IT, alloy wheels, kick lever, speedometer)",
+   "year": 1987,
+   "colours": [
+    "white (swatch; photo white)",
+    "dark blue / petrol (swatch)"
+   ],
+   "src": {
+    "doc": "KOK-A3ENS-IT-1987",
+    "page": "p.2 colour swatches (page image)"
+   },
+   "tag": "oem-brochure (swatch)",
+   "verified": true,
+   "note": "swatch names are the verifier's reading",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "added by the verifier from the page image"
+   }
+  },
+  {
+   "model": "A3 S (IT, oil pump 'miscelatore automatico', indicators, alloy wheels)",
+   "year": 1987,
+   "colours": [
+    "black (swatch; photo black with gold-coloured alloy wheels)",
+    "white (swatch)"
+   ],
+   "src": {
+    "doc": "KOK-A3ENS-IT-1987",
+    "page": "p.2 colour swatches (page image)"
+   },
+   "tag": "oem-brochure (swatch)",
+   "verified": true,
+   "note": "swatch names are the verifier's reading; the gold wheel colour is read from the photo only",
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "added by the verifier from the page image"
+   }
+  }
+ ],
+ "usColoursSecondary": {
+  "src": {
+   "doc": "MYRONS",
+   "url": "https://myronsmopeds.com/category/tomos-models"
+  },
+  "tag": "secondary",
+  "verified": false,
+  "rows": [
+   [
+    "1975-76 Automatic (A3)",
+    "salmon red or pink orange"
+   ],
+   [
+    "1976-77 A3SP / A3GM / A3SL",
+    "metallic red, metallic blue, metallic brown, metallic lime"
+   ],
+   [
+    "1979-80 Bullet / Silver Bullet",
+    "silver introduced late 1979"
+   ],
+   [
+    "1981-85 Bullet / Silver Bullet / Golden Bullet",
+    "metallic red, metallic blue, silver, black"
+   ],
+   [
+    "1986-91 Bullet / Golden Bullet / Bullet TT",
+    "metallic red, metallic blue, black"
+   ],
+   [
+    "1992-95 A35 range",
+    "white, dark blue, dark green, emerald green, sky blue, red, black, dark gray, silver"
+   ],
+   [
+    "1992 Colibri",
+    "red"
+   ],
+   [
+    "1992 Golden Bullet",
+    "midnight blue sparkle (dark blue)"
+   ],
+   [
+    "1992 Golden Bullet TTLX",
+    "dark green, dark blue"
+   ],
+   [
+    "1993-94 Sprint",
+    "red, black, sky blue"
+   ],
+   [
+    "1994-95 Targa",
+    "white with dark green / white with burgundy red"
+   ],
+   [
+    "1994-95 Targa LX",
+    "black, red, hunter (dark) green, sky blue"
+   ],
+   [
+    "1994-95 Sprint TT",
+    "charcoal (dark) gray, royal (ultra) blue, silver"
+   ],
+   [
+    "1995 Colibri",
+    "dark gray sparkle"
+   ],
+   [
+    "1996-99 Sprint",
+    "black, silver"
+   ],
+   [
+    "1996-99 Targa LX",
+    "black, red, met blue, 99 yellow, white"
+   ],
+   [
+    "1996-99 Targa",
+    "black, silver, teal, burgundy"
+   ],
+   [
+    "2000-01 Sprint",
+    "black, silver"
+   ],
+   [
+    "2000-01 Targa LX",
+    "black, red, met blue, 99 yellow"
+   ],
+   [
+    "2000-01 Targa",
+    "black, silver, teal, ultra blue"
+   ],
+   [
+    "2002-05 Sprint",
+    "black"
+   ],
+   [
+    "2002-04 LX",
+    "black, red, met blue"
+   ],
+   [
+    "2002-04 Tomos (ST)",
+    "black, red, teal, ultra blue"
+   ],
+   [
+    "2005-06 A35 Sprint",
+    "black, silver"
+   ],
+   [
+    "2005-06 A35 LX",
+    "black, red, 05 yellow"
+   ],
+   [
+    "2005-06 A35 ST",
+    "black, red, ultra blue, purple"
+   ],
+   [
+    "2005 LX Limited",
+    "silver"
+   ],
+   [
+    "1998 TT Classic",
+    "black"
+   ],
+   [
+    "2002 Revival",
+    "dark blue"
+   ],
+   [
+    "2003-04 Revival",
+    "dark blue, burgundy"
+   ]
+  ],
+  "verifierCheck": {
+   "by": "verify-automatic_a3",
+   "date": "2026-12-17",
+   "result": "unverifiable",
+   "how": "dealer pages not re-fetched (secondary)"
+  }
+ },
+ "finishesFromCatalogues": [
+  {
+   "part": "frame, cable cover, centre stand, swinging arm, chain guard, side shields (A3MS/ML)",
+   "finish": "body colour paint (lakiran) or primer (grundiran) spare",
+   "src": {
+    "doc": "OBN-A3MS-1985",
+    "page": "pp.22-26"
+   },
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS 1985 frame/mudguard finish rows spot-checked on page images (p.28 ref 16 213.487 'kromiran', ML only)"
+   }
+  },
+  {
+   "part": "front and rear mudguards, mudguard holder and stay (A3ML)",
+   "finish": "chrome (kromiran); A3MS: painted",
+   "src": {
+    "doc": "OBN-A3MS-1985",
+    "page": "p.22 ref 16, p.28 refs 15-17"
+   },
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS 1985 frame/mudguard finish rows spot-checked on page images (p.28 ref 16 213.487 'kromiran', ML only)"
+   }
+  },
+  {
+   "part": "luggage carrier (A3ML)",
+   "finish": "chrome in the 1987 leaflet photo",
+   "src": {
+    "doc": "KOK-A3ML-1987UK",
+    "page": "p.1 photo"
+   },
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo or OCR only"
+   }
+  },
+  {
+   "part": "exhaust (A3 / A3ML)",
+   "finish": "chrome silencer with perforated heat shield (photo)",
+   "src": {
+    "doc": "KOK-A3ML-1987UK",
+    "page": "p.1 photo"
+   },
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo or OCR only"
+   }
+  },
+  {
+   "part": "alloy wheels (A3ML 1987)",
+   "finish": "black-painted 6-spoke cast wheels with polished rim edge (photo)",
+   "src": {
+    "doc": "KOK-A3ML-1987UK",
+    "page": "p.1 photo"
+   },
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo or OCR only"
+   },
+   "note": "UK-market A3ML only; the export A3ML (1986 leaflet) and the 1985 catalogue have spoked wheels"
+  },
+  {
+   "part": "Sprint/Targa wheels",
+   "finish": "silver ('SREBRN.')",
+   "src": {
+    "doc": "OBN-SPRINT-TARGA-2001",
+    "page": "p.41-43 (OCR)"
+   },
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo or OCR only"
+   }
+  },
+  {
+   "part": "Sprint/Targa centre stand, footrest",
+   "finish": "black paint ('LAKIRANO ČRNO')",
+   "src": {
+    "doc": "OBN-SPRINT-TARGA-2001",
+    "page": "p.27 (OCR)"
+   },
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo or OCR only"
+   }
+  },
+  {
+   "part": "Sprint/Targa side shields, engine streamers, side covers",
+   "finish": "black plastic ('črna plastika'), chain guard black matt plastic",
+   "src": {
+    "doc": "OBN-SPRINT-TARGA-2001",
+    "page": "p.25 (OCR)"
+   },
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo or OCR only"
+   }
+  },
+  {
+   "part": "Sprint/Targa rear shock",
+   "finish": "grey ('SIV')",
+   "src": {
+    "doc": "OBN-SPRINT-TARGA-2001",
+    "page": "p.27 (OCR)"
+   },
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo or OCR only"
+   }
+  },
+  {
+   "part": "Sprint/Targa luggage carrier",
+   "finish": "black or silver (two part numbers 230148 silver / 227514 black)",
+   "src": {
+    "doc": "OBN-SPRINT-TARGA-2001",
+    "page": "p.21-23 (OCR)"
+   },
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "photo or OCR only"
+   }
+  },
+  {
+   "part": "A35 S / A35 L cast wheels",
+   "finish": "black ('KOLO AL ČRNO': 223 761/223 762 front, 223 765/223 766 rear)",
+   "src": {
+    "doc": "OBN-A35SLSL",
+    "page": "pdf p.19 index (page image)"
+   },
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "added by the verifier from the index page image"
+   }
+  },
+  {
+   "part": "A35 SL cast wheels, handlebar, luggage carrier, rear shock",
+   "finish": "white ('KOLO AL BELO' 227 662/227 663, 'KRMILO BELO' 227 509, 'PRTLJAŽNIK BELA' 229 023, 'VZMETNI BLAŽILEC BELA' 227 236); A35 L carrier chrome ('PRTLJAŽNIK-KROM' 229 013)",
+   "src": {
+    "doc": "OBN-A35SLSL",
+    "page": "pdf p.19 index (page image)"
+   },
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "added by the verifier from the index page image"
+   }
+  },
+  {
+   "part": "A3ML wheels and mudguards by market (applicability)",
+   "finish": "1985 factory catalogue and 1986 export leaflet: 36-spoke wheels + chrome mudguards; UK 1984 and UK 1987 leaflets: black cast 6-spoke wheels, and in 1987 a headlamp fairing with red-painted mudguards",
+   "src": {
+    "doc": "OBN-A3MS-1985 p.36; KOK-A3ML-1986EX, KOK-A3ML-1984, KOK-A3ML-1987UK p.1 photos",
+    "page": "page images"
+   },
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "added by the verifier from the index page image"
+   }
+  }
+ ],
+ "decals": [
+  {
+   "model": "A3MS / A3ML 1985",
+   "items": "TOMOS 217.733 (1); Automatic 219.002 (2); A3MS 219.001 (2) / A3ML 219.012 (2)",
+   "src": {
+    "doc": "OBN-A3MS-1985",
+    "page": "p.24"
+   },
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS text p.24 '217.733 Nalepka TOMOS', '219.002 Nalepka Automatic', '219.001 Nalepka A3MS'; A35 index p.19 image 'NALEPKA A35-S 227767 / A35-L 227612 / A35-SL 227617 / ZZ-A35 229002 / TOMOS 229003 / ZZ-MASKA 229004'"
+   }
+  },
+  {
+   "model": "A35 S / L / SL",
+   "items": "ZZ A35 pair 229 002; TOMOS 229 003; A35-S 227 767; A35-L 227 612; A35-SL 227 617; SL fairing 'ZZ (maska)' 229 004; SL handlebar decal 222 146",
+   "src": {
+    "doc": "OBN-A35SLSL",
+    "page": "p.10"
+   },
+   "verified": true,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "verified",
+    "how": "A3MS text p.24 '217.733 Nalepka TOMOS', '219.002 Nalepka Automatic', '219.001 Nalepka A3MS'; A35 index p.19 image 'NALEPKA A35-S 227767 / A35-L 227612 / A35-SL 227617 / ZZ-A35 229002 / TOMOS 229003 / ZZ-MASKA 229004'"
+   }
+  },
+  {
+   "model": "Sprint / Targa / Targa LX 2001",
+   "items": "three decal groups (12-14), VIN decal 222048, 'Črn krog' 222146",
+   "src": {
+    "doc": "OBN-SPRINT-TARGA-2001",
+    "page": "pp.28-33"
+   },
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "OCR or photo only"
+   }
+  },
+  {
+   "model": "A3ML 1987 photo",
+   "items": "black/white multi-stripe 'TOMOS' tank-spine decal, 'AUTOMATIC' and 'A3 ML' panel decals, 'KICK START' arrow on the engine cover",
+   "src": {
+    "doc": "KOK-A3ML-1987UK",
+    "page": "p.1 photo"
+   },
+   "verified": false,
+   "verifierCheck": {
+    "by": "verify-automatic_a3",
+    "date": "2026-12-17",
+    "result": "unverifiable",
+    "how": "OCR or photo only"
+   }
+  }
+ ],
+ "approxSrgbFromPhotos": [
+  {
+   "slot": "paint_body (A3ML 1987 red)",
+   "samples": {
+    "front mudguard, lit": "#af5643",
+    "headlamp fairing": "#83342a",
+    "frame spine, shade": "#703029"
+   },
+   "src": "references/leaflets/a3ml_1987_uk_p1.jpg (60 dpi render of a printed leaflet; median of small boxes)",
+   "tag": "estimated",
+   "verified": false,
+   "note": "print + scan + lighting; use only as a starting hue (orange-red), not as an OEM value"
+  }
+ ],
+ "gaps": [
+  "No RAL/paint codes for any A3/A35 colour were found in public sources.",
+  "RDW does not record moped colours.",
+  "Colibri 1989 colour list not in the leaflet text.",
+  "A3 E/N/S (IT 1987) colours exist only as unnamed swatches; names are the verifier's reading."
+ ]
+}
