@@ -64,14 +64,16 @@ est("geom.engine.int.crank", {"web_r": 68.0, "pin_boss_r": 26.0, "cw_half_angle_
     "big-end side clearance (between the 37x55x1 washers, 120A ref 5); RH shaft beyond the 40 bearing 32 (primary gear "
     "spline), LH rotor taper 30; shaft under the integral 19T cam drive sprocket (6.35 pitch: root d 35) 33", src="120A")
 est("geom.engine.int.zstack", {"bal_gear": [37.0, 50.5], "cam_sprocket": [53.5, 59.1], "main_r": [60.0, 78.0],
-                               "main_l": [-78.0, -59.0], "pump_train": [79.0, 83.0], "primary": [83.5, 95.5],
-                               "ring_nut_l": [-84.0, -78.5], "starter_gear": [-96.0, -85.0], "starter_clutch": [-103.0, -96.5],
-                               "rotor": [-131.0, -103.0]},
+                               "main_l": [-78.0, -59.0], "pump_train": [81.5, 85.5], "primary": [86.0, 96.0],
+                               "ring_nut_l": [-84.0, -78.5], "starter_gear": [-94.5, -84.5], "starter_clutch": [-111.0, -95.0],
+                               "rotor": [-131.0, -111.0]},
     "mm", 3.0,
     "lateral (app z) stack along the crank, RH = +z: SM 3-43 order on the RH shaft = web, balancer drive gear, cam drive "
     "sprocket (integral, inside the case), RH main bearing 40x80x18 (case face z 78 = geom.engine.case.half_width), primary "
-    "drive gear outboard under the clutch cover; LH = web, LH main bearing 45x85x19, ring nut, starter clutch gear 73T "
-    "on its needle bearing, starter clutch on the back of the generator rotor (SM 3-12 / 3-34)", src="SM")
+    "drive gear outboard under the clutch cover (behind the 22x32x3 thrust washer + 20T pump-drive plane of the clutch); LH = "
+    "web, LH main bearing 45x85x19, ring nut, starter clutch gear 73T on its 31x39x17.8 needle bearing, starter clutch "
+    "(one-way clutch, 6 x BOLT 8X20 through the rotor back: body ~ 20 - rotor plate 4 = 16 thick) on the back of the "
+    "generator rotor (SM 3-12 / 3-34)", src="SM")
 est("geom.engine.int.conrod", {"small_end_od": 31.0, "big_end_od": 62.0, "small_end_w": 20.0, "shank_w_big": 30.0,
                                "shank_w_small": 18.0, "shank_t": 16.0, "flange_t": 3.5, "web_t": 6.0},
     "mm", 3.0, "connecting rod 12161-32E00 section (not published): eyes around the SM bores (small end 23.01, big-end "
@@ -95,32 +97,36 @@ est("geom.engine.int.valves", {"in": {"angle_deg": 15.0, "w": -21.0, "z": 18.5, 
     "face centres (w, +-z, cylinder frame) on the roof with the SM 33 / 28 heads >= 4 mm apart and inside the bore; "
     "head margin / back fillet radius. The valve LENGTHS are derived in engine_internals_layout.py (rocker pivot "
     "clear of the cam lobes, see geom.engine.int.rockers). Not published; angles tol 5 deg", src="126A")
-est("geom.engine.int.springs", {"outer_od": 28.0, "outer_wire": 3.4, "inner_od": 19.5, "inner_wire": 2.5,
-                                "outer_coils": 5.5, "inner_coils": 7.0, "seat_t": 1.0, "seat_od": 30.0,
+est("geom.engine.int.springs", {"outer_od": 28.0, "outer_wire": 3.3, "inner_od": 19.5, "inner_wire": 2.4,
+                                "outer_coils": 5.0, "inner_coils": 6.5, "seat_t": 1.0, "seat_od": 30.0,
                                 "retainer_od": 28.5, "retainer_t": 5.0, "tip_to_retainer": 5.5, "cotter_l": 7.0,
                                 "guide_od": 9.0, "guide_len": 36.0, "guide_top_above_seat": 9.0, "seal_od": 11.0,
                                 "seal_h": 8.2},
     "mm", 1.5,
     "valve spring set 12920-32E00 (outer + inner), spring seat 12933, retainer 12931, cotters 12932, guide 11115, stem "
     "seal 5.5x11x8.2 (SM): coil / wire diameters not published; installed lengths are the SM test lengths (outer 31.0, "
-    "inner 27.5 mm, engine_internals / service-data valves_guides_springs)", src="126A")
-est("geom.engine.int.cam", {"lobe_in_z": [2.0, 14.0], "lobe_ex_z": [-14.0, -2.0], "journal_l_z": [-46.0, -34.0],
+    "inner 27.5 mm, engine_internals / service-data valves_guides_springs); wire / coil counts chosen so the springs do not "
+    "coil-bind at the 8.0 mm intake lift (solid height = wire x (coils + 1) < installed length - lift)", src="126A")
+est("geom.engine.int.cam", {"lobe_in_z": [1.0, 10.2], "lobe_ex_z": [-10.2, -1.0], "journal_l_z": [-46.0, -34.0],
                             "journal_c_z": [19.0, 31.0], "journal_r_z": [35.0, 46.5], "flange_z": [47.0, 53.5],
                             "flange_d": 44.0, "core_d": 19.0, "sprocket_t": 4.0, "ramp_deg": 24.0},
     "mm", 3.0,
     "camshaft 12710-32E01: lobe / journal stations along z (SM: journals right & centre 22, left 17.5; sprocket 38T bolted "
     "to a flange at the RH end in the chain plane), sprocket tooth thickness, clearance-ramp length (crank deg) over "
-    "which the lobe takes up the SM tappet clearance before IVO / EVO and after IVC / EVC", src="126A")
+    "which the lobe takes up the SM tappet clearance before IVO / EVO and after IVC / EVC; lobes 9.2 wide at z 1..10.2 / "
+    "-10.2..-1 so the nose sweep (base r + lift ~21 mm) clears the inner edge of the neighbouring valve springs "
+    "(kinematics check, task dr-engine-internals: 10 wide at z 1..11 touched spring 4 by 0.3 mm at theta 680)", src="126A")
 est("geom.engine.int.rockers", {"in": {"arm_tip": 22.0, "pad_r": 10.0, "tip_r": 4.0, "w": 12.0},
                                 "ex": {"arm_tip": 22.0, "pad_r": 10.0, "tip_r": 4.0, "w": 12.0},
-                                "boss_r": 9.5, "boss_clear": 1.5, "rh_boss_z": [43.0, 49.0], "screw_d": 6.0,
+                                "boss_r": 9.5, "boss_clear": 1.5, "rh_boss_z": [40.0, 46.0], "screw_d": 6.0,
                                 "screw_l": 24.0, "nut_af": 10.0, "nut_h": 5.0},
     "mm", 4.0,
     "rocker arms 12840 / 12850 (forked: one slipper pad on the lobe, two tappet screws 12842 + nuts 12843 on the two "
     "valves of a side) on shafts 12861 / 12871 (SM OD 11.98) in the cam housing: tip arm length (pivot to the screw "
     "ball, perpendicular to the valve axis so the ball rolls across the stem tip), slipper pad and screw-ball radii, "
     "boss radius around the shaft and its clearance to the lobe nose (sets the pivot distance from the cam axis), RH "
-    "end boss of the shafts (inboard of the cam sprocket)", src="126A")
+    "end boss of the shafts (inboard of the cam sprocket; z 43-49 -> 40-46 2026-12-17: the 6x115 head bolts at z 50 "
+    "ran through the shaft ends, kinematics check)", src="126A")
 est("geom.engine.int.cam_chain", {"pitch": 6.35, "plane_z": 56.3, "width": 6.6, "plate_h": 5.8, "roller_d": 3.6,
                                   "guide_t": 8.0, "tensioner_pivot_s": 214.0, "adjuster_s": 150.0},
     "mm", 1.5,
@@ -138,16 +144,18 @@ est("geom.engine.int.balancer", {"angle_deg": -12.0, "module": 2.0, "shaft_d": 2
     "punch marks), axis ahead of and slightly below the crank (angle from +x, deg) at centre distance 43 x module; "
     "weight on the LH clear of the crank webs, bearings 22x56x16 RH / 20x47x14 LH (PC) in the case walls", src="124A")
 # ============================================================== clutch (engine-local, around the clutch axis)
-est("geom.engine.int.clutch", {"pump_gear_z": [79.0, 83.0], "driven_z": [83.5, 95.5], "basket_floor_t": 3.0,
+est("geom.engine.int.clutch", {"pump_gear_z": [81.5, 85.5], "driven_z": [86.0, 96.0], "basket_floor_t": 2.5,
                                "basket_r": 72.0, "basket_wall": 3.5, "plate_od": 132.0, "friction_id": 108.0,
-                               "steel_od": 126.0, "steel_id": 98.0, "hub_od": 96.0, "hub_id": 40.0,
-                               "pressure_t": 5.0, "spring_r": 30.0, "spring_od": 18.0, "spring_wire": 3.2,
-                               "spring_len": 22.0, "cup_h": 7.0, "rack_d": 8.0},
+                               "steel_od": 126.0, "steel_id": 98.0, "hub_od": 96.0, "hub_id": 22.0,
+                               "pressure_t": 3.5, "spring_r": 30.0, "spring_od": 18.0, "spring_wire": 3.2,
+                               "spring_len": 14.0, "cup_h": 7.0, "rack_d": 10.0, "spacer_od": 28.0},
     "mm", 3.0,
     "clutch 201A: primary driven gear assy 61T + 20T oil-pump drive gear on its back (SM 7-31 'NT:61/20'), basket, sleeve "
     "hub, 8 drive plates (SM 3.0) + 7 driven No.1 (1.6) + 1 driven No.2 (2.0), wave washer seat + stopper ring + judder "
     "washer 117 x 132.5 x 1.2 (PC/SM), pressure disc, 4 springs on 6x16 bolts (SM), release rack through the hub "
-    "(rack-and-pinion push release, SM): radii / widths not published; plate OD from the judder washer OD 132.5",
+    "(rack-and-pinion push release, SM): radii / widths not published; plate OD from the judder washer OD 132.5; hub "
+    "bore = the 22 mm input-shaft spline (shaft d at the RH bearing 22x56x16); primary-driven spacer OD 28 (the 20T "
+    "pump-drive gear root circle at module 2 is 35); installed (not free) clutch-spring length",
     src="201A")
 # ============================================================== gearbox (engine-local)
 est("geom.engine.int.gearbox", {"face": {"1": 12.0, "2": 12.0, "3": 12.0, "4": 12.0, "5": 12.0},
@@ -169,7 +177,7 @@ est("geom.engine.int.gearbox", {"face": {"1": 12.0, "2": 12.0, "3": 12.0, "4": 1
     "total backlash per pair)", src="206A")
 est("geom.engine.int.shift", {"drum_c": [-115.0, -100.0], "drum_r": 21.0, "drum_z": [-56.0, 40.0],
                               "drum_journal_d": 16.0, "fork_shaft_a": [-78.0, -42.0], "fork_shaft_b": [-105.0, -58.0],
-                              "fork_shaft_d": 12.0, "groove_depth": 4.0, "fork_boss_r": 9.0, "fork_boss_h": 16.0,
+                              "fork_shaft_d": 12.0, "groove_depth": 4.0, "fork_boss_r": 9.0, "fork_boss_h": 11.0,
                               "fork_arm_w": 8.0, "pin_d": 6.0, "cam_gear_z": [-66.0, -58.0], "cam_gear_r": 24.0,
                               "gearshift_shaft": [-86.0, -118.0], "gearshift_shaft_d": 14.0,
                               "gearshift_shaft_z": [-104.0, 73.0], "stopper_pivot": [-150.0, -118.0]},
@@ -178,22 +186,25 @@ est("geom.engine.int.shift", {"drum_c": [-115.0, -100.0], "drum_r": 21.0, "drum_
     "SM 3-13: cam driven gear removed under that cover), forks No.1/No.2 (output shifters) on the L95 shaft, No.3 "
     "(input 3rd-drive shifter) on the L75 shaft (PC lengths; shaft positions chosen so the No.3 pin passes the L95 "
     "shaft and every gear tip with >= 4 mm), drum groove depth, fork boss / arm / pin sizes, gearshift shaft through "
-    "the case to the LH pedal spline, cam stopper lever", src="212A")
+    "the case to the LH pedal spline, cam stopper lever (fork boss height 16 -> 11 2026-12-17: a 16 mm boss on the "
+    "out4 collar reached into the 2nd driven gear's face band, kinematics check)", src="212A")
 # ============================================================== oil pump / filter / strainer (engine-local)
-est("geom.engine.int.oil_pump", {"module": 1.5, "idle_angle_deg": -60.0, "pump_angle_deg": -90.0, "body_od": 50.0,
+est("geom.engine.int.oil_pump", {"module": 2.0, "idle_angle_deg": -60.0, "pump_angle_deg": -90.0, "body_od": 50.0,
                                  "body_z": [64.0, 78.0], "gear_t": 4.0, "filter_od": 56.0, "filter_h": 24.0,
-                                 "filter_z0": 105.0, "strainer": [-40.0, -126.0], "strainer_size": [60.0, 8.0, 50.0],
+                                 "filter_z0": 107.0, "strainer": [-40.0, -123.5], "strainer_size": [60.0, 8.0, 50.0],
                                  "idle_shaft_d": 10.0, "pump_shaft_d": 10.0},
     "mm", 4.0,
     "oil pump 170A behind the clutch (SM 3-14: idle gear + pump driven gear off with circlips, then the pump screws): "
     "gear train 20T on the primary driven gear -> 30T drive (idle) gear -> 15T pump driven gear (SM 7-30 ratio 1.633 = "
-    "61/28 x 30/20 x 15/30), module, directions of the idle and pump axes from the previous gear (deg from +x), "
-    "trochoid pump body pocketed in the RH case face; oil filter 16510-37450 in the clutch-cover boss under the "
-    "filter cap (geom.engine.oil_filter_cap); sump strainer 16520 (x, y centre and size)", src="170A")
+    "61/28 x 30/20 x 15/30), module (2.0: the 20T gear on the back of the primary driven gear must clear its "
+    "28 mm spacer bore), directions of the idle and pump axes from the previous gear (deg from +x), "
+    "trochoid pump body pocketed in the RH case face (strainer y -126 -> -123.5 2026-12-17: clear of the drain plug "
+    "tip, kinematics check); oil filter 16510-37450 in the clutch-cover boss under the "
+    "filter cap (geom.engine.oil_filter_cap), its inner end outboard of the crank's primary-drive nut; sump strainer 16520 (x, y centre and size)", src="170A")
 # ============================================================== starter drive (engine-local, LH)
 est("geom.engine.int.starter", {"module_clutch": 2.0, "idle2_small": 18, "idle2_big": 44, "module_idle2_big": 1.5,
                                 "limiter_small": 12, "limiter_big": 50, "module_limiter_big": 1.0, "pinion": 10,
-                                "idle_z": [-96.0, -79.5], "idle_planes": {"a": [-96.0, -85.0], "b": [-84.0, -79.5]},
+                                "idle_z": [-94.5, -79.5], "idle_planes": {"a": [-94.5, -85.0], "b": [-84.0, -79.5]},
                                 "limiter_z": [-100.0, -79.5], "limiter_planes": {"b": [-84.0, -79.5], "c": [-100.0, -94.5]},
                                 "pinion_z": [-100.0, -80.0], "idle_angle_pref_deg": 116.0,
                                 "elbow_sign": 1, "clutch_body_r": 46.0, "rotor_r": 68.0, "rotor_hub_r": 22.0},

@@ -248,9 +248,11 @@ est("geom.engine.inspection_cap", {"s": 312.0, "a": 50.0, "b": 34.0, "h": 13.0},
     "valve inspection caps (103A ref 21 x2, 2 bolts ref 23 each): on the front (exhaust) and rear (intake) faces of the "
     "upper head / cam housing (103A drawing: cap 21 on the housing's front face), centred between the housing's base "
     "and top; oval a (lateral) x b (along the axis) from the drawing proportions", src="103A")
-est("geom.engine.cover.plugs", {"od30_w": 30.0, "plug14_s": 304.0, "plug14_w": [-30.0, 10.0]}, "mm", 15.0,
+est("geom.engine.cover.plugs", {"od30_w": 30.0, "plug14_s": 304.0, "plug14_w": [-30.0, 30.0]}, "mm", 15.0,
     "103A ref 24 PLUG (OD:30) on the top-front of the cam housing (drawing: above the inspection cap), refs 18 PLUG "
-    "(14x12) x2 with gaskets 19 on the housing's right side", src="103A")
+    "(14x12) x2 with gaskets 19 on the housing's right side. plug14_w front plug 10 -> 30 (2026-12-17, engine-"
+    "internals kinematics check: at w 10 its 12 mm spigot reached into the cam-sprocket bolt-head sweep, r <= 20 "
+    "about the cam axis; both plugs now >= 33 mm from the cam axis)", src="103A")
 # crankcase
 est("geom.engine.case.half_width", {"l": 78.0, "r": 78.0}, "mm", 8.0,
     "crankcase half outer faces from the split plane: crank web-to-web 71 + 2 webs ~22 + main bearings 18/19 + walls; "
@@ -269,11 +271,14 @@ est("geom.engine.crank_chamber.clearance", 5.0, "mm", 2.0, "radial clearance of 
 est("geom.engine.crank.web_t", 22.0, "mm", 4.0, "crank web (flywheel) thickness, each side of the 71 mm web gap",
     src="E")
 # left side covers
-est("geom.engine.magneto_cover", {"r": 92.0, "z_out": 138.0, "lobe": [-62.0, 126.0], "lobe_r": 42.0}, "mm", 12.0,
+est("geom.engine.magneto_cover", {"r": 92.0, "z_out": 150.0, "lobe": [-62.0, 126.0], "lobe_r": 42.0}, "mm", 12.0,
     "LH generator (magneto) cover 11351-32E01: dome on the crank axis around the rotor (~125) and starter clutch "
     "(73T); rear-upper lobe over the starter idle gears to the starter pinion (112A drawing); lobe centre in engine-local mm (from the crank). Lobe moved from (-55, 88) r 28 to (-62, 126) r 42 by task "
     "dr-engine-internals: the starter pinion on the motor axis (-66, 147) and the idle / torque-limiter gears between "
-    "it and the 73T starter-clutch gear (geom.engine.int.starter) must lie under this cover",
+    "it and the 73T starter-clutch gear (geom.engine.int.starter) must lie under this cover. z_out 138 -> 150 (task "
+    "dr-engine-internals, kinematics check): the stator (inside the rotor cup) + its 6x30 bolts (303A ref 5) and the "
+    "14x43 rotor bolt head under the 36 mm plug need ~150 (engine_exterior.json engine.width_covers 0.36 +-0.04 also "
+    "points wider than the old stack)",
     src="112A")
 est("geom.engine.sprocket_cover", {"r": 52.0, "z_out": 98.0}, "mm", 12.0,
     "engine-sprocket cover 11361-32E00 around the countershaft / 15T sprocket (OD 84), open to the rear for the "

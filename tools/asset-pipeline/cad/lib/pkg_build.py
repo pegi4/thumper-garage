@@ -154,6 +154,8 @@ def write_bindings(man, path, items, *, rig_parent, aliases=None, untouched_note
     recs = {r["node"]: r for r in man["parts"] + man["groups"]}
     by_item = {}
     for node, it in items.items():
+        if node not in recs and f"{node}_1" in recs:          # single-instance hardware group -> its one node
+            node = f"{node}_1"
         by_item.setdefault(it, []).append(node)
     data = json.load(open(path))
     for it, nodes in by_item.items():

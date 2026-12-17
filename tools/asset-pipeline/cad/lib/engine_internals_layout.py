@@ -257,7 +257,9 @@ def compute(pv, K, cat):
                 break
             rb, h_est = rb_new, h_cam
         # final profile with the converged base radius (re-run once to keep arrays consistent)
-        length = k - r_t
+        # the tappet-screw ball sits `clearance` (SM) above the stem tip with the valve closed: the rocker takes up
+        # the clearance on the lobe's ramp, then lifts the valve by pose_lift (rocker lift Lr = lift + clearance)
+        length = k - r_t - clear[kind]
         ratio = (Lr_tab[20] - Lr_tab[0]) / (np.hypot(*(np.array(rot2((P0[0] - Pv[0], P0[1] - Pv[1]), float(dls[20])))
                                                          - np.array((P0[0] - Pv[0], P0[1] - Pv[1])))))
         nose_c = math.degrees(phis[i_max])             # cam-frame angle (cylinder frame axes)
@@ -510,8 +512,8 @@ def keepouts(L):
        "RH crank end through the case / cover", ["clutch_cover"])
     # balancer: gear, shaft, weight, bearings
     bc = bal["c"]
-    zc(bc, 2 * (tip(bal["teeth"], bal["module"]) + CLR), zs["bal_gear"][0] - 1.0, zs["bal_gear"][1] + 1.0,
-       "balancer driven gear")
+    zc(bc, 2 * (tip(bal["teeth"], bal["module"]) + CLR), zs["bal_gear"][0] - 2.5, zs["bal_gear"][1] + 5.0,
+       "balancer driven gear + inner race, washer, clip")
     zc(bc, 2 * (float(bal["weight_r"]) + CLR), bal["weight_z"][0] - CLR, bal["weight_z"][1] + CLR, "balancer weight")
     zc(bc, float(bal["shaft_d"]) + 2 * CLR, bal["bearing_l_z"][1], bal["bearing_r_z"][0], "balancer shaft")
     B = L["brg"]
@@ -610,9 +612,9 @@ def keepouts(L):
                   "d": v["head_d"] - 4.0, "targets": ["head"], "why": "port throat"})
         K.append({"frame": "cyl", "kind": "cyl", "p0": P(v["a_guide"][0]), "p1": P(v["a_seat"][0]),
                   "d": float(sp["guide_od"]), "targets": ["head"], "why": "valve guide bore (press fit: exact)"})
-        K.append({"frame": "cyl", "kind": "cyl", "p0": P(v["a_seat"][0]), "p1": P(v["length"] + 40.0),
-                  "d": float(sp["outer_od"]) + 2.0 * CLR + 1.0, "targets": ["head", "head_cover"],
-                  "why": "spring pocket"})
+        K.append({"frame": "cyl", "kind": "cyl", "p0": P(v["a_seat"][0]), "p1": P(v["a_ret"][1] + 3.0),
+                  "d": max(float(sp["outer_od"]), float(sp["retainer_od"])) + 2.0 * CLR + 1.0,
+                  "targets": ["head", "head_cover"], "why": "spring pocket (seat to the retainer top + 3, closed)"})
     rof = []
     for kind in ("in", "ex"):
         v = next(x for x in L["valves"] if x["kind"] == kind)

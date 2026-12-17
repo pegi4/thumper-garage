@@ -71,6 +71,54 @@ def _seg_dist(p, a, b):
     return math.hypot(p[0] - (a[0] + t * dx), p[1] - (a[1] + t * dy))
 
 
+def _ko_hits(kos, p, r, z0, z1):
+    """Engine-internals keepouts (local-frame zcyl / poly / box records) that a bolt shank of radius r at side-view
+    point p, spanning z0..z1, runs into."""
+    hits = []
+    for k_ in kos or []:
+        if k_.get("frame", "local") != "local" or k_["kind"] not in ("zcyl", "poly", "box"):
+            continue
+        zz = k_["z"]
+        if zz[1] < z0 or zz[0] > z1:
+            continue
+        if k_["kind"] == "zcyl":
+            hit = math.hypot(p[0] - k_["c"][0], p[1] - k_["c"][1]) < k_["d"] / 2.0 + r
+        elif k_["kind"] == "box":
+            hit = (k_["x"][0] - r < p[0] < k_["x"][1] + r) and (k_["y"][0] - r < p[1] < k_["y"][1] + r)
+        else:
+            poly = k_["poly"]
+            hit = FT.inside_polygon(p, poly) or min(_seg_dist(p, poly[i], poly[(i + 1) % len(poly)])
+                                                     for i in range(len(poly))) < r
+        if hit:
+            hits.append(k_.get("why", "?"))
+    return hits
+
+
+def _clear_ring(kos, centre, ax, ay, angles, r, z0, z1, min_gap, max_shift=30.0, step=2.5, avoid=()):
+    """Bolt angles on an ellipse (semi-axes ax, ay about centre) nudged to the nearest angle whose shank clears the
+    internals keepouts and stays min_gap (mm) from the bolts already placed and from the avoid points (other covers'
+    bolts).  -> (points, log)."""
+    pts, log = [], []
+    for a in angles:
+        best = None
+        for d in [0.0] + [sg * k * step for k in range(1, int(max_shift / step) + 1) for sg in (1, -1)]:
+            q = (centre[0] + ax * math.cos(math.radians(a + d)), centre[1] + ay * math.sin(math.radians(a + d)))
+            if any(math.hypot(q[0] - o[0], q[1] - o[1]) < min_gap for o in list(pts) + list(avoid)):
+                continue
+            if not _ko_hits(kos, q, r, z0, z1):
+                best = (d, q)
+                break
+        if best is None:
+            q = (centre[0] + ax * math.cos(math.radians(a)), centre[1] + ay * math.sin(math.radians(a)))
+            log.append({"angle": a, "unresolved": _ko_hits(kos, q, r, z0, z1)[:3]})
+            pts.append(q)
+        else:
+            if best[0]:
+                log.append({"angle": a, "movedDeg": best[0]})
+            pts.append(best[1])
+    return pts, log
+
+
 def _in_lobes(p, centres, r):
     """Side-view point inside the rounded hull of two lobe centres (radius r)."""
     if len(centres) == 1:
@@ -288,8 +336,17 @@ def build(cfg, out_dir):
         tun = raw(K["cam_tunnel"])
         wall = mm(K["case_wall"])
         tw, tz = [float(v) for v in tun["w"]], [float(v) for v in tun["z"]]
-        core_left = pv.derived("geom.engine.cyl.core_left", -tz[0] + wall + 1.0, [K["cam_tunnel"], K["case_wall"]],
-                               "left side of the cylinder / head core = cam-chain tunnel outer wall z + wall + 1", tol=8.0)
+        rh_tunnel = tz[0] > 0.0                   # cam chain on the RH (SM 3-14) / LH
+        if rh_tunnel:
+            core_left = core
+            core_right = pv.derived("geom.engine.cyl.core_right", tz[1] + wall + 1.0, [K["cam_tunnel"], K["case_wall"]],
+                                    "right side of the cylinder / head core = cam-chain tunnel outer wall z + wall + 1",
+                                    tol=8.0)
+        else:
+            core_right = None
+            core_left = pv.derived("geom.engine.cyl.core_left", -tz[0] + wall + 1.0, [K["cam_tunnel"], K["case_wall"]],
+                                   "left side of the cylinder / head core = cam-chain tunnel outer wall z + wall + 1",
+                                   tol=8.0)
         spigot_len = pv.derived("geom.engine.cyl.spigot_len", 0.4 * stroke, [K["stroke"]],
                                 "liner spigot into the case ~0.4 x stroke (E: typical 30-40 mm)", tol=8.0)
         spigot_od = pv.derived("geom.engine.cyl.spigot_od", bore + 8.0, [K["bore"]], "bore + 2 x 4 mm liner wall", tol=3.0)
@@ -301,7 +358,8 @@ def build(cfg, out_dir):
                           fin_s=fin_s_c, fin_t=fin_t, deck_t=deck_t, tip_front=tipF, tip_rear=tipR,
                           fin_half_width=fin_hw, fin_r=fin_r, bolt_pos=bpos, bolt_hole=10.0 + HOLE,
                           small_bolts=[], small_hole=6.0 + HOLE, tunnel_w=tw, tunnel_z=tz, spigot_len=spigot_len,
-                          spigot_od=spigot_od, base_ears=base_ears, ear_r=8.0, ear_hole=6.0 + HOLE)
+                          spigot_od=spigot_od, base_ears=base_ears, ear_r=8.0, ear_hole=6.0 + HOLE,
+                          core_right=core_right)
     cyl_sh = ECY.cut_all(cyl_sh, [ECY.bore_y(w, z, base_s + 7.0, base_s + 22.0, 14.0) for w, z in base_ears])
     checks["cylinder_volume_cm3"] = round(ECY._vol(cyl_sh) / 1000.0, 1)
     major(N["cylinder"], cyl_sh, "cyl", material=MAT["cylinder"], item=I[N["cylinder"]], side="C", lod="exterior",
@@ -384,6 +442,9 @@ def build(cfg, out_dir):
     plugs = []
     for side, w_p in ((1, float(spw["w"])), (-1, float(spw["w_left"]))):
         s_p = float(spw["s"])
+        # RH axis steeper (angle_deg_right): the 45 deg axis ran under the cam sprocket and ended (z 29) in the
+        # RH intake valve head (kinematics check of the internals); 51.5 deg ends at z ~42, clear of both heads
+        sp_ang = math.radians(float(spw.get("angle_deg_right", spw["angle_deg"]) if side > 0 else spw["angle_deg"]))
         o = (w_p, s_p, side * (hb_hw + 12.0))
         d = (0.0, -math.sin(sp_ang), -side * math.cos(sp_ang))      # into the head
         L_axis = (s_p - (joint + 10.0)) / math.sin(sp_ang)
@@ -411,7 +472,7 @@ def build(cfg, out_dir):
         bolt_pos=bpos, bolt_hole=10.0 + HOLE, bolt_seat_s=bolt_seat, small_bolts=[], small_hole=6.0 + HOLE,
         tunnel_w=tw, tunnel_z=tz, chamber_depth=10.0, cam_axis_s=cam_s, cam_sprocket_r=cam_r,
         valve_cavity=(-48.0, 48.0, -52.0, 56.0, 22.0), keepouts=[ex_ko, in_ko] + well_ko,
-        pads=[ex_pad, in_pad, top_fin],
+        pads=[ex_pad, in_pad, top_fin], core_right=core_right,
         cutters=port_cuts + well_cuts + hang_ko + [ECY.box(-400.0, 400.0, top_s, top_s + 300.0, -300.0, 300.0),
                                                    ECY.box(-400.0, 400.0, joint - 300.0, joint, -300.0, 300.0)])
     head_sh = ECY.cut_all(head_sh, [ECY.bore_y(sw * bpos, sz * bpos, bolt_seat, top_s + 1.0, float(hb_dims["dc"]) + 1.0)
@@ -422,9 +483,16 @@ def build(cfg, out_dir):
     # ---- cam housing (upper head): body, lug to the hanger plates, cap faces, bolts
     c_f, c_r, c_hw = float(cb["front"]), float(cb["rear"]), float(cb["half_width"])
     c_left = body_left
-    cov_bolts_25 = [(-c_r + 4.0, -c_left + 4.0), (-c_r + 4.0, c_hw - 4.0), (c_f - 4.0, -c_left + 4.0), (c_f - 4.0, c_hw - 4.0)]
+    # corner 6x25 bolts on lobes, symmetric |z| = c_hw - 4 (with the cam tunnel on the RH the LH body edge is only
+    # core + 4 = 67: a corner at z -63 put its head 10.6 mm from the (56, -56) M10 head-bolt head, FR3 2026-12-17)
+    z_lc = max(c_left, c_hw)
+    cov_bolts_25 = [(-c_r + 4.0, -z_lc + 4.0), (-c_r + 4.0, c_hw - 4.0), (c_f - 4.0, -z_lc + 4.0), (c_f - 4.0, c_hw - 4.0)]
     cov_bolts_30 = [(-10.0, -c_left + 6.0), (-10.0, c_hw + 2.0)]
-    b55 = [(-12.0, -42.0), (-12.0, 42.0), (18.0, -40.0), (18.0, 40.0)]     # front pair clear of the 6x115 heads at (30, 50)
+    # 6x55 top-entry bolts (positions estimated, no source): outside the rocker-shaft bands (in w -30..-18, ex
+    # w 11..23, z -42..49), the cam journals (r 11) and the rocker arms (|z| <= 24.5) - kinematics check of the
+    # internals (was (-12, +-42) through the cam journal, (18, +-40) through the ex rocker shaft); heads >= 14 mm
+    # from the 6x115 heads at (+-30, 50)
+    b55 = [(-42.0, -40.0), (-42.0, 40.0), (34.0, -36.5), (34.0, 36.5)]     # front pair clear of the ex-cap 6x20 ears (z +-32.5)
     b115 = [(-30.0, 50.0), (30.0, 50.0)]
     lw_c, ls_c = l2c(HL[0], HL[1])
     lug = ECY.cut_all(EC.prism(EC.lobes([(lw_c, ls_c), (lw_c + 16.0, ls_c), (lw_c + 16.0, ls_c + 14.0)], lug_r),
@@ -491,9 +559,10 @@ def build(cfg, out_dir):
     tpoly = [c2l(tw[0], -20.0), c2l(tw[1], -20.0), c2l(tw[1], base_s + 1.0), c2l(tw[0], base_s + 1.0)]
     tunnel = EC.prism(EC.face([(p[0], p[1]) for p in tpoly]), tz[0], tz[1])
     drv_r = pd_drv / 2.0 + 6.0
-    cuts_l = common_cuts + [tunnel, EC.zcyl(0.0, 0.0, tz[0], tz[1], 2.0 * drv_r), EC.zcyl(0.0, 0.0, -z_ch, 0.01, 2.0 * r_ch),
-                            EC.zcyl(0.0, 0.0, -z_ch + 0.5, z_l - 1.0, mb_l)]
+    tun_cuts = [tunnel, EC.zcyl(0.0, 0.0, tz[0], tz[1], 2.0 * drv_r)]
+    cuts_l = common_cuts + [EC.zcyl(0.0, 0.0, -z_ch, 0.01, 2.0 * r_ch), EC.zcyl(0.0, 0.0, -z_ch + 0.5, z_l - 1.0, mb_l)]
     cuts_r = common_cuts + [EC.zcyl(0.0, 0.0, -0.01, z_ch, 2.0 * r_ch), EC.zcyl(0.0, 0.0, z_ch - 0.5, z_r + 1.0, mb_r)]
+    (cuts_r if rh_tunnel else cuts_l).extend(tun_cuts)
     gb = EC.lobes([(CL[0], CL[1]), (CS[0], CS[1])], 46.0)
     cuts_r.append(EC.prism(gb, -0.01, z_r - 12.0))
     cuts_l.append(EC.prism(gb, z_l + 12.0, 0.01))
@@ -586,6 +655,25 @@ def build(cfg, out_dir):
     def depth_in(b):
         return (1.0 if FT.inside_polygon(b, co) else -1.0) * min(_seg_dist(b, co[i], co[(i + 1) % len(co)])
                                                                  for i in range(len(co)))
+    # internals clearance (kinematics check): a cover bolt whose shank (r 3.3) runs through a rotating part's
+    # z-cylinder keepout is pushed radially out of it when that takes <= 8 mm (traced positions are +-4 mm
+    # estimates; logged), else its seat is raised so the tip ends above the keepout (below)
+    r_bolt = 3.3
+    ko_z = [r_ for r_ in (cfg.get("internalsKeepouts") or []) if r_["kind"] == "zcyl"
+            and (r_.get("targets") is None or "clutch_cover" in r_["targets"] or "case_r" in r_["targets"])
+            and r_["z"][1] > z_r - 20.0]
+    moved = []
+    for i_, b in enumerate(cbolts):
+        for r_ in ko_z:
+            c_, R_ = r_["c"], r_["d"] / 2.0 + r_bolt
+            d_ = math.hypot(b[0] - c_[0], b[1] - c_[1])
+            if d_ < R_ and r_["z"][1] > z_r and R_ - d_ <= 8.0 and d_ > 1e-6 and "clutch basket" not in r_["why"]:
+                nb = (c_[0] + (b[0] - c_[0]) * (R_ + 0.5) / d_, c_[1] + (b[1] - c_[1]) * (R_ + 0.5) / d_)
+                moved.append({"from": [round(b[0], 1), round(b[1], 1)], "to": [round(nb[0], 1), round(nb[1], 1)],
+                              "byMm": round(R_ + 0.5 - d_, 2), "why": r_["why"]})
+                b = nb
+        cbolts[i_] = b
+    checks["clutch_cover_bolts_moved"] = moved
     interior = [b for b in cbolts if depth_in(b) > 15.0]
     order_b = sorted(cbolts, key=lambda b: (b not in interior, b[1]))
     cc_len = []
@@ -593,12 +681,24 @@ def build(cfg, out_dir):
         cc_len += [bolt_len(I[N[nd]])] * n
     cc_seat = {}
     for b, Lb in zip(order_b, cc_len):
-        cc_seat[b] = min(plateau if b in interior else z_r + fl_t, z_r + Lb - 12.0)
+        # >= 12 mm thread in the case, <= 16 mm (the gears / balancer sweep inside the RH case wall: kinematics
+        # check of the internals); a seat above the flange stands on a post
+        cc_seat[b] = max(min(plateau if b in interior else z_r + fl_t, z_r + Lb - 12.0), z_r + Lb - 16.0)
+        for r_ in ko_z:                              # tip above a keepout the shank still crosses (<= 4 mm lift)
+            if math.hypot(b[0] - r_["c"][0], b[1] - r_["c"][1]) < r_["d"] / 2.0 + r_bolt:
+                lift_ = r_["z"][1] + 0.5 - (cc_seat[b] - Lb)
+                if 0.0 < lift_ and (lift_ <= 4.0 or cc_seat[b] + lift_ <= plateau):
+                    cc_seat[b] += lift_
     checks["clutch_cover_bolts"] = [{"xy": [round(b[0], 1), round(b[1], 1)], "depthIn": round(depth_in(b), 1),
                                      "L": Lb, "seatZ": round(cc_seat[b], 1)} for b, Lb in zip(order_b, cc_len)]
     dome_cc = EC.dome(CL[0], CL[1], dome_r - 4.0, dome_r - 12.0, z_r + fl_t - 0.5, z_dome, 10.0)
     fboss = EC.dome(ofc[0], ofc[1], of_od / 2.0 + 3.0, of_od / 2.0 + 1.0, z_r + fl_t - 0.5, z_fb, 2.0)
-    filler_boss = EC.dome(filler[0], filler[1], 17.0, 15.0, z_r + fl_t - 0.5, plateau + 6.0, 2.0)
+    # filler seat: on the clutch dome's top when the plug footprint (head r 15) overlaps the dome base (dome_r - 4),
+    # i.e. the clutch basket / plates under it (its spigot then ends above the clutch stack: kinematics check of the
+    # internals, plug head vs the plates 5.1 mm at a plateau seat), else on the plateau boss
+    fz = z_dome if math.hypot(filler[0] - CL[0], filler[1] - CL[1]) - 15.0 < dome_r - 4.0 else plateau + 6.0
+    checks["filler_seat_z"] = round(fz, 1)
+    filler_boss = EC.dome(filler[0], filler[1], 17.0, 15.0, z_r + fl_t - 0.5, fz, 2.0)
     co_prism = EC.prism(EC.face(co, fil), z_r - 1.0, plateau)
     posts = [EC.zcyl(x, y, z_r, plateau, 21.0) & co_prism for x, y in cbolts if depth_in((x, y)) > 0.0]
     lugs_cc = []
@@ -621,11 +721,13 @@ def build(cfg, out_dir):
     cc_sh = EC.cover(co_pl, z_r, plateau, flange_t=fl_t, flange_offset=fl_off, fillet_r=0.0, edge_r=5.0,
                      bolts=[], bolt_r=b_r, bolt_hole=6.0 + HOLE,
                      domes=[dome_cc, fboss, filler_boss], keepouts=[], hollow=(wall, plateau - wall))
+    posts += [EC.zcyl(x, y, z_r, cc_seat[(x, y)], 2.0 * b_r) for x, y in cbolts
+              if depth_in((x, y)) <= 0.0 and cc_seat[(x, y)] > z_r + fl_t + 0.5]
     cc_sh = ECY.union_all([cc_sh] + posts + lugs_cc)
     cc_sh = ECY.cut_all(cc_sh, [EC.zcyl(ofc[0], ofc[1], z_fb - 6.0, z_fb + 1.0, of_od - 14.0),
-                                EC.zcyl(filler[0], filler[1], plateau - 10.0, plateau + 7.0, 20.0 + DRILL),
+                                EC.zcyl(filler[0], filler[1], fz - 16.0, fz + 1.0, 20.0 + DRILL),
                                 # spot face for the filler-plug head (d 30) where the clutch dome rises above its seat
-                                EC.zcyl(filler[0], filler[1], plateau + 6.0, 400.0, 32.0)]
+                                EC.zcyl(filler[0], filler[1], fz, 400.0, 32.0)]
                         + pockets + [rail_ko[0], plate_ko[0]] + fl_notch)
     major(N["clutch_cover"], cc_sh, "local", material=MAT["cover"], item=I[N["clutch_cover"]], side="R",
           lod="exterior", explode=ex(N["clutch_cover"]), delay=0.05)
@@ -636,11 +738,17 @@ def build(cfg, out_dir):
     lobe_r = float(mg["lobe_r"])
     mg_slot = EC.lobes([(0.0, 0.0), mg_lobe], lobe_r)
     mg_out = EC.lobes([(0.0, 0.0)], mg_r)
-    mb = [(math.cos(math.radians(a)) * (mg_r + 2.0), math.sin(math.radians(a)) * (mg_r + 2.0))
-          for a in (100, 135, 170, 205, 240, 275, 310, 345, 20, 55)]
+    # none over the balancer (-45..+27 deg); each nudged clear of the internals (kinematics check: 135 deg was in the
+    # starter idle gear, 165 deg in the input-shaft LH bearing) and of the sprocket-cover front bolt (CS + (56, 8),
+    # below: flange heads + bosses; 195 deg overlapped it by 2.6 mm, FR3 2026-12-17 -> 205 deg)
+    mb, mb_log = _clear_ring(cfg.get("internalsKeepouts"), (0.0, 0.0), mg_r + 2.0, mg_r + 2.0,
+                             (30, 65, 100, 135, 165, 205, 235, 260, 285, 312), 3.3, z_l - 12.0, z_l + 32.0, 16.0,
+                             avoid=[(CS[0] + 56.0, CS[1] + 8.0)])
+    checks["magneto_cover_bolts_nudged"] = mb_log
     mb.append((mg_lobe[0] - lobe_r - 2.0, mg_lobe[1] + 4.0))
     mg_dome = EC.dome(0.0, 0.0, mg_r - 2.0, mg_r - 16.0, z_l - fl_t + 0.5, mg_z, 14.0)
-    p14 = (math.cos(math.radians(-40)) * (mg_r - 46.0), math.sin(math.radians(-40)) * (mg_r - 46.0))
+    # 14 mm inspection plug at -55 deg (was -40: its spigot touched a stator bolt head, kinematics check)
+    p14 = (math.cos(math.radians(-55)) * (mg_r - 46.0), math.sin(math.radians(-55)) * (mg_r - 46.0))
     mg_sh = ECY.union_all([EC.prism(EC.offset_face(mg_out, fl_off), z_l, z_l - fl_t),
                            EC.prism(EC.offset_face(mg_slot, fl_off), z_l, z_l - fl_t),
                            mg_dome, EC.prism(mg_slot, z_l - fl_t + 0.5, z_l - 30.0)] +
@@ -662,8 +770,12 @@ def build(cfg, out_dir):
     # the cover stays above the case bottom (the cradle rail runs alongside below it) and clear of the magneto-cover
     # flange + its bolt heads
     sc_floor = bottom + 4.0
-    sc_bolts = [(CS[0] + sc_r - 8.0, CS[1] + 14.0), (gs_c[0] + 12.0, max(gs_c[1] - sc_r + 9.0, sc_floor + 9.0)),
-                (CS[0] - 6.0, CS[1] + sc_r - 8.0)]
+    # cover bolts outside the 15T sprocket + chain envelope (pitch r 38.2 + half plate height 7.5 + 3 mm, + boss r 6):
+    # >= 55 mm from the countershaft (2026-12-17, dr-drive-intake-exhaust: the old (CS + (44, 14)) / (CS + (-6, 44))
+    # bosses cut through the sprocket teeth); front and top bolts sit on small ears outside the r 52 lobe, clear of the gear-shift cover
+    sc_bolts = [(CS[0] + 56.0, CS[1] + 8.0),                  # (also the magneto-cover ring's avoid point)
+                (gs_c[0] + 12.0, max(gs_c[1] - sc_r + 9.0, sc_floor + 9.0)),
+                (CS[0] - 10.0, CS[1] + 56.0)]
     sc_sh = EC.round_face_edges(EC.prism(sc_face, z_l, sc_z), sc_z, 4.0)
     sc_sh = ECY.cut_all(sc_sh, [ECY.box(-400.0, 400.0, -400.0, sc_floor, -400.0, 400.0),
                                 EC.prism(EC.offset_face(mg_out, fl_off + 1.0), z_l + 1.0, -400.0),
@@ -672,14 +784,20 @@ def build(cfg, out_dir):
                                 EC.prism(EC.face([(CS[0] - 25.0, CS[1] - 70.0), (CS[0] - 300.0, CS[1] - 70.0),
                                                   (CS[0] - 300.0, CS[1] + 70.0), (CS[0] - 25.0, CS[1] + 70.0)]),
                                          z_l + 1.0, sc_z + 3.0), rail_ko[1], plate_ko[1]])
-    sc_sh = ECY.union_all([sc_sh] + [EC.zcyl(x, y, z_l, sc_z + 0.5, 12.0) for x, y in sc_bolts])
+    # bolt bosses trimmed by the magneto-cover flange (+1 mm): the front boss at CS + (56, 8) reached 2.1 mm into it
+    # (FR3 2026-12-17); the boss keeps its seat face above the flange
+    sc_sh = ECY.union_all([sc_sh] + [ECY.cut_all(EC.zcyl(x, y, z_l, sc_z + 0.5, 12.0),
+                                                 [EC.prism(EC.offset_face(mg_out, fl_off + 1.0), z_l + 1.0, z_l - fl_t - 1.0)])
+                                     for x, y in sc_bolts])
     sc_sh = ECY.cut_all(sc_sh, [EC.zcyl(x, y, z_l + 1.0, sc_z - 1.0, 6.0 + HOLE) for x, y in sc_bolts])
     major(N["sprocket_cover"], sc_sh, "local", material=MAT["sprocket_cover"], item=I[N["sprocket_cover"]], side="L",
           lod="exterior", explode=ex(N["sprocket_cover"]), delay=0.0)
     gs_a, gs_b, gs_z = float(gs["a"]), float(gs["b"]), -float(gs["z_out"])
     gs_face = EP.oval_face(gs_a, gs_b).moved(bd.Location((gs_c[0], gs_c[1], 0.0)))
-    gs_bolts = [(gs_c[0] + gs_a / 2.0 * 0.78 * math.cos(math.radians(a)), gs_c[1] + gs_b / 2.0 * 0.74 * math.sin(math.radians(a)))
-                for a in (20, 80, 140, 200, 260, 320)]
+    # bolt ring nudged clear of the shift mechanism under the cover (kinematics check of the internals)
+    gs_bolts, gs_log = _clear_ring(cfg.get("internalsKeepouts"), gs_c, gs_a / 2.0 * 0.78, gs_b / 2.0 * 0.74,
+                                   (20, 80, 140, 200, 260, 320), 3.3, gs_z - 2.0, z_l + 37.0, 14.0)
+    checks["gear_shift_cover_bolts_nudged"] = gs_log
     gs_sh = ECY.cut_all(EC.prism(gs_face, z_l, gs_z),
                         [EC.zcyl(x, y, z_l + 1.0, gs_z - 1.0, 6.0 + HOLE) for x, y in gs_bolts] +
                         [EC.zcyl(gs_c[0], gs_c[1], z_l + 1.0, gs_z + 3.0, 26.0)])
@@ -698,7 +816,7 @@ def build(cfg, out_dir):
     B.part(N["lens"], EP.lens(od=lens_od, h=2.5, ring_w=3.0), parent="rig_engine", matrix=m_t(lens_c[0], lens_c[1], plateau),
            material=MAT["lens"], item=I[N["lens"]], side="R", lod="detail", group="engine", explode=ex(N["lens"]))
     B.part(N["filler"], EP.filler_plug(d=20.0, L=10.0, head_d=30.0, head_h=10.0, tab_w=6.0, tab_h=8.0),
-           parent="rig_engine", matrix=m_t(filler[0], filler[1], plateau + 6.0), material=MAT["plug_dark"],
+           parent="rig_engine", matrix=m_t(filler[0], filler[1], fz), material=MAT["plug_dark"],
            item=I[N["filler"]], side="R", lod="exterior", group="engine", explode=ex(N["filler"]))
     B.part(N["mag_plug36"], EP.round_plug(od=42.0, h=5.0, spigot_d=36.0, spigot_h=10.0, dish=0.8), parent="rig_engine",
            matrix=m_mul(m_t(0.0, 0.0, mg_z), m_rx(180)), material=MAT["plug_silver"], item=I[N["mag_plug36"]],
@@ -736,9 +854,11 @@ def build(cfg, out_dir):
     # lug and the frame's hanger plates (|z| 18-23 mm, a 50 mm cap does not fit between them), so it sits on the
     # rear of the housing top, facing up, its long axis along w (the 34 mm width fits between the plates); centred
     # between the housing's rear edge and the OD30 plug (position estimated, see notes.inspection_cap_intake)
-    ear_ext = cap_a / 2.0 + 7.5 + 6.0
+    # long axis along z (was along w: its front ear bolt, 6x20, then reached into the exhaust rocker arm - kinematics
+    # check of the internals); the ears at z +-(a/2 + 7.5) clear the rocker arms (|z| <= 24.5) and the shafts
+    ear_ext = cap_b / 2.0
     w_in = (-c_r + float(cpl["od30_w"]) - 15.0) / 2.0
-    w_dir = cdir(1.0, 0.0)
+    w_dir = [0.0, 0.0, 1.0]
     cap_place = ((N["cap_ex"], c2l(c_f, cap_s, 0.0), cdir(1.0, 0.0), [0.0, 0.0, 1.0]),
                  (N["cap_in"], c2l(w_in, ctop, 0.0), cdir(0.0, 1.0), w_dir))
     for node, pc, nrm, xd in cap_place:
@@ -750,7 +870,7 @@ def build(cfg, out_dir):
     checks["inspection_cap_intake_w"] = {"w": round(w_in, 1), "rearEdgeClear": round(w_in - ear_ext + c_r, 1),
                                          "od30Clear": round(float(cpl["od30_w"]) - 15.0 - (w_in + ear_ext), 1)}
     notes["inspection_cap_intake"] = (f"intake inspection cap on the cam-housing top at w {w_in:.1f} (rear), facing up, "
-                                      "long axis along w: the rear face is occupied by the head-hanger lug + frame "
+                                      "long axis along z (ear bolts clear of the rocker arms): the rear face is occupied by the head-hanger lug + frame "
                                       "hanger plates in this estimate; 103A drawing shows it on the rear face - open")
     # cam-housing plugs: OD30 (ref 24) on the top, 14x12 x2 (ref 18) on the right side
     p30 = c2l(float(cpl["od30_w"]), ctop, 0.0)
@@ -925,7 +1045,10 @@ def build(cfg, out_dir):
             and not (abs(p[0] - br[0]) < 34.0 and abs(p[1] - br[1]) < 34.0)
             and not (abs(l2c(p[0], p[1])[0]) < deck_h + 8 and l2c(p[0], p[1])[1] > base_s - 30.0)
             and math.hypot(p[0] - pf[0], p[1] - pf[1]) > 18.0
-            and all(math.hypot(p[0] - (rx - CR[0]), p[1] - (ry - CR[1])) > 26.0 for rx, ry in lay["rollers"])]
+            and all(math.hypot(p[0] - (rx - CR[0]), p[1] - (ry - CR[1])) > 26.0 for rx, ry in lay["rollers"])
+            # shank clear of the internals over the shortest bolt's reach (kinematics check: the balancer weight
+            # swept a 6x40 at x 134)
+            and not _ko_hits(cfg.get("internalsKeepouts"), p, 3.3, z_l, z_l + 40.0)]
     need = 16
     pick = [free[int(k * len(free) / need)] for k in range(need)] if len(free) >= need else free
     lens_ = [60.0] * 4 + [40.0] * 9 + [80.0] * 3
@@ -1000,6 +1123,39 @@ def build(cfg, out_dir):
         rot_c = bd.Rot(0.0, 0.0, -tilt)
     ko_cyl = [(rot_c * sol, h) for sol, h in ko_local]
     frame_ko_log = {}
+    # engine-internals clearance volumes (cad/lib/engine_internals_layout.keepouts via the internals manifest)
+    int_ko = []                                      # (solid_local, solid_cyl, rec)
+    for k_, r_ in enumerate(cfg.get("internalsKeepouts") or []):
+        try:
+            if r_["kind"] == "zcyl":
+                sl = EC.zcyl(r_["c"][0], r_["c"][1], r_["z"][0], r_["z"][1], r_["d"])
+                sc = rot_c * sl
+            elif r_["kind"] == "box":
+                sl = ECY.box(r_["x"][0], r_["x"][1], r_["y"][0], r_["y"][1], r_["z"][0], r_["z"][1])
+                sc = rot_c * sl
+            elif r_["kind"] == "poly":
+                sl = EC.prism(EC.face([tuple(q) for q in r_["poly"]]), r_["z"][0], r_["z"][1])
+                sc = rot_c * sl
+            elif r_["kind"] == "cyl":
+                sc = ECY.cyl(tuple(r_["p0"]), tuple(r_["p1"]), r_["d"])
+                sl = bd.Rot(0.0, 0.0, -tilt) * sc if abs(_t.X - 1.0) < 1e-6 else bd.Rot(0.0, 0.0, tilt) * sc
+            elif r_["kind"] == "roof":
+                R_ = r_["bore"] / 2.0
+                sc = ECY.bore_y(0.0, 0.0, r_["s0"], r_["s0"] + 80.0, 2.0 * R_)
+                for pl in r_["planes"]:
+                    (pw, ps), (uw, us) = pl["point"], pl["u"]
+                    # half-space above the plane ((p - point) . u > 0) removed from the chamber volume
+                    ang_ = math.degrees(math.atan2(us, uw)) - 90.0
+                    hs = bd.Pos(pw, ps, 0.0) * (bd.Rot(0, 0, ang_) * ECY.box(-300.0, 300.0, 0.0, 300.0, -300.0, 300.0))
+                    sc = sc - hs
+                sl = bd.Rot(0.0, 0.0, -tilt) * sc if abs(_t.X - 1.0) < 1e-6 else bd.Rot(0.0, 0.0, tilt) * sc
+            else:
+                continue
+        except Exception as e:                       # noqa: BLE001
+            checks.setdefault("internals_keepouts_failed", []).append(f"{k_} {r_.get('why')}: {str(e)[:60]}")
+            continue
+        int_ko.append((sl, sc, r_))
+    int_ko_log = {}
     rep = {}
     for node in order:
         P = pending[node]
@@ -1096,6 +1252,29 @@ def build(cfg, out_dir):
             inner = int(((wv > 0.0) & (wv <= core + 2.0) & (sv > bb.min.Y) & (sv < bb.max.Y) & (np.abs(zv) < core)).sum())
             if inner:
                 rep.setdefault(node, {})["frameSamplesInCore"] = inner
+        node_key = {v: k for k, v in N.items() if isinstance(v, str)}.get(node, node)
+        for sl, sc, r_ in int_ko:
+            if r_.get("targets") is not None and node_key not in r_["targets"] and node not in r_["targets"]:
+                continue
+            sol = sc if P["frame"] == "cyl" else sl
+            kb = sol.bounding_box()
+            bb = sh.bounding_box()
+            if (kb.max.X < bb.min.X or kb.min.X > bb.max.X or kb.max.Y < bb.min.Y or kb.min.Y > bb.max.Y
+                    or kb.max.Z < bb.min.Z or kb.min.Z > bb.max.Z):
+                continue
+            try:
+                v0 = ECY._vol(sh)
+                nb = sh - sol
+                v1 = ECY._vol(nb)
+                if v1 <= 0.0 or v1 > v0 + 1.0:
+                    raise RuntimeError("implausible")
+                if v0 - v1 > 1.0:
+                    int_ko_log.setdefault(node, {})[r_.get("why", "?")] = round(
+                        int_ko_log.get(node, {}).get(r_.get("why", "?"), 0.0) + (v0 - v1) / 1000.0, 2)
+                sh = nb
+            except Exception:
+                rep.setdefault(node, {}).setdefault("internalsKeepoutFailed", 0)
+                rep[node]["internalsKeepoutFailed"] += 1
         rep.setdefault(node, {})["drilled"] = n_ok
         rep[node]["spotFaces"] = n_spot
         kw = dict(P["kw"])
@@ -1104,6 +1283,7 @@ def build(cfg, out_dir):
                group="engine", **kw)
     checks["drill"] = rep
     checks["frame_keepouts_cm3"] = frame_ko_log
+    checks["internals_keepouts_cm3"] = int_ko_log
     checks["mount_faces"] = {k: [round(v[1], 2), round(v[2], 2)] for k, v in mounts.items()}
     checks["tilt_deg"] = tilt
     checks["crank_app_mm"] = CR

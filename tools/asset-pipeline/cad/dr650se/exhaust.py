@@ -82,5 +82,6 @@ if __name__ == "__main__":
     print(json.dumps({"checks": man["checks"], "layout": man["layout"]}, indent=1, default=str)[:3000])
     if "--bindings" in sys.argv:
         n = write_bindings(man, os.path.join(REPO, "tools", "asset-pipeline", "bindings", "dr650se.json"), ITEMS,
-                           rig_parent="root", aliases=ALIASES, paint={N["muffler"]: "exhaust_finish"})
+                           rig_parent="root", aliases=ALIASES, paint={N["muffler"]: "exhaust_finish"},
+                           runtime={k: {"modelled": "not-modelled", "reason": v} for k, v in man["notModelled"].items()})
         print(f"bindings: {n} items locked")

@@ -1,0 +1,352 @@
+{
+ "about": "MODELING-PLAN 6 checks for public/models/dr650se_exhaust.glb (FIG.163A: OEM header 14150-32E20 + heat covers, muffler 14310-32E21 on the right, connector, cover, mounts; task dr-drive-intake-exhaust). X1 clearances from tools/asset-pipeline/clearance_report.py exhaust (rest + rear bottom-out); G7 = side-view overlay vs the calibrated CGI (blender/engine_overlay.py --name exhaust, refs/dr650se_exhaust_keypoints.json); FR3 vs chassis / engine raw exports.",
+ "assemblies": [
+  "a_163a_muffler"
+ ],
+ "allowlist": [
+  "bolt_hex_m8x30_163a",
+  "collar_m8p6x17p5_163a",
+  "cushion_163a",
+  "screw_m6x10_163a",
+  "screw_m6x10_163a_r20",
+  "screw_m6x12_163a",
+  "washer_6p5x13x1_163a",
+  "washer_6p5x13x1_163a_r11",
+  "washer_8p5x28x1p5_163a"
+ ],
+ "dims": [
+  {
+   "id": "FR3.exhaust_package_pairwise",
+   "measure": "penetration",
+   "nodes": "*",
+   "pairwise": true,
+   "epsMm": 0.2,
+   "allow": {
+    "screw_m6x12_163a": 0.7,
+    "screw_m6x10_163a": 0.7,
+    "screw_m6x10_163a_r20": 0.7,
+    "bolt_163a_r14": 0.7,
+    "bolt_hex_m8x30_163a": 0.7,
+    "exhaust_pipe": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3: no interpenetration inside the package (thread engagement of bolts allowed 0.7)"
+   },
+   "thresholdMm": 0.0
+  },
+  {
+   "id": "FR3.exhaust_vs_chassis",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se.raw.glb",
+   "otherNodes": [
+    "frame",
+    "pillion_bracket_bolts",
+    "pillion_bracket_r",
+    "reservoir_body_rear",
+    "reservoir_cap_rear",
+    "tool_holder",
+    "tool_holder_bolts",
+    "tool_holder_cap"
+   ],
+   "epsMm": 0.2,
+   "allow": {
+    "screw_m6x12_163a": 0.7,
+    "screw_m6x10_163a": 0.7,
+    "screw_m6x10_163a_r20": 0.7,
+    "bolt_163a_r14": 0.7,
+    "bolt_hex_m8x30_163a": 0.7,
+    "exhaust_pipe": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 vs the rolling chassis (rest pose); other nodes = chassis nodes within 40 mm (clearance.json)"
+   },
+   "thresholdMm": 0.0
+  },
+  {
+   "id": "FR3.exhaust_vs_engine",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_engine_exterior.raw.glb",
+   "otherNodes": [
+    "clutch_cover",
+    "cylinder",
+    "cylinder_head",
+    "cylinder_head_rubber_pad",
+    "exhaust_nuts",
+    "exhaust_studs"
+   ],
+   "epsMm": 0.2,
+   "allow": {
+    "screw_m6x12_163a": 0.7,
+    "screw_m6x10_163a": 0.7,
+    "screw_m6x10_163a_r20": 0.7,
+    "bolt_163a_r14": 0.7,
+    "bolt_hex_m8x30_163a": 0.7,
+    "exhaust_pipe": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 vs the engine exterior export"
+   },
+   "thresholdMm": 0.0
+  },
+  {
+   "id": "COUNT.washer_6p5x13x1_163a",
+   "node": "washer_6p5x13x1_163a",
+   "measure": "count",
+   "catalogQty": "a_163a_muffler__r6"
+  },
+  {
+   "id": "COUNT.screw_m6x12_163a",
+   "node": "screw_m6x12_163a",
+   "measure": "count",
+   "catalogQty": "a_163a_muffler__r5"
+  },
+  {
+   "id": "COUNT.washer_6p5x13x1_163a_r11",
+   "node": "washer_6p5x13x1_163a_r11",
+   "measure": "count",
+   "catalogQty": "a_163a_muffler__r11"
+  },
+  {
+   "id": "COUNT.screw_m6x10_163a",
+   "node": "screw_m6x10_163a",
+   "measure": "count",
+   "catalogQty": "a_163a_muffler__r12"
+  },
+  {
+   "id": "COUNT.screw_m6x10_163a_r20",
+   "node": "screw_m6x10_163a_r20",
+   "measure": "count",
+   "catalogQty": "a_163a_muffler__r20"
+  },
+  {
+   "id": "COUNT.bolt_hex_m8x30_163a",
+   "node": "bolt_hex_m8x30_163a",
+   "measure": "count",
+   "catalogQty": "a_163a_muffler__r15"
+  },
+  {
+   "id": "COUNT.washer_8p5x28x1p5_163a",
+   "node": "washer_8p5x28x1p5_163a",
+   "measure": "count",
+   "catalogQty": "a_163a_muffler__r18"
+  },
+  {
+   "id": "COUNT.collar_m8p6x17p5_163a",
+   "node": "collar_m8p6x17p5_163a",
+   "measure": "count",
+   "catalogQty": "a_163a_muffler__r16"
+  },
+  {
+   "id": "COUNT.cushion_163a",
+   "node": "cushion_163a",
+   "measure": "count",
+   "catalogQty": "a_163a_muffler__r17"
+  },
+  {
+   "id": "X1.header_vs_frame",
+   "measure": "json_value",
+   "file": "build/review/dr650se_exhaust/clearance.json",
+   "path": [
+    "rows",
+    "X1.header_vs_frame",
+    "minMm"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 / task dr-drive-intake-exhaust: >= 15 mm to oil cooler, frame, rear MC, tyre at full compression (clearance_report.py, surface samples 2 mm)"
+   },
+   "minMm": 15.0,
+   "note": "outside the 95 mm port-exit window"
+  },
+  {
+   "id": "X1.header_port_exit_vs_frame",
+   "measure": "json_value",
+   "file": "build/review/dr650se_exhaust/clearance.json",
+   "path": [
+    "rows",
+    "X1.header_port_exit_vs_frame",
+    "minMm"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 / task dr-drive-intake-exhaust: >= 15 mm to oil cooler, frame, rear MC, tyre at full compression (clearance_report.py, surface samples 2 mm)"
+   },
+   "minMm": 15.0,
+   "note": "port-exit window: header between the frame front-mount cross tube and the down-tube split (frame estimates); open problem"
+  },
+  {
+   "id": "X1.header_vs_oil_cooler",
+   "measure": "json_value",
+   "file": "build/review/dr650se_exhaust/clearance.json",
+   "path": [
+    "rows",
+    "X1.header_vs_oil_cooler",
+    "minMm"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 / task dr-drive-intake-exhaust: >= 15 mm to oil cooler, frame, rear MC, tyre at full compression (clearance_report.py, surface samples 2 mm)"
+   },
+   "minMm": 15.0,
+   "note": "vs the provisional keep-out box geom.exhaust.oil_cooler_keepout (178A not modelled)"
+  },
+  {
+   "id": "X1.header_vs_front_mount_plates",
+   "measure": "json_value",
+   "file": "build/review/dr650se_exhaust/clearance.json",
+   "path": [
+    "rows",
+    "X1.header_vs_front_mount_plates",
+    "minMm"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 / task dr-drive-intake-exhaust: >= 15 mm to oil cooler, frame, rear MC, tyre at full compression (clearance_report.py, surface samples 2 mm)"
+   },
+   "minMm": 15.0
+  },
+  {
+   "id": "X1.exhaust_vs_rear_mc",
+   "measure": "json_value",
+   "file": "build/review/dr650se_exhaust/clearance.json",
+   "path": [
+    "rows",
+    "X1.exhaust_vs_rear_mc",
+    "minMm"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 / task dr-drive-intake-exhaust: >= 15 mm to oil cooler, frame, rear MC, tyre at full compression (clearance_report.py, surface samples 2 mm)"
+   },
+   "minMm": 15.0
+  },
+  {
+   "id": "X1.exhaust_vs_tyre_bottom",
+   "measure": "json_value",
+   "file": "build/review/dr650se_exhaust/clearance.json",
+   "path": [
+    "rows",
+    "X1.exhaust_vs_tyre_bottom",
+    "minMm"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 / task dr-drive-intake-exhaust: >= 15 mm to oil cooler, frame, rear MC, tyre at full compression (clearance_report.py, surface samples 2 mm)"
+   },
+   "minMm": 15.0,
+   "note": "rear bottom-out pose (swingarm kinematics)"
+  },
+  {
+   "id": "X1.exhaust_vs_swingarm_bottom",
+   "measure": "json_value",
+   "file": "build/review/dr650se_exhaust/clearance.json",
+   "path": [
+    "rows",
+    "X1.exhaust_vs_swingarm_bottom",
+    "minMm"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 / task dr-drive-intake-exhaust: >= 15 mm to oil cooler, frame, rear MC, tyre at full compression (clearance_report.py, surface samples 2 mm)"
+   },
+   "minMm": 15.0
+  },
+  {
+   "id": "X1.muffler_side",
+   "node": "muffler_body_r",
+   "measure": "min_z",
+   "param": {
+    "v": 0.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "exhaust.side R: the whole muffler on +Z"
+   },
+   "minMm": 0.0
+  },
+  {
+   "id": "G7.exhaust_overlay_mean",
+   "measure": "json_value",
+   "file": "build/review/dr650se_exhaust/overlay/exhaust_overlay.json",
+   "path": [
+    "summary",
+    "meanAbsMm"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 G7: mean silhouette-edge distance <= 8 mm vs the DR650SE CGI (16 edge points)"
+   },
+   "thresholdMm": 8.0
+  },
+  {
+   "id": "G7.muffler_overlay_mean",
+   "measure": "json_value",
+   "file": "build/review/dr650se_exhaust/overlay/exhaust_overlay.json",
+   "path": [
+    "summary",
+    "byMaskMeanMm",
+    "muffler"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "G7 on the muffler mask"
+   },
+   "thresholdMm": 8.0
+  },
+  {
+   "id": "G7.header_overlay_mean",
+   "measure": "json_value",
+   "file": "build/review/dr650se_exhaust/overlay/exhaust_overlay.json",
+   "path": [
+    "summary",
+    "byMaskMeanMm",
+    "header"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "G7 on the header mask (descending leg in front of the rising leg is not in the CGI: open problem)"
+   },
+   "thresholdMm": 8.0
+  },
+  {
+   "id": "X1.header_od",
+   "node": "exhaust_pipe",
+   "measure": "extra",
+   "path": [
+    "odMm"
+   ],
+   "scale": 1.0,
+   "param": "exhaust.header.od"
+  }
+ ]
+}

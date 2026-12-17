@@ -19,6 +19,7 @@ from .pkg_build import Pkg, unit
 from .route_solids import axis_frame
 
 GAP = 0.3             # slip-joint diametral clearance of the muffler pipe over the header (mm, construction)
+PLATE = 12.0          # half-size of the 4 mm muffler mount-bracket plates (cushion groove OD 16 + 4 mm each side; E)
 
 
 def _add(a, b, s=1.0):
@@ -196,18 +197,18 @@ def build(cfg, out_dir):
         px_, py_ = mnt["p"]
         zf = float(mnt["zf"])
         z0, z1 = zf + 6.75, zf + 10.75                     # plate in the cushion groove (spacer 17.5 centred)
-        plate = ECY.box(px_ - 14.0, px_ + 14.0, py_ - 14.0, py_ + 14.0, z0, z1)
+        plate = ECY.box(px_ - PLATE, px_ + PLATE, py_ - PLATE, py_ + PLATE, z0, z1)
         plate = plate - ECY.cyl((px_, py_, z0 - 1.0), (px_, py_, z1 + 1.0), 16.0)
         # web toward the body: nearest centre-line / axis point
         if k < 2:
             # point of the can axis under the mount (can top side): web from the plate's lower edge down into the can
             t_ax = (px_ - Cf[0]) / a[0]
             c_ax = _add(Cf, a, t_ax)
-            web = ECY.box(px_ - 12.0, px_ + 12.0, c_ax[1] + 0.55 * hl, py_ - 13.0, z0 + 1.25, Cf[2] + 10.0)
+            web = ECY.box(px_ - PLATE + 2.0, px_ + PLATE - 2.0, c_ax[1] + 0.55 * hl, py_ - PLATE + 1.0, z0 + 1.25, Cf[2] + 10.0)
         else:
             pts = ER.sample(R_m, 2.0)
             q = min(pts, key=lambda p: (p[0] - px_) ** 2)
-            web = ECY.box(px_ - 12.0, px_ + 12.0, py_ + 13.0, q[1], z0 + 1.25, q[2])
+            web = ECY.box(px_ - PLATE + 2.0, px_ + PLATE - 2.0, py_ + PLATE - 1.0, q[1], z0 + 1.25, q[2])
         body_w = ECY.union_all([body_w, plate, web])
         M_mounts.append((px_, py_, zf))
     P.design(N["muffler"], body_w, M_can, material=MAT["muffler"], side="R",

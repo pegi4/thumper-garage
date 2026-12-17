@@ -266,6 +266,14 @@ if __name__ == "__main__":
     CFG["frameManifest"] = json.load(open(os.path.join(REPO, "build", "cad", "dr650se", "frame", "manifest.json")))
     # frame keep-outs from the frame package's raw GLB (frame.py is read-only: the engine yields to it)
     CFG["frameRawGlb"] = os.path.join(REPO, "build", "dr650se_frame.raw.glb")
+    # engine-internals clearance volumes (cad/dr650se/engine_internals.py manifest): cut from the castings
+    _im = os.path.join(REPO, "build", "cad", "dr650se", "engine_internals", "manifest.json")
+    if os.path.exists(_im):
+        CFG["internalsKeepouts"] = json.load(open(_im))["keepouts"]
+    # + seat pockets of the static internals (tools/asset-pipeline/engine_internals_pockets.py, from the raw GLBs)
+    _ip = os.path.join(REPO, "build", "cad", "dr650se", "engine_internals", "pockets.json")
+    if os.path.exists(_ip):
+        CFG["internalsKeepouts"] = CFG.get("internalsKeepouts", []) + json.load(open(_ip))["keepouts"]
     path, man = build(CFG, out)
     print(f"{path}: {len(man['parts'])} parts, {len(man['groups'])} instanced groups, {len(man['templates'])} templates, "
           f"{man['seconds']} s; estimated keys {len(man['estimatedUsed'])}, unverified {len(man['unverifiedUsed'])}, "

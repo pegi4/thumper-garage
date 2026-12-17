@@ -1,0 +1,138 @@
+{
+ "about": "MODELING-PLAN 6 checks for public/models/dr650se_drivetrain.glb (FIG.206A refs 32-35 engine sprocket 15T + plate + damper + bolts; refs 36/37 chain + joint are runtime, data public/models/dr650se_drivetrain.chain.json; task dr-drive-intake-exhaust). D1 teeth / pitch diameter, D2 chain length over the modelled centres and countershaft-to-axle distance; FR3 vs engine. Catalogue coverage limited to 206A, whose shafts / gears are the internals package's (they stay unlocked here).",
+ "assemblies": [
+  "a_206a_transmission"
+ ],
+ "allowlist": [
+  "bolt_hex_m6x13_206a"
+ ],
+ "dims": [
+  {
+   "id": "FR3.drivetrain_package_pairwise",
+   "measure": "penetration",
+   "nodes": "*",
+   "pairwise": true,
+   "epsMm": 0.2,
+   "allow": {
+    "bolt_hex_m6x13_206a": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3: no interpenetration inside the package (thread engagement of bolts allowed 0.7)"
+   },
+   "thresholdMm": 0.0
+  },
+  {
+   "id": "FR3.drivetrain_vs_chassis",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se.raw.glb",
+   "otherNodes": [
+    "frame"
+   ],
+   "epsMm": 0.2,
+   "allow": {
+    "bolt_hex_m6x13_206a": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 vs the rolling chassis (rest pose); other nodes = chassis nodes within 40 mm (clearance.json)"
+   },
+   "thresholdMm": 0.0
+  },
+  {
+   "id": "FR3.drivetrain_vs_engine",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_engine_exterior.raw.glb",
+   "otherNodes": [
+    "crankcase_bolts_6x60",
+    "crankcase_l",
+    "engine_sprocket_cover",
+    "gear_shift_cover",
+    "gear_shift_cover_bolts_6x30",
+    "sprocket_cover_bolts"
+   ],
+   "epsMm": 0.2,
+   "allow": {
+    "bolt_hex_m6x13_206a": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 vs the engine exterior export"
+   },
+   "thresholdMm": 0.0
+  },
+  {
+   "id": "COUNT.bolt_hex_m6x13_206a",
+   "node": "bolt_hex_m6x13_206a",
+   "measure": "count",
+   "catalogQty": "a_206a_transmission__r35"
+  },
+  {
+   "id": "D1.front_teeth",
+   "node": "engine_sprocket_l",
+   "measure": "teeth",
+   "axis": "z",
+   "gapDeg": 6.0,
+   "tipBandMm": 1.5,
+   "param": "drive.sprocket.front.teeth"
+  },
+  {
+   "id": "D1.front_pitch_dia",
+   "node": "engine_sprocket_l",
+   "measure": "sprocket_pitch_dia",
+   "axis": "z",
+   "param": "drive.sprocket.front.pitch_dia",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "D2.chain_length",
+   "measure": "json_value",
+   "file": "public/models/dr650se_drivetrain.chain.json",
+   "path": [
+    "rest",
+    "tautLengthMm"
+   ],
+   "param": {
+    "v": 1746.25,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "drive.chain.links 110 x drive.chain.pitch 15.875 (MODELING-PLAN D2: +-1 pitch)"
+   },
+   "thresholdMm": 15.875
+  },
+  {
+   "id": "D2.countershaft_to_axle",
+   "measure": "json_value",
+   "file": "public/models/dr650se_drivetrain.chain.json",
+   "path": [
+    "rest",
+    "centreDistanceMm"
+   ],
+   "param": "drive.countershaft_to_axle"
+  },
+  {
+   "id": "D2.pins",
+   "measure": "json_value",
+   "file": "public/models/dr650se_drivetrain.chain.json",
+   "path": [
+    "rest",
+    "pathLengthMm"
+   ],
+   "param": {
+    "v": 1746.25,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "runtime path length = links x pitch"
+   },
+   "thresholdMm": 0.5
+  }
+ ]
+}

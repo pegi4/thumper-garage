@@ -1,0 +1,217 @@
+{
+ "about": "MODELING-PLAN 6 checks for public/models/dr650se_intake.glb (FIG.130A Mikuni BST40SS carburettor envelope + visible fittings, FIG.155A air cleaner box / cap / element / boot / snorkel / clamps / bolts, FIG.421A fuel cock; task dr-drive-intake-exhaust). Step-10 'envelope +-10 mm vs photo' is limited to the carb (the box is hidden under the side cover in every CGI); clearances from clearance_report.py intake; FR3 vs chassis / engine.",
+ "assemblies": [
+  "a_130a_carburetor",
+  "a_155a_air_cleaner",
+  "a_421a_fuel_cock"
+ ],
+ "allowlist": [
+  "bolt_155a",
+  "bolt_hex_m6x20_421a",
+  "screw_130a",
+  "screw_155a",
+  "screw_m6x14_130a"
+ ],
+ "dims": [
+  {
+   "id": "FR3.intake_package_pairwise",
+   "measure": "penetration",
+   "nodes": "*",
+   "pairwise": true,
+   "epsMm": 0.2,
+   "allow": {
+    "screw_m6x14_130a": 0.7,
+    "screw_130a": 0.7,
+    "screw_155a": 0.7,
+    "bolt_155a": 0.7,
+    "bolt_hex_m6x20_421a": 0.7,
+    "carburetor": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3: no interpenetration inside the package (thread engagement of bolts allowed 0.7)"
+   },
+   "thresholdMm": 0.0
+  },
+  {
+   "id": "FR3.intake_vs_chassis",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se.raw.glb",
+   "otherNodes": [
+    "battery_fitting_bolts",
+    "battery_fitting_plate",
+    "battery_holder",
+    "frame",
+    "pillion_bracket_bolts",
+    "pillion_bracket_l",
+    "rear_shock_adjuster",
+    "rear_shock_body",
+    "rear_shock_reservoir"
+   ],
+   "epsMm": 0.2,
+   "allow": {
+    "screw_m6x14_130a": 0.7,
+    "screw_130a": 0.7,
+    "screw_155a": 0.7,
+    "bolt_155a": 0.7,
+    "bolt_hex_m6x20_421a": 0.7,
+    "carburetor": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 vs the rolling chassis (rest pose); other nodes = chassis nodes within 40 mm (clearance.json)"
+   },
+   "thresholdMm": 0.0
+  },
+  {
+   "id": "FR3.intake_vs_engine",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_engine_exterior.raw.glb",
+   "otherNodes": [
+    "breather_cover",
+    "breather_cover_screws",
+    "crankcase_l",
+    "cylinder",
+    "cylinder_head",
+    "intake_pipe",
+    "intake_pipe_clamp",
+    "intake_pipe_screws",
+    "oil_pipe_tm_cshaft",
+    "starting_motor",
+    "starting_motor_bolts",
+    "starting_motor_terminal_nut"
+   ],
+   "epsMm": 0.2,
+   "allow": {
+    "screw_m6x14_130a": 0.7,
+    "screw_130a": 0.7,
+    "screw_155a": 0.7,
+    "bolt_155a": 0.7,
+    "bolt_hex_m6x20_421a": 0.7,
+    "carburetor": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 vs the engine exterior export"
+   },
+   "thresholdMm": 0.0
+  },
+  {
+   "id": "COUNT.screw_m6x14_130a",
+   "node": "screw_m6x14_130a",
+   "measure": "count",
+   "catalogQty": "a_130a_carburetor__r36"
+  },
+  {
+   "id": "COUNT.screw_130a",
+   "node": "screw_130a",
+   "measure": "count",
+   "catalogQty": "a_130a_carburetor__r41"
+  },
+  {
+   "id": "COUNT.screw_155a",
+   "node": "screw_155a",
+   "measure": "count",
+   "catalogQty": "a_155a_air_cleaner__r7"
+  },
+  {
+   "id": "COUNT.bolt_155a",
+   "node": "bolt_155a",
+   "measure": "count",
+   "catalogQty": "a_155a_air_cleaner__r23"
+  },
+  {
+   "id": "COUNT.bolt_hex_m6x20_421a",
+   "node": "bolt_hex_m6x20_421a",
+   "measure": "count",
+   "catalogQty": "a_421a_fuel_cock__r3"
+  },
+  {
+   "id": "INT.carb_bore",
+   "node": "carburetor",
+   "measure": "extra",
+   "path": [
+    "boreMm"
+   ],
+   "scale": 1.0,
+   "param": "carb.bore"
+  },
+  {
+   "id": "X1.boot_vs_shock",
+   "measure": "json_value",
+   "file": "build/review/dr650se_intake/clearance.json",
+   "path": [
+    "rows",
+    "X1.boot_vs_shock",
+    "minMm"
+   ],
+   "param": {
+    "v": 3.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 / task dr-drive-intake-exhaust: >= 15 mm to oil cooler, frame, rear MC, tyre at full compression (clearance_report.py, surface samples 2 mm)"
+   },
+   "minMm": 3.0,
+   "note": "intake boot between the shock and the LH spar: >= 3 mm (no X1 floor for the intake; tight corridor)"
+  },
+  {
+   "id": "X1.boot_vs_frame",
+   "measure": "json_value",
+   "file": "build/review/dr650se_intake/clearance.json",
+   "path": [
+    "rows",
+    "X1.boot_vs_frame",
+    "minMm"
+   ],
+   "param": {
+    "v": 3.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 / task dr-drive-intake-exhaust: >= 15 mm to oil cooler, frame, rear MC, tyre at full compression (clearance_report.py, surface samples 2 mm)"
+   },
+   "minMm": 3.0
+  },
+  {
+   "id": "X1.intake_vs_shock_bottom",
+   "measure": "json_value",
+   "file": "build/review/dr650se_intake/clearance.json",
+   "path": [
+    "rows",
+    "X1.intake_vs_shock_bottom",
+    "minMm"
+   ],
+   "param": {
+    "v": 3.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 / task dr-drive-intake-exhaust: >= 15 mm to oil cooler, frame, rear MC, tyre at full compression (clearance_report.py, surface samples 2 mm)"
+   },
+   "minMm": 3.0
+  },
+  {
+   "id": "X1.airbox_vs_battery",
+   "measure": "json_value",
+   "file": "build/review/dr650se_intake/clearance.json",
+   "path": [
+    "rows",
+    "X1.airbox_vs_battery",
+    "minMm"
+   ],
+   "param": {
+    "v": 3.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 / task dr-drive-intake-exhaust: >= 15 mm to oil cooler, frame, rear MC, tyre at full compression (clearance_report.py, surface samples 2 mm)"
+   },
+   "minMm": 3.0
+  }
+ ]
+}

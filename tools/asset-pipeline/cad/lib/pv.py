@@ -36,7 +36,7 @@ from common import params as PR                      # noqa: E402
 from common.names import PROVENANCE_TAGS             # noqa: E402
 
 UNIT_MM = {"mm": 1.0, "m": 1000.0, "cm": 10.0, "in": 25.4}
-COUNT_UNITS = ("count", "pcs", "teeth", "spokes")
+COUNT_UNITS = ("links", "count", "pcs", "teeth", "spokes")
 
 
 class ParamError(KeyError):

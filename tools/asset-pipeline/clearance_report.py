@@ -33,7 +33,7 @@ ENGINE = "build/dr650se_engine_exterior.raw.glb"
 ROWS = {
     "exhaust": [
         {"id": "X1.header_vs_frame", "nodes": ["exhaust_pipe"], "obstacles": ["frame"], "pose": "rest",
-         "excludeNear": {"point": "port", "mm": 45.0}},
+         "excludeNear": {"point": "port", "mm": 95.0}},
         {"id": "X1.header_port_exit_vs_frame", "nodes": ["exhaust_pipe"], "obstacles": ["frame"], "pose": "rest"},
         {"id": "X1.header_vs_oil_cooler", "nodes": ["exhaust_pipe", "exh_pipe_cover"], "obstacles": ["oil_cooler_keepout"],
          "pose": "rest"},

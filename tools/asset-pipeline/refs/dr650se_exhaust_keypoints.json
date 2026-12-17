@@ -1,0 +1,238 @@
+{
+ "_about": "G7 overlay key points for the DR650SE exhaust (MODELING-PLAN 5.2 step 11, task dr-drive-intake-exhaust, 2026-12-17). Edge points read on research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png (2400x1500, right side) at 2x / 4x grid zooms (scratch gridcrop.py), +-2 px unless readTolPx. n = unit outward normal (u right = app +x, v down = app -y); residual = signed distance along n from the CGI edge to the model mask edge. Masks: header = exhaust_pipe + the two heat covers; muffler = muffler body + can cover. The descending leg and the bottom U are hidden behind the oil cooler / frame in this view.",
+ "image": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+ "masks": {
+  "header": [
+   "exhaust_pipe",
+   "exh_pipe_cover",
+   "exh_pipe_inner_cover"
+  ],
+  "muffler": [
+   "muffler_body_r",
+   "muf_cover"
+  ]
+ },
+ "cropPx": [
+  180,
+  520,
+  1500,
+  1080
+ ],
+ "edges": [
+  {
+   "id": "rise_front_985",
+   "mask": "header",
+   "px": [
+    1410,
+    985
+   ],
+   "n": [
+    1,
+    0
+   ],
+   "what": "header rising leg, front edge (4x zoom)"
+  },
+  {
+   "id": "rise_front_1010",
+   "mask": "header",
+   "px": [
+    1410,
+    1010
+   ],
+   "n": [
+    1,
+    0
+   ],
+   "what": "header rising leg, front edge (4x zoom)"
+  },
+  {
+   "id": "rise_rear_995",
+   "mask": "header",
+   "px": [
+    1377.5,
+    995
+   ],
+   "n": [
+    -1,
+    0
+   ],
+   "what": "header rising leg, rear edge (4x zoom)"
+  },
+  {
+   "id": "rise_rear_1015",
+   "mask": "header",
+   "px": [
+    1377.5,
+    1015
+   ],
+   "n": [
+    -1,
+    0
+   ],
+   "what": "header rising leg, rear edge (4x zoom)"
+  },
+  {
+   "id": "rise_bottom",
+   "mask": "header",
+   "px": [
+    1393,
+    1030
+   ],
+   "n": [
+    0,
+    1
+   ],
+   "what": "lowest visible header surface (bottom U turning inboard)",
+   "readTolPx": 4
+  },
+  {
+   "id": "bend_outer",
+   "mask": "header",
+   "px": [
+    1400,
+    945
+   ],
+   "n": [
+    0.6,
+    -0.8
+   ],
+   "what": "top bend, outer (front-upper) edge",
+   "readTolPx": 3
+  },
+  {
+   "id": "bend_inner",
+   "mask": "header",
+   "px": [
+    1372,
+    960
+   ],
+   "n": [
+    -0.6,
+    0.8
+   ],
+   "what": "top bend, inner edge",
+   "readTolPx": 3
+  },
+  {
+   "id": "run_lower",
+   "mask": "header",
+   "px": [
+    1310,
+    910
+   ],
+   "n": [
+    -0.301,
+    0.954
+   ],
+   "what": "rearward run lower edge in front of the heat cover",
+   "readTolPx": 3
+  },
+  {
+   "id": "cover_top_1120",
+   "mask": "header",
+   "px": [
+    1120,
+    825.5
+   ],
+   "n": [
+    0.251,
+    -0.968
+   ],
+   "what": "heat cover 14180-32E00 top edge (2x zoom)",
+   "readTolPx": 3
+  },
+  {
+   "id": "cover_top_1220",
+   "mask": "header",
+   "px": [
+    1220,
+    851.5
+   ],
+   "n": [
+    0.251,
+    -0.968
+   ],
+   "what": "heat cover 14180-32E00 top edge (2x zoom)",
+   "readTolPx": 3
+  },
+  {
+   "id": "can_top_330",
+   "mask": "muffler",
+   "px": [
+    330,
+    576.6
+   ],
+   "n": [
+    0.256,
+    -0.967
+   ],
+   "what": "muffler can top edge (2x zoom)"
+  },
+  {
+   "id": "can_top_420",
+   "mask": "muffler",
+   "px": [
+    420,
+    600.5
+   ],
+   "n": [
+    0.256,
+    -0.967
+   ],
+   "what": "muffler can top edge (2x zoom)"
+  },
+  {
+   "id": "can_top_500",
+   "mask": "muffler",
+   "px": [
+    500,
+    621.7
+   ],
+   "n": [
+    0.256,
+    -0.967
+   ],
+   "what": "muffler can top edge (2x zoom)"
+  },
+  {
+   "id": "can_bottom_300",
+   "mask": "muffler",
+   "px": [
+    300,
+    684.4
+   ],
+   "n": [
+    -0.277,
+    0.961
+   ],
+   "what": "muffler can bottom edge (2x zoom)"
+  },
+  {
+   "id": "can_bottom_400",
+   "mask": "muffler",
+   "px": [
+    400,
+    713.3
+   ],
+   "n": [
+    -0.277,
+    0.961
+   ],
+   "what": "muffler can bottom edge (2x zoom)"
+  },
+  {
+   "id": "can_bottom_480",
+   "mask": "muffler",
+   "px": [
+    480,
+    736.3
+   ],
+   "n": [
+    -0.277,
+    0.961
+   ],
+   "what": "muffler can bottom edge (2x zoom)"
+  }
+ ],
+ "points": []
+}

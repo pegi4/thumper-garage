@@ -155,7 +155,7 @@ class Builder:
         return {"item": item_id, "partNo": it["partNo"], "fiche": a["ficheCode"], "ref": it["ref"],
                 "qty": it.get("qty"), "oemName": it["oemName"], "group": it.get("group") or a["group"]}
 
-    def _export(self, name, shape, angular=0.5):
+    def _export(self, name, shape, angular=0.5, lin=None):
         """MODELING-PLAN section 2: linear deflection 0.05 mm (< 150 mm) / 0.2 mm, kept as the bound
         on chord error.  Angular deflection: the plan's 0.2 rad is relaxed to 0.5 (0.8 for spokes):
         OCCT refines until BOTH criteria hold, so the linear deflection still bounds the chord error;
@@ -171,7 +171,8 @@ class Builder:
         from OCP.BRepMesh import BRepMesh_IncrementalMesh
         path = os.path.join(self.out, f"{name}.glb")
         size = max(shape.bounding_box().size)
-        lin = 0.05 if size < 150.0 else 0.2
+        if lin is None:                                     # explicit lin: finer mesh for a part with designed fits
+            lin = 0.05 if size < 150.0 else 0.2
         shape = _bake_location(WH.to_cad(shape))
         shape.label = name
         BRepMesh_IncrementalMesh(shape.wrapped, lin, False, angular, True)
@@ -187,8 +188,8 @@ class Builder:
         return rec
 
     def part(self, node, shape, *, parent, matrix=None, material, group=None, item=None, side=None,
-             lod="exterior", modelled="full", explode=(0, 0, 0), delay=0.0, slot=None, extra=None):
-        path, size, lin = self._export(node, shape)
+             lod="exterior", modelled="full", explode=(0, 0, 0), delay=0.0, slot=None, extra=None, lin=None):
+        path, size, lin = self._export(node, shape, lin=lin)
         rec = self._rec(node, parent, matrix, group, item, side, lod, modelled, explode, delay, extra)
         rec.update(glb=path, material=material, slot=slot, sizeMm=round(size, 2), linearDeflection=lin)
         self.parts.append(rec)

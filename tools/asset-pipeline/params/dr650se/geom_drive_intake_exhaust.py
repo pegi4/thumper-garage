@@ -62,17 +62,17 @@ def der(key, value, unit, formula, inputs, tol=None, note=None):
 # ===================================================================== exhaust (FIG.163A)
 # header port: engine package (cylinder_head exhaust port face centre, c2l(90, 234) on the 16 deg axis) - read by
 # the build from build/cad/dr650se/engine_exterior/manifest.json, not duplicated here.
-HDR = {"corners": [[941.9, 629.4, 0.0], [964.0, 623.1, 0.0], [1029.6, 616.7, 46.5], [993.0, 413.2, 45.3],
-                   [978.0, 413.3, 99.2], [976.0, 430.0, 140.9], [976.0, 525.6, 160.3], [851.1, 554.5, 158.4],
-                   [610.1, 610.3, 162.4], [560.0, 621.9, 163.4]],
+HDR = {"corners": [[941.9, 629.4, 0.0], [963.9, 623.1, 0.0], [1042.0, 625.7, 38.6], [1030.2, 448.6, 41.1], [978, 407.5, 111.3], [976, 430, 149.4], [976, 505.6, 172.1], [851.1, 546.5, 168.0], [610.1, 602.3, 172.0], [560, 613.9, 173.0]],
        "radii": [30.0, 38.0, 40.0, 40.0, 40.0, 48.0, 400.0, 400.0]}
 est("geom.exhaust.header.route", HDR, "mm", 10.0,
     "OEM header 14150-32E20 centre line: port face (engine package) -> 23 mm straight along the port axis -> "
     "descending leg forward-down outboard of the front engine-mount plates, inboard of the oil-cooler keep-out -> "
     "bottom U under the crankcase front -> rising leg at x 976 (CGI u 1394, 34 px OD) -> top bend -> rearward run "
-    "along the CGI heat-cover line (851.1, 554.5)-(610.1, 610.3) (rises 13 deg rearward) -> muffler joint at x 560 "
+    "along the CGI heat-cover line (851.1, 554.5)-(610.1, 610.3) (rises 13 deg rearward), lowered 8 mm on "
+    "2026-12-17 after the G7 overlay (cover top edge read 15-18 mm under the model, run lower edge (CGI 1310, 910) "
+    "7.5 mm above it: the old line was the cover's top, not the pipe axis) -> muffler joint at x 560 "
     "(behind the frame, connector 163A ref 13). Lowest pipe surface y 394 (CGI v 1024). Corner z / the hidden "
-    "descending-leg corners solved for clearance (scratch opt.py, rest + rear bottom-out) - CLR. Bend radii 30-48 "
+    "descending-leg corners solved for clearance (Nelder-Mead, 2026-12-17 re-run: >= 15 mm to frame / front engine plates / oil-cooler keep-out / tyre outside the 95 mm port-exit window, >= 10 mm to the engine; rest + rear bottom-out) - CLR. Bend radii 30-48 "
     "(~1-1.3 D mandrel bends, E). tol 10 mm on the corners", src="CGI",
     px_=[[1394, 900], [1394, 1024], [1047, 790], [1290, 840]])
 est("geom.exhaust.header.wall", 1.2, "mm", 0.3, "header tube wall (typical 1.2 mm mild-steel exhaust tube)")
@@ -91,7 +91,7 @@ est("geom.exhaust.heat_cover",
     "x 640.8 / 832.0, 15-19 mm above the pipe centre (35 deg up from outboard). Inner cover 14186-32E00 (ref 8) "
     "under it (163A drawing: same outline, nested) r 24.5. Angles about the pipe axis from outboard (+z) toward "
     "up (+y); welded screw bosses OD 12 (E)", src="CGI", px_=[[1088, 820], [1263, 857], [1060, 805], [1250, 835]])
-MUFFLER_PIPE = {"corners": [[560.0, 621.9, 163.4], [490.0, 636.0, 164.0], [150.0, 598.0, 162.0], [90.0, 672.0, 152.0]],
+MUFFLER_PIPE = {"corners": [[560.0, 613.9, 173.0], [490.0, 636.0, 164.0], [150.0, 598.0, 162.0], [90.0, 672.0, 152.0]],
                 "radii": [80.0, 70.0], "overlap": 40.0, "od": 41.0, "wall": 1.2}
 est("geom.exhaust.muffler.pipe", MUFFLER_PIPE, "mm", 15.0,
     "inlet pipe of BODY,MUFFLER 14310-32E21 (ref 9: the pipe is part of the body in the 163A drawing): slips over "
@@ -116,11 +116,11 @@ est("geom.exhaust.muffler.cover", {"s": [6.0, 255.0], "gap": 5.0, "t": 1.0, "ang
 est("geom.exhaust.muffler.mounts",
     [{"p": [-65.7, 870.0], "zf": 82.4, "on": "frame (seat rail / stay tab)"},
      {"p": [-101.9, 885.0], "zf": 85.9, "on": "frame (seat rail / stay tab)"},
-     {"p": [340.0, 590.0], "zf": 107.2, "on": "pillion_bracket_r"}],
+     {"p": [347.6, 589.3], "zf": 107.2, "on": "pillion_bracket_r"}],
     "mm", 6.0,
     "3 mounts (ref 15 bolt 8x30, 16 spacer 8.6x12x17.5, 17 cushion, 18 washer 8.5x28x1.5): two bolt heads with "
     "large washers at CGI (443, 590) and (410, 576) above the can top (bracket on the can, 163A drawing); the third "
-    "hidden behind the pillion footrest, placed on the RH pillion bracket (estimate, tol 20 on its position). zf = "
+    "hidden behind the pillion footrest, placed on the RH pillion bracket midway between its two bolts (330.6, 612.8) / (364.6, 565.7) of the built swingarm/chassis export (estimate, tol 20 on its position; was (340, 590), which put the bracket plate on a bolt head). zf = "
     "frame face the spacer seats on, read from the built frame export (outermost frame / bracket surface at p)",
     src="CGI", px_=[[443, 590], [410, 576]])
 est("geom.exhaust.muffler.cushion", {"od": 22.0, "groove_od": 16.0, "groove": [6.75, 10.75]}, "mm", 2.0,
@@ -132,11 +132,13 @@ est("geom.exhaust.joint", {"connector_id": 41.2, "connector_od": 46.0, "connecto
     "CONNECTOR,MUF 14771-32E00 (ref 13): split clamp band over the muffler-pipe inlet at the joint, pinch lug "
     "16 x 14 x 20 for BOLT 07120-0835A (ref 14, 8 x 35 from the part-number pattern); COVER,CONNECTOR CLAMP "
     "14782-32E01 (ref 19) half-shell over it, 2 screws ref 20 (163A drawing)", src="163A")
-est("geom.exhaust.oil_cooler_keepout", {"centre": [1015.0, 648.0, 115.0], "size": [120.0, 214.0, 50.0]}, "mm", 20.0,
-    "provisional keep-out for the oil cooler + guard (FIG.178A not modelled by any package yet): x 0.955-1.075, "
-    "y 0.541-0.755 from the CGI (cooler core + guard visible in front of the head), z 0.09-0.14 outboard of the "
-    "header's descending leg (the CGI shows the cooler covering it); used only by the X1 clearance check",
-    src="CGI", px_=[[1375, 600], [1485, 800]])
+est("geom.exhaust.oil_cooler_keepout", {"centre": [1027.5, 648.0, 115.0], "size": [111.0, 214.0, 50.0]}, "mm", 20.0,
+    "provisional keep-out for the oil cooler + guard (FIG.178A not modelled by any package yet): x 0.972-1.083 "
+    "(CGI: rear vertical bar of GUARD,OIL COOLER 16640-32E11 at u 1390-1395, core front edge u 1490; was 0.955-"
+    "1.075 before the 2026-12-17 re-read), y 0.541-0.755 (guard bottom tube v 890, core top v 695), z 0.09-0.14 "
+    "outboard of the header's descending leg (diagonal CGI 019: the descending leg emerges from BEHIND the cooler, "
+    "i.e. inboard of it); used only by the X1 clearance check",
+    src="CGI", px_=[[1392, 890], [1490, 695]])
 
 # ===================================================================== intake (FIG.130A / 155A / 421A)
 est("geom.intake.carb", {"length": 92.0, "body": [60.0, 84.0, 66.0], "top": {"od": 80.0, "h": 34.0, "flange": 6.0},
@@ -150,15 +152,18 @@ est("geom.intake.carb", {"length": 92.0, "body": [60.0, 84.0, 66.0], "top": {"od
     "under COVER,DIAPHRAGM (ref 5), float bowl 62 x 66 x 40 under the body (CGI: bowl u 1105-1170, v 745-800), "
     "throttle drum boss on the left (choke plunger and throttle-stop screw on the LEFT: OM p.3-3 D), TPS "
     "(ref 40) on the right (130A drawing)", src="CGI", px_=[[1100, 715], [1180, 800]])
-BOOT = {"corners": [[642.1, 666.2, 0.0], [606.0, 657.6, 0.0], [584.0, 670.0, -46.0], [548.0, 690.0, -55.0]],
-        "radii": [30.0, 30.0], "od_carb": 66.0, "od": 48.0, "wall": 3.0}
+BOOT = {"corners": [[664.5, 671.5, 0.0], [628.0, 661.0, 0.0], [604.0, 668.0, -46.0], [575.0, 676.0, -48.0],
+                    [548.0, 690.0, -55.0]],
+        "radii": [25.0, 30.0, 30.0], "od_carb": 66.0, "od": 44.0, "wall": 3.0}
 est("geom.intake.boot", BOOT, "mm", 12.0,
     "TUBE,OUTLET 13881-32E00 (ref 15, carb <-> cleaner box): from the carb inlet bell along the carb axis, then "
     "left around the rear shock (body |z| <= 25) between it and the LH main spar (free corridor r ~25 at z -50, "
     "y 660-720: CLR) to the cleaner-box throat; OD 48 in the corridor (oval in reality), 66 over the carb bell "
-    "(clamp ref 9 L:25)", src="CLR")
+    "(clamp ref 9 L:25). 2026-12-17 re-route: the boot moves left (z -46) ahead of the shock body front (x 591) "
+    "and runs the corridor between the shock (surface z > -25) and the LH spar (inner face z -71..-75) at OD 44 "
+    "(round stand-in for the oval OEM section; ~5 mm to the spar, CLR); first corner = carb bell minus the cuff", src="CLR")
 est("geom.intake.airbox", {"box": [[340.0, 548.0], [662.0, 822.0], [-94.0, -30.0]], "wall": 2.5, "fillet": 10.0,
-                           "throat": {"c": [548.0, 690.0, -55.0], "od": 46.0, "len": 12.0},
+                           "throat": {"c": [548.0, 690.0, -55.0], "od": 38.0, "len": 12.0},
                            "cap": {"c": [440.0, 745.0], "size": [176.0, 128.0], "t": 2.5, "r": 18.0},
                            "snorkel": {"base": [500.0, 822.0, -44.0], "size": [60.0, 28.0], "h": 34.0, "tilt": 25.0},
                            "drain": [360.0, 662.0, -62.0],

@@ -1087,7 +1087,7 @@
     "plug14_s": 304.0,
     "plug14_w": [
      -30.0,
-     10.0
+     30.0
     ]
    },
    "unit": "mm",
@@ -1095,7 +1095,7 @@
    "tol": 15.0,
    "source": {
     "doc": "SUZ-PC-M1-E24 FIG.103A",
-    "note": "103A ref 24 PLUG (OD:30) on the top-front of the cam housing (drawing: above the inspection cap), refs 18 PLUG (14x12) x2 with gaskets 19 on the housing's right side"
+    "note": "103A ref 24 PLUG (OD:30) on the top-front of the cam housing (drawing: above the inspection cap), refs 18 PLUG (14x12) x2 with gaskets 19 on the housing's right side. plug14_w front plug 10 -> 30 (2026-12-17, engine-internals kinematics check: at w 10 its 12 mm spigot reached into the cam-sprocket bolt-head sweep, r <= 20 about the cam axis; both plugs now >= 33 mm from the cam axis)"
    },
    "verified": false
   },
@@ -1215,7 +1215,7 @@
   "geom.engine.magneto_cover": {
    "value": {
     "r": 92.0,
-    "z_out": 138.0,
+    "z_out": 150.0,
     "lobe": [
      -62.0,
      126.0
@@ -1227,7 +1227,7 @@
    "tol": 12.0,
    "source": {
     "doc": "SUZ-PC-M1-E24 FIG.112A",
-    "note": "LH generator (magneto) cover 11351-32E01: dome on the crank axis around the rotor (~125) and starter clutch (73T); rear-upper lobe over the starter idle gears to the starter pinion (112A drawing); lobe centre in engine-local mm (from the crank). Lobe moved from (-55, 88) r 28 to (-62, 126) r 42 by task dr-engine-internals: the starter pinion on the motor axis (-66, 147) and the idle / torque-limiter gears between it and the 73T starter-clutch gear (geom.engine.int.starter) must lie under this cover"
+    "note": "LH generator (magneto) cover 11351-32E01: dome on the crank axis around the rotor (~125) and starter clutch (73T); rear-upper lobe over the starter idle gears to the starter pinion (112A drawing); lobe centre in engine-local mm (from the crank). Lobe moved from (-55, 88) r 28 to (-62, 126) r 42 by task dr-engine-internals: the starter pinion on the motor axis (-66, 147) and the idle / torque-limiter gears between it and the 73T starter-clutch gear (geom.engine.int.starter) must lie under this cover. z_out 138 -> 150 (task dr-engine-internals, kinematics check): the stator (inside the rotor cup) + its 6x30 bolts (303A ref 5) and the 14x43 rotor bolt head under the 36 mm plug need ~150 (engine_exterior.json engine.width_covers 0.36 +-0.04 also points wider than the old stack)"
    },
    "verified": false
   },

@@ -43,7 +43,7 @@ KEYS = {
     "fork_shaft_a_len": "gearbox.shift_fork_shaft.length_a", "fork_shaft_b_len": "gearbox.shift_fork_shaft.length_b",
     "starter_motor": "geom.engine.starter", "filter_centre": "geom.engine.oil_filter_cap.centre",
     "case_half_width": "geom.engine.case.half_width", "case_wall": "geom.engine.case.wall",
-    "cam_tunnel": "geom.engine.cam_tunnel",
+    "cam_tunnel": "geom.engine.cam_tunnel", "head_bolt_pos": "geom.engine.head_bolt.pos",
     "int_crank": "geom.engine.int.crank", "int_zstack": "geom.engine.int.zstack", "int_conrod": "geom.engine.int.conrod",
     "int_piston": "geom.engine.int.piston", "int_chamber": "geom.engine.int.chamber",
     "int_valves": "geom.engine.int.valves", "int_springs": "geom.engine.int.springs", "int_cam": "geom.engine.int.cam",

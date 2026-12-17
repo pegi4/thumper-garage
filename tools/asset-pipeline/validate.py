@@ -51,13 +51,16 @@ Checks file format (`checks/<bike>.json`):
       measure "chord": tessellation chord error (mm) of a vertex ring ("r", default outermost) about `axis`
       measure "pcd":   2 x mean distance of the GPU-instance origins of `node` from the axis through the centre
       measure "teeth" / "sprocket_pitch_dia" (DR650SE rear wheel, D1; additive): about `axis` through the
-               centre, "teeth" counts the angular clusters of tip vertices (r >= r_max - 0.3 mm);
+               centre, "teeth" counts the angular clusters of tip vertices (r >= r_max - 0.3 mm; clusters split
+               at angular gaps > "gapDeg", default 2, tip band "tipBandMm" default 0.3 - small sprockets have wide,
+               coarsely tessellated tip lands: widen both);
                "sprocket_pitch_dia" fits a circle to the vertices of each tooth valley (r <= r_root + 2 mm,
                the roller seating arc, centred on the pitch circle) and returns 2 x mean centre radius
       "frameNode" (with od / id, additive): vertices and centre are expressed in that node's LOCAL frame
                before the band / rband / axis selection (bores of parts mounted at an angle, e.g. a rear
                master cylinder whose bore runs along its own local Y)
       "field": component of a structured param record ({"d", "D", "B"} of a bearing / seal record)
+      "minMm": one-sided floor: pass iff the measure >= minMm (X1 clearances from clearance_report.py)
       "thresholdMm": acceptance threshold that replaces the tolerance class (MODELING-PLAN 6 W/B rows);
                an `estimated` param keeps max(thresholdMm, its tol)
     Swingarm / linkage / shock extensions (DR650SE swingarm_shock, additive):
@@ -398,7 +401,8 @@ def _sprocket_measure(model, spec):
     r = np.sqrt((d ** 2).sum(1))
     size = float((pts.max(0) - pts.min(0)).max())
     if spec["measure"] == "teeth":
-        return float(len(_angle_clusters(d[r >= r.max() - 0.3]))), exact, size
+        band = float(spec.get("tipBandMm", 0.3))
+        return float(len(_angle_clusters(d[r >= r.max() - band], float(spec.get("gapDeg", 2.0))))), exact, size
     r_root = float(r[r > 0.8 * r.max()].min())                     # valley bottom (bore / bolt holes excluded)
     sel = d[(r >= r_root - 0.01) & (r <= r_root + 2.0)]
     cr = []
@@ -911,6 +915,12 @@ def check_dims(rep, model, raw, checks, params, catalog_qty=None):
             continue
         except ValueError as e:
             rep.add(cid, "fail", f"measure failed: {e}")
+            continue
+        if spec.get("minMm") is not None:           # one-sided floor (X1 clearances, additive 2026-12-17)
+            lo = float(spec["minMm"])
+            rep.add(cid, "pass" if float(val) >= lo - 1e-9 else "fail", spec.get("note"), measured_mm=round(float(val), 3),
+                    expected_mm=f">= {lo:g}", delta_mm=round(float(val) - lo, 3), threshold_mm=0.0, tag=rec.get("tag"),
+                    exact=exact, param=spec.get("param") if isinstance(spec.get("param"), str) else "inline")
             continue
         if rec.get("unit") in ("count", "pcs", "spokes", "teeth"):
             want = int(round(float(rec["v"])))

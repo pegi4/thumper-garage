@@ -119,28 +119,28 @@
      -59.0
     ],
     "pump_train": [
-     79.0,
-     83.0
+     81.5,
+     85.5
     ],
     "primary": [
-     83.5,
-     95.5
+     86.0,
+     96.0
     ],
     "ring_nut_l": [
      -84.0,
      -78.5
     ],
     "starter_gear": [
-     -96.0,
-     -85.0
+     -94.5,
+     -84.5
     ],
     "starter_clutch": [
-     -103.0,
-     -96.5
+     -111.0,
+     -95.0
     ],
     "rotor": [
      -131.0,
-     -103.0
+     -111.0
     ]
    },
    "unit": "mm",
@@ -148,7 +148,7 @@
    "tol": 3.0,
    "source": {
     "doc": "SM96-09",
-    "note": "lateral (app z) stack along the crank, RH = +z: SM 3-43 order on the RH shaft = web, balancer drive gear, cam drive sprocket (integral, inside the case), RH main bearing 40x80x18 (case face z 78 = geom.engine.case.half_width), primary drive gear outboard under the clutch cover; LH = web, LH main bearing 45x85x19, ring nut, starter clutch gear 73T on its needle bearing, starter clutch on the back of the generator rotor (SM 3-12 / 3-34)"
+    "note": "lateral (app z) stack along the crank, RH = +z: SM 3-43 order on the RH shaft = web, balancer drive gear, cam drive sprocket (integral, inside the case), RH main bearing 40x80x18 (case face z 78 = geom.engine.case.half_width), primary drive gear outboard under the clutch cover (behind the 22x32x3 thrust washer + 20T pump-drive plane of the clutch); LH = web, LH main bearing 45x85x19, ring nut, starter clutch gear 73T on its 31x39x17.8 needle bearing, starter clutch (one-way clutch, 6 x BOLT 8X20 through the rotor back: body ~ 20 - rotor plate 4 = 16 thick) on the back of the generator rotor (SM 3-12 / 3-34)"
    },
    "verified": false
   },
@@ -244,11 +244,11 @@
   "geom.engine.int.springs": {
    "value": {
     "outer_od": 28.0,
-    "outer_wire": 3.4,
+    "outer_wire": 3.3,
     "inner_od": 19.5,
-    "inner_wire": 2.5,
-    "outer_coils": 5.5,
-    "inner_coils": 7.0,
+    "inner_wire": 2.4,
+    "outer_coils": 5.0,
+    "inner_coils": 6.5,
     "seat_t": 1.0,
     "seat_od": 30.0,
     "retainer_od": 28.5,
@@ -266,19 +266,19 @@
    "tol": 1.5,
    "source": {
     "doc": "SUZ-PC-M1-E24 FIG.126A",
-    "note": "valve spring set 12920-32E00 (outer + inner), spring seat 12933, retainer 12931, cotters 12932, guide 11115, stem seal 5.5x11x8.2 (SM): coil / wire diameters not published; installed lengths are the SM test lengths (outer 31.0, inner 27.5 mm, engine_internals / service-data valves_guides_springs)"
+    "note": "valve spring set 12920-32E00 (outer + inner), spring seat 12933, retainer 12931, cotters 12932, guide 11115, stem seal 5.5x11x8.2 (SM): coil / wire diameters not published; installed lengths are the SM test lengths (outer 31.0, inner 27.5 mm, engine_internals / service-data valves_guides_springs); wire / coil counts chosen so the springs do not coil-bind at the 8.0 mm intake lift (solid height = wire x (coils + 1) < installed length - lift)"
    },
    "verified": false
   },
   "geom.engine.int.cam": {
    "value": {
     "lobe_in_z": [
-     2.0,
-     14.0
+     1.0,
+     10.2
     ],
     "lobe_ex_z": [
-     -14.0,
-     -2.0
+     -10.2,
+     -1.0
     ],
     "journal_l_z": [
      -46.0,
@@ -306,7 +306,7 @@
    "tol": 3.0,
    "source": {
     "doc": "SUZ-PC-M1-E24 FIG.126A",
-    "note": "camshaft 12710-32E01: lobe / journal stations along z (SM: journals right & centre 22, left 17.5; sprocket 38T bolted to a flange at the RH end in the chain plane), sprocket tooth thickness, clearance-ramp length (crank deg) over which the lobe takes up the SM tappet clearance before IVO / EVO and after IVC / EVC"
+    "note": "camshaft 12710-32E01: lobe / journal stations along z (SM: journals right & centre 22, left 17.5; sprocket 38T bolted to a flange at the RH end in the chain plane), sprocket tooth thickness, clearance-ramp length (crank deg) over which the lobe takes up the SM tappet clearance before IVO / EVO and after IVC / EVC; lobes 9.2 wide at z 1..10.2 / -10.2..-1 so the nose sweep (base r + lift ~21 mm) clears the inner edge of the neighbouring valve springs (kinematics check, task dr-engine-internals: 10 wide at z 1..11 touched spring 4 by 0.3 mm at theta 680)"
    },
    "verified": false
   },
@@ -327,8 +327,8 @@
     "boss_r": 9.5,
     "boss_clear": 1.5,
     "rh_boss_z": [
-     43.0,
-     49.0
+     40.0,
+     46.0
     ],
     "screw_d": 6.0,
     "screw_l": 24.0,
@@ -340,7 +340,7 @@
    "tol": 4.0,
    "source": {
     "doc": "SUZ-PC-M1-E24 FIG.126A",
-    "note": "rocker arms 12840 / 12850 (forked: one slipper pad on the lobe, two tappet screws 12842 + nuts 12843 on the two valves of a side) on shafts 12861 / 12871 (SM OD 11.98) in the cam housing: tip arm length (pivot to the screw ball, perpendicular to the valve axis so the ball rolls across the stem tip), slipper pad and screw-ball radii, boss radius around the shaft and its clearance to the lobe nose (sets the pivot distance from the cam axis), RH end boss of the shafts (inboard of the cam sprocket)"
+    "note": "rocker arms 12840 / 12850 (forked: one slipper pad on the lobe, two tappet screws 12842 + nuts 12843 on the two valves of a side) on shafts 12861 / 12871 (SM OD 11.98) in the cam housing: tip arm length (pivot to the screw ball, perpendicular to the valve axis so the ball rolls across the stem tip), slipper pad and screw-ball radii, boss radius around the shaft and its clearance to the lobe nose (sets the pivot distance from the cam axis), RH end boss of the shafts (inboard of the cam sprocket; z 43-49 -> 40-46 2026-12-17: the 6x115 head bolts at z 50 ran through the shaft ends, kinematics check)"
    },
    "verified": false
   },
@@ -396,14 +396,14 @@
   "geom.engine.int.clutch": {
    "value": {
     "pump_gear_z": [
-     79.0,
-     83.0
+     81.5,
+     85.5
     ],
     "driven_z": [
-     83.5,
-     95.5
+     86.0,
+     96.0
     ],
-    "basket_floor_t": 3.0,
+    "basket_floor_t": 2.5,
     "basket_r": 72.0,
     "basket_wall": 3.5,
     "plate_od": 132.0,
@@ -411,21 +411,22 @@
     "steel_od": 126.0,
     "steel_id": 98.0,
     "hub_od": 96.0,
-    "hub_id": 40.0,
-    "pressure_t": 5.0,
+    "hub_id": 22.0,
+    "pressure_t": 3.5,
     "spring_r": 30.0,
     "spring_od": 18.0,
     "spring_wire": 3.2,
-    "spring_len": 22.0,
+    "spring_len": 14.0,
     "cup_h": 7.0,
-    "rack_d": 8.0
+    "rack_d": 10.0,
+    "spacer_od": 28.0
    },
    "unit": "mm",
    "tag": "estimated",
    "tol": 3.0,
    "source": {
     "doc": "SUZ-PC-M1-E24 FIG.201A",
-    "note": "clutch 201A: primary driven gear assy 61T + 20T oil-pump drive gear on its back (SM 7-31 'NT:61/20'), basket, sleeve hub, 8 drive plates (SM 3.0) + 7 driven No.1 (1.6) + 1 driven No.2 (2.0), wave washer seat + stopper ring + judder washer 117 x 132.5 x 1.2 (PC/SM), pressure disc, 4 springs on 6x16 bolts (SM), release rack through the hub (rack-and-pinion push release, SM): radii / widths not published; plate OD from the judder washer OD 132.5"
+    "note": "clutch 201A: primary driven gear assy 61T + 20T oil-pump drive gear on its back (SM 7-31 'NT:61/20'), basket, sleeve hub, 8 drive plates (SM 3.0) + 7 driven No.1 (1.6) + 1 driven No.2 (2.0), wave washer seat + stopper ring + judder washer 117 x 132.5 x 1.2 (PC/SM), pressure disc, 4 springs on 6x16 bolts (SM), release rack through the hub (rack-and-pinion push release, SM): radii / widths not published; plate OD from the judder washer OD 132.5; hub bore = the 22 mm input-shaft spline (shaft d at the RH bearing 22x56x16); primary-driven spacer OD 28 (the 20T pump-drive gear root circle at module 2 is 35); installed (not free) clutch-spring length"
    },
    "verified": false
   },
@@ -516,7 +517,7 @@
     "fork_shaft_d": 12.0,
     "groove_depth": 4.0,
     "fork_boss_r": 9.0,
-    "fork_boss_h": 16.0,
+    "fork_boss_h": 11.0,
     "fork_arm_w": 8.0,
     "pin_d": 6.0,
     "cam_gear_z": [
@@ -543,13 +544,13 @@
    "tol": 12.0,
    "source": {
     "doc": "SUZ-PC-M1-E24 FIG.212A",
-    "note": "gearshift 212A: gearshift cam (drum) axis under the gearshift cover (geom.engine.gear_shift_cover centre (-120, -95), SM 3-13: cam driven gear removed under that cover), forks No.1/No.2 (output shifters) on the L95 shaft, No.3 (input 3rd-drive shifter) on the L75 shaft (PC lengths; shaft positions chosen so the No.3 pin passes the L95 shaft and every gear tip with >= 4 mm), drum groove depth, fork boss / arm / pin sizes, gearshift shaft through the case to the LH pedal spline, cam stopper lever"
+    "note": "gearshift 212A: gearshift cam (drum) axis under the gearshift cover (geom.engine.gear_shift_cover centre (-120, -95), SM 3-13: cam driven gear removed under that cover), forks No.1/No.2 (output shifters) on the L95 shaft, No.3 (input 3rd-drive shifter) on the L75 shaft (PC lengths; shaft positions chosen so the No.3 pin passes the L95 shaft and every gear tip with >= 4 mm), drum groove depth, fork boss / arm / pin sizes, gearshift shaft through the case to the LH pedal spline, cam stopper lever (fork boss height 16 -> 11 2026-12-17: a 16 mm boss on the out4 collar reached into the 2nd driven gear's face band, kinematics check)"
    },
    "verified": false
   },
   "geom.engine.int.oil_pump": {
    "value": {
-    "module": 1.5,
+    "module": 2.0,
     "idle_angle_deg": -60.0,
     "pump_angle_deg": -90.0,
     "body_od": 50.0,
@@ -560,10 +561,10 @@
     "gear_t": 4.0,
     "filter_od": 56.0,
     "filter_h": 24.0,
-    "filter_z0": 105.0,
+    "filter_z0": 107.0,
     "strainer": [
      -40.0,
-     -126.0
+     -123.5
     ],
     "strainer_size": [
      60.0,
@@ -578,7 +579,7 @@
    "tol": 4.0,
    "source": {
     "doc": "SUZ-PC-M1-E24 FIG.170A",
-    "note": "oil pump 170A behind the clutch (SM 3-14: idle gear + pump driven gear off with circlips, then the pump screws): gear train 20T on the primary driven gear -> 30T drive (idle) gear -> 15T pump driven gear (SM 7-30 ratio 1.633 = 61/28 x 30/20 x 15/30), module, directions of the idle and pump axes from the previous gear (deg from +x), trochoid pump body pocketed in the RH case face; oil filter 16510-37450 in the clutch-cover boss under the filter cap (geom.engine.oil_filter_cap); sump strainer 16520 (x, y centre and size)"
+    "note": "oil pump 170A behind the clutch (SM 3-14: idle gear + pump driven gear off with circlips, then the pump screws): gear train 20T on the primary driven gear -> 30T drive (idle) gear -> 15T pump driven gear (SM 7-30 ratio 1.633 = 61/28 x 30/20 x 15/30), module (2.0: the 20T gear on the back of the primary driven gear must clear its 28 mm spacer bore), directions of the idle and pump axes from the previous gear (deg from +x), trochoid pump body pocketed in the RH case face (strainer y -126 -> -123.5 2026-12-17: clear of the drain plug tip, kinematics check); oil filter 16510-37450 in the clutch-cover boss under the filter cap (geom.engine.oil_filter_cap), its inner end outboard of the crank's primary-drive nut; sump strainer 16520 (x, y centre and size)"
    },
    "verified": false
   },
@@ -593,12 +594,12 @@
     "module_limiter_big": 1.0,
     "pinion": 10,
     "idle_z": [
-     -96.0,
+     -94.5,
      -79.5
     ],
     "idle_planes": {
      "a": [
-      -96.0,
+      -94.5,
       -85.0
      ],
      "b": [

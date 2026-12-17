@@ -52,6 +52,9 @@ def main(argv=None):
     ap.add_argument("--manifest")
     ap.add_argument("--keypoints")
     ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--script", help="Blender assembler (default blender/<bike>_engine_exterior.py); the exhaust / "
+                    "intake / drivetrain packages pass blender/<bike>_<pkg>.py")
+    ap.add_argument("--name", default="engine", help="output tag: <out>/<name>_overlay.json, overlay_*_<name>.png")
     a = ap.parse_args(argv)
     b = a.bike
     out = a.out or os.path.join(REPO, "build", "review", f"{b}_engine_exterior", "overlay")
@@ -72,21 +75,22 @@ def main(argv=None):
 
     masks = kp["masks"]                                    # {name: [node, ...] | null (whole package)}
     pngs = {k: os.path.join(out, f"mask_{k}.png") for k in masks}
-    all_png = os.path.join(out, "render_engine_all.png")
+    nm = a.name
+    all_png = os.path.join(out, f"render_{nm}_all.png")
     if not a.no_render:
         ovs = [{"axlesPx": [ra_px, fa_px], "size": [W, H], "out": pngs[k], "only": v, "flat": True}
                for k, v in masks.items()]
         ovs.append({"axlesPx": [ra_px, fa_px], "size": [W, H], "out": all_png})
         ovj = os.path.join(out, "overlay_request.json")
         json.dump(ovs, open(ovj, "w"), indent=1)
-        cmd = [BLENDER, "-b", "--factory-startup", "--python", os.path.join(HERE, f"{b}_engine_exterior.py"), "--",
-               man_path, os.path.join(out, "engine_overlay.raw.glb"), "-", ovj]
+        cmd = [BLENDER, "-b", "--factory-startup", "--python", a.script or os.path.join(HERE, f"{b}_engine_exterior.py"), "--",
+               man_path, os.path.join(out, f"{nm}_overlay.raw.glb"), "-", ovj]
         r = subprocess.run(cmd, capture_output=True, text=True)
         print("\n".join(ln for ln in r.stdout.splitlines() if ln.startswith("[assemble]") or "Error" in ln))
         if r.returncode != 0 or not all(os.path.isfile(p) for p in pngs.values()):
             print(r.stdout[-3000:], r.stderr[-3000:])
             raise SystemExit("blender overlay render failed")
-    tilt = math.radians(float(man["layout"]["tiltDeg"]))
+    tilt = math.radians(float(man["layout"].get("tiltDeg", 0.0)))
     ax_px = (math.sin(tilt), -math.cos(tilt))              # bore axis (up the cylinder) in image pixels
     mk = {}
     for k in masks:
@@ -177,10 +181,10 @@ def main(argv=None):
     for src, tag in ((outline, "outline"), (comp, "ghost")):
         c = src.crop(box)
         c = c.resize((c.size[0] * 2, c.size[1] * 2), Image.LANCZOS)
-        c.convert("RGB").save(os.path.join(out, f"overlay_{tag}_engine.png"))
+        c.convert("RGB").save(os.path.join(out, f"overlay_{tag}_{nm}.png"))
     rep = {"bike": b, "image": img["file"], "manifest": os.path.relpath(man_path, REPO),
            "keypoints": os.path.relpath(kp_path, REPO), "summary": summary, "edges": res_edges, "points": res_pts}
-    json.dump(rep, open(os.path.join(out, "engine_overlay.json"), "w"), indent=1)
+    json.dump(rep, open(os.path.join(out, f"{nm}_overlay.json"), "w"), indent=1)
     for r in res_edges:
         print(f"[overlay] edge {r['id']:20s} {r['mask']:7s} {r.get('residualPx')!s:>7} px  {r.get('residualMm')!s:>6} mm")
     for r in res_pts:
