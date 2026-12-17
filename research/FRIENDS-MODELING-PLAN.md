@@ -7,6 +7,7 @@ Written by the `friends-modeling-plan` task on 2026-12-17.
 - Husqvarna SM 610 i.e. (MY2007-09)
 - BMW F 900 XR (K84, MY2020 on)
 - Yamaha FZ6-S Fazer S1 (2004-07; target 2005 5VX6)
+- Added later: Husqvarna Vitpilen 401 (Gen 1 2018-23, Gen 2 2024 on). It has its own section, §12, appended by the `verify-vitpilen401` task on 2026-12-17.
 
 **Inputs read for this plan**
 - The bike folders, after their verification passes: `research/<bike>/{SOURCES,MODELING-SHEET,VERIFICATION}.md` and the JSON files.
@@ -24,6 +25,7 @@ This task changed nothing under `src/`, `tools/` or `research/tomos/`. Everythin
 | `sm610ie` | Husqvarna SM 610 i.e. |
 | `f900xr` | BMW F 900 XR |
 | `fz6s` | Yamaha FZ6-S Fazer S1 |
+| `vit401` (`vit401g1` / `vit401g2`) | Husqvarna Vitpilen 401, Gen 1 / Gen 2 (§12) |
 
 ---
 
@@ -575,3 +577,220 @@ Value per bike:
 | FR | Ride: road and supermoto track sections, tyre families, ABS, per-bike tuning | 6-9 |
 
 A milestone is accepted only when every applicable check in §6 passes, or has an explicit waiver tied to a gap in §10.1. This is the same rule as `MODELING-PLAN.md` §9.
+
+---
+
+## 12. Husqvarna Vitpilen 401 (`vit401`): added after the first four
+
+Added by the `verify-vitpilen401` task on 2026-12-17, after the adversarial pass on `research/husqvarna-vitpilen401/`. Read that folder's `VERIFICATION.md` first.
+
+This section follows the §3 layout. The plan's §0-§11 are unchanged: the Vitpilen's work packages, checks and milestone below are proposals that add to them.
+
+**Two generations, two sub-trees.** They share bore 89 mm, valve heads, the six gearbox pairs and the 520 × 118 chain. Almost everything else differs, so build them as two sub-trees of one bike.
+
+| | Gen 1 (`vit401g1`) | Gen 2 (`vit401g2`) |
+|---|---|---|
+| Years | MY2018-2023 | MY2024 on |
+| Engine | 373 cc, 89 × 60 | 399 cc, 89 × 64 |
+| Primary drive | 30:80 | 33:86 |
+| Final drive | 15/45 | **14/43** (corrected by verification, see below) |
+| Wheels | beige-gray anodised spoked wheels, tubes | black cast 6-spoke wheels |
+| Front disc | left | right |
+| Silencer | can behind the right footrest | under-engine box, outlet on the right, no end can |
+| Handlebar | clip-ons (93802001000 / 93802001100) | one-piece handlebar A61702101000 (PC) |
+
+**Generation traps** (`VERIFICATION.md` §4):
+- KTM 390 Duke data must not be copied in as Vitpilen data.
+- Svartpilen 401 rows must not be used either. The Svartpilen has a tubular bar and different colours, even though the frame and engine are shared.
+- Gen 1 website tables (WEB21/23) wrongly print "cast aluminium wheels" and a steel tapered bar. The fiche shows clip-ons 93802001000 / 93802001100, and photos show spoked wheels.
+
+### 12.1 Documented vs estimated
+
+Values are Gen 1 / Gen 2. Abbreviations: OM = owner's manual, BA26 = 2026 owner's manual, PC = parts catalogue (dealer fiche), MF24 = media file 2024, WEB = official website, RDW = Dutch type-approval open data, DER = derived, E-photo = estimated from photos.
+
+| Domain | Documented (source) | Estimated (tol) | Missing |
+|---|---|---|---|
+| Vehicle | WB 1357 (±15.5 adj.) / 1368 (OM; RDW 136 / 137 cm). L / W / H 2060 / 770 (790 on approval *00) / 1040 and 2080 / 820 / 1050 (RDW). Seat 835 / 820. Clearance 170 (2018-19), 145 (2020-23) / 180 (WEB25). Tank 9.5 / 13 l. Dry 148 (2018-19), 151 (2020-23) / 159.37 (OM), 154.5 (WEB) | — | CG height |
+| Steering | Head angle 65° / 66° (OM) | Gen 1 trail ≈ 100 ± 8 (DER from "X=33 mm" in the PC lower clamp, read as the fork offset); Gen 2 trail 95 (secondary) | clamp offset (Gen 2), fork spacing |
+| Frame | Chrome-moly tubular trellis, powder-coated (WEB); bolt-on subframe, extended for 2020 (PC, photos); fiche frame diagrams for all 3 catalogues | tube layout and ODs from photo + fiche (±5 mm OD, ±20 mm nodes) | frame drawing, pivot coordinates |
+| Wheels / tyres | Gen 1: 36 spokes per wheel (front M5/4.37/169; rear M5/4.37 at 170 and 182), 17" rims, bearings 6202-2RSH/C3 (PC), beige-gray JAA rims; Excel rim alternative on MY22. Gen 2: cast 6-spoke 3.00×17 / 4.00×17 (MF24, WEB25; rim widths not in the OM). Tyres 110/70-17 + 150/60-17 (M5 / Power 6) (OM) | Gen 1 rim widths 3.00 / 4.00 (from the Svartpilen sibling, `estimated`); spoke section of the cast wheel (photo) | Gen 1 rim widths in an OEM table |
+| Brakes | Front 320 radial 4-piston, LEFT / RIGHT (OM, PC, MF24); rear 230 / 240; ABS | caliper bodies (photo) | **Gen 2 rear caliper: single-pot (OM) vs twin-piston (MF24, WEB25)**: model it from the photo |
+| Suspension | WP 43 USD, length 744 / 753, travel 142 / 150 (OM, PC); shock eye-to-eye 304 / 326; rear travel 150 (2018-19) / 142 (2020-23) / 150 (Gen 2) (OM); direct-mount shock, no linkage (the fiches have only the shock-absorber and swing-arm assemblies); Gen 2 shock off-centre (MF24) | Gen 2 offset side (photo: visible from the right) | shock top-mount coordinates |
+| Swingarm | Cast aluminium, black on the bike; Gen 1 shaft L 299 (PC); Gen 2 new design curved round the silencer box (WEB25). The PC name "D-390 EL ORG" on 96304030000C1 is KTM naming, not the finish | section and outline (photo ±15 mm) | drawing |
+| Engine | 373 / 399 cc; CR 12.6 / 12.59; DOHC 4V with finger followers ("cam levers"), chain drive; IN 36 / EX 29; lash 0.10-0.15 / 0.15-0.20; balancer shaft; ratios 32/12, 26/14, 27/19, 24/21, 22/23, 21/25; idle 1680 / 1600; 32 kW (31 kW Euro 4) @ 9000 / 33 kW @ 8500 (RDW rated rpm), 37 / 39 Nm; throttle body 46 RBW (Bosch / Dell'Orto); Gen 2 plasma-coated cylinder (OM, PC, MF24, WEB, RDW) | rod 115 ± 10; cam timing ±10°; lift ±1 mm; redline 9500 ± 500; limiter 10 200 / 10 400 ± 300 (end of the dyno pull); crank centre (0.73, 0.35) / (0.71, 0.37) ± 0.03 | cylinder tilt (photo), cam data, rod length |
+| Exhaust | Gen 1 2018-19: header → separate cat can → under-engine premuffler → short brushed can, right; Ø54 / Ø60 clamps (PC). Gen 1 2020-23: integrated cat, black can 28605083033. Gen 2: header with cat and 2 O2 sensors → one-piece under-engine box, matt-black cover, outlet low right (PC, MF24 pdf p.10) | outlet (−0.047, 0.481, +0.15) / (0.354, 0.234, +0.12) ± 0.035 (z EST); can 0.34 × Ø0.088; Gen 1 premuffler x 0.42-0.97; Gen 2 box x 0.29-0.61; header OD 38-45 | header OD and length, box volumes |
+| Intake | Gen 1 airbox under the tank cover (filter 93006015000, snorkel 28506040000); Gen 2 front intake duct (PC 96306040000, MF24) | airbox envelope from the fiche diagram and photos (±20 mm) | airbox volume and drawing |
+| Bodywork | fiche tank/seat, fenders/mask and side-cover diagrams for all 3 catalogues; press and studio photos both sides (references/overlay_gen1_MY2020/MY2022, overlay_gen2_MY2025 with a 100 mm grid) | all surfaces photo-fitted (±10 mm on silhouettes) | — |
+
+Research size: 2,681 fiche rows across 129 assemblies in 3 catalogues (MY2018, MY2020, MY2024), with 1,729 unique part numbers. Dimensions has 1,107 entries (1,041 verified). Service data has 512 rows (276 verified true).
+
+**Hard points** (project frame; Gen 1 / Gen 2):
+- Rear axle (0, 0.306).
+- Front axle (1.357, 0.293) / (1.368, 0.293). Steering axis from 65° / 66° plus trail (DER).
+- Headlight centre (1.217, 0.868) / (1.261, 0.890).
+- Tank crest (0.879, 0.950) / (0.884, 0.960).
+- Seat low point: use the OM heights, 0.835 / 0.820. The photo reads about 35 mm higher, at x 0.483 / 0.349.
+- Right engine cover centre (0.732, 0.348) / (0.714, 0.366).
+- Exhaust outlet as in the synth proposal (§12.4).
+- Countershaft-to-axle distance (DER from 118 links): Gen 1 with 15/45, Gen 2 with 14/43. Gen 2 must not reuse the Gen 1 value.
+
+**Sides**
+- LEFT: chain, gear lever, alternator cover (bronze), and the Gen 1 front disc and caliper.
+- RIGHT: silencer or outlet (both generations), clutch cover (bronze, Husqvarna logo), rear brake pedal and rear disc, the Gen 2 front disc and caliper, and the Gen 2 shock (visible from the right).
+- The ABS modulator position is not determined.
+
+**Risks**
+- The Gen 2 final drive is a printed conflict. OM24, OM24US, OM25 and OMS24 print 15:45. BA26 (pdf p.134) and both MY2024 fiches print 14:43. Use 14:43, keep 15:45 as `previousValue`, and ask the owner to count the teeth.
+- The Gen 2 rear caliper is a source conflict (see the table).
+- There is no side-view drawing. All coordinates come from photo overlays (±40 mm), and lateral (z) positions are estimated everywhere.
+
+### 12.2 Reusable generators (adds a column to §4.1)
+
+| Generator | Vitpilen 401 | Notes |
+|---|---|---|
+| `wheel.py`, `lacing.py` | ✓ Gen 1 | 36 spokes, 17" front and rear, Akront and Excel rim variants |
+| `cast_wheel.py` (built in F3) | ✎ Gen 2 | 6 spokes; 3.00 / 4.00 × 17 |
+| floating disc (F1) | ✓ | 320 front; rear 230 / 240 |
+| `caliper_fixed4` radial (F1) | ✓ | mirror for Gen 2 (right side) |
+| `rear_caliper.py` | ✓ | Gen 2 piston count unresolved |
+| `fork_usd.py` (F1) | ✎ | 43 mm, 744 / 753 long |
+| `triple_clamp.py` + `handlebar.py` | ✎ | Gen 1 clip-on halves on their own clamps (new small part); Gen 2 one-piece bar A61702101000 |
+| `shock.py` + direct-mount mode (F3) | ✓ / ✎ | Gen 2 shock off-centre |
+| `swingarm_cast.py` (F4) | ✎ | Gen 1 straight; Gen 2 curved for the silencer box |
+| `frame_tubes.py` / `frame_fittings.py` | ✎ | **trellis mode**: short straight tubes between nodes, plus a bolt-on subframe; the first trellis in the project |
+| `engine_case.py` + `engine_cylinder_liquid` (F1) | ✎ | single cylinder, bore 89, forward tilt from the photo |
+| `head_dohc` (F2) | ✎ | finger-follower mode (shared with the F 900 XR), 1 cylinder |
+| `radiator.py` (F1) | ✎ | one radiator per fiche (qty 1) with left and right cowlings (Gen 1 2853503100030A / 2853503200030A); Gen 2 adds CCB side covers and the fan listed in the PC |
+| `exhaust_route` / `exhaust_parts` | ✎ | **under-engine box mode** (Gen 1 premuffler plus can; Gen 2 box with a low outlet). Reuse it for the FZ6 underseat box shell |
+| `intake_parts` throttle-body mode | ✓ | 46 mm RBW |
+| `drive_parts` + runtime chain | ✓ | 520 × 118, 15/45 or 14/43 |
+| bodywork workflow (DR650SE M3) | ✎ | round headlight + mask, tank covers / spoilers (Gen 1 tank spoilers, Gen 2 side covers + centre spoiler), seat cowl, short tail |
+| `tyre.py` road radial (F1) | ✓ | M5 / Power 6, 110/70 + 150/60 |
+| ISO/DIN `std_parts` | ✓ | fiche J-series and 0-series fasteners |
+
+**New work, specific to this bike:**
+- The trellis frame mode.
+- The under-engine box exhaust mode.
+- The clip-on set.
+
+Everything else is reused or re-parameterised from F1-F4.
+
+### 12.3 Position in the build order and effort
+
+- **Proposed package: F5, Vitpilen 401.**
+  - Gen 1 first, at 14-20 agent-days.
+  - Gen 2 as a sub-tree, at 6-9 agent-days more.
+  - Gates: all applicable §6 checks, plus V1-V4 per generation. G7 ≤ 20 mm, because the coordinates come from photos at ±40 mm.
+- **Proposed position: after F2 (SX 125).** If F1-F4 run in order, Gen 1 can start once F1 (USD fork, radial caliper, floating disc, liquid cylinder, radiator, throttle body, road tyre, spoked 17") and F2 (`head_dohc`) are done. Gen 2 also needs `cast_wheel` and the direct-mount mode from F3, so it should follow F3. That makes it third (Gen 1) and fourth (Gen 2), ahead of or alongside the F 900 XR.
+  - Alternative if the owner puts it first: build `head_dohc`, `cast_wheel` and the direct-mount mode inside F5 instead, at about +6-8 agent-days.
+- **Prerequisite:** DR650SE M3 bodywork (BW1-BW3) and variants (V1-V4), as for every friend's bike (§5.1). The Vitpilen is **look-led**. Its tank covers, headlight mask and tail are the bike's identity, so bodywork quality decides acceptance.
+- **Sound (S1b, 1-2 agent-days):** this can be done now, before any geometry. See §12.4.
+- **Milestone (adds to §11):** FM5, Vitpilen 401 complete: both generations, 4 schemes, exhaust variants and the Akrapovič option. 20-29 agent-days.
+
+### 12.4 Sound: single-cylinder parameters ready to voice
+
+The parameters are in `husqvarna-vitpilen401/sound-exhaust.json` → `synthParamsProposal.vit401g1` / `.vit401g2`. They use the `BIKE_ENGINES` field names from `src/audio/physical/bikes.js`, and every field carries a tag. Enter them as `soundOnly` entries, like `sx125` and `sm610`, and calibrate `cal.*` in the Engine Lab. The current single-cylinder core voices them with no new code.
+
+| Field | `vit401g1` | `vit401g2` | Tag |
+|---|---|---|---|
+| bore / stroke / cr | 89 / 60 / 12.6 | 89 / 64 / 12.59 | OEM manual, verified |
+| rod | 115 | 115 | estimated ±10 |
+| valves | 2 + 2, dIn 36, dEx 29, lift 9 / 8, lash 0.125 / 0.175 | same | heads and lash OEM; lift estimated ±1 |
+| timing ivo / ivc / evo / evc | 15 / 50 / 50 / 15 | same | estimated ±10° |
+| idle / redline / limiter | 1680 / 9500 / 10 200 | 1600 / 9500 / 10 400 | idle OEM; others estimated (dyno pull ends) |
+| throttle | rbw, 46 mm | rbw, 46 mm (Dell'Orto) | OEM brochure + fiche |
+| J / mRec | 0.012 / 0.40 | 0.012 / 0.42 | estimated ±40 % / ±25 % |
+| primaryTeeth / ratio | [30, 80] / 2.6667 | [33, 86] / 2.6061 | OEM manual |
+| balanceShafts / decomp / cooling | 1 / 'auto' / liquid | same | balancer OEM fiche; decomp estimated |
+| pos.outlet | [−0.047, 0.481, 0.15] | [0.354, 0.234, 0.12] | E-photo ±0.035 (z estimated) |
+| pos.intake / engine | [0.95, 0.85, 0] / [0.73, 0.35, 0] | [1.05, 0.80, 0] / [0.71, 0.37, 0] | estimated ±0.08 |
+| specs | 37 Nm @ 7000, 32 kW @ 9000, ratios 2.667 / 1.857 / 1.421 / 1.143 / 0.957 / 0.840, final 15/45 | 39 Nm @ 7000 (rpm EST), 33 kW @ 8500, same ratios, final **14/43** | OEM brochure + RDW |
+
+**Exhaust networks** (for `EXHAUSTS.json`; all volumes estimated):
+- **Gen 1:** 1 port → header (L 0.90 ± 0.15 m, OD 38-45 EST) → [2018-19 only: separate cat can] → under-engine premuffler (3 ± 1.5 l) → short link → absorptive can (0.34 × Ø0.088, about 2 l) → outlet right, behind and above the rear axle.
+- **Gen 2:** 1 port → header with cat (L 0.75 ± 0.15 m) → one-piece under-engine box (4 ± 1.5 l) → low outlet on the right, ahead of the rear wheel.
+
+**Acceptance (§6.2):**
+- AC1: idle firing frequency 14.0 Hz (Gen 1) / 13.33 Hz (Gen 2).
+- AC2: idle and limiter as in the table.
+- AC4: curve shape from `text/dyno-digitised.json`. Gen 1 covers 2,750-10,000 rpm. Gen 2 is valid only from 5,500 rpm.
+- AC5: stationary level per RDW.
+  - Gen 1: 85 dB(A) @ 4,500 rpm on Euro 4 approval *00, and 82 dB(A) on *01-*03. The *02 records are mixed: 82 on 7 registrations, 85 on 2.
+  - Gen 2: 93 dB(A) @ 4,250 rpm.
+  - The RDW test speed is half of rated rpm, which gives rated 9,000 / 8,500 rpm.
+- AC3 (recording match) needs an owner recording. No freely licensed recording of the 373 or 399 cc engine exists (Freesound and Commons searched). YouTube is link-only. Record per `sounds/RECORDINGS-FRIENDS.md`, and note the generation, exhaust and mileage.
+
+### 12.5 Configurator content
+
+**Colour schemes** (`colours.json`; seed `KHR_materials_variants`):
+
+| Years | Scheme | Key suffixes |
+|---|---|---|
+| 2018-2019 | Ceramic white tank spoilers with yellow pinstripe; blue-black "moonshine" seat cowl; beige-gray spoked rims; brushed silencer | ABB, CCB, JAA, 30 |
+| 2020-2021 | Adventure silver satin tank covers; silver-gloss ignition-lock cover 28108057000BG; dark galvano matt cowl; bronze accents; black silencer | BGA, BG, KDA / KDB, JAA |
+| 2022-2023 | White tank spoilers and fender with blue "VITPILEN" script; light-grey cowl; Akront or Excel beige-gray rims | ABA, BH, JAA |
+| 2024-2025 (Gen 2) | White tank side covers and centre spoiler with yellow stripe; black cast wheels; blue-black CCB radiator covers; matt-black exhaust cover; white shock spring | ACA / AC, CCB, C1 (production variant, not a colour) |
+
+- 2026 colours have **no evidence** (no catalogue, photo or colour text was read), so do not offer a 2026 scheme until one is sourced.
+- The bronze engine covers and black frame are common to all schemes.
+- The hex values are photo medians (`estimated`).
+
+**Variant slots**
+- Wheels: Gen 1 Akront spoked; MY22-23 Excel rim alternative ("EXCEL VIT MY22", 28609101044JAA); Gen 2 cast.
+- Exhaust:
+  - 2018-19 brushed can with a separate cat can.
+  - 2020-23 black can 28605083033 with an integrated cat.
+  - Gen 2 under-engine box.
+- Subframe: 2018-19 short; 2020-23 extended.
+- Handlebar: Gen 1 clip-ons; Gen 2 one-piece bar A61702101000.
+- Svartpilen 401 sibling: not offered. The differences are recorded in `colours.json` `svartpilenDifferences` and `parts.json` `siblingDifferences` (tubular bar, rims and colours).
+
+**OEM option**
+- Akrapovič Slip-on Line, Husqvarna technical accessory 28105999000 plus a silencer bracket.
+- Fits 2020-23 (dealer listings disagree: 20-21 or 20-23).
+- EUR 599 at launch (secondary source).
+- The full accessory catalogue is JS-only and was not read.
+
+**Aftermarket exhausts** (geometry `estimated`; weights and dB from the makers' pages; prices listed 2026-12-17):
+
+| Product | Fits | Weight | dB(A) @ 4,500 | Price |
+|---|---|---|---|---|
+| LeoVince GP One 1811-4086 / 15126 | Gen 1 2020-23 | 1.64 kg | 85.5 with dB killer / 88.5 without | USD 468.95 list |
+| LeoVince LV-10 1811-4087 / 15242 | Gen 1 2020-23 | 1.29 kg | 96.8 (no killer; killer sold separately) | USD 317.95 list |
+| LeoVince LV-10 Titanium 1811-4089 | Gen 1 2020-23 | 0.90 kg | 93.0 | USD 456.90 |
+| LeoVince LV-10 Carbon 1811-4135 | Gen 1 2020-23 | 1.10 kg | 96.8 | USD 348.60 |
+| LeoVince header 1812-0531 (cat delete, race use) | Gen 1 2020-23 | 1.03 kg | — | USD 330.55 |
+| LeoVince GP One 1811-3575 / LV-10 1811-3584 | Gen 1 2018-19 | — | — | discontinued? |
+| Arrow 72631 family: Pro-Race PRI / PRN, Indy-Race AK / AKN / PK, GP2 GP / GPI | Gen 1 2020-23 | — | — | GP2 GPI about EUR 437 RRP (snippet, not page-verified) |
+| GPR GP-Revo HU.59.4 | Gen 2 | 1.4 kg | — | — |
+| GPR E4 slip-on | Gen 1 2020+ | — | — | — |
+| Mivv MK3 carbon HU.004.SM3C (not road legal) | from 2021 | — | — | — |
+
+- The stock Gen 1 2020-23 silencer weighs about 2.05 kg. This is derived, and two LeoVince products agree on it.
+- Only Gen 2 has the GPR GP-Revo. An Akrapovič for the 2024 KTM 390 Duke exists, but it is a related-model reference only; do not offer it.
+
+### 12.6 Owner session (adds to §9)
+
+1. Model year and VIN. These decide the generation, the scheme and the Euro 4 / 5 approval.
+2. Count the sprocket teeth. This closes the Gen 2 14/43 vs 15/45 question, or checks 15/45 on Gen 1.
+3. Rear caliper piston count (Gen 2).
+4. A tape-measure photo of the exhaust outlet height and lateral offset, and a right-side photo square to the bike.
+5. Fitted exhaust (stock or aftermarket, and which product), then a recording per `sounds/RECORDINGS-FRIENDS.md`: cold start, 30 s idle, slow sweep to 6,500, blips, ride-by, both sides.
+
+### 12.7 Gaps and paid items (adds to §10)
+
+**Gaps:**
+- Valve timing, cam lift and rod length.
+- Airbox and silencer volumes; header OD and length.
+- Frame tube ODs and node coordinates.
+- Gen 2 trail (secondary source only) and Gen 1 rim widths.
+- Lateral positions.
+- ABS modulator position.
+- 2026 colours.
+
+**Paid or gated** (none were bought):
+- 2018 workshop manual, 347 pp, on Scribd: login or subscription needed, price not shown without logging in.
+- 2020 engine spare-parts manual 081285T, on Scribd: same.
+- KTM print portal: connection refused.
+- Official parts finder and accessory catalogue: JS-only.
+- Press portal: registration required.

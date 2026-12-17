@@ -1,0 +1,2660 @@
+{
+ "bike": "Husqvarna Vitpilen 401 - Gen 1 (2018-2023, 373 cc) and Gen 2 (2024+, 399 cc); Svartpilen 401 shares engine, intake and exhaust within each generation",
+ "generated_by": "_scripts/build_sound.py",
+ "date": "2026-12-17",
+ "purpose": "bike-local inputs for the sound simulator and research/sounds EXHAUSTS schema; research/sounds files not edited",
+ "engine": {
+  "gen1_2018_2023": {
+   "cylinders": {
+    "v": 1,
+    "unit": null,
+    "src": "OM tech data \"1-cylinder 4-stroke engine, water-cooled\" (all editions)",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "cycle": {
+    "v": "4-stroke",
+    "unit": null,
+    "src": "OM tech data \"1-cylinder 4-stroke engine, water-cooled\" (all editions)",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "bore": {
+    "v": 89.0,
+    "unit": "mm",
+    "src": "OM tech data: OM18 pdf p.221; OM19 pdf p.223; OM20 pdf p.237; OM21 pdf p.237",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "stroke": {
+    "v": 60.0,
+    "unit": "mm",
+    "src": "OM tech data: OM18 pdf p.221; OM19 pdf p.223; OM20 pdf p.237; OM21 pdf p.237",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "displacement": {
+    "v": 373,
+    "unit": "cm3",
+    "src": "OM tech data: OM18 pdf p.221; OM19 pdf p.223; OM20 pdf p.237; OM21 pdf p.237",
+    "tag": "oem-manual",
+    "verified": true,
+    "note": "89 x 60 mm -> 373.3 cm3 calculated"
+   },
+   "compressionRatio": {
+    "v": 12.6,
+    "unit": null,
+    "src": "OM18/OM19/OM20/OM22 tech data \"12.6:1\"",
+    "tag": "oem-manual",
+    "verified": true,
+    "note": "OM21 prints 12.4:1 and OM23 12.54:1 (editorial variation; same engine)"
+   },
+   "firing": {
+    "v": "single cylinder: one power stroke every 720 deg crank (even interval); firing frequency f = rpm/120 Hz",
+    "unit": null,
+    "src": "derived from single-cylinder 4-stroke",
+    "tag": "derived",
+    "verified": true
+   },
+   "crankLayout": {
+    "v": "single crankpin, plain (slide) main and big-end bearings (2 slide bearings); gear-driven balancer shaft (KTM LC4c family; balancer shaft shown in the fiche crankshaft/balancer assembly)",
+    "unit": null,
+    "src": "OM tech data \"Crankshaft bearing\" / \"Conrod bearing\"; fiche crankshaft-piston assembly",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "conrodLength": {
+    "v": null,
+    "unit": "mm",
+    "src": "not published in any OEM document read (OMs give no internal dimensions; workshop manual not public)",
+    "tag": "oem-manual",
+    "verified": false
+   },
+   "valvetrain": {
+    "v": "DOHC, 4 valves operated via cam (finger) levers, chain-driven camshafts",
+    "unit": null,
+    "src": "OM tech data \"Control: DOHC, four valves controlled via cam lever, chain drive\"",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "valveHeadDiameters": {
+    "v": {
+     "in": 36,
+     "ex": 29
+    },
+    "unit": "mm",
+    "src": "OM tech data \"Valve diameter, intake 36 mm / exhaust 29 mm\" (all Gen 1 and Gen 2 editions)",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "valveClearanceCold": {
+    "v": {
+     "in": [
+      0.1,
+      0.15
+     ],
+     "ex": [
+      0.15,
+      0.2
+     ]
+    },
+    "unit": "mm",
+    "src": "OM tech data, all editions",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "valveTiming": {
+    "v": null,
+    "unit": "deg",
+    "src": "not published (OMs give no cam timing; repair manual and parts catalogue for engine are not publicly available - see SOURCES.md paid/unavailable)",
+    "tag": "oem-manual",
+    "verified": false
+   },
+   "idleRpm": {
+    "v": 1680,
+    "unit": "rpm",
+    "src": "OM tech data: OM18 pdf p.222; OM19 pdf p.224; OM20 pdf p.238; OM21 pdf p.238",
+    "tag": "oem-manual",
+    "verified": true,
+    "tol": 50
+   },
+   "redlineRpm": {
+    "v": null,
+    "unit": "rpm",
+    "src": "no OEM document gives a redline or rev-limiter speed",
+    "tag": "oem-manual",
+    "verified": false,
+    "note": "[verify 2026-12-17] evidence: Gen 1 OMs print no shift-light range (the 7,000-10,000 RPM2 range is printed only in the Gen 2 OMs); dyno run ends at ~10,160 rpm (Motorcyclist 2018); rated-power speed 9,000 rpm (RDW noise-test speed x 2)"
+   },
+   "limiterRpm_estimated": {
+    "v": 10200,
+    "unit": "rpm",
+    "src": "end of digitised rear-wheel dyno pull (chart where the trace stops); see text/dyno-digitised.json",
+    "tag": "estimated",
+    "verified": false,
+    "tol": 300,
+    "note": "use for the sim limiter until an owner measures it (tachometer at limiter, neutral, warm engine)"
+   },
+   "ratedPowerRpm": {
+    "v": 9000,
+    "unit": "rpm",
+    "src": "RDW open data stationary-noise test speed 4,500 rpm = 50 % of rated-power speed (Reg. (EU) 168/2013 / UN R41; S > 5,000 rpm rule)",
+    "tag": "derived",
+    "verified": true
+   },
+   "runInLimitRpm": {
+    "v": 7500,
+    "unit": "rpm",
+    "src": "OM18/OM23/OM24/OM25 running-in instructions \"max. 7,500 rpm\" first 1,000 km",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "throttleBody": {
+    "v": "Bosch EFI, 46 mm throttle valve; ride-by-wire",
+    "unit": null,
+    "src": "official web spec MY2021/MY2023 \"Bosch EFI (throttle valve 46 mm)\"",
+    "tag": "oem-brochure",
+    "verified": true,
+    "note": "46 mm verified (two model-year pages). [verify 2026-12-17] ride-by-wire confirmed by the MY2018 parts catalogue: 28511012044 \"ride by wire throttle cpl. w/o heater\" and 28541001000 \"body throttle assly-electronic\" (handlebar-controls / throttle-body)"
+   },
+   "induction": {
+    "v": "airbox behind the steering head / under the tank cover, paper/fleece filter 93006015000, intake snorkel 28506040000 (fiche air-filter-box 2018); airbox volume not published",
+    "unit": null,
+    "src": "dealer fiche MY2018 assembly air-filter-box (see parts.json)",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "ignition": {
+    "v": "Contactless controlled fully electronic ignition with digital ignition adjustment",
+    "unit": null,
+    "src": "OM tech data: OM18 pdf p.222; OM19 pdf p.224; OM20 pdf p.238; OM21 pdf p.238",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "sparkPlug": {
+    "v": "BOSCH VR5NEU",
+    "unit": null,
+    "src": "OM tech data: OM18 pdf p.222; OM19 pdf p.224; OM21 pdf p.238",
+    "tag": "oem-manual",
+    "verified": true,
+    "note": "[verify 2026-12-17] OM18/OM19/OM21 print VR5NEU; OM20 \"BOSCH SUPER R6 VR6NEU\"; OM22/OM23 VR6NEU (later Gen 1 editions moved to the colder-numbered VR6NEU)"
+   },
+   "primaryRatio": {
+    "v": 2.6667,
+    "unit": null,
+    "src": "OM tech data: OM18 pdf p.221; OM19 pdf p.223; OM20 pdf p.237; OM21 pdf p.237 (30:80)",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "gearRatios": {
+    "v": [
+     {
+      "gear": "1st",
+      "teeth": "12:32",
+      "ratio": 2.6667
+     },
+     {
+      "gear": "2nd",
+      "teeth": "14:26",
+      "ratio": 1.8571
+     },
+     {
+      "gear": "3rd",
+      "teeth": "19:27",
+      "ratio": 1.4211
+     },
+     {
+      "gear": "4th",
+      "teeth": "21:24",
+      "ratio": 1.1429
+     },
+     {
+      "gear": "5th",
+      "teeth": "23:22",
+      "ratio": 0.9565
+     },
+     {
+      "gear": "6th",
+      "teeth": "25:21",
+      "ratio": 0.84
+     }
+    ],
+    "unit": null,
+    "src": "OM tech data \"Transmission ratio\" (Gen 2 media folder pdf p.10: \"keeps the same ratios as in the previous generation\")",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "finalDrive": {
+    "v": {
+     "teeth": "15:45",
+     "ratio": 3.0,
+     "chain": "520 X-ring, 118 links (fiche)"
+    },
+    "unit": null,
+    "src": "OM tech data: OM18 pdf p.228; OM19 pdf p.231; OM20 pdf p.245; OM21 pdf p.245",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "overallRatios": {
+    "v": [
+     {
+      "gear": "1st",
+      "overall": 21.334,
+      "kmh_per_1000rpm": 5.41
+     },
+     {
+      "gear": "2nd",
+      "overall": 14.857,
+      "kmh_per_1000rpm": 7.76
+     },
+     {
+      "gear": "3rd",
+      "overall": 11.369,
+      "kmh_per_1000rpm": 10.14
+     },
+     {
+      "gear": "4th",
+      "overall": 9.143,
+      "kmh_per_1000rpm": 12.61
+     },
+     {
+      "gear": "5th",
+      "overall": 7.652,
+      "kmh_per_1000rpm": 15.07
+     },
+     {
+      "gear": "6th",
+      "overall": 6.72,
+      "kmh_per_1000rpm": 17.16
+     }
+    ],
+    "unit": null,
+    "src": "derived: primary x gear x final; road speed with nominal 150/60 R17 rolling circumference 1.922 m (no tyre growth/squat)",
+    "tag": "derived",
+    "verified": true
+   },
+   "power": {
+    "v": {
+     "kW": 32,
+     "hp": 44,
+     "torque_Nm": 37,
+     "rpm_power": 9000,
+     "rpm_torque": 7000
+    },
+    "unit": null,
+    "src": "official web spec MY2021/2023 \"Power in KW 32\", \"Torque 37 Nm\"; news 2020 \"373 cc, 44 hp, 37 Nm\"; RDW 31 kW (Euro 4 approvals *00-*02) / 32 kW (Euro 5 *03); rpm values: rated rpm from RDW noise test; torque rpm 7,000 per secondary spec sheets (1000ps)",
+    "tag": "oem-brochure",
+    "verified": true,
+    "note": "rpm_torque 7,000 is secondary (not in OEM text read) - treat as unverified"
+   },
+   "powerCurve": {
+    "v": [
+     [
+      "rpm",
+      "hp",
+      "kW"
+     ],
+     [
+      2750,
+      8.73,
+      6.51
+     ],
+     [
+      3000,
+      9.79,
+      7.3
+     ],
+     [
+      3250,
+      11.05,
+      8.24
+     ],
+     [
+      3500,
+      12.04,
+      8.98
+     ],
+     [
+      3750,
+      13.13,
+      9.79
+     ],
+     [
+      4000,
+      14.31,
+      10.67
+     ],
+     [
+      4250,
+      15.4,
+      11.48
+     ],
+     [
+      4500,
+      16.28,
+      12.14
+     ],
+     [
+      4750,
+      17.34,
+      12.93
+     ],
+     [
+      5000,
+      18.59,
+      13.86
+     ],
+     [
+      5250,
+      20.95,
+      15.62
+     ],
+     [
+      5500,
+      22.76,
+      16.97
+     ],
+     [
+      5750,
+      24.54,
+      18.3
+     ],
+     [
+      6000,
+      26.14,
+      19.49
+     ],
+     [
+      6250,
+      27.78,
+      20.72
+     ],
+     [
+      6500,
+      30.11,
+      22.45
+     ],
+     [
+      6750,
+      33.42,
+      24.92
+     ],
+     [
+      7000,
+      35.14,
+      26.2
+     ],
+     [
+      7250,
+      35.42,
+      26.41
+     ],
+     [
+      7500,
+      35.6,
+      26.55
+     ],
+     [
+      7750,
+      36.37,
+      27.12
+     ],
+     [
+      8000,
+      37.26,
+      27.78
+     ],
+     [
+      8250,
+      38.88,
+      28.99
+     ],
+     [
+      8500,
+      40.85,
+      30.46
+     ],
+     [
+      8750,
+      41.38,
+      30.86
+     ],
+     [
+      9000,
+      40.46,
+      30.17
+     ],
+     [
+      9250,
+      39.4,
+      29.38
+     ],
+     [
+      9500,
+      39.23,
+      29.25
+     ],
+     [
+      9750,
+      39.39,
+      29.37
+     ],
+     [
+      10000,
+      38.84,
+      28.96
+     ]
+    ],
+    "unit": "rpm/hp/kW",
+    "src": "Motorcyclist (motorcyclistonline.com) \"2018 Husqvarna Vitpilen 401 Dyno\", Dynojet rear-wheel, 4th gear; chart header: Max power = 41.41 hp at 8,740 rpm, Max torque = 26.40 pound-feet at 6,880 rpm - https://www.motorcyclistonline.com/2018-husqvarna-vitpilen-401-dyno-run/",
+    "tag": "aftermarket-spec",
+    "verified": false,
+    "tol": "±0.5 hp digitising; ±3 % run-to-run",
+    "chartHeader": "Motorcyclist (motorcyclistonline.com) \"2018 Husqvarna Vitpilen 401 Dyno\", Dynojet rear-wheel, 4th gear; chart header: Max power = 41.41 hp at 8,740 rpm, Max torque = 26.40 pound-feet at 6,880 rpm",
+    "url": "https://www.motorcyclistonline.com/2018-husqvarna-vitpilen-401-dyno-run/",
+    "image": "raw/web/mcol-2018-dyno-chart.jpg",
+    "peakDigitised": {
+     "power_hp_at": [
+      8704,
+      41.45
+     ],
+     "torque_lbft_at": [
+      6829,
+      26.3
+     ]
+    },
+    "validFromRpm": 2750,
+    "note": "rear-wheel figures (crank output higher by drivetrain loss ~10-12 %). Digitised by colour-mask tracing (_scripts/dyno_digitize.py), check: P = T x rpm / 5252 agrees within 2 %. ",
+    "tagNote": "independent magazine dyno (secondary source); DATA-MODEL tag closest is aftermarket-spec"
+   },
+   "torqueCurve": {
+    "v": [
+     [
+      "rpm",
+      "lb-ft",
+      "Nm"
+     ],
+     [
+      2750,
+      16.62,
+      22.53
+     ],
+     [
+      3000,
+      16.78,
+      22.75
+     ],
+     [
+      3250,
+      18.03,
+      24.45
+     ],
+     [
+      3500,
+      18.06,
+      24.49
+     ],
+     [
+      3750,
+      18.06,
+      24.49
+     ],
+     [
+      4000,
+      18.7,
+      25.35
+     ],
+     [
+      4250,
+      18.89,
+      25.61
+     ],
+     [
+      4500,
+      18.91,
+      25.64
+     ],
+     [
+      4750,
+      19.12,
+      25.92
+     ],
+     [
+      5000,
+      19.51,
+      26.45
+     ],
+     [
+      5250,
+      20.6,
+      27.93
+     ],
+     [
+      5500,
+      21.57,
+      29.25
+     ],
+     [
+      5750,
+      22.29,
+      30.22
+     ],
+     [
+      6000,
+      22.87,
+      31.01
+     ],
+     [
+      6250,
+      23.2,
+      31.46
+     ],
+     [
+      6500,
+      24.31,
+      32.96
+     ],
+     [
+      6750,
+      26.06,
+      35.33
+     ],
+     [
+      7000,
+      26.23,
+      35.56
+     ],
+     [
+      7250,
+      25.55,
+      34.64
+     ],
+     [
+      7500,
+      24.96,
+      33.84
+     ],
+     [
+      7750,
+      24.54,
+      33.27
+     ],
+     [
+      8000,
+      24.54,
+      33.27
+     ],
+     [
+      8250,
+      24.75,
+      33.56
+     ],
+     [
+      8500,
+      25.14,
+      34.09
+     ],
+     [
+      8750,
+      25.04,
+      33.95
+     ],
+     [
+      9000,
+      23.7,
+      32.13
+     ],
+     [
+      9250,
+      22.43,
+      30.41
+     ],
+     [
+      9500,
+      21.76,
+      29.5
+     ],
+     [
+      9750,
+      21.2,
+      28.74
+     ],
+     [
+      10000,
+      20.42,
+      27.69
+     ]
+    ],
+    "unit": "rpm/lb-ft/Nm",
+    "src": "Motorcyclist (motorcyclistonline.com) \"2018 Husqvarna Vitpilen 401 Dyno\", Dynojet rear-wheel, 4th gear; chart header: Max power = 41.41 hp at 8,740 rpm, Max torque = 26.40 pound-feet at 6,880 rpm - https://www.motorcyclistonline.com/2018-husqvarna-vitpilen-401-dyno-run/",
+    "tag": "aftermarket-spec",
+    "verified": false,
+    "tol": "±0.4 lb-ft digitising",
+    "chartHeader": "Motorcyclist (motorcyclistonline.com) \"2018 Husqvarna Vitpilen 401 Dyno\", Dynojet rear-wheel, 4th gear; chart header: Max power = 41.41 hp at 8,740 rpm, Max torque = 26.40 pound-feet at 6,880 rpm",
+    "url": "https://www.motorcyclistonline.com/2018-husqvarna-vitpilen-401-dyno-run/",
+    "image": "raw/web/mcol-2018-dyno-chart.jpg",
+    "peakDigitised": {
+     "power_hp_at": [
+      8704,
+      41.45
+     ],
+     "torque_lbft_at": [
+      6829,
+      26.3
+     ]
+    },
+    "validFromRpm": 2750,
+    "note": "rear-wheel figures (crank output higher by drivetrain loss ~10-12 %). Digitised by colour-mask tracing (_scripts/dyno_digitize.py), check: P = T x rpm / 5252 agrees within 2 %. "
+   },
+   "derived": {
+    "firingHzIdle": 14.0,
+    "firingHzRated": 75.0,
+    "firingHzLimiterEst": 85.0,
+    "meanPistonSpeedAtRated_mps": 18.0,
+    "sweptVolumePerCycle_l": 0.373,
+    "bore_stroke_ratio": 1.483,
+    "note": "f_fire = rpm/120 (one event per 2 revs); exhaust pulse rate equals firing rate"
+   }
+  },
+  "gen2_2024_on": {
+   "cylinders": {
+    "v": 1,
+    "unit": null,
+    "src": "OM tech data \"1-cylinder 4-stroke engine, water-cooled\" (all editions)",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "cycle": {
+    "v": "4-stroke",
+    "unit": null,
+    "src": "OM tech data \"1-cylinder 4-stroke engine, water-cooled\" (all editions)",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "bore": {
+    "v": 89.0,
+    "unit": "mm",
+    "src": "OM tech data: OM24 pdf p.128; OM24US pdf p.132; OM25 pdf p.128; BA26 pdf p.132 (89 mm in every Gen 1 and Gen 2 edition)",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "stroke": {
+    "v": 64.0,
+    "unit": "mm",
+    "src": "OM tech data: OM24 pdf p.128; OM24US pdf p.132; OM25 pdf p.128; BA26 pdf p.132",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "displacement": {
+    "v": 398,
+    "unit": "cm3",
+    "src": "OM tech data: OM24 pdf p.128; OM24US pdf p.132; OM25 pdf p.128; BA26 pdf p.132",
+    "tag": "oem-manual",
+    "verified": true,
+    "note": "89 x 64 mm -> 398.2 cm3 calculated; official web/media folder say 399 cc (MY25 web table: 398.6 cm3); OMs print 398 cm3"
+   },
+   "compressionRatio": {
+    "v": 12.59,
+    "unit": null,
+    "src": "OM tech data: OM24 pdf p.128; OM24US pdf p.132; OM25 pdf p.128; BA26 pdf p.132",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "firing": {
+    "v": "single cylinder: one power stroke every 720 deg crank (even interval); firing frequency f = rpm/120 Hz",
+    "unit": null,
+    "src": "derived from single-cylinder 4-stroke",
+    "tag": "derived",
+    "verified": true
+   },
+   "crankLayout": {
+    "v": "single crankpin, plain (slide) main and big-end bearings; gear-driven balancer shaft (KTM LC4c family; balancer shaft shown in the fiche crankshaft/balancer assembly)",
+    "unit": null,
+    "src": "OM tech data \"Crankshaft bearing\" / \"Conrod bearing\"; fiche crankshaft-piston assembly",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "conrodLength": {
+    "v": null,
+    "unit": "mm",
+    "src": "not published in any OEM document read (OMs give no internal dimensions; workshop manual not public)",
+    "tag": "oem-manual",
+    "verified": false
+   },
+   "valvetrain": {
+    "v": "DOHC, 4 valves operated via cam (finger) levers, chain-driven camshafts",
+    "unit": null,
+    "src": "OM tech data \"Control: DOHC, four valves controlled via cam lever, chain drive\"",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "valveHeadDiameters": {
+    "v": {
+     "in": 36,
+     "ex": 29
+    },
+    "unit": "mm",
+    "src": "OM tech data \"Valve diameter, intake 36 mm / exhaust 29 mm\" (all Gen 1 and Gen 2 editions)",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "valveClearanceCold": {
+    "v": {
+     "in": [
+      0.1,
+      0.15
+     ],
+     "ex": [
+      0.15,
+      0.2
+     ]
+    },
+    "unit": "mm",
+    "src": "OM tech data, all editions",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "valveTiming": {
+    "v": null,
+    "unit": "deg",
+    "src": "not published (OMs give no cam timing; repair manual and parts catalogue for engine are not publicly available - see SOURCES.md paid/unavailable)",
+    "tag": "oem-manual",
+    "verified": false
+   },
+   "idleRpm": {
+    "v": 1600,
+    "unit": "rpm",
+    "src": "OM tech data: OM24 pdf p.128; OM24US pdf p.132; OM25 pdf p.128",
+    "tag": "oem-manual",
+    "verified": true,
+    "tol": 50,
+    "note": "BA26 (2026 edition) prints \"1,550 rpm ... 1,650 rpm\" (same window)"
+   },
+   "redlineRpm": {
+    "v": null,
+    "unit": "rpm",
+    "src": "no OEM document gives a redline or rev-limiter speed",
+    "tag": "oem-manual",
+    "verified": false,
+    "note": "evidence: shift-light settable to max 10,000 rpm (OM RPM2 range 7,000-10,000); dyno runs end at ~10399 rpm (Gen 2, Cycle World 2024); rated-power speed 8500 rpm (RDW noise-test speed x 2)"
+   },
+   "limiterRpm_estimated": {
+    "v": 10400,
+    "unit": "rpm",
+    "src": "end of digitised rear-wheel dyno pull (chart where the trace stops); see text/dyno-digitised.json",
+    "tag": "estimated",
+    "verified": false,
+    "tol": 300,
+    "note": "use for the sim limiter until an owner measures it (tachometer at limiter, neutral, warm engine)"
+   },
+   "ratedPowerRpm": {
+    "v": 8500,
+    "unit": "rpm",
+    "src": "RDW open data stationary-noise test speed 4250 rpm = 50 % of rated-power speed (Reg. (EU) 168/2013 / UN R41); Gen 2 also: web/press \"45 hp at 8,500 rpm\"",
+    "tag": "derived",
+    "verified": true
+   },
+   "runInLimitRpm": {
+    "v": 7500,
+    "unit": "rpm",
+    "src": "OM18/OM23/OM24/OM25 running-in instructions \"max. 7,500 rpm\" first 1,000 km",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "throttleBody": {
+    "v": "Dell'Orto, 46 mm, ride-by-wire",
+    "unit": null,
+    "src": "official web spec MY2025 'DKK Dellorto (Throttle body 46mm)'; media folder 2024 pdf p.9 \"Dell'Orto throttle body\"",
+    "tag": "oem-brochure",
+    "verified": true
+   },
+   "induction": {
+    "v": "redesigned airbox; intake channel draws air from the FRONT of the bike (duct alongside the steering head); TMAP sensor on airbox; volume not published",
+    "unit": null,
+    "src": "media folder 2024 pdf p.9 \"new intake channel draws air from the front of the motorcycle\"; dealer fiche MY2024 air-filter-box diagram",
+    "tag": "oem-brochure",
+    "verified": true
+   },
+   "ignition": {
+    "v": "Fully electric ignition",
+    "unit": null,
+    "src": "OM tech data: OM24 pdf p.128; OM24US pdf p.132; OM25 pdf p.128; BA26 pdf p.132",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "sparkPlug": {
+    "v": "BOSCH VR6NEU",
+    "unit": null,
+    "src": "OM tech data: OM24 pdf p.128; OM24US pdf p.132; OM25 pdf p.128; BA26 pdf p.132",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "primaryRatio": {
+    "v": 2.6061,
+    "unit": null,
+    "src": "OM tech data: OM24 pdf p.128; OM24US pdf p.132; OM25 pdf p.128; BA26 pdf p.132 (33:86)",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "gearRatios": {
+    "v": [
+     {
+      "gear": "1st",
+      "teeth": "12:32",
+      "ratio": 2.6667
+     },
+     {
+      "gear": "2nd",
+      "teeth": "14:26",
+      "ratio": 1.8571
+     },
+     {
+      "gear": "3rd",
+      "teeth": "19:27",
+      "ratio": 1.4211
+     },
+     {
+      "gear": "4th",
+      "teeth": "21:24",
+      "ratio": 1.1429
+     },
+     {
+      "gear": "5th",
+      "teeth": "23:22",
+      "ratio": 0.9565
+     },
+     {
+      "gear": "6th",
+      "teeth": "25:21",
+      "ratio": 0.84
+     }
+    ],
+    "unit": null,
+    "src": "OM tech data \"Transmission ratio\" (Gen 2 media folder pdf p.10: \"keeps the same ratios as in the previous generation\")",
+    "tag": "oem-manual",
+    "verified": true
+   },
+   "finalDrive": {
+    "v": {
+     "teeth": "14:43",
+     "ratio": 3.0714,
+     "chain": "520 X-ring, 118 links (fiche: chain DID 118 roll 76910065118, kit SPA214G433K118B)"
+    },
+    "unit": null,
+    "src": "BA26 pdf p.134 \"Final drive 14:43\"; MY2024 Vitpilen fiche rear-wheel ref 23 96310051043 \"rear sprocket 43T\", ref 98 SPA214G433K118B \"drivetrain kit 14Z/43Z\", countershaft ref 17 96333029014; MY2024 Svartpilen fiche same numbers",
+    "tag": "oem-manual",
+    "verified": true,
+    "conflict": "[verify 2026-12-17] OM24/OM24US/OM25 and Svartpilen OMS24 print 15:45 (likely a Gen 1 template carry-over). The first build used 15:45 and wrongly listed BA26 among the 15:45 editions.",
+    "previousValue": {
+     "teeth": "15:45",
+     "ratio": 3.0
+    }
+   },
+   "overallRatios": {
+    "v": [
+     {
+      "gear": "1st",
+      "overall": 21.345,
+      "kmh_per_1000rpm": 5.4
+     },
+     {
+      "gear": "2nd",
+      "overall": 14.865,
+      "kmh_per_1000rpm": 7.76
+     },
+     {
+      "gear": "3rd",
+      "overall": 11.375,
+      "kmh_per_1000rpm": 10.14
+     },
+     {
+      "gear": "4th",
+      "overall": 9.148,
+      "kmh_per_1000rpm": 12.61
+     },
+     {
+      "gear": "5th",
+      "overall": 7.656,
+      "kmh_per_1000rpm": 15.06
+     },
+     {
+      "gear": "6th",
+      "overall": 6.724,
+      "kmh_per_1000rpm": 17.15
+     }
+    ],
+    "unit": null,
+    "src": "derived: primary 33:86 x gear x final 14:43 (corrected [verify 2026-12-17]); road speed with nominal 150/60 R17 rolling circumference 1.922 m (no tyre growth/squat)",
+    "tag": "derived",
+    "verified": true
+   },
+   "power": {
+    "v": {
+     "kW": 33,
+     "hp": 45,
+     "torque_Nm": 39,
+     "rpm_power": 8500,
+     "rpm_torque": 7000
+    },
+    "unit": null,
+    "src": "media folder 2024 pdf p.9 \"39 Nm of torque, peak horsepower of 45 hp\"; web MY2025 33 kW / 39 Nm; RDW 33 kW; rpm values 1000ps model page (secondary) + RDW noise-test rpm",
+    "tag": "oem-brochure",
+    "verified": true,
+    "note": "rpm_torque 7,000 is secondary - unverified"
+   },
+   "powerCurve": {
+    "v": [
+     [
+      "rpm",
+      "hp",
+      "kW"
+     ],
+     [
+      2250,
+      7.21,
+      5.38
+     ],
+     [
+      2500,
+      10.18,
+      7.59
+     ],
+     [
+      2750,
+      11.97,
+      8.93
+     ],
+     [
+      3000,
+      14.04,
+      10.47
+     ],
+     [
+      3250,
+      16.42,
+      12.24
+     ],
+     [
+      3500,
+      18.29,
+      13.64
+     ],
+     [
+      3750,
+      17.96,
+      13.39
+     ],
+     [
+      4000,
+      17.31,
+      12.91
+     ],
+     [
+      4250,
+      17.82,
+      13.29
+     ],
+     [
+      4500,
+      18.41,
+      13.73
+     ],
+     [
+      4750,
+      18.6,
+      13.87
+     ],
+     [
+      5000,
+      19.65,
+      14.65
+     ],
+     [
+      5250,
+      21.06,
+      15.7
+     ],
+     [
+      5500,
+      21.95,
+      16.37
+     ],
+     [
+      5750,
+      23.12,
+      17.24
+     ],
+     [
+      6000,
+      23.59,
+      17.59
+     ],
+     [
+      6250,
+      25.58,
+      19.08
+     ],
+     [
+      6500,
+      28.23,
+      21.05
+     ],
+     [
+      6750,
+      30.61,
+      22.83
+     ],
+     [
+      7000,
+      31.68,
+      23.62
+     ],
+     [
+      7250,
+      31.63,
+      23.59
+     ],
+     [
+      7500,
+      31.98,
+      23.85
+     ],
+     [
+      7750,
+      32.21,
+      24.02
+     ],
+     [
+      8000,
+      34.18,
+      25.49
+     ],
+     [
+      8250,
+      36.11,
+      26.93
+     ],
+     [
+      8500,
+      37.94,
+      28.29
+     ],
+     [
+      8750,
+      37.98,
+      28.32
+     ],
+     [
+      9000,
+      38.37,
+      28.61
+     ],
+     [
+      9250,
+      38.57,
+      28.76
+     ],
+     [
+      9500,
+      37.36,
+      27.86
+     ],
+     [
+      9750,
+      37.79,
+      28.18
+     ],
+     [
+      10000,
+      37.48,
+      27.95
+     ],
+     [
+      10250,
+      37.4,
+      27.89
+     ]
+    ],
+    "unit": "rpm/hp/kW",
+    "src": "Cycle World \"How Much Power Does the 2024 Husqvarna Vitpilen 401 Make?\" (Dec 2024), Dynojet 250i rear-wheel; chart header: Max power = 38.92 hp at 9,050 rpm, Max torque = 23.90 pound-feet at 6,670 rpm - https://www.cycleworld.com/bikes/husqvarna-vitpilen-401-dyno-test-2024/",
+    "tag": "aftermarket-spec",
+    "verified": false,
+    "tol": "±0.5 hp digitising; ±3 % run-to-run",
+    "chartHeader": "Cycle World \"How Much Power Does the 2024 Husqvarna Vitpilen 401 Make?\" (Dec 2024), Dynojet 250i rear-wheel; chart header: Max power = 38.92 hp at 9,050 rpm, Max torque = 23.90 pound-feet at 6,670 rpm",
+    "url": "https://www.cycleworld.com/bikes/husqvarna-vitpilen-401-dyno-test-2024/",
+    "image": "raw/web/cw-2024-dyno-chart.jpg",
+    "peakDigitised": {
+     "power_hp_at": [
+      9129,
+      38.96
+     ],
+     "torque_lbft_at": [
+      6743,
+      23.9
+     ]
+    },
+    "validFromRpm": 5500,
+    "note": "rear-wheel figures (crank output higher by drivetrain loss ~10-12 %). Digitised by colour-mask tracing (_scripts/dyno_digitize.py), check: P = T x rpm / 5252 agrees within 2 %. Below ~5,500 rpm the published power and torque traces disagree with each other (run-start artefact of the chart) - use the curve only from 5,500 rpm; idle-to-5,500 shape should be taken from Gen 1 scaled by the torque ratio. ",
+    "tagNote": "independent magazine dyno (secondary source); DATA-MODEL tag closest is aftermarket-spec"
+   },
+   "torqueCurve": {
+    "v": [
+     [
+      "rpm",
+      "lb-ft",
+      "Nm"
+     ],
+     [
+      2250,
+      3.0,
+      4.07
+     ],
+     [
+      2500,
+      4.95,
+      6.71
+     ],
+     [
+      2750,
+      6.12,
+      8.3
+     ],
+     [
+      3000,
+      7.76,
+      10.52
+     ],
+     [
+      3250,
+      9.9,
+      13.42
+     ],
+     [
+      3500,
+      12.21,
+      16.55
+     ],
+     [
+      3750,
+      12.75,
+      17.29
+     ],
+     [
+      4000,
+      13.18,
+      17.87
+     ],
+     [
+      4250,
+      14.35,
+      19.46
+     ],
+     [
+      4500,
+      15.68,
+      21.26
+     ],
+     [
+      4750,
+      16.81,
+      22.79
+     ],
+     [
+      5000,
+      18.6,
+      25.22
+     ],
+     [
+      5250,
+      20.43,
+      27.7
+     ],
+     [
+      5500,
+      21.06,
+      28.55
+     ],
+     [
+      5750,
+      21.25,
+      28.81
+     ],
+     [
+      6000,
+      20.78,
+      28.17
+     ],
+     [
+      6250,
+      21.56,
+      29.23
+     ],
+     [
+      6500,
+      22.85,
+      30.98
+     ],
+     [
+      6750,
+      23.9,
+      32.4
+     ],
+     [
+      7000,
+      23.67,
+      32.09
+     ],
+     [
+      7250,
+      23.05,
+      31.25
+     ],
+     [
+      7500,
+      22.5,
+      30.51
+     ],
+     [
+      7750,
+      22.03,
+      29.87
+     ],
+     [
+      8000,
+      22.58,
+      30.61
+     ],
+     [
+      8250,
+      23.05,
+      31.25
+     ],
+     [
+      8500,
+      23.44,
+      31.78
+     ],
+     [
+      8750,
+      23.05,
+      31.25
+     ],
+     [
+      9000,
+      22.54,
+      30.56
+     ],
+     [
+      9250,
+      21.84,
+      29.61
+     ],
+     [
+      9500,
+      20.8,
+      28.2
+     ],
+     [
+      9750,
+      20.32,
+      27.55
+     ],
+     [
+      10000,
+      19.85,
+      26.91
+     ]
+    ],
+    "unit": "rpm/lb-ft/Nm",
+    "src": "Cycle World \"How Much Power Does the 2024 Husqvarna Vitpilen 401 Make?\" (Dec 2024), Dynojet 250i rear-wheel; chart header: Max power = 38.92 hp at 9,050 rpm, Max torque = 23.90 pound-feet at 6,670 rpm - https://www.cycleworld.com/bikes/husqvarna-vitpilen-401-dyno-test-2024/",
+    "tag": "aftermarket-spec",
+    "verified": false,
+    "tol": "±0.4 lb-ft digitising",
+    "chartHeader": "Cycle World \"How Much Power Does the 2024 Husqvarna Vitpilen 401 Make?\" (Dec 2024), Dynojet 250i rear-wheel; chart header: Max power = 38.92 hp at 9,050 rpm, Max torque = 23.90 pound-feet at 6,670 rpm",
+    "url": "https://www.cycleworld.com/bikes/husqvarna-vitpilen-401-dyno-test-2024/",
+    "image": "raw/web/cw-2024-dyno-chart.jpg",
+    "peakDigitised": {
+     "power_hp_at": [
+      9129,
+      38.96
+     ],
+     "torque_lbft_at": [
+      6743,
+      23.9
+     ]
+    },
+    "validFromRpm": 5500,
+    "note": "rear-wheel figures (crank output higher by drivetrain loss ~10-12 %). Digitised by colour-mask tracing (_scripts/dyno_digitize.py), check: P = T x rpm / 5252 agrees within 2 %. Below ~5,500 rpm the published power and torque traces disagree with each other (run-start artefact of the chart) - use the curve only from 5,500 rpm; idle-to-5,500 shape should be taken from Gen 1 scaled by the torque ratio. "
+   },
+   "derived": {
+    "firingHzIdle": 13.33,
+    "firingHzRated": 70.83,
+    "firingHzLimiterEst": 86.67,
+    "meanPistonSpeedAtRated_mps": 18.13,
+    "sweptVolumePerCycle_l": 0.398,
+    "bore_stroke_ratio": 1.391,
+    "note": "f_fire = rpm/120 (one event per 2 revs); exhaust pulse rate equals firing rate"
+   }
+  }
+ },
+ "exhaust": {
+  "stock": {
+   "gen1_2018_2023": {
+    "layout": "single exhaust port (front of cylinder head) -> header pipe 93805007000 (one piece, runs down in front of the engine and back under it) -> (CLAMP DIA 54 93805058000) -> catalytic converter cpl. 93605008000 (oxygen sensor 90141090000 in the header) -> (CLAMP DIA 60) -> under-engine premuffler box 93505050000 with bolted heat shield (underfloor pre-silencer, under the crankcase) -> (CLAMP DIA 60; diagram ref 9 is drawn twice, # On Img says 1) -> short stub link -> short aluminium absorption silencer 28505083000 on the RIGHT side beside the rear wheel, rising rearward ~29 deg from ahead of the rear axle to an outlet just behind and above it; heat protection 28505011000 (MY2018 dealer fiche, parts.json a_182850510_exhaust_system)",
+    "layout2020_23": "MY2020-2023 catalogue (Euro 5 era): header + catalyser become one PIPE ASSEMBLY A 94305007031 (no separate catalytic converter row), ASSEMBLY PREMUFFLER 28105050044, Silencer PAU 28605083033 (black), heat protection 28605011033 + 94305065033, oxygen sensor 94341090000, exhaust clamps 94305051000 / 94305051045 replace the DIA 54/60 clamps; same overall layout and silencer position (MY20/MY22 photos). This split is why aftermarket slip-ons are listed separately for 2018-19 and 2020-23.",
+    "officialDescription": "Stainless steel, underfloor pre-silencer combined with aluminium absorption silencer with regulated catalytic converter (official web spec MY2021 + MY2023 - verified 2 docs)",
+    "silencerSide": {
+     "v": "right",
+     "src": "press photos MY2018/2020/2022 right side (silencer visible), left side photos show no silencer",
+     "tag": "oem-brochure",
+     "verified": true
+    },
+    "geometry": {
+     "header_od_mm": {
+      "v": null,
+      "note": "not published; joints use clamp DIA 54 (header->cat) and DIA 60 (premuffler->silencer) from the fiche part names, so the pipe OD at the header/cat joint is <= ~51 mm and at the silencer joint <= ~57 mm",
+      "tag": "oem-manual",
+      "verified": true
+     },
+     "clamp_header_cat_mm": {
+      "v": 54,
+      "src": "fiche part name \"CLAMP DIA 54\" 93805058000",
+      "tag": "oem-manual",
+      "verified": true
+     },
+     "clamp_silencer_mm": {
+      "v": 60,
+      "src": "fiche part name \"CLAMP DIA 60\" 93805058100 (cat -> premuffler and premuffler -> silencer joints on the MY2018 diagram)",
+      "tag": "oem-manual",
+      "verified": true
+     },
+     "header_len_mm": {
+      "v": 900,
+      "tol": 150,
+      "src": "estimated from the MY2022 right-side press photo path (exhaust port at ~x 1,020 mm, y 520 mm -> down the front of the crankcase -> back to ~x 560 mm under the engine)",
+      "tag": "estimated",
+      "verified": false
+     },
+     "premuffler_box_mm": {
+      "v": {
+       "x": [
+        420,
+        970
+       ],
+       "y": [
+        170,
+        280
+       ],
+       "z_width_est": 220
+      },
+      "tol": 60,
+      "src": "estimated, MY2022 right-side press photo (references/overlay_gen1_MY2022.png): bolted black heat-shielded box directly under the crankcase x ~580-970 mm, its rear outlet/link toward the silencer at x ~400-420 mm; matches the MY2018 diagram (premuffler 10 with heat shield, cat 12 in front of it); width (z) is a guess",
+      "tag": "estimated",
+      "verified": false
+     },
+     "canister_len_mm": {
+      "v": 340,
+      "tol": 30,
+      "src": "estimated, MY2022 right-side press photo (324-359 mm along its axis)",
+      "tag": "estimated",
+      "verified": false
+     },
+     "canister_od_mm": {
+      "v": 88,
+      "tol": 10,
+      "src": "estimated, MY2022 right-side press photo (82-93 mm across); section looks oval/round-triangular",
+      "tag": "estimated",
+      "verified": false
+     },
+     "canister_front_xy_mm": {
+      "v": [
+       238,
+       325
+      ],
+      "tol": 35,
+      "src": "estimated photo",
+      "tag": "estimated",
+      "verified": false
+     },
+     "outlet_xy_mm": {
+      "v": [
+       -47,
+       481
+      ],
+      "tol": 35,
+      "src": "estimated, MY2022 right-side press photo (outlet centre just behind and above rear axle)",
+      "tag": "estimated",
+      "verified": false
+     },
+     "canister_tilt_deg": {
+      "v": 29,
+      "tol": 5,
+      "src": "estimated photo, rear end up",
+      "tag": "estimated",
+      "verified": false
+     },
+     "outlet_mm": {
+      "v": null,
+      "note": "not published; LV-10 replaces it 1:1"
+     }
+    },
+    "weights": {
+     "silencer_kg": {
+      "v": 2.05,
+      "src": "derived: LeoVince LV-10 2.84 lb + 1.68 lb saving = 4.52 lb; GP One 3.62 + 0.90 = 4.52 lb (two products agree)",
+      "tag": "derived",
+      "verified": true
+     },
+     "header_kg": {
+      "v": 2.54,
+      "src": "derived: LeoVince header 1812-0531 2.27 lb + 3.33 lb saving = 5.60 lb (one product; OEM header may include the cat section that the LV header deletes)",
+      "tag": "derived",
+      "verified": false
+     }
+    },
+    "homologation": "Euro 4 (2018-2019, type approval e1*168/2013*00064*00..02), Euro 5 (2020/21+, *03); RDW stationary noise 82-85 dB(A) @ 4,500 rpm, drive-by 75 dB(A)",
+    "soundCharacter": "tight, muted single: cat + big under-engine premuffler volume ahead of a very short absorptive silencer; stock bike quiet at idle, rasp from intake at high rpm (press reports, secondary)"
+   },
+   "gen2_2024_on": {
+    "layout": "single exhaust port -> header PIPE ASSEMBLY A 96305107000 (with integrated catalyser, two oxygen sensors 96341190000 + 96341090000 = pre/post cat) -> one-piece under-engine silencer (premuffler assembly 96305050000, matt-black heat-coated cover, shields A61705032033 / A61705030000) with the outlet on the RIGHT, ahead of the rear wheel; no separate end can; exhaust flange gasket 96305004000; muffler clamp 96305051000 (MY2024 dealer fiche)",
+    "officialDescription": "\"Stainless steel silencer with regulated catalytic converter\" (web spec MY2025); media folder 2024 pdf p.10: double catalyser, one-piece under-engine silencer, high-strength steel, right-side outlet, 2 kg lighter than Gen 1",
+    "silencerSide": {
+     "v": "right (outlet), body under engine/swingarm pivot",
+     "src": "media folder 2024 pdf p.10 + MY25 right-side press photo",
+     "tag": "oem-brochure",
+     "verified": true
+    },
+    "geometry": {
+     "header_od_mm": {
+      "v": null,
+      "note": "not published"
+     },
+     "header_len_mm": {
+      "v": 750,
+      "tol": 150,
+      "src": "estimated MY25 right photo: port -> front bend ~(977, 304) mm -> under engine into the silencer",
+      "tag": "estimated",
+      "verified": false
+     },
+     "silencer_box_mm": {
+      "v": {
+       "x": [
+        291,
+        605
+       ],
+       "y": [
+        192,
+        285
+       ],
+       "z_width_est": 240
+      },
+      "tol": 40,
+      "src": "estimated, MY25 right-side press photo, 2.327 mm/px scaled on OM wheelbase 1,368 mm (tyre radius on photo 289 vs nominal 306 mm - ~6 % low, so heights may read ~6 % low)",
+      "tag": "estimated",
+      "verified": false
+     },
+     "outlet_xy_mm": {
+      "v": [
+       354,
+       234
+      ],
+      "tol": 35,
+      "src": "estimated MY25 right photo",
+      "tag": "estimated",
+      "verified": false
+     },
+     "header_front_bend_xy_mm": {
+      "v": [
+       977,
+       304
+      ],
+      "tol": 40,
+      "src": "estimated MY25 right photo",
+      "tag": "estimated",
+      "verified": false
+     },
+     "canister_len_mm": {
+      "v": 314,
+      "tol": 40,
+      "src": "estimated (box length along x)",
+      "tag": "estimated",
+      "verified": false
+     },
+     "canister_od_mm": {
+      "v": null,
+      "note": "box, not a can: height ~93 mm (photo), width estimated"
+     },
+     "outlet_mm": {
+      "v": null
+     }
+    },
+    "weights": {
+     "system_vs_gen1_kg": {
+      "v": -2.0,
+      "src": "media folder 2024 pdf p.9-10 / web MY2025 \"weight reduction of two kilograms\"",
+      "tag": "oem-brochure",
+      "verified": true
+     }
+    },
+    "homologation": "Euro 5+ (type approval e1*168/2013*00362*00); RDW stationary noise 93 dB(A) @ 4,250 rpm, drive-by 77 dB(A) - much louder stationary figure than Gen 1",
+    "soundCharacter": "louder, more open stationary note than Gen 1 (93 vs 82 dB(A) homologation), outlet low and right; owners describe it as deeper (secondary)"
+   }
+  },
+  "options": [
+   {
+    "id": "leovince-gp-one-2020",
+    "brand": "LeoVince",
+    "model": "GP One (1811-4086 US / 15126 EU)",
+    "type": "slip-on",
+    "fits": "Vitpilen 401 / Svartpilen 401 2020-2023 (Gen 1, Euro 4/5)",
+    "status": "current-listing",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "dimensions not published by LeoVince; GP-style long conical megaphone; EU version 15126 is homologated per LeoVince EU pages (not re-checked)",
+    "materials": "AISI 304 stainless steel",
+    "weightKg": 1.64,
+    "weightVsOemKg": -0.41,
+    "dB": {
+     "withDbKiller": 85.5,
+     "withoutDbKiller": 88.5,
+     "rpm": 4500,
+     "unit": "dB(A)"
+    },
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.leovince.com/en-us/product/1811-4086-gp-one-husqvarna-vitpilen-401-2020-2023-3"
+    ],
+    "price": "USD 468.95 list, USD 445.50 sale (leovince.com en-us, 2026-12-17)",
+    "photo": null,
+    "sim": null,
+    "confidence": "high (manufacturer page, saved raw/exhaust-pages/lv-1811-4086-gp-one...html)"
+   },
+   {
+    "id": "leovince-lv10-2020",
+    "brand": "LeoVince",
+    "model": "LV-10 (1811-4087 US / 15242 EU)",
+    "type": "slip-on",
+    "fits": "Vitpilen 401 / Svartpilen 401 2020-2023 (Gen 1, Euro 4/5)",
+    "status": "current-listing",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "dimensions not published by LeoVince; compact short slip-on (LV-10 is the short \"mini\" canister type) mounting in place of the OEM short silencer on the premuffler outlet",
+    "materials": "AISI 304 stainless steel, rear stainless mesh",
+    "weightKg": 1.29,
+    "weightVsOemKg": -0.76,
+    "dB": {
+     "withoutDbKiller": 96.8,
+     "rpm": 4500,
+     "unit": "dB(A)",
+     "dbKillerSoldSeparately": "USD 52.95"
+    },
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.leovince.com/en-us/product/1811-4087-lv-10-husqvarna-vitpilen-401-2020-2023"
+    ],
+    "price": "USD 317.95 list, USD 302.05 sale",
+    "photo": null,
+    "sim": null,
+    "confidence": "high (manufacturer page, saved raw/exhaust-pages/lv-1811-4087-lv-10...html)"
+   },
+   {
+    "id": "leovince-lv10-ti-2020",
+    "brand": "LeoVince",
+    "model": "LV-10 Titanium (1811-4089 US / 15242T EU)",
+    "type": "slip-on",
+    "fits": "Vitpilen 401 / Svartpilen 401 2020-2023 (Gen 1, Euro 4/5)",
+    "status": "current-listing",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "dimensions not published by LeoVince; compact short slip-on (LV-10 is the short \"mini\" canister type) mounting in place of the OEM short silencer on the premuffler outlet",
+    "materials": "titanium grade 1",
+    "weightKg": 0.9,
+    "weightVsOemKg": -1.15,
+    "dB": {
+     "withoutDbKiller": 93.0,
+     "rpm": 4500,
+     "unit": "dB(A)"
+    },
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.leovince.com/en-us/product/1811-4089-lv-10-titanium-husqvarna-vitpilen-401-2020-2023-2"
+    ],
+    "price": "USD 456.90 (page JSON-LD \"price\")",
+    "photo": null,
+    "sim": null,
+    "confidence": "high (manufacturer page, saved raw/exhaust-pages/lv-1811-4089-lv-10-titanium...html)"
+   },
+   {
+    "id": "leovince-lv10-carbon-2020",
+    "brand": "LeoVince",
+    "model": "LV-10 Carbon Fiber (1811-4135 US / 15242C EU)",
+    "type": "slip-on",
+    "fits": "Vitpilen 401 / Svartpilen 401 2020-2023 (Gen 1, Euro 4/5)",
+    "status": "current-listing",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "dimensions not published by LeoVince; compact short slip-on (LV-10 is the short \"mini\" canister type) mounting in place of the OEM short silencer on the premuffler outlet",
+    "materials": "double-layer pre-preg carbon, CNC bracket, sandblasted end cap, rear stainless mesh",
+    "weightKg": 1.1,
+    "weightVsOemKg": -0.95,
+    "dB": {
+     "withoutDbKiller": 96.8,
+     "rpm": 4500,
+     "unit": "dB(A)"
+    },
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.leovince.com/en-us/product/1811-4135-lv-10-carbon-fiber-husqvarna-vitpilen-401-2020-2023"
+    ],
+    "price": "USD 348.60 (page JSON-LD \"price\")",
+    "photo": null,
+    "sim": null,
+    "confidence": "high (manufacturer page, saved raw/exhaust-pages/lv-1811-4135-lv-10-carbon-fiber...html)"
+   },
+   {
+    "id": "leovince-header-2020",
+    "brand": "LeoVince",
+    "model": "Header pipes (cat-delete) (1812-0531 US / 80022 EU)",
+    "type": "header",
+    "fits": "Vitpilen 401 / Svartpilen 401 2020-2023 (Gen 1, Euro 4/5)",
+    "status": "current-listing (race use: replaces the OEM header/catalyst)",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "dimensions not published by LeoVince; replaces OEM header + catalyser section; closed-course use per LeoVince disclaimer",
+    "materials": "stainless steel",
+    "weightKg": 1.03,
+    "weightVsOemKg": -1.51,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.leovince.com/en-us/product/1812-0531-header-pipes-husqvarna-vitpilen-401-2020-2023-2"
+    ],
+    "price": "USD 330.55 (page JSON-LD \"price\")",
+    "photo": null,
+    "sim": null,
+    "confidence": "high (manufacturer page, saved raw/exhaust-pages/lv-1812-0531-header-pipes...html)"
+   },
+   {
+    "id": "leovince-lv10-black-full-black-2020",
+    "brand": "LeoVince",
+    "model": "LV-10 Black Edition (1811-4088 / 15242B) and LV-10 Full Black (1811-4264 / 15242FB)",
+    "type": "slip-on",
+    "fits": "Gen 1 2020-2023",
+    "status": "listed",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "same canister as LV-10, black finish",
+    "materials": "AISI 304, black coating",
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.leovince.com/en-us/product/1811-4088-lv-10-black-edition-husqvarna-vitpilen-401-2020-2023",
+     "https://www.leovince.com/en-us/product/1811-4264-lv-10-full-black-husqvarna-vitpilen-401-2020-2023"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": "as LV-10",
+    "confidence": "medium (URLs from search results, pages not saved)"
+   },
+   {
+    "id": "leovince-2018-19",
+    "brand": "LeoVince",
+    "model": "GP One 1811-3575 and LV-10 1811-3584 (also LV-10 Black Edition 15219B) for 2018-2019",
+    "type": "slip-on",
+    "fits": "Gen 1 2018-2019 (Euro 4)",
+    "status": "discontinued? (leovince.com product pages return a generic \"not found\" body, saved raw/exhaust-pages/lv-1811-3575*, lv-1811-3584*)",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "2018-19 needs a different link than 2020+ (OEM silencer 28505083000 vs 2020+ 28605083000 per eBay listing - unverified)",
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.leovince.com/en-us/product/1811-3575-gp-one-husqvarna-vitpilen-401-2018-2019-2",
+     "https://www.leovince.com/en-us/product/1811-3584-lv-10-husqvarna-vitpilen-401-2018-2019",
+     "https://www.leovince.com/en-hu/product/15219b-lv-10-black-edition-husqvarna-vitpilen-401-2018-2019-2",
+     "https://www.revzilla.com/motorcycle/leovince-gp-one-slip-on-exhaust-husqvarna-svartpilen-401-vitpilen-401-2018-2019"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "medium"
+   },
+   {
+    "id": "akrapovic-slip-on-line-hqv",
+    "brand": "Akrapovič (Husqvarna Technical Accessory)",
+    "model": "Slip-on Line, Husqvarna part no. 28105999000 (+ silencer bracket)",
+    "type": "slip-on",
+    "fits": "Vitpilen/Svartpilen 401 2020-2023 (dealer listings: some say 20-21, some 20-23); 2018-19 version 28505999000 seen only on eBay (unverified)",
+    "status": "OEM accessory (dealer only)",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "hexagonal-section Akrapovič can (from photos), replaces the OEM short silencer on the premuffler; no ECU flash needed (official news)",
+    "materials": "stainless steel, black-finished sleeve, plain stainless end-cap and link pipe (official Husqvarna news page)",
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": "official: \"adds a rich, deep tone to the exhaust note\"",
+    "urls": [
+     "https://www.husqvarna-motorcycles.com/en-int/news/customise-vitpilen-and-svartpilen-models-with-the-akrapovic-slip-on-line.html (saved raw/hqv-web/news-akrapovic-silencers.html)",
+     "https://www.greenlandmx.com/int/en/akrapovic_%22slip-on_line%22__husqvarna_svartpilen%2Fvitpilen_401_20-21_silencer/28105999000.html",
+     "https://aomc.mx/Husqvarna-Factory-Akrapovic-Slip-On-Line-Muffler-VitpilenSvartpilen-125-401-20-23-28105999000.html",
+     "https://www.insella.it/accessori/husqvarna-ecco-il-nuovo-akrapovic-slip-svartpilen-e-vitpilen-159258",
+     "https://www.ebay.com/p/19026814562"
+    ],
+    "price": "EUR 599 at launch (insella.it article; secondary)",
+    "photo": null,
+    "sim": null,
+    "confidence": "high for existence/material (official), medium for part number years"
+   },
+   {
+    "id": "akrapovic-390duke-2024",
+    "brand": "Akrapovič (KTM PowerParts)",
+    "model": "Slip-on Line titanium for KTM 390 Duke 2024-2025, KTM part no. 96005979100",
+    "type": "slip-on",
+    "fits": "KTM 390 Duke Gen 3 (same 399 cc engine as Vitpilen Gen 2) - fitment to the Vitpilen 401 Gen 2 NOT confirmed (different under-engine silencer shape)",
+    "status": "related-model reference only",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": "titanium",
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://ktmtwins.com/products/96005979100"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "low (fitment)"
+   },
+   {
+    "id": "arrow-pro-race-2020",
+    "brand": "Arrow",
+    "model": "Pro-Race 72631PRI (nichrom) / 72631PRN (dark nichrom)",
+    "type": "slip-on",
+    "fits": "Vitpilen/Svartpilen 401 2020-2023",
+    "status": "current-listing; EU listings describe it as homologated / street-approved; Arrow recommends collector AR-71745MI for best performance",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "short stubby Pro-Race can with large outlet",
+    "materials": "stainless steel (nichrom finish)",
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://2wheelshero.com/products/arrow-72631pri-husqvarna-svartpilen-vitpilen-401-2020-steel-slip-on-exhaust-pro-race",
+     "https://www.brixiamoto.com/en/arrow-motorcycle-exhaust-silencer-72631prn-1850166.html",
+     "https://alphatechnik.com/arrow-dark-pro-race-stainless-steel-exhaust-for-husqvarna-svartpilen-401-vitpilen-401/ar-72631prn",
+     "https://www.accessoryinternational.com/product/arrow-72631pri-pro-race-slip-on-exhaust-nichrome.html"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "medium (search-result listings)"
+   },
+   {
+    "id": "arrow-indy-race-2020",
+    "brand": "Arrow",
+    "model": "Indy-Race 72631AK (aluminium) / 72631AKN (dark aluminium) / 72631PK (titanium, carbon end cap)",
+    "type": "slip-on",
+    "fits": "Vitpilen/Svartpilen 401 2020-2023",
+    "status": "current-listing",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": "aluminium or titanium sleeve, carbon end cap",
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://accessoryinternational.com/product/arrow-72631ak-indy-race-slip-on-exhaust-aluminum.html",
+     "https://accessoryinternational.com/product/arrow-72631akn-indy-race-slip-on-exhaust-aluminum.html",
+     "https://accessoryinternational.com/product/arrow-72631pk-indy-race-slip-on-exhaust-titanium.html",
+     "https://www.revzilla.com/motorcycle/arrow-indy-race-slip-on-exhaust-husqvarna-svartpilen-401-vitpilen-401-2020"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "medium"
+   },
+   {
+    "id": "arrow-gp2-2020",
+    "brand": "Arrow",
+    "model": "GP2 72631GP (titanium) / 72631GPI (dark stainless)",
+    "type": "slip-on",
+    "fits": "Vitpilen/Svartpilen 401 2020-2023",
+    "status": "current-listing (one listing: \"homologated titanium GP2 with welded link pipe\")",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "GP-style conical can, welded link pipe",
+    "materials": "titanium or dark stainless",
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://accessoryinternational.com/product/arrow-72631gp-gp2-slip-on-exhaust-titanium.html",
+     "https://alphatechnik.com/arrow-dark-gp2-stainless-steel-exhaust-for-husqvarna-svartpilen-401-vitpilen-401/ar-72631gpi",
+     "https://www.revzilla.com/motorcycle/arrow-gp2-slip-on-exhaust-husqvarna-svartpilen-401-vitpilen-401-2020"
+    ],
+    "price": "EUR 414.89 net / EUR 436.73 RRP incl. VAT for 72631GPI (alphatechnik search snippet, not page-verified)",
+    "photo": null,
+    "sim": null,
+    "confidence": "medium"
+   },
+   {
+    "id": "gpr-gp-revo-2024",
+    "brand": "GPR",
+    "model": "GP-Revo slip-on HU.59.4 (titanium / black titanium)",
+    "type": "slip-on",
+    "fits": "Vitpilen/Svartpilen 401 2024-2025 (Gen 2)",
+    "status": "current-listing, listed as homologated",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": "replaces the outlet section of the Gen 2 under-engine box",
+    "materials": "titanium",
+    "weightKg": 1.4,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.brixiamoto.com/en/gpr-motorcycle-exhaust-silencer-hu-59-4-gprtit-1791235.html",
+     "https://www.brixiamoto.com/en/gpr-motorcycle-exhaust-silencer-hu-59-4-gprbltit-1791234.html"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "medium (dealer listing; weight unverified)"
+   },
+   {
+    "id": "gpr-e4-2020",
+    "brand": "GPR",
+    "model": "E4 homologated slip-on (code E4.HU.50...), Vitpilen 401 2020",
+    "type": "slip-on",
+    "fits": "Gen 1 2020+",
+    "status": "listing",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://www.moto-sound.com/en/husqvarna-svartpilen-vitpilen-401-2018-2022/16933-gpr-husqvarna-vitpilen-401-2020-e4-e4hu50pcev.html"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   },
+   {
+    "id": "mivv-mk3-2021",
+    "brand": "Mivv",
+    "model": "MK3 carbon HU.004.SM3C",
+    "type": "slip-on",
+    "fits": "Vitpilen/Svartpilen 401 from 2021",
+    "status": "current-listing, \"NOTICE: NOT APPROVED\" (not road legal)",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": "carbon",
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [
+     "https://mivv.com/en/exhaust/hu-004-sm3c-husqvarna-svartpilen-vitpilen-401-2021/"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "medium"
+   },
+   {
+    "id": "competition-werkes-gp",
+    "brand": "Competition Werkes",
+    "model": "GP slip-on",
+    "type": "slip-on",
+    "fits": "Vitpilen/Svartpilen 401 2018+",
+    "status": "listing (US, race use)",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": "see linksOnly eCkZkgxfPio",
+    "urls": [
+     "https://www.revzilla.com/motorcycle/competition-werkes-gp-slip-on-exhaust-husqvarna-vitpilen-401-svartpilen-401-2018"
+    ],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "medium"
+   },
+   {
+    "id": "ixrace-mk2",
+    "brand": "IXRace",
+    "model": "MK2 slip-on",
+    "type": "slip-on",
+    "fits": "Svartpilen/Vitpilen 401 (generation per video: 2024+)",
+    "status": "seen only in videos",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": null,
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": "see linksOnly xkNDE_aHuQk, w7iuBDDNeKE",
+    "urls": [],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   },
+   {
+    "id": "sc-project-remus-search",
+    "brand": "SC-Project / Remus",
+    "model": "no Vitpilen 401 product found",
+    "type": null,
+    "fits": null,
+    "status": "not found (searched 2026-12-17)",
+    "geometry": null,
+    "geometry_notes": "one YouTube video titled with \"SC PROJECT\" exists (fitment unknown); Remus lists no Husqvarna 401 product",
+    "materials": null,
+    "weightKg": null,
+    "dB": null,
+    "power": null,
+    "sound": null,
+    "urls": [],
+    "price": null,
+    "photo": null,
+    "sim": null,
+    "confidence": "n/a"
+   }
+  ],
+  "intake": {
+   "gen1_2018_2023": {
+    "throttleBody": {
+     "v": "Bosch EFI, 46 mm throttle valve; ride-by-wire",
+     "unit": null,
+     "src": "official web spec MY2021/MY2023 \"Bosch EFI (throttle valve 46 mm)\"",
+     "tag": "oem-brochure",
+     "verified": true,
+     "note": "46 mm verified (two model-year pages). [verify 2026-12-17] ride-by-wire confirmed by the MY2018 parts catalogue: 28511012044 \"ride by wire throttle cpl. w/o heater\" and 28541001000 \"body throttle assly-electronic\" (handlebar-controls / throttle-body)"
+    },
+    "airbox": {
+     "v": "airbox behind the steering head / under the tank cover, paper/fleece filter 93006015000, intake snorkel 28506040000 (fiche air-filter-box 2018); airbox volume not published",
+     "unit": null,
+     "src": "dealer fiche MY2018 assembly air-filter-box (see parts.json)",
+     "tag": "oem-manual",
+     "verified": true
+    },
+    "filter": {
+     "v": "93006015000 air filter (fiche MY2018)",
+     "tag": "oem-manual",
+     "verified": true
+    }
+   },
+   "gen2_2024_on": {
+    "throttleBody": {
+     "v": "Dell'Orto, 46 mm, ride-by-wire",
+     "unit": null,
+     "src": "official web spec MY2025 'DKK Dellorto (Throttle body 46mm)'; media folder 2024 pdf p.9-10 \"Dell'Orto throttle body\"",
+     "tag": "oem-brochure",
+     "verified": true
+    },
+    "airbox": {
+     "v": "redesigned airbox; intake channel draws air from the FRONT of the bike (duct alongside the steering head); TMAP sensor on airbox; volume not published",
+     "unit": null,
+     "src": "media folder 2024 pdf p.9-10 \"new intake channel draws air from the front of the motorcycle\"; dealer fiche MY2024 air-filter-box diagram",
+     "tag": "oem-brochure",
+     "verified": true
+    }
+   }
+  }
+ },
+ "recordings": {
+  "freelyLicensed": [],
+  "freelyLicensedSearch": "Freesound (queries: vitpilen, svartpilen, husqvarna 401, ktm 390, duke 390) and Wikimedia Commons (search + category Husqvarna Vitpilen 401 / Svartpilen 401 / KTM 390 Duke) searched 2026-12-17: no recording of the 373/399 cc engine. Nearest Freesound hit: KTM Duke 200 (fs-760506, CC BY-NC - different engine and non-commercial, not used). Commons search was partly rate-limited (HTTP 429 / cirrussearch-too-busy); category listings returned no audio files.",
+  "ownerRecordingNeeded": "Best path: record the friend's bike per research/sounds/RECORDINGS-FRIENDS.md (cold start, idle 30 s, slow sweep to 6,500, blips, ride-by, both sides; note generation, exhaust, mileage).",
+  "linksOnly": [
+   {
+    "url": "https://www.youtube.com/watch?v=eikOIJErs6E",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Vitpilen 401 2024 (Gen 2) walkaround with stock exhaust sound",
+    "generation": "gen2",
+    "exhaust": "stock",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=QkYVAYPkr8k",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Vitpilen 401 2024 (Gen 2) sound / start-up",
+    "generation": "gen2",
+    "exhaust": "stock",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=ZevGL3_iXbw",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "2024 Vitpilen 401 walkaround and sound",
+    "generation": "gen2",
+    "exhaust": "stock",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=_hXWhpkhRko",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "2024 Svartpilen 401 cold start, stock exhaust (same engine/exhaust as Vitpilen Gen 2)",
+    "generation": "gen2",
+    "exhaust": "stock",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=fy6rU9Rs2wQ",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Svartpilen 401 2023 soundcheck and walkaround (Gen 1)",
+    "generation": "gen1",
+    "exhaust": "stock",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=xkNDE_aHuQk",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Svartpilen 401 stock exhaust vs IXRace MK2 comparison",
+    "generation": "gen2?",
+    "exhaust": "stock+aftermarket",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=fWoBxVaSxSA",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Svartpilen 401 exhaust sound",
+    "generation": "unknown",
+    "exhaust": "unknown",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=qXNT9t0Ipgc",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Vitpilen 401 sound clip",
+    "generation": "unknown",
+    "exhaust": "unknown",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=ufRUVWaQ8SQ",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Vitpilen 401 sound clip",
+    "generation": "unknown",
+    "exhaust": "unknown",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=KDbdERH9aGY",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Vitpilen 401 2018+ start-up and idle",
+    "generation": "gen1",
+    "exhaust": "stock",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Ldon048ZD60",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Svartpilen 401 OEM exhaust vs premuffler-chamber delete comparison",
+    "generation": "gen1",
+    "exhaust": "stock+modified",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=6K3TwjZQQ_A",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "stock silencer with dB-killer modification",
+    "generation": "gen1",
+    "exhaust": "modified",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=1e9qG9Igj9g",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Svartpilen 401 stock exhaust modification sound",
+    "generation": "gen1?",
+    "exhaust": "modified",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=digJVtb4eNE",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "2019 Vitpilen 401 stock muffler delete",
+    "generation": "gen1",
+    "exhaust": "modified",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=xgaiK3U78OU",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Akrapovič slip-on sound",
+    "generation": "gen1",
+    "exhaust": "akrapovic",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=zVQQfdwxDAI",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Akrapovič slip-on sound",
+    "generation": "gen1",
+    "exhaust": "akrapovic",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=L9J0yKZ9UTE",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Akrapovič slip-on sound",
+    "generation": "gen1",
+    "exhaust": "akrapovic",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=Lf8hbVh5pbo",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "2020 stock vs LeoVince LV-10 Titanium comparison",
+    "generation": "gen1",
+    "exhaust": "stock+lv10ti",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=BD8SCZchwhE",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "LeoVince GP One sound",
+    "generation": "gen1",
+    "exhaust": "gp-one",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=l1yr1eQqtP0",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "LeoVince GP One sound",
+    "generation": "gen1",
+    "exhaust": "gp-one",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=w3gzp-h6oTs",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Arrow slip-on sound",
+    "generation": "gen1",
+    "exhaust": "arrow",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=y5doTP4yYYs",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Arrow slip-on sound",
+    "generation": "gen1",
+    "exhaust": "arrow",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=GqQmypTlesE",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Arrow exhaust plus decat",
+    "generation": "gen1",
+    "exhaust": "arrow+decat",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=eCkZkgxfPio",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Competition Werkes GP slip-on",
+    "generation": "gen1",
+    "exhaust": "competition-werkes",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=VqsKKxU7oOY",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "Svartpilen 401 aftermarket exhaust sound",
+    "generation": "unknown",
+    "exhaust": "aftermarket",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=WH9zxvWcOas",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "2024 Svartpilen/Vitpilen 401 aftermarket exhaust",
+    "generation": "gen2",
+    "exhaust": "aftermarket",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   },
+   {
+    "url": "https://www.youtube.com/watch?v=w7iuBDDNeKE",
+    "platform": "YouTube",
+    "licence": "standard YouTube licence - link only, do not download",
+    "content": "2024-2026 Svartpilen 401 IXRace aftermarket exhaust sound",
+    "generation": "gen2",
+    "exhaust": "ixrace",
+    "notes": "video ID from YouTube search results 2026-12-17; uploader not recorded; generation as stated in the title (? = unclear)"
+   }
+  ]
+ },
+ "totals": {
+  "exhaustOptions": 18,
+  "recordingLinks": 27,
+  "freelyLicensedRecordings": 0,
+  "engineParams": {
+   "gen1_2018_2023": 30,
+   "gen2_2024_on": 30
+  }
+ },
+ "synthParamsProposal": {
+  "note": "[verify 2026-12-17] proposal for the sound owner (src/ not edited). Field names as in src/audio/physical/bikes.js. tag per field; every estimated value carries a tolerance. Calibrate cal.* with the Engine Lab like sx125 / sm610.",
+  "vit401g1": {
+   "name": "Husqvarna Vitpilen 401 (Gen 1, 2018-23)",
+   "cylinders": 1,
+   "firing": [
+    0
+   ],
+   "exPorts": 1,
+   "exPortsPerCyl": 1,
+   "bore": 89,
+   "stroke": 60,
+   "rod": 115,
+   "cr": 12.6,
+   "valves": {
+    "nIn": 2,
+    "nEx": 2,
+    "dIn": 36,
+    "dEx": 29,
+    "liftIn": 9.0,
+    "liftEx": 8.0,
+    "lashIn": 0.125,
+    "lashEx": 0.175
+   },
+   "timing": {
+    "ivo": 15,
+    "ivc": 50,
+    "evo": 50,
+    "evc": 15
+   },
+   "advance": [
+    [
+     1680,
+     8
+    ],
+    [
+     9000,
+     34
+    ]
+   ],
+   "idle": 1680,
+   "redline": 9500,
+   "limiter": 10200,
+   "fuel": "efi",
+   "throttle": {
+    "type": "rbw",
+    "bores": [
+     46
+    ]
+   },
+   "carb": {
+    "type": "efi",
+    "boreMm": 46,
+    "pump": false
+   },
+   "cooling": "liquid",
+   "J": 0.012,
+   "mRec": 0.4,
+   "primaryTeeth": [
+    30,
+    80
+   ],
+   "primaryRatio": 2.6667,
+   "balanceShafts": 1,
+   "starter": "electric",
+   "decomp": "auto",
+   "pos": {
+    "outlet": [
+     -0.047,
+     0.481,
+     0.15
+    ],
+    "outletB": null,
+    "intake": [
+     0.95,
+     0.85,
+     0.0
+    ],
+    "engine": [
+     0.73,
+     0.35,
+     0.0
+    ]
+   },
+   "specs": {
+    "torqueNm": 37,
+    "torqueRpm": 7000,
+    "powerKw": 32,
+    "powerRpm": 9000,
+    "ratios": [
+     2.6667,
+     1.8571,
+     1.4211,
+     1.1429,
+     0.9565,
+     0.84
+    ],
+    "finalDrive": {
+     "front": 15,
+     "rear": 45
+    }
+   },
+   "tags": {
+    "bore/stroke/cr/idle/valve heads/lash/primary/ratios/final": "oem-manual (OM18-OM23, verified)",
+    "rod": "estimated 115 +-10 mm (not published)",
+    "lift": "estimated +-1 mm",
+    "timing": "estimated +-10 deg (not published)",
+    "advance": "estimated",
+    "redline": "estimated 9,500 +-500 (no OEM redline; rated 9,000)",
+    "limiter": "estimated 10,200 +-300 (dyno pull end)",
+    "J": "estimated +-40 %",
+    "mRec": "estimated +-25 %",
+    "decomp": "estimated (type not documented)",
+    "throttle": "oem-brochure 46 mm (WEB21/23); rbw oem fiche MY2018",
+    "balanceShafts": "oem fiche balancer-shaft assembly",
+    "pos": "outlet E-photo +-0.035 m (z estimated); intake/engine estimated +-0.08 m",
+    "specs": "oem-brochure 32 kW (Euro 5; 31 kW Euro 4) / 37 Nm; rpm: rated from RDW, torque rpm secondary (dyno peak 6,880)"
+   },
+   "acceptance": {
+    "AC1_firingHz_idle": 14.0,
+    "AC2": "idle 1,680 / limiter EST 10,200",
+    "AC4_curve": "text/dyno-digitised.json gen1 (rear-wheel hp; shape only, 2,750-10,000 rpm)",
+    "AC5_level": "RDW stationary 85 dB(A) @ 4,500 (Euro 4 *00) / 82 dB(A) (*01-*03), drive-by 75"
+   },
+   "exhaustNetwork": "1 port -> header (OD <= 51 at the D54 clamp, EST 38-45; L 0.90 +-0.15 m) -> [2018-19: separate cat can + D60 clamp] -> under-engine premuffler box (x 0.42-0.97 m, EST volume 3 +-1.5 l) -> short link -> short absorptive silencer (0.34 x 0.088 m, ~2 l EST) -> outlet right, behind/above the rear axle"
+  },
+  "vit401g2": {
+   "name": "Husqvarna Vitpilen 401 (Gen 2, 2024+)",
+   "cylinders": 1,
+   "firing": [
+    0
+   ],
+   "exPorts": 1,
+   "exPortsPerCyl": 1,
+   "bore": 89,
+   "stroke": 64,
+   "rod": 115,
+   "cr": 12.59,
+   "valves": {
+    "nIn": 2,
+    "nEx": 2,
+    "dIn": 36,
+    "dEx": 29,
+    "liftIn": 9.0,
+    "liftEx": 8.0,
+    "lashIn": 0.125,
+    "lashEx": 0.175
+   },
+   "timing": {
+    "ivo": 15,
+    "ivc": 50,
+    "evo": 50,
+    "evc": 15
+   },
+   "advance": [
+    [
+     1600,
+     8
+    ],
+    [
+     8500,
+     34
+    ]
+   ],
+   "idle": 1600,
+   "redline": 9500,
+   "limiter": 10400,
+   "fuel": "efi",
+   "throttle": {
+    "type": "rbw",
+    "bores": [
+     46
+    ]
+   },
+   "carb": {
+    "type": "efi",
+    "boreMm": 46,
+    "pump": false
+   },
+   "cooling": "liquid",
+   "J": 0.012,
+   "mRec": 0.42,
+   "primaryTeeth": [
+    33,
+    86
+   ],
+   "primaryRatio": 2.6061,
+   "balanceShafts": 1,
+   "starter": "electric",
+   "decomp": "auto",
+   "pos": {
+    "outlet": [
+     0.354,
+     0.234,
+     0.12
+    ],
+    "outletB": null,
+    "intake": [
+     1.05,
+     0.8,
+     0.0
+    ],
+    "engine": [
+     0.71,
+     0.37,
+     0.0
+    ]
+   },
+   "specs": {
+    "torqueNm": 39,
+    "torqueRpm": 7000,
+    "powerKw": 33,
+    "powerRpm": 8500,
+    "ratios": [
+     2.6667,
+     1.8571,
+     1.4211,
+     1.1429,
+     0.9565,
+     0.84
+    ],
+    "finalDrive": {
+     "front": 14,
+     "rear": 43
+    }
+   },
+   "tags": {
+    "bore/stroke/cr/idle/valve heads/lash/primary/ratios": "oem-manual (OM24/OM25/BA26, verified)",
+    "final": "oem-manual BA26 + fiche 14:43 (OM24/25 print 15:45)",
+    "rod": "estimated 115 +-10 mm",
+    "lift/timing/advance": "estimated (+-1 mm, +-10 deg)",
+    "redline": "estimated 9,500 +-500 (shift light settable to 10,000)",
+    "limiter": "estimated 10,400 +-300 (dyno pull end)",
+    "J/mRec": "estimated +-40 % / +-25 %",
+    "throttle": "oem-brochure Dell'Orto 46 mm RBW (MF24 p.9, WEB25)",
+    "pos": "outlet E-photo +-0.035 m (z estimated); intake duct at the front per MF24 p.9 (position estimated +-0.08 m)",
+    "specs": "oem-brochure 33 kW (45 hp) / 39 Nm (MF24 p.9, WEB25, RDW 33 kW); rated rpm from RDW 4,250 x 2; torque rpm EST (dyno peak 6,670)"
+   },
+   "acceptance": {
+    "AC1_firingHz_idle": 13.33,
+    "AC2": "idle 1,600 / limiter EST 10,400",
+    "AC4_curve": "text/dyno-digitised.json gen2, valid only from 5,500 rpm",
+    "AC5_level": "RDW stationary 93 dB(A) @ 4,250 (approval *00362*00)"
+   },
+   "exhaustNetwork": "1 port -> PIPE ASSEMBLY A with cat (2 O2 sensors; L 0.75 +-0.15 m EST) -> one-piece under-engine silencer box (x 0.29-0.61 m, EST 4 +-1.5 l, matt-black cover) -> outlet low on the right ahead of the rear wheel; no end can"
+  }
+ }
+}

@@ -1,0 +1,1785 @@
+{
+ "bike": "Husqvarna Vitpilen 401 (Gen 1 2018-2023, Gen 2 2024+)",
+ "colourCodeSystem": "KTM-group: colour is a suffix on the 11-digit part number (letters such as ABB ceramic white, CCB blue-black, BGA adventure silver satin, KDA dark galvano matt, JAA beige-gray; numeric 30/033 black). The same base number with a different suffix is a colour alternative. Gen 2 (Bajaj-sourced \"A6...\" numbers) uses suffixes ACA/AC/C1A/CC whose names are not printed - names inferred from photos. No paint codes, RAL or RGB values are published.",
+ "sources": [
+  {
+   "id": "FICHE",
+   "title": "dealer fiche (parts.json) MY2018 / MY2020 / MY2023 / MY2024 - colour words and suffixes in part names",
+   "url": "https://westcoastmotorcycles.com.au/partFinder/fiche/husqvarna"
+  },
+  {
+   "id": "PRESS",
+   "title": "official side-view product images per model year (Husqvarna website media, 918x629)",
+   "files": [
+    "PHO_BIKE_90_LI_HQV-22-Vitpilen-401.png",
+    "PHO_BIKE_90_LI_vitpilen-401-my21-links-upg.jpg",
+    "PHO_BIKE_90_RE_HQV-22-Vitpilen-401.png",
+    "PHO_BIKE_90_RE_HQV-Naked-Vitpilen-401-MY25-90-right-PMW.png",
+    "PHO_BIKE_90_RE_vitpilen401-my20-90-rechts-hqv.png",
+    "PHO_BIKE_DET_Vitpilen-401-2024-exhaust.jpg",
+    "PHO_BIKE_DET_Vitpilen-401-2024-swingarm.jpg",
+    "PHO_BIKE_FACT_HQV-22-Vitpilen-401.jpg",
+    "PHO_BIKE_FACT_Vitpilen-401-MY24-technische-Daten.jpg",
+    "PHO_BIKE_FACT_vp401-20-td.jpg",
+    "PHO_BIKE_PERS_LIVO_Vitpilen-401-MY24-front-left.png",
+    "PHO_BIKE_PERS_REHI_Vitpilen-401-MY24-rear-right.png"
+   ]
+  },
+  {
+   "id": "COMMONS18",
+   "title": "File:Husqvarna_Vitpilen_401.jpg, KTM AG, CC BY-SA 4.0 (VRTS-confirmed image donation)",
+   "url": "https://commons.wikimedia.org/wiki/File:Husqvarna_Vitpilen_401.jpg"
+  },
+  {
+   "id": "NEWS20",
+   "title": "official news \"MY20 Vitpilen and Svartpilen range available\" (saved raw/hqv-web/news-2020-available.html)"
+  },
+  {
+   "id": "WEB25",
+   "title": "official model page Vitpilen 401 MY2025",
+   "url": "https://www.husqvarna-motorcycles.com/en-ee/models/naked/vitpilen/vitpilen-401-2025.html"
+  }
+ ],
+ "colourCodes": [
+  {
+   "code": "ABB",
+   "rawCodes": [
+    "ABB"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "ceramic white",
+   "nameSource": "MY2018 fiche names \"Spoiler, right, ceramic white\" 28508051000ABB, \"Front fender, ceramic white\" 28508010000ABB, \"Cover, ignition lock Cer. wh.\" 28508057000ABB",
+   "finish": "gloss",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "CCB",
+   "rawCodes": [
+    "CCB"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "blue black \"moonshine\"",
+   "nameSource": "MY2018 fiche \"Side fairing, right, blue black moonshin(e)\" 28508042000CCB; [verify 2026-12-17] also Gen 2 Vitpilen radiator covers A61735031000CCB / A61735032000CCB",
+   "finish": "gloss",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "BGA",
+   "rawCodes": [
+    "BGA"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "adventure silver satin (with decal)",
+   "nameSource": "MY2020 fiche \"SIDE COVER RH ADVE SILVER SATIN+DEC\" 28608051044BGA",
+   "finish": "semi-gloss",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "BG",
+   "rawCodes": [
+    "BG"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "adventure silver gloss",
+   "nameSource": "MY2020 fiche \"HUSKVERNA COVER TOP-ADVENT.SILVER GLOSS\" 28108057000BG - [verify 2026-12-17] the part is the ignition-lock cover (same base number as MY2023 \"Ignition lock cover\" 28108057000BH)",
+   "finish": "metallic",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "KDA",
+   "rawCodes": [
+    "KDA"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "dark galvano matt (with decal)",
+   "nameSource": "MY2020 fiche \"KT17 SEAT COWL RH DARK GALVANO MATT+DEC\" 28108042000KDA",
+   "finish": "matte",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "KDB",
+   "rawCodes": [
+    "KDB"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "dark galvano (front fender with decal) - name inferred from KDA",
+   "nameSource": "MY2020 fiche \"FRONT FENDER WITH DECAL ASSLY HUSQ VI\" 28108010000KDB",
+   "finish": "matte",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "ABA",
+   "rawCodes": [
+    "ABA"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "white (MY2022-23; name not printed - ABx = white family per ABB)",
+   "nameSource": "MY2023 fiche spoiler RH/LH 28608151044ABA \"with decal\", front fender 28108010000ABA; MY22 press photo shows white",
+   "finish": "gloss",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "BH",
+   "rawCodes": [
+    "BH"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "not printed; on MY22 press photo the seat cowl and ignition-lock cover read light grey/white",
+   "nameSource": "MY2023 fiche seat cowl 28108042000BH, ignition lock cover 28108057000BH",
+   "finish": null,
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "JAA",
+   "rawCodes": [
+    "JAA"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "beige-gray (bronze-look anodised spoked rims)",
+   "nameSource": "fiche \"Front wheel cpl. beige-gray\" 28609001033JAA, \"Rear wheel cpl. beige-gray\" 28610001033JAA (MY2018/2020/2023)",
+   "finish": "anodised",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "30",
+   "rawCodes": [
+    "30"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "black (KTM numeric colour code 30)",
+   "nameSource": "MY2018 fiche \"frame, black\" 2850300100030, \"Subframe, black\" 2850300200030, spokes \"...30 black\"",
+   "finish": "gloss",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "033",
+   "rawCodes": [
+    "033"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "black (KTM numeric code 033 inside the 11-digit number, e.g. silencer PAU 28605083033)",
+   "nameSource": "MY2020 fiche \"Silencer PAU\" 28605083033 (black on MY20+ photos), heat protection 28605011033",
+   "finish": "matte",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "30S",
+   "rawCodes": [
+    "30S"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+   "nameSource": "MY2018 fiche e.g. \"Foot brake pedal cmpl. black\" 2851305004430S",
+   "finish": "gloss",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "30A",
+   "rawCodes": [
+    "30A"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "black (code 30) + variant letter A - radiator cowlings",
+   "nameSource": "MY2018 fiche \"Cooler Cowling right\" 2853503200030A",
+   "finish": "matte",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "33",
+   "rawCodes": [
+    "33"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "numeric code 33 on hubs and number-plate holder (name not printed; hubs are black on photos)",
+   "nameSource": "MY2018 fiche \"front hub cpl.\" 2850901004433, \"rear hub cpl.\" 2851001004433",
+   "finish": null,
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "56",
+   "rawCodes": [
+    "56"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "numeric code 56 (headlamp support; name not printed)",
+   "nameSource": "MY2018 fiche \"Head Lamp Support\" 2851401000056",
+   "finish": null,
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "JA",
+   "rawCodes": [
+    "JA"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "bronze engine-cover finish (name not printed; covers are bronze on every press photo, MY2025 web \"bronze engine covers\")",
+   "nameSource": "MY2020 fiche \"COVER MAGNETO-PLUG\" 28130002044JA; MY2024 \"Clutch cover cmpl.\" 96330001033JA, \"Ignition cover cmpl.\" 96330002133JA",
+   "finish": "metallic",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "KCA",
+   "rawCodes": [
+    "KCA"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "Svartpilen Gen 1 front fender colour (name not printed)",
+   "nameSource": "MY2018 Svartpilen fiche \"Fender, front part\" 28508010000KCA",
+   "finish": null,
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "CCA",
+   "rawCodes": [
+    "CCA"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "blue-black \"moonshine\" family (Svartpilen; name printed only in the MY2024 Svartpilen fiche \"BLK BLUE MSHINE\" A61708041000CCA)",
+   "nameSource": "MY2018 Svartpilen fiche tank-seat ref 16 28508057000CCA; [verify 2026-12-17] name from MY2024 Svartpilen fiche (same suffix), inference for MY2018",
+   "finish": null,
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "IAA",
+   "rawCodes": [
+    "IAA"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "dark green metallic matt (Svartpilen Gen 2)",
+   "nameSource": "MY2024 Svartpilen fiche \"HUSQ FR FENDER JU181470 DARK GRN MET MAT\" A61708010000IAA",
+   "finish": "matte",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "C1",
+   "rawCodes": [
+    "C1"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+   "nameSource": "MY2020 frame 28103001000C1; MY2024 \"FRAME ASLY FRONT ... BLACK GLOSS\" 96303001000C1, \"TANK FUEL ... BLACK GLOSS+LQR\" A61707013000C1",
+   "finish": null,
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null,
+   "note": "[verify 2026-12-17] the Gen 2 swing arm 96304030000C1 is named \"KIT SWING ARM ASSLY D-390 EL ORG\" in the dealer catalogue (KTM 390 Duke naming of a shared part). Do NOT take a colour from that name: MY24 swing-arm detail photo and MY25 right photo show a black swing arm."
+  },
+  {
+   "code": "ACA",
+   "rawCodes": [
+    "ACA"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "Gen 2 tank side cover with decal (white on MY24/25 photos; name not printed)",
+   "nameSource": "MY2024 fiche \"PT SIDE RH COVER+DECAL ASLY HSQ V401\" A61708063010ACA",
+   "finish": "gloss",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "AC",
+   "rawCodes": [
+    "AC"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "Gen 2 fuel tank spoiler centre (white on photos; name not printed)",
+   "nameSource": "MY2024 fiche \"fuel tank spoiler center\" A61708052000AC",
+   "finish": "gloss",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "C1A",
+   "rawCodes": [
+    "C1A"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "Gen 2 side cover with decal (black on photos)",
+   "nameSource": "MY2024 fiche \"side cover right/left\" A61708142000C1A \"with decal\"",
+   "finish": "matte",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  },
+  {
+   "code": "CC",
+   "rawCodes": [
+    "CC"
+   ],
+   "maker": "KTM/Husqvarna",
+   "name": "Gen 2 front fender (black on photos)",
+   "nameSource": "MY2024 fiche \"front fender\" A61708110000CC",
+   "finish": "matte",
+   "approxHex": null,
+   "hexSource": "see approxColours_estimated",
+   "material": null
+  }
+ ],
+ "modelYearColours": [
+  {
+   "years": "2018-2019",
+   "generation": 1,
+   "name": "Ceramic white / blue-black (launch scheme)",
+   "description": "ceramic-white tank spoilers and front fender with a yellow pinstripe outline and Husqvarna logo panel; blue-black \"moonshine\" seat-cowl side fairings; black frame and subframe; beige-gray (bronze) anodised spoked rims with black spokes; bronze engine covers; brushed natural-aluminium silencer; black seat",
+   "evidence": [
+    "MY2018 fiche suffixes ABB / CCB / JAA / 30 (parts.json C8-WCM-2018-VIT)",
+    "KTM AG studio photo on Wikimedia Commons (File:Husqvarna_Vitpilen_401.jpg, CC BY-SA 4.0, VRTS-confirmed donation) - 2017/18 production look"
+   ],
+   "verified": true,
+   "verification": "fiche colour names + photo agree (white spoilers, dark seat cowl, bronze rims)",
+   "note": "MY2019 catalogue not fetched; MY2019 owner's manual unchanged; treat 2019 = 2018 (unverified)"
+  },
+  {
+   "years": "2020-2021",
+   "generation": 1,
+   "name": "Adventure silver satin / dark galvano with bronze accents",
+   "description": "adventure-silver-satin tank side covers (with decal) and adventure-silver-gloss ignition-lock cover 28108057000BG; dark-galvano-matt seat cowl; bronze/copper accent line; black frame (C1); beige-gray spoked rims; bronze engine covers; BLACK silencer (28605083033) with Husqvarna logo; extended bolt-on subframe",
+   "evidence": [
+    "MY2020 fiche suffixes BGA / BG / KDA / KDB / JAA",
+    "official news 2020: \"A new, quality painted finish with subtle silver and bronze accents\"",
+    "press photos MY20 right, MY21 left"
+   ],
+   "verified": true,
+   "verification": "fiche + official news + two press photos agree",
+   "note": "[verify 2026-12-17] 28108057000BG (\"HUSKVERNA COVER TOP-ADVENT.SILVER GLOSS\", tank-seat ref 16) has the same base number as the MY2023 \"Ignition lock cover\" 28108057000BH and the same ref as the MY2018 \"Cover, ignition lock\" 28508057000ABB: it is the ignition-lock cover, not a tank top cover. MY2021 catalogue not fetched; MY21 left press photo shows the same silver/bronze scheme"
+  },
+  {
+   "years": "2022-2023",
+   "generation": 1,
+   "name": "White (MY22 graphics)",
+   "description": "white tank spoilers (with decal, blue \"VITPILEN\" script line) and white front fender; light-grey/white seat cowl (BH); black frame; beige-gray rims (Akront, or Excel rim alternative \"EXCEL VIT MY22\"); bronze engine covers; black silencer",
+   "evidence": [
+    "MY2023 fiche ABA / BH suffixes; front/rear wheel ref 90 \"Front wheel_EXCEL VIT MY22\" 28609101044JAA",
+    "press photos MY22 right + left",
+    "MY2023 web: \"The light colours and graphics enhance the stunning appearance\""
+   ],
+   "verified": true,
+   "verification": "fiche (MY2023) + MY22 photos; MY2022 catalogue not fetched"
+  },
+  {
+   "years": "2024-2025 (2026 assumed: no 2026 catalogue, photo or colour text was read)",
+   "generation": 2,
+   "name": "White tank covers on black (Gen 2)",
+   "description": "white tank side covers and tank centre spoiler with a yellow diagonal stripe and black \"401\" panel; black tank, black side panels, black front fender, black cast 6-spoke wheels; bronze engine covers; matt-black under-engine exhaust cover; white-spring WP shock; black frame (gloss) and black-matt engine hangers; radiator side covers (shrouds) blue-black \"moonshine\" CCB with decal (A61735031000CCB / A61735032000CCB)",
+   "evidence": [
+    "MY2024 fiche: tank \"BLACK GLOSS+LQR\" C1, side covers ACA (white) / C1A (black), fender CC, frame \"BLACK GLOSS\", hangers \"BLK MATT\"",
+    "MY2025 web: \"bold white tank covers ... largely dark demeanour ... bronze engine covers\"; \"matt black finish\" silencer",
+    "MY25 right press photo; MY24 front-left / rear-right perspective press photos"
+   ],
+   "verified": true,
+   "verification": "fiche + official text + photos agree; [verify 2026-12-17] wheel spoke count corrected 10 -> 6 (MF24 pdf p.3/p.6, WEB25); 2026 not evidenced"
+  }
+ ],
+ "perPartAllocation": {
+  "basis": "every non-standard fiche row whose part number carries a colour suffix or whose name contains a colour word; scheme allocation per primary BOM",
+  "MY2018_19": [
+   {
+    "partNo": "54813020100",
+    "oemName": "banjo bolt M10x1x19 black",
+    "ref": "12",
+    "assembly": "antiblock-system-abs",
+    "itemId": "a_182854210_antiblock_system_abs__r12",
+    "colourSuffix": null,
+    "catalogueColour": "black",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "60111094100",
+    "oemName": "BAR SPACER 4/7 BLACK",
+    "ref": "22",
+    "assembly": "antiblock-system-abs",
+    "itemId": "a_182854210_antiblock_system_abs__r22",
+    "colourSuffix": null,
+    "catalogueColour": "BLACK",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2853503200030A",
+    "oemName": "Cooler Cowling right",
+    "ref": "8",
+    "assembly": "cooling-system",
+    "itemId": "a_182853530_cooling_system__r08",
+    "colourSuffix": "30A",
+    "catalogueColour": "black (code 30) + variant letter A - radiator cowlings",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2853503100030A",
+    "oemName": "Radiator cover, left",
+    "ref": "9",
+    "assembly": "cooling-system",
+    "itemId": "a_182853530_cooling_system__r09",
+    "colourSuffix": "30A",
+    "catalogueColour": "black (code 30) + variant letter A - radiator cowlings",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28508051000ABB",
+    "oemName": "Spoiler, right, ceramic white",
+    "ref": "1",
+    "assembly": "cover",
+    "itemId": "a_182850820_cover__r01",
+    "colourSuffix": "ABB",
+    "catalogueColour": "ceramic white",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28508050000ABB",
+    "oemName": "Spoiler, left, ceramic white",
+    "ref": "2",
+    "assembly": "cover",
+    "itemId": "a_182850820_cover__r02",
+    "colourSuffix": "ABB",
+    "catalogueColour": "ceramic white",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28508042000CCB",
+    "oemName": "Side fairing, right, blue black moonshin",
+    "ref": "5",
+    "assembly": "cover",
+    "itemId": "a_182850820_cover__r05",
+    "colourSuffix": "CCB",
+    "catalogueColour": "blue black \"moonshine\"",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28508041000CCB",
+    "oemName": "Side fairing, left, blue black moonshine",
+    "ref": "6",
+    "assembly": "cover",
+    "itemId": "a_182850820_cover__r06",
+    "colourSuffix": "CCB",
+    "catalogueColour": "blue black \"moonshine\"",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "54305068100",
+    "oemName": "Damp. component silicone grey",
+    "ref": "4",
+    "assembly": "exhaust-system",
+    "itemId": "a_182850510_exhaust_system__r04",
+    "colourSuffix": null,
+    "catalogueColour": null,
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850300100030",
+    "oemName": "frame, black",
+    "ref": "1",
+    "assembly": "frame",
+    "itemId": "a_182850310_frame__r01",
+    "colourSuffix": "30",
+    "catalogueColour": "black (KTM numeric colour code 30)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850300200030",
+    "oemName": "Subframe, black",
+    "ref": "2",
+    "assembly": "frame",
+    "itemId": "a_182850310_frame__r02",
+    "colourSuffix": "30",
+    "catalogueColour": "black (KTM numeric colour code 30)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850303900030S",
+    "oemName": "Front footrest, right",
+    "ref": "6",
+    "assembly": "frame",
+    "itemId": "a_182850310_frame__r06",
+    "colourSuffix": "30S",
+    "catalogueColour": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850303800030S",
+    "oemName": "Front footrest, left",
+    "ref": "7",
+    "assembly": "frame",
+    "itemId": "a_182850310_frame__r07",
+    "colourSuffix": "30S",
+    "catalogueColour": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850304900030S",
+    "oemName": "Rear footrest, right",
+    "ref": "8",
+    "assembly": "frame",
+    "itemId": "a_182850310_frame__r08",
+    "colourSuffix": "30S",
+    "catalogueColour": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850304800030S",
+    "oemName": "Rear footrest, left",
+    "ref": "9",
+    "assembly": "frame",
+    "itemId": "a_182850310_frame__r09",
+    "colourSuffix": "30S",
+    "catalogueColour": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850301400030S",
+    "oemName": "Engine brace, right",
+    "ref": "31",
+    "assembly": "frame",
+    "itemId": "a_182850310_frame__r31",
+    "colourSuffix": "30S",
+    "catalogueColour": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850301300030S",
+    "oemName": "Engine brace, left",
+    "ref": "32",
+    "assembly": "frame",
+    "itemId": "a_182850310_frame__r32",
+    "colourSuffix": "30S",
+    "catalogueColour": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850300108430",
+    "oemName": "Tank holder cast part",
+    "ref": "46",
+    "assembly": "frame",
+    "itemId": "a_182850310_frame__r46",
+    "colourSuffix": "30",
+    "catalogueColour": "black (KTM numeric colour code 30)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850508800030S",
+    "oemName": "Exhaust bracket",
+    "ref": "49",
+    "assembly": "frame",
+    "itemId": "a_182850310_frame__r49",
+    "colourSuffix": "30S",
+    "catalogueColour": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850103203330S",
+    "oemName": "Triple clamp under cpl. X=33mm",
+    "ref": "7",
+    "assembly": "front-fork-triple-clamp",
+    "itemId": "a_182850110_front_fork_triple_clamp__r07",
+    "colourSuffix": "30S",
+    "catalogueColour": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850103403330S",
+    "oemName": "Top triple clamp",
+    "ref": "13",
+    "assembly": "front-fork-triple-clamp",
+    "itemId": "a_182850110_front_fork_triple_clamp__r13",
+    "colourSuffix": "30S",
+    "catalogueColour": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28609001033JAA",
+    "oemName": "Front wheel cpl. beige-gray",
+    "ref": "1",
+    "assembly": "front-wheel",
+    "itemId": "a_182850910_front_wheel__r01",
+    "colourSuffix": "JAA",
+    "catalogueColour": "beige-gray (bronze-look anodised spoked rims)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850907116930",
+    "oemName": "spoke M5/4.37/169 black",
+    "ref": "11",
+    "assembly": "front-wheel",
+    "itemId": "a_182850910_front_wheel__r11",
+    "colourSuffix": "30",
+    "catalogueColour": "black (KTM numeric colour code 30)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850901004433",
+    "oemName": "front hub cpl.",
+    "ref": "19",
+    "assembly": "front-wheel",
+    "itemId": "a_182850910_front_wheel__r19",
+    "colourSuffix": "33",
+    "catalogueColour": "numeric code 33 on hubs and number-plate holder (name not printed; hubs are black on photos)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850200700030",
+    "oemName": "handlebar aluminium",
+    "ref": "2",
+    "assembly": "handlebar-controls",
+    "itemId": "a_182850210_handlebar_controls__r02",
+    "colourSuffix": "30",
+    "catalogueColour": "black (KTM numeric colour code 30)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2851401000056",
+    "oemName": "Head Lamp Support",
+    "ref": "20",
+    "assembly": "lighting-system",
+    "itemId": "a_182851410_lighting_system__r20",
+    "colourSuffix": "56",
+    "catalogueColour": "numeric code 56 (headlamp support; name not printed)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28508010000ABB",
+    "oemName": "Front fender, ceramic white",
+    "ref": "1",
+    "assembly": "mask-fenders",
+    "itemId": "a_182850810_mask_fenders__r01",
+    "colourSuffix": "ABB",
+    "catalogueColour": "ceramic white",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850802600030",
+    "oemName": "Front fender mounting right",
+    "ref": "7",
+    "assembly": "mask-fenders",
+    "itemId": "a_182850810_mask_fenders__r07",
+    "colourSuffix": "30",
+    "catalogueColour": "black (KTM numeric colour code 30)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850802500030",
+    "oemName": "Fender carrier, left",
+    "ref": "8",
+    "assembly": "mask-fenders",
+    "itemId": "a_182850810_mask_fenders__r08",
+    "colourSuffix": "30",
+    "catalogueColour": "black (KTM numeric colour code 30)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2850404210033",
+    "oemName": "Number plate holder",
+    "ref": "27",
+    "assembly": "mask-fenders",
+    "itemId": "a_182850810_mask_fenders__r27",
+    "colourSuffix": "33",
+    "catalogueColour": "numeric code 33 on hubs and number-plate holder (name not printed; hubs are black on photos)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2851305004430S",
+    "oemName": "Foot brake pedal cmpl. black",
+    "ref": "1",
+    "assembly": "rear-brake-control",
+    "itemId": "a_182851330_rear_brake_control__r01",
+    "colourSuffix": "30S",
+    "catalogueColour": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2851306003330",
+    "oemName": "Rear brake master cylinder",
+    "ref": "10",
+    "assembly": "rear-brake-control",
+    "itemId": "a_182851330_rear_brake_control__r10",
+    "colourSuffix": "30",
+    "catalogueColour": "black (KTM numeric colour code 30)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28610001033JAA",
+    "oemName": "Rear wheel cpl. beige-gray",
+    "ref": "1",
+    "assembly": "rear-wheel",
+    "itemId": "a_182851010_rear_wheel__r01",
+    "colourSuffix": "JAA",
+    "catalogueColour": "beige-gray (bronze-look anodised spoked rims)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2851007117030",
+    "oemName": "Spoke M5/4.37/170 black",
+    "ref": "18",
+    "assembly": "rear-wheel",
+    "itemId": "a_182851010_rear_wheel__r18_30",
+    "colourSuffix": "30",
+    "catalogueColour": "black (KTM numeric colour code 30)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2851007118230",
+    "oemName": "spoke M5/4.37/182 black",
+    "ref": "18",
+    "assembly": "rear-wheel",
+    "itemId": "a_182851010_rear_wheel__r18_30_2",
+    "colourSuffix": "30",
+    "catalogueColour": "black (KTM numeric colour code 30)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2851005004433",
+    "oemName": "rear sprocket mount cpl.",
+    "ref": "29",
+    "assembly": "rear-wheel",
+    "itemId": "a_182851010_rear_wheel__r29",
+    "colourSuffix": "33",
+    "catalogueColour": "numeric code 33 on hubs and number-plate holder (name not printed; hubs are black on photos)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2851001004433",
+    "oemName": "rear hub cpl.",
+    "ref": "31",
+    "assembly": "rear-wheel",
+    "itemId": "a_182851010_rear_wheel__r31",
+    "colourSuffix": "33",
+    "catalogueColour": "numeric code 33 on hubs and number-plate holder (name not printed; hubs are black on photos)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "2853403104430S",
+    "oemName": "Gear shift lever, complete",
+    "ref": "10",
+    "assembly": "shifting-mechanism",
+    "itemId": "a_182853410_shifting_mechanism__r10",
+    "colourSuffix": "30S",
+    "catalogueColour": "black (code 30) + variant letter S - footrests, engine braces, triple clamps, shift lever, brake pedal",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28508057000ABB",
+    "oemName": "Cover, ignition lock Cer. wh.",
+    "ref": "16",
+    "assembly": "tank-seat",
+    "itemId": "a_182850710_tank_seat__r16",
+    "colourSuffix": "ABB",
+    "catalogueColour": "ceramic white",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   }
+  ],
+  "MY2020_23": [
+   {
+    "partNo": "93836020033C1",
+    "oemName": "CYL. HEAD WITH CAMHOLDER JY511137- BLACK",
+    "ref": "1",
+    "assembly": "cylinder-head",
+    "itemId": "a_179023630_cylinder_head__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "93336052100C1",
+    "oemName": "CYLINDER HEAD COVER ASSLY",
+    "ref": "2",
+    "assembly": "cylinder-head",
+    "itemId": "a_179023630_cylinder_head__r02",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "93830038000C1",
+    "oemName": "Cyclinder + piston",
+    "ref": "1",
+    "assembly": "cylinder",
+    "itemId": "a_139023040_cylinder__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "93830000044C1",
+    "oemName": "Engine case cpl. (250/390cc)",
+    "ref": "1",
+    "assembly": "engine-case",
+    "itemId": "a_179023010_engine_case__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28103001000C1",
+    "oemName": "Frame",
+    "ref": "1",
+    "assembly": "frame",
+    "itemId": "a_202860310_frame__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28103002000C1",
+    "oemName": "HUSQ FRAME RR WITH BLK POW COAT",
+    "ref": "2",
+    "assembly": "frame",
+    "itemId": "a_202860310_frame__r02",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28103014000C1",
+    "oemName": "ENG.STAY RH- BLACK GLOSS ANODIZED",
+    "ref": "31",
+    "assembly": "frame",
+    "itemId": "a_202860310_frame__r31",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28103013000C1",
+    "oemName": "ENG.STAY LH- BLACK GLOSS ANODIZED",
+    "ref": "32",
+    "assembly": "frame",
+    "itemId": "a_202860310_frame__r32",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28609001033JAA",
+    "oemName": "Front wheel cpl. beige-gray",
+    "ref": "1",
+    "assembly": "front-wheel",
+    "itemId": "a_202810910_front_wheel__r01",
+    "colourSuffix": "JAA",
+    "catalogueColour": "beige-gray (bronze-look anodised spoked rims)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28130002044JA",
+    "oemName": "COVER MAGNETO-PLUG",
+    "ref": "1",
+    "assembly": "ignition-system",
+    "itemId": "a_182853910_ignition_system__r01",
+    "colourSuffix": "JA",
+    "catalogueColour": "bronze engine-cover finish (name not printed; covers are bronze on every press photo, MY2025 web \"bronze engine covers\")",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "90138006000C1",
+    "oemName": "CAP OIL FILTER (JL571001) \"SILK MATTE BL",
+    "ref": "15",
+    "assembly": "lubricating-system",
+    "itemId": "a_139023810_lubricating_system__r15",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28108010000KDB",
+    "oemName": "FRONT FENDER WITH DECAL ASSLY HUSQ VI",
+    "ref": "1",
+    "assembly": "mask-fenders",
+    "itemId": "a_202810810_mask_fenders__r01",
+    "colourSuffix": "KDB",
+    "catalogueColour": "dark galvano (front fender with decal) - name inferred from KDA",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28610001033JAA",
+    "oemName": "Rear wheel cpl. beige-gray",
+    "ref": "1",
+    "assembly": "rear-wheel",
+    "itemId": "a_202811010_rear_wheel__r01",
+    "colourSuffix": "JAA",
+    "catalogueColour": "beige-gray (bronze-look anodised spoked rims)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28608051044BGA",
+    "oemName": "SIDE COVER RH ADVE SILVER SATIN+DEC",
+    "ref": "1",
+    "assembly": "side-trim",
+    "itemId": "a_202810820_side_trim__r01",
+    "colourSuffix": "BGA",
+    "catalogueColour": "adventure silver satin (with decal)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28608050044BGA",
+    "oemName": "SIDE COVER LH ADVE SILVER SATIN+DEC",
+    "ref": "2",
+    "assembly": "side-trim",
+    "itemId": "a_202810820_side_trim__r02",
+    "colourSuffix": "BGA",
+    "catalogueColour": "adventure silver satin (with decal)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28108042000KDA",
+    "oemName": "KT17 SEAT COWL RH DARK GALVANO MATT+DEC",
+    "ref": "5",
+    "assembly": "side-trim",
+    "itemId": "a_202810820_side_trim__r05",
+    "colourSuffix": "KDA",
+    "catalogueColour": "dark galvano matt (with decal)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28108041000KDA",
+    "oemName": "KT17 SEAT COWL LH DARK GALVANO MATT+DEC",
+    "ref": "6",
+    "assembly": "side-trim",
+    "itemId": "a_202810820_side_trim__r06",
+    "colourSuffix": "KDA",
+    "catalogueColour": "dark galvano matt (with decal)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28104030044C1",
+    "oemName": "Swing Arm Sub Assy Husqvarna 401 MY20",
+    "ref": "1",
+    "assembly": "swing-arm",
+    "itemId": "a_202810490_swing_arm__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "28108057000BG",
+    "oemName": "HUSKVERNA COVER TOP-ADVENT.SILVER GLOSS",
+    "ref": "16",
+    "assembly": "tank-seat",
+    "itemId": "a_202860710_tank_seat__r16",
+    "colourSuffix": "BG",
+    "catalogueColour": "adventure silver gloss",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "91235052000C1",
+    "oemName": "Water pump cover",
+    "ref": "1",
+    "assembly": "water-pump",
+    "itemId": "a_179023510_water_pump__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   }
+  ],
+  "MY2024_on": [
+   {
+    "partNo": "96330001033JA",
+    "oemName": "Clutch cover cmpl.",
+    "ref": "1",
+    "assembly": "clutch-cover",
+    "itemId": "a_24a6153020_clutch_cover__r01",
+    "colourSuffix": "JA",
+    "catalogueColour": "bronze engine-cover finish (name not printed; covers are bronze on every press photo, MY2025 web \"bronze engine covers\")",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61708063010ACA",
+    "oemName": "PT SIDE RH COVER+DECAL ASLY HSQ V401 CKD",
+    "ref": "1",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r01",
+    "colourSuffix": "ACA",
+    "catalogueColour": "Gen 2 tank side cover with decal (white on MY24/25 photos; name not printed)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61708062010ACA",
+    "oemName": "PT SIDE LH COVER+DECAL ASLY HSQ V401 CKD",
+    "ref": "2",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r02",
+    "colourSuffix": "ACA",
+    "catalogueColour": "Gen 2 tank side cover with decal (white on MY24/25 photos; name not printed)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61708142000C1A",
+    "oemName": "side cover right",
+    "ref": "7",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r07",
+    "colourSuffix": "C1A",
+    "catalogueColour": "Gen 2 side cover with decal (black on photos)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61708141000C1A",
+    "oemName": "side cover left",
+    "ref": "8",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r08",
+    "colourSuffix": "C1A",
+    "catalogueColour": "Gen 2 side cover with decal (black on photos)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61708052000AC",
+    "oemName": "fuel tank spoiler center",
+    "ref": "9",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r09",
+    "colourSuffix": "AC",
+    "catalogueColour": "Gen 2 fuel tank spoiler centre (white on photos; name not printed)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61735032000CCB",
+    "oemName": "VITPILEN JU181394 RADTR RH CVR +DCL",
+    "ref": "15",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r15",
+    "colourSuffix": "CCB",
+    "catalogueColour": "blue black \"moonshine\"",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61735031000CCB",
+    "oemName": "VITPILEN JU181393 RADTR LH CVR +DCL",
+    "ref": "16",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r16",
+    "colourSuffix": "CCB",
+    "catalogueColour": "blue black \"moonshine\"",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96336020033C1",
+    "oemName": "CYL HEAD + CAMHOLDER JP511048 - HUSQ400",
+    "ref": "1",
+    "assembly": "cylinder-head",
+    "itemId": "a_249633631_cylinder_head__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96336052000C1",
+    "oemName": "Valve cover",
+    "ref": "10",
+    "assembly": "cylinder-head",
+    "itemId": "a_249633631_cylinder_head__r10",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96330038000C1",
+    "oemName": "Cylinder + Piston cpl. 390",
+    "ref": "1",
+    "assembly": "cylinder",
+    "itemId": "a_249633040_cylinder__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96330000144C1",
+    "oemName": "Crankcase CPL",
+    "ref": "1",
+    "assembly": "engine-case",
+    "itemId": "a_24a6153010_engine_case__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96303001000C1",
+    "oemName": "FRAME ASLY FRONT JP111113 BLACK GLOSS NG",
+    "ref": "1",
+    "assembly": "frame",
+    "itemId": "a_24a6160310_frame__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61703002000C1",
+    "oemName": "FRAME RR_JU111197 HIGH BLK GLOS PWD COAT",
+    "ref": "2",
+    "assembly": "frame",
+    "itemId": "a_24a6160310_frame__r02",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96303006000C1",
+    "oemName": "ENGINE HANGER RH JP113410 BLK MATT",
+    "ref": "3",
+    "assembly": "frame",
+    "itemId": "a_24a6160310_frame__r03",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96303005000C1",
+    "oemName": "ENGINE HANGER LH JP113409 BLK MATT",
+    "ref": "4",
+    "assembly": "frame",
+    "itemId": "a_24a6160310_frame__r04",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96301031032C1",
+    "oemName": "BRACKET ASSEMBLY UNDER",
+    "ref": "3",
+    "assembly": "front-fork-triple-clamp",
+    "itemId": "a_24a6150110_front_fork_triple_clamp__r03",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61701034032C1",
+    "oemName": "BRACKET UPPER JU151048 BLCK MTT ANODZD",
+    "ref": "5",
+    "assembly": "front-fork-triple-clamp",
+    "itemId": "a_24a6150110_front_fork_triple_clamp__r05",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61609001044C1",
+    "oemName": "KIT FRONT WHEEL",
+    "ref": "1",
+    "assembly": "front-wheel",
+    "itemId": "a_24a6160910_front_wheel__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96330002133JA",
+    "oemName": "Ignition cover cmpl.",
+    "ref": "1",
+    "assembly": "ignition-system",
+    "itemId": "a_249633910_ignition_system__r01",
+    "colourSuffix": "JA",
+    "catalogueColour": "bronze engine-cover finish (name not printed; covers are bronze on every press photo, MY2025 web \"bronze engine covers\")",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96338041000C1",
+    "oemName": "Oil filter cover",
+    "ref": "15",
+    "assembly": "lubricating-system",
+    "itemId": "a_249633810_lubricating_system__r15",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61708110000CC",
+    "oemName": "front fender",
+    "ref": "1",
+    "assembly": "mask-fenders",
+    "itemId": "a_24a6160810_mask_fenders__r01",
+    "colourSuffix": "CC",
+    "catalogueColour": "Gen 2 front fender (black on photos)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61714010000C1",
+    "oemName": "STRUCTURE H-LAMP JU181710 BLCK MTT TEXTR",
+    "ref": "45",
+    "assembly": "mask-fenders",
+    "itemId": "a_24a6160810_mask_fenders__r45",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61610001044C1",
+    "oemName": "Rear Wheel Assy. Black",
+    "ref": "1",
+    "assembly": "rear-wheel",
+    "itemId": "a_24a6161010_rear_wheel__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96304030000C1",
+    "oemName": "KIT SWING ARM ASSLY D-390 EL ORG",
+    "ref": "1",
+    "assembly": "swing-arm",
+    "itemId": "a_24a6150490_swing_arm__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "A61707013000C1",
+    "oemName": "TANK FUEL HUSQ JU171102 BLACK GLOSS+LQR",
+    "ref": "1",
+    "assembly": "tank-seat",
+    "itemId": "a_24a6160710_tank_seat__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96336003044C1",
+    "oemName": "chain tensioner",
+    "ref": "19",
+    "assembly": "timing-drive",
+    "itemId": "a_249633620_timing_drive__r19",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   },
+   {
+    "partNo": "96335052000C1",
+    "oemName": "Water pump cover",
+    "ref": "1",
+    "assembly": "water-pump",
+    "itemId": "a_249633510_water_pump__r01",
+    "colourSuffix": "C1",
+    "catalogueColour": "production-variant suffix used on frames/swingarms/tank (not a colour on its own)",
+    "verified": true,
+    "verification": "suffix / colour word as printed in the dealer fiche; see parts.json"
+   }
+  ]
+ },
+ "approxColours_estimated": [
+  {
+   "what": "ceramic white tank spoiler (lit side)",
+   "modelYear": "MY18",
+   "hex": "#bfc1c0",
+   "src": "raw/commons/Husqvarna_Vitpilen_401.jpg median of 169 px around [640, 250] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "ceramic white, lower tank side",
+   "modelYear": "MY18",
+   "hex": "#d7d9d8",
+   "src": "raw/commons/Husqvarna_Vitpilen_401.jpg median of 169 px around [430, 310] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "yellow pinstripe decal",
+   "modelYear": "MY18",
+   "hex": "#e7dd38",
+   "src": "raw/commons/Husqvarna_Vitpilen_401.jpg median of 111 px around [520, 268] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "blue-black moonshine seat cowl (reads mid-grey under studio light)",
+   "modelYear": "MY18",
+   "hex": "#7a787b",
+   "src": "raw/commons/Husqvarna_Vitpilen_401.jpg median of 81 px around [300, 278] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "beige-gray anodised rim",
+   "modelYear": "MY18",
+   "hex": "#7b6357",
+   "src": "raw/commons/Husqvarna_Vitpilen_401.jpg median of 544 px around [180, 600] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "bronze engine cover",
+   "modelYear": "MY18",
+   "hex": "#7f6e60",
+   "src": "raw/commons/Husqvarna_Vitpilen_401.jpg median of 169 px around [585, 525] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "brushed aluminium silencer",
+   "modelYear": "MY18",
+   "hex": "#afaba8",
+   "src": "raw/commons/Husqvarna_Vitpilen_401.jpg median of 121 px around [300, 480] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "black frame",
+   "modelYear": "MY18",
+   "hex": "#2b2c2e",
+   "src": "raw/commons/Husqvarna_Vitpilen_401.jpg median of 49 px around [650, 330] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "adventure silver satin tank side (picks up warm reflections)",
+   "modelYear": "MY20",
+   "hex": "#c3aea5",
+   "src": "raw/press/PHO_BIKE_90_RE_vitpilen401-my20-90-rechts-hqv.png median of 169 px around [440, 240] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "dark galvano matt seat cowl",
+   "modelYear": "MY20",
+   "hex": "#5e5d5a",
+   "src": "raw/press/PHO_BIKE_90_RE_vitpilen401-my20-90-rechts-hqv.png median of 169 px around [330, 315] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "bronze accent line",
+   "modelYear": "MY20",
+   "hex": "#988076",
+   "src": "raw/press/PHO_BIKE_90_RE_vitpilen401-my20-90-rechts-hqv.png median of 143 px around [385, 283] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "beige-gray rim",
+   "modelYear": "MY20",
+   "hex": "#826d60",
+   "src": "raw/press/PHO_BIKE_90_RE_vitpilen401-my20-90-rechts-hqv.png median of 409 px around [180, 575] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "bronze engine cover (shaded)",
+   "modelYear": "MY20",
+   "hex": "#503e33",
+   "src": "raw/press/PHO_BIKE_90_RE_vitpilen401-my20-90-rechts-hqv.png median of 169 px around [480, 470] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "black silencer",
+   "modelYear": "MY20",
+   "hex": "#4f4e4f",
+   "src": "raw/press/PHO_BIKE_90_RE_vitpilen401-my20-90-rechts-hqv.png median of 121 px around [215, 440] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "white tank spoiler",
+   "modelYear": "MY22",
+   "hex": "#cdcccc",
+   "src": "raw/press/PHO_BIKE_90_RE_HQV-22-Vitpilen-401.png median of 169 px around [470, 250] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "white/light grey seat cowl",
+   "modelYear": "MY22",
+   "hex": "#e4e3e4",
+   "src": "raw/press/PHO_BIKE_90_RE_HQV-22-Vitpilen-401.png median of 169 px around [330, 320] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "beige-gray rim",
+   "modelYear": "MY22",
+   "hex": "#a39188",
+   "src": "raw/press/PHO_BIKE_90_RE_HQV-22-Vitpilen-401.png median of 436 px around [180, 575] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "Gen 2 white tank cover",
+   "modelYear": "MY25",
+   "hex": "#eaeff0",
+   "src": "raw/press/PHO_BIKE_90_RE_HQV-Naked-Vitpilen-401-MY25-90-right-PMW.png median of 289 px around [470, 270] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "Gen 2 yellow stripe",
+   "modelYear": "MY25",
+   "hex": "#ffed69",
+   "src": "raw/press/PHO_BIKE_90_RE_HQV-Naked-Vitpilen-401-MY25-90-right-PMW.png median of 48 px around [400, 300] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "Gen 2 black side panel",
+   "modelYear": "MY25",
+   "hex": "#2a2b2b",
+   "src": "raw/press/PHO_BIKE_90_RE_HQV-Naked-Vitpilen-401-MY25-90-right-PMW.png median of 121 px around [300, 315] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "Gen 2 black front fender",
+   "modelYear": "MY25",
+   "hex": "#3d3e40",
+   "src": "raw/press/PHO_BIKE_90_RE_HQV-Naked-Vitpilen-401-MY25-90-right-PMW.png median of 81 px around [800, 400] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "Gen 2 black cast wheel",
+   "modelYear": "MY25",
+   "hex": "#414242",
+   "src": "raw/press/PHO_BIKE_90_RE_HQV-Naked-Vitpilen-401-MY25-90-right-PMW.png median of 49 px around [200, 470] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "Gen 2 bronze engine cover (lit)",
+   "modelYear": "MY25",
+   "hex": "#b29484",
+   "src": "raw/press/PHO_BIKE_90_RE_HQV-Naked-Vitpilen-401-MY25-90-right-PMW.png median of 169 px around [480, 455] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  },
+  {
+   "what": "Gen 2 matt-black exhaust cover",
+   "modelYear": "MY25",
+   "hex": "#393b3c",
+   "src": "raw/press/PHO_BIKE_90_RE_HQV-Naked-Vitpilen-401-MY25-90-right-PMW.png median of 49 px around [480, 520] (_scripts/colour_sample.py)",
+   "tag": "estimated",
+   "verified": false
+  }
+ ],
+ "approxColours_note": "median sRGB of small patches on studio images (lighting dependent): tag estimated, verified false. Whites read 5-25 % darker on the shaded side; use the lightest white value for the paint base colour.",
+ "nonBodyFinishes": [
+  {
+   "part": "frame",
+   "finish": "black powder-coated steel trellis (MY18 \"frame, black\" code 30; MY20+ C1 black; Gen 2 \"BLACK GLOSS\")",
+   "evidence": "fiche names + photos",
+   "verified": true
+  },
+  {
+   "part": "engine covers (clutch + alternator)",
+   "finish": "bronze/copper-tone painted (all years)",
+   "evidence": "photos all years; MY2025 web \"bronze engine covers\"",
+   "verified": true
+  },
+  {
+   "part": "rims Gen 1",
+   "finish": "beige-gray (bronze) anodised spoked rims, black spokes (spoke part numbers end in 30 = black)",
+   "evidence": "fiche JAA + photos",
+   "verified": true
+  },
+  {
+   "part": "wheels Gen 2",
+   "finish": "black cast aluminium, 10 spokes (\"Rear Wheel Assy. Black\" A61610001044C1)",
+   "evidence": "fiche + photo",
+   "verified": true
+  },
+  {
+   "part": "silencer Gen 1 2018-19",
+   "finish": "brushed natural aluminium sleeve, stainless end cone, black Husqvarna logo",
+   "evidence": "Commons KTM studio photo",
+   "verified": false
+  },
+  {
+   "part": "silencer Gen 1 2020-23",
+   "finish": "black (PAU 28605083033)",
+   "evidence": "fiche + MY20/22 photos",
+   "verified": true
+  },
+  {
+   "part": "exhaust Gen 2",
+   "finish": "matt-black heat-coated cover over the under-engine silencer, short black outlet",
+   "evidence": "MY25 web text + photo",
+   "verified": true
+  },
+  {
+   "part": "fork",
+   "finish": "WP 43 mm USD: dark/black outer tubes, red adjuster caps on top (photos), red stroke-indicator rings and red dirt scrapers (fiche \"Stroke indicator d43 red\", \"Dirt scarper SKF 43mm red\")",
+   "evidence": "photos + fiche names",
+   "verified": false
+  },
+  {
+   "part": "triple clamps",
+   "finish": "Gen 1 black; MY23 \"BRACKET ASSLY UNDER BLACK MATT\"; Gen 2 \"black anodised, forged aluminium\" (web)",
+   "evidence": "fiche + web",
+   "verified": true
+  },
+  {
+   "part": "shock spring",
+   "finish": "white spring (all years)",
+   "evidence": "photos",
+   "verified": false
+  },
+  {
+   "part": "swingarm",
+   "finish": "Gen 1 cast aluminium, black; Gen 2 cast aluminium, black, curved for the silencer",
+   "evidence": "photos + MY2025 web",
+   "verified": true
+  }
+ ],
+ "decals": {
+  "MY2018": [
+   {
+    "partNo": "52000148",
+    "oemName": "Sticker WP India 160x19",
+    "ref": "7",
+    "assembly": "front-fork-disassembled",
+    "itemId": "a_182850130_front_fork_disassembled__r07",
+    "colourSuffix": null
+   },
+   {
+    "partNo": "28509098000",
+    "oemName": "decal set rims fr.+ back 401",
+    "ref": "21",
+    "assembly": "front-wheel",
+    "itemId": "a_182850910_front_wheel__r21",
+    "colourSuffix": null
+   },
+   {
+    "partNo": "28509098000",
+    "oemName": "decal set rims fr.+ back 401",
+    "ref": "33",
+    "assembly": "rear-wheel",
+    "itemId": "a_182851010_rear_wheel__r33",
+    "colourSuffix": null
+   }
+  ],
+  "MY2020": [
+   {
+    "partNo": "28108010000KDB",
+    "oemName": "FRONT FENDER WITH DECAL ASSLY HUSQ VI",
+    "ref": "1",
+    "assembly": "mask-fenders",
+    "itemId": "a_202810810_mask_fenders__r01",
+    "colourSuffix": "KDB"
+   },
+   {
+    "partNo": "28608051044BGA",
+    "oemName": "SIDE COVER RH ADVE SILVER SATIN+DEC",
+    "ref": "1",
+    "assembly": "side-trim",
+    "itemId": "a_202810820_side_trim__r01",
+    "colourSuffix": "BGA"
+   },
+   {
+    "partNo": "28608050044BGA",
+    "oemName": "SIDE COVER LH ADVE SILVER SATIN+DEC",
+    "ref": "2",
+    "assembly": "side-trim",
+    "itemId": "a_202810820_side_trim__r02",
+    "colourSuffix": "BGA"
+   },
+   {
+    "partNo": "28108042000KDA",
+    "oemName": "KT17 SEAT COWL RH DARK GALVANO MATT+DEC",
+    "ref": "5",
+    "assembly": "side-trim",
+    "itemId": "a_202810820_side_trim__r05",
+    "colourSuffix": "KDA"
+   },
+   {
+    "partNo": "28108041000KDA",
+    "oemName": "KT17 SEAT COWL LH DARK GALVANO MATT+DEC",
+    "ref": "6",
+    "assembly": "side-trim",
+    "itemId": "a_202810820_side_trim__r06",
+    "colourSuffix": "KDA"
+   }
+  ],
+  "MY2024": [
+   {
+    "partNo": "A61708063010ACA",
+    "oemName": "PT SIDE RH COVER+DECAL ASLY HSQ V401 CKD",
+    "ref": "1",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r01",
+    "colourSuffix": "ACA"
+   },
+   {
+    "partNo": "A61708062010ACA",
+    "oemName": "PT SIDE LH COVER+DECAL ASLY HSQ V401 CKD",
+    "ref": "2",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r02",
+    "colourSuffix": "ACA"
+   },
+   {
+    "partNo": "A61708142000C1A",
+    "oemName": "side cover right",
+    "ref": "7",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r07",
+    "colourSuffix": "C1A"
+   },
+   {
+    "partNo": "A61708141000C1A",
+    "oemName": "side cover left",
+    "ref": "8",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r08",
+    "colourSuffix": "C1A"
+   },
+   {
+    "partNo": "A61735032000CCB",
+    "oemName": "VITPILEN JU181394 RADTR RH CVR +DCL",
+    "ref": "15",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r15",
+    "colourSuffix": "CCB"
+   },
+   {
+    "partNo": "A61735031000CCB",
+    "oemName": "VITPILEN JU181393 RADTR LH CVR +DCL",
+    "ref": "16",
+    "assembly": "cover",
+    "itemId": "a_24a6160815_cover__r16",
+    "colourSuffix": "CCB"
+   }
+  ]
+ },
+ "svartpilenDifferences": {
+  "verified": [
+   "Same engine, frame, exhaust layout and intake within each generation (OMS18 / OMS24 technical data identical to the Vitpilen for engine and gearing)",
+   "Tyres: Pirelli SCORPION RALLY STR block-pattern front and rear (OMS18 pdf p.238, OMS24 pdf p.134) vs Metzeler M5 (Gen 1) / Michelin Power 6 (Gen 2) on the Vitpilen",
+   "Gen 1 (MY2018 Svartpilen fiche): tubular handlebar \"L=785mm, Dia.=25.4mm\" 2800200103333 on a top-clamp handlebar holder (Vitpilen: \"handlebar aluminium\" 2850200700030 clip-on style on its own triple clamps 2850103...30S); own fork 05586R3201 (Vitpilen 05586Q0701); own wheels \"Front wheel 3x17\" cmpl. Svartpilen\" 2850900104401A / \"Rear wheel 4x17\"\" 2851000104401A (black, Vitpilen beige-gray JAA); luggage carrier 28012010000 on the tank; separate pillion seat 28007047100; front bellypan 28008020000; front fender 28508010000KCA; silencer 28005083000 + \"Heat protection, black\" 2800501100033 (Vitpilen 28505083000 / 28505011000); ignition-lock cover CCA",
+   "Gen 2 (MY2024 Svartpilen fiche): SPOKED wheels \"Front/Rear Wheel Assembly HQV 401\" A61509001044C1 / A61510001044C1 with tube protectors (Vitpilen: black cast A61609001044C1 / A61610001044C1); handlebar A61702001000 (Vitpilen A61702101000); windshield A61708008000; belly pan A61708020000; front fender \"DARK GRN MET MAT\" A61708010000IAA; grab handle; separate pillion seat A61707147000",
+   "All part-level differences: parts.json siblingDifferences"
+  ],
+  "unverified": [
+   "Svartpilen colour-scheme names per year (only the fiche suffix names above were checked)"
+  ]
+ },
+ "notes": [
+  "No factory paint codes are public; hex values are photo estimates only.",
+  "The friend's exact model year decides the scheme: 2018-19 white/blue-black + brushed silencer; 2020-21 silver/bronze + black silencer; 2022-23 white + black silencer; 2024+ Gen 2 white-on-black, cast wheels, under-engine exhaust."
+ ],
+ "totals": {
+  "schemes": 4,
+  "colourCodes": 24,
+  "colourAllocatedParts": 87,
+  "decalRows": 14,
+  "approxHex": 24
+ }
+}
