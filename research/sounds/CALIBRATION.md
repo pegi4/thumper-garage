@@ -1144,3 +1144,230 @@ D7 52 % misfires; free idle A35 1730 ± 250, APN 6 1520 ± 215, D7 2444 ± 90 rp
   in 2.6 s. Engine Lab only (the app runs follow mode).
 - Spectra vs recordings (model − recording, same bands): A35 stock 5300 vs old Tomos −4.3 −12.8 −4.5 −2.8 −2.5; APN 6 3700
   vs Simson −0.1 +0.1 −3.3 +1.0 −4.0; D7 chamber 10 300 vs WWS D7 −3.2 +0.4 +4.4 +6.8 +4.6.
+
+## 15. FZ6 cruise tone: mechanical laws, intake hiss, silencer baffle, idle control (fz6-cruise-tone, 2026-12-17)
+
+Tool: `tools/engine-lab.calibrate-fz6.mjs` (octave bands 60 Hz–11 kHz of the model vs the inline-4 proxies, tilt re
+125–500 Hz, model − recording; growth = cruise − warm idle of the same R6 ride recording; WOT holds at the rear listener
+with gas − mech dB(A), k1–16, centroid). Band levels of the recordings: `research/sounds/scripts/bands_segment.py`.
+Outputs `build/fz6-tone/` (`cal-before`, `cal-after`, `cal-multi-after`, `listen/{before,after}`, `lab-{before,after}`).
+
+**The cruise proxies were run at the wrong load.** The R6 cruise segments are 6th gear (overall 7.23, tyre 1.98 m:
+73 / 81 / 106 km/h); road load (CdA 0.4, Crr 0.015, 270 kg, 90 % driveline) is 6.8 / 7.9 / 12 Nm at the crank = throttle
+0.028 / 0.033 / 0.058 (IMEP 2.4–3.7 bar). §12–§14 drove them at 0.22–0.32 (32–33 Nm, half load): k4 came out ≈ 9 dB too
+strong and the whole spectrum "too dark" by that much. `calibrate-multi` now uses the road-load throttles.
+
+**Physical causes found** (component renders by source mask, `build/fz6-tone/scratch/comp.mjs`, `mech.mjs`):
+- Idle 1–8 kHz was the neutral rattle (clutch bank, 67 dB at 1–2 kHz at the exhaust listener) and the throttle hiss,
+  which the multi engine adds at the snorkel mouth without the 9 L airbox in between (60 dB at 1–4 kHz).
+- Cruise 0.5–8 kHz lacked the valve train and cam chain: `mechGain` 0.25 scaled the whole bank, but only the combustion
+  roughness (∝ d²p, dominant at WOT 1–2 kHz) needed the cut. The cam-chain band was fixed at 2.6 kHz and saturated at
+  4000 rpm; a 20-tooth crank sprocket meshes at 20 × N/60 (1.5 kHz at 4500, 4.7 kHz at 14 000) with level ∝ N.
+- The block modes were sized from the 65.5 mm bore (×1.53 up in frequency vs the 100 mm reference): a crankcase
+  radiates from the case, not the bore.
+- The silencer shell (Ø60 baffle orifice) passed 5–8 dB too little 0.5–1 kHz re 125–500 Hz on every stock inline-4 idle
+  and the road-load cruises.
+
+**Changes (FZ6 only; opt-in fields, every other bike byte-identical):**
+- `cal.mech` (multicyl.js, new opt-in): head × 1.5, cam × 4.5 ∝ N (`camExp 1`) on a band at the chain meshing rate
+  (`camTeeth 20`, EST ±3), combustion roughness × 0.3, neutral rattle × 0.35, block bank sized as a 100 mm case
+  (`caseBore`). Other fields (`slap`, `whine`, `headExp`, `whineExp`, `ref`, `camQ`) default to 1 / 0.
+- `INTAKE_GEOM.fz6.hissTL 15` (networks-multi.js, new opt-in): airbox transmission loss on the hiss (expansion chamber
+  m = 10.6 → 11.7 dB + element 3 dB, EST ±5).
+- `FZ6_GEOM.baffleD` 60 → 70 (≈ 18 % porosity of the Ø165 baffle). Ø75 matched 0.5–1 kHz 2 dB better but let k8 pass
+  above k4 at 9000 (exhaust-only k4 − k8 at 9000: Ø60 +5, Ø65 +2, Ø70 0, Ø75 −3 dB).
+- `cal.isc` kd 1 → 0.85, dBand 1.4 → 1.3: the dashpot caught the slip-ons at 1550–1670 rpm (hang 0.7 s, return to idle
+  2.5 s). kd 0.7 / 1.25 returned as fast but stalled with the idle target forced to 1144–1163 rpm.
+
+**Result** (resid = model − recording tilt, bands 0.5–1 / 1–2 / 2–4 / 4–8 / 8–11 kHz; before = commit 0cd64de):
+
+| Proxy | before | after |
+|---|---|---|
+| R6 idle 1586 (cold) | −4.5 +7.9 +12.2 +16.2 +15.4 | −1.1 +1.1 +5.1 +7.4 +5.4 |
+| R6 idle 1514 | −3.5 +7.3 +11.3 +17.0 +17.3 | −0.5 +0.7 +4.0 +7.8 +7.0 |
+| R6 idle 1302 (warm) | −4.1 +8.0 +7.7 +15.9 +17.8 | −1.7 +0.7 +0.7 +7.5 +8.0 |
+| ZX-6R idle 1144 | −4.3 +8.2 +7.5 +4.7 +2.6 | −1.5 −1.0 −0.7 −3.5 −6.5 |
+| Bandit 1250 idle 1163 (contrast engine) | −8.5 +0.1 −2.1 −2.7 −5.1 | −5.3 −8.0 −9.5 −10.5 −13.7 |
+| R6 cruise 4471 (73 km/h) | −6.3 −5.7 −3.4 −1.1 −4.8 | −0.8 −2.5 −0.2 +1.0 −2.4 |
+| R6 cruise 4966 (81 km/h) | −12.3 −8.7 −5.5 −4.8 −8.1 | −7.0 −5.2 −2.0 −1.4 −4.9 |
+| R6 cruise 6429 (106 km/h) | −3.1 −5.0 −1.9 −6.0 −9.5 | +0.4 −2.1 +3.5 +0.9 −1.8 |
+| mean idle (incl. Bandit 1250) | −5.0 +6.3 +7.3 +10.2 +9.6 | −2.0 −1.3 −0.1 +1.7 0.0 |
+| mean cruise | −7.2 −6.5 −3.6 −4.0 −7.5 | −2.5 −3.3 +0.4 +0.2 −3.0 |
+
+The R6 and ZX-6R idles disagree with each other by 11 dB at 4–8 kHz (same engine family, different mics): the R6 ride
+recording's +7.5 at 4–8 kHz is at the limit of what these recordings can tell. Growth warm idle → cruise 4471 (1–2 / 2–4
+/ 4–8 / 8–11 kHz): model − recording −15.6 −12.8 −18.8 −24.3 → −5.4 −3.0 −8.7 −12.6. The R6 cruise 2–8 kHz is noise-like
+(harmonic fraction ≈ the inter-harmonic floor), i.e. tyre / wind / chain on the ride, which the engine model does not
+produce.
+
+WOT holds, rear listener, stock (before → after): gas − mech dB(A) 10 000 +2.9 → +6.1, 12 000 +1.0 → +4.4, 14 000
++2.4 → +6.0; k4 strongest at 10–14k; centroid 12 000 700 → 678 Hz, 14 000 786 → 868 Hz; dB(A) 12 000 89.8 → 88.8.
+
+Loudness re stock, 'exhaust' listener, 6000 rpm (M9): LeoVince +3.7 / +6.5 (killer in / out), Two Brothers +4.9 / +7.5,
+GPR Ghost +3.0 / +5.8, M3 +5.0 / +7.5, Scorpion +3.2, LeoVince full +7.9, Akrapovič-style +3.9 / +6.8, de-cat +0.8
+(was +1.5), slip-on +7.0. Return to idle after a blip at the limiter: 1.76–1.87 s on every exhaust (was 1.76–2.56 s),
+0 stalls in 66 runs (seeds 11 / 23 / 5 / 37 / 2 / 71), lowest 920 rpm.
+
+**Checks.** 72/72 singles library WAVs and the 20 audio-test app WAVs byte-identical; 196/196 Engine Lab WAVs of the
+other lab bikes (F 900, SX 125, SM 610, A35, APN 6, D7, all exhausts) identical between the tree with and without the
+multicyl.js / networks-multi.js changes; engine-lab-test and audio-test pass; vite build ok. CPU (headless Chrome
+worklet, 8 s WOT, min of 3, interleaved with the 0cd64de tree): stock 14 000 18.6 → 19.1 %, 12 000 19.0 → 18.7 %,
+6000 18.9 → 18.8 %, LeoVince 12 000 19.8 → 20.0 %, Two Brothers 12 000 19.8 → 20.7 %, verylow 16.3 → 16.1 %.
+
+**Open problems**
+- **At 7500–9500 rpm WOT k8 leads k4** (rear: 8000 −11, 8500 −3 dB; rider 8000–9500 −8…−11; exhaust 8000–9000
+  −16…−2). Before this round the same window was there (rear 8000 −10, rider −4…−10); Ø70 widened it by 0–5 dB. Cause:
+  the exhaust's own k4 dips near 267 Hz (exhaust-only k8 > k4 at 8–9k) and the intake k4 arrives at the rear listener
+  in antiphase with the exhaust k4. No 8000 rpm WOT inline-4 recording to say whether the dip is real.
+- 250–500 Hz re 125–500 Hz is still −10 dB at idle and −6 at cruise (the silencer's lower chamber band).
+- R6 cruise 4471 non-firing / firing −6.2 vs recording −12.1 dB.
+- The ZX-6R idle proxy forces a 1144 rpm idle target, below the model's stable idle (≈ 1200): it hunts 500–1800 rpm there
+  before and after this round and can stall within 25 s (now reported as STALL by calibrate-multi instead of crashing).
+- ZX-6R Lextek idle non-firing / firing is seed-dependent: −12.6 / −9.6 / −6.9 dB (recording −3.1); with the old ISC
+  −4.7 / −6.4 / −9.9.
+- Two Brothers / GPR killer-out deltas 1–4 dB under the research expectation.
+
+## 16. Independent review of this round: FZ6 cruise tone (§15), two-stroke fixes, Vitpilen 401 (sound-review r3, 2026-12-17)
+
+Before = commit 0cd64de; after = the working tree. Scripts, logs and WAVs are in `build/sound-review/r3/`; the listening
+guide is `LISTEN.md` there. Band tilts are model − recording.
+
+### 16.1 Regression and isolation (measured, not taken from the reports)
+
+- **App singles.** All 72 `audio-samples/physical` WAVs re-render byte-identical. The float SHA-1 of all 312 high-quality
+  renders (5 singles × every exhaust × idle / rev / decel / start) is identical. audio-test passes and its 20 app WAVs
+  are byte-identical.
+- **Unassigned lab bikes.** F 900 XR, SX 125 and SM 610 are float-identical: 108 of 108 high-quality renders and 216 of
+  216 low / very-low renders, every exhaust.
+- **No builder trampled another.** Three trees were built, each 0cd64de plus one builder's hunks only:
+  - FZ6 tree: its FZ6 output (44 high + 88 low / very-low renders) is identical to the working tree, and its F 900 /
+    SX 125 / SM 610 are identical to 0cd64de.
+  - Two-stroke tree: all 88 Tomos renders are identical to the working tree.
+  - Vitpilen tree: all 80 Vitpilen renders are identical to the working tree.
+- **Production worklet.** The blob worklet path is sample-identical to the dev path for all 14 engines.
+- **Builds and tests.**
+  - `node --check` is clean and vite build passes.
+  - engine-lab-test passes all Node groups (MC, T2, VP).
+  - Its only failures were 3 CPU lines measured at machine load 8–12 (other jobs were running).
+  - Interleaved A/B in the same browser under that load, min of 3, now vs 0cd64de:
+    - FZ6 stock 14 000: 22.9 vs 21.0 %; 12 000: 21.6 vs 22.3 %.
+    - LeoVince 12 000: 23.5 vs 22.9 %. Two Brothers 12 000: 23.6 vs 22.8 %. Very-low tier: 19.4 vs 19.0 %.
+    - Unchanged controls: F 900 17.2 vs 17.1 %, XR650L 10.2 vs 9.8 %.
+    - Other bikes: D7 Homoet 6P 18.8 vs 19.9 %. Vitpilen 13.0–13.5 %.
+  - A rerun of the browser group at load ≈ 8 passed:
+    - FZ6 19.7 %, LeoVince 21.9 % (3.1 % margin), very-low tier 17.3 %.
+    - F 900 15.1 %, D7 Homoet 6P 15.8 %, A35 chamber 15.8 %, A35 kit 14.8 %.
+  - No CPU regression beyond noise.
+- **Stress.** Cold start without a warm event, then idle, blip, limiter hold, snap shut, and a WOT sweep up and back
+  down. This was run for every FZ6, Tomos and Vitpilen exhaust: no NaN, idle click score ≤ 2.6. The only peaks above 4
+  (model units, before the export limiter) are the virtual Vitpilen straight pipes (8.4–8.6), which are exempt by
+  design. FZ6: 66 blip-to-idle runs, 0 stalls, return to idle in 1.64–1.77 s (0cd64de 1.64–1.76 s in the same test).
+- **Engine Lab UI.** All 14 engines load. The screenshot mode and a live worklet run (start, WOT) both work, with no
+  page errors and no NaN (`r3/ui/*.png`).
+
+### 16.2 FZ6 (§15)
+
+- The §15 tables reproduce exactly with `engine-lab.calibrate-fz6.mjs` on both trees.
+- **Rider listener** (a robustness check; the recordings' mic is unknown), mean |model − recording| over 0.5–8 kHz:
+  - idle 9.3 → 4.0 dB;
+  - road-load cruise 3.7 → 3.0 dB.
+  The improvement holds at both listeners.
+- **What got worse:**
+  - The Bandit 1250 contrast idle: 3.3 → 8.3 dB.
+  - The 8000 rpm WOT k4 deficit: −9 → −11 dB.
+
+### 16.3 Two-stroke fixes
+
+The changes are in code comments only (`twostroke.js`, `networks-2t.js`, `bikes.js`). No design document section was
+written.
+
+**Shock step (fixed).** Slow WOT ramps, largest 0.1 s level step:
+
+| Pipe | Before: broadband / above 2.5 kHz | After: broadband / above 2.5 kHz |
+|---|---|---|
+| A35 stock | 1.9 / 3.4 dB at 5570 rpm | 0.6 / 0.9 dB |
+| APN 6 stock | 1.1 / 2.4 dB | 0.4 / 0.5 dB |
+
+**Tone vs recordings** (tilt re 60–200 Hz, bands 0.2–0.5 / 0.5–1 / 1–2 / 2–4 / 4–8 kHz, mean |model − recording|):
+
+| Case | Before | After |
+|---|---|---|
+| A35 stock 5300, side listener (bands: −3.0 −11.8 −2.6 −3.0 0.0 → −2.7 −2.7 −1.7 −2.0 −3.7) | 4.1 | 2.6 |
+| A35 stock 5300, rear listener | 5.4 | 4.6 |
+| APN 6 3700 vs Simson, rear | 3.5 | 3.6 |
+| APN 6 3700 vs Simson, side | 3.8 | 4.4 |
+| D7 10 300, rear | 3.9 | 3.0 |
+| D7 10 300, side | 2.3 | 2.7 |
+
+- APN 6 4–8 kHz went from −5.8 to −7.6. Its centroid went from 568 to 522 Hz; the recording is 878 Hz.
+- Every two-stroke lost 2–4 dB at 4–8 kHz: the crankcase bank moved down in frequency.
+
+**Silenced chambers, dB(A) re the stock can at WOT, rear listener (before → after):**
+
+| Engine and rpm | Pipe | Before | After |
+|---|---|---|---|
+| A35, 6500 | generated chamber | +1.5 | +9.3 |
+| A35, 6500 | Tecno Bullet | −0.2 | +5.7 |
+| A35, 6500 | Homoet P4 | +1.7 | +6.9 |
+| A35, 6500 | LeoVince SiTo | −0.4 | +2.2 |
+| APN 6, 6000 | generated chamber | +3.7 | +10.6 |
+| APN 6, 6000 | Homoet 4P | +3.3 | +7.3 |
+| APN 6, 6000 | 15 SLC | −0.8 | +1.2 |
+
+- Brightness against the only silenced race-pipe recording got worse. That recording is fs-127592, a Derbi with a
+  Metrakit; the comparison case is the A35 with Parmakit 70, PHBG 17.5 and Homoet P4 at 11 000, rear listener:
+
+  | Band | Before | After |
+  |---|---|---|
+  | 1–2 kHz | +19.3 | +22.5 |
+  | 2–4 kHz | +18.3 | +23.3 |
+  | 4–8 kHz | +12.7 | +22.8 |
+
+- At the side listener the result is mixed: 1–2 kHz improved by 2.2 dB, while 2–4 kHz got 2.2 dB worse and 4–8 kHz
+  4.1 dB worse.
+
+**"Chambers come on at their label" is only true of the ratio to the stock can.** WOT torque of the A35 generated
+chamber:
+
+| Pipe | Torque @ 5500 | Torque @ 6500 |
+|---|---|---|
+| Before: 883 mm chamber | 3.86 Nm (the peak) | – |
+| After: 667 mm chamber | 3.21 Nm (still the peak) | 3.10 Nm |
+| Stock can | 2.86 Nm | 2.35 Nm |
+
+- The ratio to the stock can peaks at 6500 because the stock curve falls there, but the absolute torque and trapped
+  charge still peak at 5500. The on-pipe hump is 17 % smaller.
+- The weak-shock loss is not the cause: with κ = 0 the chamber gives 3.24 Nm at 5500.
+- The Tecno Bullet (840 mm) also peaks at 5500 (3.63 Nm). Something other than the chamber length sets 5500.
+- engine-lab-test T2 was rewritten to test the ratio.
+
+**Rev-down** (free mode, from 6150 rpm, throttle shut, time to 2680 rpm):
+
+| Engine | Before | After |
+|---|---|---|
+| A35 | 4.65 s | 2.66 s |
+| APN 6 | 5.56 s | 3.59 s |
+| D7 (J not changed) | 4.0 s | 4.2 s |
+
+- The real-moped target is ≈ 0.75–2 s.
+- After a 1.5 s WOT blip: 0 stalls in 6 seeds × every exhaust; the lowest dip was 1655 rpm (A35 idle 1900).
+
+### 16.4 Vitpilen 401
+
+- **Levels.** The VP levels reproduce exactly in the full engine-lab-test run.
+- **Idle tone** (rear / side listener, mean tilt residual vs the DR-Z400S close idle):
+
+  | Engine | Rear | Side |
+  |---|---|---|
+  | Gen 1 | −8.7 | −6.9 |
+  | Gen 2 | −14.2 | −13.3 |
+  | DR650SE (house single) | −10.8 | −8.3 |
+  | XR650R (house single) | −7.5 | −5.3 |
+  | SM 610 (house single) | −13.5 | −11.0 |
+  | SX 125 (house single) | −11.8 | −9.7 |
+
+  - Gen 1 sits inside the band of the house singles; Gen 2 is at its dark end.
+  - The report's "15–20 dB darker" is at the 'exhaust' listener.
+- **Steady idle.** Gen 1 is at 1679 rpm and Gen 2 at 1640 rpm (OEM 1600 ±50), averaged 3–9 s after start.
+- **Coverage.** `LAB_BIKES` in `engine-lab-render.mjs` does not list the Vitpilen, so the MC4 sweep does not cover it.
+  The VP section covers it.

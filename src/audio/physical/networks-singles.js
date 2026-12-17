@@ -285,7 +285,7 @@ export function singleOptions(bikeId) {
       kind: o.type === 'stock' ? 'stock' : o.type === 'stock-variant' ? 'stock-variant' : /full/.test(o.type) ? 'full-system' : o.type === 'decat' ? 'decat' : 'slip-on',
       type: o.type, status: o.status, virtual: isVirtual, confidence: o.confidence, core: o.geometry.core || null, packing: o.geometry.packing || null,
       sound: o.sound || '', materials: o.materials || '', geometry: o.geometry, geometryNotes: o.notes || {}, codes: o.codes || [],
-      provenance: `src/audio/physical/networks-singles.js · ${bikeId} · ${o.v} (research/${bikeId === 'sx125' ? 'aprilia-sx125/sound.json' : 'husqvarna-sm610ie/sound-exhaust.json'})` + (est.length ? ` · estimated: ${est.join(', ')}` : ''),
+      provenance: `src/audio/physical/networks-singles.js · ${bikeId} · ${o.v} (research/${VIT_RESEARCH[bikeId] || (bikeId === 'sx125' ? 'aprilia-sx125/sound.json' : 'husqvarna-sm610ie/sound-exhaust.json')})` + (est.length ? ` · estimated: ${est.join(', ')}` : ''),
       urls: o.urls || [], catalogueSim: null, dB: o.dB || null, knobs: Object.assign({}, o.knobs || {}),
     };
   });
@@ -318,6 +318,7 @@ export function singleIntakeOptions(bikeId) {
 /** intake chain (one branch): runner → throttle orifice → boot → screen/filter → airbox (volume) → snorkel → mouth */
 export function buildSingleIntake(GB, eng, intakeId) {
   const t = INTAKES[eng.id];
+  if (t.build) return t.build(GB, eng, intakeId); // opt-in per bike (Vitpilen: distributed airbox, networks-vitpilen.js)
   const o = t.options.find((x) => `${eng.id}-intake-${x.v}` === intakeId) || t.options[0];
   const g = t.geo, G = new GB({ name: 'intake' }); G.hot = false;
   const snD = o.snorkelD || g.snorkelD, snL = o.snorkelL || g.snorkelL, V = g.boxL * (o.boxScale || 1) * 1e-3;
@@ -334,3 +335,9 @@ export function buildSingleIntake(GB, eng, intakeId) {
   net.meta = { intakeId: `${eng.id}-intake-${o.v}`, name: o.name, provenance: `src/audio/physical/networks-singles.js · ${eng.id} intake (${t.notes})` };
   return net;
 }
+
+// ── Husqvarna Vitpilen 401 Gen 1 / Gen 2 (sound-only): option tables, compilers and intakes live in networks-vitpilen.js;
+//    registered here so networks.js dispatches them like the SX 125 / SM 610 (append-only; the rows above are untouched) ──
+import { VIT_OPTIONS, VIT_BUILD, VIT_INTAKES, VIT_RESEARCH } from './networks-vitpilen.js';
+Object.assign(OPTIONS, VIT_OPTIONS); Object.assign(BUILD, VIT_BUILD); Object.assign(INTAKES, VIT_INTAKES);
+for (const id of Object.keys(VIT_OPTIONS)) SINGLES.add(id);

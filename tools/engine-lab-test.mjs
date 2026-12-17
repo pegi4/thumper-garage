@@ -16,6 +16,9 @@
 //                angles, blowdown, crankcase pump, pmax) · mass balance · part-load 4-stroking (misfire memory, SHR ≥ 8 dB
 //                over WOT) · on-pipe rpm vs the tuned length L_t = c·E_o/(12·N) · WOT torque vs factory · robustness
 //                incl. 16,000 rpm with ×3 sub-steps · Node cost
+// Vitpilen 401:  VP (Gen 1 / Gen 2, networks-vitpilen.js): idle speed, rev limiter, cruise fundamental, ride-by-wire blip,
+//                stationary dB(A) vs RDW / LeoVince + Gen 1 → Gen 2 step + option ordering, all options × scenarios,
+//                A/B + killer swaps, Node cost, AudioWorklet CPU in headless Chrome
 // Browser:       B1 AudioWorklet loads in headless Chrome, renders the same model (OfflineAudioContext),
 //                CPU per 128-sample block < 25 % of the real-time budget; B2 ScriptProcessor fallback;
 //                B3 live context: crank angle published / extrapolated, visual buffers arrive, A/B swap
@@ -522,20 +525,15 @@ if (want('T2')) {
     ok(Math.abs(err) <= 0.10, `D7 chamber (L_t ${(best.Lt * 1e3).toFixed(0)} mm, E_o 190°, c_eff ${best.c.toFixed(0)} m/s): trapped charge peaks at ${best.rpm} rpm, L_t predicts ${best.Npred.toFixed(0)} → ${(err * 100).toFixed(1)} % (±10 %)`);
     ok(best.ce > 1.3 * low, `"on the pipe": charging efficiency ${best.ce.toFixed(2)} at ${best.rpm} vs ${low.toFixed(2)} below 10,000 rpm (× ${(best.ce / low).toFixed(2)}, > 1.3)`);
     console.log('      CE: ' + rows.map((r) => `${r.rpm / 1000}k ${r.ce.toFixed(2)}`).join(' · '));
-    // the same ±10 % acceptance (TWO-STROKE-DESIGN §16.3) on the stock-port (E_o 135°) road engines' generated chambers:
-    // reported as CAL, not a failure (sound-review 2026-12-17: they peak 20–25 % below the L_t rule; open problem)
-    if (!QUICK) for (const [bike, cex] of [['tomos_a35', 'tomos_a35-chamber'], ['tomos_apn6', 'tomos_apn6-chamber']]) {
+    // the stock-port (E_o 135°) road engines' generated chambers: the pipe's gain (charging efficiency re the stock can)
+    // must peak within ±10 % of the rpm the generator was asked for (networks-2t.js eoEffective: on 135° ports the rules
+    // pipe built with the full E_o came on 21–26 % low — sound-review 2026-12-17, fixed two-stroke-fixes 2026-12)
+    if (!QUICK) for (const [bike, cex, sex, Nd] of [['tomos_a35', 'tomos_a35-chamber', 'tomos_a35-stock', 6500], ['tomos_apn6', 'tomos_apn6-chamber', 'tomos_apn6-stock', 6000]]) {
       const rr = [];
-      for (let rpm = 4000; rpm <= 8000; rpm += 500) {
-        const { m, cfg } = make2T(bike, cex, { rpm, limiter: 20000 }); m.cycleLog = [];
-        run2T(m, 2, () => [rpm, 1]);
-        const cl = m.cycleLog.filter((c) => c.t > 1);
-        const Lt = tunedLength(cfg.exhaust.meta.parts), X = m.exG; let x = 0, tt = 0;
-        for (let k = X.b0[X.pBr[0]]; k < X.b1[X.pBr[0]] && x < Lt; k++) { const l = Math.min(X.L[k], Lt - x); tt += l / X.c[k]; x += l; }
-        rr.push({ rpm, ce: cl.reduce((a, c) => a + c.ce, 0) / cl.length, Npred: (Lt / tt) * cfg.engine.ports.ex.dur / (12 * Lt), Lt });
-      }
-      const b = rr.reduce((p, r) => (r.ce > p.ce ? r : p)), e = b.rpm / b.Npred - 1;
-      cal(Math.abs(e) <= 0.10, `${cex} (L_t ${(b.Lt * 1e3).toFixed(0)} mm, E_o 135°): trapped charge peaks at ${b.rpm} rpm, L_t predicts ${b.Npred.toFixed(0)} → ${(e * 100).toFixed(1)} % (±10 %)`);
+      const ceAt = (ex, rpm) => { const { m } = make2T(bike, ex, { rpm, limiter: 20000 }); m.cycleLog = []; run2T(m, 2, () => [rpm, 1]); const cl = m.cycleLog.filter((c) => c.t > 1); return cl.reduce((a, c) => a + c.ce, 0) / cl.length; };
+      for (let rpm = 4500; rpm <= 8000; rpm += 500) { const ch = ceAt(cex, rpm), st = ceAt(sex, rpm); rr.push({ rpm, ch, st, g: ch / st }); }
+      const b = rr.reduce((p, r) => (r.g > p.g ? r : p)), e = b.rpm / Nd - 1;
+      ok(Math.abs(e) <= 0.10 && b.g > 1.1, `${cex} (generated for ${Nd} rpm, E_o 135° → E_o,eff 102°): gain over the stock can peaks at ${b.rpm} rpm (× ${b.g.toFixed(2)}, CE ${b.ch.toFixed(2)} vs ${b.st.toFixed(2)}) → ${(e * 100).toFixed(1)} % (±10 %, gain > 1.1)`);
     }
   }
   // T2.6 WOT torque / power vs the factory points (calibration targets, TWO-STROKE-DESIGN §15)
@@ -659,6 +657,169 @@ if (want('T2')) {
       out.push(`${ex} @${rpm} ${((performance.now() - t0) / 2000 * 100).toFixed(1)} %`);
     }
     console.log(`    Node single-thread cost: ${out.join(' · ')} of one core`);
+  }
+}
+
+// ── VP Husqvarna Vitpilen 401 Gen 1 / Gen 2 (networks-vitpilen.js; research/husqvarna-vitpilen401/SOUND-CALIBRATION.md) ──
+if (want('VP')) {
+  console.log('\nVP Husqvarna Vitpilen 401 (Gen 1 373 cc / Gen 2 399 cc): idle, rev limiter, cruise, ride-by-wire blip, exhaust A/B levels, robustness, CPU');
+  const { exhaustOptions } = await import('../src/audio/physical/config.js');
+  const { levelA } = await import('./engine-lab.calibrate-multi.mjs');
+  const VB = ['vit401g1', 'vit401g2'];
+  const rpmTrace = (bike, ex, sc, opt = {}) => { const tr = []; const r = renderScenario(bike, ex, sc, { ...opt, onBlock: (m, t) => tr.push([t, m.w * 30 / Math.PI, m.limitCut ? 1 : 0]) }); return { r, tr }; };
+  const meanIn = (tr, a, b) => { const s = tr.filter((x) => x[0] >= a && x[0] < b); return s.reduce((p, x) => p + x[1], 0) / Math.max(1, s.length); };
+  // VP1 idle: warm idle in free mode holds the OEM idle speed (Gen 1 1680 ±50, Gen 2 1600 ±50 oem-manual) without stalling
+  for (const bike of VB) {
+    const e = compileConfig(bike, null).engine, { r, tr } = rpmTrace(bike, `${bike}-stock`, 'idle');
+    const mean = meanIn(tr, 1.5, 5), lo = Math.min(...tr.filter((x) => x[0] > 0.3).map((x) => x[1]));
+    ok(Math.abs(mean - e.idle) < 200 && lo > e.idle - 600 && r.model.stats.misfire <= 4 && r.model.stats.nan === 0,
+      `${bike} idle: mean ${mean.toFixed(0)} rpm over 1.5–5 s (OEM ${e.idle}, ±200), lowest ${lo.toFixed(0)} (> idle − 600, no stall), misfires ${r.model.stats.misfire} (≤ 4)`);
+  }
+  // VP2 rev limiter: WOT in neutral runs into the limiter and is held there (cut ↔ refire), then returns to idle
+  for (const bike of VB) {
+    const e = compileConfig(bike, null).engine, { r, tr } = rpmTrace(bike, `${bike}-stock`, 'rev');
+    const top = Math.max(...tr.map((x) => x[1])), hold = tr.filter((x) => x[0] > 3.9 && x[0] < 4.6), cuts = tr.filter((x) => x[2]).length;
+    const hMin = Math.min(...hold.map((x) => x[1])), end = meanIn(tr, 6.0, 6.5);
+    ok(top > e.limiter - 200 && top < e.limiter + 600 && hMin > e.limiter - 1200 && cuts > 0 && end > e.idle - 500 && end < e.idle + 900 && r.model.stats.nan === 0,
+      `${bike} limiter ${e.limiter}: peak ${top.toFixed(0)} rpm (limiter −200…+600), held ≥ ${hMin.toFixed(0)} during WOT, cut active in ${cuts} blocks, back to ${end.toFixed(0)} rpm after the throttle shuts`);
+  }
+  // VP3 cruise: 5000 rpm part throttle in 4th (follow mode): firing fundamental = rpm / 120
+  for (const bike of VB) {
+    const cfg = compileConfig(bike, null, { exhaust: `${bike}-stock` });
+    const m = createEngine(48000, 3, cfg); m.configure(cfg); m.setMode('follow');
+    m.w = 5000 * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 });
+    const sr = 48000, N = sr * 2.5, L = new Float32Array(N), R = new Float32Array(N);
+    for (let i = 0; i < N; i += 128) { m.setControls(5000, 0.25, 0.3, 4, 1, 22, 1, 0); m.render(L, R, i, 128); }
+    const mono = L.map((v, i) => 0.5 * (v + R[i])), f0 = harmonicSieve(mono, sr, 1.0, 2.4, 5000 / 120);
+    ok(Math.abs(f0 / (5000 / 120) - 1) < 0.03 && m.stats.nan === 0, `${bike} cruise 5000 rpm / 25 % / 4th: firing fundamental ${f0.toFixed(2)} Hz vs rpm/120 = ${(5000 / 120).toFixed(2)} (±3 %)`);
+  }
+  // VP4 ride-by-wire blip from idle: 30 ms throttle-by-wire lag (rbw), sharp rise, back to idle without stalling
+  for (const bike of VB) {
+    const cfg = compileConfig(bike, null, { exhaust: `${bike}-stock` }), e = cfg.engine;
+    const m = createEngine(48000, 3, cfg); m.configure(cfg); m.setMode('free');
+    m.w = e.idle * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 });
+    const sr = 48000, N = sr * 4, L = new Float32Array(N), R = new Float32Array(N), tr = [];
+    for (let i = 0; i < N; i += 128) {
+      const t = i / sr, thr = t >= 1.0 && t < 1.2 ? 1 : 0;
+      m.setControls(0, thr, 0, 0, 1, 0, 1, 0); m.render(L, R, i, 128); tr.push([t, m.w * 30 / Math.PI, m.thrEff]);
+    }
+    const at = (t) => tr.reduce((b, x) => (Math.abs(x[0] - t) < Math.abs(b[0] - t) ? x : b));
+    const peak = tr.reduce((b, x) => (x[1] > b[1] ? x : b)), end = meanIn(tr, 3.0, 4.0), lo = Math.min(...tr.filter((x) => x[0] > 1.2).map((x) => x[1]));
+    ok(m.rbw && at(1.03)[2] > 0.5 && at(1.03)[2] < 0.8 && peak[1] > e.idle + 2500 && peak[0] < 1.6 && lo > e.idle - 600 && Math.abs(end - e.idle) < 400 && m.stats.nan === 0,
+      `${bike} RBW blip (200 ms WOT): throttle-by-wire ${(at(1.03)[2] * 100).toFixed(0)} % after 30 ms (τ 30 ms → 63 %), peak ${peak[1].toFixed(0)} rpm at ${(peak[0] - 1).toFixed(2)} s, lowest after ${lo.toFixed(0)}, settles at ${end.toFixed(0)} (idle ${e.idle})`);
+  }
+  // VP5 exhaust A/B: stationary noise (0.5 m / 45°, no load, 50 % of rated-power rpm) vs RDW type approval and the maker
+  //     figures (LeoVince), the Gen 1 → Gen 2 step, and the ordering of the options without published numbers
+  {
+    const stat = (bike, ex, rpm, knobs = {}) => {
+      const cfg = compileConfig(bike, null, { exhaust: ex, listener: 'exhaust', knobs });
+      const m = createEngine(48000, 11, cfg); m.configure(cfg); m.setMode('follow');
+      m.w = rpm * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 });
+      const N = 96000, x = new Float64Array(N), tl = new Float32Array(128), tr = new Float32Array(128);
+      for (let i = 0; i < 96000; i += 128) { m.setControls(rpm, 0.1, 0.1, 0, 1, 0, 1, 0); m.render(tl, tr, 0, 128); }
+      for (let i = 0; i < N; i += 128) { m.setControls(rpm, 0.1, 0.1, 0, 1, 0, 1, 0); m.render(tl, tr, 0, 128); for (let k = 0; k < 128; k++) x[i + k] = 0.5 * (tl[k] + tr[k]); }
+      return levelA(x);
+    };
+    const RPM = { vit401g1: 4500, vit401g2: 4250 }, lv = {};
+    for (const bike of VB) for (const o of exhaustOptions(bike)) {
+      if (QUICK && !/stock$|lv10$|gp-one|gp-revo/.test(o.id)) continue;
+      const opts = o.knobs && o.knobs.killer != null ? [1, 0] : [null];
+      for (const kk of opts) lv[`${o.id}${kk == null ? '' : kk ? '/in' : '/out'}`] = stat(bike, o.id, RPM[bike], kk == null ? {} : { killer: kk });
+    }
+    const s1 = lv['vit401g1-stock'], s2 = lv['vit401g2-stock'];
+    ok(Math.abs(s1 - 82) < 2.5 && Math.abs(s2 - 93) < 2.5 && Math.abs(s2 - s1 - 11) < 2,
+      `stock stationary: Gen 1 ${s1.toFixed(1)} dB(A) @ 4500 (RDW 82), Gen 2 ${s2.toFixed(1)} @ 4250 (RDW 93), step ${(s2 - s1).toFixed(1)} dB (published 11, ±2)`);
+    const PUB = [['vit401g1-stock-e4', 85], ['vit401g1-leovince-gp-one/in', 85.5], ['vit401g1-leovince-gp-one/out', 88.5], ['vit401g1-leovince-lv10/out', 96.8], ['vit401g1-leovince-lv10-ti/out', 93.0], ['vit401g1-leovince-lv10-carbon/out', 96.8]];
+    for (const [id, pub] of PUB) if (lv[id] != null) {
+      const d = lv[id] - s1, dp = pub - 82;
+      ok(Math.abs(d - dp) < 3, `${id}: Δ ${d >= 0 ? '+' : ''}${d.toFixed(1)} dB(A) over stock vs published ${dp >= 0 ? '+' : ''}${dp.toFixed(1)} (error ${(d - dp).toFixed(1)}, ±3)`);
+    }
+    const g1 = Object.entries(lv).filter(([k]) => k.startsWith('vit401g1-') && !/stock/.test(k)), g2 = Object.entries(lv).filter(([k]) => k.startsWith('vit401g2-') && !/stock/.test(k));
+    const kOrd = Object.keys(lv).filter((k) => k.endsWith('/in')).every((k) => lv[k.replace('/in', '/out')] > lv[k] + 1);
+    ok(g1.every(([, v]) => v > s1) && g2.every(([, v]) => v > s2) && kOrd,
+      `every aftermarket can is louder than its stock system (Gen 1 +${Math.min(...g1.map(([, v]) => v - s1)).toFixed(1)}…+${Math.max(...g1.map(([, v]) => v - s1)).toFixed(1)}, Gen 2 +${Math.min(...g2.map(([, v]) => v - s2)).toFixed(1)}…+${Math.max(...g2.map(([, v]) => v - s2)).toFixed(1)} dB(A)); dB killer out > in by > 1 dB on every can`);
+  }
+  // VP6 robustness: every option × idle / rev / decel / start (NaN, floors, model peak, idle clicks), and A/B swaps
+  for (const bike of VB) {
+    const opts = exhaustOptions(bike).filter((o) => !QUICK || o.kind === 'stock');
+    let bad = 0; const worst = { pk: -99, cs: 0, pops: 0 }, badIds = [];
+    for (const o of opts) for (const sc of ['idle', 'rev', 'decel', 'start']) {
+      const r = renderScenario(bike, o.id, sc);
+      let pk = 0, nan = 0; for (let i = 0; i < r.L.length; i++) { const v = r.L[i]; if (v !== v) nan++; else pk = Math.max(pk, Math.abs(v), Math.abs(r.R[i])); }
+      const cs = sc === 'idle' ? clickScore(r.L.map((v, i) => 0.5 * (v + r.R[i])), 48000, 0.5, r.dur) : 0, st = r.model.stats;
+      // the virtual open-header reference ('straight') is exempt from the model-peak bound only (export limiter, as every bike)
+      const virt = o.id.endsWith('-straight');
+      if (nan || st.nan || st.floors || (!virt && pk >= 4) || cs >= 8) { bad++; badIds.push(`${o.id}/${sc}`); }
+      if (!virt) worst.pk = Math.max(worst.pk, 20 * Math.log10(pk + 1e-12)); else worst.vpk = Math.max(worst.vpk || -99, 20 * Math.log10(pk + 1e-12)); worst.cs = Math.max(worst.cs, cs); worst.pops = Math.max(worst.pops, st.afterfires);
+    }
+    ok(bad === 0, `${bike}: ${opts.length} exhaust options × idle/rev/decel/start: NaN / floors / clip-free (worst model peak ${worst.pk.toFixed(1)} dBFS < 12${worst.vpk != null ? `, virtual straight reference ${worst.vpk.toFixed(1)}` : ''}, idle click ${worst.cs} < 8, max overrun pops ${worst.pops})${bad ? ` FAILED: ${badIds.join(', ')}` : ''}`);
+    // A/B swaps while riding at 3000 rpm: stock ↔ loudest slip-on, killer toggle, listener swap
+    const cfg = compileConfig(bike, null, { exhaust: `${bike}-stock` });
+    const m = createEngine(48000, 3, cfg); m.configure(cfg); m.setMode('follow');
+    const alt = bike === 'vit401g1' ? 'vit401g1-leovince-lv10' : 'vit401g2-gpr-gp-revo';
+    const exA = buildExhaust(cfg.engine, `${bike}-stock`, {}), exB = buildExhaust(cfg.engine, alt, { killer: 1 }), exC = buildExhaust(cfg.engine, alt, { killer: 0 });
+    m.w = 3000 * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 });
+    const sr = 48000, N = sr * 5.2, L = new Float32Array(N), R = new Float32Array(N), events = [], seq = [exB, exC, exB, exA];
+    for (let i = 0; i < N; i += 128) {
+      const t = i / sr;
+      if (t >= 0.8 + events.length * 0.8 && events.length < 5) { if (events.length < 4) m.setExhaust(seq[events.length], false); else m.setListener('rider'); events.push(t); }
+      m.setControls(3000, 0.35, 0.3, 3, 1, 10, 1, 0); m.render(L, R, i, 128);
+    }
+    const mono = L.map((v, i) => 0.5 * (v + R[i]));
+    const p999 = (t0, t1) => { const d = []; for (let i = Math.floor(t0 * sr); i < Math.floor(t1 * sr); i++) d.push(Math.abs(mono[i] - mono[i - 1])); d.sort((a, b) => a - b); return d[Math.floor(d.length * 0.999)]; };
+    let w = 0; const per = [];
+    for (const t of events) {
+      const base = Math.max(p999(t - 0.35, t), p999(t + 0.45, t + 0.75));
+      let e = 0; for (let i = Math.floor(t * sr); i < Math.floor((t + 0.4) * sr); i++) e = Math.max(e, Math.abs(mono[i] - mono[i - 1]) / base);
+      per.push(e.toFixed(2)); w = Math.max(w, e);
+    }
+    ok(w < 3 && m.stats.nan === 0, `${bike}: A/B swaps stock → ${alt.slice(bike.length + 1)} (killer in → out → in) → stock + listener swap: jump / steady p99.9 ${per.join(' ')} (< 3), NaN ${m.stats.nan}`);
+  }
+  // VP7 CPU: Node single-thread cost (informational) and the AudioWorklet budget in headless Chrome (< 25 % per block)
+  {
+    const out = [];
+    for (const [bike, ex, rpm] of [['vit401g1', 'vit401g1-stock', 6000], ['vit401g1', 'vit401g1-leovince-lv10', 9500], ['vit401g2', 'vit401g2-stock', 6000]]) {
+      const cfg = compileConfig(bike, null, { exhaust: ex });
+      const m = createEngine(48000, 3, cfg); m.configure(cfg); m.setMode('follow');
+      m.w = rpm * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 });
+      const L = new Float32Array(128), R = new Float32Array(128);
+      for (let i = 0; i < 48000; i += 128) { m.setControls(rpm, 0.8, 0.8, 3, 1, 20, 1, 0); m.render(L, R, 0, 128); }
+      const t0 = performance.now(); for (let i = 0; i < 96000; i += 128) { m.setControls(rpm, 0.8, 0.8, 3, 1, 20, 1, 0); m.render(L, R, 0, 128); }
+      out.push(`${ex} @${rpm} ${((performance.now() - t0) / 2000 * 100).toFixed(1)} %`);
+    }
+    console.log(`    Node single-thread cost: ${out.join(' · ')} of one core`);
+    if (!args.has('--no-browser')) {
+      const { createServer } = await import('vite');
+      const puppeteer = (await import('puppeteer-core')).default;
+      const server = await createServer({ root, logLevel: 'error', server: { port: 0, host: '127.0.0.1', strictPort: false, hmr: false } });
+      await server.listen();
+      const base = `http://127.0.0.1:${server.httpServer.address().port}/`;
+      await (await import('./chrome-lock.mjs')).acquireChromeSlot();
+      const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+      try {
+        const page = await browser.newPage();
+        await page.goto(base + 'tools/engine-lab.html', { waitUntil: 'load', timeout: 60000 });
+        await page.waitForFunction('window.__ready === true', { timeout: 45000 });
+        const res = await page.evaluate(async () => {
+          const { PhysicalEngineSound } = await import('/src/audio/physical/index.js');
+          const out = {};
+          for (const [bike, ex] of [['fz6', 'fz6-stock'], ['vit401g1', 'vit401g1-stock'], ['vit401g1', 'vit401g1-leovince-lv10'], ['vit401g1', 'vit401g1-leovince-gp-one'], ['vit401g2', 'vit401g2-stock'], ['vit401g2', 'vit401g2-gpr-gp-revo']]) {
+            const dur = 16, sr = 48000, ctx = new OfflineAudioContext(2, dur * sr, sr);
+            const s = new PhysicalEngineSound({ seed: 5, mode: 'follow', quality: 'high' });
+            s.setBike(bike, null); s.setExhaust(ex);
+            const okU = await s.unlock(ctx);
+            s.setState({ w: 3000 * Math.PI / 30 }); s.event({ type: 'warm', value: 1 });
+            s.update({ rpm: 3000, throttle: 0.4, load: 0.4, gear: 3, clutch: 1, speed: 12, running: true });
+            if (s._params) { s._params[0].setValueAtTime(3000, 1); s._params[0].linearRampToValueAtTime(9800, 6); s._params[1].setValueAtTime(1, 1); }
+            const t0 = performance.now(), buf = await ctx.startRendering(), ms = performance.now() - t0;
+            const L = buf.getChannelData(0); let pk = 0, nan = 0; for (let i = 0; i < L.length; i++) { const v = L[i]; if (v !== v) nan++; else pk = Math.max(pk, Math.abs(v)); }
+            out[ex] = { ok: okU, mode: s.mode, cpu: ms / (dur * 1000), pk, nan };
+          }
+          return out;
+        });
+        for (const [ex, r] of Object.entries(res)) ok(r.ok && r.mode === 'worklet' && r.nan === 0 && r.cpu < (ex.startsWith('fz6') ? 0.22 : 0.25), `${ex}: AudioWorklet offline render, CPU ${(r.cpu * 100).toFixed(1)} % of the real-time budget per block (budget 25 %${ex.startsWith('fz6') ? ', FZ6 keeps ≥ 3 % margin' : ''}), peak ${(20 * Math.log10(r.pk + 1e-12)).toFixed(1)} dBFS, NaN ${r.nan}`);
+      } finally { await browser.close(); await server.close(); }
+    }
   }
 }
 

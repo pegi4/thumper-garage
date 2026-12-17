@@ -210,7 +210,7 @@ const VARIANTS = [
   { v: 'straight', name: 'Straight pipe (no silencer) — reference', kind: 'virtual', virtual: true, sound: 'Physics reference: the headers ending in open air. Illegal and extremely loud on a real bike.' },
 ];
 
-export function hasNetwork(bikeId) { return !!NETS[bikeId] || TWO_STROKES.has(bikeId); }
+export function hasNetwork(bikeId) { return !!NETS[bikeId] || TWO_STROKES.has(bikeId) || SINGLES.has(bikeId); } // SINGLES ⊇ sx125/sm610 (in NETS): only adds the Vitpilen
 
 export function networkOptions(bikeId) {
   if (hasMultiNetwork(bikeId)) return multiNetworkOptions(bikeId);

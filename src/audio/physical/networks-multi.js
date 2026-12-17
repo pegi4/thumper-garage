@@ -49,7 +49,11 @@ export const FZ6_GEOM = {
   // box1 / box2) separated by a perforated baffle = one Ø60 orifice (Cd 0.75, 20 mm; EST, CAL fz6-fix: stock k4 leads
   // to the redline, Lextek / LeoVince / decat louder than stock, R6 cruise 6429 non-firing in band). boxL1 = 0 → the
   // old lumped two-volume box (ideal 24 dB/oct low-pass).
-  boxL1: 0.14, boxL2: 0.16, baffleD: 60, baffleL: 0.02,
+  // baffleD 60 → 70 (fz6-cruise-tone 2026-12-17): with Ø60 the stock model had 5–8 dB too little 500 Hz–1 kHz re
+  // 125–500 Hz against every stock inline-4 idle (R6 ×3, ZX-6R) and the R6 road-load cruises; Ø70 (the open area of a
+  // Ø165 baffle at ≈ 18 % porosity) brings it within ≈ 3 dB. Ø75 matched 0.5–1 kHz 2 dB better but let the shell pass
+  // k8 above k4 at 9000 (exhaust-only k4 − k8: Ø60 +5, Ø65 +2, Ø70 0, Ø75 −3 dB) — Ø70 is the compromise.
+  boxL1: 0.14, boxL2: 0.16, baffleD: 70, baffleL: 0.02,
   // CPU (fz6-fix): the catalyst's 30 mm entry / exit cones are folded into the riser and the monolith faces (same
   // lengths, abrupt Ø46 → Ø80 steps; differs from the 4-segment catalyst() only above ≈ 2 kHz). false → catalyst().
   catMerge: true,
@@ -303,7 +307,7 @@ export function buildMultiNetwork(eng, optionId, knobs = {}) {
 // node) → filter element → snorkel(s) → mouth(s). Airbox volumes and snorkels are not published (EST ±).
 export const INTAKE_GEOM = {
   f900xr: { portL: 0.173, tbL: 0.10, trumpetL: 0.106, V: 8.2, filterOpen: 0.5, snorkD: 60, snorkL: 0.16, mouths: 2 }, // 2 × 48 TB, manifolds 11 00 8 569 335, 2 snorkels 13 71 8 558 947/948
-  fz6: { portL: 0.212, tbL: 0.08, trumpetL: 0.03, V: 9, boxL: 0.30, filterOpen: 0.5, snorkD: 60, snorkL: 0.15, mouths: 1, mergeTB: true },     // 4 × 36 (2 × Mikuni 36EIDW), down-draft box; boxL: distributed box, length EST ±0.06 (review 2026-12-17); mergeTB: port + throttle body as one segment (CPU, fz6-fix)
+  fz6: { portL: 0.212, tbL: 0.08, trumpetL: 0.03, V: 9, boxL: 0.30, filterOpen: 0.5, snorkD: 60, snorkL: 0.15, mouths: 1, mergeTB: true, hissTL: 15 },     // 4 × 36 (2 × Mikuni 36EIDW), down-draft box; boxL: distributed box, length EST ±0.06 (review 2026-12-17); mergeTB: port + throttle body as one segment (CPU, fz6-fix); hissTL: airbox TL on the throttle hiss, 11.7 dB (m = 10.6) + element 3 dB, EST ±5 (fz6-cruise-tone)
 };
 const INTAKE_OPTIONS = {
   f900xr: [{ v: 'stock', name: 'Stock airbox 13 71 8 404 341, panel element 13 72 8 561 572, 2 snorkels', honk: 1, hiss: 1, open: 0 }],
@@ -346,6 +350,12 @@ export function buildMultiIntake(eng, intakeId, P = INTAKE_GEOM[eng.id]) {
   }
   const g = G.done();
   g.mouthGain = row.honk; g.hissGain = row.hiss;
+  // P.hissTL (dB, opt-in; FZ6, fz6-cruise-tone 2026-12-17): the throttle hiss is generated at the butterflies but the
+  // multi engine adds it at the snorkel mouth, i.e. without the airbox in between. The FZ6's throttle bodies sit under
+  // a 9 L down-draft box with a paper element and one Ø60 snorkel, so the hiss reaches the mouth through that box's
+  // transmission loss: expansion-chamber TL averaged over the hiss band, 10·log10(1 + (m − 1/m)²/8) with
+  // m = A_box / A_snorkel, plus the element (EST 3 dB). Absent → unchanged (F 900).
+  if (P.hissTL) g.hissGain = row.hiss * Math.pow(10, -P.hissTL / 20);
   g.meta = { intakeId: `${eng.id}-intake-${row.v}`, name: row.name, virtual: !!row.virtual, provenance: `src/audio/physical/networks-multi.js · ${eng.id} intake: ${N} runners (port ${P.portL} + TB ${P.tbL} + trumpet ${P.trumpetL} m, EST) → airbox ${P.V} L (EST ±3) → ${P.mouths} snorkel(s) Ø${P.snorkD} (EST)`, assumptions: [] };
   return g;
 }

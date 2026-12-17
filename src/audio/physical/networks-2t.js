@@ -10,7 +10,7 @@
 //   compileParts(parts)                       → GraphBuilder segments (staircase, Δx ≈ 25 mm, lossless steps + cone K)
 //
 // PARTS (§14): { role, L (m), d0, d1 (mm), loss (diffuser K factor), j (junction before the part) } and
-// { role:'silencer', L, D, core, packed } for the packed silencer after a stinger. Roles: port, header, diffuser,
+// { role:'silencer', L, D, core, packed (true = dealer blank | 'dense' = homologated | false) } for the packed silencer after a stinger. Roles: port, header, diffuser,
 // belly, reflector, stinger, silencer, can, baffle, tail.
 //
 // No Tomos internal silencer dimension is published (§8.2): every length / volume here is EST and says so in `notes`.
@@ -22,6 +22,9 @@
 const MM = 0.001;
 const DX = 0.025;          // staircase step (§8.3: 20–30 mm, ≥ c/fs)
 const PACK_RZ = 2;
+// weak-shock dissipation κ (1/m per unit p'/p_atm) for every Tomos pipe: twostroke.js t2ShockRead (derived order of
+// magnitude 1.1–2.0 /m for the 1–2 ms blow-down pulse; 1.5 removes the shock-onset jump of the stock pipes)
+export const SHOCK_LOSS = 1.5;
 
 /** port edge → middle of the (last) reflector cone extended to its apex, m (TF-EXP p.23 definition, §8.3) */
 export function tunedLength(parts) {
@@ -37,14 +40,26 @@ export function tunedLength(parts) {
 }
 
 /**
- * Expansion chamber from the TF-EXP rules (§8.3): tuned length L_t = c·Eo/(12·N) to the reflector middle, header length =
+ * Effective exhaust period for the tuned-length rule [CAL, two-stroke-fixes 2026-12]. TF-EXP's L_t = c·Eo/(12N) assumes a
+ * race port (Eo ≈ 180–200°) whose time-area lets the plug pulse work until EC. On a touring port (Eo 135°, w 21 × h 10 mm)
+ * the stock breathing caps the charge and the optimum plug arrival in the model is 20–25° BEFORE EC (cycle trace, A35 and
+ * D7 alike); a rules pipe built with the full 135° came on 21–26 % below its label (A35 Lt 883 mm: chamber/stock CE peak
+ * 5375 rpm, target 6500; APN 6 likewise; D7 at 190°: −3 %). Probing Lt 883 / 739 / 660 / 621 mm on the A35 (charging-
+ * efficiency gain re the stock can) gave N·Lt ≈ 4.4 m·krpm for the short pipes → Eo_eff ≈ 102° at 135°, i.e.
+ * Eo − 0.6·(190° − Eo); none at 190° (D7, Homoet 6P: the published rule holds there).
+ */
+export function eoEffective(Eo) { return Math.max(0.7 * Eo, Eo - 0.6 * Math.max(0, 190 - Eo)); }
+
+/**
+ * Expansion chamber from the TF-EXP rules (§8.3): tuned length L_t = c·Eo_eff/(12·N) (eoEffective) to the reflector middle, header length =
  * blowdown·920/(12·N), diffuser 7° half-angle (2 stages), belly Ø 2.9·d1 and ≥ 0.14·L_t, reflector 12° half-angle,
  * stinger Ø 0.6·d1 × 12 Ø. Returns PARTS (stinger included, silencer optional).
  */
 export function chamberFromRules({ Eo = 135, N = 6000, c = 510, d1 = 26, port = 24, portL = 0.05, blowdown = 20.5, belly = 2.9, diffHalf = 7, reflHalf = 12, stinger = 0.6, silencer = null, coneK = 0.2, Lt: LtFix = 0 } = {}) {
   // a fixed product geometry (dealer pipe) gives its tuned length directly; the header rule then uses the rpm it implies
   if (LtFix > 0) N = c * Eo / (12 * LtFix);
-  const Lt = LtFix > 0 ? LtFix : c * Eo / (12 * N);
+  // generated pipes: the tuned length uses the EFFECTIVE exhaust period (eoEffective) so the pipe comes on at its label rpm
+  const Lt = LtFix > 0 ? LtFix : c * eoEffective(Eo) / (12 * N);
   const Lh = Math.max(0.12, Math.min(0.34, blowdown * 920 / (12 * N)));
   const D = belly * d1, ds = stinger * d1;
   const tD = Math.tan(diffHalf * Math.PI / 180), tR = Math.tan(reflHalf * Math.PI / 180);
@@ -100,9 +115,17 @@ export function compileParts(parts) {
       // packed straight-through silencer (§8.4): perforated core, shell compliances with R > 0 (packing)
       const core = p.core || 22, D = p.D || 50, L = p.L || 0.2, packed = p.packed !== false;
       const shellV = Math.max(0.05e-3, Math.PI / 4 * ((D * MM) ** 2 - (core * MM) ** 2) * L);
-      const packLoss = { g: 0.99, k: packed ? 0.55 : 0.2, fc: packed ? 500 : 1500, cal: true };
+      // packing grades [CAL, two-stroke-fixes 2026-12]: the old single grade (k 0.55 above 500 Hz, shell R 2) took 9–10 dB(A)
+      // off the open chamber, so every silenced chamber sat at stock level (A35 5200 WOT: chamber +0.0 dB(A), Tecno +1.4).
+      // Most of that was REACTIVE: the shell volumes acted as bare side compliances. Fibre packing behind a perforate couples
+      // the shell through its flow resistance (higher R) and absorbs mainly above ~1–2 kHz. 'blank' (dealer, non-homologated):
+      // open chamber −2…−4 dB(A), on the pipe +6…+9 dB(A) over the stock can; 'dense' (homologated, double-skinned):
+      // +1…+3 dB(A) over stock, as road-legal sport pipes are sold.
+      const dense = p.packed === 'dense';
+      const packLoss = packed ? (dense ? { g: 0.99, k: 0.5, fc: 700, cal: true } : { g: 0.99, k: 0.25, fc: 2000, cal: true }) : { g: 0.99, k: 0.2, fc: 1500, cal: true };
+      const rz = packed ? (dense ? 2.5 : 6) : 0;
       segs.push({ L: 0.03, d: core, role: 'silencer', j: { type: 'kl' } });
-      for (let i = 0; i < 2; i++) segs.push({ L: (L - 0.03) / 2, d: core, role: 'silencer', loss: packLoss, j: { type: 'volume', V: shellV * 0.5 * 0.4, rz: packed ? PACK_RZ : 0 } });
+      for (let i = 0; i < 2; i++) segs.push({ L: (L - 0.03) / 2, d: core, role: 'silencer', loss: packLoss, j: { type: 'volume', V: shellV * 0.5 * 0.4, rz } });
       if (p.out && Math.abs(p.out - core) > 2) segs.push({ L: 0.03, d: p.out, role: 'tail' });
       continue;
     }
@@ -193,22 +216,22 @@ const OPTIONS = {
       sound: 'Baffle out: louder, raspier, more crackle on the overrun; little change in power (the can is not tuned).' },
     { v: 'tecno-bullet', brand: 'Tecno', model: 'Bullet 28 mm (blank, aluminium silencer)', type: 'expansion', status: 'aftermarket', confidence: `low (${DEALER})`, url: 'https://www.tomoshop.nl/en-gb/bullet-exhaust-blank.html', price: 'EUR 45.90',
       parts: dealer({ d1: 28, Lt: 0.84, belly: 2.8, silencer: { L: 0.2, D: 45, core: 17, packed: true } }), shell: SHELL_CHROME, tDecay: 2.5, shock: 1,
-      sound: 'The classic cheap A35 "sport pipe": nasal and buzzy below 5000, comes on the pipe near 7000 on stock ports (≈ 9000 with a 65–70 cc kit), ring-ding at idle.' },
+      sound: 'The classic cheap A35 "sport pipe": nasal and buzzy below 5000, comes on the pipe near 5500–6000 on stock ports (≈ 9000 with a 65–70 cc kit), ring-ding at idle.' },
     { v: 'tecno-cigar', brand: 'Tecno', model: 'Cigar 28 mm chrome', type: 'expansion', status: 'aftermarket', confidence: `low (${DEALER}; lettered A 300 / B 540 / C 24 / D 28 read as silencer / body / flange / inlet)`, url: 'https://www.tomoshop.nl/en-gb/tecno-28mm-chrome-tomos-a3-a35.html', price: 'EUR 56.90',
       parts: dealer({ d1: 28, Lt: 0.80, belly: 2.5, diffHalf: 6, silencer: { L: 0.26, D: 48, core: 18, packed: true } }), shell: SHELL_CHROME, tDecay: 2.5, shock: 1,
       sound: 'Slim "cigar" chamber: a softer, wider power band than the Bullet, a slightly deeper note from the longer silencer.' },
     { v: 'biturbo-gold', brand: 'Biturbo', model: 'Gold 28 mm (chrome, aluminium silencer)', type: 'expansion', status: 'aftermarket', confidence: `low (${DEALER})`, url: 'https://www.tomoshop.nl/exhaust-biturbo.html', price: 'EUR 45.90',
       parts: dealer({ d1: 28, Lt: 0.86, belly: 2.7, silencer: { L: 0.22, D: 50, core: 18, packed: true } }), shell: SHELL_CHROME, tDecay: 2.5, shock: 1,
-      sound: 'Budget chamber tuned a little lower than the Tecno: pulls from 6000, raspy aluminium silencer.' },
+      sound: 'Budget chamber tuned a little lower than the Tecno: pulls from about 5000–5500, raspy aluminium silencer.' },
     { v: 'leovince-sito', brand: 'LeoVince', model: 'Sito Plus 730 26 mm (EU homologated)', type: 'expansion', status: 'aftermarket', confidence: `low (${DEALER}; homologated → mild chamber + large packed silencer)`, url: 'https://tomoshop.nl/en-gb/exhaust-tomos-a3-a35-26mm-leovince-sito-plus-730-black-eu.html', price: 'EUR 73.90',
-      parts: dealer({ d1: 26, Lt: 0.95, belly: 2.3, stinger: 0.55, silencer: { L: 0.28, D: 62, core: 16, packed: true } }), shell: SHELL_HOMOLOGATED, tDecay: 2.5, shock: 1,
-      sound: 'Road-legal sport pipe: barely louder than stock at idle, a fuller and smoother drone, a mild lift from ~6000.' },
+      parts: dealer({ d1: 26, Lt: 0.95, belly: 2.3, stinger: 0.55, silencer: { L: 0.28, D: 62, core: 16, packed: 'dense' } }), shell: SHELL_HOMOLOGATED, tDecay: 2.5, shock: 1,
+      sound: 'Road-legal sport pipe: barely louder than stock at idle, a fuller and smoother drone, a mild lift around 5000–5500.' },
     { v: 'homoet-p4', brand: 'Homoet', model: 'P4 28 mm chrome exclusive (hand-made NL, 50–65 cc)', type: 'expansion', status: 'aftermarket', confidence: `low (${DEALER}; Homoet house style from the published 6P: steep cones, big belly)`, url: 'https://www.tomoshop.nl/en-gb/exhaust-tomos-a3-a35-28mm-homoet-p4-chrome-exclusive.html', price: 'EUR 349.50',
       parts: dealer({ d1: 28, Lt: 0.78, belly: 3.0, diffHalf: 8, reflHalf: 14, silencer: { L: 0.2, D: 50, core: 17, packed: true } }), shell: SHELL_CHAMBER, tDecay: 2.5, shock: 1,
-      sound: 'Serious hand-made chamber for 50–65 cc kits: dead below the band, a hard "bwaaap" when it comes on (≈ 7000 stock ports, ≈ 9000 with a kit).' },
+      sound: 'Serious hand-made chamber for 50–65 cc kits: dead below the band, a hard "bwaaap" when it comes on (≈ 6000–6500 on stock ports, ≈ 9000 with a kit).' },
     { v: 'chamber', brand: '— (VIRTUAL)', model: 'expansion chamber Ø26, tuned 6500 rpm from the TF-EXP rules, packed silencer', type: 'expansion', status: 'virtual', virtual: true, confidence: 'n/a (generated)',
       parts: (eng) => chamberFromRules({ Eo: 135, N: 6500, d1: 26, blowdown: 20.5, port: portD(eng, 24), silencer: { L: 0.2, D: 50, core: 18, packed: true } }), shell: SHELL_CHAMBER, tDecay: 2.5, shock: 1,
-      sound: 'Generic "sport pipe" for stock 135° ports: the engine comes "on the pipe" around 6000–7000 rpm, sharper and louder; ring-ding at idle.' },
+      sound: 'Generic "sport pipe" for stock 135° ports: the engine comes "on the pipe" around 6500 rpm, sharper and louder; ring-ding at idle.' },
     { v: 'chamber-open', brand: '— (VIRTUAL)', model: 'same chamber, open stinger (no silencer)', type: 'expansion', status: 'virtual', virtual: true, confidence: 'n/a (generated)',
       parts: (eng) => chamberFromRules({ Eo: 135, N: 6500, d1: 26, blowdown: 20.5, port: portD(eng, 24) }), shell: SHELL_CHAMBER, tDecay: 2.5, shock: 1,
       sound: 'The chamber without its silencer: loud, hard-edged, the classic tinny 2T "ring" and hiss.' },
@@ -224,11 +247,11 @@ const OPTIONS = {
       parts: (eng) => stockParts(APN6_STOCK, true, eng, { counterCone: { L: 0.09, d: 22 } }), shell: SHELL_STOCK, tDecay: 2.5, shock: 1,
       sound: 'The poor man\'s chamber: the counter-cone throws a pressure wave back at the port — a harder bark and a small kick near 5500–6000.' },
     { v: '15slc', brand: 'Tomos', model: '15 SLC stock pipe (swap; the community\'s recommended APN 6 upgrade)', type: 'expansion', status: 'swap', confidence: 'low (15 SLC internals not published: rules chamber for its 175° / 8200 rpm engine, EST)',
-      parts: dealer({ d1: 26, Lt: 0.91, belly: 2.6, silencer: { L: 0.22, D: 55, core: 18, packed: true } }), shell: SHELL_HOMOLOGATED, tDecay: 2.5, shock: 1,
-      sound: 'A factory road chamber from the sporty 15 SLC: on the APN\'s 135° ports it wakes up near 6000 rpm, still civil at idle.' },
+      parts: dealer({ d1: 26, Lt: 0.91, belly: 2.6, silencer: { L: 0.22, D: 55, core: 18, packed: 'dense' } }), shell: SHELL_HOMOLOGATED, tDecay: 2.5, shock: 1,
+      sound: 'A factory road chamber from the sporty 15 SLC: on the APN\'s 135° ports it wakes up near 5500 rpm, still civil at idle.' },
     { v: 'homoet4p', brand: 'Homoet', model: '4P (4L / 14 family chamber, as on the "Tomos 4L Homoet 4P" video)', type: 'expansion', status: 'aftermarket', confidence: 'low (no published internals: rules chamber, Homoet house style, EST)',
       parts: dealer({ d1: 26, Lt: 0.84, belly: 2.9, diffHalf: 8, reflHalf: 14, silencer: { L: 0.2, D: 50, core: 17, packed: true } }), shell: SHELL_CHAMBER, tDecay: 2.5, shock: 1,
-      sound: 'Proper Dutch chamber on a 4-speed: ring-ding at idle, a sharp "on the pipe" rush through each gear near 6500–7000.' },
+      sound: 'Proper Dutch chamber on a 4-speed: ring-ding at idle, a sharp "on the pipe" rush through each gear near 6000.' },
     { v: 'chamber', brand: '— (VIRTUAL)', model: 'expansion chamber Ø26, tuned 6000 rpm from the TF-EXP rules, packed silencer', type: 'expansion', status: 'virtual', virtual: true, confidence: 'n/a (generated)',
       parts: (eng) => chamberFromRules({ Eo: 135, N: 6000, d1: 26, blowdown: 20.5, port: portD(eng, 24), silencer: { L: 0.2, D: 50, core: 18, packed: true } }), shell: SHELL_CHAMBER, tDecay: 2.5, shock: 1,
       sound: 'Sport chamber on stock ports: on the pipe near 6000 rpm.' },
@@ -291,7 +314,7 @@ export function buildTwoStroke(GB, eng, optionId, knobs = {}) {
   const Lt = tunedLength(parts);
   G.note(`${segs.length} segments from ${parts.length} parts${Lt ? `, tuned length ${(Lt * 1000).toFixed(0)} mm (port edge → reflector middle)` : ''} (EST geometry, TWO-STROKE-DESIGN §8)`);
   const g = G.done();
-  g.shell = shell; g.tDecay = tDecay; if (shock != null) g.shock = shock;
+  g.shell = shell; g.tDecay = tDecay; if (shock != null) g.shock = shock; g.shockLoss = SHOCK_LOSS;
   g.meta = Object.assign(g.meta, { optionId: opt.id, name: opt.name, brand: opt.brand, virtual: opt.virtual, core: opt.core, knobs, provenance: opt.provenance, catalogueSim: null, parts, tunedLength: Lt });
   return g;
 }

@@ -38,12 +38,15 @@ export const PROXIES = {
     { id: 'R6 idle 1586', file: 'research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg', seg: [420, 424], rpm: 1586, ex: 'fz6-stock', listener: 'exhaust', idle: true, target: [-24, -13] },
     { id: 'R6 idle 1514', file: 'research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg', seg: [460, 464], rpm: 1514, ex: 'fz6-stock', listener: 'exhaust', idle: true, target: [-24, -13] },
     { id: 'ZX-6R idle 1144', file: 'research/sounds/raw/friends/fs-211668-kawasaki-zx6r-start-idle/211668-hq.ogg', seg: [8.5, 11.5], rpm: 1144, ex: 'fz6-stock', listener: 'exhaust', idle: true, target: [-24, -13] },
-    { id: 'R6 cruise 4471', file: 'research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg', seg: [2030, 2034], rpm: 4471, ex: 'fz6-stock', listener: 'exhaust', thr: 0.22, load: 0.3, target: [-12.5, -10.5] },
-    { id: 'R6 cruise 4966', file: 'research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg', seg: [2180, 2184], rpm: 4966, ex: 'fz6-stock', listener: 'exhaust', thr: 0.25, load: 0.35, target: [-12.5, -10.5] },
+    { id: 'R6 cruise 4471', file: 'research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg', seg: [2030, 2034], rpm: 4471, ex: 'fz6-stock', listener: 'exhaust', thr: 0.0283, load: 0.05, target: [-12.5, -10.5] },
+    { id: 'R6 cruise 4966', file: 'research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg', seg: [2180, 2184], rpm: 4966, ex: 'fz6-stock', listener: 'exhaust', thr: 0.033, load: 0.05, target: [-12.5, -10.5] },
+    // cruise throttles = ROAD LOAD (fz6-cruise-tone 2026-12-17): steady 6th gear = 73 / 81 / 106 km/h → 6.8 / 7.9 / 12 Nm at
+    // the crank (CdA 0.4, Crr 0.015, 270 kg, 90 % driveline); the throttle giving that torque is solved by
+    // tools/engine-lab.calibrate-fz6.mjs (roadLoadThrottle). Before: 0.22–0.32 = 32–33 Nm (half load, k4 ≈ 9 dB too strong).
     // R6 ride, steady 6th-gear cruise ≈ 6430 rpm (k4 SNR 29 dB, k8 28 dB): the highest steady-rpm stock inline-4 segment
     // found in the free recordings (fz6-fix 2026-12-17; the 420–470 Hz "dominant line" stretches of the r6 scan are k8 at
     // 6400–7100 rpm, not k4 at 13,000: the odd orders k1/k3/k5 of the 6.5k cycle are present)
-    { id: 'R6 cruise 6429', file: 'research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg', seg: [2166, 2169], rpm: 6429, ex: 'fz6-stock', listener: 'exhaust', thr: 0.32, load: 0.45, target: [-16, -9] },
+    { id: 'R6 cruise 6429', file: 'research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg', seg: [2166, 2169], rpm: 6429, ex: 'fz6-stock', listener: 'exhaust', thr: 0.0584, load: 0.08, target: [-16, -9] },
     { id: 'ZX-6R Lextek slip-on idle 1306', file: 'research/sounds/raw/friends/wc-kawasaki-zx6r-2014-lextek-xp13c/file.ogg', seg: [46, 49], rpm: 1306, ex: 'fz6-slipon', listener: 'exhaust', idle: true, target: [-6.5, -2.5] },
     { id: 'Bandit 650 LeoVince idle 1404', file: 'research/sounds/raw/friends/fs-734195-suzuki-bandit650-leovince-onboard/734195-hq.ogg', seg: [50, 54], rpm: 1404, ex: 'fz6-leovince-lvone', listener: 'onboard', idle: true, target: [-20, -11] },
   ],
@@ -165,7 +168,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const ff = p.rpm / 120 * nf;
         if (!cache[key]) { cache[key] = runOrders(R(p.file), nf, ff * 0.85, ff * 1.15, p.seg); fs.writeFileSync(cacheF, JSON.stringify(cache, null, 1)); }
         const rec = cache[key];
-        const r = renderProxy(bike, p, { dur: o.quick ? 3 : 4, pre: o.quick ? 2 : 3 });
+        // The ZX-6R idle proxy forces the FZ6 to a 1144 rpm idle target, below the model's stable idle (≈ 1200: it
+        // hunts 500–1800 rpm there before and after fz6-cruise-tone) and it can stall within the 25 s settle. A stall
+        // is reported and the next seed tried instead of crashing the pitch tracker on a silent file.
+        let r = null, stalls = 0;
+        for (const seed of [11, 23, 37]) { r = renderProxy(bike, p, { dur: o.quick ? 3 : 4, pre: o.quick ? 2 : 3, seed }); if (r.rpm > 0.5 * p.rpm) break; stalls++; }
+        if (stalls) console.log(`STALL ${p.id}: ${stalls} of ${Math.min(3, stalls + 1)} seeds stalled at the forced ${p.rpm} rpm idle`);
+        if (!(r.rpm > 0.5 * p.rpm)) { rep.orders.push({ proxy: p.id, ex: p.ex, stalled: true }); continue; }
         let pk = 0; for (let i = 0; i < r.L.length; i++) pk = Math.max(pk, Math.abs(r.L[i]), Math.abs(r.R[i]));
         const g = 0.5 / Math.max(pk, 1e-9); for (let i = 0; i < r.L.length; i++) { r.L[i] *= g; r.R[i] *= g; }
         const wav = path.join(outDir, bike, `${p.id.replace(/[^a-z0-9]+/gi, '_')}.wav`);

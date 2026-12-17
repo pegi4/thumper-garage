@@ -46,6 +46,51 @@ function t2Ofl(CdA, p1, T1, p2, T2, gw) {
   T2_OF[0] = sgn * CdA * pu / Math.sqrt(T2_RG * Tu) * (a + (b - a) * gw);
 }
 
+/**
+ * Exhaust read() of the 2T pipes (installed on the engine's exhaust Net instances; the intake and every other engine keep
+ * multicyl.js Net.read). Identical to Net.read's finite-amplitude branch plus WEAK-SHOCK DISSIPATION (two-stroke-fixes,
+ * 2026-12-17): a COMPRESSION of local amplitude p' > 0 loses the fraction κ·p'/p_atm of its AC part per metre of travel,
+ * broadband (the steepened front keeps its shape and its harmonics; only its strength decays). Rarefactions spread instead
+ * of steepening, never form a shock and are not dissipated (the diffuser's suction wave keeps its full strength). A weak shock / sawtooth of relative
+ * amplitude ε decays at dε/dx ≈ −β·k·ε²/(πγ) (β = (γ+1)/2, k = the pulse's wavenumber): for the 1–2 ms 2T blow-down
+ * pulse (k ≈ 4–7 /m in 850 K gas) that is κ ≈ 1.1–2.0 /m per unit p'/p_atm [D, order of magnitude] → net.shockLoss.
+ * Without it the steepening (shock: 1) in the long, nearly loss-free stock header made the pipe's lowest mode a hardening
+ * resonance with a JUMP: the stock A35 sweep stepped +3.5 dB (+8 dB above 2.5 kHz) within 0.1 s at 5550 rpm and fell
+ * back at 6000 (sound-review r2 #15); the APN 6 stock +3.8 dB at 7100. With κ 1.5 /m the onset is continuous (A35
+ * sweep ≤ 1.1 dB per 0.1 s, the 5474 → 5536 step +2.8 → +0.9 dB; APN 6 ≤ 0.5 dB). Cost: the D7 on-pipe charging
+ * efficiency 0.56 → 0.52 (still × 1.41 over the off-pipe dip), WOT 4.2 → 3.9 kW at 11,500 (was already short of the
+ * factory 7 kW). Linear pipes (nl 0) or κ 0 run the house read() unchanged.
+ */
+function t2ShockRead() {
+  const kap = this.kShock;
+  if (this.nl === 0 || !(kap > 0)) { Net.prototype.read.call(this); return; }
+  const w = this.w, lf = this.lf, lb = this.lb, nS = this.nS, nl = this.nl;
+  const Na = this.N, la = this.la, lk = this.lk, lg = this.lg, lpF = this.lpF, lpB = this.lpB, dcF = this.dcF, dcB = this.dcB, fo = this.fo, bo = this.bo, ad = this.dcA;
+  const lOff = this.lOff, lMask = this.lMask, lCap = this.lCap, nlK = this.nlK, nlF = this.nlF, nlB = this.nlB, nfE = this.nfE, nbE = this.nbE, Lseg = this.L;
+  const kP = kap / T2_PATM;
+  for (let i = 0; i < nS; i++) {
+    const off = lOff[i], cap = lCap[i], wl = w & lMask[i];
+    const kq = nlK[i] * nl, N0 = Na[i];
+    let nf = N0 / (1 + kq * nlF[i]), nb = N0 / (1 + kq * nlB[i]);
+    if (nf > nfE[i] + 0.95) nf = nfE[i] + 0.95; if (nb > nbE[i] + 0.95) nb = nbE[i] + 0.95;
+    nf = t2Clamp(nf, 1, cap - 4); nb = t2Clamp(nb, 1, cap - 4);
+    nfE[i] = nf; nbE[i] = nb;
+    let pf = wl - nf; if (pf < 0) pf += cap; let pb = wl - nb; if (pb < 0) pb += cap;
+    const f0 = pf | 0, ff = pf - f0, f1 = f0 + 1 === cap ? 0 : f0 + 1, b0 = pb | 0, bfr = pb - b0, b1 = b0 + 1 === cap ? 0 : b0 + 1;
+    const xf = lf[off + f0] + (lf[off + f1] - lf[off + f0]) * ff, xb = lb[off + b0] + (lb[off + b1] - lb[off + b0]) * bfr;
+    nlF[i] = t2Clamp(xf - dcF[i], -0.6 / kq, 4 / kq); nlB[i] = t2Clamp(xb - dcB[i], -0.6 / kq, 4 / kq);
+    const a = la[i], k = lk[i], g = lg[i];
+    lpF[i] += a * (xf - lpF[i]); lpB[i] += a * (xb - lpB[i]);
+    const dF = dcF[i] + ad * (xf - dcF[i]), dB = dcB[i] + ad * (xb - dcB[i]);
+    dcF[i] = dF; dcB[i] = dB;
+    const yf = (1 - k) * xf + k * lpF[i], yb = (1 - k) * xb + k * lpB[i];
+    const kl = kP * Lseg[i], af = xf - dF, ab = xb - dB;
+    const sf = 1 - kl * (af > 0 ? af : 0), sb = 1 - kl * (ab > 0 ? ab : 0);
+    fo[i] = dF + g * (sf > 0.2 ? sf : 0.2) * (yf - dF);
+    bo[i] = dB + g * (sb > 0.2 ? sb : 0.2) * (yb - dB);
+  }
+}
+
 /** slider-crank piston travel from TDC (m) */
 function t2x(thDeg, r, l) { const t = thDeg * T2_DEG, s = Math.sin(t); return r * (1 - Math.cos(t)) + l - Math.sqrt(l * l - r * r * s * s); }
 
@@ -92,6 +137,8 @@ export class TwoStrokeEngine extends PhysicalEngine {
     super(fs, seed);
     this.isTwoStroke = true; this.kind = '2T';
     this.exG = new Net(); this.exGOld = new Net(); this.exGNext = new Net(); this.inG = new Net();
+    // exhaust pipes: weak-shock dissipation (t2ShockRead; κ per net from spec.shockLoss at configure)
+    for (const X of [this.exG, this.exGOld, this.exGNext]) { X.read = t2ShockRead; X.kShock = 0; }
     this.nExOldG = 0; this.nExNextG = 0;
     // port-gas temperature / flow for Net.temps(); seeded hot so the first updateGas(true) (configure → setExhaust)
     // snaps the pipe to sane delays (a 0 K port made c → 0 and the delay outgrew the segment's line → NaN)
@@ -195,7 +242,15 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.exEv = { open0: G.exOpen, close0: G.exClose, slope: 0 }; this.inEv = { open0: G.inOpen, close0: G.inClose, slope: 0 };
     const Pp = e.pos;
     this.srcPos[0] = Pp.outlet.slice(); this.srcPos[1] = (Pp.outletB || Pp.outlet).slice(); this.srcPos[2] = Pp.intake.slice(); this.srcPos[3] = Pp.engine.slice();
-    this._configureMech();
+    // crankcase modes of a moped [CAL, two-stroke-fixes 2026-12]: model.js scales the block bank (430–4900 Hz) by 100 mm /
+    // bore, as a 4T single's case grows with its bore. A moped case carries the clutch(es), gearbox and magneto and is not
+    // 2.6× smaller than a 100 mm single's: at 38 mm the bank sat at 1.1–12.9 kHz, 0.2–1 kHz came from the (low-passed)
+    // stock exhaust alone and the stock models were 6–13 dB short at 0.5–1 kHz against both moped recordings (fs-699628
+    // old Tomos 5310 rpm, fs-488695 Simson 3660). 2T engines scale by √(100 / bore) (38 mm: ×1.62 → 0.7–7.9 kHz): the
+    // bank is configured for a case bore of √(100 mm · bore) (as multicyl.js cal.mech.caseBore). Result (side listener,
+    // tilt re 60–200 Hz, 0.2–0.5 / 0.5–1 / 1–2 / 2–4 / 4–8 kHz): A35 5300 WOT [−2.3, +2.7, +1.4, −5.7, −9.7] vs fs-699628
+    // [+0.3, +5.5, +3.1, −3.7, −6.0] (was 0.5–1 kHz −6.4 rear −7.3); centroid 964 vs 1045 Hz.
+    { const E0 = this.E; if (E0.bore < 100) this.E = { ...E0, bore: Math.sqrt(100 * E0.bore) }; this._configureMech(); this.E = E0; }
     this.fanBP.bp(fs, 1200, 0.8); this.ringHP.hp(fs, 2500, 0.7);
     this.setExhaust(cfg.exhaust, true);
     this.setIntake(cfg.intake);
@@ -265,13 +320,13 @@ export class TwoStrokeEngine extends PhysicalEngine {
     const fs = this.fs, net = pathsToNet(exCfg);
     if (!instant && this.ready && this.exG.ready) {
       if (this.nExOldG > 0) { this.nExOldG = 0; this.fadeOld = 0; this.fadeNew = 1; }
-      this.exGNext.configure(net, fs, T2_NPTS, true); this.exGNext.nl = this._nlFor(net);
+      this.exGNext.configure(net, fs, T2_NPTS, true); this.exGNext.nl = this._nlFor(net); this.exGNext.kShock = t2Clamp(+net.shockLoss || 0, 0, 10);
       this.exGNext.temps(this.cT1, this.cMd1); this.exGNext.updateGas(true);
       this.nExNextG = 1; this.nextNet = net; this.nextMeta = net.meta || {}; this.nextT = 0.2; this.mdNext = this.mdExP;
       return;
     }
     this.nExOldG = 0; this.fadeOld = 0; this.fadeNew = 1; this.nExNextG = 0;
-    this.exG.configure(net, fs, T2_NPTS, true); this.exG.nl = this._nlFor(net);
+    this.exG.configure(net, fs, T2_NPTS, true); this.exG.nl = this._nlFor(net); this.exG.kShock = t2Clamp(+net.shockLoss || 0, 0, 10);
     this.exNet = net; this.exMeta = net.meta || {}; this.slotDiscs = 0;
     this.exG.temps(this.cT1, this.cMd1); this.exG.updateGas(true);
     this._afterNet();

@@ -52,7 +52,7 @@ Notes:
 - **fs-699628** is the only "stock road Tomos" close recording. The model is unknown (Slovenia; a manual-gearbox bike from the sound, unverified). It holds a steady 85–90 Hz, i.e. ~5300 rpm (derived). That is close to the APN 6 rated speed of 5000 rpm (TN-APN6) and the APN 4 rated speed of 5000 (OM-APN4). In the fade-out frames (~126 Hz) SHR rises to −5..−7 dB.
 - **fs-660112** contains a Tomos 50 cc pass-by somewhere inside a 290 s ambience. It is PARTIAL: only the first ~201 s were fetched (the CDN returned 502 on resume), and the pass-by time is not located yet.
 
-## 4. Class B: other 50 cc / moped two-strokes (21)
+## 4. Class B: other 50 cc / moped two-strokes (24)
 
 | id | recording | licence | local file | analysis: f0 p10/p50/p90 = rpm; centroid p50; SHR p50/p90 | calibration use |
 |---|---|---|---|---|---|
@@ -77,6 +77,9 @@ Notes:
 | `fs-705810` | 50 cc scooter, suburban night NL | CC BY 4.0 | yes |  | distant pass-by at night |
 | `fs-622408` | slow 50 cc scooter, street | CC BY 4.0 | yes |  | part-load street |
 | `fs-868284` | "Loud motorcycle starting and crawling past" (tags moped; make unknown; phone recording) | CC0 | yes |  | only if it proves to be a 2T (listen first) |
+| `fs-22041` | "brommer.mp3" by Charel Sytze: a neighbour leaving home on his moped on a rainy day (NL) — https://freesound.org/people/Charel%20Sytze/sounds/22041/ (added 2026-12, two-stroke-fixes) | CC BY 3.0 | yes (raw/freesound2/22041_117199-hq.mp3, preview) | 31/80/124 Hz = 1880/4790/7460 rpm; cen 562 Hz; SHR -11 dB | warm idle → pull-away of a street moped; idle / ride-off proxy for the APN 6 (rain noise: use only the louder frames) |
+| `fs-56510` | "mopedfoerbi.wav" by fastson: moped drive-by — https://freesound.org/people/fastson/sounds/56510/ (added 2026-12) | CC BY 3.0 | yes (raw/freesound2/56510_586391-hq.mp3, preview) | f0 p50 124 Hz = 7440 rpm (derived, octave unchecked); cen 952 Hz | ride-by proxy (Doppler sweep) |
+| `fs-867005` | klankbeeld: boys on 50 cc scooters across the river (ambience, NL) — https://freesound.org/people/klankbeeld/sounds/867005/ (added 2026-12) | CC BY 4.0 | yes (raw/freesound2/867005_1648170-hq.mp3, preview) | f0 p50 97 Hz; cen 394 Hz (distance-filtered) | distant 50 cc scooters (CVT); weak proxy, ambience only |
 
 Best proxies:
 - **fs-488695, Simson Schwalbe.** Fan-cooled stock 50 with a very clean firing (SHR −23.5 dB). Use it for the stock APN 4/6 and Colibri VS50 timbre.

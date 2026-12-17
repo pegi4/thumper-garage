@@ -640,6 +640,33 @@ export class MultiEngine extends PhysicalEngine {
     // cal.mechGain (opt-in, default 1): per-bike trim of the same per-cylinder excitation, CAL against the idle 0.5–4 kHz
     // tilt of same-layout proxy recordings (MULTI-CYLINDER-DESIGN §7: "CAL against the inline-4 idle tilt")
     if (ec.mechGain > 0) this.mechK *= ec.mechGain;
+    // cal.mech (opt-in, FZ6 only; fz6-cruise-tone 2026-12-17): per-source gains and SPEED LAWS of the mechanical layer.
+    // The house layer is one excitation scale (mechK) for every source, calibrated on the singles: valve seating ticks ∝ ω
+    // per event (intensity ∝ N³), cam-chain noise ∝ min(1.2, N/4000) (flat above 4800), gear whine independent of N. The
+    // same-mic R6 ride recording (fs-855305) rises 18–25 dB in 1–8 kHz from the warm idle (1302) to road-load cruise
+    // (4471) — ≈ 45 log N, the Anderton/Priede SI-engine law (intensity ∝ N^4…5) — where the model rose 4–6 dB.
+    // Fields (all optional; absent = the house behaviour, multiplied by exactly 1):
+    //   head / slap / rough / rattle / cam / whine: amplitude gains of the valve-tick, piston-slap, combustion-roughness,
+    //     neutral-rattle, cam-chain and gear-whine sources (× mechK for head / slap / rough as before)
+    //   headExp / camExp / whineExp: amplitude ∝ (rpm / ref)^exp (control rate); camExp replaces the min(1.2, N/4000) law
+    //   ref: reference rpm of the laws (default 4000)
+    //   camTeeth / camQ: cam-chain noise band centred on the chain meshing rate (crank sprocket teeth × rpm / 60), Q (1.4)
+    //   caseBore (mm): size of the crankcase modal bank (see below)
+    const cm = ec.mech || null;
+    this.mxOn = !!cm;
+    this.mkH = this.mechK; this.mkR = this.mechK; this.mkCam = 1; this.mkWh = 1;
+    if (cm) {
+      this.mxHead = cm.head != null ? cm.head : 1; this.mxSlap = cm.slap != null ? cm.slap : 1; this.mxRough = cm.rough != null ? cm.rough : 1;
+      this.mxRattle = cm.rattle != null ? cm.rattle : 1; this.mxCam = cm.cam != null ? cm.cam : 1; this.mxWhine = cm.whine != null ? cm.whine : 1;
+      this.mxHeadE = cm.headExp || 0; this.mxCamE = cm.camExp != null ? cm.camExp : null; this.mxWhE = cm.whineExp || 0; this.mxRef = cm.ref || 4000;
+      this.mxCamT = cm.camTeeth || 0; this.mxCamQ = cm.camQ || 1.4;
+      this.mkR = this.mechK * this.mxRough;
+      // caseBore (mm): the crankcase / barrel modal bank (model.js _configureMech, 430–4900 Hz × 100 / bore) is sized by the
+      // bore because a single's case grows with its bore. A transverse inline-4's case spans four cylinders: its panels
+      // are no smaller than a 100 mm single's, so its modes are not 1.5 × higher. Re-sizes only the block bank.
+      if (cm.caseBore > 0) { const E0 = this.E; this.E = { ...E0, bore: cm.caseBore }; this._configureMech(); this.E = E0; }
+      this._mechLaws(e.idle || 1000);
+    }
     // EFI idle-speed control (ECU: bypass/ISC air, PI on the filtered crank speed); off unless cal.isc (the singles'
     // slow idle-air trim loop stays as it was)
     this.isc = !!(this.efi && ec.isc); this.iscKp = (ec.isc && ec.isc.kp) || 2.5; this.iscKi = (ec.isc && ec.isc.ki) || 3; this.iscKd = (ec.isc && ec.isc.kd) || 0.3; this.iscKign = (ec.isc && ec.isc.kign) || 40; this.iscDBand = (ec.isc && ec.isc.dBand) || 0; this.iscIgn = 0; this.iscGain = 1; this.iscW = 0; this.iscWp = 0;
@@ -891,10 +918,22 @@ export class MultiEngine extends PhysicalEngine {
     this.cwork[i] = 0; this.cpmaxC[i] = 0; this.cthpC[i] = 0;
   }
 
+  /** cal.mech speed laws at the control rate (opt-in; see configure). Only called when cal.mech is set. */
+  _mechLaws(rpm) {
+    const r = Math.max(300, Math.abs(rpm)) / this.mxRef;
+    this.mkH = this.mechK * this.mxHead * (this.mxHeadE ? Math.pow(r, this.mxHeadE) : 1);
+    this.mkCam = this.mxCam * (this.mxCamE != null ? Math.pow(r, this.mxCamE) : Math.min(1.2, r * this.mxRef / 4000));
+    this.mkWh = this.mxWhine * (this.mxWhE ? Math.pow(r, this.mxWhE) : 1);
+    // camTeeth: the cam-chain noise band follows the chain's meshing rate (crank sprocket teeth × crank rev/s) instead of
+    // the house fixed 2.6 kHz band: link-on-sprocket impacts at 0.4 kHz at idle, 1.3–1.5 kHz at cruise, 3.6+ kHz at 12k
+    if (this.mxCamT > 0) this.camBP.bp(this.fs, mcClamp(this.mxCamT * Math.max(300, Math.abs(rpm)) / 60, 200, 0.4 * this.fs), this.mxCamQ);
+  }
+
   // ── control rate ───────────────────────────────────────────────────────────
   _control(n) {
     const c = this.c, dt = n / this.fs, N = this.nCyl;
     this._kS = MCI.kSlap * this.mechK; this._kR = MCI.kRattle;
+    if (this.mxOn) { this._kS *= this.mxSlap; this._kR *= this.mxRattle; this._mechLaws(this.w * 60 / MC_TAU); }
     const raw = c.throttle;
     if (raw - this.thrRaw > 0.2 * dt * 60 && this.pump && raw > this.thrRaw) this.pumpFuel = Math.min(1.5, this.pumpFuel + (raw - this.thrRaw) * 2.5);
     this.thrRaw = raw;
@@ -1359,10 +1398,10 @@ export class MultiEngine extends PhysicalEngine {
       }
       if (wrapped && (!clone || i === 0)) this._cycleEndC(i);
       // mechanical events: valve seating ticks and piston slap per cylinder into the shared banks
-      if ((mv && (wrapped ? (this.exEv.open0 > di || this.exEv.open0 <= dNi) : (this.exEv.open0 > di && this.exEv.open0 <= dNi)))) this.excHead += 0.0018 * this.lashEx * 1000 * wa * lash * this.mechK;
-      if ((mv && (wrapped ? (this.inEv.open0 > di || this.inEv.open0 <= dNi) : (this.inEv.open0 > di && this.inEv.open0 <= dNi)))) this.excHead += 0.0014 * this.lashIn * 1000 * wa * lash * this.mechK;
-      if ((mv && (wrapped ? (this.exEv.close0 > di || this.exEv.close0 <= dNi) : (this.exEv.close0 > di && this.exEv.close0 <= dNi)))) this.excHead += 0.00055 * this.exEv.slope * wa * this.mechK;
-      if ((mv && (wrapped ? (this.inEv.close0 > di || this.inEv.close0 <= dNi) : (this.inEv.close0 > di && this.inEv.close0 <= dNi)))) this.excHead += 0.00045 * this.inEv.slope * wa * this.mechK;
+      if ((mv && (wrapped ? (this.exEv.open0 > di || this.exEv.open0 <= dNi) : (this.exEv.open0 > di && this.exEv.open0 <= dNi)))) this.excHead += 0.0018 * this.lashEx * 1000 * wa * lash * this.mkH;
+      if ((mv && (wrapped ? (this.inEv.open0 > di || this.inEv.open0 <= dNi) : (this.inEv.open0 > di && this.inEv.open0 <= dNi)))) this.excHead += 0.0014 * this.lashIn * 1000 * wa * lash * this.mkH;
+      if ((mv && (wrapped ? (this.exEv.close0 > di || this.exEv.close0 <= dNi) : (this.exEv.close0 > di && this.exEv.close0 <= dNi)))) this.excHead += 0.00055 * this.exEv.slope * wa * this.mkH;
+      if ((mv && (wrapped ? (this.inEv.close0 > di || this.inEv.close0 <= dNi) : (this.inEv.close0 > di && this.inEv.close0 <= dNi)))) this.excHead += 0.00045 * this.inEv.slope * wa * this.mkH;
       {
         const pOld = this.cpOld[i]; // pressure before this sample's update (PhysicalEngine uses the old p)
         const Fax = (pOld - MC_PATM) * this.Ap - this.mRec * w * w * this.cAcc[i];
@@ -1379,7 +1418,7 @@ export class MultiEngine extends PhysicalEngine {
     }
     this.prevDeg = degN;
     // ── mechanical noise (shared banks; identical to PhysicalEngine) ──
-    const rough = this.combHP.run(this._d2) * MCI.K_ROUGH * this.mechK;
+    const rough = this.combHP.run(this._d2) * MCI.K_ROUGH * this.mkR; // mkR = mechK unless cal.mech.rough
     const accW = wN - w, aAbs = Math.abs(accW) * fs;
     if (aAbs > this.accPk) this.accPk = aAbs;
     if ((accW > 0) !== (this.accPrev > 0)) {
@@ -1400,7 +1439,8 @@ export class MultiEngine extends PhysicalEngine {
     const thump = this.qThump ? 0 : K.thump * this.thump.run(this.excThump); this.excThump = 0;
     const crankHz = wa / MC_TAU;
     this.whPh += crankHz * this.primaryTeeth * dt; if (this.whPh > 1) this.whPh -= 1;
-    const whAmp = K.whine * (0.25 + Math.min(1.5, Math.abs(this.TnetMean) / this.torquePeak)) * Math.min(1, rpm / 1500);
+    let whAmp = K.whine * (0.25 + Math.min(1.5, Math.abs(this.TnetMean) / this.torquePeak)) * Math.min(1, rpm / 1500);
+    if (this.mxOn) whAmp *= this.mkWh; // cal.mech whine gain / speed law (opt-in)
     const sT0 = this.sinT, fastS = this.fast; // N ≥ 3: table sine (0.5° steps, linear: error < 1e-5)
     let whine;
     if (fastS) { const x = this.whPh * 720, j = x | 0; whine = whAmp * (sT0[j] + (sT0[j + 1] - sT0[j]) * (x - j)); }
@@ -1410,7 +1450,7 @@ export class MultiEngine extends PhysicalEngine {
       if (fastS) { const x = this.whPh2 * 720, j = x | 0; whine += whAmp * 0.7 * (sT0[j] + (sT0[j + 1] - sT0[j]) * (x - j)); }
       else whine += whAmp * 0.7 * Math.sin(MC_TAU * this.whPh2);
     }
-    const cam = K.cam * Math.min(1.2, rpm / 4000) * this.camBP.run(noise);
+    const cam = (this.mxOn ? K.cam * this.mkCam : K.cam * Math.min(1.2, rpm / 4000)) * this.camBP.run(noise);
     const ring = this.coolRing * 0.6 + 0.4;
     const mech = (head + block + clutch + cam) * ring + whine + lever + thump;
     let st = 0;

@@ -166,12 +166,13 @@ export const LAB_ENGINES = {
     cooling: 'liquid', J: 0.012, mRec: 0.22, primaryTeeth: [44, 86], primaryRatio: 1.955, balanceShafts: 0,
     starter: 'electric', decomp: 'none', exPorts: 1, exPortsPerCyl: 1,
     pos: { outlet: [-0.249, 0.887, 0.06], outletB: [-0.249, 0.887, -0.06], intake: [1.0, 0.88, 0.0], engine: [0.95, 0.50, 0.0] },
-    cal: { eta: 0.95, burnDeg: 42, abyp: 4.95e-6, fmep0: 0.75, xrOff: 0.4, isc: { kp: 0.5, ki: 0.5, kd: 1, kign: 10, dBand: 1.4 }, noiseBoreRef: 100, mechGain: 0.25 },
+    cal: { eta: 0.95, burnDeg: 42, abyp: 4.95e-6, fmep0: 0.75, xrOff: 0.4, isc: { kp: 0.5, ki: 0.5, kd: 0.85, kign: 10, dBand: 1.3 }, noiseBoreRef: 100, mechGain: 0.25,
+      mech: { head: 1.5, cam: 4.5, camExp: 1, camTeeth: 20, rough: 0.3, rattle: 0.35, caseBore: 100 } },
     trims: { ve: 0.03, afr: 0.3, ign: 0.7, burn: 0.03 },
     specs: { torqueNm: 63.1, torqueRpm: 10000, powerKw: 72, powerRpm: 12000, ratios: [2.846, 1.947, 1.556, 1.333, 1.190, 1.083], finalDrive: { front: 16, rear: 46 } },
     tags: {
       bore: 'oem-manual', stroke: 'oem-manual', cr: 'oem-manual', firing: 'oem-manual 1-2-4-3 (SM p.89 / 3-12)', rod: 'estimated 88 ±6 mm',
-      valves: 'oem-manual Ø; lift derived from lobe heights; lash = midpoints of the OEM clearances', timing: 'CAL within the EST ±10° against the brochure torque/power peaks', advance: 'estimated (MBT-like, CAL)', cal: 'eta 0.95 (cap), fmep0 0.75 bar (CAL); idle: EFI idle-speed control cal.isc (PI air + D dashpot + spark; kd 1 needed so the slip-on / LeoVince full systems do not stall; dBand 1.4: the dashpot acts only below 1.4 × idle, blip return 2.8 → 1.8 s, fz6-fix), xrOff 0.4 (model idle residual 0.75 vs ≈ 0.3 typical; CAL), abyp = converged ISC air (CAL); mechGain 0.25 (CAL fz6-fix: 4 × 65.5 mm bores at 14,000 made the block / head roughness 8–17 dB louder than the exhaust above 8000; R6 / ZX-6R idle 2–4 kHz tilt also pointed to −6…−12 dB)',
+      valves: 'oem-manual Ø; lift derived from lobe heights; lash = midpoints of the OEM clearances', timing: 'CAL within the EST ±10° against the brochure torque/power peaks', advance: 'estimated (MBT-like, CAL)', cal: 'eta 0.95 (cap), fmep0 0.75 bar (CAL); idle: EFI idle-speed control cal.isc (PI air + D dashpot + spark; kd 1 needed so the slip-on / LeoVince full systems do not stall; dBand 1.4: the dashpot acts only below 1.4 × idle, blip return 2.8 → 1.8 s, fz6-fix; fz6-cruise-tone: kd 0.85, dBand 1.3 — with 1.4 / 1 the dashpot caught the slip-ons at 1550–1670 rpm and they hung 0.7 s above 1.15 × idle (return 2.5 s); now 1.76–1.87 s on every exhaust, 0 stalls in 66 runs, min ≥ 920 rpm; kd 0.7 / dBand 1.25 stalled with the idle target forced to 1144–1163 rpm, kd 0.85 / 1.3 does not), xrOff 0.4 (model idle residual 0.75 vs ≈ 0.3 typical; CAL), abyp = converged ISC air (CAL); mechGain 0.25 (CAL fz6-fix: 4 × 65.5 mm bores at 14,000 made the block / head roughness 8–17 dB louder than the exhaust above 8000; R6 / ZX-6R idle 2–4 kHz tilt also pointed to −6…−12 dB); mech (fz6-cruise-tone, CAL tools/engine-lab.calibrate-fz6.mjs against the R6 / ZX-6R idles and the R6 road-load cruises, with WOT gas − mech ≥ +4 dB(A) at 10–14k): valve ticks × 1.5, cam chain × 4.5 ∝ N on a band at the chain meshing rate (20 crank-sprocket teeth EST ±3), combustion roughness × 0.3, neutral rattle × 0.35, crankcase bank sized as a 100 mm case (not by the 65.5 mm bore)',
       limiter: 'estimated (red zone from 14,000, limiter not published)', throttle: 'oem-manual 2 × Mikuni 36EIDW dual = 4 × 36 mm',
       primary: 'oem-manual 86/44', exhaustPairing: 'NOT stated by Yamaha; derived 1+2 / 3+4 from fiche 5VX1351-C120 (medium-low confidence), 1+4 / 2+3 selectable (knob pairing)', J: 'estimated ±40 % (0.012 CAL: idle stability)', mRec: 'estimated ±25 %',
       specs: 'oem-brochure (72 kW @ 12,000, 63.1 Nm @ 10,000); gearing oem-manual',
@@ -246,11 +247,11 @@ export const LAB_ENGINES = {
     knock: { on: 95 },
     idle: 1900, redline: 7500, limiter: 8500,
     fuel: 'carb', throttle: { type: 'slide', bores: [12] }, carb: { type: 'slide', boreMm: 12, pump: false },
-    cooling: 'air', J: 0.0035, mRec: 0.11, primaryTeeth: [11, 72], primaryRatio: 1, balanceShafts: 0,
+    cooling: 'air', J: 0.0022, mRec: 0.11, primaryTeeth: [11, 72], primaryRatio: 1, balanceShafts: 0,
     starter: 'kick', decomp: 'none', exPorts: 1, exPortsPerCyl: 1,
     drive: { type: 'auto2', shift: { kmh: 19 }, mass: 125, rollout: 1.62, cdA: 0.45, crr: 0.018, eta: 0.88, c1: { on: 1900, full: 4300, T: 3.4 }, c2: { onKmh: 16, fullKmh: 20, T: 4 }, judder: 0.3, rub: 1 },
     pos: { outlet: [-0.15, 0.32, 0.14], outletB: null, intake: [0.55, 0.45, -0.05], engine: [0.45, 0.32, 0.0] },
-    cal: { eta: 0.95, burnDeg: 45, abyp: 1.2e-6, fmep0: 0.3, fmepA: 0.02, fmepB: 0.0012, xrOff: 0.2, noiseBoreRef: 48, mechGain: 1, tPortK: 1, kickTorque: 8 },
+    cal: { eta: 0.95, burnDeg: 45, abyp: 1.2e-6, fmep0: 0.3, fmepA: 0.02, fmepB: 0.0035, xrOff: 0.2, noiseBoreRef: 48, mechGain: 1, tPortK: 1, kickTorque: 8 },
     specs: { torqueNm: 3.5, torqueRpm: 3500, powerKw: 1.45, powerRpm: 5200, ratios: [25.4117, 16.1189], finalDrive: { front: 26, rear: 22 } },
     tags: {
       bore: 'oem-manual 38 × 43 (WM-A35)', rod: 'community 90 mm (mofakult)', cr: 'oem-manual 9.1 (WM-A35)',
@@ -259,9 +260,9 @@ export const LAB_ENGINES = {
       scav: 'estimated ns 2.0, σ 0.15 (Blair SE–SR range for loop-scavenged small engines)', ign: 'oem-manual 1.5 ±0.2 mm BTDC flywheel magneto (≈ 19.4°)',
       misfire: 'CAL xr0 0.40 / kr 3.0 (§7.3 start 0.55 / 2.5 gave no misfires above x_r ≈ 0.5): WOT fires every revolution, throttle 0.06 → 30–40 % misfires (4-stroking)', knock: 'estimated ON 95 (premix 1:50, EU95)', idle: 'estimated 1900 ±200 (clutch engages ≈ 1800–2200)',
       redline: 'estimated: 50 km/h in 2nd ≈ 7000 rpm (§11.2); magneto engine, no limiter: 8500 = soft cut for the lab', carb: 'oem-manual Dell\'Orto SHA 14/12 (MJ 53)',
-      J: 'estimated ±40 % (flywheel magneto rotor + crank)', mRec: 'estimated ±25 %', drive: 'oem-manual two-speed centrifugal automatic: 66/17 · 53/24, countershaft 72/11, gearbox 25.4117 / 16.1189, chain 22/26 → total 21.502 / 13.631 (WM-A35 p.5); 1st through a self-locking roller (freewheel, WM-A35 p.25), 3 shoes per clutch (p.25). Rolling-road numbers estimated: bike + rider 125 ±15 kg, roll-out 1.62 ±0.05 m (16 in.), CdA 0.45 ±0.1 m², Crr 0.018, η 0.88; clutch 1 starts to bite at 1900 ±200 rpm and holds 3.4 Nm at 4300 (stall speed ≈ 4200, §11.2 3500–4500), clutch 2 bites from 16 km/h and holds 4 Nm at 20 km/h (2nd at ≈ 19 km/h, automatic_a3 notes 18–20 [C]); shoe judder 0.3 / drum rub 1 = sound gains, EST',
+      J: 'estimated ±40 %: component sum crank webs 0.0006 + magneto rotor 0.0013 + clutch carrier 0.0003 kg·m² (two-stroke-fixes 2026-12; was 0.0035, the Engine Lab rev-down took 4.2 s from 6150 to 2680 against ≈ 1–1.5 s for real mopeds: fs-168847 Express 98 cc 4600 rpm/s, fs-127592 Derbi 1750–3260 rpm/s)', mRec: 'estimated ±25 %', drive: 'oem-manual two-speed centrifugal automatic: 66/17 · 53/24, countershaft 72/11, gearbox 25.4117 / 16.1189, chain 22/26 → total 21.502 / 13.631 (WM-A35 p.5); 1st through a self-locking roller (freewheel, WM-A35 p.25), 3 shoes per clutch (p.25). Rolling-road numbers estimated: bike + rider 125 ±15 kg, roll-out 1.62 ±0.05 m (16 in.), CdA 0.45 ±0.1 m², Crr 0.018, η 0.88; clutch 1 starts to bite at 1900 ±200 rpm and holds 3.4 Nm at 4300 (stall speed ≈ 4200, §11.2 3500–4500), clutch 2 bites from 16 km/h and holds 4 Nm at 20 km/h (2nd at ≈ 19 km/h, automatic_a3 notes 18–20 [C]); shoe judder 0.3 / drum rub 1 = sound gains, EST',
       pos: 'estimated from photos (pipe outlet low right behind the pedal crank, carb under the frame tube)',
-      specs: 'oem-manual 1.45 kW @ 5200, 3.5 Nm @ 3500 (WM-A35)', cal: 'CAL (TWO-STROKE-DESIGN §16.1, build/two-stroke dyno sweep): eta 0.95 (cap), burn 45°, fmep 0.3 + 0.02·c_m + 0.0012·c_m² bar (no valve train, rolling bearings), stock header 0.84 m + intake silencer tuned below the firing range (networks-2t.js, voice-tomos CAL) → WOT 3.30 Nm @ 3500 (−6 %), 1.54 kW @ 5200 (+6 %); noiseBoreRef 48 (mechanical bank ×6 vs the 4T bore law: air-cooled ported cylinder; fit to fs-699628 old Tomos ≈ 5300 rpm; voice-tomos tilt re 60–200 Hz [0.2–0.5k, 0.5–1k, 1–2k, 2–4k, 4–8k]: recording [0.2, 5.4, 3.0, −3.8, −6.1] dB, centroid 1043 Hz → model [−4.5, −2.1, −1.1, −0.8, −7.1], 1285 Hz; CALIBRATION.md §13)',
+      specs: 'oem-manual 1.45 kW @ 5200, 3.5 Nm @ 3500 (WM-A35)', cal: 'CAL (TWO-STROKE-DESIGN §16.1, build/two-stroke dyno sweep): eta 0.95 (cap), burn 45°, fmep 0.3 + 0.02·c_m + 0.0035·c_m² bar (no valve train, rolling bearings; c_m² term 0.0012 → 0.0035 two-stroke-fixes 2026-12: motored drag at 7000 0.62 → 0.85 bar for a real-moped rev-down, WOT within ±10 %), stock header 0.84 m + intake silencer tuned below the firing range (networks-2t.js, voice-tomos CAL) → WOT 3.30 Nm @ 3500 (−6 %), 1.54 kW @ 5200 (+6 %); noiseBoreRef 48 (mechanical bank ×6 vs the 4T bore law: air-cooled ported cylinder; fit to fs-699628 old Tomos ≈ 5300 rpm; voice-tomos tilt re 60–200 Hz [0.2–0.5k, 0.5–1k, 1–2k, 2–4k, 4–8k]: recording [0.2, 5.4, 3.0, −3.8, −6.1] dB, centroid 1043 Hz → model [−4.5, −2.1, −1.1, −0.8, −7.1], 1285 Hz; CALIBRATION.md §13)',
     },
   },
   tomos_apn6: {
@@ -279,17 +280,17 @@ export const LAB_ENGINES = {
     knock: { on: 90 },
     idle: 1700, redline: 6500, limiter: 7500,
     fuel: 'carb', throttle: { type: 'slide', bores: [12] }, carb: { type: 'slide', boreMm: 12, pump: false },
-    cooling: 'air', fan: { blades: 10, gain: 0.1 }, J: 0.004, mRec: 0.11, primaryTeeth: [20, 60], primaryRatio: 1, balanceShafts: 0,
+    cooling: 'air', fan: { blades: 10, gain: 0.1 }, J: 0.0028, mRec: 0.11, primaryTeeth: [20, 60], primaryRatio: 1, balanceShafts: 0,
     starter: 'kick', decomp: 'none', exPorts: 1, exPortsPerCyl: 1,
     drive: { type: 'manual', mass: 130, rollout: 1.79, cdA: 0.45, crr: 0.018, eta: 0.9 },
     pos: { outlet: [-0.10, 0.30, 0.14], outletB: null, intake: [0.50, 0.45, -0.05], engine: [0.45, 0.32, 0.0] },
-    cal: { eta: 0.95, burnDeg: 45, abyp: 1.2e-6, fmep0: 0.3, fmepA: 0.02, fmepB: 0.0012, xrOff: 0.2, noiseBoreRef: 48, mechGain: 1, tPortK: 1, kickTorque: 8 },
+    cal: { eta: 0.95, burnDeg: 45, abyp: 1.2e-6, fmep0: 0.3, fmepA: 0.02, fmepB: 0.0035, xrOff: 0.2, noiseBoreRef: 48, mechGain: 1, tPortK: 1, kickTorque: 8 },
     specs: { torqueNm: 4.02, torqueRpm: 3500, powerKw: 1.85, powerRpm: 5000, ratios: [17.647, 9.176, 6.529, 5.047], finalDrive: { front: 12, rear: 34 } },
     tags: {
       bore: 'oem-manual 38 × 43', cr: 'oem-manual 6.5 (TN-APN6)', rod: 'community 90 mm (A35 family)',
       ports: 'estimated: A35 anchor 135° / 94°, piston-port intake 130° (no APN port timing published)', scav: 'estimated', ign: 'oem-manual 1.5 mm BTDC magneto (TN-APN6)',
       fan: 'oem-manual fan cooled (APN family); blades estimated 10 (8–12); gain CAL 0.1 (was 0.02: inaudible, < 0.1 dB in any band; 0.1 puts the 880 Hz blade-pass line ≈ 15 dB under the 60–200 Hz band at 5300 rpm, an audible whine that does not dominate, EST)', carb: 'oem-manual Bing 1/12/346 (12 mm) / Dell\'Orto SHA 14-12P',
-      idle: 'estimated 1700 ±200', redline: 'estimated', J: 'estimated ±40 % (flywheel + fan rotor)', mRec: 'estimated ±25 %',
+      idle: 'estimated 1700 ±200', redline: 'estimated', J: 'estimated ±40 %: crank 0.0006 + magneto rotor 0.0013 + fan rotor 0.0006 + clutch 0.0003 kg·m² (two-stroke-fixes 2026-12; was 0.004)', mRec: 'estimated ±25 %',
       specs: 'oem-manual 1.85 kW @ 5000, 4.02 Nm @ 3500 (TN-APN6); ratios = APN 4 overall 50 / 26 / 18.5 / 14.3 ÷ sprockets 34/12 (OM-APN4; the APN 6 box is assumed equal)',
       pos: 'estimated', cal: 'CAL', drive: 'rolling road (tools/engine-lab-render.mjs roll): dry 55 kg (TN-APN6) + rider 75 = 130 kg; roll-out 1.79 m from the 2½-18 dynamic OD 570 mm (OM-APN4) [D]; CdA 0.45 ±0.1, Crr 0.018, η 0.9 estimated',
     },
@@ -322,6 +323,60 @@ export const LAB_ENGINES = {
       idle: 'estimated 2500 (WWS recordings: idle segments 41–42 Hz ≈ 2500 rpm)', redline: 'oem rated 12,000 (7 kW (9.5 KS) @ 12,000); limiter = over-rev estimate',
       gears: 'oem 7-speed; ratios estimated (none published); max speed ~140 km/h oem', J: 'estimated', mRec: 'estimated',
       specs: 'oem 7 kW (9.5 KS) @ 12,000 (misc_special service-data, TMS); torque estimated', pos: 'estimated', cal: 'CAL: burn 36° (racer squish head, EST), fmep0 0.4; model WOT peak ≈ 4.4 kW @ 11,500 on the rules chamber (−37 % vs the 7 kW factory figure: open problem, chamber trapping too weak)',
+    },
+  },
+  // ── Husqvarna Vitpilen 401 (friend's bike; Svartpilen 401 = same engine, intake and exhaust per generation). KTM LC4c
+  //    family short-stroke DOHC 4V single, Bosch / Dell'Orto 46 mm ride-by-wire EFI, gear-driven balancer, auto decompressor.
+  //    Gen 1 (2018–23, 373 cc, 89 × 60) and Gen 2 (2024+, 399 cc, 89 × 64, new engine and exhaust routing). Sources:
+  //    research/husqvarna-vitpilen401/{sound-exhaust.json (synthParamsProposal), service-data.json, MODELING-SHEET.md,
+  //    VERIFICATION.md}. Exhaust / intake option tables + compilers: networks-vitpilen.js (registered by networks-singles.js).
+  vit401g1: {
+    name: 'Husqvarna Vitpilen 401 (Gen 1)', soundOnly: true, cylinders: 1, firing: [0], variant: 'Gen 1 2018–23, 373 cc (Svartpilen 401 identical)',
+    bore: 89, stroke: 60, rod: 115, cr: 12.6,
+    valves: { nIn: 2, nEx: 2, dIn: 36, dEx: 29, liftIn: 10.0, liftEx: 8.9, lashIn: 0.125, lashEx: 0.175 },
+    timing: { ivo: 8, ivc: 51, evo: 56, evc: 10 }, // CAL: searched inside ±10° / ±1 mm against the dyno torque shape (SOUND-CALIBRATION.md §2)
+    advance: [[1680, 8], [9000, 34]],
+    idle: 1680, redline: 9500, limiter: 10200,
+    fuel: 'efi', throttle: { type: 'rbw', bores: [46] }, carb: { type: 'efi', boreMm: 46, pump: false },
+    cooling: 'liquid', J: 0.012, mRec: 0.40, primaryTeeth: [30, 80], primaryRatio: 2.6667, balanceShafts: 1,
+    starter: 'electric', decomp: 'auto', exPorts: 1, exPortsPerCyl: 1,
+    // outlet: short side can on the RIGHT just behind / above the rear axle (MY2022 press photo, ±0.035 m; z EST);
+    // intake mouth: airbox under the tank cover behind the steering head (EST ±0.08 m)
+    pos: { outlet: [-0.047, 0.481, 0.15], outletB: null, intake: [0.95, 0.85, 0.0], engine: [0.73, 0.35, 0.0] },
+    cal: { eta: 0.99, burnDeg: 42, abyp: 3.6e-6, fmep0: 1.0, ccv: 0.6, noiseBoreRef: 100, xrOff: 0.12 },
+    specs: { torqueNm: 37, torqueRpm: 7000, powerKw: 32, powerRpm: 9000, ratios: [2.6667, 1.8571, 1.4211, 1.1429, 0.9565, 0.84], finalDrive: { front: 15, rear: 45 } },
+    tags: {
+      bore: 'oem-manual 89 × 60 (OM18–OM21 tech data)', cr: 'oem-manual 12.6 (OM21 12.4, OM23 12.54: editorial)', idle: 'oem-manual 1680 ±50',
+      valves: 'oem-manual head Ø 36 / 29, lash = OM clearance midpoints; lift estimated ±1 mm', timing: 'estimated ±10° (not published); CAL fitted to the Motorcyclist 2018 dyno shape, lifts too', rod: 'estimated 115 ±10 mm',
+      advance: 'estimated (MBT-like)', redline: 'estimated 9500 ±500 (no OEM redline; rated 9000)', limiter: 'estimated 10,200 ±300 (dyno pull end, Motorcyclist 2018)',
+      throttle: 'oem-brochure Bosch 46 mm; ride-by-wire oem fiche MY2018 28511012044', primary: 'oem-manual 2.6667 (teeth EST 30/80)', J: 'estimated ±40 % (crank + balancer + rotor)', mRec: 'estimated ±25 %',
+      decomp: 'estimated (auto decompressor of the LC4c family, type not documented)',
+      specs: 'oem-brochure 32 kW @ 9000 (Euro 5; 31 kW Euro 4) / 37 Nm @ 7000 (torque rpm secondary; dyno peak 6880); gearbox + final 15:45 oem-manual',
+      pos: 'outlet photo ±0.035 m (z EST); intake / engine EST ±0.08 m', cal: 'see CAL notes in networks-vitpilen.js / research/husqvarna-vitpilen401/SOUND-CALIBRATION.md',
+    },
+  },
+  vit401g2: {
+    name: 'Husqvarna Vitpilen 401 (Gen 2)', soundOnly: true, cylinders: 1, firing: [0], variant: 'Gen 2 2024+, 399 cc (Svartpilen 401 identical)',
+    bore: 89, stroke: 64, rod: 115, cr: 12.59,
+    valves: { nIn: 2, nEx: 2, dIn: 36, dEx: 29, liftIn: 10.0, liftEx: 7.2, lashIn: 0.125, lashEx: 0.175 },
+    timing: { ivo: 9, ivc: 51, evo: 46, evc: 7 }, // CAL: searched against the Cycle World 2024 dyno shape ≥ 5500 rpm (§2)
+    advance: [[1600, 8], [8500, 34]],
+    idle: 1600, redline: 9500, limiter: 10400,
+    fuel: 'efi', throttle: { type: 'rbw', bores: [46] }, carb: { type: 'efi', boreMm: 46, pump: false },
+    cooling: 'liquid', J: 0.012, mRec: 0.42, primaryTeeth: [33, 86], primaryRatio: 2.6061, balanceShafts: 1,
+    starter: 'electric', decomp: 'auto', exPorts: 1, exPortsPerCyl: 1,
+    // outlet: one-piece under-engine silencer, outlet low on the RIGHT ahead of the rear wheel (MY25 press photo ±0.035 m);
+    // intake: the new channel draws air from the FRONT (duct beside the steering head, media folder 2024 p.9)
+    pos: { outlet: [0.354, 0.234, 0.12], outletB: null, intake: [1.05, 0.80, 0.0], engine: [0.71, 0.37, 0.0] },
+    cal: { eta: 1.0, burnDeg: 42, abyp: 3.7e-6, fmep0: 1.0, ccv: 0.6, noiseBoreRef: 100, xrOff: 0.12 },
+    specs: { torqueNm: 39, torqueRpm: 7000, powerKw: 33, powerRpm: 8500, ratios: [2.6667, 1.8571, 1.4211, 1.1429, 0.9565, 0.84], finalDrive: { front: 14, rear: 43 } },
+    tags: {
+      bore: 'oem-manual 89 × 64 (OM24/OM25/BA26)', cr: 'oem-manual 12.59', idle: 'oem-manual 1600 ±50 (BA26 1550–1650)',
+      valves: 'oem-manual head Ø 36 / 29, lash = OM clearance midpoints; lift estimated ±1 mm', timing: 'estimated ±10° (not published); CAL fitted to the Cycle World 2024 dyno shape (valid ≥ 5500), lifts too', rod: 'estimated 115 ±10 mm',
+      advance: 'estimated (MBT-like)', redline: 'estimated 9500 ±500 (shift light settable to 10,000)', limiter: 'estimated 10,400 ±300 (dyno pull end, Cycle World 2024)',
+      throttle: 'oem-brochure Dell\'Orto 46 mm ride-by-wire (MF24 p.9, WEB25)', primary: 'oem-manual 2.6061 (teeth EST 33/86)', J: 'estimated ±40 %', mRec: 'estimated ±25 %',
+      specs: 'oem-brochure 33 kW @ 8500 / 39 Nm @ 7000 (torque rpm EST, dyno peak 6670); final 14:43 (BA26 + fiche; OM24/25 print 15:45)',
+      pos: 'outlet photo ±0.035 m (z EST); intake duct at the front (position EST ±0.08 m)', cal: 'see CAL notes in networks-vitpilen.js / research/husqvarna-vitpilen401/SOUND-CALIBRATION.md',
     },
   },
 };
