@@ -973,7 +973,11 @@ export class MultiEngine extends PhysicalEngine {
     if (this.nExNextG > 0) { this.exGNext.temps(this.cTp, this.cmdExMean); this.exGNext.updateGas(false); }
     const firing = this.ign && (this.mode === 'free' ? true : c.running > 0);
     const limiterOn = c.limiter > 0 || rpm > this.limiterRpm;
-    if (limiterOn) this.limitCut = true; else if (rpm < this.limiterRpm - 180) this.limitCut = false;
+    // free mode: the model's own crank hits the limiter → cut, re-fire 180 rpm lower (the bounce). follow mode: the
+    // physics (EngineSim) already decides which cycles are cut and its rpm carries the result, so the flag is followed
+    // as is — latching it until rpm < limiter − 180 cut ≈ 2× the physics' cycles at a drag-limited top speed in top
+    // gear (XR650R in 5th sits 120–200 rpm under the limiter): a sputter + afterfire bangs (build/topspeed-sound/FIX.md)
+    if (limiterOn) this.limitCut = true; else if (this.mode !== 'free' || rpm < this.limiterRpm - 180) this.limitCut = false;
     this.ignEff = firing;
     this.closedT = raw < 0.02 ? this.closedT + dt : 0;
     // ISC speed = the exact 720° cycle mean (no firing ripple in the actuators), lightly smoothed

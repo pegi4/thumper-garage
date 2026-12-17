@@ -375,7 +375,8 @@ export class EngineController {
         const load = typeof this.sim?.load === 'number' ? this.sim.load : this.throttle * 0.3;
         const limiter = typeof this.sim?.limiter === 'boolean' ? this.sim.limiter : rpm >= this._limiterRpm - 60;
         const st = { rpm, throttle: this.throttle, load, gear, clutch: d ? d.engagement : 1, speed: v, running, limiter };
-        if (d && v > 0.05) st.surface = 'asphalt'; // tyre on the steel drum
+        // tyre on the steel drum; the bike stands still in the room — no air past the listener, no wind
+        if (d && v > 0.05) { st.surface = 'asphalt'; st.airSpeed = 0; }
         if (d && d._cutT > 0) st.throttleEff = d.thrEff; // shift cut: what the cylinder gets
         s.update(st);
       } catch (e) { /* sound errors must not break the frame */ }

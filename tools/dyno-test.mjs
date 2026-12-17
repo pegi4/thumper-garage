@@ -10,13 +10,18 @@
 // the A/B exhaust toggle works in gear, engine braking with the throttle shut, neutral via the panel button
 // (sfx 'neutral') + coast-down, ↓ from neutral at speed refused when 1st would over-rev, a gear button at a
 // standstill latching the clutch in (mouse users: no instant stall), a stall when the clutch is let out in 3rd at a
-// standstill (with the hint), the starter interlock in gear, a held ↑ (key auto-repeat) = one shift, no console errors. Screenshots + results.json → --out (default build/dyno/).
+// standstill (with the hint), the starter interlock in gear, a held ↑ (key auto-repeat) = one shift, no console errors.
+// Top speed (WOT held in top gear until the speed settles, --topRec 7 s recorded from the hub output + the engine voice):
+// drag-limited bikes hold a steady rpm with no ignition cut; limiter-bound ones (XR650R in 5th) cut the same share of
+// cycles in the sound as in the physics; no level stutter in the engine voice; clean output → <bike>-topspeed.wav/.png.
+// Screenshots + results.json → --out (default build/dyno/).
 // Uses tools/chrome-lock.mjs (max 2 Chromes on fado, GPU only).
 import { createServer } from 'vite';
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 import path from 'node:path';
 import { acquireChromeSlot, GPU_ARGS, assertGpu } from './chrome-lock.mjs';
+import { writeWav, spectrogramPng } from './audio-analyze.mjs';
 
 const args = process.argv.slice(2);
 const opt = { out: 'build/dyno', bikes: 'xr650r,xr650l,xt600,dr650se,nx650', w: 1500, h: 920 };
@@ -25,6 +30,66 @@ const BIKES = opt.bikes.split(',').filter(Boolean);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.resolve(root, opt.out);
 fs.mkdirSync(OUT, { recursive: true });
+
+const ordinalG = (g) => `${g}${['st', 'nd', 'rd'][g - 1] || 'th'}`;
+
+/**
+ * Record `sec` s of what the user hears at the current state: the hub's final stage (after the soft clipper) and the
+ * engine voice alone (the physical engine's trim node, before the compressor / ride layers), plus a per-update log of
+ * the physics' ignition cut (EngineSim._cut) and the sound's (worklet viz frame [36] = limitCut).
+ */
+async function recordTopSpeed(page, sec) {
+  const r = await page.evaluate(async (sec) => {
+    const a = window.__app, snd = a.sound, inner = snd.inner, ctx = inner.context, eng = a.engine;
+    if (!window.__dynoRecMod) {
+      const code = 'class R extends AudioWorkletProcessor{process(i){const x=i[0];if(x&&x.length){this.port.postMessage([x[0].slice(0),(x[1]||x[0]).slice(0),currentFrame]);}return true;}}registerProcessor("dyno-rec",R);';
+      await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+      window.__dynoRecMod = true;
+    }
+    const mk = (src) => {
+      const node = new AudioWorkletNode(ctx, 'dyno-rec', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1], channelCount: 2, channelCountMode: 'explicit' });
+      const sink = ctx.createGain(); sink.gain.value = 0; node.connect(sink); sink.connect(ctx.destination);
+      src.connect(node);
+      const S = { L: [], R: [], last: null, gaps: 0, node, src, sink };
+      node.port.onmessage = (e) => { const [l, r, cf] = e.data; if (S.last != null && cf !== S.last + 128) S.gaps++; S.last = cf; S.L.push(l); S.R.push(r); };
+      return S;
+    };
+    const out = mk(snd._clip || inner.output), engTap = mk(inner._trim || inner.output);
+    const log = [];
+    const su = snd.update;
+    snd.update = function (f) { const x = su.call(this, f); const fr = this.getVisualState?.()?.frame; log.push([eng.sim.rpm, eng.sim._cut ? 1 : 0, fr ? fr[36] : 0, eng.dyno.kmh, eng.dyno.gear]); return x; };
+    await new Promise((res) => setTimeout(res, sec * 1000));
+    snd.update = su;
+    for (const S of [out, engTap]) { try { S.src.disconnect(S.node); S.node.disconnect(); S.sink.disconnect(); } catch { /* */ } }
+    const cat = (arr) => { const n = arr.length * 128, o = new Float32Array(n); arr.forEach((b, i) => o.set(b, i * 128)); return o; };
+    const enc = (x) => { const b = new Uint8Array(x.buffer); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+    return { sr: ctx.sampleRate, L: enc(cat(out.L)), R: enc(cat(out.R)), E: enc(cat(engTap.L)), gaps: out.gaps, log };
+  }, sec);
+  const dec = (s) => new Float32Array(new Uint8Array(Buffer.from(s, 'base64')).buffer);
+  return { sr: r.sr, L: dec(r.L), R: dec(r.R), E: dec(r.E), gaps: r.gaps, log: r.log };
+}
+
+/** Top-speed hold: drag-limited vs limiter-bound, physics vs sound cut duty, engine-voice stutter, output sanity. */
+function analyzeTopSpeed(top, p) {
+  const lg = top.log.slice(Math.floor(top.log.length * 0.1)); // skip the first frames (taps settling)
+  const rpm = lg.map((r) => r[0]);
+  const physDuty = lg.filter((r) => r[1]).length / lg.length, audioDuty = lg.filter((r) => r[2] === 1).length / lg.length;
+  const last = lg.at(-1) || [0, 0, 0, 0, 0];
+  const ratio = p.primary * p.ratios[last[4] - 1] * p.final;
+  const kmhAtLimiter = last[4] > 0 ? ((p.limiter * Math.PI / 30) / ratio) * p.rR * 3.6 : 0;
+  const rpmMax = Math.round(Math.max(...rpm)), rpmMin = Math.round(Math.min(...rpm));
+  const limiterBound = physDuty > 0.02 || rpmMax > p.limiter - 250;
+  // engine voice: 100 ms RMS (dB), linear trend removed (the speed may still creep up), SD over the hold
+  const x = top.E, sr = top.sr, w = Math.round(0.1 * sr), Rr = [];
+  for (let i = Math.round(0.3 * sr); i + w <= x.length; i += w) { let e = 0; for (let j = i; j < i + w; j++) e += x[j] * x[j]; Rr.push(10 * Math.log10(e / w + 1e-12)); }
+  const n = Rr.length, mx = (n - 1) / 2, my = Rr.reduce((s, v) => s + v, 0) / n;
+  let sxy = 0, sxx = 0; Rr.forEach((v, i) => { sxy += (i - mx) * (v - my); sxx += (i - mx) ** 2; });
+  const b = sxx > 0 ? sxy / sxx : 0;
+  const stutterDb = Math.sqrt(Rr.reduce((s, v, i) => s + (v - my - b * (i - mx)) ** 2, 0) / Math.max(1, n));
+  let nan = 0, peak = 0, e2 = 0;
+  for (const ch of [top.L, top.R]) for (const v of ch) { if (!Number.isFinite(v)) { nan++; continue; } const a = Math.abs(v); if (a > peak) peak = a; e2 += v * v; }
+  return { physDuty, audioDuty, rpmMin, rpmMax, kmh: last[3], gear: last[4], kmhAtLimiter, limiterBound, stutterDb, nan, peak, peakDb: 20 * Math.log10(peak + 1e-12), outDb: 10 * Math.log10(e2 / (2 * top.L.length) + 1e-12), gaps: top.gaps };
+}
 
 const results = [];
 let failed = 0;
@@ -151,6 +216,32 @@ try {
       check(bike, 'shift sfx fired on every shift', nShift >= p.gears && s5.stats.shift >= p.gears, `sfx log: ${s5.sfx.join(',')}`);
       check(bike, 'SoundHub gets gear / clutch / speed', s5.sGear === p.gears && s5.sClutch > 0.95 && Math.abs(s5.sSpeed - s5.v) < 2 && s5.sRunning === 1, `gear ${s5.sGear} clutch ${s5.sClutch?.toFixed(2)} speed ${s5.sSpeed?.toFixed(1)} m/s`);
       check(bike, 'engaged gear pair glows in x-ray', s5.glow > 0, `${s5.glow} overlay meshes`, true);
+
+      // ── top speed: WOT in top gear until the speed settles, then record what the user hears ──
+      {
+        let k0 = (await snap()).kmh; const tS = Date.now();
+        for (;;) { await sleep(1000); const k1 = (await snap()).kmh; if (Math.abs(k1 - k0) < 0.3 || Date.now() - tS > 16000) break; k0 = k1; }
+        const top = await recordTopSpeed(page, +opt.topRec || 7);
+        const st = analyzeTopSpeed(top, p);
+        writeWav(path.join(OUT, `${bike}-topspeed.wav`), top.L, top.R, top.sr);
+        spectrogramPng(path.join(OUT, `${bike}-topspeed.png`), top.L.subarray(0, Math.min(top.L.length, 3 * top.sr)), top.sr, { hop: 96, N: 2048, h: 300 });
+        const head = `${st.kmh.toFixed(1)} km/h in ${ordinalG(st.gear)}, ${st.rpmMin}–${st.rpmMax} rpm (limiter ${p.limiter}; ${st.kmhAtLimiter.toFixed(0)} km/h at the limiter)`;
+        if (st.limiterBound) {
+          // geared short (XR650R in 5th): a real bike holds the limiter — the CDI cuts the sparks the drag doesn't need.
+          // The sound must cut the cycles the physics cuts (it used to latch the cut until 180 rpm under the limiter:
+          // 2× the cuts + dead spells up to 1.3 s of motoring at full speed — build/topspeed-sound/FIX.md)
+          check(bike, 'top speed: limiter-bound — the sound cuts the cycles the physics cuts', st.audioDuty <= 1.35 * st.physDuty + 0.02 && st.audioDuty >= 0.6 * st.physDuty - 0.02,
+            `${head}; cut duty physics ${(st.physDuty * 100).toFixed(1)} % vs sound ${(st.audioDuty * 100).toFixed(1)} %`);
+        } else {
+          // drag-limited: power = road load below the limiter → a steady rpm and a steady sound, no cut at all
+          check(bike, 'top speed: drag-limited — steady rpm, no ignition cut in the sound', st.rpmMax - st.rpmMin < 90 && st.audioDuty < 0.01 && st.physDuty === 0,
+            `${head}; sound cut duty ${(st.audioDuty * 100).toFixed(1)} %`);
+        }
+        // the engine voice itself (tapped before the hub's compressor / ride layers): level stutter over 100 ms windows
+        // (stock: steady 0.2–0.3 dB, limiter-bound ≈ 0.4–0.5 dB; the latched cut measured 0.7–1.0 dB)
+        check(bike, 'top speed: no stutter in the engine sound', st.stutterDb < 0.6, `100 ms level SD ${st.stutterDb.toFixed(2)} dB (engine tap), output ${st.outDb.toFixed(1)} dBFS, peak ${st.peakDb.toFixed(1)} dBFS → ${bike}-topspeed.wav`);
+        check(bike, 'top speed: output clean (no NaN, no clipping, no dropped blocks)', st.nan === 0 && st.peak < 0.999 && st.gaps === 0, `NaN ${st.nan}, peak ${st.peak.toFixed(3)}, recorder gaps ${st.gaps}`, st.gaps > 0 && st.nan === 0 && st.peak < 0.999);
+      }
 
       // ── slow motion: wheels slow down with the crank (sim stays real time) ──
       await page.keyboard.press(','); await page.keyboard.press(',');
