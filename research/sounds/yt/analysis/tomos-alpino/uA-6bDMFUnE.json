@@ -1,0 +1,546 @@
+{
+ "file": "uA-6bDMFUnE.webm",
+ "durationS": 21.9,
+ "absMax": 1.3165,
+ "clipPctFile": 0.0,
+ "assumptions": "2-stroke single: rpm = 60 * f0 (firing rate); f0 range 25-300 Hz",
+ "segments": [
+  {
+   "t0": 0.2,
+   "t1": 1.0,
+   "kind": "steady",
+   "f0Hz": [
+    30.5,
+    30.7,
+    33.4
+   ],
+   "rpm2T": [
+    1830,
+    1840,
+    2000
+   ],
+   "rpmRatePerS": 70,
+   "q": 2.21,
+   "shr_dB": -12.4,
+   "lvl_dBFS": -18.7,
+   "centroidHz": 733,
+   "bands_dB_re_firing": {
+    "60-200": 10.7,
+    "200-500": 9.6,
+    "500-1k": 10.0,
+    "1-2k": 6.6,
+    "2-4k": 1.9,
+    "4-8k": -1.5
+   },
+   "crest": 5.09,
+   "crest999": 3.89,
+   "clipPct": 0.0,
+   "speechIdx": 0.026,
+   "toneCount": 0.0,
+   "agcSteps": 0,
+   "windFlat": 0.0,
+   "cycles": {
+    "nPulses": 30,
+    "periodJitterPct": 15.16,
+    "localJitterPct": 17.11,
+    "firingEnergyJitter_dB": 1.49,
+    "doublePeriodPct": 0.0,
+    "pulseRiseFrac": 0.109,
+    "pulseDecayTo30Frac": 0.156,
+    "pulsePeakToMean": 1.78
+   }
+  },
+  {
+   "t0": 3.4,
+   "t1": 4.7,
+   "kind": "steady",
+   "f0Hz": [
+    38.8,
+    40.2,
+    42.6
+   ],
+   "rpm2T": [
+    2330,
+    2410,
+    2550
+   ],
+   "rpmRatePerS": -60,
+   "q": 1.73,
+   "shr_dB": -13.5,
+   "lvl_dBFS": -19.2,
+   "centroidHz": 658,
+   "bands_dB_re_firing": {
+    "60-200": 4.6,
+    "200-500": 2.3,
+    "500-1k": 2.7,
+    "1-2k": -0.8,
+    "2-4k": -5.8,
+    "4-8k": -8.8
+   },
+   "crest": 4.46,
+   "crest999": 3.53,
+   "clipPct": 0.0,
+   "speechIdx": 0.063,
+   "toneCount": 0.0,
+   "agcSteps": 0,
+   "windFlat": 0.0,
+   "cycles": {
+    "nPulses": 61,
+    "periodJitterPct": 12.2,
+    "localJitterPct": 12.04,
+    "firingEnergyJitter_dB": 0.56,
+    "doublePeriodPct": 0.0,
+    "pulseRiseFrac": 0.203,
+    "pulseDecayTo30Frac": 0.109,
+    "pulsePeakToMean": 1.68
+   }
+  },
+  {
+   "t0": 9.5,
+   "t1": 10.6,
+   "kind": "steady",
+   "f0Hz": [
+    47.3,
+    49.6,
+    54.2
+   ],
+   "rpm2T": [
+    2840,
+    2980,
+    3250
+   ],
+   "rpmRatePerS": -340,
+   "q": 1.68,
+   "shr_dB": -9.1,
+   "lvl_dBFS": -15.7,
+   "centroidHz": 1165,
+   "bands_dB_re_firing": {
+    "60-200": 3.1,
+    "200-500": 7.9,
+    "500-1k": 8.3,
+    "1-2k": 4.4,
+    "2-4k": 3.1,
+    "4-8k": 1.5
+   },
+   "crest": 5.63,
+   "crest999": 4.2,
+   "clipPct": 0.0,
+   "speechIdx": 0.087,
+   "toneCount": 0.0,
+   "agcSteps": 0,
+   "windFlat": 0.0,
+   "cycles": {
+    "nPulses": 57,
+    "periodJitterPct": 11.71,
+    "localJitterPct": 12.66,
+    "firingEnergyJitter_dB": 1.29,
+    "doublePeriodPct": 1.8,
+    "pulseRiseFrac": 0.094,
+    "pulseDecayTo30Frac": 0.188,
+    "pulsePeakToMean": 1.75
+   }
+  },
+  {
+   "t0": 10.6,
+   "t1": 11.1,
+   "kind": "rising",
+   "f0Hz": [
+    44.5,
+    55.2,
+    66.4
+   ],
+   "rpm2T": [
+    2670,
+    3310,
+    3990
+   ],
+   "rpmRatePerS": 6430,
+   "q": 1.83,
+   "shr_dB": -13.1,
+   "lvl_dBFS": -16.6,
+   "centroidHz": 1181,
+   "bands_dB_re_firing": {
+    "60-200": 4.3,
+    "200-500": 8.7,
+    "500-1k": 8.7,
+    "1-2k": 5.4,
+    "2-4k": 4.6,
+    "4-8k": 1.5
+   },
+   "crest": 4.83,
+   "crest999": 3.93,
+   "clipPct": 0.0,
+   "speechIdx": 0.092,
+   "toneCount": 0.0,
+   "agcSteps": 0,
+   "windFlat": 0.0,
+   "cycles": {
+    "nPulses": 34,
+    "periodJitterPct": 16.86,
+    "localJitterPct": 9.57,
+    "firingEnergyJitter_dB": 0.69,
+    "doublePeriodPct": 0.0,
+    "pulseRiseFrac": 0.141,
+    "pulseDecayTo30Frac": 0.141,
+    "pulsePeakToMean": 1.82
+   }
+  },
+  {
+   "t0": 11.1,
+   "t1": 12.5,
+   "kind": "steady",
+   "f0Hz": [
+    62.2,
+    64.3,
+    68.3
+   ],
+   "rpm2T": [
+    3730,
+    3860,
+    4100
+   ],
+   "rpmRatePerS": -360,
+   "q": 1.89,
+   "shr_dB": -15.1,
+   "lvl_dBFS": -16.1,
+   "centroidHz": 1267,
+   "bands_dB_re_firing": {
+    "60-200": 5.7,
+    "200-500": 9.4,
+    "500-1k": 9.7,
+    "1-2k": 6.5,
+    "2-4k": 6.2,
+    "4-8k": 2.9
+   },
+   "crest": 4.74,
+   "crest999": 3.84,
+   "clipPct": 0.0,
+   "speechIdx": 0.146,
+   "toneCount": 0.0,
+   "agcSteps": 0,
+   "windFlat": 0.0,
+   "cycles": {
+    "nPulses": 83,
+    "periodJitterPct": 14.24,
+    "localJitterPct": 18.48,
+    "firingEnergyJitter_dB": 1.18,
+    "doublePeriodPct": 7.3,
+    "pulseRiseFrac": 0.125,
+    "pulseDecayTo30Frac": 0.141,
+    "pulsePeakToMean": 1.67
+   }
+  },
+  {
+   "t0": 15.4,
+   "t1": 16.2,
+   "kind": "steady",
+   "f0Hz": [
+    51.2,
+    52.6,
+    57.6
+   ],
+   "rpm2T": [
+    3070,
+    3160,
+    3450
+   ],
+   "rpmRatePerS": 730,
+   "q": 1.42,
+   "shr_dB": -6.6,
+   "lvl_dBFS": -15.8,
+   "centroidHz": 1521,
+   "bands_dB_re_firing": {
+    "60-200": 2.1,
+    "200-500": 5.9,
+    "500-1k": 7.0,
+    "1-2k": 5.9,
+    "2-4k": 4.5,
+    "4-8k": 2.0
+   },
+   "crest": 5.25,
+   "crest999": 4.13,
+   "clipPct": 0.0,
+   "speechIdx": 0.12,
+   "toneCount": 0.0,
+   "agcSteps": 0,
+   "windFlat": 0.0,
+   "cycles": {
+    "nPulses": 46,
+    "periodJitterPct": 11.59,
+    "localJitterPct": 10.59,
+    "firingEnergyJitter_dB": 0.54,
+    "doublePeriodPct": 0.0,
+    "pulseRiseFrac": 0.094,
+    "pulseDecayTo30Frac": 0.125,
+    "pulsePeakToMean": 1.53
+   }
+  },
+  {
+   "t0": 16.7,
+   "t1": 20.8,
+   "kind": "steady",
+   "f0Hz": [
+    51.2,
+    62.1,
+    64.9
+   ],
+   "rpm2T": [
+    3070,
+    3730,
+    3890
+   ],
+   "rpmRatePerS": 280,
+   "q": 1.63,
+   "shr_dB": -14.0,
+   "lvl_dBFS": -14.2,
+   "centroidHz": 1234,
+   "bands_dB_re_firing": {
+    "60-200": 0.3,
+    "200-500": 5.3,
+    "500-1k": 3.3,
+    "1-2k": 1.5,
+    "2-4k": 0.4,
+    "4-8k": -2.3
+   },
+   "crest": 5.48,
+   "crest999": 3.7,
+   "clipPct": 0.0,
+   "speechIdx": 0.115,
+   "toneCount": 0.0,
+   "agcSteps": 0,
+   "windFlat": 0.0,
+   "cycles": {
+    "nPulses": 265,
+    "periodJitterPct": 14.77,
+    "localJitterPct": 15.95,
+    "firingEnergyJitter_dB": 1.12,
+    "doublePeriodPct": 0.8,
+    "pulseRiseFrac": 0.141,
+    "pulseDecayTo30Frac": 0.141,
+    "pulsePeakToMean": 1.52
+   }
+  }
+ ],
+ "timelineCols": [
+  "s",
+  "f0",
+  "q",
+  "lvl",
+  "cen",
+  "speech",
+  "tones",
+  "agc"
+ ],
+ "timeline": [
+  [
+   0,
+   30.7,
+   2.21,
+   -18.7,
+   733,
+   0.03,
+   0,
+   0
+  ],
+  [
+   1,
+   36.4,
+   1.12,
+   -19.1,
+   636,
+   0.05,
+   0,
+   0
+  ],
+  [
+   2,
+   36.3,
+   1.26,
+   -19.3,
+   581,
+   0.07,
+   0,
+   0
+  ],
+  [
+   3,
+   40.3,
+   1.78,
+   -19.2,
+   682,
+   0.05,
+   0,
+   0
+  ],
+  [
+   4,
+   39.9,
+   1.5,
+   -19.2,
+   653,
+   0.07,
+   0,
+   0
+  ],
+  [
+   5,
+   40.4,
+   1.54,
+   -19.0,
+   675,
+   0.08,
+   0,
+   0
+  ],
+  [
+   6,
+   41.4,
+   1.27,
+   -13.0,
+   665,
+   0.08,
+   0,
+   0
+  ],
+  [
+   7,
+   48.3,
+   1.27,
+   -19.5,
+   1007,
+   0.07,
+   0,
+   0
+  ],
+  [
+   8,
+   46.1,
+   1.03,
+   -15.7,
+   981,
+   0.11,
+   0,
+   0
+  ],
+  [
+   9,
+   52.4,
+   1.26,
+   -15.1,
+   1157,
+   0.14,
+   0,
+   0
+  ],
+  [
+   10,
+   48.5,
+   1.79,
+   -16.3,
+   1155,
+   0.04,
+   0,
+   0
+  ],
+  [
+   11,
+   66.8,
+   2.01,
+   -16.2,
+   1189,
+   0.14,
+   0,
+   0
+  ],
+  [
+   12,
+   62.3,
+   1.65,
+   -15.1,
+   1316,
+   0.15,
+   0,
+   0
+  ],
+  [
+   13,
+   48.7,
+   1.14,
+   -16.2,
+   1316,
+   0.12,
+   0,
+   0
+  ],
+  [
+   14,
+   42.6,
+   1.76,
+   -16.7,
+   1232,
+   0.05,
+   0,
+   0
+  ],
+  [
+   15,
+   51.2,
+   1.42,
+   -16.2,
+   1500,
+   0.13,
+   0,
+   0
+  ],
+  [
+   16,
+   54.0,
+   1.21,
+   -16.0,
+   1550,
+   0.11,
+   0,
+   0
+  ],
+  [
+   17,
+   55.4,
+   1.69,
+   -16.2,
+   1461,
+   0.09,
+   0,
+   0
+  ],
+  [
+   18,
+   61.9,
+   1.95,
+   -14.1,
+   1241,
+   0.15,
+   0,
+   0
+  ],
+  [
+   19,
+   64.4,
+   1.56,
+   -13.3,
+   1112,
+   0.07,
+   0,
+   0
+  ],
+  [
+   20,
+   65.3,
+   1.51,
+   -14.2,
+   1233,
+   0.15,
+   0,
+   0
+  ]
+ ]
+}

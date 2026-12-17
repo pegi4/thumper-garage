@@ -1,0 +1,5116 @@
+{
+ "generated": "2026-12-17",
+ "method": "Model-vs-YouTube gap measurement for RECORDINGS-YT.md.  ONE metric code path for both the real segment (decoded\nfrom research/sounds/yt-raw/** by ffmpeg only; files are untrusted data) and the model render, so the numbers are\ncomparable even though the per-bike JSONs were built by five different task scripts.\n  python3 -I idx_measure.py <repo-root> <spec.json> <renders.json> <out.json>\nMetrics (window a0..a1):\n  rpm            firing comb (+-15 % around the hint, whitened harmonic comb, then +-4 % refine, 15 harmonics)\n  bandsReTotal   6 bands (60-200 ... 4-8k) re the 60-8000 Hz total  [dB]  = spectral tilt, robust to gain\n  bandsReFiring  same bands re the power on firing harmonics 1-4 (+-0.25 f)  [dB]\n  bandsRe200     5 bands (200-500 ... 4-8k) re the 200-8000 Hz total; lfRe200 = 60-200 Hz re 200-8000 Hz\n  centroid       power centroid 60-8000 Hz; centroid200 = 200-8000 Hz (mic-robust)\n  crest, crest999  peak/RMS and 99.9th-percentile |x| / RMS  [dB]\n  jitDet, jitLoc  period jitter (detrended std %, mean |dP| %) from one marker per mpr-event (HF envelope or low-passed\n                  waveform, most regular wins; xr_single_analyse.detect_cycles); eJit = per-cycle HF RMS spread %\n",
+ "items": [
+  {
+   "key": "00_tomos_a35_E8IJI4zEjWg",
+   "item": {
+    "model": "tomos_a35",
+    "ref": "tomos-a35",
+    "vid": "E8IJI4zEjWg",
+    "t0": 109.6,
+    "t1": 111.4,
+    "a0": 109.6,
+    "a1": 111.4,
+    "grade": "A",
+    "cond": "idle, stopped after the run",
+    "kind": "idle",
+    "rpm": 2020,
+    "ex": "tomos_a35-stock",
+    "lst": "rider",
+    "fpr": 1,
+    "mpr": 1,
+    "exNote": "exhaust not stated (bright 1-2 kHz, maybe aftermarket) -> model stock"
+   },
+   "real": {
+    "rpm": 2017,
+    "fFireHz": 33.62,
+    "bandsReTotal": {
+     "60-200": -2.7,
+     "200-500": -6.5,
+     "0.5-1k": -9.7,
+     "1-2k": -9.9,
+     "2-4k": -16.0,
+     "4-8k": -19.1
+    },
+    "bandsReFiring": {
+     "60-200": -0.6,
+     "200-500": -4.3,
+     "0.5-1k": -7.5,
+     "1-2k": -7.7,
+     "2-4k": -13.8,
+     "4-8k": -16.9
+    },
+    "centroidHz": 434,
+    "bandsRe200": {
+     "200-500": -3.2,
+     "0.5-1k": -6.4,
+     "1-2k": -6.6,
+     "2-4k": -12.7,
+     "4-8k": -15.8
+    },
+    "lfRe200": 0.5,
+    "centroid200Hz": 811,
+    "crest": 9.3,
+    "crest999": 8.3,
+    "nCycles": 52,
+    "marker": "lp-",
+    "jitDet": 6.7,
+    "jitLoc": 5.24,
+    "eJit": 9.7,
+    "levelDbfs": -9.8
+   },
+   "model": {
+    "rpm": 1886,
+    "fFireHz": 31.43,
+    "bandsReTotal": {
+     "60-200": -5.9,
+     "200-500": -8.9,
+     "0.5-1k": -4.7,
+     "1-2k": -5.9,
+     "2-4k": -16.7,
+     "4-8k": -37.9
+    },
+    "bandsReFiring": {
+     "60-200": 4.4,
+     "200-500": 1.4,
+     "0.5-1k": 5.6,
+     "1-2k": 4.5,
+     "2-4k": -6.4,
+     "4-8k": -27.6
+    },
+    "centroidHz": 737,
+    "bandsRe200": {
+     "200-500": -7.7,
+     "0.5-1k": -3.4,
+     "1-2k": -4.6,
+     "2-4k": -15.4,
+     "4-8k": -36.7
+    },
+    "lfRe200": -4.7,
+    "centroid200Hz": 943,
+    "crest": 22.1,
+    "crest999": 18.2,
+    "nCycles": 78,
+    "marker": "hfenv",
+    "jitDet": 5.66,
+    "jitLoc": 5.45,
+    "eJit": 19.2,
+    "controlRpm": 1848,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": -3.2,
+     "200-500": -2.4,
+     "0.5-1k": 5.0,
+     "1-2k": 4.0,
+     "2-4k": -0.7,
+     "4-8k": -18.8
+    },
+    "tiltRms": 8.3,
+    "dBandsReFiring": {
+     "60-200": 5.0,
+     "200-500": 5.7,
+     "0.5-1k": 13.1,
+     "1-2k": 12.2,
+     "2-4k": 7.4,
+     "4-8k": -10.7
+    },
+    "centOct": 0.76,
+    "dBandsRe200": {
+     "200-500": -4.5,
+     "0.5-1k": 3.0,
+     "1-2k": 2.0,
+     "2-4k": -2.7,
+     "4-8k": -20.9
+    },
+    "tiltRms200": 9.8,
+    "dLfRe200": -5.2,
+    "centOct200": 0.22,
+    "d_jitDet": -1.0,
+    "d_eJit": 9.5,
+    "d_crest999": 9.9,
+    "d_crest": 12.8,
+    "score": 17.5
+   }
+  },
+  {
+   "key": "01_tomos_a35_E8IJI4zEjWg",
+   "item": {
+    "model": "tomos_a35",
+    "ref": "tomos-a35",
+    "vid": "E8IJI4zEjWg",
+    "t0": 69.2,
+    "t1": 86.4,
+    "a0": 72,
+    "a1": 80,
+    "grade": "A",
+    "cond": "steady cruise near top speed",
+    "kind": "cruise",
+    "rpm": 6590,
+    "thr": 0.85,
+    "load": 0.85,
+    "gear": 2,
+    "spd": 13,
+    "ex": "tomos_a35-stock",
+    "lst": "rider",
+    "fpr": 1,
+    "mpr": 1,
+    "exNote": "exhaust not stated -> model stock"
+   },
+   "real": {
+    "rpm": 6579,
+    "fFireHz": 109.64,
+    "bandsReTotal": {
+     "60-200": -22.4,
+     "200-500": -16.5,
+     "0.5-1k": -6.8,
+     "1-2k": -1.4,
+     "2-4k": -14.8,
+     "4-8k": -24.1
+    },
+    "bandsReFiring": {
+     "60-200": -5.9,
+     "200-500": 0.0,
+     "0.5-1k": 9.8,
+     "1-2k": 15.2,
+     "2-4k": 1.7,
+     "4-8k": -7.6
+    },
+    "centroidHz": 1297,
+    "bandsRe200": {
+     "200-500": -16.5,
+     "0.5-1k": -6.7,
+     "1-2k": -1.4,
+     "2-4k": -14.8,
+     "4-8k": -24.1
+    },
+    "lfRe200": -22.4,
+    "centroid200Hz": 1304,
+    "crest": 10.8,
+    "crest999": 9.9,
+    "nCycles": 610,
+    "marker": "lp+",
+    "jitDet": 5.7,
+    "jitLoc": 3.74,
+    "eJit": 13.0,
+    "levelDbfs": -7.4
+   },
+   "model": {
+    "rpm": 6590,
+    "fFireHz": 109.84,
+    "bandsReTotal": {
+     "60-200": -6.8,
+     "200-500": -6.3,
+     "0.5-1k": -6.4,
+     "1-2k": -5.2,
+     "2-4k": -15.6,
+     "4-8k": -40.2
+    },
+    "bandsReFiring": {
+     "60-200": -3.3,
+     "200-500": -2.7,
+     "0.5-1k": -2.8,
+     "1-2k": -1.7,
+     "2-4k": -12.0,
+     "4-8k": -36.6
+    },
+    "centroidHz": 728,
+    "bandsRe200": {
+     "200-500": -5.3,
+     "0.5-1k": -5.4,
+     "1-2k": -4.2,
+     "2-4k": -14.5,
+     "4-8k": -39.2
+    },
+    "lfRe200": -5.8,
+    "centroid200Hz": 890,
+    "crest": 11.7,
+    "crest999": 9.4,
+    "nCycles": 878,
+    "marker": "lp+",
+    "jitDet": 1.59,
+    "jitLoc": 2.12,
+    "eJit": 7.0,
+    "controlRpm": 6590,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 15.6,
+     "200-500": 10.2,
+     "0.5-1k": 0.4,
+     "1-2k": -3.8,
+     "2-4k": -0.8,
+     "4-8k": -16.1
+    },
+    "tiltRms": 10.2,
+    "dBandsReFiring": {
+     "60-200": 2.6,
+     "200-500": -2.7,
+     "0.5-1k": -12.6,
+     "1-2k": -16.9,
+     "2-4k": -13.7,
+     "4-8k": -29.0
+    },
+    "centOct": -0.83,
+    "dBandsRe200": {
+     "200-500": 11.2,
+     "0.5-1k": 1.3,
+     "1-2k": -2.8,
+     "2-4k": 0.3,
+     "4-8k": -15.1
+    },
+    "tiltRms200": 8.5,
+    "dLfRe200": 16.6,
+    "centOct200": -0.55,
+    "d_jitDet": -4.1,
+    "d_eJit": -6.0,
+    "d_crest999": -0.5,
+    "d_crest": 0.9,
+    "score": 14.7
+   }
+  },
+  {
+   "key": "02_tomos_a35_5TbN_C8WEWg",
+   "item": {
+    "model": "tomos_a35",
+    "ref": "tomos-a35",
+    "vid": "5TbN_C8WEWg",
+    "t0": 41.9,
+    "t1": 50.3,
+    "a0": 43,
+    "a1": 49,
+    "grade": "A",
+    "cond": "held revs on the stand, no load",
+    "kind": "held",
+    "rpm": 7800,
+    "ex": "tomos_a35-tecno-bullet",
+    "lst": "exhaust",
+    "fpr": 1,
+    "mpr": 1,
+    "exNote": "Tecno Bullet (real bike has a 65 cc kit; model 50 cc)"
+   },
+   "real": {
+    "rpm": 7568,
+    "fFireHz": 126.13,
+    "bandsReTotal": {
+     "60-200": -11.7,
+     "200-500": -10.4,
+     "0.5-1k": -5.0,
+     "1-2k": -8.1,
+     "2-4k": -7.6,
+     "4-8k": -7.1
+    },
+    "bandsReFiring": {
+     "60-200": -4.0,
+     "200-500": -2.7,
+     "0.5-1k": 2.8,
+     "1-2k": -0.3,
+     "2-4k": 0.2,
+     "4-8k": 0.6
+    },
+    "centroidHz": 2111,
+    "bandsRe200": {
+     "200-500": -10.1,
+     "0.5-1k": -4.7,
+     "1-2k": -7.8,
+     "2-4k": -7.3,
+     "4-8k": -6.8
+    },
+    "lfRe200": -11.4,
+    "centroid200Hz": 2253,
+    "crest": 19.6,
+    "crest999": 14.7,
+    "nCycles": 761,
+    "marker": "lp-",
+    "jitDet": 3.28,
+    "jitLoc": 2.73,
+    "eJit": 64.6,
+    "levelDbfs": -30.2
+   },
+   "model": {
+    "rpm": 7800,
+    "fFireHz": 130.01,
+    "bandsReTotal": {
+     "60-200": -19.8,
+     "200-500": -5.6,
+     "0.5-1k": -5.2,
+     "1-2k": -8.3,
+     "2-4k": -6.3,
+     "4-8k": -15.7
+    },
+    "bandsReFiring": {
+     "60-200": -15.3,
+     "200-500": -1.1,
+     "0.5-1k": -0.6,
+     "1-2k": -3.8,
+     "2-4k": -1.8,
+     "4-8k": -11.2
+    },
+    "centroidHz": 1300,
+    "bandsRe200": {
+     "200-500": -5.6,
+     "0.5-1k": -5.1,
+     "1-2k": -8.2,
+     "2-4k": -6.2,
+     "4-8k": -15.7
+    },
+    "lfRe200": -19.8,
+    "centroid200Hz": 1313,
+    "crest": 15.2,
+    "crest999": 14.4,
+    "nCycles": 779,
+    "marker": "hfenv",
+    "jitDet": 0.97,
+    "jitLoc": 1.29,
+    "eJit": 3.6,
+    "controlRpm": 7800,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": -8.1,
+     "200-500": 4.8,
+     "0.5-1k": -0.2,
+     "1-2k": -0.2,
+     "2-4k": 1.3,
+     "4-8k": -8.6
+    },
+    "tiltRms": 5.2,
+    "dBandsReFiring": {
+     "60-200": -11.3,
+     "200-500": 1.6,
+     "0.5-1k": -3.4,
+     "1-2k": -3.5,
+     "2-4k": -2.0,
+     "4-8k": -11.8
+    },
+    "centOct": -0.7,
+    "dBandsRe200": {
+     "200-500": 4.5,
+     "0.5-1k": -0.4,
+     "1-2k": -0.4,
+     "2-4k": 1.1,
+     "4-8k": -8.9
+    },
+    "tiltRms200": 4.5,
+    "dLfRe200": -8.4,
+    "centOct200": -0.78,
+    "d_jitDet": -2.3,
+    "d_eJit": -61.0,
+    "d_crest999": -0.3,
+    "d_crest": -4.4,
+    "score": 13.5
+   }
+  },
+  {
+   "key": "03_tomos_apn6_hV2FabhQuY8",
+   "item": {
+    "model": "tomos_apn6",
+    "ref": "tomos-apn6",
+    "vid": "hV2FabhQuY8",
+    "t0": 88.5,
+    "t1": 99.5,
+    "a0": 90,
+    "a1": 98,
+    "grade": "A",
+    "cond": "warm idle",
+    "kind": "idle",
+    "rpm": 1906,
+    "ex": "tomos_apn6-stock",
+    "lst": "rear",
+    "fpr": 1,
+    "mpr": 1,
+    "exNote": "assumed stock"
+   },
+   "real": {
+    "rpm": 1892,
+    "fFireHz": 31.54,
+    "bandsReTotal": {
+     "60-200": -2.9,
+     "200-500": -9.9,
+     "0.5-1k": -12.1,
+     "1-2k": -13.1,
+     "2-4k": -5.9,
+     "4-8k": -16.9
+    },
+    "bandsReFiring": {
+     "60-200": 6.6,
+     "200-500": -0.4,
+     "0.5-1k": -2.5,
+     "1-2k": -3.6,
+     "2-4k": 3.6,
+     "4-8k": -7.3
+    },
+    "centroidHz": 1045,
+    "bandsRe200": {
+     "200-500": -6.8,
+     "0.5-1k": -8.9,
+     "1-2k": -10.0,
+     "2-4k": -2.8,
+     "4-8k": -13.8
+    },
+    "lfRe200": 0.2,
+    "centroid200Hz": 1987,
+    "crest": 17.0,
+    "crest999": 11.7,
+    "nCycles": 224,
+    "marker": "lp+",
+    "jitDet": 14.86,
+    "jitLoc": 20.39,
+    "eJit": 25.7,
+    "levelDbfs": -24.8
+   },
+   "model": {
+    "rpm": 1627,
+    "fFireHz": 27.11,
+    "bandsReTotal": {
+     "60-200": -3.4,
+     "200-500": -7.7,
+     "0.5-1k": -7.3,
+     "1-2k": -8.1,
+     "2-4k": -15.9,
+     "4-8k": -25.1
+    },
+    "bandsReFiring": {
+     "60-200": 7.3,
+     "200-500": 3.0,
+     "0.5-1k": 3.3,
+     "1-2k": 2.6,
+     "2-4k": -5.2,
+     "4-8k": -14.4
+    },
+    "centroidHz": 554,
+    "bandsRe200": {
+     "200-500": -5.0,
+     "0.5-1k": -4.7,
+     "1-2k": -5.4,
+     "2-4k": -13.2,
+     "4-8k": -22.4
+    },
+    "lfRe200": -0.7,
+    "centroid200Hz": 902,
+    "crest": 21.3,
+    "crest999": 16.6,
+    "nCycles": 165,
+    "marker": "lp+",
+    "jitDet": 13.79,
+    "jitLoc": 15.18,
+    "eJit": 21.2,
+    "controlRpm": 1552,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": -0.5,
+     "200-500": 2.2,
+     "0.5-1k": 4.8,
+     "1-2k": 5.0,
+     "2-4k": -10.0,
+     "4-8k": -8.2
+    },
+    "tiltRms": 6.1,
+    "dBandsReFiring": {
+     "60-200": 0.7,
+     "200-500": 3.4,
+     "0.5-1k": 5.8,
+     "1-2k": 6.2,
+     "2-4k": -8.8,
+     "4-8k": -7.1
+    },
+    "centOct": -0.92,
+    "dBandsRe200": {
+     "200-500": 1.8,
+     "0.5-1k": 4.2,
+     "1-2k": 4.6,
+     "2-4k": -10.4,
+     "4-8k": -8.6
+    },
+    "tiltRms200": 6.7,
+    "dLfRe200": -0.9,
+    "centOct200": -1.14,
+    "d_jitDet": -1.1,
+    "d_eJit": -4.5,
+    "d_crest999": 4.9,
+    "d_crest": 4.3,
+    "score": 17.0
+   }
+  },
+  {
+   "key": "04_tomos_apn6_iUGm-vXl2qs",
+   "item": {
+    "model": "tomos_apn6",
+    "ref": "tomos-apn6",
+    "vid": "iUGm-vXl2qs",
+    "t0": 43.6,
+    "t1": 49.5,
+    "a0": 43.6,
+    "a1": 49.5,
+    "grade": "A",
+    "cond": "idle, original exhaust (A/B half 2)",
+    "kind": "idle",
+    "rpm": 1643,
+    "ex": "tomos_apn6-stock",
+    "lst": "rear",
+    "fpr": 1,
+    "mpr": 1,
+    "exNote": "original Tomos exhaust"
+   },
+   "real": {
+    "rpm": 1641,
+    "fFireHz": 27.35,
+    "bandsReTotal": {
+     "60-200": -2.6,
+     "200-500": -7.6,
+     "0.5-1k": -9.6,
+     "1-2k": -12.0,
+     "2-4k": -11.5,
+     "4-8k": -14.5
+    },
+    "bandsReFiring": {
+     "60-200": 4.5,
+     "200-500": -0.6,
+     "0.5-1k": -2.6,
+     "1-2k": -5.0,
+     "2-4k": -4.5,
+     "4-8k": -7.4
+    },
+    "centroidHz": 645,
+    "bandsRe200": {
+     "200-500": -4.2,
+     "0.5-1k": -6.1,
+     "1-2k": -8.6,
+     "2-4k": -8.1,
+     "4-8k": -11.0
+    },
+    "lfRe200": 0.9,
+    "centroid200Hz": 1291,
+    "crest": 19.4,
+    "crest999": 11.9,
+    "nCycles": 87,
+    "marker": "hfenv",
+    "jitDet": 8.47,
+    "jitLoc": 9.76,
+    "eJit": 24.0,
+    "levelDbfs": -28.8
+   },
+   "model": {
+    "rpm": 1454,
+    "fFireHz": 24.23,
+    "bandsReTotal": {
+     "60-200": -3.4,
+     "200-500": -7.5,
+     "0.5-1k": -7.4,
+     "1-2k": -8.1,
+     "2-4k": -16.0,
+     "4-8k": -25.2
+    },
+    "bandsReFiring": {
+     "60-200": 9.0,
+     "200-500": 5.0,
+     "0.5-1k": 5.0,
+     "1-2k": 4.3,
+     "2-4k": -3.5,
+     "4-8k": -12.8
+    },
+    "centroidHz": 551,
+    "bandsRe200": {
+     "200-500": -4.8,
+     "0.5-1k": -4.8,
+     "1-2k": -5.4,
+     "2-4k": -13.3,
+     "4-8k": -22.6
+    },
+    "lfRe200": -0.8,
+    "centroid200Hz": 889,
+    "crest": 21.2,
+    "crest999": 16.5,
+    "nCycles": 86,
+    "marker": "hfenv",
+    "jitDet": 11.44,
+    "jitLoc": 9.34,
+    "eJit": 21.1,
+    "controlRpm": 1507,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": -0.8,
+     "200-500": 0.1,
+     "0.5-1k": 2.2,
+     "1-2k": 3.9,
+     "2-4k": -4.5,
+     "4-8k": -10.7
+    },
+    "tiltRms": 5.1,
+    "dBandsReFiring": {
+     "60-200": 4.5,
+     "200-500": 5.6,
+     "0.5-1k": 7.6,
+     "1-2k": 9.3,
+     "2-4k": 1.0,
+     "4-8k": -5.4
+    },
+    "centOct": -0.23,
+    "dBandsRe200": {
+     "200-500": -0.6,
+     "0.5-1k": 1.3,
+     "1-2k": 3.2,
+     "2-4k": -5.2,
+     "4-8k": -11.6
+    },
+    "tiltRms200": 5.9,
+    "dLfRe200": -1.7,
+    "centOct200": -0.54,
+    "d_jitDet": 3.0,
+    "d_eJit": -2.9,
+    "d_crest999": 4.6,
+    "d_crest": 1.8,
+    "score": 13.2
+   }
+  },
+  {
+   "key": "05_tomos_apn6_Bt_Sy7ssfyk",
+   "item": {
+    "model": "tomos_apn6",
+    "ref": "tomos-apn6",
+    "vid": "Bt_Sy7ssfyk",
+    "t0": 104,
+    "t1": 118,
+    "a0": 106,
+    "a1": 114,
+    "grade": "A",
+    "cond": "WOT steady, top gear",
+    "kind": "wot",
+    "rpm": 6044,
+    "gear": 4,
+    "spd": 13,
+    "ex": "tomos_apn6-stock",
+    "lst": "rider",
+    "fpr": 1,
+    "mpr": 1,
+    "exNote": "stock engine (Bing 12), exhaust not stated"
+   },
+   "real": {
+    "rpm": 6020,
+    "fFireHz": 100.33,
+    "bandsReTotal": {
+     "60-200": -7.7,
+     "200-500": -4.5,
+     "0.5-1k": -4.2,
+     "1-2k": -11.6,
+     "2-4k": -18.5,
+     "4-8k": -19.7
+    },
+    "bandsReFiring": {
+     "60-200": -3.3,
+     "200-500": -0.2,
+     "0.5-1k": 0.2,
+     "1-2k": -7.3,
+     "2-4k": -14.1,
+     "4-8k": -15.4
+    },
+    "centroidHz": 537,
+    "bandsRe200": {
+     "200-500": -3.7,
+     "0.5-1k": -3.4,
+     "1-2k": -10.8,
+     "2-4k": -17.6,
+     "4-8k": -18.9
+    },
+    "lfRe200": -6.9,
+    "centroid200Hz": 617,
+    "crest": 13.3,
+    "crest999": 10.6,
+    "nCycles": 531,
+    "marker": "lp-",
+    "jitDet": 8.73,
+    "jitLoc": 9.05,
+    "eJit": 19.6,
+    "levelDbfs": -17.7
+   },
+   "model": {
+    "rpm": 6044,
+    "fFireHz": 100.74,
+    "bandsReTotal": {
+     "60-200": -5.3,
+     "200-500": -5.1,
+     "0.5-1k": -5.8,
+     "1-2k": -9.4,
+     "2-4k": -17.5,
+     "4-8k": -38.5
+    },
+    "bandsReFiring": {
+     "60-200": -3.1,
+     "200-500": -2.9,
+     "0.5-1k": -3.6,
+     "1-2k": -7.1,
+     "2-4k": -15.3,
+     "4-8k": -36.3
+    },
+    "centroidHz": 531,
+    "bandsRe200": {
+     "200-500": -3.6,
+     "0.5-1k": -4.3,
+     "1-2k": -7.8,
+     "2-4k": -16.0,
+     "4-8k": -37.0
+    },
+    "lfRe200": -3.7,
+    "centroid200Hz": 712,
+    "crest": 14.0,
+    "crest999": 11.6,
+    "nCycles": 805,
+    "marker": "lp+",
+    "jitDet": 0.43,
+    "jitLoc": 0.57,
+    "eJit": 6.3,
+    "controlRpm": 6044,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 2.4,
+     "200-500": -0.6,
+     "0.5-1k": -1.6,
+     "1-2k": 2.2,
+     "2-4k": 1.0,
+     "4-8k": -18.8
+    },
+    "tiltRms": 7.8,
+    "dBandsReFiring": {
+     "60-200": 0.2,
+     "200-500": -2.7,
+     "0.5-1k": -3.8,
+     "1-2k": 0.2,
+     "2-4k": -1.2,
+     "4-8k": -20.9
+    },
+    "centOct": -0.02,
+    "dBandsRe200": {
+     "200-500": 0.1,
+     "0.5-1k": -0.9,
+     "1-2k": 3.0,
+     "2-4k": 1.6,
+     "4-8k": -18.1
+    },
+    "tiltRms200": 8.2,
+    "dLfRe200": 3.2,
+    "centOct200": 0.21,
+    "d_jitDet": -8.3,
+    "d_eJit": -13.3,
+    "d_crest999": 1.0,
+    "d_crest": 0.7,
+    "score": 15.4
+   }
+  },
+  {
+   "key": "06_tomos_d7_aa75H49PIoM",
+   "item": {
+    "model": "tomos_d7",
+    "ref": "tomos-racers",
+    "vid": "aa75H49PIoM",
+    "t0": 28.2,
+    "t1": 41.2,
+    "a0": 30,
+    "a1": 38,
+    "grade": "A",
+    "cond": "held revs on the pipe (BT 50 proxy)",
+    "kind": "held",
+    "rpm": 7500,
+    "ex": "tomos_d7-chamber",
+    "lst": "rear",
+    "fpr": 1,
+    "mpr": 1,
+    "exNote": "PROXY: Tomos BT 50, home-made chamber, VHST 28 (no D7 recordings on YouTube)"
+   },
+   "real": {
+    "rpm": 7847,
+    "fFireHz": 130.78,
+    "bandsReTotal": {
+     "60-200": -33.2,
+     "200-500": -19.2,
+     "0.5-1k": -0.5,
+     "1-2k": -11.1,
+     "2-4k": -18.5,
+     "4-8k": -27.5
+    },
+    "bandsReFiring": {
+     "60-200": -18.4,
+     "200-500": -4.4,
+     "0.5-1k": 14.3,
+     "1-2k": 3.6,
+     "2-4k": -3.7,
+     "4-8k": -12.7
+    },
+    "centroidHz": 765,
+    "bandsRe200": {
+     "200-500": -19.2,
+     "0.5-1k": -0.5,
+     "1-2k": -11.1,
+     "2-4k": -18.5,
+     "4-8k": -27.5
+    },
+    "lfRe200": -33.1,
+    "centroid200Hz": 765,
+    "crest": 14.3,
+    "crest999": 10.5,
+    "nCycles": 851,
+    "marker": "lp-",
+    "jitDet": 5.77,
+    "jitLoc": 2.77,
+    "eJit": 27.3,
+    "levelDbfs": -11.7
+   },
+   "model": {
+    "rpm": 7501,
+    "fFireHz": 125.01,
+    "bandsReTotal": {
+     "60-200": -20.2,
+     "200-500": -16.0,
+     "0.5-1k": -3.3,
+     "1-2k": -4.5,
+     "2-4k": -9.6,
+     "4-8k": -14.5
+    },
+    "bandsReFiring": {
+     "60-200": -5.9,
+     "200-500": -1.6,
+     "0.5-1k": 11.1,
+     "1-2k": 9.8,
+     "2-4k": 4.8,
+     "4-8k": -0.1
+    },
+    "centroidHz": 1354,
+    "bandsRe200": {
+     "200-500": -15.9,
+     "0.5-1k": -3.3,
+     "1-2k": -4.5,
+     "2-4k": -9.6,
+     "4-8k": -14.5
+    },
+    "lfRe200": -20.2,
+    "centroid200Hz": 1365,
+    "crest": 15.7,
+    "crest999": 15.3,
+    "nCycles": 999,
+    "marker": "lp-",
+    "jitDet": 0.77,
+    "jitLoc": 1.04,
+    "eJit": 1.6,
+    "controlRpm": 7498,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 13.0,
+     "200-500": 3.2,
+     "0.5-1k": -2.8,
+     "1-2k": 6.6,
+     "2-4k": 8.9,
+     "4-8k": 13.0
+    },
+    "tiltRms": 8.9,
+    "dBandsReFiring": {
+     "60-200": 12.5,
+     "200-500": 2.8,
+     "0.5-1k": -3.2,
+     "1-2k": 6.2,
+     "2-4k": 8.5,
+     "4-8k": 12.6
+    },
+    "centOct": 0.82,
+    "dBandsRe200": {
+     "200-500": 3.3,
+     "0.5-1k": -2.8,
+     "1-2k": 6.6,
+     "2-4k": 8.9,
+     "4-8k": 13.0
+    },
+    "tiltRms200": 7.9,
+    "dLfRe200": 12.9,
+    "centOct200": 0.84,
+    "d_jitDet": -5.0,
+    "d_eJit": -25.7,
+    "d_crest999": 4.8,
+    "d_crest": 1.4,
+    "score": 20.4
+   }
+  },
+  {
+   "key": "07_tomos_d7_vVZm9WnL18g",
+   "item": {
+    "model": "tomos_d7",
+    "ref": "tomos-racers",
+    "vid": "vVZm9WnL18g",
+    "t0": 34.1,
+    "t1": 36.3,
+    "a0": 34.1,
+    "a1": 36.3,
+    "grade": "A",
+    "cond": "on the pipe, trackside pass (GP 50 proxy)",
+    "kind": "wot",
+    "rpm": 11580,
+    "gear": 5,
+    "spd": 25,
+    "ex": "tomos_d7-chamber",
+    "lst": "side",
+    "fpr": 1,
+    "mpr": 1,
+    "exNote": "PROXY: Tomos GP 50 racer, racing chamber; Doppler not removed"
+   },
+   "real": {
+    "rpm": 11568,
+    "fFireHz": 192.81,
+    "bandsReTotal": {
+     "60-200": -8.7,
+     "200-500": -7.7,
+     "0.5-1k": -3.8,
+     "1-2k": -6.8,
+     "2-4k": -12.5,
+     "4-8k": -19.0
+    },
+    "bandsReFiring": {
+     "60-200": -6.3,
+     "200-500": -5.3,
+     "0.5-1k": -1.5,
+     "1-2k": -4.4,
+     "2-4k": -10.2,
+     "4-8k": -16.7
+    },
+    "centroidHz": 901,
+    "bandsRe200": {
+     "200-500": -7.0,
+     "0.5-1k": -3.2,
+     "1-2k": -6.1,
+     "2-4k": -11.9,
+     "4-8k": -18.4
+    },
+    "lfRe200": -8.0,
+    "centroid200Hz": 1022,
+    "crest": 11.4,
+    "crest999": 10.9,
+    "nCycles": 257,
+    "marker": "hfenv",
+    "jitDet": 5.21,
+    "jitLoc": 5.9,
+    "eJit": 24.6,
+    "levelDbfs": -7.6
+   },
+   "model": {
+    "rpm": 11581,
+    "fFireHz": 193.01,
+    "bandsReTotal": {
+     "60-200": -12.1,
+     "200-500": -9.5,
+     "0.5-1k": -2.5,
+     "1-2k": -6.9,
+     "2-4k": -13.3,
+     "4-8k": -19.8
+    },
+    "bandsReFiring": {
+     "60-200": -8.6,
+     "200-500": -6.0,
+     "0.5-1k": 1.0,
+     "1-2k": -3.4,
+     "2-4k": -9.8,
+     "4-8k": -16.3
+    },
+    "centroidHz": 1008,
+    "bandsRe200": {
+     "200-500": -9.2,
+     "0.5-1k": -2.2,
+     "1-2k": -6.6,
+     "2-4k": -13.0,
+     "4-8k": -19.5
+    },
+    "lfRe200": -11.8,
+    "centroid200Hz": 1062,
+    "crest": 10.4,
+    "crest999": 10.1,
+    "nCycles": 578,
+    "marker": "lp-",
+    "jitDet": 0.49,
+    "jitLoc": 0.67,
+    "eJit": 2.2,
+    "controlRpm": 11580,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": -3.4,
+     "200-500": -1.8,
+     "0.5-1k": 1.3,
+     "1-2k": -0.1,
+     "2-4k": -0.8,
+     "4-8k": -0.8
+    },
+    "tiltRms": 1.7,
+    "dBandsReFiring": {
+     "60-200": -2.3,
+     "200-500": -0.7,
+     "0.5-1k": 2.5,
+     "1-2k": 1.0,
+     "2-4k": 0.4,
+     "4-8k": 0.4
+    },
+    "centOct": 0.16,
+    "dBandsRe200": {
+     "200-500": -2.2,
+     "0.5-1k": 1.0,
+     "1-2k": -0.5,
+     "2-4k": -1.1,
+     "4-8k": -1.1
+    },
+    "tiltRms200": 1.3,
+    "dLfRe200": -3.8,
+    "centOct200": 0.06,
+    "d_jitDet": -4.7,
+    "d_eJit": -22.4,
+    "d_crest999": -0.8,
+    "d_crest": -1.0,
+    "score": 6.7
+   }
+  },
+  {
+   "key": "08_xr650r__tcog5tEbO8",
+   "item": {
+    "model": "xr650r",
+    "ref": "xr650r",
+    "vid": "_tcog5tEbO8",
+    "t0": 10.8,
+    "t1": 15.0,
+    "a0": 10.8,
+    "a1": 15.0,
+    "grade": "A",
+    "cond": "warm idle",
+    "kind": "idle",
+    "rpm": 1810,
+    "ex": "xr650r-stock-uncorked",
+    "lst": "exhaust",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock silencer, uncorked"
+   },
+   "real": {
+    "rpm": 1810,
+    "fFireHz": 15.08,
+    "bandsReTotal": {
+     "60-200": -2.4,
+     "200-500": -5.3,
+     "0.5-1k": -12.3,
+     "1-2k": -12.2,
+     "2-4k": -24.0,
+     "4-8k": -27.1
+    },
+    "bandsReFiring": {
+     "60-200": 6.3,
+     "200-500": 3.4,
+     "0.5-1k": -3.6,
+     "1-2k": -3.5,
+     "2-4k": -15.3,
+     "4-8k": -18.5
+    },
+    "centroidHz": 278,
+    "bandsRe200": {
+     "200-500": -1.5,
+     "0.5-1k": -8.5,
+     "1-2k": -8.4,
+     "2-4k": -20.3,
+     "4-8k": -23.4
+    },
+    "lfRe200": 1.3,
+    "centroid200Hz": 531,
+    "crest": 14.7,
+    "crest999": 13.1,
+    "nCycles": 63,
+    "marker": "hfenv",
+    "jitDet": 2.1,
+    "jitLoc": 1.84,
+    "eJit": 14.0,
+    "levelDbfs": -19.0
+   },
+   "model": {
+    "rpm": 1468,
+    "fFireHz": 12.24,
+    "bandsReTotal": {
+     "60-200": -0.4,
+     "200-500": -10.6,
+     "0.5-1k": -26.1,
+     "1-2k": -28.9,
+     "2-4k": -35.1,
+     "4-8k": -34.9
+    },
+    "bandsReFiring": {
+     "60-200": 1.9,
+     "200-500": -8.3,
+     "0.5-1k": -23.7,
+     "1-2k": -26.5,
+     "2-4k": -32.8,
+     "4-8k": -32.6
+    },
+    "centroidHz": 106,
+    "bandsRe200": {
+     "200-500": -0.2,
+     "0.5-1k": -15.7,
+     "1-2k": -18.4,
+     "2-4k": -24.7,
+     "4-8k": -24.5
+    },
+    "lfRe200": 10.0,
+    "centroid200Hz": 303,
+    "crest": 13.5,
+    "crest999": 12.1,
+    "nCycles": 51,
+    "marker": "lp-",
+    "jitDet": 3.99,
+    "jitLoc": 2.52,
+    "eJit": 9.4,
+    "controlRpm": 1476,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 2.0,
+     "200-500": -5.3,
+     "0.5-1k": -13.8,
+     "1-2k": -16.7,
+     "2-4k": -11.1,
+     "4-8k": -7.8
+    },
+    "tiltRms": 10.7,
+    "dBandsReFiring": {
+     "60-200": -4.4,
+     "200-500": -11.7,
+     "0.5-1k": -20.1,
+     "1-2k": -23.0,
+     "2-4k": -17.5,
+     "4-8k": -14.1
+    },
+    "centOct": -1.39,
+    "dBandsRe200": {
+     "200-500": 1.3,
+     "0.5-1k": -7.2,
+     "1-2k": -10.0,
+     "2-4k": -4.4,
+     "4-8k": -1.1
+    },
+    "tiltRms200": 5.9,
+    "dLfRe200": 8.7,
+    "centOct200": -0.81,
+    "d_jitDet": 1.9,
+    "d_eJit": -4.6,
+    "d_crest999": -1.0,
+    "d_crest": -1.2,
+    "score": 12.7
+   }
+  },
+  {
+   "key": "09_xr650r_MqazPrSxRjw",
+   "item": {
+    "model": "xr650r",
+    "ref": "xr650r",
+    "vid": "MqazPrSxRjw",
+    "t0": 99.5,
+    "t1": 107.5,
+    "a0": 99.5,
+    "a1": 107.5,
+    "grade": "A",
+    "cond": "warm idle",
+    "kind": "idle",
+    "rpm": 1511,
+    "ex": "xr650r-stock",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock silencer, custom head pipe"
+   },
+   "real": {
+    "rpm": 1511,
+    "fFireHz": 12.59,
+    "bandsReTotal": {
+     "60-200": -1.2,
+     "200-500": -9.6,
+     "0.5-1k": -17.2,
+     "1-2k": -14.3,
+     "2-4k": -15.6,
+     "4-8k": -13.7
+    },
+    "bandsReFiring": {
+     "60-200": 17.0,
+     "200-500": 8.5,
+     "0.5-1k": 0.9,
+     "1-2k": 3.8,
+     "2-4k": 2.5,
+     "4-8k": 4.4
+    },
+    "centroidHz": 480,
+    "bandsRe200": {
+     "200-500": -3.3,
+     "0.5-1k": -10.9,
+     "1-2k": -8.0,
+     "2-4k": -9.3,
+     "4-8k": -7.4
+    },
+    "lfRe200": 5.1,
+    "centroid200Hz": 1698,
+    "crest": 13.6,
+    "crest999": 10.8,
+    "nCycles": 97,
+    "marker": "lp-",
+    "jitDet": 3.48,
+    "jitLoc": 3.4,
+    "eJit": 3.7,
+    "levelDbfs": -28.0
+   },
+   "model": {
+    "rpm": 1474,
+    "fFireHz": 12.29,
+    "bandsReTotal": {
+     "60-200": -1.2,
+     "200-500": -8.8,
+     "0.5-1k": -15.4,
+     "1-2k": -13.7,
+     "2-4k": -15.0,
+     "4-8k": -21.0
+    },
+    "bandsReFiring": {
+     "60-200": 0.3,
+     "200-500": -7.3,
+     "0.5-1k": -13.9,
+     "1-2k": -12.1,
+     "2-4k": -13.5,
+     "4-8k": -19.4
+    },
+    "centroidHz": 325,
+    "bandsRe200": {
+     "200-500": -2.7,
+     "0.5-1k": -9.3,
+     "1-2k": -7.5,
+     "2-4k": -8.9,
+     "4-8k": -14.8
+    },
+    "lfRe200": 4.9,
+    "centroid200Hz": 1016,
+    "crest": 15.0,
+    "crest999": 13.4,
+    "nCycles": 96,
+    "marker": "lp-",
+    "jitDet": 4.32,
+    "jitLoc": 2.53,
+    "eJit": 6.9,
+    "controlRpm": 1441,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 0.0,
+     "200-500": 0.8,
+     "0.5-1k": 1.8,
+     "1-2k": 0.6,
+     "2-4k": 0.6,
+     "4-8k": -7.3
+    },
+    "tiltRms": 3.1,
+    "dBandsReFiring": {
+     "60-200": -16.7,
+     "200-500": -15.8,
+     "0.5-1k": -14.8,
+     "1-2k": -15.9,
+     "2-4k": -16.0,
+     "4-8k": -23.8
+    },
+    "centOct": -0.56,
+    "dBandsRe200": {
+     "200-500": 0.6,
+     "0.5-1k": 1.6,
+     "1-2k": 0.5,
+     "2-4k": 0.4,
+     "4-8k": -7.4
+    },
+    "tiltRms200": 3.4,
+    "dLfRe200": -0.2,
+    "centOct200": -0.74,
+    "d_jitDet": 0.8,
+    "d_eJit": 3.2,
+    "d_crest999": 2.6,
+    "d_crest": 1.4,
+    "score": 9.9
+   }
+  },
+  {
+   "key": "10_xr650r_ioVuzwkp48Q",
+   "item": {
+    "model": "xr650r",
+    "ref": "xr650r",
+    "vid": "ioVuzwkp48Q",
+    "t0": 140.5,
+    "t1": 146.5,
+    "a0": 140.5,
+    "a1": 146.5,
+    "grade": "B",
+    "cond": "onboard steady cruise",
+    "kind": "cruise",
+    "rpm": 3760,
+    "thr": 0.35,
+    "load": 0.35,
+    "gear": 4,
+    "spd": 22,
+    "ex": "xr650r-stock-uncorked",
+    "lst": "onboard",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock uncorked; camera has a strong limiter"
+   },
+   "real": {
+    "rpm": 3759,
+    "fFireHz": 31.33,
+    "bandsReTotal": {
+     "60-200": -6.1,
+     "200-500": -1.3,
+     "0.5-1k": -21.6,
+     "1-2k": -24.7,
+     "2-4k": -34.0,
+     "4-8k": -40.0
+    },
+    "bandsReFiring": {
+     "60-200": 2.1,
+     "200-500": 6.9,
+     "0.5-1k": -13.5,
+     "1-2k": -16.6,
+     "2-4k": -25.8,
+     "4-8k": -31.9
+    },
+    "centroidHz": 246,
+    "bandsRe200": {
+     "200-500": -0.1,
+     "0.5-1k": -20.4,
+     "1-2k": -23.5,
+     "2-4k": -32.7,
+     "4-8k": -38.8
+    },
+    "lfRe200": -4.8,
+    "centroid200Hz": 288,
+    "crest": 10.2,
+    "crest999": 9.7,
+    "nCycles": 189,
+    "marker": "hfenv",
+    "jitDet": 3.16,
+    "jitLoc": 2.92,
+    "eJit": 7.6,
+    "levelDbfs": -11.6
+   },
+   "model": {
+    "rpm": 3760,
+    "fFireHz": 31.34,
+    "bandsReTotal": {
+     "60-200": -1.0,
+     "200-500": -7.8,
+     "0.5-1k": -21.0,
+     "1-2k": -23.0,
+     "2-4k": -25.2,
+     "4-8k": -17.8
+    },
+    "bandsReFiring": {
+     "60-200": 0.8,
+     "200-500": -6.1,
+     "0.5-1k": -19.2,
+     "1-2k": -21.3,
+     "2-4k": -23.4,
+     "4-8k": -16.0
+    },
+    "centroidHz": 246,
+    "bandsRe200": {
+     "200-500": -0.8,
+     "0.5-1k": -13.9,
+     "1-2k": -16.0,
+     "2-4k": -18.1,
+     "4-8k": -10.7
+    },
+    "lfRe200": 6.1,
+    "centroid200Hz": 783,
+    "crest": 13.6,
+    "crest999": 11.7,
+    "nCycles": 188,
+    "marker": "lp-",
+    "jitDet": 0.58,
+    "jitLoc": 0.13,
+    "eJit": 3.2,
+    "controlRpm": 3760,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 5.1,
+     "200-500": -6.5,
+     "0.5-1k": 0.6,
+     "1-2k": 1.7,
+     "2-4k": 8.8,
+     "4-8k": 22.2
+    },
+    "tiltRms": 10.3,
+    "dBandsReFiring": {
+     "60-200": -1.3,
+     "200-500": -13.0,
+     "0.5-1k": -5.7,
+     "1-2k": -4.7,
+     "2-4k": 2.4,
+     "4-8k": 15.9
+    },
+    "centOct": 0.0,
+    "dBandsRe200": {
+     "200-500": -0.7,
+     "0.5-1k": 6.5,
+     "1-2k": 7.5,
+     "2-4k": 14.6,
+     "4-8k": 28.1
+    },
+    "tiltRms200": 14.8,
+    "dLfRe200": 10.9,
+    "centOct200": 1.44,
+    "d_jitDet": -2.6,
+    "d_eJit": -4.4,
+    "d_crest999": 2.0,
+    "d_crest": 3.4,
+    "score": 26.2
+   }
+  },
+  {
+   "key": "11_xr650l_bbxQ4EIdm38",
+   "item": {
+    "model": "xr650l",
+    "ref": "xr650l",
+    "vid": "bbxQ4EIdm38",
+    "t0": 59.5,
+    "t1": 70,
+    "a0": 60,
+    "a1": 70,
+    "grade": "A",
+    "cond": "warm idle",
+    "kind": "idle",
+    "rpm": 1258,
+    "ex": "xr650l-stock",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock muffler"
+   },
+   "real": {
+    "rpm": 1258,
+    "fFireHz": 10.48,
+    "bandsReTotal": {
+     "60-200": -2.0,
+     "200-500": -7.3,
+     "0.5-1k": -11.6,
+     "1-2k": -12.6,
+     "2-4k": -13.2,
+     "4-8k": -19.6
+    },
+    "bandsReFiring": {
+     "60-200": 5.5,
+     "200-500": 0.2,
+     "0.5-1k": -4.1,
+     "1-2k": -5.1,
+     "2-4k": -5.7,
+     "4-8k": -12.0
+    },
+    "centroidHz": 434,
+    "bandsRe200": {
+     "200-500": -3.0,
+     "0.5-1k": -7.3,
+     "1-2k": -8.3,
+     "2-4k": -8.9,
+     "4-8k": -15.2
+    },
+    "lfRe200": 2.3,
+    "centroid200Hz": 984,
+    "crest": 14.8,
+    "crest999": 11.4,
+    "nCycles": 100,
+    "marker": "lp-",
+    "jitDet": 5.67,
+    "jitLoc": 2.65,
+    "eJit": 14.3,
+    "levelDbfs": -16.2
+   },
+   "model": {
+    "rpm": 1318,
+    "fFireHz": 10.99,
+    "bandsReTotal": {
+     "60-200": -0.5,
+     "200-500": -13.8,
+     "0.5-1k": -15.4,
+     "1-2k": -15.9,
+     "2-4k": -19.0,
+     "4-8k": -25.7
+    },
+    "bandsReFiring": {
+     "60-200": 6.4,
+     "200-500": -6.9,
+     "0.5-1k": -8.5,
+     "1-2k": -9.0,
+     "2-4k": -12.1,
+     "4-8k": -18.8
+    },
+    "centroidHz": 209,
+    "bandsRe200": {
+     "200-500": -4.3,
+     "0.5-1k": -5.9,
+     "1-2k": -6.4,
+     "2-4k": -9.4,
+     "4-8k": -16.2
+    },
+    "lfRe200": 9.0,
+    "centroid200Hz": 1061,
+    "crest": 12.4,
+    "crest999": 11.2,
+    "nCycles": 86,
+    "marker": "lp-",
+    "jitDet": 2.87,
+    "jitLoc": 1.62,
+    "eJit": 5.1,
+    "controlRpm": 1313,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 1.5,
+     "200-500": -6.5,
+     "0.5-1k": -3.8,
+     "1-2k": -3.3,
+     "2-4k": -5.8,
+     "4-8k": -6.1
+    },
+    "tiltRms": 4.8,
+    "dBandsReFiring": {
+     "60-200": 0.9,
+     "200-500": -7.1,
+     "0.5-1k": -4.4,
+     "1-2k": -3.9,
+     "2-4k": -6.4,
+     "4-8k": -6.8
+    },
+    "centOct": -1.05,
+    "dBandsRe200": {
+     "200-500": -1.3,
+     "0.5-1k": 1.4,
+     "1-2k": 1.9,
+     "2-4k": -0.5,
+     "4-8k": -1.0
+    },
+    "tiltRms200": 1.3,
+    "dLfRe200": 6.7,
+    "centOct200": 0.11,
+    "d_jitDet": -2.8,
+    "d_eJit": -9.2,
+    "d_crest999": -0.2,
+    "d_crest": -2.4,
+    "score": 4.4
+   }
+  },
+  {
+   "key": "12_xr650l_xT-QeX5lLBM",
+   "item": {
+    "model": "xr650l",
+    "ref": "xr650l",
+    "vid": "xT-QeX5lLBM",
+    "t0": 41.5,
+    "t1": 49.5,
+    "a0": 41.5,
+    "a1": 49.5,
+    "grade": "A",
+    "cond": "idle (steadiest 8 s)",
+    "kind": "idle",
+    "rpm": 1690,
+    "ex": "xr650l-stock",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock 2020"
+   },
+   "real": {
+    "rpm": 1690,
+    "fFireHz": 14.08,
+    "bandsReTotal": {
+     "60-200": -2.7,
+     "200-500": -4.9,
+     "0.5-1k": -16.7,
+     "1-2k": -11.7,
+     "2-4k": -13.3,
+     "4-8k": -23.4
+    },
+    "bandsReFiring": {
+     "60-200": 15.9,
+     "200-500": 13.7,
+     "0.5-1k": 1.9,
+     "1-2k": 6.9,
+     "2-4k": 5.3,
+     "4-8k": -4.8
+    },
+    "centroidHz": 410,
+    "bandsRe200": {
+     "200-500": -1.6,
+     "0.5-1k": -13.4,
+     "1-2k": -8.3,
+     "2-4k": -9.9,
+     "4-8k": -20.1
+    },
+    "lfRe200": 0.6,
+    "centroid200Hz": 749,
+    "crest": 14.6,
+    "crest999": 13.0,
+    "nCycles": 112,
+    "marker": "hfenv",
+    "jitDet": 1.53,
+    "jitLoc": 1.44,
+    "eJit": 9.9,
+    "levelDbfs": -14.2
+   },
+   "model": {
+    "rpm": 1318,
+    "fFireHz": 10.99,
+    "bandsReTotal": {
+     "60-200": -0.5,
+     "200-500": -13.8,
+     "0.5-1k": -15.4,
+     "1-2k": -15.9,
+     "2-4k": -19.0,
+     "4-8k": -25.7
+    },
+    "bandsReFiring": {
+     "60-200": 6.4,
+     "200-500": -6.9,
+     "0.5-1k": -8.5,
+     "1-2k": -9.0,
+     "2-4k": -12.1,
+     "4-8k": -18.8
+    },
+    "centroidHz": 209,
+    "bandsRe200": {
+     "200-500": -4.3,
+     "0.5-1k": -5.9,
+     "1-2k": -6.4,
+     "2-4k": -9.4,
+     "4-8k": -16.2
+    },
+    "lfRe200": 9.0,
+    "centroid200Hz": 1061,
+    "crest": 12.4,
+    "crest999": 11.2,
+    "nCycles": 86,
+    "marker": "lp-",
+    "jitDet": 2.87,
+    "jitLoc": 1.62,
+    "eJit": 5.1,
+    "controlRpm": 1313,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 2.2,
+     "200-500": -8.9,
+     "0.5-1k": 1.3,
+     "1-2k": -4.2,
+     "2-4k": -5.7,
+     "4-8k": -2.3
+    },
+    "tiltRms": 4.9,
+    "dBandsReFiring": {
+     "60-200": -9.5,
+     "200-500": -20.6,
+     "0.5-1k": -10.4,
+     "1-2k": -15.9,
+     "2-4k": -17.4,
+     "4-8k": -14.0
+    },
+    "centOct": -0.97,
+    "dBandsRe200": {
+     "200-500": -2.7,
+     "0.5-1k": 7.5,
+     "1-2k": 1.9,
+     "2-4k": 0.5,
+     "4-8k": 3.9
+    },
+    "tiltRms200": 4.1,
+    "dLfRe200": 8.4,
+    "centOct200": 0.5,
+    "d_jitDet": 1.3,
+    "d_eJit": -4.8,
+    "d_crest999": -1.8,
+    "d_crest": -2.2,
+    "score": 9.1
+   }
+  },
+  {
+   "key": "13_xr650l_MCF5o5VCPpU",
+   "item": {
+    "model": "xr650l",
+    "ref": "xr650l",
+    "vid": "MCF5o5VCPpU",
+    "t0": 61,
+    "t1": 69,
+    "a0": 61,
+    "a1": 69,
+    "grade": "A",
+    "cond": "onboard steady cruise",
+    "kind": "cruise",
+    "rpm": 5707,
+    "thr": 0.5,
+    "load": 0.5,
+    "gear": 5,
+    "spd": 28,
+    "ex": "xr650l-stock",
+    "lst": "rider",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "presumed stock"
+   },
+   "real": {
+    "rpm": 5707,
+    "fFireHz": 47.56,
+    "bandsReTotal": {
+     "60-200": -7.8,
+     "200-500": -1.1,
+     "0.5-1k": -12.2,
+     "1-2k": -28.7,
+     "2-4k": -37.5,
+     "4-8k": -44.3
+    },
+    "bandsReFiring": {
+     "60-200": 0.7,
+     "200-500": 7.4,
+     "0.5-1k": -3.8,
+     "1-2k": -20.2,
+     "2-4k": -29.0,
+     "4-8k": -35.8
+    },
+    "centroidHz": 306,
+    "bandsRe200": {
+     "200-500": -0.3,
+     "0.5-1k": -11.5,
+     "1-2k": -27.9,
+     "2-4k": -36.7,
+     "4-8k": -43.5
+    },
+    "lfRe200": -7.1,
+    "centroid200Hz": 338,
+    "crest": 11.1,
+    "crest999": 9.7,
+    "nCycles": 355,
+    "marker": "hfenv",
+    "jitDet": 10.62,
+    "jitLoc": 13.43,
+    "eJit": 12.2,
+    "levelDbfs": -24.7
+   },
+   "model": {
+    "rpm": 5707,
+    "fFireHz": 47.56,
+    "bandsReTotal": {
+     "60-200": -1.4,
+     "200-500": -7.7,
+     "0.5-1k": -11.9,
+     "1-2k": -14.4,
+     "2-4k": -19.5,
+     "4-8k": -34.5
+    },
+    "bandsReFiring": {
+     "60-200": -0.6,
+     "200-500": -6.9,
+     "0.5-1k": -11.1,
+     "1-2k": -13.5,
+     "2-4k": -18.7,
+     "4-8k": -33.7
+    },
+    "centroidHz": 267,
+    "bandsRe200": {
+     "200-500": -2.2,
+     "0.5-1k": -6.4,
+     "1-2k": -8.9,
+     "2-4k": -14.0,
+     "4-8k": -29.0
+    },
+    "lfRe200": 4.1,
+    "centroid200Hz": 656,
+    "crest": 9.9,
+    "crest999": 9.3,
+    "nCycles": 379,
+    "marker": "lp-",
+    "jitDet": 0.11,
+    "jitLoc": 0.15,
+    "eJit": 5.6,
+    "controlRpm": 5707,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 6.4,
+     "200-500": -6.6,
+     "0.5-1k": 0.3,
+     "1-2k": 14.3,
+     "2-4k": 18.0,
+     "4-8k": 9.8
+    },
+    "tiltRms": 10.9,
+    "dBandsReFiring": {
+     "60-200": -1.3,
+     "200-500": -14.3,
+     "0.5-1k": -7.3,
+     "1-2k": 6.7,
+     "2-4k": 10.3,
+     "4-8k": 2.1
+    },
+    "centOct": -0.2,
+    "dBandsRe200": {
+     "200-500": -1.9,
+     "0.5-1k": 5.1,
+     "1-2k": 19.0,
+     "2-4k": 22.7,
+     "4-8k": 14.5
+    },
+    "tiltRms200": 14.9,
+    "dLfRe200": 11.2,
+    "centOct200": 0.96,
+    "d_jitDet": -10.5,
+    "d_eJit": -6.6,
+    "d_crest999": -0.4,
+    "d_crest": -1.2,
+    "score": 26.8
+   }
+  },
+  {
+   "key": "14_nx650_2LFxktvqsMU",
+   "item": {
+    "model": "nx650",
+    "ref": "nx650",
+    "vid": "2LFxktvqsMU",
+    "t0": 88,
+    "t1": 122,
+    "a0": 95,
+    "a1": 105,
+    "grade": "A",
+    "cond": "warm idle",
+    "kind": "idle",
+    "rpm": 1266,
+    "ex": "nx650-stock",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock 2-into-2"
+   },
+   "real": {
+    "rpm": 1261,
+    "fFireHz": 10.51,
+    "bandsReTotal": {
+     "60-200": -0.3,
+     "200-500": -14.6,
+     "0.5-1k": -17.8,
+     "1-2k": -25.5,
+     "2-4k": -30.5,
+     "4-8k": -30.4
+    },
+    "bandsReFiring": {
+     "60-200": 13.9,
+     "200-500": -0.5,
+     "0.5-1k": -3.6,
+     "1-2k": -11.3,
+     "2-4k": -16.3,
+     "4-8k": -16.3
+    },
+    "centroidHz": 117,
+    "bandsRe200": {
+     "200-500": -2.1,
+     "0.5-1k": -5.2,
+     "1-2k": -13.0,
+     "2-4k": -17.9,
+     "4-8k": -17.9
+    },
+    "lfRe200": 12.3,
+    "centroid200Hz": 613,
+    "crest": 13.5,
+    "crest999": 11.9,
+    "nCycles": 103,
+    "marker": "lp+",
+    "jitDet": 3.17,
+    "jitLoc": 2.08,
+    "eJit": 17.5,
+    "levelDbfs": -10.0
+   },
+   "model": {
+    "rpm": 1305,
+    "fFireHz": 10.87,
+    "bandsReTotal": {
+     "60-200": -0.9,
+     "200-500": -9.6,
+     "0.5-1k": -14.9,
+     "1-2k": -15.5,
+     "2-4k": -18.9,
+     "4-8k": -25.6
+    },
+    "bandsReFiring": {
+     "60-200": 5.4,
+     "200-500": -3.3,
+     "0.5-1k": -8.7,
+     "1-2k": -9.2,
+     "2-4k": -12.6,
+     "4-8k": -19.3
+    },
+    "centroidHz": 230,
+    "bandsRe200": {
+     "200-500": -2.3,
+     "0.5-1k": -7.7,
+     "1-2k": -8.2,
+     "2-4k": -11.6,
+     "4-8k": -18.3
+    },
+    "lfRe200": 6.4,
+    "centroid200Hz": 757,
+    "crest": 11.9,
+    "crest999": 10.8,
+    "nCycles": 86,
+    "marker": "lp-",
+    "jitDet": 2.63,
+    "jitLoc": 1.59,
+    "eJit": 4.4,
+    "controlRpm": 1306,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": -0.6,
+     "200-500": 5.0,
+     "0.5-1k": 2.9,
+     "1-2k": 10.0,
+     "2-4k": 11.6,
+     "4-8k": 4.8
+    },
+    "tiltRms": 7.0,
+    "dBandsReFiring": {
+     "60-200": -8.5,
+     "200-500": -2.8,
+     "0.5-1k": -5.1,
+     "1-2k": 2.1,
+     "2-4k": 3.7,
+     "4-8k": -3.0
+    },
+    "centOct": 0.98,
+    "dBandsRe200": {
+     "200-500": -0.2,
+     "0.5-1k": -2.5,
+     "1-2k": 4.8,
+     "2-4k": 6.3,
+     "4-8k": -0.4
+    },
+    "tiltRms200": 3.7,
+    "dLfRe200": -5.9,
+    "centOct200": 0.3,
+    "d_jitDet": -0.5,
+    "d_eJit": -13.1,
+    "d_crest999": -1.1,
+    "d_crest": -1.6,
+    "score": 7.6
+   }
+  },
+  {
+   "key": "15_nx650_6rLUSoyuYtM",
+   "item": {
+    "model": "nx650",
+    "ref": "nx650",
+    "vid": "6rLUSoyuYtM",
+    "t0": 14,
+    "t1": 29,
+    "a0": 16,
+    "a1": 26,
+    "grade": "A",
+    "cond": "warm idle",
+    "kind": "idle",
+    "rpm": 1329,
+    "ex": "nx650-stock",
+    "lst": "exhaust",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock 2-into-2"
+   },
+   "real": {
+    "rpm": 1329,
+    "fFireHz": 11.07,
+    "bandsReTotal": {
+     "60-200": -1.5,
+     "200-500": -7.7,
+     "0.5-1k": -11.2,
+     "1-2k": -18.2,
+     "2-4k": -18.0,
+     "4-8k": -20.6
+    },
+    "bandsReFiring": {
+     "60-200": 11.7,
+     "200-500": 5.4,
+     "0.5-1k": 2.0,
+     "1-2k": -5.1,
+     "2-4k": -4.9,
+     "4-8k": -7.5
+    },
+    "centroidHz": 282,
+    "bandsRe200": {
+     "200-500": -2.3,
+     "0.5-1k": -5.7,
+     "1-2k": -12.7,
+     "2-4k": -12.5,
+     "4-8k": -15.1
+    },
+    "lfRe200": 4.0,
+    "centroid200Hz": 769,
+    "crest": 19.5,
+    "crest999": 13.5,
+    "nCycles": 108,
+    "marker": "lp-",
+    "jitDet": 4.55,
+    "jitLoc": 3.35,
+    "eJit": 30.1,
+    "levelDbfs": -17.6
+   },
+   "model": {
+    "rpm": 1304,
+    "fFireHz": 10.87,
+    "bandsReTotal": {
+     "60-200": -0.4,
+     "200-500": -12.1,
+     "0.5-1k": -19.5,
+     "1-2k": -22.9,
+     "2-4k": -29.9,
+     "4-8k": -31.0
+    },
+    "bandsReFiring": {
+     "60-200": 4.7,
+     "200-500": -7.0,
+     "0.5-1k": -14.4,
+     "1-2k": -17.9,
+     "2-4k": -24.9,
+     "4-8k": -25.9
+    },
+    "centroidHz": 135,
+    "bandsRe200": {
+     "200-500": -1.1,
+     "0.5-1k": -8.5,
+     "1-2k": -12.0,
+     "2-4k": -19.0,
+     "4-8k": -20.0
+    },
+    "lfRe200": 10.6,
+    "centroid200Hz": 465,
+    "crest": 10.7,
+    "crest999": 10.0,
+    "nCycles": 86,
+    "marker": "lp-",
+    "jitDet": 2.67,
+    "jitLoc": 1.61,
+    "eJit": 4.9,
+    "controlRpm": 1306,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 1.1,
+     "200-500": -4.4,
+     "0.5-1k": -8.3,
+     "1-2k": -4.7,
+     "2-4k": -11.9,
+     "4-8k": -10.4
+    },
+    "tiltRms": 7.8,
+    "dBandsReFiring": {
+     "60-200": -7.0,
+     "200-500": -12.4,
+     "0.5-1k": -16.4,
+     "1-2k": -12.8,
+     "2-4k": -20.0,
+     "4-8k": -18.4
+    },
+    "centOct": -1.06,
+    "dBandsRe200": {
+     "200-500": 1.2,
+     "0.5-1k": -2.8,
+     "1-2k": 0.7,
+     "2-4k": -6.5,
+     "4-8k": -4.9
+    },
+    "tiltRms200": 3.9,
+    "dLfRe200": 6.6,
+    "centOct200": -0.73,
+    "d_jitDet": -1.9,
+    "d_eJit": -25.2,
+    "d_crest999": -3.5,
+    "d_crest": -8.8,
+    "score": 13.5
+   }
+  },
+  {
+   "key": "16_nx650_Cjz5XyHzDkY",
+   "item": {
+    "model": "nx650",
+    "ref": "nx650",
+    "vid": "Cjz5XyHzDkY",
+    "t0": 0,
+    "t1": 9.5,
+    "a0": 2,
+    "a1": 8,
+    "grade": "B",
+    "cond": "riding near the mic",
+    "kind": "cruise",
+    "rpm": 4500,
+    "thr": 0.4,
+    "load": 0.4,
+    "gear": 2,
+    "spd": 10,
+    "ex": "nx650-stock",
+    "lst": "side",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock"
+   },
+   "real": {
+    "rpm": 4411,
+    "fFireHz": 36.76,
+    "bandsReTotal": {
+     "60-200": -7.2,
+     "200-500": -3.7,
+     "0.5-1k": -6.0,
+     "1-2k": -10.0,
+     "2-4k": -15.4,
+     "4-8k": -23.5
+    },
+    "bandsReFiring": {
+     "60-200": 2.0,
+     "200-500": 5.4,
+     "0.5-1k": 3.2,
+     "1-2k": -0.8,
+     "2-4k": -6.2,
+     "4-8k": -14.3
+    },
+    "centroidHz": 566,
+    "bandsRe200": {
+     "200-500": -2.8,
+     "0.5-1k": -5.1,
+     "1-2k": -9.1,
+     "2-4k": -14.4,
+     "4-8k": -22.5
+    },
+    "lfRe200": -6.2,
+    "centroid200Hz": 670,
+    "crest": 15.1,
+    "crest999": 14.2,
+    "nCycles": 102,
+    "marker": "lp+",
+    "jitDet": 7.9,
+    "jitLoc": 2.42,
+    "eJit": 151.3,
+    "levelDbfs": -11.7
+   },
+   "model": {
+    "rpm": 4500,
+    "fFireHz": 37.5,
+    "bandsReTotal": {
+     "60-200": -0.5,
+     "200-500": -13.7,
+     "0.5-1k": -15.6,
+     "1-2k": -16.1,
+     "2-4k": -19.2,
+     "4-8k": -25.2
+    },
+    "bandsReFiring": {
+     "60-200": -0.4,
+     "200-500": -13.6,
+     "0.5-1k": -15.5,
+     "1-2k": -16.0,
+     "2-4k": -19.1,
+     "4-8k": -25.2
+    },
+    "centroidHz": 228,
+    "bandsRe200": {
+     "200-500": -4.1,
+     "0.5-1k": -6.0,
+     "1-2k": -6.5,
+     "2-4k": -9.6,
+     "4-8k": -15.7
+    },
+    "lfRe200": 9.1,
+    "centroid200Hz": 1032,
+    "crest": 8.7,
+    "crest999": 8.0,
+    "nCycles": 224,
+    "marker": "lp+",
+    "jitDet": 0.03,
+    "jitLoc": 0.01,
+    "eJit": 7.2,
+    "controlRpm": 4500,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 6.7,
+     "200-500": -10.0,
+     "0.5-1k": -9.6,
+     "1-2k": -6.1,
+     "2-4k": -3.8,
+     "4-8k": -1.7
+    },
+    "tiltRms": 7.0,
+    "dBandsReFiring": {
+     "60-200": -2.4,
+     "200-500": -19.0,
+     "0.5-1k": -18.7,
+     "1-2k": -15.2,
+     "2-4k": -12.9,
+     "4-8k": -10.9
+    },
+    "centOct": -1.31,
+    "dBandsRe200": {
+     "200-500": -1.3,
+     "0.5-1k": -0.9,
+     "1-2k": 2.6,
+     "2-4k": 4.8,
+     "4-8k": 6.8
+    },
+    "tiltRms200": 4.0,
+    "dLfRe200": 15.3,
+    "centOct200": 0.62,
+    "d_jitDet": -7.9,
+    "d_eJit": -144.1,
+    "d_crest999": -6.2,
+    "d_crest": -6.4,
+    "score": 17.8
+   }
+  },
+  {
+   "key": "17_xt600_RSQBp-xp6Ng",
+   "item": {
+    "model": "xt600",
+    "ref": "xt600",
+    "vid": "RSQBp-xp6Ng",
+    "t0": 101,
+    "t1": 109,
+    "a0": 101,
+    "a1": 109,
+    "grade": "A",
+    "cond": "onboard steady cruise",
+    "kind": "cruise",
+    "rpm": 2816,
+    "thr": 0.3,
+    "load": 0.3,
+    "gear": 4,
+    "spd": 16,
+    "ex": "xt600-stock",
+    "lst": "onboard",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock silencer, dB-killer out (model: stock)"
+   },
+   "real": {
+    "rpm": 2816,
+    "fFireHz": 23.47,
+    "bandsReTotal": {
+     "60-200": -2.4,
+     "200-500": -6.8,
+     "0.5-1k": -13.3,
+     "1-2k": -11.0,
+     "2-4k": -10.2,
+     "4-8k": -26.4
+    },
+    "bandsReFiring": {
+     "60-200": 1.2,
+     "200-500": -3.2,
+     "0.5-1k": -9.7,
+     "1-2k": -7.4,
+     "2-4k": -6.6,
+     "4-8k": -22.8
+    },
+    "centroidHz": 556,
+    "bandsRe200": {
+     "200-500": -3.2,
+     "0.5-1k": -9.6,
+     "1-2k": -7.3,
+     "2-4k": -6.6,
+     "4-8k": -22.7
+    },
+    "lfRe200": 1.2,
+    "centroid200Hz": 1148,
+    "crest": 12.8,
+    "crest999": 11.5,
+    "nCycles": 184,
+    "marker": "hfenv",
+    "jitDet": 3.79,
+    "jitLoc": 4.76,
+    "eJit": 10.1,
+    "levelDbfs": -10.3
+   },
+   "model": {
+    "rpm": 2816,
+    "fFireHz": 23.47,
+    "bandsReTotal": {
+     "60-200": -0.2,
+     "200-500": -16.3,
+     "0.5-1k": -23.3,
+     "1-2k": -23.0,
+     "2-4k": -24.5,
+     "4-8k": -19.4
+    },
+    "bandsReFiring": {
+     "60-200": 4.4,
+     "200-500": -11.7,
+     "0.5-1k": -18.7,
+     "1-2k": -18.4,
+     "2-4k": -19.8,
+     "4-8k": -14.8
+    },
+    "centroidHz": 192,
+    "bandsRe200": {
+     "200-500": -3.1,
+     "0.5-1k": -10.2,
+     "1-2k": -9.8,
+     "2-4k": -11.3,
+     "4-8k": -6.2
+    },
+    "lfRe200": 13.0,
+    "centroid200Hz": 1825,
+    "crest": 10.7,
+    "crest999": 9.0,
+    "nCycles": 187,
+    "marker": "lp-",
+    "jitDet": 0.14,
+    "jitLoc": 0.11,
+    "eJit": 3.8,
+    "controlRpm": 2816,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 2.2,
+     "200-500": -9.5,
+     "0.5-1k": -10.0,
+     "1-2k": -12.0,
+     "2-4k": -14.3,
+     "4-8k": 7.0
+    },
+    "tiltRms": 9.9,
+    "dBandsReFiring": {
+     "60-200": 3.2,
+     "200-500": -8.5,
+     "0.5-1k": -9.0,
+     "1-2k": -11.0,
+     "2-4k": -13.2,
+     "4-8k": 8.0
+    },
+    "centOct": -1.53,
+    "dBandsRe200": {
+     "200-500": 0.1,
+     "0.5-1k": -0.6,
+     "1-2k": -2.5,
+     "2-4k": -4.7,
+     "4-8k": 16.5
+    },
+    "tiltRms200": 7.8,
+    "dLfRe200": 11.8,
+    "centOct200": 0.67,
+    "d_jitDet": -3.6,
+    "d_eJit": -6.3,
+    "d_crest999": -2.5,
+    "d_crest": -2.1,
+    "score": 15.5
+   }
+  },
+  {
+   "key": "18_xt600_pOEN5Uor5o0",
+   "item": {
+    "model": "xt600",
+    "ref": "xt600",
+    "vid": "pOEN5Uor5o0",
+    "t0": 63,
+    "t1": 95,
+    "a0": 64,
+    "a1": 70,
+    "grade": "A",
+    "cond": "WOT top gear, slow climb",
+    "kind": "wot",
+    "rpm": 5400,
+    "gear": 5,
+    "spd": 30,
+    "ex": "xt600-gpr",
+    "lst": "onboard",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "GPR Trevale slip-on (model: xt600-gpr); Zoom H1 autolevel"
+   },
+   "real": {
+    "rpm": 5798,
+    "fFireHz": 48.32,
+    "bandsReTotal": {
+     "60-200": -5.1,
+     "200-500": -2.5,
+     "0.5-1k": -9.8,
+     "1-2k": -17.0,
+     "2-4k": -22.6,
+     "4-8k": -33.2
+    },
+    "bandsReFiring": {
+     "60-200": 0.0,
+     "200-500": 2.6,
+     "0.5-1k": -4.7,
+     "1-2k": -11.9,
+     "2-4k": -17.5,
+     "4-8k": -28.1
+    },
+    "centroidHz": 362,
+    "bandsRe200": {
+     "200-500": -0.9,
+     "0.5-1k": -8.2,
+     "1-2k": -15.4,
+     "2-4k": -21.0,
+     "4-8k": -31.6
+    },
+    "lfRe200": -3.5,
+    "centroid200Hz": 462,
+    "crest": 15.2,
+    "crest999": 13.8,
+    "nCycles": 283,
+    "marker": "hfenv",
+    "jitDet": 1.91,
+    "jitLoc": 2.37,
+    "eJit": 17.7,
+    "levelDbfs": -19.9
+   },
+   "model": {
+    "rpm": 5400,
+    "fFireHz": 45.0,
+    "bandsReTotal": {
+     "60-200": -1.3,
+     "200-500": -6.1,
+     "0.5-1k": -22.5,
+     "1-2k": -27.0,
+     "2-4k": -30.1,
+     "4-8k": -25.4
+    },
+    "bandsReFiring": {
+     "60-200": -0.8,
+     "200-500": -5.6,
+     "0.5-1k": -22.1,
+     "1-2k": -26.6,
+     "2-4k": -29.7,
+     "4-8k": -24.9
+    },
+    "centroidHz": 165,
+    "bandsRe200": {
+     "200-500": -0.2,
+     "0.5-1k": -16.7,
+     "1-2k": -21.2,
+     "2-4k": -24.3,
+     "4-8k": -19.5
+    },
+    "lfRe200": 4.6,
+    "centroid200Hz": 328,
+    "crest": 11.4,
+    "crest999": 9.1,
+    "nCycles": 269,
+    "marker": "lp-",
+    "jitDet": 0.21,
+    "jitLoc": 0.23,
+    "eJit": 5.8,
+    "controlRpm": 5400,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 3.8,
+     "200-500": -3.6,
+     "0.5-1k": -12.7,
+     "1-2k": -10.0,
+     "2-4k": -7.5,
+     "4-8k": 7.8
+    },
+    "tiltRms": 8.2,
+    "dBandsReFiring": {
+     "60-200": -0.8,
+     "200-500": -8.2,
+     "0.5-1k": -17.4,
+     "1-2k": -14.7,
+     "2-4k": -12.2,
+     "4-8k": 3.2
+    },
+    "centOct": -1.13,
+    "dBandsRe200": {
+     "200-500": 0.7,
+     "0.5-1k": -8.5,
+     "1-2k": -5.8,
+     "2-4k": -3.3,
+     "4-8k": 12.1
+    },
+    "tiltRms200": 7.3,
+    "dLfRe200": 8.1,
+    "centOct200": -0.49,
+    "d_jitDet": -1.7,
+    "d_eJit": -11.9,
+    "d_crest999": -4.7,
+    "d_crest": -3.8,
+    "score": 14.6
+   }
+  },
+  {
+   "key": "19_xt600_8OoTZF_GsF8",
+   "item": {
+    "model": "xt600",
+    "ref": "xt600",
+    "vid": "8OoTZF_GsF8",
+    "t0": 12,
+    "t1": 19,
+    "a0": 12,
+    "a1": 19,
+    "grade": "A",
+    "cond": "cold fast idle, original silencer",
+    "kind": "fastidle",
+    "rpm": 2321,
+    "ex": "xt600-stock",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "original silencer"
+   },
+   "real": {
+    "rpm": 2322,
+    "fFireHz": 19.35,
+    "bandsReTotal": {
+     "60-200": -0.8,
+     "200-500": -11.5,
+     "0.5-1k": -16.9,
+     "1-2k": -14.1,
+     "2-4k": -15.6,
+     "4-8k": -20.0
+    },
+    "bandsReFiring": {
+     "60-200": 14.3,
+     "200-500": 3.6,
+     "0.5-1k": -1.8,
+     "1-2k": 1.0,
+     "2-4k": -0.5,
+     "4-8k": -5.0
+    },
+    "centroidHz": 315,
+    "bandsRe200": {
+     "200-500": -3.8,
+     "0.5-1k": -9.1,
+     "1-2k": -6.3,
+     "2-4k": -7.8,
+     "4-8k": -12.3
+    },
+    "lfRe200": 7.0,
+    "centroid200Hz": 1381,
+    "crest": 13.3,
+    "crest999": 10.7,
+    "nCycles": 101,
+    "marker": "lp+",
+    "jitDet": 3.31,
+    "jitLoc": 2.99,
+    "eJit": 9.3,
+    "levelDbfs": -14.8
+   },
+   "model": {
+    "rpm": 2316,
+    "fFireHz": 19.3,
+    "bandsReTotal": {
+     "60-200": -0.5,
+     "200-500": -12.1,
+     "0.5-1k": -16.1,
+     "1-2k": -18.8,
+     "2-4k": -18.6,
+     "4-8k": -25.6
+    },
+    "bandsReFiring": {
+     "60-200": 5.9,
+     "200-500": -5.7,
+     "0.5-1k": -9.7,
+     "1-2k": -12.4,
+     "2-4k": -12.2,
+     "4-8k": -19.2
+    },
+    "centroidHz": 195,
+    "bandsRe200": {
+     "200-500": -2.8,
+     "0.5-1k": -6.7,
+     "1-2k": -9.4,
+     "2-4k": -9.2,
+     "4-8k": -16.3
+    },
+    "lfRe200": 8.8,
+    "centroid200Hz": 872,
+    "crest": 16.5,
+    "crest999": 9.7,
+    "nCycles": 134,
+    "marker": "lp+",
+    "jitDet": 1.49,
+    "jitLoc": 0.94,
+    "eJit": 11.6,
+    "controlRpm": 2315,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 0.3,
+     "200-500": -0.6,
+     "0.5-1k": 0.8,
+     "1-2k": -4.7,
+     "2-4k": -3.0,
+     "4-8k": -5.6
+    },
+    "tiltRms": 3.3,
+    "dBandsReFiring": {
+     "60-200": -8.4,
+     "200-500": -9.3,
+     "0.5-1k": -7.9,
+     "1-2k": -13.4,
+     "2-4k": -11.7,
+     "4-8k": -14.2
+    },
+    "centOct": -0.69,
+    "dBandsRe200": {
+     "200-500": 1.0,
+     "0.5-1k": 2.4,
+     "1-2k": -3.1,
+     "2-4k": -1.4,
+     "4-8k": -4.0
+    },
+    "tiltRms200": 2.6,
+    "dLfRe200": 1.8,
+    "centOct200": -0.66,
+    "d_jitDet": -1.8,
+    "d_eJit": 2.3,
+    "d_crest999": -1.0,
+    "d_crest": 3.2,
+    "score": 8.2
+   }
+  },
+  {
+   "key": "20_dr650se_3hKxjx4oe6Y",
+   "item": {
+    "model": "dr650se",
+    "ref": "dr650se",
+    "vid": "3hKxjx4oe6Y",
+    "t0": 38.5,
+    "t1": 43.5,
+    "a0": 38.5,
+    "a1": 43.5,
+    "grade": "A",
+    "cond": "warm idle, stock silencer (studio condensers)",
+    "kind": "idle",
+    "rpm": 1303,
+    "ex": "dr650se-stock",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock silencer on a Holeshot header"
+   },
+   "real": {
+    "rpm": 1304,
+    "fFireHz": 10.86,
+    "bandsReTotal": {
+     "60-200": -0.3,
+     "200-500": -17.0,
+     "0.5-1k": -19.0,
+     "1-2k": -20.0,
+     "2-4k": -21.1,
+     "4-8k": -22.0
+    },
+    "bandsReFiring": {
+     "60-200": -4.0,
+     "200-500": -20.7,
+     "0.5-1k": -22.8,
+     "1-2k": -23.8,
+     "2-4k": -24.8,
+     "4-8k": -25.7
+    },
+    "centroidHz": 157,
+    "bandsRe200": {
+     "200-500": -4.5,
+     "0.5-1k": -6.6,
+     "1-2k": -7.6,
+     "2-4k": -8.7,
+     "4-8k": -9.5
+    },
+    "lfRe200": 12.2,
+    "centroid200Hz": 1548,
+    "crest": 13.6,
+    "crest999": 12.6,
+    "nCycles": 45,
+    "marker": "lp+",
+    "jitDet": 2.4,
+    "jitLoc": 2.23,
+    "eJit": 21.6,
+    "levelDbfs": -35.2
+   },
+   "model": {
+    "rpm": 1517,
+    "fFireHz": 12.64,
+    "bandsReTotal": {
+     "60-200": -0.5,
+     "200-500": -13.8,
+     "0.5-1k": -16.2,
+     "1-2k": -17.0,
+     "2-4k": -18.2,
+     "4-8k": -24.6
+    },
+    "bandsReFiring": {
+     "60-200": 4.4,
+     "200-500": -8.9,
+     "0.5-1k": -11.3,
+     "1-2k": -12.1,
+     "2-4k": -13.3,
+     "4-8k": -19.7
+    },
+    "centroidHz": 211,
+    "bandsRe200": {
+     "200-500": -4.0,
+     "0.5-1k": -6.4,
+     "1-2k": -7.2,
+     "2-4k": -8.4,
+     "4-8k": -14.8
+    },
+    "lfRe200": 9.3,
+    "centroid200Hz": 1117,
+    "crest": 12.2,
+    "crest999": 11.1,
+    "nCycles": 62,
+    "marker": "lp-",
+    "jitDet": 2.29,
+    "jitLoc": 1.45,
+    "eJit": 3.5,
+    "controlRpm": 1523,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": -0.2,
+     "200-500": 3.2,
+     "0.5-1k": 2.8,
+     "1-2k": 3.0,
+     "2-4k": 2.9,
+     "4-8k": -2.6
+    },
+    "tiltRms": 2.7,
+    "dBandsReFiring": {
+     "60-200": 8.4,
+     "200-500": 11.8,
+     "0.5-1k": 11.5,
+     "1-2k": 11.7,
+     "2-4k": 11.5,
+     "4-8k": 6.0
+    },
+    "centOct": 0.43,
+    "dBandsRe200": {
+     "200-500": 0.5,
+     "0.5-1k": 0.2,
+     "1-2k": 0.4,
+     "2-4k": 0.3,
+     "4-8k": -5.3
+    },
+    "tiltRms200": 2.4,
+    "dLfRe200": -2.9,
+    "centOct200": -0.47,
+    "d_jitDet": -0.1,
+    "d_eJit": -18.1,
+    "d_crest999": -1.5,
+    "d_crest": -1.4,
+    "score": 7.8
+   }
+  },
+  {
+   "key": "21_dr650se_uU7hbebHmi8",
+   "item": {
+    "model": "dr650se",
+    "ref": "dr650se",
+    "vid": "uU7hbebHmi8",
+    "t0": 6.5,
+    "t1": 38,
+    "a0": 15,
+    "a1": 25,
+    "grade": "A",
+    "cond": "warm idle, stock silencer",
+    "kind": "idle",
+    "rpm": 1307,
+    "ex": "dr650se-stock",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock"
+   },
+   "real": {
+    "rpm": 1307,
+    "fFireHz": 10.89,
+    "bandsReTotal": {
+     "60-200": -0.8,
+     "200-500": -9.8,
+     "0.5-1k": -15.7,
+     "1-2k": -17.6,
+     "2-4k": -20.4,
+     "4-8k": -27.2
+    },
+    "bandsReFiring": {
+     "60-200": 23.5,
+     "200-500": 14.5,
+     "0.5-1k": 8.5,
+     "1-2k": 6.7,
+     "2-4k": 3.9,
+     "4-8k": -2.9
+    },
+    "centroidHz": 199,
+    "bandsRe200": {
+     "200-500": -1.8,
+     "0.5-1k": -7.8,
+     "1-2k": -9.7,
+     "2-4k": -12.4,
+     "4-8k": -19.3
+    },
+    "lfRe200": 7.2,
+    "centroid200Hz": 688,
+    "crest": 13.8,
+    "crest999": 11.6,
+    "nCycles": 108,
+    "marker": "hfenv",
+    "jitDet": 2.8,
+    "jitLoc": 3.15,
+    "eJit": 6.6,
+    "levelDbfs": -18.3
+   },
+   "model": {
+    "rpm": 1512,
+    "fFireHz": 12.6,
+    "bandsReTotal": {
+     "60-200": -0.5,
+     "200-500": -13.7,
+     "0.5-1k": -16.1,
+     "1-2k": -16.8,
+     "2-4k": -18.1,
+     "4-8k": -24.6
+    },
+    "bandsReFiring": {
+     "60-200": 4.3,
+     "200-500": -8.8,
+     "0.5-1k": -11.3,
+     "1-2k": -12.0,
+     "2-4k": -13.3,
+     "4-8k": -19.7
+    },
+    "centroidHz": 214,
+    "bandsRe200": {
+     "200-500": -4.0,
+     "0.5-1k": -6.4,
+     "1-2k": -7.1,
+     "2-4k": -8.4,
+     "4-8k": -14.9
+    },
+    "lfRe200": 9.2,
+    "centroid200Hz": 1120,
+    "crest": 12.3,
+    "crest999": 11.2,
+    "nCycles": 100,
+    "marker": "lp-",
+    "jitDet": 2.38,
+    "jitLoc": 1.3,
+    "eJit": 3.3,
+    "controlRpm": 1513,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 0.3,
+     "200-500": -3.9,
+     "0.5-1k": -0.4,
+     "1-2k": 0.8,
+     "2-4k": 2.3,
+     "4-8k": 2.6
+    },
+    "tiltRms": 2.2,
+    "dBandsReFiring": {
+     "60-200": -19.2,
+     "200-500": -23.3,
+     "0.5-1k": -19.8,
+     "1-2k": -18.7,
+     "2-4k": -17.2,
+     "4-8k": -16.8
+    },
+    "centOct": 0.1,
+    "dBandsRe200": {
+     "200-500": -2.2,
+     "0.5-1k": 1.4,
+     "1-2k": 2.6,
+     "2-4k": 4.0,
+     "4-8k": 4.4
+    },
+    "tiltRms200": 3.1,
+    "dLfRe200": 2.0,
+    "centOct200": 0.7,
+    "d_jitDet": -0.4,
+    "d_eJit": -3.3,
+    "d_crest999": -0.4,
+    "d_crest": -1.5,
+    "score": 8.0
+   }
+  },
+  {
+   "key": "22_dr650se_Iem3NHPksfI",
+   "item": {
+    "model": "dr650se",
+    "ref": "dr650se",
+    "vid": "Iem3NHPksfI",
+    "t0": 420,
+    "t1": 444,
+    "a0": 425,
+    "a1": 433,
+    "grade": "A",
+    "cond": "onboard steady cruise",
+    "kind": "cruise",
+    "rpm": 5246,
+    "thr": 0.45,
+    "load": 0.45,
+    "gear": 5,
+    "spd": 27,
+    "ex": "dr650-yoshimura-rs2",
+    "lst": "onboard",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "Yoshimura slip-on (model RS-2)"
+   },
+   "real": {
+    "rpm": 5246,
+    "fFireHz": 43.72,
+    "bandsReTotal": {
+     "60-200": -5.5,
+     "200-500": -1.7,
+     "0.5-1k": -13.7,
+     "1-2k": -29.4,
+     "2-4k": -44.9,
+     "4-8k": -55.9
+    },
+    "bandsReFiring": {
+     "60-200": 1.2,
+     "200-500": 4.9,
+     "0.5-1k": -7.0,
+     "1-2k": -22.7,
+     "2-4k": -38.2,
+     "4-8k": -49.2
+    },
+    "centroidHz": 257,
+    "bandsRe200": {
+     "200-500": -0.3,
+     "0.5-1k": -12.2,
+     "1-2k": -27.9,
+     "2-4k": -43.4,
+     "4-8k": -54.5
+    },
+    "lfRe200": -4.0,
+    "centroid200Hz": 312,
+    "crest": 11.9,
+    "crest999": 10.7,
+    "nCycles": 351,
+    "marker": "hfenv",
+    "jitDet": 2.44,
+    "jitLoc": 3.18,
+    "eJit": 10.4,
+    "levelDbfs": -9.6
+   },
+   "model": {
+    "rpm": 5246,
+    "fFireHz": 43.72,
+    "bandsReTotal": {
+     "60-200": -1.2,
+     "200-500": -6.5,
+     "0.5-1k": -25.2,
+     "1-2k": -27.4,
+     "2-4k": -30.1,
+     "4-8k": -23.7
+    },
+    "bandsReFiring": {
+     "60-200": -0.6,
+     "200-500": -5.9,
+     "0.5-1k": -24.6,
+     "1-2k": -26.8,
+     "2-4k": -29.5,
+     "4-8k": -23.1
+    },
+    "centroidHz": 162,
+    "bandsRe200": {
+     "200-500": -0.2,
+     "0.5-1k": -18.8,
+     "1-2k": -21.1,
+     "2-4k": -23.8,
+     "4-8k": -17.4
+    },
+    "lfRe200": 5.2,
+    "centroid200Hz": 380,
+    "crest": 10.4,
+    "crest999": 9.2,
+    "nCycles": 349,
+    "marker": "lp+",
+    "jitDet": 0.21,
+    "jitLoc": 0.16,
+    "eJit": 3.7,
+    "controlRpm": 5246,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 4.3,
+     "200-500": -4.8,
+     "0.5-1k": -11.5,
+     "1-2k": 2.0,
+     "2-4k": 14.8,
+     "4-8k": 32.2
+    },
+    "tiltRms": 15.5,
+    "dBandsReFiring": {
+     "60-200": -1.8,
+     "200-500": -10.8,
+     "0.5-1k": -17.6,
+     "1-2k": -4.1,
+     "2-4k": 8.7,
+     "4-8k": 26.1
+    },
+    "centOct": -0.67,
+    "dBandsRe200": {
+     "200-500": 0.1,
+     "0.5-1k": -6.6,
+     "1-2k": 6.8,
+     "2-4k": 19.6,
+     "4-8k": 37.1
+    },
+    "tiltRms200": 19.2,
+    "dLfRe200": 9.2,
+    "centOct200": 0.28,
+    "d_jitDet": -2.2,
+    "d_eJit": -6.7,
+    "d_crest999": -1.5,
+    "d_crest": -1.5,
+    "score": 23.4
+   }
+  },
+  {
+   "key": "23_fz6_QElXFgsRcfs",
+   "item": {
+    "model": "fz6",
+    "ref": "fz6",
+    "vid": "QElXFgsRcfs",
+    "t0": 133.5,
+    "t1": 139,
+    "a0": 133.5,
+    "a1": 139,
+    "grade": "A",
+    "cond": "warm idle",
+    "kind": "idle",
+    "rpm": 1251,
+    "ex": "fz6-stock",
+    "lst": "rear",
+    "fpr": 2,
+    "mpr": 0.5,
+    "exNote": "stock signature (clip assignment unverified)"
+   },
+   "real": {
+    "rpm": 1241,
+    "fFireHz": 41.38,
+    "bandsReTotal": {
+     "60-200": -3.5,
+     "200-500": -2.6,
+     "0.5-1k": -28.8,
+     "1-2k": -34.0,
+     "2-4k": -33.9,
+     "4-8k": -38.7
+    },
+    "bandsReFiring": {
+     "60-200": -0.4,
+     "200-500": 0.4,
+     "0.5-1k": -25.7,
+     "1-2k": -30.9,
+     "2-4k": -30.8,
+     "4-8k": -35.6
+    },
+    "centroidHz": 198,
+    "bandsRe200": {
+     "200-500": -0.0,
+     "0.5-1k": -26.2,
+     "1-2k": -31.4,
+     "2-4k": -31.3,
+     "4-8k": -36.1
+    },
+    "lfRe200": -0.9,
+    "centroid200Hz": 242,
+    "crest": 12.3,
+    "crest999": 11.2,
+    "nCycles": 30,
+    "marker": "hfenv",
+    "jitDet": 6.9,
+    "jitLoc": 8.14,
+    "eJit": 11.7,
+    "levelDbfs": -15.3
+   },
+   "model": {
+    "rpm": 1301,
+    "fFireHz": 43.37,
+    "bandsReTotal": {
+     "60-200": -0.1,
+     "200-500": -19.5,
+     "0.5-1k": -26.0,
+     "1-2k": -25.0,
+     "2-4k": -29.6,
+     "4-8k": -37.2
+    },
+    "bandsReFiring": {
+     "60-200": -6.1,
+     "200-500": -25.6,
+     "0.5-1k": -32.0,
+     "1-2k": -31.0,
+     "2-4k": -35.6,
+     "4-8k": -43.3
+    },
+    "centroidHz": 121,
+    "bandsRe200": {
+     "200-500": -2.1,
+     "0.5-1k": -8.6,
+     "1-2k": -7.6,
+     "2-4k": -12.2,
+     "4-8k": -19.8
+    },
+    "lfRe200": 17.3,
+    "centroid200Hz": 771,
+    "crest": 9.0,
+    "crest999": 8.2,
+    "nCycles": 41,
+    "marker": "lp-",
+    "jitDet": 17.98,
+    "jitLoc": 14.76,
+    "eJit": 16.7,
+    "controlRpm": 1317,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 3.4,
+     "200-500": -16.9,
+     "0.5-1k": 2.8,
+     "1-2k": 9.0,
+     "2-4k": 4.3,
+     "4-8k": 1.5
+    },
+    "tiltRms": 8.2,
+    "dBandsReFiring": {
+     "60-200": -5.7,
+     "200-500": -26.0,
+     "0.5-1k": -6.3,
+     "1-2k": -0.1,
+     "2-4k": -4.8,
+     "4-8k": -7.7
+    },
+    "centOct": -0.71,
+    "dBandsRe200": {
+     "200-500": -2.1,
+     "0.5-1k": 17.6,
+     "1-2k": 23.8,
+     "2-4k": 19.1,
+     "4-8k": 16.3
+    },
+    "tiltRms200": 17.4,
+    "dLfRe200": 18.2,
+    "centOct200": 1.67,
+    "d_jitDet": 11.1,
+    "d_eJit": 5.0,
+    "d_crest999": -3.0,
+    "d_crest": -3.3,
+    "score": 35.0
+   }
+  },
+  {
+   "key": "24_fz6_YcOuDcIP-ZY",
+   "item": {
+    "model": "fz6",
+    "ref": "fz6",
+    "vid": "YcOuDcIP-ZY",
+    "t0": 1,
+    "t1": 9.6,
+    "a0": 1,
+    "a1": 9.6,
+    "grade": "A",
+    "cond": "warm idle (set to 1250-1350 spec)",
+    "kind": "idle",
+    "rpm": 1316,
+    "ex": "fz6-stock",
+    "lst": "rear",
+    "fpr": 2,
+    "mpr": 0.5,
+    "exNote": "presumably stock"
+   },
+   "real": {
+    "rpm": 1324,
+    "fFireHz": 44.12,
+    "bandsReTotal": {
+     "60-200": -7.9,
+     "200-500": -2.3,
+     "0.5-1k": -11.3,
+     "1-2k": -9.3,
+     "2-4k": -14.9,
+     "4-8k": -16.5
+    },
+    "bandsReFiring": {
+     "60-200": -2.9,
+     "200-500": 2.6,
+     "0.5-1k": -6.4,
+     "1-2k": -4.4,
+     "2-4k": -9.9,
+     "4-8k": -11.5
+    },
+    "centroidHz": 609,
+    "bandsRe200": {
+     "200-500": -1.5,
+     "0.5-1k": -10.5,
+     "1-2k": -8.6,
+     "2-4k": -14.1,
+     "4-8k": -15.7
+    },
+    "lfRe200": -7.1,
+    "centroid200Hz": 707,
+    "crest": 12.2,
+    "crest999": 9.8,
+    "nCycles": 66,
+    "marker": "hfenv",
+    "jitDet": 12.99,
+    "jitLoc": 16.62,
+    "eJit": 7.1,
+    "levelDbfs": -15.9
+   },
+   "model": {
+    "rpm": 1302,
+    "fFireHz": 43.38,
+    "bandsReTotal": {
+     "60-200": -0.1,
+     "200-500": -19.8,
+     "0.5-1k": -26.5,
+     "1-2k": -25.1,
+     "2-4k": -29.4,
+     "4-8k": -37.0
+    },
+    "bandsReFiring": {
+     "60-200": -6.2,
+     "200-500": -25.9,
+     "0.5-1k": -32.6,
+     "1-2k": -31.2,
+     "2-4k": -35.5,
+     "4-8k": -43.0
+    },
+    "centroidHz": 117,
+    "bandsRe200": {
+     "200-500": -2.2,
+     "0.5-1k": -8.9,
+     "1-2k": -7.4,
+     "2-4k": -11.7,
+     "4-8k": -19.3
+    },
+    "lfRe200": 17.6,
+    "centroid200Hz": 795,
+    "crest": 9.2,
+    "crest999": 8.4,
+    "nCycles": 71,
+    "marker": "lp+",
+    "jitDet": 18.2,
+    "jitLoc": 13.18,
+    "eJit": 20.7,
+    "controlRpm": 1303,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 7.8,
+     "200-500": -17.5,
+     "0.5-1k": -15.2,
+     "1-2k": -15.8,
+     "2-4k": -14.5,
+     "4-8k": -20.5
+    },
+    "tiltRms": 15.7,
+    "dBandsReFiring": {
+     "60-200": -3.3,
+     "200-500": -28.5,
+     "0.5-1k": -26.2,
+     "1-2k": -26.8,
+     "2-4k": -25.6,
+     "4-8k": -31.5
+    },
+    "centOct": -2.38,
+    "dBandsRe200": {
+     "200-500": -0.7,
+     "0.5-1k": 1.6,
+     "1-2k": 1.2,
+     "2-4k": 2.4,
+     "4-8k": -3.6
+    },
+    "tiltRms200": 2.2,
+    "dLfRe200": 24.7,
+    "centOct200": 0.17,
+    "d_jitDet": 5.2,
+    "d_eJit": 13.6,
+    "d_crest999": -1.4,
+    "d_crest": -3.0,
+    "score": 7.9
+   }
+  },
+  {
+   "key": "25_fz6_Ayq75K48VTw",
+   "item": {
+    "model": "fz6",
+    "ref": "fz6",
+    "vid": "Ayq75K48VTw",
+    "t0": 74,
+    "t1": 80,
+    "a0": 74,
+    "a1": 80,
+    "grade": "B",
+    "cond": "WOT top gear near top speed (wind)",
+    "kind": "wot",
+    "rpm": 12160,
+    "gear": 6,
+    "spd": 55,
+    "ex": "fz6-stock",
+    "lst": "rider",
+    "fpr": 2,
+    "mpr": 0.5,
+    "exNote": "stock"
+   },
+   "real": {
+    "rpm": 12168,
+    "fFireHz": 405.6,
+    "bandsReTotal": {
+     "60-200": -2.4,
+     "200-500": -5.5,
+     "0.5-1k": -12.0,
+     "1-2k": -14.1,
+     "2-4k": -15.0,
+     "4-8k": -24.1
+    },
+    "bandsReFiring": {
+     "60-200": 5.3,
+     "200-500": 2.2,
+     "0.5-1k": -4.3,
+     "1-2k": -6.4,
+     "2-4k": -7.3,
+     "4-8k": -16.5
+    },
+    "centroidHz": 360,
+    "bandsRe200": {
+     "200-500": -1.7,
+     "0.5-1k": -8.2,
+     "1-2k": -10.3,
+     "2-4k": -11.2,
+     "4-8k": -20.3
+    },
+    "lfRe200": 1.4,
+    "centroid200Hz": 695,
+    "crest": 13.5,
+    "crest999": 10.6,
+    "nCycles": 365,
+    "marker": "lp+",
+    "jitDet": 15.14,
+    "jitLoc": 17.13,
+    "eJit": 24.5,
+    "levelDbfs": -11.6
+   },
+   "model": {
+    "rpm": 12160,
+    "fFireHz": 405.32,
+    "bandsReTotal": {
+     "60-200": -14.1,
+     "200-500": -2.0,
+     "0.5-1k": -6.1,
+     "1-2k": -11.7,
+     "2-4k": -19.2,
+     "4-8k": -27.9
+    },
+    "bandsReFiring": {
+     "60-200": -12.8,
+     "200-500": -0.7,
+     "0.5-1k": -4.8,
+     "1-2k": -10.4,
+     "2-4k": -17.9,
+     "4-8k": -26.6
+    },
+    "centroidHz": 560,
+    "bandsRe200": {
+     "200-500": -1.8,
+     "0.5-1k": -5.9,
+     "1-2k": -11.6,
+     "2-4k": -19.0,
+     "4-8k": -27.7
+    },
+    "lfRe200": -14.0,
+    "centroid200Hz": 579,
+    "crest": 9.5,
+    "crest999": 7.4,
+    "nCycles": 557,
+    "marker": "lp+",
+    "jitDet": 2.07,
+    "jitLoc": 2.14,
+    "eJit": 2.7,
+    "controlRpm": 12160,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": -11.7,
+     "200-500": 3.5,
+     "0.5-1k": 5.9,
+     "1-2k": 2.4,
+     "2-4k": -4.2,
+     "4-8k": -3.8
+    },
+    "tiltRms": 6.1,
+    "dBandsReFiring": {
+     "60-200": -18.1,
+     "200-500": -2.9,
+     "0.5-1k": -0.5,
+     "1-2k": -4.0,
+     "2-4k": -10.6,
+     "4-8k": -10.1
+    },
+    "centOct": 0.64,
+    "dBandsRe200": {
+     "200-500": -0.1,
+     "0.5-1k": 2.3,
+     "1-2k": -1.3,
+     "2-4k": -7.8,
+     "4-8k": -7.4
+    },
+    "tiltRms200": 5.0,
+    "dLfRe200": -15.4,
+    "centOct200": -0.26,
+    "d_jitDet": -13.1,
+    "d_eJit": -21.8,
+    "d_crest999": -3.2,
+    "d_crest": -4.0,
+    "score": 16.9
+   }
+  },
+  {
+   "key": "26_f900xr_Yk_tY9xAJIo",
+   "item": {
+    "model": "f900xr",
+    "ref": "f900xr",
+    "vid": "Yk_tY9xAJIo",
+    "t0": 38,
+    "t1": 41,
+    "a0": 38,
+    "a1": 41,
+    "grade": "A",
+    "cond": "idle after a blip, stock",
+    "kind": "idle",
+    "rpm": 1449,
+    "ex": "f900xr-stock",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock (first half of the before/after)"
+   },
+   "real": {
+    "rpm": 1417,
+    "fFireHz": 11.81,
+    "bandsReTotal": {
+     "60-200": -0.2,
+     "200-500": -19.3,
+     "0.5-1k": -26.1,
+     "1-2k": -19.2,
+     "2-4k": -17.7,
+     "4-8k": -24.0
+    },
+    "bandsReFiring": {
+     "60-200": 29.8,
+     "200-500": 10.7,
+     "0.5-1k": 3.9,
+     "1-2k": 10.9,
+     "2-4k": 12.3,
+     "4-8k": 6.0
+    },
+    "centroidHz": 186,
+    "bandsRe200": {
+     "200-500": -6.0,
+     "0.5-1k": -12.9,
+     "1-2k": -5.9,
+     "2-4k": -4.4,
+     "4-8k": -10.8
+    },
+    "lfRe200": 13.1,
+    "centroid200Hz": 1943,
+    "crest": 10.2,
+    "crest999": 9.3,
+    "nCycles": 32,
+    "marker": "lp+",
+    "jitDet": 9.12,
+    "jitLoc": 8.72,
+    "eJit": 29.9,
+    "levelDbfs": -11.0
+   },
+   "model": {
+    "rpm": 1269,
+    "fFireHz": 10.57,
+    "bandsReTotal": {
+     "60-200": -0.4,
+     "200-500": -18.2,
+     "0.5-1k": -17.1,
+     "1-2k": -15.4,
+     "2-4k": -17.2,
+     "4-8k": -22.9
+    },
+    "bandsReFiring": {
+     "60-200": 1.3,
+     "200-500": -16.5,
+     "0.5-1k": -15.3,
+     "1-2k": -13.6,
+     "2-4k": -15.5,
+     "4-8k": -21.1
+    },
+    "centroidHz": 234,
+    "bandsRe200": {
+     "200-500": -7.6,
+     "0.5-1k": -6.5,
+     "1-2k": -4.8,
+     "2-4k": -6.7,
+     "4-8k": -12.3
+    },
+    "lfRe200": 10.2,
+    "centroid200Hz": 1589,
+    "crest": 11.7,
+    "crest999": 10.3,
+    "nCycles": 30,
+    "marker": "lp+",
+    "jitDet": 5.65,
+    "jitLoc": 2.73,
+    "eJit": 7.4,
+    "controlRpm": 1238,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": -0.2,
+     "200-500": 1.1,
+     "0.5-1k": 9.0,
+     "1-2k": 3.8,
+     "2-4k": 0.5,
+     "4-8k": 1.1
+    },
+    "tiltRms": 4.0,
+    "dBandsReFiring": {
+     "60-200": -28.5,
+     "200-500": -27.2,
+     "0.5-1k": -19.2,
+     "1-2k": -24.5,
+     "2-4k": -27.8,
+     "4-8k": -27.1
+    },
+    "centOct": 0.33,
+    "dBandsRe200": {
+     "200-500": -1.6,
+     "0.5-1k": 6.4,
+     "1-2k": 1.1,
+     "2-4k": -2.3,
+     "4-8k": -1.5
+    },
+    "tiltRms200": 3.2,
+    "dLfRe200": -2.9,
+    "centOct200": -0.29,
+    "d_jitDet": -3.5,
+    "d_eJit": -22.5,
+    "d_crest999": 1.0,
+    "d_crest": 1.5,
+    "score": 9.4
+   }
+  },
+  {
+   "key": "27_f900xr_Yk_tY9xAJIo",
+   "item": {
+    "model": "f900xr",
+    "ref": "f900xr",
+    "vid": "Yk_tY9xAJIo",
+    "t0": 75,
+    "t1": 87,
+    "a0": 76,
+    "a1": 86,
+    "grade": "A",
+    "cond": "warm idle, MIVV X-M1 dB-killer in",
+    "kind": "idle",
+    "rpm": 1343,
+    "ex": "f900xr-mivv-xm1",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "MIVV X-M1, same mic position as the stock half"
+   },
+   "real": {
+    "rpm": 1347,
+    "fFireHz": 11.22,
+    "bandsReTotal": {
+     "60-200": -0.5,
+     "200-500": -12.3,
+     "0.5-1k": -21.3,
+     "1-2k": -17.2,
+     "2-4k": -17.3,
+     "4-8k": -24.3
+    },
+    "bandsReFiring": {
+     "60-200": 24.8,
+     "200-500": 13.0,
+     "0.5-1k": 3.9,
+     "1-2k": 8.1,
+     "2-4k": 8.0,
+     "4-8k": 0.9
+    },
+    "centroidHz": 212,
+    "bandsRe200": {
+     "200-500": -2.6,
+     "0.5-1k": -11.7,
+     "1-2k": -7.5,
+     "2-4k": -7.6,
+     "4-8k": -14.6
+    },
+    "lfRe200": 9.2,
+    "centroid200Hz": 1115,
+    "crest": 10.8,
+    "crest999": 9.6,
+    "nCycles": 95,
+    "marker": "lp+",
+    "jitDet": 2.77,
+    "jitLoc": 3.4,
+    "eJit": 37.1,
+    "levelDbfs": -8.9
+   },
+   "model": {
+    "rpm": 1256,
+    "fFireHz": 10.47,
+    "bandsReTotal": {
+     "60-200": -0.7,
+     "200-500": -15.6,
+     "0.5-1k": -14.4,
+     "1-2k": -13.0,
+     "2-4k": -14.9,
+     "4-8k": -20.7
+    },
+    "bandsReFiring": {
+     "60-200": -4.9,
+     "200-500": -19.8,
+     "0.5-1k": -18.6,
+     "1-2k": -17.2,
+     "2-4k": -19.1,
+     "4-8k": -24.9
+    },
+    "centroidHz": 350,
+    "bandsRe200": {
+     "200-500": -7.5,
+     "0.5-1k": -6.3,
+     "1-2k": -4.9,
+     "2-4k": -6.8,
+     "4-8k": -12.6
+    },
+    "lfRe200": 7.4,
+    "centroid200Hz": 1554,
+    "crest": 10.6,
+    "crest999": 9.4,
+    "nCycles": 82,
+    "marker": "lp+",
+    "jitDet": 3.3,
+    "jitLoc": 1.67,
+    "eJit": 8.9,
+    "controlRpm": 1243,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": -0.2,
+     "200-500": -3.3,
+     "0.5-1k": 6.9,
+     "1-2k": 4.2,
+     "2-4k": 2.4,
+     "4-8k": 3.6
+    },
+    "tiltRms": 4.0,
+    "dBandsReFiring": {
+     "60-200": -29.7,
+     "200-500": -32.8,
+     "0.5-1k": -22.5,
+     "1-2k": -25.3,
+     "2-4k": -27.1,
+     "4-8k": -25.8
+    },
+    "centOct": 0.72,
+    "dBandsRe200": {
+     "200-500": -4.9,
+     "0.5-1k": 5.4,
+     "1-2k": 2.6,
+     "2-4k": 0.8,
+     "4-8k": 2.0
+    },
+    "tiltRms200": 3.6,
+    "dLfRe200": -1.8,
+    "centOct200": 0.48,
+    "d_jitDet": 0.5,
+    "d_eJit": -28.2,
+    "d_crest999": -0.2,
+    "d_crest": -0.2,
+    "score": 9.7
+   }
+  },
+  {
+   "key": "28_f900xr_LrRiIiyiqG4",
+   "item": {
+    "model": "f900xr",
+    "ref": "f900xr",
+    "vid": "LrRiIiyiqG4",
+    "t0": 393.8,
+    "t1": 397.3,
+    "a0": 393.8,
+    "a1": 397.3,
+    "grade": "A",
+    "cond": "onboard steady riding",
+    "kind": "cruise",
+    "rpm": 4324,
+    "thr": 0.35,
+    "load": 0.35,
+    "gear": 4,
+    "spd": 25,
+    "ex": "f900xr-stock",
+    "lst": "rider",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock (desc)"
+   },
+   "real": {
+    "rpm": 4338,
+    "fFireHz": 36.15,
+    "bandsReTotal": {
+     "60-200": -0.7,
+     "200-500": -12.3,
+     "0.5-1k": -13.4,
+     "1-2k": -13.7,
+     "2-4k": -19.6,
+     "4-8k": -31.7
+    },
+    "bandsReFiring": {
+     "60-200": 0.8,
+     "200-500": -10.7,
+     "0.5-1k": -11.8,
+     "1-2k": -12.1,
+     "2-4k": -18.0,
+     "4-8k": -30.1
+    },
+    "centroidHz": 243,
+    "bandsRe200": {
+     "200-500": -4.3,
+     "0.5-1k": -5.4,
+     "1-2k": -5.7,
+     "2-4k": -11.6,
+     "4-8k": -23.7
+    },
+    "lfRe200": 7.2,
+    "centroid200Hz": 879,
+    "crest": 9.1,
+    "crest999": 8.2,
+    "nCycles": 121,
+    "marker": "lp+",
+    "jitDet": 0.89,
+    "jitLoc": 0.96,
+    "eJit": 19.6,
+    "levelDbfs": -6.8
+   },
+   "model": {
+    "rpm": 4324,
+    "fFireHz": 36.04,
+    "bandsReTotal": {
+     "60-200": -1.7,
+     "200-500": -10.3,
+     "0.5-1k": -7.0,
+     "1-2k": -16.4,
+     "2-4k": -23.0,
+     "4-8k": -38.1
+    },
+    "bandsReFiring": {
+     "60-200": 0.6,
+     "200-500": -8.1,
+     "0.5-1k": -4.7,
+     "1-2k": -14.1,
+     "2-4k": -20.7,
+     "4-8k": -35.8
+    },
+    "centroidHz": 272,
+    "bandsRe200": {
+     "200-500": -5.4,
+     "0.5-1k": -2.1,
+     "1-2k": -11.5,
+     "2-4k": -18.1,
+     "4-8k": -33.2
+    },
+    "lfRe200": 3.2,
+    "centroid200Hz": 644,
+    "crest": 9.8,
+    "crest999": 9.1,
+    "nCycles": 126,
+    "marker": "lp+",
+    "jitDet": 0.13,
+    "jitLoc": 0.07,
+    "eJit": 1.9,
+    "controlRpm": 4324,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": -1.0,
+     "200-500": 2.0,
+     "0.5-1k": 6.4,
+     "1-2k": -2.7,
+     "2-4k": -3.4,
+     "4-8k": -6.4
+    },
+    "tiltRms": 4.2,
+    "dBandsReFiring": {
+     "60-200": -0.2,
+     "200-500": 2.6,
+     "0.5-1k": 7.1,
+     "1-2k": -2.0,
+     "2-4k": -2.7,
+     "4-8k": -5.7
+    },
+    "centOct": 0.16,
+    "dBandsRe200": {
+     "200-500": -1.1,
+     "0.5-1k": 3.3,
+     "1-2k": -5.8,
+     "2-4k": -6.5,
+     "4-8k": -9.5
+    },
+    "tiltRms200": 6.0,
+    "dLfRe200": -4.0,
+    "centOct200": -0.45,
+    "d_jitDet": -0.8,
+    "d_eJit": -17.7,
+    "d_crest999": 0.9,
+    "d_crest": 0.7,
+    "score": 11.3
+   }
+  },
+  {
+   "key": "29_sx125_v-cU2pkKtvI",
+   "item": {
+    "model": "sx125",
+    "ref": "sx125",
+    "vid": "v-cU2pkKtvI",
+    "t0": 32.1,
+    "t1": 53.4,
+    "a0": 35,
+    "a1": 45,
+    "grade": "A",
+    "cond": "warm idle, stock E5",
+    "kind": "idle",
+    "rpm": 2063,
+    "ex": "sx125-stock-e5",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock E5"
+   },
+   "real": {
+    "rpm": 2090,
+    "fFireHz": 17.42,
+    "bandsReTotal": {
+     "60-200": -2.7,
+     "200-500": -4.3,
+     "0.5-1k": -14.4,
+     "1-2k": -17.1,
+     "2-4k": -16.7,
+     "4-8k": -20.8
+    },
+    "bandsReFiring": {
+     "60-200": 15.9,
+     "200-500": 14.3,
+     "0.5-1k": 4.1,
+     "1-2k": 1.4,
+     "2-4k": 1.9,
+     "4-8k": -2.2
+    },
+    "centroidHz": 344,
+    "bandsRe200": {
+     "200-500": -0.9,
+     "0.5-1k": -11.1,
+     "1-2k": -13.7,
+     "2-4k": -13.3,
+     "4-8k": -17.4
+    },
+    "lfRe200": 0.7,
+    "centroid200Hz": 621,
+    "crest": 16.4,
+    "crest999": 13.7,
+    "nCycles": 173,
+    "marker": "hfenv",
+    "jitDet": 4.31,
+    "jitLoc": 4.84,
+    "eJit": 16.2,
+    "levelDbfs": -19.2
+   },
+   "model": {
+    "rpm": 1910,
+    "fFireHz": 15.91,
+    "bandsReTotal": {
+     "60-200": -0.4,
+     "200-500": -11.2,
+     "0.5-1k": -26.8,
+     "1-2k": -19.8,
+     "2-4k": -21.8,
+     "4-8k": -27.3
+    },
+    "bandsReFiring": {
+     "60-200": 3.1,
+     "200-500": -7.6,
+     "0.5-1k": -23.2,
+     "1-2k": -16.3,
+     "2-4k": -18.2,
+     "4-8k": -23.8
+    },
+    "centroidHz": 173,
+    "bandsRe200": {
+     "200-500": -1.1,
+     "0.5-1k": -16.7,
+     "1-2k": -9.7,
+     "2-4k": -11.6,
+     "4-8k": -17.2
+    },
+    "lfRe200": 9.7,
+    "centroid200Hz": 653,
+    "crest": 11.5,
+    "crest999": 10.9,
+    "nCycles": 124,
+    "marker": "lp+",
+    "jitDet": 1.44,
+    "jitLoc": 0.43,
+    "eJit": 3.3,
+    "controlRpm": 1887,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 2.3,
+     "200-500": -6.9,
+     "0.5-1k": -12.4,
+     "1-2k": -2.7,
+     "2-4k": -5.1,
+     "4-8k": -6.5
+    },
+    "tiltRms": 6.9,
+    "dBandsReFiring": {
+     "60-200": -12.8,
+     "200-500": -21.9,
+     "0.5-1k": -27.3,
+     "1-2k": -17.7,
+     "2-4k": -20.1,
+     "4-8k": -21.6
+    },
+    "centOct": -0.99,
+    "dBandsRe200": {
+     "200-500": -0.2,
+     "0.5-1k": -5.6,
+     "1-2k": 4.0,
+     "2-4k": 1.7,
+     "4-8k": 0.2
+    },
+    "tiltRms200": 3.2,
+    "dLfRe200": 9.0,
+    "centOct200": 0.07,
+    "d_jitDet": -2.9,
+    "d_eJit": -12.9,
+    "d_crest999": -2.8,
+    "d_crest": -4.9,
+    "score": 7.8
+   }
+  },
+  {
+   "key": "30_sx125_jsFnQNocTMQ",
+   "item": {
+    "model": "sx125",
+    "ref": "sx125",
+    "vid": "jsFnQNocTMQ",
+    "t0": 151.8,
+    "t1": 162.7,
+    "a0": 152,
+    "a1": 162,
+    "grade": "A",
+    "cond": "warm idle, stock E5+",
+    "kind": "idle",
+    "rpm": 1933,
+    "ex": "sx125-stock-e5plus",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock E5+ (short silencer)"
+   },
+   "real": {
+    "rpm": 1933,
+    "fFireHz": 16.11,
+    "bandsReTotal": {
+     "60-200": -1.4,
+     "200-500": -6.3,
+     "0.5-1k": -18.4,
+     "1-2k": -20.2,
+     "2-4k": -20.2,
+     "4-8k": -25.3
+    },
+    "bandsReFiring": {
+     "60-200": 11.8,
+     "200-500": 6.9,
+     "0.5-1k": -5.2,
+     "1-2k": -7.0,
+     "2-4k": -7.0,
+     "4-8k": -12.1
+    },
+    "centroidHz": 217,
+    "bandsRe200": {
+     "200-500": -0.6,
+     "0.5-1k": -12.7,
+     "1-2k": -14.5,
+     "2-4k": -14.5,
+     "4-8k": -19.6
+    },
+    "lfRe200": 4.3,
+    "centroid200Hz": 457,
+    "crest": 13.8,
+    "crest999": 12.5,
+    "nCycles": 160,
+    "marker": "hfenv",
+    "jitDet": 1.74,
+    "jitLoc": 1.55,
+    "eJit": 14.0,
+    "levelDbfs": -14.4
+   },
+   "model": {
+    "rpm": 1906,
+    "fFireHz": 15.89,
+    "bandsReTotal": {
+     "60-200": -0.7,
+     "200-500": -9.3,
+     "0.5-1k": -25.5,
+     "1-2k": -18.8,
+     "2-4k": -20.4,
+     "4-8k": -26.1
+    },
+    "bandsReFiring": {
+     "60-200": 3.1,
+     "200-500": -5.5,
+     "0.5-1k": -21.8,
+     "1-2k": -15.1,
+     "2-4k": -16.6,
+     "4-8k": -22.3
+    },
+    "centroidHz": 190,
+    "bandsRe200": {
+     "200-500": -0.9,
+     "0.5-1k": -17.2,
+     "1-2k": -10.5,
+     "2-4k": -12.0,
+     "4-8k": -17.7
+    },
+    "lfRe200": 7.7,
+    "centroid200Hz": 607,
+    "crest": 11.9,
+    "crest999": 11.1,
+    "nCycles": 125,
+    "marker": "lp+",
+    "jitDet": 1.35,
+    "jitLoc": 0.43,
+    "eJit": 3.7,
+    "controlRpm": 1889,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 0.7,
+     "200-500": -3.0,
+     "0.5-1k": -7.1,
+     "1-2k": 1.4,
+     "2-4k": -0.2,
+     "4-8k": -0.8
+    },
+    "tiltRms": 3.2,
+    "dBandsReFiring": {
+     "60-200": -8.7,
+     "200-500": -12.4,
+     "0.5-1k": -16.6,
+     "1-2k": -8.1,
+     "2-4k": -9.6,
+     "4-8k": -10.2
+    },
+    "centOct": -0.19,
+    "dBandsRe200": {
+     "200-500": -0.3,
+     "0.5-1k": -4.5,
+     "1-2k": 4.0,
+     "2-4k": 2.5,
+     "4-8k": 1.9
+    },
+    "tiltRms200": 3.0,
+    "dLfRe200": 3.4,
+    "centOct200": 0.41,
+    "d_jitDet": -0.4,
+    "d_eJit": -10.3,
+    "d_crest999": -1.4,
+    "d_crest": -1.9,
+    "score": 7.4
+   }
+  },
+  {
+   "key": "31_sx125_fQ6UmDsad7g",
+   "item": {
+    "model": "sx125",
+    "ref": "sx125",
+    "vid": "fQ6UmDsad7g",
+    "t0": 252.4,
+    "t1": 255.6,
+    "a0": 252.4,
+    "a1": 255.6,
+    "grade": "B",
+    "cond": "onboard steady, Arrow Thunder",
+    "kind": "cruise",
+    "rpm": 8486,
+    "thr": 0.7,
+    "load": 0.7,
+    "gear": 6,
+    "spd": 24,
+    "ex": "sx125-arrow-thunder",
+    "lst": "rider",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "Arrow Thunder slip-on with dB-killer"
+   },
+   "real": {
+    "rpm": 8487,
+    "fFireHz": 70.72,
+    "bandsReTotal": {
+     "60-200": -5.3,
+     "200-500": -2.1,
+     "0.5-1k": -12.3,
+     "1-2k": -17.2,
+     "2-4k": -21.3,
+     "4-8k": -33.6
+    },
+    "bandsReFiring": {
+     "60-200": -2.1,
+     "200-500": 1.1,
+     "0.5-1k": -9.1,
+     "1-2k": -14.0,
+     "2-4k": -18.1,
+     "4-8k": -30.4
+    },
+    "centroidHz": 318,
+    "bandsRe200": {
+     "200-500": -0.6,
+     "0.5-1k": -10.8,
+     "1-2k": -15.7,
+     "2-4k": -19.8,
+     "4-8k": -32.1
+    },
+    "lfRe200": -3.8,
+    "centroid200Hz": 394,
+    "crest": 12.6,
+    "crest999": 10.9,
+    "nCycles": 192,
+    "marker": "lp-",
+    "jitDet": 4.02,
+    "jitLoc": 3.52,
+    "eJit": 22.4,
+    "levelDbfs": -11.4
+   },
+   "model": {
+    "rpm": 8486,
+    "fFireHz": 70.72,
+    "bandsReTotal": {
+     "60-200": -1.8,
+     "200-500": -5.2,
+     "0.5-1k": -15.7,
+     "1-2k": -20.2,
+     "2-4k": -29.6,
+     "4-8k": -44.6
+    },
+    "bandsReFiring": {
+     "60-200": -1.1,
+     "200-500": -4.5,
+     "0.5-1k": -15.0,
+     "1-2k": -19.5,
+     "2-4k": -28.9,
+     "4-8k": -43.9
+    },
+    "centroidHz": 184,
+    "bandsRe200": {
+     "200-500": -0.5,
+     "0.5-1k": -11.0,
+     "1-2k": -15.5,
+     "2-4k": -24.9,
+     "4-8k": -39.9
+    },
+    "lfRe200": 2.9,
+    "centroid200Hz": 382,
+    "crest": 8.5,
+    "crest999": 8.3,
+    "nCycles": 226,
+    "marker": "lp+",
+    "jitDet": 0.87,
+    "jitLoc": 0.28,
+    "eJit": 3.6,
+    "controlRpm": 8486,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 3.5,
+     "200-500": -3.1,
+     "0.5-1k": -3.4,
+     "1-2k": -3.0,
+     "2-4k": -8.3,
+     "4-8k": -11.0
+    },
+    "tiltRms": 6.2,
+    "dBandsReFiring": {
+     "60-200": 1.0,
+     "200-500": -5.6,
+     "0.5-1k": -5.9,
+     "1-2k": -5.5,
+     "2-4k": -10.8,
+     "4-8k": -13.5
+    },
+    "centOct": -0.79,
+    "dBandsRe200": {
+     "200-500": 0.1,
+     "0.5-1k": -0.2,
+     "1-2k": 0.2,
+     "2-4k": -5.1,
+     "4-8k": -7.8
+    },
+    "tiltRms200": 4.2,
+    "dLfRe200": 6.7,
+    "centOct200": -0.04,
+    "d_jitDet": -3.1,
+    "d_eJit": -18.8,
+    "d_crest999": -2.6,
+    "d_crest": -4.1,
+    "score": 9.2
+   }
+  },
+  {
+   "key": "32_sm610_rjnHMStPhV8",
+   "item": {
+    "model": "sm610",
+    "ref": "sm610",
+    "vid": "rjnHMStPhV8",
+    "t0": 58.8,
+    "t1": 65.3,
+    "a0": 58.8,
+    "a1": 65.3,
+    "grade": "A",
+    "cond": "idle, gutted stock can",
+    "kind": "idle",
+    "rpm": 1703,
+    "ex": "sm610-fullpower",
+    "lst": "rear",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock can gutted (model: OEM off-road FULL POWER can as the nearest open stock)"
+   },
+   "real": {
+    "rpm": 1703,
+    "fFireHz": 14.19,
+    "bandsReTotal": {
+     "60-200": -1.1,
+     "200-500": -10.2,
+     "0.5-1k": -17.5,
+     "1-2k": -16.2,
+     "2-4k": -14.0,
+     "4-8k": -14.3
+    },
+    "bandsReFiring": {
+     "60-200": 7.0,
+     "200-500": -2.1,
+     "0.5-1k": -9.4,
+     "1-2k": -8.1,
+     "2-4k": -5.9,
+     "4-8k": -6.2
+    },
+    "centroidHz": 489,
+    "bandsRe200": {
+     "200-500": -3.5,
+     "0.5-1k": -10.8,
+     "1-2k": -9.5,
+     "2-4k": -7.3,
+     "4-8k": -7.6
+    },
+    "lfRe200": 5.6,
+    "centroid200Hz": 1855,
+    "crest": 13.7,
+    "crest999": 11.6,
+    "nCycles": 83,
+    "marker": "lp-",
+    "jitDet": 5.44,
+    "jitLoc": 2.68,
+    "eJit": 32.3,
+    "levelDbfs": -11.9
+   },
+   "model": {
+    "rpm": 1580,
+    "fFireHz": 13.17,
+    "bandsReTotal": {
+     "60-200": -0.5,
+     "200-500": -10.7,
+     "0.5-1k": -21.0,
+     "1-2k": -21.2,
+     "2-4k": -25.2,
+     "4-8k": -30.8
+    },
+    "bandsReFiring": {
+     "60-200": 2.0,
+     "200-500": -8.2,
+     "0.5-1k": -18.5,
+     "1-2k": -18.7,
+     "2-4k": -22.7,
+     "4-8k": -28.4
+    },
+    "centroidHz": 122,
+    "bandsRe200": {
+     "200-500": -0.9,
+     "0.5-1k": -11.1,
+     "1-2k": -11.4,
+     "2-4k": -15.4,
+     "4-8k": -21.0
+    },
+    "lfRe200": 9.4,
+    "centroid200Hz": 484,
+    "crest": 10.5,
+    "crest999": 9.0,
+    "nCycles": 86,
+    "marker": "lp+",
+    "jitDet": 1.81,
+    "jitLoc": 0.76,
+    "eJit": 3.6,
+    "controlRpm": 1604,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 0.6,
+     "200-500": -0.5,
+     "0.5-1k": -3.5,
+     "1-2k": -5.0,
+     "2-4k": -11.2,
+     "4-8k": -16.5
+    },
+    "tiltRms": 8.5,
+    "dBandsReFiring": {
+     "60-200": -5.0,
+     "200-500": -6.1,
+     "0.5-1k": -9.1,
+     "1-2k": -10.6,
+     "2-4k": -16.8,
+     "4-8k": -22.2
+    },
+    "centOct": -2.0,
+    "dBandsRe200": {
+     "200-500": 2.6,
+     "0.5-1k": -0.3,
+     "1-2k": -1.9,
+     "2-4k": -8.1,
+     "4-8k": -13.4
+    },
+    "tiltRms200": 7.2,
+    "dLfRe200": 3.8,
+    "centOct200": -1.94,
+    "d_jitDet": -3.6,
+    "d_eJit": -28.7,
+    "d_crest999": -2.6,
+    "d_crest": -3.2,
+    "score": 24.8
+   }
+  },
+  {
+   "key": "33_sm610_lmOe86DhWKg",
+   "item": {
+    "model": "sm610",
+    "ref": "sm610",
+    "vid": "lmOe86DhWKg",
+    "t0": 40,
+    "t1": 46,
+    "a0": 40,
+    "a1": 46,
+    "grade": "B",
+    "cond": "onboard steady, part throttle",
+    "kind": "cruise",
+    "rpm": 3988,
+    "thr": 0.35,
+    "load": 0.35,
+    "gear": 3,
+    "spd": 16,
+    "ex": "sm610-stock",
+    "lst": "rider",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "not stated"
+   },
+   "real": {
+    "rpm": 3945,
+    "fFireHz": 32.88,
+    "bandsReTotal": {
+     "60-200": -4.8,
+     "200-500": -2.4,
+     "0.5-1k": -11.8,
+     "1-2k": -17.7,
+     "2-4k": -23.3,
+     "4-8k": -32.7
+    },
+    "bandsReFiring": {
+     "60-200": -0.4,
+     "200-500": 2.0,
+     "0.5-1k": -7.4,
+     "1-2k": -13.3,
+     "2-4k": -19.0,
+     "4-8k": -28.3
+    },
+    "centroidHz": 282,
+    "bandsRe200": {
+     "200-500": -0.6,
+     "0.5-1k": -10.0,
+     "1-2k": -16.0,
+     "2-4k": -21.6,
+     "4-8k": -31.0
+    },
+    "lfRe200": -3.1,
+    "centroid200Hz": 365,
+    "crest": 12.1,
+    "crest999": 9.8,
+    "nCycles": 199,
+    "marker": "hfenv",
+    "jitDet": 6.55,
+    "jitLoc": 6.19,
+    "eJit": 11.3,
+    "levelDbfs": -11.7
+   },
+   "model": {
+    "rpm": 3988,
+    "fFireHz": 33.24,
+    "bandsReTotal": {
+     "60-200": -0.1,
+     "200-500": -15.2,
+     "0.5-1k": -27.9,
+     "1-2k": -27.8,
+     "2-4k": -32.4,
+     "4-8k": -48.1
+    },
+    "bandsReFiring": {
+     "60-200": 1.6,
+     "200-500": -13.5,
+     "0.5-1k": -26.2,
+     "1-2k": -26.1,
+     "2-4k": -30.7,
+     "4-8k": -46.4
+    },
+    "centroidHz": 130,
+    "bandsRe200": {
+     "200-500": -0.5,
+     "0.5-1k": -13.2,
+     "1-2k": -13.1,
+     "2-4k": -17.7,
+     "4-8k": -33.4
+    },
+    "lfRe200": 14.6,
+    "centroid200Hz": 403,
+    "crest": 8.9,
+    "crest999": 8.7,
+    "nCycles": 198,
+    "marker": "lp+",
+    "jitDet": 0.05,
+    "jitLoc": 0.04,
+    "eJit": 5.3,
+    "controlRpm": 3988,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 4.7,
+     "200-500": -12.8,
+     "0.5-1k": -16.1,
+     "1-2k": -10.1,
+     "2-4k": -9.1,
+     "4-8k": -15.4
+    },
+    "tiltRms": 12.0,
+    "dBandsReFiring": {
+     "60-200": 2.0,
+     "200-500": -15.5,
+     "0.5-1k": -18.8,
+     "1-2k": -12.8,
+     "2-4k": -11.7,
+     "4-8k": -18.1
+    },
+    "centOct": -1.12,
+    "dBandsRe200": {
+     "200-500": 0.1,
+     "0.5-1k": -3.2,
+     "1-2k": 2.9,
+     "2-4k": 3.9,
+     "4-8k": -2.4
+    },
+    "tiltRms200": 2.8,
+    "dLfRe200": 17.7,
+    "centOct200": 0.14,
+    "d_jitDet": -6.5,
+    "d_eJit": -6.0,
+    "d_crest999": -1.1,
+    "d_crest": -3.2,
+    "score": 8.0
+   }
+  },
+  {
+   "key": "34_vit401g1_KDbdERH9aGY",
+   "item": {
+    "model": "vit401g1",
+    "ref": "vit401",
+    "vid": "KDbdERH9aGY",
+    "t0": 10,
+    "t1": 20,
+    "a0": 10,
+    "a1": 20,
+    "grade": "A",
+    "cond": "warm idle, Gen 1 stock (pro recorder)",
+    "kind": "idle",
+    "rpm": 1801,
+    "ex": "vit401g1-stock",
+    "lst": "exhaust",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock Gen 1"
+   },
+   "real": {
+    "rpm": 1801,
+    "fFireHz": 15.01,
+    "bandsReTotal": {
+     "60-200": -0.9,
+     "200-500": -12.4,
+     "0.5-1k": -14.6,
+     "1-2k": -12.8,
+     "2-4k": -15.1,
+     "4-8k": -26.8
+    },
+    "bandsReFiring": {
+     "60-200": 21.8,
+     "200-500": 10.3,
+     "0.5-1k": 8.1,
+     "1-2k": 9.9,
+     "2-4k": 7.6,
+     "4-8k": -4.1
+    },
+    "centroidHz": 304,
+    "bandsRe200": {
+     "200-500": -4.9,
+     "0.5-1k": -7.1,
+     "1-2k": -5.3,
+     "2-4k": -7.6,
+     "4-8k": -19.3
+    },
+    "lfRe200": 6.7,
+    "centroid200Hz": 1176,
+    "crest": 14.0,
+    "crest999": 11.5,
+    "nCycles": 150,
+    "marker": "hfenv",
+    "jitDet": 6.49,
+    "jitLoc": 8.44,
+    "eJit": 8.7,
+    "levelDbfs": -24.8
+   },
+   "model": {
+    "rpm": 1697,
+    "fFireHz": 14.15,
+    "bandsReTotal": {
+     "60-200": -0.3,
+     "200-500": -12.4,
+     "0.5-1k": -22.6,
+     "1-2k": -23.0,
+     "2-4k": -29.7,
+     "4-8k": -29.1
+    },
+    "bandsReFiring": {
+     "60-200": 4.6,
+     "200-500": -7.5,
+     "0.5-1k": -17.8,
+     "1-2k": -18.2,
+     "2-4k": -24.8,
+     "4-8k": -24.3
+    },
+    "centroidHz": 131,
+    "bandsRe200": {
+     "200-500": -0.9,
+     "0.5-1k": -11.1,
+     "1-2k": -11.5,
+     "2-4k": -18.2,
+     "4-8k": -17.6
+    },
+    "lfRe200": 11.2,
+    "centroid200Hz": 481,
+    "crest": 12.1,
+    "crest999": 11.5,
+    "nCycles": 109,
+    "marker": "lp-",
+    "jitDet": 4.08,
+    "jitLoc": 1.06,
+    "eJit": 3.7,
+    "controlRpm": 1670,
+    "mode": "free"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 0.6,
+     "200-500": 0.0,
+     "0.5-1k": -8.0,
+     "1-2k": -10.2,
+     "2-4k": -14.6,
+     "4-8k": -2.3
+    },
+    "tiltRms": 8.0,
+    "dBandsReFiring": {
+     "60-200": -17.2,
+     "200-500": -17.8,
+     "0.5-1k": -25.9,
+     "1-2k": -28.1,
+     "2-4k": -32.4,
+     "4-8k": -20.2
+    },
+    "centOct": -1.21,
+    "dBandsRe200": {
+     "200-500": 4.0,
+     "0.5-1k": -4.0,
+     "1-2k": -6.2,
+     "2-4k": -10.6,
+     "4-8k": 1.7
+    },
+    "tiltRms200": 6.1,
+    "dLfRe200": 4.5,
+    "centOct200": -1.29,
+    "d_jitDet": -2.4,
+    "d_eJit": -5.0,
+    "d_crest999": 0.0,
+    "d_crest": -1.9,
+    "score": 15.5
+   }
+  },
+  {
+   "key": "35_vit401g1_Lf8hbVh5pbo",
+   "item": {
+    "model": "vit401g1",
+    "ref": "vit401",
+    "vid": "Lf8hbVh5pbo",
+    "t0": 56.8,
+    "t1": 60,
+    "a0": 56.8,
+    "a1": 60,
+    "grade": "A",
+    "cond": "riding steady, Gen 1 stock",
+    "kind": "cruise",
+    "rpm": 3627,
+    "thr": 0.35,
+    "load": 0.35,
+    "gear": 3,
+    "spd": 15,
+    "ex": "vit401g1-stock",
+    "lst": "onboard",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock Gen 1"
+   },
+   "real": {
+    "rpm": 3627,
+    "fFireHz": 30.22,
+    "bandsReTotal": {
+     "60-200": -8.7,
+     "200-500": -1.7,
+     "0.5-1k": -11.1,
+     "1-2k": -11.0,
+     "2-4k": -15.9,
+     "4-8k": -22.6
+    },
+    "bandsReFiring": {
+     "60-200": 1.3,
+     "200-500": 8.3,
+     "0.5-1k": -1.1,
+     "1-2k": -1.0,
+     "2-4k": -6.0,
+     "4-8k": -12.6
+    },
+    "centroidHz": 501,
+    "bandsRe200": {
+     "200-500": -1.1,
+     "0.5-1k": -10.4,
+     "1-2k": -10.3,
+     "2-4k": -15.3,
+     "4-8k": -22.0
+    },
+    "lfRe200": -8.0,
+    "centroid200Hz": 560,
+    "crest": 13.7,
+    "crest999": 10.1,
+    "nCycles": 95,
+    "marker": "lp-",
+    "jitDet": 1.6,
+    "jitLoc": 1.97,
+    "eJit": 12.6,
+    "levelDbfs": -26.9
+   },
+   "model": {
+    "rpm": 3627,
+    "fFireHz": 30.23,
+    "bandsReTotal": {
+     "60-200": -1.2,
+     "200-500": -10.8,
+     "0.5-1k": -10.9,
+     "1-2k": -15.1,
+     "2-4k": -15.8,
+     "4-8k": -17.1
+    },
+    "bandsReFiring": {
+     "60-200": -0.2,
+     "200-500": -9.8,
+     "0.5-1k": -9.9,
+     "1-2k": -14.1,
+     "2-4k": -14.8,
+     "4-8k": -16.1
+    },
+    "centroidHz": 408,
+    "bandsRe200": {
+     "200-500": -4.6,
+     "0.5-1k": -4.7,
+     "1-2k": -8.9,
+     "2-4k": -9.7,
+     "4-8k": -10.9
+    },
+    "lfRe200": 5.0,
+    "centroid200Hz": 1320,
+    "crest": 12.0,
+    "crest999": 10.4,
+    "nCycles": 96,
+    "marker": "lp-",
+    "jitDet": 0.06,
+    "jitLoc": 0.06,
+    "eJit": 3.7,
+    "controlRpm": 3627,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 7.5,
+     "200-500": -9.1,
+     "0.5-1k": 0.2,
+     "1-2k": -4.1,
+     "2-4k": 0.1,
+     "4-8k": 5.5
+    },
+    "tiltRms": 5.6,
+    "dBandsReFiring": {
+     "60-200": -1.5,
+     "200-500": -18.1,
+     "0.5-1k": -8.8,
+     "1-2k": -13.1,
+     "2-4k": -8.8,
+     "4-8k": -3.5
+    },
+    "centOct": -0.3,
+    "dBandsRe200": {
+     "200-500": -3.5,
+     "0.5-1k": 5.7,
+     "1-2k": 1.4,
+     "2-4k": 5.6,
+     "4-8k": 11.1
+    },
+    "tiltRms200": 6.3,
+    "dLfRe200": 13.0,
+    "centOct200": 1.24,
+    "d_jitDet": -1.5,
+    "d_eJit": -8.9,
+    "d_crest999": 0.3,
+    "d_crest": -1.7,
+    "score": 15.5
+   }
+  },
+  {
+   "key": "36_vit401g1_Lf8hbVh5pbo",
+   "item": {
+    "model": "vit401g1",
+    "ref": "vit401",
+    "vid": "Lf8hbVh5pbo",
+    "t0": 223.8,
+    "t1": 233.8,
+    "a0": 225,
+    "a1": 233,
+    "grade": "A",
+    "cond": "riding steady, LeoVince LV-10 Ti",
+    "kind": "cruise",
+    "rpm": 5067,
+    "thr": 0.4,
+    "load": 0.4,
+    "gear": 4,
+    "spd": 22,
+    "ex": "vit401g1-leovince-lv10-ti",
+    "lst": "onboard",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "LeoVince LV-10 Titanium slip-on"
+   },
+   "real": {
+    "rpm": 5067,
+    "fFireHz": 42.22,
+    "bandsReTotal": {
+     "60-200": -6.1,
+     "200-500": -2.1,
+     "0.5-1k": -9.9,
+     "1-2k": -17.2,
+     "2-4k": -20.3,
+     "4-8k": -23.2
+    },
+    "bandsReFiring": {
+     "60-200": 0.6,
+     "200-500": 4.6,
+     "0.5-1k": -3.2,
+     "1-2k": -10.5,
+     "2-4k": -13.5,
+     "4-8k": -16.5
+    },
+    "centroidHz": 357,
+    "bandsRe200": {
+     "200-500": -0.9,
+     "0.5-1k": -8.7,
+     "1-2k": -16.0,
+     "2-4k": -19.0,
+     "4-8k": -22.0
+    },
+    "lfRe200": -4.9,
+    "centroid200Hz": 437,
+    "crest": 15.4,
+    "crest999": 11.8,
+    "nCycles": 324,
+    "marker": "hfenv",
+    "jitDet": 1.76,
+    "jitLoc": 2.25,
+    "eJit": 9.9,
+    "levelDbfs": -18.9
+   },
+   "model": {
+    "rpm": 5067,
+    "fFireHz": 42.23,
+    "bandsReTotal": {
+     "60-200": -5.0,
+     "200-500": -2.0,
+     "0.5-1k": -15.6,
+     "1-2k": -18.5,
+     "2-4k": -23.3,
+     "4-8k": -23.8
+    },
+    "bandsReFiring": {
+     "60-200": -3.8,
+     "200-500": -0.7,
+     "0.5-1k": -14.3,
+     "1-2k": -17.2,
+     "2-4k": -22.1,
+     "4-8k": -22.6
+    },
+    "centroidHz": 285,
+    "bandsRe200": {
+     "200-500": -0.3,
+     "0.5-1k": -14.0,
+     "1-2k": -16.8,
+     "2-4k": -21.7,
+     "4-8k": -22.2
+    },
+    "lfRe200": -3.4,
+    "centroid200Hz": 352,
+    "crest": 11.1,
+    "crest999": 10.7,
+    "nCycles": 337,
+    "marker": "lp+",
+    "jitDet": 0.12,
+    "jitLoc": 0.15,
+    "eJit": 3.6,
+    "controlRpm": 5067,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 1.1,
+     "200-500": 0.1,
+     "0.5-1k": -5.7,
+     "1-2k": -1.3,
+     "2-4k": -3.0,
+     "4-8k": -0.6
+    },
+    "tiltRms": 2.7,
+    "dBandsReFiring": {
+     "60-200": -4.4,
+     "200-500": -5.3,
+     "0.5-1k": -11.1,
+     "1-2k": -6.7,
+     "2-4k": -8.6,
+     "4-8k": -6.1
+    },
+    "centOct": -0.32,
+    "dBandsRe200": {
+     "200-500": 0.6,
+     "0.5-1k": -5.3,
+     "1-2k": -0.8,
+     "2-4k": -2.7,
+     "4-8k": -0.2
+    },
+    "tiltRms200": 2.7,
+    "dLfRe200": 1.5,
+    "centOct200": -0.31,
+    "d_jitDet": -1.6,
+    "d_eJit": -6.3,
+    "d_crest999": -1.1,
+    "d_crest": -4.3,
+    "score": 6.5
+   }
+  },
+  {
+   "key": "37_vit401g2_QkYVAYPkr8k",
+   "item": {
+    "model": "vit401g2",
+    "ref": "vit401",
+    "vid": "QkYVAYPkr8k",
+    "t0": 576.4,
+    "t1": 578.6,
+    "a0": 576.4,
+    "a1": 578.6,
+    "grade": "B",
+    "cond": "onboard steady, Gen 2 stock (Schaaf recorder)",
+    "kind": "cruise",
+    "rpm": 5111,
+    "thr": 0.4,
+    "load": 0.4,
+    "gear": 4,
+    "spd": 22,
+    "ex": "vit401g2-stock",
+    "lst": "onboard",
+    "fpr": 0.5,
+    "mpr": 0.5,
+    "exNote": "stock Gen 2"
+   },
+   "real": {
+    "rpm": 5110,
+    "fFireHz": 42.58,
+    "bandsReTotal": {
+     "60-200": -4.0,
+     "200-500": -2.4,
+     "0.5-1k": -16.2,
+     "1-2k": -23.6,
+     "2-4k": -33.5,
+     "4-8k": -39.2
+    },
+    "bandsReFiring": {
+     "60-200": 1.1,
+     "200-500": 2.8,
+     "0.5-1k": -11.0,
+     "1-2k": -18.4,
+     "2-4k": -28.4,
+     "4-8k": -34.0
+    },
+    "centroidHz": 212,
+    "bandsRe200": {
+     "200-500": -0.2,
+     "0.5-1k": -14.0,
+     "1-2k": -21.4,
+     "2-4k": -31.3,
+     "4-8k": -37.0
+    },
+    "lfRe200": -1.8,
+    "centroid200Hz": 279,
+    "crest": 10.9,
+    "crest999": 10.3,
+    "nCycles": 65,
+    "marker": "lp+",
+    "jitDet": 6.72,
+    "jitLoc": 7.83,
+    "eJit": 13.8,
+    "levelDbfs": -11.0
+   },
+   "model": {
+    "rpm": 5111,
+    "fFireHz": 42.59,
+    "bandsReTotal": {
+     "60-200": -1.5,
+     "200-500": -8.0,
+     "0.5-1k": -10.5,
+     "1-2k": -16.3,
+     "2-4k": -19.9,
+     "4-8k": -25.1
+    },
+    "bandsReFiring": {
+     "60-200": -0.9,
+     "200-500": -7.5,
+     "0.5-1k": -10.0,
+     "1-2k": -15.8,
+     "2-4k": -19.4,
+     "4-8k": -24.6
+    },
+    "centroidHz": 256,
+    "bandsRe200": {
+     "200-500": -2.5,
+     "0.5-1k": -5.1,
+     "1-2k": -10.9,
+     "2-4k": -14.4,
+     "4-8k": -19.6
+    },
+    "lfRe200": 4.0,
+    "centroid200Hz": 620,
+    "crest": 10.8,
+    "crest999": 10.1,
+    "nCycles": 127,
+    "marker": "lp+",
+    "jitDet": 0.09,
+    "jitLoc": 0.15,
+    "eJit": 3.4,
+    "controlRpm": 5111,
+    "mode": "follow"
+   },
+   "gap": {
+    "dBands": {
+     "60-200": 2.5,
+     "200-500": -5.6,
+     "0.5-1k": 5.7,
+     "1-2k": 7.3,
+     "2-4k": 13.6,
+     "4-8k": 14.1
+    },
+    "tiltRms": 9.2,
+    "dBandsReFiring": {
+     "60-200": -2.0,
+     "200-500": -10.3,
+     "0.5-1k": 1.0,
+     "1-2k": 2.6,
+     "2-4k": 9.0,
+     "4-8k": 9.4
+    },
+    "centOct": 0.27,
+    "dBandsRe200": {
+     "200-500": -2.3,
+     "0.5-1k": 8.9,
+     "1-2k": 10.5,
+     "2-4k": 16.9,
+     "4-8k": 17.4
+    },
+    "tiltRms200": 12.5,
+    "dLfRe200": 5.8,
+    "centOct200": 1.15,
+    "d_jitDet": -6.6,
+    "d_eJit": -10.4,
+    "d_crest999": -0.2,
+    "d_crest": -0.1,
+    "score": 23.8
+   }
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "_method": "see research/sounds/yt/sx125.json -> method (same tools, formulas, band definitions and grading); 4-stroke single: rpm = 120 * f_fire",
+ "_bike": {
+  "id": "sm610",
+  "model": "Husqvarna SM 610 i.e. (2007-2010), 576 cc SOHC 4V liquid-cooled single, 98 x 76.4 mm, EFI with closed-loop lambda, Euro 3",
+  "expected": "idle 1600 rpm (WM) -> f_fire 13.3 Hz; redline 8250 rpm -> 69 Hz. rpmTrack values above ~8500 are harmonic-lock errors of the tracker, not real rpm.",
+  "stockExhaust": "two exhaust ports -> two headers -> Y pipe -> single high silencer with catalyst (8000A7909, Euro 3)",
+  "generationNote": "searches return many carburettor SM/TE 610 (pre-2007) clips; only videos whose title/description says i.e./ie/2008-2009 were kept"
+ },
+ "_problems": [
+  "The only fully stock SM 610 i.e. clip found (u-fuxHA2DPw, 2008 'completamente originale') is a hot phone recording: 3-25 % of samples clipped in every segment, so its spectra are indicative only (grade C); its idle rpm (1530-1570) is still reliable.",
+  "Stock-exhaust i.e. recordings are rare; most SM 610 i.e. clips are aftermarket (Arrow, Quat-D, Akrapovic, Mivv, LeoVince) or a gutted stock can.",
+  "Onboard clips (lmOe86DhWKg, QZwOb0tAw7I) have the level pinned around -2 dBFS (phone/camera AGC or limiter) and unknown exhausts.",
+  "Dyno clip (Pwvq5igtvao) has dyno fan/roller noise and the comb confidence stays low during the WOT run; the rpm track shows a saw-tooth (gear changes or tracker slips) - treat rpm as indicative.",
+  "No usable clean ride-by of an i.e. found."
+ ],
+ "videos": {
+  "u-fuxHA2DPw": {
+   "model": "SM 610 i.e. 2008",
+   "generation": "i.e. (EFI, Euro 3)",
+   "exhaust": "stock (description: 'original exhaust', 'completamente originale')",
+   "mods": "none",
+   "mic": "phone, near the bike, then following/standing while the rider accelerates away and back",
+   "content": "start ~17 s, idle/fast idle 18-41 s, accelerations and passes 42-147 s",
+   "gradeCap": "C",
+   "gradeCapReason": "hot recording: 3-25 % clipped samples in every segment",
+   "segments": {
+    "18.5:21.0": {
+     "drop": true
+    },
+    "39.2:41.2": {
+     "note": "rpm reliable (1534), spectrum clipped"
+    },
+    "117.5:120.2": {
+     "note": "rpm reliable (1530-1570), spectrum clipped"
+    }
+   }
+  },
+  "lmOe86DhWKg": {
+   "model": "SM 610 i.e.",
+   "generation": "i.e.",
+   "exhaust": "not stated",
+   "mods": "unknown",
+   "mic": "onboard camera/phone",
+   "content": "60 s test ride, 3000-7500 rpm",
+   "gradeCap": "B",
+   "gradeCapReason": "unknown exhaust; level pinned near -2.5 dBFS (AGC/limiter)",
+   "segments": {
+    "30.0:34.0": {
+     "condition": "onboard-accel-high-rpm"
+    }
+   }
+  },
+  "QZwOb0tAw7I": {
+   "model": "SM 610 i.e.",
+   "generation": "i.e.",
+   "exhaust": "not stated; same owner (therealjack93) posted the gutted ('svuotato') original silencer 4 months earlier (rjnHMStPhV8) - probably that exhaust",
+   "mods": "gearing 14/45 (description)",
+   "mic": "onboard (camera/phone)",
+   "content": "idle, full-throttle accelerations through gears",
+   "gradeCap": "B",
+   "gradeCapReason": "exhaust not stated; level pinned near -2 dBFS",
+   "segments": {
+    "8.0:15.0": {
+     "condition": "onboard-wot-pull"
+    }
+   }
+  },
+  "Pwvq5igtvao": {
+   "model": "SM 610 i.e. 2008",
+   "generation": "i.e.",
+   "exhaust": "LeoVince full system, O2 sensor plugged (lean)",
+   "mods": "full system; later Power Commander 5 (not in this clip)",
+   "mic": "phone in the dyno room",
+   "content": "dyno: low-rpm running 0-11 s, WOT run 12-22 s, roll-off 22-27 s",
+   "gradeCap": "C",
+   "gradeCapReason": "dyno room + roller/fan noise; low comb confidence"
+  },
+  "Gr_69H1h5sQ": {
+   "model": "SM 610 i.e. 'preparata'",
+   "generation": "i.e.",
+   "exhaust": "Arrow full titanium system",
+   "mods": "'preparata' (tuned) - details not given",
+   "mic": "phone, stationary",
+   "content": "idle, free revs (30 s)",
+   "gradeCap": "B",
+   "gradeCapReason": "idle bands dominated by background (mic far from the outlet / other noise: bandsReFiring +20..+30 dB)"
+  },
+  "BMEsvki5xbw": {
+   "model": "SM 610 i.e.",
+   "generation": "i.e.",
+   "exhaust": "Quat-D titanium",
+   "mods": "exhaust",
+   "mic": "phone/camera near the road, bike riding past and revving",
+   "content": "start, revs, short rides (41 s)",
+   "segments": {
+    "26.0:30.0": {
+     "grade": "B",
+     "condition": "roll-off-steady-ish",
+     "note": "rpm drifting 2900-3300 while rolling; not a true steady state"
+    }
+   }
+  },
+  "mJH_QwrO6p0": {
+   "model": "SM 610 i.e.",
+   "generation": "i.e.",
+   "exhaust": "Akrapovic (flames on overrun)",
+   "mods": "exhaust, likely de-catted (flames)",
+   "mic": "phone, close",
+   "content": "revs with overrun pops/flames",
+   "gradeCap": "C",
+   "gradeCapReason": "clipped (3 %), comb confidence low throughout"
+  },
+  "i7YlcYjSg1M": {
+   "model": "SM 610 i.e. (2009 upload)",
+   "generation": "i.e.",
+   "exhaust": "Mivv aluminium slip-on WITH dB-killer ('at idle the sound equals the original')",
+   "mods": "slip-on",
+   "mic": "phone, stationary near the silencer",
+   "content": "65 s mostly idle (1430-1500 rpm) with small blips",
+   "gradeCap": "B",
+   "gradeCapReason": "2009 phone codec: 4-8 kHz cut (share ~ -40 dB)",
+   "segments": {
+    "47.5:53.4": {
+     "note": "the uploader says idle sounds like the stock can with the dB-killer in: closest thing to a stock i.e. idle reference"
+    }
+   }
+  },
+  "rjnHMStPhV8": {
+   "model": "SM 610 i.e.",
+   "generation": "i.e.",
+   "exhaust": "stock silencer gutted ('scarico originale modificato/svuotato')",
+   "mods": "gutted stock silencer",
+   "mic": "phone, stationary",
+   "content": "idle and revs (67 s)"
+  },
+  "TjUQqMFt5vc": {
+   "model": "SM 610 i.e.",
+   "generation": "i.e.",
+   "exhaust": "not stated",
+   "mods": "unknown",
+   "mic": "phone, stationary, distance changes",
+   "content": "long idle (1520-1600 rpm) with held revs at 27-35 s and 132-139 s",
+   "gradeCap": "B",
+   "gradeCapReason": "exhaust unknown"
+  }
+ }
+}

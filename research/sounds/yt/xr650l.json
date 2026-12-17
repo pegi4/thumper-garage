@@ -1,0 +1,5323 @@
+{
+ "bike": "xr650l",
+ "engine": "Honda XR650L (RFVC 644 cc 4-stroke single, dry sump, twin exhaust ports -> 2-into-1)",
+ "rpmAssumption": "4-stroke single: rpm = 120 * f_fire.",
+ "generated": "2026-12-17",
+ "purpose": "Local calibration targets only. Audio stays in research/sounds/yt-raw/ (gitignored), never committed or shipped.",
+ "method": {
+  "download": "yt-dlp audio-only (opus/webm or AAC/m4a, no re-encode), --sleep-requests 1 --sleep-interval 2, no cookies/login",
+  "scan": "research/sounds/scripts/yt/xr_single_analyse.py scan (frozen copy of yt_single_analyse.py, two-pass): 0.7 s windows, 0.1 s hop (0.2 s for files > 150 s), firing f0 via whitened harmonic comb on the spectrum + >150 Hz envelope spectrum, Viterbi path, f range 7-75 Hz",
+  "segments": "research/sounds/scripts/yt/xr_seg.py -> seg_metrics(): f0 refined +-4 % around the median of the scanned track; bandsReFiring_dB = band power re power on firing harmonics 1-4 (+-0.25 f0); harmonics1to12_dB re strongest; halfOrderRatio_dB = (k-1/2) f0 vs k f0 lines (> -3 dB means the true firing rate may be f0/2); crestFactor_dB = peak/RMS of the raw segment; period jitter from per-firing markers (HF envelope or low-passed waveform); firingEnergyJitter = per-firing RMS spread (HF >150 Hz, LF <500 Hz); hfPulse = mean HF envelope over one cycle; clipOver095Pct = share of samples >= 0.95 FS; scanFlags = medians of speech (pitch glide, syllabic 2.5-7 Hz modulation), off-comb tonal (music/whine), LF wind proxies",
+  "plots": "research/sounds/scripts/yt/xr_plot.py (spectrogram + f0 + flags), used for picking segments; not stored",
+  "caveats": "All YouTube audio is lossy (Opus ~130 kb/s or AAC ~130 kb/s); decoded peaks above 0 dBFS are codec overshoot. Band levels depend on the mic (phones roll off below ~100 Hz). Loudness between videos is not comparable."
+ },
+ "videos": [
+  {
+   "videoId": "MHDtdxqfHkw",
+   "url": "https://www.youtube.com/watch?v=MHDtdxqfHkw",
+   "title": "XR650L Drive-by with Stock Exhaust",
+   "channel": "Ty Tries to Ride",
+   "uploadDate": "20180710",
+   "durationS": 50,
+   "downloaded": "audio only, whole video",
+   "localFile": "research/sounds/yt-raw/xr650l/MHDtdxqfHkw.webm",
+   "exhaust": "stock",
+   "mods": "none stated",
+   "micPosition": "camera at the roadside for three drive-bys, then near the idling bike",
+   "notes": "Drive-bys at about 4500-5000 rpm with Doppler. Idle about 1150 rpm, but the half-order check is weak (period jitter reads 12 %).",
+   "chapters": null,
+   "segments": [
+    {
+     "t0": 29.0,
+     "t1": 48.0,
+     "condition": "idle (warm, camera ~2-3 m)",
+     "f0Hz": 9.29,
+     "rpm": 1114,
+     "levelDbfs": -14.4,
+     "rpmRange1s": [
+      1069,
+      1158
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 1.2,
+      "200_500": -2.9,
+      "500_1k": -11.4,
+      "1k_2k": -12.3,
+      "2k_4k": -26.7,
+      "4k_8k": -54.6
+     },
+     "harmonics1to12_dB": [
+      -5.9,
+      -1.4,
+      -5.8,
+      0.0,
+      -2.7,
+      -7.2,
+      -7.3,
+      -10.1,
+      -12.2,
+      -9.4,
+      -6.5,
+      -12.8
+     ],
+     "halfOrderRatio_dB": 1.0,
+     "centroidHz": 120.0,
+     "nhrSpectral_dB_0_2k": 4.0,
+     "crestFactor_dB": 15.8,
+     "nCycles": 150,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 13.46,
+     "periodJitterRobustPct": 12.4,
+     "periodJitterDetrendedPct": 13.2,
+     "periodJitterLocalPct": 11.35,
+     "firingEnergyJitterHFPct": 67.4,
+     "firingEnergyJitterLFPct": 45.1,
+     "firingEnergyLag1Corr": 0.9,
+     "hfPulse": {
+      "duty50": 1.0,
+      "rise10to90_cyc": 0.625,
+      "decayTo50_cyc": 0.344,
+      "peakToMean": 1.46,
+      "mean64": [
+       0.63,
+       0.57,
+       0.61,
+       0.57,
+       0.59,
+       0.59,
+       0.56,
+       0.6,
+       0.57,
+       0.65,
+       0.96,
+       0.91,
+       0.79,
+       0.77,
+       0.8,
+       0.78
+      ]
+     },
+     "clipOver095Pct": 0.032,
+     "rpmTrack": {
+      "min": 1092,
+      "median": 1154,
+      "max": 1558,
+      "voicedFrac": 0.88
+     },
+     "scanFlags": {
+      "speechPitchy": 0.2,
+      "syllabicMod": 0.04,
+      "offCombTonal_dB": -29.7,
+      "windLF_dB": -6.8,
+      "combConf": 1.96
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 5.0,
+     "t1": 11.0,
+     "condition": "ride-by / pass ~4900 rpm (sweep)",
+     "rpmTrack": {
+      "min": 4383,
+      "median": 4912,
+      "max": 5174,
+      "voicedFrac": 0.95
+     },
+     "levelDbfs": -18.1,
+     "bandsReFiring_dB": {
+      "60_200": 0.3,
+      "200_500": -2.9,
+      "500_1k": -4.7,
+      "1k_2k": -10.1,
+      "2k_4k": -16.6,
+      "4k_8k": -17.4
+     },
+     "centroidHz": 383.0,
+     "crestFactor_dB": 18.9,
+     "clipOver095Pct": 0.006,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.05,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -8.75,
+      "combConf": 3.29
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 0.5,
+     "t1": 27.0,
+     "condition": "ride-bys x3 (sweep)",
+     "rpmTrack": {
+      "min": 1531,
+      "median": 4538,
+      "max": 5764,
+      "voicedFrac": 0.71
+     },
+     "levelDbfs": -16.9,
+     "bandsReFiring_dB": {
+      "60_200": 2.5,
+      "200_500": -3.4,
+      "500_1k": -8.1,
+      "1k_2k": -10.8,
+      "2k_4k": -18.1,
+      "4k_8k": -19.0
+     },
+     "centroidHz": 228.0,
+     "crestFactor_dB": 19.7,
+     "clipOver095Pct": 0.03,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.14,
+      "offCombTonal_dB": -31.7,
+      "windLF_dB": -5.9,
+      "combConf": 1.58
+     },
+     "quality": "B"
+    }
+   ]
+  },
+  {
+   "videoId": "HpA2FWnLTFE",
+   "url": "https://www.youtube.com/watch?v=HpA2FWnLTFE",
+   "title": "2006 Honda XR650L Stock Exhaust",
+   "channel": "blown8950",
+   "uploadDate": "20090219",
+   "durationS": 60,
+   "downloaded": "audio only, whole video",
+   "localFile": "research/sounds/yt-raw/xr650l/HpA2FWnLTFE.m4a",
+   "exhaust": "stock (2006)",
+   "mods": "none stated",
+   "micPosition": "2009 camera close to the bike; weak low end (HF bands read +11..+19 dB re firing)",
+   "notes": "Stable warm idle 27-51 s (jitter 4.4 %, energy jitter 12 %). Spectral tilt is the camera, not the bike.",
+   "chapters": null,
+   "segments": [
+    {
+     "t0": 27.0,
+     "t1": 51.0,
+     "condition": "idle (warm)",
+     "f0Hz": 11.96,
+     "rpm": 1435,
+     "levelDbfs": -17.7,
+     "rpmRange1s": [
+      1377,
+      1479
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 19.3,
+      "200_500": 15.7,
+      "500_1k": 15.6,
+      "1k_2k": 18.0,
+      "2k_4k": 14.3,
+      "4k_8k": 11.0
+     },
+     "harmonics1to12_dB": [
+      -37.4,
+      -28.5,
+      -17.9,
+      -9.9,
+      -5.5,
+      -3.1,
+      -0.1,
+      0.0,
+      -3.6,
+      -13.9,
+      -12.0,
+      -11.8
+     ],
+     "halfOrderRatio_dB": -8.7,
+     "centroidHz": 1052.0,
+     "nhrSpectral_dB_0_2k": 1.9,
+     "crestFactor_dB": 17.6,
+     "nCycles": 272,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 5.52,
+     "periodJitterRobustPct": 4.35,
+     "periodJitterDetrendedPct": 5.46,
+     "periodJitterLocalPct": 6.27,
+     "firingEnergyJitterHFPct": 11.9,
+     "firingEnergyJitterLFPct": 41.2,
+     "firingEnergyLag1Corr": 0.78,
+     "hfPulse": {
+      "duty50": 0.64,
+      "rise10to90_cyc": 0.156,
+      "decayTo50_cyc": 0.344,
+      "peakToMean": 1.65,
+      "mean64": [
+       0.54,
+       0.58,
+       0.76,
+       1.0,
+       0.89,
+       0.91,
+       0.81,
+       0.6,
+       0.53,
+       0.44,
+       0.4,
+       0.39,
+       0.4,
+       0.44,
+       0.49,
+       0.54
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 1344,
+      "median": 1430,
+      "max": 1500,
+      "voicedFrac": 0.99
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -9.3,
+      "combConf": 3.07
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 10.5,
+     "t1": 26.5,
+     "condition": "free revs (sweep)",
+     "rpmTrack": {
+      "min": 1055,
+      "median": 1681,
+      "max": 5268,
+      "voicedFrac": 0.74
+     },
+     "levelDbfs": -14.3,
+     "bandsReFiring_dB": {
+      "60_200": 21.3,
+      "200_500": 18.6,
+      "500_1k": 19.1,
+      "1k_2k": 23.6,
+      "2k_4k": 18.2,
+      "4k_8k": 12.7
+     },
+     "centroidHz": 1168.0,
+     "crestFactor_dB": 16.0,
+     "clipOver095Pct": 0.051,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -13.35,
+      "combConf": 1.42
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 51.0,
+     "t1": 58.0,
+     "condition": "free revs (sweep)",
+     "rpmTrack": {
+      "min": 1433,
+      "median": 1526,
+      "max": 4444,
+      "voicedFrac": 0.74
+     },
+     "levelDbfs": -14.0,
+     "bandsReFiring_dB": {
+      "60_200": 25.3,
+      "200_500": 29.0,
+      "500_1k": 22.5,
+      "1k_2k": 24.8,
+      "2k_4k": 21.8,
+      "4k_8k": 16.0
+     },
+     "centroidHz": 798.0,
+     "crestFactor_dB": 15.9,
+     "clipOver095Pct": 0.127,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -17.55,
+      "combConf": 1.54
+     },
+     "quality": "B"
+    }
+   ]
+  },
+  {
+   "videoId": "xT-QeX5lLBM",
+   "url": "https://www.youtube.com/watch?v=xT-QeX5lLBM",
+   "title": "2020 XR650L STOCK MUFFLER",
+   "channel": "Santa Clause",
+   "uploadDate": "20200615",
+   "durationS": 65,
+   "downloaded": "audio only, whole video",
+   "localFile": "research/sounds/yt-raw/xr650l/xT-QeX5lLBM.webm",
+   "exhaust": "stock muffler (2020)",
+   "mods": "none stated",
+   "micPosition": "phone near the rear",
+   "notes": "Cold start at 15 s, then 35 s of steady idle about 1700 rpm: best clean stock-XR650L idle in the set (half-order -18..-20 dB, jitter 1.8-2.3 %). Blips at the end.",
+   "chapters": null,
+   "segments": [
+    {
+     "t0": 16.0,
+     "t1": 50.5,
+     "condition": "idle (cold start then idle)",
+     "f0Hz": 14.19,
+     "rpm": 1703,
+     "levelDbfs": -13.6,
+     "rpmRange1s": [
+      1634,
+      1764
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 13.7,
+      "200_500": 11.3,
+      "500_1k": 2.9,
+      "1k_2k": 8.1,
+      "2k_4k": 4.8,
+      "4k_8k": -4.8
+     },
+     "harmonics1to12_dB": [
+      -33.6,
+      -33.7,
+      -23.2,
+      -6.3,
+      -2.9,
+      0.0,
+      -6.4,
+      -3.7,
+      -16.5,
+      -10.4,
+      -5.3,
+      -9.6
+     ],
+     "halfOrderRatio_dB": -20.3,
+     "centroidHz": 555.0,
+     "nhrSpectral_dB_0_2k": 0.4,
+     "crestFactor_dB": 16.1,
+     "nCycles": 484,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 2.51,
+     "periodJitterRobustPct": 2.31,
+     "periodJitterDetrendedPct": 2.42,
+     "periodJitterLocalPct": 2.04,
+     "firingEnergyJitterHFPct": 20.2,
+     "firingEnergyJitterLFPct": 24.4,
+     "firingEnergyLag1Corr": 0.95,
+     "hfPulse": {
+      "duty50": 0.11,
+      "rise10to90_cyc": 0.188,
+      "decayTo50_cyc": 0.062,
+      "peakToMean": 3.59,
+      "mean64": [
+       0.11,
+       0.14,
+       0.23,
+       0.94,
+       0.65,
+       0.3,
+       0.46,
+       0.38,
+       0.25,
+       0.2,
+       0.18,
+       0.14,
+       0.14,
+       0.13,
+       0.1,
+       0.11
+      ]
+     },
+     "clipOver095Pct": 0.282,
+     "rpmTrack": {
+      "min": 840,
+      "median": 1692,
+      "max": 1764,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.2,
+      "syllabicMod": 0.01,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -19.4,
+      "combConf": 4.59
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 41.5,
+     "t1": 49.5,
+     "condition": "idle (steadiest 8 s)",
+     "f0Hz": 14.08,
+     "rpm": 1690,
+     "levelDbfs": -14.2,
+     "rpmRange1s": [
+      1669,
+      1721
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 15.9,
+      "200_500": 13.7,
+      "500_1k": 1.9,
+      "1k_2k": 6.9,
+      "2k_4k": 5.3,
+      "4k_8k": -4.8
+     },
+     "harmonics1to12_dB": [
+      -35.8,
+      -32.3,
+      -22.4,
+      -8.7,
+      -7.3,
+      -0.4,
+      0.0,
+      -5.8,
+      -19.2,
+      -19.2,
+      -8.2,
+      -6.0
+     ],
+     "halfOrderRatio_dB": -18.5,
+     "centroidHz": 405.0,
+     "nhrSpectral_dB_0_2k": -1.2,
+     "crestFactor_dB": 14.6,
+     "nCycles": 112,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 1.58,
+     "periodJitterRobustPct": 1.84,
+     "periodJitterDetrendedPct": 1.53,
+     "periodJitterLocalPct": 1.44,
+     "firingEnergyJitterHFPct": 9.9,
+     "firingEnergyJitterLFPct": 11.4,
+     "firingEnergyLag1Corr": 0.84,
+     "hfPulse": {
+      "duty50": 0.11,
+      "rise10to90_cyc": 0.188,
+      "decayTo50_cyc": 0.062,
+      "peakToMean": 3.55,
+      "mean64": [
+       0.15,
+       0.16,
+       0.22,
+       0.95,
+       0.54,
+       0.18,
+       0.49,
+       0.41,
+       0.31,
+       0.18,
+       0.17,
+       0.17,
+       0.16,
+       0.13,
+       0.13,
+       0.14
+      ]
+     },
+     "clipOver095Pct": 0.024,
+     "rpmTrack": {
+      "min": 1655,
+      "median": 1698,
+      "max": 1740,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.01,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -18.7,
+      "combConf": 4.69
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 51.0,
+     "t1": 63.5,
+     "condition": "free revs (sweep)",
+     "rpmTrack": {
+      "min": 1276,
+      "median": 2422,
+      "max": 4127,
+      "voicedFrac": 0.75
+     },
+     "levelDbfs": -13.6,
+     "bandsReFiring_dB": {
+      "60_200": 7.5,
+      "200_500": 9.0,
+      "500_1k": -1.6,
+      "1k_2k": 4.2,
+      "2k_4k": 0.3,
+      "4k_8k": -11.6
+     },
+     "centroidHz": 550.0,
+     "crestFactor_dB": 16.0,
+     "clipOver095Pct": 0.322,
+     "scanFlags": {
+      "speechPitchy": 0.2,
+      "syllabicMod": 0.05,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -21.6,
+      "combConf": 1.34
+     },
+     "quality": "B"
+    }
+   ]
+  },
+  {
+   "videoId": "QlwK8Xgq-84",
+   "url": "https://www.youtube.com/watch?v=QlwK8Xgq-84",
+   "title": "XR650L stock muffler sound w/ without baffle",
+   "channel": "Dual Sport California",
+   "uploadDate": "20150521",
+   "durationS": 89,
+   "downloaded": "audio only, whole video",
+   "localFile": "research/sounds/yt-raw/xr650l/QlwK8Xgq-84.webm",
+   "exhaust": "stock muffler with baffle IN (1-18 s) and baffle OUT (59-71 s) (narration)",
+   "mods": "rejetted (narration: did the jets so it would not run lean)",
+   "micPosition": "phone close to the outlet",
+   "notes": "Auto-captions label 1-19 s as \"[Music]\" (could be the engine, could be a music bed); off-comb tonal flag is neutral there, but treat baffle-IN as C. 19-59 s and 71-89 s are talking, rejected. Owner says baffle-out still pops on decel.",
+   "chapters": null,
+   "segments": [
+    {
+     "t0": 1.0,
+     "t1": 17.5,
+     "condition": "idle (stock muffler, baffle IN)",
+     "f0Hz": 15.44,
+     "rpm": 1853,
+     "levelDbfs": -14.4,
+     "rpmRange1s": [
+      1778,
+      1927
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 8.2,
+      "200_500": 0.6,
+      "500_1k": -4.0,
+      "1k_2k": -4.2,
+      "2k_4k": -4.9,
+      "4k_8k": -4.8
+     },
+     "harmonics1to12_dB": [
+      -20.1,
+      -12.2,
+      -5.1,
+      -0.3,
+      0.0,
+      -1.0,
+      -12.7,
+      -6.8,
+      -4.2,
+      -2.3,
+      -8.6,
+      -10.9
+     ],
+     "halfOrderRatio_dB": -1.2,
+     "centroidHz": 454.0,
+     "nhrSpectral_dB_0_2k": 4.0,
+     "crestFactor_dB": 16.6,
+     "nCycles": 131,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 15.05,
+     "periodJitterRobustPct": 18.27,
+     "periodJitterDetrendedPct": 14.58,
+     "periodJitterLocalPct": 12.92,
+     "firingEnergyJitterHFPct": 31.3,
+     "firingEnergyJitterLFPct": 28.6,
+     "firingEnergyLag1Corr": -0.02,
+     "hfPulse": {
+      "duty50": 0.78,
+      "rise10to90_cyc": 0.031,
+      "decayTo50_cyc": 0.359,
+      "peakToMean": 1.63,
+      "mean64": [
+       0.79,
+       0.98,
+       0.93,
+       0.63,
+       0.56,
+       0.53,
+       0.65,
+       0.51,
+       0.42,
+       0.43,
+       0.4,
+       0.57,
+       0.69,
+       0.52,
+       0.58,
+       0.64
+      ]
+     },
+     "clipOver095Pct": 0.113,
+     "rpmTrack": {
+      "min": 1221,
+      "median": 1819,
+      "max": 3240,
+      "voicedFrac": 0.91
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.08,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -2.9,
+      "combConf": 2.08
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 60.0,
+     "t1": 70.5,
+     "condition": "idle (stock muffler, baffle OUT)",
+     "f0Hz": 12.67,
+     "rpm": 1521,
+     "levelDbfs": -13.7,
+     "rpmRange1s": [
+      1459,
+      1578
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 9.1,
+      "200_500": 2.7,
+      "500_1k": -0.6,
+      "1k_2k": -1.1,
+      "2k_4k": -5.1,
+      "4k_8k": -10.0
+     },
+     "harmonics1to12_dB": [
+      -34.7,
+      -14.5,
+      -15.3,
+      -2.1,
+      -2.5,
+      -3.3,
+      0.0,
+      -8.9,
+      -17.2,
+      -11.3,
+      -8.5,
+      -8.0
+     ],
+     "halfOrderRatio_dB": -6.1,
+     "centroidHz": 341.0,
+     "nhrSpectral_dB_0_2k": 2.3,
+     "crestFactor_dB": 17.0,
+     "nCycles": 102,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 12.88,
+     "periodJitterRobustPct": 10.67,
+     "periodJitterDetrendedPct": 12.33,
+     "periodJitterLocalPct": 7.6,
+     "firingEnergyJitterHFPct": 23.9,
+     "firingEnergyJitterLFPct": 14.4,
+     "firingEnergyLag1Corr": 0.21,
+     "hfPulse": {
+      "duty50": 0.11,
+      "rise10to90_cyc": 0.188,
+      "decayTo50_cyc": 0.062,
+      "peakToMean": 4.09,
+      "mean64": [
+       0.08,
+       0.12,
+       0.15,
+       0.69,
+       0.93,
+       0.34,
+       0.28,
+       0.23,
+       0.15,
+       0.13,
+       0.1,
+       0.13,
+       0.21,
+       0.17,
+       0.11,
+       0.1
+      ]
+     },
+     "clipOver095Pct": 0.453,
+     "rpmTrack": {
+      "min": 1127,
+      "median": 1577,
+      "max": 3234,
+      "voicedFrac": 0.87
+     },
+     "scanFlags": {
+      "speechPitchy": 0.2,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -6.7,
+      "combConf": 1.91
+     },
+     "quality": "B"
+    }
+   ]
+  },
+  {
+   "videoId": "bbxQ4EIdm38",
+   "url": "https://www.youtube.com/watch?v=bbxQ4EIdm38",
+   "title": "2023 XR650L   Yoshi RS 2 Slip On, Before and After",
+   "channel": "On Any Random Day",
+   "uploadDate": "20240219",
+   "durationS": 252,
+   "downloaded": "audio only, whole video",
+   "localFile": "research/sounds/yt-raw/xr650l/bbxQ4EIdm38.webm",
+   "exhaust": "stock muffler (59-86 s) vs Yoshimura RS-2 slip-on (121-154 s)",
+   "mods": "RS-2 state also has DynoJet stage 1 (160 main, 3rd clip, 2.25 turns), snorkel out, Twin Air foam filter; stock state jetting not stated",
+   "micPosition": "camera at the rear next to a dB meter, same placement for both states",
+   "notes": "Best XR650L A/B: same camera and placement. 92-111 s install montage has music (excluded); everything else outside the two engine blocks is talking. RS-2 idle carries +6..+8 dB more 60-500 Hz relative to the firing band (\"raspy grumble\").",
+   "chapters": null,
+   "segments": [
+    {
+     "t0": 59.5,
+     "t1": 70.0,
+     "condition": "idle (stock muffler)",
+     "f0Hz": 10.48,
+     "rpm": 1258,
+     "levelDbfs": -16.0,
+     "rpmRange1s": [
+      1220,
+      1279
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 5.5,
+      "200_500": 0.3,
+      "500_1k": -4.1,
+      "1k_2k": -5.1,
+      "2k_4k": -5.7,
+      "4k_8k": -12.0
+     },
+     "harmonics1to12_dB": [
+      -17.4,
+      -9.9,
+      0.0,
+      -5.4,
+      -1.2,
+      -3.5,
+      -5.2,
+      -8.6,
+      -1.7,
+      -23.9,
+      -20.0,
+      -18.5
+     ],
+     "halfOrderRatio_dB": -19.5,
+     "centroidHz": 339.0,
+     "nhrSpectral_dB_0_2k": -2.3,
+     "crestFactor_dB": 15.2,
+     "nCycles": 103,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 6.89,
+     "periodJitterRobustPct": 2.52,
+     "periodJitterDetrendedPct": 6.87,
+     "periodJitterLocalPct": 3.49,
+     "firingEnergyJitterHFPct": 20.9,
+     "firingEnergyJitterLFPct": 12.0,
+     "firingEnergyLag1Corr": 0.72,
+     "hfPulse": {
+      "duty50": 0.58,
+      "rise10to90_cyc": 0.672,
+      "decayTo50_cyc": 0.297,
+      "peakToMean": 1.83,
+      "mean64": [
+       0.63,
+       0.57,
+       0.39,
+       0.41,
+       0.53,
+       0.56,
+       0.37,
+       0.36,
+       0.37,
+       0.34,
+       0.54,
+       0.98,
+       0.85,
+       0.64,
+       0.58,
+       0.62
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 1206,
+      "median": 1266,
+      "max": 3750,
+      "voicedFrac": 0.96
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.04,
+      "offCombTonal_dB": -1.2,
+      "windLF_dB": -13.7,
+      "combConf": 3.03
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 73.0,
+     "t1": 85.0,
+     "condition": "idle (stock muffler)",
+     "f0Hz": 10.65,
+     "rpm": 1278,
+     "levelDbfs": -16.4,
+     "rpmRange1s": [
+      1226,
+      1311
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 5.3,
+      "200_500": -0.2,
+      "500_1k": -3.9,
+      "1k_2k": -4.6,
+      "2k_4k": -5.3,
+      "4k_8k": -11.8
+     },
+     "harmonics1to12_dB": [
+      -20.0,
+      -11.6,
+      -5.2,
+      -7.1,
+      0.0,
+      -4.9,
+      -11.4,
+      -9.9,
+      -4.1,
+      -29.1,
+      -25.0,
+      -26.4
+     ],
+     "halfOrderRatio_dB": -12.4,
+     "centroidHz": 350.0,
+     "nhrSpectral_dB_0_2k": -0.7,
+     "crestFactor_dB": 13.3,
+     "nCycles": 122,
+     "cycleMarker": "lp+",
+     "periodJitterPct": 3.05,
+     "periodJitterRobustPct": 3.27,
+     "periodJitterDetrendedPct": 2.26,
+     "periodJitterLocalPct": 1.56,
+     "firingEnergyJitterHFPct": 6.8,
+     "firingEnergyJitterLFPct": 5.7,
+     "firingEnergyLag1Corr": 0.4,
+     "hfPulse": {
+      "duty50": 0.53,
+      "rise10to90_cyc": 0.844,
+      "decayTo50_cyc": 0.125,
+      "peakToMean": 1.92,
+      "mean64": [
+       0.58,
+       0.59,
+       0.61,
+       0.64,
+       0.5,
+       0.34,
+       0.4,
+       0.54,
+       0.46,
+       0.3,
+       0.32,
+       0.32,
+       0.31,
+       0.65,
+       1.0,
+       0.76
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 1185,
+      "median": 1261,
+      "max": 1328,
+      "voicedFrac": 0.98
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.04,
+      "offCombTonal_dB": -0.1,
+      "windLF_dB": -11.3,
+      "combConf": 3.3
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 126.0,
+     "t1": 137.0,
+     "condition": "idle (Yoshimura RS-2)",
+     "f0Hz": 11.01,
+     "rpm": 1321,
+     "levelDbfs": -13.7,
+     "rpmRange1s": [
+      1268,
+      1373
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 12.2,
+      "200_500": 8.2,
+      "500_1k": -2.4,
+      "1k_2k": -2.4,
+      "2k_4k": -3.9,
+      "4k_8k": -15.4
+     },
+     "harmonics1to12_dB": [
+      -25.5,
+      -20.8,
+      -9.3,
+      -12.6,
+      0.0,
+      -5.6,
+      -14.8,
+      -14.1,
+      -5.6,
+      -12.9,
+      -13.3,
+      -19.2
+     ],
+     "halfOrderRatio_dB": -6.7,
+     "centroidHz": 202.0,
+     "nhrSpectral_dB_0_2k": 1.0,
+     "crestFactor_dB": 15.5,
+     "nCycles": 104,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 10.82,
+     "periodJitterRobustPct": 4.48,
+     "periodJitterDetrendedPct": 10.16,
+     "periodJitterLocalPct": 5.47,
+     "firingEnergyJitterHFPct": 30.0,
+     "firingEnergyJitterLFPct": 13.9,
+     "firingEnergyLag1Corr": 0.83,
+     "hfPulse": {
+      "duty50": 0.39,
+      "rise10to90_cyc": 0.734,
+      "decayTo50_cyc": 0.125,
+      "peakToMean": 1.99,
+      "mean64": [
+       0.55,
+       0.42,
+       0.45,
+       0.3,
+       0.38,
+       0.54,
+       0.54,
+       0.37,
+       0.31,
+       0.35,
+       0.32,
+       0.6,
+       1.0,
+       0.82,
+       0.51,
+       0.56
+      ]
+     },
+     "clipOver095Pct": 0.023,
+     "rpmTrack": {
+      "min": 908,
+      "median": 1341,
+      "max": 3675,
+      "voicedFrac": 0.96
+     },
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.07,
+      "offCombTonal_dB": -12.6,
+      "windLF_dB": -7.4,
+      "combConf": 3.06
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 141.0,
+     "t1": 153.0,
+     "condition": "idle (Yoshimura RS-2)",
+     "f0Hz": 11.41,
+     "rpm": 1370,
+     "levelDbfs": -14.3,
+     "rpmRange1s": [
+      1327,
+      1424
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 11.3,
+      "200_500": 7.0,
+      "500_1k": -2.8,
+      "1k_2k": -2.5,
+      "2k_4k": -4.9,
+      "4k_8k": -16.7
+     },
+     "harmonics1to12_dB": [
+      -29.2,
+      -20.0,
+      -9.3,
+      -18.2,
+      0.0,
+      -9.4,
+      -17.7,
+      -10.3,
+      -15.7,
+      -15.2,
+      -21.1,
+      -14.6
+     ],
+     "halfOrderRatio_dB": -8.6,
+     "centroidHz": 200.0,
+     "nhrSpectral_dB_0_2k": 0.7,
+     "crestFactor_dB": 16.7,
+     "nCycles": 125,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 6.67,
+     "periodJitterRobustPct": 2.4,
+     "periodJitterDetrendedPct": 6.52,
+     "periodJitterLocalPct": 2.89,
+     "firingEnergyJitterHFPct": 24.2,
+     "firingEnergyJitterLFPct": 13.3,
+     "firingEnergyLag1Corr": 0.78,
+     "hfPulse": {
+      "duty50": 0.2,
+      "rise10to90_cyc": 0.734,
+      "decayTo50_cyc": 0.109,
+      "peakToMean": 2.35,
+      "mean64": [
+       0.47,
+       0.36,
+       0.42,
+       0.27,
+       0.26,
+       0.35,
+       0.49,
+       0.36,
+       0.23,
+       0.28,
+       0.2,
+       0.56,
+       1.0,
+       0.73,
+       0.38,
+       0.44
+      ]
+     },
+     "clipOver095Pct": 0.013,
+     "rpmTrack": {
+      "min": 1315,
+      "median": 1388,
+      "max": 3750,
+      "voicedFrac": 0.95
+     },
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.05,
+      "offCombTonal_dB": -15.65,
+      "windLF_dB": -8.55,
+      "combConf": 3.42
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 69.5,
+     "t1": 73.0,
+     "condition": "free rev blip, stock (sweep)",
+     "rpmTrack": {
+      "min": 1231,
+      "median": 3720,
+      "max": 4453,
+      "voicedFrac": 0.78
+     },
+     "levelDbfs": -14.1,
+     "bandsReFiring_dB": {
+      "60_200": 3.9,
+      "200_500": -1.6,
+      "500_1k": -2.9,
+      "1k_2k": -1.5,
+      "2k_4k": -3.8,
+      "4k_8k": -14.2
+     },
+     "centroidHz": 603.0,
+     "crestFactor_dB": 14.4,
+     "clipOver095Pct": 0.005,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.06,
+      "offCombTonal_dB": -1.6,
+      "windLF_dB": -9.85,
+      "combConf": 1.38
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 137.0,
+     "t1": 141.0,
+     "condition": "free rev blip, RS-2 (sweep)",
+     "rpmTrack": {
+      "min": 1328,
+      "median": 3592,
+      "max": 5247,
+      "voicedFrac": 1.0
+     },
+     "levelDbfs": -11.6,
+     "bandsReFiring_dB": {
+      "60_200": 6.1,
+      "200_500": 4.2,
+      "500_1k": -4.3,
+      "1k_2k": -5.5,
+      "2k_4k": -7.9,
+      "4k_8k": -19.6
+     },
+     "centroidHz": 314.0,
+     "crestFactor_dB": 13.7,
+     "clipOver095Pct": 0.096,
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.08,
+      "offCombTonal_dB": -5.0,
+      "windLF_dB": -8.0,
+      "combConf": 1.5
+     },
+     "quality": "B"
+    }
+   ]
+  },
+  {
+   "videoId": "cqNEOoqPBOw",
+   "url": "https://www.youtube.com/watch?v=cqNEOoqPBOw",
+   "title": "XR650L with XR's Only Stainless Silencer, with and without the quiet core insert.",
+   "channel": "pillowchomper",
+   "uploadDate": "20090414",
+   "durationS": 93,
+   "downloaded": "audio only, whole video",
+   "localFile": "research/sounds/yt-raw/xr650l/cqNEOoqPBOw.webm",
+   "exhaust": "XR's Only stainless silencer, quiet-core insert in and out (order not stated)",
+   "mods": "not stated",
+   "micPosition": "2009 digital camera near the rear; audio band-limited to about 4 kHz",
+   "notes": "Two blocks (5-42 s, 44-86 s) = the two core states; which one has the core in is not stated. Block 1 tracks poorly (half-order energy close to harmonics).",
+   "chapters": null,
+   "segments": [
+    {
+     "t0": 13.0,
+     "t1": 22.0,
+     "condition": "idle (XR's Only, core state 1)",
+     "f0Hz": 14.1,
+     "rpm": 1692,
+     "levelDbfs": -16.7,
+     "rpmRange1s": [
+      1624,
+      1759
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 23.8,
+      "200_500": 17.9,
+      "500_1k": 15.2,
+      "1k_2k": 13.3,
+      "2k_4k": 7.1,
+      "4k_8k": -33.0
+     },
+     "harmonics1to12_dB": [
+      -33.5,
+      -31.6,
+      -25.1,
+      -17.2,
+      -17.6,
+      -19.4,
+      -10.8,
+      -6.0,
+      0.0,
+      -1.8,
+      -4.5,
+      -14.2
+     ],
+     "halfOrderRatio_dB": 0.6,
+     "centroidHz": 320.0,
+     "nhrSpectral_dB_0_2k": 3.8,
+     "crestFactor_dB": 12.9,
+     "nCycles": 90,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 11.87,
+     "periodJitterRobustPct": 7.56,
+     "periodJitterDetrendedPct": 9.97,
+     "periodJitterLocalPct": 10.43,
+     "firingEnergyJitterHFPct": 19.5,
+     "firingEnergyJitterLFPct": 16.7,
+     "firingEnergyLag1Corr": 0.85,
+     "hfPulse": {
+      "duty50": 0.66,
+      "rise10to90_cyc": 0.141,
+      "decayTo50_cyc": 0.531,
+      "peakToMean": 1.56,
+      "mean64": [
+       0.45,
+       0.5,
+       0.82,
+       1.0,
+       0.98,
+       0.91,
+       0.65,
+       0.76,
+       0.85,
+       0.56,
+       0.56,
+       0.53,
+       0.48,
+       0.44,
+       0.39,
+       0.39
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 1185,
+      "median": 1715,
+      "max": 4119,
+      "voicedFrac": 0.98
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.04,
+      "offCombTonal_dB": -14.45,
+      "windLF_dB": -12.65,
+      "combConf": 2.7
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 5.0,
+     "t1": 42.0,
+     "condition": "idle + revs (core state 1) (sweep)",
+     "rpmTrack": {
+      "min": 869,
+      "median": 2495,
+      "max": 8808,
+      "voicedFrac": 0.78
+     },
+     "levelDbfs": -18.6,
+     "bandsReFiring_dB": {
+      "60_200": 20.7,
+      "200_500": 14.2,
+      "500_1k": 12.4,
+      "1k_2k": 10.7,
+      "2k_4k": 4.9,
+      "4k_8k": -37.6
+     },
+     "centroidHz": 341.0,
+     "crestFactor_dB": 16.3,
+     "clipOver095Pct": 0.0,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.11,
+      "offCombTonal_dB": -16.0,
+      "windLF_dB": -15.7,
+      "combConf": 1.63
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 55.0,
+     "t1": 66.0,
+     "condition": "idle (XR's Only, core state 2)",
+     "f0Hz": 16.34,
+     "rpm": 1961,
+     "levelDbfs": -16.4,
+     "rpmRange1s": [
+      1882,
+      2006
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 16.7,
+      "200_500": 14.9,
+      "500_1k": 5.4,
+      "1k_2k": -2.6,
+      "2k_4k": -7.8,
+      "4k_8k": -45.6
+     },
+     "harmonics1to12_dB": [
+      -34.7,
+      -33.3,
+      -24.2,
+      -13.7,
+      -21.6,
+      -13.2,
+      -13.6,
+      0.0,
+      -16.5,
+      -7.5,
+      -17.1,
+      -2.3
+     ],
+     "halfOrderRatio_dB": -10.7,
+     "centroidHz": 232.0,
+     "nhrSpectral_dB_0_2k": -0.5,
+     "crestFactor_dB": 13.3,
+     "nCycles": 122,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 6.49,
+     "periodJitterRobustPct": 4.68,
+     "periodJitterDetrendedPct": 5.28,
+     "periodJitterLocalPct": 4.24,
+     "firingEnergyJitterHFPct": 13.3,
+     "firingEnergyJitterLFPct": 10.8,
+     "firingEnergyLag1Corr": 0.87,
+     "hfPulse": {
+      "duty50": 0.36,
+      "rise10to90_cyc": 0.203,
+      "decayTo50_cyc": 0.188,
+      "peakToMean": 2.12,
+      "mean64": [
+       0.27,
+       0.27,
+       0.25,
+       0.83,
+       0.94,
+       0.76,
+       0.55,
+       0.44,
+       0.34,
+       0.74,
+       0.78,
+       0.35,
+       0.36,
+       0.23,
+       0.19,
+       0.25
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 930,
+      "median": 1954,
+      "max": 4322,
+      "voicedFrac": 0.99
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.01,
+      "offCombTonal_dB": -36.35,
+      "windLF_dB": -18.2,
+      "combConf": 3.75
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 44.0,
+     "t1": 86.0,
+     "condition": "idle + revs (core state 2) (sweep)",
+     "rpmTrack": {
+      "min": 930,
+      "median": 2095,
+      "max": 7226,
+      "voicedFrac": 0.85
+     },
+     "levelDbfs": -17.2,
+     "bandsReFiring_dB": {
+      "60_200": 21.2,
+      "200_500": 18.8,
+      "500_1k": 11.7,
+      "1k_2k": 3.8,
+      "2k_4k": 0.6,
+      "4k_8k": -40.9
+     },
+     "centroidHz": 250.0,
+     "crestFactor_dB": 14.3,
+     "clipOver095Pct": 0.0,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": -18.75,
+      "windLF_dB": -18.65,
+      "combConf": 2.76
+     },
+     "quality": "B"
+    }
+   ]
+  },
+  {
+   "videoId": "i5UJRS7e_Ok",
+   "url": "https://www.youtube.com/watch?v=i5UJRS7e_Ok",
+   "title": "XR650L Supertrapp IDS2 Exhaust Sounds",
+   "channel": "Jason Wallich",
+   "uploadDate": "20160924",
+   "durationS": 71,
+   "downloaded": "audio only, whole video",
+   "localFile": "research/sounds/yt-raw/xr650l/i5UJRS7e_Ok.webm",
+   "exhaust": "SuperTrapp IDS2 (disc count not stated)",
+   "mods": "not stated (2008 bike)",
+   "micPosition": "camera at the roadside for the fly-by, then near the bike",
+   "notes": "Clean WOT fly-by at about 6000 rpm (jitter 2.5 %, half-order -21 dB). 14-34 s acceleration runs through gears. 38-50 s is a held rev (about 2900 rpm), not idle.",
+   "chapters": null,
+   "segments": [
+    {
+     "t0": 3.5,
+     "t1": 8.5,
+     "condition": "ride-by WOT ~6000 rpm (approach)",
+     "f0Hz": 50.06,
+     "rpm": 6007,
+     "levelDbfs": -34.6,
+     "rpmRange1s": [
+      5856,
+      6017
+     ],
+     "bandsReFiring_dB": {
+      "60_200": -0.9,
+      "200_500": 1.8,
+      "500_1k": -0.4,
+      "1k_2k": -13.0,
+      "2k_4k": -18.2,
+      "4k_8k": -27.7
+     },
+     "harmonics1to12_dB": [
+      -19.3,
+      0.0,
+      -6.6,
+      -0.5,
+      -5.8,
+      -5.2,
+      -3.2,
+      -8.2,
+      -12.8,
+      -6.4,
+      -3.2,
+      -14.0
+     ],
+     "halfOrderRatio_dB": -21.2,
+     "centroidHz": 384.0,
+     "nhrSpectral_dB_0_2k": -9.3,
+     "crestFactor_dB": 21.6,
+     "nCycles": 203,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 6.35,
+     "periodJitterRobustPct": 2.45,
+     "periodJitterDetrendedPct": 6.26,
+     "periodJitterLocalPct": 3.88,
+     "firingEnergyJitterHFPct": 90.4,
+     "firingEnergyJitterLFPct": 87.9,
+     "firingEnergyLag1Corr": 0.99,
+     "hfPulse": {
+      "duty50": 0.17,
+      "rise10to90_cyc": 0.812,
+      "decayTo50_cyc": 0.062,
+      "peakToMean": 2.83,
+      "mean64": [
+       0.56,
+       0.35,
+       0.33,
+       0.26,
+       0.16,
+       0.2,
+       0.25,
+       0.24,
+       0.31,
+       0.27,
+       0.18,
+       0.25,
+       0.38,
+       0.96,
+       0.65,
+       0.3
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 5730,
+      "median": 5969,
+      "max": 6011,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.18,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -30.55,
+      "combConf": 4.96
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 8.5,
+     "t1": 12.0,
+     "condition": "ride-by decel (sweep)",
+     "rpmTrack": {
+      "min": 3163,
+      "median": 4103,
+      "max": 5684,
+      "voicedFrac": 1.0
+     },
+     "levelDbfs": -28.4,
+     "bandsReFiring_dB": {
+      "60_200": 4.5,
+      "200_500": -0.7,
+      "500_1k": -10.7,
+      "1k_2k": -17.4,
+      "2k_4k": -27.9,
+      "4k_8k": -35.9
+     },
+     "centroidHz": 185.0,
+     "crestFactor_dB": 18.9,
+     "clipOver095Pct": 0.0,
+     "scanFlags": {
+      "speechPitchy": 0.2,
+      "syllabicMod": 0.1,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -32.7,
+      "combConf": 2.1
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 14.0,
+     "t1": 34.0,
+     "condition": "accel runs through gears (sweep)",
+     "rpmTrack": {
+      "min": 1537,
+      "median": 4667,
+      "max": 5916,
+      "voicedFrac": 0.99
+     },
+     "levelDbfs": -25.2,
+     "bandsReFiring_dB": {
+      "60_200": 3.8,
+      "200_500": 5.4,
+      "500_1k": 2.1,
+      "1k_2k": -3.2,
+      "2k_4k": -8.4,
+      "4k_8k": -14.7
+     },
+     "centroidHz": 478.0,
+     "crestFactor_dB": 17.0,
+     "clipOver095Pct": 0.0,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.06,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -26.75,
+      "combConf": 3.59
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 38.0,
+     "t1": 50.0,
+     "condition": "idle (warm)",
+     "f0Hz": 24.41,
+     "rpm": 2929,
+     "levelDbfs": -22.2,
+     "rpmRange1s": [
+      2811,
+      3046
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 6.3,
+      "200_500": 8.3,
+      "500_1k": 1.8,
+      "1k_2k": -3.6,
+      "2k_4k": -10.0,
+      "4k_8k": -17.4
+     },
+     "harmonics1to12_dB": [
+      -18.3,
+      -7.2,
+      0.0,
+      -3.1,
+      -3.2,
+      -2.6,
+      -0.0,
+      -1.4,
+      -2.4,
+      -1.3,
+      -2.5,
+      -1.4
+     ],
+     "halfOrderRatio_dB": -2.6,
+     "centroidHz": 361.0,
+     "nhrSpectral_dB_0_2k": 3.6,
+     "crestFactor_dB": 9.3,
+     "nCycles": 217,
+     "cycleMarker": "lp+",
+     "periodJitterPct": 10.73,
+     "periodJitterRobustPct": 8.03,
+     "periodJitterDetrendedPct": 9.63,
+     "periodJitterLocalPct": 4.03,
+     "firingEnergyJitterHFPct": 19.7,
+     "firingEnergyJitterLFPct": 15.8,
+     "firingEnergyLag1Corr": 0.79,
+     "hfPulse": {
+      "duty50": 0.61,
+      "rise10to90_cyc": 0.828,
+      "decayTo50_cyc": 0.156,
+      "peakToMean": 1.68,
+      "mean64": [
+       0.75,
+       0.39,
+       0.55,
+       0.66,
+       0.34,
+       0.66,
+       0.43,
+       0.39,
+       0.44,
+       0.43,
+       0.54,
+       0.73,
+       0.87,
+       0.89,
+       0.91,
+       0.51
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 1796,
+      "median": 2823,
+      "max": 3934,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.02,
+      "offCombTonal_dB": -32.45,
+      "windLF_dB": -26.1,
+      "combConf": 4.14
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 54.0,
+     "t1": 66.0,
+     "condition": "idle (warm)",
+     "f0Hz": 14.94,
+     "rpm": 1793,
+     "levelDbfs": -24.6,
+     "rpmRange1s": [
+      1732,
+      1864
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 9.2,
+      "200_500": 7.7,
+      "500_1k": 1.5,
+      "1k_2k": -4.6,
+      "2k_4k": -11.7,
+      "4k_8k": -19.0
+     },
+     "harmonics1to12_dB": [
+      -23.1,
+      -20.1,
+      -9.7,
+      -3.4,
+      0.0,
+      -5.6,
+      -3.1,
+      -3.9,
+      -8.9,
+      -4.7,
+      -8.4,
+      -10.5
+     ],
+     "halfOrderRatio_dB": -13.1,
+     "centroidHz": 267.0,
+     "nhrSpectral_dB_0_2k": 0.2,
+     "crestFactor_dB": 11.7,
+     "nCycles": 170,
+     "cycleMarker": "lp+",
+     "periodJitterPct": 7.36,
+     "periodJitterRobustPct": 3.39,
+     "periodJitterDetrendedPct": 7.05,
+     "periodJitterLocalPct": 2.37,
+     "firingEnergyJitterHFPct": 17.9,
+     "firingEnergyJitterLFPct": 10.1,
+     "firingEnergyLag1Corr": 0.88,
+     "hfPulse": {
+      "duty50": 0.19,
+      "rise10to90_cyc": 0.141,
+      "decayTo50_cyc": 0.078,
+      "peakToMean": 2.75,
+      "mean64": [
+       0.27,
+       0.55,
+       0.85,
+       1.0,
+       0.5,
+       0.3,
+       0.47,
+       0.28,
+       0.29,
+       0.19,
+       0.24,
+       0.2,
+       0.18,
+       0.14,
+       0.16,
+       0.19
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 1628,
+      "median": 1836,
+      "max": 3076,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.01,
+      "offCombTonal_dB": -35.4,
+      "windLF_dB": -23.0,
+      "combConf": 4.67
+     },
+     "quality": "A"
+    }
+   ]
+  },
+  {
+   "videoId": "MCF5o5VCPpU",
+   "url": "https://www.youtube.com/watch?v=MCF5o5VCPpU",
+   "title": "Honda XR650L POV Ride at Dusk | Pure Exhaust Sound - No Music (14 Min)",
+   "channel": "GR4YGHOST",
+   "uploadDate": "20260103",
+   "durationS": 897,
+   "downloaded": "audio only, whole video",
+   "localFile": "research/sounds/yt-raw/xr650l/MCF5o5VCPpU.webm",
+   "exhaust": "not stated (no mods listed; presumed stock)",
+   "mods": "none stated",
+   "micPosition": "rider POV action camera (Insta360 Ace Pro 2), no music, no talking (description)",
+   "notes": "14.9 min of clean POV road riding at dusk: steady cruise from about 3200 to 5700 rpm, gear pulls. No clipping, no limiter (level -22..-30 dBFS). Best onboard reference; includes natural wind.",
+   "chapters": null,
+   "segments": [
+    {
+     "t0": 61.0,
+     "t1": 69.0,
+     "condition": "onboard steady cruise ~5700",
+     "f0Hz": 47.56,
+     "rpm": 5707,
+     "levelDbfs": -24.7,
+     "rpmRange1s": [
+      5648,
+      5761
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 0.7,
+      "200_500": 7.4,
+      "500_1k": -3.7,
+      "1k_2k": -20.2,
+      "2k_4k": -29.0,
+      "4k_8k": -35.8
+     },
+     "harmonics1to12_dB": [
+      -23.9,
+      -3.8,
+      -13.6,
+      -6.3,
+      0.0,
+      -5.4,
+      -13.9,
+      -2.5,
+      -15.3,
+      -7.8,
+      -12.0,
+      -17.6
+     ],
+     "halfOrderRatio_dB": -17.4,
+     "centroidHz": 302.0,
+     "nhrSpectral_dB_0_2k": -7.3,
+     "crestFactor_dB": 11.1,
+     "nCycles": 354,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 10.62,
+     "periodJitterRobustPct": 8.7,
+     "periodJitterDetrendedPct": 10.61,
+     "periodJitterLocalPct": 13.44,
+     "firingEnergyJitterHFPct": 12.2,
+     "firingEnergyJitterLFPct": 11.8,
+     "firingEnergyLag1Corr": 0.19,
+     "hfPulse": {
+      "duty50": 0.5,
+      "rise10to90_cyc": 0.203,
+      "decayTo50_cyc": 0.203,
+      "peakToMean": 1.76,
+      "mean64": [
+       0.63,
+       0.54,
+       0.59,
+       0.89,
+       1.0,
+       0.9,
+       0.7,
+       0.45,
+       0.42,
+       0.43,
+       0.37,
+       0.36,
+       0.39,
+       0.41,
+       0.4,
+       0.55
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 5616,
+      "median": 5707,
+      "max": 5787,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.09,
+      "offCombTonal_dB": -18.35,
+      "windLF_dB": -13.1,
+      "combConf": 3.99
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 149.0,
+     "t1": 157.0,
+     "condition": "onboard cruise ~4600",
+     "f0Hz": 39.62,
+     "rpm": 4755,
+     "levelDbfs": -27.6,
+     "rpmRange1s": [
+      4564,
+      4829
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 2.0,
+      "200_500": 6.5,
+      "500_1k": -4.3,
+      "1k_2k": -20.2,
+      "2k_4k": -26.9,
+      "4k_8k": -31.8
+     },
+     "harmonics1to12_dB": [
+      -17.3,
+      -4.9,
+      -13.1,
+      -0.5,
+      -3.0,
+      -5.4,
+      -8.0,
+      0.0,
+      -6.4,
+      -3.1,
+      -7.1,
+      -6.9
+     ],
+     "halfOrderRatio_dB": -10.3,
+     "centroidHz": 315.0,
+     "nhrSpectral_dB_0_2k": -2.5,
+     "crestFactor_dB": 12.4,
+     "nCycles": 286,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 7.08,
+     "periodJitterRobustPct": 5.96,
+     "periodJitterDetrendedPct": 6.9,
+     "periodJitterLocalPct": 8.21,
+     "firingEnergyJitterHFPct": 14.0,
+     "firingEnergyJitterLFPct": 12.4,
+     "firingEnergyLag1Corr": 0.34,
+     "hfPulse": {
+      "duty50": 0.27,
+      "rise10to90_cyc": 0.203,
+      "decayTo50_cyc": 0.172,
+      "peakToMean": 2.06,
+      "mean64": [
+       0.37,
+       0.35,
+       0.5,
+       0.9,
+       0.96,
+       0.68,
+       0.51,
+       0.46,
+       0.39,
+       0.36,
+       0.36,
+       0.35,
+       0.38,
+       0.4,
+       0.39,
+       0.42
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 4427,
+      "median": 4616,
+      "max": 4805,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.3,
+      "syllabicMod": 0.07,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -14.15,
+      "combConf": 3.47
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 250.5,
+     "t1": 258.5,
+     "condition": "onboard cruise ~4700",
+     "f0Hz": 39.51,
+     "rpm": 4741,
+     "levelDbfs": -27.7,
+     "rpmRange1s": [
+      4601,
+      4746
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 2.1,
+      "200_500": 5.6,
+      "500_1k": -4.4,
+      "1k_2k": -19.4,
+      "2k_4k": -24.8,
+      "4k_8k": -29.8
+     },
+     "harmonics1to12_dB": [
+      -16.5,
+      -5.3,
+      -12.9,
+      -2.4,
+      -2.9,
+      -9.4,
+      -6.5,
+      0.0,
+      -6.2,
+      -9.7,
+      -10.4,
+      -9.7
+     ],
+     "halfOrderRatio_dB": -12.9,
+     "centroidHz": 309.0,
+     "nhrSpectral_dB_0_2k": -3.7,
+     "crestFactor_dB": 13.3,
+     "nCycles": 276,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 2.89,
+     "periodJitterRobustPct": 2.42,
+     "periodJitterDetrendedPct": 2.75,
+     "periodJitterLocalPct": 3.08,
+     "firingEnergyJitterHFPct": 11.0,
+     "firingEnergyJitterLFPct": 10.2,
+     "firingEnergyLag1Corr": 0.21,
+     "hfPulse": {
+      "duty50": 0.25,
+      "rise10to90_cyc": 0.641,
+      "decayTo50_cyc": 0.188,
+      "peakToMean": 2.06,
+      "mean64": [
+       0.35,
+       0.4,
+       0.36,
+       0.36,
+       0.45,
+       0.48,
+       0.42,
+       0.39,
+       0.3,
+       0.34,
+       0.86,
+       0.91,
+       0.66,
+       0.59,
+       0.44,
+       0.45
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 4598,
+      "median": 4710,
+      "max": 4748,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.07,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -18.65,
+      "combConf": 4.48
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 380.5,
+     "t1": 388.5,
+     "condition": "onboard cruise ~3400",
+     "f0Hz": 28.06,
+     "rpm": 3368,
+     "levelDbfs": -29.6,
+     "rpmRange1s": [
+      3352,
+      3502
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 3.8,
+      "200_500": 11.7,
+      "500_1k": -2.0,
+      "1k_2k": -14.3,
+      "2k_4k": -18.6,
+      "4k_8k": -24.1
+     },
+     "harmonics1to12_dB": [
+      -10.8,
+      -16.5,
+      -21.0,
+      -6.0,
+      -9.4,
+      -14.9,
+      -7.6,
+      -0.7,
+      0.0,
+      -2.7,
+      -10.3,
+      -12.0
+     ],
+     "halfOrderRatio_dB": -16.5,
+     "centroidHz": 292.0,
+     "nhrSpectral_dB_0_2k": -5.8,
+     "crestFactor_dB": 15.1,
+     "nCycles": 226,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 4.11,
+     "periodJitterRobustPct": 3.66,
+     "periodJitterDetrendedPct": 3.71,
+     "periodJitterLocalPct": 4.61,
+     "firingEnergyJitterHFPct": 13.1,
+     "firingEnergyJitterLFPct": 12.2,
+     "firingEnergyLag1Corr": 0.36,
+     "hfPulse": {
+      "duty50": 0.28,
+      "rise10to90_cyc": 0.172,
+      "decayTo50_cyc": 0.219,
+      "peakToMean": 2.24,
+      "mean64": [
+       0.27,
+       0.28,
+       0.53,
+       1.0,
+       0.78,
+       0.86,
+       0.64,
+       0.32,
+       0.37,
+       0.29,
+       0.34,
+       0.36,
+       0.28,
+       0.25,
+       0.27,
+       0.27
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 3214,
+      "median": 3372,
+      "max": 3603,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.06,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -12.9,
+      "combConf": 3.77
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 537.5,
+     "t1": 545.5,
+     "condition": "onboard steady cruise ~4700",
+     "f0Hz": 39.33,
+     "rpm": 4720,
+     "levelDbfs": -26.7,
+     "rpmRange1s": [
+      4712,
+      4738
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 1.5,
+      "200_500": 8.2,
+      "500_1k": -6.2,
+      "1k_2k": -18.9,
+      "2k_4k": -23.7,
+      "4k_8k": -29.5
+     },
+     "harmonics1to12_dB": [
+      -19.9,
+      -9.1,
+      -12.7,
+      -3.4,
+      -7.5,
+      -6.9,
+      -16.3,
+      0.0,
+      -12.1,
+      -8.5,
+      -19.3,
+      -12.8
+     ],
+     "halfOrderRatio_dB": -18.9,
+     "centroidHz": 310.0,
+     "nhrSpectral_dB_0_2k": -6.8,
+     "crestFactor_dB": 12.9,
+     "nCycles": 290,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 3.1,
+     "periodJitterRobustPct": 2.67,
+     "periodJitterDetrendedPct": 3.09,
+     "periodJitterLocalPct": 3.74,
+     "firingEnergyJitterHFPct": 10.7,
+     "firingEnergyJitterLFPct": 9.8,
+     "firingEnergyLag1Corr": 0.24,
+     "hfPulse": {
+      "duty50": 0.28,
+      "rise10to90_cyc": 0.219,
+      "decayTo50_cyc": 0.125,
+      "peakToMean": 2.28,
+      "mean64": [
+       0.35,
+       0.28,
+       0.32,
+       0.76,
+       0.99,
+       0.66,
+       0.39,
+       0.26,
+       0.28,
+       0.25,
+       0.32,
+       0.45,
+       0.53,
+       0.45,
+       0.37,
+       0.36
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 4700,
+      "median": 4719,
+      "max": 4786,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.4,
+      "syllabicMod": 0.08,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -13.35,
+      "combConf": 4.13
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 632.0,
+     "t1": 640.0,
+     "condition": "onboard steady cruise ~5300",
+     "f0Hz": 44.24,
+     "rpm": 5309,
+     "levelDbfs": -22.4,
+     "rpmRange1s": [
+      5308,
+      5348
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 0.7,
+      "200_500": 6.0,
+      "500_1k": -7.1,
+      "1k_2k": -19.7,
+      "2k_4k": -30.2,
+      "4k_8k": -34.3
+     },
+     "harmonics1to12_dB": [
+      -20.5,
+      -6.4,
+      -18.7,
+      -2.3,
+      -7.9,
+      -10.1,
+      -21.6,
+      -2.5,
+      0.0,
+      -1.8,
+      -10.3,
+      -14.9
+     ],
+     "halfOrderRatio_dB": -16.9,
+     "centroidHz": 336.0,
+     "nhrSpectral_dB_0_2k": -7.4,
+     "crestFactor_dB": 10.6,
+     "nCycles": 226,
+     "cycleMarker": "lp+",
+     "periodJitterPct": 10.69,
+     "periodJitterRobustPct": 9.05,
+     "periodJitterDetrendedPct": 10.63,
+     "periodJitterLocalPct": 12.83,
+     "firingEnergyJitterHFPct": 9.5,
+     "firingEnergyJitterLFPct": 9.4,
+     "firingEnergyLag1Corr": 0.09,
+     "hfPulse": {
+      "duty50": 1.0,
+      "rise10to90_cyc": 0.422,
+      "decayTo50_cyc": 0.078,
+      "peakToMean": 1.17,
+      "mean64": [
+       0.86,
+       0.8,
+       0.86,
+       0.86,
+       0.87,
+       0.85,
+       0.84,
+       0.93,
+       0.79,
+       0.69,
+       0.79,
+       0.91,
+       0.91,
+       0.81,
+       0.93,
+       0.99
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 5310,
+      "median": 5332,
+      "max": 5353,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.2,
+      "syllabicMod": 0.09,
+      "offCombTonal_dB": -21.45,
+      "windLF_dB": -13.65,
+      "combConf": 4.21
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 673.5,
+     "t1": 681.5,
+     "condition": "onboard steady cruise ~4900",
+     "f0Hz": 41.0,
+     "rpm": 4921,
+     "levelDbfs": -24.7,
+     "rpmRange1s": [
+      4799,
+      4921
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 0.4,
+      "200_500": 7.7,
+      "500_1k": -5.2,
+      "1k_2k": -19.2,
+      "2k_4k": -24.8,
+      "4k_8k": -28.8
+     },
+     "harmonics1to12_dB": [
+      -22.8,
+      -7.1,
+      -24.9,
+      -3.7,
+      0.0,
+      -3.4,
+      -22.1,
+      -13.0,
+      -6.6,
+      -1.6,
+      -7.3,
+      -16.3
+     ],
+     "halfOrderRatio_dB": -19.1,
+     "centroidHz": 301.0,
+     "nhrSpectral_dB_0_2k": -8.7,
+     "crestFactor_dB": 11.2,
+     "nCycles": 323,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 8.67,
+     "periodJitterRobustPct": 7.55,
+     "periodJitterDetrendedPct": 8.63,
+     "periodJitterLocalPct": 11.57,
+     "firingEnergyJitterHFPct": 9.6,
+     "firingEnergyJitterLFPct": 9.5,
+     "firingEnergyLag1Corr": 0.35,
+     "hfPulse": {
+      "duty50": 0.66,
+      "rise10to90_cyc": 0.172,
+      "decayTo50_cyc": 0.375,
+      "peakToMean": 1.6,
+      "mean64": [
+       0.52,
+       0.58,
+       0.76,
+       0.95,
+       0.99,
+       0.8,
+       0.73,
+       0.74,
+       0.61,
+       0.58,
+       0.45,
+       0.4,
+       0.5,
+       0.47,
+       0.44,
+       0.47
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 4776,
+      "median": 4892,
+      "max": 4932,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.4,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": -17.3,
+      "windLF_dB": -13.7,
+      "combConf": 4.49
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 747.5,
+     "t1": 755.5,
+     "condition": "onboard cruise ~3200",
+     "f0Hz": 26.89,
+     "rpm": 3227,
+     "levelDbfs": -28.9,
+     "rpmRange1s": [
+      3136,
+      3274
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 2.6,
+      "200_500": 13.3,
+      "500_1k": -3.6,
+      "1k_2k": -15.0,
+      "2k_4k": -20.6,
+      "4k_8k": -26.4
+     },
+     "harmonics1to12_dB": [
+      -8.1,
+      -8.8,
+      -12.0,
+      -3.1,
+      -5.1,
+      -13.5,
+      -7.1,
+      -2.0,
+      -1.7,
+      0.0,
+      -2.9,
+      -10.2
+     ],
+     "halfOrderRatio_dB": -10.0,
+     "centroidHz": 332.0,
+     "nhrSpectral_dB_0_2k": -1.4,
+     "crestFactor_dB": 12.2,
+     "nCycles": 209,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 6.16,
+     "periodJitterRobustPct": 4.44,
+     "periodJitterDetrendedPct": 6.0,
+     "periodJitterLocalPct": 6.92,
+     "firingEnergyJitterHFPct": 12.4,
+     "firingEnergyJitterLFPct": 12.5,
+     "firingEnergyLag1Corr": 0.39,
+     "hfPulse": {
+      "duty50": 0.45,
+      "rise10to90_cyc": 0.156,
+      "decayTo50_cyc": 0.281,
+      "peakToMean": 1.87,
+      "mean64": [
+       0.31,
+       0.4,
+       0.72,
+       1.0,
+       0.79,
+       0.95,
+       0.79,
+       0.53,
+       0.44,
+       0.51,
+       0.53,
+       0.38,
+       0.3,
+       0.29,
+       0.32,
+       0.3
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 3132,
+      "median": 3201,
+      "max": 3279,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.2,
+      "syllabicMod": 0.08,
+      "offCombTonal_dB": -16.2,
+      "windLF_dB": -10.05,
+      "combConf": 4.65
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 867.0,
+     "t1": 875.0,
+     "condition": "onboard cruise ~4000",
+     "f0Hz": 33.41,
+     "rpm": 4009,
+     "levelDbfs": -28.5,
+     "rpmRange1s": [
+      3881,
+      4011
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 2.4,
+      "200_500": 11.7,
+      "500_1k": -3.1,
+      "1k_2k": -21.2,
+      "2k_4k": -37.3,
+      "4k_8k": -51.9
+     },
+     "harmonics1to12_dB": [
+      -33.2,
+      -15.6,
+      -12.5,
+      -2.9,
+      -7.9,
+      -4.7,
+      -3.7,
+      -4.1,
+      0.0,
+      -6.4,
+      -2.2,
+      -2.3
+     ],
+     "halfOrderRatio_dB": -18.3,
+     "centroidHz": 331.0,
+     "nhrSpectral_dB_0_2k": -6.3,
+     "crestFactor_dB": 12.7,
+     "nCycles": 211,
+     "cycleMarker": "lp+",
+     "periodJitterPct": 5.04,
+     "periodJitterRobustPct": 2.65,
+     "periodJitterDetrendedPct": 5.0,
+     "periodJitterLocalPct": 4.14,
+     "firingEnergyJitterHFPct": 11.3,
+     "firingEnergyJitterLFPct": 11.2,
+     "firingEnergyLag1Corr": 0.27,
+     "hfPulse": {
+      "duty50": 0.2,
+      "rise10to90_cyc": 0.844,
+      "decayTo50_cyc": 0.078,
+      "peakToMean": 2.55,
+      "mean64": [
+       0.33,
+       0.34,
+       0.42,
+       0.54,
+       0.35,
+       0.25,
+       0.24,
+       0.23,
+       0.28,
+       0.26,
+       0.23,
+       0.27,
+       0.34,
+       0.73,
+       0.99,
+       0.49
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 3864,
+      "median": 3966,
+      "max": 4013,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.05,
+      "syllabicMod": 0.08,
+      "offCombTonal_dB": -19.4,
+      "windLF_dB": -21.75,
+      "combConf": 4.78
+     },
+     "quality": "A"
+    },
+    {
+     "t0": 0.0,
+     "t1": 20.0,
+     "condition": "onboard accel from stop through gears (sweep)",
+     "rpmTrack": {
+      "min": 2559,
+      "median": 6041,
+      "max": 7890,
+      "voicedFrac": 0.97
+     },
+     "levelDbfs": -25.4,
+     "bandsReFiring_dB": {
+      "60_200": 1.0,
+      "200_500": 7.0,
+      "500_1k": -4.9,
+      "1k_2k": -13.1,
+      "2k_4k": -21.9,
+      "4k_8k": -24.6
+     },
+     "centroidHz": 294.0,
+     "crestFactor_dB": 13.2,
+     "clipOver095Pct": 0.0,
+     "scanFlags": {
+      "speechPitchy": 0.2,
+      "syllabicMod": 0.09,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -15.0,
+      "combConf": 2.86
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 562.0,
+     "t1": 582.0,
+     "condition": "onboard accel through gears (sweep)",
+     "rpmTrack": {
+      "min": 1969,
+      "median": 5153,
+      "max": 6697,
+      "voicedFrac": 0.95
+     },
+     "levelDbfs": -25.9,
+     "bandsReFiring_dB": {
+      "60_200": 2.8,
+      "200_500": 9.6,
+      "500_1k": -4.3,
+      "1k_2k": -13.6,
+      "2k_4k": -20.2,
+      "4k_8k": -25.0
+     },
+     "centroidHz": 292.0,
+     "crestFactor_dB": 13.1,
+     "clipOver095Pct": 0.0,
+     "scanFlags": {
+      "speechPitchy": 0.2,
+      "syllabicMod": 0.1,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -18.2,
+      "combConf": 3.09
+     },
+     "quality": "B"
+    }
+   ]
+  },
+  {
+   "videoId": "AdTdjOHckcw",
+   "url": "https://www.youtube.com/watch?v=AdTdjOHckcw",
+   "title": "XR650L Exhaust Comparison - Big Gun vs FMF vs DG",
+   "channel": "Friday'sThe Bomb",
+   "uploadDate": "20190217",
+   "durationS": 896,
+   "downloaded": "audio section 223-336 s (yt-dlp --download-sections)",
+   "localFile": "research/sounds/yt-raw/xr650l/AdTdjOHckcw_223.webm",
+   "exhaust": "DG slip-on (narration: \"one of the cheapest\" DG pipe; ProCycle lists DG V2) on a 2012 XR650L",
+   "mods": "smog kit removed, performance air filter (description)",
+   "micPosition": "separate audio recorder velcroed under the seat on the battery box, gain set low (narration)",
+   "notes": "File = video 223-356 s (\"Sound test ride\"). Times below are video times. Narrator says \"enjoy the music\" before the ride, but no music is detectable (off-comb tonal flag at the floor); he means the exhaust. Recorder still clips on throttle (3-8 % near full scale).",
+   "chapters": [
+    {
+     "t0": 0,
+     "t1": 63,
+     "title": "Introduction and hiatus"
+    },
+    {
+     "t0": 63,
+     "t1": 143,
+     "title": "Installing the DG pipe"
+    },
+    {
+     "t0": 143,
+     "t1": 223,
+     "title": "DG exhaust review"
+    },
+    {
+     "t0": 223,
+     "t1": 353,
+     "title": "Sound test ride"
+    },
+    {
+     "t0": 353,
+     "t1": 441,
+     "title": "Swapping to stock exhaust"
+    },
+    {
+     "t0": 441,
+     "t1": 518,
+     "title": "Stock exhaust test"
+    },
+    {
+     "t0": 518,
+     "t1": 781,
+     "title": "Exhaust comparison"
+    },
+    {
+     "t0": 781,
+     "t1": 896,
+     "title": "Final thoughts and updates"
+    }
+   ],
+   "segments": [
+    {
+     "t0": 291.0,
+     "t1": 297.0,
+     "condition": "onboard steady cruise ~3900 (DG V2)",
+     "f0Hz": 32.68,
+     "rpm": 3921,
+     "levelDbfs": -8.4,
+     "rpmRange1s": [
+      3861,
+      4005
+     ],
+     "bandsReFiring_dB": {
+      "60_200": -0.0,
+      "200_500": 5.9,
+      "500_1k": -0.2,
+      "1k_2k": -9.2,
+      "2k_4k": -13.0,
+      "4k_8k": -14.6
+     },
+     "harmonics1to12_dB": [
+      -7.6,
+      -0.8,
+      -16.7,
+      -8.6,
+      -11.8,
+      -18.3,
+      -4.4,
+      0.0,
+      -5.2,
+      -18.7,
+      -1.7,
+      -8.5
+     ],
+     "halfOrderRatio_dB": -19.4,
+     "centroidHz": 415.0,
+     "nhrSpectral_dB_0_2k": -11.0,
+     "crestFactor_dB": 12.1,
+     "nCycles": 196,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 2.15,
+     "periodJitterRobustPct": 2.23,
+     "periodJitterDetrendedPct": 1.82,
+     "periodJitterLocalPct": 2.25,
+     "firingEnergyJitterHFPct": 4.2,
+     "firingEnergyJitterLFPct": 5.8,
+     "firingEnergyLag1Corr": 0.23,
+     "hfPulse": {
+      "duty50": 0.2,
+      "rise10to90_cyc": 0.094,
+      "decayTo50_cyc": 0.078,
+      "peakToMean": 3.14,
+      "mean64": [
+       0.11,
+       0.08,
+       0.51,
+       1.0,
+       0.4,
+       0.28,
+       0.42,
+       0.59,
+       0.39,
+       0.28,
+       0.15,
+       0.13,
+       0.21,
+       0.26,
+       0.17,
+       0.1
+      ]
+     },
+     "clipOver095Pct": 3.11,
+     "rpmTrack": {
+      "min": 3825,
+      "median": 3926,
+      "max": 4038,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.01,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -10.7,
+      "combConf": 8.36
+     },
+     "fileT0": 68.0,
+     "fileT1": 74.0,
+     "quality": "B"
+    },
+    {
+     "t0": 279.0,
+     "t1": 303.0,
+     "condition": "onboard cruise (DG V2) (sweep)",
+     "rpmTrack": {
+      "min": 1750,
+      "median": 3926,
+      "max": 4571,
+      "voicedFrac": 1.0
+     },
+     "levelDbfs": -8.4,
+     "bandsReFiring_dB": {
+      "60_200": 0.4,
+      "200_500": 6.7,
+      "500_1k": 0.9,
+      "1k_2k": -7.7,
+      "2k_4k": -10.8,
+      "4k_8k": -13.1
+     },
+     "centroidHz": 441.0,
+     "crestFactor_dB": 12.9,
+     "clipOver095Pct": 3.154,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.01,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -11.1,
+      "combConf": 7.19
+     },
+     "fileT0": 56.0,
+     "fileT1": 80.0,
+     "quality": "C"
+    },
+    {
+     "t0": 263.0,
+     "t1": 279.0,
+     "condition": "onboard accel through gears (DG V2) (sweep)",
+     "rpmTrack": {
+      "min": 2033,
+      "median": 4649,
+      "max": 5822,
+      "voicedFrac": 0.96
+     },
+     "levelDbfs": -6.2,
+     "bandsReFiring_dB": {
+      "60_200": 2.1,
+      "200_500": 2.5,
+      "500_1k": 2.5,
+      "1k_2k": -6.6,
+      "2k_4k": -6.8,
+      "4k_8k": -10.5
+     },
+     "centroidHz": 624.0,
+     "crestFactor_dB": 10.4,
+     "clipOver095Pct": 7.074,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.01,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -17.75,
+      "combConf": 4.41
+     },
+     "fileT0": 40.0,
+     "fileT1": 56.0,
+     "quality": "C"
+    },
+    {
+     "t0": 323.0,
+     "t1": 336.0,
+     "condition": "onboard accel (DG V2) (sweep)",
+     "rpmTrack": {
+      "min": 3581,
+      "median": 5046,
+      "max": 5975,
+      "voicedFrac": 1.0
+     },
+     "levelDbfs": -5.6,
+     "bandsReFiring_dB": {
+      "60_200": 0.7,
+      "200_500": 0.2,
+      "500_1k": 0.6,
+      "1k_2k": -8.9,
+      "2k_4k": -8.4,
+      "4k_8k": -12.6
+     },
+     "centroidHz": 610.0,
+     "crestFactor_dB": 9.7,
+     "clipOver095Pct": 8.121,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.01,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -18.25,
+      "combConf": 4.56
+     },
+     "fileT0": 100.0,
+     "fileT1": 113.0,
+     "quality": "C"
+    },
+    {
+     "t0": 225.0,
+     "t1": 240.0,
+     "condition": "idle with talking over (DG V2)",
+     "f0Hz": 14.21,
+     "rpm": 1705,
+     "levelDbfs": -8.6,
+     "rpmRange1s": [
+      1636,
+      1772
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 16.9,
+      "200_500": 24.9,
+      "500_1k": 21.5,
+      "1k_2k": 14.1,
+      "2k_4k": 4.8,
+      "4k_8k": 2.1
+     },
+     "harmonics1to12_dB": [
+      -25.8,
+      -22.9,
+      -19.3,
+      -6.8,
+      -1.2,
+      -2.3,
+      -5.8,
+      -10.9,
+      -7.7,
+      -1.3,
+      0.0,
+      -1.0
+     ],
+     "halfOrderRatio_dB": -6.0,
+     "centroidHz": 486.0,
+     "nhrSpectral_dB_0_2k": 3.2,
+     "crestFactor_dB": 12.4,
+     "nCycles": 154,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 8.84,
+     "periodJitterRobustPct": 5.7,
+     "periodJitterDetrendedPct": 8.83,
+     "periodJitterLocalPct": 7.76,
+     "firingEnergyJitterHFPct": 73.9,
+     "firingEnergyJitterLFPct": 66.0,
+     "firingEnergyLag1Corr": 0.6,
+     "hfPulse": {
+      "duty50": 1.0,
+      "rise10to90_cyc": 0.0,
+      "decayTo50_cyc": 1.0,
+      "peakToMean": 1.37,
+      "mean64": [
+       1.0,
+       0.82,
+       0.81,
+       0.79,
+       0.7,
+       0.65,
+       0.65,
+       0.66,
+       0.67,
+       0.68,
+       0.7,
+       0.67,
+       0.67,
+       0.67,
+       0.67,
+       0.88
+      ]
+     },
+     "clipOver095Pct": 4.138,
+     "rpmTrack": {
+      "min": 1537,
+      "median": 1686,
+      "max": 1843,
+      "voicedFrac": 0.91
+     },
+     "scanFlags": {
+      "speechPitchy": 0.4,
+      "syllabicMod": 0.37,
+      "offCombTonal_dB": -3.45,
+      "windLF_dB": -13.85,
+      "combConf": 1.99
+     },
+     "fileT0": 2.0,
+     "fileT1": 17.0,
+     "quality": "C"
+    }
+   ]
+  },
+  {
+   "videoId": "AdTdjOHckcw",
+   "url": "https://www.youtube.com/watch?v=AdTdjOHckcw",
+   "title": "XR650L Exhaust Comparison - Big Gun vs FMF vs DG",
+   "channel": "Friday'sThe Bomb",
+   "uploadDate": "20190217",
+   "durationS": 896,
+   "downloaded": "audio section 441-781 s (yt-dlp --download-sections)",
+   "localFile": "research/sounds/yt-raw/xr650l/AdTdjOHckcw_441.webm",
+   "exhaust": "stock muffler (video 441-605 s), then comparison blocks: Big Gun (recorded on his previous XR650L), FMF Q4, DG, stock (order of blocks 2-4 not stated)",
+   "mods": "as above",
+   "micPosition": "same under-seat recorder",
+   "notes": "File = video 441-782 s. Narration 441-518 s over the stock ride is rejected. The stock muffler ride 524-605 s is clean (no clipping); narrator: \"I hear more wind noise than engine noise\".",
+   "chapters": [
+    {
+     "t0": 0,
+     "t1": 63,
+     "title": "Introduction and hiatus"
+    },
+    {
+     "t0": 63,
+     "t1": 143,
+     "title": "Installing the DG pipe"
+    },
+    {
+     "t0": 143,
+     "t1": 223,
+     "title": "DG exhaust review"
+    },
+    {
+     "t0": 223,
+     "t1": 353,
+     "title": "Sound test ride"
+    },
+    {
+     "t0": 353,
+     "t1": 441,
+     "title": "Swapping to stock exhaust"
+    },
+    {
+     "t0": 441,
+     "t1": 518,
+     "title": "Stock exhaust test"
+    },
+    {
+     "t0": 518,
+     "t1": 781,
+     "title": "Exhaust comparison"
+    },
+    {
+     "t0": 781,
+     "t1": 896,
+     "title": "Final thoughts and updates"
+    }
+   ],
+   "segments": [
+    {
+     "t0": 558.0,
+     "t1": 564.0,
+     "condition": "onboard steady cruise ~3400 (stock muffler)",
+     "f0Hz": 28.31,
+     "rpm": 3397,
+     "levelDbfs": -14.0,
+     "rpmRange1s": [
+      3394,
+      3470
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 0.4,
+      "200_500": 0.6,
+      "500_1k": -7.4,
+      "1k_2k": -9.3,
+      "2k_4k": -13.0,
+      "4k_8k": -10.6
+     },
+     "harmonics1to12_dB": [
+      -4.5,
+      -2.1,
+      -16.5,
+      -11.6,
+      0.0,
+      -18.4,
+      -12.0,
+      -5.7,
+      -9.8,
+      -9.1,
+      -8.5,
+      -6.9
+     ],
+     "halfOrderRatio_dB": -9.6,
+     "centroidHz": 519.0,
+     "nhrSpectral_dB_0_2k": -1.9,
+     "crestFactor_dB": 14.0,
+     "nCycles": 168,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 5.86,
+     "periodJitterRobustPct": 5.27,
+     "periodJitterDetrendedPct": 5.8,
+     "periodJitterLocalPct": 7.65,
+     "firingEnergyJitterHFPct": 15.2,
+     "firingEnergyJitterLFPct": 16.3,
+     "firingEnergyLag1Corr": 0.53,
+     "hfPulse": {
+      "duty50": 0.2,
+      "rise10to90_cyc": 0.234,
+      "decayTo50_cyc": 0.109,
+      "peakToMean": 2.12,
+      "mean64": [
+       0.43,
+       0.48,
+       0.45,
+       0.6,
+       0.99,
+       0.75,
+       0.48,
+       0.42,
+       0.35,
+       0.4,
+       0.42,
+       0.41,
+       0.37,
+       0.33,
+       0.32,
+       0.34
+      ]
+     },
+     "clipOver095Pct": 0.001,
+     "rpmTrack": {
+      "min": 3393,
+      "median": 3400,
+      "max": 3517,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -4.8,
+      "combConf": 3.27
+     },
+     "fileT0": 117.0,
+     "fileT1": 123.0,
+     "quality": "A"
+    },
+    {
+     "t0": 536.0,
+     "t1": 601.0,
+     "condition": "onboard riding (stock muffler) (sweep)",
+     "rpmTrack": {
+      "min": 1688,
+      "median": 3567,
+      "max": 5472,
+      "voicedFrac": 0.91
+     },
+     "levelDbfs": -11.9,
+     "bandsReFiring_dB": {
+      "60_200": 1.6,
+      "200_500": 1.7,
+      "500_1k": -7.2,
+      "1k_2k": -7.1,
+      "2k_4k": -11.3,
+      "4k_8k": -10.6
+     },
+     "centroidHz": 537.0,
+     "crestFactor_dB": 15.4,
+     "clipOver095Pct": 0.685,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.04,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -8.3,
+      "combConf": 3.05
+     },
+     "fileT0": 95.0,
+     "fileT1": 160.0,
+     "quality": "B"
+    },
+    {
+     "t0": 632.0,
+     "t1": 671.0,
+     "condition": "comparison block 1 (Big Gun on his previous XR650L per narration) (sweep)",
+     "rpmTrack": {
+      "min": 3712,
+      "median": 4571,
+      "max": 5916,
+      "voicedFrac": 1.0
+     },
+     "levelDbfs": -9.6,
+     "bandsReFiring_dB": {
+      "60_200": 1.0,
+      "200_500": 4.3,
+      "500_1k": -2.3,
+      "1k_2k": -10.4,
+      "2k_4k": -18.5,
+      "4k_8k": -20.2
+     },
+     "centroidHz": 337.0,
+     "crestFactor_dB": 9.3,
+     "clipOver095Pct": 0.0,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.01,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -21.6,
+      "combConf": 5.53
+     },
+     "fileT0": 191.0,
+     "fileT1": 230.0,
+     "quality": "B"
+    },
+    {
+     "t0": 677.0,
+     "t1": 710.0,
+     "condition": "comparison block 2 (FMF Q4 / DG / stock, order not stated) (sweep)",
+     "rpmTrack": {
+      "min": 2129,
+      "median": 4270,
+      "max": 6332,
+      "voicedFrac": 1.0
+     },
+     "levelDbfs": -7.4,
+     "bandsReFiring_dB": {
+      "60_200": 3.9,
+      "200_500": 3.3,
+      "500_1k": -3.2,
+      "1k_2k": -9.7,
+      "2k_4k": -11.6,
+      "4k_8k": -13.3
+     },
+     "centroidHz": 365.0,
+     "crestFactor_dB": 11.4,
+     "clipOver095Pct": 5.619,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.02,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -22.0,
+      "combConf": 4.14
+     },
+     "fileT0": 236.0,
+     "fileT1": 269.0,
+     "quality": "C"
+    },
+    {
+     "t0": 715.0,
+     "t1": 744.0,
+     "condition": "comparison block 3 (sweep)",
+     "rpmTrack": {
+      "min": 1390,
+      "median": 4244,
+      "max": 5822,
+      "voicedFrac": 1.0
+     },
+     "levelDbfs": -7.5,
+     "bandsReFiring_dB": {
+      "60_200": 2.4,
+      "200_500": 2.8,
+      "500_1k": 2.0,
+      "1k_2k": -7.0,
+      "2k_4k": -7.4,
+      "4k_8k": -10.7
+     },
+     "centroidHz": 587.0,
+     "crestFactor_dB": 11.5,
+     "clipOver095Pct": 4.805,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.02,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -14.85,
+      "combConf": 4.43
+     },
+     "fileT0": 274.0,
+     "fileT1": 303.0,
+     "quality": "C"
+    },
+    {
+     "t0": 748.0,
+     "t1": 781.0,
+     "condition": "comparison block 4 (sweep)",
+     "rpmTrack": {
+      "min": 1702,
+      "median": 3950,
+      "max": 5494,
+      "voicedFrac": 0.95
+     },
+     "levelDbfs": -12.0,
+     "bandsReFiring_dB": {
+      "60_200": 1.9,
+      "200_500": 2.1,
+      "500_1k": -7.0,
+      "1k_2k": -6.6,
+      "2k_4k": -11.1,
+      "4k_8k": -11.2
+     },
+     "centroidHz": 506.0,
+     "crestFactor_dB": 15.1,
+     "clipOver095Pct": 0.503,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -10.7,
+      "combConf": 3.31
+     },
+     "fileT0": 307.0,
+     "fileT1": 340.0,
+     "quality": "B"
+    }
+   ]
+  },
+  {
+   "videoId": "b32YbLF-JFs",
+   "url": "https://www.youtube.com/watch?v=b32YbLF-JFs",
+   "title": "XR650L | Before and After Comparison (Uncorked) *Best with Headphones*",
+   "channel": "AdventureASMR",
+   "uploadDate": "20240718",
+   "durationS": 377,
+   "downloaded": "audio only, whole video",
+   "localFile": "research/sounds/yt-raw/xr650l/b32YbLF-JFs.webm",
+   "exhaust": "before: stock; after: Lexx MXe slip-on",
+   "mods": "after: Dynojet jet kit, Twin Air foam filter, smog-delete plates (2023 XR650L)",
+   "micPosition": "on-bike / rider camera on trail; audio normalised close to full scale (limiter)",
+   "notes": "Before = 17-81 s, after = 93-376 s (cut at 81-93 s). Low-rpm trail riding (mostly 1700-3500 rpm). The limiter makes absolute level and crest unusable; spectral balance and rpm are usable.",
+   "chapters": null,
+   "segments": [
+    {
+     "t0": 18.0,
+     "t1": 37.0,
+     "condition": "idle (before: stock)",
+     "f0Hz": 13.32,
+     "rpm": 1599,
+     "levelDbfs": -15.0,
+     "rpmRange1s": [
+      1535,
+      1662
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 2.5,
+      "200_500": -2.1,
+      "500_1k": -10.1,
+      "1k_2k": -15.8,
+      "2k_4k": -26.6,
+      "4k_8k": -34.7
+     },
+     "harmonics1to12_dB": [
+      -5.9,
+      -1.9,
+      -3.8,
+      -6.3,
+      -4.5,
+      0.0,
+      -14.3,
+      -10.0,
+      -18.4,
+      -18.9,
+      -16.1,
+      -16.6
+     ],
+     "halfOrderRatio_dB": -6.4,
+     "centroidHz": 143.0,
+     "nhrSpectral_dB_0_2k": -0.2,
+     "crestFactor_dB": 16.7,
+     "nCycles": 144,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 5.68,
+     "periodJitterRobustPct": 3.84,
+     "periodJitterDetrendedPct": 5.34,
+     "periodJitterLocalPct": 4.26,
+     "firingEnergyJitterHFPct": 36.4,
+     "firingEnergyJitterLFPct": 22.9,
+     "firingEnergyLag1Corr": 0.9,
+     "hfPulse": {
+      "duty50": 1.0,
+      "rise10to90_cyc": 0.75,
+      "decayTo50_cyc": 0.219,
+      "peakToMean": 1.46,
+      "mean64": [
+       0.73,
+       0.7,
+       0.66,
+       0.63,
+       0.63,
+       0.61,
+       0.6,
+       0.57,
+       0.61,
+       0.59,
+       0.59,
+       0.59,
+       0.9,
+       0.93,
+       0.8,
+       0.86
+      ]
+     },
+     "clipOver095Pct": 0.024,
+     "rpmTrack": {
+      "min": 1491,
+      "median": 1619,
+      "max": 1888,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.09,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -11.5,
+      "combConf": 2.69
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 45.5,
+     "t1": 51.5,
+     "condition": "onboard/trail low-rpm (before: stock)",
+     "f0Hz": 13.88,
+     "rpm": 1665,
+     "levelDbfs": -11.4,
+     "rpmRange1s": [
+      1642,
+      1731
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 3.9,
+      "200_500": 0.2,
+      "500_1k": -8.4,
+      "1k_2k": -12.2,
+      "2k_4k": -25.4,
+      "4k_8k": -34.0
+     },
+     "harmonics1to12_dB": [
+      -4.0,
+      -3.7,
+      -10.7,
+      -2.9,
+      -1.5,
+      0.0,
+      -14.2,
+      -10.7,
+      -10.8,
+      -15.5,
+      -7.1,
+      -10.1
+     ],
+     "halfOrderRatio_dB": -7.1,
+     "centroidHz": 179.0,
+     "nhrSpectral_dB_0_2k": -0.8,
+     "crestFactor_dB": 13.8,
+     "nCycles": 85,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 4.05,
+     "periodJitterRobustPct": 3.43,
+     "periodJitterDetrendedPct": 3.7,
+     "periodJitterLocalPct": 3.9,
+     "firingEnergyJitterHFPct": 22.8,
+     "firingEnergyJitterLFPct": 16.0,
+     "firingEnergyLag1Corr": 0.89,
+     "hfPulse": {
+      "duty50": 0.25,
+      "rise10to90_cyc": 0.188,
+      "decayTo50_cyc": 0.188,
+      "peakToMean": 2.56,
+      "mean64": [
+       0.32,
+       0.25,
+       0.39,
+       0.97,
+       0.76,
+       0.59,
+       0.55,
+       0.37,
+       0.31,
+       0.27,
+       0.25,
+       0.23,
+       0.24,
+       0.26,
+       0.24,
+       0.25
+      ]
+     },
+     "clipOver095Pct": 0.481,
+     "rpmTrack": {
+      "min": 1628,
+      "median": 1708,
+      "max": 1775,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.07,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -10.5,
+      "combConf": 3.78
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 38.0,
+     "t1": 80.0,
+     "condition": "riding (before: stock) (sweep)",
+     "rpmTrack": {
+      "min": 1628,
+      "median": 2360,
+      "max": 4598,
+      "voicedFrac": 0.96
+     },
+     "levelDbfs": -9.7,
+     "bandsReFiring_dB": {
+      "60_200": 3.9,
+      "200_500": 4.4,
+      "500_1k": -4.9,
+      "1k_2k": -7.2,
+      "2k_4k": -22.7,
+      "4k_8k": -36.2
+     },
+     "centroidHz": 248.0,
+     "crestFactor_dB": 12.5,
+     "clipOver095Pct": 1.183,
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.04,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -13.3,
+      "combConf": 3.12
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 106.0,
+     "t1": 112.0,
+     "condition": "onboard/trail low-rpm (after: Lexx MXe + jets)",
+     "f0Hz": 14.63,
+     "rpm": 1756,
+     "levelDbfs": -9.3,
+     "rpmRange1s": [
+      1741,
+      1795
+     ],
+     "bandsReFiring_dB": {
+      "60_200": -8.4,
+      "200_500": -8.0,
+      "500_1k": -23.5,
+      "1k_2k": -27.7,
+      "2k_4k": -33.2,
+      "4k_8k": -43.0
+     },
+     "harmonics1to12_dB": [
+      -25.8,
+      -21.9,
+      -6.6,
+      0.0,
+      -12.2,
+      -19.7,
+      -19.9,
+      -27.2,
+      -22.0,
+      -30.6,
+      -28.1,
+      -23.4
+     ],
+     "halfOrderRatio_dB": -32.2,
+     "centroidHz": 94.0,
+     "nhrSpectral_dB_0_2k": -11.7,
+     "crestFactor_dB": 10.1,
+     "nCycles": 64,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 3.77,
+     "periodJitterRobustPct": 0.86,
+     "periodJitterDetrendedPct": 3.77,
+     "periodJitterLocalPct": 1.21,
+     "firingEnergyJitterHFPct": 19.9,
+     "firingEnergyJitterLFPct": 5.2,
+     "firingEnergyLag1Corr": 0.71,
+     "hfPulse": {
+      "duty50": 0.86,
+      "rise10to90_cyc": 0.797,
+      "decayTo50_cyc": 0.172,
+      "peakToMean": 1.6,
+      "mean64": [
+       0.79,
+       0.55,
+       0.64,
+       0.66,
+       0.47,
+       0.59,
+       0.54,
+       0.7,
+       0.75,
+       0.54,
+       0.57,
+       0.43,
+       0.5,
+       0.99,
+       0.67,
+       0.57
+      ]
+     },
+     "clipOver095Pct": 0.106,
+     "rpmTrack": {
+      "min": 1733,
+      "median": 1761,
+      "max": 1803,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.3,
+      "syllabicMod": 0.05,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -28.05,
+      "combConf": 5.67
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 353.5,
+     "t1": 359.5,
+     "condition": "onboard/trail low-rpm (after)",
+     "f0Hz": 14.56,
+     "rpm": 1747,
+     "levelDbfs": -10.8,
+     "rpmRange1s": [
+      1735,
+      1775
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 3.2,
+      "200_500": 1.9,
+      "500_1k": -12.9,
+      "1k_2k": -15.6,
+      "2k_4k": -30.7,
+      "4k_8k": -44.4
+     },
+     "harmonics1to12_dB": [
+      -8.7,
+      -5.8,
+      -6.2,
+      -2.5,
+      -2.5,
+      0.0,
+      -6.1,
+      -10.2,
+      -15.8,
+      -22.5,
+      -16.4,
+      -13.2
+     ],
+     "halfOrderRatio_dB": -15.1,
+     "centroidHz": 167.0,
+     "nhrSpectral_dB_0_2k": -4.9,
+     "crestFactor_dB": 12.1,
+     "nCycles": 87,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 2.15,
+     "periodJitterRobustPct": 1.9,
+     "periodJitterDetrendedPct": 2.15,
+     "periodJitterLocalPct": 2.49,
+     "firingEnergyJitterHFPct": 5.7,
+     "firingEnergyJitterLFPct": 5.5,
+     "firingEnergyLag1Corr": 0.25,
+     "hfPulse": {
+      "duty50": 0.25,
+      "rise10to90_cyc": 0.094,
+      "decayTo50_cyc": 0.188,
+      "peakToMean": 2.84,
+      "mean64": [
+       0.28,
+       0.09,
+       0.51,
+       1.0,
+       0.68,
+       0.8,
+       0.49,
+       0.3,
+       0.28,
+       0.22,
+       0.14,
+       0.18,
+       0.18,
+       0.11,
+       0.14,
+       0.23
+      ]
+     },
+     "clipOver095Pct": 0.569,
+     "rpmTrack": {
+      "min": 1733,
+      "median": 1750,
+      "max": 1800,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.4,
+      "syllabicMod": 0.02,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -15.85,
+      "combConf": 5.0
+     },
+     "quality": "B"
+    },
+    {
+     "t0": 93.0,
+     "t1": 376.0,
+     "condition": "riding (after: Lexx MXe + jets) (sweep)",
+     "rpmTrack": {
+      "min": 1161,
+      "median": 2339,
+      "max": 5011,
+      "voicedFrac": 0.98
+     },
+     "levelDbfs": -9.8,
+     "bandsReFiring_dB": {
+      "60_200": 2.4,
+      "200_500": 2.3,
+      "500_1k": -8.7,
+      "1k_2k": -13.8,
+      "2k_4k": -27.6,
+      "4k_8k": -38.1
+     },
+     "centroidHz": 194.0,
+     "crestFactor_dB": 12.9,
+     "clipOver095Pct": 1.368,
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.02,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -16.9,
+      "combConf": 4.16
+     },
+     "quality": "B"
+    }
+   ]
+  },
+  {
+   "videoId": "ebk3wwBly68",
+   "url": "https://www.youtube.com/watch?v=ebk3wwBly68",
+   "title": "Honda XR650L FMF Q4 Exhaust Install and Sounds",
+   "channel": "Ludis",
+   "uploadDate": "20251006",
+   "durationS": 702,
+   "downloaded": "audio section 282-678 s (yt-dlp --download-sections)",
+   "localFile": "research/sounds/yt-raw/xr650l/ebk3wwBly68_282.m4a",
+   "exhaust": "FMF Q4 slip-on (spark arrestor)",
+   "mods": "airbox modified, carb rejetted (description) - 2022 XR650L",
+   "micPosition": "camera on a tripod for ride-bys and idle, then onboard",
+   "notes": "File = video 282-678 s (\"Sounds\" chapter). Times below are video times. Ride-bys with natural Doppler, idle at the camera, then onboard riding.",
+   "chapters": [
+    {
+     "t0": 0,
+     "t1": 43,
+     "title": "Intro.............."
+    },
+    {
+     "t0": 43,
+     "t1": 282,
+     "title": "Installation..."
+    },
+    {
+     "t0": 282,
+     "t1": 678,
+     "title": "Sounds........."
+    },
+    {
+     "t0": 678,
+     "t1": 702,
+     "title": "Outro............"
+    }
+   ],
+   "segments": [
+    {
+     "t0": 428.0,
+     "t1": 452.0,
+     "condition": "idle (warm, FMF Q4)",
+     "f0Hz": 12.26,
+     "rpm": 1471,
+     "levelDbfs": -13.6,
+     "rpmRange1s": [
+      1411,
+      1529
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 8.0,
+      "200_500": 2.2,
+      "500_1k": -7.3,
+      "1k_2k": -5.7,
+      "2k_4k": -6.9,
+      "4k_8k": -12.7
+     },
+     "harmonics1to12_dB": [
+      -30.0,
+      -12.5,
+      -5.8,
+      0.0,
+      -1.6,
+      -5.3,
+      -5.2,
+      -2.8,
+      -5.4,
+      -12.6,
+      -14.3,
+      -12.6
+     ],
+     "halfOrderRatio_dB": -3.7,
+     "centroidHz": 242.0,
+     "nhrSpectral_dB_0_2k": 1.7,
+     "crestFactor_dB": 15.9,
+     "nCycles": 269,
+     "cycleMarker": "lp+",
+     "periodJitterPct": 8.72,
+     "periodJitterRobustPct": 5.18,
+     "periodJitterDetrendedPct": 8.06,
+     "periodJitterLocalPct": 3.23,
+     "firingEnergyJitterHFPct": 33.8,
+     "firingEnergyJitterLFPct": 14.2,
+     "firingEnergyLag1Corr": 0.87,
+     "hfPulse": {
+      "duty50": 0.16,
+      "rise10to90_cyc": 0.891,
+      "decayTo50_cyc": 0.078,
+      "peakToMean": 3.0,
+      "mean64": [
+       0.41,
+       0.51,
+       0.37,
+       0.28,
+       0.21,
+       0.18,
+       0.18,
+       0.18,
+       0.21,
+       0.21,
+       0.2,
+       0.21,
+       0.24,
+       0.25,
+       0.8,
+       0.89
+      ]
+     },
+     "clipOver095Pct": 0.019,
+     "rpmTrack": {
+      "min": 1325,
+      "median": 1466,
+      "max": 4776,
+      "voicedFrac": 0.95
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.02,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -18.0,
+      "combConf": 4.72
+     },
+     "fileT0": 146.0,
+     "fileT1": 170.0,
+     "quality": "B"
+    },
+    {
+     "t0": 282.0,
+     "t1": 297.0,
+     "condition": "ride-by pass (FMF Q4) (sweep)",
+     "rpmTrack": {
+      "min": 1393,
+      "median": 2285,
+      "max": 4507,
+      "voicedFrac": 0.92
+     },
+     "levelDbfs": -19.0,
+     "bandsReFiring_dB": {
+      "60_200": 5.8,
+      "200_500": -5.2,
+      "500_1k": -9.1,
+      "1k_2k": -9.7,
+      "2k_4k": -12.1,
+      "4k_8k": -16.8
+     },
+     "centroidHz": 204.0,
+     "crestFactor_dB": 17.7,
+     "clipOver095Pct": 0.0,
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.06,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -12.45,
+      "combConf": 2.15
+     },
+     "fileT0": 0.0,
+     "fileT1": 15.0,
+     "quality": "B"
+    },
+    {
+     "t0": 344.0,
+     "t1": 363.0,
+     "condition": "ride-by pass (FMF Q4) (sweep)",
+     "rpmTrack": {
+      "min": 1413,
+      "median": 3299,
+      "max": 4571,
+      "voicedFrac": 1.0
+     },
+     "levelDbfs": -18.6,
+     "bandsReFiring_dB": {
+      "60_200": 5.5,
+      "200_500": -3.9,
+      "500_1k": -8.6,
+      "1k_2k": -10.0,
+      "2k_4k": -12.6,
+      "4k_8k": -17.2
+     },
+     "centroidHz": 203.0,
+     "crestFactor_dB": 18.4,
+     "clipOver095Pct": 0.0,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -20.5,
+      "combConf": 3.32
+     },
+     "fileT0": 62.0,
+     "fileT1": 81.0,
+     "quality": "B"
+    },
+    {
+     "t0": 560.5,
+     "t1": 566.5,
+     "condition": "onboard cruise ~2000 (FMF Q4)",
+     "f0Hz": 16.82,
+     "rpm": 2018,
+     "levelDbfs": -13.7,
+     "rpmRange1s": [
+      1937,
+      2094
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 5.9,
+      "200_500": 2.1,
+      "500_1k": -15.0,
+      "1k_2k": -13.3,
+      "2k_4k": -16.9,
+      "4k_8k": -22.0
+     },
+     "harmonics1to12_dB": [
+      -13.8,
+      -4.9,
+      -7.3,
+      -0.3,
+      0.0,
+      -2.0,
+      -9.6,
+      -13.0,
+      -16.8,
+      -7.7,
+      -6.1,
+      -4.0
+     ],
+     "halfOrderRatio_dB": -6.4,
+     "centroidHz": 171.0,
+     "nhrSpectral_dB_0_2k": 1.7,
+     "crestFactor_dB": 12.4,
+     "nCycles": 98,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 3.46,
+     "periodJitterRobustPct": 3.24,
+     "periodJitterDetrendedPct": 3.25,
+     "periodJitterLocalPct": 1.92,
+     "firingEnergyJitterHFPct": 7.0,
+     "firingEnergyJitterLFPct": 2.7,
+     "firingEnergyLag1Corr": 0.59,
+     "hfPulse": {
+      "duty50": 0.17,
+      "rise10to90_cyc": 0.109,
+      "decayTo50_cyc": 0.109,
+      "peakToMean": 3.92,
+      "mean64": [
+       0.13,
+       0.1,
+       0.25,
+       0.89,
+       0.91,
+       0.54,
+       0.34,
+       0.29,
+       0.16,
+       0.12,
+       0.06,
+       0.07,
+       0.06,
+       0.06,
+       0.06,
+       0.06
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 1843,
+      "median": 1993,
+      "max": 2112,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.02,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -20.0,
+      "combConf": 3.9
+     },
+     "fileT0": 278.5,
+     "fileT1": 284.5,
+     "quality": "A"
+    },
+    {
+     "t0": 642.5,
+     "t1": 648.5,
+     "condition": "onboard cruise ~1500 (FMF Q4)",
+     "f0Hz": 12.58,
+     "rpm": 1510,
+     "levelDbfs": -15.0,
+     "rpmRange1s": [
+      1489,
+      1561
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 2.6,
+      "200_500": -4.1,
+      "500_1k": -18.1,
+      "1k_2k": -22.2,
+      "2k_4k": -29.2,
+      "4k_8k": -38.1
+     },
+     "harmonics1to12_dB": [
+      -30.6,
+      -12.1,
+      -6.3,
+      0.0,
+      -2.8,
+      -8.3,
+      -11.3,
+      -8.4,
+      -9.6,
+      -30.5,
+      -27.5,
+      -20.9
+     ],
+     "halfOrderRatio_dB": -27.7,
+     "centroidHz": 106.0,
+     "nhrSpectral_dB_0_2k": -5.7,
+     "crestFactor_dB": 11.4,
+     "nCycles": 75,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 2.02,
+     "periodJitterRobustPct": 1.79,
+     "periodJitterDetrendedPct": 1.83,
+     "periodJitterLocalPct": 1.6,
+     "firingEnergyJitterHFPct": 8.1,
+     "firingEnergyJitterLFPct": 5.4,
+     "firingEnergyLag1Corr": 0.33,
+     "hfPulse": {
+      "duty50": 0.11,
+      "rise10to90_cyc": 0.219,
+      "decayTo50_cyc": 0.062,
+      "peakToMean": 4.21,
+      "mean64": [
+       0.17,
+       0.15,
+       0.14,
+       0.63,
+       0.95,
+       0.28,
+       0.27,
+       0.28,
+       0.24,
+       0.16,
+       0.08,
+       0.1,
+       0.06,
+       0.09,
+       0.05,
+       0.14
+      ]
+     },
+     "clipOver095Pct": 0.0,
+     "rpmTrack": {
+      "min": 1468,
+      "median": 1510,
+      "max": 1574,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.04,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -18.8,
+      "combConf": 5.22
+     },
+     "fileT0": 360.5,
+     "fileT1": 366.5,
+     "quality": "A"
+    },
+    {
+     "t0": 524.0,
+     "t1": 678.0,
+     "condition": "onboard riding (FMF Q4) (sweep)",
+     "rpmTrack": {
+      "min": 934,
+      "median": 1946,
+      "max": 3603,
+      "voicedFrac": 0.99
+     },
+     "levelDbfs": -13.5,
+     "bandsReFiring_dB": {
+      "60_200": 5.2,
+      "200_500": 2.6,
+      "500_1k": -12.4,
+      "1k_2k": -13.1,
+      "2k_4k": -17.0,
+      "4k_8k": -21.6
+     },
+     "centroidHz": 168.0,
+     "crestFactor_dB": 14.2,
+     "clipOver095Pct": 0.004,
+     "scanFlags": {
+      "speechPitchy": 0.2,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -17.4,
+      "combConf": 3.47
+     },
+     "fileT0": 242.0,
+     "fileT1": 396.0,
+     "quality": "B"
+    }
+   ]
+  },
+  {
+   "videoId": "VAPFgkHJWzg",
+   "url": "https://www.youtube.com/watch?v=VAPFgkHJWzg",
+   "title": "Honda XR650L/XR650R Exhaust Sound\ud83d\udd25Big Gun,CZR,DG,FMF,LeoVince,Pro Circuit,TBR,Yoshimura,XR's",
+   "channel": "Exhaust",
+   "uploadDate": "20241222",
+   "durationS": 469,
+   "downloaded": "audio only, whole video",
+   "localFile": "research/sounds/yt-raw/xr650l/VAPFgkHJWzg.m4a",
+   "exhaust": "compilation of 17 exhaust clips (see condition per segment)",
+   "mods": "unknown per clip",
+   "micPosition": "mixed: clips taken from other videos, each loudness-normalised to near full scale",
+   "notes": "Re-upload compilation (\"Exhaust\" channel, affiliate links). Every chapter is normalised and 2-8 % of samples sit near full scale, so absolute level and crest are meaningless; different bikes and mics per clip. The \"XR650L Stock\" and \"XR650R Stock\" chapters are the same audio. Use for rough tone colour per brand only.",
+   "chapters": [
+    {
+     "t0": 0,
+     "t1": 24,
+     "title": "Honda XR650L Stock"
+    },
+    {
+     "t0": 24,
+     "t1": 58,
+     "title": "Big Gun Evo R Full System"
+    },
+    {
+     "t0": 58,
+     "t1": 91,
+     "title": "Big Gun Evo R Slip-On"
+    },
+    {
+     "t0": 91,
+     "t1": 117,
+     "title": "CZR Loud Pipe Muffler Exhaust"
+    },
+    {
+     "t0": 117,
+     "t1": 145,
+     "title": "DG Performance RST Slip-On"
+    },
+    {
+     "t0": 145,
+     "t1": 168,
+     "title": "FMF PowerCore 4 Slip-On"
+    },
+    {
+     "t0": 168,
+     "t1": 196,
+     "title": "FMF Q4 Slip-On"
+    },
+    {
+     "t0": 196,
+     "t1": 232,
+     "title": "LeoVince X3 Slip-On"
+    },
+    {
+     "t0": 232,
+     "t1": 257,
+     "title": "Pro Circuit T-4 Slip-On"
+    },
+    {
+     "t0": 257,
+     "t1": 278,
+     "title": "Supertrapp Racing Series"
+    },
+    {
+     "t0": 278,
+     "t1": 298,
+     "title": "Two Brothers Racing Slip-On"
+    },
+    {
+     "t0": 298,
+     "t1": 329,
+     "title": "XRs Only Exhaust"
+    },
+    {
+     "t0": 329,
+     "t1": 353,
+     "title": "Yoshimura RS-2 Slip-On"
+    },
+    {
+     "t0": 353,
+     "t1": 376,
+     "title": "Honda XR650R Stock"
+    },
+    {
+     "t0": 376,
+     "t1": 409,
+     "title": "Akrapovic Slip-On"
+    },
+    {
+     "t0": 409,
+     "t1": 447,
+     "title": "DG V2 Slip-On"
+    },
+    {
+     "t0": 447,
+     "t1": 469,
+     "title": "GPR Furore Nero, Slip-On"
+    }
+   ],
+   "segments": [
+    {
+     "t0": 2.0,
+     "t1": 22.0,
+     "condition": "XR650L stock (compilation clip)",
+     "f0Hz": 14.86,
+     "rpm": 1783,
+     "levelDbfs": -10.5,
+     "rpmRange1s": [
+      1711,
+      1854
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 9.8,
+      "200_500": 2.2,
+      "500_1k": -2.3,
+      "1k_2k": -2.8,
+      "2k_4k": -4.2,
+      "4k_8k": -4.4
+     },
+     "harmonics1to12_dB": [
+      -25.3,
+      -12.5,
+      -8.5,
+      -4.5,
+      -2.0,
+      0.0,
+      -11.9,
+      -13.3,
+      -8.1,
+      -7.2,
+      -8.6,
+      -7.9
+     ],
+     "halfOrderRatio_dB": -1.8,
+     "centroidHz": 398.0,
+     "nhrSpectral_dB_0_2k": 4.0,
+     "crestFactor_dB": 14.2,
+     "nCycles": 162,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 13.23,
+     "periodJitterRobustPct": 17.81,
+     "periodJitterDetrendedPct": 12.71,
+     "periodJitterLocalPct": 11.78,
+     "firingEnergyJitterHFPct": 34.1,
+     "firingEnergyJitterLFPct": 28.6,
+     "firingEnergyLag1Corr": -0.01,
+     "hfPulse": {
+      "duty50": 1.0,
+      "rise10to90_cyc": 0.016,
+      "decayTo50_cyc": 0.109,
+      "peakToMean": 1.36,
+      "mean64": [
+       0.88,
+       0.98,
+       0.81,
+       0.59,
+       0.59,
+       0.54,
+       0.79,
+       0.62,
+       0.58,
+       0.59,
+       0.53,
+       0.76,
+       0.89,
+       0.75,
+       0.99,
+       0.85
+      ]
+     },
+     "clipOver095Pct": 2.116,
+     "rpmTrack": {
+      "min": 1256,
+      "median": 1811,
+      "max": 5205,
+      "voicedFrac": 0.81
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.07,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -2.7,
+      "combConf": 2.17
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 46.5,
+     "t1": 51.5,
+     "condition": "Big Gun EVO R full system - idle",
+     "f0Hz": 10.98,
+     "rpm": 1318,
+     "levelDbfs": -8.1,
+     "rpmRange1s": [
+      1265,
+      1358
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 14.9,
+      "200_500": 12.7,
+      "500_1k": -1.1,
+      "1k_2k": -3.3,
+      "2k_4k": -7.2,
+      "4k_8k": -13.0
+     },
+     "harmonics1to12_dB": [
+      -24.1,
+      -31.5,
+      -16.8,
+      -14.5,
+      0.0,
+      -5.6,
+      -15.9,
+      -17.0,
+      -19.4,
+      -11.5,
+      -5.5,
+      -19.4
+     ],
+     "halfOrderRatio_dB": -6.3,
+     "centroidHz": 144.0,
+     "nhrSpectral_dB_0_2k": 1.0,
+     "crestFactor_dB": 11.2,
+     "nCycles": 41,
+     "cycleMarker": "lp+",
+     "periodJitterPct": 9.72,
+     "periodJitterRobustPct": 4.54,
+     "periodJitterDetrendedPct": 9.18,
+     "periodJitterLocalPct": 6.87,
+     "firingEnergyJitterHFPct": 13.2,
+     "firingEnergyJitterLFPct": 6.7,
+     "firingEnergyLag1Corr": 0.02,
+     "hfPulse": {
+      "duty50": 0.12,
+      "rise10to90_cyc": 0.297,
+      "decayTo50_cyc": 0.078,
+      "peakToMean": 2.85,
+      "mean64": [
+       0.3,
+       0.18,
+       0.23,
+       0.21,
+       0.46,
+       1.0,
+       0.52,
+       0.27,
+       0.39,
+       0.34,
+       0.29,
+       0.32,
+       0.21,
+       0.31,
+       0.25,
+       0.33
+      ]
+     },
+     "clipOver095Pct": 2.35,
+     "rpmTrack": {
+      "min": 1221,
+      "median": 1325,
+      "max": 1388,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.4,
+      "syllabicMod": 0.02,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": 3.8,
+      "combConf": 3.31
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 84.0,
+     "t1": 89.0,
+     "condition": "Big Gun EVO R slip-on - idle",
+     "f0Hz": 10.73,
+     "rpm": 1288,
+     "levelDbfs": -7.9,
+     "rpmRange1s": [
+      1236,
+      1329
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 13.6,
+      "200_500": 10.5,
+      "500_1k": -0.9,
+      "1k_2k": -5.1,
+      "2k_4k": -10.1,
+      "4k_8k": -17.8
+     },
+     "harmonics1to12_dB": [
+      -26.7,
+      -29.7,
+      -17.8,
+      -13.8,
+      0.0,
+      -2.9,
+      -12.5,
+      -12.9,
+      -12.8,
+      -16.9,
+      -13.3,
+      -18.2
+     ],
+     "halfOrderRatio_dB": -0.9,
+     "centroidHz": 123.0,
+     "nhrSpectral_dB_0_2k": 2.8,
+     "crestFactor_dB": 11.0,
+     "nCycles": 52,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 6.08,
+     "periodJitterRobustPct": 5.85,
+     "periodJitterDetrendedPct": 5.93,
+     "periodJitterLocalPct": 5.78,
+     "firingEnergyJitterHFPct": 12.7,
+     "firingEnergyJitterLFPct": 8.7,
+     "firingEnergyLag1Corr": 0.31,
+     "hfPulse": {
+      "duty50": 0.09,
+      "rise10to90_cyc": 0.078,
+      "decayTo50_cyc": 0.062,
+      "peakToMean": 3.79,
+      "mean64": [
+       0.15,
+       0.17,
+       0.11,
+       0.9,
+       0.63,
+       0.38,
+       0.37,
+       0.22,
+       0.26,
+       0.19,
+       0.11,
+       0.13,
+       0.12,
+       0.16,
+       0.15,
+       0.17
+      ]
+     },
+     "clipOver095Pct": 2.18,
+     "rpmTrack": {
+      "min": 1185,
+      "median": 1278,
+      "max": 1336,
+      "voicedFrac": 0.96
+     },
+     "scanFlags": {
+      "speechPitchy": 0.3,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": 6.3,
+      "combConf": 2.98
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 93.0,
+     "t1": 115.0,
+     "condition": "CZR loud pipe (sweep)",
+     "rpmTrack": {
+      "min": 938,
+      "median": 1366,
+      "max": 3319,
+      "voicedFrac": 0.68
+     },
+     "levelDbfs": -15.8,
+     "bandsReFiring_dB": {
+      "60_200": 26.3,
+      "200_500": 36.4,
+      "500_1k": 33.9,
+      "1k_2k": 28.9,
+      "2k_4k": 24.5,
+      "4k_8k": 1.1
+     },
+     "centroidHz": 591.0,
+     "crestFactor_dB": 19.0,
+     "clipOver095Pct": 0.22,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.05,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": 1.5,
+      "combConf": 1.56
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 135.0,
+     "t1": 140.0,
+     "condition": "DG RST slip-on - idle",
+     "f0Hz": 10.96,
+     "rpm": 1316,
+     "levelDbfs": -7.8,
+     "rpmRange1s": [
+      1283,
+      1356
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 8.9,
+      "200_500": 5.9,
+      "500_1k": -7.0,
+      "1k_2k": -4.5,
+      "2k_4k": -6.5,
+      "4k_8k": -8.5
+     },
+     "harmonics1to12_dB": [
+      -27.7,
+      -28.1,
+      -21.1,
+      -6.1,
+      0.0,
+      -12.9,
+      -6.9,
+      -5.3,
+      -12.1,
+      -16.8,
+      -14.2,
+      -11.3
+     ],
+     "halfOrderRatio_dB": -13.5,
+     "centroidHz": 222.0,
+     "nhrSpectral_dB_0_2k": -1.1,
+     "crestFactor_dB": 10.9,
+     "nCycles": 54,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 2.82,
+     "periodJitterRobustPct": 2.8,
+     "periodJitterDetrendedPct": 2.7,
+     "periodJitterLocalPct": 2.81,
+     "firingEnergyJitterHFPct": 6.1,
+     "firingEnergyJitterLFPct": 10.0,
+     "firingEnergyLag1Corr": 0.34,
+     "hfPulse": {
+      "duty50": 0.09,
+      "rise10to90_cyc": 0.078,
+      "decayTo50_cyc": 0.062,
+      "peakToMean": 4.34,
+      "mean64": [
+       0.09,
+       0.18,
+       0.06,
+       0.7,
+       0.83,
+       0.27,
+       0.26,
+       0.21,
+       0.3,
+       0.13,
+       0.14,
+       0.09,
+       0.11,
+       0.1,
+       0.09,
+       0.12
+      ]
+     },
+     "clipOver095Pct": 3.61,
+     "rpmTrack": {
+      "min": 1251,
+      "median": 1302,
+      "max": 1374,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.2,
+      "syllabicMod": 0.02,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -5.7,
+      "combConf": 4.16
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 161.0,
+     "t1": 166.0,
+     "condition": "FMF PowerCore 4 slip-on - idle",
+     "f0Hz": 10.45,
+     "rpm": 1253,
+     "levelDbfs": -10.1,
+     "rpmRange1s": [
+      1209,
+      1303
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 28.4,
+      "200_500": 23.7,
+      "500_1k": 8.2,
+      "1k_2k": 1.0,
+      "2k_4k": -1.7,
+      "4k_8k": -5.6
+     },
+     "harmonics1to12_dB": [
+      -28.3,
+      -29.6,
+      -26.3,
+      -21.4,
+      -1.7,
+      -0.7,
+      -6.0,
+      -10.7,
+      -7.3,
+      -1.5,
+      0.0,
+      -6.5
+     ],
+     "halfOrderRatio_dB": -3.6,
+     "centroidHz": 150.0,
+     "nhrSpectral_dB_0_2k": 2.9,
+     "crestFactor_dB": 13.2,
+     "nCycles": 43,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 4.55,
+     "periodJitterRobustPct": 4.85,
+     "periodJitterDetrendedPct": 4.46,
+     "periodJitterLocalPct": 3.54,
+     "firingEnergyJitterHFPct": 16.4,
+     "firingEnergyJitterLFPct": 12.5,
+     "firingEnergyLag1Corr": 0.4,
+     "hfPulse": {
+      "duty50": 0.17,
+      "rise10to90_cyc": 0.188,
+      "decayTo50_cyc": 0.109,
+      "peakToMean": 3.06,
+      "mean64": [
+       0.2,
+       0.17,
+       0.32,
+       0.91,
+       0.89,
+       0.54,
+       0.36,
+       0.45,
+       0.21,
+       0.2,
+       0.13,
+       0.17,
+       0.22,
+       0.15,
+       0.13,
+       0.17
+      ]
+     },
+     "clipOver095Pct": 2.87,
+     "rpmTrack": {
+      "min": 1111,
+      "median": 1211,
+      "max": 1315,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.02,
+      "offCombTonal_dB": -34.0,
+      "windLF_dB": 12.3,
+      "combConf": 3.28
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 170.0,
+     "t1": 194.0,
+     "condition": "FMF Q4 slip-on (sweep)",
+     "rpmTrack": {
+      "min": 1336,
+      "median": 1825,
+      "max": 5718,
+      "voicedFrac": 0.83
+     },
+     "levelDbfs": -6.4,
+     "bandsReFiring_dB": {
+      "60_200": 4.1,
+      "200_500": -1.6,
+      "500_1k": -10.7,
+      "1k_2k": -11.8,
+      "2k_4k": -15.0,
+      "4k_8k": -17.9
+     },
+     "centroidHz": 196.0,
+     "crestFactor_dB": 9.7,
+     "clipOver095Pct": 5.531,
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.05,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -12.3,
+      "combConf": 1.87
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 218.5,
+     "t1": 223.5,
+     "condition": "LeoVince X3 slip-on - idle",
+     "f0Hz": 14.32,
+     "rpm": 1718,
+     "levelDbfs": -8.5,
+     "rpmRange1s": [
+      1649,
+      1726
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 10.8,
+      "200_500": 8.4,
+      "500_1k": 11.1,
+      "1k_2k": 7.8,
+      "2k_4k": 6.2,
+      "4k_8k": 3.9
+     },
+     "harmonics1to12_dB": [
+      -27.1,
+      -22.5,
+      -16.3,
+      -3.5,
+      -5.9,
+      -8.3,
+      0.0,
+      -2.3,
+      -7.4,
+      -12.0,
+      -13.7,
+      -9.4
+     ],
+     "halfOrderRatio_dB": -5.5,
+     "centroidHz": 987.0,
+     "nhrSpectral_dB_0_2k": 2.5,
+     "crestFactor_dB": 11.7,
+     "nCycles": 61,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 8.86,
+     "periodJitterRobustPct": 8.47,
+     "periodJitterDetrendedPct": 8.86,
+     "periodJitterLocalPct": 11.93,
+     "firingEnergyJitterHFPct": 7.8,
+     "firingEnergyJitterLFPct": 17.7,
+     "firingEnergyLag1Corr": 0.01,
+     "hfPulse": {
+      "duty50": 0.67,
+      "rise10to90_cyc": 0.203,
+      "decayTo50_cyc": 0.406,
+      "peakToMean": 1.65,
+      "mean64": [
+       0.54,
+       0.61,
+       0.7,
+       0.88,
+       1.0,
+       0.88,
+       0.7,
+       0.62,
+       0.55,
+       0.54,
+       0.52,
+       0.46,
+       0.41,
+       0.4,
+       0.45,
+       0.47
+      ]
+     },
+     "clipOver095Pct": 2.226,
+     "rpmTrack": {
+      "min": 1609,
+      "median": 1676,
+      "max": 1754,
+      "voicedFrac": 0.88
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.09,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -12.3,
+      "combConf": 1.71
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 238.0,
+     "t1": 243.0,
+     "condition": "Pro Circuit T-4 slip-on - idle",
+     "f0Hz": 12.67,
+     "rpm": 1521,
+     "levelDbfs": -9.4,
+     "rpmRange1s": [
+      1474,
+      1538
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 19.6,
+      "200_500": 24.7,
+      "500_1k": 18.6,
+      "1k_2k": 21.2,
+      "2k_4k": 22.9,
+      "4k_8k": 21.0
+     },
+     "harmonics1to12_dB": [
+      -29.5,
+      -27.0,
+      -21.4,
+      -10.1,
+      -8.4,
+      -8.1,
+      -7.6,
+      -4.4,
+      0.0,
+      -0.6,
+      -15.9,
+      -7.6
+     ],
+     "halfOrderRatio_dB": -12.0,
+     "centroidHz": 1615.0,
+     "nhrSpectral_dB_0_2k": 1.2,
+     "crestFactor_dB": 12.6,
+     "nCycles": 58,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 3.33,
+     "periodJitterRobustPct": 3.57,
+     "periodJitterDetrendedPct": 3.31,
+     "periodJitterLocalPct": 3.97,
+     "firingEnergyJitterHFPct": 9.8,
+     "firingEnergyJitterLFPct": 13.4,
+     "firingEnergyLag1Corr": 0.71,
+     "hfPulse": {
+      "duty50": 0.19,
+      "rise10to90_cyc": 0.219,
+      "decayTo50_cyc": 0.078,
+      "peakToMean": 2.36,
+      "mean64": [
+       0.32,
+       0.4,
+       0.41,
+       0.74,
+       0.96,
+       0.46,
+       0.45,
+       0.5,
+       0.42,
+       0.37,
+       0.31,
+       0.29,
+       0.27,
+       0.29,
+       0.29,
+       0.3
+      ]
+     },
+     "clipOver095Pct": 2.006,
+     "rpmTrack": {
+      "min": 1468,
+      "median": 1512,
+      "max": 1546,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.04,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -8.8,
+      "combConf": 3.56
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 259.0,
+     "t1": 276.0,
+     "condition": "SuperTrapp racing series (sweep)",
+     "rpmTrack": {
+      "min": 1743,
+      "median": 3499,
+      "max": 5205,
+      "voicedFrac": 0.78
+     },
+     "levelDbfs": -9.5,
+     "bandsReFiring_dB": {
+      "60_200": -0.1,
+      "200_500": 1.4,
+      "500_1k": -3.2,
+      "1k_2k": -5.1,
+      "2k_4k": -10.3,
+      "4k_8k": -14.5
+     },
+     "centroidHz": 445.0,
+     "crestFactor_dB": 13.0,
+     "clipOver095Pct": 2.318,
+     "scanFlags": {
+      "speechPitchy": 0.3,
+      "syllabicMod": 0.16,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -12.2,
+      "combConf": 1.47
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 292.0,
+     "t1": 297.0,
+     "condition": "Two Brothers slip-on",
+     "f0Hz": 22.57,
+     "rpm": 2709,
+     "levelDbfs": -11.0,
+     "rpmRange1s": [
+      2600,
+      2796
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 12.2,
+      "200_500": 19.4,
+      "500_1k": 5.0,
+      "1k_2k": 3.8,
+      "2k_4k": -1.5,
+      "4k_8k": -8.5
+     },
+     "harmonics1to12_dB": [
+      -28.8,
+      -14.5,
+      -27.2,
+      -11.8,
+      -2.0,
+      -3.5,
+      -11.0,
+      -20.2,
+      -11.6,
+      -4.8,
+      0.0,
+      -0.2
+     ],
+     "halfOrderRatio_dB": -14.2,
+     "centroidHz": 320.0,
+     "nhrSpectral_dB_0_2k": 0.4,
+     "crestFactor_dB": 14.1,
+     "nCycles": 104,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 4.42,
+     "periodJitterRobustPct": 4.99,
+     "periodJitterDetrendedPct": 2.07,
+     "periodJitterLocalPct": 2.5,
+     "firingEnergyJitterHFPct": 18.7,
+     "firingEnergyJitterLFPct": 18.6,
+     "firingEnergyLag1Corr": 0.88,
+     "hfPulse": {
+      "duty50": 0.28,
+      "rise10to90_cyc": 0.25,
+      "decayTo50_cyc": 0.094,
+      "peakToMean": 3.02,
+      "mean64": [
+       0.11,
+       0.2,
+       0.79,
+       0.75,
+       0.8,
+       0.97,
+       0.56,
+       0.3,
+       0.15,
+       0.12,
+       0.09,
+       0.09,
+       0.09,
+       0.09,
+       0.08,
+       0.09
+      ]
+     },
+     "clipOver095Pct": 1.894,
+     "rpmTrack": {
+      "min": 2529,
+      "median": 2685,
+      "max": 2985,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.3,
+      "syllabicMod": 0.01,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -18.7,
+      "combConf": 5.81
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 300.5,
+     "t1": 305.5,
+     "condition": "XR's Only - idle",
+     "f0Hz": 13.16,
+     "rpm": 1579,
+     "levelDbfs": -6.4,
+     "rpmRange1s": [
+      1555,
+      1599
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 6.7,
+      "200_500": -0.7,
+      "500_1k": -15.3,
+      "1k_2k": -18.0,
+      "2k_4k": -21.5,
+      "4k_8k": -37.2
+     },
+     "harmonics1to12_dB": [
+      -17.3,
+      -5.2,
+      -5.0,
+      -1.1,
+      -2.5,
+      -6.1,
+      -5.3,
+      -0.5,
+      0.0,
+      -5.4,
+      -11.2,
+      -16.2
+     ],
+     "halfOrderRatio_dB": -24.7,
+     "centroidHz": 128.0,
+     "nhrSpectral_dB_0_2k": -5.7,
+     "crestFactor_dB": 9.5,
+     "nCycles": 64,
+     "cycleMarker": "lp-",
+     "periodJitterPct": 1.31,
+     "periodJitterRobustPct": 1.14,
+     "periodJitterDetrendedPct": 1.29,
+     "periodJitterLocalPct": 0.9,
+     "firingEnergyJitterHFPct": 4.9,
+     "firingEnergyJitterLFPct": 3.4,
+     "firingEnergyLag1Corr": 0.87,
+     "hfPulse": {
+      "duty50": 0.12,
+      "rise10to90_cyc": 0.188,
+      "decayTo50_cyc": 0.078,
+      "peakToMean": 4.56,
+      "mean64": [
+       0.11,
+       0.24,
+       0.29,
+       0.1,
+       0.09,
+       0.08,
+       0.09,
+       0.06,
+       0.05,
+       0.08,
+       0.06,
+       0.14,
+       0.17,
+       0.83,
+       0.82,
+       0.27
+      ]
+     },
+     "clipOver095Pct": 8.513,
+     "rpmTrack": {
+      "min": 1549,
+      "median": 1580,
+      "max": 1612,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.1,
+      "syllabicMod": 0.01,
+      "offCombTonal_dB": -40.0,
+      "windLF_dB": -23.0,
+      "combConf": 7.62
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 331.0,
+     "t1": 351.0,
+     "condition": "Yoshimura RS-2 (sweep)",
+     "rpmTrack": {
+      "min": 1168,
+      "median": 1462,
+      "max": 2834,
+      "voicedFrac": 0.89
+     },
+     "levelDbfs": -8.5,
+     "bandsReFiring_dB": {
+      "60_200": 16.1,
+      "200_500": 10.3,
+      "500_1k": -6.2,
+      "1k_2k": -9.3,
+      "2k_4k": -11.1,
+      "4k_8k": -14.4
+     },
+     "centroidHz": 157.0,
+     "crestFactor_dB": 11.8,
+     "clipOver095Pct": 4.215,
+     "scanFlags": {
+      "speechPitchy": 0.4,
+      "syllabicMod": 0.03,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -6.95,
+      "combConf": 2.58
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 355.0,
+     "t1": 374.0,
+     "condition": "XR650R stock (sweep)",
+     "rpmTrack": {
+      "min": 1236,
+      "median": 1807,
+      "max": 3895,
+      "voicedFrac": 0.76
+     },
+     "levelDbfs": -10.5,
+     "bandsReFiring_dB": {
+      "60_200": 9.9,
+      "200_500": 2.2,
+      "500_1k": -2.2,
+      "1k_2k": -2.8,
+      "2k_4k": -4.2,
+      "4k_8k": -4.4
+     },
+     "centroidHz": 398.0,
+     "crestFactor_dB": 14.0,
+     "clipOver095Pct": 2.129,
+     "scanFlags": {
+      "speechPitchy": 0.0,
+      "syllabicMod": 0.06,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -2.8,
+      "combConf": 2.2
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 378.5,
+     "t1": 383.5,
+     "condition": "Akrapovic slip-on (XR650R?) - idle",
+     "f0Hz": 12.66,
+     "rpm": 1519,
+     "levelDbfs": -10.5,
+     "rpmRange1s": [
+      1459,
+      1565
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 13.3,
+      "200_500": 11.5,
+      "500_1k": -6.3,
+      "1k_2k": -10.8,
+      "2k_4k": -12.1,
+      "4k_8k": -10.6
+     },
+     "harmonics1to12_dB": [
+      -27.7,
+      -28.9,
+      -16.9,
+      -2.9,
+      0.0,
+      -6.4,
+      -9.5,
+      -4.4,
+      -3.5,
+      -2.8,
+      -4.2,
+      -1.1
+     ],
+     "halfOrderRatio_dB": -4.4,
+     "centroidHz": 198.0,
+     "nhrSpectral_dB_0_2k": 2.4,
+     "crestFactor_dB": 13.5,
+     "nCycles": 52,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 5.97,
+     "periodJitterRobustPct": 6.33,
+     "periodJitterDetrendedPct": 4.99,
+     "periodJitterLocalPct": 6.32,
+     "firingEnergyJitterHFPct": 13.8,
+     "firingEnergyJitterLFPct": 8.9,
+     "firingEnergyLag1Corr": 0.01,
+     "hfPulse": {
+      "duty50": 0.12,
+      "rise10to90_cyc": 0.219,
+      "decayTo50_cyc": 0.062,
+      "peakToMean": 2.54,
+      "mean64": [
+       0.23,
+       0.22,
+       0.25,
+       0.63,
+       1.0,
+       0.46,
+       0.3,
+       0.37,
+       0.43,
+       0.42,
+       0.36,
+       0.43,
+       0.38,
+       0.31,
+       0.23,
+       0.26
+      ]
+     },
+     "clipOver095Pct": 2.132,
+     "rpmTrack": {
+      "min": 1366,
+      "median": 1476,
+      "max": 1609,
+      "voicedFrac": 1.0
+     },
+     "scanFlags": {
+      "speechPitchy": 0.6,
+      "syllabicMod": 0.07,
+      "offCombTonal_dB": -25.2,
+      "windLF_dB": -8.0,
+      "combConf": 2.73
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 415.0,
+     "t1": 420.0,
+     "condition": "DG V2 slip-on - idle",
+     "f0Hz": 11.23,
+     "rpm": 1347,
+     "levelDbfs": -7.1,
+     "rpmRange1s": [
+      1311,
+      1401
+     ],
+     "bandsReFiring_dB": {
+      "60_200": 21.1,
+      "200_500": 14.4,
+      "500_1k": 2.6,
+      "1k_2k": -1.6,
+      "2k_4k": -5.3,
+      "4k_8k": -9.5
+     },
+     "harmonics1to12_dB": [
+      -31.7,
+      -28.7,
+      -22.9,
+      -14.7,
+      -8.4,
+      0.0,
+      -1.7,
+      -6.3,
+      -14.1,
+      -18.1,
+      -13.8,
+      -14.3
+     ],
+     "halfOrderRatio_dB": -6.5,
+     "centroidHz": 141.0,
+     "nhrSpectral_dB_0_2k": 0.2,
+     "crestFactor_dB": 10.1,
+     "nCycles": 51,
+     "cycleMarker": "hfenv",
+     "periodJitterPct": 5.48,
+     "periodJitterRobustPct": 4.25,
+     "periodJitterDetrendedPct": 5.38,
+     "periodJitterLocalPct": 3.15,
+     "firingEnergyJitterHFPct": 11.7,
+     "firingEnergyJitterLFPct": 8.4,
+     "firingEnergyLag1Corr": 0.64,
+     "hfPulse": {
+      "duty50": 0.2,
+      "rise10to90_cyc": 0.188,
+      "decayTo50_cyc": 0.156,
+      "peakToMean": 2.6,
+      "mean64": [
+       0.22,
+       0.18,
+       0.26,
+       0.95,
+       0.81,
+       0.64,
+       0.36,
+       0.3,
+       0.45,
+       0.2,
+       0.35,
+       0.38,
+       0.3,
+       0.33,
+       0.25,
+       0.19
+      ]
+     },
+     "clipOver095Pct": 4.18,
+     "rpmTrack": {
+      "min": 1328,
+      "median": 1388,
+      "max": 1571,
+      "voicedFrac": 0.92
+     },
+     "scanFlags": {
+      "speechPitchy": 0.3,
+      "syllabicMod": 0.02,
+      "offCombTonal_dB": 0.0,
+      "windLF_dB": -3.1,
+      "combConf": 3.36
+     },
+     "quality": "C"
+    },
+    {
+     "t0": 449.0,
+     "t1": 467.0,
+     "condition": "GPR Furore Nero slip-on (sweep)",
+     "rpmTrack": {
+      "min": 2696,
+      "median": 4127,
+      "max": 4922,
+      "voicedFrac": 0.51
+     },
+     "levelDbfs": -8.2,
+     "bandsReFiring_dB": {
+      "60_200": 18.1,
+      "200_500": 34.1,
+      "500_1k": 24.1,
+      "1k_2k": 26.1,
+      "2k_4k": 26.9,
+      "4k_8k": 24.8
+     },
+     "centroidHz": 1174.0,
+     "crestFactor_dB": 12.2,
+     "clipOver095Pct": 1.9,
+     "scanFlags": {
+      "speechPitchy": 0.3,
+      "syllabicMod": 0.1,
+      "offCombTonal_dB": 0.2,
+      "windLF_dB": -9.95,
+      "combConf": 1.21
+     },
+     "quality": "C"
+    }
+   ]
+  }
+ ],
+ "extraRefs": []
+}
