@@ -273,3 +273,8 @@ tools/gallery.html, tools/audio-demo.html primitive gallery, sound audition page
      It prints console errors and `window.__report`, which warns about parts without descriptions or explode vectors
      and about missing rig nodes.
    - Then run `node tools/e2e-test.mjs --bikes <id>`.
+
+## License
+
+MIT, see [LICENSE](LICENSE). This covers the code, generated models and our own research notes; it does not cover third-party
+trademarks or the factory documents cited in `research/`.
