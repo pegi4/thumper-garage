@@ -1,0 +1,543 @@
+{
+ "about": "MODELING-PLAN section 6 checks for public/models/dr650se_engine_exterior.glb (engine exterior envelope, task dr-engine-exterior: FIG.103A head + cam housing, 107A cylinder, 108A crankcase halves, 112A covers, 117A oil pipe, 170A filter cap, 301A starter). E1 bore / stroke (+ deck height, crank-chamber web clearance), E2 cylinder tilt + crank / countershaft hard points, E3 envelope vs the calibrated CGI (blender/engine_overlay.py -> build/review/dr650se_engine_exterior/overlay/engine_overlay.json), FR3 interpenetration inside the package and against the frame / swingarm raw exports, TESS chords. Catalogue coverage (G9) is limited to 301A: the other engine fiches also list internals (valves, pins, gaskets, oil pump) left to the internals package; the exterior nodes are allowlisted for G8 and locked in bindings/dr650se.json.",
+ "assemblies": [
+  "a_301a_starting_motor"
+ ],
+ "allowlist": [
+  "oil_filter_cap",
+  "oil_level_check_lens",
+  "oil_filler_plug",
+  "magneto_cover_plug_36",
+  "magneto_cover_plug_14",
+  "crankcase_plug_drain",
+  "crankcase_plug_front",
+  "spark_plug_r",
+  "spark_plug_l",
+  "inspection_cap_ex",
+  "inspection_cap_in",
+  "cam_housing_plug_30",
+  "intake_pipe",
+  "intake_pipe_clamp",
+  "cylinder_head_rubber_pad",
+  "starting_motor",
+  "breather_cover",
+  "oil_pipe_tm_cshaft",
+  "head_bolt_10x190",
+  "head_bolt_10x200",
+  "clutch_cover_bolt_6x30",
+  "clutch_cover_bolt_6x25",
+  "gear_shift_cover_bolt_6x35",
+  "gear_shift_cover_bolt_6x20",
+  "starting_motor_terminal_nut",
+  "oil_pipe_union_12",
+  "cylinder",
+  "cylinder_head",
+  "cylinder_head_cover",
+  "crankcase_r",
+  "crankcase_l",
+  "clutch_cover",
+  "magneto_cover",
+  "engine_sprocket_cover",
+  "gear_shift_cover",
+  "cam_housing_plugs_14",
+  "head_bolts_10x180",
+  "head_bolts_6x115",
+  "cam_housing_bolts_6x55",
+  "cam_housing_bolts_6x25",
+  "cam_housing_bolts_6x30",
+  "exhaust_studs",
+  "exhaust_nuts",
+  "inspection_cap_bolts",
+  "intake_pipe_screws",
+  "cylinder_base_studs",
+  "cylinder_base_nuts",
+  "crankcase_bolts_6x60",
+  "crankcase_bolts_6x40",
+  "crankcase_bolts_6x80",
+  "clutch_cover_bolts_6x45",
+  "clutch_cover_bolts_6x35",
+  "magneto_cover_bolts",
+  "sprocket_cover_bolts",
+  "gear_shift_cover_bolts_6x30",
+  "oil_filter_cap_bolts",
+  "starting_motor_bolts",
+  "breather_cover_screws",
+  "oil_pipe_unions_10"
+ ],
+ "dims": [
+  {
+   "id": "E1.bore_dia",
+   "node": "cylinder",
+   "measure": "id",
+   "frameNode": "cylinder",
+   "centreNode": "cylinder",
+   "axis": "y",
+   "band": {
+    "axis": "y",
+    "min": 95.0,
+    "max": 210.0
+   },
+   "rband": {
+    "axis": "y",
+    "min": 40.0,
+    "max": 60.0
+   },
+   "param": "engine.bore",
+   "thresholdMm": 0.1,
+   "note": "bore surface base -> deck (cylinder frame: local +Y = bore axis, origin on the crank); band spans the spigot end s 100.5 to the deck 206.7 because a cylindrical B-rep face is tessellated with vertex rings only at its end edges"
+  },
+  {
+   "id": "E1.bore_axis_offset",
+   "measure": "bore_axis",
+   "node": "cylinder",
+   "axisNode": "cylinder",
+   "r": [
+    50.0
+   ],
+   "ringTolMm": 0.1,
+   "band": {
+    "min": 95.0,
+    "max": 210.0
+   },
+   "stat": "offset",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "bore vertices fitted with a free axis: coaxial with the cylinder node frame (whose +Y is the tilted axis through the crank)"
+   },
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "E1.stroke_extra",
+   "measure": "extra",
+   "node": "cylinder",
+   "path": [
+    "strokeMm"
+   ],
+   "param": "engine.stroke",
+   "thresholdMm": 0.0,
+   "note": "stroke carried on the cylinder node (deck height below uses it)"
+  },
+  {
+   "id": "E1.deck_height",
+   "measure": "frame_extent",
+   "node": "cylinder",
+   "frameNode": "cylinder",
+   "axis": "y",
+   "stat": "max",
+   "param": "geom.engine.deck_height",
+   "thresholdMm": 0.05,
+   "note": "crank axis -> cylinder deck along the bore axis = stroke/2 + rod 136 (E) + piston compression height 28.7 (geom_engine.py)"
+  },
+  {
+   "id": "E1.crank_chamber_web_clearance",
+   "measure": "combo",
+   "terms": [
+    [
+     0.5,
+     {
+      "node": "crankcase_r",
+      "measure": "id",
+      "frameNode": "rig_crank",
+      "centreNode": "rig_crank",
+      "axis": "z",
+      "band": {
+       "axis": "z",
+       "min": 0.5,
+       "max": 59.0
+      },
+      "rband": {
+       "axis": "z",
+       "min": 60.0,
+       "max": 120.0
+      }
+     }
+    ],
+    [
+     -0.5,
+     {
+      "measure": "param",
+      "param": "engine.crank.web_dia"
+     }
+    ]
+   ],
+   "param": "geom.engine.crank_chamber.clearance",
+   "thresholdMm": 0.1,
+   "note": "crank chamber radius inside the right half (z 0.5-59 = chamber interior, excludes the outer-wall bolt/stud holes at z 59.5-78) - crank-web swing radius = the reserved clearance"
+  },
+  {
+   "id": "E2.cylinder_tilt",
+   "measure": "axis_angle",
+   "a": {
+    "node": "cylinder"
+   },
+   "param": "geom.engine.tilt_deg",
+   "thresholdDeg": 0.05,
+   "note": "cylinder node local +Y (= the fitted bore axis, E1.bore_axis_offset) vs vertical; CGI fit 16 +-1 deg (EST, MODELING-PLAN E2)"
+  },
+  {
+   "id": "E2.crank_on_bore_axis",
+   "measure": "axis_point_distance",
+   "axis": {
+    "node": "cylinder"
+   },
+   "point": "rig_crank",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "no cylinder offset modelled (DR650SE: none documented)"
+   },
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "E2.crank_x",
+   "node": "rig_crank",
+   "measure": "origin_x",
+   "param": "engine.crank_centre",
+   "component": "x"
+  },
+  {
+   "id": "E2.crank_y",
+   "node": "rig_crank",
+   "measure": "origin_y",
+   "param": "engine.crank_centre",
+   "component": "y"
+  },
+  {
+   "id": "E2.countershaft_x",
+   "node": "rig_countershaft",
+   "measure": "origin_x",
+   "param": "drive.countershaft",
+   "component": "x",
+   "note": "same countershaft as the chain / swingarm packages"
+  },
+  {
+   "id": "E2.countershaft_y",
+   "node": "rig_countershaft",
+   "measure": "origin_y",
+   "param": "drive.countershaft",
+   "component": "y"
+  },
+  {
+   "id": "E3.engine_overlay_mean",
+   "measure": "json_value",
+   "file": "build/review/dr650se_engine_exterior/overlay/engine_overlay.json",
+   "path": [
+    "summary",
+    "meanAbsMm"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 E3 / G7: engine envelope vs the calibrated CGI side view, mean silhouette-edge distance <= 8 mm (task); 25 edge key points (refs/dr650se_engine_keypoints.json, blender/engine_overlay.py)"
+   },
+   "thresholdMm": 8.0
+  },
+  {
+   "id": "E3.engine_overlay_max",
+   "measure": "json_value",
+   "file": "build/review/dr650se_engine_exterior/overlay/engine_overlay.json",
+   "path": [
+    "summary",
+    "maxAbsMm"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 E3: <= 10 mm silhouette deviation (DR)"
+   },
+   "thresholdMm": 10.0
+  },
+  {
+   "id": "E3.engine_overlay_points",
+   "measure": "json_value",
+   "file": "build/review/dr650se_engine_exterior/overlay/engine_overlay.json",
+   "path": [
+    "summary",
+    "pointsMaxMm"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "oil-filter cap / filler / level-window centres vs the CGI"
+   },
+   "thresholdMm": 10.0
+  },
+  {
+   "id": "FR3.engine_package_pairwise",
+   "measure": "penetration",
+   "nodes": "*",
+   "pairwise": true,
+   "epsMm": 0.2,
+   "allow": {
+    "head_bolts_10x180": 0.7,
+    "head_bolt_10x190": 0.7,
+    "head_bolt_10x200": 0.7,
+    "head_bolts_6x115": 0.7,
+    "cam_housing_bolts_6x55": 0.7,
+    "cam_housing_bolts_6x25": 0.7,
+    "cam_housing_bolts_6x30": 0.7,
+    "exhaust_studs": 0.7,
+    "exhaust_nuts": 0.7,
+    "inspection_cap_bolts": 0.7,
+    "intake_pipe_screws": 0.7,
+    "cylinder_base_studs": 0.7,
+    "cylinder_base_nuts": 0.7,
+    "crankcase_bolts_6x60": 0.7,
+    "crankcase_bolts_6x40": 0.7,
+    "crankcase_bolts_6x80": 0.7,
+    "clutch_cover_bolts_6x45": 0.7,
+    "clutch_cover_bolts_6x35": 0.7,
+    "clutch_cover_bolt_6x30": 0.7,
+    "clutch_cover_bolt_6x25": 0.7,
+    "magneto_cover_bolts": 0.7,
+    "sprocket_cover_bolts": 0.7,
+    "gear_shift_cover_bolt_6x35": 0.7,
+    "gear_shift_cover_bolts_6x30": 0.7,
+    "gear_shift_cover_bolt_6x20": 0.7,
+    "oil_filter_cap_bolts": 0.7,
+    "starting_motor_bolts": 0.7,
+    "starting_motor_terminal_nut": 0.7,
+    "breather_cover_screws": 0.7,
+    "oil_pipe_union_12": 0.7,
+    "oil_pipe_unions_10": 0.7,
+    "spark_plug_r": 0.7,
+    "spark_plug_l": 0.7,
+    "crankcase_plug_drain": 0.7,
+    "crankcase_plug_front": 0.7,
+    "magneto_cover_plug_14": 0.7,
+    "cam_housing_plugs_14": 0.7,
+    "magneto_cover_plug_36": 0.7,
+    "cam_housing_plug_30": 0.7,
+    "oil_filler_plug": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3: no interpenetration in the rest pose; contact only at declared mounts (fasteners / screw-in plugs: thread engagement (d - d1)/2 = 0.54 p + chord <= 0.7 mm)"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "FR3.vs_frame",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_frame.raw.glb",
+   "epsMm": 0.2,
+   "allow": {
+    "head_bolts_10x180": 0.7,
+    "head_bolt_10x190": 0.7,
+    "head_bolt_10x200": 0.7,
+    "head_bolts_6x115": 0.7,
+    "cam_housing_bolts_6x55": 0.7,
+    "cam_housing_bolts_6x25": 0.7,
+    "cam_housing_bolts_6x30": 0.7,
+    "exhaust_studs": 0.7,
+    "exhaust_nuts": 0.7,
+    "inspection_cap_bolts": 0.7,
+    "intake_pipe_screws": 0.7,
+    "cylinder_base_studs": 0.7,
+    "cylinder_base_nuts": 0.7,
+    "crankcase_bolts_6x60": 0.7,
+    "crankcase_bolts_6x40": 0.7,
+    "crankcase_bolts_6x80": 0.7,
+    "clutch_cover_bolts_6x45": 0.7,
+    "clutch_cover_bolts_6x35": 0.7,
+    "clutch_cover_bolt_6x30": 0.7,
+    "clutch_cover_bolt_6x25": 0.7,
+    "magneto_cover_bolts": 0.7,
+    "sprocket_cover_bolts": 0.7,
+    "gear_shift_cover_bolt_6x35": 0.7,
+    "gear_shift_cover_bolts_6x30": 0.7,
+    "gear_shift_cover_bolt_6x20": 0.7,
+    "oil_filter_cap_bolts": 0.7,
+    "starting_motor_bolts": 0.7,
+    "starting_motor_terminal_nut": 0.7,
+    "breather_cover_screws": 0.7,
+    "oil_pipe_union_12": 0.7,
+    "oil_pipe_unions_10": 0.7,
+    "spark_plug_r": 0.7,
+    "spark_plug_l": 0.7,
+    "crankcase_plug_drain": 0.7,
+    "crankcase_plug_front": 0.7,
+    "magneto_cover_plug_14": 0.7,
+    "cam_housing_plugs_14": 0.7,
+    "magneto_cover_plug_36": 0.7,
+    "cam_housing_plug_30": 0.7,
+    "oil_filler_plug": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3: no interpenetration in the rest pose; contact only at declared mounts (fasteners / screw-in plugs: thread engagement (d - d1)/2 = 0.54 p + chord <= 0.7 mm) - against the frame package (engine-mount bolts / spacers / plates)"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "FR3.vs_swingarm_shock",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_swingarm_shock.raw.glb",
+   "epsMm": 0.2,
+   "allow": {
+    "head_bolts_10x180": 0.7,
+    "head_bolt_10x190": 0.7,
+    "head_bolt_10x200": 0.7,
+    "head_bolts_6x115": 0.7,
+    "cam_housing_bolts_6x55": 0.7,
+    "cam_housing_bolts_6x25": 0.7,
+    "cam_housing_bolts_6x30": 0.7,
+    "exhaust_studs": 0.7,
+    "exhaust_nuts": 0.7,
+    "inspection_cap_bolts": 0.7,
+    "intake_pipe_screws": 0.7,
+    "cylinder_base_studs": 0.7,
+    "cylinder_base_nuts": 0.7,
+    "crankcase_bolts_6x60": 0.7,
+    "crankcase_bolts_6x40": 0.7,
+    "crankcase_bolts_6x80": 0.7,
+    "clutch_cover_bolts_6x45": 0.7,
+    "clutch_cover_bolts_6x35": 0.7,
+    "clutch_cover_bolt_6x30": 0.7,
+    "clutch_cover_bolt_6x25": 0.7,
+    "magneto_cover_bolts": 0.7,
+    "sprocket_cover_bolts": 0.7,
+    "gear_shift_cover_bolt_6x35": 0.7,
+    "gear_shift_cover_bolts_6x30": 0.7,
+    "gear_shift_cover_bolt_6x20": 0.7,
+    "oil_filter_cap_bolts": 0.7,
+    "starting_motor_bolts": 0.7,
+    "starting_motor_terminal_nut": 0.7,
+    "breather_cover_screws": 0.7,
+    "oil_pipe_union_12": 0.7,
+    "oil_pipe_unions_10": 0.7,
+    "spark_plug_r": 0.7,
+    "spark_plug_l": 0.7,
+    "crankcase_plug_drain": 0.7,
+    "crankcase_plug_front": 0.7,
+    "magneto_cover_plug_14": 0.7,
+    "cam_housing_plugs_14": 0.7,
+    "magneto_cover_plug_36": 0.7,
+    "cam_housing_plug_30": 0.7,
+    "oil_filler_plug": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3: no interpenetration in the rest pose; contact only at declared mounts (fasteners / screw-in plugs: thread engagement (d - d1)/2 = 0.54 p + chord <= 0.7 mm) - against the swingarm / shock package"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "TESS.bore",
+   "node": "cylinder",
+   "measure": "frame_chord",
+   "frameNode": "cylinder",
+   "axis": "y",
+   "band": {
+    "axis": "y",
+    "min": 95.0,
+    "max": 210.0
+   },
+   "r": 50.0,
+   "ringTolMm": 0.05,
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) / 0.05 mm (< 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "TESS.magneto_plug_bore",
+   "node": "magneto_cover",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_crank",
+   "r": 18.1,
+   "ringTolMm": 0.05,
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.2,
+   "note": "36.2 mm plug bore (112A ref 18 PLUG 36x10) on the crank axis"
+  },
+  {
+   "id": "TESS.head_bolt_shank",
+   "node": "head_bolt_10x190",
+   "measure": "frame_chord",
+   "axis": "z",
+   "r": 5.0,
+   "ringTolMm": 0.05,
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) / 0.05 mm (< 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.05,
+   "frameNode": "head_bolt_10x190",
+   "note": "M10 shank ring about the bolt's own axis (node local +Z = shank: std_parts template placed with m_dir)"
+  },
+  {
+   "id": "COUNT.crankcase_bolts_6x40",
+   "node": "crankcase_bolts_6x40",
+   "measure": "count",
+   "param": {
+    "v": 9,
+    "unit": "count",
+    "tag": "oem-manual",
+    "src": "catalogue qty"
+   },
+   "thresholdMm": 0
+  },
+  {
+   "id": "COUNT.clutch_cover_bolts_6x35",
+   "node": "clutch_cover_bolts_6x35",
+   "measure": "count",
+   "param": {
+    "v": 8,
+    "unit": "count",
+    "tag": "oem-manual",
+    "src": "catalogue qty"
+   },
+   "thresholdMm": 0
+  },
+  {
+   "id": "COUNT.magneto_cover_bolts",
+   "node": "magneto_cover_bolts",
+   "measure": "count",
+   "param": {
+    "v": 11,
+    "unit": "count",
+    "tag": "oem-manual",
+    "src": "catalogue qty"
+   },
+   "thresholdMm": 0
+  },
+  {
+   "id": "COUNT.cylinder_base_studs",
+   "node": "cylinder_base_studs",
+   "measure": "count",
+   "param": {
+    "v": 2,
+    "unit": "count",
+    "tag": "oem-manual",
+    "src": "catalogue qty"
+   },
+   "thresholdMm": 0
+  }
+ ]
+}

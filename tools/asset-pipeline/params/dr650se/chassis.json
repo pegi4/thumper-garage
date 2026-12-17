@@ -404,7 +404,7 @@
    "countershaft": "exact chain-length solve C = 642.7 mm taut, 642.0 mm at mid slack; y estimated 0.400",
    "swingarm_pivot": "RH pivot plug on the 2027 CGI and 2026 brochure, both calibrated on the RH hub centres to the SM wheelbase",
    "shock_linkage": "frame points A, D from the SM 5-45 sketch scaled by the 113 mm owner-measured rod; rod/swingarm bolt E from the photos; C, B by lever kinematics; A slid along the shock line so the 454 mm shock tops out at -20 mm wheel. Static length 446.8 mm",
-   "crank": "photo cam-cover top minus 0.3457 m along a 3 deg forward-tilted cylinder axis"
+   "crank": "CGI fit (geom_engine.py, 2026-12-17): 16.0 deg tilt, crank one deck height below the head/cylinder joint; was photo cam-cover top minus 0.3457 m along a 3 deg axis"
   }
  },
  "params": {
@@ -1279,24 +1279,25 @@
    "verified": false
   },
   "engine.cyl_tilt_deg": {
-   "value": 3.0,
+   "value": 16.0,
    "unit": "deg",
    "tag": "estimated",
    "source": {
-    "doc": "BR2026-photo",
+    "doc": "derived",
     "ids": [
-     "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+     "cgi:@px(1210..1360,740..850)",
+     "geo:_geom_engine_exterior.json#geom.engine.tilt_deg"
     ],
-    "note": "cylinder fins on the 2026 brochure side view run within ~2-3 deg of horizontal (dark-fin rows at x=364 px: 215,218,221,224,227; at x=396 px: 216,219,222,225,227); forward tilt, not printed by Suzuki (E2 check)"
+    "note": "orientation scan of the fin field on the calibrated 2027 CGI (research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png): fins 16.0 deg down to the front and the fin-block / stud edges 16.0 deg from vertical in the same windows (geom_engine.py). Was 3 +/-5 from the 2026 brochure fin rows (684 px wide image) until 2026-12-17. Not printed by Suzuki (E2 check)"
    },
-   "tol": 5.0,
+   "tol": 1.0,
    "verified": false,
    "formula": "forward tilt of the cylinder axis from vertical (top toward +X)"
   },
   "engine.crank_centre": {
    "value": [
-    0.837,
-    0.418,
+    0.7909,
+    0.4293,
     0.0
    ],
    "unit": "m",
@@ -1304,20 +1305,21 @@
    "source": {
     "doc": "derived",
     "ids": [
-     "dim:geometry.cylinder_head_top.estimated",
+     "geo:_geom_engine_exterior.json#geom.engine.crank_fit",
      "dim:engine.stroke",
      "fu:engine.piston.compression_height",
-     "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+     "cgi:@px(1210..1360,740..850)",
+     "geo:_geom_engine_exterior.json#geom.engine.tilt_deg"
     ],
-    "note": "cam-cover top point (photo, on the cylinder axis for this SOHC head) minus 0.3457 m along the axis (R 41 + rod ~136 E + pin-to-crown 28.7 (Woessner 8591, aftermarket-spec; was ~38 E -> crank 9 mm higher than the first pass) + head/cover ~140 mm E). Sheet estimate (0.82, 0.40) lies inside the tolerance. Crank-to-clutch-cover-centre distance 0.16 m is consistent with a 61/28 primary."
+    "note": "CGI fit (geom_engine.py): on the fitted cylinder axis, head/cylinder joint (fin split lines start) minus the deck height stroke/2 + rod ~136 E + pin-to-crown 28.7 (Woessner 8591). Cross-check: clutch-dome centre 113 mm from the crank = 28/61 primary at module ~2.5. Was (0.837, 0.418) +/-0.03 (brochure cam-cover top minus a stack along a 3 deg axis) until 2026-12-17"
    },
-   "tol": 0.03,
+   "tol": 0.01,
    "verified": false
   },
   "engine.cylinder_axis": {
    "value": [
-    0.05234,
-    0.99863,
+    0.27564,
+    0.96126,
     0.0
    ],
    "unit": "unit vector",
@@ -1325,13 +1327,14 @@
    "source": {
     "doc": "derived",
     "ids": [
-     "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+     "cgi:@px(1210..1360,740..850)",
+     "geo:_geom_engine_exterior.json#geom.engine.tilt_deg"
     ]
    },
-   "tol": 0.09,
+   "tol": 0.0175,
    "verified": false,
    "formula": "(sin tilt, cos tilt, 0)",
-   "note": "tol in vector components (= 5 deg)"
+   "note": "tol in vector components (= 1.0 deg)"
   },
   "rider.footpeg": {
    "value": [

@@ -73,11 +73,11 @@ export class SoundPanel {
     this.el.classList.toggle('open', this.open);
     this.chip = h('span.snd-chip', '—');
     const title = h('span.snd-title', { onclick: () => this.setOpen(!this.open), title: 'Exhaust, intake and listener — the physical engine-sound model' }, 'Sound');
-    this.exSel = h('select.snd-ex', { title: 'Exhaust (A/B slot shown highlighted)', onchange: (e) => { this.hub?.setExhaust(e.target.value); this._sync(); } });
-    this.inSel = h('select.snd-in', { title: 'Intake / airbox', onchange: (e) => { this.hub?.setIntake(e.target.value); this._sync(); } });
-    this.lsSel = h('select.snd-ls', { title: 'Where you listen from', onchange: (e) => { this.hub?.setListener(e.target.value, { remember: true }); this._sync(); } },
+    this.exSel = h('select.snd-ex', { title: 'Exhaust (A/B slot shown highlighted)', onchange: (e) => { this.hub?.setExhaust(e.target.value); this._sync(); e.target.blur(); } });
+    this.inSel = h('select.snd-in', { title: 'Intake / airbox', onchange: (e) => { this.hub?.setIntake(e.target.value); this._sync(); e.target.blur(); } });
+    this.lsSel = h('select.snd-ls', { title: 'Where you listen from', onchange: (e) => { this.hub?.setListener(e.target.value, { remember: true }); this._sync(); e.target.blur(); } },
       Object.entries(LISTENER_LABELS).map(([k, l]) => h('option', { value: k }, l)));
-    this.engSel = h('select.snd-eng', { title: 'Sound engine', onchange: async (e) => { await this.hub?.setEngine(e.target.value); this._sync(); } },
+    this.engSel = h('select.snd-eng', { title: 'Sound engine', onchange: async (e) => { e.target.blur(); await this.hub?.setEngine(e.target.value); this._sync(); } },
       h('option', { value: 'physical' }, 'Physical model'), h('option', { value: 'legacy' }, 'Classic synth'));
     this.abA = h('button.snd-a', { onclick: () => this._abSelect('A'), title: 'Slot A — click to listen' }, 'A');
     this.abB = h('button.snd-b', { onclick: () => this._abSelect('B'), title: 'Slot B — click to listen' }, 'B');

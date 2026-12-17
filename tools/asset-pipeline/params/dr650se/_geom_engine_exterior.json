@@ -1,0 +1,1539 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "engine_exterior (fitted envelope for cad/dr650se/engine_exterior.py)",
+  "generated": "2026-12-17 by tools/asset-pipeline/params/dr650se/geom_engine.py (task dr-engine-exterior)",
+  "units": "m for points, mm for sizes; cylinder-frame values (s along the axis from the crank, w forward-down perpendicular, z right) in mm",
+  "rule": "every value estimated (tol mandatory) or derived (formula + inputs); none overrides a sourced key",
+  "pxToApp": {
+   "rearAxlePx": [
+    503.0,
+    1088.4
+   ],
+   "frontAxlePx": [
+    1863.0,
+    1066.7
+   ],
+   "mmPerPx": 1.09561,
+   "rotationDeg": 0.0625
+  },
+  "fit": {
+   "tiltDeg": 16.0,
+   "crank": [
+    0.7909,
+    0.4293
+   ],
+   "axisPoint": [
+    0.7917,
+    0.4324
+   ],
+   "clutchToCrankMm": 113.2,
+   "clutchAcrossAxisMm": -113.1,
+   "deckHeightMm": 205.7
+  },
+  "conflicts": [
+   {
+    "keys": [
+     "chassis.json engine.cyl_tilt_deg",
+     "geom.engine.tilt_deg"
+    ],
+    "issue": "brochure (684 px) estimate 3 +-5 deg vs the CGI fit 16 +-1 deg (fins and fin-block edges)",
+    "chosen": "16 deg; build_params.py now derives engine.cyl_tilt_deg / engine.cylinder_axis from this file"
+   },
+   {
+    "keys": [
+     "chassis.json engine.crank_centre",
+     "geom.engine.crank_fit"
+    ],
+    "issue": "(0.837, 0.418) +-0.03 (cover top minus an estimated stack along a 3 deg axis) vs the fit (0.7909, 0.4293): 47 mm",
+    "chosen": "the fit; build_params.py now writes engine.crank_centre = geom.engine.crank_fit"
+   },
+   {
+    "keys": [
+     "engine_exterior.json engine.crankcase.extent_x",
+     "geom.engine.case.rear_x"
+    ],
+    "issue": "brochure extent rear 0.544 +-0.02 would cut the swingarm pivot housing (pivot 0.5416, OD 44)",
+    "chosen": "rear face 0.568 (+4 mm clearance), inside the 0.02 tol of the brochure value + housing"
+   },
+   {
+    "keys": [
+     "engine_exterior.json engine.crankcase.bottom_y",
+     "geom.engine.case.bottom_y"
+    ],
+    "issue": "0.273 lies below the cradle-rail top; the case sits between the rails",
+    "chosen": "0.290 between the rails (the covers stay above the rails, see the bay clip in engine_case.py)"
+   },
+   {
+    "keys": [
+     "engine_exterior.json engine.width_covers",
+     "geom.engine.case.half_width",
+     "geom.engine.magneto_cover",
+     "geom.engine.clutch_cover.z_out"
+    ],
+    "issue": "0.36 +-0.04 (no source) vs the stack built here (~0.29 over the covers)",
+    "chosen": "the stack; flagged for an owner measurement (OWNER-MEASUREMENTS: crankcase width not found)"
+   }
+  ]
+ },
+ "params": {
+  "geom.engine.tilt_deg": {
+   "value": 16.0,
+   "unit": "deg",
+   "tag": "estimated",
+   "tol": 1.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "cylinder axis forward tilt from vertical: fins 16.0 deg down to the front and fin-block edges / base studs 16.0 deg from vertical in the same windows (orientation scan of the CGI fin field, 0.5 deg steps); fins perpendicular to the bore axis (16 deg overlay). Replaces the brochure estimate 3 +-5 (chassis.json)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1210,
+      745,
+      1330,
+      800
+     ],
+     [
+      1260,
+      760,
+      1360,
+      830
+     ],
+     [
+      1240,
+      740,
+      1330,
+      850
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.axis_point": {
+   "value": [
+    0.7917,
+    0.4324,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.008,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "a point on the cylinder-axis line (side view): mid-line of the fin tips read against the white background on 5x zooms (cylinder fins s 180-195: rear -75/-81, front +99/+105 -> centre +12; head fins s 215-273: rear -91..-102, front +108/+109 -> centre +3..+9, all in the first-pass frame) -> +6 mm ahead of the first pass (which took the dark shadowed fin ends at +81..+85 as the front tips); the vertical ribs on the head fins centre at -5. tol across the axis",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1384,
+      778
+     ],
+     [
+      1376,
+      808
+     ],
+     [
+      1352,
+      858
+     ],
+     [
+      1340,
+      870
+     ],
+     [
+      1326,
+      888
+     ],
+     [
+      1200,
+      726
+     ],
+     [
+      1192,
+      760
+     ],
+     [
+      1198,
+      800
+     ],
+     [
+      1199,
+      815
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.head_joint_s": {
+   "value": 202.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "cylinder/head joint along the axis from geom.engine.axis_point (scan frame): between the top cylinder fin (s 198, no split lines) and the first head fin (s 207.5, split lines)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.engine.deck_height": {
+   "value": 205.7,
+   "unit": "mm",
+   "tag": "estimated",
+   "formula": "stroke/2 + rod_cc + piston compression height (crown flush with the joint at TDC)",
+   "inputs": [
+    "engine.stroke",
+    "engine.rod_cc",
+    "engine.piston.compression_height"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "rod_cc is estimated 136 +-8 (not published); compression height Woessner 8591 (aftermarket)"
+   },
+   "verified": false,
+   "tol": 8.0
+  },
+  "geom.engine.crank_fit": {
+   "value": [
+    0.7909,
+    0.4293,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "formula": "axis_point + (head_joint_s - deck_height) * axis",
+   "inputs": [
+    "geom.engine.axis_point",
+    "geom.engine.head_joint_s",
+    "geom.engine.deck_height",
+    "geom.engine.tilt_deg"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "crank centre on the fitted cylinder axis one deck height below the head joint. Cross-check: the clutch (main-shaft) axis = clutch-dome centre lies 113 mm from it, i.e. a 28/61 primary at module ~2.5 (typical 2.25-2.5); the old estimate (0.837, 0.418) is 47 mm ahead (outside its 0.03 tol)"
+   },
+   "verified": false,
+   "tol": 0.01
+  },
+  "geom.engine.clutch_axis": {
+   "value": [
+    0.6813,
+    0.4576,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.004,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "clutch (transmission main shaft) axis = centre of the clutch-cover dome rim circle (rim at u 1043 rear, v 885 top, v 1050 bottom); z component unused",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1125.0,
+      967.0
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.clutch_cover.dome_r": {
+   "value": 89.8,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "clutch-dome rim radius (82 px)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1043,
+      967
+     ],
+     [
+      1125,
+      885
+     ],
+     [
+      1125,
+      1050
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.oil_filter_cap.centre": {
+   "value": [
+    0.803,
+    0.4336,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.004,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "SUZUKI oil-filter cap (170A ref 15) centre on the right cover; diameter 72 px between the rim edges",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1200,
+      989
+     ],
+     [
+      1272,
+      989
+     ],
+     [
+      1236,
+      955
+     ],
+     [
+      1236,
+      1023
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.oil_filter_cap.od": {
+   "value": 80.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "cap flange OD: CGI 72-74 px (79-81 mm) incl. the rim; O-ring 170A ref 16 ID 73 x 2.4 seals its spigot",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1200,
+      989
+     ],
+     [
+      1272,
+      989
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.oil_level_lens.centre": {
+   "value": [
+    0.7494,
+    0.3481,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.004,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "oil-level check window (112A ref 2) on the clutch cover, dark disc with a ring, ~26 px",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1187,
+      1067
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.oil_level_lens.od": {
+   "value": 28.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "window ring OD (26 px)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.engine.clutch_cover.outline": {
+   "value": [
+    [
+     0.5915,
+     0.4575
+    ],
+    [
+     0.598,
+     0.498
+    ],
+    [
+     0.6188,
+     0.5277
+    ],
+    [
+     0.6484,
+     0.543
+    ],
+    [
+     0.6812,
+     0.5474
+    ],
+    [
+     0.7141,
+     0.5431
+    ],
+    [
+     0.7415,
+     0.5289
+    ],
+    [
+     0.7634,
+     0.5037
+    ],
+    [
+     0.7876,
+     0.4818
+    ],
+    [
+     0.8237,
+     0.4742
+    ],
+    [
+     0.8621,
+     0.483
+    ],
+    [
+     0.8928,
+     0.4743
+    ],
+    [
+     0.9092,
+     0.4414
+    ],
+    [
+     0.9115,
+     0.3998
+    ],
+    [
+     0.8973,
+     0.3669
+    ],
+    [
+     0.8699,
+     0.3384
+    ],
+    [
+     0.8316,
+     0.3153
+    ],
+    [
+     0.7856,
+     0.3076
+    ],
+    [
+     0.7089,
+     0.3064
+    ],
+    [
+     0.6377,
+     0.3085
+    ],
+    [
+     0.6059,
+     0.3228
+    ],
+    [
+     0.596,
+     0.3666
+    ],
+    [
+     0.5915,
+     0.4104
+    ]
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.006,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "right crankcase (clutch) cover flange outline: clutch dome rim at the rear, top edge past the filler cap to the oil-filter cap, front edge along the oil-cooler hose union, lower edge under the 3 bottom bolts (v 1092); the lower-front corner is behind the cradle rail (read along the rail's inner edge)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1043,
+      967
+     ],
+     [
+      1049,
+      930
+     ],
+     [
+      1068,
+      903
+     ],
+     [
+      1095,
+      889
+     ],
+     [
+      1125,
+      885
+     ],
+     [
+      1155,
+      889
+     ],
+     [
+      1180,
+      902
+     ],
+     [
+      1200,
+      925
+     ],
+     [
+      1222,
+      945
+     ],
+     [
+      1255,
+      952
+     ],
+     [
+      1290,
+      944
+     ],
+     [
+      1318,
+      952
+     ],
+     [
+      1333,
+      982
+     ],
+     [
+      1335,
+      1020
+     ],
+     [
+      1322,
+      1050
+     ],
+     [
+      1297,
+      1076
+     ],
+     [
+      1262,
+      1097
+     ],
+     [
+      1220,
+      1104
+     ],
+     [
+      1150,
+      1105
+     ],
+     [
+      1085,
+      1103
+     ],
+     [
+      1056,
+      1090
+     ],
+     [
+      1047,
+      1050
+     ],
+     [
+      1043,
+      1010
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.clutch_cover.bolts": {
+   "value": [
+    [
+     0.6013,
+     0.5254
+    ],
+    [
+     0.6538,
+     0.5595
+    ],
+    [
+     0.7788,
+     0.4785
+    ],
+    [
+     0.8489,
+     0.483
+    ],
+    [
+     0.8906,
+     0.4107
+    ],
+    [
+     0.8622,
+     0.4085
+    ],
+    [
+     0.8107,
+     0.3471
+    ],
+    [
+     0.7472,
+     0.3207
+    ],
+    [
+     0.687,
+     0.3207
+    ],
+    [
+     0.6245,
+     0.3206
+    ],
+    [
+     0.5993,
+     0.3666
+    ],
+    [
+     0.7778,
+     0.3964
+    ]
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.004,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "clutch-cover flange bolts seen on the CGI (12 = 112A refs 5 x2, 6 x8, 7, 8); cap bolts excluded",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1052,
+      905
+     ],
+     [
+      1100,
+      874
+     ],
+     [
+      1214,
+      948
+     ],
+     [
+      1278,
+      944
+     ],
+     [
+      1316,
+      1010
+     ],
+     [
+      1290,
+      1012
+     ],
+     [
+      1243,
+      1068
+     ],
+     [
+      1185,
+      1092
+     ],
+     [
+      1130,
+      1092
+     ],
+     [
+      1073,
+      1092
+     ],
+     [
+      1050,
+      1050
+     ],
+     [
+      1213,
+      1023
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.fin.pitch": {
+   "value": 9.95,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.2,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "mean spacing of the 12 visible fins (profile along the axis)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.engine.fin.t": {
+   "value": 2.8,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.8,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "fin thickness at the tip: bright edge + shadow 2-3 px on the CGI; die-cast fins 2.5-3.5 typical",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.engine.cyl.fin_s": {
+   "value": [
+    141.3,
+    151.2,
+    161.2,
+    171.2,
+    181.4,
+    191.2,
+    201.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "cylinder fin centre planes along the axis from the crank: 5 from the luminance profile (scan s + 3.2) and 2 below at the same pitch whose front tips are visible at px (1330, 880) / (1326, 888); the top one is the deck flange (107A)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1330,
+      880
+     ],
+     [
+      1326,
+      888
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.head.fin_s": {
+   "value": [
+    210.7,
+    220.7,
+    230.7,
+    240.7,
+    250.7,
+    260.7,
+    270.7
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "head fin centre planes along the axis from the crank",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.engine.cyl.base_s": {
+   "value": 133.3,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.107A",
+    "note": "cylinder base (crankcase deck) along the axis from the crank: lowest fin - fin t/2 - ~6 (hidden by the heat shield on the CGI)"
+   },
+   "verified": false
+  },
+  "geom.engine.fin.tip_front": {
+   "value": [
+    [
+     141.1,
+     74.5
+    ],
+    [
+     150.8,
+     76.3
+    ],
+    [
+     164.3,
+     83.9
+    ],
+    [
+     180.6,
+     92.9
+    ],
+    [
+     203.7,
+     102.1
+    ],
+    [
+     240.5,
+     102.9
+    ],
+    [
+     274.5,
+     102.3
+    ],
+    [
+     274.7,
+     102.3
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "front fin-tip profile [s, w] (fin tips against the background; the dark shadowed fin ends inside them are not the tips): the lower cylinder fins are shorter (taper), the head fins reach +102",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1326,
+      888
+     ],
+     [
+      1330,
+      880
+     ],
+     [
+      1340,
+      870
+     ],
+     [
+      1352,
+      858
+     ],
+     [
+      1366,
+      840
+     ],
+     [
+      1376,
+      808
+     ],
+     [
+      1384,
+      778
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.fin.tip_rear": {
+   "value": [
+    [
+     141.1,
+     -62.9
+    ],
+    [
+     150.8,
+     -64.7
+    ],
+    [
+     164.3,
+     -72.3
+    ],
+    [
+     179.4,
+     -81.3
+    ],
+    [
+     195.0,
+     -86.9
+    ],
+    [
+     214.8,
+     -97.1
+    ],
+    [
+     235.3,
+     -105.3
+    ],
+    [
+     257.2,
+     -108.2
+    ],
+    [
+     273.4,
+     -107.2
+    ],
+    [
+     274.7,
+     -107.2
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "rear fin-tip profile [s, w]: visible s 180-275 against the background behind the head; below s 180 (behind the heat shield) the front taper mirrored with the s 180 asymmetry",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1199,
+      815
+     ],
+     [
+      1198,
+      800
+     ],
+     [
+      1194,
+      780
+     ],
+     [
+      1192,
+      760
+     ],
+     [
+      1195,
+      740
+     ],
+     [
+      1200,
+      726
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.fin.half_width": {
+   "value": 86.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.107A",
+    "note": "lateral half-width of the fins: not visible in a side view; 103A / 107A drawings show near-square fins (width ~ length); the frame leaves +-100 free beside the cylinder"
+   },
+   "verified": false
+  },
+  "geom.engine.cyl.core_half": {
+   "value": 63.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "half-width of the cylinder core between the fins (square, corners carry the 4 head bolts): bore 100 + liner ~4 + bolt boss around M10 at +-56"
+   },
+   "verified": false
+  },
+  "geom.engine.head_bolt.pos": {
+   "value": 56.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "head bolts (103A refs 12/14/15, M10) at (+-56, +-56) in the bore frame: 4-bolt square around the 100 bore"
+   },
+   "verified": false
+  },
+  "geom.engine.cyl.deck_flange_t": {
+   "value": 6.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.107A",
+    "note": "top cylinder 'fin' = deck flange (107A shows a thick top plate)"
+   },
+   "verified": false
+  },
+  "geom.engine.cam_tunnel": {
+   "value": {
+    "w": [
+     -46.0,
+     46.0
+    ],
+    "z": [
+     52.0,
+     61.0
+    ]
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.107A",
+    "note": "cam-chain tunnel through case, cylinder and head on the RIGHT side (task dr-engine-internals 2026-12-17, was LEFT): SM 3-14 removes the cam drive chain from the right after the primary drive gear nut (clutch side); fiche 120A / SM 3-43 show the crank drive sprocket on CRANKSHAFT SET,RH; 107A / 103A draw the deck slot on the edge that the same projection uses for the RH (120A RH crank half, 206A RH bearings 22x56 / 20x42). z band = chain plane of the internals layout (geom.engine.int.cam_chain: 6.6 wide at z 56.3) +-1.2; w = +-(cam sprocket pitch r 38.5 + chain + guide / tensioner blades), inside the RH head bolts (+-56)"
+   },
+   "verified": false
+  },
+  "geom.engine.head.top_s": {
+   "value": 290.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "head / head-cover joint along the axis (above the last head fin at 270.7; dark head-cover band in the CGI between the fins and the tank)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.engine.cover.top_s": {
+   "value": 338.4,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "BR2026-photo",
+    "note": "head-cover top along the axis = engine_exterior.json engine.head_cover.top (brochure, partly under the tank) projected on the fitted axis (w -30.3)"
+   },
+   "verified": false
+  },
+  "geom.engine.head.body": {
+   "value": {
+    "front": 72.0,
+    "rear": 96.0,
+    "half_width": 82.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "head upper body (above the fins, s 275-290) in the bore frame: dark region on the CGI ending at w ~+74 (white background beyond, s 280) and inside the rear fin tips (-107)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.engine.cover.body": {
+   "value": {
+    "front": 52.0,
+    "rear": 72.0,
+    "half_width": 72.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "head cover in the bore frame: background pocket behind it (first-pass scan w -76..-80 at s 292-318 -> -70 here); front clear of the background pockets",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.engine.spark_plug.well": {
+   "value": {
+    "s": 281.0,
+    "w": -5.6,
+    "angle_deg": 45.0,
+    "angle_deg_right": 51.5,
+    "bore": 22.0,
+    "w_left": 30.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "spark-plug wells, one each side (engine.spark_plugs = 2): RH well = dark round hole with a lighter boss on the head side above the fins (CGI px (1291,745)); 103A drawing: plug 20 on the side of the lower head below the cam housing; plug axis 45 deg down-inward to the chamber (E); LH at w_left. RH axis 51.5 deg (angle_deg_right, task dr-engine-internals): with the cam chain on the right the RH well must cross the chain plane (z 52-61) below the 38T cam sprocket and between the chain strands, and still reach the chamber inside the bore (tip z <= 42)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1291,
+      745
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.ports": {
+   "value": {
+    "ex_s": 234.0,
+    "ex_face": 90.0,
+    "ex_dia": 38.0,
+    "ex_boss": 60.0,
+    "in_s": 250.0,
+    "in_face": -96.0,
+    "in_dia": 40.0,
+    "in_boss": 62.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "derived",
+    "note": "exhaust port on the head front: centre at s = exhaust.port (0.905, 0.640) projected on the fitted axis (w 52 = the port opening inside the fins), flange face at w 90 inside the fin tips; intake port on the rear face toward carb.position; port bores ~ valve heads 33/28 x 2 -> 38/40 (E), bosses for the stud flange / intake-pipe screws"
+   },
+   "verified": false
+  },
+  "geom.engine.inspection_cap": {
+   "value": {
+    "s": 312.0,
+    "a": 50.0,
+    "b": 34.0,
+    "h": 13.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.103A",
+    "note": "valve inspection caps (103A ref 21 x2, 2 bolts ref 23 each): on the front (exhaust) and rear (intake) faces of the upper head / cam housing (103A drawing: cap 21 on the housing's front face), centred between the housing's base and top; oval a (lateral) x b (along the axis) from the drawing proportions"
+   },
+   "verified": false
+  },
+  "geom.engine.cover.plugs": {
+   "value": {
+    "od30_w": 30.0,
+    "plug14_s": 304.0,
+    "plug14_w": [
+     -30.0,
+     10.0
+    ]
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.103A",
+    "note": "103A ref 24 PLUG (OD:30) on the top-front of the cam housing (drawing: above the inspection cap), refs 18 PLUG (14x12) x2 with gaskets 19 on the housing's right side"
+   },
+   "verified": false
+  },
+  "geom.engine.case.half_width": {
+   "value": {
+    "l": 78.0,
+    "r": 78.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "crankcase half outer faces from the split plane: crank web-to-web 71 + 2 webs ~22 + main bearings 18/19 + walls; inside the cradle rails' inner faces (+-85.8, frame package)"
+   },
+   "verified": false
+  },
+  "geom.engine.case.split_z": {
+   "value": 0.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.108A",
+    "note": "vertical split plane on the bike centre plane"
+   },
+   "verified": false
+  },
+  "geom.engine.case.wall": {
+   "value": 5.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.5,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "die-cast case / cover wall"
+   },
+   "verified": false
+  },
+  "geom.engine.case.bottom_y": {
+   "value": 0.29,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.01,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "sump bottom between the cradle rails (above the 0.268 rail bottom; the CGI shows no case below the rails)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.engine.case.rear_x": {
+   "value": 0.568,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.008,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "crankcase rear face between the rear mounts: clears the swingarm pivot housing (pivot 0.5416 + OD 44/2) by 4 mm",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.engine.case.front_upper": {
+   "value": [
+    [
+     0.8051,
+     0.5257
+    ],
+    [
+     0.862,
+     0.5038
+    ]
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.01,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "crankcase front/top behind the header (above the right cover, below the cylinder base)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1238,
+      905
+     ],
+     [
+      1290,
+      925
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.crank_chamber.clearance": {
+   "value": 5.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "radial clearance of the crank-web swing (web_dia/2)"
+   },
+   "verified": false
+  },
+  "geom.engine.crank.web_t": {
+   "value": 22.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "crank web (flywheel) thickness, each side of the 71 mm web gap"
+   },
+   "verified": false
+  },
+  "geom.engine.magneto_cover": {
+   "value": {
+    "r": 92.0,
+    "z_out": 138.0,
+    "lobe": [
+     -62.0,
+     126.0
+    ],
+    "lobe_r": 42.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 12.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.112A",
+    "note": "LH generator (magneto) cover 11351-32E01: dome on the crank axis around the rotor (~125) and starter clutch (73T); rear-upper lobe over the starter idle gears to the starter pinion (112A drawing); lobe centre in engine-local mm (from the crank). Lobe moved from (-55, 88) r 28 to (-62, 126) r 42 by task dr-engine-internals: the starter pinion on the motor axis (-66, 147) and the idle / torque-limiter gears between it and the 73T starter-clutch gear (geom.engine.int.starter) must lie under this cover"
+   },
+   "verified": false
+  },
+  "geom.engine.sprocket_cover": {
+   "value": {
+    "r": 52.0,
+    "z_out": 98.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 12.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.112A",
+    "note": "engine-sprocket cover 11361-32E00 around the countershaft / 15T sprocket (OD 84), open to the rear for the chain, hull over the gear-shift cover below it; outer face inside the pivot plates (inner face z 102.8, frame package); r clears the magneto-cover flange"
+   },
+   "verified": false
+  },
+  "geom.engine.gear_shift_cover": {
+   "value": {
+    "c": [
+     -120.0,
+     -95.0
+    ],
+    "a": 80.0,
+    "b": 52.0,
+    "z_out": 86.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.112A",
+    "note": "gear-shift cover 11371-12D30 (6 bolts, gasket): LH, below / ahead of the countershaft inside the sprocket cover (c = engine-local mm; a x b = full oval lengths): the shift-shaft exit; kept outside the magneto-cover flange circle"
+   },
+   "verified": false
+  },
+  "geom.engine.starter": {
+   "value": {
+    "axis": [
+     -66.0,
+     146.0
+    ],
+    "z": [
+     -60.0,
+     44.0
+    ],
+    "od": 58.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "SM96-09",
+    "note": "starter motor 31100-32E01 behind the cylinder on the crankcase top, axis lateral, pinion to the LH idle gear (SM 3-1 'engine center', SM 6-3 photo); axis point in engine-local mm: on the case top (y 117) between the clutch-cover top and the cylinder base, top below the carburettor float bowl (carb.position y - H/2)"
+   },
+   "verified": false
+  },
+  "geom.engine.oil_pipe": {
+   "value": {
+    "head": [
+     -56.0,
+     320.0,
+     72.0
+    ],
+    "descend": [
+     [
+      -100.0,
+      304.0,
+      79.0
+     ],
+     [
+      -116.0,
+      292.0,
+      79.0
+     ],
+     [
+      -116.0,
+      240.0,
+      79.0
+     ],
+     [
+      -110.0,
+      200.0,
+      79.0
+     ]
+    ],
+    "junction": [
+     -100.0,
+     140.0,
+     79.0
+    ],
+    "tm": [
+     -60.0,
+     62.0
+    ],
+    "cs": [
+     -150.0,
+     62.0
+    ],
+    "cs_pad_top_y": 140.5
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 20.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.117A",
+    "note": "PIPE,T/M&CSHAFT OIL 16480-32E10 (117A): SM 4-15 lubrication chart (cylinder-head-cover right side -> OIL PIPE -> countershaft left-side bearing / crankshaft right side) and SM 4-16 cut-away (pipe from the cam housing down the REAR of the cylinder to the crankcase top, junction, two branches): 117A drawing: union 12x27 at the top end (long rise with rubber sleeves), two 10x24 unions at the lower ends.  head = union seat on the cam-housing right face (cylinder frame w, s, z); descend = centre-line behind the rear fin tips (cylinder frame); junction = engine-local; tm / cs = engine-local (x, z) of the two 10x24 unions on the crankcase top (y from the case outline; cs on a pad, top y cs_pad_top_y).  Hidden by the carburettor on the CGI; positions estimated; tm eye kept behind the deck-slope start of the case outline (x -44); head union eye at s 320, above the cam-housing flange-bolt heads (s <= 305)"
+   },
+   "verified": false
+  },
+  "geom.engine.oil_pipe.od": {
+   "value": 8.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.5,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.117A",
+    "note": "steel oil pipe OD (union 10 / 12 banjos)"
+   },
+   "verified": false
+  },
+  "geom.engine.oil_filler.centre": {
+   "value": [
+    0.747,
+    0.5037,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.004,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "oil filler plug (112A ref 10 PLUG 20x10, O-ring 16.8) on the top of the clutch cover: cylindrical cap with a T-tab beside the '2300 ml' plate",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1185,
+      925
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.engine.breather": {
+   "value": [
+    -140.0,
+    140.0,
+    -40.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 20.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.108A",
+    "note": "breather cover 11317-32E00 (108A ref 15, 2 screws) on the crankcase top behind the clutch / starter, engine-local mm (hidden by the carburettor on the CGI)"
+   },
+   "verified": false
+  },
+  "geom.engine.case.outline": {
+   "value": [
+    [
+     "rear",
+     -120.0
+    ],
+    [
+     "rear",
+     72.0
+    ],
+    [
+     -206.0,
+     112.0
+    ],
+    [
+     -172.0,
+     132.0
+    ],
+    [
+     -136.0,
+     141.0
+    ],
+    [
+     -112.0,
+     130.0
+    ],
+    [
+     -96.0,
+     117.0
+    ],
+    [
+     -44.0,
+     117.0
+    ],
+    [
+     "deck_rear"
+    ],
+    [
+     "deck_front"
+    ],
+    [
+     142.0,
+     96.0
+    ],
+    [
+     150.0,
+     40.0
+    ],
+    [
+     142.0,
+     -42.0
+    ],
+    [
+     112.0,
+     -97.0
+    ],
+    [
+     72.0,
+     -127.0
+    ],
+    [
+     20.0,
+     "bottom"
+    ],
+    [
+     -150.0,
+     "bottom"
+    ],
+    [
+     -206.0,
+     -136.0
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "crankcase side outline in engine-local mm (crank origin, app axes): rear face (\"rear\") at geom.engine.case.rear_x, top over the clutch-cover flange bolts and under the starter, the cylinder-base deck (deck_rear / deck_front = base_s +-70 in the cylinder frame), front face past the RH cover (CGI outline +20) toward the front-upper mount, bottom at geom.engine.case.bottom_y; lugs to the five frame bolts are added by the generator",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.engine.case.deck_half": {
+   "value": 70.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "half length (w) of the cylinder-base deck on the case"
+   },
+   "verified": false
+  },
+  "geom.engine.case.fillet": {
+   "value": 8.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "outline corner radius of the cases / covers"
+   },
+   "verified": false
+  },
+  "geom.engine.lug": {
+   "value": {
+    "r": 13.0,
+    "web": 16.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "cast mount lugs: boss radius around the 10 mm bolt and web width to the case body"
+   },
+   "verified": false
+  },
+  "geom.engine.cover.flange": {
+   "value": {
+    "t": 6.0,
+    "offset": 4.0,
+    "bolt_r": 7.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "cover flange thickness, outline offset of the flange beyond the traced visible edge, bolt-boss radius"
+   },
+   "verified": false
+  },
+  "geom.engine.clutch_cover.z_out": {
+   "value": {
+    "dome": 152.0,
+    "front": 128.0,
+    "filter_boss": 134.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 12.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "clutch cover outer faces from the bike centre plane: clutch pack (8 friction 3.0 + 8 plates) + basket ~65 mm outboard of the RH case face; engine_exterior.json clutch_cover.centre z ~0.15 (E). Dome 145 -> 152 (task dr-engine-internals): the modelled stack (20T pump drive, 61T primary driven, 8 + 8 plates at the SM thicknesses, judder washer, pressure disc, spring cups / bolts) ends at z ~147 under a 5 mm wall"
+   },
+   "verified": false
+  }
+ }
+}

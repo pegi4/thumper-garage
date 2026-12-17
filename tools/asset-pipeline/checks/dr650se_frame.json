@@ -399,8 +399,9 @@
     "min": 170.0,
     "max": 230.0
    },
-   "param": "rider.footpeg",
-   "component": "x"
+   "param": "geom.footrest.pivot",
+   "component": "x",
+   "note": "2026-12-17: against the CGI pin reading (peg deployed end-on above the bracket bolts, 019 / gy8 side CGIs); rider.footpeg x 0.489 (brochure photo) is 90 mm aft and conflicts (meta.conflicts in params/dr650se/geom_frame.py) - open for the rider / params owner"
   },
   {
    "id": "G5.footpeg_y",

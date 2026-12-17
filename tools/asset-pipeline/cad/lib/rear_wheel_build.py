@@ -389,14 +389,22 @@ def build_rear(cfg, out_dir):
     with pv.part(N["spacer_l"]):
         R.mm("drum.seal.id"), R.mm("axle.dia"), R.mm("swingarm.inner_lat"), R.mm("drum.boss_out"), R.mm("drum.seal.width")
     z_b2_out = d_boss_out + s2["B"]
-    B.part(N["spacer_l"], RH.collar(axle_d / 2.0 + 0.2, s2["d"] / 2.0 - 0.1, -sa_in, z_b2_out), parent=SA, matrix=A,
+    # outer face: the shared swingarm.inner_lat, or (cfg spacer_l_outer_z) the left arm's actual inner face at the
+    # axle in the swingarm package (- clearance)
+    z_sl = -float(cfg.get("spacer_l_outer_z", sa_in))
+    if "spacer_l_outer_z" in cfg:
+        pv.uses[N["spacer_l"]]["geom.rear_wheel.spacer_l.outer_z"] = {
+            "key": "geom.rear_wheel.spacer_l.outer_z", "tag": "estimated", "tol": 0.5, "unit": "mm", "v": -z_sl,
+            "src": "left arm inner face at the axle in the swingarm_shock GLB (97.6) - 0.3 clearance; the shared "
+                   "nominal swingarm.inner_lat is 98"}
+    B.part(N["spacer_l"], RH.collar(axle_d / 2.0 + 0.2, s2["d"] / 2.0 - 0.1, z_sl, z_b2_out), parent=SA, matrix=A,
            material=MAT["collar"], item=I[N["spacer_l"]], side="L", group="wheels", **ex(N["spacer_l"]))
     with pv.part(N["retainer"]):
         R.mm("drum.bearing.id"), R.mm("axle.dia"), R.mm("bearing.outer_lat"), R.mm("drum.boss_out")
     B.part(N["retainer"], RH.collar(axle_d / 2.0 + 0.2, b2["d"] / 2.0 - 0.05, z_b2_out, brg_l_out), parent=SA, matrix=A,
            material=MAT["collar"], item=I[N["retainer"]], side="L", lod="internal", modelled="hidden", group="wheels",
            **ex(N["retainer"]))
-    W["spacers"] = {"r": (brg_r_out, zb0), "l": (-sa_in, z_b2_out), "retainer": (z_b2_out, brg_l_out)}
+    W["spacers"] = {"r": (brg_r_out, zb0), "l": (z_sl, z_b2_out), "retainer": (z_b2_out, brg_l_out)}
 
     # ================================================================ tyre (Blender) + tube
     with pv.part(N["tyre"]):
@@ -516,6 +524,33 @@ def _caliper(B, cfg, R, pv, N, I, MAT, ex, A, disc_lat, disc_thk, d_od, zb0, zb1
     brk, binfo = RC.axle_bracket(ring_ri=sr["d"] / 2.0 + 0.1, ring_ro=ring_ro, z0=zb0, z1=zb1, pins=pins, waypoints=ways,
                                  pin_boss_r=pin_r + 4.5, pin_r=pin_r, arm_w=arm_w, stop_ang_deg=st_ang, stop_len=st_len,
                                  stop_slot_w=10.0)
+    # where the bracket runs beside the swingarm arm (below the arm top line) its outer face is held inboard of the
+    # arm's inner face, which tapers from 97.6 mm at the axle to 94.3 at x 90 in the swingarm_shock GLB (vs
+    # swingarm.inner_lat 98, the shared nominal; FR3 2026-12-17): z <= z0 + slope * x (cfg bracket_arm_inner_z,
+    # 0.3 mm clearance included).  The pin bosses above the arm top keep the full thickness.
+    cut = cfg.get("bracket_arm_inner_z")
+    cut_z = None
+    if cut is not None:
+        cz0, cslope = cut
+        with pv.part(bnode):
+            bh_ = R.mm("swingarm.beam_height")
+            x_back = R.mm("geom.swingarm.end.behind_axle")
+        ta = math.tan(math.radians(arm_ang))
+        y_top = lambda x: x * ta + (bh_ / 2.0) / math.cos(math.radians(arm_ang)) + 5.0     # noqa: E731 (arm end piece +4)
+        x0c, x1c = -x_back - 5.0, 400.0
+        prof = bd.Polyline((x0c, -200.0), (x1c, -200.0), (x1c, y_top(x1c)), (x0c, y_top(x0c)), close=True)
+        prism = bd.extrude(bd.make_face(prof).moved(bd.Location((0, 0, cz0 - 30.0))), amount=zb1 - cz0 + 40.0)
+        zc = lambda x: cz0 + cslope * x     # noqa: E731
+        wedge_f = bd.make_face(bd.Polyline((x0c, 0.0, zc(x0c)), (x1c, 0.0, zc(x1c)), (x1c, 0.0, zb1 + 20.0),
+                                           (x0c, 0.0, zb1 + 20.0), close=True))
+        wedge = bd.extrude(wedge_f, amount=600.0, both=True)
+        brk = brk - (prism & wedge)
+        cut_z = lambda x: cz0 + cslope * x     # noqa: E731
+        pv.uses[bnode]["geom.brake.rear.bracket.arm_inner_z"] = {
+            "key": "geom.brake.rear.bracket.arm_inner_z", "tag": "estimated", "tol": 0.5, "unit": "mm",
+            "v": [cz0, cslope],
+            "src": "swingarm arm inner face (z = 97.6 - 0.0375 x mm, axle frame) measured on the swingarm_shock GLB, "
+                   "- 0.3 clearance; the caliper bracket is thinned to it below the arm top line"}
     B.part(bnode, brk, parent="rig_swingarm", matrix=A, material=MAT["caliper_bracket"], item=I[bnode], side="R",
            group="brakes", modelled="simplified", **ex(bnode))
     rnode = comp["retainer"]
@@ -523,7 +558,8 @@ def _caliper(B, cfg, R, pv, N, I, MAT, ex, A, disc_lat, disc_thk, d_od, zb0, zb1
     mid = ((pins[0][0] + ways[0][0]) / 2.0, (pins[0][1] + ways[0][1]) / 2.0)
     wdir = math.degrees(math.atan2(pins[0][1] - ways[0][1], pins[0][0] - ways[0][0]))
     edge = (mid[0] + math.cos(math.radians(wdir - 90)) * (pin_r + 4.5), mid[1] + math.sin(math.radians(wdir - 90)) * (pin_r + 4.5))
-    B.part(rnode, RC.bracket_retainer(at=edge, ang_deg=wdir - 90, z0=zb0, z1=zb1), parent="rig_swingarm", matrix=A,
+    B.part(rnode, RC.bracket_retainer(at=edge, ang_deg=wdir - 90, z0=zb0, z1=zb1 if cut_z is None else min(zb1, cut_z(edge[0]))),
+           parent="rig_swingarm", matrix=A,
            material=MAT["spring"], item=I[rnode], side="R", lod="detail", modelled="simplified", group="brakes", **ex(rnode))
     # inlet union + washers (hose banjo eye between them: part of the runtime hose)
     W["caliper"] = {"pins_axle_frame": pins, "stop_tip": binfo["stop_tip"], "pad_r": r_pad, "angle": ang}

@@ -1,0 +1,379 @@
+{
+ "_about": "G7 overlay key points for the DR650SE engine exterior (MODELING-PLAN 5.2 step 7, task dr-engine-exterior). Edge points are the CGI reads recorded in params/dr650se/geom_engine.py (research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png, 2400x1500, right side; 3-5x grid zooms, +-2 px unless readTolPx): fin tips against the white background (tip_px_front / tip_px_rear) and every second point of the clutch-cover flange outline (cover_px). The crankcase silhouette itself is not usable on this CGI: its front and bottom are behind the cradle rails / exhaust header, its rear behind the pivot plates, the cam housing under the tank. `n` = unit outward normal (u right = app +x, v down = app -y); residual = signed distance (px along n) from the CGI edge to the mask edge (positive = model outboard). Masks: node subsets rendered alone (fins: cylinder + head, closed along the bore axis over one fin pitch; clutch: clutch cover). Points: CGI features vs node origins (manifest). Written 2026-12-17.",
+ "image": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+ "masks": {
+  "fins": [
+   "cylinder",
+   "cylinder_head"
+  ],
+  "clutch": [
+   "clutch_cover"
+  ]
+ },
+ "closeAlongAxisPx": {
+  "fins": 6
+ },
+ "cropPx": [
+  950,
+  600,
+  1500,
+  1180
+ ],
+ "edges": [
+  {
+   "id": "fin_front_0",
+   "mask": "fins",
+   "px": [
+    1326,
+    888
+   ],
+   "n": [
+    0.961,
+    0.276
+   ],
+   "what": "front fin tip against the background (cylinder / head fins), normal across the bore axis"
+  },
+  {
+   "id": "fin_front_1",
+   "mask": "fins",
+   "px": [
+    1330,
+    880
+   ],
+   "n": [
+    0.961,
+    0.276
+   ],
+   "what": "front fin tip against the background (cylinder / head fins), normal across the bore axis"
+  },
+  {
+   "id": "fin_front_2",
+   "mask": "fins",
+   "px": [
+    1340,
+    870
+   ],
+   "n": [
+    0.961,
+    0.276
+   ],
+   "what": "front fin tip against the background (cylinder / head fins), normal across the bore axis"
+  },
+  {
+   "id": "fin_front_3",
+   "mask": "fins",
+   "px": [
+    1352,
+    858
+   ],
+   "n": [
+    0.961,
+    0.276
+   ],
+   "what": "front fin tip against the background (cylinder / head fins), normal across the bore axis"
+  },
+  {
+   "id": "fin_front_4",
+   "mask": "fins",
+   "px": [
+    1366,
+    840
+   ],
+   "n": [
+    0.961,
+    0.276
+   ],
+   "what": "front fin tip against the background (cylinder / head fins), normal across the bore axis"
+  },
+  {
+   "id": "fin_front_5",
+   "mask": "fins",
+   "px": [
+    1376,
+    808
+   ],
+   "n": [
+    0.961,
+    0.276
+   ],
+   "what": "front fin tip against the background (cylinder / head fins), normal across the bore axis"
+  },
+  {
+   "id": "fin_front_6",
+   "mask": "fins",
+   "px": [
+    1384,
+    778
+   ],
+   "n": [
+    0.961,
+    0.276
+   ],
+   "what": "front fin tip against the background (cylinder / head fins), normal across the bore axis"
+  },
+  {
+   "id": "fin_rear_0",
+   "mask": "fins",
+   "px": [
+    1199,
+    815
+   ],
+   "n": [
+    -0.961,
+    -0.276
+   ],
+   "what": "rear fin tip against the background behind the head"
+  },
+  {
+   "id": "fin_rear_1",
+   "mask": "fins",
+   "px": [
+    1198,
+    800
+   ],
+   "n": [
+    -0.961,
+    -0.276
+   ],
+   "what": "rear fin tip against the background behind the head"
+  },
+  {
+   "id": "fin_rear_2",
+   "mask": "fins",
+   "px": [
+    1194,
+    780
+   ],
+   "n": [
+    -0.961,
+    -0.276
+   ],
+   "what": "rear fin tip against the background behind the head"
+  },
+  {
+   "id": "fin_rear_3",
+   "mask": "fins",
+   "px": [
+    1192,
+    760
+   ],
+   "n": [
+    -0.961,
+    -0.276
+   ],
+   "what": "rear fin tip against the background behind the head"
+  },
+  {
+   "id": "fin_rear_4",
+   "mask": "fins",
+   "px": [
+    1195,
+    740
+   ],
+   "n": [
+    -0.961,
+    -0.276
+   ],
+   "what": "rear fin tip against the background behind the head"
+  },
+  {
+   "id": "fin_rear_5",
+   "mask": "fins",
+   "px": [
+    1200,
+    726
+   ],
+   "n": [
+    -0.961,
+    -0.276
+   ],
+   "what": "rear fin tip against the background behind the head"
+  },
+  {
+   "id": "clutch_cover_0",
+   "mask": "clutch",
+   "px": [
+    1043,
+    967
+   ],
+   "n": [
+    -0.997,
+    -0.075
+   ],
+   "what": "right (clutch) cover flange edge"
+  },
+  {
+   "id": "clutch_cover_2",
+   "mask": "clutch",
+   "px": [
+    1068,
+    903
+   ],
+   "n": [
+    -0.665,
+    -0.747
+   ],
+   "what": "right (clutch) cover flange edge"
+  },
+  {
+   "id": "clutch_cover_4",
+   "mask": "clutch",
+   "px": [
+    1125,
+    885
+   ],
+   "n": [
+    0.0,
+    -1.0
+   ],
+   "what": "right (clutch) cover flange edge"
+  },
+  {
+   "id": "clutch_cover_6",
+   "mask": "clutch",
+   "px": [
+    1180,
+    902
+   ],
+   "n": [
+    0.625,
+    -0.781
+   ],
+   "what": "right (clutch) cover flange edge"
+  },
+  {
+   "id": "clutch_cover_8",
+   "mask": "clutch",
+   "px": [
+    1222,
+    945
+   ],
+   "n": [
+    0.441,
+    -0.898
+   ],
+   "what": "right (clutch) cover flange edge"
+  },
+  {
+   "id": "clutch_cover_10",
+   "mask": "clutch",
+   "px": [
+    1290,
+    944
+   ],
+   "n": [
+    0.0,
+    -1.0
+   ],
+   "what": "right (clutch) cover flange edge"
+  },
+  {
+   "id": "clutch_cover_12",
+   "mask": "clutch",
+   "px": [
+    1333,
+    982
+   ],
+   "n": [
+    0.97,
+    -0.243
+   ],
+   "what": "right (clutch) cover flange edge"
+  },
+  {
+   "id": "clutch_cover_14",
+   "mask": "clutch",
+   "px": [
+    1322,
+    1050
+   ],
+   "n": [
+    0.827,
+    0.562
+   ],
+   "what": "right (clutch) cover flange edge (lower-front corner, read along the cradle rail's inner edge)",
+   "readTolPx": 4
+  },
+  {
+   "id": "clutch_cover_16",
+   "mask": "clutch",
+   "px": [
+    1262,
+    1097
+   ],
+   "n": [
+    0.342,
+    0.94
+   ],
+   "what": "right (clutch) cover flange edge"
+  },
+  {
+   "id": "clutch_cover_18",
+   "mask": "clutch",
+   "px": [
+    1150,
+    1105
+   ],
+   "n": [
+    -0.007,
+    1.0
+   ],
+   "what": "right (clutch) cover flange edge"
+  },
+  {
+   "id": "clutch_cover_20",
+   "mask": "clutch",
+   "px": [
+    1056,
+    1090
+   ],
+   "n": [
+    -0.813,
+    0.583
+   ],
+   "what": "right (clutch) cover flange edge"
+  },
+  {
+   "id": "clutch_cover_22",
+   "mask": "clutch",
+   "px": [
+    1043,
+    1010
+   ],
+   "n": [
+    -0.999,
+    0.048
+   ],
+   "what": "right (clutch) cover flange edge"
+  }
+ ],
+ "points": [
+  {
+   "id": "oil_filter_cap",
+   "node": "oil_filter_cap",
+   "px": [
+    1236,
+    989
+   ],
+   "what": "SUZUKI oil-filter cap centre"
+  },
+  {
+   "id": "oil_filler",
+   "node": "oil_filler_plug",
+   "px": [
+    1185,
+    925
+   ],
+   "what": "oil filler cap T-tab centre"
+  },
+  {
+   "id": "oil_level_lens",
+   "node": "oil_level_check_lens",
+   "px": [
+    1187,
+    1067
+   ],
+   "what": "oil-level window centre"
+  }
+ ]
+}

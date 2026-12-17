@@ -739,30 +739,36 @@ put(A, 'drive.countershaft', [round(cs_x, 4), cs_y, cs_z], 'm', 'estimated',
 put(A, 'drive.chain_line_z', cs_z, 'm', 'estimated',
     {'doc': 'MODELING-SHEET', 'note': 'chain plane LH; no lateral source (VERIFICATION 7.2)', 'ids': []}, tol=0.015)
 
-# engine position: crank and cylinder tilt (photo + sketch reasoning)
+# engine position: crank and cylinder tilt
+# 2026-12-17 (task dr-engine-exterior): fitted on the calibrated 2027 CGI side view by geom_engine.py
+# (_geom_engine_exterior.json): fins / fin-block edges give 16.0 +/-1 deg; the fin-tip and split-line centres give the
+# axis line; the head/cylinder joint minus the deck height (stroke/2 + rod 136 E + compression height 28.7) gives the
+# crank. Supersedes the brochure construction (3 +/-5 deg, crank (0.837, 0.418) +/-0.03: 47 mm ahead, outside its tol).
+GEO_ENG = json.load(open(os.path.join(HERE, '_geom_engine_exterior.json')))['params']
 head_top_pt = [v / 1000 for v in DIM['geometry.cylinder_head_top.estimated']['value']]
-tilt = 3.0
+tilt = GEO_ENG['geom.engine.tilt_deg']['value']
 CH = FU['engine.piston.compression_height']['value']
-h_crank_to_cover = round((41.0 + 136.0 + CH + 140.0) / 1000, 4)  # crank -> cam-cover top along the axis: R 41 + rod ~136 (E)
-#                                     + pin->crown 28.70 (Woessner 8591, was ~38 E until 2026-12-16) + head/cover ~140 (E)
-crank = [round(head_top_pt[0] - h_crank_to_cover * math.sin(math.radians(tilt)), 3),
-         round(head_top_pt[1] - h_crank_to_cover * math.cos(math.radians(tilt)), 3), 0.0]
+h_crank_to_cover = round((41.0 + 136.0 + CH + 140.0) / 1000, 4)  # old construction, kept for the record (DECISIONS new-4)
+crank = [round(v, 4) for v in GEO_ENG['geom.engine.crank_fit']['value'][:2]] + [0.0]
+CGI_ENG = 'research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png'
 put(A, 'engine.cyl_tilt_deg', tilt, 'deg', 'estimated',
-    {'doc': 'BR2026-photo', 'ids': [f'img:{IMG}@px(360..400,205..240)'],
-     'note': 'cylinder fins on the 2026 brochure side view run within ~2-3 deg of horizontal (dark-fin rows at '
-             'x=364 px: 215,218,221,224,227; at x=396 px: 216,219,222,225,227); forward tilt, not printed by Suzuki (E2 check)'},
-    tol=5.0, formula='forward tilt of the cylinder axis from vertical (top toward +X)')
+    {'doc': 'derived', 'ids': ['cgi:@px(1210..1360,740..850)', 'geo:_geom_engine_exterior.json#geom.engine.tilt_deg'],
+     'note': 'orientation scan of the fin field on the calibrated 2027 CGI (' + CGI_ENG + '): fins 16.0 deg down to the front '
+             'and the fin-block / stud edges 16.0 deg from vertical in the same windows (geom_engine.py). Was 3 +/-5 from the '
+             '2026 brochure fin rows (684 px wide image) until 2026-12-17. Not printed by Suzuki (E2 check)'},
+    tol=GEO_ENG['geom.engine.tilt_deg']['tol'], formula='forward tilt of the cylinder axis from vertical (top toward +X)')
 put(A, 'engine.crank_centre', crank, 'm', 'estimated',
-    {'doc': 'derived', 'ids': ['dim:geometry.cylinder_head_top.estimated', 'dim:engine.stroke', 'fu:engine.piston.compression_height']
-     + ids_of('engine.cyl_tilt_deg'),
-     'note': f'cam-cover top point (photo, on the cylinder axis for this SOHC head) minus {h_crank_to_cover} m along the axis '
-             f'(R 41 + rod ~136 E + pin-to-crown {CH} (Woessner 8591, aftermarket-spec; was ~38 E -> crank 9 mm higher than the '
-             f'first pass) + head/cover ~140 mm E). Sheet estimate (0.82, 0.40) '
-             'lies inside the tolerance. Crank-to-clutch-cover-centre distance 0.16 m is consistent with a 61/28 primary.'},
-    tol=0.030)
+    {'doc': 'derived', 'ids': ['geo:_geom_engine_exterior.json#geom.engine.crank_fit', 'dim:engine.stroke',
+                               'fu:engine.piston.compression_height'] + ids_of('engine.cyl_tilt_deg'),
+     'note': 'CGI fit (geom_engine.py): on the fitted cylinder axis, head/cylinder joint (fin split lines start) minus the deck '
+             f'height stroke/2 + rod ~136 E + pin-to-crown {CH} (Woessner 8591). Cross-check: clutch-dome centre 113 mm from the '
+             'crank = 28/61 primary at module ~2.5. Was (0.837, 0.418) +/-0.03 (brochure cam-cover top minus a stack along a 3 deg '
+             'axis) until 2026-12-17'},
+    tol=GEO_ENG['geom.engine.crank_fit']['tol'])
+_ttol = round(math.radians(GEO_ENG['geom.engine.tilt_deg']['tol']), 4)
 put(A, 'engine.cylinder_axis', [round(math.sin(math.radians(tilt)), 5), round(math.cos(math.radians(tilt)), 5), 0.0],
-    'unit vector', 'estimated', {'doc': 'derived', 'ids': ids_of('engine.cyl_tilt_deg')}, tol=0.09,
-    formula='(sin tilt, cos tilt, 0)', note='tol in vector components (= 5 deg)')
+    'unit vector', 'estimated', {'doc': 'derived', 'ids': ids_of('engine.cyl_tilt_deg')}, tol=_ttol,
+    formula='(sin tilt, cos tilt, 0)', note=f'tol in vector components (= {GEO_ENG["geom.engine.tilt_deg"]["tol"]} deg)')
 
 # rider and light/exhaust points
 fp = DIM['geometry.footpeg.estimated']['value']
@@ -1566,7 +1572,8 @@ META['chassis']['derivations'] = {
     'shock_linkage': 'frame points A, D from the SM 5-45 sketch scaled by the 113 mm owner-measured rod; rod/swingarm bolt E from '
                      'the photos; C, B by lever kinematics; A slid along the shock line so the 454 mm shock tops out at '
                      f'-{SAG_STATIC:.0f} mm wheel. Static length {L_STATIC:.1f} mm',
-    'crank': f'photo cam-cover top minus {h_crank_to_cover} m along a 3 deg forward-tilted cylinder axis',
+    'crank': f'CGI fit (geom_engine.py, 2026-12-17): {tilt} deg tilt, crank one deck height below the head/cylinder joint; '
+             f'was photo cam-cover top minus {h_crank_to_cover} m along a 3 deg axis',
 }
 
 # ==============================================================================================
@@ -1605,8 +1612,9 @@ DECISIONS = {
          '2026-12-16 (see new-9): frame points from the sketch scaled by the owner 113 mm rod, rod/swingarm bolt from the photos, '
          'lever by kinematics, upper eye slid along the shock line so the 454 mm shock tops out at -20 mm wheel',
          'keys': ['chassis:chassis.shock.eye_upper', 'chassis:chassis.shock.eye_lower'], 'verified': False},
-        {'id': 'new-4', 'topic': 'crank centre: sheet (0.82,0.40) vs this pass', 'chosen': 'cylinder-axis construction from the photo '
-         'head top, tilt 3 +/-5 deg (both inside +/-0.03)', 'keys': ['chassis:engine.crank_centre', 'chassis:engine.cyl_tilt_deg'], 'verified': False},
+        {'id': 'new-4', 'topic': 'crank centre: sheet (0.82,0.40) vs this pass', 'chosen': 'superseded 2026-12-17 (task '
+         'dr-engine-exterior): CGI fit 16 +/-1 deg, crank (0.7909, 0.4293) +/-0.010 (geom_engine.py); the first pass (photo head '
+         'top, tilt 3 +/-5) was 47 mm off, outside its +/-0.03', 'keys': ['chassis:engine.crank_centre', 'chassis:engine.cyl_tilt_deg'], 'verified': False},
         {'id': 'new-5', 'topic': 'fuel tank 13.0 L (SM, OM) vs 12.0 L (California E-33; BR2026 all US 2026)', 'chosen': '13.0 L for '
          'BW2; 12.0 L as a market variant', 'keys': ['intake_fuel:fuel.tank.capacity'], 'verified': True},
         {'id': 'new-6', 'topic': 'chain centre distance 642.7 (approximate formula) vs exact', 'chosen': f'exact {C_exact:.1f} taut / '

@@ -178,7 +178,9 @@ def pedal_master_cylinder(*, body_d, bore, body_len, rod_len, screw_y, screw_x, 
     body = cyl_between((0, yb, 0), (0, -4.0, 0), r) + cyl_between((0, -4.0, 0), (0, 0, 0), r - 3.0)
     # mounting ear: plate from the body to beyond the screws, inboard half
     y_hi, y_lo = max(screw_y) + 9.0, min(screw_y) - 9.0
-    ear = _slab(0.0, screw_x + 8.0, y_lo, y_hi, -r, -r + flange_t)
+    # (starts 7 mm off the axis: where the ear runs past the body's lower end its inner edge stays clear of the
+    # bore band the B3 check measures, r < 6.9)
+    ear = _slab(7.0, screw_x + 8.0, y_lo, y_hi, -r, -r + flange_t)
     body = body + ear
     for y in screw_y:
         body = body - cyl_z(3.2, -r - 1, -r + flange_t + 1, screw_x, y)
@@ -197,9 +199,10 @@ def pedal_master_cylinder(*, body_d, bore, body_len, rod_len, screw_y, screw_x, 
     parts["push_rod"] = cyl_between((0, yb + 5.0, 0), (0, y_rod_end + 12.0, 0), 4.0)
     # yoke: clevis block with a slot (pedal arm) and a cross hole along Z for the pin
     yk = _slab(-8.0, 8.0, y_rod_end - 9.0, y_rod_end + 13.0, -10.0, 10.0)
-    yk = yk - _slab(-9.0, 9.0, y_rod_end - 10.0, y_rod_end + 3.0, -4.5, 4.5)
+    # slot deep enough for the pedal's rear-arm eye (OD 12 about the pin -> +6 mm, +1 mm clearance)
+    yk = yk - _slab(-9.0, 9.0, y_rod_end - 10.0, y_rod_end + 7.0, -4.5, 4.5)
     yk = yk - cyl_z(4.2, -11.0, 11.0, 0.0, y_rod_end)
-    yk = yk - cyl_between((0, y_rod_end + 4.0, 0), (0, y_rod_end + 14.0, 0), 4.0)
+    yk = yk - cyl_between((0, y_rod_end + 7.5, 0), (0, y_rod_end + 14.0, 0), 4.0)
     parts["yoke"] = yk
     hexn = bd.extrude(bd.RegularPolygon(6.0, 6, major_radius=False), amount=6.5)
     nut = bd.Rot(-90, 0, 0) * hexn - cyl_between((0, -1, 0), (0, 8, 0), 4.0)     # hex prism along +Y, y 0..6.5

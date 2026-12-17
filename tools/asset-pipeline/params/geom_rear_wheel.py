@@ -196,19 +196,39 @@ def params():
     })
     # ------------------------------------------------------------------ master cylinder (558A): on the frame, below the swingarm pivot
     P.update({
-        "geom.brake.rear.mc.top": E([417.0, 470.0, 118.0], [20.0, 20.0, 25.0], "photo", "outlet (top) end of the inclined silver MC body: "
-                                    "px (884, 955); z not visible (inboard of the right footpeg 170, outboard of the frame)"),
-        "geom.brake.rear.mc.bottom": E([462.0, 388.0, 118.0], [20.0, 20.0, 25.0], "photo", "pushrod (bottom) end of the MC body: px (925, 1030)"),
-        "geom.brake.rear.mc.clevis": E([487.0, 335.0, 118.0], [15.0, 15.0, 25.0], "photo", "yoke pin (pedal connection): px (948, 1078)"),
+        # 2026-12-17 (dr-chassis-fixes): MC, clevis and screws re-read on the 019 / gy8 side CGIs (gamma-lifted 4-5x
+        # zooms, 10 px grid).  Axle-registered WITHOUT the pinhole correction, i.e. in the same convention as the
+        # frame hard points the MC hangs on (geom.footrest.bracket_bolts, _geom_frame.json): the MC is carried by the
+        # black RH footrest-bracket extension (415A-1), so its offsets to the bracket bolts are what must be right.
+        # The pinhole model (refs/dr650se_chassis_keypoints.json 'perspective') would move the whole group by about
+        # (+5, +11) mm (z ~0.14 m); listed as an open item in the frame meta.
+        # z: the MC ear (rear_caliper.pedal_master_cylinder, inner face = body axis - r) sits flat on the bracket's
+        # MC pad, whose outer face is the bracket arm's outer face (frame layout z_eye_out = z_out 111.25 + bush
+        # 19 = 130.25): axis z = 130.25 + body_d / 2.  The old z 118 put the body 7 mm and the screws 14 mm into
+        # the swingarm arm (outer face z 111-114 within 160 mm of the pivot).
+        "geom.brake.rear.mc.top": E([417.3, 470.5, 143.25], [15.0, 15.0, 4.0], "photo", "outlet (top) end of the inclined silver MC "
+                                    "body: px (884, 955); z = footrest-bracket MC pad outer face 130.25 (frame layout "
+                                    "z_eye_out) + body radius 13"),
+        "geom.brake.rear.mc.bottom": E([462.3, 388.3, 143.25], [15.0, 15.0, 4.0], "photo", "pushrod (bottom) end of the MC body: "
+                                       "px (925, 1030); z as mc.top"),
+        "geom.brake.rear.mc.clevis": E([488.6, 330.3, 143.25], [10.0, 10.0, 4.0], "photo", "yoke pin (pedal rod-arm eye): px (949, "
+                                       "1083) = centre of the silver yoke eye on the 019 CGI; the model puts the pin on the "
+                                       "body axis at this point's axial station (4.8 mm off the axis in the image)"),
         "geom.brake.rear.mc.body_d": E(26.0, 4.0, "EST", "MC body OD (bore 12.7 + walls)"),
         "geom.brake.rear.mc.flange_w": E(38.0, 6.0, "fiche", "mounting flange width (two 6x16 screws, 558A ref 10)"),
-        "geom.brake.rear.mc.screw_pitch": E(43.0, 6.0, "photo", "distance between the two mounting screws along the body axis "
-                                            "(screw heads at px (906, 970) and (927, 1003))"),
-        "geom.brake.rear.mc.screw_from_top": E(26.0, 6.0, "photo", "upper mounting screw below the outlet end, along the axis"),
-        "geom.brake.rear.mc.screw_off": E(18.0, 5.0, "photo", "screws ahead of the body axis (photo 13 mm; kept outside the "
-                                          "13 mm body radius)"),
-        "geom.brake.rear.reservoir.centre": E([418.0, 623.0, 125.0], [25.0, 25.0, 25.0], "photo", "reservoir (558A ref 14) behind the "
-                                              "right frame cover: coloured cap at px (885, 815)"),
+        "geom.brake.rear.mc.screw_pitch": E(49.4, 4.0, "photo", "distance between the two mounting screws along the body axis: "
+                                            "socket centroids px (908.5, 969.5) and (933, 1007.5) (dark hex sockets, 019 + gy8 "
+                                            "CGIs) = 45.2 px = 49.5 mm, 49.4 along the axis (the earlier 43 read the washer "
+                                            "rims)"),
+        "geom.brake.rear.mc.screw_from_top": E(26.8, 4.0, "photo", "upper mounting screw below the outlet end, along the axis "
+                                               "(socket px (908.5, 969.5))"),
+        "geom.brake.rear.mc.screw_off": E(18.0, 4.0, "photo", "screws ahead of the body axis: 15.9 / 19.5 mm read (the screw "
+                                          "line is 4 deg off the body axis); 18 keeps the heads outside the 13 mm body radius"),
+        "geom.brake.rear.reservoir.centre": E([418.2, 623.8, 105.0], [25.0, 25.0, 6.0], "photo", "reservoir (558A ref 14) behind the "
+                                              "right frame cover: coloured cap at px (885, 815); z: the mounting lug (bolt 18, "
+                                              "lug faces centre z -3 / +3, rear_caliper.reservoir) bolts to a tab welded on the "
+                                              "RH seat stay whose outer face is flush with the stay's outer surface (stay axis "
+                                              "z 91.2 + r 11 = 102.2 at the lug, _geom_frame.json) -> centre z = 102 + 3"),
         "geom.brake.rear.reservoir.d": E(36.0, 6.0, "fiche", "reservoir body diameter"),
         "geom.brake.rear.reservoir.h": E(48.0, 8.0, "fiche", "reservoir body height (without cap)"),
         "geom.brake.rear.hose_guide.x": E([170.0, 330.0], 40.0, "photo", "hose guides (558A ref 25) along the right swingarm arm top, "

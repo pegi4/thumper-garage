@@ -43,6 +43,23 @@ def _visible_bounds():
     return lo, hi
 
 
+def _cycles_gpu():
+    """Enable the NVIDIA GPU for Cycles (OptiX, else CUDA). Returns the scene device to use."""
+    try:
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for kind in ("OPTIX", "CUDA"):
+            prefs.compute_device_type = kind
+            prefs.get_devices()
+            devs = [d for d in prefs.devices if d.type == kind]
+            if devs:
+                for d in prefs.devices:
+                    d.use = d.type == kind
+                return "GPU"
+    except Exception as e:  # noqa: BLE001
+        print(f"[render] no Cycles GPU ({e}); using CPU")
+    return "CPU"
+
+
 def _set_engine(engine, samples, light="STUDIO"):
     sc = bpy.context.scene
     if engine == "WORKBENCH":
@@ -57,7 +74,7 @@ def _set_engine(engine, samples, light="STUDIO"):
         sc.eevee.taa_render_samples = samples
     elif engine == "CYCLES":
         sc.render.engine = "CYCLES"
-        sc.cycles.device = "CPU"
+        sc.cycles.device = _cycles_gpu()   # RTX 2080 SUPER via OptiX/CUDA; CPU only if no GPU
         sc.cycles.samples = samples
     else:
         raise ValueError(engine)

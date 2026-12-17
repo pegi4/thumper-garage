@@ -123,6 +123,13 @@ DECODE = ("Suzuki standard-part number decoded (no size in the catalogue name): 
 CFG = {
     "bike": "dr650se", "maker": "suzuki", "assembly": "rear_wheel",
     "glb": "public/models/dr650se_rear_wheel.glb",
+    # swingarm arm inner face z = 97.6 - 0.0375 x (axle frame, mm; swingarm_shock GLB) - 0.3 clearance - 0.8 (the
+    # retainer clip's lip): the caliper bracket is thinned to it where it runs beside the arm
+    # (rear_wheel_build._caliper; FR3 2026-12-17)
+    "bracket_arm_inner_z": [96.5, -0.0375],
+    # left spacer outer face: left arm inner face at the axle 97.6 (swingarm_shock GLB, vs the shared nominal
+    # swingarm.inner_lat 98) - 0.3
+    "spacer_l_outer_z": 97.3,
     "roles": {
         "axle": "chassis.rear_axle", "pivot": "chassis.swingarm.pivot", "chain_line": "drive.chain_line_z_mm",
         "sprocket.teeth": "drive.sprocket.rear.teeth", "sprocket.centre_bore": "drive.sprocket.rear.centre_bore",

@@ -65,16 +65,16 @@ export const geometry = {
 
 export const engineParams = {
   "crankCenter": [
-    0.837,
-    0.418,
+    0.7909,
+    0.4293,
     0.0
   ],
   "cylinderAxis": [
-    0.05234,
-    0.99863,
+    0.27564,
+    0.96126,
     0.0
   ],
-  "cylinderTiltDeg": 3.0,
+  "cylinderTiltDeg": 16.0,
   "bore": 0.1,
   "stroke": 0.082,
   "rodLength": 0.136,
@@ -394,35 +394,38 @@ export const provenance = {
     "crankCenter": {
       "param": "chassis:engine.crank_centre",
       "tag": "estimated",
-      "tol": 0.03,
+      "tol": 0.01,
       "verified": false,
       "source": "derived",
       "ids": [
-        "dim:geometry.cylinder_head_top.estimated",
+        "geo:_geom_engine_exterior.json#geom.engine.crank_fit",
         "dim:engine.stroke",
         "fu:engine.piston.compression_height",
-        "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+        "cgi:@px(1210..1360,740..850)",
+        "geo:_geom_engine_exterior.json#geom.engine.tilt_deg"
       ],
       "space": "bike root (= engine group space when the engine group is untransformed)"
     },
     "cylinderAxis": {
       "param": "chassis:engine.cylinder_axis",
       "tag": "estimated",
-      "tol": 0.09,
+      "tol": 0.0175,
       "verified": false,
       "source": "derived",
       "ids": [
-        "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+        "cgi:@px(1210..1360,740..850)",
+        "geo:_geom_engine_exterior.json#geom.engine.tilt_deg"
       ]
     },
     "cylinderTiltDeg": {
       "param": "chassis:engine.cyl_tilt_deg",
       "tag": "estimated",
-      "tol": 5.0,
+      "tol": 1.0,
       "verified": false,
-      "source": "BR2026-photo",
+      "source": "derived",
       "ids": [
-        "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+        "cgi:@px(1210..1360,740..850)",
+        "geo:_geom_engine_exterior.json#geom.engine.tilt_deg"
       ]
     },
     "bore": {

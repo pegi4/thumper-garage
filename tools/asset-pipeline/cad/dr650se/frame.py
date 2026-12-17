@@ -231,12 +231,37 @@ def build(out_dir):
     # pivot and behind it; stepped in to the lower frame width (outer face z_out) elsewhere (FT.zoned_plate)
     with pv.part("frame"):
         wz_r = mm("geom.frame.pivot_plate.wide_zone_r")
-    wide_zone = FT.lobe_face([(P[0], P[1]), (P[0] - 400.0, P[1])], wz_r)
+    # the wide zone also covers a lobe behind-below the pivot: the swingarm's chain buffer (FIG.543A, swingarm_shock
+    # package) wraps the left arm down to y ~388 at x <= 515 and would cut through the narrow (inboard) plate there
+    # (FR3 2026-12-17); the plate stands outboard of the swingarm wherever the swingarm / buffer pass
+    WZ_LOW = (P[0] - wz_r, P[1] - 25.0)
+    wz_lobes = [(P[0], P[1]), (P[0] - 400.0, P[1]), WZ_LOW]
+    pv.uses["frame"]["geom.frame.pivot_plate.wide_zone_low"] = {
+        "key": "geom.frame.pivot_plate.wide_zone_low", "tag": "estimated", "tol": 10.0, "unit": "mm",
+        "v": [round(WZ_LOW[0], 1), round(WZ_LOW[1], 1)],
+        "src": "extra lobe (r = wide_zone_r) of the pivot-plate wide zone behind-below the pivot, so the plate's "
+               "inner face clears the chain buffer's lower flange (swingarm_shock GLB, y >= 388 at x <= 515)"}
+    wide_zone = FT.lobe_face(wz_lobes, wz_r)
     x_j0 = P[0] + wz_r                             # front of the wide zone (manifest layout)
     x_j1 = x_j0 + plate_t
 
+    def _seg_d(px_, py_, a, b):
+        ax_, ay_ = b[0] - a[0], b[1] - a[1]
+        t = max(0.0, min(1.0, ((px_ - a[0]) * ax_ + (py_ - a[1]) * ay_) / (ax_ * ax_ + ay_ * ay_)))
+        return math.hypot(px_ - a[0] - t * ax_, py_ - a[1] - t * ay_)
+
+    def _in_tri(px_, py_, a, b, c):
+        def cr(o, p_, q):
+            return (p_[0] - o[0]) * (q[1] - o[1]) - (p_[1] - o[1]) * (q[0] - o[0])
+        d1, d2, d3 = cr(a, b, (px_, py_)), cr(b, c, (px_, py_)), cr(c, a, (px_, py_))
+        return (d1 >= 0 and d2 >= 0 and d3 >= 0) or (d1 <= 0 and d2 <= 0 and d3 <= 0)
+
     def in_wide(x, y):
-        return math.hypot(x - P[0], y - P[1]) <= wz_r + plate_t or (x <= P[0] and abs(y - P[1]) <= wz_r + plate_t)
+        """inside the wide zone (hull of wz_lobes, radius wz_r) grown by plate_t"""
+        a, b, c = wz_lobes
+        if _in_tri(x, y, a, b, c):
+            return True
+        return min(_seg_d(x, y, a, b), _seg_d(x, y, b, c), _seg_d(x, y, c, a)) <= wz_r + plate_t
 
     def plate_outer(x, y):
         """|z| of the pivot-plate outer face at side-view point (x, y)."""
@@ -517,11 +542,46 @@ def build(out_dir):
                         "size": (18.0, 4.0, (SRF[2] - 3.0) - (z_ear - 6.0))})
         holes.append((f"tool_bolt_{k}", (x, ys + 11.0, z_ear), (x, ys + 5.0, z_ear), 6.0 + HOLE))
 
+    # ============================================================ rear brake reservoir tab (RH seat stay)
+    # The remote reservoir (558A-14, rear_wheel package node brake_reservoir_rear) is bolted (558A-18, M6x16) by its
+    # forward lug to the frame; the fiche shows no separate bracket in 558A, so the lug lands on a tab welded to
+    # the RH seat stay (401A frame, alias).  Tab: 5 mm plate under the lug (lug inner face = reservoir centre z -
+    # 3, params/geom_rear_wheel.py), lobe strip from the bolt down to the stay, bolt tapped M6.
+    with pv.part("frame"):
+        RSC = mm("geom.brake.rear.reservoir.centre")
+        rs_d, rs_h = mm("geom.brake.rear.reservoir.d"), mm("geom.brake.rear.reservoir.h")
+    rs_bolt = (RSC[0] + rs_d / 2.0 + 7.0, RSC[1] + rs_h / 2.0 - 12.0)       # rear_caliper.reservoir lug bolt (local r+7, h/2-12)
+    z_rt1 = RSC[2] - 3.0
+    z_rt0 = z_rt1 - 5.0
+    x_rt = rs_bolt[0] + 3.0
+    members.append({"name": "reservoir_tab", "kind": "lobes", "r": 6.5,
+                    "lobes": [rs_bolt, (x_rt, y_ss(x_rt))], "z0": z_rt0, "z1": z_rt1})
+    holes.append(("reservoir_bolt", (rs_bolt[0], rs_bolt[1], z_rt1 + 1.0), (rs_bolt[0], rs_bolt[1], z_rt0 - 1.0), 6.0 + 0.2))
+    pv.uses["frame"]["geom.frame.reservoir_tab"] = {
+        "key": "geom.frame.reservoir_tab", "tag": "estimated", "tol": 10.0, "unit": "mm",
+        "v": [round(rs_bolt[0], 1), round(rs_bolt[1], 1), round(z_rt0, 2), round(z_rt1, 2)],
+        "src": "tab welded to the RH seat stay under the rear-brake reservoir lug: bolt = geom.brake.rear.reservoir."
+               "centre + (d/2 + 7, h/2 - 12) (lug of rear_caliper.reservoir), outer face = centre z - 3"}
+
     # ============================================================ fuse the frame body
     named = FT.build_members(members)
     cut = []
     for nm, p0, p1, d in holes:
         cut.append((nm, FT.cyl(p0, p1, d)))
+    # chain-buffer relief (left pivot plate, inner face): the swingarm's chain buffer (FIG.543A, swingarm_shock
+    # package) runs over the left arm's pivot end and stands up to 4.6 mm proud of the plate's inner face
+    # (|z| 112-117.6 at r 20-100 from the pivot, FR3 2026-12-17).  Recess 5 mm deep in the plate behind the
+    # pivot, outside the washer seat (r 17) and the pivot boss (r 20): r 20-95, |z| 112.5-118 (plate 113-121.5,
+    # 3.5 mm left)
+    _ann = FT.cyl((P[0], P[1], -118.0), (P[0], P[1], -z_piv_in + 0.5), 2 * 95.0) - \
+        FT.cyl((P[0], P[1], -119.0), (P[0], P[1], -z_piv_in + 1.5), 2 * 20.0)
+    _ann = _ann & FT.box((P[0] - 8.0 - 60.0, P[1], (-118.0 - z_piv_in + 0.5) / 2.0), (120.0, 200.0, 6.5))
+    cut.append(("chain_buffer_relief_l", _ann))
+    pv.uses["frame"]["geom.frame.chain_buffer_relief"] = {
+        "key": "geom.frame.chain_buffer_relief", "tag": "estimated", "tol": 1.0, "unit": "mm",
+        "v": {"r": [20.0, 95.0], "z": [-118.0, -112.5], "x_max": round(P[0] - 8.0, 1)},
+        "src": "clearance recess for the swingarm chain buffer on the left pivot plate inner face (measured from "
+               "the swingarm_shock GLB: buffer |z| up to 117.6 at r 90-100; >= 0.4 mm)"}
     # head-tube bore + bearing cups
     hb0, hb1 = on_axis(t_bot - 2), on_axis(t_top + 2)
     cut.append(("head_bore", FT.cyl(hb0, hb1, brg_D - 6.0)))
@@ -705,6 +765,7 @@ def build(out_dir):
     with pv.part("footrest_bracket_r"):
         PEG = mm("footrest.position_r")
         mm("rider.footpeg")
+        FPV = mm("geom.footrest.pivot")
         drop = mm("geom.footrest.peg_centre_y_drop")
         peg_len, peg_w, peg_h = mm("geom.footrest.peg.length"), mm("geom.footrest.peg.width"), mm("geom.footrest.peg.height")
         bush_boss = mm("geom.footrest.bush.boss_od")
@@ -716,7 +777,11 @@ def build(out_dir):
     z_eye_out = z_out + float(bush["L"])
     pin_d = 10.0
     knuckle_od = 18.0
-    pin_y = PEG[1] + drop
+    # pin x / y from the CGI (geom.footrest.pivot: the peg is deployed in the side CGIs, pin above the bracket
+    # bolts); footrest.position_r / rider.footpeg x / y conflict with it (meta.conflicts in geom_frame.py), their z
+    # (peg centre, lateral) is kept
+    PEG = [FPV[0], FPV[1] - drop, PEG[2]]
+    pin_y = FPV[1]
     ear_t = 6.0
     ear_r = 10.0
     # peg pin: inner end of the peg (footrest.position_r z - length / 2) but never inboard of the bracket's
@@ -735,19 +800,63 @@ def build(out_dir):
         "src": "max(footrest.position_r z - geom.footrest.peg.length / 2, bracket eye outer face + knuckle radius + 0.5): "
                f"peg centre z = {pin_z + peg_len / 2.0:.1f} mm (footrest.position_r z {PEG[2]:.0f} +- 25)"}
     with pv.part("footrest_bracket_r"):
+        MCT_, MCB_ = mm("geom.brake.rear.mc.top"), mm("geom.brake.rear.mc.bottom")
+        mc_r = mm("geom.brake.rear.mc.body_d") / 2.0
+        s_pitch, s_top, s_off = mm("geom.brake.rear.mc.screw_pitch"), mm("geom.brake.rear.mc.screw_from_top"), \
+            mm("geom.brake.rear.mc.screw_off")
+        raw("geom.frame.rear_lower_plate.bolts")
+    # rear master cylinder mounting arm (2026-12-17): the 019 / gy8 side CGIs show the MC outboard of the swingarm,
+    # its ear screwed (558A-10, 2x M6x16 from outboard) to a black arm rising from the RH footrest bracket past the
+    # pedal pivot.  The arm is the bracket's arm plate (same z, outer face z_eye_out) extended as a lobe strip from
+    # the pedal-pivot lobe to the two screw bosses; screw positions = the rear_wheel package's MC frame
+    # (rear_wheel_build._master_cylinder: Y = unit(top - bottom), X = (Y1, -Y0); screw at top + s_off X - y Y).
+    # The MC ear (inboard face = MC axis z - body r) sits on the arm's outer face: geom.brake.rear.mc.* z is
+    # z_eye_out + r (params/geom_rear_wheel.py).
+    _yv = (MCT_[0] - MCB_[0], MCT_[1] - MCB_[1])
+    _yl = math.hypot(*_yv)
+    _Y = (_yv[0] / _yl, _yv[1] / _yl)
+    _X = (_Y[1], -_Y[0])
+    mc_screws = [(MCT_[0] + s_off * _X[0] - yy * _Y[0], MCT_[1] + s_off * _X[1] - yy * _Y[1]) for yy in (s_top, s_top + s_pitch)]
+    if abs(MCT_[2] - mc_r - z_eye_out) > 0.3:
+        raise ValueError(f"MC ear face z {MCT_[2] - mc_r:.2f} != footrest bracket outer face {z_eye_out:.2f}")
+    pv.uses["footrest_bracket_r"]["geom.footrest.mc_arm"] = {
+        "key": "geom.footrest.mc_arm", "tag": "estimated", "tol": 8.0, "unit": "mm",
+        "v": [[round(a, 1) for a in p_] for p_ in mc_screws],
+        "src": "MC mounting arm of the RH footrest bracket (415A ref 1): lobe strip pedal pivot -> 558A-10 screw bosses "
+               "(r 11, M6 tapped), at the bracket arm plate z; CGI 019 / gy8 side views (black plate behind the MC)"}
+    # pedal return spring (407A-7) geometry, shared by the bracket (post lobe) and the spring below: the spring
+    # pulls the pedal's rear lever down (= pedal pad up, brake released); it hooks on the lever's underside 45 %
+    # of the way from the pivot to the MC yoke pin and on a post straight below it on a lobe of the bracket plate
+    with pv.part("footrest_bracket_r"):
         MCC_ = mm("geom.brake.rear.mc.clevis")
+    _st = (MCC_[0] - MCT_[0]) * _Y[0] + (MCC_[1] - MCT_[1]) * _Y[1]
+    pin_mc = (MCT_[0] + _st * _Y[0], MCT_[1] + _st * _Y[1])          # MC yoke pin: on the MC axis at the clevis station
+    rod = (pin_mc[0] - PDL[0], pin_mc[1] - PDL[1])
+    rod_t = 8.6
+    _rl = math.hypot(*rod)
+    _dn = (rod[1] / _rl, -rod[0] / _rl) if rod[0] < 0 else (-rod[1] / _rl, rod[0] / _rl)   # lever normal pointing down
+    if _dn[1] > 0:
+        _dn = (-_dn[0], -_dn[1])
+    SPRING_HOOK = (PDL[0] + 0.45 * rod[0] + _dn[0] * (rod_t / 2.0 + 0.1), PDL[1] + 0.45 * rod[1] + _dn[1] * (rod_t / 2.0 + 0.1))
+    SPRING_POST = (SPRING_HOOK[0], SPRING_HOOK[1] - 24.0)
     for s, sd, it in ((1, "r", FR + "1"), (-1, "l", FR + "2")):
-        extra = [(PDL[0], PDL[1])] if s > 0 else []
+        extra = [(PDL[0], PDL[1]), SPRING_POST] if s > 0 else []
         sh = FF.footrest_bracket(eyes=FRB, eye_od=bush_boss, bush_od=float(bush["D"]) + GAP, z_in=z_out, z_out=z_eye_out,
                                  arm_t=8.0, pivot=(PEG[0], pin_y, s * pin_z), ear_gap=peg_w + 1.0, ear_t=ear_t, ear_r=ear_r,
                                  pin_hole=pin_d + HOLE, extra_lobes=extra, side=s)
-        if s > 0:                                                # relief for the rear brake master-cylinder clevis
-            sh = sh - FT.cyl((MCC_[0], MCC_[1], z_out - 5.0), (MCC_[0], MCC_[1], z_eye_out + 5.0), 32.0)
-            # and for the rear-lower engine bolt head (on PLATE,ENG MTG,REAR RH)
+        if s > 0:                                                # master-cylinder arm (see above)
+            sh = sh + FT.lobe_plate([(PDL[0], PDL[1])] + mc_screws, 11.0, z_eye_out - 8.0, z_eye_out)
+            for (x_, y_) in mc_screws:                           # M6 tapped (thread modelled at the major d + 0.2)
+                sh = sh - FT.cyl((x_, y_, z_eye_out - 9.0), (x_, y_, z_eye_out + 1.0), 6.0 + 0.2)
+            # relief for the rear-lower engine bolt end (on PLATE,ENG MTG,REAR RH)
             sh = sh - FT.cyl((RL[0], RL[1], z_out - 5.0), (RL[0], RL[1], z_eye_out + 5.0), 26.0)
-            # post for the brake-pedal return spring (407A-7), up to the pedal's rod-arm level (see brake pedal)
-            sh = sh + FT.cyl((FRB[0][0] - 12.0, FRB[0][1] + 12.0, z_eye_out - 1.0),
-                             (FRB[0][0] - 12.0, FRB[0][1] + 12.0, pin_z - 4.5 - 0.75 + 4.0), 5.0)
+        # pocket on the inner face over the rear engine-plate bolt heads (8 mm, head top z_out + plate + head)
+        for (x_, y_) in (RPB if s > 0 else []):          # (engine plate + bolts: right side only)
+            sh = sh - FT.cyl((x_, y_, s * (z_out - 1.0)), (x_, y_, s * (z_eye_out - 8.0 + 3.0)), 22.0)
+        if s > 0:
+            # post for the brake-pedal return spring (407A-7), up to the pedal's rod-lever level (MC axis z)
+            sh = sh + FT.cyl((SPRING_POST[0], SPRING_POST[1], z_eye_out - 1.0),
+                             (SPRING_POST[0], SPRING_POST[1], MCT_[2] + 4.0), 5.0)
         if s > 0:                                                # brake-pedal shaft (pedal retained by washer + cotter pin)
             sh = sh + FT.cyl((PDL[0], PDL[1], z_eye_out - 1.0), (PDL[0], PDL[1], z_eye_out + 18.0 + 2.3 + 6.0),
                              mm("geom.pedal.shaft_d"))
@@ -915,25 +1024,38 @@ def build(out_dir):
         below = mm("controls.brake_pedal.top_below_peg")
         raw("controls.brake_pedal.side")
         MCC = mm("geom.brake.rear.mc.clevis")
+        mm("geom.brake.rear.mc.top"), mm("geom.brake.rear.mc.bottom")
+        mm("geom.footrest.pivot")
     pad = (36.0, 14.0, 40.0)
     peg_top = (pin_y - drop) + peg_h / 2.0                 # peg body centre + half height
     tip_y = pv.derived("geom.pedal.tip_y", peg_top - below - pad[1] / 2.0,
-                       ["footrest.position_r", "geom.footrest.peg.height", "controls.brake_pedal.top_below_peg"],
+                       ["footrest.position_r", "geom.footrest.pivot", "geom.footrest.peg.height",
+                        "controls.brake_pedal.top_below_peg"],
                        "peg top - top_below_peg - pad height / 2", tol=6.0)
     pb0, pb1 = z_eye_out + GAP, z_eye_out + 18.0
-    rod = (MCC[0] - PDL[0], MCC[1] - PDL[1])
-    # rod arm: drops from the boss to a level run inboard of the right peg body (peg starts at the pin axis,
-    # pin_z) and ends in a 9 mm eye at the master-cylinder clevis (geom.brake.rear.mc.clevis x/y), outboard of
-    # the rear_wheel package's yoke stack (z <= 129.6 in its GLB: yoke 128 + washer 1.6)
-    # the run passes under the bracket's front peg ear (ear bottom = pin_y - 1.4 ear_r - ear_r)
-    rod_t, rod_w = 9.0, 9.0
-    ez = pin_z - rod_t / 2.0 - 0.75
-    y_run = pin_y - 2.4 * ear_r - rod_t / 2.0 - 1.0
+    zc_b = (pb0 + pb1) / 2.0
+    # rear (rod) arm: from the boss straight back to the master-cylinder yoke pin.  The pin is on the MC axis at
+    # the clevis station (rear_wheel_build._master_cylinder), z = MC axis z; the eye (OD 12, 8.6 wide, bore 8.4
+    # for the 8 mm yoke pin) sits in the yoke slot (9 wide, rear_caliper.pedal_master_cylinder).
+    rod_w = rod_t
+    ez = MCT_[2]
+    pv.uses["brake_pedal"]["geom.pedal.rod_arm"] = {
+        "key": "geom.pedal.rod_arm", "tag": "estimated", "tol": 6.0, "unit": "mm",
+        "v": [round(rod[0], 1), round(rod[1], 1), round(ez, 2)],
+        "src": "pedal pivot (geom.pedal.pivot) -> MC yoke pin (geom.brake.rear.mc.clevis projected on the MC axis); "
+               "CGI: the pedal's rear lever ends in the MC yoke (019 / gy8 side views)"}
+    rod_mid = [(PDL[0] + rod[0] * 0.5, PDL[1] + rod[1] * 0.5, ez)]
+    # front arm: drops forward from the boss, runs under the peg clevis (ear bottom pin_y - 2.4 ear_r) and the
+    # peg body, then rises outboard to the pad ahead of the peg (CGI: pedal pad px 1142-1168 ahead of the peg)
+    arm_t = 12.0
+    y_run = min(pin_y - 2.4 * ear_r, peg_top - peg_h) - arm_t / 2.0 - 2.0
     x_ear_f = PEG[0] + (peg_w + 1.0) / 2.0 + ear_t           # front ear's front face
-    run = [(x_ear_f + 6.0, y_run, ez), (PEG[0] + (peg_w + 1.0) / 2.0 - 6.0, y_run, ez)]
+    x_ear_r = PEG[0] - (peg_w + 1.0) / 2.0 - ear_t           # rear ear's rear face
+    run = [(x_ear_r - 4.0, y_run, zc_b), (x_ear_f + 6.0, y_run, zc_b)]
     sh = FF.brake_pedal(pivot=PDL, tip=(TIP[0], tip_y, TIP[2]), boss_od=26.0, boss_z0=pb0, boss_z1=pb1,
-                        bore=shaft + HOLE, arm_w=12.0, arm_t=12.0, pad=pad, rod_arm=rod,
-                        rod_path=(run, ez), rod_t=rod_t, rod_w=rod_w)
+                        bore=shaft + HOLE, arm_w=12.0, arm_t=arm_t, pad=pad, rod_arm=rod,
+                        rod_path=(rod_mid, ez), rod_t=rod_t, rod_w=rod_w, arm_path=run, arm_bends=[10.0, 20.0],
+                        eye_od=12.0, eye_bore=8.0 + 0.4)
     B.part("brake_pedal", sh, parent=None, material=MAT["pedal"], item=ST + "6", side="R", lod="exterior",
            group="controls", modelled="simplified", explode=(0.10, 0.0, 0.22), delay=0.05,
            extra={"pedalTopMm": round(tip_y + pad[1] / 2.0, 2), "pegTopMm": round(peg_top, 2)})
@@ -944,14 +1066,11 @@ def build(out_dir):
            parent=None, material=MAT["pin"], item=ST + "9", side="R", lod="detail", group="controls",
            explode=(0.0, 0.06, 0.30), delay=0.2)
     pv.uses["brake_pedal_spring"] = {"s": {"key": "fiche:407A-7", "tag": "estimated", "tol": 5.0,
-                                           "src": "SPRING 09443-11030 (pedal return): extension spring from the pedal "
-                                                  "lever to the footrest bracket"}}
-    sp_a = ((run[0][0] + run[1][0]) / 2.0, y_run - rod_t / 2.0 - 0.7, ez)          # under the rod arm's run
-    post = (FRB[0][0] - 12.0, FRB[0][1] + 12.0)                    # spring post on the RH bracket arm (z_eye_out up)
-    post_top = ez + 4.0
-    d_ = (sp_a[0] - post[0], sp_a[1] - post[1])
-    n_ = math.hypot(*d_)
-    sp_b = (post[0] + d_[0] / n_ * 3.4, post[1] + d_[1] / n_ * 3.4, ez)          # hook leg on the post's side
+                                           "src": "SPRING 09443-11030 (pedal return): extension spring from the pedal's "
+                                                  "rear lever (underside) down to a post on the RH footrest bracket: "
+                                                  "pulls the lever down = pad up"}}
+    sp_a = (SPRING_HOOK[0], SPRING_HOOK[1], ez)
+    sp_b = (SPRING_POST[0], SPRING_POST[1] + 2.5 + 0.1, ez)                         # hook leg on the post's top side
     B.part("brake_pedal_spring", FF.extension_spring(sp_a, sp_b, 9.0, 1.3), parent=None, material=MAT["spring"],
            item=ST + "7", side="R", lod="detail", group="controls", modelled="simplified", explode=(0.0, -0.06, 0.24),
            delay=0.2)

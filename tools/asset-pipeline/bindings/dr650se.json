@@ -5,9 +5,9 @@
  "note": "Heuristic defaults for review by the bike modeller. Edit an entry and set \"locked\": true to keep it across re-runs (unlocked entries are regenerated). binding follows DATA-MODEL.md §4.7 / §9 $defs.binding; proposedNode is the suggested GLB node id (also given for alias / not-modelled rows).",
  "statusCounts": {
   "not-modelled": 11,
-  "alias": 15,
-  "full": 537,
-  "hidden": 298,
+  "alias": 28,
+  "full": 525,
+  "hidden": 297,
   "runtime": 24,
   "simplified": 79,
   "texture": 9
@@ -119,13 +119,24 @@
   "a_103a_cylinder_head__r1": {
    "binding": {
     "modelled": "full",
-    "parentNode": "cylinder_head",
+    "nodes": [
+     "cylinder_head",
+     "cylinder_head_cover"
+    ],
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "exterior",
+    "explode": [
+     0.08,
+     0.34,
+     0.0
+    ],
+    "explodeDelay": 0.2,
+    "qtyNote": "one catalogue unit modelled as several nodes (pieces of one casting / one per side)"
    },
-   "proposedNode": "cylinder_head"
+   "proposedNode": "cylinder_head",
+   "locked": true
   },
   "a_103a_cylinder_head__r2": {
    "binding": {
@@ -168,22 +179,29 @@
   "a_103a_cylinder_head__r4": {
    "binding": {
     "modelled": "full",
+    "nodes": [
+     "cam_housing_bolts_6x55_1",
+     "cam_housing_bolts_6x55_2",
+     "cam_housing_bolts_6x55_3",
+     "cam_housing_bolts_6x55_4"
+    ],
     "instancing": {
-     "mesh": "std_bolt_hex_m6x55",
+     "mesh": "cam_housing_bolts_6x55",
      "count": 4
     },
-    "nodes": [
-     "bolt_hex_m6x55_103a_1",
-     "bolt_hex_m6x55_103a_2",
-     "bolt_hex_m6x55_103a_3",
-     "bolt_hex_m6x55_103a_4"
-    ],
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.13,
+     0.58,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_hex_m6x55_103a"
+   "proposedNode": "cam_housing_bolts_6x55",
+   "locked": true
   },
   "a_103a_cylinder_head__r5": {
    "binding": {
@@ -232,85 +250,128 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_103a_1",
-     "bolt_103a_2",
-     "bolt_103a_3",
-     "bolt_103a_4"
+     "cam_housing_bolts_6x25_1",
+     "cam_housing_bolts_6x25_2",
+     "cam_housing_bolts_6x25_3",
+     "cam_housing_bolts_6x25_4"
     ],
+    "instancing": {
+     "mesh": "cam_housing_bolts_6x25",
+     "count": 4
+    },
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.13,
+     0.58,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_103a"
+   "proposedNode": "cam_housing_bolts_6x25",
+   "locked": true
   },
   "a_103a_cylinder_head__r9": {
    "binding": {
     "modelled": "full",
+    "nodes": [
+     "cam_housing_bolts_6x30_1",
+     "cam_housing_bolts_6x30_2"
+    ],
     "instancing": {
-     "mesh": "std_bolt_hex_01550_0630a",
+     "mesh": "cam_housing_bolts_6x30",
      "count": 2
     },
-    "nodes": [
-     "bolt_hex_01550_0630a_103a_1",
-     "bolt_hex_01550_0630a_103a_2"
-    ],
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.13,
+     0.58,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_hex_01550_0630a_103a"
+   "proposedNode": "cam_housing_bolts_6x30",
+   "locked": true
   },
   "a_103a_cylinder_head__r10": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "stud_bolt_103a_1",
-     "stud_bolt_103a_2"
+     "exhaust_studs_1",
+     "exhaust_studs_2"
     ],
+    "instancing": {
+     "mesh": "exhaust_studs",
+     "count": 2
+    },
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.22,
+     0.36,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "stud_bolt_103a"
+   "proposedNode": "exhaust_studs",
+   "locked": true
   },
   "a_103a_cylinder_head__r11": {
    "binding": {
     "modelled": "full",
+    "nodes": [
+     "head_bolts_6x115_1",
+     "head_bolts_6x115_2"
+    ],
     "instancing": {
-     "mesh": "std_bolt_hex_m6x115",
+     "mesh": "head_bolts_6x115",
      "count": 2
     },
-    "nodes": [
-     "bolt_hex_m6x115_103a_1",
-     "bolt_hex_m6x115_103a_2"
-    ],
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.13,
+     0.58,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_hex_m6x115_103a"
+   "proposedNode": "head_bolts_6x115",
+   "locked": true
   },
   "a_103a_cylinder_head__r12": {
    "binding": {
     "modelled": "full",
+    "nodes": [
+     "head_bolts_10x180_1",
+     "head_bolts_10x180_2"
+    ],
     "instancing": {
-     "mesh": "std_bolt_hex_m10x180",
+     "mesh": "head_bolts_10x180",
      "count": 2
     },
-    "nodes": [
-     "bolt_hex_m10x180_103a_1",
-     "bolt_hex_m10x180_103a_2"
-    ],
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "internal",
+    "explode": [
+     0.1,
+     0.6,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_hex_m10x180_103a"
+   "proposedNode": "head_bolts_10x180",
+   "locked": true
   },
   "a_103a_cylinder_head__r13": {
    "binding": {
@@ -329,50 +390,67 @@
   "a_103a_cylinder_head__r14": {
    "binding": {
     "modelled": "full",
-    "instancing": {
-     "mesh": "std_bolt_hex_09103_10179",
-     "count": 1
-    },
     "nodes": [
-     "bolt_hex_09103_10179_103a"
+     "head_bolt_10x190"
     ],
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "internal",
+    "explode": [
+     0.1,
+     0.6,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_hex_09103_10179_103a"
+   "proposedNode": "head_bolt_10x190",
+   "locked": true
   },
   "a_103a_cylinder_head__r15": {
    "binding": {
     "modelled": "full",
-    "instancing": {
-     "mesh": "std_bolt_hex_09103_10180",
-     "count": 1
-    },
     "nodes": [
-     "bolt_hex_09103_10180_103a"
+     "head_bolt_10x200"
     ],
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "internal",
+    "explode": [
+     0.1,
+     0.6,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_hex_09103_10180_103a"
+   "proposedNode": "head_bolt_10x200",
+   "locked": true
   },
   "a_103a_cylinder_head__r16": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "nut_103a_1",
-     "nut_103a_2"
+     "exhaust_nuts_1",
+     "exhaust_nuts_2"
     ],
+    "instancing": {
+     "mesh": "exhaust_nuts",
+     "count": 2
+    },
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.22,
+     0.36,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "nut_103a"
+   "proposedNode": "exhaust_nuts",
+   "locked": true
   },
   "a_103a_cylinder_head__r17": {
    "binding": {
@@ -394,15 +472,27 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "plug_103a_1",
-     "plug_103a_2"
+     "cam_housing_plugs_14_1",
+     "cam_housing_plugs_14_2"
     ],
+    "instancing": {
+     "mesh": "cam_housing_plugs_14",
+     "count": 2
+    },
+    "side": "R",
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.1,
+     0.48,
+     0.2
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "plug_103a"
+   "proposedNode": "cam_housing_plugs_14",
+   "locked": true
   },
   "a_103a_cylinder_head__r19": {
    "binding": {
@@ -422,74 +512,73 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "spark_plug_103a_1",
-     "spark_plug_103a_2"
+     "spark_plug_r",
+     "spark_plug_l"
     ],
+    "side": "LR",
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "exterior",
+    "explode": [
+     0.0,
+     0.12,
+     0.24
+    ],
+    "explodeDelay": 0.0,
+    "qtyNote": "one catalogue unit modelled as several nodes (pieces of one casting / one per side)"
    },
-   "proposedNode": "spark_plug_103a"
+   "proposedNode": "spark_plug_r",
+   "locked": true
   },
   "a_103a_cylinder_head__r20_2": {
    "binding": {
-    "modelled": "full",
-    "rigParent": "engine",
-    "params": "a_103a_cylinder_head",
-    "paintSlot": null,
-    "lod": "detail",
-    "nodes": [
-     "spark_plug_103a_1",
-     "spark_plug_103a_2"
-    ],
-    "qtyNote": "alternative (size) of a_103a_cylinder_head__r20_1 in group a_103a_cylinder_head__r20: shares its node(s); split if geometry differs"
+    "modelled": "alias",
+    "reason": "alternative spark plug (U31ESR-N): one plug type is modelled",
+    "aliasOf": "a_103a_cylinder_head__r20_1"
    },
-   "proposedNode": "spark_plug_103a"
+   "proposedNode": "spark_plug_103a",
+   "locked": true
   },
   "a_103a_cylinder_head__r20_3": {
    "binding": {
-    "modelled": "full",
-    "rigParent": "engine",
-    "params": "a_103a_cylinder_head",
-    "paintSlot": null,
-    "lod": "detail",
-    "nodes": [
-     "spark_plug_103a_1",
-     "spark_plug_103a_2"
-    ],
-    "qtyNote": "alternative (size) of a_103a_cylinder_head__r20_1 in group a_103a_cylinder_head__r20: shares its node(s); split if geometry differs"
+    "modelled": "alias",
+    "reason": "alternative spark plug (CR9E): one plug type is modelled",
+    "aliasOf": "a_103a_cylinder_head__r20_1"
    },
-   "proposedNode": "spark_plug_103a"
+   "proposedNode": "spark_plug_103a",
+   "locked": true
   },
   "a_103a_cylinder_head__r20_4": {
    "binding": {
-    "modelled": "full",
-    "rigParent": "engine",
-    "params": "a_103a_cylinder_head",
-    "paintSlot": null,
-    "lod": "detail",
-    "nodes": [
-     "spark_plug_103a_1",
-     "spark_plug_103a_2"
-    ],
-    "qtyNote": "alternative (size) of a_103a_cylinder_head__r20_1 in group a_103a_cylinder_head__r20: shares its node(s); split if geometry differs"
+    "modelled": "alias",
+    "reason": "alternative spark plug (U27ESR-N): one plug type is modelled",
+    "aliasOf": "a_103a_cylinder_head__r20_1"
    },
-   "proposedNode": "spark_plug_103a"
+   "proposedNode": "spark_plug_103a",
+   "locked": true
   },
   "a_103a_cylinder_head__r21": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "inspection_cap_1",
-     "inspection_cap_2"
+     "inspection_cap_ex",
+     "inspection_cap_in"
     ],
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "exterior",
+    "explode": [
+     0.18,
+     0.5,
+     0.0
+    ],
+    "explodeDelay": 0.0,
+    "qtyNote": "one catalogue unit modelled as several nodes (pieces of one casting / one per side)"
    },
-   "proposedNode": "inspection_cap"
+   "proposedNode": "inspection_cap_ex",
+   "locked": true
   },
   "a_103a_cylinder_head__r22": {
    "binding": {
@@ -509,30 +598,48 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_103a_r23_1",
-     "bolt_103a_r23_2",
-     "bolt_103a_r23_3",
-     "bolt_103a_r23_4"
+     "inspection_cap_bolts_1",
+     "inspection_cap_bolts_2",
+     "inspection_cap_bolts_3",
+     "inspection_cap_bolts_4"
     ],
+    "instancing": {
+     "mesh": "inspection_cap_bolts",
+     "count": 4
+    },
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.2,
+     0.56,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_103a_r23"
+   "proposedNode": "inspection_cap_bolts",
+   "locked": true
   },
   "a_103a_cylinder_head__r24": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "plug_103a_r24"
+     "cam_housing_plug_30"
     ],
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.12,
+     0.62,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "plug_103a_r24"
+   "proposedNode": "cam_housing_plug_30",
+   "locked": true
   },
   "a_103a_cylinder_head__r25": {
    "binding": {
@@ -543,9 +650,16 @@
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "exterior",
+    "explode": [
+     -0.18,
+     0.36,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "intake_pipe"
+   "proposedNode": "intake_pipe",
+   "locked": true
   },
   "a_103a_cylinder_head__r26": {
    "binding": {
@@ -567,67 +681,65 @@
   "a_103a_cylinder_head__r27": {
    "binding": {
     "modelled": "full",
+    "nodes": [
+     "intake_pipe_screws_1",
+     "intake_pipe_screws_2"
+    ],
     "instancing": {
-     "mesh": "std_screw_m6x16",
+     "mesh": "intake_pipe_screws",
      "count": 2
     },
-    "nodes": [
-     "screw_m6x16_103a_1",
-     "screw_m6x16_103a_2"
-    ],
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     -0.2,
+     0.4,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "screw_m6x16_103a"
+   "proposedNode": "intake_pipe_screws",
+   "locked": true
   },
   "a_103a_cylinder_head__r28": {
    "binding": {
     "modelled": "full",
-    "instancing": {
-     "mesh": "std_clip_09402_58208",
-     "count": 1
-    },
     "nodes": [
-     "clip_09402_58208_103a"
+     "intake_pipe_clamp"
     ],
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     -0.24,
+     0.38,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "clip_09402_58208_103a"
+   "proposedNode": "intake_pipe_clamp",
+   "locked": true
   },
   "a_103a_cylinder_head__r29": {
    "binding": {
-    "modelled": "full",
-    "instancing": {
-     "mesh": "std_bolt_hex_m8x53",
-     "count": 1
-    },
-    "nodes": [
-     "bolt_hex_m8x53_103a"
-    ],
-    "rigParent": "engine",
-    "params": "a_103a_cylinder_head",
-    "paintSlot": null,
-    "lod": "detail"
+    "modelled": "alias",
+    "reason": "BOLT (8X53) through the cam-housing head-hanger lug: the frame package already places 401A ref 7 BOLT (8X55) (qty 2) at this hole (engine_plate_upper_bolts_2) - duplicate fastener in the two fiches, open conflict (one of the two lengths is the real one)",
+    "aliasOf": "a_401a_frame__r7"
    },
-   "proposedNode": "bolt_hex_m8x53_103a"
+   "proposedNode": "bolt_hex_m8x53_103a",
+   "locked": true
   },
   "a_103a_cylinder_head__r30": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "nut_103a_r30"
-    ],
-    "rigParent": "engine",
-    "params": "a_103a_cylinder_head",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "alias",
+    "reason": "NUT on the head-hanger bolt: frame package 401A ref 8 nut at the same hole",
+    "aliasOf": "a_401a_frame__r8"
    },
-   "proposedNode": "nut_103a_r30"
+   "proposedNode": "nut_103a_r30",
+   "locked": true
   },
   "a_103a_cylinder_head__r31": {
    "binding": {
@@ -635,53 +747,92 @@
     "nodes": [
      "cylinder_head_rubber_pad"
     ],
+    "side": "R",
     "rigParent": "engine",
     "params": "a_103a_cylinder_head",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.2,
+     0.34,
+     0.16
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "cylinder_head_rubber_pad"
+   "proposedNode": "cylinder_head_rubber_pad",
+   "locked": true
   },
   "a_107a_cylinder__r1": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "cylinder_107a"
+     "cylinder"
     ],
     "rigParent": "engine",
     "params": "a_107a_cylinder",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "exterior",
+    "explode": [
+     0.05,
+     0.2,
+     0.0
+    ],
+    "explodeDelay": 0.3
    },
-   "proposedNode": "cylinder_107a"
+   "proposedNode": "cylinder",
+   "locked": true
   },
   "a_107a_cylinder__r2": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "stud_bolt_107a_1",
-     "stud_bolt_107a_2"
+     "cylinder_base_studs_1",
+     "cylinder_base_studs_2"
     ],
+    "instancing": {
+     "mesh": "cylinder_base_studs",
+     "count": 2
+    },
+    "side": "L",
     "rigParent": "engine",
     "params": "a_107a_cylinder",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.05,
+     0.2,
+     -0.16
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "stud_bolt_107a"
+   "proposedNode": "cylinder_base_studs",
+   "locked": true
   },
   "a_107a_cylinder__r3": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "nut_107a_1",
-     "nut_107a_2"
+     "cylinder_base_nuts_1",
+     "cylinder_base_nuts_2"
     ],
+    "instancing": {
+     "mesh": "cylinder_base_nuts",
+     "count": 2
+    },
+    "side": "L",
     "rigParent": "engine",
     "params": "a_107a_cylinder",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.05,
+     0.2,
+     -0.16
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "nut_107a"
+   "proposedNode": "cylinder_base_nuts",
+   "locked": true
   },
   "a_107a_cylinder__r4": {
    "binding": {
@@ -713,65 +864,113 @@
   "a_108a_crankcase__r1": {
    "binding": {
     "modelled": "full",
-    "parentNode": "crankcase",
+    "nodes": [
+     "crankcase_r",
+     "crankcase_l"
+    ],
+    "side": "LR",
     "rigParent": "engine",
     "params": "a_108a_crankcase",
     "paintSlot": "engine_finish",
-    "lod": "exterior"
+    "lod": "exterior",
+    "explode": [
+     0.0,
+     0.0,
+     0.08
+    ],
+    "explodeDelay": 0.4,
+    "qtyNote": "one catalogue unit modelled as several nodes (pieces of one casting / one per side)"
    },
-   "proposedNode": "crankcase"
+   "proposedNode": "crankcase_r",
+   "locked": true
   },
   "a_108a_crankcase__r2": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_108a_1",
-     "bolt_108a_2",
-     "bolt_108a_3",
-     "bolt_108a_4"
+     "crankcase_bolts_6x60_1",
+     "crankcase_bolts_6x60_2",
+     "crankcase_bolts_6x60_3",
+     "crankcase_bolts_6x60_4"
     ],
+    "instancing": {
+     "mesh": "crankcase_bolts_6x60",
+     "count": 4
+    },
+    "side": "L",
     "rigParent": "engine",
     "params": "a_108a_crankcase",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     -0.2
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_108a"
+   "proposedNode": "crankcase_bolts_6x60",
+   "locked": true
   },
   "a_108a_crankcase__r3": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_108a_r3_1",
-     "bolt_108a_r3_2",
-     "bolt_108a_r3_3",
-     "bolt_108a_r3_4",
-     "bolt_108a_r3_5",
-     "bolt_108a_r3_6",
-     "bolt_108a_r3_7",
-     "bolt_108a_r3_8",
-     "bolt_108a_r3_9"
+     "crankcase_bolts_6x40_1",
+     "crankcase_bolts_6x40_2",
+     "crankcase_bolts_6x40_3",
+     "crankcase_bolts_6x40_4",
+     "crankcase_bolts_6x40_5",
+     "crankcase_bolts_6x40_6",
+     "crankcase_bolts_6x40_7",
+     "crankcase_bolts_6x40_8",
+     "crankcase_bolts_6x40_9"
     ],
+    "instancing": {
+     "mesh": "crankcase_bolts_6x40",
+     "count": 9
+    },
+    "side": "L",
     "rigParent": "engine",
     "params": "a_108a_crankcase",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     -0.2
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_108a_r3"
+   "proposedNode": "crankcase_bolts_6x40",
+   "locked": true
   },
   "a_108a_crankcase__r4": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_108a_r4_1",
-     "bolt_108a_r4_2",
-     "bolt_108a_r4_3"
+     "crankcase_bolts_6x80_1",
+     "crankcase_bolts_6x80_2",
+     "crankcase_bolts_6x80_3"
     ],
+    "instancing": {
+     "mesh": "crankcase_bolts_6x80",
+     "count": 3
+    },
+    "side": "L",
     "rigParent": "engine",
     "params": "a_108a_crankcase",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     -0.2
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_108a_r4"
+   "proposedNode": "crankcase_bolts_6x80",
+   "locked": true
   },
   "a_108a_crankcase__r5": {
    "binding": {
@@ -878,14 +1077,22 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "plug_108a"
+     "crankcase_plug_drain"
     ],
+    "side": "L",
     "rigParent": "engine",
     "params": "a_108a_crankcase",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     -0.12,
+     -0.1
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "plug_108a"
+   "proposedNode": "crankcase_plug_drain",
+   "locked": true
   },
   "a_108a_crankcase__r13": {
    "binding": {
@@ -904,14 +1111,22 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "plug_108a_r14"
+     "crankcase_plug_front"
     ],
+    "side": "L",
     "rigParent": "engine",
     "params": "a_108a_crankcase",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.12,
+     0.0,
+     -0.1
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "plug_108a_r14"
+   "proposedNode": "crankcase_plug_front",
+   "locked": true
   },
   "a_108a_crankcase__r15": {
    "binding": {
@@ -919,26 +1134,46 @@
     "nodes": [
      "breather_cover"
     ],
+    "side": "L",
     "rigParent": "engine",
     "params": "a_108a_crankcase",
     "paintSlot": "engine_finish",
-    "lod": "exterior"
+    "lod": "exterior",
+    "explode": [
+     -0.05,
+     0.2,
+     -0.1
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "breather_cover"
+   "proposedNode": "breather_cover",
+   "locked": true
   },
   "a_108a_crankcase__r16": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "screw_108a_r16_1",
-     "screw_108a_r16_2"
+     "breather_cover_screws_1",
+     "breather_cover_screws_2"
     ],
+    "instancing": {
+     "mesh": "breather_cover_screws",
+     "count": 2
+    },
+    "side": "L",
     "rigParent": "engine",
     "params": "a_108a_crankcase",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     -0.05,
+     0.26,
+     -0.1
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "screw_108a_r16"
+   "proposedNode": "breather_cover_screws",
+   "locked": true
   },
   "a_108a_crankcase__r17": {
    "binding": {
@@ -1084,12 +1319,20 @@
     "nodes": [
      "clutch_cover"
     ],
+    "side": "R",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": "engine_finish",
-    "lod": "exterior"
+    "lod": "exterior",
+    "explode": [
+     0.0,
+     0.0,
+     0.24
+    ],
+    "explodeDelay": 0.05
    },
-   "proposedNode": "clutch_cover"
+   "proposedNode": "clutch_cover",
+   "locked": true
   },
   "a_112a_crankcase_cover__r2": {
    "binding": {
@@ -1097,12 +1340,20 @@
     "nodes": [
      "oil_level_check_lens"
     ],
+    "side": "R",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     0.3
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "oil_level_check_lens"
+   "proposedNode": "oil_level_check_lens",
+   "locked": true
   },
   "a_112a_crankcase_cover__r3": {
    "binding": {
@@ -1139,61 +1390,101 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_112a_1",
-     "bolt_112a_2"
+     "clutch_cover_bolts_6x45_1",
+     "clutch_cover_bolts_6x45_2"
     ],
+    "instancing": {
+     "mesh": "clutch_cover_bolts_6x45",
+     "count": 2
+    },
+    "side": "R",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     0.32
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_112a"
+   "proposedNode": "clutch_cover_bolts_6x45",
+   "locked": true
   },
   "a_112a_crankcase_cover__r6": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_112a_r6_1",
-     "bolt_112a_r6_2",
-     "bolt_112a_r6_3",
-     "bolt_112a_r6_4",
-     "bolt_112a_r6_5",
-     "bolt_112a_r6_6",
-     "bolt_112a_r6_7",
-     "bolt_112a_r6_8"
+     "clutch_cover_bolts_6x35_1",
+     "clutch_cover_bolts_6x35_2",
+     "clutch_cover_bolts_6x35_3",
+     "clutch_cover_bolts_6x35_4",
+     "clutch_cover_bolts_6x35_5",
+     "clutch_cover_bolts_6x35_6",
+     "clutch_cover_bolts_6x35_7",
+     "clutch_cover_bolts_6x35_8"
     ],
+    "instancing": {
+     "mesh": "clutch_cover_bolts_6x35",
+     "count": 8
+    },
+    "side": "R",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     0.32
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_112a_r6"
+   "proposedNode": "clutch_cover_bolts_6x35",
+   "locked": true
   },
   "a_112a_crankcase_cover__r7": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_112a_r7"
+     "clutch_cover_bolt_6x30"
     ],
+    "side": "R",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     0.32
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_112a_r7"
+   "proposedNode": "clutch_cover_bolt_6x30",
+   "locked": true
   },
   "a_112a_crankcase_cover__r8": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_112a_r8"
+     "clutch_cover_bolt_6x25"
     ],
+    "side": "R",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     0.32
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_112a_r8"
+   "proposedNode": "clutch_cover_bolt_6x25",
+   "locked": true
   },
   "a_112a_crankcase_cover__r9": {
    "binding": {
@@ -1212,14 +1503,22 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "plug_112a"
+     "oil_filler_plug"
     ],
+    "side": "R",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "exterior",
+    "explode": [
+     0.0,
+     0.06,
+     0.32
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "plug_112a"
+   "proposedNode": "oil_filler_plug",
+   "locked": true
   },
   "a_112a_crankcase_cover__r11": {
    "binding": {
@@ -1244,12 +1543,20 @@
     "nodes": [
      "magneto_cover"
     ],
+    "side": "L",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": "engine_finish",
-    "lod": "exterior"
+    "lod": "exterior",
+    "explode": [
+     0.0,
+     0.0,
+     -0.24
+    ],
+    "explodeDelay": 0.05
    },
-   "proposedNode": "magneto_cover"
+   "proposedNode": "magneto_cover",
+   "locked": true
   },
   "a_112a_crankcase_cover__r13": {
    "binding": {
@@ -1285,37 +1592,57 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_112a_r15_1",
-     "bolt_112a_r15_2",
-     "bolt_112a_r15_3",
-     "bolt_112a_r15_4",
-     "bolt_112a_r15_5",
-     "bolt_112a_r15_6",
-     "bolt_112a_r15_7",
-     "bolt_112a_r15_8",
-     "bolt_112a_r15_9",
-     "bolt_112a_r15_10",
-     "bolt_112a_r15_11"
+     "magneto_cover_bolts_1",
+     "magneto_cover_bolts_2",
+     "magneto_cover_bolts_3",
+     "magneto_cover_bolts_4",
+     "magneto_cover_bolts_5",
+     "magneto_cover_bolts_6",
+     "magneto_cover_bolts_7",
+     "magneto_cover_bolts_8",
+     "magneto_cover_bolts_9",
+     "magneto_cover_bolts_10",
+     "magneto_cover_bolts_11"
     ],
+    "instancing": {
+     "mesh": "magneto_cover_bolts",
+     "count": 11
+    },
+    "side": "L",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     -0.32
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_112a_r15"
+   "proposedNode": "magneto_cover_bolts",
+   "locked": true
   },
   "a_112a_crankcase_cover__r16": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "plug_112a_r16"
+     "magneto_cover_plug_14"
     ],
+    "side": "L",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     -0.32
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "plug_112a_r16"
+   "proposedNode": "magneto_cover_plug_14",
+   "locked": true
   },
   "a_112a_crankcase_cover__r17": {
    "binding": {
@@ -1334,14 +1661,22 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "plug_112a_r18"
+     "magneto_cover_plug_36"
     ],
+    "side": "L",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     -0.34
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "plug_112a_r18"
+   "proposedNode": "magneto_cover_plug_36",
+   "locked": true
   },
   "a_112a_crankcase_cover__r19": {
    "binding": {
@@ -1364,44 +1699,70 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "engine_sprocket_cover_l"
+     "engine_sprocket_cover"
     ],
     "side": "L",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": "engine_finish",
     "lod": "exterior",
-    "qtyNote": "side: final drive LEFT (-Z) - layout.side.chain"
+    "explode": [
+     0.0,
+     0.0,
+     -0.3
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "engine_sprocket_cover_l"
+   "proposedNode": "engine_sprocket_cover",
+   "locked": true
   },
   "a_112a_crankcase_cover__r21": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_112a_r21_1",
-     "bolt_112a_r21_2",
-     "bolt_112a_r21_3"
+     "sprocket_cover_bolts_1",
+     "sprocket_cover_bolts_2",
+     "sprocket_cover_bolts_3"
     ],
+    "instancing": {
+     "mesh": "sprocket_cover_bolts",
+     "count": 3
+    },
+    "side": "L",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     -0.36
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_112a_r21"
+   "proposedNode": "sprocket_cover_bolts",
+   "locked": true
   },
   "a_112a_crankcase_cover__r22": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "gear_shf_cover"
+     "gear_shift_cover"
     ],
+    "side": "L",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": "engine_finish",
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     -0.2
+    ],
+    "explodeDelay": 0.1
    },
-   "proposedNode": "gear_shf_cover"
+   "proposedNode": "gear_shift_cover",
+   "locked": true
   },
   "a_112a_crankcase_cover__r23": {
    "binding": {
@@ -1438,43 +1799,71 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_112a_r25"
+     "gear_shift_cover_bolt_6x35"
     ],
+    "side": "L",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     -0.28
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_112a_r25"
+   "proposedNode": "gear_shift_cover_bolt_6x35",
+   "locked": true
   },
   "a_112a_crankcase_cover__r26": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_112a_r26_1",
-     "bolt_112a_r26_2",
-     "bolt_112a_r26_3",
-     "bolt_112a_r26_4"
+     "gear_shift_cover_bolts_6x30_1",
+     "gear_shift_cover_bolts_6x30_2",
+     "gear_shift_cover_bolts_6x30_3",
+     "gear_shift_cover_bolts_6x30_4"
     ],
+    "instancing": {
+     "mesh": "gear_shift_cover_bolts_6x30",
+     "count": 4
+    },
+    "side": "L",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     -0.28
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_112a_r26"
+   "proposedNode": "gear_shift_cover_bolts_6x30",
+   "locked": true
   },
   "a_112a_crankcase_cover__r27": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_112a_r27"
+     "gear_shift_cover_bolt_6x20"
     ],
+    "side": "L",
     "rigParent": "engine",
     "params": "a_112a_crankcase_cover",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     -0.28
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_112a_r27"
+   "proposedNode": "gear_shift_cover_bolt_6x20",
+   "locked": true
   },
   "a_112a_crankcase_cover__r28": {
    "binding": {
@@ -1506,27 +1895,43 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "t_m_cshaft_oil_pipe"
+     "oil_pipe_tm_cshaft"
     ],
-    "rigParent": "root",
+    "side": "R",
+    "rigParent": "engine",
     "params": "a_117a_oil_pipe",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "exterior",
+    "explode": [
+     0.0,
+     0.1,
+     0.32
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "t_m_cshaft_oil_pipe"
+   "proposedNode": "oil_pipe_tm_cshaft",
+   "locked": true
   },
   "a_117a_oil_pipe__r2": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "union_117a"
+     "oil_pipe_union_12"
     ],
-    "rigParent": "root",
+    "side": "R",
+    "rigParent": "engine",
     "params": "a_117a_oil_pipe",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.1,
+     0.38
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "union_117a"
+   "proposedNode": "oil_pipe_union_12",
+   "locked": true
   },
   "a_117a_oil_pipe__r3": {
    "binding": {
@@ -1546,15 +1951,27 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "union_117a_r4_1",
-     "union_117a_r4_2"
+     "oil_pipe_unions_10_1",
+     "oil_pipe_unions_10_2"
     ],
-    "rigParent": "root",
+    "instancing": {
+     "mesh": "oil_pipe_unions_10",
+     "count": 2
+    },
+    "side": "R",
+    "rigParent": "engine",
     "params": "a_117a_oil_pipe",
     "paintSlot": null,
-    "lod": "detail"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.1,
+     0.38
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "union_117a_r4"
+   "proposedNode": "oil_pipe_unions_10",
+   "locked": true
   },
   "a_117a_oil_pipe__r5": {
    "binding": {
@@ -3977,12 +4394,20 @@
     "nodes": [
      "oil_filter_cap"
     ],
+    "side": "R",
     "rigParent": "engine",
     "params": "a_170a_oil_pump",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "exterior",
+    "explode": [
+     0.0,
+     0.0,
+     0.34
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "oil_filter_cap"
+   "proposedNode": "oil_filter_cap",
+   "locked": true
   },
   "a_170a_oil_pump__r16": {
    "binding": {
@@ -4018,16 +4443,28 @@
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_170a_1",
-     "bolt_170a_2",
-     "bolt_170a_3"
+     "oil_filter_cap_bolts_1",
+     "oil_filter_cap_bolts_2",
+     "oil_filter_cap_bolts_3"
     ],
+    "instancing": {
+     "mesh": "oil_filter_cap_bolts",
+     "count": 3
+    },
+    "side": "R",
     "rigParent": "engine",
     "params": "a_170a_oil_pump",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.0,
+     0.4
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_170a"
+   "proposedNode": "oil_filter_cap_bolts",
+   "locked": true
   },
   "a_178a_oil_cooler__r1": {
    "binding": {
@@ -5597,153 +6034,139 @@
   "a_301a_starting_motor__r1": {
    "binding": {
     "modelled": "full",
-    "parentNode": "starting_motor",
+    "nodes": [
+     "starting_motor"
+    ],
     "rigParent": "engine",
     "params": "a_301a_starting_motor",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "exterior",
+    "explode": [
+     0.0,
+     0.24,
+     0.0
+    ],
+    "explodeDelay": 0.1
    },
-   "proposedNode": "starting_motor"
+   "proposedNode": "starting_motor",
+   "locked": true
   },
   "a_301a_starting_motor__r2": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "brush_terminal"
-    ],
-    "rigParent": "engine",
-    "params": "a_301a_starting_motor",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "alias",
+    "reason": "internal component of MOTOR ASSY,STARTING (301A ref 1): represented by the starting_motor node",
+    "aliasOf": "a_301a_starting_motor__r1"
    },
-   "proposedNode": "brush_terminal"
+   "proposedNode": "brush_terminal",
+   "locked": true
   },
   "a_301a_starting_motor__r3": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "o_ring_301a"
-    ],
-    "rigParent": "engine",
-    "params": "a_301a_starting_motor",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "alias",
+    "reason": "internal component of MOTOR ASSY,STARTING (301A ref 1): represented by the starting_motor node",
+    "aliasOf": "a_301a_starting_motor__r1"
    },
-   "proposedNode": "o_ring_301a"
+   "proposedNode": "o_ring_301a",
+   "locked": true
   },
   "a_301a_starting_motor__r4": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "brush_holder"
-    ],
-    "rigParent": "engine",
-    "params": "a_301a_starting_motor",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "alias",
+    "reason": "internal component of MOTOR ASSY,STARTING (301A ref 1): represented by the starting_motor node",
+    "aliasOf": "a_301a_starting_motor__r1"
    },
-   "proposedNode": "brush_holder"
+   "proposedNode": "brush_holder",
+   "locked": true
   },
   "a_301a_starting_motor__r5": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "brush_spring_1",
-     "brush_spring_2",
-     "brush_spring_3",
-     "brush_spring_4"
-    ],
-    "rigParent": "engine",
-    "params": "a_301a_starting_motor",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "alias",
+    "reason": "internal component of MOTOR ASSY,STARTING (301A ref 1): represented by the starting_motor node",
+    "aliasOf": "a_301a_starting_motor__r1"
    },
-   "proposedNode": "brush_spring"
+   "proposedNode": "brush_spring",
+   "locked": true
   },
   "a_301a_starting_motor__r6": {
    "binding": {
-    "modelled": "hidden",
-    "instancing": {
-     "mesh": "std_o_ring_m34p7",
-     "count": 1
-    },
-    "nodes": [
-     "o_ring_m34p7_301a"
-    ],
-    "rigParent": "engine",
-    "params": "a_301a_starting_motor",
-    "paintSlot": null,
-    "lod": "internal"
+    "modelled": "alias",
+    "reason": "internal component of MOTOR ASSY,STARTING (301A ref 1): represented by the starting_motor node",
+    "aliasOf": "a_301a_starting_motor__r1"
    },
-   "proposedNode": "o_ring_m34p7_301a"
+   "proposedNode": "o_ring_m34p7_301a",
+   "locked": true
   },
   "a_301a_starting_motor__r7": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "washer_301a"
-    ],
-    "rigParent": "engine",
-    "params": "a_301a_starting_motor",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "alias",
+    "reason": "internal component of MOTOR ASSY,STARTING (301A ref 1): represented by the starting_motor node",
+    "aliasOf": "a_301a_starting_motor__r1"
    },
-   "proposedNode": "washer_301a"
+   "proposedNode": "washer_301a",
+   "locked": true
   },
   "a_301a_starting_motor__r8": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "o_ring_301a_r8_1",
-     "o_ring_301a_r8_2"
-    ],
-    "rigParent": "engine",
-    "params": "a_301a_starting_motor",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "alias",
+    "reason": "internal component of MOTOR ASSY,STARTING (301A ref 1): represented by the starting_motor node",
+    "aliasOf": "a_301a_starting_motor__r1"
    },
-   "proposedNode": "o_ring_301a_r8"
+   "proposedNode": "o_ring_301a_r8",
+   "locked": true
   },
   "a_301a_starting_motor__r9": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "bolt_301a_1",
-     "bolt_301a_2"
-    ],
-    "rigParent": "engine",
-    "params": "a_301a_starting_motor",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "alias",
+    "reason": "internal component of MOTOR ASSY,STARTING (301A ref 1): represented by the starting_motor node",
+    "aliasOf": "a_301a_starting_motor__r1"
    },
-   "proposedNode": "bolt_301a"
+   "proposedNode": "bolt_301a",
+   "locked": true
   },
   "a_301a_starting_motor__r10": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "nut_301a"
+     "starting_motor_terminal_nut"
     ],
     "rigParent": "engine",
     "params": "a_301a_starting_motor",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.32,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "nut_301a"
+   "proposedNode": "starting_motor_terminal_nut",
+   "locked": true
   },
   "a_301a_starting_motor__r11": {
    "binding": {
     "modelled": "full",
     "nodes": [
-     "bolt_301a_r11_1",
-     "bolt_301a_r11_2"
+     "starting_motor_bolts_1",
+     "starting_motor_bolts_2"
     ],
+    "instancing": {
+     "mesh": "starting_motor_bolts",
+     "count": 2
+    },
     "rigParent": "engine",
     "params": "a_301a_starting_motor",
     "paintSlot": null,
-    "lod": "exterior"
+    "lod": "detail",
+    "explode": [
+     0.0,
+     0.32,
+     0.0
+    ],
+    "explodeDelay": 0.0
    },
-   "proposedNode": "bolt_301a_r11"
+   "proposedNode": "starting_motor_bolts",
+   "locked": true
   },
   "a_303a_magneto__r1": {
    "binding": {

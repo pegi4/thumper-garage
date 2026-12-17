@@ -258,15 +258,21 @@ def side_stand(*, pivot, foot, boss_od, boss_z0, boss_z1, leg_od, bore, foot_siz
 
 
 def brake_pedal(*, pivot, tip, boss_od, boss_z0, boss_z1, bore, arm_w, arm_t, pad, rod_arm, rod_path=None,
-                rod_t=None, rod_w=None):
+                rod_t=None, rod_w=None, arm_path=None, arm_bends=None, eye_od=None, eye_bore=None):
     """Brake pedal: boss on the pivot shaft (axis app z), arm forward to the tip pad (app z of the
-    pad = tip z), a rear lever arm `rod_arm` = (dx, dy) from the pivot to the master-cylinder rod eye."""
+    pad = tip z), a rear lever arm `rod_arm` = (dx, dy) from the pivot to the master-cylinder rod eye.
+    `arm_path` = intermediate (x, y, z) points of the front arm (routed under the footpeg); `eye_od` /
+    `eye_bore` size the rod eye (default arm_t*1.4 / arm_t*0.5)."""
     px, py, _ = pivot
     tx, ty, tz = tip
     zc = (boss_z0 + boss_z1) / 2.0
     b = boss((px, py, boss_z0), (px, py, boss_z1), boss_od)
-    arm = tube([(px, py, zc), (px + (tx - px) * 0.75, py + (ty - py) * 0.75, zc + (tz - zc) * 0.55),
-                (tx - pad[0] / 2.0, ty, tz)], arm_t, [40.0])
+    if arm_path is None:
+        arm = tube([(px, py, zc), (px + (tx - px) * 0.75, py + (ty - py) * 0.75, zc + (tz - zc) * 0.55),
+                    (tx - pad[0] / 2.0, ty, tz)], arm_t, [40.0])
+    else:
+        apts = [(px, py, zc)] + [tuple(m) for m in arm_path] + [(tx - pad[0] / 2.0, ty, tz)]
+        arm = tube(apts, arm_t, list(arm_bends or [12.0] * (len(apts) - 2)))
     pad_s = box((tx, ty, tz), pad)
     for k in range(int(pad[0] // 9)):
         pad_s = pad_s + box((tx - pad[0] / 2.0 + 4.5 + 9.0 * k, ty + pad[1] / 2.0 + 1.0, tz), (3.0, 2.0, pad[2]))
@@ -279,8 +285,11 @@ def brake_pedal(*, pivot, tip, boss_od, boss_z0, boss_z1, bore, arm_w, arm_t, pa
         mids, ez = rod_path
         pts = [(px, py, zc)] + [tuple(m) for m in mids] + [(px + rx, py + ry, ez)]
         lever = tube(pts, rt, [6.0] * (len(pts) - 2))
-    eye = boss((px + rx, py + ry, ez - rw / 2.0), (px + rx, py + ry, ez + rw / 2.0), arm_t * 1.4, arm_t * 0.5)
+    eye = boss((px + rx, py + ry, ez - rw / 2.0), (px + rx, py + ry, ez + rw / 2.0), eye_od or arm_t * 1.4,
+               eye_bore or arm_t * 0.5)
     out = b + arm + pad_s + lever + eye
+    # eye bore through the fused lever end (the lever tube ends at the eye centre)
+    out = out - cyl((px + rx, py + ry, ez - rw / 2.0 - 1.0), (px + rx, py + ry, ez + rw / 2.0 + 1.0), eye_bore or arm_t * 0.5)
     return out - cyl((px, py, boss_z0 - 1), (px, py, boss_z1 + 1), bore)
 
 

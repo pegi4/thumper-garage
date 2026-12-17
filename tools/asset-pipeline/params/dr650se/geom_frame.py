@@ -220,9 +220,19 @@ est("geom.frame.head_tube.bottom_t", -48.0, "mm", 10.0,
 est("geom.frame.seat_rail.front", [round(_spar_x(0.8408) - 0.003, 4), 0.830, 0.075], "m", 0.02,
     "seat rail (each side) at the junction; y from the seat: chassis rider.seat_low_point 0.885 minus ~42 mm "
     "seat base+foam at x 0.507", src="fit")
-est("geom.frame.seat_rail.rear", P(318, 552, 0.075), "m", 0.01,
-    "seat rail rear end: black rail under the rear carrier, CGI v 545-560, visible u 330-520, ends at the turn "
-    "signal (u ~318)", px_=[[318, 552], [400, 552]])
+# 2026-12-17 (dr-chassis-fixes): lowered 7 mm at the rear end.  The only visible rail witnesses, the two grab-handle
+# bolts (refs/dr650se_chassis_keypoints.json seatRails, pinhole-corrected), sit 7.3 / 11.5 px below the model rail
+# centre (G7 -7.96 / -12.55 mm); with the rail pivoting about seat_rail.front they ask for -8..-11 mm at the rear
+# end.  7 mm (-> about -3.3 / -6.5 mm) because the rear bolt's identification is uncertain and at -10 the rail's
+# underside comes within 2.5 mm of the (CGI-read) seat stay line at the rear bolt, where the side-view rail no
+# longer separates from the stay.  The CGI band v 545-560 first read as the rail is the carrier / grab-bar
+# bracket above it.
+_srr = P(318, 552, 0.075)
+_srr = [_srr[0], round(_srr[1] - 0.007, 4), 0.075]
+est("geom.frame.seat_rail.rear", _srr, "m", 0.01,
+    "seat rail rear end: ends at the turn signal (u ~318); y = CGI band v 552 (u 330-520) - 7 mm, fitted to the "
+    "grab-handle bolt witnesses (refs/dr650se_chassis_keypoints.json seatRails, pinhole-corrected)",
+    px_=[[318, 552], [400, 552], [570, 589], [413.1, 578.1]])
 # lower seat stay: CGI segment seen behind the RH silver bracket (dark tube, ~(820,825)-(900,870)) and the muffler
 # bracket bolt on it (441,604) -> line v = 825 + 0.583 (u - 820); it meets the pivot plate's rear edge at
 # ~(963,908) and the seat rail ~40 mm ahead of the rail's rear end (401A: stays join the rails near the tail)
@@ -231,9 +241,21 @@ est("geom.frame.seat_stay.front", [*px(*_st(972.0)), 0.0935], "m", 0.015,
     "lower seat stay (each side) sinks into the pivot plate top-rear: CGI stay line (dark tube segment "
     "u 820-900 + muffler-bracket bolt at (441,604)) at u 972, 10 px inside the plate's rear edge; z on the "
     "plate's inner face (narrow zone)", px_=[[820, 825], [900, 870], [441, 604]])
-est("geom.frame.seat_stay.rear", [*px(*_st(360.0)), 0.075], "m", 0.03,
-    "lower seat stay joins the seat rail: CGI stay line extended to the seat-rail level (hidden under the "
-    "rear fender / carrier); 401A: near the rail's rear end", px_=[[441, 604]])
+# the stay ends where its CGI line meets the seat-rail centre line (seat_rail.front -> seat_rail.rear); was the
+# line at u 360 (rail level before the rail was lowered 10 mm)
+_sa, _sb2 = px(*_st(972.0)), px(*_st(360.0))
+_ra, _rb = R["geom.frame.seat_rail.front"]["value"], R["geom.frame.seat_rail.rear"]["value"]
+
+
+def _isect(p1, p2, p3, p4):
+    d = (p2[0] - p1[0]) * (p4[1] - p3[1]) - (p2[1] - p1[1]) * (p4[0] - p3[0])
+    t = ((p3[0] - p1[0]) * (p4[1] - p3[1]) - (p3[1] - p1[1]) * (p4[0] - p3[0])) / d
+    return round(p1[0] + t * (p2[0] - p1[0]), 4), round(p1[1] + t * (p2[1] - p1[1]), 4)
+
+
+est("geom.frame.seat_stay.rear", [*_isect(_sa, _sb2, _ra, _rb), 0.075], "m", 0.03,
+    "lower seat stay joins the seat rail: CGI stay line (hidden under the rear fender / carrier) meets the seat-"
+    "rail centre line (geom.frame.seat_rail.front -> .rear); 401A: near the rail's rear end", px_=[[441, 604]])
 est("geom.frame.rail.od", 25.0, "mm", 2.5,
     "cradle-rail OD: CGI black rail band 22-23 px tall under the sump (v 1109-1131 at u 1080-1200) and "
     "20-22 px across the front bend (5x/4x zooms, 2026-12-17); overrides frame.tube.cradle_od 28 +-5 "
@@ -273,9 +295,17 @@ est("geom.frame.thread_protrusion", 4.5, "mm", 1.0, "chosen thread protrusion be
 est("geom.footrest.bracket_bolts", [list(px(1012, 1122)), list(px(1052, 1122))], "m", 0.006,
     "front footrest bracket: two 10x50 bolts (415A ref 8) into the rail, bolt heads visible on the right",
     px_=[[1012, 1122], [1052, 1122]])
-est("geom.footrest.pivot", [*px(936, 1039), 0.128], "m", 0.015,
-    "footrest pivot pin (415A ref 5, along x): lower end of the folded RH peg in the CGI (pegs are shown folded "
-    "up); z = bracket clevis just outboard of the bush stack", px_=[[936, 1039]])
+# 2026-12-17 (dr-chassis-fixes): the RH peg is DEPLOYED in the side CGIs, seen end-on: the knuckle between the
+# bracket ears and the peg return spring (415A-7, coil on the pin, axis along x) at px (1010-1054, 1042-1078), coil
+# centre (1032, 1058) on the 019 and gy8 side views (gamma 0.45, 5x zoom); the diagonal CGI shows the serrated peg
+# deployed above the two bracket bolts with the stop-switch spring just behind it.  The earlier reading (936, 1039,
+# "lower end of the folded peg") was the master-cylinder yoke / push rod.  The pin sits above the middle of the two
+# bracket bolts (1012 / 1052, 1122), as on the 415A casting (bush bosses under the peg clevis).
+est("geom.footrest.pivot", [*px(1032, 1058), 0.141], "m", 0.008,
+    "footrest pivot pin (415A ref 5, along x): centre of the peg return-spring coil / knuckle seen end-on (peg "
+    "deployed) on the 019 + gy8 side CGIs; axle-registered like geom.footrest.bracket_bolts (no pinhole "
+    "correction, same convention as the bracket it sits on); z = bracket ear clevis (frame.py pin_z)",
+    px_=[[1032, 1058]])
 est("geom.footrest.peg_centre_y_drop", 16.0, "mm", 6.0,
     "deployed peg body centre below the pivot pin axis (pin at the peg's top-inner corner)", src="415A")
 est("geom.footrest.peg.length", 110.0, "mm", 12.0, "serrated off-road peg 43550-03B00 (415A drawing proportion; "
@@ -296,10 +326,16 @@ est("geom.stand.foot_retracted", [0.430, 0.315, -0.160], "m", 0.03,
     "stand foot in the retracted (riding) position, along the left rail under the peg; y 0.345 -> 0.315 so the "
     "retracted leg passes under the left footpeg body and its bracket ears (FR3, 2026-12-17)", src="407A")
 est("geom.stand.leg_od", 22.0, "mm", 4.0, "stand leg tube", src="407A")
-est("geom.pedal.pivot", [0.552, 0.336, 0.131], "m", 0.02,
-    "brake-pedal pivot shaft (407A ref 6, washer 15.5x24 -> shaft 15) on the RH footrest bracket", src="407A")
-est("geom.pedal.tip", [0.680, 0.352, 0.170], "m", 0.02,
-    "pedal pad ahead of the peg; top 5 mm below the footrest top (controls.brake_pedal.top_below_peg)", src="fit")
+# 2026-12-17: pedal boss (black ring with the shaft hole) at px (977, 1069) behind the peg; the pedal arm runs forward
+# under the peg clevis to the serrated pad at px (1142-1168, 1055-1067) (019 side CGI, gamma-lifted 5x zooms)
+est("geom.pedal.pivot", [*px(977, 1069), 0.131], "m", 0.008,
+    "brake-pedal pivot shaft (407A ref 6, washer 15.5x24 -> shaft 15) on the RH footrest bracket's rear lobe: pedal "
+    "boss px (977, 1069) on the 019 / gy8 side CGIs, behind the peg; rear arm to the MC yoke (geom.brake.rear.mc."
+    "clevis), front arm forward under the peg clevis", px_=[[977, 1069]])
+est("geom.pedal.tip", [px(1155, 1061)[0], 0.352, 0.170], "m", 0.02,
+    "pedal pad centre: x from the serrated pad px (1142-1168, 1055-1067) on the 019 side CGI; y is derived in "
+    "frame.py from the peg top (controls.brake_pedal.top_below_peg); z ahead of / outboard of the peg body",
+    px_=[[1155, 1061]])
 est("geom.pedal.shaft_d", 15.0, "mm", 0.5, "from WASHER (15.5X24X2.3) 09160-15049 on the pedal shaft", src="407A")
 est("geom.chain_roller.x", [0.580, 0.578], "m", 0.015,
     "two chain-control rollers (401A ref 15) on the left pivot plate: upper (above the top run) and lower (below "
@@ -340,9 +376,23 @@ meta = {
         {"keys": ["frame.lowest_point", "vehicle.ground_clearance", "geom.frame.cradle.bottom_y"],
          "issue": "SM 265 (oem-manual) vs CGI 0.274 (axle-registered) / 0.272-0.278 (own ground line)",
          "chosen": "geom.frame.cradle.bottom_y = 0.268 (+3 mm vs SM, inside plan G5 +-5; -6 mm vs the CGI)"},
-        {"keys": ["footrest.position_r", "geom.footrest.pivot"],
-         "issue": "param peg centre (0.489, 0.338) +-0.025; the CGI shows the pegs folded, pivot at (0.477, 0.376)",
-         "chosen": "pivot from the CGI, peg centre = pivot - 16 mm (y), z from footrest.position_r"},
+        {"keys": ["footrest.position_r", "rider.footpeg", "geom.footrest.pivot"],
+         "issue": "footrest.position_r / rider.footpeg (0.489, 0.338) +-0.025 (brochure photo, 'peg seen end-on behind "
+                  "the brake pedal') vs the CGI pin (0.5795, 0.3578): the side CGIs show the peg deployed end-on above "
+                  "the two bracket bolts, 90 mm ahead of the brochure reading (outside its tol); the object read at "
+                  "x 0.489 is the rear master-cylinder yoke on the pedal's rear arm (2026-12-17)",
+         "chosen": "geom.footrest.pivot (CGI) for x / y, peg centre = pin - geom.footrest.peg_centre_y_drop; z from "
+                   "footrest.position_r. chassis.json / frame.json values left untouched for the rider / ergonomics "
+                   "owner to review"},
+        {"keys": ["geom.frame.* (CGI-read hard points)", "refs/dr650se_chassis_keypoints.json perspective"],
+         "issue": "the CGI is a perspective render (pinhole fit D 13.07 m, principal point (1320, 26) px): features at "
+                  "z ~0.10-0.15 m near the axle line read ~(-3..-5, +8..+12) px off their centre-plane position. The "
+                  "frame body, footrest / pedal / master-cylinder points were read axle-registered (no correction); "
+                  "with it the lower frame would sit ~9-13 mm higher, and the cradle bottom ~0.283 (vs SM ground "
+                  "clearance 265)",
+         "chosen": "no global re-fit (would contradict vehicle.ground_clearance by ~18 mm); the bracket-mounted parts "
+                   "use the same uncorrected convention as the bracket bolts so their mutual offsets stay CGI-true; "
+                   "G7 key points are compared with the pinhole correction"},
         {"keys": ["frame.tube.cradle_od", "geom.frame.rail.od"],
          "issue": "frame.json 28 +-5 (estimated, no source) vs the CGI rail band 22-23 px (24-25 mm)",
          "chosen": "geom.frame.rail.od 25 +-2.5 (inside the frame.json tol)"},

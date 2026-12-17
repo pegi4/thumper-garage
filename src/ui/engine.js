@@ -5,8 +5,18 @@
 // Crank sync: while the physical engine sound runs, the displayed crank angle (crank, piston, rod,
 // cams, valves) is locked to the crank angle being HEARD (SoundHub.crankAngle → audio clock); in slow
 // motion, with the classic synth or muted, it integrates the EngineSim rpm as before.
+// Rolling road ("In gear", src/ui/dyno.js): gear selector N/1–5 (↑ ↓ N), clutch (hold Z / button / slider),
+// rider load and drum brake. The bike's rear wheel sits on a chassis-dyno drum: road load + bike/rider inertia
+// go into EngineSim.step through the clutch, the wheels (and chain/sprockets) spin at road speed, the speedo
+// shows km/h, the shift clunk plays on every shift and the engaged gear pair glows in x-ray. Default: neutral.
 import { h, icon, fmtNum } from './dom.js';
 import { SoundPanel } from './sound-panel.js';
+import { RollingRoad, DYNO_LOADS, gearLabel, ordinal } from './dyno.js';
+import { GearHighlight } from './dyno-highlight.js';
+import './dyno.css';
+
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
 
 /** Minimal stand-in implementing the EngineSim interface (ARCHITECTURE.md). */
 export class FallbackEngine {
@@ -69,7 +79,7 @@ export class EngineController {
   /**
    * @param {{ getSound:()=>any, unlockSound:()=>Promise<any>, onState?:Function }} o
    */
-  constructor({ getSound, unlockSound, getHub = null, shot = false } = {}) {
+  constructor({ getSound, unlockSound, getHub = null, shot = false, getModel = null, getXray = null } = {}) {
     this.getSound = getSound;
     this.getHub = getHub || getSound;
     this.soundPanel = new SoundPanel({ getHub: () => this.getHub?.(), shot });
@@ -92,6 +102,27 @@ export class EngineController {
     this._wasStarting = false;
     this._kickT = 0;
     this.el = null;
+    // rolling road
+    this.getModel = getModel;
+    this.getXray = getXray;
+    this.dyno = null;
+    this.dynoLoad = DYNO_LOADS.some((l) => l.id === lsGet('tg.dynoLoad')) ? lsGet('tg.dynoLoad') : 'rider';
+    this.lever = 0;          // clutch lever 0 = out (engaged) … 1 = pulled in
+    this.clutchKey = false;  // Z held
+    this.clutchBtn = false;  // panel button held
+    this.clutchSlider = 0;   // panel slider
+    this.brakeBtn = false;   // drum brake held
+    this.wheelR = 0; this.wheelF = 0; // accumulated wheel angles (forward roll = negative about Z)
+    this.highlight = new GearHighlight();
+    this.dynoStats = { shift: 0, neutral: 0, denied: 0, sfx: 0, hints: [] };
+  }
+
+  get paused() { return !!this._paused; }
+  set paused(b) {
+    b = !!b;
+    // ride mode takes the EngineSim over (its own gearbox): leave the rollers in neutral, stopped
+    if (b && !this._paused) this._resetDyno();
+    this._paused = b;
   }
 
   setSimClass(C) { this.SimClass = C; }
@@ -116,7 +147,110 @@ export class EngineController {
     this._redline = specs?.engine?.redline_rpm || 7000;
     this._idle = specs?.engine?.idle_rpm || 1300;
     this.starter = specs?.engine?.starter || 'kick';
+    this.highlight.clear();
+    try { this.dyno = new RollingRoad(specs, this.getModel?.()?.geometry, { load: this.dynoLoad }); } catch (e) { console.warn('[engine] rolling road unavailable', e); this.dyno = null; }
+    this.lever = 0; this.clutchKey = false; this.clutchBtn = false; this.clutchSlider = 0; this.brakeBtn = false; this._clutchLatched = false;
     if (this.el) this._buildPanelBody();
+  }
+
+  _resetDyno() {
+    if (!this.dyno) return;
+    this.dyno.reset();
+    this.lever = 0; this.clutchKey = false; this.clutchBtn = false; this.clutchSlider = 0; this.brakeBtn = false; this._clutchLatched = false;
+    this.highlight.clear();
+  }
+
+  // ───────────────────────────── rolling road / gearbox ─────────────────────────────
+  get gear() { return this.dyno?.gear || 0; }
+  get speedKmh() { return this.dyno?.kmh || 0; }
+
+  _shiftCtx(direct = false) {
+    return { throttle: this.throttle, lever: this.lever, rpm: this.rpm, running: !!this.sim?.running, limiterRpm: this._limiterRpm, direct };
+  }
+
+  /** Apply a gear request (keyboard / buttons): sound + hints for the events it produced. */
+  _gearReq(fn) {
+    const d = this.dyno;
+    if (!d || this.forcedRpm != null) return null;
+    fn(d);
+    this._dynoEvents(d.takeEvents());
+    this._updatePanel(true);
+    return d.gear;
+  }
+  shiftUp() { return this._gearReq((d) => d.shiftUp(this._shiftCtx())); }
+  shiftDown() { return this._gearReq((d) => d.shiftDown(this._shiftCtx())); }
+  shiftNeutral() { return this._gearReq((d) => d.neutral(this._shiftCtx())); }
+  /**
+   * Gear button (mouse). A rider clicks into gear from neutral at a standstill with the clutch pulled — a mouse user
+   * can't hold the clutch and click at the same time, so the panel pulls it for them (the Clutch slider latches in)
+   * instead of dropping the gear in with the clutch out (instant stall). Let it out with the slider, or tap Z.
+   */
+  selectGear(g) {
+    const d = this.dyno;
+    if (d && g > 0 && d.gear === 0 && d.v < 0.5 && this.sim?.running && this.forcedRpm == null && this.lever < 0.5 && !this.clutchKey && !this.clutchBtn) {
+      this.clutchSlider = 1; this.lever = 1; this._clutchLatched = true;
+      this._hint(`Clutch pulled in for you. Give it some throttle (hold Space) and let the clutch out: drag the Clutch slider left, or tap Z.`);
+    }
+    return this._gearReq((dd) => dd.select(g, this._shiftCtx(true)));
+  }
+
+  _dynoEvents(evs) {
+    const s = this.getSound?.();
+    for (const ev of evs) {
+      if (ev.type === 'shift' || ev.type === 'neutral') {
+        this.dynoStats[ev.type]++;
+        try { if (s?.sfx) { s.sfx(ev.type, ev.strength ?? 1); this.dynoStats.sfx++; } } catch (e) { /* sound must not break shifting */ }
+        this.onEvent?.('shift', ev);
+      } else if (ev.type === 'denied') {
+        this.dynoStats.denied++;
+        this._hint(ev.msg);
+      }
+    }
+  }
+
+  _hint(msg) {
+    if (!msg) return;
+    this.dynoStats.hints.push(msg);
+    if (this.dynoStats.hints.length > 20) this.dynoStats.hints.shift();
+    this.onEvent?.('hint', msg);
+  }
+
+  // a latched clutch (gear button at a standstill) is handed over to Z / the Pull button: releasing them eases it out
+  setClutchKey(b) { this.clutchKey = !!b; if (b && this._clutchLatched) { this._clutchLatched = false; this.clutchSlider = 0; } }
+  setClutchButton(b) { this.clutchBtn = !!b; if (b && this._clutchLatched) { this._clutchLatched = false; this.clutchSlider = 0; } }
+  setClutchSlider(v) { this.clutchSlider = Math.min(1, Math.max(0, +v || 0)); this._clutchLatched = false; }
+  setBrake(b) { this.brakeBtn = !!b; }
+  setDynoLoad(id) {
+    if (!this.dyno) return;
+    this.dynoLoad = this.dyno.setLoad(id);
+    lsSet('tg.dynoLoad', this.dynoLoad);
+    this._syncPanel();
+  }
+
+  /** Clutch lever follows key / button / slider like a hand would: quick pull, slow through the friction zone. */
+  _updateLever(dt) {
+    const held = this.clutchKey || this.clutchBtn;
+    const target = held ? 1 : this.clutchSlider;
+    let l = this.lever;
+    if (target > l) l = Math.min(target, l + dt * 9);
+    else if (target < l) {
+      // a slider is followed directly; a released key/button eases out: fast to the bite, ≈0.75 s through it
+      const fz = !held && this._sliderDriven ? 6 : l > 0.82 || l < 0.22 ? 5 : 0.8;
+      l = Math.max(target, l - dt * fz);
+    }
+    this._sliderDriven = !held && document?.activeElement === this.clutchSliderEl;
+    this.lever = l;
+    return l;
+  }
+
+  _stallHint() {
+    const d = this.dyno, c = this._stallCtx;
+    if (!d || !c || c.gear === 0) return null;
+    const g = c.gear;
+    if (c.engagement < 0.05) return null; // clutch was in: an ordinary stall (a slipping clutch that bogs it down still counts)
+    if (g === 1 && c.kmh < 4) return 'Stalled — the clutch came out too fast for 1st. Hold Z, give it some throttle (hold Space), then let Z go: the clutch slips through the friction zone and the bike pulls away.';
+    if (g >= 2 && c.kmh < d.kmhAt(this._idle * 1.6, g)) return `Stalled — ${ordinal(g)} is too tall ${c.kmh < 4 ? 'to pull away from a standstill' : `for ${Math.round(c.kmh)} km/h`}. Pull the clutch (Z), shift down (↓) to 1st and pull away with some throttle.`;
+    return `Stalled in ${ordinal(g)} — pull the clutch (Z) or select neutral (N), then Start (S).`;
   }
 
   get running() { return !!(this.sim?.running || this.sim?.starting) || this.forcedRpm != null; }
@@ -127,6 +261,14 @@ export class EngineController {
   async start(kind) {
     this.forcedRpm = null;
     if (!this.sim || this.sim.running || this.sim.starting) return;
+    // starter interlock: in gear the clutch must be pulled (or the drum is turning the engine: bump start)
+    const d = this.dyno;
+    if (d && d.gear > 0 && this.lever < 0.5 && !this.clutchKey && !this.clutchBtn && d.v < 1.5) {
+      const now = performance.now();
+      if (!(now - (this._interlockT || 0) < 1500)) this._hint(`In ${ordinal(d.gear)} — hold the clutch (Z) or select neutral (N) to start.`);
+      this._interlockT = now;
+      return;
+    }
     const k = kind || (this.starter === 'kick' ? 'kick' : 'electric');
     this._startKind = k;
     try { await Promise.race([this.unlockSound?.(), new Promise((r) => setTimeout(r, 800))]); } catch {}
@@ -186,8 +328,12 @@ export class EngineController {
     if (this.forcedRpm != null) {
       rpm = this.forcedRpm; running = true;
     } else if (sim) {
+      const lever = this._updateLever(dt);
+      const d = this.dyno;
+      if (d) this._stallCtx = { gear: d.gear, kmh: d.kmh, engagement: d.engagement, lever };
       try {
-        sim.step(dt, { throttle: this.throttle, loadTorque: 0, clutch: 1, extraInertia: 0 });
+        if (d && !this.paused) d.step(dt, sim, { throttle: this.throttle, lever, brake: this.brakeBtn ? 1 : 0 });
+        else sim.step(dt, { throttle: this.throttle, loadTorque: 0, clutch: 1, extraInertia: 0 });
       } catch (e) {
         console.error('[engine] sim.step failed — switching to fallback', e);
         this.sim = new FallbackEngine(this.specs);
@@ -214,22 +360,49 @@ export class EngineController {
     } else {
       this.kick += (0 - this.kick) * (1 - Math.exp(-dt * 8));
     }
-    // sound
+    // rolling road: wheels turn at road speed (slow motion slows them with the crank)
+    const d = this.dyno;
+    const v = d && this.forcedRpm == null ? d.v : 0;
+    if (!this.shot && v > 0) {
+      this.wheelR -= (v / d.p.rR) * dt * this.timeScale;
+      this.wheelF -= (v / d.p.rF) * dt * this.timeScale;
+    }
+    const gear = d && this.forcedRpm == null ? d.gear : 0;
+    // sound (clutch: 1 = engaged — pulling the lever in neutral also silences the neutral rattle)
     const s = this.getSound?.();
     if (s && !this.paused) {
       try {
         const load = typeof this.sim?.load === 'number' ? this.sim.load : this.throttle * 0.3;
         const limiter = typeof this.sim?.limiter === 'boolean' ? this.sim.limiter : rpm >= this._limiterRpm - 60;
-        s.update({ rpm, throttle: this.throttle, load, gear: 0, clutch: 1, speed: 0, running, limiter });
+        const st = { rpm, throttle: this.throttle, load, gear, clutch: d ? d.engagement : 1, speed: v, running, limiter };
+        if (d && v > 0.05) st.surface = 'asphalt'; // tyre on the steel drum
+        if (d && d._cutT > 0) st.throttleEff = d.thrEff; // shift cut: what the cylinder gets
+        s.update(st);
       } catch (e) { /* sound errors must not break the frame */ }
     }
     this._rpm = rpm; this._running = running; this._starting = starting;
     if (this.sim?.takeEvents && !this.paused) {
-      for (const ev of this.sim.takeEvents()) if (ev === 'stalled') this.onEvent?.('stalled');
+      for (const ev of this.sim.takeEvents()) {
+        if (ev !== 'stalled') continue;
+        const hint = this._stallHint();
+        if (hint) { this.dynoStats.hints.push(hint); if (this.dynoStats.hints.length > 20) this.dynoStats.hints.shift(); }
+        this.onEvent?.('stalled', hint);
+      }
     }
+    if (d && !this.paused) this._dynoEvents(d.takeEvents());
+    // x-ray: the engaged gear pair glows
+    try {
+      const want = gear > 0 && !this.paused && this.getXray?.() ? gear : 0;
+      const model = this.getModel?.();
+      if (want || this.highlight.overlays.length) this.highlight.set(model, want);
+      if (want) this.highlight.tick(performance.now() / 1000);
+    } catch (e) { /* cosmetic */ }
     this._updatePanel();
     try { this.soundPanel.update(); } catch (e) { /* live view must not break the frame */ }
-    return { crankAngle: this.displayCrank, rpm, throttle: this.throttle, kick: this.kick };
+    return {
+      crankAngle: this.displayCrank, rpm, throttle: this.throttle, kick: this.kick,
+      gear, clutch: this.lever, rearWheelAngle: this.wheelR, frontWheelAngle: this.wheelF, speed: v,
+    };
   }
 
   // ───────────────────────────── panel ─────────────────────────────
@@ -263,6 +436,7 @@ export class EngineController {
       h('div.eng-gauge', this.tach, h('div.eng-readout', this.rpmEl, h('span.rpm-u', 'rpm'), h('div.thr-line', 'throttle ', this.thrEl))),
       h('div.eng-btns', this.startBtn, this.kickBtn, this.blipBtn),
       h('label.eng-row', h('span.lab', 'Throttle'), this.thrSlider, h('kbd', 'Space')),
+      this._buildDyno(),
       h('div.eng-row', h('span.lab', 'Speed'), h('div.segs', this.slowBtns), h('kbd', ', .')),
       h('div.eng-row.phase-row', h('span.lab', 'Cycle'), h('div.phases', this.phaseEls), this.crankEl),
       h('label.eng-row.crank-row', h('span.lab', 'Crank'), this.crankSlider),
@@ -270,14 +444,133 @@ export class EngineController {
     );
     this.soundPanel.mount(root);
     this._lastTach = -1;
+    this._lastSpeedo = -1; this._gearShown = this._kmhShown = this._dynoSt = this._leverShown = null;
     this._st = this._rpmShown = this._thrShown = this._degShown = null;
     this._syncPanel();
     this._updatePanel(true);
   }
 
+  /** Gearbox / rolling-road block: speedo + big gear, gear selector, clutch, rider load + drum brake. */
+  _buildDyno() {
+    const d = this.dyno;
+    if (!d) { this.gearBtns = null; return null; }
+    const n = d.maxGear;
+    // the real shift pattern, left to right: 1 · N · 2 · 3 · 4 · 5
+    const order = [1, 0, ...Array.from({ length: n - 1 }, (_, i) => i + 2)];
+    this.gearBtns = order.map((g) => h('button.seg.gear-seg', {
+      dataset: { g }, title: g === 0 ? 'Neutral (N) — between 1st and 2nd' : `${ordinal(g)} gear — ${d.p.ratios[g - 1].toFixed(3)} : 1, ${(d.ratioFor(g)).toFixed(2)} overall`,
+      onclick: (e) => { e.preventDefault(); this.selectGear(g); e.currentTarget.blur(); },
+    }, gearLabel(g)));
+    this.speedo = h('canvas.speedo', { width: 220, height: 132 });
+    this.gearBig = h('span.gear-big', 'N');
+    this.kmhEl = h('span.kmh-num', '0');
+    this.dynoStEl = h('div.dyno-st', 'neutral');
+    const hold = (fn) => ({
+      onpointerdown: (e) => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); fn(true); },
+      onpointerup: () => fn(false), onpointercancel: () => fn(false), onlostpointercapture: () => fn(false),
+    });
+    this.clutchBtnEl = h('button.btn.tiny.clutch-btn', { title: 'Hold to pull the clutch (or hold Z)', ...hold((b) => this.setClutchButton(b)), html: 'Pull <kbd>Z</kbd>' });
+    this.clutchSliderEl = h('input.clutch-slider', {
+      type: 'range', min: 0, max: 1, step: 0.01, value: 0, title: 'Clutch lever: 0 = out (engaged) … 1 = pulled in. The friction zone is in the middle.',
+      oninput: (e) => this.setClutchSlider(e.target.value),
+    });
+    this.loadBtns = DYNO_LOADS.map((l) => h('button.seg', { dataset: { load: l.id }, title: l.title, onclick: () => this.setDynoLoad(l.id) }, l.label));
+    this.brakeBtnEl = h('button.btn.tiny.brake-btn', { title: 'Hold: drum brake (stops the rollers)', ...hold((b) => this.setBrake(b)) }, 'Brake');
+    const p = d.p;
+    this._dynoCompact = null; this._dynoShown = false; this._dynoIdleT = 0;
+    return this.dynoEl = h('div.dyno', { title: `Rolling road: ${p.sprockets[0]}/${p.sprockets[1]} sprockets, primary ${p.primary.toFixed(3)}, rear tyre ${(p.rR * 2000).toFixed(0)} mm rolling Ø` },
+      h('div.eng-gauge.dyno-gauge', this.speedo, h('div.eng-readout.dyno-readout',
+        h('div.dyno-gear-line', this.gearBig, h('div.dyno-kmh', this.kmhEl, h('span.rpm-u', 'km/h'))),
+        this.dynoStEl)),
+      h('div.eng-row', h('span.lab', 'Gear'), h('div.segs.gear-segs', this.gearBtns), h('kbd', { title: 'Shift up / down, N = neutral' }, '↑ ↓ N')),
+      h('div.eng-row', h('span.lab', 'Clutch'), this.clutchSliderEl, this.clutchBtnEl),
+      h('div.eng-row.dyno-load-row', h('span.lab', 'Rollers'), h('div.segs', this.loadBtns), this.brakeBtnEl),
+    );
+  }
+
   _syncPanel() {
     if (!this.slowBtns) return;
     for (const b of this.slowBtns) b.classList.toggle('on', +b.dataset.v === this.timeScale);
+    if (this.loadBtns) for (const b of this.loadBtns) b.classList.toggle('on', b.dataset.load === this.dyno?.load);
+  }
+
+  _updateDynoPanel(force) {
+    const d = this.dyno;
+    if (!d || !this.gearBtns) return;
+    const g = this.forcedRpm != null ? 0 : d.gear;
+    if (g !== this._gearShown || force) {
+      this._gearShown = g;
+      this.gearBig.textContent = gearLabel(g);
+      this.gearBig.classList.toggle('neutral', g === 0);
+      for (const b of this.gearBtns) b.classList.toggle('on', +b.dataset.g === g);
+      this.el.classList.toggle('in-gear', g > 0);
+      this._lastSpeedo = -1;
+    }
+    const kmh = d.kmh;
+    // the speedo shows up once a gear is in or the drum turns (the default neutral panel stays compact)
+    const idleNow = g === 0 && kmh < 0.3;
+    this._dynoIdleT = idleNow ? (this._dynoIdleT || 0) + 1 : 0;
+    const compact = idleNow && (this._dynoIdleT > 90 || !this._dynoShown);
+    if (compact !== this._dynoCompact) { this._dynoCompact = compact; this.dynoEl.classList.toggle('compact', compact); if (!compact) this._dynoShown = true; }
+    const k = Math.round(kmh);
+    if (k !== this._kmhShown) { this._kmhShown = k; this.kmhEl.textContent = String(k); }
+    const slip = d.slipRpm;
+    const st = g === 0 ? (this.lever > 0.6 ? 'neutral · clutch in' : kmh > 0.5 ? 'neutral · coasting' : 'neutral')
+      : d.shifting ? 'shifting…'
+      : d.engagement < 0.02 ? 'clutch pulled in'
+      : !d.locked && Math.abs(slip) > 60 ? `clutch slipping ${slip > 0 ? '+' : '−'}${fmtNum(Math.abs(Math.round(slip / 10) * 10))} rpm`
+      : this.sim?.stalled && !this.sim?.running ? 'stalled in gear'
+      : this.throttle < 0.04 && this._running && kmh > 3 ? 'engine braking' : 'clutch out · driving';
+    if (st !== this._dynoSt) { this._dynoSt = st; this.dynoStEl.textContent = st; this.dynoStEl.classList.toggle('slip', /slipping/.test(st)); }
+    const lv = Math.round(this.lever * 100);
+    if (lv !== this._leverShown && document.activeElement !== this.clutchSliderEl) { this._leverShown = lv; this.clutchSliderEl.value = this.lever; }
+    this.clutchBtnEl.classList.toggle('on', this.clutchKey || this.clutchBtn);
+    this.brakeBtnEl.classList.toggle('on', this.brakeBtn);
+    if (Math.abs(kmh - this._lastSpeedo) > 0.15 || force) { this._lastSpeedo = kmh; this._drawSpeedo(kmh); }
+  }
+
+  _drawSpeedo(kmh) {
+    const cv = this.speedo, d = this.dyno;
+    if (!cv || !d) return;
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    const max = Math.max(120, Math.ceil((d.p.topSpeedKmh * 1.12) / 20) * 20);
+    const cx = W / 2, cy = H - 18, R = Math.min(W / 2 - 10, H - 26);
+    const a0 = Math.PI, a1 = Math.PI * 2;
+    const ang = (v) => a0 + (a1 - a0) * Math.min(1, Math.max(0, v / max));
+    ctx.lineCap = 'butt'; ctx.lineWidth = 9;
+    ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+    ctx.beginPath(); ctx.arc(cx, cy, R, a0, a1); ctx.stroke();
+    // the speed band of the current gear (idle … redline), faint; red from the redline to the limiter
+    const g = d.gear;
+    if (g > 0) {
+      const lo = d.kmhAt(this._idle, g), hi = d.kmhAt(this._redline, g), lim = d.kmhAt(this._limiterRpm, g);
+      ctx.strokeStyle = 'rgba(126,200,255,0.22)';
+      ctx.beginPath(); ctx.arc(cx, cy, R, ang(lo), ang(hi)); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,60,60,0.55)';
+      ctx.beginPath(); ctx.arc(cx, cy, R, ang(hi), ang(lim)); ctx.stroke();
+    }
+    ctx.strokeStyle = '#7ec8ff';
+    ctx.beginPath(); ctx.arc(cx, cy, R, a0, ang(kmh)); ctx.stroke();
+    ctx.fillStyle = 'rgba(220,226,235,0.75)';
+    ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let k = 0; k <= max; k += 10) {
+      const a = ang(k), big = k % 20 === 0;
+      const r0 = R - 8, r1 = R - (big ? 16 : 12);
+      ctx.strokeStyle = 'rgba(220,226,235,0.5)'; ctx.lineWidth = big ? 1.6 : 1;
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.stroke();
+      if (k % 40 === 0) ctx.fillText(String(k), cx + Math.cos(a) * (R - 27), cy + Math.sin(a) * (R - 27));
+    }
+    const a = ang(kmh);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * 6, cy - Math.sin(a) * 6); ctx.lineTo(cx + Math.cos(a) * (R - 4), cy + Math.sin(a) * (R - 4)); ctx.stroke();
+    ctx.fillStyle = '#7ec8ff';
+    ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(220,226,235,0.45)';
+    ctx.font = '600 8px ui-monospace, monospace';
+    ctx.fillText('km/h', cx, cy - R * 0.42);
   }
 
   _updatePanel(force = false) {
@@ -310,6 +603,7 @@ export class EngineController {
       if (!on && document.activeElement !== this.crankSlider) this.crankSlider.value = di;
     }
     if (Math.abs(rpm - this._lastTach) > 8 || force) { this._lastTach = rpm; this._drawTach(rpm); }
+    this._updateDynoPanel(force);
   }
 
   _drawTach(rpm) {

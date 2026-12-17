@@ -47,10 +47,19 @@
    {
     "keys": [
      "footrest.position_r",
+     "rider.footpeg",
      "geom.footrest.pivot"
     ],
-    "issue": "param peg centre (0.489, 0.338) +-0.025; the CGI shows the pegs folded, pivot at (0.477, 0.376)",
-    "chosen": "pivot from the CGI, peg centre = pivot - 16 mm (y), z from footrest.position_r"
+    "issue": "footrest.position_r / rider.footpeg (0.489, 0.338) +-0.025 (brochure photo, 'peg seen end-on behind the brake pedal') vs the CGI pin (0.5795, 0.3578): the side CGIs show the peg deployed end-on above the two bracket bolts, 90 mm ahead of the brochure reading (outside its tol); the object read at x 0.489 is the rear master-cylinder yoke on the pedal's rear arm (2026-12-17)",
+    "chosen": "geom.footrest.pivot (CGI) for x / y, peg centre = pin - geom.footrest.peg_centre_y_drop; z from footrest.position_r. chassis.json / frame.json values left untouched for the rider / ergonomics owner to review"
+   },
+   {
+    "keys": [
+     "geom.frame.* (CGI-read hard points)",
+     "refs/dr650se_chassis_keypoints.json perspective"
+    ],
+    "issue": "the CGI is a perspective render (pinhole fit D 13.07 m, principal point (1320, 26) px): features at z ~0.10-0.15 m near the axle line read ~(-3..-5, +8..+12) px off their centre-plane position. The frame body, footrest / pedal / master-cylinder points were read axle-registered (no correction); with it the lower frame would sit ~9-13 mm higher, and the cradle bottom ~0.283 (vs SM ground clearance 265)",
+    "chosen": "no global re-fit (would contradict vehicle.ground_clearance by ~18 mm); the bracket-mounted parts use the same uncorrected convention as the bracket bolts so their mutual offsets stay CGI-true; G7 key points are compared with the pinhole correction"
    },
    {
     "keys": [
@@ -703,7 +712,7 @@
   "geom.frame.seat_rail.rear": {
    "value": [
     -0.2033,
-    0.9113,
+    0.9043,
     0.075
    ],
    "unit": "m",
@@ -711,7 +720,7 @@
    "tol": 0.01,
    "source": {
     "doc": "CGI-2027-GY8-R",
-    "note": "seat rail rear end: black rail under the rear carrier, CGI v 545-560, visible u 330-520, ends at the turn signal (u ~318)",
+    "note": "seat rail rear end: ends at the turn signal (u ~318); y = CGI band v 552 (u 330-520) - 7 mm, fitted to the grab-handle bolt witnesses (refs/dr650se_chassis_keypoints.json seatRails, pinhole-corrected)",
     "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
     "px": [
      [
@@ -721,6 +730,14 @@
      [
       400,
       552
+     ],
+     [
+      570,
+      589
+     ],
+     [
+      413.1,
+      578.1
      ]
     ]
    },
@@ -758,8 +775,8 @@
   },
   "geom.frame.seat_stay.rear": {
    "value": [
-    -0.1573,
-    0.9061,
+    -0.1456,
+    0.8993,
     0.075
    ],
    "unit": "m",
@@ -767,7 +784,7 @@
    "tol": 0.03,
    "source": {
     "doc": "CGI-2027-GY8-R",
-    "note": "lower seat stay joins the seat rail: CGI stay line extended to the seat-rail level (hidden under the rear fender / carrier); 401A: near the rail's rear end",
+    "note": "lower seat stay joins the seat rail: CGI stay line (hidden under the rear fender / carrier) meets the seat-rail centre line (geom.frame.seat_rail.front -> .rear); 401A: near the rail's rear end",
     "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
     "px": [
      [
@@ -1032,21 +1049,21 @@
   },
   "geom.footrest.pivot": {
    "value": [
-    0.4743,
-    0.3785,
-    0.128
+    0.5795,
+    0.3578,
+    0.141
    ],
    "unit": "m",
    "tag": "estimated",
-   "tol": 0.015,
+   "tol": 0.008,
    "source": {
     "doc": "CGI-2027-GY8-R",
-    "note": "footrest pivot pin (415A ref 5, along x): lower end of the folded RH peg in the CGI (pegs are shown folded up); z = bracket clevis just outboard of the bush stack",
+    "note": "footrest pivot pin (415A ref 5, along x): centre of the peg return-spring coil / knuckle seen end-on (peg deployed) on the 019 + gy8 side CGIs; axle-registered like geom.footrest.bracket_bolts (no pinhole correction, same convention as the bracket it sits on); z = bracket ear clevis (frame.py pin_z)",
     "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
     "px": [
      [
-      936,
-      1039
+      1032,
+      1058
      ]
     ]
    },
@@ -1214,22 +1231,29 @@
   },
   "geom.pedal.pivot": {
    "value": [
-    0.552,
-    0.336,
+    0.5193,
+    0.3457,
     0.131
    ],
    "unit": "m",
    "tag": "estimated",
-   "tol": 0.02,
+   "tol": 0.008,
    "source": {
-    "doc": "SUZ-PC-M1-E24 FIG.407A",
-    "note": "brake-pedal pivot shaft (407A ref 6, washer 15.5x24 -> shaft 15) on the RH footrest bracket"
+    "doc": "CGI-2027-GY8-R",
+    "note": "brake-pedal pivot shaft (407A ref 6, washer 15.5x24 -> shaft 15) on the RH footrest bracket's rear lobe: pedal boss px (977, 1069) on the 019 / gy8 side CGIs, behind the peg; rear arm to the MC yoke (geom.brake.rear.mc.clevis), front arm forward under the peg clevis",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      977,
+      1069
+     ]
+    ]
    },
    "verified": false
   },
   "geom.pedal.tip": {
    "value": [
-    0.68,
+    0.7143,
     0.352,
     0.17
    ],
@@ -1237,8 +1261,15 @@
    "tag": "estimated",
    "tol": 0.02,
    "source": {
-    "doc": "derived",
-    "note": "pedal pad ahead of the peg; top 5 mm below the footrest top (controls.brake_pedal.top_below_peg)"
+    "doc": "CGI-2027-GY8-R",
+    "note": "pedal pad centre: x from the serrated pad px (1142-1168, 1055-1067) on the 019 side CGI; y is derived in frame.py from the peg top (controls.brake_pedal.top_below_peg); z ahead of / outboard of the peg body",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1155,
+      1061
+     ]
+    ]
    },
    "verified": false
   },

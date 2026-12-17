@@ -126,9 +126,12 @@ async function unlockSound() {
 }
 const getSound = () => (soundUnlocked ? sound : null);
 
-const engine = new EngineController({ getSound, unlockSound, getHub: () => hub, shot: SHOT });
+const engine = new EngineController({ getSound, unlockSound, getHub: () => hub, shot: SHOT, getModel: () => model, getXray: () => state.xray });
 engine.mount($('#engine'));
-engine.onEvent = (ev) => { if (ev === 'stalled') toasts.show('Engine stalled — hit Start again.', { kind: 'warn', timeout: 2500 }); };
+engine.onEvent = (ev, msg) => {
+  if (ev === 'stalled') toasts.show(msg || 'Engine stalled — hit Start again.', { kind: 'warn', timeout: msg ? 6000 : 2500 });
+  else if (ev === 'hint' && msg) toasts.show(msg, { kind: 'warn', timeout: 4000 });
+};
 
 // ───────────────────────────── panels ─────────────────────────────
 const tree = new PartTree($('#tree'), {
@@ -784,7 +787,7 @@ viewer.onFrame((dt) => {
     if (!poseErrorShown) { poseErrorShown = true; console.error('[app] model.pose() threw (bike onPose bug?)', e); toasts.show(String(e?.message || e), { kind: 'error', title: 'Bike animation error', timeout: 8000 }); }
   }
   // keep rendering while anything in the engine moves (sim rpm decays asymptotically → thresholds)
-  if (Math.abs(st.rpm) > 1 || st.kick > 0.001 || Math.abs(st.crankAngle - lastCrank) > 1e-4 || st.throttle > 0.001) {
+  if (Math.abs(st.rpm) > 1 || st.kick > 0.001 || Math.abs(st.crankAngle - lastCrank) > 1e-4 || st.throttle > 0.001 || st.speed > 0.01) {
     viewer.requestShadowUpdate();
     lastCrank = st.crankAngle;
   }
@@ -875,6 +878,13 @@ window.addEventListener('keydown', (e) => {
     case 'v': { const i = VIEW_CYCLE.indexOf(state.view); setView(VIEW_CYCLE[(i + (e.shiftKey ? -1 : 1) + VIEW_CYCLE.length) % VIEW_CYCLE.length]); break; }
     case 's': engine.toggle(); break;
     case 'q': engine.blip(); break;
+    // gearbox (rolling road in the engine panel): ↑ / ↓ shift, N neutral, hold Z = clutch
+    // (key auto-repeat ignored: holding ↑ is one click of the lever, not a run through the box; preventDefault keeps
+    // a focused <select> / slider from also taking the key — type-ahead 'n'/'z', arrows changing the exhaust)
+    case 'arrowup': if (!picker.isOpen && !help.isOpen) { if (!e.repeat) engine.shiftUp(); e.preventDefault(); } break;
+    case 'arrowdown': if (!picker.isOpen && !help.isOpen) { if (!e.repeat) engine.shiftDown(); e.preventDefault(); } break;
+    case 'n': if (!e.repeat) engine.shiftNeutral(); e.preventDefault(); break;
+    case 'z': engine.setClutchKey(true); e.preventDefault(); break;
     case 'a': { // A/B exhaust compare
       if (!hub) break;
       const id = hub.toggleAB(), ab = hub.abState(), o = hub.describeExhaust(id);
@@ -900,8 +910,8 @@ window.addEventListener('keydown', (e) => {
     default: return;
   }
 });
-window.addEventListener('keyup', (e) => { if (e.key === ' ') engine.setSpace(false); });
-window.addEventListener('blur', () => engine.setSpace(false));
+window.addEventListener('keyup', (e) => { if (e.key === ' ') engine.setSpace(false); if (e.key === 'z' || e.key === 'Z') engine.setClutchKey(false); });
+window.addEventListener('blur', () => { engine.setSpace(false); engine.setClutchKey(false); });
 // first gesture → create the AudioContext (silent until the engine starts)
 const firstGesture = () => { unlockSound(); window.removeEventListener('pointerdown', firstGesture); window.removeEventListener('keydown', firstGesture); };
 if (!SHOT) { window.addEventListener('pointerdown', firstGesture); window.addEventListener('keydown', firstGesture); }

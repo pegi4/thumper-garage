@@ -35,7 +35,7 @@
   }
  ],
  "steeringHead": {
-  "_about": "The head tube itself is hidden behind the headlamp cowl in the CGI.  The steering head is checked through the RH fork inner tube between the brackets (chrome, visible v 415-545): its rear (left) edge is a dark->bright step on every scan line.  method: per scan line v, the largest luminance rise within +-8 px of the predicted edge (u = 1468 + 0.54 (v - 440)); line fit over v 436-540 (27 rows, rms 0.44 px): u = 0.5760 v + 1215.00 -> 29.94 deg from vertical in the image.  Model: the same edge (first outside->inside step from the left) of the rendered inner-tube mask on the same rows.",
+  "_about": "The head tube itself is hidden behind the headlamp cowl in the CGI.  The steering head is checked through the RH fork inner tube between the brackets (chrome, visible v 415-545).  2026-12-17: cgiEdge = the tube's REAR silhouette derived from its clean FRONT silhouette minus the 43 mm tube width (cgiEdgeDerivation); the earlier dark->bright step (cgiEdgeReflection_2026_12_16) is a reflection band inside the chrome.  Model: first outside->inside step from the left of the rendered inner-tube mask on the same rows.",
   "rows": [
    440,
    460,
@@ -45,6 +45,19 @@
    540
   ],
   "cgiEdge": {
+   "slope": 0.5728,
+   "intercept": 1199.12,
+   "rmsPx": 0.07,
+   "vRange": [
+    436,
+    540
+   ],
+   "derived": true,
+   "tolPx": 3.0
+  },
+  "maskRender": "fork_tubes",
+  "searchPx": 25,
+  "cgiEdgeReflection_2026_12_16": {
    "slope": 0.576,
    "intercept": 1215.0,
    "rmsPx": 0.44,
@@ -53,8 +66,40 @@
     540
    ]
   },
-  "maskRender": "fork_tubes",
-  "searchPx": 25
+  "cgiEdgeDerivation": {
+   "date": "2026-12-17",
+   "by": "dr-chassis-fixes",
+   "frontSilhouette": {
+    "method": "per scan line v (436..540 step 8) the bright->black crossing at luminance 100 on the tube's front (right) side, gy8 right CGI",
+    "uPx": {
+     "436": 1494.5,
+     "444": 1499.0,
+     "452": 1503.6,
+     "460": 1508.2,
+     "468": 1512.7,
+     "476": 1517.3,
+     "484": 1521.9,
+     "492": 1526.5,
+     "500": 1531.3,
+     "508": 1535.6,
+     "516": 1540.2,
+     "524": 1544.8,
+     "532": 1549.4,
+     "540": 1554.1
+    },
+    "fit": {
+     "slope": 0.57283,
+     "intercept": 1244.68,
+     "rmsPx": 0.07
+    }
+   },
+   "tubeWidthPx": 45.57,
+   "tubeWidth": "fork.tube.od 43 mm (aftermarket-spec) / cos(29.81 deg) / 1.0954 mm/px x 1.0072 (pinhole scale D/(D-z) at the tube, refs perspective)",
+   "rearEdge": "front silhouette - tube width (horizontal): u = 0.5728 v + 1199.12",
+   "why": "the 2026-12-16 'rear edge' (u = 0.576 v + 1215.0) is a dark->bright step INSIDE the chrome tube (reflection band): the chrome visible between it and the front silhouette is only ~28 px, less than the 45.6 px a 43 mm tube spans, and the true rear silhouette is lost against the dark cowl/frame behind it. The front silhouette is a clean bright->black edge on every row, so the rear edge is re-derived from it.",
+   "tag": "estimated",
+   "tolPx": 3.0
+  }
  },
  "seatRails": {
   "_about": "The frame's upper seat rails are hidden by the seat and side cover; the visible witnesses are the grab-handle (rear grip, 416A) mounting bolts that thread into the RH seat rail. Their centres are compared with the centre line of the model's RH upper rail (frame-body mask, the run of mask pixels in the column nearest the bolt).  Assumption (stated, not sourced): the bolt axes are lateral and pass through the rail's centre line in the side view (+-1/2 rail OD ~ +-11 px).",

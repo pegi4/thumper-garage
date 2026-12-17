@@ -56,10 +56,11 @@
     "doc": "none",
     "note": "single exhaust port at the front of the head, centre-plane; from the cylinder axis + head geometry, fit to photo",
     "ids": [
-     "dim:geometry.cylinder_head_top.estimated",
+     "geo:_geom_engine_exterior.json#geom.engine.crank_fit",
      "dim:engine.stroke",
      "fu:engine.piston.compression_height",
-     "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+     "cgi:@px(1210..1360,740..850)",
+     "geo:_geom_engine_exterior.json#geom.engine.tilt_deg"
     ]
    },
    "tol": 0.03,
