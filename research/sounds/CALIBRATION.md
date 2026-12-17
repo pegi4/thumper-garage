@@ -1080,3 +1080,67 @@ Data: `research/tomos/sounds/{RECORDINGS.md, TUNING-2T.json, TWO-STROKE-DESIGN.m
 - **Estimated data:** aftermarket port maps (Airsal / Alukit / Parmakit, APN 6S, 74 cc) and dealer-pipe internals (lengths
   from L_t = c·E_o/12N at the advertised peak rpm, bellies / cone angles from TF-EXP rules) are EST, with provenance on
   every option.
+
+## 14. Independent review of §12 (FZ6 fix) and §13 (two-stroke) (sound-review, 2026-12-17)
+
+Re-run from scratch on commit 5095016; outputs and scripts under `build/sound-review/r2/` (listening set: `r2/listen/`).
+No audio code was changed by this review.
+
+**Regression (proved, not taken from the reports)**
+- 72/72 single-bike library WAVs byte-identical to `audio-samples/physical`; audio-test passes and its 20 app WAVs are
+  byte-identical to `audio-samples/`.
+- 037720c vs 5095016, float-level SHA-1 of every render: 420/420 high-quality renders (5 singles + F 900 + SX 125 + SM 610,
+  all exhausts × idle/rev/decel/start) and 80/80 F 900 low/verylow renders identical; only the FZ6 differs. Engine Lab
+  WAVs: 108/108 F 900 / SX 125 / SM 610 files identical.
+- Production path: the blob worklet that `index.js` builds for `vite build` (model + multicyl + twostroke + worklet in one
+  scope) loads and is sample-identical to the dev path for all 12 engines (`r2/blobcheck.mjs`).
+- engine-lab-test (Node + headless Chrome) all passed; audio-test passed; vite build ok.
+
+**CPU** (headless Chrome worklet, 8 s WOT, min of 3; 037720c → now): FZ6 stock 14 000 24.0 → 20.5 %, 12 000 24.0 → 19.4 %,
+LeoVince twin 25.3 → 20.9 %, Two Brothers 23.6 → 20.6 %, verylow 21.0 → 18.1 %; F 900 9000 16.2 → 14.3 %; D7 + Homoet 6P
+12 500 17.9 %; A35 open chamber 8000 14.5 %. Under budget, margin 3–5 % for the FZ6.
+
+**FZ6.** k4 leads at 10/12/14k (reproduced; at 12k k8 −7, k16 −9 dB; A-weighted k16 −3.4 dB, mostly mechanical); at 8000
+k8 still leads k4 by 7.6 dB. MC5 verylow 1.8 dB. **Tilt against the R6 cruise proxies got darker** (model − recording,
+0.2–0.5 / 0.5–1 / 1–2 / 2–4 / 4–8 kHz, `build/fz6-fix/*/report.json`):
+
+| Proxy | before §12 (§11) | mechGain 1 + new silencer | final (mechGain 0.25) |
+|---|---|---|---|
+| R6 cruise 4471 | −10.3 −16.4 −15.8 −7.2 −7.7 | −6.0 −10.4 −12.3 −3.7 −4.2 | −5.9 −13.6 −12.6 −13.4 −12.7 |
+| R6 cruise 4966 | −19.6 −20.7 −19.4 −10.7 −14.2 | −12.5 −12.2 −10.3 −4.7 −8.1 | −12.4 −15.3 −12.2 −15.5 −15.9 |
+| R6 cruise 6429 | – | −12.9 −12.6 −15.1 −10.6 −16.5 | −14.1 −20.9 −23.9 −24.0 −26.7 |
+| R6 idle 1586 | −24.0 −9.6 −2.3 +4.5 +7.2 | −19.8 −7.2 +0.4 +6.9 +9.5 | −21.1 −13.7 −1.0 +3.6 +7.5 |
+
+The idle proxies are too bright at 2–8 kHz and the cruise proxies too dark: the mechanical bank's rpm/load law, not its
+level, looks wrong (the same suspicion as §13.5 for the 2T). `mechGain` 0.25 fixes the high-rpm balance the user heard but
+costs 9–11 dB of 2–8 kHz at cruise against the recordings. FZ6 stock WOT 12 000 before → after: −7.1 dB(A), centroid
+1614 → 619 Hz (`r2/listen/05`, `06`).
+
+**Two-stroke physics** (binned cycle traces, `r2/trace2t.mjs`): port flows only inside their windows; A35 WOT 4000: p(EO)
+3.4 bar, p(TO) 1.48 < crankcase 1.60 bar, pmax 31 bar at 16° ATDC, crankcase 0.885–1.62 bar, reed opens at ≈ 225° (case
+< 0.98 bar), flutters at ≈ 800 Hz and seats ≈ 20° ATDC. D7 chamber at 11 000: diffuser suction −0.35 bar at TO+30°,
+plugging +0.3 bar before EC, cylinder 1.8 bar at EC; at 8000 the plugging pulse comes back before TC and suction at EC
+pulls charge out. Light load: P(miss | miss) < P(miss | fire) on all three engines (emergent 4-stroking); idle A35 54 %,
+D7 52 % misfires; free idle A35 1730 ± 250, APN 6 1520 ± 215, D7 2444 ± 90 rpm.
+
+**Open problems found**
+- **Stock-port chambers come on the pipe 21–26 % below the L_t rule** (charging-efficiency peak; TWO-STROKE-DESIGN §16.3
+  wants ±10 %): A35 generated chamber 5500 vs 6999, Tecno Bullet 5500 vs 7459, Homoet P4 6000 vs 8122, APN 6 chamber 5000
+  vs 6616. The D7 (E_o 190°) is −2.2 %. T2.5 only tested the D7; engine-lab-test now reports the A35 / APN 6 chambers as
+  CAL lines. The option texts say "on the pipe near 7000" for the A35 pipes.
+- **Silenced chambers are not louder than stock.** A35 WOT 5200, dB(A) re stock: generated chamber 0.0, Tecno Bullet +1.4,
+  LeoVince SiTo +2.8, Homoet P4 +0.2 (open chamber +9.4, baffle out +10.3); crest 11.5 vs stock 12.3 dB. Free-rev SPL:
+  A35 silenced pipes 79.1–80.0 vs stock 80.1; APN 6 chambers 77.8–78.1 vs stock 79.4. The packed silencer
+  (two segments of k 0.55 above 500 Hz plus two lossy volumes) is the cause (an unpacked, volume-free silencer gives
+  +10 dB(A)); the only silenced-pipe recording (Derbi race kit) says the model is already too bright, so it was not
+  changed. The option texts promise "sharper and louder".
+- **No audible surge at the D7 on-pipe rpm:** the sweep level rises 6600 → 9500 rpm and is flat (±1 dB) through 10.5–12k
+  while the charging efficiency rises × 1.59.
+- **Shock onset step:** the stock A35 sweep jumps +3.5 dB (+8 dB above 2.5 kHz) within 0.1 s at 5550 rpm and falls back at
+  ≈ 6000 (`r2/listen/15`, 5.1–5.9 s). It is the finite-amplitude steepening (`shock: 1`); with shock 0 it is gone.
+- **Harmonic contrast:** steady renders show 45–56 dB between harmonics and the inter-harmonic floor (recordings 10–19 dB).
+  The XR650L does the same (45 dB): fixed-rpm follow mode, not a 2T defect.
+- Free-mode rev-down is slow on the 2T: A35 6150 → 2680 rpm in 4.2 s (J 0.0035, drag 0.25–0.37 Nm), XR650L 7350 → 1300
+  in 2.6 s. Engine Lab only (the app runs follow mode).
+- Spectra vs recordings (model − recording, same bands): A35 stock 5300 vs old Tomos −4.3 −12.8 −4.5 −2.8 −2.5; APN 6 3700
+  vs Simson −0.1 +0.1 −3.3 +1.0 −4.0; D7 chamber 10 300 vs WWS D7 −3.2 +0.4 +4.4 +6.8 +4.6.

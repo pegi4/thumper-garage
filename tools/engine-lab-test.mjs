@@ -522,6 +522,21 @@ if (want('T2')) {
     ok(Math.abs(err) <= 0.10, `D7 chamber (L_t ${(best.Lt * 1e3).toFixed(0)} mm, E_o 190°, c_eff ${best.c.toFixed(0)} m/s): trapped charge peaks at ${best.rpm} rpm, L_t predicts ${best.Npred.toFixed(0)} → ${(err * 100).toFixed(1)} % (±10 %)`);
     ok(best.ce > 1.3 * low, `"on the pipe": charging efficiency ${best.ce.toFixed(2)} at ${best.rpm} vs ${low.toFixed(2)} below 10,000 rpm (× ${(best.ce / low).toFixed(2)}, > 1.3)`);
     console.log('      CE: ' + rows.map((r) => `${r.rpm / 1000}k ${r.ce.toFixed(2)}`).join(' · '));
+    // the same ±10 % acceptance (TWO-STROKE-DESIGN §16.3) on the stock-port (E_o 135°) road engines' generated chambers:
+    // reported as CAL, not a failure (sound-review 2026-12-17: they peak 20–25 % below the L_t rule; open problem)
+    if (!QUICK) for (const [bike, cex] of [['tomos_a35', 'tomos_a35-chamber'], ['tomos_apn6', 'tomos_apn6-chamber']]) {
+      const rr = [];
+      for (let rpm = 4000; rpm <= 8000; rpm += 500) {
+        const { m, cfg } = make2T(bike, cex, { rpm, limiter: 20000 }); m.cycleLog = [];
+        run2T(m, 2, () => [rpm, 1]);
+        const cl = m.cycleLog.filter((c) => c.t > 1);
+        const Lt = tunedLength(cfg.exhaust.meta.parts), X = m.exG; let x = 0, tt = 0;
+        for (let k = X.b0[X.pBr[0]]; k < X.b1[X.pBr[0]] && x < Lt; k++) { const l = Math.min(X.L[k], Lt - x); tt += l / X.c[k]; x += l; }
+        rr.push({ rpm, ce: cl.reduce((a, c) => a + c.ce, 0) / cl.length, Npred: (Lt / tt) * cfg.engine.ports.ex.dur / (12 * Lt), Lt });
+      }
+      const b = rr.reduce((p, r) => (r.ce > p.ce ? r : p)), e = b.rpm / b.Npred - 1;
+      cal(Math.abs(e) <= 0.10, `${cex} (L_t ${(b.Lt * 1e3).toFixed(0)} mm, E_o 135°): trapped charge peaks at ${b.rpm} rpm, L_t predicts ${b.Npred.toFixed(0)} → ${(e * 100).toFixed(1)} % (±10 %)`);
+    }
   }
   // T2.6 WOT torque / power vs the factory points (calibration targets, TWO-STROKE-DESIGN §15)
   {
