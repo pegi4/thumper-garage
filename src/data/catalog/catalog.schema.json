@@ -1,0 +1,1072 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thumper-garage.local/schema/catalog.schema.json",
+  "title": "Thumper Garage bike catalogue (OEM parts ↔ 3D nodes ↔ configurator)",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "bike",
+    "sources",
+    "variants",
+    "assemblies",
+    "colourCodes",
+    "schemes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "bike": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "maker",
+        "modelCodes"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "xr650r",
+            "xr650l",
+            "xt600",
+            "dr650se",
+            "nx650"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "maker": {
+          "enum": [
+            "Honda",
+            "Yamaha",
+            "Suzuki"
+          ]
+        },
+        "modelCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defaultVariant": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/variant"
+      }
+    },
+    "assemblies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assembly"
+      }
+    },
+    "alternativeGroups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/alternativeGroup"
+      }
+    },
+    "colourCodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/colourCode"
+      }
+    },
+    "paintSlots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/paintSlot"
+      }
+    },
+    "schemes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/scheme"
+      }
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/optionSlot"
+      }
+    },
+    "nodeAllowlist": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nodeId"
+      },
+      "description": "GLB nodes that are not catalogue items: rig pivots, helpers, runtime geometry hosts"
+    },
+    "paramTables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "assemblyId -> path of the parameter table JSON"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]*$"
+    },
+    "nodeId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "tag": {
+      "enum": [
+        "oem-manual",
+        "oem-brochure",
+        "aftermarket-spec",
+        "owner-measured",
+        "derived",
+        "estimated"
+      ]
+    },
+    "srcRef": {
+      "type": "object",
+      "properties": {
+        "doc": {
+          "type": "string"
+        },
+        "page": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "doc"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "nature"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "edition": {
+          "type": "string"
+        },
+        "lang": {
+          "type": "string"
+        },
+        "pages": {
+          "type": "integer"
+        },
+        "url": {
+          "type": "string"
+        },
+        "localPath": {
+          "type": "string"
+        },
+        "nature": {
+          "enum": [
+            "oem-manual",
+            "oem-brochure",
+            "dealer-fiche",
+            "manual-archive",
+            "archive.org",
+            "aftermarket-spec",
+            "owner-measured",
+            "secondary"
+          ]
+        }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1983,
+            "maximum": 2030
+          }
+        },
+        "markets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "frameSerial": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          ],
+          "maxItems": 2
+        },
+        "engineSerial": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          ],
+          "maxItems": 2
+        },
+        "engineType": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "colourType": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "modelCode": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "years",
+        "markets"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "modelCode": {
+          "type": "string"
+        },
+        "years": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "markets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "frameSerial": {
+          "type": "array",
+          "maxItems": 2
+        },
+        "engineType": {
+          "type": "string"
+        },
+        "colourType": {
+          "type": "string"
+        },
+        "catalogue": {
+          "type": "string",
+          "description": "Source.id of the parts catalogue this variant's BOM comes from"
+        },
+        "defaultScheme": {
+          "$ref": "#/$defs/id"
+        },
+        "defaultOptions": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "assembly": {
+      "type": "object",
+      "required": [
+        "id",
+        "ficheCode",
+        "title",
+        "group",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "ficheCode": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "group": {
+          "$ref": "#/$defs/group"
+        },
+        "diagram": {
+          "type": "string"
+        },
+        "diagramAlt": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sourceUrl": {
+          "type": "string"
+        },
+        "catalogue": {
+          "type": "string"
+        },
+        "applicability": {
+          "$ref": "#/$defs/applicability"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        }
+      }
+    },
+    "group": {
+      "enum": [
+        "frame",
+        "engine",
+        "drivetrain",
+        "fuel",
+        "exhaust",
+        "cooling",
+        "electrical",
+        "front",
+        "rear",
+        "wheels",
+        "brakes",
+        "controls",
+        "bodywork",
+        "hardware"
+      ]
+    },
+    "stdSpec": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "bolt-hex",
+            "bolt-flange",
+            "bolt-socket",
+            "screw",
+            "nut",
+            "nut-flange",
+            "nut-u",
+            "washer",
+            "collar",
+            "pin",
+            "circlip",
+            "o-ring",
+            "oil-seal",
+            "bearing-ball",
+            "bearing-needle",
+            "bearing-taper",
+            "spring",
+            "clip",
+            "grommet",
+            "hose",
+            "other"
+          ]
+        },
+        "d": {
+          "type": "number"
+        },
+        "L": {
+          "type": "number"
+        },
+        "pitch": {
+          "type": "number"
+        },
+        "D": {
+          "type": "number"
+        },
+        "B": {
+          "type": "number"
+        },
+        "designation": {
+          "type": "string"
+        },
+        "src": {
+          "$ref": "#/$defs/srcRef"
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "modelled"
+      ],
+      "properties": {
+        "modelled": {
+          "enum": [
+            "full",
+            "simplified",
+            "texture",
+            "hidden",
+            "runtime",
+            "not-modelled",
+            "alias"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nodeId"
+          }
+        },
+        "parentNode": {
+          "$ref": "#/$defs/nodeId"
+        },
+        "instancing": {
+          "type": "object",
+          "required": [
+            "mesh",
+            "count"
+          ],
+          "properties": {
+            "mesh": {
+              "$ref": "#/$defs/nodeId"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "aliasOf": {
+          "type": "string"
+        },
+        "side": {
+          "enum": [
+            "L",
+            "R",
+            "C",
+            "LR"
+          ]
+        },
+        "rigParent": {
+          "enum": [
+            "root",
+            "steer",
+            "forkSlider",
+            "frontWheel",
+            "swingarm",
+            "rearWheel",
+            "engine",
+            "crank",
+            "piston",
+            "conrod",
+            "cam",
+            "intakeValve",
+            "exhaustValve"
+          ]
+        },
+        "params": {
+          "type": "string",
+          "description": "assemblyId of the parameter table used to generate it"
+        },
+        "paintSlot": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lod": {
+          "enum": [
+            "exterior",
+            "detail",
+            "internal"
+          ]
+        },
+        "explode": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "explodeDelay": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.8
+        },
+        "qtyNote": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "modelled": {
+                "const": "not-modelled"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "modelled": {
+                "const": "alias"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "aliasOf"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "modelled": {
+                "enum": [
+                  "full",
+                  "simplified",
+                  "hidden"
+                ]
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "nodes"
+                ]
+              },
+              {
+                "required": [
+                  "instancing"
+                ]
+              },
+              {
+                "required": [
+                  "parentNode"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "ref",
+        "partNo",
+        "oemName"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "ref": {
+          "type": "string"
+        },
+        "partNo": {
+          "type": "string"
+        },
+        "partNoBase": {
+          "type": "string"
+        },
+        "colourSuffix": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "colourCode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "oemName": {
+          "type": "string"
+        },
+        "qty": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "qtyAR": {
+          "type": "boolean"
+        },
+        "setSize": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "physical pieces per catalogue unit (e.g. 36 for a spoke set)"
+        },
+        "group": {
+          "$ref": "#/$defs/group"
+        },
+        "componentOf": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kitOf": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isStandardPart": {
+          "type": "boolean"
+        },
+        "stdSpec": {
+          "$ref": "#/$defs/stdSpec"
+        },
+        "applicability": {
+          "$ref": "#/$defs/applicability"
+        },
+        "supersededBy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verified": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "verification": {
+          "type": "string"
+        },
+        "src": {
+          "$ref": "#/$defs/srcRef"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        }
+      }
+    },
+    "alternativeGroup": {
+      "type": "object",
+      "required": [
+        "id",
+        "members",
+        "axis"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "members": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "axis": {
+          "enum": [
+            "colour",
+            "market",
+            "year",
+            "engineType",
+            "supersession",
+            "size"
+          ]
+        },
+        "default": {
+          "type": "string"
+        }
+      }
+    },
+    "colourCode": {
+      "type": "object",
+      "required": [
+        "code",
+        "maker",
+        "finish",
+        "material"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "rawCodes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maker": {
+          "enum": [
+            "Honda",
+            "Yamaha",
+            "Suzuki",
+            "generic"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "nameSource": {
+          "$ref": "#/$defs/srcRef"
+        },
+        "finish": {
+          "enum": [
+            "gloss",
+            "metallic",
+            "pearl",
+            "candy",
+            "semi-gloss",
+            "matte",
+            "anodised",
+            "chrome",
+            "natural-alloy",
+            "black-zinc",
+            "rubber",
+            "vinyl-grain",
+            "clear"
+          ]
+        },
+        "approxHex": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "hexSource": {
+          "type": "object",
+          "required": [
+            "tag"
+          ],
+          "properties": {
+            "tag": {
+              "$ref": "#/$defs/tag"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "material": {
+          "type": "object",
+          "required": [
+            "baseColor",
+            "metalness",
+            "roughness"
+          ],
+          "properties": {
+            "baseColor": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "metalness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "roughness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "clearcoat": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "clearcoatRoughness": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    },
+    "paintSlot": {
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "defaultCode": {
+          "type": "string"
+        },
+        "userEditable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "scheme": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "gltfVariant",
+        "src"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "variantFilter": {
+          "$ref": "#/$defs/applicability"
+        },
+        "picks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "alternativeGroup.id -> chosen item.id"
+        },
+        "slots": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "paintSlot.id -> colourCode.code (fallback for parts without colour suffix)"
+        },
+        "decals": {
+          "type": "object",
+          "properties": {
+            "atlas": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "gltfVariant": {
+          "type": "string"
+        },
+        "src": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/srcRef"
+          }
+        },
+        "confidence": {
+          "enum": [
+            "oem",
+            "oem-partial",
+            "photo",
+            "enthusiast"
+          ]
+        }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "oem"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "oem": {
+          "type": "boolean"
+        },
+        "show": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nodeId"
+          }
+        },
+        "hide": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nodeId"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "material": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "paintSlot.id -> colourCode.code (material-only choices such as rim colour)"
+        },
+        "paramOverrides": {
+          "type": "object"
+        },
+        "variantFilter": {
+          "$ref": "#/$defs/applicability"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "src": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/srcRef"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "oem": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "src"
+            ]
+          }
+        }
+      ]
+    },
+    "optionSlot": {
+      "type": "object",
+      "required": [
+        "slot",
+        "label",
+        "choices",
+        "default"
+      ],
+      "properties": {
+        "slot": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string"
+        },
+        "socket": {
+          "type": "string",
+          "description": "rig node the alternatives hang from, if geometry swap"
+        },
+        "default": {
+          "$ref": "#/$defs/id"
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/choice"
+          }
+        }
+      }
+    }
+  }
+}

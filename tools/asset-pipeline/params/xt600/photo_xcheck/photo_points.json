@@ -1,0 +1,273 @@
+{
+ "_meta": {
+  "photo": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg",
+  "cameras": {
+   "camera_fl6.json": {
+    "rms_px": 0.6253560044847868,
+    "flange_mm": 6.0,
+    "focal_px": 2372.500000000687,
+    "front_steer_deg": 29.700948008375182,
+    "front_alpha_deg": 1.718873385392232,
+    "camera_centre_m": [
+     0.925,
+     0.823,
+     2.767
+    ]
+   },
+   "camera_fl9.json": {
+    "rms_px": 0.6042415403297505,
+    "flange_mm": 9.0,
+    "focal_px": 2373.4999999999995,
+    "front_steer_deg": 30.517197270042256,
+    "front_alpha_deg": -1.718873378285257,
+    "camera_centre_m": [
+     0.919,
+     0.874,
+     2.775
+    ]
+   },
+   "camera_fl10.json": {
+    "rms_px": 0.7294536743343956,
+    "flange_mm": 10.0,
+    "focal_px": 3020.1637800319295,
+    "front_steer_deg": 34.52630002611122,
+    "front_alpha_deg": -1.7188733853920508,
+    "camera_centre_m": [
+     1.057,
+     1.08,
+     3.504
+    ]
+   }
+  },
+  "units": "m, bike frame (rear axle (0, 0.340, 0))",
+  "note": "front-of-bike features are NOT reconstructed: the bars are turned ~30 deg and the front axle height (alpha) hits its bound, so the front calibration is unreliable."
+ },
+ "points": {
+  "rear_axle_nut": {
+   "px": [
+    415,
+    865
+   ],
+   "z_plane": 0.115,
+   "xyz": [
+    0.0017,
+    0.34,
+    0.115
+   ],
+   "spread": [
+    0.0094,
+    0.0086,
+    0.0
+   ],
+   "note": "axle nut, right side (fit constraint; check only)"
+  },
+  "pivot_candidate_washer": {
+   "px": [
+    822,
+    788
+   ],
+   "z_plane": 0.13,
+   "xyz": [
+    0.4792,
+    0.4709,
+    0.13
+   ],
+   "spread": [
+    0.0057,
+    0.0215,
+    0.0
+   ],
+   "note": "round boss with ~9 mm hole on the right frame plate at the front end of the swingarm; either the swingarm pivot shaft end or the rear engine-mount collar (ambiguous)"
+  },
+  "swingarm_visible_front_end": {
+   "px": [
+    760,
+    812
+   ],
+   "z_plane": 0.09,
+   "xyz": [
+    0.4015,
+    0.4309,
+    0.09
+   ],
+   "spread": [
+    0.0031,
+    0.0186,
+    0.0
+   ],
+   "note": "front-most visible point of the silver swingarm beam (pivot is ahead of it)"
+  },
+  "clutch_cover_centre": {
+   "px": [
+    954,
+    809
+   ],
+   "z_plane": 0.17,
+   "xyz": [
+    0.6363,
+    0.4653,
+    0.17
+   ],
+   "spread": [
+    0.0077,
+    0.0297,
+    0.0
+   ],
+   "note": "centre of the round right-hand clutch cover = mainshaft (clutch) axis"
+  },
+  "small_round_cover": {
+   "px": [
+    1051,
+    775
+   ],
+   "z_plane": 0.16,
+   "xyz": [
+    0.7415,
+    0.5106,
+    0.16
+   ],
+   "spread": [
+    0.0128,
+    0.0359,
+    0.0
+   ],
+   "note": "small round cover ahead of the clutch cover (crank end or oil-filter cover; unidentified)"
+  },
+  "seat_top_lowest_visible": {
+   "px": [
+    905,
+    402
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    0.5292,
+    0.9138,
+    0.0
+   ],
+   "spread": [
+    0.0386,
+    0.0268,
+    0.0
+   ],
+   "note": "lowest point of the visible seat top line"
+  },
+  "tank_top_front": {
+   "px": [
+    1180,
+    300
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    0.8418,
+    1.0509,
+    0.0
+   ],
+   "spread": [
+    0.0474,
+    0.0455,
+    0.0
+   ],
+   "note": "front top corner of the tank shell"
+  },
+  "tail_light_lens": {
+   "px": [
+    215,
+    335
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    -0.3114,
+    0.9409,
+    0.0
+   ],
+   "spread": [
+    0.0477,
+    0.0246,
+    0.0
+   ],
+   "note": "tail-light lens on the rear fender"
+  },
+  "rear_fender_tip": {
+   "px": [
+    170,
+    365
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    -0.3664,
+    0.9016,
+    0.0
+   ],
+   "spread": [
+    0.0451,
+    0.028,
+    0.0
+   ],
+   "note": "rear-most point of the rear fender (number-plate holder hangs below it)"
+  },
+  "muffler_outlet": {
+   "px": [
+    245,
+    440
+   ],
+   "z_plane": 0.12,
+   "xyz": [
+    -0.2199,
+    0.8215,
+    0.12
+   ],
+   "spread": [
+    0.0316,
+    0.0304,
+    0.0
+   ],
+   "note": "muffler end cap / outlet, right side"
+  },
+  "carb_body": {
+   "px": [
+    965,
+    575
+   ],
+   "z_plane": 0.03,
+   "xyz": [
+    0.616,
+    0.7183,
+    0.03
+   ],
+   "spread": [
+    0.0249,
+    0.0313,
+    0.0
+   ],
+   "note": "Teikei carburettor body"
+  },
+  "header_front_bend": {
+   "px": [
+    1215,
+    700
+   ],
+   "z_plane": 0.04,
+   "xyz": [
+    0.9156,
+    0.5953,
+    0.04
+   ],
+   "spread": [
+    0.0191,
+    0.05,
+    0.0
+   ],
+   "note": "front-most bend of the twin downpipes"
+  },
+  "cylinder_fin_line_1": {
+   "fin_slope_deg_down_forward": 16.28,
+   "spread_deg": 3.53,
+   "note": "cylinder fins are normal to the cylinder axis, so this equals the forward tilt"
+  },
+  "cylinder_fin_line_2": {
+   "fin_slope_deg_down_forward": 15.2,
+   "spread_deg": 3.54,
+   "note": "cylinder fins are normal to the cylinder axis, so this equals the forward tilt"
+  }
+ }
+}

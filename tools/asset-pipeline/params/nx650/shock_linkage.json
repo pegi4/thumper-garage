@@ -1,0 +1,513 @@
+{
+ "_meta": {
+  "bike": "nx650",
+  "target": "NX650 RD02 1991 M England (EU), scheme 1991-M-EU-white-blue; MW2 parts where 1990/91 differ (lead decision on errata E3)",
+  "frame": "metres for points, +X fwd, +Y up, +Z rider's right, rear axle x=0, ground y=0",
+  "generatedBy": "tools/asset-pipeline/params/nx650/build_params.py",
+  "docs": {
+   "SM88": "Honda Service Manual NX650 '88-'89 (US), enduro.team scan https://en.enduro.team/images/8/81/Honda_NX650_1988-1989_Service_Manual.pdf (research/nx650/raw/enduro-team-sm-1988/)",
+   "SM91": "Same Honda NX650 shop manual, per-section PDFs (section 11 Transmission), Wayback eikholt.net (research/nx650/raw/wayback-eikholt-sm-1991/)",
+   "OM": "Honda NX500/NX650 Owner's Manual (EU/AUS codes) https://en.enduro.team/images/9/9f/Honda_NX500-650_Owners_Manual.pdf. RE-DATED by research/nx650/FOLLOWUP.md 2026-12-16: its figures (16 L, WB 1442, H 1223, final 3.133, 5th 0.800) are identical to the (c) 1993 OM (cyclechaos), so it is the 1992+ edition, not 'c.1990-91'",
+   "OM90": "Honda NX650 Owner's Manual FR/DE/IT (c) 1990, publication 00X37-MW2-9000 (archive.org manualzilla-id-6329622) https://archive.org/details/manualzilla-id-6329622 (research/nx650/raw/followup-archive-manualzilla/6329622.pdf; OCR 6329622_djvu.txt FR spec page PDF p.91-92 = djvu lines 4842-4966, DE lines 10044-10171)",
+   "OM93": "Honda NX500/NX650 Owner's Manual EN/FR/DE (c) 1993 https://www.cyclechaos.com/images/2/2d/Honda_NX650_NX500_Owners_Manual_1993.pdf (research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf), manual pp.80-83",
+   "PIRELLI": "Pirelli Herstellerbescheinigung 16028 for ABE E 851, type RD 02: 'FELGE F/R 1.85 / 2.50' (rim sizes copied from the homologation) https://moto.permission.jfnet.de/PIRELLI/16028_MC_P.pdf (research/nx650/raw/followup-pirelli-freigabe-jfnet/16028_MC_P.pdf)",
+   "EBCF": "EBC MD6010D front disc data sheet (Brixia Moto): 'PCD 166 mm', OD 256, ID 144.2, 4 x 10.5 mm holes, 4 mm thick; NX650 1988-2000 (research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html)",
+   "EBCR": "EBC MD6013D rear disc data sheet (Brixia Moto): OD 220, ID 105.2, 'bolt hole spacing 125 mm', 4 x 10.5 mm holes, 4.5 mm; NX650 1988-1991 https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md6013d-290270.html (research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html); second source Braking HO03RI 220 x 105, 'NX650 DOMINATOR (90-91)' (research/nx650/raw/followup-braking-emoto/HO03RI.html)",
+   "SEALKIT": "Fork seal kits: All Balls 41x54 S2-AB-FDSK-27-HO46 'Honda NX650 Euro 1988-1999' (research/nx650/raw/followup-xpsa-allballs-fdsk-nx650/page.html) + SKF PRO-KITG-41S '41mm Showa, NX650 Dominator 1988-2002' (research/nx650/raw/followup-skf-storm-motor/skf-41s.html)",
+   "NXDOM": "nx650dominator.de Schraubertipps/Federbein (site author scrambler): 'nachgemessen RD02 mitte Federbeinauge - mitte Federbeinauge 345mm' http://nx650dominator.de/Schraubertipps/Federbein/ (research/nx650/raw/followup-nx650dominator-de/); restated on nx250.de/tieferlegung-nx650.html",
+   "OHLINS": "Ohlins MI HO837 (46DR, issued 990623): 'Total length 341,5 mm, Stroke 57,5 mm' https://www.mecadata.com/pdf/ohlins_w/MI_HO837.pdf (research/nx650/raw/followup-ohlins-mi/MI_HO837.pdf); fitment NX650 1988-94 + spring 150 N/mm from Teknik (research/nx650/raw/followup-teknik-ohlins/tek_ho837.html)",
+   "SHOCKAM": "aftermarket RD02 shock lengths: Bitubo H0040XZE01 343.5 (shaft 14) research/nx650/raw/followup-brixiamoto/brixia_bitubo_h0040xze01.html; YSS MZ456-345TRL-12-85 345.44 +-5 research/nx650/raw/followup-partseurope-yss/pe_13101806.html; YSS RD02 340/350 via forum.nx250.de f23 t1117",
+   "XC": "Cross-Center spoke sets 50-0375 (front 32 x 3.6x258) and 50-0024 (rear 16 x 3.6x210 + 16 x 3.6x212), nipples 7.0x20 (research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json)",
+   "PROXROD": "ProX 03.1660 rod kit c-c 132.00 mm (XR650L 93-16 / NX650 88-02 / FMX650 / SLR650, Parts Europe 0923-0241) research/xr650l/raw/followup-prox-wayback-rodkit-031660/; OEM identity: CRANK SHAFT COMP. 13000-MN9-000 (includes rod) on every NX650 1988-99 fiche and the XR650L fiche (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/E__1200.html)",
+   "OWN_ADV": "kylkim, ADVrider 'any honda dominator nx650 owners out there' p.247, 7 Dec 2017 (search extract; page HTTP 402): RD02 shock-arm eyes AB 90, BC 72, AC 42 mm; RD08 80/80/42 (research/nx650/OWNER-MEASUREMENTS.md, medium confidence)",
+   "OWN_SLEEVE": "hopper, forum.nx250.de t=1612 (15 Feb 2020): NX650 swingarm pivot sleeve length 204.6 mm measured (research/nx650/OWNER-MEASUREMENTS.md, high)",
+   "OWN_STEM": "MadMax, forum.nx250.de t=3184 (26 Oct 2024): NX650 steering stem length 226 mm, bearing seats 26 mm, bench comparison with NTV650 (high)",
+   "OWN_HDR": "scrambler, forum.nx250.de t=183 (15 Jul 2014): original 1990-95 header 'nur 28mm Durchmesser', necks to 27 mm after the head (stated, medium); Hank (17 Jun 2022, RD08): Turbokit header calipered 25 mm ID, 'half a millimetre smaller than OEM' (OEM ID ~25.5, low)",
+   "FERREA": "Ferrea F0137 36 mm intake valve listed as stock size for NX650 1988-89 / XL600R / XR600R / XR650L https://eliteracefab.com/products/ferrea-91-94-honda-cbr-600f2-36mm-head-6-57mm-stem-dia-competition-intake-valve-set-of-8 (OWNER-MEASUREMENTS.md)",
+   "FOLLOWUP": "research/nx650/FOLLOWUP.md (2026-12-16) + research/nx650/OWNER-MEASUREMENTS.md, merged into the params by merge-nx650 2026-12-16",
+   "PC88E": "Honda parts catalogue NX650J 1988 England/MKH via cmsnl https://www.cmsnl.com/honda-nx650-dominator-1988-j-england-mkh_model3867/partslist/ (research/nx650/parts.json)",
+   "PC91M": "Honda parts catalogue NX650 1991 M England via cmsnl https://www.cmsnl.com/x_model3898/partslist/ (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/, parts.json laterYearPartNumbers)",
+   "HDE": "Honda Deutschland Leistungsumruestung sheets NX650 RD02 '88/89 '90 '91 '92/93 '94 (research/nx650/raw/honda-de-leistungsumruestung/)",
+   "JT": "JT Sprockets catalogue s619 (1988), s620 (89-90), s621 (91-94) https://www.jtsprockets.com/catalogue/model/s619",
+   "NGB": "NG Brakes front disc 046 listing (50factory) https://en.50factory.com/parts%20news/177021-front-brake-disc-honda-cb-350-450-nx-650-dominator-xl-700-v-transalp-o256-mm-ng-brakes.html",
+   "STOPP": "Stopp DBFSCB386 front disc listing https://www.s3performance.com.au/front-brake-disc-honda-nx650-dominator-1992-2002/DBFSCB386.S04",
+   "PROX": "ProX piston 01.1660 listing https://www.motocrosscenter.com/shop/en/pistones/921642-prox-piston-honda-nx650-dominator-1996-2002-011660.html",
+   "WOSS": "Wossner piston 8564DA https://www.wossnerpistons.co.uk/product/xr650c-xr650l-93-19-nx650-dominator-forged-piston-88-04/",
+   "WIKI": "Wikipedia Honda NX650 Dominator (uncited) https://en.wikipedia.org/wiki/Honda_NX650_Dominator",
+   "PHOTO91": "cmsnl 1991 M England studio side photo research/nx650/fiche/model-photos/cmsnl-nx650-1991-m-england-3898.jpg; scale 3.369 mm/px from EU wheelbase; X=(px-176)*3.369, Y=(503-py)*3.369+10 mm; points marked on research/nx650/pages/verify_photo1991_measurement_points.png",
+   "SHEET": "research/nx650/MODELING-SHEET.md (verify-nx650, 2026-12-16)",
+   "XR650L": "research/xr650l/dimensions.json (shared Honda RFVC 644 cc air-cooled engine family)",
+   "ISO": "ISO/ETRTO nominal tyre and rim geometry (bead seat = nominal rim dia x 25.4; tyre OD = bead seat + 2 x aspect x width)"
+  },
+  "assembly": "shock_linkage"
+ },
+ "chassis.shock.eye_upper": {
+  "value": [
+   0.46835,
+   0.64204,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SM88",
+   "page": "13-0",
+   "note": "= chassis.json; placed by the NEW-NX5 kinematic fit (build_params.py LINK); no Honda dimension exists. Fit residuals: top-out at axle -20.1 mm (target -20), travel through the 57.5 stroke 195.2 mm (OEM 195)"
+  },
+  "tol": 0.04,
+  "verified": false
+ },
+ "chassis.shock.eye_lower": {
+  "value": [
+   0.40886,
+   0.30785,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SM88",
+   "page": "13-0",
+   "note": "= chassis.json; placed by the NEW-NX5 kinematic fit (build_params.py LINK); no Honda dimension exists. Fit residuals: top-out at axle -20.1 mm (target -20), travel through the 57.5 stroke 195.2 mm (OEM 195)"
+  },
+  "tol": 0.04,
+  "verified": false
+ },
+ "chassis.shock.eye_to_eye": {
+  "value": 339.44369,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "= chassis.json"
+  },
+  "tol": 3.0,
+  "verified": false,
+  "inputs": [
+   "chassis.shock.eye_upper",
+   "chassis.shock.eye_lower"
+  ],
+  "formula": "|eye_upper - eye_lower| (static pose)"
+ },
+ "shock.eye_to_eye_free": {
+  "value": 345.0,
+  "unit": "mm",
+  "tag": "owner-measured",
+  "source": {
+   "doc": "NXDOM",
+   "refs": [
+    "raw:research/nx650/raw/followup-nx650dominator-de/nx650dominator.de_Schraubertipps_Federbein_.html",
+    "raw:research/nx650/raw/followup-ohlins-mi/MI_HO837.pdf",
+    "raw:research/nx650/raw/followup-brixiamoto/brixia_bitubo_h0040xze01.html",
+    "raw:research/nx650/raw/followup-partseurope-yss/pe_13101806.html",
+    "raw:research/nx650/raw/followup-forum-nx250-de/forum.nx250.de_viewtopic.php_f_23_t_1117.html"
+   ],
+   "note": "merge-nx650: 'nachgemessen RD02 mitte Federbeinauge - mitte Federbeinauge 345mm' (site author; restated on nx250.de as the original RD02 length). Aftermarket RD02 1988-94 units: Ohlins HO837 341.5, Bitubo H0040XZE01 343.5, YSS MZ456-345 345.44 (+-5 adj.), YSS 340/350; owner statements 343 / 345. tol 3.5 spans 341.5-345. Unclear whether the measured unit was the OEM Showa or a White Power. RD08 (1995+) ~370: do not use"
+  },
+  "tol": 3.5,
+  "verified": true
+ },
+ "shock.stroke": {
+  "value": 57.5,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "OHLINS",
+   "refs": [
+    "raw:research/nx650/raw/followup-ohlins-mi/MI_HO837.pdf",
+    "raw:research/nx650/raw/followup-teknik-ohlins/tek_ho837.html"
+   ],
+   "note": "Ohlins HO837 (NX650 1988-94) 'Stroke 57,5 mm' - the only RD02 stroke; no Honda manual prints damper stroke. Bitubo '65 total running' (incl. bump rubber) and Teknik 50.5 (on RD08 pages) rejected (FOLLOWUP 4). OEM stroke may differ slightly; tol 3"
+  },
+  "tol": 3.0,
+  "verified": false
+ },
+ "shock.eye_to_eye_compressed": {
+  "value": 287.5,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived"
+  },
+  "tol": 4.5,
+  "verified": false,
+  "inputs": [
+   "shock.eye_to_eye_free",
+   "shock.stroke"
+  ],
+  "formula": "free - stroke (Ohlins HO837 sheet: 341.5 - 57.5 = 284)"
+ },
+ "shock.eye_to_eye_static": {
+  "value": 339.44369,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "derived",
+   "note": "static unladen shock compression 5.6 mm (= 20 mm at the axle / top-of-travel ratio 3.62)"
+  },
+  "tol": 3.0,
+  "verified": false,
+  "inputs": [
+   "shock.eye_to_eye_free",
+   "suspension.rear.static_sag",
+   "linkage.*"
+  ],
+  "formula": "linkage_sim(0) with the shock at 345 when the axle hangs 20 mm lower"
+ },
+ "suspension.rear.static_sag": {
+  "value": 20.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "unladen static sag at the axle (bike on its wheels, no rider). No NX650 figure published (SM/OM give none); typical 15-30 mm for a hard-sprung (150-170 N/mm) RD02. Defines how far the static pose sits below top-out"
+  },
+  "tol": 10.0,
+  "verified": false
+ },
+ "suspension.rear.travel_through_stroke": {
+  "value": 195.18316,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "S3 check vs OEM 195 (suspension.rear.travel)"
+  },
+  "tol": 10.0,
+  "verified": false,
+  "inputs": [
+   "linkage.*",
+   "shock.stroke",
+   "chassis.swingarm.pivot"
+  ],
+  "formula": "axle rise between linkage_sim = 345 and = 287.5 (planar Pro-Link simulation)"
+ },
+ "suspension.rear.linkage_ratio": {
+  "value": {
+   "top": 3.61761,
+   "mean": 3.39449,
+   "bottom": 3.03146
+  },
+  "unit": "ratio",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "FOLLOWUP DER mean 195/57.5 = 3.39 (XR650L ~3.37, XR650R ~2.95). Rising rate"
+  },
+  "tol": 0.3,
+  "verified": false,
+  "inputs": [
+   "linkage.*",
+   "shock.stroke"
+  ],
+  "formula": "d(axle)/d(shock) at top-out / mean / full bump from linkage_sim"
+ },
+ "shock.upper_eye.bolt": {
+  "value": "M10 (upper mount nut 75 N.m)",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_frame[25]"
+   ],
+   "note": "YSS RD08 shock: upper eye ID 10 - consistent"
+  },
+  "verified": true
+ },
+ "shock.lower_clevis.gap": {
+  "value": 30.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHOCKAM",
+   "refs": [
+    "raw:research/nx650/raw/followup-brixiamoto/brixia_yss_370.html"
+   ],
+   "note": "YSS MZ456-370 (RD08) lower clevis width 30; forum.nx250.de says the RD02 clevis gap is also 30. Not proven for RD02"
+  },
+  "tol": 2.0,
+  "verified": false
+ },
+ "shock.shaft.od": {
+  "value": 14.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "SHOCKAM",
+   "refs": [
+    "raw:research/nx650/raw/followup-brixiamoto/brixia_bitubo_h0040xze01.html",
+    "raw:research/nx650/raw/followup-teknik-ohlins/tek_ho837.html"
+   ],
+   "note": "Bitubo H0040XZE01 shaft 14 (its own unit); Teknik stock-shock entry 14 (weak, on RD08 pages). OEM Showa assumed similar"
+  },
+  "tol": 2.0,
+  "verified": false
+ },
+ "shock.partno": {
+  "value": "52400-MN9-871ZA CUSHION ASSY *NH1*",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC91M",
+   "page": "F__2400 ref 1 (1990-1991)"
+  },
+  "verified": false
+ },
+ "shock.spring.installed_length": {
+  "value": 237.5,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "13-15",
+   "refs": [
+    "service-data.json#sections.rear_wheel_brake_suspension[21]"
+   ]
+  },
+  "verified": false,
+  "min": 235.1,
+  "max": 239.9
+ },
+ "shock.spring.free_length": {
+  "value": 237.5,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "13-1",
+   "refs": [
+    "service-data.json#sections.rear_wheel_brake_suspension[5]",
+    "dimensions.json#shock.spring.free_length"
+   ],
+   "note": "the 13-1 'free length' equals the 13-15 standard installed length; Honda states the set length"
+  },
+  "verified": true,
+  "min": 235.1
+ },
+ "shock.spring.adjuster_pitch": {
+  "value": 1.5,
+  "unit": "mm/turn",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "13-15",
+   "refs": [
+    "service-data.json#sections.rear_wheel_brake_suspension[23]"
+   ]
+  },
+  "verified": false
+ },
+ "shock.damper_compression_force": {
+  "value": 33.0,
+  "unit": "kg",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "13-1",
+   "refs": [
+    "service-data.json#sections.rear_wheel_brake_suspension[6]"
+   ]
+  },
+  "verified": true,
+  "min": 28.0
+ },
+ "shock.body.od": {
+  "value": 46.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHOCKAM",
+   "refs": [
+    "raw:research/nx650/raw/followup-teknik-ohlins/tek_ho837.html"
+   ],
+   "note": "merge-nx650: was 50 +-10 (no source). Bore 40 is a weak single source; fit to SM 13-14 drawing"
+  },
+  "tol": 4.0,
+  "verified": false,
+  "formula": "Teknik 'Showa 40 mm ID' body bore + 2 x ~3 mm wall"
+ },
+ "shock.spring.od": {
+  "value": 80.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "no source; fit to SM 13-14 drawing"
+  },
+  "tol": 10.0,
+  "verified": false
+ },
+ "suspension.rear.travel": {
+  "value": 195.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.frame[2]",
+    "dimensions.json#suspension.rear.travel"
+   ]
+  },
+  "verified": true
+ },
+ "linkage.type": {
+  "value": "Pro-Link: shock arm pivots on the frame, connecting rod to the swingarm, shock lower eye on the arm",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6, 13-0",
+   "refs": [
+    "service-data.json#sections.torque_frame[26]",
+    "service-data.json#sections.torque_frame[27]",
+    "service-data.json#sections.torque_frame[28]",
+    "service-data.json#sections.torque_frame[29]"
+   ]
+  },
+  "verified": true
+ },
+ "linkage.arm.partno": {
+  "value": "52460-MN9-000 ARM ASSY.,CUSHION",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2400 ref 15"
+  },
+  "verified": false
+ },
+ "linkage.rod.partno": {
+  "value": "52470-MN9-000 ROD ASSY.,CUSH CONNECTING",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2400 ref 19"
+  },
+  "verified": false
+ },
+ "linkage.bearings": {
+  "value": "6 x needle 91079-KA3-831; seals 17.5x26x5 x6",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2400 refs 29/30",
+   "refs": [
+    "dimensions.json#rear_cushion.oil_seal17_5x26x5_17.5x26x5"
+   ]
+  },
+  "verified": false
+ },
+ "linkage.bolts": {
+  "value": "M10: 10x70, 10x105 (UBS), 10x43, 10x66, 10x100; 4 U-nuts 10 mm",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2400 refs 23-28",
+   "refs": [
+    "dimensions.json#rear_cushion.fasteners"
+   ]
+  },
+  "verified": false
+ },
+ "linkage.arm_frame_pivot": {
+  "value": [
+   0.49572,
+   0.2843,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SM88",
+   "page": "13-0",
+   "note": "merge-nx650: was (0.50, 0.25) layout guess; placed by the NEW-NX5 kinematic fit (build_params.py LINK); no Honda dimension exists. Fit residuals: top-out at axle -20.1 mm (target -20), travel through the 57.5 stroke 195.2 mm (OEM 195)"
+  },
+  "tol": 0.04,
+  "verified": false
+ },
+ "linkage.arm_rod_joint": {
+  "value": [
+   0.42532,
+   0.26921,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SM88",
+   "page": "13-0",
+   "note": "merge-nx650: was (0.42, 0.28); placed by the NEW-NX5 kinematic fit (build_params.py LINK); no Honda dimension exists. Fit residuals: top-out at axle -20.1 mm (target -20), travel through the 57.5 stroke 195.2 mm (OEM 195)"
+  },
+  "tol": 0.04,
+  "verified": false
+ },
+ "linkage.rod_swingarm_joint": {
+  "value": [
+   0.40777,
+   0.34433,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SM88",
+   "page": "13-0",
+   "note": "merge-nx650: was (0.40, 0.33); on a lug under the swingarm, 47 mm below its centreline; placed by the NEW-NX5 kinematic fit (build_params.py LINK); no Honda dimension exists. Fit residuals: top-out at axle -20.1 mm (target -20), travel through the 57.5 stroke 195.2 mm (OEM 195)"
+  },
+  "tol": 0.04,
+  "verified": false
+ },
+ "linkage.arm.eye_spacing": {
+  "value": {
+   "AB": 90.0,
+   "BC": 72.0,
+   "AC": 42.0
+  },
+  "unit": "mm",
+  "tag": "owner-measured",
+  "source": {
+   "doc": "OWN_ADV",
+   "refs": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "note": "RD02 shock-arm eye centres (kylkim, ADVrider 2017, search extract; medium). Labels A/B/C not identified by the owner; the fit uses frame-shock = 90, frame-rod = 72, rod-shock = 42 (best of the labellings). RD08 arm 80/80/42"
+  },
+  "tol": 1.0,
+  "verified": false
+ },
+ "linkage.rod.length": {
+  "value": 77.14283,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "derived",
+   "note": "shock link 52470-MN9-000 eye centres from the fit (no source)"
+  },
+  "tol": 10.0,
+  "verified": false,
+  "inputs": [
+   "linkage.arm_rod_joint",
+   "linkage.rod_swingarm_joint"
+  ]
+ },
+ "linkage.torques": {
+  "value": "upper shock nut 75 N.m; lower mount, arm-rod, rod-swingarm, arm-frame 45 N.m",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_frame[25]",
+    "service-data.json#sections.torque_frame[26]"
+   ]
+  },
+  "verified": true
+ }
+}

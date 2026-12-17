@@ -1,0 +1,184 @@
+{
+ "bike": "xr650l",
+ "assembly": "exhaust",
+ "planStep": 11,
+ "fiche": [
+  "F 18"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "exhaust.ports": {
+   "value": 2,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "page": "F 18",
+    "note": "2 exhaust ports: JOINT,EX.PIPE x4, GASKET x2 into one pipe (18320-MY6-670)."
+   },
+   "verified": true
+  },
+  "exhaust.muffler.end_cap": {
+   "value": [
+    -0.265,
+    0.835
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "geometry.muffler_est[0:2] /1000",
+   "inputs": [
+    "exhaust.muffler_est"
+   ],
+   "verified": false,
+   "tol": 0.03
+  },
+  "exhaust.muffler.front_joint_x": {
+   "value": 0.2,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "geometry.muffler_est[2]",
+   "inputs": [
+    "exhaust.muffler_est"
+   ],
+   "verified": false,
+   "tol": 0.03
+  },
+  "exhaust.muffler.body_dia": {
+   "value": 100.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "geometry.muffler_est[3]",
+   "inputs": [
+    "exhaust.muffler_est"
+   ],
+   "verified": false,
+   "tol": 30,
+   "note": "diameter rough"
+  },
+  "exhaust.joint_nut.torque": {
+   "value": 17,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[51]",
+    "item": "Frame: Exhaust pipe joint nut",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 4; thread dia 8 mm 4 x 8 mm"
+  },
+  "exhaust.band_bolt.torque": {
+   "value": 20,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[48]",
+    "item": "Frame: Muffler band bolt",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 2; thread dia 8 mm"
+  },
+  "exhaust.muffler_mount_front.torque": {
+   "value": 35,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[49]",
+    "item": "Frame: Muffler mounting bolt front",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 8 mm"
+  },
+  "exhaust.muffler_mount_rear.torque": {
+   "value": 35,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[50]",
+    "item": "Frame: Muffler mounting bolt rear",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 8 mm"
+  },
+  "exhaust.mount_bolt_8x44": {
+   "value": [
+    8,
+    44
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F18.90154-KZ3-000",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 18 MUFFLER; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2018.html",
+    "partNo": "90154-KZ3-000"
+   },
+   "verified": true
+  },
+  "exhaust.mount_bolt_8x28": {
+   "value": [
+    8,
+    28
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F18.90212-MN1-670",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 18 MUFFLER; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2018.html",
+    "partNo": "90212-MN1-670"
+   },
+   "verified": true
+  },
+  "exhaust.header.id_est": {
+   "value": 28.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "HDR-SELLERS",
+    "note": "Primary pipe inside diameter. Seller claims only: 27 mm ID (Dirt Bike Africa) and \"approximately 29 mm\" (blog, no method); ThumperTalk: XR600R and XR650L share the small primary. No owner caliper.",
+    "url": "https://dirtbikeafrica.com/product/header-pipe-for-1993-2019-honda-xr650l"
+   },
+   "verified": false,
+   "tol": 2.0,
+   "sourceTag": "aftermarket-spec"
+  }
+ },
+ "gaps": [
+  {
+   "key": "exhaust.header.od",
+   "note": "Header pipe OD NOT FOUND (gasket 18291-MN5-650 has no size). Seller IDs 27-29 mm (exhaust.header.id_est) suggest OD ~30-32 with a 1.2-2 mm wall; confirm from photos (X1 check)."
+  },
+  {
+   "key": "exhaust.routing",
+   "note": "Header routing radii: follow SM93 pdf p.42-43 exploded view + right-side illustration."
+  }
+ ]
+}

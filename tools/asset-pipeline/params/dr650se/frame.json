@@ -1,0 +1,453 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "frame",
+  "title": "Steel semi-double cradle frame 41100-32E50-YPT, mounts, footrests, stand",
+  "fiche": [
+   "FIG.401A",
+   "FIG.407A",
+   "FIG.415A"
+  ],
+  "units": "m for points, mm otherwise",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "frame.head_tube.top": {
+   "value": [
+    1.0255,
+    1.06,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": []
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "frame.head_tube.bottom": {
+   "value": [
+    1.0852,
+    0.95,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": []
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "frame.swingarm_pivot": {
+   "value": [
+    0.5416,
+    0.4524,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "cgi:@px(992.8, 981.0)",
+     "img:pages/brochure2026-img/img-004.jpg@px(296.25, 283.75)",
+     "dim:vehicle.wheelbase",
+     "dim:geometry.swingarm.pivot_x.estimated",
+     "dim:geometry.swingarm.pivot_y.estimated"
+    ]
+   },
+   "tol": 0.008,
+   "verified": false
+  },
+  "frame.shock_upper_mount": {
+   "value": [
+    0.591,
+    0.7745,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(159.3, 286.7)",
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+     "fu:shock.e2e.owner",
+     "fu:linkage.rod.owner"
+    ]
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "frame.lever_pivot": {
+   "value": [
+    0.5217,
+    0.3608,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(191.7, 488.3)",
+     "cgi:@px(974.0, 1066.0)",
+     "sd:rear_suspension/9"
+    ]
+   },
+   "tol": 0.01,
+   "verified": false
+  },
+  "frame.lower_mount.outer_width": {
+   "value": 0.218,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:cat.108A.19.bolt.length",
+     "sd:engine_mounting/2"
+    ],
+    "note": "235 mm through-bolts (x2, inserted from the left): grip length = 235 - flange-nut height (~10) - protrusion (~2-4 p) ~= 215-220 mm (plan FR1)"
+   },
+   "tol": 0.005,
+   "verified": false
+  },
+  "frame.engine_mount.head": {
+   "value": [
+    0.8,
+    0.735,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM",
+    "page": "3-6",
+    "note": "mount topology from SM 3-6 exploded view (pages/sm9609-p43_3-6_engine-mounting-bolts.png); positions placed on the photo engine envelope (crankcase x 0.544-0.975, bottom 0.273, head top 0.763). No dimensioned drawing - fit to the CGI ortho in stage 0.6",
+    "ids": [
+     "sd:engine_mounting/0",
+     "sd:engine_mounting/1",
+     "sd:engine_mounting/2",
+     "sd:engine_mounting/3",
+     "sd:engine_mounting/4"
+    ]
+   },
+   "tol": 0.04,
+   "verified": false,
+   "note": "bolt (1) 8x53 (1996) / 8x55 (2021, C9) through head hanger plates, nut A 40 N.m"
+  },
+  "frame.engine_mount.front_upper": {
+   "value": [
+    0.975,
+    0.5,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM",
+    "page": "3-6",
+    "note": "mount topology from SM 3-6 exploded view (pages/sm9609-p43_3-6_engine-mounting-bolts.png); positions placed on the photo engine envelope (crankcase x 0.544-0.975, bottom 0.273, head top 0.763). No dimensioned drawing - fit to the CGI ortho in stage 0.6",
+    "ids": [
+     "sd:engine_mounting/0",
+     "sd:engine_mounting/1",
+     "sd:engine_mounting/2",
+     "sd:engine_mounting/3",
+     "sd:engine_mounting/4"
+    ]
+   },
+   "tol": 0.04,
+   "verified": false,
+   "note": "bolt (5) 10x130 through front brackets"
+  },
+  "frame.engine_mount.front_lower": {
+   "value": [
+    0.95,
+    0.3,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM",
+    "page": "3-6",
+    "note": "mount topology from SM 3-6 exploded view (pages/sm9609-p43_3-6_engine-mounting-bolts.png); positions placed on the photo engine envelope (crankcase x 0.544-0.975, bottom 0.273, head top 0.763). No dimensioned drawing - fit to the CGI ortho in stage 0.6",
+    "ids": [
+     "sd:engine_mounting/0",
+     "sd:engine_mounting/1",
+     "sd:engine_mounting/2",
+     "sd:engine_mounting/3",
+     "sd:engine_mounting/4"
+    ]
+   },
+   "tol": 0.04,
+   "verified": false,
+   "note": "long bolt (3) 10x235"
+  },
+  "frame.engine_mount.rear_upper": {
+   "value": [
+    0.58,
+    0.52,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM",
+    "page": "3-6",
+    "note": "mount topology from SM 3-6 exploded view (pages/sm9609-p43_3-6_engine-mounting-bolts.png); positions placed on the photo engine envelope (crankcase x 0.544-0.975, bottom 0.273, head top 0.763). No dimensioned drawing - fit to the CGI ortho in stage 0.6",
+    "ids": [
+     "sd:engine_mounting/0",
+     "sd:engine_mounting/1",
+     "sd:engine_mounting/2",
+     "sd:engine_mounting/3",
+     "sd:engine_mounting/4"
+    ]
+   },
+   "tol": 0.04,
+   "verified": false,
+   "note": "long bolt (4) 10x235 with spacer (7) 65 mm"
+  },
+  "frame.engine_mount.rear_lower": {
+   "value": [
+    0.585,
+    0.32,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM",
+    "page": "3-6",
+    "note": "mount topology from SM 3-6 exploded view (pages/sm9609-p43_3-6_engine-mounting-bolts.png); positions placed on the photo engine envelope (crankcase x 0.544-0.975, bottom 0.273, head top 0.763). No dimensioned drawing - fit to the CGI ortho in stage 0.6",
+    "ids": [
+     "sd:engine_mounting/0",
+     "sd:engine_mounting/1",
+     "sd:engine_mounting/2",
+     "sd:engine_mounting/3",
+     "sd:engine_mounting/4"
+    ]
+   },
+   "tol": 0.04,
+   "verified": false,
+   "note": "bolt (2) 10x100 with spacer (6) 27 mm"
+  },
+  "frame.engine_mount.bolt_lengths": {
+   "value": {
+    "1": 53,
+    "2": 100,
+    "3": 235,
+    "4": 235,
+    "5": 130
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "3-6 (pdf 43)",
+    "item": "Engine mounting bolt (1) length",
+    "ids": [
+     "sd:engine_mounting/0",
+     "sd:engine_mounting/1",
+     "sd:engine_mounting/2",
+     "sd:engine_mounting/3",
+     "sd:engine_mounting/4"
+    ]
+   },
+   "verified": true,
+   "note": "C9: bolt 1 = 53 (SM 1996) vs 8x55 (M1 2021 FIG.401A ref 7); 2021 model uses 55"
+  },
+  "frame.engine_mount.spacers": {
+   "value": {
+    "6": 27,
+    "7": 65
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "3-6 (pdf 43)",
+    "item": "Engine mounting spacer (6) length",
+    "ids": [
+     "sd:engine_mounting/5",
+     "sd:engine_mounting/6"
+    ]
+   },
+   "verified": true
+  },
+  "frame.engine_mount.torque_10mm": {
+   "value": 65,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "3-6 (pdf 43)",
+    "item": "Engine mounting nuts B,C,D,E torque (10 mm)",
+    "ids": [
+     "sd:engine_mounting/8"
+    ]
+   },
+   "verified": true
+  },
+  "frame.pivot_plug.od": {
+   "value": 22.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "422",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.401A FRAME ref 11 'PLUG (OD:22)', archive.org all-manuals PDF p.422",
+    "ids": [
+     "dim:cat.401A.11.plug.od"
+    ]
+   },
+   "verified": true,
+   "note": "frame boss plug"
+  },
+  "frame.tube.downtube_od": {
+   "value": 38.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "tube ODs undocumented (INDEX 10.4); typical steel cradle; fit to photo",
+    "ids": []
+   },
+   "tol": 6.0,
+   "verified": false
+  },
+  "frame.tube.cradle_od": {
+   "value": 28.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "twin lower cradle rails; undocumented",
+    "ids": []
+   },
+   "tol": 5.0,
+   "verified": false
+  },
+  "frame.tube.backbone_od": {
+   "value": 45.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "large single backbone; undocumented",
+    "ids": []
+   },
+   "tol": 8.0,
+   "verified": false
+  },
+  "frame.lowest_point": {
+   "value": [
+    0.617,
+    0.265,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM+BR2026-photo",
+    "ids": [
+     "dim:geometry.lowest_point_under_engine.photo",
+     "dim:vehicle.ground_clearance"
+    ],
+    "note": "x photo (cradle / skid plate); y = SM ground clearance 265 (photo 276)"
+   },
+   "tol": 0.02,
+   "verified": false,
+   "tolY": 0.001
+  },
+  "footrest.position_r": {
+   "value": [
+    0.489,
+    0.338,
+    0.17
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.footpeg.estimated"
+    ]
+   },
+   "tol": 0.025,
+   "verified": false,
+   "note": "right peg; left = mirror"
+  },
+  "footrest.bracket_bolt.length": {
+   "value": 50.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "424",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.415A FOOTREST ref 8 'BOLT (10X50)', archive.org all-manuals PDF p.424",
+    "ids": [
+     "dim:cat.415A.8.bolt.length"
+    ]
+   },
+   "verified": true,
+   "note": "BOLT 10x50, footrest bolt 39 N.m"
+  },
+  "footrest.bolt.torque": {
+   "value": 39,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Front footrest bolt",
+    "ids": [
+     "sd:tightening_torque_chassis/19"
+    ]
+   },
+   "verified": true
+  },
+  "sidestand.bolt.torque": {
+   "value": 50,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "5-57 (pdf 170)",
+    "item": "Side stand bolt",
+    "ids": [
+     "sd:tightening_torque_chassis/31"
+    ]
+   },
+   "verified": false
+  },
+  "sidestand.bolt.length": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "423",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.407A STAND ref 4 'BOLT (10X30)', archive.org all-manuals PDF p.423",
+    "ids": [
+     "dim:cat.407A.4.bolt.length"
+    ]
+   },
+   "verified": true,
+   "note": "BOLT 10x30"
+  }
+ }
+}

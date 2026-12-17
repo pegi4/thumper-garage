@@ -1,0 +1,497 @@
+{
+ "bike": "xr650l",
+ "assembly": "brakes",
+ "planStep": 2,
+ "fiche": [
+  "F 04",
+  "F 09",
+  "F 10",
+  "F 11",
+  "F 12",
+  "F 13"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "brake.front.disc.od": {
+   "value": 256,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN",
+    "ref": "dimensions.json#brake.front.disc_od",
+    "note": "Honda press spec sheets 2017/2020/2021/2024 (text/hondanews-*.txt): \"Single 256mm disc\" / \"Single 220mm disc\". Aftermarket cross-check: WRS HO03FI replacement for XR650L 1993-2017; NG wave disc listing (50factory.com) also 256 mm",
+    "url": "https://hondanews.com/en-US/powersports/releases/2024-honda-xr650l-specifications"
+   },
+   "verified": true
+  },
+  "brake.front.disc.id": {
+   "value": 144,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "WRS",
+    "ref": "dimensions.json#brake.front.disc_id",
+    "url": "https://www.wrs.it/en/used-showcase/186760-ho03fi-left-braking-front-disc-r-fix-honda-xr-l-650-1993-2017.html"
+   },
+   "verified": true,
+   "note": "WRS HO03FI re-fetched."
+  },
+  "brake.front.disc.thk": {
+   "value": 4.0,
+   "limit": 3.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[3]",
+    "item": "Front disc thickness",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true,
+   "note": "limit 3.5"
+  },
+  "brake.front.disc.bolts": {
+   "value": 4,
+   "unit": "pcs",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "WRS",
+    "ref": "dimensions.json#brake.front.disc_holes",
+    "note": "4 holes; parts book F10 BOLT,RR.DISK 8X22 qty 4",
+    "url": "https://www.wrs.it/en/used-showcase/186760-ho03fi-left-braking-front-disc-r-fix-honda-xr-l-650-1993-2017.html"
+   },
+   "verified": true,
+   "note": "4 x BOLT,RR.DISK 8x22 (F 10 90105-ML0-730)."
+  },
+  "brake.front.disc.bolt_pcd": {
+   "value": 166,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "WRS",
+    "ref": "dimensions.json#brake.front.disc_hole_spacing",
+    "note": "published as hole spacing/pitch - likely PCD",
+    "url": "https://www.wrs.it/en/used-showcase/186760-ho03fi-left-braking-front-disc-r-fix-honda-xr-l-650-1993-2017.html"
+   },
+   "verified": true,
+   "note": "Confirmed as the PCD by the 2026-12-16 follow-up: EBC MD6010D (fits XR L 650 1993-1996; same 256/144.2/4 x 10.5 disc as WRS HO03FI) prints \"PCD 166 mm\" explicitly (FOLLOWUP-SUMMARY 3.3). Published by WRS as \"hole spacing 166\"; read as the PCD. Check: a square pattern of side 166 would need a 234.8 mm bolt circle on a 256 mm disc (impossible); PCD 166 leaves a 5.6 mm ligament to the 144 mm ID with 10.5 mm holes.",
+   "secondSource": "EBC-6010: printed \"PCD 166 mm\", fits XR L 650 1993-1996 (research/nx650/raw/followup-ebc-brixia)"
+  },
+  "brake.front.disc.bolt_hole_dia": {
+   "value": 10.5,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "WRS",
+    "ref": "dimensions.json#brake.front.disc_hole_dia",
+    "url": "https://www.wrs.it/en/used-showcase/186760-ho03fi-left-braking-front-disc-r-fix-honda-xr-l-650-1993-2017.html"
+   },
+   "verified": true
+  },
+  "brake.front.disc.runout_limit": {
+   "value": 0.3,
+   "printed": null,
+   "limit": 0.3,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[4]",
+    "item": "Front disc runout",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true,
+   "note": "service limit"
+  },
+  "brake.front.disc_bolt.torque": {
+   "value": 37,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[86]",
+    "item": "Frame: Brake disc bolt front",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 4; thread dia 8 mm; ALOC"
+  },
+  "brake.front.caliper.bore": {
+   "value": 27.025,
+   "min": 27.0,
+   "max": 27.05,
+   "limit": 27.06,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[7]",
+    "item": "Front caliper cylinder I.D.",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true
+  },
+  "brake.front.caliper.piston_od": {
+   "value": 26.925,
+   "min": 26.9,
+   "max": 26.95,
+   "limit": 26.85,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[8]",
+    "item": "Front caliper piston O.D.",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true
+  },
+  "brake.front.caliper.pistons": {
+   "value": 2,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "page": "F 09",
+    "note": "Twin-piston sliding caliper (SM93 p.1-4)."
+   },
+   "verified": true
+  },
+  "brake.front.caliper.side": {
+   "value": "L",
+   "unit": null,
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "WRS",
+    "note": "see layout.side.disc_front"
+   },
+   "verified": true
+  },
+  "brake.front.caliper.bracket_bolt_a": {
+   "value": [
+    8,
+    35
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F09.90131-MY6-670",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 09 FRONT BRAKE CALIPER; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2009.html",
+    "partNo": "90131-MY6-670"
+   },
+   "verified": true,
+   "note": "BOLT,FLANGE,8X35"
+  },
+  "brake.front.caliper.bracket_bolt_b": {
+   "value": [
+    8,
+    45
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F09.90132-MY6-670",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 09 FRONT BRAKE CALIPER; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2009.html",
+    "partNo": "90132-MY6-670"
+   },
+   "verified": true,
+   "note": "BOLT,FLANGE,8X45"
+  },
+  "brake.front.caliper.bracket_bolt.torque": {
+   "value": 31,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[78]",
+    "item": "Frame: Front caliper bracket mounting bolt",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 2; thread dia 8 mm"
+  },
+  "brake.front.master.bore": {
+   "value": 12.7215,
+   "min": 12.7,
+   "max": 12.743,
+   "limit": 12.75,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[5]",
+    "item": "Front master cylinder I.D.",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true
+  },
+  "brake.front.master.piston_od": {
+   "value": 12.6705,
+   "min": 12.657,
+   "max": 12.684,
+   "limit": 12.64,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[6]",
+    "item": "Front master piston O.D.",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true
+  },
+  "brake.rear.disc.od": {
+   "value": 220,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN",
+    "ref": "dimensions.json#brake.rear.disc_od",
+    "note": "Honda press spec sheets 2017/2020/2021/2024 (text/hondanews-*.txt): \"Single 256mm disc\" / \"Single 220mm disc\". Aftermarket cross-check: MTX direct replacement XR650L 1993-2012; Galfer 220 mm solid mount listed as stock replacement",
+    "url": "https://hondanews.com/en-US/powersports/releases/2024-honda-xr650l-specifications"
+   },
+   "verified": true
+  },
+  "brake.rear.disc.id": {
+   "value": 105,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "MTX",
+    "ref": "dimensions.json#brake.rear.disc_id",
+    "url": "https://www.firestormmotorcycles.com.au/honda-xr650l-1993-2012-mtx-rear-brake-disc-rotor-d~2552958"
+   },
+   "verified": false,
+   "verification": "verify-xr650l 2026-12-16 - could not re-confirm: re-fetch HTTP 404; value kept as unconfirmed aftermarket data",
+   "sourceTag": "aftermarket-spec",
+   "tol": 10,
+   "note": "C6: MTX listing only, 404 on re-fetch (verified:false). Overridden to estimated +/-10."
+  },
+  "brake.rear.disc.thk": {
+   "value": 5.0,
+   "limit": 4.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[9]",
+    "item": "Rear disc thickness",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true,
+   "note": "limit 4.0"
+  },
+  "brake.rear.disc.bolts": {
+   "value": 4,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "page": "1-15/1-16",
+    "note": "Brake disc bolt rear x4 8 mm (torque table); F 13 BOLT,DISK,8X22."
+   },
+   "verified": true
+  },
+  "brake.rear.disc.bolt_pcd": {
+   "value": 126.7,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "ID + 2*(hole radius 5.25 + ligament 5.6, as on the front disc)",
+   "inputs": [
+    "brake.rear.disc.id",
+    "brake.front.disc.bolt_hole_dia"
+   ],
+   "verified": false,
+   "tol": 10,
+   "note": "No source for the rear PCD; geometric placeholder."
+  },
+  "brake.rear.disc_bolt.torque": {
+   "value": 42,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[87]",
+    "item": "Frame: Brake disc bolt rear",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 4; thread dia 8 mm; ALOC"
+  },
+  "brake.rear.disc.runout_limit": {
+   "value": 0.4,
+   "printed": null,
+   "limit": 0.4,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[10]",
+    "item": "Rear disc runout",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true,
+   "note": "service limit"
+  },
+  "brake.rear.caliper.bore": {
+   "value": 27.025,
+   "min": 27.0,
+   "max": 27.05,
+   "limit": 27.06,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[13]",
+    "item": "Rear caliper cylinder I.D.",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true
+  },
+  "brake.rear.caliper.piston_od": {
+   "value": 26.9515,
+   "min": 26.935,
+   "max": 26.968,
+   "limit": 26.91,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[14]",
+    "item": "Rear caliper piston O.D.",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true
+  },
+  "brake.rear.caliper.pistons": {
+   "value": 1,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "page": "F 12",
+    "note": "Single-piston caliper."
+   },
+   "verified": true
+  },
+  "brake.rear.caliper.angle_deg": {
+   "value": 83,
+   "unit": "deg",
+   "tag": "estimated",
+   "tol": 10,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Caliper centre direction from the rear axle, measured CCW from +X in the right-side view: drawn above the axle, slightly forward (piston centre ~ +13 mm x, +112 mm y from the axle)."
+   },
+   "verified": false
+  },
+  "brake.rear.master.bore": {
+   "value": 12.7215,
+   "min": 12.7,
+   "max": 12.743,
+   "limit": 12.76,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[11]",
+    "item": "Rear master cylinder I.D.",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true
+  },
+  "brake.rear.master.piston_od": {
+   "value": 12.6705,
+   "min": 12.657,
+   "max": 12.684,
+   "limit": 12.63,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[12]",
+    "item": "Rear master piston O.D.",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true
+  },
+  "brake.rear.master.pushrod_length": {
+   "value": 71,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[16]",
+    "item": "Rear master cylinder push rod length (joint centre to mounting)",
+    "page": "13-8 (pdf p.160)"
+   },
+   "verified": true,
+   "note": "dimension shown on rear master cylinder exploded view"
+  },
+  "brake.rear.master.centre": {
+   "value": [
+    0.36,
+    0.52,
+    0.1
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Rear master cylinder body centre, right side behind the footpeg (drawn x 0.330-0.393, y 0.467-0.569); z estimated."
+   },
+   "verified": false
+  },
+  "brake.rear.reservoir": {
+   "value": [
+    0.586,
+    0.74,
+    0.1
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "OM18 p.16 leader \"Rear brake fluid reservoir\" tip; z estimated."
+   },
+   "verified": false
+  },
+  "brake.fluid": {
+   "value": "DOT 4",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#brakes[15]",
+    "item": "Brake fluid",
+    "page": "1-12 (pdf p.18)"
+   },
+   "verified": true
+  }
+ },
+ "gaps": [
+  {
+   "key": "brake.front.caliper.position",
+   "note": "Front caliper angular position on the left leg not visible on the right-side drawing; use fiche F 09/F 08 and photos."
+  },
+  {
+   "key": "brake.pads",
+   "note": "Pad dimensions not obtained (EBC listing would give them)."
+  }
+ ]
+}

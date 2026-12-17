@@ -1,0 +1,119 @@
+{
+ "bike": "nx650",
+ "_about": "See dr650se.json. Target = 1990-91 white/blue (lead decision); the primary plane is the 1991 M England studio photo of that bike. Axle hard points: params wheel.rear.axle / wheel.front.axle.",
+ "fallback": {
+  "chassis.axle.rear": {
+   "v": [
+    0,
+    0.324,
+    0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "tol": 0.005,
+   "src": {
+    "doc": "research/nx650/MODELING-SHEET.md P1",
+    "note": "nominal radius 120/90-17 = 323.9 mm"
+   }
+  },
+  "chassis.axle.front": {
+   "v": [
+    1.442,
+    0.348,
+    0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "tol": 0.005,
+   "src": {
+    "doc": "research/nx650/MODELING-SHEET.md P2",
+    "note": "x = OM p.81 EU wheelbase 1442 (oem-manual); y = nominal 90/90-21 radius 347.7 mm"
+   }
+  }
+ },
+ "images": [
+  {
+   "id": "cmsnl_1991m_right",
+   "file": "research/nx650/fiche/model-photos/cmsnl-nx650-1991-m-england-3898.jpg",
+   "view": "right",
+   "kind": "photo",
+   "primary": true,
+   "axlesPx": {
+    "rear": [
+     176,
+     409.5
+    ],
+    "front": [
+     604,
+     403.5
+    ],
+    "src": "research/nx650/MODELING-SHEET.md section 1.1 (PHOTO calibration)"
+   },
+   "note": "1991 M England studio photo = the white/blue target bike; long lens, 3.37 mm/px"
+  },
+  {
+   "id": "mcspecs_1997_right",
+   "file": "research/_3d-references/ortho/nx650_mcspecs_1997_black_right_studio.jpg",
+   "view": "right",
+   "kind": "calibrated-side",
+   "axlesPx": "scales.json",
+   "note": "RD08 bodywork (1995-2002): frame/engine/wheels only"
+  },
+  {
+   "id": "om_p8_left",
+   "file": "research/nx650/pages/om_spread_p5.png",
+   "view": "left",
+   "kind": "om-line-art",
+   "crop": [
+    90,
+    40,
+    520,
+    340
+   ],
+   "axlesPx": {
+    "rear": [
+     409.15,
+     262.64
+    ],
+    "front": [
+     174.93,
+     254.5
+    ],
+    "src": "derived: tools/asset-pipeline/refs_fit.py tyre-outline circle fit (robust LSQ), run 2026-12-16 (angles restricted to avoid leader lines)",
+    "rms_px": [
+     0.31,
+     0.38
+    ]
+   },
+   "note": "OM (EU) p.8 parts location, left side; low-res line art"
+  },
+  {
+   "id": "om_p9_right",
+   "file": "research/nx650/pages/om_spread_p5.png",
+   "view": "right",
+   "kind": "om-line-art",
+   "crop": [
+    620,
+    60,
+    1000,
+    345
+   ],
+   "axlesPx": {
+    "rear": [
+     708.54,
+     274.23
+    ],
+    "front": [
+     926.32,
+     273.24
+    ],
+    "src": "derived: tools/asset-pipeline/refs_fit.py tyre-outline circle fit (robust LSQ), run 2026-12-16",
+    "rms_px": [
+     0.31,
+     0.31
+    ]
+   },
+   "note": "OM (EU) p.9 parts location, right side"
+  }
+ ]
+}

@@ -1,0 +1,575 @@
+{
+ "about": "MODELING-PLAN section 6 rear-wheel checks (W1-W6, B1-B3, D1, TESS) for public/models/dr650se_rear_wheel.glb (FIG.550A / 555A / 558A). Measures run on the raw Blender export (exact vertices). Rim bands follow wheel.py rim() for the rear rim (bead_r 215.9, half width 31.75, seat flat 8): W1 band |z| 23-31.3 keeps the seat ring at 23.75 and drops the flange rings (31.45 / 31.75); W2 rband r 219-229 keeps the flange-face ring r = bead_r + flange_h - 1.2. W5.spoke_len_* read the lacing-solved spoke length the CAD step writes on the spoke family nodes (extras.spokeLengthMm) against the sourced lengths. D1.sprocket_pitch_dia fits the roller seating arcs (validate.py sprocket_pitch_dia); D1.chain_line is the sprocket mid-plane against drive.chain_line_z_mm. B3.master_cyl_bore is measured in the master cylinder's own frame (its bore axis is local +Y, tilted in the side view). W3 bands follow blender/lib/tyre.py: the carcass is widest (section_w) at r ~260 (rband 232-296); the shoulder knobs reach the tread width at r ~300-305 (rband 296-330). W6.axle_dia reads the vertex rings at the body/thread step (z = +133 from the axle; a plain cylinder has vertices only at its ends).",
+ "assemblies": [
+  "a_550a_rear_wheel",
+  "a_555a_rear_caliper",
+  "a_558a_rear_master_cylinder"
+ ],
+ "allowlist": [
+  "spokes_rear_l_in",
+  "spokes_rear_l_out",
+  "spokes_rear_r_in",
+  "spokes_rear_r_out",
+  "caliper_housing_rear",
+  "caliper_piston_rear_1",
+  "mc_body_rear",
+  "reservoir_body_rear",
+  "brake_washers_rear",
+  "brake_washers_rear_caliper"
+ ],
+ "dims": [
+  {
+   "id": "W1.rim_bead_seat_dia",
+   "node": "rim_rear",
+   "measure": "od",
+   "axis": "z",
+   "band": {
+    "axis": "z",
+    "min": 23.0,
+    "max": 31.3,
+    "abs": true
+   },
+   "param": "wheel.rear.rim.bead_seat_dia",
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "W2.rim_width",
+   "node": "rim_rear",
+   "measure": "gap",
+   "axis": "z",
+   "rband": {
+    "axis": "z",
+    "min": 219.0,
+    "max": 229.0
+   },
+   "param": "wheel.rear.rim.width",
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "W3.tyre_od",
+   "node": "tyre_rear",
+   "measure": "od",
+   "axis": "z",
+   "param": "wheel.rear.tyre.od",
+   "thresholdMm": 3.0
+  },
+  {
+   "id": "W3.tyre_section_width",
+   "node": "tyre_rear",
+   "measure": "size_z",
+   "rband": {
+    "axis": "z",
+    "min": 232.0,
+    "max": 296.0
+   },
+   "param": "wheel.rear.tyre.section_width",
+   "thresholdMm": 3.0
+  },
+  {
+   "id": "W3.tyre_tread_width",
+   "node": "tyre_rear",
+   "measure": "size_z",
+   "rband": {
+    "axis": "z",
+    "min": 296.0,
+    "max": 330.0
+   },
+   "param": "wheel.rear.tyre.tread_width",
+   "thresholdMm": 3.0
+  },
+  {
+   "id": "W4.hub_to_rim_offset",
+   "measure": "combo",
+   "param": "wheel.rear.hub_to_rim_offset",
+   "thresholdMm": 0.3,
+   "terms": [
+    [
+     0.5,
+     {
+      "node": "rim_rear",
+      "measure": "min_z"
+     }
+    ],
+    [
+     0.5,
+     {
+      "node": "rim_rear",
+      "measure": "max_z"
+     }
+    ],
+    [
+     -0.5,
+     {
+      "node": "hub_bearing_rear_l",
+      "measure": "min_z"
+     }
+    ],
+    [
+     -0.5,
+     {
+      "node": "hub_bearing_rear_r",
+      "measure": "max_z"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "W5.spoke_count",
+   "node": "spokes_rear",
+   "measure": "count",
+   "param": "wheel.rear.spokes"
+  },
+  {
+   "id": "W5.spoke_len_left",
+   "node": "spokes_rear_l_in",
+   "measure": "extra",
+   "path": [
+    "spokeLengthMm"
+   ],
+   "param": "wheel.rear.spoke.length",
+   "field": "left",
+   "thresholdMm": 1.0
+  },
+  {
+   "id": "W5.spoke_len_right",
+   "node": "spokes_rear_r_in",
+   "measure": "extra",
+   "path": [
+    "spokeLengthMm"
+   ],
+   "param": "wheel.rear.spoke.length",
+   "field": "right",
+   "thresholdMm": 1.0
+  },
+  {
+   "id": "W5.spoke_len_left_out",
+   "node": "spokes_rear_l_out",
+   "measure": "extra",
+   "path": [
+    "spokeLengthMm"
+   ],
+   "param": "wheel.rear.spoke.length",
+   "field": "left",
+   "thresholdMm": 1.0
+  },
+  {
+   "id": "W5.spoke_len_right_out",
+   "node": "spokes_rear_r_out",
+   "measure": "extra",
+   "path": [
+    "spokeLengthMm"
+   ],
+   "param": "wheel.rear.spoke.length",
+   "field": "right",
+   "thresholdMm": 1.0
+  },
+  {
+   "id": "W6.bearing_l_bore_eq_axle",
+   "node": "hub_bearing_rear_l",
+   "measure": "id",
+   "axis": "z",
+   "param": "wheel.rear.axle.dia",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.bearing_r_bore_eq_axle",
+   "node": "hub_bearing_rear_r",
+   "measure": "id",
+   "axis": "z",
+   "param": "wheel.rear.axle.dia",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.bearing_bore_eq_axle",
+   "measure": "combo",
+   "thresholdMm": 0.05,
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 W6: bearing bore = axle diameter"
+   },
+   "terms": [
+    [
+     1.0,
+     {
+      "node": "hub_bearing_rear_l",
+      "measure": "id",
+      "axis": "z"
+     }
+    ],
+    [
+     -1.0,
+     {
+      "node": "axle_rear",
+      "measure": "od",
+      "axis": "z",
+      "band": {
+       "axis": "z",
+       "min": 134.5,
+       "max": 135.5
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "W6.bearing_od",
+   "node": "hub_bearing_rear_l",
+   "measure": "od",
+   "axis": "z",
+   "param": "wheel.rear.hub.bearing.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.bearing_width",
+   "node": "hub_bearing_rear_l",
+   "measure": "size_z",
+   "param": "wheel.rear.hub.bearing.width",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.axle_dia",
+   "node": "axle_rear",
+   "measure": "od",
+   "axis": "z",
+   "band": {
+    "axis": "z",
+    "min": 134.5,
+    "max": 135.5
+   },
+   "param": "wheel.rear.axle.dia",
+   "thresholdMm": 0.05,
+   "note": "band = the axle body end at the washer seat, z = inner_lat 98 + arm_w 30 + axle plate 2 (541A ref 2, RH cam on it) + cam t 5 = 135 mm (was 133 before the dr-review 2026-12-17 RH stack fix)"
+  },
+  {
+   "id": "W6.seal_rh_id",
+   "node": "hub_seal_rear_r",
+   "measure": "id",
+   "axis": "z",
+   "centreNode": "rig_rear_wheel",
+   "param": "wheel.rear.hub.seal_rh.id",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.seal_rh_od",
+   "node": "hub_seal_rear_r",
+   "measure": "od",
+   "axis": "z",
+   "centreNode": "rig_rear_wheel",
+   "param": "wheel.rear.hub.seal_rh.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.seal_rh_width",
+   "node": "hub_seal_rear_r",
+   "measure": "size_z",
+   "param": "wheel.rear.hub.seal_rh.width",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.drum_bearing_id",
+   "node": "drum_bearing_rear",
+   "measure": "id",
+   "axis": "z",
+   "param": "wheel.rear.drum.bearing.id",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.drum_bearing_od",
+   "node": "drum_bearing_rear",
+   "measure": "od",
+   "axis": "z",
+   "param": "wheel.rear.drum.bearing.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.drum_bearing_width",
+   "node": "drum_bearing_rear",
+   "measure": "size_z",
+   "param": "wheel.rear.drum.bearing.width",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.drum_seal_id",
+   "node": "drum_seal_rear",
+   "measure": "id",
+   "axis": "z",
+   "centreNode": "rig_rear_wheel",
+   "param": "wheel.rear.drum.seal.id",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.drum_seal_od",
+   "node": "drum_seal_rear",
+   "measure": "od",
+   "axis": "z",
+   "centreNode": "rig_rear_wheel",
+   "param": "wheel.rear.drum.seal.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.drum_seal_width",
+   "node": "drum_seal_rear",
+   "measure": "size_z",
+   "param": "wheel.rear.drum.seal.width",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.axle_washer_id",
+   "node": "axle_washer_rear",
+   "measure": "id",
+   "axis": "z",
+   "param": "wheel.rear.axle_washer.id",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.axle_washer_od",
+   "node": "axle_washer_rear",
+   "measure": "od",
+   "axis": "z",
+   "param": "wheel.rear.axle_washer.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.cush_rubber_count",
+   "node": "cush_rubbers_rear",
+   "measure": "count",
+   "param": "wheel.rear.cush_rubbers"
+  },
+  {
+   "id": "B1.disc_od",
+   "node": "disc_rear",
+   "measure": "od",
+   "axis": "z",
+   "param": "brake.rear.disc.od",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "B1.disc_id",
+   "node": "disc_rear",
+   "measure": "id",
+   "axis": "z",
+   "param": "brake.rear.disc.id",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "B1.disc_thk",
+   "node": "disc_rear",
+   "measure": "size_z",
+   "param": "brake.rear.disc.thk",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "B2.disc_bolt_count_eq_fiche",
+   "node": "disc_bolts_rear",
+   "measure": "count",
+   "catalogQty": "a_550a_rear_wheel__r6"
+  },
+  {
+   "id": "B2.disc_bolt_count_eq_param",
+   "node": "disc_bolts_rear",
+   "measure": "count",
+   "param": "brake.rear.disc.bolts"
+  },
+  {
+   "id": "B2.disc_bolt_pcd",
+   "node": "disc_bolts_rear",
+   "measure": "pcd",
+   "axis": "z",
+   "centreNode": "disc_rear",
+   "param": "brake.rear.disc.bolt_pcd",
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "B3.caliper_bore",
+   "node": "caliper_housing_rear",
+   "measure": "id",
+   "axis": "z",
+   "centreNode": "caliper_piston_rear_1",
+   "rband": {
+    "axis": "z",
+    "min": 10.0,
+    "max": 15.5
+   },
+   "band": {
+    "axis": "z",
+    "min": 11.0,
+    "max": 31.0
+   },
+   "param": "brake.rear.caliper.bore",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "B3.caliper_piston_od",
+   "node": "caliper_piston_rear_1",
+   "measure": "od",
+   "axis": "z",
+   "param": "brake.rear.caliper.piston_od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "B3.caliper_piston_count",
+   "node": "caliper_pistons_rear",
+   "measure": "count",
+   "param": "brake.rear.caliper.pistons"
+  },
+  {
+   "id": "B3.master_cyl_bore",
+   "node": "mc_body_rear",
+   "measure": "id",
+   "axis": "y",
+   "frameNode": "master_cylinder_rear",
+   "centreNode": "mc_piston_rear",
+   "rband": {
+    "axis": "y",
+    "min": 3.0,
+    "max": 6.9
+   },
+   "band": {
+    "axis": "y",
+    "min": -81.0,
+    "max": -9.0
+   },
+   "param": "brake.rear.master_cyl.bore",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "D1.sprocket_teeth",
+   "node": "sprocket_rear",
+   "measure": "teeth",
+   "axis": "z",
+   "param": "drive.sprocket.rear.teeth"
+  },
+  {
+   "id": "D1.sprocket_pitch_dia",
+   "node": "sprocket_rear",
+   "measure": "sprocket_pitch_dia",
+   "axis": "z",
+   "param": "drive.sprocket.rear.pitch_dia",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "D1.sprocket_bore",
+   "node": "sprocket_rear",
+   "measure": "id",
+   "axis": "z",
+   "param": "drive.sprocket.rear.centre_bore",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "D1.sprocket_bolt_count_eq_fiche",
+   "node": "sprocket_bolts_rear",
+   "measure": "count",
+   "catalogQty": "a_550a_rear_wheel__r13"
+  },
+  {
+   "id": "D1.sprocket_bolt_pcd",
+   "node": "sprocket_bolts_rear",
+   "measure": "pcd",
+   "axis": "z",
+   "centreNode": "rig_rear_wheel",
+   "param": "drive.sprocket.rear.bolt_pcd",
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "D1.chain_line",
+   "node": "sprocket_rear",
+   "measure": "mid_z",
+   "band": {
+    "axis": "z",
+    "min": -1000,
+    "max": 1000
+   },
+   "centreNode": "rig_rear_wheel",
+   "param": "drive.chain_line_z_mm",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "TESS.rim_flange",
+   "node": "rim_rear",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_rear_wheel",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm), <= 0.05 mm below"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "TESS.rim_bead_seat",
+   "node": "rim_rear",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_rear_wheel",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm), <= 0.05 mm below"
+   },
+   "thresholdMm": 0.2,
+   "r": 215.9
+  },
+  {
+   "id": "TESS.disc_od",
+   "node": "disc_rear",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_rear_wheel",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm), <= 0.05 mm below"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "TESS.hub_od",
+   "node": "hub_rear",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_rear_wheel",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm), <= 0.05 mm below"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "TESS.drum_flange",
+   "node": "sprocket_drum_rear",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_rear_wheel",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm), <= 0.05 mm below"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "TESS.sprocket_bore",
+   "node": "sprocket_rear",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_rear_wheel",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm), <= 0.05 mm below"
+   },
+   "thresholdMm": 0.2,
+   "r": 68.0
+  }
+ ]
+}

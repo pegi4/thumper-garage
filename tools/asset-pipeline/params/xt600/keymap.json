@@ -1,0 +1,4746 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "mode": "direct = copied from the source entry; derived = computed (formula in the record); estimated = judgement/photo, has tol",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  }
+ },
+ "map": {
+  "bodywork.front_fender.mount": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/47"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "bodywork.front_fender.tip": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:front_fender_tip"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "bodywork.front_fender.tip_x = rear_end_x + 2210 (fender assumed front-most)",
+     "reason": "brochure photo: the tyre is front-most"
+    }
+   ]
+  },
+  "bodywork.headlight_cowl": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:headlight_cowl_front"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "bodywork.rear_fender.tip": {
+   "assemblies": [
+    "chassis",
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:rear_fender_tip"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "bodywork.seat.envelope": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:tank_rear_top",
+    "sheet:4 seat",
+    "key:rider.seat_low_point"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "bodywork.seat.part": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0026/ref01"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "bodywork.side_cover": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:side_cover_rear_top",
+    "bro:side_cover_front_bottom"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "bodywork.tank.envelope": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:tank_rear_top",
+    "bro:tank_top",
+    "bro:tank_top_front",
+    "sheet:4 fuel tank"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "bodywork.tank.part": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0025/ref01"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.caliper.mount": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/32"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.caliper.part": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0027/ref21",
+    "fiche:2KF-EUR87-0027/ref32"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.caliper.piston_bore": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/7"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.disc.bolt_hole": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:| Front brake disc: OD / thickness / inner clearance / bolt circle / bolt hole (Stopp DBFSXT684) | 267 / 4 / 132 / 150 / 6.4"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.disc.bolt_pcd": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:| Front brake disc: OD / thickness / inner clearance / bolt circle / bolt hole (Stopp DBFSXT684) | 267 / 4 / 132 / 150 / 6.4"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "previous estimate 140.0",
+     "reason": "no source; replaced by the disc listing"
+    }
+   ]
+  },
+  "brake.front.disc.bolts": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0027/ref06"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.disc.id": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:| Front brake disc: OD / thickness / inner clearance / bolt circle / bolt hole (Stopp DBFSXT684) | 267 / 4 / 132 / 150 / 6.4"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "previous estimate 125.0",
+     "reason": "fiche-drawing proportion; replaced by the disc listing"
+    }
+   ]
+  },
+  "brake.front.disc.od": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/3",
+    "dim:chassis.brake.front_disc_od",
+    "followup:| Front brake disc: OD / thickness / inner clearance / bolt circle / bolt hole (Stopp DBFSXT684) | 267 / 4 / 132 / 150 / 6.4"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.disc.part": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0027/ref05"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.disc.thk": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/4"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.fluid": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/8"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.lever_free_play": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:controls/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.master_cyl.bore": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/6"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.pad.thk": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/5"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.front.side": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "key:layout.side.disc_front"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.rear.caliper.mount": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/33"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.rear.caliper.part": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0029/ref03",
+    "fiche:2KF-EUR87-0028/ref30"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.rear.caliper.piston_bore": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/14"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.rear.disc.bolt_pcd": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:| Rear brake disc: OD / ID / bolt holes / PCD (OEM ref 2KF-25831-50, 3BN-2582W-00) | 220 / 86 / 6 x 6 / 102"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "previous estimate 120.0",
+     "reason": "no source; replaced by the disc listing"
+    }
+   ]
+  },
+  "brake.rear.disc.bolts": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0029/ref02"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.rear.disc.id": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:| Rear brake disc: OD / ID / bolt holes / PCD (OEM ref 2KF-25831-50, 3BN-2582W-00) | 220 / 86 / 6 x 6 / 102"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "previous estimate 105.0",
+     "reason": "fiche-drawing proportion; replaced by the disc listing"
+    }
+   ]
+  },
+  "brake.rear.disc.od": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/10",
+    "dim:chassis.brake.rear_disc_od",
+    "followup:| Rear brake disc: OD / ID / bolt holes / PCD (OEM ref 2KF-25831-50, 3BN-2582W-00) | 220 / 86 / 6 x 6 / 102"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.rear.disc.part": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0029/ref01"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.rear.disc.thk": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/11"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.rear.fluid": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/15"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.rear.master_cyl.bore": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/13"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.rear.pad.thk": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/12"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "brake.rear.side": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:layout.side.disc_rear"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "carb.body_centre": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:carb_body",
+    "photo:carb_body"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "carb.float_height": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:carburetor/17"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "carb.jetting": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:carburetor/3",
+    "sd:carburetor/4",
+    "sd:carburetor/6",
+    "sd:carburetor/7",
+    "sd:carburetor/8",
+    "sd:carburetor/11",
+    "sd:carburetor/13",
+    "sd:carburetor/15"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "carb.model": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:carburetor/0",
+    "sd:carburetor/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "carb.primary_bore": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:engine.carburettor.primary_bore_nominal"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "carb.secondary_bore": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.axle.front": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:vehicle.wheelbase",
+    "key:wheel.front.radius"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.axle.rear": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:wheel.rear.radius"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.caster_deg": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:chassis/1",
+    "dim:chassis.steering.caster_2kf"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "dim:chassis.steering.caster_3aj (27.5)",
+     "reason": "3AJ Tenere"
+    },
+    {
+     "id": "dim:chassis.steering.caster_xt600e (27.75)",
+     "reason": "XT600E 1990+"
+    }
+   ]
+  },
+  "chassis.clamp_offset": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.fork_offset_total",
+    "key:chassis.fork_axle_lead"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.contact.front": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.contact.rear": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.fork.cap_top_r": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:fork_cap_top"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.fork.length_axle_to_cap": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:fork_cap_top",
+    "sheet:P11"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.fork_axle_lead": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:leg_L1",
+    "bro:leg_L2",
+    "bro:leg_S1",
+    "bro:leg_S2",
+    "bro:front_axle_hole",
+    "fiche:2KF-EUR87-0024/ref47"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "previous estimate 0.0 (axle on the leg axis)",
+     "reason": "the brochure photo shows a leading axle"
+    }
+   ]
+  },
+  "chassis.fork_offset_total": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:wheel.front.radius",
+    "key:chassis.caster_deg",
+    "key:chassis.trail",
+    "dim:chassis.front_fork.total_offset_derived"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.fork_spacing": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:P8"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.head.bottom": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:lower_clamp_leg",
+    "sheet:P6"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.head.length": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:upper_clamp_leg",
+    "bro:lower_clamp_leg",
+    "sheet:P6",
+    "sheet:P7"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.head.top": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:upper_clamp_leg",
+    "sheet:P7"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.lower_clamp.centre": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:lower_clamp_leg"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.shock.eye_lower": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0021/ref22",
+    "key:chassis.swingarm.pivot"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.shock.eye_to_eye": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:Rear shock eye-to-eye, YSS MZ456-395TRL-02 (Wemoto application list)",
+    "followup:Rear shock overall length, Works Performance 1999 guide",
+    "followup:YSS MZ456-395TRL-02-85, Parts Europe distributor data",
+    "owner:das normale 2KF-Federbein hat 405mm",
+    "owner:Original 43F/2KF shock 388 mm"
+   ],
+   "alternates": [
+    "owner: 388 mm (becki 2014, 43F/2KF)",
+    "owner: 405 / 410 mm (Steffen, xt-foren.de 2011)",
+    "YSS MZ456-415TR-04 415 (43F raised option)"
+   ],
+   "rejected": [
+    {
+     "id": "MODELING-SHEET ~0.335 EST",
+     "reason": "60 mm below every source (FOLLOWUP 1)"
+    },
+    {
+     "id": "HUBB relay of the Works guide 15.74 in (399.8)",
+     "reason": "second-hand relay; the archived 1999 guide says 15.56 in (FOLLOWUP 4)"
+    },
+    {
+     "id": "Bitubo Y0011XZE11 393 / 90 stroke",
+     "reason": "Tenere 34L part; OEM 2KF stroke is 82"
+    },
+    {
+     "id": "EPM/Hyperpro snippet 389 (XT600Z)",
+     "reason": "unverified snippet, Tenere"
+    }
+   ]
+  },
+  "chassis.shock.eye_upper": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.shock.eye_lower",
+    "key:chassis.shock.length_rest",
+    "key:shock.stroke",
+    "key:chassis.travel.rear"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.shock.length_rest": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:chassis.shock.eye_to_eye",
+    "sd:rear_suspension/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.steering_axis.dir": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:chassis.caster_deg"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.steering_axis.ground": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:chassis.trail"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.swingarm.angle_deg": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:chassis.swingarm.pivot"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.swingarm.length": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:chassis.swingarm.pivot",
+    "key:chassis.axle.rear"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.swingarm.pivot": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:pivot_nut",
+    "owner:B, centre of the pivot bolt to the first opening of the wheel-axle gap: 485 mm",
+    "photo:pivot_candidate_washer",
+    "sheet:P13"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.trail": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:chassis/2",
+    "dim:chassis.steering.trail_2kf"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "dim:chassis.steering.trail_xt600e (116)",
+     "reason": "XT600E 1990+"
+    }
+   ]
+  },
+  "chassis.travel.front": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:suspension/4",
+    "followup:Fork stanchion diameter and front travel (brochure callout)"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.travel.rear": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:suspension/5",
+    "followup:Rear wheel travel; swingarm type"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "chassis.upper_clamp.centre": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:upper_clamp_leg"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "clutch.boss_nut": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_engine/48"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "clutch.friction_plate_a": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:clutch/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "clutch.friction_plate_b": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:clutch/3"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "clutch.spring": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:clutch/8",
+    "dim:engine.clutch.spring_free_length_3aj"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "clutch.steel_plate": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:clutch/5"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "controls.brake_pedal.below_footrest": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:controls/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "controls.clutch_lever.free_play": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:controls/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "controls.footrests": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0032/ref01",
+    "fiche:2KF-EUR87-0032/ref07",
+    "fiche:2KF-EUR87-0032/ref22",
+    "fiche:2KF-EUR87-0032/ref13"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "controls.hand_guards": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0030/ref14"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "controls.kick_lever": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_engine/45"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "controls.rear_master_cyl.mount": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/39"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "controls.shift_pedal": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_engine/55"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "controls.throttle.free_play": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:controls/3"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.chain.inner_width": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:chassis.drive.chain_inner_width"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.chain.links": {
+   "assemblies": [
+    "drivetrain",
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:drive_chain/1",
+    "dim:chassis.drive.chain"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.chain.pitch": {
+   "assemblies": [
+    "drivetrain",
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:chassis.drive.chain_pitch"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.chain.roller_dia": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:chassis.drive.chain_roller_dia"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.chain.slack": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:drive_chain/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.chain.type": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:drive_chain/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.chain_line_z": {
+   "assemblies": [
+    "chassis",
+    "drivetrain"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:P14"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.countershaft": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:drive.countershaft_to_axle",
+    "bro:clutch_cover_centre",
+    "sd:transmission/6",
+    "sheet:P14"
+   ],
+   "alternates": [
+    "lower root (0.591, 0.357) of the same construction"
+   ],
+   "rejected": [
+    {
+     "id": "sheet P14 rule y = pivot - 0.020 -> (0.585, 0.415)",
+     "reason": "only ~34 mm from the brochure mainshaft: no gear pair fits"
+    }
+   ]
+  },
+  "drive.countershaft_to_axle": {
+   "assemblies": [
+    "chassis",
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "sd:drive_chain/1",
+    "sd:transmission/5",
+    "dim:chassis.drive.sprocket_centre_distance_derived"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.sprocket.front.centre": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:drive.countershaft"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.sprocket.front.nut": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_engine/52"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.sprocket.front.part": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:chassis.drive.front_sprocket_teeth"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.sprocket.front.pitch_dia": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:drive.sprocket.front.teeth"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.sprocket.front.teeth": {
+   "assemblies": [
+    "drivetrain",
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:transmission/5",
+    "dim:chassis.drive.front_sprocket_teeth"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.sprocket.rear.centre": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.axle.rear"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.sprocket.rear.part": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0028/ref10",
+    "fiche:2KF-EUR87-0028/ref11"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.sprocket.rear.pitch_dia": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:drive.sprocket.rear.teeth"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "drive.sprocket.rear.teeth": {
+   "assemblies": [
+    "drivetrain",
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:transmission/5",
+    "dim:chassis.drive.rear_sprocket_teeth"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.battery": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:electrical/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.battery.capacity": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:electrical/3"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.battery.envelope": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.flasher_bulb": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:electrical/7"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.flasher_count": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:electrical.flasher_count"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.fuse": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:electrical/15",
+    "dim:electrical.fuse"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.generator": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:charging/1",
+    "sd:charging/5"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.headlight_bulb": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:electrical/5"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.ignition": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:ignition/7"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.meter_bulb": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:electrical/9"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.tail_bulb": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:electrical/6"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.uk_parts": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:electrical.uk_headlight",
+    "dim:electrical.uk_speedometer"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "electrical.wiring_diagram": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "INDEX 5.1 #6"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.balancer": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.balancer.weight_gear_teeth",
+    "sd:balancer/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.bore": {
+   "assemblies": [
+    "engine_internals",
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:engine/3",
+    "dim:engine.bore"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.cam.drive": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:camshaft/0",
+    "sd:cam_chain/0",
+    "sd:cam_chain/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.cam.exhaust.base_circle": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:camshaft/7"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.cam.exhaust.lift": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:camshaft/8",
+    "dim:engine.camshaft.exhaust_lift_C"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.cam.exhaust.lobe_height": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:camshaft/6"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.cam.intake.base_circle": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:camshaft/4"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.cam.intake.lift": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:camshaft/5",
+    "dim:engine.camshaft.intake_lift_C"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.cam.intake.lobe_height": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:camshaft/3"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.cam.journal_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:camshaft/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.compression_ratio": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:engine/4"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.conrod.center_distance_3tb_proxy": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:| Connecting rod, ProX 03.2600 (OEM ref 3TB-11651-00-00) | c-c 135.50",
+    "followup:| Connecting rod, Chorng Ko aftermarket table, row",
+    "owner:centre-to-centre 135.50 mm"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.covers": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_engine/7",
+    "sd:torque_engine/25"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.crank.big_end_side_clearance": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:crankshaft/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.crank.main_bearings": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0004/ref24",
+    "fiche:2KF-EUR87-0004/ref25",
+    "fiche:2KF-EUR87-0004/ref05"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.crank.web_width": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:crankshaft/0",
+    "dim:engine.crankshaft.width_A"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.crank_centre": {
+   "assemblies": [
+    "chassis",
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:clutch_cover_centre",
+    "bro:small_round_cover",
+    "sheet:P19",
+    "photo:clutch_cover_centre"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.crank_throw": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:engine.stroke"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.crank_to_head_cover_top": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:4 engine"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.crankcase.width": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:4 engine"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.cyl_tilt_deg": {
+   "assemblies": [
+    "chassis",
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:fin_a",
+    "bro:fin_b",
+    "photo:cylinder_fin_line_1",
+    "photo:cylinder_fin_line_2",
+    "sd:engine/1",
+    "sheet:P20"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.cylinder.fin_pitch": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.cylinder_axis": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:engine.cyl_tilt_deg"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.deck_height": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:engine.rod_cc",
+    "key:engine.piston.compression_height"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.displacement": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:engine/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.idle_rpm": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:carburetor/18"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.ignition.timing": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:ignition/1",
+    "sd:ignition/2"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "xt600.de 12 deg @1300",
+     "reason": "German set-up"
+    }
+   ]
+  },
+  "engine.layout": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:engine/0",
+    "sd:engine/1",
+    "sd:lubrication/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.mount.bolts": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/13",
+    "sd:torque_chassis/14",
+    "sd:torque_chassis/15",
+    "sd:torque_chassis/16",
+    "sd:torque_chassis/17"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.oil.capacity_total": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:lubrication/4"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.oil_pump": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:lubrication/7",
+    "sd:lubrication/8",
+    "sd:lubrication/9"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.oil_tank": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:lubrication/5",
+    "dim:engine.oil_tank.part",
+    "sd:torque_chassis/44"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.photo.clutch_cover_centre": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:clutch_cover_centre",
+    "photo:clutch_cover_centre"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.piston.compression_height": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:| Piston compression height and pin (Wössner 8501 / 4044 / 4043) | CH 28.00"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "previous estimate 35 +-4 (typical)",
+     "reason": "replaced by the Wössner catalogue value"
+    }
+   ]
+  },
+  "engine.piston.dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:piston/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.piston.pin_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "text:XT600E_workshop_manual_en.txt#L6826",
+    "fiche:2KF-EUR87-0004/ref14"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.piston.pin_offset": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:piston/3"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.piston_pin.bore_and_length": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:| Piston compression height and pin (Wössner 8501 / 4044 / 4043) | CH 28.00",
+    "key:engine.piston.pin_dia"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.primary.teeth": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:transmission/3",
+    "dim:engine.primary_reduction_3aj"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "dim:engine.primary_reduction_xt600e (71/34)",
+     "reason": "XT600E; src/bikes/xt600/layout.js still uses 71/34 (errata N2)"
+    }
+   ]
+  },
+  "engine.ring.oil": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rings/4"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.ring.second": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rings/3"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.ring.top": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rings/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.rocker.ratio": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.rocker.shaft_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rocker/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.rod_cc": {
+   "assemblies": [
+    "engine_internals",
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:engine.conrod.center_distance_3tb_proxy",
+    "fiche:2KF-EUR87-0004/ref07"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "previous estimate 136.5 +-7 (rod/stroke rule)",
+     "reason": "replaced by the 3TB proxy"
+    },
+    {
+     "id": "135.5 as a 2KF value (aftermarket-spec)",
+     "reason": "different part number; FOLLOWUP 4 says proxy only"
+    }
+   ]
+  },
+  "engine.spark_plug": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_engine/4",
+    "sd:ignition/0",
+    "dim:engine.spark_plug.type"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.starter": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:engine/6",
+    "sd:decompression/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.stroke": {
+   "assemblies": [
+    "engine_internals",
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:engine/3",
+    "dim:engine.stroke"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.timing.valve_events": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.type_c_assumption": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0002/ref01"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve.count": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valves/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve.exhaust.clearance_cold": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valves/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve.exhaust.head_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valves/3",
+    "dim:engine.valve.exhaust_head_dia"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve.exhaust.lift": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:engine.cam.exhaust.lift",
+    "key:engine.rocker.ratio"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve.exhaust.stem_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valves/9",
+    "dim:engine.valve.exhaust_stem_od"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve.face_width": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valves/4"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve.guide_id": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valves/10"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve.intake.clearance_cold": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valves/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve.intake.head_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valves/2",
+    "dim:engine.valve.intake_head_dia"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve.intake.lift": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:engine.cam.intake.lift",
+    "key:engine.rocker.ratio"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve.intake.stem_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valves/8",
+    "dim:engine.valve.intake_stem_od"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve_spring.inner_length": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valve_springs/0",
+    "dim:engine.valve_spring.inner_free_length"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve_spring.inner_set_length": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valve_springs/2",
+    "dim:engine.valve_spring.inner_set_length"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve_spring.outer_length": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valve_springs/1",
+    "dim:engine.valve_spring.outer_free_length"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.valve_spring.outer_set_length": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:valve_springs/3",
+    "dim:engine.valve_spring.outer_set_length"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "engine.width_over_covers": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:4 engine"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.header.od": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:4 exhaust",
+    "owner:primary OD 35 mm, primary ID 32 mm, outlet OD 42 mm"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.header_front_bend": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:header_front_bend",
+    "photo:header_front_bend"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.joint_clamp": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_engine/35"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.link_pipe.od": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:4 exhaust"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.muffler.od": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.muffler_mount": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_engine/36"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.outlet": {
+   "assemblies": [
+    "chassis",
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:muffler_outlet",
+    "photo:muffler_outlet",
+    "fiche:2KF-EUR87-0010/ref11"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.port_centre": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:engine.crank_centre",
+    "key:engine.cyl_tilt_deg"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.port_flange_nut": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_engine/32"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.ports": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0010/ref22"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.side": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:layout.side.exhaust"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "exhaust.topology": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0010/ref01",
+    "fiche:2KF-EUR87-0010/ref06",
+    "fiche:2KF-EUR87-0010/ref11",
+    "fiche:2KF-EUR87-0010/ref22"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fasteners.census": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "derived",
+   "ids": [
+    "research/xt600/parts.json (9xxxx standard parts, target-bike rows, market pages 0044-0050 excluded)"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fasteners.critical": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/*",
+    "sd:torque_engine/*",
+    "dim:chassis.fastener.brake_disc_to_hub"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fasteners.hex_af_note": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general_torque/0",
+    "sd:general_torque/1",
+    "sd:general_torque/2",
+    "sd:general_torque/3",
+    "sd:general_torque/4",
+    "sd:general_torque/5"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fasteners.std.M10": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general_torque/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fasteners.std.M12": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general_torque/3"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fasteners.std.M14": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general_torque/4"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fasteners.std.M16": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general_torque/5"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fasteners.std.M6": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general_torque/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fasteners.std.M8": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general_torque/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.air_pressure": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:front_suspension/7"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.boot": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0024/ref49"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.cap.thread": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/9"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.cap.torque": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/9"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.damper_bolt": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/10"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.inner_tube.length": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.leg_axis_r.bottom_at_axle": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.axle.front",
+    "key:chassis.fork_axle_lead",
+    "key:chassis.fork_spacing"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.length_axle_to_cap": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.fork.length_axle_to_cap"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.oil.level": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:front_suspension/5"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.oil.volume_per_leg": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:front_suspension/4"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.oil_seal": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:| Fork oil seal, Athena P40FORK455053 | 41 x 53 x 10.5",
+    "followup:| Fork oil seal, All Balls 55-116 | 41 x 53 x 10.5",
+    "fiche:2KF-EUR87-0024"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.outer_tube.od": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.spring.free_length": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:front_suspension/1"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "dim:chassis.front_fork.spring_free_length_3aj (603)",
+     "reason": "3AJ"
+    },
+    {
+     "id": "dim:...xt600e (478)",
+     "reason": "XT600E"
+    }
+   ]
+  },
+  "fork.spring.rate": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:front_suspension/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.travel": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:front_suspension/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fork.tube_od": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:| Fork stanchion diameter and front travel (brochure callout) | 41 (stanchion); 255 (travel)",
+    "followup:| Fork oil seal, Athena P40FORK455053 | 41 x 53 x 10.5",
+    "followup:| Fork oil seal, All Balls 55-116 | 41 x 53 x 10.5",
+    "fiche:2KF-EUR87-0024",
+    "dim:chassis.front_fork.stanchion_diameter"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "TNK tube length 660 (WRS 194078)",
+     "reason": "43F tube 43F-23110-10; the 2KF has 2KF-23110-00 (FOLLOWUP 4)"
+    }
+   ]
+  },
+  "frame.engine_mount.bolt": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/17"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.engine_stays": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0018/ref03",
+    "fiche:2KF-EUR87-0018/ref05"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.footrest_mount": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/37",
+    "sd:torque_chassis/38"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.head.bottom": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.head.bottom"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.head.top": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.head.top"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.head_tube.od": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.part": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0018/ref01"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.sidestand": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/35",
+    "fiche:2KF-EUR87-0032/ref13"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.skid_plate": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general/8",
+    "sd:torque_chassis/18"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.swingarm_pivot": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.swingarm.pivot"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.tube.backbone_od": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:4 frame"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.tube.cradle_od": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:4 frame"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.tube.downtube_od": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:4 frame"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.tube.subframe_od": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "frame.type": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:chassis/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fuel.cap.top": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:fuel_cap_top"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fuel.tank.box_centre": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:bodywork.tank.envelope"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fuel.tank.capacity": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:fuel/1",
+    "dim:chassis.fuel_tank.capacity"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fuel.tank.reserve": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:fuel/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fuel.tank.top": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:tank_top_front",
+    "photo:tank_top_front"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "fuel.tank.top_max": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:tank_top"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "gearbox.gear1.teeth": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:transmission/6"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "gearbox.gear2.teeth": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:transmission/7"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "gearbox.gear3.teeth": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:transmission/8"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "gearbox.gear4.teeth": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:transmission/9"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "gearbox.gear5.teeth": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:transmission/10"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "gearbox.ratios": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:transmission/6",
+    "sd:transmission/7",
+    "sd:transmission/8",
+    "sd:transmission/9",
+    "sd:transmission/10"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "handlebar.dia": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:4 handlebar"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "handlebar.holder_lower_nut": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/11"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "handlebar.holder_upper_bolt": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "handlebar.width": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sheet:4 handlebar"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "intake.air_filter": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.air_filter.elements",
+    "sd:air_filter/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "intake.joint": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_engine/29",
+    "sd:torque_engine/30"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "kickstarter.idle_gear.teeth": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.kickstarter.idle_gear_teeth"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "lamp.headlight": {
+   "assemblies": [
+    "chassis",
+    "electrical"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:headlight_cowl_front"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "lamp.tail": {
+   "assemblies": [
+    "chassis",
+    "electrical"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:tail_lens",
+    "photo:tail_light_lens"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.brake_pedal": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.caliper_front": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0027/ref21"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.caliper_rear": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0028/ref30"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.cam_chain": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:camshaft/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.chain": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0028/ref22"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.clutch_cover": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "photo:clutch_cover_centre"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.disc_front": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0027/ref21",
+    "fiche:2KF-EUR87-0027/ref05"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.disc_rear": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0029/ref01"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.exhaust": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0010/ref06",
+    "photo:muffler_outlet"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.generator_cover": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sd:camshaft/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.kickstarter": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.oil_tank": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0020/ref24"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.rear_master_cyl": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sd:brakes/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.shift_lever": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:transmission/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.sidestand": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0032/ref13"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.sprocket_front": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0015/ref26"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "layout.side.sprocket_rear": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0028/ref10"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.est.rear_load_share": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.est.unsprung_rear": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:swingarm.mass"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.leverage_curve": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:linkage.relay_arm.pivot_on_swingarm",
+    "key:linkage.rod.frame_eye",
+    "key:chassis.shock.eye_upper",
+    "key:chassis.travel.rear"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.mean_leverage": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:chassis.travel.rear",
+    "key:shock.stroke"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.parts": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0021/ref22",
+    "fiche:2KF-EUR87-0021/ref30",
+    "fiche:2KF-EUR87-0021/ref31",
+    "fiche:2KF-EUR87-0021/ref23"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.relay_arm.pivot_on_swingarm": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0021/ref22",
+    "key:chassis.swingarm.pivot"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.relay_arm.rod_eye": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0021/ref22",
+    "key:linkage.relay_arm.pivot_on_swingarm"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.relay_arm.to_rod": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/21"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.relay_arm.to_swingarm": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/20"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.rod.frame_eye": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fiche:2KF-EUR87-0021/ref30",
+    "key:chassis.swingarm.pivot"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.rod.length": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:linkage.relay_arm.rod_eye",
+    "key:linkage.rod.frame_eye"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "linkage.rod.to_frame": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/22"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "rider.footpeg": {
+   "assemblies": [
+    "chassis",
+    "controls"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:footpeg_end",
+    "sheet:P23",
+    "sd:controls/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "rider.grip": {
+   "assemblies": [
+    "chassis",
+    "controls"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "bro:grip",
+    "sheet:P12"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "rider.grip_end": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:rider.grip",
+    "key:vehicle.width"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "rider.seat_h_point": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:rider.seat_low_point"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "rider.seat_low_point": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sd:general/6",
+    "bro:seat_low",
+    "sheet:P18",
+    "photo:seat_top_lowest_visible"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shift_drum.bearing": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:engine.shift_drum.bearing"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.body_od": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.damping_positions": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rear_suspension/8"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.eye_lower": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.shock.eye_lower"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.eye_lower.bore": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:Top 12x34mm, Bottom 14x36/38mm",
+    "owner:Lower eye 34 mm wide, ID 14 mm",
+    "fiche:2KF-EUR87-0022/ref18"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.eye_lower.width": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "owner:Lower eye 34 mm wide, ID 14 mm"
+   ],
+   "alternates": [
+    "YSS MZ456: 36/38 (FOLLOWUP 2a)"
+   ],
+   "rejected": []
+  },
+  "shock.eye_to_eye": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "key:chassis.shock.eye_to_eye"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.eye_upper": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.shock.eye_upper"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.eye_upper.bore": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:Top 12x34mm, Bottom 14x36/38mm",
+    "owner:Upper eye 35 mm wide, ID 12 mm",
+    "key:shock.mount_upper"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.eye_upper.width": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "owner:Upper eye 35 mm wide, ID 12 mm"
+   ],
+   "alternates": [
+    "YSS MZ456: 34 (FOLLOWUP 2a)"
+   ],
+   "rejected": []
+  },
+  "shock.gas_pressure": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rear_suspension/5"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.length_full_bump": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:chassis.shock.eye_to_eye",
+    "key:shock.stroke"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.length_rest": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:chassis.shock.length_rest"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.mount_lower": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/55"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.mount_upper": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/23"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.part": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0022/ref01",
+    "fiche:2KF-EUR87-0022/ref13"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.rod_dia": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:shock.gas_pressure"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.spring.coil_od": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.spring.free_length": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rear_suspension/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.spring.installed_length": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rear_suspension/6"
+   ],
+   "alternates": [
+    "sd:rear_suspension/2 (241.5 spec-table fitting length)"
+   ],
+   "rejected": []
+  },
+  "shock.spring.rate": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rear_suspension/3"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.static_force": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:linkage.est.rear_load_share",
+    "key:linkage.est.unsprung_rear",
+    "key:linkage.leverage_curve",
+    "key:vehicle.mass_wet"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.static_sag": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:chassis.shock.length_rest"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "shock.stroke": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rear_suspension/0"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "dim:chassis.rear_shock.travel_3aj (74)",
+     "reason": "3AJ"
+    },
+    {
+     "id": "dim:chassis.rear_shock.travel_xt600e (71)",
+     "reason": "XT600E"
+    }
+   ]
+  },
+  "steering.bearing.lower": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:chassis.steering.bearing_lower_aftermarket"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "steering.bearing.upper": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:chassis.steering.bearing_upper_aftermarket"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "steering.lock_deg": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "photo_xcheck/camera_fl9.json"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "steering.ring_nut": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/3"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "steering.stem.dia_lower": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:steering.bearing.lower"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "steering.stem_nut": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/1"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "dim:chassis.fastener.handle_crown_steering_shaft (72, XT600E)",
+     "reason": "2KF value is 95"
+    }
+   ]
+  },
+  "swingarm.caliper_bracket": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/34",
+    "fiche:2KF-EUR87-0028/ref30"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.chain_adjuster": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/24",
+    "fiche:2KF-EUR87-0028/ref25",
+    "fiche:2KF-EUR87-0028/ref26"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.chain_case": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0021/ref44",
+    "fiche:2KF-EUR87-0021/ref13",
+    "fiche:2KF-EUR87-0021/ref15"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.free_play_limit": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:swingarm/0",
+    "dim:chassis.swingarm.free_play_limit_end"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.inside_legs": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "owner:C, inside the swingarm legs: 265 mm"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.length": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:chassis.swingarm.length"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.mass": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "owner:2KF steel swingarm, linkage included, weight 8.0 kg"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "engine-mount boss width D 80 mm (Yami guess)",
+     "reason": "guessed, never checked (OWNER-MEASUREMENTS)"
+    }
+   ]
+  },
+  "swingarm.material": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:box-section high-tensile steel, grease nipples at pivot",
+    "dim:chassis.swingarm.material_2kf"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.part": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0021/ref01"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.pivot": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.swingarm.pivot"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.pivot_bearing": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0021/ref03"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.pivot_seal": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:chassis.swingarm.pivot_oil_seal"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.pivot_shaft": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/19",
+    "fiche:2KF-EUR87-0021/ref48"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.pivot_shaft.dia": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.pivot_to_slot_front": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "owner:B, centre of the pivot bolt to the first opening of the wheel-axle gap: 485 mm"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.section": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.side_clearance": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:swingarm/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "swingarm.width_over_dust_caps": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "owner:A, outside dust cap to outside dust cap: 205 mm"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "triple_clamp.crown.part": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0023/ref18"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "triple_clamp.crown.pinch_bolt": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/0"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "triple_clamp.fork_spacing": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.fork_spacing"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "triple_clamp.offset": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:chassis.clamp_offset"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "triple_clamp.under.pinch_bolt": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/8"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "triple_clamp.under_bracket.part": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0024/ref51"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "vehicle.com_height": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "vehicle.front_end_x": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:vehicle.wheelbase",
+    "key:wheel.front.radius",
+    "bro:front_fender_tip"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "vehicle.ground_clearance": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general/8"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "vehicle.height": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general/5"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "vehicle.length": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general/3",
+    "followup:Overall length / width / height / seat height"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "vehicle.mass_dry": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:| Dry weight | 140 | kg | oem-brochure | confirmed",
+    "dim:chassis.weight.dry"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "vehicle.mass_wet": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general/9"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "dim:chassis.weight.unladen_1987 (163 kg, Wikipedia)",
+     "reason": "rejected by verify-xt600"
+    },
+    {
+     "id": "motorcyclespecs HTML wet 154 kg",
+     "reason": "FOLLOWUP 4: transcription error vs the brochure scan"
+    }
+   ]
+  },
+  "vehicle.rear_end_x": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "key:vehicle.front_end_x",
+    "key:vehicle.length",
+    "bro:rear_fender_tip",
+    "sheet:P21"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "vehicle.seat_height": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general/6",
+    "followup:Overall length / width / height / seat height"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "vehicle.turning_radius": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general/10"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "vehicle.wheelbase": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general/7",
+    "dim:chassis.dimensions.wheelbase",
+    "brochure:MC-XT600-88E spec table 1440 (FOLLOWUP 2d)"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "vehicle.width": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:general/4",
+    "followup:Overall length / width / height / seat height"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "dim:chassis.dimensions.overall_width (spec site 845)",
+     "reason": "verify-xt600: 885 is OEM; FOLLOWUP 4: motorcyclespecs HTML transcription error vs the brochure scan"
+    }
+   ]
+  },
+  "wheel.front.axle.dia": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:chassis.front_wheel.axle_body_dia"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "sd:derived_for_modelling/0 (14 mm)",
+     "reason": "that is the thread M14x1.5"
+    }
+   ]
+  },
+  "wheel.front.axle.nut_torque": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/29"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.axle.thread": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/29"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.axle_holder.torque": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/31"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.bearing": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:chassis.front_wheel.bearing"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.hub.part": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0027/ref01"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.hub_to_rim_offset": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.oil_seal": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0027/ref04"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.radius": {
+   "assemblies": [
+    "front_wheel",
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:wheel.front.tyre.od"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.rim.bead_seat_dia": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "sd:front_wheel/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.rim.flange_height": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "photo_xcheck/camera_fl9.json",
+    "photo_xcheck/brochure_points.json"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.rim.size": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:front_wheel/1",
+    "fiche:2KF-EUR87-0027/ref08"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.rim.width": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "sd:front_wheel/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.speedo_drive": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0027/ref20"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.spoke_set": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:Front spoke set (hub 34L-25111-00-98, OEM set 34L-25104-00), Cross-Center 50-0563",
+    "fiche:2KF-EUR87-0027/ref07"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.spokes": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:Front spoke set (hub 34L-25111-00-98, OEM set 34L-25104-00), Cross-Center 50-0563",
+    "fiche:2KF-EUR87-0027/ref07",
+    "dim:chassis.wheel.spoke_count_each"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.tyre.od": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "photo_xcheck/brochure_points.json",
+    "sd:tyres/1"
+   ],
+   "alternates": [
+    "old nominal 685.8 (bead + 2 x 1.00 x section)",
+    "dim:chassis.tyre.front_overall_dia_est (683, 98 % aspect)"
+   ],
+   "rejected": [
+    {
+     "id": "FOLLOWUP 4 'True tyre ODs scaled from the brochure photo' (676 / 630-640)",
+     "reason": "uniform-scale reading; here the perspective is modelled (rims as scale gauges), which removes the 6 % artefact"
+    }
+   ]
+  },
+  "wheel.front.tyre.pressure": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tyres/6"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.tyre.section_width": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "sd:tyres/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.front.tyre.size": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tyres/1",
+    "brochure:MC-XT600-88E spec table 3.00S-21 / 4.60S-18"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.axle.dia": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:chassis.rear_wheel.axle_body_dia"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "sd:derived_for_modelling/1 (16 mm)",
+     "reason": "that is the thread M16x1.5"
+    }
+   ]
+  },
+  "wheel.rear.axle.nut_torque": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/30"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.axle.thread": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chassis/30"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.bearing": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:chassis.rear_wheel.bearing"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.clutch_hub.bearing": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:chassis.rear_wheel.sprocket_hub_bearing"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.clutch_hub.oil_seal": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:chassis.rear_wheel.oil_seal"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.cush_drive.dampers": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0028/ref14"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.hub.oil_seal": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0028/ref05"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.hub.part": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fiche:2KF-EUR87-0028/ref01"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.hub_to_rim_offset": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "estimated",
+   "ids": [],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.radius": {
+   "assemblies": [
+    "rear_wheel",
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "key:wheel.rear.tyre.od"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.rim.bead_seat_dia": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "sd:rear_wheel/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.rim.flange_height": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "photo_xcheck/camera_fl9.json",
+    "photo_xcheck/brochure_points.json"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.rim.size": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rear_wheel/1",
+    "fiche:2KF-EUR87-0028/ref16"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.rim.width": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "sd:rear_wheel/1"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.spoke_set": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:Rear spoke set for 2KF 18-inch rear",
+    "fiche:2KF-EUR87-0028/ref15"
+   ],
+   "alternates": [],
+   "rejected": [
+    {
+     "id": "ORO2U/Cross-Center 50-0230 spokes 4x146/147",
+     "reason": "17-inch 3TB rim; 2KF rear is 18 in"
+    }
+   ]
+  },
+  "wheel.rear.spokes": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "followup:Rear spoke set for 2KF 18-inch rear",
+    "fiche:2KF-EUR87-0028/ref15",
+    "dim:chassis.wheel.spoke_count_each"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.tyre.od": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "photo_xcheck/brochure_points.json",
+    "sd:tyres/2"
+   ],
+   "alternates": [
+    "old estimate 679.2 (aspect 0.95, MODELING-SHEET)",
+    "sd:derived_for_modelling/10 (691, 100 % aspect)"
+   ],
+   "rejected": [
+    {
+     "id": "FOLLOWUP 4 'True tyre ODs scaled from the brochure photo' (676 / 630-640)",
+     "reason": "uniform-scale reading; here the perspective is modelled (rims as scale gauges), which removes the 6 % artefact"
+    }
+   ]
+  },
+  "wheel.rear.tyre.pressure": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tyres/6"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.tyre.section_width": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "sd:tyres/2"
+   ],
+   "alternates": [],
+   "rejected": []
+  },
+  "wheel.rear.tyre.size": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tyres/2",
+    "brochure:MC-XT600-88E spec table 3.00S-21 / 4.60S-18"
+   ],
+   "alternates": [],
+   "rejected": []
+  }
+ }
+}

@@ -1,0 +1,1636 @@
+{
+ "bike": "xr650l",
+ "assembly": "chassis",
+ "planStep": 1,
+ "fiche": [
+  "F 29",
+  "OM18 p.16"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "vehicle.wheelbase": {
+   "value": 1.455,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#overall.wheelbase",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4 (PDF p.10)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "Same in SM93 p.1-4 and OM18 p.115 (1993-2024 unchanged)."
+  },
+  "vehicle.length": {
+   "value": 2.19,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#overall.length_2018",
+    "page": "115",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.115; 2002+ owner manuals give 2,190 mm vs 2,185 mm in 1993 SM",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": true,
+   "note": "2002+ value (OM02/OM18/OM21). 1993 SM prints 2185."
+  },
+  "vehicle.width": {
+   "value": 0.855,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#overall.width",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4 (PDF p.10)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "Handlebar width (no handguards stock)."
+  },
+  "vehicle.height": {
+   "value": 1.245,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#overall.height",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4 (PDF p.10)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "Excludes mirrors: OM18 illustration shows mirror tops at about 1.48 m."
+  },
+  "vehicle.ground_clearance": {
+   "value": 0.33,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#overall.ground_clearance",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4 (PDF p.10)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "vehicle.mass_curb": {
+   "value": 157,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#mass.curb",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4 (PDF p.10)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "Curb = full fuel and oil; used as BikeModel.geometry.massKg."
+  },
+  "vehicle.mass_dry": {
+   "value": 148.7,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM02",
+    "ref": "service-data.json#general_dimensions[29]",
+    "item": "Dry weight",
+    "page": "175 (pdf p.185)"
+   },
+   "verified": true,
+   "note": "327.8 lb 2002 OM; SM93 prints 147 kg (dimensions.json#mass.dry)."
+  },
+  "vehicle.com_height": {
+   "value": 0.62,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.08,
+   "source": {
+    "doc": "THIS",
+    "note": "No source. Placeholder for the ride simulator: mass-weighted guess from crank centre y 0.48, tank 0.64-1.10, frame/oil tank 0.5-1.0 and wheels 0.33 for a 157 kg tall dual-sport. Replace with a CAD mass roll-up later."
+   },
+   "verified": false
+  },
+  "chassis.caster_deg": {
+   "value": 27.0,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#chassis.caster_angle_2018",
+    "page": "115",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.115",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": true,
+   "note": "2002+ (OM02 p.179, OM18 p.115, HN 2008-2024). 1993 SM: 63deg35' from horizontal = 26.42 deg (not used)."
+  },
+  "chassis.trail": {
+   "value": 0.102,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#chassis.trail_2018",
+    "page": "115",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.115; also 2024 press sheet 102 mm",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": true,
+   "note": "2002+ value. 1993 SM: 97 mm (used only as a cross-check)."
+  },
+  "chassis.tyre.front.od_used": {
+   "value": 0.688,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.tyre_front_od_model",
+    "page": "16 (pdf p.20)",
+    "note": "nominal 21 in rim (533.4) + 2 x ~77 mm section height; illustration reads 693 mm. No tyre-maker data obtained (web-search budget exhausted)",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.01,
+   "note": "3.00-21 bias tyre (inch series, nominal aspect ~100%): nominal OD = 533.4 + 2*76.2 = 685.8 mm; OM18 illustration circle fit reads 692.7 mm; 688 used. No tyre-maker OD obtained (Dunlop K850 / Bridgestone TW301)."
+  },
+  "chassis.tyre.rear.od_used": {
+   "value": 0.664,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.tyre_rear_od_model",
+    "page": "16 (pdf p.20)",
+    "note": "nominal 18 in rim (457.2) + 2 x ~103 mm section height (0.88 x 117 mm); illustration reads 628 mm (perspective-shrunk). No tyre-maker data obtained",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.015,
+   "note": "4.60-18 bias tyre: nominal OD = 457.2 + 2*0.88*116.8 = 662.8 mm (aspect 0.88 assumed; 0.90 gives 667.4, 1.00 gives 690.8); illustration reads 628 (rear drawn ~6% small, perspective). 664 used."
+  },
+  "chassis.wheel.front.radius": {
+   "value": 0.344,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "od_used/2 (unladen, static)",
+   "inputs": [
+    "chassis.tyre.front.od_used"
+   ],
+   "verified": false,
+   "tol": 0.005
+  },
+  "chassis.wheel.rear.radius": {
+   "value": 0.332,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "od_used/2 (unladen, static)",
+   "inputs": [
+    "chassis.tyre.rear.od_used"
+   ],
+   "verified": false,
+   "tol": 0.0075
+  },
+  "chassis.axle.rear": {
+   "value": [
+    0.0,
+    0.332,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "(0, R_rear, 0) by definition of the project frame",
+   "inputs": [
+    "chassis.wheel.rear.radius"
+   ],
+   "verified": false,
+   "tol": 0.0075,
+   "components": {
+    "x": "definition",
+    "y": "estimated (tyre OD)",
+    "z": "definition"
+   }
+  },
+  "chassis.axle.front": {
+   "value": [
+    1.455,
+    0.344,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "(wheelbase, R_front, 0)",
+   "inputs": [
+    "vehicle.wheelbase",
+    "chassis.wheel.front.radius"
+   ],
+   "verified": false,
+   "tol": 0.005,
+   "components": {
+    "x": "oem-manual (wheelbase)",
+    "y": "estimated (tyre OD)",
+    "z": "definition"
+   }
+  },
+  "chassis.contact.rear": {
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "ground point under rear axle",
+   "inputs": [
+    "chassis.axle.rear"
+   ],
+   "verified": false,
+   "note": "definition"
+  },
+  "chassis.contact.front": {
+   "value": [
+    1.455,
+    0.0,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "ground point under front axle",
+   "inputs": [
+    "vehicle.wheelbase"
+   ],
+   "verified": true
+  },
+  "chassis.steering_axis.ground_x": {
+   "value": 1.557,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "wheelbase + trail (trail measured from the front contact point)",
+   "inputs": [
+    "vehicle.wheelbase",
+    "chassis.trail"
+   ],
+   "verified": true
+  },
+  "chassis.steering_axis.dir": {
+   "value": [
+    -0.45399,
+    0.891007,
+    0.0
+   ],
+   "unit": "unit",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "(-sin caster, cos caster, 0), pointing up",
+   "inputs": [
+    "chassis.caster_deg"
+   ],
+   "verified": true
+  },
+  "chassis.fork_offset_total": {
+   "value": 0.06529,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "R_front*sin(caster) - trail*cos(caster) (perpendicular steering axis -> front axle)",
+   "inputs": [
+    "chassis.wheel.front.radius",
+    "chassis.caster_deg",
+    "chassis.trail"
+   ],
+   "verified": false,
+   "tol": 0.0025,
+   "note": "dOffset/dR_front = sin27 = 0.454, so the +/-5 mm tyre-radius tolerance gives +/-2.3 mm."
+  },
+  "chassis.clamp_offset": {
+   "value": 0.024,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.triple_clamp_offset_est",
+    "page": "16 (pdf p.20)",
+    "note": "= total offset - axle lead estimate; consistent with fork tube drawn ~16-25 mm ahead of steering axis on the illustration",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.01,
+   "note": "Steering axis -> fork-tube axis. = total offset - axle lead. Re-checked here: slider centre-line on the OM18 illustration is 40.7 mm (perpendicular) behind the axle, leaving 24.6 mm for the clamps. Follow-up 2026-12-16 evaluated, NOT applied: TWTEX \"22mm from what I have read\" is hearsay (verifier downgraded it), and ThumperTalk 850724 \"20.5 mm clamp + ~38 mm lead\" (sum 58.5, 7 mm short of the trail-derived 65.3 total) is a blocked snippet. Both lie inside the +/-10 mm band; 24 kept because it closes the trail check with the measured lead."
+  },
+  "chassis.fork_axle_lead": {
+   "value": 0.041,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.fork_axle_lead_est",
+    "page": "16 (pdf p.20)",
+    "note": "measured on Honda XR650L Owner's Manual 2018 (31MGW660) p.16 \"Parts Location\" right-side illustration (PDF p.20), rendered 600 dpi (pages/om2018-p-020_rightside_mmgrid.png), scaled so axle-to-axle = 1455 mm (1.3145 mm/px). Scale check: footpeg height reads 414 mm (spec 415), lowest skid-plate point ~340 mm (spec GC 330), front tyre OD reads 693 mm. Illustration has slight perspective (rear tyre drawn ~6% small).: slider centreline ~32 px behind axle centre",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.01,
+   "note": "Leading-axle offset, fork-tube axis -> axle. Re-measured here on the illustration (perpendicular scan of the slider edges at 13 stations): slider width 55 px*1.3145 = 55 mm, centre-line 40.7 mm behind the axle."
+  },
+  "chassis.fork_spacing": {
+   "value": 0.21,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.015,
+   "source": {
+    "doc": "THIS",
+    "note": "Fork-leg centre spacing (z = +/-0.105). MODELING-SHEET uses +/-0.105 without a source; consistent with a 43 mm fork clearing a 256 mm disc + twin-piston caliper on a 21 in hub. Needs a triple-clamp listing or measurement."
+   },
+   "verified": false
+  },
+  "chassis.top_clamp.top_y": {
+   "value": 1.1,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.top_clamp_top_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration; X on axis = 1557 - 1100*tan27 = 997",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.025
+  },
+  "chassis.lower_clamp.y": {
+   "value": 0.96,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.lower_clamp_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.03
+  },
+  "chassis.head.top": {
+   "value": [
+    0.996522,
+    1.1,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "steering-axis point at the top-clamp top surface: x = ground_x - tan(caster)*y",
+   "inputs": [
+    "chassis.steering_axis.ground_x",
+    "chassis.caster_deg",
+    "chassis.top_clamp.top_y"
+   ],
+   "verified": false,
+   "tol": 0.028,
+   "note": "tol = 0.025 along y projected on the axis (0.025/cos27)."
+  },
+  "chassis.head.bottom": {
+   "value": [
+    1.067856,
+    0.96,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "steering-axis point at the lower-clamp (bottom bridge) top surface",
+   "inputs": [
+    "chassis.steering_axis.ground_x",
+    "chassis.caster_deg",
+    "chassis.lower_clamp.y"
+   ],
+   "verified": false,
+   "tol": 0.034
+  },
+  "chassis.head_tube.length": {
+   "value": 0.15,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "MODELING-SHEET 3.3 (head tube ~0.15 along the axis); hidden behind the visor on the drawing."
+   },
+   "verified": false
+  },
+  "chassis.head_tube.centre": {
+   "value": [
+    1.032189,
+    1.03,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "steering-axis point at y = 1.030 (MODELING-SHEET 3.3 head-tube centre)",
+   "inputs": [
+    "chassis.steering_axis.ground_x",
+    "chassis.caster_deg"
+   ],
+   "verified": false,
+   "tol": 0.03
+  },
+  "chassis.fork_axis.ground_x": {
+   "value": 1.583936,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "ground_x + clamp_offset/cos(caster) (fork-tube axis parallel to the steering axis)",
+   "inputs": [
+    "chassis.steering_axis.ground_x",
+    "chassis.clamp_offset",
+    "chassis.caster_deg"
+   ],
+   "verified": false,
+   "tol": 0.012
+  },
+  "chassis.fork.cap_top_r": {
+   "value": [
+    1.023458,
+    1.1,
+    0.105
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "right fork-tube axis at the top-clamp top surface (mirror z for left)",
+   "inputs": [
+    "chassis.fork_axis.ground_x",
+    "chassis.top_clamp.top_y",
+    "chassis.fork_spacing"
+   ],
+   "verified": false,
+   "tol": 0.03
+  },
+  "chassis.swingarm.pivot_x": {
+   "value": 0.486,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.swingarm_pivot_x",
+    "page": "16 (pdf p.20)",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660) p.16 \"Parts Location\" right-side illustration (PDF p.20), rendered 600 dpi (pages/om2018-p-020_rightside_mmgrid.png), scaled so axle-to-axle = 1455 mm (1.3145 mm/px). Scale check: footpeg height reads 414 mm (spec 415), lowest skid-plate point ~340 mm (spec GC 330), front tyre OD reads 693 mm. Illustration has slight perspective (rear tyre drawn ~6% small). Pivot = large concentric boss directly above the right footpeg.",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.025
+  },
+  "chassis.swingarm.pivot_y": {
+   "value": 0.5,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.swingarm_pivot_y",
+    "page": "16 (pdf p.20)",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660) p.16 \"Parts Location\" right-side illustration (PDF p.20), rendered 600 dpi (pages/om2018-p-020_rightside_mmgrid.png), scaled so axle-to-axle = 1455 mm (1.3145 mm/px). Scale check: footpeg height reads 414 mm (spec 415), lowest skid-plate point ~340 mm (spec GC 330), front tyre OD reads 693 mm. Illustration has slight perspective (rear tyre drawn ~6% small).",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.02
+  },
+  "chassis.swingarm.pivot": {
+   "value": [
+    0.486,
+    0.5,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "(pivot_x, pivot_y, 0)",
+   "inputs": [
+    "chassis.swingarm.pivot_x",
+    "chassis.swingarm.pivot_y"
+   ],
+   "verified": false,
+   "tol": 0.025,
+   "note": "OM18 illustration: large concentric boss directly above the right footpeg. Pivot bolt 14 mm (C5)."
+  },
+  "chassis.swingarm.length": {
+   "value": 0.514218,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "hypot(pivot_x, pivot_y - R_rear)",
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.axle.rear"
+   ],
+   "verified": false,
+   "tol": 0.03
+  },
+  "chassis.swingarm.static_angle_deg": {
+   "value": 19.069194,
+   "unit": "deg",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "atan2(pivot_y - R_rear, pivot_x), axle below pivot",
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.axle.rear"
+   ],
+   "verified": false,
+   "tol": 3.5
+  },
+  "chassis.shock.length_free": {
+   "value": 0.378,
+   "unit": "m",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "shock.eye_to_eye / 1000 (topped out)",
+   "inputs": [
+    "shock.eye_to_eye"
+   ],
+   "verified": false,
+   "tol": 0.004
+  },
+  "chassis.shock.length_static": {
+   "value": 0.369,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "(shock.eye_to_eye - shock.static_compression_est) / 1000",
+   "inputs": [
+    "shock.eye_to_eye",
+    "shock.static_compression_est"
+   ],
+   "verified": false,
+   "tol": 0.0072,
+   "note": "tol = sqrt(4^2 + 6^2) mm. This is the eye distance the mount points must have at the model pose."
+  },
+  "chassis.shock.eye_lower": {
+   "value": [
+    0.384389,
+    0.414875,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "constraint solve, see note (lower = Pro-Link shock-arm eye, 10 mm bolt 35 N-m)",
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.axle.rear",
+    "chassis.shock.length_static",
+    "frame.rear_upright.top"
+   ],
+   "verified": false,
+   "tol": 0.04,
+   "note": "Solved in build.py from: |upper - lower| = chassis.shock.length_static; lower eye 0.05 m under the swingarm centre-line; shock axis 0.055 m behind the pivot centre; upper eye 0.04 m behind the rear-frame upright line (pivot -> frame.rear_upright.top). Evidence: SM93 12-6 (upper bolt on the cross-member at the top of the uprights, reached after removing the air-cleaner case, shock end slides out rearward; shock link + shock arm at the bottom of the uprights under the swingarm). Lean from vertical (top forward) 25.5 deg. Replaces the MODELING-SHEET 6.1 placeholders (0.58, 0.80) / (0.47, 0.40): those were 0.415 m apart, 37 mm LONGER than the topped-out 378 mm shock (FOLLOWUP 7 item 15), and their axis ran through the swingarm pivot.",
+   "constraints": {
+    "below_arm": 0.05,
+    "pivot_clear": 0.055,
+    "behind_upright": 0.04
+   }
+  },
+  "chassis.shock.eye_upper": {
+   "value": [
+    0.543428,
+    0.747843,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "constraint solve, see note (upper = frame bracket, 10 mm bolt 45 N-m)",
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.shock.eye_lower",
+    "chassis.shock.length_static",
+    "frame.rear_upright.top"
+   ],
+   "verified": false,
+   "tol": 0.04,
+   "note": "Solved in build.py from: |upper - lower| = chassis.shock.length_static; lower eye 0.05 m under the swingarm centre-line; shock axis 0.055 m behind the pivot centre; upper eye 0.04 m behind the rear-frame upright line (pivot -> frame.rear_upright.top). Evidence: SM93 12-6 (upper bolt on the cross-member at the top of the uprights, reached after removing the air-cleaner case, shock end slides out rearward; shock link + shock arm at the bottom of the uprights under the swingarm). Lean from vertical (top forward) 25.5 deg. Replaces the MODELING-SHEET 6.1 placeholders (0.58, 0.80) / (0.47, 0.40): those were 0.415 m apart, 37 mm LONGER than the topped-out 378 mm shock (FOLLOWUP 7 item 15), and their axis ran through the swingarm pivot.",
+   "constraints": {
+    "below_arm": 0.05,
+    "pivot_clear": 0.055,
+    "behind_upright": 0.04
+   }
+  },
+  "chassis.shock.eye_to_eye": {
+   "value": 0.369,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "|eye_upper - eye_lower| at the model pose (static, unladen)",
+   "inputs": [
+    "chassis.shock.eye_upper",
+    "chassis.shock.eye_lower"
+   ],
+   "verified": false,
+   "tol": 0.0072,
+   "note": "Equals chassis.shock.length_static by construction (cross-check in chassis.json crossChecks). Topped-out length is chassis.shock.length_free (0.378)."
+  },
+  "engine.crank_centre": {
+   "value": [
+    0.7,
+    0.48,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.crank_centre_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration: cylinder fins centre ~(775,690), axis 15 deg forward of vertical (SM93 p.1-4), crankcase bottom/skid plate ~340",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.04,
+   "note": "Cross-check (this task): clutch-cover circle fit gives the mainshaft at (0.612, 0.523); crank-mainshaft = 0.098 m, plausible for a 34/69 primary. The right-side small round cover (oil filter, OM18 label) fits at (0.746, 0.519) r 28.6 mm."
+  },
+  "engine.mainshaft_centre": {
+   "value": [
+    0.612,
+    0.523,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.012,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Least-squares circle fit (119 edge points, mean residual 2.6 px = 3.4 mm) to the right crankcase (clutch) cover outline: centre px (1196.3, 907.0) on om2018-p-020_rightside_mmgrid.png, r = 71.7 mm. Clutch = mainshaft axis."
+   },
+   "verified": false
+  },
+  "drive.countershaft_to_axle": {
+   "value": 0.6304,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#geometry.countershaft_to_axle",
+    "page": "1-11",
+    "note": "standard chain-length formula L = 2C/p + (z1+z2)/2 + (z2-z1)^2 p/(4 pi^2 C); chain 110 links SM93 p.1-11, sprockets 15/45 SM93 p.1-5. Real slack 35-45 mm puts axle ~5-10 mm closer",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.005,
+   "note": "Taut chain. D2 check tolerance +/-5 mm; real slack 35-45 mm puts the axle 5-10 mm closer."
+  },
+  "drive.countershaft.y": {
+   "value": 0.47,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.015,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "MODELING-SHEET 3.4 (countershaft hidden behind the L cover). Cross-check: on the 0.6304 m circle about the axle, the point 55-61 mm from the fitted mainshaft (gear pairs sum to 44-46 teeth) is (0.615-0.617, 0.462-0.468)."
+   },
+   "verified": false
+  },
+  "drive.chain.line_z": {
+   "value": -0.09,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.015,
+   "source": {
+    "doc": "THIS",
+    "note": "Chain line (sprocket mid-planes), LEFT side. MODELING-SHEET 3.4 value, no source. Rear sprocket sits on the left hub flange (hub-to-rim offset 19.0 mm, SM93 p.1-11)."
+   },
+   "verified": false
+  },
+  "drive.countershaft": {
+   "value": [
+    0.61511,
+    0.47,
+    -0.09
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "x = sqrt(C^2 - (y - R_rear)^2) with C = countershaft_to_axle, y estimated; z = chain line",
+   "inputs": [
+    "drive.countershaft_to_axle",
+    "drive.countershaft.y",
+    "chassis.wheel.rear.radius",
+    "drive.chain.line_z"
+   ],
+   "verified": false,
+   "tol": 0.015
+  },
+  "rider.seat_height": {
+   "value": 0.9398,
+   "unit": "m",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN",
+    "ref": "dimensions.json#chassis.seat_height_2024",
+    "note": "37.0 in",
+    "url": "https://hondanews.com/en-US/powersports/releases/ (2024 Honda XR650L specifications; local copy text/hondanews-2024-honda-xr650l-specifications.txt)"
+   },
+   "verified": true,
+   "note": "37.0 in (HN 2008-2024). SM93 1993: 950 mm."
+  },
+  "rider.seat_profile": {
+   "value": [
+    [
+     0.09,
+     0.99
+    ],
+    [
+     0.3,
+     0.955
+    ],
+    [
+     0.55,
+     0.94
+    ],
+    [
+     0.76,
+     1.0
+    ]
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.seat_profile_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration; lowest point matched to press seat height 37.0 in (940 mm, 2008-2024); 1993 SM 950",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.02,
+   "note": "[x, y] rear -> front on the centre plane; low point matched to the press seat height."
+  },
+  "rider.seat_low_point": {
+   "value": [
+    0.55,
+    0.9398,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "x of the profile minimum (illustration), y = OEM seat height",
+   "inputs": [
+    "rider.seat_profile",
+    "rider.seat_height"
+   ],
+   "verified": false,
+   "tol": 0.02,
+   "note": "Used as BikeModel.geometry.seat (rider hip point on the seat surface, unladen).",
+   "components": {
+    "x": "estimated +/-0.020",
+    "y": "oem-brochure",
+    "z": "centre plane"
+   }
+  },
+  "rider.footpeg_height": {
+   "value": 0.415,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#overall.footpeg_height",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4 (PDF p.10)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "OEM kept. Follow-up 2026-12-16: an MCN chart relayed on ADVrider (MCN-ADV) gives 16 in = 406 mm (magazine figure, not a tape; 9 mm lower, laden/unladen not stated) - not applied. Same chart seat 37.0 in agrees with rider.seat_height."
+  },
+  "rider.footpeg_x": {
+   "value": 0.503,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.footpeg_x_est",
+    "page": "16 (pdf p.20)",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660) p.16 \"Parts Location\" right-side illustration (PDF p.20), rendered 600 dpi (pages/om2018-p-020_rightside_mmgrid.png), scaled so axle-to-axle = 1455 mm (1.3145 mm/px). Scale check: footpeg height reads 414 mm (spec 415), lowest skid-plate point ~340 mm (spec GC 330), front tyre OD reads 693 mm. Illustration has slight perspective (rear tyre drawn ~6% small). (height 415 mm is OEM SM93 p.1-4)",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.02
+  },
+  "rider.footpeg_z": {
+   "value": 0.19,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "THIS",
+    "note": "Right footpeg centre z; MODELING-SHEET 3.4 value, no source."
+   },
+   "verified": false
+  },
+  "rider.footpeg": {
+   "value": [
+    0.503,
+    0.415,
+    0.19
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "(footpeg_x est, footpeg_height OEM, footpeg_z est) RIGHT peg; mirror z for left",
+   "inputs": [
+    "rider.footpeg_x",
+    "rider.footpeg_height",
+    "rider.footpeg_z"
+   ],
+   "verified": false,
+   "tol": 0.03,
+   "components": {
+    "x": "estimated +/-0.020",
+    "y": "oem-manual",
+    "z": "estimated +/-0.030"
+   }
+  },
+  "rider.grip_xy": {
+   "value": [
+    0.75,
+    1.19
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.grip_end_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration; overall width 855 mm OEM",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.025
+  },
+  "rider.grip": {
+   "value": [
+    0.75,
+    1.19,
+    0.4
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "RIGHT throttle-grip outer end: (x, y) illustration; z = width/2 - 0.0275 (bar-end/lever overhang, estimated)",
+   "inputs": [
+    "rider.grip_xy",
+    "vehicle.width"
+   ],
+   "verified": false,
+   "tol": 0.025
+  },
+  "rider.handlebar_clamp": {
+   "value": [
+    0.97,
+    1.13,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.025,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Handlebar clamp centre (MODELING-SHEET 3.3)."
+   },
+   "verified": false
+  },
+  "lamp.headlight": {
+   "value": [
+    1.15,
+    1.14,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Headlight lens front centre inside the number-plate visor. Visor outline read here x 1.004-1.162, y 1.012-1.253 (MODELING-SHEET: x 1.065-1.150, y 1.015-1.240)."
+   },
+   "verified": false
+  },
+  "lamp.tail": {
+   "value": [
+    -0.365,
+    0.992,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Tail-lamp lens centre. Drawn at x -0.337, 26 mm ahead of the drawn rear end (-0.363); anchored to the OEM-length rear end -0.391: x = -0.391 + 0.026. y read directly (rear of drawing ~1-3% small)."
+   },
+   "verified": false
+  },
+  "exhaust.muffler_est": {
+   "value": [
+    -0.265,
+    0.835,
+    0.2,
+    0.1
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.muffler_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration; right side; diameter rough",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.03,
+   "note": "[end-cap centre x, y, front joint x, body diameter]; RIGHT side."
+  },
+  "exhaust.outlet": {
+   "value": [
+    -0.265,
+    0.835,
+    0.13
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Muffler end-cap (spark arrester) centre, RIGHT side. x, y from geometry.muffler_est (drawn end at -0.264, centre y ~0.827 re-read); z = +0.13 MODELING-SHEET estimate."
+   },
+   "verified": false
+  },
+  "tank.filler_cap": {
+   "value": [
+    0.78,
+    1.09,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Fuel filler cap (geometry.tank_envelope_est note)."
+   },
+   "verified": false
+  },
+  "vehicle.front_end_x": {
+   "value": 1.799,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "wheelbase + R_front (front tyre is the front-most point)",
+   "inputs": [
+    "vehicle.wheelbase",
+    "chassis.wheel.front.radius"
+   ],
+   "verified": false,
+   "tol": 0.005
+  },
+  "vehicle.rear_end_x": {
+   "value": -0.391,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "front_end_x - overall length",
+   "inputs": [
+    "vehicle.front_end_x",
+    "vehicle.length"
+   ],
+   "verified": false,
+   "tol": 0.015,
+   "note": "Illustration reads -0.363 (perspective)."
+  },
+  "layout.side.chain": {
+   "value": "L",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "page": "F 13 / F 22 / E 16",
+    "note": "Drive chain, both sprockets and chain case on the LEFT (-Z): countershaft seal/sprocket on the left case (E 16), chain slider/guide on the left swingarm arm (F 22); OM18 p.16 right view shows no chain. Agrees with ARCHITECTURE.md."
+   },
+   "verified": true
+  },
+  "layout.side.disc_front": {
+   "value": "L",
+   "unit": null,
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "WRS",
+    "note": "Front disc and twin-piston caliper on the LEFT fork leg: WRS HO03FI is listed as the \"left braking front disc\" for XR650L 1993-2017; the OM18 right view shows no disc on the front hub."
+   },
+   "verified": true
+  },
+  "layout.side.disc_rear": {
+   "value": "R",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18-ILL",
+    "page": "16",
+    "note": "Rear disc + single-piston caliper on the RIGHT (+Z): drawn on the OM18 p.16 right-side view (caliper above the axle, disc with drillings); rear brake reservoir/master cylinder also labelled on the right."
+   },
+   "verified": true
+  },
+  "layout.side.exhaust": {
+   "value": "R",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18-ILL",
+    "page": "16",
+    "note": "Single muffler on the RIGHT (+Z), drawn on the right-side view; SM93 cable routing p.1-23 agrees."
+   },
+   "verified": true
+  },
+  "layout.side.brake_pedal": {
+   "value": "R",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18-ILL",
+    "page": "16",
+    "note": "Rear brake pedal + master cylinder right (illustration)."
+   },
+   "verified": true
+  },
+  "layout.side.shift_pedal": {
+   "value": "L",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "service-data.json",
+    "note": "5-speed, 1-N-2-3-4-5 left foot (SM93 p.1-5)."
+   },
+   "verified": true
+  },
+  "layout.side.side_stand": {
+   "value": "L",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "page": "1-23",
+    "note": "Side stand + switch on the left (SM93 cable routing p.1-23)."
+   },
+   "verified": true
+  },
+  "layout.side.alternator": {
+   "value": "L",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "page": "E 09 / E 10",
+    "note": "Left crankcase cover = alternator/starter clutch; right cover = clutch + oil pump (E 06-E 08)."
+   },
+   "verified": true
+  },
+  "layout.side.clutch": {
+   "value": "R",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "page": "E 06 / E 07",
+    "note": "Clutch under the right crankcase cover."
+   },
+   "verified": true
+  }
+ },
+ "gaps": [],
+ "crossChecks": [
+  {
+   "check": "G3 trail from model points (axis ground intercept - front contact)",
+   "kind": "model",
+   "model": 0.102,
+   "published": 0.102,
+   "residual": 0.0,
+   "tol": 0.001,
+   "unit": "m",
+   "pass": true,
+   "note": "Identity by construction (ground_x = wheelbase + trail); kept as a regression guard."
+  },
+  {
+   "check": "trail from rake + (clamp offset est + axle lead est) + R_front",
+   "kind": "model",
+   "model": 0.10233,
+   "published": 0.102,
+   "residual": 0.00033,
+   "tol": 0.001,
+   "unit": "m",
+   "pass": true,
+   "note": "Independent of the derived total offset: uses the two illustration estimates 24 + 41 mm."
+  },
+  {
+   "check": "1993 geometry: trail with SM93 rake 26.42 deg, same offset and R_front",
+   "kind": "model",
+   "model": 0.09799,
+   "published": 0.097,
+   "residual": 0.00099,
+   "tol": 0.0015,
+   "unit": "m",
+   "pass": true,
+   "note": "Independent: SM93 (63deg35' / 97 mm) vs OM02/OM18 (27 deg / 102 mm) reproduce each other within 1 mm with one fork offset."
+  },
+  {
+   "check": "G1 wheelbase from axle points",
+   "kind": "model",
+   "model": 1.455,
+   "published": 1.455,
+   "residual": 0.0,
+   "tol": 0.001,
+   "unit": "m",
+   "pass": true,
+   "note": "Identity."
+  },
+  {
+   "check": "G2 steering-axis angle from vertical (head.bottom -> head.top)",
+   "kind": "model",
+   "model": 27.00014,
+   "published": 27.0,
+   "residual": 0.00014,
+   "tol": 0.1,
+   "unit": "deg",
+   "pass": true,
+   "note": "From the two head points."
+  },
+  {
+   "check": "fork offset: derived total vs clamp est + lead est",
+   "kind": "model",
+   "model": 0.065,
+   "published": 0.06529006644319055,
+   "residual": -0.00029,
+   "tol": 0.0025,
+   "unit": "m",
+   "pass": true,
+   "note": "Residual 0.3 mm."
+  },
+  {
+   "check": "fork axle lead re-measured on the illustration (this task) vs dimensions.json",
+   "kind": "model",
+   "model": 0.0407,
+   "published": 0.041,
+   "residual": -0.0003,
+   "tol": 0.01,
+   "unit": "m",
+   "pass": true,
+   "note": "Perpendicular scan of the slider edges, 13 stations; slider width 55 mm."
+  },
+  {
+   "check": "D2 chain links over countershaft_to_axle",
+   "kind": "model",
+   "model": 109.99456,
+   "published": 110,
+   "residual": -0.00544,
+   "tol": 1.0,
+   "unit": "links",
+   "pass": true,
+   "note": "Chain formula."
+  },
+  {
+   "check": "countershaft point distance to rear axle",
+   "kind": "model",
+   "model": 0.6304,
+   "published": 0.6304,
+   "residual": 0.0,
+   "tol": 0.005,
+   "unit": "m",
+   "pass": true,
+   "note": "Identity."
+  },
+  {
+   "check": "G4 front axle height = R_front",
+   "kind": "model",
+   "model": 0.344,
+   "published": 0.344,
+   "residual": 0.0,
+   "tol": 0.002,
+   "unit": "m",
+   "pass": true,
+   "note": "Identity."
+  },
+  {
+   "check": "illustration front-tyre OD vs model OD",
+   "kind": "drawing",
+   "model": 0.6927,
+   "published": 0.688,
+   "residual": 0.0047,
+   "tol": 0.01,
+   "unit": "m",
+   "pass": true,
+   "note": "Circle fit R 263.5 px."
+  },
+  {
+   "check": "illustration front axle height (circle fit) vs model",
+   "kind": "drawing",
+   "model": 0.341,
+   "published": 0.344,
+   "residual": -0.003,
+   "tol": 0.01,
+   "unit": "m",
+   "pass": true,
+   "note": "Circle fit of the front axle boss on the mmgrid image."
+  },
+  {
+   "check": "illustration rear axle height (circle fit) vs model",
+   "kind": "drawing",
+   "model": 0.32,
+   "published": 0.332,
+   "residual": -0.012,
+   "tol": 0.015,
+   "unit": "m",
+   "pass": true,
+   "note": "Rear of the drawing ~6% small (perspective)."
+  },
+  {
+   "check": "illustration footpeg height vs OEM 415",
+   "kind": "drawing",
+   "model": 0.414,
+   "published": 0.415,
+   "residual": -0.001,
+   "tol": 0.01,
+   "unit": "m",
+   "pass": true,
+   "note": "From VERIFICATION.md 5."
+  },
+  {
+   "check": "illustration ground clearance vs OEM 330",
+   "kind": "drawing",
+   "model": 0.34,
+   "published": 0.33,
+   "residual": 0.01,
+   "tol": 0.015,
+   "unit": "m",
+   "pass": true,
+   "note": "Lowest skid-plate point drawn."
+  },
+  {
+   "check": "overall length: front tyre front - drawn rear end vs OEM 2190",
+   "kind": "drawing",
+   "model": 2.162,
+   "published": 2.19,
+   "residual": -0.028,
+   "tol": 0.022,
+   "unit": "m",
+   "pass": false,
+   "note": "G5 +/-1%. Fails by 6 mm: drawing perspective at the rear; model uses the OEM-derived rear end -0.391."
+  },
+  {
+   "check": "G5 overall length from model end points",
+   "kind": "model",
+   "model": 2.19,
+   "published": 2.19,
+   "residual": 0.0,
+   "tol": 0.022,
+   "unit": "m",
+   "pass": true,
+   "note": "Identity (rear end derived from OEM length); tail lamp is anchored to it."
+  },
+  {
+   "check": "G5 seat low point height vs OEM seat height",
+   "kind": "model",
+   "model": 0.9398,
+   "published": 0.9398,
+   "residual": 0.0,
+   "tol": 0.01,
+   "unit": "m",
+   "pass": true,
+   "note": "Identity."
+  },
+  {
+   "check": "G5 footpeg height vs OEM",
+   "kind": "model",
+   "model": 0.415,
+   "published": 0.415,
+   "residual": 0.0,
+   "tol": 0.01,
+   "unit": "m",
+   "pass": true,
+   "note": "Identity."
+  },
+  {
+   "check": "C1 grip span (2 x grip z) vs OEM width 855 (grip ends inside the overall width)",
+   "kind": "model",
+   "model": 0.8,
+   "published": 0.855,
+   "residual": -0.055,
+   "tol": 0.06,
+   "unit": "m",
+   "pass": true,
+   "note": "Grip ends 27.5 mm inboard of the half-width each side (lever/bar-end overhang, estimated)."
+  },
+  {
+   "check": "swingarm length from points vs dimensions.json estimate",
+   "kind": "model",
+   "model": 0.51422,
+   "published": 0.514,
+   "residual": 0.00022,
+   "tol": 0.002,
+   "unit": "m",
+   "pass": true,
+   "note": "Consistency."
+  },
+  {
+   "check": "shock fits its mounts at rest: eye distance from points vs free length - static compression",
+   "kind": "model",
+   "model": 0.369,
+   "published": 0.369,
+   "residual": 0.0,
+   "tol": 0.001,
+   "unit": "m",
+   "pass": true,
+   "note": "Construction (upper eye solved on the upright line); regression guard."
+  },
+  {
+   "check": "shock compression at rest from the mount points vs static-compression estimate",
+   "kind": "model",
+   "model": 8.99987,
+   "published": 9.0,
+   "residual": -0.00013,
+   "tol": 6.0,
+   "unit": "mm",
+   "pass": true,
+   "note": "Free 378 (owner/aftermarket) minus the point distance; must stay within the 3-15 mm unladen-sag band."
+  },
+  {
+   "check": "shock length at rest lies between fully compressed (free - stroke) and topped out (free)",
+   "kind": "model",
+   "model": 369.00013,
+   "published": [
+    295.0,
+    378.0
+   ],
+   "residual": null,
+   "tol": null,
+   "unit": "mm",
+   "pass": true,
+   "note": "Old placeholder mounts (0.58,0.80)/(0.47,0.40) gave 414.8 mm = 36.8 mm beyond topped-out: FAILED this check."
+  },
+  {
+   "check": "Pro-Link lower eye below the swingarm centre-line (m below)",
+   "kind": "model",
+   "model": 0.05,
+   "published": [
+    0.04,
+    0.12
+   ],
+   "residual": null,
+   "tol": null,
+   "unit": "m",
+   "pass": true,
+   "note": "Shock arm hangs under the swingarm (SM93 12-6); 0.04-0.12 m below the arm centre-line."
+  },
+  {
+   "check": "Pro-Link lower eye behind the swingarm pivot (m)",
+   "kind": "model",
+   "model": 0.10161,
+   "published": [
+    0.0,
+    0.15
+   ],
+   "residual": null,
+   "tol": null,
+   "unit": "m",
+   "pass": true,
+   "note": "Shock arm pivots on the swingarm behind the pivot."
+  },
+  {
+   "check": "lower eye above the ground-clearance line (m)",
+   "kind": "model",
+   "model": 0.08487,
+   "published": [
+    0.03,
+    0.2
+   ],
+   "residual": null,
+   "tol": null,
+   "unit": "m",
+   "pass": true,
+   "note": "Linkage must not hang below the skid plate line."
+  },
+  {
+   "check": "upper eye below the seat low point (m)",
+   "kind": "model",
+   "model": 0.19196,
+   "published": [
+    0.12,
+    0.3
+   ],
+   "residual": null,
+   "tol": null,
+   "unit": "m",
+   "pass": true,
+   "note": "Room for seat foam/base, frame rail and air-box above the upper eye."
+  },
+  {
+   "check": "shock axis passes behind the swingarm pivot centre (perpendicular clearance, m)",
+   "kind": "model",
+   "model": 0.055,
+   "published": [
+    0.045,
+    0.1
+   ],
+   "residual": null,
+   "tol": null,
+   "unit": "m",
+   "pass": true,
+   "note": "Pivot boss r ~20 mm + shock clevis/adjuster r ~25 mm. The old placeholders gave 0.001 m (axis through the pivot bolt)."
+  },
+  {
+   "check": "upper eye behind the rear-frame upright line (m)",
+   "kind": "model",
+   "model": 0.04,
+   "published": [
+    0.0,
+    0.08
+   ],
+   "residual": null,
+   "tol": null,
+   "unit": "m",
+   "pass": true,
+   "note": "Bracket on the cross-member between the uprights, under the air-cleaner case (SM93 12-6)."
+  },
+  {
+   "check": "OM18 p.16 rebound-adjuster leader vs adjuster on the fitted shock (~45 mm above the lower eye)",
+   "kind": "drawing",
+   "model": [
+    0.4038,
+    0.4555
+   ],
+   "published": [
+    0.363,
+    0.589
+   ],
+   "residual": 0.1396,
+   "tol": 0.03,
+   "unit": "m",
+   "pass": false,
+   "note": "OPEN: OM18 p.81 puts the rebound adjuster at the lower clevis; a lower eye at the leader would sit above the swingarm, against SM93 12-6. Leader treated as an access hint."
+  },
+  {
+   "check": "shock lean from vertical, top forward (deg)",
+   "kind": "model",
+   "model": 25.53103,
+   "published": [
+    5.0,
+    30.0
+   ],
+   "residual": null,
+   "tol": null,
+   "unit": "deg",
+   "pass": true,
+   "note": "Typical Pro-Link range; the rear-frame uprights lean ~21 deg on the OM18 drawing."
+  },
+  {
+   "check": "average linkage ratio from wheel travel / damper stroke",
+   "kind": "model",
+   "model": 3.37349,
+   "published": 3.373494,
+   "residual": -0.0,
+   "tol": 0.001,
+   "unit": "ratio",
+   "pass": true,
+   "note": "Identity; use as the target when the linkage points are placed."
+  },
+  {
+   "check": "ProX rod internal consistency: c-c - BE bore/2 - pin bore/2 vs shaft length",
+   "kind": "model",
+   "model": 97.5,
+   "published": 97.5,
+   "residual": 0.0,
+   "tol": 0.01,
+   "unit": "mm",
+   "pass": true,
+   "note": "Same page; guards against a mis-typed value."
+  },
+  {
+   "check": "cylinder deck vs piston crown at TDC (deck clearance, mm)",
+   "kind": "model",
+   "model": 0.5,
+   "published": 0.5,
+   "residual": 0.0,
+   "tol": 1.0,
+   "unit": "mm",
+   "pass": true,
+   "note": "Construction; the old 0.215 estimate gave 12.5 mm (FAIL)."
+  }
+ ]
+}

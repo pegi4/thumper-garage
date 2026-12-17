@@ -1,0 +1,1406 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "engine_internals",
+  "title": "Crank train, valvetrain, clutch, gearbox",
+  "fiche": [
+   "FIG.120A",
+   "FIG.122A",
+   "FIG.124A",
+   "FIG.126A",
+   "FIG.127A",
+   "FIG.170A",
+   "FIG.201A",
+   "FIG.206A",
+   "FIG.212A"
+  ],
+  "units": "mm unless stated",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "engine.bore": {
+   "value": 100.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7",
+    "ids": [
+     "dim:engine.bore"
+    ]
+   },
+   "verified": true
+  },
+  "engine.stroke": {
+   "value": 82.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7",
+    "ids": [
+     "dim:engine.stroke"
+    ]
+   },
+   "verified": true
+  },
+  "engine.displacement": {
+   "value": 644.0,
+   "unit": "cm3",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7",
+    "ids": [
+     "dim:engine.displacement"
+    ]
+   },
+   "verified": true
+  },
+  "engine.compression_ratio": {
+   "value": 9.5,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7",
+    "ids": [
+     "dim:engine.compression_ratio"
+    ]
+   },
+   "verified": true
+  },
+  "engine.rod_cc": {
+   "value": 136.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "NOT published for the DR650 (INDEX 10.8; 2026-12-16 searches found no rod kit length). Estimate = 1.66 x stroke, between the ProX values for the same-stroke Honda singles: XR650L/NX650 132.00 (03.1660) and XR650R 140.25 (03.1661, 82.6 stroke). Plan E4 must flag it.",
+    "ids": [
+     "dim:engine.stroke"
+    ]
+   },
+   "tol": 8.0,
+   "verified": false,
+   "partNo": "12161-32E00 CONNROD"
+  },
+  "engine.piston.pin_dia": {
+   "value": 22.998,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-30",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-30; limit 22.980",
+    "ids": [
+     "dim:engine.piston.pin_od"
+    ]
+   },
+   "verified": true,
+   "min": 22.996,
+   "max": 23.0,
+   "limit": 22.98,
+   "partNo": "12151-14A01"
+  },
+  "engine.conrod.small_end_id": {
+   "value": 23.01,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-30",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-30; limit 23.040",
+    "ids": [
+     "dim:engine.conrod.small_end_id"
+    ]
+   },
+   "verified": true,
+   "min": 23.006,
+   "max": 23.014
+  },
+  "engine.conrod.big_end_width": {
+   "value": 24.975,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-30",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-30",
+    "ids": [
+     "dim:engine.conrod.big_end_width"
+    ]
+   },
+   "verified": true,
+   "min": 24.95,
+   "max": 25.0
+  },
+  "engine.conrod.big_end_bearing.id": {
+   "value": 37.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "397",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.120A CRANKSHAFT ref 4 'BEARING (37X47X25)', archive.org all-manuals PDF p.397",
+    "ids": [
+     "dim:cat.120A.4.bearing.id"
+    ]
+   },
+   "verified": true,
+   "note": "needle 37x47x25"
+  },
+  "engine.conrod.big_end_bearing.od": {
+   "value": 47.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "397",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.120A CRANKSHAFT ref 4 'BEARING (37X47X25)', archive.org all-manuals PDF p.397",
+    "ids": [
+     "dim:cat.120A.4.bearing.od"
+    ]
+   },
+   "verified": true,
+   "note": "needle 37x47x25"
+  },
+  "engine.conrod.big_end_bearing.width": {
+   "value": 25.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "397",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.120A CRANKSHAFT ref 4 'BEARING (37X47X25)', archive.org all-manuals PDF p.397",
+    "ids": [
+     "dim:cat.120A.4.bearing.thickness_or_length"
+    ]
+   },
+   "verified": true,
+   "note": "needle 37x47x25"
+  },
+  "engine.crank.pin_dia": {
+   "value": 37.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:cat.120A.4.bearing.id"
+    ]
+   },
+   "verified": true,
+   "formula": "= big-end needle bearing ID",
+   "partNo": "12211-32E00 PIN,CRANK"
+  },
+  "engine.crank.web_to_web": {
+   "value": 71.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-30",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-30; tolerance +/-0.1",
+    "ids": [
+     "dim:engine.crank.web_to_web"
+    ]
+   },
+   "verified": true,
+   "min": 70.9,
+   "max": 71.1
+  },
+  "engine.crank.web_dia": {
+   "value": 150.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "flywheel web diameter not documented; must clear 41 mm crank radius + 37 pin; typical 145-155 for 100x82 singles",
+    "ids": []
+   },
+   "tol": 10.0,
+   "verified": false
+  },
+  "engine.crank.main_bearing_rh.id": {
+   "value": 40.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "397",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.120A CRANKSHAFT ref 8 'BEARING (40X80X18)', archive.org all-manuals PDF p.397",
+    "ids": [
+     "dim:cat.120A.8.bearing.id"
+    ]
+   },
+   "verified": true,
+   "note": "ref 8 = RH 40x80x18 (sd conrod_crankshaft_balancer); ref 9 45x85x19 presumably LH (side not printed)"
+  },
+  "engine.crank.main_bearing_rh.od": {
+   "value": 80.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "397",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.120A CRANKSHAFT ref 8 'BEARING (40X80X18)', archive.org all-manuals PDF p.397",
+    "ids": [
+     "dim:cat.120A.8.bearing.od"
+    ]
+   },
+   "verified": true,
+   "note": "ref 8 = RH 40x80x18 (sd conrod_crankshaft_balancer); ref 9 45x85x19 presumably LH (side not printed)"
+  },
+  "engine.crank.main_bearing_rh.width": {
+   "value": 18.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "397",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.120A CRANKSHAFT ref 8 'BEARING (40X80X18)', archive.org all-manuals PDF p.397",
+    "ids": [
+     "dim:cat.120A.8.bearing.thickness_or_length"
+    ]
+   },
+   "verified": true,
+   "note": "ref 8 = RH 40x80x18 (sd conrod_crankshaft_balancer); ref 9 45x85x19 presumably LH (side not printed)"
+  },
+  "engine.crank.main_bearing_ref9.id": {
+   "value": 45.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "397",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.120A CRANKSHAFT ref 9 'BEARING (45X85X19)', archive.org all-manuals PDF p.397",
+    "ids": [
+     "dim:cat.120A.9.bearing.id"
+    ]
+   },
+   "verified": true,
+   "note": "ref 8 = RH 40x80x18 (sd conrod_crankshaft_balancer); ref 9 45x85x19 presumably LH (side not printed)"
+  },
+  "engine.crank.main_bearing_ref9.od": {
+   "value": 85.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "397",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.120A CRANKSHAFT ref 9 'BEARING (45X85X19)', archive.org all-manuals PDF p.397",
+    "ids": [
+     "dim:cat.120A.9.bearing.od"
+    ]
+   },
+   "verified": true,
+   "note": "ref 8 = RH 40x80x18 (sd conrod_crankshaft_balancer); ref 9 45x85x19 presumably LH (side not printed)"
+  },
+  "engine.crank.main_bearing_ref9.width": {
+   "value": 19.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "397",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.120A CRANKSHAFT ref 9 'BEARING (45X85X19)', archive.org all-manuals PDF p.397",
+    "ids": [
+     "dim:cat.120A.9.bearing.thickness_or_length"
+    ]
+   },
+   "verified": true,
+   "note": "ref 8 = RH 40x80x18 (sd conrod_crankshaft_balancer); ref 9 45x85x19 presumably LH (side not printed)"
+  },
+  "engine.piston.diameter": {
+   "value": 99.9825,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-29",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-29; service limit 99.880",
+    "ids": [
+     "dim:engine.piston.diameter"
+    ]
+   },
+   "verified": true,
+   "min": 99.975,
+   "max": 99.99,
+   "limit": 99.88,
+   "note": "measured 21 mm from skirt end"
+  },
+  "engine.piston.ring1.groove_width": {
+   "value": 1.24,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-30",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-30",
+    "ids": [
+     "dim:engine.piston.ring1.groove_width"
+    ]
+   },
+   "verified": true,
+   "min": 1.23,
+   "max": 1.25
+  },
+  "engine.piston.ring2.groove_width": {
+   "value": 1.22,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-30",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-30",
+    "ids": [
+     "dim:engine.piston.ring2.groove_width"
+    ]
+   },
+   "verified": true,
+   "min": 1.21,
+   "max": 1.23
+  },
+  "engine.piston.oil_ring.groove_width": {
+   "value": 2.82,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-30",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-30",
+    "ids": [
+     "dim:engine.piston.oil_ring.groove_width"
+    ]
+   },
+   "verified": true,
+   "min": 2.81,
+   "max": 2.83
+  },
+  "engine.piston.ring1.thickness": {
+   "value": 1.18,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-30",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-30",
+    "ids": [
+     "dim:engine.piston.ring1.thickness"
+    ]
+   },
+   "verified": true,
+   "min": 1.17,
+   "max": 1.19
+  },
+  "engine.piston.ring2.thickness": {
+   "value": 1.16,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-30",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-30",
+    "ids": [
+     "dim:engine.piston.ring2.thickness"
+    ]
+   },
+   "verified": true,
+   "min": 1.15,
+   "max": 1.17
+  },
+  "engine.piston.compression_height": {
+   "value": 28.7,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-WOESSNER",
+    "url": "https://www.woessner-kolben.de/fileadmin/Downloads/Wossner005-Powersports-Catalogue-2022-v1-3-14-10-2024-.pdf",
+    "raw": "research/xr650r/raw/followup-woessner-powersports-catalogue-2022/Wossner005-Powersports-Catalogue-2022-v1-3-14-10-2024-.pdf (p.244-245)",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed (Woessner 8591 \"DR 650 SE 1996-2009\"; same row stroke 82.00 and pin 23)",
+    "note": "forged replacement piston; OEM compression height not published, replacement pistons keep it to hold the 9.5:1 ratio",
+    "ids": [
+     "fu:engine.piston.compression_height"
+    ]
+   },
+   "verified": true,
+   "note": "pin centre to crown; was estimated 38 +/-5 until 2026-12-16 (outside the sourced value: chassis engine.crank_centre moved up 9 mm with it)"
+  },
+  "engine.piston.pin.woessner": {
+   "value": [
+    23.0,
+    17.0,
+    55.5
+   ],
+   "unit": "mm (OD x ID x L)",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-WOESSNER",
+    "url": "https://www.woessner-kolben.de/fileadmin/Downloads/Wossner005-Powersports-Catalogue-2022-v1-3-14-10-2024-.pdf",
+    "raw": "research/xr650r/raw/followup-woessner-powersports-catalogue-2022/Wossner005-Powersports-Catalogue-2022-v1-3-14-10-2024-.pdf (p.244-245)",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed",
+    "note": "Woessner pin WP024-SP OD x ID x L (OD = OEM 23)",
+    "ids": [
+     "fu:engine.piston.pin.woessner"
+    ]
+   },
+   "verified": true,
+   "note": "aftermarket pin WP024-SP; OEM pin OD 23 (engine.piston.pin_dia), OEM ID/length not printed"
+  },
+  "engine.valve.intake.head_dia": {
+   "value": 33.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-28",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-28",
+    "ids": [
+     "dim:engine.valve.intake.head_diameter"
+    ]
+   },
+   "verified": true,
+   "partNo": "12911-19B00 x2"
+  },
+  "engine.valve.exhaust.head_dia": {
+   "value": 28.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-28",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-28",
+    "ids": [
+     "dim:engine.valve.exhaust.head_diameter"
+    ]
+   },
+   "verified": true,
+   "partNo": "12912-42A00 x2"
+  },
+  "engine.valve.intake.stem_od": {
+   "value": 5.4825,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-28",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-28",
+    "ids": [
+     "dim:engine.valve.intake.stem_od"
+    ]
+   },
+   "verified": true,
+   "min": 5.475,
+   "max": 5.49
+  },
+  "engine.valve.exhaust.stem_od": {
+   "value": 5.4625,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-28",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-28",
+    "ids": [
+     "dim:engine.valve.exhaust.stem_od"
+    ]
+   },
+   "verified": true,
+   "min": 5.455,
+   "max": 5.47
+  },
+  "engine.valve.guide_id": {
+   "value": 5.506,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-28",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-28",
+    "ids": [
+     "dim:engine.valve.guide_id"
+    ]
+   },
+   "verified": true,
+   "min": 5.5,
+   "max": 5.512
+  },
+  "engine.valve.intake.clearance": {
+   "value": 0.105,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-28",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-28",
+    "ids": [
+     "dim:engine.valve.intake.clearance_cold"
+    ]
+   },
+   "verified": true,
+   "min": 0.08,
+   "max": 0.13
+  },
+  "engine.valve.exhaust.clearance": {
+   "value": 0.195,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-28",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-28",
+    "ids": [
+     "dim:engine.valve.exhaust.clearance_cold"
+    ]
+   },
+   "verified": true,
+   "min": 0.17,
+   "max": 0.22
+  },
+  "engine.valve.intake.lift": {
+   "value": 8.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "AFT-WEBCAM",
+    "url": "https://webcamshafts.com/pages_vehicles/motorcycle/suzuki/1615.html",
+    "note": "stock lift/timing not published. Upper bound: Web Cam DR650SE performance grind 223 = .355/.335 in lift (9.0/8.5 mm), 264/264 deg advertised (search summary 2026-12-16, page not fetched). Stock assumed ~1 mm less lift and ~30 deg less duration.",
+    "ids": [
+     "dim:engine.camshaft.intake.lobe_height"
+    ]
+   },
+   "tol": 1.0,
+   "verified": false
+  },
+  "engine.valve.exhaust.lift": {
+   "value": 7.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "AFT-WEBCAM",
+    "url": "https://webcamshafts.com/pages_vehicles/motorcycle/suzuki/1615.html",
+    "note": "stock lift/timing not published. Upper bound: Web Cam DR650SE performance grind 223 = .355/.335 in lift (9.0/8.5 mm), 264/264 deg advertised (search summary 2026-12-16, page not fetched). Stock assumed ~1 mm less lift and ~30 deg less duration.",
+    "ids": [
+     "dim:engine.camshaft.exhaust.lobe_height"
+    ]
+   },
+   "tol": 1.0,
+   "verified": false
+  },
+  "engine.cam.intake.lobe_height": {
+   "value": 33.73,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-29",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-29; limit 33.410",
+    "ids": [
+     "dim:engine.camshaft.intake.lobe_height"
+    ]
+   },
+   "verified": true,
+   "min": 33.71,
+   "max": 33.75,
+   "limit": 33.41,
+   "note": "base circle not printed, so lift cannot be derived from it"
+  },
+  "engine.cam.exhaust.lobe_height": {
+   "value": 33.72,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-29",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-29; limit 33.400",
+    "ids": [
+     "dim:engine.camshaft.exhaust.lobe_height"
+    ]
+   },
+   "verified": true,
+   "min": 33.7,
+   "max": 33.74,
+   "limit": 33.4
+  },
+  "engine.cam.journal_od.right_centre": {
+   "value": 21.9695,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-29",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-29",
+    "ids": [
+     "dim:engine.camshaft.journal_od.right_center"
+    ]
+   },
+   "verified": true,
+   "min": 21.959,
+   "max": 21.98
+  },
+  "engine.cam.journal_od.left": {
+   "value": 17.475,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-29",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-29",
+    "ids": [
+     "dim:engine.camshaft.journal_od.left"
+    ]
+   },
+   "verified": true,
+   "min": 17.466,
+   "max": 17.484
+  },
+  "engine.rocker.shaft_od": {
+   "value": 11.9785,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-29",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-29",
+    "ids": [
+     "dim:engine.rocker.shaft_od"
+    ]
+   },
+   "verified": true,
+   "min": 11.973,
+   "max": 11.984,
+   "note": "SOHC with rocker arms 12840/12850-32E00"
+  },
+  "engine.timing.ivo_btdc": {
+   "value": 5,
+   "unit": "deg crank",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "valve timing not in the SM (only ignition 10 deg BTDC). Typical stock 4-valve single, 230 deg advertised each (below Web Cam 264 deg performance grind)",
+    "ids": []
+   },
+   "tol": 10,
+   "verified": false
+  },
+  "engine.timing.ivc_abdc": {
+   "value": 45,
+   "unit": "deg crank",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "valve timing not in the SM (only ignition 10 deg BTDC). Typical stock 4-valve single, 230 deg advertised each (below Web Cam 264 deg performance grind)",
+    "ids": []
+   },
+   "tol": 10,
+   "verified": false
+  },
+  "engine.timing.evo_bbdc": {
+   "value": 45,
+   "unit": "deg crank",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "valve timing not in the SM (only ignition 10 deg BTDC). Typical stock 4-valve single, 230 deg advertised each (below Web Cam 264 deg performance grind)",
+    "ids": []
+   },
+   "tol": 10,
+   "verified": false
+  },
+  "engine.timing.evc_atdc": {
+   "value": 5,
+   "unit": "deg crank",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "valve timing not in the SM (only ignition 10 deg BTDC). Typical stock 4-valve single, 230 deg advertised each (below Web Cam 264 deg performance grind)",
+    "ids": []
+   },
+   "tol": 10,
+   "verified": false
+  },
+  "engine.ignition_timing_btdc": {
+   "value": 10.0,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-33",
+    "ids": [
+     "dim:electrical.ignition_timing"
+    ]
+   },
+   "verified": true,
+   "note": "at 1500 r/min"
+  },
+  "engine.cam_sprocket.teeth": {
+   "value": 38.0,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "M1 catalogue FIG.126A SPROCKET,CAM SHAFT (NT:38)",
+    "ids": [
+     "dim:engine.cam_sprocket.teeth"
+    ]
+   },
+   "verified": true,
+   "partNo": "12741-32E00"
+  },
+  "engine.cam_drive_sprocket.teeth": {
+   "value": 19,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:engine.cam_sprocket.teeth"
+    ]
+   },
+   "verified": true,
+   "formula": "38 / 2 (cam turns at half crank speed)"
+  },
+  "engine.cam_chain.links": {
+   "value": 120.0,
+   "unit": "links",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "M1 catalogue FIG.127A CHAIN,CAM SHAFT DRIVE (120LE)",
+    "ids": [
+     "dim:engine.cam_chain.links"
+    ]
+   },
+   "verified": true
+  },
+  "engine.primary.drive_teeth": {
+   "value": 28,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "397",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.120A CRANKSHAFT ref 14 'GEAR,PRIMARY DRIVE (NT:28)', archive.org all-manuals PDF p.397",
+    "ids": [
+     "dim:cat.120A.14.gear_primary_drive.teeth"
+    ]
+   },
+   "verified": true,
+   "partNo": "21111-32E00"
+  },
+  "engine.primary.driven_teeth": {
+   "value": 61,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-K6",
+    "page": "C-9 ref 1 \"NT:61/20\" (pdf 35)",
+    "item": "Primary driven gear teeth",
+    "ids": [
+     "sd:clutch/9"
+    ]
+   },
+   "verified": true
+  },
+  "engine.primary.ratio": {
+   "value": 2.178,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31",
+    "ids": [
+     "dim:drivetrain.primary_reduction"
+    ]
+   },
+   "verified": true,
+   "formula": "61/28 = 2.1786"
+  },
+  "engine.balancer.driven_teeth": {
+   "value": 43,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "399",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.124A CRANK BALANCER ref 4 'GEAR,CRK BAL DRIVEN (NT:43)', archive.org all-manuals PDF p.399",
+    "ids": [
+     "dim:cat.124A.4.gear_crk_bal_driven.teeth"
+    ]
+   },
+   "verified": true
+  },
+  "engine.balancer.drive_teeth": {
+   "value": 43,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:cat.124A.4.gear_crk_bal_driven.teeth"
+    ]
+   },
+   "verified": false,
+   "formula": "primary balancer runs at crank speed -> drive = driven (assumed 1:1)"
+  },
+  "engine.starter_clutch.teeth": {
+   "value": 73,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "398",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.122A STARTER CLUTCH ref 6 'CLUTCH SET,STARTER (NT:73)', archive.org all-manuals PDF p.398",
+    "ids": [
+     "dim:cat.122A.6.clutch_set_starter.teeth"
+    ]
+   },
+   "verified": true
+  },
+  "engine.oil_pump.ratio": {
+   "value": 1.633,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-30",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-30",
+    "ids": [
+     "dim:engine.oil_pump.reduction_ratio"
+    ]
+   },
+   "verified": true,
+   "formula": "61/28 x 30/20 x 15/30"
+  },
+  "gearbox.1st.drive_teeth": {
+   "value": 12,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 1 'SHAFT SET,CNTR (NT:12)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.1.shaft_set_cntr.teeth"
+    ]
+   },
+   "verified": true,
+   "note": "countershaft (input)"
+  },
+  "gearbox.1st.driven_teeth": {
+   "value": 29,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 16 'GEAR,1ST DRIVEN (NT:29)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.16.gear_1st_driven.teeth"
+    ]
+   },
+   "verified": true,
+   "note": "drive shaft (output)"
+  },
+  "gearbox.1st.ratio": {
+   "value": 2.416,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31",
+    "ids": [
+     "dim:drivetrain.gear_ratio.1st"
+    ]
+   },
+   "verified": true,
+   "formula": "29/12"
+  },
+  "gearbox.2nd.drive_teeth": {
+   "value": 16,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 2 'GEAR,2ND DRIVE (NT:16)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.2.gear_2nd_drive.teeth"
+    ]
+   },
+   "verified": true,
+   "note": "countershaft (input)"
+  },
+  "gearbox.2nd.driven_teeth": {
+   "value": 26,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 19 'GEAR,2ND DRIVEN (NT:26)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.19.gear_2nd_driven.teeth"
+    ]
+   },
+   "verified": true,
+   "note": "drive shaft (output)"
+  },
+  "gearbox.2nd.ratio": {
+   "value": 1.625,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31",
+    "ids": [
+     "dim:drivetrain.gear_ratio.2nd"
+    ]
+   },
+   "verified": true,
+   "formula": "26/16"
+  },
+  "gearbox.3rd.drive_teeth": {
+   "value": 21,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 3 'GEAR,3RD DRIVE (NT:21)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.3.gear_3rd_drive.teeth"
+    ]
+   },
+   "verified": true,
+   "note": "countershaft (input)"
+  },
+  "gearbox.3rd.driven_teeth": {
+   "value": 26,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 22 'GEAR,3RD DRIVEN (NT:26)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.22.gear_3rd_driven.teeth"
+    ]
+   },
+   "verified": true,
+   "note": "drive shaft (output)"
+  },
+  "gearbox.3rd.ratio": {
+   "value": 1.238,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31",
+    "ids": [
+     "dim:drivetrain.gear_ratio.3rd"
+    ]
+   },
+   "verified": true,
+   "formula": "26/21"
+  },
+  "gearbox.4th.drive_teeth": {
+   "value": 21,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 4 'GEAR,4TH DRIVE (NT:21)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.4.gear_4th_drive.teeth"
+    ]
+   },
+   "verified": true,
+   "note": "countershaft (input)"
+  },
+  "gearbox.4th.driven_teeth": {
+   "value": 21,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 27 'GEAR,4TH DRIVEN (NT:21)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.27.gear_4th_driven.teeth"
+    ]
+   },
+   "verified": true,
+   "note": "drive shaft (output)"
+  },
+  "gearbox.4th.ratio": {
+   "value": 1.0,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31",
+    "ids": [
+     "dim:drivetrain.gear_ratio.4th"
+    ]
+   },
+   "verified": true,
+   "formula": "21/21"
+  },
+  "gearbox.5th.drive_teeth": {
+   "value": 23,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 6 'GEAR,5TH DRIVE (NT:23)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.6.gear_5th_drive.teeth"
+    ]
+   },
+   "verified": true,
+   "note": "countershaft (input)"
+  },
+  "gearbox.5th.driven_teeth": {
+   "value": 19,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 28 'GEAR,5TH DRIVEN (NT:19)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.28.gear_5th_driven.teeth"
+    ]
+   },
+   "verified": true,
+   "note": "drive shaft (output)"
+  },
+  "gearbox.5th.ratio": {
+   "value": 0.826,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31",
+    "ids": [
+     "dim:drivetrain.gear_ratio.5th"
+    ]
+   },
+   "verified": true,
+   "formula": "19/23"
+  },
+  "gearbox.shift_pattern": {
+   "value": "1-down 4-up, 5 speed constant mesh",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7 (pdf 14)",
+    "item": "Transmission",
+    "ids": [
+     "sd:transmission_drive/0"
+    ]
+   },
+   "verified": true
+  },
+  "clutch.friction_plates": {
+   "value": 8,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "3-49 (pdf 86)",
+    "item": "Clutch drive (friction) plates",
+    "ids": [
+     "sd:clutch/1"
+    ]
+   },
+   "verified": true,
+   "note": "7 x No.1 + 1 x No.2"
+  },
+  "clutch.steel_plates": {
+   "value": 8,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "3-49 (pdf 86); PC-K6 C-9 refs 11,15",
+    "item": "Clutch driven (steel) plates",
+    "ids": [
+     "sd:clutch/2"
+    ]
+   },
+   "verified": true,
+   "note": "7 x 1.6 + 1 x 2.0 mm"
+  },
+  "clutch.friction_plate.thk": {
+   "value": 3.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31; limit 2.6",
+    "ids": [
+     "dim:engine.clutch.drive_plate_thickness"
+    ]
+   },
+   "verified": true,
+   "min": 2.9,
+   "max": 3.1,
+   "limit": 2.6
+  },
+  "clutch.judder_washer": {
+   "value": [
+    117,
+    132.5,
+    1.2
+   ],
+   "unit": "mm (ID x OD x T)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-K6",
+    "page": "C-9 refs 14,15 (pdf 35)",
+    "item": "Judder washer / seat plate",
+    "ids": [
+     "sd:clutch/8"
+    ]
+   },
+   "verified": true,
+   "note": "approximates the friction-plate ring size"
+  },
+  "clutch.springs": {
+   "value": 4,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "3-49 (pdf 86); PC-K6 C-9",
+    "item": "Clutch type",
+    "ids": [
+     "sd:clutch/0"
+    ]
+   },
+   "verified": true,
+   "note": "4 coil springs, bolts 6x16"
+  },
+  "gearbox.countershaft.bearing_rh.id": {
+   "value": 22.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 10 'BEARING (22X56X16)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.10.bearing.id"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.driveshaft.bearing_lh.id": {
+   "value": 25.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 30 'BEARING (25X62X17)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.30.bearing.id"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.countershaft.bearing_rh.od": {
+   "value": 56.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 10 'BEARING (22X56X16)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.10.bearing.od"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.driveshaft.bearing_lh.od": {
+   "value": 62.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 30 'BEARING (25X62X17)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.30.bearing.od"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.countershaft.bearing_rh.width": {
+   "value": 16.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 10 'BEARING (22X56X16)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.10.bearing.thickness_or_length"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.driveshaft.bearing_lh.width": {
+   "value": 17.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.206A TRANSMISSION ref 30 'BEARING (25X62X17)', archive.org all-manuals PDF p.409",
+    "ids": [
+     "dim:cat.206A.30.bearing.thickness_or_length"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.shift_fork.thk": {
+   "value": 4.85,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31",
+    "ids": [
+     "dim:drivetrain.shift_fork.thickness"
+    ]
+   },
+   "verified": true,
+   "min": 4.8,
+   "max": 4.9
+  },
+  "gearbox.shift_fork_shaft.length_a": {
+   "value": 95.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "411",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.212A GEAR SHIFTING ref 4 'SHAFT,GEAR SHIFT FORK (L:95)', archive.org all-manuals PDF p.411",
+    "ids": [
+     "dim:cat.212A.4.shaft_gear_shift_fork.length"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.shift_fork_shaft.length_b": {
+   "value": 75.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "411",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.212A GEAR SHIFTING ref 5 'SHAFT,GEAR SHIFT FORK (L:75)', archive.org all-manuals PDF p.411",
+    "ids": [
+     "dim:cat.212A.5.shaft_gear_shift_fork.length"
+    ]
+   },
+   "verified": true
+  }
+ }
+}

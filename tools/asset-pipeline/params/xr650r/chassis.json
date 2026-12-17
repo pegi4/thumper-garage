@@ -1,0 +1,1637 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "chassis",
+ "title": "Hard-point skeleton (MODELING-PLAN 5.2 step 1)",
+ "fiche": "F-26 frame + OM 2007 p.56/57 art",
+ "count": 77,
+ "params": {
+  "vehicle.wheelbase": {
+   "value": 1475,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#vehicle.wheelbase_us",
+    "page": "158",
+    "note": "C4: market-dependent. Modelling baseline US 1475 (horizontal distance between axle centres)."
+   },
+   "tol": 1.0,
+   "verified": true,
+   "alt": [
+    {
+     "value": 1485,
+     "appliesTo": "ED/DK",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#vehicle.wheelbase_ed",
+      "page": "1-4"
+     }
+    },
+    {
+     "value": 1490,
+     "appliesTo": "U (Australia, 15/41, 108 links)",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#vehicle.wheelbase_u",
+      "page": "1-4"
+     }
+    },
+    {
+     "value": 1480.8,
+     "appliesTo": "US press 58.3 in (rounding +/-1.3 mm)",
+     "source": {
+      "doc": "HN-2004-SPEC",
+      "entry": "dimensions.json#vehicle.wheelbase_us_press"
+     }
+    }
+   ]
+  },
+  "vehicle.length": {
+   "value": 2195,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#vehicle.overall_length_us",
+    "page": "158"
+   },
+   "tol": 1.0,
+   "verified": true,
+   "alt": [
+    {
+     "value": 2255,
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#vehicle.overall_length",
+      "page": "1-4"
+     }
+    }
+   ]
+  },
+  "vehicle.width": {
+   "value": 825,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#vehicle.overall_width",
+    "page": "1-4",
+    "note": "at the handguards (OM/SM)"
+   },
+   "tol": 1.0,
+   "verified": true
+  },
+  "vehicle.height": {
+   "value": 1240,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#vehicle.overall_height_us",
+    "page": "158"
+   },
+   "tol": 1.0,
+   "verified": true,
+   "alt": [
+    {
+     "value": 1245,
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#vehicle.overall_height",
+      "page": "1-4"
+     }
+    }
+   ]
+  },
+  "vehicle.seat_height": {
+   "value": 934.7,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN-2004-SPEC",
+    "entry": "dimensions.json#vehicle.seat_height_us",
+    "note": "36.8 in x 25.4"
+   },
+   "tol": 1.3,
+   "verified": true,
+   "alt": [
+    {
+     "value": 939,
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#vehicle.seat_height",
+      "page": "1-4"
+     }
+    }
+   ]
+  },
+  "vehicle.ground_clearance": {
+   "value": 305,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#vehicle.ground_clearance",
+    "page": "1-4"
+   },
+   "tol": 1.0,
+   "verified": true
+  },
+  "vehicle.footpeg_height": {
+   "value": 411,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#vehicle.footpeg_height",
+    "page": "1-4",
+    "note": "SM ED/DK/U figure; US not printed (same frame and pegs)"
+   },
+   "tol": 1.0,
+   "verified": true
+  },
+  "vehicle.mass_dry": {
+   "value": 125.5,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2005",
+    "entry": "service-data.json#sections.general_dimensions[25]",
+    "item": "Dry weight",
+    "page": "160",
+    "appliesTo": "USA 2005-2006 (49-state); 127 kg California"
+   },
+   "verified": true,
+   "alt": [
+    {
+     "value": 131,
+     "appliesTo": "ED/DK",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#vehicle.dry_weight_ed",
+      "page": "1-4"
+     }
+    },
+    {
+     "value": 127,
+     "appliesTo": "US California",
+     "source": {
+      "doc": "OM-2005",
+      "entry": "service-data.json#sections.general_dimensions[25]",
+      "item": "Dry weight",
+      "page": "160",
+      "appliesTo": "USA 2005-2006 (49-state); 127 kg California"
+     }
+    }
+   ]
+  },
+  "vehicle.mass_wet": {
+   "value": 136.5,
+   "unit": "kg",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "dry 125.5 + fuel 10.0 L x 0.74 + oil 2.0 L x 0.88 + coolant 1.72 L x 1.07 = 125.5 + 11.0",
+    "inputs": [
+     "vehicle.mass_dry"
+    ]
+   },
+   "tol": 2.0,
+   "verified": true,
+   "formula": "dry 125.5 + fuel 10.0 L x 0.74 + oil 2.0 L x 0.88 + coolant 1.72 L x 1.07 = 125.5 + 11.0",
+   "inputs": [
+    "vehicle.mass_dry"
+   ],
+   "note": "Same fluid allowance on the ED figures gives 131 + 11.0 = 142.0 vs OEM ED curb 142 (residual +0.0 kg), so the method reproduces the published curb mass."
+  },
+  "vehicle.com_height": {
+   "value": 0.6,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "EST",
+    "note": "no source; typical 21/18-inch enduro single, bike only, wet. Crank at 0.445, tank cap 1.10, wheels 0.34; mass-weighted guess. Simulator use only."
+   },
+   "tol": 0.06,
+   "verified": false
+  },
+  "chassis.caster_deg": {
+   "value": 27.7833,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "service-data.json#sections.frame_chassis[20]",
+    "item": "Caster angle",
+    "page": "161",
+    "appliesTo": "USA 2005-2007"
+   },
+   "tol": 0.1,
+   "verified": true,
+   "alt": [
+    {
+     "value": 27.5333,
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "service-data.json#sections.frame_chassis[18]",
+      "item": "Caster angle",
+      "page": "1-4",
+      "appliesTo": "ED/DK/U"
+     }
+    }
+   ],
+   "note": "27deg47min (OM 2007 p.161). Steering axis angle from vertical."
+  },
+  "chassis.trail": {
+   "value": 111,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#chassis.trail_us",
+    "page": "161"
+   },
+   "tol": 1.0,
+   "verified": true,
+   "alt": [
+    {
+     "value": 108,
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#chassis.trail",
+      "page": "1-4"
+     }
+    }
+   ]
+  },
+  "chassis.travel.front": {
+   "value": 285,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#chassis.front_travel",
+    "page": "1-4",
+    "note": "fork stroke (SM 1-4); same in US OM"
+   },
+   "tol": 2.0,
+   "verified": true
+  },
+  "chassis.travel.rear": {
+   "value": 308,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#chassis.rear_travel_us",
+    "page": "161"
+   },
+   "tol": 2.0,
+   "verified": true,
+   "alt": [
+    {
+     "value": 307,
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#chassis.rear_travel",
+      "page": "1-4"
+     }
+    }
+   ]
+  },
+  "wheel.front.rim.bead_seat_dia": {
+   "value": 533.4,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "STD",
+    "note": "21 in nominal rim diameter x 25.4",
+    "entry": "dimensions.json#front.wheel.rim_size"
+   },
+   "tol": 0.5,
+   "verified": true,
+   "formula": "21 x 25.4",
+   "inputs": []
+  },
+  "wheel.rear.rim.bead_seat_dia": {
+   "value": 457.2,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "STD",
+    "note": "18 in nominal rim diameter x 25.4",
+    "entry": "dimensions.json#rear.wheel.rim_size"
+   },
+   "tol": 0.5,
+   "verified": true,
+   "formula": "18 x 25.4",
+   "inputs": []
+  },
+  "wheel.front.tyre.size": {
+   "value": "80/100-21 M/C 51M",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#front.tyre.size_us",
+    "page": "161"
+   },
+   "verified": true,
+   "alt": [
+    {
+     "value": "3.00-21 51P (IRC TR8)",
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#front.tyre.size_ed",
+      "page": "1-4"
+     }
+    }
+   ]
+  },
+  "wheel.rear.tyre.size": {
+   "value": "110/100-18 M/C 64M",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#rear.tyre.size_us",
+    "page": "161"
+   },
+   "verified": true,
+   "alt": [
+    {
+     "value": "4.50-18 70P (IRC TR8)",
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#rear.tyre.size_ed",
+      "page": "1-4"
+     }
+    }
+   ]
+  },
+  "wheel.front.tyre.section_width": {
+   "value": 80.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#front.tyre.section_width",
+    "note": "ISO 80/100-21"
+   },
+   "tol": 3.0,
+   "verified": false,
+   "formula": "ISO section width of 80/100-21",
+   "inputs": [
+    "wheel.front.tyre.size"
+   ]
+  },
+  "wheel.rear.tyre.section_width": {
+   "value": 110.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#rear.tyre.section_width",
+    "note": "ISO 110/100-18"
+   },
+   "tol": 3.0,
+   "verified": false,
+   "formula": "ISO section width of 110/100-18",
+   "inputs": [
+    "wheel.rear.tyre.size"
+   ]
+  },
+  "wheel.front.tyre.od": {
+   "value": 693.4,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "533.4 + 2 x 80 x 100% (nominal, unladen)",
+    "inputs": [
+     "wheel.front.rim.bead_seat_dia",
+     "wheel.front.tyre.section_width"
+    ]
+   },
+   "tol": 6.9,
+   "verified": false,
+   "formula": "533.4 + 2 x 80 x 100% (nominal, unladen)",
+   "inputs": [
+    "wheel.front.rim.bead_seat_dia",
+    "wheel.front.tyre.section_width"
+   ],
+   "note": "Nominal ISO OD; real tyres vary about +/-1% (check W3). Matches dimensions.json front.tyre.overall_dia.",
+   "sourceEntry": "dimensions.json#front.tyre.overall_dia"
+  },
+  "wheel.rear.tyre.od": {
+   "value": 677.2,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "457.2 + 2 x 110 x 100% (nominal, unladen)",
+    "inputs": [
+     "wheel.rear.rim.bead_seat_dia",
+     "wheel.rear.tyre.section_width"
+    ]
+   },
+   "tol": 6.8,
+   "verified": false,
+   "formula": "457.2 + 2 x 110 x 100% (nominal, unladen)",
+   "inputs": [
+    "wheel.rear.rim.bead_seat_dia",
+    "wheel.rear.tyre.section_width"
+   ],
+   "note": "Matches dimensions.json rear.tyre.overall_dia.",
+   "sourceEntry": "dimensions.json#rear.tyre.overall_dia"
+  },
+  "wheel.front.radius": {
+   "value": 0.3467,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "tyre OD / 2",
+    "inputs": [
+     "wheel.front.tyre.od"
+    ]
+   },
+   "tol": 0.0035,
+   "verified": false,
+   "formula": "tyre OD / 2",
+   "inputs": [
+    "wheel.front.tyre.od"
+   ]
+  },
+  "wheel.rear.radius": {
+   "value": 0.3386,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "tyre OD / 2",
+    "inputs": [
+     "wheel.rear.tyre.od"
+    ]
+   },
+   "tol": 0.0034,
+   "verified": false,
+   "formula": "tyre OD / 2",
+   "inputs": [
+    "wheel.rear.tyre.od"
+   ]
+  },
+  "chassis.axle.rear": {
+   "value": [
+    0.0,
+    0.3386,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "origin x = 0; y = rear wheel radius",
+    "inputs": [
+     "wheel.rear.radius"
+    ]
+   },
+   "tol": [
+    0.0,
+    0.0034,
+    0.0
+   ],
+   "verified": false,
+   "formula": "origin x = 0; y = rear wheel radius",
+   "inputs": [
+    "wheel.rear.radius"
+   ]
+  },
+  "chassis.axle.front": {
+   "value": [
+    1.475,
+    0.3467,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "x = wheelbase; y = front wheel radius",
+    "inputs": [
+     "vehicle.wheelbase",
+     "wheel.front.radius"
+    ]
+   },
+   "tol": [
+    0.001,
+    0.0035,
+    0.0
+   ],
+   "verified": false,
+   "formula": "x = wheelbase; y = front wheel radius",
+   "inputs": [
+    "vehicle.wheelbase",
+    "wheel.front.radius"
+   ]
+  },
+  "chassis.contact.rear": {
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "below the rear axle (upright, unladen)",
+    "inputs": [
+     "chassis.axle.rear"
+    ]
+   },
+   "tol": 0.0,
+   "verified": false,
+   "formula": "below the rear axle (upright, unladen)",
+   "inputs": [
+    "chassis.axle.rear"
+   ]
+  },
+  "chassis.contact.front": {
+   "value": [
+    1.475,
+    0.0,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "below the front axle",
+    "inputs": [
+     "chassis.axle.front"
+    ]
+   },
+   "tol": [
+    0.001,
+    0.0,
+    0.0
+   ],
+   "verified": false,
+   "formula": "below the front axle",
+   "inputs": [
+    "chassis.axle.front"
+   ]
+  },
+  "chassis.head.axis_ground": {
+   "value": [
+    1.586,
+    0.0,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "x = wheelbase + trail = 1475 + 111 = 1586 mm",
+    "inputs": [
+     "vehicle.wheelbase",
+     "chassis.trail"
+    ]
+   },
+   "tol": [
+    0.0015,
+    0.0,
+    0.0
+   ],
+   "verified": true,
+   "formula": "x = wheelbase + trail = 1475 + 111 = 1586 mm",
+   "inputs": [
+    "vehicle.wheelbase",
+    "chassis.trail"
+   ]
+  },
+  "chassis.head.axis_dir": {
+   "value": [
+    -0.466129,
+    0.884717,
+    0.0
+   ],
+   "unit": "unit",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "(-sin(caster), cos(caster), 0), caster 27.7833 deg; points up and back",
+    "inputs": [
+     "chassis.caster_deg"
+    ]
+   },
+   "tol": 0.0,
+   "verified": true,
+   "formula": "(-sin(caster), cos(caster), 0), caster 27.7833 deg; points up and back",
+   "inputs": [
+    "chassis.caster_deg"
+   ]
+  },
+  "chassis.fork_offset_total": {
+   "value": 63.4035,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "R_front x sin(caster) - trail x cos(caster) = 346.7 x 0.46613 - 111 x 0.88472 = 161.61 - 98.20 = 63.40",
+    "inputs": [
+     "wheel.front.radius",
+     "chassis.caster_deg",
+     "chassis.trail"
+    ]
+   },
+   "tol": 1.7,
+   "verified": false,
+   "formula": "R_front x sin(caster) - trail x cos(caster) = 346.7 x 0.46613 - 111 x 0.88472 = 161.61 - 98.20 = 63.40",
+   "inputs": [
+    "wheel.front.radius",
+    "chassis.caster_deg",
+    "chassis.trail"
+   ],
+   "note": "Perpendicular distance from the front axle to the steering axis (clamp offset + axle lead). tol propagates the +/-3.5 mm tyre-radius uncertainty (x sin 27.8) and +/-1 mm trail. dimensions.json chassis.total_fork_offset_us gives 63.5 (rounded).",
+   "sourceEntry": "dimensions.json#chassis.total_fork_offset_us"
+  },
+  "chassis.clamp_offset": {
+   "value": 24,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "TT-402662",
+    "entry": "followup.json#chassis.triple_clamp_offset",
+    "verdict": "confirmed",
+    "quote": "'The offset at the tripleclamps is the same (24mm's)' (stock XR vs stock CRF)"
+   },
+   "tol": 1.0,
+   "verified": true,
+   "note": "Two owners agree; Emig sells XR650R clamps only 'with a 24mm offset' (same thread). Owner measurement: take +/-1 mm. Replaces the OM-art estimate 45 +/-10 (dimensions.json chassis.triple_clamp_offset_est, refuted). The art reading most likely followed the front edge of the 46 mm tube (24 + 23 = 47) - merge hypothesis, not verified.",
+   "supersedes": {
+    "old": 45.0,
+    "tag": "estimated",
+    "entry": "dimensions.json#chassis.triple_clamp_offset_est"
+   },
+   "alt": [
+    {
+     "value": 24.0,
+     "source": {
+      "doc": "SMJ-26379",
+      "entry": "followup.json#chassis.triple_clamp_offset"
+     },
+     "note": "TACAN 2006 'stock triple clamp offset 24 mm ... could be off by a mm' (search extract)"
+    }
+   ]
+  },
+  "chassis.axle_lead": {
+   "value": 39.4035,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "fork_offset_total - clamp_offset = 63.40 - 24",
+    "inputs": [
+     "chassis.fork_offset_total",
+     "chassis.clamp_offset"
+    ]
+   },
+   "tol": 2.0,
+   "verified": false,
+   "formula": "fork_offset_total - clamp_offset = 63.40 - 24",
+   "inputs": [
+    "chassis.fork_offset_total",
+    "chassis.clamp_offset"
+   ],
+   "note": "Leading-axle fork: axle ahead of the fork-tube axis. Kept derived so that clamp offset + lead = the OEM-trail total exactly (G3b). Owner tapes: 37.75 (ThumperTalk 402662, re-read) and 39 (TACAN, search extract): residuals +1.65 / +0.40 mm.",
+   "sourceEntry": "followup.json#chassis.axle_lead_tt",
+   "alt": [
+    {
+     "value": 37.75,
+     "tag": "owner-measured",
+     "source": {
+      "doc": "TT-402662",
+      "entry": "followup.json#chassis.axle_lead_tt",
+      "verdict": "confirmed",
+      "quote": "'The stock XR axle is located about 37.75mm's in front of the forks (measured center-to-center)'"
+     }
+    },
+    {
+     "value": 39.0,
+     "tag": "owner-measured",
+     "source": {
+      "doc": "SMJ-26379",
+      "entry": "followup.json#chassis.axle_lead_tacan",
+      "verdict": "owner-measured (search extract, not re-read)"
+     }
+    }
+   ],
+   "supersedes": {
+    "old": 18.5,
+    "tag": "estimated",
+    "entry": "dimensions.json#chassis.axle_lead_est"
+   }
+  },
+  "chassis.fork_spacing": {
+   "value": 210.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "EST",
+    "note": "fork-tube centre-to-centre; not published. Sheet places the tube axes at z +/-0.105 (EST) for 46 mm tubes, 110 mm rear / 80 mm front tyre, 240 mm disc and caliper inside the left leg."
+   },
+   "tol": 20.0,
+   "verified": false
+  },
+  "chassis.head.bottom_y": {
+   "value": 0.9,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "bottom-clamp height on the steering axis, OM art x0.975 (dimensions.json chassis.steering_head_clamps_est)",
+    "entry": "dimensions.json#chassis.steering_head_clamps_est"
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "chassis.head.top_y": {
+   "value": 1.058,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "top-clamp height on the steering axis, OM art x0.975",
+    "entry": "dimensions.json#chassis.steering_head_clamps_est"
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "chassis.head.bottom": {
+   "value": [
+    1.111818,
+    0.9,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "DER",
+    "note": "x on the derived steering axis at the ILL bottom-clamp height",
+    "entry": "dimensions.json#chassis.steering_head_clamps_est"
+   },
+   "tol": [
+    0.0173,
+    0.03,
+    0.0
+   ],
+   "verified": false,
+   "formula": "x = axis_ground.x - y tan(caster); y = head.bottom_y",
+   "inputs": [
+    "chassis.head.axis_ground",
+    "chassis.head.bottom_y"
+   ],
+   "note": "On the axis by construction (exact in x for a given y); only the height is an illustration reading."
+  },
+  "chassis.head.top": {
+   "value": [
+    1.028573,
+    1.058,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "DER",
+    "note": "x on the derived steering axis at the ILL top-clamp height",
+    "entry": "dimensions.json#chassis.steering_head_clamps_est"
+   },
+   "tol": [
+    0.0173,
+    0.03,
+    0.0
+   ],
+   "verified": false,
+   "formula": "x = axis_ground.x - y tan(caster); y = head.top_y",
+   "inputs": [
+    "chassis.head.axis_ground",
+    "chassis.head.top_y"
+   ]
+  },
+  "chassis.swingarm.pivot": {
+   "value": [
+    0.512,
+    0.46,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": [
+    {
+     "doc": "OM-2007-ART",
+     "entry": "dimensions.json#chassis.swingarm_pivot_x",
+     "page": "56"
+    },
+    {
+     "doc": "OM-2007-ART",
+     "entry": "dimensions.json#chassis.swingarm_pivot_y",
+     "page": "56"
+    }
+   ],
+   "tol": [
+    0.025,
+    0.025,
+    0.0
+   ],
+   "verified": false,
+   "note": "= rear engine mount (M18 pivot bolt through frame, swingarm and crankcase). Mean of both OM views (516/468 raw on p.56, 509/477 raw on p.57), y x0.975."
+  },
+  "chassis.swingarm.length": {
+   "value": 0.5262,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "hypot(pivot.x - 0, pivot.y - R_rear) = hypot(512, 460 - 338.6)",
+    "inputs": [
+     "chassis.swingarm.pivot",
+     "chassis.axle.rear"
+    ]
+   },
+   "tol": 0.025,
+   "verified": false,
+   "formula": "hypot(pivot.x - 0, pivot.y - R_rear) = hypot(512, 460 - 338.6)",
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.axle.rear"
+   ],
+   "sourceEntry": "dimensions.json#chassis.swingarm_length_est"
+  },
+  "chassis.swingarm.angle_static_deg": {
+   "value": 13.34,
+   "unit": "deg",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "atan2(pivot.y - R_rear, pivot.x): axle below pivot (nose-up angle of the pivot-axle line), unladen",
+    "inputs": [
+     "chassis.swingarm.pivot",
+     "chassis.axle.rear"
+    ]
+   },
+   "tol": 3.0,
+   "verified": false,
+   "formula": "atan2(pivot.y - R_rear, pivot.x): axle below pivot (nose-up angle of the pivot-axle line), unladen",
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.axle.rear"
+   ]
+  },
+  "chassis.shock.eye_upper": {
+   "value": [
+    0.476,
+    0.7722,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "entry": "dimensions.json#rear.shock.eye_to_eye_est",
+    "note": "upper eye (frame), OM p.57 px (1953, 1259.5), callout \"rear suspension compression damping adjuster\""
+   },
+   "tol": [
+    0.025,
+    0.025,
+    0.0
+   ],
+   "verified": false,
+   "note": "M10 x 48 bolt, 44 N.m. Was [0.477, 0.790] (y not scaled x0.975)."
+  },
+  "chassis.shock.eye_lower": {
+   "value": [
+    0.378,
+    0.3461,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "entry": "dimensions.json#rear.shock.eye_to_eye_est",
+    "note": "lower eye (shock arm), OM p.57 px (2023.75, 1595), callout \"rear suspension rebound damping adjuster\""
+   },
+   "tol": [
+    0.025,
+    0.025,
+    0.0
+   ],
+   "verified": false,
+   "note": "M10 x 43.5 bolt, 44 N.m. Was [0.394, 0.372] (callout arrow tip, ~30 mm off). The two eyes are read on the same small region of one drawing, so their DISTANCE is better than the +/-25 mm absolute tol."
+  },
+  "chassis.shock.eye_to_eye": {
+   "value": 0.445,
+   "unit": "m",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "TEKNIK-XR650R",
+    "entry": "followup.json#rear.shock.eye_to_eye",
+    "verdict": "confirmed",
+    "quote": "Shock Length (Eye to Eye) 445 mm on all 8 year pages"
+   },
+   "tol": 0.003,
+   "verified": true,
+   "note": "Single aftermarket source for the KYB itself; Honda does not publish the length. Teknik gas pressure 145 psi matches OEM 981 kPa. Teknik notes a modified seal head can extend used shocks by 6 mm. Fully extended (topped-out) length. Spring installed length 236.5 (SM) fits inside it.",
+   "supersedes": {
+    "old": 0.43,
+    "tag": "estimated",
+    "entry": "dimensions.json#rear.shock.eye_to_eye_est"
+   },
+   "alt": [
+    {
+     "value": 0.442,
+     "source": {
+      "doc": "OHLINS-MI",
+      "entry": "followup.json#rear.shock.eye_to_eye"
+     },
+     "note": "Ohlins HO086/HO286 bolt-in replacement ('fit in the same way as the original unit'), not the KYB itself"
+    }
+   ]
+  },
+  "chassis.shock.mount_distance": {
+   "value": 0.4372,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "|eye_upper - eye_lower| (unladen, as drawn)",
+    "inputs": [
+     "chassis.shock.eye_upper",
+     "chassis.shock.eye_lower"
+    ]
+   },
+   "tol": 0.012,
+   "verified": false,
+   "formula": "|eye_upper - eye_lower| (unladen, as drawn)",
+   "inputs": [
+    "chassis.shock.eye_upper",
+    "chassis.shock.eye_lower"
+   ],
+   "note": "Eye-centre distance of the modelled (unladen, bike on its wheels) state. Must be <= the extended shock length and leave a small free-sag compression; see shock.static_compression."
+  },
+  "engine.cyl_tilt_deg": {
+   "value": 13,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.cylinder_incline",
+    "page": "1-4",
+    "note": "forward from vertical (SM 1-4 \"single cylinder inclined 13 deg\")"
+   },
+   "tol": 0.2,
+   "verified": true
+  },
+  "engine.cyl_axis": {
+   "value": [
+    0.224951,
+    0.97437,
+    0.0
+   ],
+   "unit": "unit",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "(sin 13, cos 13, 0): crank -> head",
+    "inputs": [
+     "engine.cyl_tilt_deg"
+    ]
+   },
+   "tol": 0.0,
+   "verified": true,
+   "formula": "(sin 13, cos 13, 0): crank -> head",
+   "inputs": [
+    "engine.cyl_tilt_deg"
+   ]
+  },
+  "engine.crank_centre": {
+   "value": [
+    0.76,
+    0.445,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "entry": "dimensions.json#engine.crank_centre_est",
+    "page": "57",
+    "note": "E2 corrected (was 0.667, 0.531 = clutch cover). Alternator-cover centre on OM p.57 (LEFT side), circle fit, y x0.975. The 13 deg axis through it bisects the drawn cylinder block."
+   },
+   "tol": [
+    0.03,
+    0.03,
+    0.0
+   ],
+   "verified": false,
+   "erratum": "E2"
+  },
+  "drive.countershaft_ill": {
+   "value": [
+    0.594,
+    0.475,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "entry": "dimensions.json#drive.countershaft_centre_est",
+    "page": "57",
+    "note": "drive-sprocket hub circle fit on OM p.57 (LEFT side)"
+   },
+   "tol": [
+    0.03,
+    0.03,
+    0.0
+   ],
+   "verified": false
+  },
+  "rider.seat_low_point": {
+   "value": [
+    0.515,
+    0.9347,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": [
+    {
+     "doc": "OM-2007-ART",
+     "note": "x of the lowest seat point, ILL (MODELING-SHEET 3)"
+    },
+    {
+     "doc": "HN-2004-SPEC",
+     "entry": "dimensions.json#vehicle.seat_height_us",
+     "note": "y = OEM seat height 36.8 in (US press)"
+    }
+   ],
+   "tol": [
+    0.03,
+    0.0013,
+    0.0
+   ],
+   "verified": false,
+   "note": "ED/DK/U seat height 0.939. Seat surface, not the hip joint."
+  },
+  "rider.h_point": {
+   "value": [
+    0.56,
+    1.02,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "EST",
+    "note": "rider hip joint for a seated 50th-percentile rider: about 45 mm behind and 85 mm above the uncompressed seat low point (foam compression ~ 20 mm, hip joint ~ 100 mm above the compressed surface). No source."
+   },
+   "tol": [
+    0.05,
+    0.03,
+    0.0
+   ],
+   "verified": false
+  },
+  "rider.footpeg": {
+   "value": [
+    0.578,
+    0.411,
+    0.18
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "RIGHT footpeg centre: y = OEM footpeg height 411 (SM 1-4); x ILL (MODELING-SHEET 3); z estimated (not published; frame width at the pegs + peg length). Mirror z for the left peg.",
+    "entry": "dimensions.json#vehicle.footpeg_height"
+   },
+   "tol": [
+    0.03,
+    0.001,
+    0.03
+   ],
+   "verified": false
+  },
+  "rider.grip": {
+   "value": [
+    0.915,
+    1.177,
+    0.4
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "entry": "dimensions.json#rider.grip_end_est",
+    "page": "56",
+    "note": "RIGHT grip outer end; x/y from both OM views (bar-end circle), z = half the estimated bar width 0.80"
+   },
+   "tol": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "verified": false,
+   "note": "Handguard tips are at z = +/-0.4125 (OEM overall width 825) and the bar/handguard top at y = 1.240 (OEM overall height), so the bar end must sit inside those."
+  },
+  "rider.handguard_tip": {
+   "value": [
+    0.93,
+    1.2,
+    0.4125
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": [
+    {
+     "doc": "SM-2000-ED",
+     "entry": "dimensions.json#vehicle.overall_width",
+     "page": "1-4",
+     "note": "z = 825 / 2 (OEM)"
+    },
+    {
+     "doc": "OM-2007-ART",
+     "note": "x/y near the bar end"
+    }
+   ],
+   "tol": [
+    0.04,
+    0.04,
+    0.001
+   ],
+   "verified": false
+  },
+  "lights.headlight": {
+   "value": [
+    1.11,
+    1.108,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "entry": "dimensions.json#electrical.front_plate_headlight_centre_est",
+    "page": "57",
+    "note": "US front number plate with 12 V 35 W headlight; ED/DK/U use the F-1-1 headlight case at a similar spot"
+   },
+   "tol": [
+    0.04,
+    0.04,
+    0.0
+   ],
+   "verified": false
+  },
+  "lights.tail": {
+   "value": [
+    -0.34,
+    0.92,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "tail light under the rear fender near its tip (fender tip at x -0.373 derived / -0.386 ILL, y ~0.95). The 2007 OM art shows no lamp; fiche F-22/F-23-1 mount it on the fender. US 3.4 W, ED 21/5 W."
+   },
+   "tol": [
+    0.05,
+    0.05,
+    0.0
+   ],
+   "verified": false
+  },
+  "exhaust.outlet": {
+   "value": [
+    -0.198,
+    0.89,
+    0.15
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "spark-arrester end cap: p.56 (-191, 918) raw, p.57 (-204, 909) raw, mean, y x0.975; z estimated (muffler on the RIGHT, under the R side cover)"
+   },
+   "tol": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "verified": false,
+   "side": "R"
+  },
+  "bodywork.fuel_cap_top": {
+   "value": [
+    0.871,
+    1.101,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "fuel cap dome on both OM views, mean, y x0.975",
+    "entry": "dimensions.json#bodywork.fuel_cap_top_est"
+   },
+   "tol": [
+    0.03,
+    0.03,
+    0.0
+   ],
+   "verified": false
+  },
+  "bodywork.front_tyre_front": {
+   "value": [
+    1.8217,
+    0.3467,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "front axle x + R_front",
+    "inputs": [
+     "chassis.axle.front",
+     "wheel.front.radius"
+    ]
+   },
+   "tol": [
+    0.0035,
+    0.0035,
+    0.0
+   ],
+   "verified": false,
+   "formula": "front axle x + R_front",
+   "inputs": [
+    "chassis.axle.front",
+    "wheel.front.radius"
+   ]
+  },
+  "bodywork.rear_fender_tip": {
+   "value": [
+    -0.3733,
+    0.95,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "x = -(length - wheelbase - R_front) = -(2195 - 1475 - 346.7); y ILL (0.96-0.973 raw)",
+    "inputs": [
+     "vehicle.length",
+     "vehicle.wheelbase",
+     "wheel.front.radius"
+    ]
+   },
+   "tol": [
+    0.004,
+    0.03,
+    0.0
+   ],
+   "verified": false,
+   "formula": "x = -(length - wheelbase - R_front) = -(2195 - 1475 - 346.7); y ILL (0.96-0.973 raw)",
+   "inputs": [
+    "vehicle.length",
+    "vehicle.wheelbase",
+    "wheel.front.radius"
+   ],
+   "note": "Rearmost point (US short fender). ILL reads -0.387 (p.56) / -0.386 (p.57): residual ~13 mm.",
+   "sourceEntry": "dimensions.json#vehicle.rear_overhang_us"
+  },
+  "layout.side.chain": {
+   "value": "L",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.chain",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": -1,
+   "erratum": "E1"
+  },
+  "layout.side.sprocket_front": {
+   "value": "L",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.sprocket_front",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": -1,
+   "erratum": "E1"
+  },
+  "layout.side.sprocket_rear": {
+   "value": "L",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.sprocket_rear",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": -1,
+   "erratum": "E1"
+  },
+  "layout.side.disc_front": {
+   "value": "L",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.disc_front",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": -1,
+   "erratum": "E1"
+  },
+  "layout.side.caliper_front": {
+   "value": "L",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.caliper_front",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": -1,
+   "erratum": "E1"
+  },
+  "layout.side.disc_rear": {
+   "value": "R",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.disc_rear",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": 1,
+   "erratum": "E1"
+  },
+  "layout.side.caliper_rear": {
+   "value": "R",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.caliper_rear",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": 1,
+   "erratum": "E1"
+  },
+  "layout.side.brake_pedal": {
+   "value": "R",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.brake_pedal",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": 1,
+   "erratum": "E1"
+  },
+  "layout.side.rear_master_cyl": {
+   "value": "R",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.rear_master_cyl",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": 1,
+   "erratum": "E1"
+  },
+  "layout.side.exhaust": {
+   "value": "R",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.exhaust",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": 1,
+   "erratum": "E1"
+  },
+  "layout.side.oil_filter": {
+   "value": "R",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.oil_filter",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": 1,
+   "erratum": "E1"
+  },
+  "layout.side.alternator": {
+   "value": "L",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.alternator",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": -1,
+   "erratum": "E1"
+  },
+  "layout.side.clutch_cover": {
+   "value": "R",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.clutch_cover",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": 1,
+   "erratum": "E1"
+  },
+  "layout.side.coolant_reserve": {
+   "value": "L",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.coolant_reserve",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": -1,
+   "erratum": "E1"
+  },
+  "layout.side.shift_lever": {
+   "value": "L",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.shift_lever",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": -1,
+   "erratum": "E1"
+  },
+  "layout.side.kickstarter": {
+   "value": "R",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#layout.side.kickstarter",
+    "page": "56"
+   },
+   "verified": true,
+   "zSign": 1,
+   "erratum": "E1"
+  },
+  "drive.countershaft": {
+   "value": [
+    0.6054,
+    0.4776,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "rear axle + unit(countershaft_ill - rear axle) x C, C = drive.chain.centre_distance = 621.1 mm",
+    "inputs": [
+     "chassis.axle.rear",
+     "drive.countershaft_ill",
+     "drive.chain.centre_distance"
+    ]
+   },
+   "tol": [
+    0.03,
+    0.03,
+    0.0
+   ],
+   "verified": false,
+   "formula": "rear axle + unit(countershaft_ill - rear axle) x C, C = drive.chain.centre_distance = 621.1 mm",
+   "inputs": [
+    "chassis.axle.rear",
+    "drive.countershaft_ill",
+    "drive.chain.centre_distance"
+   ],
+   "note": "Shaft axis (z = 0; the sprocket plane is drive.chain.line_z). The ILL reading is 609 mm from the axle; 110 links on 14/48 T need 621 mm at the published wheelbase, so the point is moved +12 mm along the same line (inside the +/-30 mm ILL tolerance) so that check D2 holds."
+  }
+ },
+ "gaps": [],
+ "hardPointSet": [
+  "vehicle.wheelbase",
+  "vehicle.length",
+  "vehicle.width",
+  "vehicle.height",
+  "chassis.caster_deg",
+  "chassis.trail",
+  "chassis.fork_offset_total",
+  "chassis.clamp_offset",
+  "chassis.fork_spacing",
+  "chassis.head.top",
+  "chassis.head.bottom",
+  "chassis.swingarm.pivot",
+  "chassis.swingarm.length",
+  "chassis.shock.eye_upper",
+  "chassis.shock.eye_lower",
+  "chassis.shock.eye_to_eye",
+  "engine.crank_centre",
+  "engine.cyl_tilt_deg",
+  "engine.bore",
+  "engine.stroke",
+  "engine.rod_cc",
+  "drive.countershaft",
+  "drive.sprocket.front.teeth",
+  "drive.sprocket.rear.teeth",
+  "drive.chain.pitch",
+  "drive.chain.links",
+  "wheel.front.tyre.od",
+  "wheel.rear.tyre.od",
+  "wheel.front.rim.bead_seat_dia",
+  "wheel.front.rim.width",
+  "wheel.front.spokes",
+  "wheel.front.hub_to_rim_offset",
+  "wheel.rear.rim.bead_seat_dia",
+  "wheel.rear.rim.width",
+  "wheel.rear.spokes",
+  "wheel.rear.hub_to_rim_offset",
+  "brake.front.disc.od",
+  "brake.front.disc.id",
+  "brake.front.disc.thk",
+  "brake.front.disc.bolts",
+  "brake.front.disc.bolt_pcd",
+  "brake.rear.disc.od",
+  "brake.rear.disc.id",
+  "brake.rear.disc.thk",
+  "brake.rear.disc.bolts",
+  "brake.rear.disc.bolt_pcd",
+  "rider.seat_low_point",
+  "rider.footpeg",
+  "rider.grip",
+  "layout.side.chain",
+  "layout.side.disc_front",
+  "layout.side.disc_rear",
+  "layout.side.exhaust"
+ ],
+ "crossChecks": "see validate_params.py output (residuals vs published trail/wheelbase)"
+}

@@ -1,0 +1,226 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "intake_fuel",
+  "title": "Carburettor, air box, fuel tank, fuel cock",
+  "fiche": [
+   "FIG.130A",
+   "FIG.155A",
+   "FIG.420A",
+   "FIG.421A"
+  ],
+  "units": "mm unless stated",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "carb.bore": {
+   "value": 40.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-32",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-32",
+    "ids": [
+     "dim:fuel.carburetor.bore"
+    ]
+   },
+   "verified": true,
+   "partNo": "13200-32E31 CARBURETOR ASSY (Mikuni BST40SS CV)"
+  },
+  "carb.type": {
+   "value": "Mikuni BST40SS (CV)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)",
+    "item": "Carburetor type",
+    "ids": [
+     "sd:fuel_system_carburetor/0"
+    ]
+   },
+   "verified": true
+  },
+  "carb.float_height": {
+   "value": 14.7,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-32",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-32; +/-1.0",
+    "ids": [
+     "dim:fuel.carburetor.float_height"
+    ]
+   },
+   "verified": true,
+   "min": 13.7,
+   "max": 15.7
+  },
+  "carb.position": {
+   "value": [
+    0.7,
+    0.68,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "behind the cylinder, under the tank/seat join; hidden by side cover on the photo; fit in stage 0.6 (SM 7-17 hose routing p218)",
+    "ids": []
+   },
+   "tol": 0.04,
+   "verified": false
+  },
+  "carb.body_envelope": {
+   "value": [
+    130,
+    110,
+    150
+   ],
+   "unit": "mm (L x W x H)",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "BST40 envelope incl. diaphragm top; typical, no source",
+    "ids": []
+   },
+   "tol": 20,
+   "verified": false
+  },
+  "airbox.envelope_x": {
+   "value": [
+    0.3,
+    0.65
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "under seat behind carb (CLEANER ASSY 13700-32E00); hidden by side covers",
+    "ids": []
+   },
+   "tol": 0.05,
+   "verified": false
+  },
+  "fuel.tank.capacity": {
+   "value": 13.0,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-8",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-8; California 12.0 L",
+    "ids": [
+     "dim:fuel.tank_capacity"
+    ]
+   },
+   "verified": true,
+   "note": "12.0 L California E-33; BR2026 lists 12.0 L for all US 2026"
+  },
+  "fuel.tank.reserve": {
+   "value": 3.0,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-8",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-8",
+    "ids": [
+     "dim:fuel.tank_reserve"
+    ]
+   },
+   "verified": true
+  },
+  "fuel.tank.cap_top": {
+   "value": [
+    0.826,
+    1.067,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.tank_cap_top.estimated"
+    ]
+   },
+   "tol": 0.015,
+   "verified": false
+  },
+  "fuel.tank.span_x": {
+   "value": [
+    0.77,
+    1.05
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "note": "E-photo",
+    "ids": []
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "fuel.tank.width": {
+   "value": 0.33,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "width not documented; must hold 13 L over x 0.77-1.05 with the backbone tunnel; fit to front/top views (_3d-references ortho)",
+    "ids": []
+   },
+   "tol": 0.04,
+   "verified": false
+  },
+  "fuel.tank.mount_clamp": {
+   "value": 248.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "426",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.420A FUEL TANK ref 14 'CLAMP (L:248)', archive.org all-manuals PDF p.426",
+    "ids": [
+     "dim:cat.420A.14.clamp.length"
+    ]
+   },
+   "verified": true
+  },
+  "fuel.cock_hose": {
+   "value": [
+    7.0,
+    11.0,
+    160.0
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "427",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.421A FUEL COCK ref 5 'HOSE (7X11X160)', archive.org all-manuals PDF p.427",
+    "ids": [
+     "dim:cat.421A.5.hose.dims_axbxc"
+    ]
+   },
+   "verified": true,
+   "note": "ID x OD x L"
+  }
+ }
+}

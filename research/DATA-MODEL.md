@@ -1,0 +1,606 @@
+# Thumper Garage configurator: data model
+
+This data model links the OEM parts catalogue to the 3D nodes and to the configurator choices. Each catalogue row carries an assembly, ref no., part no., quantity and colour. The configurator choices are colour schemes, wheels and part swaps.
+
+Written by the `synthesize` task on 2026-12-16. It builds on:
+- `_methodology/REPORT.md` §6: catalogue schema sketch and node-naming rules;
+- the five bike folders' `parts.json`, `colours.json` and `dimensions.json`;
+- the `BikeModel` contract in `src/core/bike-model.js` and `ARCHITECTURE.md`.
+
+Nothing in `src/` was changed. File locations under `src/` and `tools/` below are proposals for their owners.
+
+---
+
+## 1. Principles
+
+1. **The OEM catalogue is the single source of truth for part identity.** The source data is the dealer fiche reproduction of the Honda, Yamaha or Suzuki parts book. A 3D node exists because a catalogue row exists, or because it is on an explicit allowlist: rig pivots, helpers and runtime-generated geometry.
+2. **The parameter tables are the single source of truth for numbers.** Every dimension a generator uses comes from a `{v, unit, src, tag}` record. The tags are `oem-manual | oem-brochure | aftermarket-spec | owner-measured | derived | estimated`. No bare numbers live in generator code.
+3. **Colour is already in the part number.** The makers encode it as a suffix:
+   - Honda: `-ZA`, `-ZB`, … plus `*R134*` in the name;
+   - Yamaha: the last two characters, e.g. `-FH` = Fire Red;
+   - Suzuki: a 3-character suffix, e.g. `-YPT`, `-019`.
+
+   An OEM colour scheme is therefore *a choice among alternative part numbers at the same ref*, plus a material per colour code. This keeps the configurator's BOM output OEM-correct: choosing "1988 white/red" gives the real part numbers.
+4. **The geometry stays stable and the variants are data.** Colour changes are `KHR_materials_variants`; part swaps are alternative nodes under the same rig socket; market or year differences are applicability filters on catalogue items.
+5. **IDs are plain snake_case** (`^[a-z][a-z0-9_]*$`), because three.js strips `: . / [ ]` from node names (methodology §6.4). The same id is used for the GLB node name, the `addPart({id})` and the JSON `node` reference.
+
+## 2. Entities
+
+```
+Bike ─┬─ Source[]                       (documents: URL, local path, nature)
+      ├─ Variant[]                      (model code / year / market / serial range = applicability context)
+      ├─ Assembly[] ── Item[]           (fiche diagram → catalogue rows: ref, partNo, qty, colour, applicability)
+      │                 └─ binding → Node[] (3D node ids, instancing, modelled status, side, rig parent)
+      ├─ AlternativeGroup[]             (items sharing assembly+ref: colour / market / year alternatives)
+      ├─ ParamTable[] (per assembly)    (sourced dimensions used by generators and checks)
+      ├─ ColourCode[]                   (maker code → name, finish, approx sRGB, material preset)
+      ├─ PaintSlot[]                    (runtime material groups for the free colour picker)
+      ├─ ColourScheme[]                 (OEM scheme = picks among AlternativeGroups + colour per slot + decal set)
+      └─ OptionSlot[] ── Choice[]       (wheels, exhaust, seat, lighting kit, gearing … node swaps / filters / param overrides)
+
+Configuration (runtime state) = { bike, variant, scheme, options{slot: choice}, customColours{slot: hex} }
+   → resolve() → visible nodes + material per node + parameter overrides + BOM (partNo × qty)
+```
+
+### 2.1 Identifier rules
+
+| Thing | Format | Example |
+|---|---|---|
+| Bike id | as in `src/bikes/registry.js` | `xr650r`, `xr650l`, `xt600`, `dr650se`, `nx650` |
+| Assembly id | `a_` + normalised fiche code + `_` + slug of the title | `a_f13_rear_wheel` (Honda "F-13" or "F 13"), `a_0028_rear_wheel` (Yamaha "2KF-EUR87-0028"), `a_550a_rear_wheel` (Suzuki "FIG.550A"), `a_f1400_rear_wheel` (Honda cmsnl "F__1400") |
+| Item id | `<assemblyId>__r<ref>` + `_<alt>` when the same ref has several part numbers | `a_0018_frame__r01_fh`, `a_0018_frame__r01_uj` |
+| Node id (= GLB node name = `addPart` id) | semantic snake_case, unique per bike; side suffix `_l` / `_r`; index `_1.._n` for qty > 1 | `rim_front`, `disc_front`, `disc_bolt_front_3`, `fork_slider_l`, `footpeg_r` |
+| Param key | dotted path in JSON only, never in node names | `wheel.front.rim.bead_seat_dia` |
+| Colour code | the maker's code with a hyphen | `R-134`, `NH-196`, `NH-146M` (Honda); `Y-0036` / suffix `FH` (Yamaha); `S-YPT`, `S-019` (Suzuki) |
+| Scheme id | `<years>_<market>_<shortname>` | `1988_eu_white_firered`, `1991_m_eu_white_blue` |
+
+Normalise Honda colour codes: research files mix `R134`, `R-134` and `*R134*`. The canonical form is `R-134`, and a `rawCode` field keeps the original.
+
+## 3. Files (proposed)
+
+| File | Owner / generator | Content |
+|---|---|---|
+| `src/data/catalog/<bike>.catalog.json` | generated by `tools/asset-pipeline/build_catalog.py` from `research/<bike>/parts.json` + `colours.json` + `SOURCES.md` + a hand-edited `bindings.<bike>.json` | the schema in §9: everything the configurator and inspector need |
+| `research/<bike>/data/<assembly>.json` → copied to `tools/asset-pipeline/params/<bike>/` | params agent | parameter tables (§4.6), extracted from `dimensions.json` / `service-data.json` by key mapping |
+| `tools/asset-pipeline/bindings/<bike>.json` | bike modeller | item → node bindings and modelled status. It is kept separate so that re-scraping the catalogue never overwrites modelling decisions. |
+| GLB node `extras` | Blender export | minimal back-reference only (§6) |
+
+## 4. Entity details
+
+### 4.1 Source
+`{ id, title, edition, lang, pages, url, localPath, nature }`. `nature` is one of:
+`oem-manual | oem-brochure | dealer-fiche | manual-archive | archive.org | aftermarket-spec | owner-measured | secondary`.
+
+Every `src` in items, parameters and colours points to a `Source.id` plus a page or locator, e.g. `{ "doc": "SM-2000-ED", "page": "1-11" }`. Seed the source lists from `INDEX.md` §3-7.
+
+### 4.2 Variant (applicability context)
+A variant is one concrete bike the configurator can show:
+```json
+{ "id": "xt600_2kf_uk_1988", "label": "XT600 2KF UK 1988-89", "modelCode": "2KF",
+  "years": [1988, 1989], "markets": ["UK", "EUR"], "frameSerial": ["2KF-000101", null],
+  "engineType": "C", "colourType": "B", "defaultScheme": "1988_eu_white_firered" }
+```
+Items carry an `applicability` object with the same keys (`years`, `markets`, `frameSerial`, `engineSerial`, `engineType`, `colourType`). An item applies to a variant when every key present on the item intersects with the variant's value.
+
+The research data already contains the applicability information:
+
+| Bike | Where it is now | Typical variants |
+|---|---|---|
+| xr650r | `years` strings ("2000-2006"), market codes in assembly codes (`F-1-1` = DK/ED/U, `F-24-1` = U only); `fiche/VARIANTS.md` | US/CA 2000-07 (no lights, 14/48), ED (lights, 35/35 W), U (turn signals, 15/41), California AC (air-suction valve E-18) |
+| xr650l | `years` arrays; separate 1993-2000 and 2001-2006 catalogues; AC parts flagged | 49-state vs California (EVAP F31, PAIR) |
+| xt600 | `appliesToTargetBike`, `engineType`, `colourVariants`; market-only assemblies 0043-0050 | colour types A/B/C; engine TYPE A,B vs C; UK, Denmark/Norway, Sweden; 1989 (2WJ2/3PW1) |
+| dr650se | `years` arrays with model codes (K6, K7-L0, M0, M1); `subOf`; refs `15-1/15-2` alternatives | per model year (colour), California (12 L), low-seat kit, long-fender markets |
+| nx650 | `years` strings; `laterYearPartNumbers` 1989-1999; US vs England catalogues | 1988-89 J/K EU, 1988-89 USA (rear drum), 1990 L / 1991 M (white/blue, 16 L tank, MW2 parts), 1992-94 |
+
+### 4.3 Assembly
+`{ id, ficheCode, title, group, diagram, diagramAlt[], sourceUrl, catalogue, marketScope, items[] }`
+- `group` is a `GROUPS` key from `bike-model.js`:
+  `frame | engine | drivetrain | fuel | exhaust | cooling | electrical | front | rear | wheels | brakes | controls | bodywork | hardware`.
+- An assembly can mix groups. For example, a Honda "REAR WHEEL" fiche contains the rim (`wheels`), the disc (`brakes`) and the sprocket (`drivetrain`). So `group` on the assembly is only a default; it can be overridden per item.
+
+Default fiche → group mapping, by title keyword: HEAD, CYLINDER, CAMSHAFT, VALVE, PISTON, CRANK, BALANCER, CRANKCASE, COVER → `engine`; CLUTCH, TRANSMISSION, SHIFT, KICK, STARTER → `drivetrain`; CARBURETOR, AIR CLEANER, FUEL, INTAKE → `fuel`; EXHAUST, MUFFLER → `exhaust`; RADIATOR, WATER PUMP, OIL PUMP, OIL COOLER, OIL TANK → `cooling`; HEADLIGHT, METER, HARNESS, BATTERY, TAILLIGHT, WINKER, GENERATOR, ALTERNATOR, IGNITION → `electrical`; FORK, STEERING, HANDLE → `front`; SWINGARM, REAR ARM, CUSHION, SHOCK → `rear`; WHEEL → `wheels`; CALIPER, MASTER CYL → `brakes`; LEVER, SWITCH, PEDAL, STEP, STAND, FOOTREST → `controls`; TANK (fuel tank shell), SEAT, FENDER, COVER (side), COWL, STRIPE, LABEL → `bodywork`; FRAME → `frame`.
+
+### 4.4 Item (catalogue row)
+| Field | Meaning | Source in research files |
+|---|---|---|
+| `id` | §2.1 | generated |
+| `ref` | callout number on the diagram, as printed ("1", "15-1", "01") | `ref` |
+| `partNo` | OEM part number as printed, with dashes | `partNo` (xr650l also has `partNoRaw`) |
+| `partNoBase` | number without colour suffix | derived (§4.5) |
+| `colourSuffix`, `colourCode` | suffix and normalised code | xr650r `colour` "R134 Fighting Red"; nx650 `colour.code`/`suffix`; dr650se `colour.code`; xt600 `colour` name + suffix; xr650l colour-table rows |
+| `oemName` | catalogue description (abbreviated as printed) | `name` |
+| `qty` / `qtyAR` | integer, or `qtyAR: true` for "as required" | `qty` (null on 23 xr650r and 57 xr650l rows) |
+| `componentOf` | item id of the ASSY that this row is a component of (Suzuki dot-prefix rows, Honda "COMP." breakdowns) | dr650se `subOf`; otherwise null |
+| `kitOf` | item id of the kit when the row repeats a part listed elsewhere (gasket kits EOP-1/2, FIG.101A, spoke sets) | derived; used to avoid counting a part twice |
+| `isStandardPart` | standard hardware: Honda/Yamaha 9xxxx, Suzuki 09xxx | derived |
+| `stdSpec` | parsed size: `{kind: "bolt-flange", d: 8, L: 20, pitch: 1.25}`, `{kind: "bearing", designation: "6003", d: 17, D: 35, B: 10}`, `{kind: "oil-seal", d: 23, D: 35, B: 6}` | parsed from the name ("BOLT (8X20)", "OIL SEAL (23X35X6)") or from the dimensions files (`cat.*`, `partsbook.*`) |
+| `applicability` | §4.2 | `years`, `notes`, market codes |
+| `supersededBy` | newer part number | xt600 `supersededBy`, notes |
+| `verified` | from the verification passes | `verified`, `verification*` |
+| `binding` | §4.7 | hand-edited bindings file |
+
+### 4.5 Colour code and alternatives
+
+**Colour-suffix rules** (for `partNoBase` / `colourSuffix`):
+
+| Maker | Pattern | Example |
+|---|---|---|
+| Honda | `NNNNN-XXX-NNN` + optional 2-letter suffix `Z[A-Z]` (or `YA`…); the code is in the name `*R134*` | `61301-KCY-650ZD` "CASE, HEADLIGHT *R134*" |
+| Yamaha | `XXX-NNNNN-NN-SS`; the last group `SS` is the colour (`00` = none) | `2KF-21110-00-FH` FIRE RED; `-UJ` RADICAL WHITE; `-98` low-gloss black hub; `-33` black |
+| Suzuki | `NNNNN-NNXNN-SSS`; a 3-character suffix | `41100-32E50-YPT` MET. THUNDER GRAY NO.2; `41930-32E00-019` SOLID BLACK |
+
+A **ColourCode** record:
+`{ code, rawCodes[], maker, name, nameSource, finish, approxHex, hexSource, material }`
+- `finish`: `gloss | metallic | pearl | candy | semi-gloss | matte | anodised | chrome | natural-alloy | black-zinc | rubber | vinyl-grain | clear`.
+- `hexSource` has the same tags as parameters. Every hex in the research is `estimated`, because **no OEM RGB was found for any bike**.
+- `material` is a PBR preset: `{ baseColor, metalness, roughness, clearcoat, clearcoatRoughness }`. Metallic, pearl and candy finishes map to clearcoat 1.0 over a metallic base, as in methodology §3.4.
+
+**AlternativeGroup.** All items in one assembly with the same `ref` and different `partNo`. It holds `{ id: "<assemblyId>__r<ref>", members: [itemIds], axis: "colour" | "market" | "year" | "engineType" | "supersession" }`. Examples from the research data:
+- `xt600` 0018 ref 01: frame `-FH` (Fire Red, colour types W and YB) vs `-UJ`;
+- `nx650` F__0300 ref 11: grip `-ZA` (R-134) vs `-ZB` (NH-1);
+- `dr650se` 530A refs 15-1 / 15-2: 20 g vs 30 g balance weights, a non-colour alternative.
+
+### 4.6 Parameter table
+Use the methodology format §7.1, one file per assembly, keyed by a **canonical key vocabulary** that every bike shares. The research files use different key styles: `front.brake.disc_od`, `brakes.front.disc_od` and `brake.front.disc.od` all occur. A small mapping table (`tools/asset-pipeline/params/keymap.<bike>.json`) maps those to canonical keys, so one wheel generator can serve all five bikes.
+
+```json
+{ "wheel.front.rim.bead_seat_dia": { "v": 533.4, "unit": "mm", "src": {"doc":"derived","note":"21 in rim"}, "tag": "derived" },
+  "brake.front.disc.od":            { "v": 290, "unit": "mm", "src": {"doc":"BR2026","page":"spec"}, "tag": "oem-brochure", "verified": true },
+  "brake.front.disc.thk":           { "v": 4.0, "min": 3.5, "unit": "mm", "src": {"doc":"SM96-09","page":"7-34"}, "tag": "oem-manual" },
+  "brake.front.disc.bolt_pcd":      { "v": 142, "unit": "mm", "src": {"url":"(Stopp DBFSDR696)"}, "tag": "aftermarket-spec" },
+  "chassis.swingarm.pivot":         { "v": [0.529, 0.441, 0], "unit": "m", "tag": "estimated", "tol": 0.015, "src": {"doc":"BR2026","note":"photo-scaled"} } }
+```
+
+Rules:
+- Use the standard (new) value. The service limit goes in `min` or `max`, as metadata.
+- Ranges such as "26.900-26.950" become `{min, max, v: midpoint}`.
+- `tol` is mandatory for `estimated`. It drives the acceptance thresholds in `MODELING-PLAN.md`.
+
+Minimum canonical keys per bike (the hard-point set every generator needs):
+- `vehicle.wheelbase`, `vehicle.length`, `vehicle.width`, `vehicle.height`
+- `chassis.caster_deg`, `chassis.trail`, `chassis.fork_offset_total`, `chassis.clamp_offset`, `chassis.fork_spacing`
+- `chassis.head.top`, `chassis.head.bottom`
+- `chassis.swingarm.pivot`, `chassis.swingarm.length`
+- `chassis.shock.eye_upper`, `chassis.shock.eye_lower`, `chassis.shock.eye_to_eye`
+- `engine.crank_centre`, `engine.cyl_tilt_deg`, `engine.bore`, `engine.stroke`, `engine.rod_cc`
+- `drive.countershaft`, `drive.sprocket.front.teeth`, `drive.sprocket.rear.teeth`, `drive.chain.pitch`, `drive.chain.links`
+- `wheel.front.tyre.od`, `wheel.rear.tyre.od`, `wheel.*.rim.bead_seat_dia`, `wheel.*.rim.width`, `wheel.*.spokes`, `wheel.*.hub_to_rim_offset`
+- `brake.*.disc.od`, `brake.*.disc.id`, `brake.*.disc.thk`, `brake.*.disc.bolts`, `brake.*.disc.bolt_pcd`
+- `rider.seat_low_point`, `rider.footpeg`, `rider.grip`
+- `layout.side.chain`, `layout.side.disc_front`, `layout.side.disc_rear`, `layout.side.exhaust`
+
+### 4.7 Node binding (item → 3D)
+```json
+{ "binding": {
+  "nodes": ["disc_bolt_front_1", "disc_bolt_front_2", "disc_bolt_front_3", "disc_bolt_front_4", "disc_bolt_front_5", "disc_bolt_front_6"],
+  "instancing": { "mesh": "std_bolt_flange_m8x20", "count": 6 },
+  "modelled": "full",
+  "lod": "detail",
+  "side": "L",
+  "rigParent": "frontWheel",
+  "params": "a_530a_front_wheel",
+  "paintSlot": null,
+  "explode": [0, 0, -0.12], "explodeDelay": 0.6
+} }
+```
+
+`modelled` takes one of these values:
+
+| Value | Meaning |
+|---|---|
+| `full` | dimension-driven geometry |
+| `simplified` | correct envelope, details omitted |
+| `texture` | decals, labels and stripes: a UV decal atlas, not geometry |
+| `hidden` | modelled, but only visible in explode or x-ray (internals, e.g. bearings) |
+| `runtime` | generated in JS at load time (spokes, chain links, cables) |
+| `not-modelled` | gaskets inside kits, fluids, tools, packaging; needs a `reason` |
+| `alias` | the same physical part is already bound by another item (kit duplicates) |
+
+Further rules:
+- **Cardinality.** One item with qty n maps to n node ids, or to one `instancing` record with `count: n`. A "SET" or "ASSY" item, such as SPOKE SET (36) or TANK SET, maps to a parent node whose children are the physical pieces. Several items can share a parent node (`componentOf`).
+- **Fit to the `BikeModel` contract.** Each bound node becomes exactly one `model.addPart({ id: node, name, group, object, parent: rigParent, explode, explodeDelay, info })`.
+  - `info.spec` is filled from the item's `oemName`, `partNo` and key parameters.
+  - Rig nodes (`steer`, `forkSlider`, `frontWheel`, `swingarm`, `rearWheel`, `engine`, `crank`, `piston`, `conrod`, `cams[]`, valves) are never items. They are on the allowlist.
+
+### 4.8 Paint slots (free colour picker)
+Paint slots are shared material ids for the runtime colour picker (methodology §8): `paint_body` (tank, fenders, shrouds, side covers), `paint_frame`, `paint_swingarm`, `rim`, `hub`, `seat`, `plastic_trim`, `fork_boot`, `engine_finish`, `exhaust_finish`.
+
+Each bound node declares at most one slot. Free colour picking sets `material.color` on the slot's shared material. It does not change the BOM, and it marks the configuration as "custom (non-OEM)".
+
+### 4.9 Colour scheme (OEM)
+```json
+{ "id": "1988_eu_white_firered", "label": "1988-89 White / Fire Red (colour type B, 0036 WHITE)",
+  "variantFilter": { "modelCode": "2KF", "colourType": "B" },
+  "picks": { "a_0018_frame__r01": "a_0018_frame__r01_fh", "a_0026_seat__r01": "…" },
+  "slots": { "paint_body": "Y-CLEANWHITE", "paint_frame": "Y-FH", "rim": "Y-DAIDO-GOLD", "seat": "Y-CHAPPYRED" },
+  "decals": { "atlas": "decals/xt600_2kf_1988.png", "items": ["a_0025_fuel_tank__r05"] },
+  "gltfVariant": "1988_eu_white_firered",
+  "src": [{ "doc": "CMSNL-2KF-EUR87", "page": "0001 preface, 0018, 0025-0028" }] }
+```
+- `picks` selects one member of each colour AlternativeGroup. **The BOM follows from `picks`, and the materials follow from the picked items' colour codes.** `slots` is the fallback for parts with no colour suffix.
+- `gltfVariant` is the `KHR_materials_variants` name. Use the same string as `id`, because three.js sanitises only node names, not variant names.
+
+Schemes to seed from the research:
+
+| Bike | Schemes |
+|---|---|
+| xr650r | one colour scheme, R-134 / NH-196 / NH-146M frame, with yearly TYPE1 stripe sets 2000-2007 as 8 decal variants |
+| xr650l | NH-138 Shasta White 1993-99; R-134 Fighting Red 2000-21; 2024 white (code missing) |
+| xt600 | colour types A (0033 YB), B (0036 WHITE, the target), C (00NJ blue), plus 1989 2WJ2/3PW1 green/violet |
+| dr650se | about 20 model-year schemes from `colours.json` `modelYearColours` |
+| nx650 | 5 curated schemes: 1988 EU red / black / blue, 1988-89 USA astro blue, 1991 M white/blue |
+
+### 4.10 Option slots (part swaps, market kits, wheels)
+```json
+{ "slot": "rear_brake", "label": "Rear brake", "default": "disc_eu",
+  "choices": [
+    { "id": "disc_eu",  "label": "Disc (EU)",  "show": ["disc_rear","caliper_rear","master_cyl_rear"], "hide": ["drum_panel_rear","brake_rod"],
+      "items": ["a_f1300_rear_brake_caliper__r*"], "variantFilter": { "markets": ["EU","UK"] }, "oem": true },
+    { "id": "drum_us",  "label": "Drum (USA)", "show": ["drum_panel_rear","brake_rod"], "hide": ["disc_rear","caliper_rear","master_cyl_rear"],
+      "variantFilter": { "markets": ["US"] }, "oem": true } ],
+  "constraints": [] }
+```
+
+Each choice may carry:
+- `show` / `hide`: node ids;
+- `items`: the catalogue rows added to the BOM; wildcards allowed on ref;
+- `paramOverrides`, e.g. a low-seat kit sets `rider.seat_low_point.y −0.040` and `vehicle.wheelbase 1475`;
+- `requires` / `excludes`: other choice ids;
+- `oem: false` with a source for aftermarket parts.
+
+Alternative wheels and exhausts are **separate node sub-trees under the same rig socket** (`frontWheel`, `rearWheel`, `engine`), because material variants cannot swap geometry (methodology §8). The front-wheel socket of a 21-inch and a 17-inch supermoto wheel is the same axle node. Only the tyre radius parameter changes, and `model.geometry.wheelRadius*` must follow the active choice.
+
+Slots the research already supports:
+
+| Bike | Slot | Choices | Source |
+|---|---|---|---|
+| xr650r | `lighting_kit` | US off-road / ED road (headlight F-1-1, meter F-2-1, taillight F-23-1, fender F-22-1) / U (+ winkers F-24-1) | fiche variants |
+| xr650r | `final_drive` | 14/48 (US, ED) / 15/41 (U) | SM 1-5 |
+| xr650r | `emissions` | standard / California AC (air-suction valve E-18) | USA fiche |
+| xr650l | `emissions` | 49-state / California (EVAP F31, PAIR E18) | 2006 fiche |
+| xt600 | `market_kit` | UK (0043) / Denmark-Norway (0044-0046) / Sweden (0047-0050) | fiche |
+| dr650se | `seat_height` | standard / low-seat kit 42300-32820 / 42300-32810 (−40 mm, WB 1475, GC 225) | SM 5-47, 1-7 |
+| dr650se | `rear_fender` | standard (L 2255) / long fender (L 2345, E-17/18/22/28) | SM 1-7 |
+| nx650 | `rear_brake` | disc (EU) / drum (US) | fiches F__1300/F__1400; SM 13 |
+| nx650 | `tank` | 13 L 17500-MN9 (1988-89) / 16 L 17510-MN9-872 (1990+) | fiche / OM |
+| nx650 | `final_drive` | 15/45 + 108 links / 15/47 + 110 links | JT, OM, Honda DE |
+| all | `rims` (colour) | material-only choice, e.g. gold Daido (XT600, NX650), silver, black | `colours.json` |
+
+### 4.11 Configuration and resolution
+```js
+// runtime state (URL-serialisable, e.g. ?cfg=…)
+{ bike: "nx650", variant: "nx650_1991_m_eu", scheme: "1991_m_eu_white_blue",
+  options: { rear_brake: "disc_eu", tank: "16l", final_drive: "15_47" }, custom: { paint_body: null } }
+```
+`resolve(catalog, cfg)` runs these steps:
+1. Filter items by `variant` applicability.
+2. Apply the scheme `picks` to each AlternativeGroup. Where no pick exists, take the variant default.
+3. Apply option choices: show and hide nodes, add their items, apply `paramOverrides`, and check `requires` / `excludes`.
+4. Set node visibility.
+5. Select the glTF variant by name: `selectVariant(scheme.gltfVariant)`, using the ~30-line helper from the three.js example (methodology §8).
+6. Apply `custom` slot colours last.
+7. Emit the **BOM**: `[{assembly, ref, partNo, oemName, qty, colourCode}]` for every applicable, non-alias item. Sum qty for identical part numbers.
+
+The BOM doubles as an "order list" export and as a completeness check.
+
+## 5. Mapping the current research files into the model
+
+| Bike | `assemblies[].code` → `ficheCode` | Diagram field | Colour source | Notes for the converter |
+|---|---|---|---|---|
+| xr650r | `E-1` … `F-30-4` (market suffix `-1` in `F-1-1`) | `diagram` (bph2004 PNG), `diagramAlt`, `diagramsOtherYears` | `colour` string "R134 Fighting Red" + name `*R134*` | Rows are Sun City AU 2004; US-only parts live in `usaCatalogue2004`; per-variant tables in `fiche/xr650r-*/parts.json` |
+| xr650l | `E 01` … `F 33`, `COLOR1..6`, `COLOR1-1993`, `SERIAL*`, `VIN` | `diagram`, `diagram1998` | colour-table pseudo-assemblies (`COLOR6`: 27 rows, `COLOR1-1993`: 30 rows) give suffix + scheme | Turn the colour tables into `ColourScheme.picks`, not items; skip `CATALOG`, `SERIAL*`, `VIN`, `BULK` (0 rows) |
+| xt600 | `2KF-EUR87-0002` … `0050` (`catalogueRef` = `0002`) | `diagram`, `diagramSourceUrl` | `colour` name + suffix; `colourVariants`; `appliesToTargetBike` | Assemblies 0043-0050 are market-only (variant filter); `engineType` per row |
+| dr650se | `FIG.101A` … `FIG.558A` (`catalogueCodes` `1-B-2` …) | `diagram`, `diagrams[]`, `pdfPages` | `colour.code` / `colour.name` | `subOf` → `componentOf`; refs `n-1/n-2` are alternatives; `years` arrays carry K6/K7/M0/M1 applicability; standard parts are `09xxx` |
+| nx650 | `E__0100` … `F__3200`, `EOP0100/0200` | `diagram`, `diagramSourceUrl` | `colour.code` / `.suffix` | `laterYearPartNumbers` per assembly → year-applicability alternatives for 1989-1999; 1991 M diagrams in `fiche/nx650-1991-m-england/` |
+
+`dimensions.json` / `service-data.json` → parameter tables: map through `keymap.<bike>.json`. Keep `source` as is. Carry `verified` / `verification*`. Drop entries with `verified: false` from generator input unless no alternative exists; in that case the value must be overridden with `tag: "estimated"` and a `tol`.
+
+## 6. GLB contract (what Blender writes; what the adapter reads)
+
+- **Node name** = node id (§2.1). The **mesh datablock name** also equals the node id, so inspectors show real names (methodology §3.5 gotcha 4).
+- **Node `extras`** stay minimal, as methodology §6.4 recommends: `{ "item": "a_530a_front_wheel__r08", "partNo": "59220-32E00", "fiche": "FIG.530A", "ref": "8", "qty": 1, "group": "brakes", "slot": null }`. Put them on nodes, never on primitives.
+- **Rig empties** carry `extras.rig = "frontWheel"` and so on, with their origin at the exact kinematic point.
+- **Instanced fasteners** use `EXT_mesh_gpu_instancing`, or one node per instance named `<id>_<n>`. With instancing, `extras.instances` lists the n node ids, so picking can map an instance id back to the item.
+- **Variants:** `KHR_materials_variants`, one per `ColourScheme.gltfVariant`.
+
+**Adapter** (`src/core`, core agent; methodology Stage 2). It loads the GLB, then walks the catalogue `bindings`. For each bound node it calls `addPart({ id, name: oemName, group, object: node, parent: rigParent, explode, explodeDelay, info })` and reparents to the rig node. Nodes that are unbound and not on the allowlist produce a `__report.warnings` entry.
+
+## 7. Validation (CI, `tools/asset-pipeline/validate.py`)
+
+1. Every item has `binding.modelled` set. `not-modelled` requires a `reason`.
+2. For `full` / `simplified` / `hidden` items: the number of bound nodes (or the instancing `count`) equals `qty × setSize`, or carries an explicit `qtyNote`.
+3. Every GLB node is bound or allowlisted. Node ids match `^[a-z][a-z0-9_]*$` and are unique.
+4. Every AlternativeGroup with a colour axis has exactly one pick in every scheme valid for the variant.
+5. Every parameter used by a generator has a `tag`. `estimated` parameters have a `tol`. No generator reads a parameter with `verified: false` unless it is overridden.
+6. Every `ColourCode` used has a `material`. `hexSource.tag` is present.
+7. Applicability: for every variant, the resolved BOM contains every assembly that its catalogue lists for that market. This is checked against `fiche/VARIANTS.md` for the XR650R and against the market pages for the XT600.
+
+## 8. Worked example (real rows)
+
+DR650SE `FIG.530A FRONT WHEEL` (M1 2021 catalogue, `dr650se/parts.json`), bound to nodes. The parameters come from `dr650se/dimensions.json`.
+
+| ref | partNo | oemName | qty | node(s) | modelled | key parameters (tag) |
+|---|---|---|---|---|---|---|
+| 1 | 54111-31D01 | HUB,FRONT WHEEL | 1 | `hub_front` | full | bearing seats 6003 17×35×10 (derived from catalogue) |
+| 3 | 08123-6003B | BEARING,FRONT HUB | 2 | `hub_bearing_front_l`, `hub_bearing_front_r` | hidden | 17×35×10 (derived) |
+| 4 | 09284-23001 | OIL SEAL (23X35X6) | 1 | `hub_seal_front_l` | hidden | 23×35×6 (oem-manual name) |
+| 5 | 54711-05D01 | AXLE,FRONT | 1 | `axle_front` | full | Ø17 body (derived), 65 N·m |
+| 7 | 54600-05D01 | BOX ASSY,SPEEDOMETER GEAR | 1 | `speedo_drive` | simplified | — |
+| 8 | 59220-32E00 | DISC,FRONT BRAKE | 1 | `disc_front` (side L) | full | OD 290 (oem-brochure), ID 121, PCD 142 (aftermarket-spec, verified), thk 4.0 (oem-manual) |
+| 9 | 09106-08155 | BOLT (8X20) | 6 | instanced `std_bolt_m8x20` ×6 | full | stdSpec M8×20 |
+| 10 | 55110-32E00 | TIRE,FRONT (90/90-21 54S) | 1 | `tyre_front` | full (Blender) | OD 698.5, tread 91.4 (aftermarket-spec, Bridgestone TW41) |
+| 13 | 55311-44B00 | RIM,FRONT WHEEL (21X1.85) | 1 | `rim_front` | full | bead seat 533.4, width 47.0 (derived) |
+| 14 | 55320-31D00 | SPOKE SET,FRONT WHEEL | 1 | `spokes_front` (runtime) | runtime | spoke count **unverified** (gap) |
+| 15-1 / 15-2 | 55412-41F00 / 55413-41F00 | BALANCER,WHEEL (20G/30G) | AR | — | not-modelled | reason: "as required" |
+
+## 9. JSON Schema: `catalog/<bike>.catalog.json`
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thumper-garage.local/schema/catalog.schema.json",
+  "title": "Thumper Garage bike catalogue (OEM parts ↔ 3D nodes ↔ configurator)",
+  "type": "object",
+  "required": ["schemaVersion", "bike", "sources", "variants", "assemblies", "colourCodes", "schemes"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "bike": {
+      "type": "object",
+      "required": ["id", "name", "maker", "modelCodes"],
+      "properties": {
+        "id": { "enum": ["xr650r", "xr650l", "xt600", "dr650se", "nx650"] },
+        "name": { "type": "string" },
+        "maker": { "enum": ["Honda", "Yamaha", "Suzuki"] },
+        "modelCodes": { "type": "array", "items": { "type": "string" } },
+        "defaultVariant": { "$ref": "#/$defs/id" }
+      }
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "variants": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/variant" } },
+    "assemblies": { "type": "array", "items": { "$ref": "#/$defs/assembly" } },
+    "alternativeGroups": { "type": "array", "items": { "$ref": "#/$defs/alternativeGroup" } },
+    "colourCodes": { "type": "array", "items": { "$ref": "#/$defs/colourCode" } },
+    "paintSlots": { "type": "array", "items": { "$ref": "#/$defs/paintSlot" } },
+    "schemes": { "type": "array", "items": { "$ref": "#/$defs/scheme" } },
+    "options": { "type": "array", "items": { "$ref": "#/$defs/optionSlot" } },
+    "nodeAllowlist": { "type": "array", "items": { "$ref": "#/$defs/nodeId" },
+      "description": "GLB nodes that are not catalogue items: rig pivots, helpers, runtime geometry hosts" },
+    "paramTables": { "type": "object", "additionalProperties": { "type": "string" },
+      "description": "assemblyId -> path of the parameter table JSON" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_]*$" },
+    "nodeId": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "tag": { "enum": ["oem-manual", "oem-brochure", "aftermarket-spec", "owner-measured", "derived", "estimated"] },
+    "srcRef": {
+      "type": "object",
+      "properties": {
+        "doc": { "type": "string" }, "page": { "type": "string" }, "url": { "type": "string" }, "note": { "type": "string" }
+      },
+      "anyOf": [{ "required": ["doc"] }, { "required": ["url"] }]
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "title", "nature"],
+      "properties": {
+        "id": { "type": "string" }, "title": { "type": "string" }, "edition": { "type": "string" },
+        "lang": { "type": "string" }, "pages": { "type": "integer" },
+        "url": { "type": "string" }, "localPath": { "type": "string" },
+        "nature": { "enum": ["oem-manual", "oem-brochure", "dealer-fiche", "manual-archive", "archive.org",
+                             "aftermarket-spec", "owner-measured", "secondary"] }
+      }
+    },
+    "applicability": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "years": { "type": "array", "items": { "type": "integer", "minimum": 1983, "maximum": 2030 } },
+        "markets": { "type": "array", "items": { "type": "string" } },
+        "frameSerial": { "type": "array", "prefixItems": [{ "type": ["string", "null"] }, { "type": ["string", "null"] }], "maxItems": 2 },
+        "engineSerial": { "type": "array", "prefixItems": [{ "type": ["string", "null"] }, { "type": ["string", "null"] }], "maxItems": 2 },
+        "engineType": { "type": "array", "items": { "type": "string" } },
+        "colourType": { "type": "array", "items": { "type": "string" } },
+        "modelCode": { "type": "array", "items": { "type": "string" } },
+        "note": { "type": "string" }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": ["id", "label", "years", "markets"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" }, "label": { "type": "string" },
+        "modelCode": { "type": "string" },
+        "years": { "type": "array", "items": { "type": "integer" } },
+        "markets": { "type": "array", "items": { "type": "string" } },
+        "frameSerial": { "type": "array", "maxItems": 2 },
+        "engineType": { "type": "string" }, "colourType": { "type": "string" },
+        "catalogue": { "type": "string", "description": "Source.id of the parts catalogue this variant's BOM comes from" },
+        "defaultScheme": { "$ref": "#/$defs/id" },
+        "defaultOptions": { "type": "object", "additionalProperties": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "assembly": {
+      "type": "object",
+      "required": ["id", "ficheCode", "title", "group", "items"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "ficheCode": { "type": "string" },
+        "title": { "type": "string" },
+        "group": { "$ref": "#/$defs/group" },
+        "diagram": { "type": "string" },
+        "diagramAlt": { "type": "array", "items": { "type": "string" } },
+        "sourceUrl": { "type": "string" },
+        "catalogue": { "type": "string" },
+        "applicability": { "$ref": "#/$defs/applicability" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/item" } }
+      }
+    },
+    "group": { "enum": ["frame", "engine", "drivetrain", "fuel", "exhaust", "cooling", "electrical",
+                        "front", "rear", "wheels", "brakes", "controls", "bodywork", "hardware"] },
+    "stdSpec": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["bolt-hex", "bolt-flange", "bolt-socket", "screw", "nut", "nut-flange", "nut-u", "washer",
+                           "collar", "pin", "circlip", "o-ring", "oil-seal", "bearing-ball", "bearing-needle",
+                           "bearing-taper", "spring", "clip", "grommet", "hose", "other"] },
+        "d": { "type": "number" }, "L": { "type": "number" }, "pitch": { "type": "number" },
+        "D": { "type": "number" }, "B": { "type": "number" },
+        "designation": { "type": "string" },
+        "src": { "$ref": "#/$defs/srcRef" }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "required": ["modelled"],
+      "properties": {
+        "modelled": { "enum": ["full", "simplified", "texture", "hidden", "runtime", "not-modelled", "alias"] },
+        "reason": { "type": "string" },
+        "nodes": { "type": "array", "items": { "$ref": "#/$defs/nodeId" } },
+        "parentNode": { "$ref": "#/$defs/nodeId" },
+        "instancing": {
+          "type": "object", "required": ["mesh", "count"],
+          "properties": { "mesh": { "$ref": "#/$defs/nodeId" }, "count": { "type": "integer", "minimum": 1 } }
+        },
+        "aliasOf": { "type": "string" },
+        "side": { "enum": ["L", "R", "C", "LR"] },
+        "rigParent": { "enum": ["root", "steer", "forkSlider", "frontWheel", "swingarm", "rearWheel", "engine",
+                                "crank", "piston", "conrod", "cam", "intakeValve", "exhaustValve"] },
+        "params": { "type": "string", "description": "assemblyId of the parameter table used to generate it" },
+        "paintSlot": { "type": ["string", "null"] },
+        "lod": { "enum": ["exterior", "detail", "internal"] },
+        "explode": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "explodeDelay": { "type": "number", "minimum": 0, "maximum": 0.8 },
+        "qtyNote": { "type": "string" }
+      },
+      "allOf": [
+        { "if": { "properties": { "modelled": { "const": "not-modelled" } } }, "then": { "required": ["reason"] } },
+        { "if": { "properties": { "modelled": { "const": "alias" } } }, "then": { "required": ["aliasOf"] } },
+        { "if": { "properties": { "modelled": { "enum": ["full", "simplified", "hidden"] } } },
+          "then": { "anyOf": [{ "required": ["nodes"] }, { "required": ["instancing"] }, { "required": ["parentNode"] }] } }
+      ]
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "ref", "partNo", "oemName"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "ref": { "type": "string" },
+        "partNo": { "type": "string" },
+        "partNoBase": { "type": "string" },
+        "colourSuffix": { "type": ["string", "null"] },
+        "colourCode": { "type": ["string", "null"] },
+        "oemName": { "type": "string" },
+        "qty": { "type": ["integer", "null"], "minimum": 0 },
+        "qtyAR": { "type": "boolean" },
+        "setSize": { "type": "integer", "minimum": 1, "description": "physical pieces per catalogue unit (e.g. 36 for a spoke set)" },
+        "group": { "$ref": "#/$defs/group" },
+        "componentOf": { "type": ["string", "null"] },
+        "kitOf": { "type": ["string", "null"] },
+        "isStandardPart": { "type": "boolean" },
+        "stdSpec": { "$ref": "#/$defs/stdSpec" },
+        "applicability": { "$ref": "#/$defs/applicability" },
+        "supersededBy": { "type": ["string", "null"] },
+        "verified": { "type": ["boolean", "null"] },
+        "verification": { "type": "string" },
+        "src": { "$ref": "#/$defs/srcRef" },
+        "binding": { "$ref": "#/$defs/binding" }
+      }
+    },
+    "alternativeGroup": {
+      "type": "object",
+      "required": ["id", "members", "axis"],
+      "properties": {
+        "id": { "type": "string" },
+        "members": { "type": "array", "minItems": 2, "items": { "type": "string" } },
+        "axis": { "enum": ["colour", "market", "year", "engineType", "supersession", "size"] },
+        "default": { "type": "string" }
+      }
+    },
+    "colourCode": {
+      "type": "object",
+      "required": ["code", "maker", "finish", "material"],
+      "properties": {
+        "code": { "type": "string" },
+        "rawCodes": { "type": "array", "items": { "type": "string" } },
+        "maker": { "enum": ["Honda", "Yamaha", "Suzuki", "generic"] },
+        "name": { "type": "string" },
+        "nameSource": { "$ref": "#/$defs/srcRef" },
+        "finish": { "enum": ["gloss", "metallic", "pearl", "candy", "semi-gloss", "matte", "anodised", "chrome",
+                             "natural-alloy", "black-zinc", "rubber", "vinyl-grain", "clear"] },
+        "approxHex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "hexSource": { "type": "object", "required": ["tag"],
+          "properties": { "tag": { "$ref": "#/$defs/tag" }, "note": { "type": "string" } } },
+        "material": {
+          "type": "object",
+          "required": ["baseColor", "metalness", "roughness"],
+          "properties": {
+            "baseColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+            "metalness": { "type": "number", "minimum": 0, "maximum": 1 },
+            "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
+            "clearcoat": { "type": "number", "minimum": 0, "maximum": 1 },
+            "clearcoatRoughness": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    },
+    "paintSlot": {
+      "type": "object", "required": ["id", "label"],
+      "properties": { "id": { "$ref": "#/$defs/id" }, "label": { "type": "string" },
+                      "defaultCode": { "type": "string" }, "userEditable": { "type": "boolean" } }
+    },
+    "scheme": {
+      "type": "object",
+      "required": ["id", "label", "gltfVariant", "src"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string" },
+        "variantFilter": { "$ref": "#/$defs/applicability" },
+        "picks": { "type": "object", "additionalProperties": { "type": "string" },
+          "description": "alternativeGroup.id -> chosen item.id" },
+        "slots": { "type": "object", "additionalProperties": { "type": "string" },
+          "description": "paintSlot.id -> colourCode.code (fallback for parts without colour suffix)" },
+        "decals": { "type": "object",
+          "properties": { "atlas": { "type": "string" }, "items": { "type": "array", "items": { "type": "string" } } } },
+        "gltfVariant": { "type": "string" },
+        "src": { "type": "array", "items": { "$ref": "#/$defs/srcRef" } },
+        "confidence": { "enum": ["oem", "oem-partial", "photo", "enthusiast"] }
+      }
+    },
+    "choice": {
+      "type": "object",
+      "required": ["id", "label", "oem"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "label": { "type": "string" },
+        "oem": { "type": "boolean" },
+        "show": { "type": "array", "items": { "$ref": "#/$defs/nodeId" } },
+        "hide": { "type": "array", "items": { "$ref": "#/$defs/nodeId" } },
+        "items": { "type": "array", "items": { "type": "string" } },
+        "material": { "type": "object", "additionalProperties": { "type": "string" },
+          "description": "paintSlot.id -> colourCode.code (material-only choices such as rim colour)" },
+        "paramOverrides": { "type": "object" },
+        "variantFilter": { "$ref": "#/$defs/applicability" },
+        "requires": { "type": "array", "items": { "type": "string" } },
+        "excludes": { "type": "array", "items": { "type": "string" } },
+        "src": { "type": "array", "items": { "$ref": "#/$defs/srcRef" } }
+      },
+      "allOf": [{ "if": { "properties": { "oem": { "const": false } } }, "then": { "required": ["src"] } }]
+    },
+    "optionSlot": {
+      "type": "object",
+      "required": ["slot", "label", "choices", "default"],
+      "properties": {
+        "slot": { "$ref": "#/$defs/id" },
+        "label": { "type": "string" },
+        "socket": { "type": "string", "description": "rig node the alternatives hang from, if geometry swap" },
+        "default": { "$ref": "#/$defs/id" },
+        "choices": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/choice" } }
+      }
+    }
+  }
+}
+```
+
+Parameter tables use their own small schema. It is a map of canonical key to `{ v | [x,y,z], min?, max?, unit, tag, src, tol?, verified?, appliesTo? }`. `tol` is required when `tag` is `estimated`, and `src` is required unless `tag` is `derived` with a `formula` string.

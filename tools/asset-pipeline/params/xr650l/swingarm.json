@@ -1,0 +1,100 @@
+{
+ "bike": "xr650l",
+ "assembly": "swingarm",
+ "planStep": 5,
+ "fiche": [
+  "F 22"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "swingarm.pivot_bolt.dia": {
+   "value": 14,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#geometry.swingarm_pivot_bolt_dia",
+    "page": "1-16",
+    "note": "Honda parts catalogue F22 ref 25 (2006) / ref 24 (1998). SM93 p.1-16 prints 10 mm = misprint",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2022.html"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "C5 resolved: 14 mm (parts book U-nut 14 mm + 90 N-m). SM93 p.1-16 \"10 mm\" kept only as swingarm.pivot_thread_printed (verified:false)."
+  },
+  "swingarm.pivot_thread_printed": {
+   "value": 10,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#swingarm.pivot_thread",
+    "page": "1-16",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-16 90 N-m. NOTE parts book F22 lists NUT,U,14MM 90305-GE8-003 - conflict; verify",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": false,
+   "note": "C5: printed 10 mm judged a Honda misprint. Do NOT use for geometry.",
+   "verifierNote": "verify-xr650l 2026-12-16: SM93 p.1-16 prints 10 mm (confirmed on image) but this is judged a misprint - use geometry.swingarm_pivot_bolt_dia (14 mm)"
+  },
+  "swingarm.pivot_nut.torque": {
+   "value": 90,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[71]",
+    "item": "Frame: Swingarm pivot nut",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 10 mm; thread as printed 10 mm; fiche shows 14 mm U-nut 90 N-m (14 mm, see C5)"
+  },
+  "swingarm.pivot.bearings": {
+   "value": "2 needle bearings + 2 pivot thrust bushings",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "ref": "service-data.json#rear_suspension[10]",
+    "item": "Swingarm pivot bearings",
+    "page": "F 22 refs 8,27"
+   },
+   "verified": true,
+   "note": "F 22 ref 28: 91070-GC4-601 NEEDLE BRG x2; ref 9 BUSH,PIVOT THRUST x2."
+  },
+  "swingarm.bearing_kit": {
+   "value": "2 seals, 1 needle bearing shaft (inner collar), 2 needle bearings, 2 bushings",
+   "unit": "text",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "ALLBALLS",
+    "ref": "dimensions.json#swingarm.bearing_kit",
+    "note": "fits XR650L 1993-2021; OEM F22 NEEDLE BRG 91070-GC4-601 x2",
+    "url": "https://lionparts.com/products/all-balls-28-1020"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "swingarm.chain_adjuster": {
+   "value": "pin type (PIN,CHAIN ADJUSTER x2)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "page": "F 22 ref 14",
+    "note": "PIN,CHAIN ADJUSTER x2 (52156-KV6-000)."
+   },
+   "verified": true
+  }
+ },
+ "gaps": [
+  {
+   "key": "swingarm.section",
+   "note": "Arm section, width at pivot/axle and material not in obtained sources (MODELING-SHEET says steel without a source)."
+  }
+ ]
+}

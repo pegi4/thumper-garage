@@ -1,0 +1,163 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "exhaust",
+ "title": "Head pipes, muffler, spark arrester (step 11)",
+ "fiche": "F-17",
+ "count": 10,
+ "params": {
+  "exhaust.layout": {
+   "value": "two-into-one stainless steel headpipes, single muffler with spark arrester",
+   "unit": "text",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN-2006-FB",
+    "entry": "dimensions.json#exhaust.headers",
+    "note": "two stainless head pipes (R 18320-MBN-670, L 18420-MBN-670) into one; single muffler with spark arrester, RIGHT side"
+   },
+   "verified": true,
+   "partNo": "18320-MBN-670/18420-MBN-670"
+  },
+  "exhaust.joint_nut": {
+   "value": 8,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#exhaust.joint_nut",
+    "page": "1-14",
+    "note": "18 N.m"
+   },
+   "verified": true,
+   "qty": 4
+  },
+  "exhaust.gasket": {
+   "value": 2,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#exhaust.gasket",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/exhaust-muffler"
+   },
+   "verified": false,
+   "partNo": "18291-MN5-650"
+  },
+  "exhaust.clamp_bolt.torque": {
+   "value": 20,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[53]",
+    "item": "Exhaust pipe clamp bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "exhaust.muffler_mount.torque": {
+   "value": 32,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[55]",
+    "item": "Muffler mounting bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "exhaust.spark_arrester_bolt.torque": {
+   "value": 12,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[62]",
+    "item": "Spark arrester bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "exhaust.muffler.end": {
+   "value": [
+    -0.198,
+    0.89,
+    0.15
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "spark-arrester end cap, both views (see chassis exhaust.outlet)"
+   },
+   "tol": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "verified": false,
+   "side": "R"
+  },
+  "exhaust.muffler.front": {
+   "value": [
+    0.05,
+    0.89,
+    0.14
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "canister front (MODELING-SHEET 3)"
+   },
+   "tol": [
+    0.04,
+    0.04,
+    0.03
+   ],
+   "verified": false,
+   "side": "R"
+  },
+  "exhaust.header.od": {
+   "value": 38.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "EST",
+    "note": "header pipe OD not published (MODELING-PLAN: unknown, EST)"
+   },
+   "tol": 6.0,
+   "verified": false
+  },
+  "exhaust.muffler.body_dia": {
+   "value": 110.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "EST",
+    "note": "oval aluminium canister; size not published; fit to photos"
+   },
+   "tol": 20.0,
+   "verified": false
+  }
+ },
+ "gaps": [
+  "header routing (ports, bends) and OD",
+  "muffler canister dimensions"
+ ]
+}

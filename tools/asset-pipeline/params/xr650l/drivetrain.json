@@ -1,0 +1,399 @@
+{
+ "bike": "xr650l",
+ "assembly": "drivetrain",
+ "planStep": 9,
+ "fiche": [
+  "E 16",
+  "F 13",
+  "F 22"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "drive.sprocket.front.teeth": {
+   "value": 15,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#sprocket.front.teeth",
+    "page": "116",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.116",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf",
+    "partNo": "23801-MY6-670"
+   },
+   "verified": true
+  },
+  "drive.sprocket.rear.teeth": {
+   "value": 45,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#sprocket.rear.teeth",
+    "page": "116",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.116",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf",
+    "partNo": "41201-MY6-700"
+   },
+   "verified": true
+  },
+  "drive.chain.pitch": {
+   "value": 15.875,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#chain.pitch",
+    "note": "520 chain pitch 5/8 in",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "drive.chain.links": {
+   "value": 110,
+   "unit": "links",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#chain.links",
+    "page": "116",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.116",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": true
+  },
+  "drive.chain.size": {
+   "value": "520",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "page": "1-11",
+    "note": "DID 520V8 / RK 520MOZ6, 110 links."
+   },
+   "verified": true
+  },
+  "drive.chain.inner_width": {
+   "value": 6.35,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "520 designation: 2/8 in inner width = 6.35 mm."
+   },
+   "verified": false,
+   "formula": "520: last two digits = inner width in 1/8 in => 2/8 in * 25.4"
+  },
+  "drive.chain.roller_dia": {
+   "value": 10.16,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "520 = 5/8 in pitch chain, roller 0.400 in (ANSI #50 roller) = 10.16 mm; standard, not fetched."
+   },
+   "verified": false,
+   "formula": "0.400 in * 25.4"
+  },
+  "drive.chain.slack": {
+   "value": 40.0,
+   "min": 35.0,
+   "max": 45.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#wheels_tires[8]",
+    "item": "Drive chain slack",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true
+  },
+  "drive.sprocket.front.pitch_dia": {
+   "value": 76.36,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#sprocket.front.pitch_diameter",
+    "note": "15.875/sin(12deg)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "p / sin(180/z)"
+  },
+  "drive.sprocket.rear.pitch_dia": {
+   "value": 227.58,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#sprocket.rear.pitch_diameter",
+    "note": "15.875/sin(4deg)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "p / sin(180/z); corrected by verifier from 227.48"
+  },
+  "drive.sprocket.front.pitch_dia.check": {
+   "value": 76.354533,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "p / sin(180 deg / z)",
+   "inputs": [
+    "drive.chain.pitch",
+    "drive.sprocket.front.teeth"
+   ],
+   "verified": true
+  },
+  "drive.sprocket.rear.pitch_dia.check": {
+   "value": 227.577444,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "p / sin(180 deg / z)",
+   "inputs": [
+    "drive.chain.pitch",
+    "drive.sprocket.rear.teeth"
+   ],
+   "verified": true
+  },
+  "drive.sprocket.rear.bolt_pcd": {
+   "value": 153,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "ref": "dimensions.json#sprocket.rear.pcd",
+    "note": "JT diagram fileadmin/product_images/diagrams/large/JTR301.png (local raw/jtsprockets/JTR301_large.png); fits XR650L 93-25",
+    "url": "https://www.jtsprockets.com/catalogue/part/jtr301"
+   },
+   "verified": true
+  },
+  "drive.sprocket.rear.centre_bore": {
+   "value": 125,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "ref": "dimensions.json#sprocket.rear.centre_bore",
+    "note": "JT diagram",
+    "url": "https://www.jtsprockets.com/catalogue/part/jtr301"
+   },
+   "verified": true
+  },
+  "drive.sprocket.rear.bolt_hole_dia": {
+   "value": 10.5,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "ref": "dimensions.json#sprocket.rear.bolt_hole",
+    "note": "JT diagram; 6 holes",
+    "url": "https://www.jtsprockets.com/catalogue/part/jtr301"
+   },
+   "verified": true,
+   "note": "6 holes"
+  },
+  "drive.sprocket.front.spline_major": {
+   "value": 25,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "ref": "dimensions.json#sprocket.front.spline_major",
+    "note": "JT diagram raw/jtsprockets/JTF1309_large.png",
+    "url": "https://www.jtsprockets.com/catalogue/part/jtf1309"
+   },
+   "verified": true
+  },
+  "drive.sprocket.front.spline_minor": {
+   "value": 21.7,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "ref": "dimensions.json#sprocket.front.spline_minor",
+    "note": "JT diagram",
+    "url": "https://www.jtsprockets.com/catalogue/part/jtf1309"
+   },
+   "verified": true
+  },
+  "drive.sprocket.front.spline_count": {
+   "value": 13,
+   "unit": "splines",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "ref": "dimensions.json#sprocket.front.spline_count",
+    "note": "JT diagram label Z-13 (interpreted as spline count)",
+    "url": "https://www.jtsprockets.com/catalogue/part/jtf1309"
+   },
+   "verified": true,
+   "note": "JT label \"Z-13\" interpreted as the spline count."
+  },
+  "drive.sprocket.front.boss_dia": {
+   "value": 37,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "ref": "dimensions.json#sprocket.front.hub_dia",
+    "note": "JT diagram",
+    "url": "https://www.jtsprockets.com/catalogue/part/jtf1309"
+   },
+   "verified": true
+  },
+  "drive.sprocket.front.boss_width": {
+   "value": 8.5,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "ref": "dimensions.json#sprocket.front.width",
+    "note": "JT diagram",
+    "url": "https://www.jtsprockets.com/catalogue/part/jtf1309"
+   },
+   "verified": true
+  },
+  "drive.countershaft.seal": {
+   "value": "25x45x7",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "ref": "service-data.json#transmission[36]",
+    "item": "Countershaft oil seal (sprocket side)",
+    "page": "E 16 ref 30"
+   },
+   "verified": true,
+   "note": "25x45x7"
+  },
+  "drive.ratio.final": {
+   "value": 3.0,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#drivetrain.ratio.final",
+    "page": "1-5",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-5",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "drive.chain.links.check": {
+   "value": 109.994563,
+   "unit": "links",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "L = 2C/p + (z1+z2)/2 + (z2-z1)^2 p/(4 pi^2 C) at C = countershaft_to_axle",
+   "inputs": [
+    "drive.countershaft_to_axle",
+    "drive.chain.pitch",
+    "drive.sprocket.front.teeth",
+    "drive.sprocket.rear.teeth"
+   ],
+   "verified": false,
+   "tol": 1.0
+  },
+  "drive.overall_ratio.gear1": {
+   "value": 16.227942,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "primary * gear * final",
+   "inputs": [
+    "engine.ratio.primary",
+    "engine.ratio.gear1",
+    "drive.ratio.final"
+   ],
+   "verified": true
+  },
+  "drive.overall_ratio.gear2": {
+   "value": 10.025289,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "primary * gear * final",
+   "inputs": [
+    "engine.ratio.primary",
+    "engine.ratio.gear2",
+    "drive.ratio.final"
+   ],
+   "verified": true
+  },
+  "drive.overall_ratio.gear3": {
+   "value": 7.60875,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "primary * gear * final",
+   "inputs": [
+    "engine.ratio.primary",
+    "engine.ratio.gear3",
+    "drive.ratio.final"
+   ],
+   "verified": true
+  },
+  "drive.overall_ratio.gear4": {
+   "value": 6.087,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "primary * gear * final",
+   "inputs": [
+    "engine.ratio.primary",
+    "engine.ratio.gear4",
+    "drive.ratio.final"
+   ],
+   "verified": true
+  },
+  "drive.overall_ratio.gear5": {
+   "value": 5.11308,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "primary * gear * final",
+   "inputs": [
+    "engine.ratio.primary",
+    "engine.ratio.gear5",
+    "drive.ratio.final"
+   ],
+   "verified": true
+  }
+ },
+ "gaps": [
+  {
+   "key": "drive.chain_guide.positions",
+   "note": "Chain slider / guide / roller positions: fiche F 22 refs 7, 12-15; fit to swingarm."
+  }
+ ]
+}

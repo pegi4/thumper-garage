@@ -1,0 +1,118 @@
+{
+ "bike": "dr650se",
+ "_about": "Reference image planes for blender/refs.py (stage 0.6). Axle pixel positions + where they came from. Axle hard points are read from tools/asset-pipeline/params/dr650se (chassis.rear_axle / chassis.front_axle); `fallback` is used only when the params are missing.",
+ "fallback": {
+  "chassis.axle.rear": {
+   "v": [
+    0,
+    0.324,
+    0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "tol": 0.002,
+   "src": {
+    "doc": "research/dr650se/MODELING-SHEET.md section 2 'Coordinates'",
+    "note": "y = Bridgestone TW42 OD 647.7/2 (aftermarket-spec)"
+   }
+  },
+  "chassis.axle.front": {
+   "v": [
+    1.49,
+    0.349,
+    0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "tol": 0.002,
+   "src": {
+    "doc": "research/dr650se/MODELING-SHEET.md section 2",
+    "note": "x = SM 1-7 wheelbase 1490 (oem-manual); y = TW41 OD 698.5/2 (aftermarket-spec)"
+   }
+  }
+ },
+ "images": [
+  {
+   "id": "cgi_2027_gy8_right",
+   "file": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+   "view": "right",
+   "kind": "calibrated-side",
+   "primary": true,
+   "axlesPx": "scales.json",
+   "note": "manufacturer CGI, best ortho of the set (+-0.6% length check)"
+  },
+  {
+   "id": "brochure_2026_right",
+   "file": "research/dr650se/pages/brochure2026-img/img-004.jpg",
+   "view": "right",
+   "kind": "brochure",
+   "axlesPx": {
+    "rear": [
+     151.23,
+     316.41
+    ],
+    "front": [
+     558.66,
+     310.48
+    ],
+    "src": "research/dr650se/_scripts/sideview_points.py RA/FA (tyre circle fit; MODELING-SHEET section 2 step 5)"
+   }
+  },
+  {
+   "id": "om2008_p24_right",
+   "file": "research/dr650se/pages/om2008-p24_location-of-parts-right.png",
+   "view": "right",
+   "kind": "om-line-art",
+   "crop": [
+    100,
+    200,
+    560,
+    540
+   ],
+   "axlesPx": {
+    "rear": [
+     207.72,
+     432.54
+    ],
+    "front": [
+     466.76,
+     430.43
+    ],
+    "src": "derived: tools/asset-pipeline/refs_fit.py tyre-outline circle fit (robust LSQ), run 2026-12-16",
+    "rms_px": [
+     0.43,
+     0.5
+    ]
+   },
+   "note": "OM 2008 p.3-4 'location of parts' (right); perspective artwork, 5.8 mm/px: review only"
+  },
+  {
+   "id": "om2008_p23_left",
+   "file": "research/dr650se/pages/om2008-p23_location-of-parts-left.png",
+   "view": "left",
+   "kind": "om-line-art",
+   "crop": [
+    100,
+    200,
+    560,
+    540
+   ],
+   "axlesPx": {
+    "rear": [
+     437.69,
+     428.22
+    ],
+    "front": [
+     179.93,
+     421.67
+    ],
+    "src": "derived: tools/asset-pipeline/refs_fit.py tyre-outline circle fit (robust LSQ), run 2026-12-16",
+    "rms_px": [
+     0.38,
+     0.39
+    ]
+   },
+   "note": "OM 2008 p.3-3 'location of parts' (left); perspective artwork: review only"
+  }
+ ]
+}

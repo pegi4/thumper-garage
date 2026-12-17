@@ -1,0 +1,4248 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "note": "canonical key -> source entry ids. dim:<key> = research/dr650se/dimensions.json entries[].key; sd:<section>/<i> = research/dr650se/service-data.json sections.<section>[i]; img:<file>@px(..) = pixel measurement made by build_params.py. mode: direct (copied), derived (computed), estimated."
+ },
+ "map": {
+  "airbox.envelope_x": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "battery.height": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:electrical.battery.height"
+   ]
+  },
+  "battery.length": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:electrical.battery.length"
+   ]
+  },
+  "battery.mass": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:electrical.battery.mass"
+   ]
+  },
+  "battery.position": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "battery.width": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:electrical.battery.width"
+   ]
+  },
+  "bodywork.front_extreme_x": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:vehicle.wheelbase",
+    "dim:tyres.front.overall_diameter",
+    "dim:tyres.rear.overall_diameter"
+   ]
+  },
+  "bodywork.front_fender.tip": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(615, 190)"
+   ]
+  },
+  "bodywork.headlamp_housing.front": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(497, 107)"
+   ]
+  },
+  "bodywork.headlamp_housing.top": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(447, 74)"
+   ]
+  },
+  "bodywork.mirror.top": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(410, 27)"
+   ]
+  },
+  "bodywork.rear_extreme_x": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:vehicle.overall_length.us",
+    "dim:vehicle.wheelbase",
+    "dim:tyres.front.overall_diameter",
+    "dim:tyres.rear.overall_diameter"
+   ]
+  },
+  "bodywork.rear_fender.tip": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(40, 165)"
+   ]
+  },
+  "bodywork.seat.front_top": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(362,120)"
+   ]
+  },
+  "bodywork.seat.low_point": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.seat_lowest_point.photo",
+    "dim:vehicle.seat_height"
+   ]
+  },
+  "bodywork.seat.rear_top": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(165,141)"
+   ]
+  },
+  "bodywork.seat.width": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "bodywork.side_cover.panel": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "bodywork.tank.span_x": {
+   "assemblies": [
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "bodywork.tank_cap_top": {
+   "assemblies": [
+    "chassis",
+    "bodywork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.tank_cap_top.estimated"
+   ]
+  },
+  "brake.disc.runout_limit": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.disc_runout_limit"
+   ]
+  },
+  "brake.disc_bolt.torque": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/17"
+   ]
+  },
+  "brake.front.caliper.bore": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/8"
+   ]
+  },
+  "brake.front.caliper.mount_bolt": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.535A.15.bolt.thread_dia",
+    "dim:cat.535A.15.bolt.length"
+   ]
+  },
+  "brake.front.caliper.mount_torque": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/11"
+   ]
+  },
+  "brake.front.caliper.piston_od": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/9"
+   ]
+  },
+  "brake.front.caliper.pistons": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "brake.front.disc.bolt_hole": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.front.disc_bolt_hole"
+   ]
+  },
+  "brake.front.disc.bolt_pcd": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.front.disc_bolt_circle"
+   ]
+  },
+  "brake.front.disc.bolts": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.front.disc_bolts"
+   ]
+  },
+  "brake.front.disc.id": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.front.disc_id"
+   ]
+  },
+  "brake.front.disc.od": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.front.disc_od.brochure2026"
+   ]
+  },
+  "brake.front.disc.thk": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/0"
+   ]
+  },
+  "brake.front.master_cyl.bore": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.front.master_cylinder_bore"
+   ]
+  },
+  "brake.front.pad.height": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.front.pad.height"
+   ]
+  },
+  "brake.front.pad.thickness": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.front.pad.thickness"
+   ]
+  },
+  "brake.front.pad.width": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.front.pad.width"
+   ]
+  },
+  "brake.master_cyl.piston_od": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.front.master_piston_od"
+   ]
+  },
+  "brake.rear.caliper.bore": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/10"
+   ]
+  },
+  "brake.rear.caliper.piston_od": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/11"
+   ]
+  },
+  "brake.rear.caliper.pistons": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "brake.rear.disc.bolt_hole": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fu:brake.rear.disc.bolt_hole"
+   ]
+  },
+  "brake.rear.disc.bolt_pcd": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:brake.rear.disc.pcd"
+   ]
+  },
+  "brake.rear.disc.bolts": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.rear.disc_bolts"
+   ]
+  },
+  "brake.rear.disc.id": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:brake.rear.disc.id"
+   ]
+  },
+  "brake.rear.disc.od": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.rear.disc_od.brochure2026"
+   ]
+  },
+  "brake.rear.disc.thk": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:brakes/1"
+   ]
+  },
+  "brake.rear.master_cyl.bore": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.rear.master_cylinder_bore"
+   ]
+  },
+  "brake.rear.pad.height": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.rear.pad.height"
+   ]
+  },
+  "brake.rear.pad.thickness": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.rear.pad.thickness"
+   ]
+  },
+  "brake.rear.pad.width": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.rear.pad.width"
+   ]
+  },
+  "brake.rear.pedal_height": {
+   "assemblies": [
+    "brakes"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.rear.pedal_height"
+   ]
+  },
+  "carb.body_envelope": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "carb.bore": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:fuel.carburetor.bore"
+   ]
+  },
+  "carb.float_height": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:fuel.carburetor.float_height"
+   ]
+  },
+  "carb.position": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "carb.type": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:fuel_system_carburetor/0"
+   ]
+  },
+  "chassis.axle_lead": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+    "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+    "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)"
+   ]
+  },
+  "chassis.caster_deg": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:chassis.caster"
+   ]
+  },
+  "chassis.clamp_offset": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.fork_offset_total.derived",
+    "dim:tyres.front.overall_diameter",
+    "dim:chassis.caster",
+    "dim:chassis.trail",
+    "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+    "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+    "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)"
+   ]
+  },
+  "chassis.clamp_offset.mm": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.fork_offset_total.derived",
+    "dim:tyres.front.overall_diameter",
+    "dim:chassis.caster",
+    "dim:chassis.trail",
+    "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+    "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+    "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)"
+   ]
+  },
+  "chassis.fork_leg_length": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.top_clamp_top_y.estimated",
+    "dim:geometry.fork_offset_total.derived",
+    "dim:tyres.front.overall_diameter",
+    "dim:chassis.caster",
+    "dim:chassis.trail",
+    "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+    "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+    "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)",
+    "dim:vehicle.wheelbase",
+    "dim:tyres.front.overall_diameter",
+    "dim:tyres.rear.overall_diameter"
+   ]
+  },
+  "chassis.fork_offset_total": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:geometry.fork_offset_total.derived",
+    "dim:tyres.front.overall_diameter",
+    "dim:chassis.caster",
+    "dim:chassis.trail"
+   ]
+  },
+  "chassis.fork_spacing": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:fork.spacing.owner"
+   ]
+  },
+  "chassis.fork_tube_top": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.top_clamp_top_y.estimated",
+    "dim:geometry.fork_offset_total.derived",
+    "dim:tyres.front.overall_diameter",
+    "dim:chassis.caster",
+    "dim:chassis.trail",
+    "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+    "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+    "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)"
+   ]
+  },
+  "chassis.front_axle": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:vehicle.wheelbase",
+    "dim:tyres.front.overall_diameter",
+    "dim:tyres.rear.overall_diameter"
+   ]
+  },
+  "chassis.front_contact": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:vehicle.wheelbase",
+    "dim:tyres.front.overall_diameter",
+    "dim:tyres.rear.overall_diameter"
+   ]
+  },
+  "chassis.head.bottom": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.top_clamp_top_y.estimated"
+   ]
+  },
+  "chassis.head.top": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.top_clamp_top_y.estimated"
+   ]
+  },
+  "chassis.head_tube.bottom": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "chassis.head_tube.top": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "chassis.rear_axle": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:vehicle.wheelbase",
+    "dim:tyres.front.overall_diameter",
+    "dim:tyres.rear.overall_diameter"
+   ]
+  },
+  "chassis.rear_contact": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:vehicle.wheelbase",
+    "dim:tyres.front.overall_diameter",
+    "dim:tyres.rear.overall_diameter"
+   ]
+  },
+  "chassis.rear_sag.rider": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:sag.rider"
+   ]
+  },
+  "chassis.rear_sag.static": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "chassis.shock.eye_lower": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+    "cgi:@px(841.0, 1066.0)",
+    "img:pages/brochure2026-img/img-004.jpg@px(251.9, 308.75)",
+    "fu:linkage.rod.owner"
+   ]
+  },
+  "chassis.shock.eye_to_eye": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:shock.e2e.owner"
+   ]
+  },
+  "chassis.shock.eye_upper": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(159.3, 286.7)",
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+    "fu:shock.e2e.owner",
+    "fu:linkage.rod.owner"
+   ]
+  },
+  "chassis.shock.length_static": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(159.3, 286.7)",
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+    "fu:shock.e2e.owner",
+    "fu:linkage.rod.owner",
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+    "cgi:@px(841.0, 1066.0)",
+    "img:pages/brochure2026-img/img-004.jpg@px(251.9, 308.75)",
+    "fu:linkage.rod.owner"
+   ]
+  },
+  "chassis.steering_axis.direction": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:chassis.caster"
+   ]
+  },
+  "chassis.steering_axis.ground_point": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:vehicle.wheelbase",
+    "dim:chassis.trail",
+    "dim:geometry.steering_axis.ground_x.derived"
+   ]
+  },
+  "chassis.steering_lock_deg": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:chassis.steering_angle"
+   ]
+  },
+  "chassis.swingarm.angle_deg": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "cgi:@px(992.8, 981.0)",
+    "img:pages/brochure2026-img/img-004.jpg@px(296.25, 283.75)",
+    "dim:vehicle.wheelbase",
+    "dim:geometry.swingarm.pivot_x.estimated",
+    "dim:geometry.swingarm.pivot_y.estimated",
+    "dim:vehicle.wheelbase",
+    "dim:tyres.front.overall_diameter",
+    "dim:tyres.rear.overall_diameter"
+   ]
+  },
+  "chassis.swingarm.length": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "cgi:@px(992.8, 981.0)",
+    "img:pages/brochure2026-img/img-004.jpg@px(296.25, 283.75)",
+    "dim:vehicle.wheelbase",
+    "dim:geometry.swingarm.pivot_x.estimated",
+    "dim:geometry.swingarm.pivot_y.estimated",
+    "dim:vehicle.wheelbase",
+    "dim:tyres.front.overall_diameter",
+    "dim:tyres.rear.overall_diameter",
+    "fu:swingarm.length.owner",
+    "dim:geometry.swingarm.length.estimated"
+   ]
+  },
+  "chassis.swingarm.pivot": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "cgi:@px(992.8, 981.0)",
+    "img:pages/brochure2026-img/img-004.jpg@px(296.25, 283.75)",
+    "dim:vehicle.wheelbase",
+    "dim:geometry.swingarm.pivot_x.estimated",
+    "dim:geometry.swingarm.pivot_y.estimated"
+   ]
+  },
+  "chassis.trail": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:chassis.trail"
+   ]
+  },
+  "chassis.travel.front": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.front.stroke"
+   ]
+  },
+  "chassis.travel.rear": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.rear.wheel_travel"
+   ]
+  },
+  "chassis.turning_radius": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:chassis.turning_radius"
+   ]
+  },
+  "clamp.lower_bolt.torque": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/3"
+   ]
+  },
+  "clamp.upper_bolt.torque": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/4"
+   ]
+  },
+  "clutch.friction_plate.thk": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.clutch.drive_plate_thickness"
+   ]
+  },
+  "clutch.friction_plates": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:clutch/1"
+   ]
+  },
+  "clutch.judder_washer": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:clutch/8"
+   ]
+  },
+  "clutch.springs": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:clutch/0"
+   ]
+  },
+  "clutch.steel_plates": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:clutch/2"
+   ]
+  },
+  "controls.brake_pedal.side": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "controls.brake_pedal.top_below_peg": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:brakes.rear.pedal_height"
+   ]
+  },
+  "controls.clutch_lever_play": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.clutch.lever_play"
+   ]
+  },
+  "controls.knuckle_guards": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "controls.shift_lever.side": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "controls.throttle_cable_play": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:fuel.carburetor.throttle_cable_play"
+   ]
+  },
+  "drive.chain.inner_width": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:drivetrain.chain.inner_width"
+   ]
+  },
+  "drive.chain.links": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.chain.links"
+   ]
+  },
+  "drive.chain.pitch": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:drivetrain.chain.pitch"
+   ]
+  },
+  "drive.chain.roller_dia": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.chain.roller_dia"
+   ]
+  },
+  "drive.chain.slack": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.chain.slack"
+   ]
+  },
+  "drive.chain.type": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.chain.type_2020"
+   ]
+  },
+  "drive.chain_line_z": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "drive.chain_line_z_mm": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "drive.countershaft": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:drivetrain.chain.links",
+    "dim:drivetrain.chain.pitch",
+    "dim:drivetrain.front_sprocket.teeth",
+    "dim:drivetrain.rear_sprocket.teeth",
+    "dim:drivetrain.chain.slack",
+    "dim:geometry.chain.centre_distance.derived",
+    "dim:geometry.swingarm.pivot_x.estimated"
+   ]
+  },
+  "drive.countershaft_to_axle": {
+   "assemblies": [
+    "chassis",
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:drivetrain.chain.links",
+    "dim:drivetrain.chain.pitch",
+    "dim:drivetrain.front_sprocket.teeth",
+    "dim:drivetrain.rear_sprocket.teeth",
+    "dim:drivetrain.chain.slack",
+    "dim:geometry.chain.centre_distance.derived"
+   ]
+  },
+  "drive.countershaft_to_axle_taut": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:drivetrain.chain.links",
+    "dim:drivetrain.chain.pitch",
+    "dim:drivetrain.front_sprocket.teeth",
+    "dim:drivetrain.rear_sprocket.teeth",
+    "dim:drivetrain.chain.slack",
+    "dim:geometry.chain.centre_distance.derived"
+   ]
+  },
+  "drive.final_ratio": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.final_reduction"
+   ]
+  },
+  "drive.sprocket.front.bolt.torque": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_engine/20"
+   ]
+  },
+  "drive.sprocket.front.od": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:drivetrain.front_sprocket.outside_diameter_approx"
+   ]
+  },
+  "drive.sprocket.front.pitch_dia": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:drivetrain.front_sprocket.pitch_diameter"
+   ]
+  },
+  "drive.sprocket.front.spline_major": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.front_sprocket.spline_major_dia"
+   ]
+  },
+  "drive.sprocket.front.spline_minor": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.front_sprocket.spline_minor_dia"
+   ]
+  },
+  "drive.sprocket.front.teeth": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.front_sprocket.teeth"
+   ]
+  },
+  "drive.sprocket.front.thk": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.front_sprocket.thickness"
+   ]
+  },
+  "drive.sprocket.rear.bolt_hole": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.rear_sprocket.bolt_hole_dia"
+   ]
+  },
+  "drive.sprocket.rear.bolt_pcd": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.rear_sprocket.pcd"
+   ]
+  },
+  "drive.sprocket.rear.bolts": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.rear_sprocket.bolt_holes"
+   ]
+  },
+  "drive.sprocket.rear.centre_bore": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.rear_sprocket.centre_bore"
+   ]
+  },
+  "drive.sprocket.rear.od": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:drivetrain.rear_sprocket.outside_diameter_approx"
+   ]
+  },
+  "drive.sprocket.rear.pitch_dia": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:drivetrain.rear_sprocket.pitch_diameter"
+   ]
+  },
+  "drive.sprocket.rear.teeth": {
+   "assemblies": [
+    "drivetrain"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.rear_sprocket.teeth"
+   ]
+  },
+  "engine.balancer.drive_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.124A.4.gear_crk_bal_driven.teeth"
+   ]
+  },
+  "engine.balancer.driven_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.124A.4.gear_crk_bal_driven.teeth"
+   ]
+  },
+  "engine.bore": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.bore"
+   ]
+  },
+  "engine.cam.exhaust.lobe_height": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.camshaft.exhaust.lobe_height"
+   ]
+  },
+  "engine.cam.intake.lobe_height": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.camshaft.intake.lobe_height"
+   ]
+  },
+  "engine.cam.journal_od.left": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.camshaft.journal_od.left"
+   ]
+  },
+  "engine.cam.journal_od.right_centre": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.camshaft.journal_od.right_center"
+   ]
+  },
+  "engine.cam_chain.links": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.cam_chain.links"
+   ]
+  },
+  "engine.cam_drive_sprocket.teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:engine.cam_sprocket.teeth"
+   ]
+  },
+  "engine.cam_sprocket.teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.cam_sprocket.teeth"
+   ]
+  },
+  "engine.clutch_cover.centre": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.clutch_cover_centre.estimated"
+   ]
+  },
+  "engine.compression_ratio": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.compression_ratio"
+   ]
+  },
+  "engine.conrod.big_end_bearing.id": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.120A.4.bearing.id"
+   ]
+  },
+  "engine.conrod.big_end_bearing.od": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.120A.4.bearing.od"
+   ]
+  },
+  "engine.conrod.big_end_bearing.width": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.120A.4.bearing.thickness_or_length"
+   ]
+  },
+  "engine.conrod.big_end_width": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.conrod.big_end_width"
+   ]
+  },
+  "engine.conrod.small_end_id": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.conrod.small_end_id"
+   ]
+  },
+  "engine.cooling": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:engine_general/0"
+   ]
+  },
+  "engine.crank.main_bearing_ref9.id": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.120A.9.bearing.id"
+   ]
+  },
+  "engine.crank.main_bearing_ref9.od": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.120A.9.bearing.od"
+   ]
+  },
+  "engine.crank.main_bearing_ref9.width": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.120A.9.bearing.thickness_or_length"
+   ]
+  },
+  "engine.crank.main_bearing_rh.id": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.120A.8.bearing.id"
+   ]
+  },
+  "engine.crank.main_bearing_rh.od": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.120A.8.bearing.od"
+   ]
+  },
+  "engine.crank.main_bearing_rh.width": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.120A.8.bearing.thickness_or_length"
+   ]
+  },
+  "engine.crank.pin_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.120A.4.bearing.id"
+   ]
+  },
+  "engine.crank.web_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "engine.crank.web_to_web": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.crank.web_to_web"
+   ]
+  },
+  "engine.crank_centre": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.cylinder_head_top.estimated",
+    "dim:engine.stroke",
+    "fu:engine.piston.compression_height",
+    "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+   ]
+  },
+  "engine.crankcase.bottom_y": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(350,330)"
+   ]
+  },
+  "engine.crankcase.extent_x": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.crankcase_extent_x.estimated"
+   ]
+  },
+  "engine.cyl_tilt_deg": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+   ]
+  },
+  "engine.cylinder.fin_envelope": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(357..416,205..250)"
+   ]
+  },
+  "engine.cylinder_axis": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+   ]
+  },
+  "engine.displacement": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.displacement"
+   ]
+  },
+  "engine.head.intake_pipe_oring.id": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.103A.26.o_ring.id"
+   ]
+  },
+  "engine.head_bolts": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:camshaft_rocker_cylinder_head/14"
+   ]
+  },
+  "engine.head_cover.top": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.cylinder_head_top.estimated"
+   ]
+  },
+  "engine.ignition_timing_btdc": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:electrical.ignition_timing"
+   ]
+  },
+  "engine.oil_capacity": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:lubrication/2"
+   ]
+  },
+  "engine.oil_pump.ratio": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.oil_pump.reduction_ratio"
+   ]
+  },
+  "engine.piston.compression_height": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:engine.piston.compression_height"
+   ]
+  },
+  "engine.piston.diameter": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.piston.diameter"
+   ]
+  },
+  "engine.piston.oil_ring.groove_width": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.piston.oil_ring.groove_width"
+   ]
+  },
+  "engine.piston.pin.woessner": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:engine.piston.pin.woessner"
+   ]
+  },
+  "engine.piston.pin_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.piston.pin_od"
+   ]
+  },
+  "engine.piston.ring1.groove_width": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.piston.ring1.groove_width"
+   ]
+  },
+  "engine.piston.ring1.thickness": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.piston.ring1.thickness"
+   ]
+  },
+  "engine.piston.ring2.groove_width": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.piston.ring2.groove_width"
+   ]
+  },
+  "engine.piston.ring2.thickness": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.piston.ring2.thickness"
+   ]
+  },
+  "engine.primary.drive_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.120A.14.gear_primary_drive.teeth"
+   ]
+  },
+  "engine.primary.driven_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:clutch/9"
+   ]
+  },
+  "engine.primary.ratio": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.primary_reduction"
+   ]
+  },
+  "engine.rocker.shaft_od": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.rocker.shaft_od"
+   ]
+  },
+  "engine.rod_cc": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:engine.stroke"
+   ]
+  },
+  "engine.spark_plug.type": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:electrical/1"
+   ]
+  },
+  "engine.spark_plugs": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:engine_general/6"
+   ]
+  },
+  "engine.starter_clutch.teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.122A.6.clutch_set_starter.teeth"
+   ]
+  },
+  "engine.stroke": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.stroke"
+   ]
+  },
+  "engine.timing.evc_atdc": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "engine.timing.evo_bbdc": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "engine.timing.ivc_abdc": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "engine.timing.ivo_btdc": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "engine.valve.exhaust.clearance": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.valve.exhaust.clearance_cold"
+   ]
+  },
+  "engine.valve.exhaust.head_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.valve.exhaust.head_diameter"
+   ]
+  },
+  "engine.valve.exhaust.lift": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:engine.camshaft.exhaust.lobe_height"
+   ]
+  },
+  "engine.valve.exhaust.stem_od": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.valve.exhaust.stem_od"
+   ]
+  },
+  "engine.valve.guide_id": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.valve.guide_id"
+   ]
+  },
+  "engine.valve.intake.clearance": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.valve.intake.clearance_cold"
+   ]
+  },
+  "engine.valve.intake.head_dia": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.valve.intake.head_diameter"
+   ]
+  },
+  "engine.valve.intake.lift": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:engine.camshaft.intake.lobe_height"
+   ]
+  },
+  "engine.valve.intake.stem_od": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:engine.valve.intake.stem_od"
+   ]
+  },
+  "engine.width_covers": {
+   "assemblies": [
+    "engine_exterior"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "exhaust.header.front_bend": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(418,296)"
+   ]
+  },
+  "exhaust.header.od": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "fu:header.od.sellers"
+   ]
+  },
+  "exhaust.mount_torque": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_engine/26"
+   ]
+  },
+  "exhaust.muffler.axis": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.muffler_axis.estimated"
+   ]
+  },
+  "exhaust.muffler.body_height": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "exhaust.muffler_bolt.length": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.163A.15.bolt.length"
+   ]
+  },
+  "exhaust.outlet": {
+   "assemblies": [
+    "chassis",
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.muffler_axis.estimated"
+   ]
+  },
+  "exhaust.port": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.cylinder_head_top.estimated",
+    "dim:engine.stroke",
+    "fu:engine.piston.compression_height",
+    "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+   ]
+  },
+  "exhaust.side": {
+   "assemblies": [
+    "exhaust"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "fastener.cushion_lever_bolts": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rear_suspension/9"
+   ]
+  },
+  "fastener.disc_bolt_front": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.530A.9.bolt.length"
+   ]
+  },
+  "fastener.disc_bolt_rear": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.550A.6.bolt.length"
+   ]
+  },
+  "fastener.engine_bolt_100": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.108A.17.bolt.length"
+   ]
+  },
+  "fastener.engine_bolt_130": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.108A.18.bolt.length"
+   ]
+  },
+  "fastener.engine_head_hanger_bolt": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.401A.7.bolt.length"
+   ]
+  },
+  "fastener.engine_through_bolt": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.108A.19.bolt.length"
+   ]
+  },
+  "fastener.footrest_bolt": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.415A.8.bolt.length"
+   ]
+  },
+  "fastener.front_caliper_bolt": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.535A.15.bolt.length"
+   ]
+  },
+  "fastener.generator_rotor_bolt": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.303A.4.bolt.length"
+   ]
+  },
+  "fastener.head_bolt_180": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.103A.12.bolt.length"
+   ]
+  },
+  "fastener.head_bolt_190": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.103A.14.bolt.length"
+   ]
+  },
+  "fastener.head_bolt_200": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.103A.15.bolt.length"
+   ]
+  },
+  "fastener.rear_sprocket_bolt": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.550A.13.bolt.length"
+   ]
+  },
+  "fastener.shock_bolt": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.rear.shock.mount_bolt"
+   ]
+  },
+  "fastener.swingarm_pivot": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "derived",
+   "ids": []
+  },
+  "fastener.torque_chart_generic": {
+   "assemblies": [
+    "fasteners"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:torque_chart_generic/3"
+   ]
+  },
+  "footrest.bolt.torque": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/19"
+   ]
+  },
+  "footrest.bracket_bolt.length": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.415A.8.bolt.length"
+   ]
+  },
+  "footrest.position_r": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.footpeg.estimated"
+   ]
+  },
+  "fork.axle_lead": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+    "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+    "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)"
+   ]
+  },
+  "fork.cap_bolt.torque": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/5"
+   ]
+  },
+  "fork.cylinder_bolt": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.521A.19.bolt_fork_cylinder.length"
+   ]
+  },
+  "fork.damper_rod_bolt.torque": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/2"
+   ]
+  },
+  "fork.gaiters": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:front_suspension/0"
+   ]
+  },
+  "fork.leg_length": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.top_clamp_top_y.estimated",
+    "dim:geometry.fork_offset_total.derived",
+    "dim:tyres.front.overall_diameter",
+    "dim:chassis.caster",
+    "dim:chassis.trail",
+    "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+    "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+    "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)",
+    "dim:vehicle.wheelbase",
+    "dim:tyres.front.overall_diameter",
+    "dim:tyres.rear.overall_diameter"
+   ]
+  },
+  "fork.oil_capacity": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:front_suspension/5"
+   ]
+  },
+  "fork.oil_level": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:front_suspension/3"
+   ]
+  },
+  "fork.slider.bore": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "derived",
+   "ids": [
+    "sd:front_suspension/6"
+   ]
+  },
+  "fork.slider.od": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sd:front_suspension/6"
+   ]
+  },
+  "fork.spacing": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:fork.spacing.owner"
+   ]
+  },
+  "fork.spring.free_length_limit": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:front_suspension/2"
+   ]
+  },
+  "fork.stroke": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.front.stroke"
+   ]
+  },
+  "fork.tube.od": {
+   "assemblies": [
+    "fork"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.front.fork_tube_od"
+   ]
+  },
+  "frame.engine_mount.bolt_lengths": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:engine_mounting/0",
+    "sd:engine_mounting/1",
+    "sd:engine_mounting/2",
+    "sd:engine_mounting/3",
+    "sd:engine_mounting/4"
+   ]
+  },
+  "frame.engine_mount.front_lower": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sd:engine_mounting/0",
+    "sd:engine_mounting/1",
+    "sd:engine_mounting/2",
+    "sd:engine_mounting/3",
+    "sd:engine_mounting/4"
+   ]
+  },
+  "frame.engine_mount.front_upper": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sd:engine_mounting/0",
+    "sd:engine_mounting/1",
+    "sd:engine_mounting/2",
+    "sd:engine_mounting/3",
+    "sd:engine_mounting/4"
+   ]
+  },
+  "frame.engine_mount.head": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sd:engine_mounting/0",
+    "sd:engine_mounting/1",
+    "sd:engine_mounting/2",
+    "sd:engine_mounting/3",
+    "sd:engine_mounting/4"
+   ]
+  },
+  "frame.engine_mount.rear_lower": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sd:engine_mounting/0",
+    "sd:engine_mounting/1",
+    "sd:engine_mounting/2",
+    "sd:engine_mounting/3",
+    "sd:engine_mounting/4"
+   ]
+  },
+  "frame.engine_mount.rear_upper": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "sd:engine_mounting/0",
+    "sd:engine_mounting/1",
+    "sd:engine_mounting/2",
+    "sd:engine_mounting/3",
+    "sd:engine_mounting/4"
+   ]
+  },
+  "frame.engine_mount.spacers": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:engine_mounting/5",
+    "sd:engine_mounting/6"
+   ]
+  },
+  "frame.engine_mount.torque_10mm": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:engine_mounting/8"
+   ]
+  },
+  "frame.head_tube.bottom": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "frame.head_tube.top": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "frame.lever_pivot": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(191.7, 488.3)",
+    "cgi:@px(974.0, 1066.0)",
+    "sd:rear_suspension/9"
+   ]
+  },
+  "frame.lower_mount.outer_width": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:cat.108A.19.bolt.length",
+    "sd:engine_mounting/2"
+   ]
+  },
+  "frame.lowest_point": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.lowest_point_under_engine.photo",
+    "dim:vehicle.ground_clearance"
+   ]
+  },
+  "frame.pivot_plug.od": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.401A.11.plug.od"
+   ]
+  },
+  "frame.shock_upper_mount": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(159.3, 286.7)",
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+    "fu:shock.e2e.owner",
+    "fu:linkage.rod.owner"
+   ]
+  },
+  "frame.swingarm_pivot": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "cgi:@px(992.8, 981.0)",
+    "img:pages/brochure2026-img/img-004.jpg@px(296.25, 283.75)",
+    "dim:vehicle.wheelbase",
+    "dim:geometry.swingarm.pivot_x.estimated",
+    "dim:geometry.swingarm.pivot_y.estimated"
+   ]
+  },
+  "frame.tube.backbone_od": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "frame.tube.cradle_od": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "frame.tube.downtube_od": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "fuel.cock_hose": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.421A.5.hose.dims_axbxc"
+   ]
+  },
+  "fuel.tank.cap_top": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.tank_cap_top.estimated"
+   ]
+  },
+  "fuel.tank.capacity": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:fuel.tank_capacity"
+   ]
+  },
+  "fuel.tank.mount_clamp": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.420A.14.clamp.length"
+   ]
+  },
+  "fuel.tank.reserve": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:fuel.tank_reserve"
+   ]
+  },
+  "fuel.tank.span_x": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "fuel.tank.width": {
+   "assemblies": [
+    "intake_fuel"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "fuse.main": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:electrical.fuse.main"
+   ]
+  },
+  "gearbox.1st.drive_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.1.shaft_set_cntr.teeth"
+   ]
+  },
+  "gearbox.1st.driven_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.16.gear_1st_driven.teeth"
+   ]
+  },
+  "gearbox.1st.ratio": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.gear_ratio.1st"
+   ]
+  },
+  "gearbox.2nd.drive_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.2.gear_2nd_drive.teeth"
+   ]
+  },
+  "gearbox.2nd.driven_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.19.gear_2nd_driven.teeth"
+   ]
+  },
+  "gearbox.2nd.ratio": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.gear_ratio.2nd"
+   ]
+  },
+  "gearbox.3rd.drive_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.3.gear_3rd_drive.teeth"
+   ]
+  },
+  "gearbox.3rd.driven_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.22.gear_3rd_driven.teeth"
+   ]
+  },
+  "gearbox.3rd.ratio": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.gear_ratio.3rd"
+   ]
+  },
+  "gearbox.4th.drive_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.4.gear_4th_drive.teeth"
+   ]
+  },
+  "gearbox.4th.driven_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.27.gear_4th_driven.teeth"
+   ]
+  },
+  "gearbox.4th.ratio": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.gear_ratio.4th"
+   ]
+  },
+  "gearbox.5th.drive_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.6.gear_5th_drive.teeth"
+   ]
+  },
+  "gearbox.5th.driven_teeth": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.28.gear_5th_driven.teeth"
+   ]
+  },
+  "gearbox.5th.ratio": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.gear_ratio.5th"
+   ]
+  },
+  "gearbox.countershaft.bearing_rh.id": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.10.bearing.id"
+   ]
+  },
+  "gearbox.countershaft.bearing_rh.od": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.10.bearing.od"
+   ]
+  },
+  "gearbox.countershaft.bearing_rh.width": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.10.bearing.thickness_or_length"
+   ]
+  },
+  "gearbox.driveshaft.bearing_lh.id": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.30.bearing.id"
+   ]
+  },
+  "gearbox.driveshaft.bearing_lh.od": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.30.bearing.od"
+   ]
+  },
+  "gearbox.driveshaft.bearing_lh.width": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.206A.30.bearing.thickness_or_length"
+   ]
+  },
+  "gearbox.shift_fork.thk": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:drivetrain.shift_fork.thickness"
+   ]
+  },
+  "gearbox.shift_fork_shaft.length_a": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.212A.4.shaft_gear_shift_fork.length"
+   ]
+  },
+  "gearbox.shift_fork_shaft.length_b": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.212A.5.shaft_gear_shift_fork.length"
+   ]
+  },
+  "gearbox.shift_pattern": {
+   "assemblies": [
+    "engine_internals"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:transmission_drive/0"
+   ]
+  },
+  "generator.max_output": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:electrical.generator.max_output"
+   ]
+  },
+  "generator.rotor_bolt": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.303A.4.bolt.thread_dia",
+    "dim:cat.303A.4.bolt.length"
+   ]
+  },
+  "handlebar.dia": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "handlebar.holder.torque": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/8"
+   ]
+  },
+  "handlebar.span": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.overall_width"
+   ]
+  },
+  "layout.side.brake_pedal": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "layout.side.chain": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "layout.side.clutch_cover": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "layout.side.disc_front": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "layout.side.disc_rear": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "layout.side.exhaust": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "layout.side.generator_cover": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "layout.side.shift_lever": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "layout.side.sidestand": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": []
+  },
+  "lights.headlight": {
+   "assemblies": [
+    "chassis",
+    "electrical"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/brochure2026-img/img-004.jpg@px(492,130)"
+   ]
+  },
+  "lights.headlight.bulb": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:electrical/14"
+   ]
+  },
+  "lights.tail": {
+   "assemblies": [
+    "chassis",
+    "electrical"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.tail_lamp.estimated"
+   ]
+  },
+  "lights.tail.bulb": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:electrical/17"
+   ]
+  },
+  "lights.turn.bulb": {
+   "assemblies": [
+    "electrical"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:electrical/16"
+   ]
+  },
+  "linkage.bearing_centre.id": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.543A.3.bearing.id"
+   ]
+  },
+  "linkage.bearing_centre.od": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.543A.3.bearing.od"
+   ]
+  },
+  "linkage.bearing_centre.width": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.543A.3.bearing.thickness_or_length"
+   ]
+  },
+  "linkage.bearing_front.id": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.543A.4.bearing.id"
+   ]
+  },
+  "linkage.bearing_front.od": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.543A.4.bearing.od"
+   ]
+  },
+  "linkage.bearing_front.width": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.543A.4.bearing.thickness_or_length"
+   ]
+  },
+  "linkage.bearing_rear.id": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.543A.2.bearing.id"
+   ]
+  },
+  "linkage.bearing_rear.od": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.543A.2.bearing.od"
+   ]
+  },
+  "linkage.bearing_rear.width": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.543A.2.bearing.thickness_or_length"
+   ]
+  },
+  "linkage.lever.frame_to_rod": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png"
+   ]
+  },
+  "linkage.lever.frame_to_shock": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png"
+   ]
+  },
+  "linkage.lever.rod_to_shock": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png"
+   ]
+  },
+  "linkage.lever_frame_pivot": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(191.7, 488.3)",
+    "cgi:@px(974.0, 1066.0)",
+    "sd:rear_suspension/9"
+   ]
+  },
+  "linkage.lever_rod_pivot": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(209.3, 522.3)",
+    "fu:linkage.rod.owner",
+    "cgi:@px(933.6, 1114.4)",
+    "img:pages/brochure2026-img/img-004.jpg@px(280.6, 322.5)",
+    "sd:rear_suspension/9"
+   ]
+  },
+  "linkage.leverage_mean": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:suspension.rear.wheel_travel",
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(159.3, 286.7)",
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+    "fu:shock.e2e.owner",
+    "fu:linkage.rod.owner",
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+    "cgi:@px(841.0, 1066.0)",
+    "img:pages/brochure2026-img/img-004.jpg@px(251.9, 308.75)",
+    "fu:linkage.rod.owner"
+   ]
+  },
+  "linkage.rod.holes": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:linkage.rod.holes.owner"
+   ]
+  },
+  "linkage.rod.length": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:linkage.rod.owner"
+   ]
+  },
+  "linkage.rod_swingarm_pivot": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "cgi:@px(841.0, 1066.0)",
+    "img:pages/brochure2026-img/img-004.jpg@px(251.9, 308.75)",
+    "sd:rear_suspension/9"
+   ]
+  },
+  "linkage.shock_lower": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(209.3, 522.3)",
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(191.7, 488.3)",
+    "sd:rear_suspension/9"
+   ]
+  },
+  "linkage.spacers": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:rear_suspension/8"
+   ]
+  },
+  "linkage.torque.centre_nut": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/25"
+   ]
+  },
+  "linkage.torque.front_nut": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/24"
+   ]
+  },
+  "linkage.torque.rod_nut": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/26"
+   ]
+  },
+  "rider.footpeg": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.footpeg.estimated"
+   ]
+  },
+  "rider.grip": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.handlebar_grip_end.estimated",
+    "dim:vehicle.overall_width"
+   ]
+  },
+  "rider.grip_r": {
+   "assemblies": [
+    "controls"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.handlebar_grip_end.estimated",
+    "dim:vehicle.overall_width"
+   ]
+  },
+  "rider.seat_h_point": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.seat_lowest_point.photo",
+    "dim:vehicle.seat_height"
+   ]
+  },
+  "rider.seat_low_point": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.seat_lowest_point.photo",
+    "dim:vehicle.seat_height"
+   ]
+  },
+  "shock.body_id": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.rear.shock.body_id.stock"
+   ]
+  },
+  "shock.body_od": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:suspension.rear.shock.body_id.stock"
+   ]
+  },
+  "shock.clevis.hole_spacing": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "derived",
+   "ids": [
+    "fu:shock.e2e.owner",
+    "fu:shock.e2e.owner.low_hole"
+   ]
+  },
+  "shock.eye_to_eye": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:shock.e2e.owner"
+   ]
+  },
+  "shock.eye_to_eye.low_hole": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:shock.e2e.owner.low_hole"
+   ]
+  },
+  "shock.eye_to_eye.teknik": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.rear.shock.eye_to_eye.stock"
+   ]
+  },
+  "shock.eye_to_eye_static": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(159.3, 286.7)",
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+    "fu:shock.e2e.owner",
+    "fu:linkage.rod.owner",
+    "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+    "cgi:@px(841.0, 1066.0)",
+    "img:pages/brochure2026-img/img-004.jpg@px(251.9, 308.75)",
+    "fu:linkage.rod.owner"
+   ]
+  },
+  "shock.lower_clevis.width": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:shock.lower_clevis_width"
+   ]
+  },
+  "shock.lower_mount.type": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "img:pages/sm9609-p169_5-56_rear-shock-lowering.png",
+    "img:pages/sm9609-p160_5-47_lowering-seat-height.png"
+   ]
+  },
+  "shock.mount_bolt": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.rear.shock.mount_bolt"
+   ]
+  },
+  "shock.mount_torque": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/23"
+   ]
+  },
+  "shock.n2_pressure": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:shock.n2_pressure"
+   ]
+  },
+  "shock.overall_length": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:shock.overall_length.owner"
+   ]
+  },
+  "shock.shaft.blank_length": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:shock.shaft_blank"
+   ]
+  },
+  "shock.shaft_od": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.rear.shock.shaft_od.stock"
+   ]
+  },
+  "shock.spring.id": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.rear.shock.spring_id"
+   ]
+  },
+  "shock.spring.set_length": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.rear.spring_preset_length"
+   ]
+  },
+  "shock.stroke": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.rear.shock.stroke.stock"
+   ]
+  },
+  "shock.stroke_to_bumper": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:shock.stroke_to_bumper.owner"
+   ]
+  },
+  "shock.upper_eye.id": {
+   "assemblies": [
+    "shock_linkage"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:shock.upper_eye_id"
+   ]
+  },
+  "sidestand.bolt.length": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.407A.4.bolt.length"
+   ]
+  },
+  "sidestand.bolt.torque": {
+   "assemblies": [
+    "frame"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/31"
+   ]
+  },
+  "stem.bearing.bore": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "derived",
+   "ids": []
+  },
+  "stem.head_nut.torque": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/6"
+   ]
+  },
+  "stem.head_washer.id": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.524A.9.washer_stem_head.id"
+   ]
+  },
+  "stem.head_washer.od": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.524A.9.washer_stem_head.od"
+   ]
+  },
+  "stem.head_washer.thk": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.524A.9.washer_stem_head.thickness_or_length"
+   ]
+  },
+  "stem.length_clamp_to_clamp": {
+   "assemblies": [
+    "triple_clamp"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "swingarm.axle_slot_travel": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "swingarm.beam_height": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "dim:geometry.swingarm.beam_height.estimated"
+   ]
+  },
+  "swingarm.length": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "estimated",
+   "ids": [
+    "cgi:@px(992.8, 981.0)",
+    "img:pages/brochure2026-img/img-004.jpg@px(296.25, 283.75)",
+    "dim:vehicle.wheelbase",
+    "dim:geometry.swingarm.pivot_x.estimated",
+    "dim:geometry.swingarm.pivot_y.estimated",
+    "dim:vehicle.wheelbase",
+    "dim:tyres.front.overall_diameter",
+    "dim:tyres.rear.overall_diameter",
+    "fu:swingarm.length.owner",
+    "dim:geometry.swingarm.length.estimated"
+   ]
+  },
+  "swingarm.length.owner": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:swingarm.length.owner"
+   ]
+  },
+  "swingarm.pivot_bearing_inner.id": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.541A.7.bearing.id"
+   ]
+  },
+  "swingarm.pivot_bearing_inner.od": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.541A.7.bearing.od"
+   ]
+  },
+  "swingarm.pivot_bearing_inner.width": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.541A.7.bearing.thickness_or_length"
+   ]
+  },
+  "swingarm.pivot_bearing_outer.id": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.541A.6.bearing.id"
+   ]
+  },
+  "swingarm.pivot_bearing_outer.od": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.541A.6.bearing.od"
+   ]
+  },
+  "swingarm.pivot_bearing_outer.width": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.541A.6.bearing.thickness_or_length"
+   ]
+  },
+  "swingarm.pivot_nut.torque": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/18"
+   ]
+  },
+  "swingarm.pivot_seal.id": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.541A.8.oil_seal.id"
+   ]
+  },
+  "swingarm.pivot_seal.od": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.541A.8.oil_seal.od"
+   ]
+  },
+  "swingarm.pivot_seal.width": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.541A.8.oil_seal.thickness_or_length"
+   ]
+  },
+  "swingarm.pivot_shaft.dia": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "derived",
+   "ids": []
+  },
+  "swingarm.pivot_shaft.runout_limit": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:suspension.rear.swingarm_pivot_runout_limit"
+   ]
+  },
+  "swingarm.pivot_spacer.length": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:swingarm.pivot_spacer.owner"
+   ]
+  },
+  "swingarm.pivot_width_outer": {
+   "assemblies": [
+    "swingarm"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "vehicle.com_height": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "vehicle.ground_clearance": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.ground_clearance"
+   ]
+  },
+  "vehicle.height": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.overall_height"
+   ]
+  },
+  "vehicle.height.1996_2001": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.overall_height.1996"
+   ]
+  },
+  "vehicle.length": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.overall_length.us"
+   ]
+  },
+  "vehicle.length.long_fender": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.overall_length.e28"
+   ]
+  },
+  "vehicle.mass_curb": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.curb_mass"
+   ]
+  },
+  "vehicle.mass_dry": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.dry_mass"
+   ]
+  },
+  "vehicle.seat_height": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.seat_height"
+   ]
+  },
+  "vehicle.wheelbase": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.wheelbase"
+   ]
+  },
+  "vehicle.wheelbase.low_seat": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.wheelbase.low_seat"
+   ]
+  },
+  "vehicle.width": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:vehicle.overall_width"
+   ]
+  },
+  "wheel.front.axle.dia": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.530A.3.bearing_front_hub.bearing_id"
+   ]
+  },
+  "wheel.front.axle.torque": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/0"
+   ]
+  },
+  "wheel.front.axle_holder_nut.torque": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/1"
+   ]
+  },
+  "wheel.front.balancer_mass.alt1": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.530A.15-1.balancer_wheel.mass"
+   ]
+  },
+  "wheel.front.hub.bearing.id": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.530A.3.bearing_front_hub.bearing_id"
+   ]
+  },
+  "wheel.front.hub.bearing.od": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.530A.3.bearing_front_hub.bearing_od"
+   ]
+  },
+  "wheel.front.hub.bearing.width": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.530A.3.bearing_front_hub.bearing_width"
+   ]
+  },
+  "wheel.front.hub.seal_lh.id": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.530A.4.oil_seal.id"
+   ]
+  },
+  "wheel.front.hub.seal_lh.od": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.530A.4.oil_seal.od"
+   ]
+  },
+  "wheel.front.hub.seal_lh.width": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.530A.4.oil_seal.thickness_or_length"
+   ]
+  },
+  "wheel.front.hub_to_rim_offset": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "wheel.front.radius": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:tyres.front.overall_diameter"
+   ]
+  },
+  "wheel.front.radius_iso": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:tyres.front.overall_diameter_iso"
+   ]
+  },
+  "wheel.front.rim.bead_seat_dia": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:wheels.front.rim_bead_dia"
+   ]
+  },
+  "wheel.front.rim.runout_limit": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:wheels.rim_runout_limit"
+   ]
+  },
+  "wheel.front.rim.size": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:wheels/0"
+   ]
+  },
+  "wheel.front.rim.width": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:wheels.front.rim_width"
+   ]
+  },
+  "wheel.front.spoke.d": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:wheel.front.spokes"
+   ]
+  },
+  "wheel.front.spoke.length": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:wheel.front.spokes"
+   ]
+  },
+  "wheel.front.spoke.nipple": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:wheel.front.spokes"
+   ]
+  },
+  "wheel.front.spokes": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:wheel.front.spokes"
+   ]
+  },
+  "wheel.front.tyre.od": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:tyres.front.overall_diameter"
+   ]
+  },
+  "wheel.front.tyre.od_iso": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:tyres.front.overall_diameter_iso"
+   ]
+  },
+  "wheel.front.tyre.section_width": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:tyres.front.section_width_nominal"
+   ]
+  },
+  "wheel.front.tyre.size": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:tyres.front.size"
+   ]
+  },
+  "wheel.front.tyre.tread_width": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:tyres.front.tread_width"
+   ]
+  },
+  "wheel.rear.axle.dia": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.550A.3.bearing_rear_wheel_hub.bearing_id"
+   ]
+  },
+  "wheel.rear.axle.torque": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/27"
+   ]
+  },
+  "wheel.rear.axle_washer.id": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.550A.10.washer.id"
+   ]
+  },
+  "wheel.rear.axle_washer.od": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.550A.10.washer.od"
+   ]
+  },
+  "wheel.rear.axle_washer.width": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.550A.10.washer.thickness_or_length"
+   ]
+  },
+  "wheel.rear.cush_rubbers": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:wheels/9"
+   ]
+  },
+  "wheel.rear.drum.bearing.id": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.550A.20.bearing_rear_wheel.bearing_id"
+   ]
+  },
+  "wheel.rear.drum.bearing.od": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.550A.20.bearing_rear_wheel.bearing_od"
+   ]
+  },
+  "wheel.rear.drum.bearing.width": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.550A.20.bearing_rear_wheel.bearing_width"
+   ]
+  },
+  "wheel.rear.drum.seal.id": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.550A.21.oil_seal.id"
+   ]
+  },
+  "wheel.rear.drum.seal.od": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.550A.21.oil_seal.od"
+   ]
+  },
+  "wheel.rear.drum.seal.width": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.550A.21.oil_seal.thickness_or_length"
+   ]
+  },
+  "wheel.rear.hub.bearing.id": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.550A.3.bearing_rear_wheel_hub.bearing_id"
+   ]
+  },
+  "wheel.rear.hub.bearing.od": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.550A.3.bearing_rear_wheel_hub.bearing_od"
+   ]
+  },
+  "wheel.rear.hub.bearing.width": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:cat.550A.3.bearing_rear_wheel_hub.bearing_width"
+   ]
+  },
+  "wheel.rear.hub.seal_rh.id": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.550A.4.oil_seal.id"
+   ]
+  },
+  "wheel.rear.hub.seal_rh.od": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.550A.4.oil_seal.od"
+   ]
+  },
+  "wheel.rear.hub.seal_rh.width": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:cat.550A.4.oil_seal.thickness_or_length"
+   ]
+  },
+  "wheel.rear.hub_to_rim_offset": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "estimated",
+   "ids": []
+  },
+  "wheel.rear.radius": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:tyres.rear.overall_diameter"
+   ]
+  },
+  "wheel.rear.radius_iso": {
+   "assemblies": [
+    "chassis"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:tyres.rear.overall_diameter_iso"
+   ]
+  },
+  "wheel.rear.rim.bead_seat_dia": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:wheels.rear.rim_bead_dia"
+   ]
+  },
+  "wheel.rear.rim.size": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:wheels/1"
+   ]
+  },
+  "wheel.rear.rim.width": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:wheels.rear.rim_width"
+   ]
+  },
+  "wheel.rear.spoke.d": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:wheel.rear.spokes"
+   ]
+  },
+  "wheel.rear.spoke.length": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:wheel.rear.spokes"
+   ]
+  },
+  "wheel.rear.spoke.nipple": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:wheel.rear.spokes"
+   ]
+  },
+  "wheel.rear.spokes": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "fu:wheel.rear.spokes"
+   ]
+  },
+  "wheel.rear.tyre.od": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:tyres.rear.overall_diameter"
+   ]
+  },
+  "wheel.rear.tyre.od_iso": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:tyres.rear.overall_diameter_iso"
+   ]
+  },
+  "wheel.rear.tyre.section_width": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "derived",
+   "ids": [
+    "dim:tyres.rear.section_width_nominal"
+   ]
+  },
+  "wheel.rear.tyre.size": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:tyres.rear.size"
+   ]
+  },
+  "wheel.rear.tyre.tread_width": {
+   "assemblies": [
+    "rear_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "dim:tyres.rear.tread_width"
+   ]
+  },
+  "wheel.spoke_nipple.torque": {
+   "assemblies": [
+    "front_wheel"
+   ],
+   "mode": "direct",
+   "ids": [
+    "sd:tightening_torque_chassis/30"
+   ]
+  }
+ }
+}

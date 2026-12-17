@@ -1,0 +1,80 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Thumper audio test harness</title></head>
+<body style="font:14px system-ui;background:#111;color:#ddd">
+<p>Audio test harness — driven by <code>node tools/audio-test.mjs</code>. Renders the real
+<code>EngineSound</code> (AudioWorklet + compressor/limiter chain) into an OfflineAudioContext,
+calling <code>update()</code> at 60 fps via <code>OfflineAudioContext.suspend()</code>.</p>
+<pre id="log"></pre>
+<script type="module">
+import { EngineSound } from '../src/audio/engine-sound.js';
+import { buildVoice } from '../src/audio/voices.js';
+import { makeScenario } from './audio-scenarios.js';
+
+let SPECS = {};
+try { SPECS = (await import('../src/data/specs.js')).SPECS || {}; } catch (e) { console.info('specs.js not available yet:', e.message); }
+let EngineSim = null;
+try { ({ EngineSim } = await import('../src/sim/engine-sim.js')); } catch (e) { console.info('EngineSim not available:', e.message); }
+window.__hasEngineSim = !!EngineSim;
+
+function b64(f32) {
+  const u8 = new Uint8Array(f32.buffer, f32.byteOffset, f32.byteLength);
+  let s = '';
+  for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+window.runScenario = async (bike, name, opts = {}) => {
+  const sr = opts.sampleRate || 44100;
+  const voice = buildVoice(bike, SPECS[bike]);
+  const scen = makeScenario(name, voice, opts.lite ? {} : { EngineSim, specs: SPECS[bike] });
+  const len = Math.round(scen.dur * sr);
+  const ctx = new OfflineAudioContext(2, len, sr);
+  const snd = new EngineSound({ forceFallback: !!opts.fallback, seed: 0xC0FFEE });
+  const ok = await snd.unlock(ctx);
+  if (!ok) throw new Error('unlock failed');
+  snd.setBike(bike, SPECS[bike]);
+  snd.setEnvironment(opts.env || 'garage');
+  const api = {
+    update: (s) => snd.update(s),
+    playStart: (k) => snd.playStart(k),
+    playStop: () => snd.playStop(),
+    sfx: (n, s) => snd.sfx(n, s),
+  };
+  const fps = 60, quantum = 128;
+  let frames = 0;
+  const t0 = performance.now();
+  // one suspend per video frame (rounded to render quanta)
+  const seen = new Set();
+  for (let f = 0; f * (1 / fps) < scen.dur - 0.01; f++) {
+    const t = Math.round((f / fps) * sr / quantum) * quantum / sr;
+    if (seen.has(t)) continue;
+    seen.add(t);
+    const dt = 1 / fps;
+    ctx.suspend(t).then(() => { scen.frame(t, dt, api); frames++; ctx.resume(); });
+  }
+  const buf = await ctx.startRendering();
+  const ms = performance.now() - t0;
+  const L = buf.getChannelData(0), R = buf.getChannelData(1);
+  return { sr, mode: snd.mode, frames, renderMs: Math.round(ms), dur: scen.dur, L: b64(L), R: b64(R) };
+};
+
+// API smoke test for a live (real-time) context: unlock without gesture works in the harness because
+// Chrome is launched with --autoplay-policy=no-user-gesture-required.
+window.liveSmoke = async () => {
+  const snd = new EngineSound();
+  const ok = await snd.unlock();
+  snd.setBike('xr650l', SPECS.xr650l);
+  const state = { rpm: 1300, throttle: 0, load: 0, gear: 0, clutch: 1, speed: 0, running: true, limiter: false };
+  for (let i = 0; i < 30; i++) { state.rpm = 1300 + i * 50; snd.update(state); await new Promise((r) => setTimeout(r, 16)); }
+  snd.sfx('shift'); snd.setVolume(0.5); snd.setMuted(true); snd.setMuted(false); snd.playStop();
+  const res = { ok, mode: snd.mode, state: snd.context.state, sampleRate: snd.context.sampleRate };
+  snd.dispose();
+  return res;
+};
+
+window.__audioReady = true;
+document.getElementById('log').textContent = 'ready';
+</script>
+</body>
+</html>

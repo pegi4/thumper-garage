@@ -1,0 +1,171 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "exhaust",
+  "title": "Header 14150-32E20, muffler 14310-32E21, heat covers",
+  "fiche": [
+   "FIG.163A"
+  ],
+  "units": "m for points, mm otherwise",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "exhaust.side": {
+   "value": "R",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "derived",
+    "ids": []
+   },
+   "verified": true
+  },
+  "exhaust.header.front_bend": {
+   "value": [
+    0.975,
+    0.398,
+    0.09
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "note": "header front low bend (photo px (418,296)); z E",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(418,296)"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false,
+   "tolZ": 0.03
+  },
+  "exhaust.port": {
+   "value": [
+    0.905,
+    0.64,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "single exhaust port at the front of the head, centre-plane; from the cylinder axis + head geometry, fit to photo",
+    "ids": [
+     "dim:geometry.cylinder_head_top.estimated",
+     "dim:engine.stroke",
+     "fu:engine.piston.compression_height",
+     "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+    ]
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "exhaust.muffler.axis": {
+   "value": [
+    [
+     0.032,
+     0.761,
+     0.15
+    ],
+    [
+     -0.29,
+     0.848,
+     0.15
+    ]
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "photo-scaled; muffler body 14310-32E21; +/-20 mm",
+    "ids": [
+     "dim:geometry.muffler_axis.estimated"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false,
+   "note": "[front end, rear end]; z E +/-0.03"
+  },
+  "exhaust.outlet": {
+   "value": [
+    -0.295,
+    0.845,
+    0.15
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.muffler_axis.estimated"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "exhaust.header.od": {
+   "value": 38.1,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "SELLERS + BR2026-photo",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Header pipe\"",
+    "url": "https://procycle.us/product/2059-headpipe-procycle-ss-pro-flow",
+    "note": "stock header OD 1 1/2 in per ProCycle (seller, medium) and \"the original header is 38mm\" (NZ listing quoted on DRRiders 17 Jul 2013, low); ER70S-2 (ADVrider 2012): a 1.5 in tube slips into the stock joint. No caliper reading. Photo estimate 38-42. Was 40 +/-3 until 2026-12-16",
+    "ids": [
+     "fu:header.od.sellers"
+    ]
+   },
+   "tol": 2.5,
+   "verified": false
+  },
+  "exhaust.muffler.body_height": {
+   "value": 130.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "note": "120-140 incl. shield (E-photo)",
+    "ids": []
+   },
+   "tol": 15.0,
+   "verified": false
+  },
+  "exhaust.mount_torque": {
+   "value": 26,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-25 (pdf 226)",
+    "item": "Muffler mounting bolt",
+    "ids": [
+     "sd:tightening_torque_engine/26"
+    ]
+   },
+   "verified": true
+  },
+  "exhaust.muffler_bolt.length": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "405",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.163A MUFFLER ref 15 'BOLT (8X30)', archive.org all-manuals PDF p.405",
+    "ids": [
+     "dim:cat.163A.15.bolt.length"
+    ]
+   },
+   "verified": true,
+   "note": "BOLT 8x30"
+  }
+ }
+}

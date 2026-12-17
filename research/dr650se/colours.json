@@ -1,0 +1,1341 @@
+{
+ "bike": "Suzuki DR650SE / DR650S",
+ "colourCodeSystem": "Suzuki 3-character colour code appended to part numbers (e.g. 49100-32E60-019). Single-colour codes are paints/finishes; multi-colour codes (e.g. B7R, 8YM, BYD) are decal/emblem/seat \"colour sets\" listing the component colours.",
+ "sources": [
+  {
+   "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+   "nature": "archive.org upload containing official SUZUKI PARTS CATALOGUE DR650SEM1 E24 2020-5 1st ed. incl. COLOR CHART (PDF p.383)",
+   "type": "oem-manual"
+  },
+  {
+   "url": "http://mxrob.com/DR650Parts_05-09.pdf",
+   "nature": "mirror of official Suzuki parts catalogue DR650SEK6 2005-9 (colour chart PDF p.8)",
+   "type": "oem-manual"
+  },
+  {
+   "url": "https://www.moto4.ru/downloads/Suzuki-DR650SE-parts-catalog.pdf",
+   "nature": "mirror of official Suzuki parts catalogue DR650 K7-L0 2010-4 5th ed. (colour-suffixed parts)",
+   "type": "oem-manual"
+  },
+  {
+   "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2025/dualsport/2025dualsportdr650sosr30.pdf",
+   "nature": "official Suzuki Motor USA 2025 DR650S brochure",
+   "type": "oem-brochure"
+  },
+  {
+   "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+   "nature": "official Suzuki Motor USA 2026 DR650S brochure",
+   "type": "oem-brochure"
+  },
+  {
+   "url": "https://archive.org/details/suzuki-dr650se-motorcycle-brochure-2013",
+   "nature": "archive.org copy of Suzuki global leaflet DR650SE L4 (99999-A1104-141, Jul 2013)",
+   "type": "oem-brochure"
+  },
+  {
+   "url": "https://www.suzukicycles.org/DR-series/DR650.shtml",
+   "nature": "enthusiast model-history site (suzukicycles.org) - year/colour list; not official",
+   "type": "secondary"
+  }
+ ],
+ "colourCharts": {
+  "M1_2021_E24": {
+   "source": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals (PDF p.383 COLOR CHART)",
+   "codes": {
+    "019": "SLD.BLACK (Solid Black)",
+    "13L": "MET.BRIGHT SILVER",
+    "1ZY": "MET.URBAN LIGHT GRAY",
+    "20F": "CDY.PRESIDENT MAROON (Candy President Maroon)",
+    "291": "SLD.BLACK 50% GLOSS (semi-gloss black)",
+    "30H": "SLD.SPECIAL WHITE NO.2",
+    "3WX": "BLACK",
+    "T5N": "LTHR.NOBLE GRAY (seat leather-grain vinyl)",
+    "T5P": "LTHR.BLACK (seat leather-grain vinyl)",
+    "YBA": "PRL.SUZUKI DEEP BLUE NO.2 (Pearl Suzuki Deep Blue No.2)",
+    "YD8": "MET.SONIC SILVER",
+    "YKY": "PRL.VIGOR BLUE (Pearl Vigor Blue)",
+    "YLF": "MET.THUNDER GRAY",
+    "YPT": "MET.THUNDER GRAY NO.2 (printed \"GLAY\")",
+    "YYG": "CDY.DARING RED (Candy Daring Red)"
+   },
+   "combinations": {
+    "8YM": [
+     {
+      "code": "30H",
+      "name": "SLD.SPECIAL WHITE NO.2"
+     },
+     {
+      "code": "019",
+      "name": "SLD.BLACK (Solid Black)"
+     }
+    ],
+    "B7R": [
+     {
+      "code": "1ZY",
+      "name": "MET.URBAN LIGHT GRAY"
+     },
+     {
+      "code": "YYG",
+      "name": "CDY.DARING RED (Candy Daring Red)"
+     },
+     {
+      "code": "YLF",
+      "name": "MET.THUNDER GRAY"
+     },
+     {
+      "code": "20F",
+      "name": "CDY.PRESIDENT MAROON (Candy President Maroon)"
+     },
+     {
+      "code": "019",
+      "name": "SLD.BLACK (Solid Black)"
+     }
+    ],
+    "B7S": [
+     {
+      "code": "1ZY",
+      "name": "MET.URBAN LIGHT GRAY"
+     },
+     {
+      "code": "YYG",
+      "name": "CDY.DARING RED (Candy Daring Red)"
+     },
+     {
+      "code": "YLF",
+      "name": "MET.THUNDER GRAY"
+     },
+     {
+      "code": "019",
+      "name": "SLD.BLACK (Solid Black)"
+     }
+    ],
+    "B7T": [
+     {
+      "code": "019",
+      "name": "SLD.BLACK (Solid Black)"
+     },
+     {
+      "code": "YKY",
+      "name": "PRL.VIGOR BLUE (Pearl Vigor Blue)"
+     },
+     {
+      "code": "1ZY",
+      "name": "MET.URBAN LIGHT GRAY"
+     },
+     {
+      "code": "YBA",
+      "name": "PRL.SUZUKI DEEP BLUE NO.2 (Pearl Suzuki Deep Blue No.2)"
+     },
+     {
+      "code": "30H",
+      "name": "SLD.SPECIAL WHITE NO.2"
+     }
+    ],
+    "B7U": [
+     {
+      "code": "019",
+      "name": "SLD.BLACK (Solid Black)"
+     },
+     {
+      "code": "YKY",
+      "name": "PRL.VIGOR BLUE (Pearl Vigor Blue)"
+     },
+     {
+      "code": "1ZY",
+      "name": "MET.URBAN LIGHT GRAY"
+     },
+     {
+      "code": "30H",
+      "name": "SLD.SPECIAL WHITE NO.2"
+     }
+    ],
+    "BYD": [
+     {
+      "code": "T5N",
+      "name": "LTHR.NOBLE GRAY (seat leather-grain vinyl)"
+     },
+     {
+      "code": "T5P",
+      "name": "LTHR.BLACK (seat leather-grain vinyl)"
+     },
+     {
+      "code": "13L",
+      "name": "MET.BRIGHT SILVER"
+     }
+    ],
+    "CT5": [
+     {
+      "code": "YD8",
+      "name": "MET.SONIC SILVER"
+     },
+     {
+      "code": "019",
+      "name": "SLD.BLACK (Solid Black)"
+     }
+    ],
+    "J7A": [
+     {
+      "code": "1ZY",
+      "name": "MET.URBAN LIGHT GRAY"
+     },
+     {
+      "code": "019",
+      "name": "SLD.BLACK (Solid Black)"
+     }
+    ]
+   }
+  },
+  "K6_2006": {
+   "source": "http://mxrob.com/DR650Parts_05-09.pdf (PDF p.8 COLOR CHART)",
+   "codes": {
+    "BDL": "P21,T3K,064",
+    "CEP": "T7G,T2E,YKU",
+    "CET": "019,YCF,YBD,YBB,YU1",
+    "CFL": "YBB,YU1",
+    "CLK": "019,YBD,1ZZ,YCF,YC2",
+    "CLM": "YBB,30H",
+    "HU8": "30H,YJ4",
+    "8YM": "30H,019",
+    "1ZZ": "URBAN MIDIAM GRAY METALLIC",
+    "20H": "WARM SILVER METALLIC",
+    "28W": "SPECIAL WHITE",
+    "291": "BLACK (SEMI-GLOSS)",
+    "30H": "SPECIAL WHITE",
+    "P21": "BLACK (LEATHER)",
+    "T2E": "CHAMPION YELLOW NO.2",
+    "T3K": "NEO BLUE (LEATHER)",
+    "T7G": "ULTRA MARINE BLUE NO.3",
+    "YBB": "MEDIUM BLUE NO.2 (PEARL)",
+    "YBD": "SPLASH WHITE",
+    "YCF": "LUMINOUS ORANGE NO.3",
+    "YC2": "CANDY GRAND BLUE",
+    "YJ4": "GRAND BLUE",
+    "YKS": "FIERY RED",
+    "YKU": "BLUE",
+    "YU1": "CHAMPION YELLOW NO.2",
+    "YU8": "FLINT GRAY METALLIC",
+    "019": "BLACK",
+    "064": "PURE WHITE"
+   }
+  }
+ },
+ "modelYearColours": [
+  {
+   "year": 1996,
+   "code": "T",
+   "bodyColours": [
+    {
+     "name": "Special White No.2",
+     "code": "30H"
+    },
+    {
+     "name": "Black",
+     "code": "019"
+    }
+   ],
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": "1997-2003",
+   "code": "V,W,X,Y,K1,K2,K3",
+   "bodyColours": [],
+   "note": "not listed on source; photos show white (1999), blue/silver (2000-01), yellow/blue (2002-03)",
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": "2004-2006",
+   "code": "K4-K6",
+   "bodyColours": [
+    {
+     "name": "Champion Yellow No.2",
+     "code": "YU1"
+    },
+    {
+     "name": "Blue (Grand Blue / Candy Grand Blue tank) with white",
+     "code": "YJ4 / YC2 (catalogue \"FOR N9J\" colour scheme)"
+    }
+   ],
+   "note": "K6 catalogue: fuel tank 44100-32EK0-YU1 (yellow) / -YC2 (blue); front fender -YU1 / -YJ4; frame covers 30H white; frame YU8 Flint Gray Metallic; handlebar 291 semi-gloss black; rear shock spring colour code YKS Fiery Red (yellow bike) or 28W Special White (blue bike)",
+   "source": "http://mxrob.com/DR650Parts_05-09.pdf ; https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": "2007-2008",
+   "code": "K7,K8",
+   "bodyColours": [
+    {
+     "name": "Blue (Pearl Vigor Blue YKY / YLW-YLM blue plastics)",
+     "code": "YKY"
+    },
+    {
+     "name": "Black",
+     "code": "019"
+    }
+   ],
+   "note": "K7-L0 catalogue: tank 44100-32EM0-019 / -32EP0-YKY; front fender 53111-13E00-YLM (blue) / -019; frame 41100-32E30-YU8",
+   "source": "https://www.moto4.ru/downloads/Suzuki-DR650SE-parts-catalog.pdf ; https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2009,
+   "code": "K9",
+   "bodyColours": [
+    {
+     "name": "Black",
+     "code": "019"
+    },
+    {
+     "name": "Solid Special White No.2",
+     "code": "30H"
+    }
+   ],
+   "note": "tank 44100-32ER0-019 / -30H; frame YU8",
+   "source": "https://www.moto4.ru/downloads/Suzuki-DR650SE-parts-catalog.pdf"
+  },
+  {
+   "year": 2010,
+   "code": "L0",
+   "bodyColours": [
+    {
+     "name": "Black",
+     "code": "019 (tank 3WX)"
+    },
+    {
+     "name": "Solid Special White No.2",
+     "code": "30H (tank 5UX)"
+    }
+   ],
+   "note": "frame changes to 41100-32E20-YPT (Met. Thunder Gray No.2); tank flash red->blue per suzukicycles.org",
+   "source": "https://www.moto4.ru/downloads/Suzuki-DR650SE-parts-catalog.pdf ; https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2011,
+   "code": "L1",
+   "bodyColours": [
+    {
+     "name": "White",
+     "code": "30H"
+    }
+   ],
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2012,
+   "code": "L2",
+   "bodyColours": [
+    {
+     "name": "Blue"
+    },
+    {
+     "name": "Black",
+     "code": "019"
+    }
+   ],
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2013,
+   "code": "L3",
+   "bodyColours": [
+    {
+     "name": "Solid Iron Gray",
+     "code": "YUD"
+    },
+    {
+     "name": "Solid Special White No.2",
+     "code": "30H"
+    }
+   ],
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2014,
+   "code": "L4",
+   "bodyColours": [
+    {
+     "name": "Solid Iron Gray",
+     "code": "YUD"
+    },
+    {
+     "name": "Solid Special White No.2",
+     "code": "30H"
+    }
+   ],
+   "note": "global leaflet shows both colours",
+   "source": "https://archive.org/details/suzuki-dr650se-motorcycle-brochure-2013"
+  },
+  {
+   "year": 2015,
+   "code": "L5",
+   "bodyColours": [
+    {
+     "name": "Solid Iron Gray",
+     "code": "YUD"
+    }
+   ],
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2016,
+   "code": "L6",
+   "bodyColours": [
+    {
+     "name": "Solid Black / Solid Iron Gray",
+     "code": "A8W"
+    }
+   ],
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2017,
+   "code": "L7",
+   "bodyColours": [
+    {
+     "name": "Black"
+    }
+   ],
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2018,
+   "code": "L8",
+   "bodyColours": [
+    {
+     "name": "Solid Special White No.2",
+     "code": "30H"
+    }
+   ],
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2019,
+   "code": "L9",
+   "bodyColours": [
+    {
+     "name": "Solid Black",
+     "code": "019"
+    }
+   ],
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2020,
+   "code": "M0",
+   "bodyColours": [
+    {
+     "name": "Solid Iron Gray",
+     "code": "YUD"
+    }
+   ],
+   "note": "bike-parts-suz M0 E01 fiche shows black frame covers 47111-32E10-019 and tape set 68110-32EF1-B0E",
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2021,
+   "code": "M1",
+   "bodyColours": [
+    {
+     "name": "Solid Special White No.2",
+     "code": "30H"
+    },
+    {
+     "name": "Solid Black",
+     "code": "019"
+    }
+   ],
+   "note": "MAIN CONFIGURATOR BASELINE - full per-part allocation in perPartAllocation_M1_2021",
+   "source": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals ; https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2022,
+   "code": "M2",
+   "bodyColours": [
+    {
+     "name": "Solid Black",
+     "code": "019"
+    },
+    {
+     "name": "Solid Special White No.2",
+     "code": "30H"
+    }
+   ],
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": "2023-2026",
+   "code": "M3-M6",
+   "bodyColours": [
+    {
+     "name": "Solid Black & Iron Gray (US name) / Solid Black-Iron Gray",
+     "code": "A8W"
+    },
+    {
+     "name": "Solid Special White No.2",
+     "code": "30H"
+    }
+   ],
+   "note": "2025/2026 US brochures: white bike with blue and black graphics; black bike with \"black and orange\" graphics, grey front fender & headlamp cowl (photo)",
+   "source": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2025/dualsport/2025dualsportdr650sosr30.pdf ; https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf ; https://www.suzukicycles.org/DR-series/DR650.shtml"
+  },
+  {
+   "year": 2027,
+   "code": "M7",
+   "bodyColours": [
+    {
+     "name": "Champion Yellow No.2 / Solid Black",
+     "code": "GY8"
+    },
+    {
+     "name": "Solid Black",
+     "code": "019"
+    }
+   ],
+   "source": "https://www.suzukicycles.org/DR-series/DR650.shtml (unverified future-year listing)"
+  }
+ ],
+ "perPartAllocation_M1_2021": [
+  {
+   "assembly": "FIG.401A FRAME",
+   "ref": "1",
+   "partNo": "41100-32E50-YPT",
+   "name": "FRAME (GLAY)",
+   "colourCode": "YPT",
+   "colourName": "MET.THUNDER GLAY NO.2",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_401A_1-D-3_frame.png"
+  },
+  {
+   "assembly": "FIG.401A FRAME",
+   "ref": "9",
+   "partNo": "41930-32E00-019",
+   "name": "PLATE,ENG MTG,REAR RH (BLACK)",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_401A_1-D-3_frame.png"
+  },
+  {
+   "assembly": "FIG.415A FOOTREST",
+   "ref": "3",
+   "partNo": "43550-03B00-019",
+   "name": "FOOTREST,FR RH (BLACK)",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_415A_1-D-5_footrest.png"
+  },
+  {
+   "assembly": "FIG.415A FOOTREST",
+   "ref": "4",
+   "partNo": "43560-03B00-019",
+   "name": "FOOTREST,FR LH (BLACK)",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_415A_1-D-5_footrest.png"
+  },
+  {
+   "assembly": "FIG.415A FOOTREST",
+   "ref": "11",
+   "partNo": "43650-32E00-019",
+   "name": "BRACKET,PILLION FOOT RH (BLACK",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_415A_1-D-5_footrest.png"
+  },
+  {
+   "assembly": "FIG.415A FOOTREST",
+   "ref": "12",
+   "partNo": "43750-32E00-019",
+   "name": "BRACKET,PILLION FOOT LH (BLACK",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_415A_1-D-5_footrest.png"
+  },
+  {
+   "assembly": "FIG.416A REAR GRIP",
+   "ref": "1",
+   "partNo": "43970-32E10-YPT",
+   "name": "GRIP,RR RH (GLAY)",
+   "colourCode": "YPT",
+   "colourName": "MET.THUNDER GLAY NO.2",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_416A_1-D-6_rear-grip.png"
+  },
+  {
+   "assembly": "FIG.416A REAR GRIP",
+   "ref": "2",
+   "partNo": "43980-32E10-YPT",
+   "name": "GRIP,RR LH (GLAY)",
+   "colourCode": "YPT",
+   "colourName": "MET.THUNDER GLAY NO.2",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_416A_1-D-6_rear-grip.png"
+  },
+  {
+   "assembly": "FIG.420A FUEL TANK",
+   "ref": "1-1",
+   "partNo": "49100-32E60-019",
+   "name": "TANK ASSY,FUEL (BLACK)",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_420A_1-D-7_fuel-tank.png"
+  },
+  {
+   "assembly": "FIG.420A FUEL TANK",
+   "ref": "1-2",
+   "partNo": "49100-32E60-30H",
+   "name": "TANK ASSY,FUEL (WHITE)",
+   "colourCode": "30H",
+   "colourName": "SLD.SPECIAL WHITE NO.2",
+   "composition": null,
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_420A_1-D-7_fuel-tank.png"
+  },
+  {
+   "assembly": "FIG.420A FUEL TANK",
+   "ref": "2-1",
+   "partNo": "68110-32EG0-B7R",
+   "name": "TAPE SET,FUEL TANK",
+   "colourCode": "B7R",
+   "colourName": "1ZY,YYG,YLF,20F,019",
+   "composition": [
+    {
+     "code": "1ZY",
+     "name": "MET.URBAN LIGHT GRAY"
+    },
+    {
+     "code": "YYG",
+     "name": "CDY.DARING RED"
+    },
+    {
+     "code": "YLF",
+     "name": "MET.THUNDER GRAY"
+    },
+    {
+     "code": "20F",
+     "name": "CDY.PRESIDENT MAROON"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_420A_1-D-7_fuel-tank.png"
+  },
+  {
+   "assembly": "FIG.420A FUEL TANK",
+   "ref": "2-2",
+   "partNo": "68110-32EG0-B7T",
+   "name": "TAPE SET,FUEL TANK",
+   "colourCode": "B7T",
+   "colourName": "019,YKY,1ZY,YBA,30H",
+   "composition": [
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    },
+    {
+     "code": "YKY",
+     "name": "PRL.VIGOR BLUE"
+    },
+    {
+     "code": "1ZY",
+     "name": "MET.URBAN LIGHT GRAY"
+    },
+    {
+     "code": "YBA",
+     "name": "PRL.SUZUKI DEEP BLUE NO.2"
+    },
+    {
+     "code": "30H",
+     "name": "SLD.SPECIAL WHITE NO.2"
+    }
+   ],
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_420A_1-D-7_fuel-tank.png"
+  },
+  {
+   "assembly": "FIG.445A FRAME COVER",
+   "ref": "1-1",
+   "partNo": "47111-32E10-019",
+   "name": "COVER,FRAME RH (BLACK)",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_445A_1-D-9_frame-cover.png"
+  },
+  {
+   "assembly": "FIG.445A FRAME COVER",
+   "ref": "1-2",
+   "partNo": "47111-32E10-30H",
+   "name": "COVER,FRAME RH (WHITE)",
+   "colourCode": "30H",
+   "colourName": "SLD.SPECIAL WHITE NO.2",
+   "composition": null,
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_445A_1-D-9_frame-cover.png"
+  },
+  {
+   "assembly": "FIG.445A FRAME COVER",
+   "ref": "4-1",
+   "partNo": "47211-32E10-019",
+   "name": "COVER,FRAME LH (BLACK)",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_445A_1-D-9_frame-cover.png"
+  },
+  {
+   "assembly": "FIG.445A FRAME COVER",
+   "ref": "4-2",
+   "partNo": "47211-32E10-30H",
+   "name": "COVER,FRAME LH (WHITE)",
+   "colourCode": "30H",
+   "colourName": "SLD.SPECIAL WHITE NO.2",
+   "composition": null,
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_445A_1-D-9_frame-cover.png"
+  },
+  {
+   "assembly": "FIG.445A FRAME COVER",
+   "ref": "5-1",
+   "partNo": "68135-32E80-J7A",
+   "name": "EMBLEM,\"650\" (GRAYBLACK)",
+   "colourCode": "J7A",
+   "colourName": "1ZY,019",
+   "composition": [
+    {
+     "code": "1ZY",
+     "name": "MET.URBAN LIGHT GRAY"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_445A_1-D-9_frame-cover.png"
+  },
+  {
+   "assembly": "FIG.445A FRAME COVER",
+   "ref": "5-2",
+   "partNo": "68135-32E80-8YM",
+   "name": "EMBLEM,\"650\" (WHITE,BLACK)",
+   "colourCode": "8YM",
+   "colourName": "30H,019",
+   "composition": [
+    {
+     "code": "30H",
+     "name": "SLD.SPECIAL WHITE NO.2"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_445A_1-D-9_frame-cover.png"
+  },
+  {
+   "assembly": "FIG.451A HEADLAMP HOUSING",
+   "ref": "1-1",
+   "partNo": "51811-29F50-019",
+   "name": "COVER,HEADLAMP (BLACK)",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_451A_1-D-10_headlamp-housing.png"
+  },
+  {
+   "assembly": "FIG.451A HEADLAMP HOUSING",
+   "ref": "1-2",
+   "partNo": "51811-29F50-30H",
+   "name": "COVER,HEADLAMP (WHITE)",
+   "colourCode": "30H",
+   "colourName": "SLD.SPECIAL WHITE NO.2",
+   "composition": null,
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_451A_1-D-10_headlamp-housing.png"
+  },
+  {
+   "assembly": "FIG.451A HEADLAMP HOUSING",
+   "ref": "2-1",
+   "partNo": "68725-29FD0-B7S",
+   "name": "TAPE,HEADLAMP COVER",
+   "colourCode": "B7S",
+   "colourName": "1ZY,YYG,YLF,019",
+   "composition": [
+    {
+     "code": "1ZY",
+     "name": "MET.URBAN LIGHT GRAY"
+    },
+    {
+     "code": "YYG",
+     "name": "CDY.DARING RED"
+    },
+    {
+     "code": "YLF",
+     "name": "MET.THUNDER GRAY"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_451A_1-D-10_headlamp-housing.png"
+  },
+  {
+   "assembly": "FIG.451A HEADLAMP HOUSING",
+   "ref": "2-2",
+   "partNo": "68725-29FD0-B7U",
+   "name": "TAPE,HEADLAMP COVER",
+   "colourCode": "B7U",
+   "colourName": "019,YKY,1ZY,30H",
+   "composition": [
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    },
+    {
+     "code": "YKY",
+     "name": "PRL.VIGOR BLUE"
+    },
+    {
+     "code": "1ZY",
+     "name": "MET.URBAN LIGHT GRAY"
+    },
+    {
+     "code": "30H",
+     "name": "SLD.SPECIAL WHITE NO.2"
+    }
+   ],
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_451A_1-D-10_headlamp-housing.png"
+  },
+  {
+   "assembly": "FIG.451A HEADLAMP HOUSING",
+   "ref": "5-1",
+   "partNo": "53111-13E00-019",
+   "name": "FENDER,FRONT (BLACK)",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_451A_1-D-10_headlamp-housing.png"
+  },
+  {
+   "assembly": "FIG.451A HEADLAMP HOUSING",
+   "ref": "5-2",
+   "partNo": "53111-13E00-30H",
+   "name": "FENDER,FRONT (WHITE)",
+   "colourCode": "30H",
+   "colourName": "SLD.SPECIAL WHITE NO.2",
+   "composition": null,
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_451A_1-D-10_headlamp-housing.png"
+  },
+  {
+   "assembly": "FIG.462A HANDLEBAR",
+   "ref": "1",
+   "partNo": "56110-32E00-291",
+   "name": "HANDLEBAR (BLACK)",
+   "colourCode": "291",
+   "colourName": "SLD.BLACK 50% GLOSS",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_462A_1-D-11_handlebar.png"
+  },
+  {
+   "assembly": "FIG.468A RH HANDLE LEVER",
+   "ref": "10-1",
+   "partNo": "57341-05D10-019",
+   "name": "COVER,KNUCKLE RH (BLACK)",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_468A_1-D-12_rh-handle-lever.png"
+  },
+  {
+   "assembly": "FIG.468A RH HANDLE LEVER",
+   "ref": "10-2",
+   "partNo": "57341-05D10-30H",
+   "name": "COVER,KNUCKLE RH (WHITE)",
+   "colourCode": "30H",
+   "colourName": "SLD.SPECIAL WHITE NO.2",
+   "composition": null,
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_468A_1-D-12_rh-handle-lever.png"
+  },
+  {
+   "assembly": "FIG.469A LH HANDLE LEVER",
+   "ref": "12-1",
+   "partNo": "57541-31D20-019",
+   "name": "COVER,KNUCKLE LH (BLACK)",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_469A_1-D-13_lh-handle-lever.png"
+  },
+  {
+   "assembly": "FIG.469A LH HANDLE LEVER",
+   "ref": "12-2",
+   "partNo": "57541-31D20-30H",
+   "name": "COVER,KNUCKLE LH (WHITE)",
+   "colourCode": "30H",
+   "colourName": "SLD.SPECIAL WHITE NO.2",
+   "composition": null,
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_469A_1-D-13_lh-handle-lever.png"
+  },
+  {
+   "assembly": "FIG.474A REAR FENDER",
+   "ref": "2-1",
+   "partNo": "63113-32E20-019",
+   "name": "BODY,REAR FENDER REAR (BLACK)",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_474A_1-D-14_rear-fender.png"
+  },
+  {
+   "assembly": "FIG.474A REAR FENDER",
+   "ref": "2-2",
+   "partNo": "63113-32E20-30H",
+   "name": "BODY,REAR FENDER REAR (WHITE)",
+   "colourCode": "30H",
+   "colourName": "SLD.SPECIAL WHITE NO.2",
+   "composition": null,
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_474A_1-D-14_rear-fender.png"
+  },
+  {
+   "assembly": "FIG.474A REAR FENDER",
+   "ref": "12-1",
+   "partNo": "68177-04A00-CT5",
+   "name": "EMBLEM, \"SUZUKI\" (SILVER,BLACK",
+   "colourCode": "CT5",
+   "colourName": "YD8,019",
+   "composition": [
+    {
+     "code": "YD8",
+     "name": "MET.SONIC SILVER"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_474A_1-D-14_rear-fender.png"
+  },
+  {
+   "assembly": "FIG.474A REAR FENDER",
+   "ref": "12-2",
+   "partNo": "68177-04A00-8YM",
+   "name": "EMBLEM, \"SUZUKI\" (WHITE,BLACK)",
+   "colourCode": "8YM",
+   "colourName": "30H,019",
+   "composition": [
+    {
+     "code": "30H",
+     "name": "SLD.SPECIAL WHITE NO.2"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_474A_1-D-14_rear-fender.png"
+  },
+  {
+   "assembly": "FIG.505A SEAT",
+   "ref": "1",
+   "partNo": "45100-32E40-BYD",
+   "name": "SEAT ASSY (GRAY,BLACK,SILVER)",
+   "colourCode": "BYD",
+   "colourName": "T5N,T5P,13L",
+   "composition": [
+    {
+     "code": "T5N",
+     "name": "LTHR.NOBLE GRAY"
+    },
+    {
+     "code": "T5P",
+     "name": "LTHR.BLACK"
+    },
+    {
+     "code": "13L",
+     "name": "MET.BRIGHT SILVER"
+    }
+   ],
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_505A_1-D-16_seat.png"
+  },
+  {
+   "assembly": "FIG.524A STEERING STEM",
+   "ref": "10",
+   "partNo": "56221-14330-291",
+   "name": "HOLDER,HANDLE LOWER (BLACK)",
+   "colourCode": "291",
+   "colourName": "SLD.BLACK 50% GLOSS",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_524A_1-E-4_steering-stem.png"
+  },
+  {
+   "assembly": "FIG.524A STEERING STEM",
+   "ref": "16",
+   "partNo": "56211-29320-291",
+   "name": "HOLDER,HANDLE (BLACK)",
+   "colourCode": "291",
+   "colourName": "SLD.BLACK 50% GLOSS",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_524A_1-E-4_steering-stem.png"
+  },
+  {
+   "assembly": "FIG.543A REAR CUSHION LEVER",
+   "ref": "20",
+   "partNo": "62100-32E21-019",
+   "name": "ABSORBER ASSY,REAR SHOCK (BLAC",
+   "colourCode": "019",
+   "colourName": "SLD.BLACK",
+   "composition": null,
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_543A_1-E-9_rear-cushion-lever.png"
+  }
+ ],
+ "nonBodyFinishes": [
+  {
+   "part": "frame",
+   "finish": "MET.THUNDER GRAY NO.2 (YPT) paint",
+   "partNo": "41100-32E50-YPT",
+   "source": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals FIG.401A"
+  },
+  {
+   "part": "rear grips (grab handles)",
+   "finish": "YPT Met. Thunder Gray No.2",
+   "partNo": "43970/43980-32E10-YPT",
+   "source": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals FIG.416A"
+  },
+  {
+   "part": "handlebar, handlebar holders",
+   "finish": "291 SLD.BLACK 50% GLOSS",
+   "partNo": "56110-32E00-291, 56211-29320-291, 56221-14330-291",
+   "source": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals FIG.462A/524A"
+  },
+  {
+   "part": "front footrests, pillion footrest brackets, rear RH engine mounting plate",
+   "finish": "019 SLD.BLACK",
+   "partNo": "43550/43560-03B00-019, 43650/43750-32E00-019, 41930-32E00-019",
+   "source": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals FIG.415A/401A"
+  },
+  {
+   "part": "rear shock absorber assy",
+   "finish": "019 (black) code on assy",
+   "partNo": "62100-32E21-019",
+   "source": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals FIG.543A"
+  },
+  {
+   "part": "seat",
+   "finish": "BYD = T5N leather noble gray + T5P leather black + 13L met. bright silver (logo)",
+   "partNo": "45100-32E40-BYD",
+   "source": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals FIG.505A"
+  },
+  {
+   "part": "cylinder / piston / crank bearing",
+   "finish": "suffix 0F0/0C0 are size grades, not colours; cylinder is SCEM-plated aluminium",
+   "partNo": "11211-32E10-0F0",
+   "source": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals FIG.107A; brochure"
+  },
+  {
+   "part": "muffler body",
+   "finish": "stainless steel (brochure: \"stainless-steel exhaust system\"); 2006-2010 body had -H01 finish suffix",
+   "partNo": "14310-32E21",
+   "source": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2025/dualsport/2025dualsportdr650sosr30.pdf"
+  },
+  {
+   "part": "rims",
+   "finish": "aluminium, natural/silver (no colour code in any catalogue; brochure photos show silver rims, stainless spokes, black hubs)",
+   "partNo": "55311-44B00 (21x1.85), 65311-32E01 (17xMT2.50)",
+   "source": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2025/dualsport/2025dualsportdr650sosr30.pdf (photo observation) ; catalogues",
+   "type": "oem-brochure (photo observation) - estimated"
+  },
+  {
+   "part": "swingarm",
+   "finish": "aluminium, natural/silver (\"aluminum, beam-style swingarm\")",
+   "partNo": "61000-32E30",
+   "source": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2025/dualsport/2025dualsportdr650sosr30.pdf text + photo",
+   "type": "oem-brochure"
+  },
+  {
+   "part": "engine cases / covers",
+   "finish": "silver painted aluminium; cylinder & head fins silver (photo observation, 2025/2026 brochures)",
+   "source": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+   "type": "estimated from photo"
+  },
+  {
+   "part": "front fork outer tubes (lowers)",
+   "finish": "appear gold/bronze anodised in 2026 brochure photo (black bike); no catalogue colour code",
+   "source": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+   "type": "estimated from photo"
+  },
+  {
+   "part": "exhaust header pipe",
+   "finish": "stainless with heat-tint (gold/bronze) in photos",
+   "partNo": "14150-32E20",
+   "source": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+   "type": "estimated from photo"
+  }
+ ],
+ "decalsAndEmblems_M1_2021": [
+  {
+   "assembly": "FIG.420A FUEL TANK",
+   "ref": "2-1",
+   "partNo": "68110-32EG0-B7R",
+   "name": "TAPE SET,FUEL TANK",
+   "colourCode": "B7R",
+   "colourName": "1ZY,YYG,YLF,20F,019",
+   "composition": [
+    {
+     "code": "1ZY",
+     "name": "MET.URBAN LIGHT GRAY"
+    },
+    {
+     "code": "YYG",
+     "name": "CDY.DARING RED"
+    },
+    {
+     "code": "YLF",
+     "name": "MET.THUNDER GRAY"
+    },
+    {
+     "code": "20F",
+     "name": "CDY.PRESIDENT MAROON"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_420A_1-D-7_fuel-tank.png"
+  },
+  {
+   "assembly": "FIG.420A FUEL TANK",
+   "ref": "2-2",
+   "partNo": "68110-32EG0-B7T",
+   "name": "TAPE SET,FUEL TANK",
+   "colourCode": "B7T",
+   "colourName": "019,YKY,1ZY,YBA,30H",
+   "composition": [
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    },
+    {
+     "code": "YKY",
+     "name": "PRL.VIGOR BLUE"
+    },
+    {
+     "code": "1ZY",
+     "name": "MET.URBAN LIGHT GRAY"
+    },
+    {
+     "code": "YBA",
+     "name": "PRL.SUZUKI DEEP BLUE NO.2"
+    },
+    {
+     "code": "30H",
+     "name": "SLD.SPECIAL WHITE NO.2"
+    }
+   ],
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_420A_1-D-7_fuel-tank.png"
+  },
+  {
+   "assembly": "FIG.445A FRAME COVER",
+   "ref": "5-1",
+   "partNo": "68135-32E80-J7A",
+   "name": "EMBLEM,\"650\" (GRAYBLACK)",
+   "colourCode": "J7A",
+   "colourName": "1ZY,019",
+   "composition": [
+    {
+     "code": "1ZY",
+     "name": "MET.URBAN LIGHT GRAY"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_445A_1-D-9_frame-cover.png"
+  },
+  {
+   "assembly": "FIG.445A FRAME COVER",
+   "ref": "5-2",
+   "partNo": "68135-32E80-8YM",
+   "name": "EMBLEM,\"650\" (WHITE,BLACK)",
+   "colourCode": "8YM",
+   "colourName": "30H,019",
+   "composition": [
+    {
+     "code": "30H",
+     "name": "SLD.SPECIAL WHITE NO.2"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_445A_1-D-9_frame-cover.png"
+  },
+  {
+   "assembly": "FIG.451A HEADLAMP HOUSING",
+   "ref": "2-1",
+   "partNo": "68725-29FD0-B7S",
+   "name": "TAPE,HEADLAMP COVER",
+   "colourCode": "B7S",
+   "colourName": "1ZY,YYG,YLF,019",
+   "composition": [
+    {
+     "code": "1ZY",
+     "name": "MET.URBAN LIGHT GRAY"
+    },
+    {
+     "code": "YYG",
+     "name": "CDY.DARING RED"
+    },
+    {
+     "code": "YLF",
+     "name": "MET.THUNDER GRAY"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_451A_1-D-10_headlamp-housing.png"
+  },
+  {
+   "assembly": "FIG.451A HEADLAMP HOUSING",
+   "ref": "2-2",
+   "partNo": "68725-29FD0-B7U",
+   "name": "TAPE,HEADLAMP COVER",
+   "colourCode": "B7U",
+   "colourName": "019,YKY,1ZY,30H",
+   "composition": [
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    },
+    {
+     "code": "YKY",
+     "name": "PRL.VIGOR BLUE"
+    },
+    {
+     "code": "1ZY",
+     "name": "MET.URBAN LIGHT GRAY"
+    },
+    {
+     "code": "30H",
+     "name": "SLD.SPECIAL WHITE NO.2"
+    }
+   ],
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_451A_1-D-10_headlamp-housing.png"
+  },
+  {
+   "assembly": "FIG.474A REAR FENDER",
+   "ref": "12-1",
+   "partNo": "68177-04A00-CT5",
+   "name": "EMBLEM, \"SUZUKI\" (SILVER,BLACK",
+   "colourCode": "CT5",
+   "colourName": "YD8,019",
+   "composition": [
+    {
+     "code": "YD8",
+     "name": "MET.SONIC SILVER"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "019",
+   "diagram": "fiche/M1_474A_1-D-14_rear-fender.png"
+  },
+  {
+   "assembly": "FIG.474A REAR FENDER",
+   "ref": "12-2",
+   "partNo": "68177-04A00-8YM",
+   "name": "EMBLEM, \"SUZUKI\" (WHITE,BLACK)",
+   "colourCode": "8YM",
+   "colourName": "30H,019",
+   "composition": [
+    {
+     "code": "30H",
+     "name": "SLD.SPECIAL WHITE NO.2"
+    },
+    {
+     "code": "019",
+     "name": "SLD.BLACK"
+    }
+   ],
+   "fittedToBodyColour": "30H",
+   "diagram": "fiche/M1_474A_1-D-14_rear-fender.png"
+  },
+  {
+   "assembly": "FIG.505A SEAT",
+   "ref": "1",
+   "partNo": "45100-32E40-BYD",
+   "name": "SEAT ASSY (GRAY,BLACK,SILVER)",
+   "colourCode": "BYD",
+   "colourName": "T5N,T5P,13L",
+   "composition": [
+    {
+     "code": "T5N",
+     "name": "LTHR.NOBLE GRAY"
+    },
+    {
+     "code": "T5P",
+     "name": "LTHR.BLACK"
+    },
+    {
+     "code": "13L",
+     "name": "MET.BRIGHT SILVER"
+    }
+   ],
+   "fittedToBodyColour": "all",
+   "diagram": "fiche/M1_505A_1-D-16_seat.png"
+  }
+ ],
+ "notes": [
+  "YUD (Solid Iron Gray) and A8W (Solid Black/Iron Gray) codes come from suzukicycles.org, not from an official catalogue in hand",
+  "decal artwork itself (shapes/fonts) must be taken from brochure photos; catalogues give only part numbers and component colours"
+ ]
+}

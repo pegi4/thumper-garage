@@ -1,0 +1,286 @@
+# Thumper Garage — architecture & contracts
+
+A browser 3D simulator of five big single-cylinder four-stroke enduros:
+Honda **XR650R**, Honda **XR650L**, Yamaha **XT600** (late-80s white/red, gold rims),
+Suzuki **DR650SE**, Honda **NX650 Dominator**.
+
+Features: detailed parametric 3D model of every bike with every major part as a
+separate, named, pickable object (engine internals included), exploded view,
+part inspector + spec sheet, live engine animation (crank/piston/rod/cams/valves)
+synced to a synthesized single-cylinder engine sound, and a ride simulator.
+
+Stack: Vite + three.js (ES modules, `import * as THREE from 'three'`, addons from
+`three/addons/...`). No other runtime dependencies. Plain JavaScript (no TS).
+Run: `npm run dev` → http://127.0.0.1:5173/
+
+## Directory map & ownership
+
+| Path | Owner | Purpose |
+|---|---|---|
+| `src/core/bike-model.js` | contract (stable) | `BikeModel`, `GROUPS`, rig, explode, pose(), engine kinematics |
+| `src/core/materials.js` | contract (stable, additive changes ok) | shared PBR materials `M.*`, `paint()`, `plastic()`, `powder()`, `decal()` |
+| `src/core/primitives.js` | primitives agent | parametric mechanical-part geometry library (see below) |
+| `src/core/viewer.js`, `src/core/explode.js`, `src/core/picking.js`, `src/ui/*`, `src/main.js`, `index.html`, `src/styles.css` | core agent | app shell, studio viewer, modes, UI |
+| `src/data/specs.js` | specs agent | real technical data for all five bikes |
+| `src/audio/*` | audio agent | WebAudio engine sound + SFX |
+| `src/sim/*` | sim agent | engine sim, ride physics, world, ride camera, HUD |
+| `src/bikes/<id>.js` (+ optional `src/bikes/<id>/` helpers) | one bike agent each | detailed model build |
+| `src/bikes/registry.js` | contract | bike list + lazy loaders |
+| `src/config/*`, `src/core/aftermarket/*`, `src/ui/configurator.{js,css}` | configurator agent | build configurator: option data, slots runtime, aftermarket 3D generators, panel (see “Configurator & slots”) |
+| `tools/shot.mjs` | contract | headless screenshot + console-error harness |
+| `reference/*.png` | — | reference photos from the user (`xr650_*` = XR650L mostly, `xt600_*`, `dr650se_*`, `nx650_*`) |
+
+Agents must not edit files owned by someone else except where stated. If you
+need a change in another area, make the smallest additive change and note it
+in your final report.
+
+## Coordinate system (all modules)
+metres; **+X forward, +Y up, +Z = rider's right**. Ground y = 0. Rear axle x = 0,
+front axle x = wheelbase, centre plane z = 0. Chain/sprockets on the LEFT (−Z).
+Rotating parts spin about local Z. Forward wheel roll = negative rotation about Z.
+
+## BikeModel contract (`src/core/bike-model.js` — read the file, it is the source of truth)
+A bike module default-exports `{ id, build({ THREE, specs }) }` and `build` returns
+`model.finalize()`d `BikeModel`.
+
+* `model.node(name, parent, position)` creates pivot groups. **Rig nodes are plain
+  Groups; never register a rig node itself as a part — parent parts to them.**
+* Required rig: `steer` (origin on the steering axis, local +Y = axis up, i.e.
+  `steer.rotation.z = rakeRad`), `forkSlider` (child of steer), `frontWheel`
+  (child of forkSlider at axle), `swingarm` (origin at pivot), `rearWheel`
+  (child of swingarm at axle), `engine` (group with the whole engine unit).
+* Engine animation rig (strongly wanted): `crank`, `piston` (origin at wrist pin at
+  TDC), `conrod` (origin at big end, rod along local +Y), `cams[]`, `intakeValves[]`,
+  `exhaustValves[]`, plus `model.engineParams` (crankCenter, cylinderAxis, stroke,
+  rodLength, valve lifts, timing) all in engine-group space. `pose()` does the
+  slider-crank maths for you; set the crank at TDC when building.
+* `model.onPose = (state, model) => {}` for bike-specific animation: rear shock /
+  linkage, chain run, kickstarter, levers, throttle, clutch basket, gearbox,
+  balancer, speedo needle, primary gears (use `state.crankAngle`).
+* `model.addPart({ id, name, group, object, parent, explode:[x,y,z], explodeDelay, info:{desc, material, massKg, spec} })`.
+  `group` ∈ `GROUPS` keys: frame, engine, drivetrain, fuel, exhaust, cooling,
+  electrical, front, rear, wheels, brakes, controls, bodywork, hardware.
+  `explode` is in bike-root space at full explode. Design explode vectors so the
+  exploded bike reads like a workshop-manual exploded diagram: bodywork lifts up
+  and out, wheels slide fore/aft, engine drops down and out, engine internals
+  spread along the cylinder axis / crank axis, left & right parts move to their
+  sides. Use `explodeDelay` to stage (outer parts first, internals last).
+* Fill `model.geometry` completely (wheelbase, wheel radii, axles, pivot, rake,
+  trail, travel, seat/peg/grip/light/exhaust points, massKg, comHeight).
+
+## Specs schema (`src/data/specs.js`)
+```js
+export const SPECS = { [id]: {
+  id, name, maker, years, variant, // variant = exact model/year modelled
+  engine: { type, displacement_cc, bore_mm, stroke_mm, compression, valves, valvetrain,
+            cooling: 'air'|'air-oil'|'liquid', fuel_system, carb, ignition,
+            starter: 'kick'|'electric'|'electric+kick', power_hp, power_rpm, torque_nm, torque_rpm,
+            idle_rpm, redline_rpm, limiter_rpm, conrod_mm, cylinder_tilt_deg, balancer: bool,
+            valve_lift_in_mm, valve_lift_ex_mm, oil_system: 'dry-sump'|'wet-sump',
+            torque_curve: [[rpm, nm], ...]  // full-throttle estimate from idle to limiter
+          },
+  transmission: { gears, primary_ratio, ratios: [...], final_drive: { front, rear }, clutch, chain },
+  chassis: { frame, rake_deg, trail_mm, wheelbase_mm, seat_height_mm, ground_clearance_mm,
+             dry_weight_kg, wet_weight_kg, fuel_l, length_mm, width_mm, height_mm, top_speed_kmh },
+  suspension: { front: { type, dia_mm, travel_mm, adjust }, rear: { type, travel_mm, linkage: bool, adjust } },
+  wheels: { front_tire, rear_tire, front_rim, rear_rim, spokes_front, spokes_rear },
+  brakes: { front: { type, disc_mm, pistons }, rear: { type, disc_mm|drum_mm, pistons } },
+  electrical: { headlight, battery, generator_w },
+  colors: [{ name, primary: '#hex', secondary: '#hex', accent: '#hex', frame: '#hex', rims: '#hex', seat: '#hex' }],
+  sound: { notes, exhaust: 'single'|'dual', muffler, intake_notes },
+  modelNotes: '... visual identification features for the 3D modeller ...',
+  sources: [ 'url', ... ], estimated: [ 'engine.conrod_mm', ... ] // fields that are estimates
+}};
+export const specsFor = (id) => SPECS[id];
+```
+
+## Engine sim (`src/sim/engine-sim.js`) — shared by garage “rev” and ride mode
+```js
+export class EngineSim {
+  constructor(specs)            // SPECS[id]
+  running; rpm; crankAngle;     // crankAngle = accumulated radians (feeds BikeModel state.crankAngle)
+  throttle; starting;           // starting = cranking in progress
+  start()                       // begins kick/electric start sequence (~0.6–1.5 s), then idles
+  stop()
+  step(dt, { throttle, loadTorque = 0, clutch = 1, extraInertia = 0 }) → { rpm, torque, fired }
+  torqueAt(rpm, throttle)       // Nm at crank
+}
+```
+
+## Audio (`src/audio/engine-sound.js`)
+```js
+export class EngineSound {
+  constructor()                 // no AudioContext until unlock()
+  async unlock()                // call from a user gesture
+  setBike(id, specs)            // per-bike voice (bore/stroke, exhaust/muffler character, idle lope)
+  playStart(kind)               // 'kick' | 'electric' — starter/kick SFX
+  playStop()
+  update({ rpm, throttle, load, gear, clutch, speed, running, limiter }) // every frame
+  sfx(name)                     // 'shift', 'neutral', 'clutch', 'land', 'skid', 'backfire', 'horn', 'kill'
+  setVolume(v); setMuted(b)
+}
+```
+
+### Physical engine sound (`src/audio/physical/index.js`, drop-in for `EngineSound`)
+Physics model (design: `research/sounds/SYNTH-DESIGN.md`): 0-D cylinder per audio sample + 1-D exhaust/intake
+waveguides compiled from exhaust geometry (`src/audio/exhausts.js`, generated from `research/sounds/EXHAUSTS.json`).
+Same API as `EngineSound` plus:
+```js
+setExhaust(optionId, { instant, knobs:{ discs, packing, insert, sparkArrestor } })  // crossfaded A/B swap
+setIntake(optionId); setListener('rear'|'side'|'rider'|'front'|'onboard'|'exhaust')
+setPhysicsParams({ jetting, ignOffset, ccv, popScale, mechGain, noiseGain, lashScale, flywheel })
+setMode('follow'|'free')   // follow: EngineSim owns mean rpm (default); free: model's own crank ODE (Engine Lab)
+getCrank()                 // { theta, deg (0..720), omega, rpm, cycle } — audio clock is master; use for crank/piston/valves
+getVisualState()           // frame (p, T, V, lifts, pipe pressure profiles), cycle (720×1° p/ṁ/T), strobe, geometry
+exhaustOptions(bike), intakeOptions(bike)   // ids, names, brand, status (virtual = not a real product), provenance
+```
+Loudness is calibrated (one master gain, no per-bike trims): a louder exhaust is louder. Lab: `tools/engine-lab.html`;
+tests `node tools/engine-lab-test.mjs`; WAVs `node tools/engine-lab-render.mjs`; recording comparison `tools/engine-lab.compare.mjs`.
+
+### App sound: `SoundHub` (`src/ui/sound-hub.js`) = `window.__app.sound`
+The app never talks to an engine-sound class directly. `SoundHub` implements the `EngineSound` contract and runs
+**PhysicalEngineSound** by default, falling back to the classic **EngineSound** automatically (no AudioWorklet /
+insecure origin, worklet load error, worklet stalled, sustained worklet CPU > 85 %, ≤ 2 CPU cores) or by choice
+(engine panel → Sound → Engine, `?sound=legacy|physical`, saved in `localStorage tg.soundEngine`). It adds:
+the old synth's high-passed gear-change click layered on `sfx('shift'|'neutral')` (`src/ui/sound-layers.js`; A/B
+`node tools/shift-ab.mjs [--browser]`), ride ambience (tyre hum / surface noise per surface, helmet wind) from the
+`surface`/`airborne`/`speed` fields of `update()`, and a spatial stage (distance gain, air absorption, propagation
+delay → doppler) via `setSpatial({distance, doppler})`. Extras: `setExhaust/setIntake/setListener` (remembered per
+bike), `abState()/setAB()/toggleAB()`, `getVisualState()`, `crankAngle(prevAccumulated, dt)` (BikeModel crank angle
+locked to the audio clock; `crankOffsetFor(engineParams)` maps the model's firing-TDC zero onto each bike's
+convention), `controls` (last update, for tests), `stats`. `update()` also takes `throttleEff` (throttle after the
+shift cut / traction control — what the cylinder gets). Exhaust changes are broadcast as
+`window` `'tg:sound'` events `{type:'exhaust'|'intake'|'listener'|'engine'|'ab', …}`. shot=1 never creates an AudioContext.
+
+## Ride mode (`src/sim/ride.js`)
+```js
+export class RideMode {
+  constructor({ viewer, sound, hudRoot })  // viewer: core Viewer (scene, camera, renderer)
+  async enter(model, specs, engineSim)    // builds world, places bike, takes camera
+  exit()                                   // removes world, restores garage
+  update(dt)                               // physics + pose + camera + HUD + sound
+}
+```
+
+## Viewer / app (core agent)
+`src/core/viewer.js` exports `Viewer` with `scene`, `camera`, `renderer`, `controls`
+(OrbitControls), `garage` (studio environment group), `setBike(model)`,
+`onFrame(cb)`, `frameView(name)` (`side` = right side, `left`, `front`, `rear`,
+`top`, `iso`, `engine` close-up, `cockpit`).
+
+### URL parameters (used by agents for screenshots; also handy for users)
+`bike=<id>` · `mode=garage|explode|ride` · `view=side|left|front|rear|top|iso|engine|cockpit` ·
+`explode=0..1` · `groups=engine,fuel` (isolate) · `part=<partId>` (select & frame) ·
+`crank=<deg>` (static engine pose) · `rpm=<n>` (animate engine at n rpm) · `xray=1`
+(semi-transparent bodywork/cases) · `t=<seconds>` (ride: simulate N seconds with autopilot
+before the shot) · `shot=1` (deterministic: no turntable, no UI animation, no audio).
+Extra (core): `color=<index>` (colour scheme → `build({colorIndex})`) · `ui=0` (hide all UI chrome — clean
+bike-only shots) · `ui=full` (open both side panels in shot mode; by default shot mode collapses the parts
+tree) · `tab=specs|part` (right panel tab). Ride (sim): `cam=chase|helmet|trackside|orbit` (initial ride camera). Debug handle: `window.__app` (viewer, model, select(), setMode()…).
+When the first frame is rendered the app sets `window.__ready = true` and
+`window.__report = { bike, parts, groups:{...}, triangles, drawCalls, warnings:[...] }`.
+
+### Screenshot harness
+`node tools/shot.mjs --out <dir> "bike=xr650r&view=side" "bike=xr650r&mode=explode&explode=1&view=iso"`
+Starts its own Vite server on a free port (safe to run in parallel), renders in
+headless Chrome (software GL — slow but fine), saves PNGs, prints console
+errors/warnings and `__report`. Exit code 1 on page errors. **Write screenshots to
+your scratch dir, not the repo.** Look at the PNGs with your image Read tool.
+
+## Configurator & slots
+
+Paint, rims, tyres, exhaust (visual + sound), intake (sound) and accessories per bike, with a bill of materials.
+Entry point for the app shell: **`initConfigurator(app, opts) → Promise<controller>`** (`src/config/index.js`).
+
+### Files
+| Path | Purpose |
+|---|---|
+| `src/config/data/bikes.js` | `BIKE_DATA[bike]` — paint ↔ catalogue scheme map, OEM rims/tyres (catalogue part nos.), tyre alternatives (real ISO sizes + source), stock exhaust/intake parts, accessory choices (OEM part nos. or named aftermarket product + source). `ACCESSORY_GROUPS`, `RIM_FINISHES`. |
+| `src/config/options.js` | `buildOptions(bike, specs)` (paint/rims/tyres/exhaust/intake/accessories; exhaust = `audio/exhausts.js exhaustOptions()` + `visual`), `stockConfig`, `resolveConfig` |
+| `src/config/state.js` | config object, `normalizeConfig`, `encodeConfig`/`decodeConfig` (`?cfg=`), saved builds (`localStorage thumper.configurator.builds.v1`), last build per bike (`loadLast`/`saveLast`, `thumper.configurator.last.v1`), `shareUrl` |
+| `src/config/slots.js` | **slot runtime**: `resolveSlots(model)` (declared + inferred), `applyConfig(model, slots, resolved)`, `resetModel`, `registerRuntimePart`, `configuredExhaustOutlet(model)` (root-space outlet of the fitted can, for ride effects) |
+| `src/config/parts-list.js` | `buildPartsList(cfg)` (OEM numbers from `src/data/catalog`, aftermarket brand/model/source), `schemeParts`, `partsListText` |
+| `src/config/index.js` | `createConfigurator(app)` controller + `initConfigurator(app)` (controller + panel) |
+| `src/core/aftermarket/visual.js` | `exhaustVisualSpec(option)` — canister shape/material/end cap/badge derived from the exhaust record |
+| `src/core/aftermarket/exhaust.js` | parametric canisters (round / oval / hex; tapered, reverse cone), end caps (cone, carbon, CNC, cast, SuperTrapp disc stack), spark-arrestor screen, rivets, strap + bracket, text badge (brand text, no logos), heat-tinted header/mid-pipe/collector sweeps, bomb chamber; `buildExhaustSystem(vis, slot)` |
+| `src/core/aftermarket/materials.js` | polished/brushed stainless, titanium (heat-blue vertex gradient), carbon twill, anodised alu (black/gold/silver), chrome, rim finishes, badge plates |
+| `src/core/aftermarket/accessories.js` | `handguard({style:'wrap'|'open'})`, `bashPlate()`, `rearRack()` |
+| `src/ui/configurator.js`, `.css` | panel: Paint · Wheels · Exhaust (A/B compare, disc knob) · Intake · Accessories · Parts list; reset, builds, share |
+| `tools/config-test.mjs` | Node unit tests (data, part numbers vs catalogues, URL codes, parts lists, slots on all five real models, controller) |
+| `tools/e2e-test.mjs --only config` | in-app end-to-end per bike through the panel (paint, rims, tyres, exhaust A/B + sound, intake, accessory, pixel diffs, explode, share link, revisit/reload, ride, reset) |
+| `tools/config-review.mjs` | review stills: close-up cameras on the silencer(s)/headers for any list of `cfg` codes (GPU Chrome, one slot) |
+| `tools/config-test.html` + `tools/config-harness.js` | standalone visual harness (placeholder bike + declared slot stubs, or `bike=<id>`) |
+
+### In the app (`src/main.js`)
+A **Configure** toggle sits in the mode switcher (Garage · Exploded · Ride | Configure), key **C**. The panel docks on the
+left in place of the Parts list (the engine panel stays usable on the right: start, rev, exhaust A/B, listener); the
+viewer's left inset follows it. It is hidden in Ride (C is the ride camera key there); Configure in Ride returns to the
+garage and opens it. main.js passes an adapter (`cfgApp`): `sound` = the SoundHub (exists from boot, also in shot mode),
+`setColorScheme(i)` = rebuild with keepCamera, `onModelChange` fired inside `switchBike()` right after the new model is
+set up and **before** Explode/Ride are restored (so aftermarket parts explode and ride along), `beforeConfigApply` =
+`styler.reset()`, `onConfigPartsChanged` → re-caches explode centres (keeping the amount), picker targets, styler mesh
+map, parts tree (expanded groups kept), selection/outline, and moves `model.geometry.exhaustOutlet` to the fitted can
+(`configuredExhaustOutlet`, restored on stock) for the ride's exhaust puffs and trackside sound distance. Boot reads
+`?cfg=` (bike + colour scheme when the URL has none) or the bike's last build so the bike is built once with the right
+paint. `syncUrl()` keeps `cfg` (+ `config=1` while the panel is open). `window.__app.config` is the controller and
+`__report.config` lists `{code, stock, runtimeParts, hidden, notes}`. One A/B pair: with a SoundHub the configurator's
+`ab` *is* `hub.abState()` (panel A⇄B, engine-panel A/B, key A in the garage, key Y in ride all flip the same pair, and
+the 3D exhaust follows every flip); picks that come back from the hub as `'tg:sound'` are not echoed to the sound.
+
+### Integration (`app` passed to `initConfigurator`)
+Duck-typed; `window.__app` already fits: `model` (getter), `specs` (getter), `state.bikeId`, `state.colorIndex`,
+`sound` (getter; `setExhaust(id,{instant,knobs})`, `setIntake(id)`, `exhaustId`, `intakeId`, `bikeId` — SoundHub),
+`switchBike(id,{colorIndex,keepCamera})`, `viewer.requestShadowUpdate()`, `engine` (EngineController: Start/Stop + hold-to-rev
+buttons in the Exhaust/Intake tabs). Optional: `beforeConfigApply()`, `setColorScheme(i)` (preferred
+over a rebuild for paint), `onModelChange(cb)` (else `app.model` is polled every 200 ms), `onConfigPartsChanged(res)`
+(called after runtime parts were added/removed — refresh parts tree / picker / styler mesh maps there).
+`opts`: `{ mount, open, button: selector|element|false, dock: 'right'|'left', onToggle(open), url: false (don't write ?cfg=),
+persist (remember the build per bike in localStorage and restore it), pollMs }`.
+Controller: `config`, `options`, `slots`, `notes`, `soundStatus`, `ab`, `setConfig(partial)`, `reset()`,
+`setAB(slot,id)`, `toggleAB()`, `encode()`, `shareUrl()`, `loadCode(code)`, `refresh()`, `open/close/toggle()`,
+`on('change'|'applied'|'sound'|'model', cb)`, `dispose()`. Keyboard: `C` toggles the panel.
+Behaviour: the config follows bike switches and paint rebuilds (rest of the build survives); exhaust/intake picks are
+sent to `app.sound`; picks made elsewhere (engine panel → `'tg:sound'` event) are mirrored; until the user picks in
+the configurator, the hub's remembered exhaust is adopted rather than overridden. URL: `?cfg=<code>` is read on init
+and written with `history.replaceState` (removed when stock). `?config=1` / `?cfgtab=<tab>` open the panel.
+main.js `syncUrl()` rebuilds the query from scratch and appends `cfg` itself (done).
+
+### Config object & URL code
+`{ bike, paint:<specs.colors index>, rims:'oem'|'black'|'silver'|'gold'|'polished', tyres:'oem'|'mx'|'ds5050'|'trail8020'|'sr244',
+exhaust:<exhausts.js id>, discs:<n|null>, intake:<id>, acc:{handguards,skid,rack,tank,cowl} }`.
+Code: `1.<bike>.<paint>.<rims>.<tyres>.<exhaust>.<intake>.<acc digits>[.<discs>]`, base-36 indices into the per-bike
+option lists (`ACCESSORY_GROUPS` order). Decoding is total: unknown/out-of-range → stock choice; wrong version → `null`.
+Option lists are append-only per bike (indices in saved codes must stay valid).
+
+### SLOT CONTRACT (bike modules — all optional, bike-root space, metres, +X forward, +Y up, +Z right)
+```js
+model.slots = {
+  paint:   { setScheme(index) },                                   // else app.setColorScheme / switchBike rebuild
+  exhaust: { side: 'right'|'left'|'both',
+             headerExit: { pos, dir },                             // where a slip-on's inlet sleeve meets the link pipe
+             canMount:   { pos, dir, up },                         // can inlet position, flow direction (→ outlet), up
+             stockNodes:  [partId],                                // hidden by slip-ons / full systems
+             headerNodes?: [partId], linkNodes?: [partId],         // hidden by full systems / header options
+             headerPath?: Vector3[] | headerPaths?: [{ points, kind:'header'|'link', side }],
+             ports?: [{ pos, dir }],                               // exhaust ports (full systems start here)
+             cans?: [{ side, headerExit, canMount, stockNodes }],  // twin silencers (NX650)
+             apply?(opt, { model, vis, register(def), notes }) → { hide:[partId], notes:[], undo? } | undoFn },
+             // apply = bike-specific placement instead of buildExhaustSystem (XR650L: outlet-placed can + link pipe,
+             // interference search vs side cover / subframe / swingarm+caliper at full travel); register() = tracked runtime part
+  rims:    { setRimFinish(finish|null) } | { materialsFront:[Material], materialsRear:[Material] },
+  tyres:   { setTyre(spec|null) } | { frontTyrePartId, rearTyrePartId, frontRimWidth?, rearRimWidth? },
+  accessories: { [group]: { attach(choice, { model }) → { objects:[{id,name,object,parent?}], hide:[partId] } } | { partIds } },
+};
+```
+Positions may be `Vector3` or `[x,y,z]`. All five bikes now declare `model.slots` (src/bikes/<bike>/slots.js); for a bike
+that doesn't, `resolveSlots()` infers them from part ids,
+groups and geometry — silencer/muffler/end-cap parts (PCA axis → `canMount`), header/link centrelines from
+`userData.path` (`headerPipe()`/`tube()` store it), rims/tyres split front/rear by the `frontWheel` rig node, grips →
+handguards, skid/bash, rack/carrier, tank, seat. Declared slots win over inferred ones. Missing slot → the option is
+still selectable, the 3D model is unchanged and the panel shows a note. Accessory choices with `visual:'hide'` ("removed")
+hide the slot's `partIds` unless the bike's `attach()` handles them itself.
+Rules: stock parts are **hidden, never deleted** (group-level; mesh parts are wrapped in an invisible group so the
+picking styler can't un-hide them); configured parts are registered with `registerRuntimePart` (addPart-compatible,
+ids `am_*`, `info.aftermarket/source/spec`), follow the explode amount, and are removed by `resetModel(model)`.
+`applyConfig` is idempotent per category (exhaust / rims / tyres / accessories). Tyre swaps regenerate the tyre with
+`primitives.tire()` at the chosen size/tread but do not change `geometry.*WheelRadius`.

@@ -1,0 +1,379 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "engine_exterior",
+ "title": "Crankcase, covers, cylinder, head, envelope (step 7)",
+ "fiche": "E-1, E-2, E-5, E-6, E-10, E-12",
+ "count": 22,
+ "params": {
+  "engine.dry_weight": {
+   "value": 40.9,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.dry_weight",
+    "page": "1-4"
+   },
+   "verified": true
+  },
+  "engine.cylinder.stud": {
+   "value": {
+    "d": 12,
+    "L": 187,
+    "qty": 4
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.cylinder.stud",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankcase"
+   },
+   "verified": false,
+   "partNo": "90031-MBN-670",
+   "qty": 4
+  },
+  "engine.cylinder.stud_projection": {
+   "value": 167,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.cylinder.stud_projection",
+    "page": "1-13",
+    "note": "stud projection above the crankcase deck, 167 +/- 1 (SM 1-13): bounds the cylinder + head stack height"
+   },
+   "tol": 1.0,
+   "verified": false,
+   "partNo": "90031-MBN-670"
+  },
+  "engine.cylinder.dowel": {
+   "value": {
+    "d": 14,
+    "L": 20,
+    "qty": 2
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.cylinder.dowel",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/cylinder"
+   },
+   "verified": false,
+   "partNo": "94301-14200",
+   "qty": 2
+  },
+  "engine.head.nut": {
+   "value": 10,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.cylinder_head.nut",
+    "page": "1-13",
+    "note": "67 N.m"
+   },
+   "verified": false,
+   "partNo": "90204-634-000",
+   "qty": 4
+  },
+  "engine.head.washer": {
+   "value": {
+    "d": 10.5,
+    "D": 24
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.cylinder_head.washer",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/cylinder-head"
+   },
+   "verified": false,
+   "partNo": "90403-KM9-000"
+  },
+  "engine.spark_plug.thread": {
+   "value": 14,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.spark_plug.thread",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "engine.spark_plug.reach": {
+   "value": 19,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#engine.spark_plug.reach"
+   },
+   "verified": true,
+   "formula": "NGK code 'E' = 19 mm reach; 'BK' = 14 mm thread with 16 mm (5/8 in) hex",
+   "inputs": []
+  },
+  "engine.spark_plug.hex": {
+   "value": 16,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#engine.spark_plug.hex"
+   },
+   "verified": true,
+   "formula": "NGK code 'BK' = 16 mm hex",
+   "inputs": []
+  },
+  "engine.spark_plug.model": {
+   "value": "NGK BKR7E-11 / DENSO K22PR-U11",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.spark_plug.model",
+    "page": "1-11"
+   },
+   "verified": true
+  },
+  "engine.crankcase.drain_bolt": {
+   "value": 12,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.crankcase.drain_bolt",
+    "page": "1-12",
+    "note": "25 N.m"
+   },
+   "verified": false,
+   "partNo": "90131-896-650"
+  },
+  "engine.crankcase.dowel": {
+   "value": {
+    "d": 8,
+    "L": 14,
+    "qty": 2
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.crankcase.dowel",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankcase"
+   },
+   "verified": false,
+   "partNo": "94301-08140",
+   "qty": 2
+  },
+  "engine.clutch_cover_centre": {
+   "value": [
+    0.664,
+    0.49,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "entry": "dimensions.json#engine.clutch_cover_centre_est",
+    "page": "56"
+   },
+   "tol": [
+    0.04,
+    0.04,
+    0.0
+   ],
+   "verified": false,
+   "side": "R",
+   "note": "RIGHT crankcase (clutch) cover centre, ~ mainshaft axis; the old (wrong) crank reading (E2)"
+  },
+  "engine.alternator_cover.od": {
+   "value": 150.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "circle fit r = 57.6 px x 1.305 mm/px on OM p.57 (LEFT side)",
+    "entry": "dimensions.json#engine.crank_centre_est"
+   },
+   "tol": 15.0,
+   "verified": false
+  },
+  "engine.clutch_cover.od": {
+   "value": 151.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "circle fit r = 56.5 px x 1.339 mm/px on OM p.56 (RIGHT side)",
+    "entry": "dimensions.json#engine.clutch_cover_centre_est"
+   },
+   "tol": 15.0,
+   "verified": false
+  },
+  "engine.oil_filter_cover.centre": {
+   "value": [
+    0.81,
+    0.512,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "oil filter cover on p.56 (RIGHT side): circle fit px (1806.7, 1431.8) -> (810, 539) raw, y x0.975"
+   },
+   "tol": [
+    0.04,
+    0.04,
+    0.0
+   ],
+   "verified": false,
+   "side": "R"
+  },
+  "engine.envelope.case_bottom": {
+   "value": [
+    0.671,
+    0.369,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "OM p.57 line art (LEFT side), y x0.975",
+    "entry": "dimensions.json#engine.envelope_points_est"
+   },
+   "tol": [
+    0.035,
+    0.035,
+    0.0
+   ],
+   "verified": false
+  },
+  "engine.envelope.skid_bottom": {
+   "value": [
+    0.67,
+    0.318,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "OM p.57 line art (LEFT side), y x0.975",
+    "entry": "dimensions.json#engine.envelope_points_est"
+   },
+   "tol": [
+    0.035,
+    0.035,
+    0.0
+   ],
+   "verified": false
+  },
+  "engine.envelope.case_front": {
+   "value": [
+    0.88,
+    0.461,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "OM p.57 line art (LEFT side), y x0.975",
+    "entry": "dimensions.json#engine.envelope_points_est"
+   },
+   "tol": [
+    0.035,
+    0.035,
+    0.0
+   ],
+   "verified": false
+  },
+  "engine.envelope.case_rear": {
+   "value": [
+    0.542,
+    0.528,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "OM p.57 line art (LEFT side), y x0.975",
+    "entry": "dimensions.json#engine.envelope_points_est"
+   },
+   "tol": [
+    0.035,
+    0.035,
+    0.0
+   ],
+   "verified": false
+  },
+  "engine.envelope.head_visible_top_front": {
+   "value": [
+    0.877,
+    0.761,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "OM p.57 line art (LEFT side), y x0.975",
+    "entry": "dimensions.json#engine.envelope_points_est"
+   },
+   "tol": [
+    0.035,
+    0.035,
+    0.0
+   ],
+   "verified": false
+  },
+  "engine.envelope.head_top": {
+   "value": [
+    0.83,
+    0.8,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "head-cover top hidden by the tank in both views; x on the 13 deg axis through the crank; y above the visible top-front corner (0.761) and below the tank top"
+   },
+   "tol": [
+    0.04,
+    0.05,
+    0.0
+   ],
+   "verified": false
+  }
+ },
+ "gaps": [
+  "crankcase width and cover depths (z)",
+  "cylinder/head outline and port positions",
+  "head-cover height (hidden by the tank in the OM art)",
+  "water-pump cover outline (right side)"
+ ]
+}

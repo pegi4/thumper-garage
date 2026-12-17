@@ -1,0 +1,296 @@
+{
+ "bike": "xr650l",
+ "assembly": "frame",
+ "planStep": 6,
+ "fiche": [
+  "F 29"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "frame.type": {
+   "value": "Semi-double cradle, steel pipe",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#general_dimensions[15]",
+    "item": "Frame type",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true
+  },
+  "frame.oil_tank": {
+   "value": "Forced pressure, dry sump (oil tank in frame down tube)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#lubrication[4]",
+    "item": "Lubrication system",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true,
+   "note": "Dry sump: oil reservoir in the frame down tube."
+  },
+  "frame.oil_drain_plug": {
+   "value": 25,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[13]",
+    "item": "Engine: Down tube (frame) drain plug",
+    "page": "1-14/1-15 (pdf p.20-21)"
+   },
+   "verified": true,
+   "note": "qty 1; thread dia 12 mm; OM02: 34 N-m; OM18/OM21: 39 N-m 12 mm; torque 25 (1993) -> 34 (2002) -> 39 N-m (2018)."
+  },
+  "frame.oil_strainer_nut.thread": {
+   "value": 27,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#lubrication[9]",
+    "item": "Oil strainer nut (frame) thread",
+    "page": "1-14 (pdf p.20)"
+   },
+   "verified": true
+  },
+  "frame.engine_hanger_8.torque": {
+   "value": 27,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[54]",
+    "item": "Frame: Engine hanger bracket 8 mm",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 6; thread dia 8 mm 6 x 8 mm"
+  },
+  "frame.engine_hanger_10.torque": {
+   "value": 50,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[55]",
+    "item": "Frame: Engine hanger bracket 10 mm",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 5; thread dia 10 mm 5 x 10 mm"
+  },
+  "frame.engine_bolt_10x115": {
+   "value": [
+    10,
+    115
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F29.90057-671-000",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 29 FRAME; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2029.html",
+    "partNo": "90057-671-000"
+   },
+   "verified": true
+  },
+  "frame.engine_bolt_8x82": {
+   "value": [
+    8,
+    82
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F29.90112-KN5-670",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 29 FRAME; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2029.html",
+    "partNo": "90112-KN5-670"
+   },
+   "verified": true,
+   "note": "x2"
+  },
+  "frame.engine_bolt_8x65": {
+   "value": [
+    8,
+    65
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F29.96400-08065-00",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 29 FRAME; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2029.html",
+    "partNo": "96400-08065-00"
+   },
+   "verified": true,
+   "note": "x2"
+  },
+  "frame.plate_bolt_8x18": {
+   "value": [
+    8,
+    18
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F29.96300-08018-00",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 29 FRAME; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2029.html",
+    "partNo": "96300-08018-00"
+   },
+   "verified": true,
+   "note": "x2"
+  },
+  "frame.engine_bolt_90116": {
+   "value": [
+    10,
+    10
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F29.90116-MN1-670",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 29 FRAME; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2029.html",
+    "partNo": "90116-MN1-670"
+   },
+   "verified": false,
+   "note": "Name \"BOLT,FLANGE,10X10\" is truncated at 17 characters by the catalogue: length unreliable (probably 10x10x)."
+  },
+  "frame.engine_bolt_90117": {
+   "value": [
+    10,
+    11
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F29.90117-MN1-670",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 29 FRAME; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2029.html",
+    "partNo": "90117-MN1-670"
+   },
+   "verified": false,
+   "note": "\"BOLT FLANGE 10X11\" truncated name: length unreliable."
+  },
+  "frame.engine_bolt_10x65": {
+   "value": [
+    10,
+    65
+   ],
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "CMS06",
+    "page": "F 29 ref 39",
+    "note": "Honda std part 96400-10065-00 = flange bolt 10 x 65 (DDLLL code)."
+   },
+   "verified": false,
+   "formula": "Honda standard part number 9xxxx-DDLLL: DD = thread dia, LLL = length"
+  },
+  "frame.engine_bolt_10x75": {
+   "value": [
+    10,
+    75
+   ],
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "CMS06",
+    "page": "F 29 ref 40",
+    "note": "Honda std part 96400-10075-00 = flange bolt 10 x 75 (DDLLL code)."
+   },
+   "verified": false,
+   "formula": "Honda standard part number 9xxxx-DDLLL: DD = thread dia, LLL = length"
+  },
+  "frame.engine_plates": {
+   "value": "R front, L front, upper x2, R rear",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "page": "F 29 refs 9-12",
+    "note": "50221/50222/50223/50224 plates."
+   },
+   "verified": true
+  },
+  "frame.skid_pipe": {
+   "value": "50360-MY6-670 PIPE COMP *NH146M*",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "page": "F 29 ref 13",
+    "note": "Separate bolt-on skid pipe (cradle bottom)."
+   },
+   "verified": true
+  },
+  "frame.head_tube.axis": {
+   "value": [
+    [
+     1.067856,
+     0.96,
+     0.0
+    ],
+    [
+     0.996522,
+     1.1,
+     0.0
+    ]
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "head-tube axis = steering axis (FR2)",
+   "inputs": [
+    "chassis.head.bottom",
+    "chassis.head.top"
+   ],
+   "verified": false,
+   "tol": 0.03
+  },
+  "frame.rear_upright.top": {
+   "value": [
+    0.6,
+    0.79,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Top of the rear frame upright behind the engine (drawn tube from the pivot boss up-forward)."
+   },
+   "verified": false
+  }
+ },
+ "gaps": [
+  {
+   "key": "frame.tube_od",
+   "note": "No tube ODs documented (main, down/oil tube, cradle, seat rails); fit to photos (estimated)."
+  },
+  {
+   "key": "frame.engine_mounts.positions",
+   "note": "Engine-mount bolt positions: SM93 pdf p.74-79 figures, not dimensioned."
+  }
+ ]
+}

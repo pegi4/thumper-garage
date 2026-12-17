@@ -1,0 +1,336 @@
+{
+ "_about": "G7-style overlay key points for the DR650SE frame body (MODELING-PLAN 5.2 step 6, task dr-frame). Each point is a frame-body silhouette edge read on the calibrated CGI (research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png, 2400x1500, right side) on 3-4x zooms with a 10 px grid (scratch gcrop.py); reading error +-2 px unless `readTolPx` says otherwise. `n` = unit outward normal of the edge in image pixels (u right = app +x, v down = app -y); the residual is the signed distance (px, along n) from the CGI edge to the nearest inside->outside transition of the rendered frame-body mask (positive = model edge outboard of the CGI edge). `points` are point features (bolt heads, cap centre) compared with node origins from the CAD manifest. Read 2026-12-17.",
+ "image": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+ "edges": [
+  {
+   "id": "spar_rear_700",
+   "px": [
+    1056,
+    700
+   ],
+   "n": [
+    -0.955,
+    -0.296
+   ],
+   "what": "rear main member (pressed box, VIN label), rear edge"
+  },
+  {
+   "id": "spar_front_700",
+   "px": [
+    1092,
+    700
+   ],
+   "n": [
+    0.955,
+    0.296
+   ],
+   "what": "rear main member, front edge"
+  },
+  {
+   "id": "spar_rear_750",
+   "px": [
+    1039,
+    750
+   ],
+   "n": [
+    -0.955,
+    -0.296
+   ],
+   "what": "rear main member, rear edge"
+  },
+  {
+   "id": "spar_front_750",
+   "px": [
+    1076,
+    750
+   ],
+   "n": [
+    0.955,
+    0.296
+   ],
+   "what": "rear main member, front edge"
+  },
+  {
+   "id": "spar_rear_800",
+   "px": [
+    1025,
+    800
+   ],
+   "n": [
+    -0.955,
+    -0.296
+   ],
+   "what": "rear main member, rear edge"
+  },
+  {
+   "id": "spar_front_800",
+   "px": [
+    1060,
+    800
+   ],
+   "n": [
+    0.955,
+    0.296
+   ],
+   "what": "rear main member, front edge"
+  },
+  {
+   "id": "plate_rear_840",
+   "px": [
+    990,
+    840
+   ],
+   "n": [
+    -1,
+    0
+   ],
+   "what": "pivot plate (below the weld seam v~815), rear edge"
+  },
+  {
+   "id": "plate_front_840",
+   "px": [
+    1037,
+    840
+   ],
+   "n": [
+    1,
+    0
+   ],
+   "what": "pivot plate, front edge"
+  },
+  {
+   "id": "plate_rear_920",
+   "px": [
+    958,
+    920
+   ],
+   "n": [
+    -1,
+    0
+   ],
+   "what": "pivot plate, rear edge"
+  },
+  {
+   "id": "plate_front_920",
+   "px": [
+    1020,
+    920
+   ],
+   "n": [
+    1,
+    0
+   ],
+   "what": "pivot plate, front edge (engine and carb behind)",
+   "readTolPx": 4
+  },
+  {
+   "id": "plate_rear_950",
+   "px": [
+    951,
+    950
+   ],
+   "n": [
+    -1,
+    0
+   ],
+   "what": "pivot plate, rear edge"
+  },
+  {
+   "id": "plate_front_950",
+   "px": [
+    1017,
+    950
+   ],
+   "n": [
+    1,
+    0
+   ],
+   "what": "pivot plate, front edge",
+   "readTolPx": 4
+  },
+  {
+   "id": "plate_rear_1040",
+   "px": [
+    958,
+    1040
+   ],
+   "n": [
+    -1,
+    0
+   ],
+   "what": "pivot plate below the pivot, rear edge (brake master cylinder and pedal in front of it)",
+   "readTolPx": 6
+  },
+  {
+   "id": "plate_bottom_980",
+   "px": [
+    980,
+    1125
+   ],
+   "n": [
+    0,
+    1
+   ],
+   "what": "pivot-plate foot / rail, bottom silhouette (white below)"
+  },
+  {
+   "id": "rail_bottom_1100",
+   "px": [
+    1100,
+    1132
+   ],
+   "n": [
+    0,
+    1
+   ],
+   "what": "cradle rail, bottom silhouette (white below)"
+  },
+  {
+   "id": "rail_bottom_1150",
+   "px": [
+    1150,
+    1132.5
+   ],
+   "n": [
+    0,
+    1
+   ],
+   "what": "cradle rail, bottom silhouette"
+  },
+  {
+   "id": "rail_bottom_1190",
+   "px": [
+    1190,
+    1131
+   ],
+   "n": [
+    0,
+    1
+   ],
+   "what": "cradle rail, bottom silhouette"
+  },
+  {
+   "id": "rail_arc_970",
+   "px": [
+    1373,
+    970
+   ],
+   "n": "radial",
+   "what": "cradle rail bend, outer edge (geom.frame.cradle.outer_arc input)"
+  },
+  {
+   "id": "rail_arc_1000",
+   "px": [
+    1364,
+    1000
+   ],
+   "n": "radial",
+   "what": "cradle rail bend, outer edge"
+  },
+  {
+   "id": "rail_arc_1030",
+   "px": [
+    1352,
+    1030
+   ],
+   "n": "radial",
+   "what": "cradle rail bend, outer edge"
+  },
+  {
+   "id": "rail_arc_1050",
+   "px": [
+    1339,
+    1050
+   ],
+   "n": "radial",
+   "what": "cradle rail bend, outer edge"
+  },
+  {
+   "id": "rail_arc_1070",
+   "px": [
+    1319,
+    1070
+   ],
+   "n": "radial",
+   "what": "cradle rail bend, outer edge"
+  },
+  {
+   "id": "rail_arc_1090",
+   "px": [
+    1289,
+    1090
+   ],
+   "n": "radial",
+   "what": "cradle rail bend, outer edge"
+  },
+  {
+   "id": "rail_arc_1104",
+   "px": [
+    1260,
+    1104
+   ],
+   "n": "radial",
+   "what": "cradle rail bend, outer edge"
+  },
+  {
+   "id": "rail_arc_1123",
+   "px": [
+    1220,
+    1123
+   ],
+   "n": "radial",
+   "what": "cradle rail bend, outer edge"
+  }
+ ],
+ "arcCentrePx": "from params geom.frame.cradle.outer_arc (CGI fit)",
+ "points": [
+  {
+   "id": "pivot_cap_centre",
+   "px": [
+    993,
+    981
+   ],
+   "node": "rig_swingarm",
+   "what": "PLUG,FRAME PIVOT RH centre (circle u 971-1013) vs the swingarm pivot rig (chassis.swingarm.pivot, swingarm package)"
+  },
+  {
+   "id": "footrest_bolt_front",
+   "px": [
+    1052,
+    1122
+   ],
+   "node": "footrest_bracket_bolts_2",
+   "what": "front footrest-bracket bolt head (RH)"
+  },
+  {
+   "id": "footrest_bolt_rear",
+   "px": [
+    1012,
+    1122
+   ],
+   "node": "footrest_bracket_bolts_1",
+   "what": "rear footrest-bracket bolt head (RH)"
+  },
+  {
+   "id": "engine_bolt_front_upper",
+   "px": [
+    1385,
+    905
+   ],
+   "node": "engine_mount_nuts_1",
+   "what": "front engine bolt (SM 3-6 bolt 5) nut/head under the oil cooler"
+  },
+  {
+   "id": "engine_bolt_front_lower",
+   "px": [
+    1268,
+    1082
+   ],
+   "node": "engine_mount_nuts_2",
+   "what": "front-lower through-bolt (SM 3-6 bolt 3) on the RH rail arc"
+  }
+ ],
+ "_removed": [
+  "engine_bolt_rear_upper (1055,885): identification as the rear-upper engine-mount nut not conclusive (could be a crankcase bolt); see _geom_frame.json meta.conflicts"
+ ]
+}

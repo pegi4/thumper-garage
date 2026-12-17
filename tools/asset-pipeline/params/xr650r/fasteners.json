@@ -1,0 +1,634 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "fasteners",
+ "title": "Thread sizes, lengths and torques (step 15)",
+ "fiche": "SM 1-12..1-15 + fiche part names",
+ "count": 47,
+ "params": {
+  "fastener.std_torque.5_mm_hex": {
+   "value": 5,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[0]",
+    "item": "STANDARD: 5 mm hex bolt and nut",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.std_torque.6_mm_hex": {
+   "value": 10,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[1]",
+    "item": "STANDARD: 6 mm hex bolt and nut",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.std_torque.8_mm_hex": {
+   "value": 22,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[2]",
+    "item": "STANDARD: 8 mm hex bolt and nut",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.std_torque.10_mm_hex": {
+   "value": 34,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[3]",
+    "item": "STANDARD: 10 mm hex bolt and nut",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.std_torque.12_mm_hex": {
+   "value": 54,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[4]",
+    "item": "STANDARD: 12 mm hex bolt and nut",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.std_torque.5_mm_screw": {
+   "value": 4,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[5]",
+    "item": "STANDARD: 5 mm screw",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.std_torque.6_mm_screw": {
+   "value": 9,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[6]",
+    "item": "STANDARD: 6 mm screw",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.std_torque.6_mm_flange_bolt_8_mm_head": {
+   "value": 9,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[7]",
+    "item": "STANDARD: 6 mm flange bolt (8 mm head)",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.std_torque.6_mm_flange_bolt_10_mm_head": {
+   "value": 12,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[8]",
+    "item": "STANDARD: 6 mm flange bolt (10 mm head) and nut",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.std_torque.8_mm_flange": {
+   "value": 26,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[9]",
+    "item": "STANDARD: 8 mm flange bolt and nut",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.std_torque.10_mm_flange": {
+   "value": 39,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[10]",
+    "item": "STANDARD: 10 mm flange bolt and nut",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.torque.front_axle": {
+   "value": 88,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[71]",
+    "item": "Front axle",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.rear_axle_nut": {
+   "value": 93,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[85]",
+    "item": "Rear axle nut",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.swingarm_pivot_nut": {
+   "value": 108,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[86]",
+    "item": "Swingarm pivot nut",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.swingarm_pivot_lock_nut": {
+   "value": 64,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[96]",
+    "item": "Swingarm pivot lock nut",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.shock_upper_nut": {
+   "value": 44,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[87]",
+    "item": "Shock absorber mounting nut (upper)",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.shock_lower_nut": {
+   "value": 44,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[88]",
+    "item": "Shock absorber mounting nut (lower)",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.steering_stem_nut": {
+   "value": 98,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[81]",
+    "item": "Steering stem nut",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.top_bridge_pinch": {
+   "value": 27,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[76]",
+    "item": "Top bridge pinch bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.bottom_bridge_pinch": {
+   "value": 32,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[77]",
+    "item": "Bottom bridge pinch bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.fork_cap": {
+   "value": 30,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[75]",
+    "item": "Fork cap bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.fork_centre_bolt": {
+   "value": 54,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[73]",
+    "item": "Fork center bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.axle_holder_nut": {
+   "value": 12,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[72]",
+    "item": "Axle holder nut",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.front_disc_bolt": {
+   "value": 20,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[70]",
+    "item": "Front brake disc bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.rear_disc_bolt": {
+   "value": 20,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[82]",
+    "item": "Rear brake disc bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.front_caliper_mount": {
+   "value": 29,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[104]",
+    "item": "Front caliper mounting bolt",
+    "page": "1-15"
+   },
+   "verified": true
+  },
+  "fastener.torque.brake_hose_oil_bolt": {
+   "value": 34,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[99]",
+    "item": "Brake hose oil bolt",
+    "page": "1-15"
+   },
+   "verified": true
+  },
+  "fastener.torque.driven_sprocket_nut": {
+   "value": 42,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[83]",
+    "item": "Driven sprocket nut",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.drive_sprocket_bolt": {
+   "value": 12,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[28]",
+    "item": "Drive sprocket bolt",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.torque.engine_hanger_8": {
+   "value": 26,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[67]",
+    "item": "Engine hanger plate nut (8 mm)",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.engine_hanger_10": {
+   "value": 54,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[68]",
+    "item": "Engine hanger plate nut (10 mm)",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.footpeg_mount": {
+   "value": 54,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[69]",
+    "item": "Right footpeg mounting bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.cylinder_head_nut": {
+   "value": 67,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[29]",
+    "item": "Cylinder head 10 mm nut",
+    "page": "1-13"
+   },
+   "verified": false
+  },
+  "fastener.torque.flywheel_bolt": {
+   "value": 123,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[44]",
+    "item": "Flywheel bolt",
+    "page": "1-13"
+   },
+   "verified": false
+  },
+  "fastener.torque.clutch_centre_nut": {
+   "value": 118,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[38]",
+    "item": "Clutch center lock nut",
+    "page": "1-13"
+   },
+   "verified": false
+  },
+  "fastener.torque.primary_gear_nut": {
+   "value": 118,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[39]",
+    "item": "Primary drive gear nut",
+    "page": "1-13"
+   },
+   "verified": false
+  },
+  "fastener.torque.spark_plug": {
+   "value": 18,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[14]",
+    "item": "Spark plug",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.torque.exhaust_joint_nut": {
+   "value": 18,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[52]",
+    "item": "Exhaust pipe joint nut",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.muffler_mount": {
+   "value": 32,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[55]",
+    "item": "Muffler mounting bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.spoke_nipple": {
+   "value": 4,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[63]",
+    "item": "Spoke (nipple)",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.rim_lock": {
+   "value": 13,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[64]",
+    "item": "Rim lock",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.sidestand_pivot_nut": {
+   "value": 39,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[61]",
+    "item": "Side stand pivot nut",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.oil_strainer": {
+   "value": 54,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[65]",
+    "item": "Down tube oil strainer",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.frame_drain_bolt": {
+   "value": 39,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[58]",
+    "item": "Down tube (frame oil tank) drain bolt",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "fastener.torque.crankcase_drain_bolt": {
+   "value": 25,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[12]",
+    "item": "Crankcase oil drain bolt",
+    "page": "1-12"
+   },
+   "verified": false
+  },
+  "fastener.bolt.disc": {
+   "value": {
+    "d": 6,
+    "L": 17,
+    "qty_front": 4,
+    "qty_rear": 4
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": [
+    {
+     "doc": "FICHE-AU-2004",
+     "entry": "dimensions.json#front.brake.disc_bolts",
+     "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel"
+    },
+    {
+     "doc": "FICHE-AU-2004",
+     "entry": "dimensions.json#rear.brake.disc_bolts",
+     "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel"
+    }
+   ],
+   "verified": false
+  },
+  "fastener.bolt.engine_hangers": {
+   "value": [
+    {
+     "d": 10,
+     "L": 109
+    },
+    {
+     "d": 10,
+     "L": 111
+    },
+    {
+     "d": 10,
+     "L": 114
+    },
+    {
+     "d": 8,
+     "L": 72,
+     "qty": 2
+    },
+    {
+     "d": 8,
+     "L": 101,
+     "qty": 2
+    },
+    {
+     "d": 8,
+     "L": 65,
+     "qty": 2
+    },
+    {
+     "d": 8,
+     "L": 115
+    }
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#frame.engine_bolts_lengths",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/frame-body"
+   },
+   "verified": false,
+   "note": "same list as frame.engine_bolt_lengths"
+  }
+ },
+ "gaps": [
+  "bolt-head standard (Honda flange bolt across-flats per size) comes from the shared std_parts table (MODELING-PLAN 0.5)"
+ ]
+}

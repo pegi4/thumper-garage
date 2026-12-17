@@ -1,0 +1,420 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "brakes"
+ },
+ "params": {
+  "brake.front.caliper.mount": {
+   "value": {
+    "thread": "M10x1.25",
+    "torque_Nm": 35.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/32"
+    ]
+   },
+   "verified": true
+  },
+  "brake.front.caliper.part": {
+   "value": "1VJ-25810-10 (titanic grey metallic) + cover 1VJ-25715 Chappy Red",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0027/ref21",
+     "fiche:2KF-EUR87-0027/ref32"
+    ]
+   },
+   "verified": true
+  },
+  "brake.front.caliper.piston_bore": {
+   "value": 38.1,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/7"
+    ]
+   },
+   "tol": 0.05,
+   "verified": true
+  },
+  "brake.front.disc.bolt_hole": {
+   "value": 6.4,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:| Front brake disc: OD / thickness / inner clearance / bolt circle / bolt hole (Stopp DBFSXT684) | 267 / 4 / 132 / 150 / 6.4"
+    ],
+    "note": "Stopp DBFSXT684 replacement disc, fitment 'XT600 Front 1987-1990'; OD 267 / thk 4 agree with the SI (single aftermarket source); clearance hole for the M6 bolts 90109-06757"
+   },
+   "tol": 0.2,
+   "verified": false
+  },
+  "brake.front.disc.bolt_pcd": {
+   "value": 150.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:| Front brake disc: OD / thickness / inner clearance / bolt circle / bolt hole (Stopp DBFSXT684) | 267 / 4 / 132 / 150 / 6.4"
+    ],
+    "note": "Stopp DBFSXT684 replacement disc, fitment 'XT600 Front 1987-1990'; OD 267 / thk 4 agree with the SI (single aftermarket source)"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "brake.front.disc.bolts": {
+   "value": 6,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0027/ref06"
+    ],
+    "note": "BOLT 90109-06757 x6 (M6, 12 Nm)"
+   },
+   "verified": true
+  },
+  "brake.front.disc.id": {
+   "value": 132.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:| Front brake disc: OD / thickness / inner clearance / bolt circle / bolt hole (Stopp DBFSXT684) | 267 / 4 / 132 / 150 / 6.4"
+    ],
+    "note": "Stopp DBFSXT684 replacement disc, fitment 'XT600 Front 1987-1990'; OD 267 / thk 4 agree with the SI (single aftermarket source); 'inner clearance'"
+   },
+   "tol": 1.0,
+   "verified": false
+  },
+  "brake.front.disc.od": {
+   "value": 267.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/3",
+     "dim:chassis.brake.front_disc_od",
+     "followup:| Front brake disc: OD / thickness / inner clearance / bolt circle / bolt hole (Stopp DBFSXT684) | 267 / 4 / 132 / 150 / 6.4"
+    ]
+   },
+   "tol": 0.1,
+   "verified": true
+  },
+  "brake.front.disc.part": {
+   "value": "43F-25831-00",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0027/ref05"
+    ]
+   },
+   "verified": true,
+   "note": "fiche name 'DISC, BRAKE (RIGHT)' is a 43F carry-over name; mounted LEFT (C12)"
+  },
+  "brake.front.disc.thk": {
+   "value": 4.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/4"
+    ]
+   },
+   "tol": 0.1,
+   "verified": true
+  },
+  "brake.front.fluid": {
+   "value": "DOT #3",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/8"
+    ]
+   },
+   "verified": true
+  },
+  "brake.front.lever_free_play": {
+   "value": 3.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:controls/0"
+    ]
+   },
+   "verified": true,
+   "min": 2.0,
+   "max": 5.0
+  },
+  "brake.front.master_cyl.bore": {
+   "value": 12.7,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/6"
+    ]
+   },
+   "tol": 0.05,
+   "verified": true
+  },
+  "brake.front.pad.thk": {
+   "value": 6.8,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/5"
+    ]
+   },
+   "verified": true,
+   "limit": 0.8
+  },
+  "brake.front.side": {
+   "value": "L",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "key:layout.side.disc_front"
+    ],
+    "note": "C12"
+   },
+   "verified": true
+  },
+  "brake.rear.caliper.mount": {
+   "value": {
+    "thread": "M10x1.25",
+    "torque_Nm": 35.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/33"
+    ]
+   },
+   "verified": true
+  },
+  "brake.rear.caliper.part": {
+   "value": "2KF-25810-50 on bracket 2KF-25819",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0029/ref03",
+     "fiche:2KF-EUR87-0028/ref30"
+    ]
+   },
+   "verified": true
+  },
+  "brake.rear.caliper.piston_bore": {
+   "value": 34.9,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/14"
+    ]
+   },
+   "tol": 0.05,
+   "verified": true
+  },
+  "brake.rear.disc.bolt_pcd": {
+   "value": 102.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:| Rear brake disc: OD / ID / bolt holes / PCD (OEM ref 2KF-25831-50, 3BN-2582W-00) | 220 / 86 / 6 x 6 / 102"
+    ],
+    "note": "Motorcycle Products disc with exact OEM cross-reference 2KF-25831-50 ('XT600 2KF 1987-1989 (Rear)'); OD 220 agrees with the SI"
+   },
+   "tol": 0.5,
+   "verified": true
+  },
+  "brake.rear.disc.bolts": {
+   "value": 6,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0029/ref02"
+    ],
+    "note": "BOLT 90109-06757 x6 (M6, 12 Nm)"
+   },
+   "verified": true
+  },
+  "brake.rear.disc.id": {
+   "value": 86.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:| Rear brake disc: OD / ID / bolt holes / PCD (OEM ref 2KF-25831-50, 3BN-2582W-00) | 220 / 86 / 6 x 6 / 102"
+    ],
+    "note": "Motorcycle Products disc with exact OEM cross-reference 2KF-25831-50 ('XT600 2KF 1987-1989 (Rear)'); OD 220 agrees with the SI"
+   },
+   "tol": 1.0,
+   "verified": true
+  },
+  "brake.rear.disc.od": {
+   "value": 220.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/10",
+     "dim:chassis.brake.rear_disc_od",
+     "followup:| Rear brake disc: OD / ID / bolt holes / PCD (OEM ref 2KF-25831-50, 3BN-2582W-00) | 220 / 86 / 6 x 6 / 102"
+    ]
+   },
+   "tol": 0.1,
+   "verified": true
+  },
+  "brake.rear.disc.part": {
+   "value": "2KF-25831-50",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0029/ref01"
+    ]
+   },
+   "verified": true
+  },
+  "brake.rear.disc.thk": {
+   "value": 5.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/11"
+    ]
+   },
+   "tol": 0.1,
+   "verified": true
+  },
+  "brake.rear.fluid": {
+   "value": "DOT #4",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/15"
+    ]
+   },
+   "verified": true
+  },
+  "brake.rear.master_cyl.bore": {
+   "value": 12.7,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/13"
+    ]
+   },
+   "tol": 0.05,
+   "verified": true
+  },
+  "brake.rear.pad.thk": {
+   "value": 6.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:brakes/12"
+    ]
+   },
+   "verified": true,
+   "limit": 0.8
+  },
+  "brake.rear.side": {
+   "value": "R",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [
+     "key:layout.side.disc_rear"
+    ]
+   },
+   "tol": 0,
+   "verified": false
+  }
+ }
+}

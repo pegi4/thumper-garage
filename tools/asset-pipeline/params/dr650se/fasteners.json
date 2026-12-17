@@ -1,0 +1,337 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "fasteners",
+  "title": "Key fasteners with sizes/torques (full std-part table is stage 0.5)",
+  "fiche": [
+   "all"
+  ],
+  "units": "mm, N.m",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "fastener.disc_bolt_front": {
+   "value": [
+    8,
+    20
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "439",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.530A FRONT WHEEL ref 9 'BOLT (8X20)', archive.org all-manuals PDF p.439",
+    "ids": [
+     "dim:cat.530A.9.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 6,
+   "note": "BOLT (8X20) 09106-08155, 23 N.m"
+  },
+  "fastener.disc_bolt_rear": {
+   "value": [
+    8,
+    20
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 6 'BOLT (8X20)', archive.org all-manuals PDF p.444",
+    "ids": [
+     "dim:cat.550A.6.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 4,
+   "note": "same P/N as front, 23 N.m"
+  },
+  "fastener.rear_sprocket_bolt": {
+   "value": [
+    8,
+    30.5
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 13 'BOLT (8X30.5)', archive.org all-manuals PDF p.444",
+    "ids": [
+     "dim:cat.550A.13.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 6,
+   "note": "nut 27 N.m"
+  },
+  "fastener.front_caliper_bolt": {
+   "value": [
+    8,
+    40
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "440",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.535A FRONT CALIPER ref 15 'BOLT (8X40)', archive.org all-manuals PDF p.440",
+    "ids": [
+     "dim:cat.535A.15.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 2,
+   "note": "26 N.m; K6 8x41"
+  },
+  "fastener.engine_through_bolt": {
+   "value": [
+    10,
+    235
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "394",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.108A CRANKCASE ref 19 'BOLT (10X235)', archive.org all-manuals PDF p.394",
+    "ids": [
+     "dim:cat.108A.19.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 2,
+   "note": "65 N.m"
+  },
+  "fastener.engine_bolt_130": {
+   "value": [
+    10,
+    130
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "394",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.108A CRANKCASE ref 18 'BOLT (10X130)', archive.org all-manuals PDF p.394",
+    "ids": [
+     "dim:cat.108A.18.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 1,
+   "note": "65 N.m"
+  },
+  "fastener.engine_bolt_100": {
+   "value": [
+    10,
+    100
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "394",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.108A CRANKCASE ref 17 'BOLT (10X100)', archive.org all-manuals PDF p.394",
+    "ids": [
+     "dim:cat.108A.17.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 1,
+   "note": "65 N.m"
+  },
+  "fastener.engine_head_hanger_bolt": {
+   "value": [
+    8,
+    55
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "422",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.401A FRAME ref 7 'BOLT (8X55)', archive.org all-manuals PDF p.422",
+    "ids": [
+     "dim:cat.401A.7.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 1,
+   "note": "40 N.m; 1996 SM 53 mm (C9)"
+  },
+  "fastener.footrest_bolt": {
+   "value": [
+    10,
+    50
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "424",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.415A FOOTREST ref 8 'BOLT (10X50)', archive.org all-manuals PDF p.424",
+    "ids": [
+     "dim:cat.415A.8.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 2,
+   "note": "39 N.m"
+  },
+  "fastener.head_bolt_180": {
+   "value": [
+    10,
+    180
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "392",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.103A CYLINDER HEAD ref 12 'BOLT (10X180)', archive.org all-manuals PDF p.392",
+    "ids": [
+     "dim:cat.103A.12.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 2,
+   "note": "38 N.m"
+  },
+  "fastener.head_bolt_190": {
+   "value": [
+    10,
+    190
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "392",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.103A CYLINDER HEAD ref 14 'BOLT (L:190)', archive.org all-manuals PDF p.392",
+    "ids": [
+     "dim:cat.103A.14.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 1,
+   "note": "38 N.m"
+  },
+  "fastener.head_bolt_200": {
+   "value": [
+    10,
+    200
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "392",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.103A CYLINDER HEAD ref 15 'BOLT (L:200)', archive.org all-manuals PDF p.392",
+    "ids": [
+     "dim:cat.103A.15.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 1,
+   "note": "38 N.m"
+  },
+  "fastener.generator_rotor_bolt": {
+   "value": [
+    14,
+    43
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "413",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.303A MAGNETO ref 4 'BOLT (14X43)', archive.org all-manuals PDF p.413",
+    "ids": [
+     "dim:cat.303A.4.bolt.length"
+    ]
+   },
+   "verified": true,
+   "qty": 1,
+   "note": "160 N.m"
+  },
+  "fastener.shock_bolt": {
+   "value": [
+    10,
+    48
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-K6",
+    "url": "http://mxrob.com/DR650Parts_05-09.pdf",
+    "note": "PC-K6 H-9 BOLT 10x48 x2 (service-data rear_suspension)",
+    "ids": [
+     "dim:suspension.rear.shock.mount_bolt"
+    ]
+   },
+   "verified": true,
+   "qty": 2,
+   "note": "55 N.m"
+  },
+  "fastener.cushion_lever_bolts": {
+   "value": "front 12x65, centre 14x109, rod 14x112",
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-K6",
+    "page": "H-9 (pdf 72)",
+    "item": "Cushion lever / rod bolts",
+    "ids": [
+     "sd:rear_suspension/9"
+    ]
+   },
+   "verified": true
+  },
+  "fastener.swingarm_pivot": {
+   "value": "M16 shaft 64711-08D00, nut 09159-16007, 77 N.m",
+   "unit": "text",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": []
+   },
+   "verified": false,
+   "formula": "= swingarm.pivot_shaft.dia (part-number inference) + SM 7-26 torque 77 N.m"
+  },
+  "fastener.torque_chart_generic": {
+   "value": "SM 7-27: M6 5.5/10, M8 13/23, M10 29/50, M12 45/85, M14 65/135 N.m (conventional / \"7\"-marked)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-27 (pdf 228)",
+    "item": "Bolt diameter 8 mm",
+    "ids": [
+     "sd:torque_chart_generic/3"
+    ]
+   },
+   "verified": true
+  }
+ }
+}

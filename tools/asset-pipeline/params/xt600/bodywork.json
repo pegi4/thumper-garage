@@ -1,0 +1,216 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "bodywork"
+ },
+ "params": {
+  "bodywork.front_fender.mount": {
+   "value": "under bracket (7 Nm M6)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "50/55",
+    "ptr": [
+     "sd:torque_chassis/47"
+    ]
+   },
+   "verified": false
+  },
+  "bodywork.front_fender.tip": {
+   "value": [
+    1.6428,
+    0.7633,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:front_fender_tip"
+    ],
+    "note": "tip of the high front fender (mounted on the under bracket); it ends behind the front tyre's front-most point"
+   },
+   "tol": [
+    0.012,
+    0.012,
+    0.0
+   ],
+   "verified": false
+  },
+  "bodywork.headlight_cowl": {
+   "value": {
+    "centre": [
+     1.1521,
+     1.0212,
+     0.0
+    ],
+    "front_x": 1.2121,
+    "w": 0.26,
+    "h": 0.3
+   },
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:headlight_cowl_front"
+    ],
+    "note": "front edge x and mid-height from the brochure photo (cowl front edge y 177-253 px ~ 0.16 m tall at the edge); centre 60 mm behind the front edge, w/h EST"
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "bodywork.rear_fender.tip": {
+   "value": [
+    -0.3708,
+    0.8464,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:rear_fender_tip"
+    ],
+    "note": "rear-most point of the rear fender"
+   },
+   "tol": [
+    0.012,
+    0.012,
+    0.0
+   ],
+   "verified": false
+  },
+  "bodywork.seat.envelope": {
+   "value": {
+    "x": [
+     -0.14,
+     0.612
+    ],
+    "top_low_y": 0.885,
+    "width": 0.26
+   },
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88+MODELING-SHEET",
+    "ptr": [
+     "bro:tank_rear_top",
+     "sheet:4 seat",
+     "key:rider.seat_low_point"
+    ],
+    "note": "front end = seat/tank junction on the brochure photo; rear end -0.14 (sheet length ~0.82 EST; hidden under the rack bag on the photo); width EST"
+   },
+   "tol": 0.05,
+   "verified": false
+  },
+  "bodywork.seat.part": {
+   "value": "2KF-24770 Chappy Red",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0026/ref01"
+    ]
+   },
+   "verified": true
+  },
+  "bodywork.side_cover": {
+   "value": {
+    "x": [
+     -0.0345,
+     0.5525
+    ],
+    "y": [
+     0.6214,
+     0.8368
+    ],
+    "z_outer": 0.15
+   },
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:side_cover_rear_top",
+     "bro:side_cover_front_bottom"
+    ],
+    "note": "bounding box of the '600 4-VALVES' side panel (right covers the oil tank) from two corners on the brochure photo at z +0.15"
+   },
+   "tol": 0.025,
+   "verified": false
+  },
+  "bodywork.tank.envelope": {
+   "value": {
+    "x": [
+     0.612,
+     1.0
+    ],
+    "y": [
+     0.8,
+     1.066
+    ],
+    "z": [
+     -0.18,
+     0.18
+    ],
+    "z_with_scoops": [
+     -0.22,
+     0.22
+    ]
+   },
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:tank_rear_top",
+     "bro:tank_top",
+     "bro:tank_top_front",
+     "sheet:4 fuel tank"
+    ],
+    "note": "x from the seat/tank junction (0.612) on the brochure photo to ~1.00 (scoops around the head, EST); top 1.066 = highest shell point on the photo (the filler cap stands above it, see fuel.cap.top); bottom 0.80 and widths from MODELING-SHEET (~0.36 W, 0.44 with scoops). Capacity 13.0 L OEM (brochure confirms)"
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "bodywork.tank.part": {
+   "value": "2KF-24110-00-01 Clean White; graphics 2KF-24240; scoops 2KF-W2131/2132",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0025/ref01"
+    ]
+   },
+   "verified": true
+  }
+ }
+}

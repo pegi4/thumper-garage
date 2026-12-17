@@ -1,0 +1,655 @@
+// Ride HUD: analog speedometer + tachometer drawn on canvas in the style of the
+// bike's own instruments, a big gear indicator with a shift animation, lever /
+// throttle bars, control lamps, mini-map (track spline, ghost, you, next gate),
+// game bar (mode, timer, lap, sector split green/red vs best, stunt score and
+// combo), checkpoint arrow + distance, stunt popups, 3-2-1-GO countdown, screen
+// flash / respawn fade, wrong-way warning and a controls panel that fades.
+// Pure DOM, CSS injected once.
+import * as INPUT from './input.js';
+import * as CAMERA from './camera.js';
+import * as PHYS from './physics.js';
+import { fmtTime } from './game.js';
+
+const CSS = `
+.thg-hud{position:absolute;inset:0;pointer-events:none!important;font-family:"Inter","Segoe UI",system-ui,sans-serif;color:#eef2f6;user-select:none;-webkit-user-select:none;overflow:hidden}
+.thg-hud *{box-sizing:border-box}
+.thg-hud .panel{position:absolute;background:linear-gradient(180deg,rgba(14,17,22,.72),rgba(10,12,16,.62));border:1px solid rgba(255,255,255,.08);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.thg-hud .cluster{position:absolute;right:18px;bottom:16px;padding:8px 10px 6px;display:flex;align-items:flex-end;gap:4px}
+.thg-hud .cluster canvas{display:block}
+.thg-hud .gearbox{position:absolute;right:452px;bottom:22px;width:86px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.thg-hud .gearbox .gl{font-size:9.5px;letter-spacing:.18em;color:#8c97a2;font-weight:700}
+.thg-hud .gearbox .gd{font:900 64px/1 ui-monospace,Menlo,monospace;color:#ffb21f;text-shadow:0 0 18px rgba(255,170,30,.35);transition:color .15s}
+.thg-hud .gearbox .gd.n{color:#3dff7a;text-shadow:0 0 18px rgba(60,255,120,.35)}
+.thg-hud .gearbox .ga{position:absolute;top:8px;right:9px;font-size:13px;opacity:0;color:#fff}
+.thg-hud .gearbox.up .gd{animation:thgShiftUp .32s cubic-bezier(.2,1.5,.4,1)}
+.thg-hud .gearbox.dn .gd{animation:thgShiftDn .32s cubic-bezier(.2,1.5,.4,1)}
+.thg-hud .gearbox.up .ga,.thg-hud .gearbox.dn .ga{animation:thgArrow .5s ease-out}
+.thg-hud .gearbox.up{box-shadow:0 0 0 1px rgba(255,178,31,.6),0 0 26px rgba(255,170,30,.35)}
+.thg-hud .gearbox.dn{box-shadow:0 0 0 1px rgba(110,180,255,.6),0 0 26px rgba(80,160,255,.3)}
+.thg-hud .gearbox .rpmbar{position:absolute;left:8px;right:8px;bottom:7px;height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
+.thg-hud .gearbox .rpmbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#2fd06a,#ffd23d 70%,#ff3b1f)}
+.thg-hud .gearbox.shiftnow{animation:thgShiftNow .18s steps(2) infinite}
+@keyframes thgShiftUp{0%{transform:translateY(60%) scale(.6);opacity:.2}100%{transform:none;opacity:1}}
+@keyframes thgShiftDn{0%{transform:translateY(-60%) scale(.6);opacity:.2}100%{transform:none;opacity:1}}
+@keyframes thgArrow{0%{opacity:1;transform:translateY(6px)}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes thgShiftNow{0%{background:rgba(255,60,30,.35)}100%{background:rgba(14,17,22,.7)}}
+.thg-hud .info{position:absolute;left:16px;top:72px;padding:9px 13px;min-width:190px;font-size:11.5px;line-height:1.55}
+.thg-hud .info .bike{font-weight:700;font-size:13.5px;letter-spacing:.02em;margin-bottom:2px}
+.thg-hud .info .row{display:flex;justify-content:space-between;gap:16px;color:#b9c3cf}
+.thg-hud .info .row b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.thg-hud .map{position:absolute;right:16px;top:72px;padding:6px}
+.thg-hud .map canvas{display:block;border-radius:8px}
+.thg-hud .bars{position:absolute;left:16px;bottom:16px;padding:10px 12px;display:flex;gap:10px;align-items:flex-end}
+.thg-hud .bar{display:block;padding:0;width:14px;height:86px;border-radius:5px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.thg-hud .bar i{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:5px}
+.thg-hud .barlab{font-size:8.5px;text-align:center;color:#9aa6b2;margin-top:4px;letter-spacing:.06em}
+.thg-hud .lights{display:flex;flex-direction:column;gap:4px;margin-left:6px;font-size:9.5px;font-weight:700;letter-spacing:.08em}
+.thg-hud .lamp{padding:2px 7px;border-radius:5px;background:rgba(255,255,255,.06);color:#56606b;text-align:center;transition:background .15s,color .15s}
+.thg-hud .lamp.on.green{background:#1f8f4a;color:#eafff1;box-shadow:0 0 12px rgba(40,220,110,.5)}
+.thg-hud .lamp.on.amber{background:#b87a10;color:#fff6e0;box-shadow:0 0 12px rgba(255,170,40,.5)}
+.thg-hud .lamp.on.red{background:#b3261e;color:#fff;box-shadow:0 0 12px rgba(255,60,40,.6)}
+.thg-hud .lamp.on.blue{background:#1f4fb3;color:#eef;box-shadow:0 0 12px rgba(60,120,255,.6)}
+.thg-hud .topc{position:absolute;left:50%;top:64px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.thg-hud .gbar{position:relative;padding:7px 18px 8px;text-align:center;min-width:230px}
+.thg-hud .gbar.off{display:none}
+.thg-hud .gbar .gm{font-size:10px;letter-spacing:.24em;color:#ff8a3d;font-weight:800}
+.thg-hud .gbar .gt{font:800 34px/1.05 "Inter","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.thg-hud .gbar .gt.low{color:#ff6a4d}
+.thg-hud .gbar .gs{font-size:12px;color:#aeb8c3;font-variant-numeric:tabular-nums;margin-top:1px}
+.thg-hud .gbar .gs b{color:#fff;font-weight:600}
+.thg-hud .delta{position:absolute;left:100%;top:50%;margin-left:10px;white-space:nowrap;padding:4px 11px;border-radius:8px;font:800 17px/1.4 ui-monospace,Menlo,monospace;opacity:0;transform:translateY(-50%) scale(.8);transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.thg-hud .delta.on{opacity:1;transform:translateY(-50%)}
+.thg-hud .delta.good{background:rgba(31,170,80,.9);color:#eaffef}
+.thg-hud .delta.bad{background:rgba(200,45,35,.9);color:#fff0ee}
+.thg-hud .delta.neutral{background:rgba(255,255,255,.14);color:#fff}
+.thg-hud .combo{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:3px;height:22px}
+.thg-hud .combo .mx{font:900 18px/1 "Inter",system-ui,sans-serif;color:#ffd23d;text-shadow:0 0 12px rgba(255,210,60,.5)}
+.thg-hud .combo .cbar{width:90px;height:5px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.thg-hud .combo .cbar i{display:block;height:100%;width:0;background:#ffd23d}
+.thg-hud .cp{position:relative;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 8px;font-size:12.5px;font-weight:700;transition:opacity .25s}
+.thg-hud .cp.off{display:none}
+.thg-hud .cp svg{width:30px;height:30px;transition:transform .08s linear}
+.thg-hud .cp .cd{font-variant-numeric:tabular-nums;color:#fff}
+.thg-hud .cp .cl{color:#9aa6b2;font-weight:600}
+.thg-hud .count{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:900 150px/1 "Inter","Segoe UI",system-ui,sans-serif;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.6);opacity:0}
+.thg-hud .count.cpop{animation:thgCount .9s cubic-bezier(.15,1.4,.4,1) forwards}
+.thg-hud .count.go{color:#3dff7a}
+@keyframes thgCount{0%{transform:translate(-50%,-50%) scale(2.2);opacity:0}18%{transform:translate(-50%,-50%) scale(1);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-50%) scale(.85);opacity:0}}
+.thg-hud .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.thg-hud .pops{position:absolute;left:50%;bottom:max(calc(100% - 360px),62%);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+.thg-hud .pop{font:900 26px/1.1 "Inter","Segoe UI",system-ui,sans-serif;letter-spacing:.03em;color:#fff;text-shadow:0 3px 16px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.8);white-space:nowrap;animation:thgPop 1.9s ease-out forwards;text-align:center}
+.thg-hud .pop small{display:block;font-size:15px;color:#ffd23d;font-weight:800}
+.thg-hud .pop.pk-combo{color:#ffd23d;font-size:22px}
+.thg-hud .pop.pk-bad{color:#ff6a4d;font-size:20px}
+.thg-hud .pop.pk-good{color:#3dff7a}
+.thg-hud .pop.pk-info{font-size:18px;color:#dfe6ec}
+@keyframes thgPop{0%{transform:scale(1.6);opacity:0}12%{transform:scale(1);opacity:1}75%{opacity:1;transform:translateY(-6px)}100%{opacity:0;transform:translateY(-26px)}}
+.thg-hud .flash{position:absolute;inset:0;opacity:0}
+.thg-hud .flash.go{animation:thgFlash .7s ease-out}
+@keyframes thgFlash{0%{opacity:.75}100%{opacity:0}}
+.thg-hud .fade{position:absolute;inset:0;background:#05070a;opacity:0}
+.thg-hud .wrong{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:900 40px/1 "Inter",system-ui,sans-serif;color:#ff3b1f;letter-spacing:.12em;text-shadow:0 0 24px rgba(255,60,30,.6);opacity:0;transition:opacity .2s}
+.thg-hud .wrong.on{opacity:1;animation:thgPulse2 .6s ease-in-out infinite alternate}
+@keyframes thgPulse2{from{opacity:.5}to{opacity:1}}
+.thg-hud .center{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);text-align:center;transition:opacity .25s}
+.thg-hud .center .cbig{font-size:30px;font-weight:800;letter-spacing:.02em;text-shadow:0 3px 18px rgba(0,0,0,.6)}
+.thg-hud .center .csmall{font-size:14px;color:#d6dde5;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.thg-hud .center.crash .cbig{color:#ff6a4d}
+.thg-hud .htoast{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);padding:6px 14px;font-size:13px;font-weight:600;opacity:0;transition:opacity .3s}
+.thg-hud .htoast.on{opacity:1}
+.thg-hud .help{position:absolute;left:50%;bottom:205px;transform:translateX(-50%);padding:10px 16px;font-size:11.5px;display:grid;grid-template-columns:repeat(3,auto);gap:3px 18px;transition:opacity .8s}
+.thg-hud .help.off{opacity:0}
+.thg-hud .help kbd{display:inline-block;min-width:22px;padding:1px 6px;margin-right:6px;border-radius:4px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.14);font:600 10.5px/1.5 ui-monospace,Menlo,monospace;color:#fff}
+.thg-hud .help span{color:#aeb8c3;white-space:nowrap}
+.thg-hud .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;color:#9aa6b2;padding:4px 10px;opacity:0;transition:opacity .6s}
+.thg-hud .hint.on{opacity:.85}
+@media (max-width:1250px){.thg-hud .help{grid-template-columns:repeat(2,auto)}}
+@media (max-height:760px){.thg-hud .help{bottom:auto;top:64px;font-size:10.5px;padding:7px 12px;gap:1px 14px}.thg-hud .topc{top:56px}}
+@media (max-width:1100px){.thg-hud .info{display:none}}
+@media (max-width:900px){.thg-hud .map{display:none}.thg-hud .gearbox{display:none}}
+/* a ride menu (mode select / pause / results) is open: no controls card or hint under it */
+.thg-menu.on ~ .thg-hud .help,.thg-menu.on ~ .thg-hud .hint,.thg-menu.on ~ .thg-hud .pops,.thg-menu.on ~ .thg-hud .htoast{visibility:hidden}
+`;
+
+function injectCss() {
+  if (typeof document === 'undefined') return;
+  let st = document.getElementById('thg-hud-css');
+  if (!st) { st = document.createElement('style'); st.id = 'thg-hud-css'; document.head.appendChild(st); }
+  if (st.textContent !== CSS) st.textContent = CSS; // keeps hot-reloads honest
+}
+
+const el = (tag, cls, parent, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+};
+
+const FALLBACK_HELP = [
+  ['W / ↑', 'Throttle'], ['S / ↓', 'Front brake'], ['Space', 'Rear brake'], ['A D / ← →', 'Lean & steer'],
+  ['E / Q', 'Gear up / down'], ['I / K', 'Body back / forward'], ['Enter', 'Start / stop engine'], ['C', 'Camera'],
+];
+
+/** Controls list from input.js, adapted to the game (R respawns, Esc pauses). */
+function helpRows() {
+  const rows = (INPUT.CONTROLS_HELP || FALLBACK_HELP).map(([k, v]) => [k, /reset/i.test(v) ? 'Respawn at last checkpoint' : v]);
+  if (!rows.some(([k]) => /^R$/.test(k))) rows.push(['R', 'Respawn at last checkpoint']);
+  rows.push(['Esc', 'Pause · modes · settings']);
+  rows.push(['Y', 'Exhaust A / B (set in the garage)']);
+  return rows;
+}
+
+/** Gauge styling per bike (faces of the real instruments). */
+function gaugeStyle(specs) {
+  const id = specs?.id || '';
+  const maker = (specs?.maker || '').toLowerCase();
+  const base = { face: '#0b0c0e', ring: '#2a2d31', bezel: '#6b7077', num: '#f3f3f0', tick: '#e8e8e4', needle: '#ff5a1f', red: '#d81e1e', font: '600 15px "Helvetica Neue",Arial,sans-serif', label: '#c9ccd0', lcd: '#9fb48f', lcdText: '#1d2618', style: 'analog' };
+  if (id === 'xr650r') return { ...base, style: 'lcd', lcd: '#a9b99a' }; // race bike: aftermarket enduro computer
+  if (maker.includes('yamaha') || id === 'xt600') return { ...base, face: '#101214', num: '#e9f3f7', tick: '#d9e6ea', needle: '#ff8a1a', red: '#e0301e', ring: '#2c3036', bezel: '#4f565e', font: '500 15px "Futura","Century Gothic",Arial,sans-serif' };
+  if (maker.includes('suzuki') || id === 'dr650se') return { ...base, needle: '#ff3b1f', num: '#ffffff', ring: '#25282c', bezel: '#3c4045', font: '700 14px Arial,sans-serif', lcd: '#9db08d' };
+  if (id === 'nx650') return { ...base, needle: '#ff4a1a', bezel: '#8a8f95', font: '600 15px "Helvetica Neue",Arial,sans-serif' };
+  return base; // Honda XR650L etc.
+}
+
+const ARROW_SVG = '<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="rgba(255,138,61,.16)" stroke="rgba(255,138,61,.75)" stroke-width="1.5"/><path d="M15 4 L23 19 L15 15.5 L7 19 Z" fill="#ff8a3d" stroke="#1a0f08" stroke-width="1"/></svg>';
+
+export class RideHud {
+  /**
+   * @param {HTMLElement} root
+   * @param {{specs:object, model:any, world:any, engine:any, track?:any, units?:'kmh'|'mph'}} o
+   */
+  constructor(root, { specs, model, world, engine, track = null, units = 'kmh' }) {
+    injectCss();
+    this.root = root || document.body;
+    this.specs = specs;
+    this.world = world;
+    this.track = track;
+    this.engine = engine;
+    this.st = gaugeStyle(specs);
+    const e = engine?.p || {};
+    this.redline = e.redline || engine?.redlineRpm || 7000;
+    this.limiter = e.limiter || engine?.limiterRpm || 7500;
+    this.tachMax = Math.ceil((this.limiter + 500) / 1000) * 1000;
+    this.topKmh = specs?.chassis?.top_speed_kmh || 150;
+    this.setUnits(units);
+    this._t = 0;
+    this._gear = null;
+
+    const hud = (this.el = el('div', 'thg-hud', this.root));
+    // info panel
+    const info = el('div', 'info panel', hud);
+    el('div', 'bike', info, specs?.name || model?.name || 'Motorcycle');
+    const row = (label) => { const r = el('div', 'row', info); el('span', null, r, label); return el('b', null, r, '—'); };
+    this.iSurface = row('Surface');
+    this.iTrip = row('Trip');
+    this.iJump = row('Last jump');
+    this.iCam = row('Camera');
+    this.iEx = row('Exhaust');
+    // minimap
+    const map = el('div', 'map panel', hud);
+    this.mapC = el('canvas', null, map);
+    try { this._initMap(); } catch (err) { console.warn('[hud] minimap', err); this._map = null; }
+    // cluster
+    const cl = el('div', 'cluster panel', hud);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.dpr = dpr;
+    this.tachC = el('canvas', null, cl);
+    this.speedC = el('canvas', null, cl);
+    for (const c of [this.tachC, this.speedC]) { c.width = 190 * dpr; c.height = 190 * dpr; c.style.width = '190px'; c.style.height = '190px'; }
+    // gear indicator
+    this.gearEl = el('div', 'gearbox panel', hud);
+    el('div', 'gl', this.gearEl, 'GEAR');
+    this.gearD = el('div', 'gd', this.gearEl, 'N');
+    this.gearA = el('div', 'ga', this.gearEl, '▲');
+    const rb = el('div', 'rpmbar', this.gearEl);
+    this.gearRpm = el('i', null, rb);
+    // bars + lights
+    const bars = el('div', 'bars panel', hud);
+    const mkBar = (lab, col) => {
+      const w = el('div', null, bars);
+      const b = el('div', 'bar', w);
+      const i = el('i', null, b);
+      i.style.background = col;
+      el('div', 'barlab', w, lab);
+      return i;
+    };
+    this.bThr = mkBar('THR', 'linear-gradient(0deg,#1fbf5f,#8cf0a8)');
+    this.bFb = mkBar('F.BRK', 'linear-gradient(0deg,#d23a2a,#ff8f6e)');
+    this.bRb = mkBar('R.BRK', 'linear-gradient(0deg,#b8402a,#ffa06e)');
+    this.bCl = mkBar('CLUTCH', 'linear-gradient(0deg,#2a6ad2,#80b4ff)');
+    const lights = el('div', 'lights', bars);
+    this.lN = el('div', 'lamp green', lights, 'N');
+    this.lAuto = el('div', 'lamp amber', lights, 'AUTO CLUTCH');
+    this.lLim = el('div', 'lamp red', lights, 'LIMITER');
+    this.lHead = el('div', 'lamp blue', lights, 'HEADLIGHT');
+    this.lEng = el('div', 'lamp red', lights, 'ENGINE OFF');
+    this.lAp = el('div', 'lamp amber', lights, 'AUTOPILOT');
+    // game bar
+    const topc = el('div', 'topc', hud);
+    this.gbar = el('div', 'gbar panel off', topc);
+    this.gMode = el('div', 'gm', this.gbar, '');
+    this.gTime = el('div', 'gt', this.gbar, '');
+    this.gSub = el('div', 'gs', this.gbar, '');
+    this.gCombo = el('div', 'combo', this.gbar);
+    this.gMult = el('div', 'mx', this.gCombo, '');
+    const cb = el('div', 'cbar', this.gCombo);
+    this.gComboBar = el('i', null, cb);
+    this.gDelta = el('div', 'delta', this.gbar, '');
+    // checkpoint arrow
+    this.cp = el('div', 'cp panel off', topc);
+    this.cpArrow = el('div', null, this.cp);
+    this.cpArrow.innerHTML = ARROW_SVG;
+    const cpt = el('div', null, this.cp);
+    this.cpLabel = el('div', 'cl', cpt, '');
+    this.cpDist = el('div', 'cd', cpt, '');
+    // centre message, popups, countdown, overlays
+    this.center = el('div', 'center', hud);
+    this.cBig = el('div', 'cbig', this.center, '');
+    this.cSmall = el('div', 'csmall', this.center, '');
+    this.pops = el('div', 'pops', hud);
+    this.count = el('div', 'count', hud, '');
+    this.wrong = el('div', 'wrong', hud, 'WRONG WAY');
+    this.flashEl = el('div', 'flash', hud);
+    this.fadeEl = el('div', 'fade', hud);
+    this.toastEl = el('div', 'htoast panel', hud, '');
+    this.help = el('div', 'help panel', hud);
+    for (const [k, v] of helpRows()) { const d = el('div', null, this.help); el('kbd', null, d, k); el('span', null, d, v); }
+    this.hint = el('div', 'hint panel', hud, 'F1 / ? controls · Esc menu · R respawn');
+    // text readout of the canvas gauges (screen readers on demand, tests); not a live region
+    this.sr = el('div', 'sr', hud, '');
+    this.helpVisible = true;
+    this._helpT = 0;
+  }
+
+  setUnits(units) {
+    this.units = units === 'mph' ? 'mph' : 'kmh';
+    this.k = this.units === 'mph' ? 2.236936 : 3.6;
+    this.unitLabel = this.units === 'mph' ? 'mph' : 'km/h';
+    const top = this.topKmh * (this.units === 'mph' ? 0.621371 : 1);
+    this.speedMajors = this.units === 'mph' ? 10 : 20;
+    this.speedMax = Math.max(this.units === 'mph' ? 90 : 140, Math.ceil((top + 12) / this.speedMajors) * this.speedMajors);
+  }
+
+  toggleHelp(v = !this.helpVisible) {
+    this.helpVisible = v;
+    this.help.classList.toggle('off', !v);
+    this.hint.classList.toggle('on', !v);
+  }
+
+  toast(text, secs = 1.6) {
+    this.toastEl.textContent = text;
+    this.toastEl.classList.add('on');
+    clearTimeout(this._toastTO);
+    this._toastTO = setTimeout(() => this.toastEl.classList.remove('on'), secs * 1000);
+  }
+
+  /** Big animated popup ("WHEELIE 42 m", "x3 COMBO"…). kind: '' | combo | bad | good | info */
+  popup(text, sub = '', kind = '') {
+    const p = el('div', kind ? `pop pk-${kind}` : 'pop', null, text);
+    if (sub) el('small', null, p, sub);
+    this.pops.appendChild(p);
+    while (this.pops.children.length > 3) this.pops.firstChild.remove();
+    setTimeout(() => p.remove(), this.popLife || 2000);
+  }
+
+  /** Full-screen flash. */
+  flash(color = '#ffffff') {
+    const f = this.flashEl;
+    f.style.background = `radial-gradient(ellipse at center, ${color}55, ${color})`;
+    f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+  }
+
+  /** Countdown digit (3, 2, 1) or 'GO'. */
+  countdown(n) {
+    const c = this.count;
+    c.textContent = n === 'GO' ? 'GO!' : String(n);
+    c.classList.toggle('go', n === 'GO');
+    c.classList.remove('cpop'); void c.offsetWidth; c.classList.add('cpop');
+  }
+
+  /** Gear change animation. */
+  shift(gear, dir) {
+    const g = this.gearEl;
+    g.classList.remove('up', 'dn'); void g.offsetWidth;
+    if (dir) g.classList.add(dir > 0 ? 'up' : 'dn');
+    this.gearA.textContent = dir > 0 ? '▲' : '▼';
+    clearTimeout(this._gearTO);
+    this._gearTO = setTimeout(() => g.classList.remove('up', 'dn'), 450);
+  }
+
+  _initMap() {
+    const W = 200, H = 200, dpr = Math.min(2, window.devicePixelRatio || 1);
+    const c = this.mapC;
+    c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px';
+    // track centre line (contract spline) or the legacy trail outline
+    let trail = [];
+    if (this.track?.spline) {
+      const pts = this.track.spline.getSpacedPoints(260);
+      for (const p of pts) trail.push(p.x, p.z);
+    }
+    let data = null;
+    try { data = this.world?.mapData?.(5) || null; } catch (e) { data = null; }
+    if (!trail.length && data?.trail) trail = data.trail;
+    if (!trail.length) throw new Error('no track for the minimap');
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    const ext = trail.slice();
+    if (data?.park) ext.push(data.park.x0, data.park.z0, data.park.x1, data.park.z1);
+    for (let i = 0; i < ext.length; i += 2) { minX = Math.min(minX, ext[i]); maxX = Math.max(maxX, ext[i]); minZ = Math.min(minZ, ext[i + 1]); maxZ = Math.max(maxZ, ext[i + 1]); }
+    const pad = 24;
+    const span = Math.max(maxX - minX, maxZ - minZ) + pad * 2;
+    const cx = (minX + maxX) / 2, cz = (minZ + maxZ) / 2;
+    // +X → right, +Z → down
+    this._map = { W, H, dpr, toPx: (x, z) => [((x - cx) / span + 0.5) * W, ((z - cz) / span + 0.5) * H] };
+    const bg = document.createElement('canvas');
+    bg.width = W * dpr; bg.height = H * dpr;
+    const g = bg.getContext('2d');
+    g.scale(dpr, dpr);
+    const grd = g.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, W * 0.7);
+    grd.addColorStop(0, 'rgba(48,62,40,.95)'); grd.addColorStop(1, 'rgba(22,28,20,.95)');
+    g.fillStyle = grd; g.fillRect(0, 0, W, H);
+    const path = (arr, closed) => {
+      g.beginPath();
+      for (let i = 0; i < arr.length; i += 2) { const [x, y] = this._map.toPx(arr[i], arr[i + 1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+      if (closed) g.closePath();
+    };
+    if (data?.park) { const [a, b] = this._map.toPx(data.park.x0, data.park.z0), [c2, d] = this._map.toPx(data.park.x1, data.park.z1); g.fillStyle = 'rgba(201,154,91,.22)'; g.fillRect(a, b, c2 - a, d - b); g.strokeStyle = 'rgba(201,154,91,.6)'; g.lineWidth = 1; g.strokeRect(a, b, c2 - a, d - b); }
+    if (data?.creek?.length) { path(data.creek, false); g.strokeStyle = 'rgba(111,176,255,.55)'; g.lineWidth = 2; g.stroke(); }
+    if (data?.road?.length) { path(data.road, false); g.strokeStyle = 'rgba(200,192,170,.55)'; g.lineWidth = 3; g.stroke(); }
+    path(trail, true); g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 5; g.stroke();
+    g.strokeStyle = '#c99a5b'; g.lineWidth = 2.6; g.stroke();
+    const icon = { whoops: '〰', tabletop: '▲', stepup: '▲', rollers: '∿', rockgarden: '◆', logs: '≡', puddle: '●', jump: '▲', water: '●' };
+    g.font = '9px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (const f of data?.features || []) {
+      const [x, y] = this._map.toPx(f.x, f.z);
+      g.fillStyle = f.type === 'puddle' ? '#6fb0ff' : f.type === 'rockgarden' ? '#c8c8c8' : '#ffd27a';
+      g.fillText(icon[f.type] || '•', x, y);
+    }
+    // start / finish
+    const s0 = this.track?.startPose?.position || (this.world?.trail ? this.world.trail.sample(0) : null);
+    if (s0) {
+      const [sx, sy] = this._map.toPx(s0.x, s0.z);
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#111' : '#fff'; g.fillRect(sx - 4.5 + i * 3, sy - 3 + j * 3, 3, 3); }
+    }
+    this._mapBg = bg;
+    this._climbDrawn = false;
+  }
+
+  _drawMap(s) {
+    if (!this._map) return;
+    const phys = s.phys;
+    const c = this.mapC, g = c.getContext('2d'), m = this._map;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, c.width, c.height);
+    g.drawImage(this._mapBg, 0, 0);
+    g.scale(m.dpr, m.dpr);
+    const G = s.game;
+    // hill-climb path highlight
+    const pts = G?.climb?.points;
+    if (pts?.length) {
+      g.beginPath();
+      for (let i = 0; i < pts.length; i += 2) { const [x, y] = m.toPx(pts[i], pts[i + 1]); i ? g.lineTo(x, y) : g.moveTo(x, y); }
+      g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = 5; g.stroke();
+      g.strokeStyle = '#ff8a3d'; g.lineWidth = 3; g.stroke();
+    }
+    // next gate
+    if (G?.next) {
+      const [x, y] = m.toPx(G.next.position.x, G.next.position.z);
+      const pulse = 3.5 + Math.sin(performance.now() / 160) * 1.2;
+      g.strokeStyle = G.next.finish ? '#ffffff' : '#ff8a3d'; g.lineWidth = 2;
+      g.beginPath(); g.arc(x, y, pulse + 2, 0, Math.PI * 2); g.stroke();
+    }
+    // ghost
+    if (s.ghostPos) {
+      const [x, y] = m.toPx(s.ghostPos.x, s.ghostPos.z);
+      g.fillStyle = 'rgba(127,227,255,.95)'; g.beginPath(); g.arc(x, y, 3.6, 0, Math.PI * 2); g.fill();
+    }
+    const [x, y] = m.toPx(phys.pos.x, phys.pos.z);
+    const yaw = phys.visualYaw ?? phys.yaw ?? 0;
+    const a = Math.atan2(-Math.sin(yaw), Math.cos(yaw));
+    g.save();
+    g.translate(x, y); g.rotate(a);
+    g.fillStyle = s.crashed ? '#ff5a3c' : '#fff';
+    g.strokeStyle = 'rgba(0,0,0,.7)'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(8, 0); g.lineTo(-6, -5); g.lineTo(-3, 0); g.lineTo(-6, 5); g.closePath();
+    g.fill(); g.stroke();
+    g.restore();
+  }
+
+  _dial(c, { value, max, majors, minorPer, redFrom, label, unit, digital, sub, gear }) {
+    const st = this.st, dpr = this.dpr;
+    const g = c.getContext('2d');
+    const W = 190, R = 86, cx = W / 2, cy = W / 2;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, W);
+    let grd = g.createLinearGradient(0, 0, 0, W);
+    grd.addColorStop(0, st.bezel); grd.addColorStop(1, '#16181b');
+    g.fillStyle = grd; g.beginPath(); g.arc(cx, cy, R + 6, 0, Math.PI * 2); g.fill();
+    g.fillStyle = st.ring; g.beginPath(); g.arc(cx, cy, R + 1.5, 0, Math.PI * 2); g.fill();
+    grd = g.createRadialGradient(cx, cy - 30, 10, cx, cy, R);
+    grd.addColorStop(0, '#1b1e22'); grd.addColorStop(1, st.face);
+    g.fillStyle = grd; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fill();
+    const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25; // 270° sweep from lower-left
+    const ang = (v) => a0 + (a1 - a0) * Math.min(1.02, Math.max(0, v / max));
+    if (redFrom != null) {
+      g.strokeStyle = st.red; g.lineWidth = 7;
+      g.beginPath(); g.arc(cx, cy, R - 7, ang(redFrom), ang(max)); g.stroke();
+    }
+    const nMaj = Math.round(max / majors);
+    for (let i = 0; i <= nMaj * minorPer; i++) {
+      const v = (i / minorPer) * majors;
+      const a = ang(v);
+      const major = i % minorPer === 0;
+      const r0 = R - (major ? 15 : 9), r1 = R - 3;
+      g.strokeStyle = redFrom != null && v >= redFrom ? st.red : st.tick;
+      g.lineWidth = major ? 2.4 : 1.2;
+      g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); g.stroke();
+      if (major) {
+        g.fillStyle = redFrom != null && v >= redFrom ? st.red : st.num;
+        g.font = st.font; g.textAlign = 'center'; g.textBaseline = 'middle';
+        const rt = R - 27;
+        g.fillText(String(Math.round(v / (label === 'tach' ? 1000 : 1))), cx + Math.cos(a) * rt, cy + Math.sin(a) * rt);
+      }
+    }
+    g.fillStyle = st.label; g.font = '600 9.5px Arial,sans-serif'; g.textAlign = 'center';
+    g.fillText(unit, cx, cy + 28);
+    if (digital != null) {
+      g.fillStyle = st.lcd; g.fillRect(cx - 30, cy + 40, 60, 18);
+      g.fillStyle = st.lcdText; g.font = '700 12px ui-monospace,Menlo,monospace';
+      g.fillText(digital, cx, cy + 50);
+    }
+    if (gear != null) {
+      g.fillStyle = '#0c0d0f'; g.fillRect(cx - 17, cy - 52, 34, 30);
+      g.strokeStyle = 'rgba(255,255,255,.12)'; g.strokeRect(cx - 17, cy - 52, 34, 30);
+      g.fillStyle = gear === 'N' ? '#3dff7a' : '#ffb21f';
+      g.font = '800 24px ui-monospace,Menlo,monospace';
+      g.fillText(gear, cx, cy - 36);
+    }
+    if (sub) { g.fillStyle = st.label; g.font = '600 8.5px Arial,sans-serif'; g.fillText(sub, cx, cy + 68); }
+    const a = ang(value);
+    g.save();
+    g.translate(cx, cy); g.rotate(a);
+    g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 4; g.shadowOffsetY = 2;
+    g.fillStyle = st.needle;
+    g.beginPath(); g.moveTo(-14, -2.6); g.lineTo(R - 10, -0.8); g.lineTo(R - 10, 0.8); g.lineTo(-14, 2.6); g.closePath(); g.fill();
+    g.restore();
+    g.fillStyle = '#25282c'; g.beginPath(); g.arc(cx, cy, 9, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#3a3e44'; g.beginPath(); g.arc(cx, cy, 5, 0, Math.PI * 2); g.fill();
+    grd = g.createLinearGradient(0, cy - R, 0, cy);
+    grd.addColorStop(0, 'rgba(255,255,255,.10)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.beginPath(); g.ellipse(cx, cy - R * 0.45, R * 0.8, R * 0.5, 0, Math.PI, 0); g.fill();
+  }
+
+  _lcd(c, { speed, rpm, gear, trip }) {
+    // XR650R-style enduro computer (it has no stock instruments)
+    const st = this.st, dpr = this.dpr, g = c.getContext('2d'), W = 190;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, W);
+    g.fillStyle = '#1a1c1e'; roundRect(g, 6, 30, W - 12, 130, 14); g.fill();
+    g.fillStyle = st.lcd; roundRect(g, 16, 40, W - 32, 110, 6); g.fill();
+    g.fillStyle = st.lcdText;
+    g.textAlign = 'right'; g.font = '700 46px ui-monospace,Menlo,monospace';
+    g.fillText(String(Math.round(speed)), W - 30, 92);
+    g.font = '700 10px Arial'; g.fillText(this.unitLabel.toUpperCase(), W - 30, 106);
+    g.textAlign = 'left'; g.font = '700 26px ui-monospace,Menlo,monospace';
+    g.fillText(gear, 26, 78);
+    g.font = '600 11px ui-monospace,Menlo,monospace';
+    const dist = this.units === 'mph' ? `${(trip / 1609.34).toFixed(2)} mi` : `${(trip / 1000).toFixed(2)} km`;
+    g.fillText(dist, 26, 138);
+    const n = 20, f = Math.min(1, rpm / this.tachMax);
+    for (let i = 0; i < n; i++) {
+      const on = i / n < f;
+      g.fillStyle = on ? (i / n > this.redline / this.tachMax ? '#7a1010' : st.lcdText) : 'rgba(0,0,0,.08)';
+      g.fillRect(26 + i * 7, 116, 5, 8);
+    }
+    g.fillStyle = '#8a9096'; g.font = '600 9px Arial'; g.textAlign = 'center';
+    g.fillText('ENDURO COMPUTER', W / 2, 176);
+  }
+
+  _game(s) {
+    const G = s.game;
+    const on = !!G && G.mode && G.mode !== 'free';
+    this.gbar.classList.toggle('off', !on && !(G && G.mode === 'free' && G.mult > 1));
+    if (!G) { this.cp.classList.add('off'); return; }
+    this.gMode.textContent = G.name || '';
+    let time = '', sub = '';
+    if (G.mode === 'trial') {
+      time = fmtTime(G.phase === 'finished' && G.lastLap != null ? G.lastLap : G.lapTime ?? 0);
+      sub = `LAP <b>${Math.max(1, G.lap)}/${G.laps}</b> · BEST <b>${G.best != null ? fmtTime(G.best) : '--'}</b>${G.lastLap != null ? ` · LAST <b>${fmtTime(G.lastLap)}</b>` : ''}`;
+    } else if (G.mode === 'climb') {
+      time = fmtTime(G.phase === 'countdown' ? 0 : G.time);
+      const h = G.climb ? `${Math.round(G.climb.rise)} m climb` : '';
+      sub = `BEST <b>${G.best != null ? fmtTime(G.best) : '--'}</b>${h ? ` · ${h}` : ''}`;
+    } else if (G.mode === 'stunt') {
+      time = `${Math.round(G.score).toLocaleString('en-US')}`;
+      const tl = G.timeLeft ?? 0;
+      sub = `TIME <b>${Math.ceil(tl)} s</b> · BEST <b>${G.best != null ? Math.round(G.best).toLocaleString('en-US') : '--'}</b>`;
+      this.gTime.classList.toggle('low', tl < 10 && G.phase === 'running');
+    } else {
+      time = '';
+    }
+    if (G.mode !== 'stunt') this.gTime.classList.remove('low');
+    this.gTime.textContent = time;
+    this.gTime.style.display = time ? '' : 'none';
+    if (this._sub !== sub) { this.gSub.innerHTML = sub; this._sub = sub; }
+    // combo meter
+    const showCombo = G.mult > 1;
+    this.gCombo.style.display = showCombo ? 'flex' : 'none';
+    this.gMult.textContent = showCombo ? `x${G.mult}` : '';
+    this.gComboBar.style.width = showCombo ? `${Math.max(0, Math.min(1, G.comboT / 4)) * 100}%` : '0%';
+    this.gComboBar.parentElement.style.visibility = showCombo ? 'visible' : 'hidden';
+    // split delta
+    if (G.splitDelta !== undefined) {
+      const d = G.splitDelta;
+      // no reference lap yet (first run) → nothing to compare, no empty chip
+      if (d == null) this.gDelta.classList.remove('on');
+      else {
+        this.gDelta.textContent = fmtTime(d, { plus: true });
+        this.gDelta.className = `delta on ${d <= 0 ? 'good' : 'bad'}`;
+      }
+    } else this.gDelta.classList.remove('on');
+    // checkpoint arrow
+    const nx = G.next;
+    const showCp = !!nx && G.phase !== 'countdown';
+    this.cp.classList.toggle('off', !showCp);
+    if (showCp) {
+      const p = s.phys.pos;
+      // angle of the gate relative to where the camera looks (screen up), + = to the right
+      const dx = nx.position.x - p.x, dz = nx.position.z - p.z;
+      const f = s.camFwd || { x: Math.cos(s.phys.yaw || 0), z: -Math.sin(s.phys.yaw || 0) };
+      const rel = Math.atan2(dx * -f.z + dz * f.x, dx * f.x + dz * f.z);
+      this.cpArrow.firstChild.style.transform = `rotate(${rel}rad)`;
+      this.cpLabel.textContent = nx.finish ? (G.mode === 'climb' ? 'SUMMIT' : 'FINISH') : `CHECKPOINT ${nx.index + 1}/${nx.total - 1}`;
+      this.cpDist.textContent = this.units === 'mph' ? `${Math.round(nx.dist * 1.09361)} yd` : `${Math.round(nx.dist)} m`;
+    }
+    this.wrong.classList.toggle('on', !!G.wrongWay);
+    this.fadeEl.style.opacity = String(G.fade || 0);
+  }
+
+  /**
+   * @param {number} dt
+   * @param {object} s  snapshot from RideMode
+   */
+  update(dt, s) {
+    this._t += dt;
+    this._helpT += dt;
+    if (this.helpVisible && !this._helpPinned && (this._helpT > 12 || (s.game?.phase === 'countdown' && this._helpT > 2))) this.toggleHelp(false);
+    // per-frame: overlays that must not lag
+    if (s.game) this.fadeEl.style.opacity = String(s.game.fade || 0);
+    if (this._t < 1 / 30 && !s.force) return;
+    this._t = 0;
+    const spd = s.speed * this.k;
+    const gear = s.gear === 0 ? 'N' : String(s.gear);
+    if (this.st.style === 'lcd') {
+      this._lcd(this.speedC, { speed: spd, rpm: s.rpm, gear, trip: s.trip });
+      this._dial(this.tachC, { value: s.rpm, max: this.tachMax, majors: 1000, minorPer: 5, redFrom: this.redline, label: 'tach', unit: '×1000 r/min', gear });
+    } else {
+      const odo = this.units === 'mph' ? s.trip / 1609.34 : s.trip / 1000;
+      this._dial(this.tachC, { value: s.rpm, max: this.tachMax, majors: 1000, minorPer: 5, redFrom: this.redline, label: 'tach', unit: '×1000 r/min', gear });
+      this._dial(this.speedC, { value: spd, max: this.speedMax, majors: this.speedMajors, minorPer: this.units === 'mph' ? 2 : 4, redFrom: null, label: 'speed', unit: this.unitLabel, digital: odo.toFixed(1).padStart(6, '0'), sub: this.units === 'mph' ? 'TRIP mi' : 'TRIP km' });
+    }
+    // gear box
+    if (gear !== this._gear) {
+      const prev = this._gear;
+      this._gear = gear;
+      this.gearD.textContent = gear;
+      this.gearD.classList.toggle('n', gear === 'N');
+      if (prev != null) this.shift(s.gear, (s.gear || 0) > (prev === 'N' ? 0 : +prev) ? 1 : -1);
+    }
+    const srText = `${Math.round(spd)} ${this.unitLabel} · gear ${gear} · ${Math.round(s.rpm / 100) * 100} rpm`;
+    if (srText !== this._sr) { this.sr.textContent = srText; this._sr = srText; }
+    const rf = Math.min(1, s.rpm / this.limiter);
+    this.gearRpm.style.width = `${rf * 100}%`;
+    const shiftNow = s.rpm > this.redline - 150 && s.gear > 0 && s.gear < (s.gears || 5) && s.running && !s.autoShift;
+    this.gearEl.classList.toggle('shiftnow', shiftNow);
+    const gl = shiftNow ? 'SHIFT ▲ E' : s.autoShift ? 'GEAR · AUTO' : 'GEAR';
+    if (this._gl !== gl) { this.gearEl.firstChild.textContent = gl; this._gl = gl; }
+    this._drawMap(s);
+    this.iSurface.textContent = PHYS.SURFACES?.[s.surface]?.label || s.surface || '—';
+    this.iTrip.textContent = this.units === 'mph' ? `${(s.trip / 1609.34).toFixed(2)} mi` : `${(s.trip / 1000).toFixed(2)} km`;
+    this.iJump.textContent = s.lastAir > 0 ? `${s.lastAir.toFixed(2)} s · ${(s.lastJump || 0).toFixed(1)} m` : '—';
+    this.iCam.textContent = CAMERA.CAM_LABELS?.[s.cam] || s.cam;
+    const ex = s.exhaust || '—';
+    if (ex !== this._ex) { this._ex = ex; this.iEx.textContent = ex; }
+    const pct = (v) => `${Math.round(Math.min(1, Math.max(0, v)) * 100)}%`;
+    this.bThr.style.height = pct(s.throttle);
+    this.bFb.style.height = pct(s.frontBrake);
+    this.bRb.style.height = pct(s.rearBrake);
+    this.bCl.style.height = pct(s.clutch);
+    this.lN.classList.toggle('on', s.gear === 0);
+    this.lAuto.classList.toggle('on', s.autoClutch);
+    this.lLim.classList.toggle('on', s.limiter);
+    this.lHead.classList.toggle('on', s.headlight);
+    this.lEng.classList.toggle('on', !s.running);
+    this.lEng.textContent = s.starting ? 'STARTING…' : s.running ? 'ENGINE' : 'ENGINE OFF';
+    this.lAp.classList.toggle('on', s.autopilot);
+    this._game(s);
+    // centre message
+    let big = '', small = '', crash = false;
+    const G = s.game;
+    if (s.crashed) { big = 'CRASHED'; small = `${s.crashReason || ''}${s.crashReason ? ' · ' : ''}respawning…`; crash = true; }
+    else if (G?.phase === 'countdown') { big = ''; small = 'Hold W to rev · the bike launches in 1st on GO'; }
+    else if (!s.running && !s.starting && !s.autopilot) {
+      big = s.stalled ? 'Stalled!' : 'Engine off';
+      small = `Press Enter to ${s.kick ? 'kick-start' : 'start'} · ${s.autoClutch ? 'auto-clutch on' : 'pull the clutch (X) or select N'}`;
+    } else if (s.running && s.gear === 0 && s.speed < 0.5 && !s.autopilot && s.time < 25) {
+      small = 'Hold W to ride · E / Q shift up / down · Esc for modes';
+    }
+    this.center.classList.toggle('crash', crash);
+    this.cBig.textContent = big;
+    this.cSmall.textContent = small;
+    this.center.style.opacity = big || small ? 1 : 0;
+  }
+
+  dispose() {
+    clearTimeout(this._toastTO);
+    clearTimeout(this._gearTO);
+    this.el?.remove();
+  }
+}
+
+function roundRect(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}

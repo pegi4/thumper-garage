@@ -1,0 +1,166 @@
+{
+ "bike": "xr650l",
+ "assembly": "intake_fuel",
+ "planStep": 10,
+ "fiche": [
+  "E 18",
+  "E 19",
+  "F 14",
+  "F 17",
+  "F 31"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "intake.carb.throttle_bore": {
+   "value": 42.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#fuel_system[1]",
+    "item": "Throttle bore",
+    "page": "1-5 (pdf p.11)"
+   },
+   "verified": true,
+   "note": "HN12 lists 39.5 mm (likely press error; HN08/HN17/HN24 say 42.5 mm)"
+  },
+  "intake.carb.type": {
+   "value": "Constant velocity (CV), single",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#fuel_system[0]",
+    "item": "Carburetor type",
+    "page": "1-5 (pdf p.11)"
+   },
+   "verified": true
+  },
+  "intake.carb.id": {
+   "value": "VE85A (49-state/Canada), VE86A (California)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#fuel_system[2]",
+    "item": "Carburetor identification number",
+    "page": "1-6 (pdf p.12)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "CMS98 fiche also lists carburetor assy VE86B A"
+  },
+  "intake.carb.main_jet": {
+   "value": "#152 (high altitude #150)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#fuel_system[4]",
+    "item": "Main jet 49-state after PM-000958",
+    "page": "1-6 (pdf p.12)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "intake.carb.slow_jet": {
+   "value": "#50",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#fuel_system[8]",
+    "item": "Slow jet",
+    "page": "1-6 (pdf p.12)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "intake.carb.float_level": {
+   "value": 18.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#fuel_system[11]",
+    "item": "Float level",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "fuel.tank.capacity": {
+   "value": 10.5,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#fuel.tank_capacity",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4; OM18 p.115 2.77 US gal",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "fuel.tank.reserve": {
+   "value": 2.3,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#fuel.reserve_capacity",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "fuel.valve_locknut.thread": {
+   "value": 18,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#fuel_system[16]",
+    "item": "Fuel valve lock nut thread",
+    "page": "1-15 (pdf p.21)"
+   },
+   "verified": true
+  },
+  "intake.air_filter": {
+   "value": "Paper filter (wet type) per SM 1993",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#fuel_system[17]",
+    "item": "Air filtration",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true
+  },
+  "intake.aicv_vacuum": {
+   "value": 330,
+   "unit": "mmHg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#fuel_system[14]",
+    "item": "Air injection control valve vacuum pressure",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  }
+ },
+ "gaps": [
+  {
+   "key": "intake.carb.position",
+   "note": "Carburettor and air-box positions hidden on the drawing; carb sits between head intake port and air box under the R side cover."
+  },
+  {
+   "key": "intake.airbox.envelope",
+   "note": "Air-box envelope not documented (side cover F 16 outline only)."
+  }
+ ]
+}

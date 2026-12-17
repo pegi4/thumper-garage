@@ -1,0 +1,146 @@
+{
+ "_about": "Rolling-chassis overlay key points (MODELING-PLAN 5.2 step 1 / M1, task dr-assemble) on the calibrated CGI research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png (2400x1500, right side, front to the right, scales.json: rear axle px (503.0, 1088.4), front axle px (1863.0, 1066.7), 1.0954 mm/px). Pixel coordinates u right, v down. Read 2026-12-17 on 8-10x zooms with a 10 px grid (scratch crop.py) unless `method` says otherwise; `readTolPx` = reading error. blender/dr650se_overlay.py compares them with the rendered rolling chassis (same pixel frame).",
+ "image": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+ "axles": {
+  "_about": "CGI tyre circle fits from scales.json (fitwheel.py least-squares circle on the outer tyre silhouette); the model side is a circle fit to the rendered tyre mask outline (same method), so centre and radius residuals are like for like",
+  "rear": {
+   "centrePx": [
+    503.0,
+    1088.4
+   ],
+   "radiusPx": 291.6,
+   "maskRender": "tyre_rear",
+   "node": "rig_rear_wheel"
+  },
+  "front": {
+   "centrePx": [
+    1863.0,
+    1066.7
+   ],
+   "radiusPx": 315.8,
+   "maskRender": "tyre_front",
+   "node": "rig_front_wheel"
+  }
+ },
+ "points": [
+  {
+   "id": "swingarm_pivot",
+   "px": [
+    993.0,
+    981.0
+   ],
+   "readTolPx": 2,
+   "node": "rig_swingarm",
+   "what": "PLUG,FRAME PIVOT RH centre (circle u 971-1013): refs/dr650se_frame_keypoints.json pivot_cap_centre; chassis.json chassis.swingarm.pivot source px (992.8, 981.0)"
+  }
+ ],
+ "steeringHead": {
+  "_about": "The head tube itself is hidden behind the headlamp cowl in the CGI.  The steering head is checked through the RH fork inner tube between the brackets (chrome, visible v 415-545): its rear (left) edge is a dark->bright step on every scan line.  method: per scan line v, the largest luminance rise within +-8 px of the predicted edge (u = 1468 + 0.54 (v - 440)); line fit over v 436-540 (27 rows, rms 0.44 px): u = 0.5760 v + 1215.00 -> 29.94 deg from vertical in the image.  Model: the same edge (first outside->inside step from the left) of the rendered inner-tube mask on the same rows.",
+  "rows": [
+   440,
+   460,
+   480,
+   500,
+   520,
+   540
+  ],
+  "cgiEdge": {
+   "slope": 0.576,
+   "intercept": 1215.0,
+   "rmsPx": 0.44,
+   "vRange": [
+    436,
+    540
+   ]
+  },
+  "maskRender": "fork_tubes",
+  "searchPx": 25
+ },
+ "seatRails": {
+  "_about": "The frame's upper seat rails are hidden by the seat and side cover; the visible witnesses are the grab-handle (rear grip, 416A) mounting bolts that thread into the RH seat rail. Their centres are compared with the centre line of the model's RH upper rail (frame-body mask, the run of mask pixels in the column nearest the bolt).  Assumption (stated, not sourced): the bolt axes are lateral and pass through the rail's centre line in the side view (+-1/2 rail OD ~ +-11 px).",
+  "points": [
+   {
+    "id": "grab_bolt_front",
+    "px": [
+     570.0,
+     589.0
+    ],
+    "readTolPx": 1.5,
+    "what": "front grab-handle leg bolt head (end of the handle tube, on the RH upper rail)"
+   },
+   {
+    "id": "grab_bolt_rear",
+    "px": [
+     413.1,
+     578.1
+    ],
+    "readTolPx": 2.0,
+    "what": "rear grab-handle mounting bolt on the flat bracket left of the muffler-bracket bolt (identification less certain)"
+   }
+  ],
+  "maskRender": "frame",
+  "windowPx": [
+   540,
+   615
+  ]
+ },
+ "perspective": {
+  "_about": "The CGI is NOT an orthographic view (dr-review 2026-12-17).  Near-side features with a known lateral position z sit radially further from one image point than their centre-plane equivalents: the RH rear-axle nut centre is 12.0 px below / 10.7 px behind the rear tyre-circle centre (scales.json), the RH rear-disc circle centre (OD 240, fitted on 205 edge points, rms 0.28 px, r 109.95 px) about half of that, the RH front-axle end 10.2 px below / 4.0 px ahead of the front tyre centre: the hub-to-hub wheelbase reads 1374.9 px vs 1360.2 px tyre-to-tyre (1.0837 vs 1.0954 mm/px, the hub calibration used for chassis.swingarm.pivot).  Pinhole model: p_cgi = c + (p_ortho - c) * D / (D - z), z toward the camera (+Z app, right side), D = camera distance, c = principal point; p_ortho = the centre-plane (tyre-calibrated) pixel the overlay renders use.  (D, c) are fitted to the observations below (Gauss-Newton, blender/dr650se_overlay.py) and every point feature / edge is mapped back to p_ortho with its own z before it is compared with the orthographic model render.  Without the correction a feature at z ~0.15 m near the pivot reads ~(4, -12) px off.",
+  "observations": [
+   {
+    "id": "rear_axle_nut",
+    "centrePlane": "axles.rear",
+    "px": [
+     492.3,
+     1100.4
+    ],
+    "readTolPx": 1.0,
+    "zM": 0.151,
+    "what": "RH rear axle nut centre (hex + bore read on a 20x zoom, 5 px grid)",
+    "zSrc": "model: axle_nut_rear outer face z 151.2 mm (rear-wheel package, nut on the washer at the RH cam)"
+   },
+   {
+    "id": "rear_disc",
+    "centrePlane": "axles.rear",
+    "px": [
+     499.26,
+     1093.91
+    ],
+    "readTolPx": 0.5,
+    "zM": 0.0695,
+    "what": "RH rear brake disc outer-edge circle centre: radial max-gradient edge in r 100-120 px every 1 deg, robust Kasa fit (205 pts, rms 0.28 px)",
+    "zSrc": "model: disc_rear outer face z 69.5 mm (rear-wheel package)"
+   },
+   {
+    "id": "front_axle_end",
+    "centrePlane": "axles.front",
+    "px": [
+     1867.0,
+     1076.9
+    ],
+    "readTolPx": 1.5,
+    "zM": 0.0949,
+    "what": "RH end of the hollow front axle (bore centre, 20x zoom)",
+    "zSrc": "model: axle_front RH end z 94.9 mm (front-wheel package)"
+   }
+  ],
+  "pointZ": {
+   "swingarm_pivot": {
+    "zM": 0.154,
+    "src": "model: pivot_plug_r outer face z 154 mm (frame package; PLUG,FRAME PIVOT RH)"
+   },
+   "grab_bolt_front": {
+    "zM": 0.11,
+    "src": "estimated +-0.03: RH upper seat rail outer face (geom.frame.seat_rail.* z 75 + rail OD 22 / 2 + handle-leg bracket)"
+   },
+   "grab_bolt_rear": {
+    "zM": 0.11,
+    "src": "estimated +-0.03: as grab_bolt_front"
+   },
+   "steering_head_edge": {
+    "zM": 0.09285,
+    "src": "chassis.fork_spacing / 2 (owner-measured 185.7 mm): RH fork inner-tube silhouette edge"
+   }
+  }
+ }
+}

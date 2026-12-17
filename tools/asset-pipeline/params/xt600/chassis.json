@@ -1,0 +1,1991 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "chassis",
+  "crossChecks": [
+   {
+    "check": "G1 wheelbase = front.x - rear.x vs SI 1440",
+    "model": 1.44,
+    "reference": 1.44,
+    "residual": 0.0,
+    "tolerance": 0.001,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "G2 caster from rounded head.top/head.bottom vs SI 27.25",
+    "model": 27.235649,
+    "reference": 27.25,
+    "residual": -0.014351,
+    "tolerance": 0.1,
+    "unit": "deg",
+    "pass": true
+   },
+   {
+    "check": "G3 trail = head-axis ground intercept - front contact vs SI 109",
+    "model": 0.108739,
+    "reference": 0.109,
+    "residual": -0.000261,
+    "tolerance": 0.001,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "F3 total fork offset (axle to head axis) vs derived 62.4",
+    "model": 0.062579,
+    "reference": 0.0624,
+    "residual": 0.000179,
+    "tolerance": 0.001,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "trail re-derived from R_f, caster and offset",
+    "model": 0.109,
+    "reference": 0.109,
+    "residual": 0.0,
+    "tolerance": 0.0005,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "G4 front axle height = R_f",
+    "model": 0.348,
+    "reference": 0.348,
+    "residual": 0.0,
+    "tolerance": 0.002,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "G4 rear axle height = R_r",
+    "model": 0.32,
+    "reference": 0.32,
+    "residual": 0.0,
+    "tolerance": 0.002,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "D2 countershaft-to-axle from points vs chain-derived 592.2 mm",
+    "model": 0.592243,
+    "reference": 0.592208041068607,
+    "residual": 3.5e-05,
+    "tolerance": 0.005,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "D2 chain links over modelled centres vs 102",
+    "model": 102.004351,
+    "reference": 102,
+    "residual": 0.004351,
+    "tolerance": 1.0,
+    "unit": "links",
+    "pass": true
+   },
+   {
+    "check": "S1 shock: rest length from rounded points vs solved rest length",
+    "model": 0.394973,
+    "reference": 0.395,
+    "residual": -2.7e-05,
+    "tolerance": 0.001,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "S1b shock: rest length vs 395 aftermarket eye-to-eye (topped out unladen; sag <= 5 mm)",
+    "model": 0.395,
+    "reference": 0.395,
+    "residual": 0.0,
+    "tolerance": 0.005,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "S2 shock: full-bump length (235 mm wheel travel) vs 395 - 82 = 313",
+    "model": 0.313,
+    "reference": 0.313,
+    "residual": -0.0,
+    "tolerance": 0.001,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "S3 shock: modelled stroke over full wheel travel vs OEM 82",
+    "model": 0.082,
+    "reference": 0.082,
+    "residual": 0.0,
+    "tolerance": 0.001,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "S4 linkage: mean leverage vs 235/82",
+    "model": 2.865854,
+    "reference": 2.8658536585365852,
+    "residual": -0.0,
+    "tolerance": 0.03,
+    "unit": "ratio",
+    "pass": true
+   },
+   {
+    "check": "S5 linkage: rising rate (leverage top-out - full bump > 0)",
+    "model": 0.816996,
+    "reference": 0.6,
+    "residual": 0.216996,
+    "tolerance": 0.6,
+    "unit": "ratio",
+    "pass": true
+   },
+   {
+    "check": "S6 shock: static sag at the shock (unladen) vs 0 (topped out)",
+    "model": 0.0,
+    "reference": 0.0,
+    "residual": 0.0,
+    "tolerance": 0.005,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "S7 linkage lowest point at rest above the skid-plate ground clearance 0.265 (margin 0..0.15)",
+    "model": 0.030461,
+    "reference": 0.075,
+    "residual": -0.044539,
+    "tolerance": 0.075,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "S8 shock upper eye below the seat low point (dy 0.05..0.35)",
+    "model": 0.142616,
+    "reference": 0.2,
+    "residual": -0.057384,
+    "tolerance": 0.15,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "S9 shock upper eye ahead of the rear axle and behind the head (x 0.25..0.70)",
+    "model": 0.470627,
+    "reference": 0.475,
+    "residual": -0.004373,
+    "tolerance": 0.225,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "S10 shock lean from vertical (Monocross under-seat shock -5..25 deg)",
+    "model": 4.232003,
+    "reference": 10.0,
+    "residual": -5.767997,
+    "tolerance": 15.0,
+    "unit": "deg",
+    "pass": true
+   },
+   {
+    "check": "S11 linkage/shock clearance to the rear tyre over 0..235 mm travel (bosses r 15-20, body r 28, spring r 50 mm): >= 0",
+    "model": 0.03425,
+    "reference": 0.05,
+    "residual": -0.01575,
+    "tolerance": 0.05,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "SA1 swingarm length within the owner bound [485 + 8.5, +40]",
+    "model": 0.501997,
+    "reference": 0.5135,
+    "residual": -0.011503,
+    "tolerance": 0.02,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "SA2 swingarm: photo pivot distance vs combined length",
+    "model": 0.489045,
+    "reference": 0.502,
+    "residual": -0.012955,
+    "tolerance": 0.0313,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "SA3 swingarm angle below the pivot (axle lower than pivot, deg)",
+    "model": 13.266661,
+    "reference": 10.0,
+    "residual": 3.266661,
+    "tolerance": 10.0,
+    "unit": "deg",
+    "pass": true
+   },
+   {
+    "check": "BRO1 brochure: fork-leg angle vs OEM caster 27.25",
+    "model": 27.965585,
+    "reference": 27.25,
+    "residual": 0.715585,
+    "tolerance": 1.0,
+    "unit": "deg",
+    "pass": true
+   },
+   {
+    "check": "BRO2 brochure: seat-top low point y vs SI seat height 0.885",
+    "model": 0.8908,
+    "reference": 0.885,
+    "residual": 0.0058,
+    "tolerance": 0.015,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "BRO3 brochure: lowest point (skid plate) y vs SI ground clearance 0.265",
+    "model": 0.2715,
+    "reference": 0.265,
+    "residual": 0.0065,
+    "tolerance": 0.015,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "BRO4 brochure: hand-guard top y vs SI overall height 1.230 (mirrors removed on the photo)",
+    "model": 1.2164,
+    "reference": 1.23,
+    "residual": -0.0136,
+    "tolerance": 0.035,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "BRO5 brochure: rear axle nut back-projection x vs 0",
+    "model": -0.0053,
+    "reference": 0.0,
+    "residual": -0.0053,
+    "tolerance": 0.015,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "BRO6 brochure: rear axle nut back-projection y vs R_r",
+    "model": 0.3094,
+    "reference": 0.32,
+    "residual": -0.0106,
+    "tolerance": 0.015,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "BRO7 brochure: front axle back-projection x vs WB",
+    "model": 1.4322,
+    "reference": 1.44,
+    "residual": -0.0078,
+    "tolerance": 0.015,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "BRO8 brochure: front axle back-projection y vs R_f",
+    "model": 0.3377,
+    "reference": 0.348,
+    "residual": -0.0103,
+    "tolerance": 0.015,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "BRO9 brochure: rear fender tip ahead of rear_end_x (number-plate holder overhang 0..0.10)",
+    "model": 0.0512,
+    "reference": 0.05,
+    "residual": 0.0012,
+    "tolerance": 0.05,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "BRO10 brochure: front fender tip behind the front tyre's front-most point (0..0.30)",
+    "model": 0.1452,
+    "reference": 0.15,
+    "residual": -0.0048,
+    "tolerance": 0.15,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "BRO11 brochure: tank top vs MODELING-SHEET ~1.00 + cap",
+    "model": 1.066,
+    "reference": 1.03,
+    "residual": 0.036,
+    "tolerance": 0.05,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "BRO12 tyre: rear R_r (photo) vs SI p.37 bound: 4.00-18 at 100 % aspect (457.2 + 2 x 101.6)/2000 - 3.3 mm",
+    "model": 0.32,
+    "reference": 0.3269,
+    "residual": -0.0069,
+    "tolerance": 0.01,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "BRO13 tyre: front R_f (photo) vs nominal 3.00-21 (90/90-21) radius (533.4 + 2 x 81)/2000",
+    "model": 0.348,
+    "reference": 0.3477,
+    "residual": 0.0003,
+    "tolerance": 0.008,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "length budget: front_end_x - rear_end_x vs SI 2210",
+    "model": 2.21,
+    "reference": 2.21,
+    "residual": 0.0,
+    "tolerance": 0.001,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "pivot: SG2012 candidate (x) vs brochure+owner pivot",
+    "model": 0.4792,
+    "reference": 0.4886,
+    "residual": -0.0094,
+    "tolerance": 0.07,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "pivot: sheet P13 (x) vs brochure+owner pivot",
+    "model": 0.543,
+    "reference": 0.4886,
+    "residual": 0.0544,
+    "tolerance": 0.1,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "cylinder tilt (brochure fins + SG2012) vs sheet EST 15 deg",
+    "model": 13.6,
+    "reference": 15.0,
+    "residual": -1.4,
+    "tolerance": 4.0,
+    "unit": "deg",
+    "pass": true
+   },
+   {
+    "check": "countershaft ahead of pivot (sprocket clears the pivot: dx 0.03..0.11)",
+    "model": 0.0871,
+    "reference": 0.07,
+    "residual": 0.0171,
+    "tolerance": 0.04,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "gearbox: mainshaft (brochure clutch centre) to countershaft vs module 2.5-3.25 x 43.5/2",
+    "model": 0.062549,
+    "reference": 0.0625,
+    "residual": 4.9e-05,
+    "tolerance": 0.0082,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "gearbox: mainshaft ahead of the countershaft",
+    "model": 0.0426,
+    "reference": 0.04,
+    "residual": 0.0026,
+    "tolerance": 0.04,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "crank to countershaft distance plausible (0.10..0.25)",
+    "model": 0.159614,
+    "reference": 0.175,
+    "residual": -0.015386,
+    "tolerance": 0.075,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "fork: clamp offset between 0 and the total fork offset (legs ahead of the steering axis, axle ahead of the legs)",
+    "model": 0.017937,
+    "reference": 0.0312,
+    "residual": -0.013263,
+    "tolerance": 0.0312,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "fork: upper - lower clamp spacing along the axis (0.17..0.23)",
+    "model": 0.19895,
+    "reference": 0.2,
+    "residual": -0.00105,
+    "tolerance": 0.03,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "upper clamp above head top (along axis, m)",
+    "model": 0.025,
+    "reference": 0.025,
+    "residual": -0.0,
+    "tolerance": 0.0005,
+    "unit": "m",
+    "pass": true
+   },
+   {
+    "check": "lower clamp below head bottom (along axis, m)",
+    "model": 0.025,
+    "reference": 0.025,
+    "residual": -0.0,
+    "tolerance": 0.0005,
+    "unit": "m",
+    "pass": true
+   }
+  ]
+ },
+ "params": {
+  "bodywork.rear_fender.tip": {
+   "value": [
+    -0.3708,
+    0.8464,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:rear_fender_tip"
+    ],
+    "note": "rear-most point of the rear fender"
+   },
+   "tol": [
+    0.012,
+    0.012,
+    0.0
+   ],
+   "verified": false
+  },
+  "chassis.axle.front": {
+   "value": [
+    1.44,
+    0.348,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "key:vehicle.wheelbase",
+     "key:wheel.front.radius"
+    ],
+    "note": "x = OEM wheelbase; y = front tyre free radius (brochure photo)"
+   },
+   "tol": [
+    0.001,
+    0.005,
+    0.0
+   ],
+   "verified": false
+  },
+  "chassis.axle.rear": {
+   "value": [
+    0.0,
+    0.32,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "key:wheel.rear.radius"
+    ],
+    "note": "x = 0 by convention; y = rear tyre free radius (brochure photo)"
+   },
+   "tol": [
+    0.0,
+    0.006,
+    0.0
+   ],
+   "verified": false
+  },
+  "chassis.caster_deg": {
+   "value": 27.25,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:chassis/1",
+     "dim:chassis.steering.caster_2kf"
+    ],
+    "note": "27.12 deg with the optional 4.00S18 rear tyre"
+   },
+   "tol": 0.005,
+   "verified": true
+  },
+  "chassis.clamp_offset": {
+   "value": 0.0179,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived+PHOTO-BRO88",
+    "ptr": [
+     "key:chassis.fork_offset_total",
+     "key:chassis.fork_axle_lead"
+    ],
+    "note": "= total fork offset (OEM caster/trail + photo R_f) - photo axle lead; no 2KF clamp offset is published (FOLLOWUP 6: none found)"
+   },
+   "tol": 0.0104,
+   "verified": false,
+   "formula": "fork_offset_total - fork_axle_lead"
+  },
+  "chassis.contact.front": {
+   "value": [
+    1.44,
+    0.0,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [],
+    "note": "below the front axle"
+   },
+   "tol": 0.0005,
+   "verified": true,
+   "formula": "(axle.front.x, 0, 0)"
+  },
+  "chassis.contact.rear": {
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [],
+    "note": "below the rear axle"
+   },
+   "tol": 0.0005,
+   "verified": true,
+   "formula": "(axle.rear.x, 0, 0)"
+  },
+  "chassis.fork.cap_top_r": {
+   "value": [
+    1.0084,
+    1.0888,
+    0.0975
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:fork_cap_top"
+    ],
+    "note": "top of the right fork cap on the leg axis at the photo axial position"
+   },
+   "tol": [
+    0.012,
+    0.012,
+    0.01
+   ],
+   "verified": false
+  },
+  "chassis.fork.length_axle_to_cap": {
+   "value": 0.8562,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:fork_cap_top",
+     "sheet:P11"
+    ],
+    "note": "axle -> cap top along the leg, unladen (photo); sheet P11 had 0.850, the previous head-derived value was 0.899"
+   },
+   "tol": 0.012,
+   "verified": false
+  },
+  "chassis.fork_axle_lead": {
+   "value": 0.0445,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:leg_L1",
+     "bro:leg_L2",
+     "bro:leg_S1",
+     "bro:leg_S2",
+     "bro:front_axle_hole",
+     "fiche:2KF-EUR87-0024/ref47"
+    ],
+    "note": "perpendicular distance from the front axle to the right fork-leg axis on the brochure photo (axle ahead of the leg: leading-axle slider, the axle boss bulges forward of the slider); leg axis through 4 stanchion/slider points at z +0.0975 (photo leg angle 27.97 deg vs OEM caster 27.25)"
+   },
+   "tol": 0.01,
+   "verified": false
+  },
+  "chassis.fork_offset_total": {
+   "value": 0.0624,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:wheel.front.radius",
+     "key:chassis.caster_deg",
+     "key:chassis.trail",
+     "dim:chassis.front_fork.total_offset_derived"
+    ],
+    "note": "perpendicular distance front axle -> steering axis: d = R_f sin(eps) - t cos(eps)"
+   },
+   "tol": 0.0027,
+   "verified": false,
+   "formula": "R_f*sin(eps) - trail*cos(eps)",
+   "note": "propagated tol: sin(eps)*tol(R_f) + cos(eps)*0.5 mm = 2.7 mm; was 60.1 with the nominal R_f 0.3429"
+  },
+  "chassis.fork_spacing": {
+   "value": 0.195,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "sheet:P8"
+    ],
+    "note": "MODELING-SHEET P8 leg spacing 0.195 (EST); no 2KF owner/aftermarket value found (OWNER-MEASUREMENTS 'Not found')"
+   },
+   "tol": 0.01,
+   "verified": false
+  },
+  "chassis.head.bottom": {
+   "value": [
+    1.0892,
+    0.8928,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:lower_clamp_leg",
+     "sheet:P6"
+    ],
+    "note": "lower head bearing centre: under-bracket centre (photo, 620 mm above the axle along the leg) + 25 mm (EST), placed on the OEM steering axis; was sheet P6 y 0.900"
+   },
+   "tol": 0.016,
+   "verified": false,
+   "note": "tol is along the axis; perpendicular to the axis the point is exact to the axis derivation (+-0.5 mm)"
+  },
+  "chassis.head.length": {
+   "value": 0.1489,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:upper_clamp_leg",
+     "bro:lower_clamp_leg",
+     "sheet:P6",
+     "sheet:P7"
+    ],
+    "note": "bearing-centre distance along the axis = photo clamp spacing - 2 x 25 mm (EST); sheet guessed ~0.19"
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "chassis.head.top": {
+   "value": [
+    1.021,
+    1.0253,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:upper_clamp_leg",
+     "sheet:P7"
+    ],
+    "note": "upper head bearing centre: upper-bracket centre (photo, 819 mm along the leg) - 25 mm (EST); on the OEM steering axis; was sheet P7 y 1.070"
+   },
+   "tol": 0.016,
+   "verified": false,
+   "note": "tol along the axis"
+  },
+  "chassis.lower_clamp.centre": {
+   "value": [
+    1.1006,
+    0.8706,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:lower_clamp_leg"
+    ],
+    "note": "under bracket on the steering axis at the photo axial position"
+   },
+   "tol": 0.012,
+   "verified": false
+  },
+  "chassis.shock.eye_lower": {
+   "value": [
+    0.4415,
+    0.3485,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "fiche:2KF-EUR87-0021/ref22",
+     "key:chassis.swingarm.pivot"
+    ],
+    "note": "no source: shock eye on the relay arm 34L-2217A; relay pivot 130 mm behind the swingarm pivot along the arm and 41 mm below it, eye (0.07, -0.017) m from the relay pivot (typical Monocross linkage; chosen so that the solved frame eye lands under the seat and the leverage is rising-rate)"
+   },
+   "tol": [
+    0.04,
+    0.04,
+    0.0
+   ],
+   "verified": false
+  },
+  "chassis.shock.eye_to_eye": {
+   "value": 0.395,
+   "unit": "m",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:Rear shock eye-to-eye, YSS MZ456-395TRL-02 (Wemoto application list)",
+     "followup:Rear shock overall length, Works Performance 1999 guide",
+     "followup:YSS MZ456-395TRL-02-85, Parts Europe distributor data",
+     "owner:das normale 2KF-Federbein hat 405mm",
+     "owner:Original 43F/2KF shock 388 mm"
+    ],
+    "note": "extended eye-to-eye of the replacement shocks: YSS MZ456-395TRL-02 395 (+-5 adjustable; Wemoto lists 2KF 1987; Parts Europe: 'extended length'), Works Performance 1999 'XT 600 86-89' 15.56 in = 395.2 (independent). OEM 2KF-22210 length not published; the YSS TUV list does not name the 2KF. Owner figures conflict (388 becki 2014, 405/410 Steffen 2011, both medium) and bracket 395; tol covers 388-403"
+   },
+   "tol": 0.008,
+   "verified": true
+  },
+  "chassis.shock.eye_upper": {
+   "value": [
+    0.4706,
+    0.7424,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived+PLAN",
+    "ptr": [
+     "key:chassis.shock.eye_lower",
+     "key:chassis.shock.length_rest",
+     "key:shock.stroke",
+     "key:chassis.travel.rear"
+    ],
+    "note": "solved: |eye_upper - eye_lower(rest)| = 395.0 mm and |eye_upper - eye_lower(full bump, 235 mm wheel travel)| = 313 mm (395 - OEM stroke 82); shock leans 4.2 deg forward at the top. Frame cross-member position is not documented; tol from the estimated linkage"
+   },
+   "tol": [
+    0.04,
+    0.04,
+    0.0
+   ],
+   "verified": false,
+   "formula": "circle intersection (rest, full bump)"
+  },
+  "chassis.shock.length_rest": {
+   "value": 0.395,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:chassis.shock.eye_to_eye",
+     "sd:rear_suspension/0"
+    ],
+    "note": "eye-to-eye at the unladen static state = 395 - static sag at the shock (0.0 mm): rear sprung load (153 kg x 0.47 - 23 kg unsprung, EST) x initial leverage 3.20 = 1537 N vs spring preload 1450 N (100 N/mm x (253.5 - 239)) + gas 302 N (1500 kPa on a 16 mm rod): the unladen bike sits topped out"
+   },
+   "tol": 0.004,
+   "verified": false,
+   "formula": "E2E - max(0, (F_static - F_preload - F_gas)/k)"
+  },
+  "chassis.steering_axis.dir": {
+   "value": [
+    -0.4579,
+    0.889,
+    0.0
+   ],
+   "unit": "unit",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:chassis.caster_deg"
+    ],
+    "note": "(-sin caster, cos caster, 0), pointing up"
+   },
+   "tol": 0.0001,
+   "verified": true,
+   "formula": "(-sin(27.25 deg), cos(27.25 deg), 0)"
+  },
+  "chassis.steering_axis.ground": {
+   "value": [
+    1.549,
+    0.0,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:chassis.trail"
+    ],
+    "note": "front contact + OEM trail"
+   },
+   "tol": 0.0005,
+   "verified": true,
+   "formula": "(wheelbase + trail, 0, 0)"
+  },
+  "chassis.swingarm.angle_deg": {
+   "value": 13.27,
+   "unit": "deg",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:chassis.swingarm.pivot"
+    ],
+    "note": "slope of pivot -> axle, rear end low (unladen, shock topped out)"
+   },
+   "tol": 1.5,
+   "verified": false,
+   "formula": "atan2(pivot.y - axle.y, pivot.x)"
+  },
+  "chassis.swingarm.length": {
+   "value": 0.502,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:chassis.swingarm.pivot",
+     "key:chassis.axle.rear"
+    ],
+    "note": "|pivot - rear axle| (photo + owner bound)"
+   },
+   "tol": 0.008,
+   "verified": false,
+   "formula": "hypot(pivot.x, pivot.y - axle.rear.y)",
+   "note": "sheet estimate 0.55 superseded"
+  },
+  "chassis.swingarm.pivot": {
+   "value": [
+    0.4886,
+    0.4352,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88+OWNER-XT600",
+    "ptr": [
+     "bro:pivot_nut",
+     "owner:B, centre of the pivot bolt to the first opening of the wheel-axle gap: 485 mm",
+     "photo:pivot_candidate_washer",
+     "sheet:P13"
+    ],
+    "note": "direction rear axle -> pivot nut on the brochure photo (13.26 deg, photo distance 489.0 +- 12.5 mm) combined with the owner bound pivot->axle >= 485 + 8.5 = 493.5 mm (truncated normal, upper bound 533.5 EST) -> 502.0 +- 8.0 mm. Old value (0.520, 0.445) was the inverse-variance mean of sheet P13 (0.543, 0.430) and the SG2012 candidate; the sheet guess is dropped."
+   },
+   "tol": [
+    0.012,
+    0.012,
+    0.0
+   ],
+   "verified": false,
+   "formula": "axle + L*(cos a, sin a); a = photo direction, L = E[N(photo, sig) | owner bounds]"
+  },
+  "chassis.trail": {
+   "value": 0.109,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:chassis/2",
+     "dim:chassis.steering.trail_2kf"
+    ],
+    "note": "107 mm with the optional 4.00S18 rear tyre"
+   },
+   "tol": 0.0005,
+   "verified": true
+  },
+  "chassis.travel.front": {
+   "value": 0.255,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "38/43",
+    "ptr": [
+     "sd:suspension/4",
+     "followup:Fork stanchion diameter and front travel (brochure callout)"
+    ],
+    "note": "brochure: '255mm of smooth wheel travel'"
+   },
+   "tol": 0.001,
+   "verified": true
+  },
+  "chassis.travel.rear": {
+   "value": 0.235,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "38/43",
+    "ptr": [
+     "sd:suspension/5",
+     "followup:Rear wheel travel; swingarm type"
+    ],
+    "note": "brochure: 'Wheel travel is 235mm'"
+   },
+   "tol": 0.001,
+   "verified": true
+  },
+  "chassis.upper_clamp.centre": {
+   "value": [
+    1.0095,
+    1.0475,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:upper_clamp_leg"
+    ],
+    "note": "upper bracket on the steering axis at the photo axial position"
+   },
+   "tol": 0.012,
+   "verified": false
+  },
+  "drive.chain.links": {
+   "value": 102,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:drive_chain/1"
+    ]
+   },
+   "verified": true
+  },
+  "drive.chain.pitch": {
+   "value": 15.875,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [],
+    "note": "520 = 5/8 in pitch"
+   },
+   "tol": 0.0,
+   "verified": true,
+   "formula": "5/8*25.4"
+  },
+  "drive.chain_line_z": {
+   "value": -0.085,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "sheet:P14"
+    ],
+    "note": "sheet P14/P15 chain line z = -0.085 (left)"
+   },
+   "tol": 0.01,
+   "verified": false
+  },
+  "drive.countershaft": {
+   "value": [
+    0.5757,
+    0.459,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived+PHOTO-BRO88",
+    "ptr": [
+     "key:drive.countershaft_to_axle",
+     "bro:clutch_cover_centre",
+     "sd:transmission/6",
+     "sheet:P14"
+    ],
+    "note": "on the chain circle (592.2 mm about the rear axle) at the gear centre distance 62.5 mm (EST module 2.875 +- 0.375 x 43.5 teeth per pair / 2) from the brochure mainshaft (0.618, 0.413); upper root (+24 mm vs the pivot). The sprocket is hidden on the left side of the photo"
+   },
+   "tol": [
+    0.014,
+    0.017,
+    0.0
+   ],
+   "verified": false
+  },
+  "drive.countershaft_to_axle": {
+   "value": 0.5922,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "sd:drive_chain/1",
+     "sd:transmission/5",
+     "dim:chassis.drive.sprocket_centre_distance_derived"
+    ],
+    "note": "chain-length formula, 102 links 520 (15.875), 15T/39T, at the fitted position (mid adjustment, slack 30-40 mm)"
+   },
+   "tol": 0.01,
+   "verified": true,
+   "formula": "L = 2C/p + (N1+N2)/2 + ((N2-N1)/2pi)^2 p/C",
+   "note": "tol covers the chain-adjuster range"
+  },
+  "drive.sprocket.front.centre": {
+   "value": [
+    0.5757,
+    0.459,
+    -0.085
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "key:drive.countershaft"
+    ],
+    "note": "countershaft at the chain line"
+   },
+   "tol": [
+    0.014,
+    0.017,
+    0.01
+   ],
+   "verified": false
+  },
+  "drive.sprocket.front.teeth": {
+   "value": 15,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:transmission/5"
+    ]
+   },
+   "verified": true
+  },
+  "drive.sprocket.rear.centre": {
+   "value": [
+    0.0,
+    0.32,
+    -0.085
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "key:chassis.axle.rear"
+    ],
+    "note": "rear axle at the chain line"
+   },
+   "tol": [
+    0.0,
+    0.006,
+    0.01
+   ],
+   "verified": false
+  },
+  "drive.sprocket.rear.teeth": {
+   "value": 39,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:transmission/5"
+    ]
+   },
+   "verified": true
+  },
+  "engine.bore": {
+   "value": 95.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:engine/3"
+    ]
+   },
+   "tol": 0.1,
+   "verified": true
+  },
+  "engine.crank_centre": {
+   "value": [
+    0.735,
+    0.449,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:clutch_cover_centre",
+     "bro:small_round_cover",
+     "sheet:P19",
+     "photo:clutch_cover_centre"
+    ],
+    "note": "mean of (a) brochure clutch-cover centre (0.618, 0.413) + EST primary centre distance 0.115 m forward (74/31 primary, module unknown) = (0.733, 0.413) and (b) the small round cover ahead of it (0.736, 0.486, crank-end candidate); x agrees to 3 mm, y spread 73 mm -> y tol kept. Old (0.726, 0.453) mixed sheet P19 and SG2012"
+   },
+   "tol": [
+    0.02,
+    0.045,
+    0.0
+   ],
+   "verified": false
+  },
+  "engine.cyl_tilt_deg": {
+   "value": 13.6,
+   "unit": "deg",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88+PHOTO-SG2012",
+    "ptr": [
+     "bro:fin_a",
+     "bro:fin_b",
+     "photo:cylinder_fin_line_1",
+     "photo:cylinder_fin_line_2",
+     "sd:engine/1",
+     "sheet:P20"
+    ],
+    "note": "fins are normal to the cylinder axis: brochure fin direction (structure tensor, 4 windows) back-projected = 13.0 deg (+-1.5), SG2012 fin lines 16.3 / 15.2 (+-3, leaning bike, strong perspective); inverse-variance mean. SI says only 'forward-inclined'; no published angle (FOLLOWUP 6)"
+   },
+   "tol": 2.0,
+   "verified": false,
+   "formula": "(w1*bro + w2*sg)/(w1+w2)"
+  },
+  "engine.cylinder_axis": {
+   "value": [
+    0.2351,
+    0.972,
+    0.0
+   ],
+   "unit": "unit",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:engine.cyl_tilt_deg"
+    ],
+    "note": "(sin tilt, cos tilt, 0)"
+   },
+   "tol": 0.035,
+   "verified": false,
+   "formula": "(sin(t), cos(t), 0)"
+  },
+  "engine.rod_cc": {
+   "value": 135.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "key:engine.rod_cc"
+    ],
+    "note": "= engine_internals engine.rod_cc"
+   },
+   "tol": 4.0,
+   "verified": false
+  },
+  "engine.stroke": {
+   "value": 84.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:engine/3"
+    ]
+   },
+   "tol": 0.1,
+   "verified": true
+  },
+  "exhaust.outlet": {
+   "value": [
+    -0.2407,
+    0.7787,
+    0.12
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:muffler_outlet",
+     "photo:muffler_outlet",
+     "fiche:2KF-EUR87-0010/ref11"
+    ],
+    "note": "muffler end cap (outlet pipe 2KF-14752), right side, back-projected on z = +0.12 (EST); SG2012 gave (-0.220, 0.822)"
+   },
+   "tol": [
+    0.022,
+    0.012,
+    0.03
+   ],
+   "verified": false
+  },
+  "fuel.cap.top": {
+   "value": [
+    0.8356,
+    1.0901,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:fuel_cap_top"
+    ],
+    "note": "top of the filler cap"
+   },
+   "tol": [
+    0.012,
+    0.012,
+    0.0
+   ],
+   "verified": false
+  },
+  "fuel.tank.box_centre": {
+   "value": [
+    0.806,
+    0.933,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "key:bodywork.tank.envelope"
+    ],
+    "note": "centre of the tank envelope (see bodywork.json): x 0.612-1.00, y 0.80-1.066"
+   },
+   "tol": [
+    0.03,
+    0.03,
+    0.0
+   ],
+   "verified": false
+  },
+  "fuel.tank.top": {
+   "value": [
+    0.9211,
+    1.0589,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:tank_top_front",
+     "photo:tank_top_front"
+    ],
+    "note": "front top corner of the tank shell on z = 0; SG2012 gave (0.842, 1.051)"
+   },
+   "tol": [
+    0.012,
+    0.012,
+    0.0
+   ],
+   "verified": false
+  },
+  "fuel.tank.top_max": {
+   "value": [
+    0.7716,
+    1.0659,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:tank_top"
+    ],
+    "note": "highest point of the tank shell (cap excluded)"
+   },
+   "tol": [
+    0.012,
+    0.012,
+    0.0
+   ],
+   "verified": false
+  },
+  "lamp.headlight": {
+   "value": [
+    1.1921,
+    1.0212,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:headlight_cowl_front"
+    ],
+    "note": "lens centre: front edge of the headlight cowl at mid-height on the brochure photo, 20 mm behind it (lens recessed in the cowl, EST); was (1.22, 0.96) PLAN"
+   },
+   "tol": [
+    0.015,
+    0.012,
+    0.0
+   ],
+   "verified": false
+  },
+  "lamp.tail": {
+   "value": [
+    -0.3018,
+    0.8936,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:tail_lens",
+     "photo:tail_light_lens"
+    ],
+    "note": "tail-light lens centre back-projected on z = 0; SG2012 gave (-0.311, 0.941)"
+   },
+   "tol": [
+    0.012,
+    0.012,
+    0.0
+   ],
+   "verified": false
+  },
+  "layout.side.brake_pedal": {
+   "value": "R",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "ptr": [
+     "sd:brakes/1"
+    ],
+    "note": "SI: rear brake 'right foot'"
+   },
+   "verified": true
+  },
+  "layout.side.caliper_front": {
+   "value": "L",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0027/ref21"
+    ],
+    "note": "1VJ-25810-10 CALIPER ASSY (LEFT)"
+   },
+   "verified": true
+  },
+  "layout.side.caliper_rear": {
+   "value": "R",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [
+     "fiche:2KF-EUR87-0028/ref30"
+    ],
+    "note": "with the rear disc"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "layout.side.cam_chain": {
+   "value": "L",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "ptr": [
+     "sd:camshaft/0"
+    ],
+    "note": "SI: camshaft 'Chain drive (left side)'"
+   },
+   "verified": true
+  },
+  "layout.side.chain": {
+   "value": "L",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [
+     "fiche:2KF-EUR87-0028/ref22"
+    ],
+    "note": "photo: chain and sprocket behind the far (left) side; matches ARCHITECTURE.md (chain left)"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "layout.side.clutch_cover": {
+   "value": "R",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [
+     "photo:clutch_cover_centre"
+    ],
+    "note": "round clutch cover on the right"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "layout.side.disc_front": {
+   "value": "L",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0027/ref21",
+     "fiche:2KF-EUR87-0027/ref05"
+    ],
+    "note": "C12: caliper 1VJ-25810-10 is 'CALIPER ASSY (LEFT)'; the disc 43F-25831 name '(RIGHT)' is a 43F carry-over. Photo agrees: disc + red caliper visible only through the spokes on the far (left) side"
+   },
+   "verified": true
+  },
+  "layout.side.disc_rear": {
+   "value": "R",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [
+     "fiche:2KF-EUR87-0029/ref01"
+    ],
+    "note": "photo: rear disc and caliper bracket 2KF-25819 on the near (right) side, opposite the chain"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "layout.side.exhaust": {
+   "value": "R",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [
+     "fiche:2KF-EUR87-0010/ref06",
+     "photo:muffler_outlet"
+    ],
+    "note": "muffler 2KF-14711 high on the right"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "layout.side.generator_cover": {
+   "value": "L",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "sd:camshaft/0"
+    ],
+    "note": "magneto with the cam chain on the left (inferred)"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "layout.side.kickstarter": {
+   "value": "R",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "Yamaha XT kick lever on the right crankcase cover (not stated in the sources read)"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "layout.side.oil_tank": {
+   "value": "R",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "fiche:2KF-EUR87-0020/ref24"
+    ],
+    "note": "oil tank 34L-21750 behind the right side cover"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "layout.side.rear_master_cyl": {
+   "value": "R",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "2KF-SI1",
+    "ptr": [
+     "sd:brakes/1"
+    ],
+    "note": "next to the right-foot pedal"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "layout.side.shift_lever": {
+   "value": "L",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "ptr": [
+     "sd:transmission/1"
+    ],
+    "note": "SI: operation 'left foot'"
+   },
+   "verified": true
+  },
+  "layout.side.sidestand": {
+   "value": "L",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [
+     "fiche:2KF-EUR87-0032/ref13"
+    ],
+    "note": "photo: stand on the far side, bike leaning away"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "layout.side.sprocket_front": {
+   "value": "L",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [
+     "fiche:2KF-EUR87-0015/ref26"
+    ],
+    "note": "with the chain"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "layout.side.sprocket_rear": {
+   "value": "L",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [
+     "fiche:2KF-EUR87-0028/ref10"
+    ],
+    "note": "with the chain"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "rider.footpeg": {
+   "value": [
+    0.47,
+    0.3413,
+    0.2
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:footpeg_end",
+     "sheet:P23",
+     "sd:controls/1"
+    ],
+    "note": "right rider footpeg: end view of the peg below the pivot back-projected on z +0.26 (peg tip), reported at the peg centre z 0.20 (sheet P23 z; mirror z for left); was sheet P23 (0.56, 0.38). Brake pedal top 5-10 mm below the footrest top (SI p.48)"
+   },
+   "tol": [
+    0.025,
+    0.018,
+    0.02
+   ],
+   "verified": false
+  },
+  "rider.grip": {
+   "value": [
+    0.8437,
+    1.149,
+    0.36
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:grip",
+     "sheet:P12"
+    ],
+    "note": "right grip centre on the brochure photo, back-projected on z +0.36 (half of an EST 0.72 m grip span; mirror z); was sheet P12 (0.95, 1.17)"
+   },
+   "tol": [
+    0.019,
+    0.027,
+    0.02
+   ],
+   "verified": false
+  },
+  "rider.grip_end": {
+   "value": [
+    0.8437,
+    1.149,
+    0.41
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "key:rider.grip",
+     "key:vehicle.width"
+    ],
+    "note": "bar end: half of an EST 0.82 m bar 47N-26111 at the grip's x/y; hand-guard tips at z +-0.4425 (OEM width 885)"
+   },
+   "tol": [
+    0.019,
+    0.027,
+    0.015
+   ],
+   "verified": false
+  },
+  "rider.seat_h_point": {
+   "value": [
+    0.451,
+    0.975,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "key:rider.seat_low_point"
+    ],
+    "note": "no source: hip joint ~90 mm above and ~30 mm behind the seat low point (seated rider, typical)"
+   },
+   "tol": [
+    0.04,
+    0.03,
+    0.0
+   ],
+   "verified": false
+  },
+  "rider.seat_low_point": {
+   "value": [
+    0.421,
+    0.885,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "2KF-SI1+PHOTO-BRO88",
+    "ptr": [
+     "sd:general/6",
+     "bro:seat_low",
+     "sheet:P18",
+     "photo:seat_top_lowest_visible"
+    ],
+    "note": "y = OEM seat height (exact; brochure photo gives 0.891); x = middle of the flat lowest stretch of the seat top line on the brochure photo (350-420 px); was mean of sheet P18 0.60 and SG2012 0.529"
+   },
+   "tol": [
+    0.032,
+    0.001,
+    0.0
+   ],
+   "verified": false
+  },
+  "vehicle.com_height": {
+   "value": 0.6,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no source: typical wet enduro single (153 kg, 885 mm seat) centre-of-mass height, bike only"
+   },
+   "tol": 0.05,
+   "verified": false
+  },
+  "vehicle.front_end_x": {
+   "value": 1.788,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived+PHOTO-BRO88",
+    "ptr": [
+     "key:vehicle.wheelbase",
+     "key:wheel.front.radius",
+     "bro:front_fender_tip"
+    ],
+    "note": "front-most point = front tyre (the high front fender ends at x ~1.64, behind the tyre front, on the brochure photo)"
+   },
+   "tol": 0.005,
+   "verified": false,
+   "formula": "wheelbase + R_f"
+  },
+  "vehicle.ground_clearance": {
+   "value": 0.265,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:general/8"
+    ],
+    "note": "skid plate 2KF-W2147 (Fire Red)"
+   },
+   "tol": 0.001,
+   "verified": true
+  },
+  "vehicle.height": {
+   "value": 1.23,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:general/5"
+    ],
+    "note": "top of mirrors/hand guards"
+   },
+   "tol": 0.001,
+   "verified": true
+  },
+  "vehicle.length": {
+   "value": 2.21,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:general/3",
+     "followup:Overall length / width / height / seat height"
+    ],
+    "note": "UK/EUR; 2290 mm for G/D/N/S markets (longer rear fender); brochure MC-XT600-88E confirms 2210"
+   },
+   "tol": 0.001,
+   "verified": true
+  },
+  "vehicle.mass_dry": {
+   "value": 140.0,
+   "unit": "kg",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "BROCHURE-88E",
+    "ptr": [
+     "followup:| Dry weight | 140 | kg | oem-brochure | confirmed",
+     "dim:chassis.weight.dry"
+    ],
+    "note": "MC-XT600-88E spec table; was 'estimated' (motorcyclespecs HTML) in dimensions.json; consistent with wet 153 - ~13 kg fuel+oil"
+   },
+   "tol": 1.0,
+   "verified": true
+  },
+  "vehicle.mass_wet": {
+   "value": 153.0,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:general/9"
+    ],
+    "note": "with oil and full fuel tank (13 L)"
+   },
+   "tol": 0.5,
+   "verified": true
+  },
+  "vehicle.rear_end_x": {
+   "value": -0.422,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived+PHOTO-BRO88",
+    "ptr": [
+     "key:vehicle.front_end_x",
+     "key:vehicle.length",
+     "bro:rear_fender_tip",
+     "sheet:P21"
+    ],
+    "note": "= front_end_x - OEM length 2210: the UK number-plate holder that hangs below and behind the fender tip (-0.371) and runs off the left edge of the brochure image; was the SG2012 fender tip -0.366 with the front fender assumed front-most"
+   },
+   "tol": 0.006,
+   "verified": false,
+   "formula": "front_end_x - length"
+  },
+  "vehicle.seat_height": {
+   "value": 0.885,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:general/6",
+     "followup:Overall length / width / height / seat height"
+    ],
+    "note": "brochure MC-XT600-88E confirms 885"
+   },
+   "tol": 0.001,
+   "verified": true
+  },
+  "vehicle.turning_radius": {
+   "value": 2.2,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:general/10"
+    ]
+   },
+   "tol": 0.001,
+   "verified": true
+  },
+  "vehicle.wheelbase": {
+   "value": 1.44,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:general/7",
+     "dim:chassis.dimensions.wheelbase",
+     "brochure:MC-XT600-88E spec table 1440 (FOLLOWUP 2d)"
+    ]
+   },
+   "tol": 0.001,
+   "verified": true
+  },
+  "vehicle.width": {
+   "value": 0.885,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:general/4",
+     "followup:Overall length / width / height / seat height"
+    ],
+    "note": "set by the hand guards 1LN-26141/42; brochure confirms 885"
+   },
+   "tol": 0.001,
+   "verified": true
+  },
+  "wheel.front.radius": {
+   "value": 0.348,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [],
+    "note": "= tyre.od / 2 (see front_wheel/rear_wheel.json)"
+   },
+   "tol": 0.005,
+   "verified": false
+  },
+  "wheel.rear.radius": {
+   "value": 0.32,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [],
+    "note": "= tyre.od / 2 (see front_wheel/rear_wheel.json)"
+   },
+   "tol": 0.006,
+   "verified": false
+  }
+ }
+}

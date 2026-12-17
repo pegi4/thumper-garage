@@ -1,0 +1,248 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "electrical"
+ },
+ "params": {
+  "electrical.battery": {
+   "value": "GM4A-3B or FB4L-B",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "38/43",
+    "ptr": [
+     "sd:electrical/2"
+    ]
+   },
+   "verified": true
+  },
+  "electrical.battery.capacity": {
+   "value": "12V 4AH",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "38/43",
+    "ptr": [
+     "sd:electrical/3"
+    ]
+   },
+   "verified": true
+  },
+  "electrical.battery.envelope": {
+   "value": {
+    "l": 120,
+    "w": 70,
+    "h": 92
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no source: typical case of a 12V 4Ah GM4A-3B/FB4L-B lead-acid battery"
+   },
+   "tol": 10.0,
+   "verified": false
+  },
+  "electrical.flasher_bulb": {
+   "value": "12V 21W x4",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "38/43",
+    "ptr": [
+     "sd:electrical/7"
+    ]
+   },
+   "verified": true
+  },
+  "electrical.flasher_count": {
+   "value": 4,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "page": "0036",
+    "ptr": [
+     "dim:electrical.flasher_count"
+    ]
+   },
+   "verified": false
+  },
+  "electrical.fuse": {
+   "value": "20 A (2 x 148-82151 in holder 1E2-82150)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "52/57",
+    "ptr": [
+     "sd:electrical/15",
+     "dim:electrical.fuse"
+    ]
+   },
+   "verified": false
+  },
+  "electrical.generator": {
+   "value": "AC magneto 5Y1-50 Nippon Denso, left side; regulator/rectifier SH565-12",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "52/57",
+    "ptr": [
+     "sd:charging/1",
+     "sd:charging/5"
+    ]
+   },
+   "verified": false
+  },
+  "electrical.headlight_bulb": {
+   "value": "12V 60W/55W x1",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "38/43",
+    "ptr": [
+     "sd:electrical/5"
+    ]
+   },
+   "verified": true
+  },
+  "electrical.ignition": {
+   "value": "CDI 2KF-50, coil 2KF-50 (Nippon Denso)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "51/56",
+    "ptr": [
+     "sd:ignition/7"
+    ]
+   },
+   "verified": true
+  },
+  "electrical.meter_bulb": {
+   "value": "12V 3.4W x2",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "38/43",
+    "ptr": [
+     "sd:electrical/9"
+    ]
+   },
+   "verified": true
+  },
+  "electrical.tail_bulb": {
+   "value": "12V 5W/21W x1",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "38/43",
+    "ptr": [
+     "sd:electrical/6"
+    ]
+   },
+   "verified": true
+  },
+  "electrical.uk_parts": {
+   "value": "UK headlight 43F-84303-H0 (lens 51Y-84320-H0), mph speedometer 34L-83570-F1 (fiche 0043)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "page": "0043",
+    "ptr": [
+     "dim:electrical.uk_headlight",
+     "dim:electrical.uk_speedometer"
+    ]
+   },
+   "verified": false
+  },
+  "electrical.wiring_diagram": {
+   "value": "research/xt600/pages/wiring_2KF_1987-89_xt600de.jpg",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "xt600.de-hosted Yamaha 2KF wiring diagram",
+    "ptr": [
+     "INDEX 5.1 #6"
+    ]
+   },
+   "verified": false
+  },
+  "lamp.headlight": {
+   "value": [
+    1.1921,
+    1.0212,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "key:lamp.headlight"
+    ],
+    "note": "= chassis.lamp.headlight"
+   },
+   "tol": [
+    0.015,
+    0.012,
+    0.0
+   ],
+   "verified": false
+  },
+  "lamp.tail": {
+   "value": [
+    -0.3018,
+    0.8936,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "key:lamp.tail"
+    ],
+    "note": "= chassis.lamp.tail"
+   },
+   "tol": [
+    0.012,
+    0.012,
+    0.0
+   ],
+   "verified": false
+  }
+ }
+}

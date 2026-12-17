@@ -1,0 +1,180 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "triple_clamp",
+  "title": "Steering stem, triple clamps, handlebar holders",
+  "fiche": [
+   "FIG.524A",
+   "FIG.462A"
+  ],
+  "units": "mm unless stated",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "chassis.clamp_offset.mm": {
+   "value": 27.1,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.fork_offset_total.derived",
+     "dim:tyres.front.overall_diameter",
+     "dim:chassis.caster",
+     "dim:chassis.trail",
+     "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+     "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+     "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)"
+    ]
+   },
+   "tol": 15.0,
+   "verified": false,
+   "note": "= chassis.clamp_offset; the split total offset 69.1 = clamp + lead is the largest front-end uncertainty"
+  },
+  "stem.length_clamp_to_clamp": {
+   "value": 170.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "note": "top of upper clamp to bottom of lower clamp along the axis (E)",
+    "ids": []
+   },
+   "tol": 30.0,
+   "verified": false
+  },
+  "stem.head_washer.id": {
+   "value": 24.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "438",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.524A STEERING STEM ref 9 'WASHER,STEM HEAD (24.5X34X1.6)', archive.org all-manuals PDF p.438",
+    "ids": [
+     "dim:cat.524A.9.washer_stem_head.id"
+    ]
+   },
+   "verified": true,
+   "note": "stem top thread ~24 mm (derived)"
+  },
+  "stem.head_washer.od": {
+   "value": 34.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "438",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.524A STEERING STEM ref 9 'WASHER,STEM HEAD (24.5X34X1.6)', archive.org all-manuals PDF p.438",
+    "ids": [
+     "dim:cat.524A.9.washer_stem_head.od"
+    ]
+   },
+   "verified": true
+  },
+  "stem.head_washer.thk": {
+   "value": 1.6,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "438",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.524A STEERING STEM ref 9 'WASHER,STEM HEAD (24.5X34X1.6)', archive.org all-manuals PDF p.438",
+    "ids": [
+     "dim:cat.524A.9.washer_stem_head.thickness_or_length"
+    ]
+   },
+   "verified": true
+  },
+  "stem.bearing.bore": {
+   "value": 30,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PC-M1",
+    "note": "BEARING 09265-30035 x2: Suzuki 0926x-NN### part numbers carry the bore in NN (cf. 09263-20071 = 20x27x23.5, 09263-22017 = 22x29x30). Pattern inference, OD/width unknown",
+    "ids": []
+   },
+   "verified": false,
+   "partNo": "09265-30035 x2"
+  },
+  "stem.head_nut.torque": {
+   "value": 90,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Steering stem head nut",
+    "ids": [
+     "sd:tightening_torque_chassis/6"
+    ]
+   },
+   "verified": true
+  },
+  "clamp.upper_bolt.torque": {
+   "value": 29,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Front fork upper clamp bolt",
+    "ids": [
+     "sd:tightening_torque_chassis/4"
+    ]
+   },
+   "verified": true
+  },
+  "clamp.lower_bolt.torque": {
+   "value": 26,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Front fork lower clamp bolt",
+    "ids": [
+     "sd:tightening_torque_chassis/3"
+    ]
+   },
+   "verified": true
+  },
+  "handlebar.holder.torque": {
+   "value": 23,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Handlebar clamp bolt",
+    "ids": [
+     "sd:tightening_torque_chassis/8"
+    ]
+   },
+   "verified": true,
+   "note": "holders 56211-29320-291 / 56221-14330-291 rubber-mounted (dampers 56241-14A00)"
+  },
+  "handlebar.dia": {
+   "value": 22.2,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "7/8 in steel bar assumed (sheet E); 56110-32E00-291",
+    "ids": []
+   },
+   "tol": 0.5,
+   "verified": false,
+   "partNo": "56110-32E00-291"
+  }
+ }
+}

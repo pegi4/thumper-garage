@@ -1,0 +1,373 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "drivetrain",
+  "title": "Final drive: sprockets, chain, chain line",
+  "fiche": [
+   "FIG.206A",
+   "FIG.550A",
+   "FIG.541A"
+  ],
+  "units": "mm unless stated",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "drive.sprocket.front.teeth": {
+   "value": 15.0,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 parts catalogue FIG.206A ref 32 SPROCKET,ENGINE (NT:15), PDF p.409",
+    "ids": [
+     "dim:drivetrain.front_sprocket.teeth"
+    ]
+   },
+   "verified": true,
+   "partNo": "27511-31D00"
+  },
+  "drive.sprocket.rear.teeth": {
+   "value": 42.0,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 parts catalogue FIG.550A ref 12 SPROCKET,REAR (NT:42), PDF p.444",
+    "ids": [
+     "dim:drivetrain.rear_sprocket.teeth"
+    ]
+   },
+   "verified": true,
+   "partNo": "64511-32E00",
+   "appliesTo": "E-03/28/33 (USA, Canada, California); 41T other markets 1996-2008"
+  },
+  "drive.final_ratio": {
+   "value": 2.8,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31; others 41/15 = 2.733",
+    "ids": [
+     "dim:drivetrain.final_reduction"
+    ]
+   },
+   "verified": true,
+   "formula": "42/15"
+  },
+  "drive.chain.pitch": {
+   "value": 15.875,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "ISO/ANSI 525 standard pitch = 0.625 in",
+    "ids": [
+     "dim:drivetrain.chain.pitch"
+    ]
+   },
+   "verified": true,
+   "formula": "525 = 5/8 in pitch"
+  },
+  "drive.chain.links": {
+   "value": 110.0,
+   "unit": "links",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31 / 11-6",
+    "ids": [
+     "dim:drivetrain.chain.links"
+    ]
+   },
+   "verified": true,
+   "partNo": "27600-32C90-110"
+  },
+  "drive.chain.inner_width": {
+   "value": 7.94,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "ANSI 525 standard inner width 0.3125 in",
+    "ids": [
+     "dim:drivetrain.chain.inner_width"
+    ]
+   },
+   "verified": true,
+   "formula": "525 = 5/16 in"
+  },
+  "drive.chain.roller_dia": {
+   "value": 10.16,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-DID",
+    "url": "https://fortnine.ca/en/did-525-standard-roller-chain",
+    "note": "D.I.D 525 standard chain listing; V9/V11 O-ring chains share roller size (assumption)",
+    "ids": [
+     "dim:drivetrain.chain.roller_dia"
+    ]
+   },
+   "verified": false
+  },
+  "drive.chain.type": {
+   "value": "DID 525V11 (2020 US); 525V9/V8 earlier (O-ring)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "note": "Suzuki DR650S owner's manual (2020 US); local copy raw/manua-ls-dr650s-2020-owners (manua.ls manual archive); spec page: D.I.D.525V11, 110 links",
+    "ids": [
+     "dim:drivetrain.chain.type_2020"
+    ]
+   },
+   "verified": true
+  },
+  "drive.chain.slack": {
+   "value": 37.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31",
+    "ids": [
+     "dim:drivetrain.chain.slack"
+    ]
+   },
+   "verified": true,
+   "min": 30.0,
+   "max": 45.0
+  },
+  "drive.sprocket.front.pitch_dia": {
+   "value": 76.35,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "N=15, p=15.875 mm",
+    "ids": [
+     "dim:drivetrain.front_sprocket.pitch_diameter"
+    ]
+   },
+   "verified": true,
+   "formula": "p / sin(180/15)"
+  },
+  "drive.sprocket.rear.pitch_dia": {
+   "value": 212.43,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "N=42, p=15.875 mm",
+    "ids": [
+     "dim:drivetrain.rear_sprocket.pitch_diameter"
+    ]
+   },
+   "verified": true,
+   "formula": "p / sin(180/42)"
+  },
+  "drive.sprocket.front.od": {
+   "value": 84.2,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "N=15; standard approximation",
+    "ids": [
+     "dim:drivetrain.front_sprocket.outside_diameter_approx"
+    ]
+   },
+   "verified": false
+  },
+  "drive.sprocket.rear.od": {
+   "value": 221.4,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "N=42; standard approximation",
+    "ids": [
+     "dim:drivetrain.rear_sprocket.outside_diameter_approx"
+    ]
+   },
+   "verified": false
+  },
+  "drive.sprocket.rear.centre_bore": {
+   "value": 136.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-JT",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR1791",
+    "note": "JT diagram JTR1791.png; fits DR650SE 96-26 (41/42T)",
+    "ids": [
+     "dim:drivetrain.rear_sprocket.centre_bore"
+    ]
+   },
+   "verified": true
+  },
+  "drive.sprocket.rear.bolt_pcd": {
+   "value": 156.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-JT",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR1791",
+    "note": "JT diagram",
+    "ids": [
+     "dim:drivetrain.rear_sprocket.pcd"
+    ]
+   },
+   "verified": true
+  },
+  "drive.sprocket.rear.bolts": {
+   "value": 6.0,
+   "unit": "count",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-JT",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR1791",
+    "note": "JT diagram; matches catalogue FIG.550A BOLT (8X30.5) x6",
+    "ids": [
+     "dim:drivetrain.rear_sprocket.bolt_holes"
+    ]
+   },
+   "verified": true,
+   "note": "bolt 8x30.5 x6, nut 27 N.m"
+  },
+  "drive.sprocket.rear.bolt_hole": {
+   "value": 8.5,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-JT",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR1791",
+    "note": "JT diagram",
+    "ids": [
+     "dim:drivetrain.rear_sprocket.bolt_hole_dia"
+    ]
+   },
+   "verified": true
+  },
+  "drive.sprocket.front.spline_major": {
+   "value": 25.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-JT",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1448",
+    "note": "JT diagram JTF1448.png (raw/jtsprockets/JTF1448_diagram.png); fits DR650SE 96-26",
+    "ids": [
+     "dim:drivetrain.front_sprocket.spline_major_dia"
+    ]
+   },
+   "verified": true
+  },
+  "drive.sprocket.front.spline_minor": {
+   "value": 21.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-JT",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1448",
+    "note": "JT diagram",
+    "ids": [
+     "dim:drivetrain.front_sprocket.spline_minor_dia"
+    ]
+   },
+   "verified": true
+  },
+  "drive.sprocket.front.thk": {
+   "value": 10.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-JT",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1448",
+    "note": "JT diagram side view \"10.0 mm\"",
+    "ids": [
+     "dim:drivetrain.front_sprocket.thickness"
+    ]
+   },
+   "verified": true
+  },
+  "drive.countershaft_to_axle": {
+   "value": 642.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:drivetrain.chain.links",
+     "dim:drivetrain.chain.pitch",
+     "dim:drivetrain.front_sprocket.teeth",
+     "dim:drivetrain.rear_sprocket.teeth",
+     "dim:drivetrain.chain.slack",
+     "dim:geometry.chain.centre_distance.derived"
+    ]
+   },
+   "tol": 5.0,
+   "verified": true,
+   "note": "= chassis drive.countershaft_to_axle (mid slack)"
+  },
+  "drive.countershaft_to_axle_taut": {
+   "value": 642.7,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:drivetrain.chain.links",
+     "dim:drivetrain.chain.pitch",
+     "dim:drivetrain.front_sprocket.teeth",
+     "dim:drivetrain.rear_sprocket.teeth",
+     "dim:drivetrain.chain.slack",
+     "dim:geometry.chain.centre_distance.derived"
+    ]
+   },
+   "verified": true,
+   "formula": "exact open-belt solution, zero slack"
+  },
+  "drive.chain_line_z_mm": {
+   "value": -80.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": []
+   },
+   "tol": 15.0,
+   "verified": false
+  },
+  "drive.sprocket.front.bolt.torque": {
+   "value": 6,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-25 (pdf 226)",
+    "item": "Engine sprocket bolt",
+    "ids": [
+     "sd:tightening_torque_engine/20"
+    ]
+   },
+   "verified": true
+  }
+ }
+}

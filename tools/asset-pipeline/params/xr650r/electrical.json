@@ -1,0 +1,169 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "electrical",
+ "title": "Lighting, ignition, charging (step 13)",
+ "fiche": "E-11, F-1-1, F-2-1, F-23-1, F-24-1, F-25-1",
+ "count": 10,
+ "params": {
+  "electrical.ignition": {
+   "value": "CDI, electronic advance; no battery (AC lighting)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#electrical.ignition",
+    "page": "1-5"
+   },
+   "verified": false
+  },
+  "electrical.headlight": {
+   "value": "12V 35W",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#electrical.headlight_bulb_us",
+    "page": "162"
+   },
+   "verified": true,
+   "alt": [
+    {
+     "value": "12V 35/35W",
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#electrical.headlight_bulb",
+      "page": "1-11"
+     }
+    }
+   ]
+  },
+  "electrical.tail": {
+   "value": "12V 3.4W",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#electrical.tail_bulb_us",
+    "page": "162"
+   },
+   "verified": true,
+   "alt": [
+    {
+     "value": "12V 21/5W",
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#electrical.tail_bulb",
+      "page": "1-11"
+     }
+    }
+   ]
+  },
+  "electrical.turn_signals": {
+   "value": "12V 21W x4",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#electrical.turn_bulb",
+    "page": "1-11"
+   },
+   "verified": true,
+   "partNo": "34908-634-611",
+   "appliesTo": "DK/U"
+  },
+  "electrical.meter_bulb": {
+   "value": "12V 3.4W",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#electrical.meter_bulb",
+    "page": "1-11"
+   },
+   "verified": true,
+   "appliesTo": "ED/DK/U"
+  },
+  "electrical.alternator_output": {
+   "value": 0.074,
+   "unit": "kW",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#electrical.alternator_output_us",
+    "page": "162"
+   },
+   "verified": true
+  },
+  "electrical.regulated_voltage": {
+   "value": 14.0,
+   "unit": "V",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#electrical.regulated_voltage",
+    "page": "1-11"
+   },
+   "verified": true,
+   "min": 13.5,
+   "max": 14.5
+  },
+  "electrical.battery": {
+   "value": "none (no battery; AC lighting + DC circuit via regulator/rectifier and condenser on ED/DK/U per wiring diagram)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.electrical[25]",
+    "item": "Battery",
+    "page": "18 (wiring)"
+   },
+   "verified": false
+  },
+  "electrical.horn": {
+   "value": "38120-MBN-652 (LOW)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#electrical.horn",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/wire-harness-dk-ed-u"
+   },
+   "verified": false,
+   "appliesTo": "ED/DK/U"
+  },
+  "electrical.spark_plug_gap": {
+   "value": 1.05,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.spark_plug.gap",
+    "page": "1-11"
+   },
+   "verified": true,
+   "min": 1.0,
+   "max": 1.1
+  }
+ },
+ "gaps": [
+  "lamp housing dimensions",
+  "harness routing (SM 1-20..1-22 figures)"
+ ]
+}

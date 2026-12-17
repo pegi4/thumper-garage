@@ -1,0 +1,170 @@
+{
+ "bike": "xr650l",
+ "assembly": "controls",
+ "planStep": 13,
+ "fiche": [
+  "F 03",
+  "F 04",
+  "F 05",
+  "F 11",
+  "F 19",
+  "F 20",
+  "F 21"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "controls.clutch_lever.free_play": {
+   "value": 15.0,
+   "min": 10.0,
+   "max": 20.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#clutch[1]",
+    "item": "Clutch lever free play",
+    "page": "1-10 (pdf p.16)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "controls.throttle.free_play": {
+   "value": 4.0,
+   "min": 2.0,
+   "max": 6.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#fuel_system[13]",
+    "item": "Throttle grip free play",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "controls.brake_lever.pivot.torque": {
+   "value": 6,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[88]",
+    "item": "Frame: Brake lever pivot nut/bolt",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 2; thread dia 6 mm 6 mm"
+  },
+  "controls.front_master.holder_bolt.torque": {
+   "value": 12,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[89]",
+    "item": "Frame: Front master cylinder holder bolt",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 2; thread dia 6 mm"
+  },
+  "controls.shift_pedal.pinch_bolt.torque": {
+   "value": 12,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[35]",
+    "item": "Engine: Gearshift pedal pinch bolt",
+    "page": "1-14/1-15 (pdf p.20-21)"
+   },
+   "verified": true,
+   "note": "qty 1; thread dia 6 mm; ALOC bolt, do not reuse"
+  },
+  "controls.footpeg_bracket.torque": {
+   "value": 65,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[46]",
+    "item": "Frame: Footpeg bracket (right) bolt",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 10 mm; ALOC 10 mm ALOC"
+  },
+  "controls.footpeg_bracket_bolt": {
+   "value": [
+    10,
+    45
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F20.90211-KF0-770",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 20 STEP; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2020.html",
+    "partNo": "90211-KF0-770"
+   },
+   "verified": true
+  },
+  "controls.brake_pedal.tip": {
+   "value": [
+    0.656,
+    0.392,
+    0.17
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Rear brake pedal tip (right), drawn in front of the footpeg; z estimated."
+   },
+   "verified": false
+  },
+  "controls.side_stand.pivot": {
+   "value": [
+    0.47,
+    0.38,
+    -0.1
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "MODELING-SHEET 3.4 (left side stand pivot)."
+   },
+   "verified": false
+  },
+  "controls.side_stand.foot": {
+   "value": [
+    0.57,
+    0.0,
+    -0.1
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "MODELING-SHEET 3.4 (stand foot, extended)."
+   },
+   "verified": false
+  }
+ },
+ "gaps": [
+  {
+   "key": "controls.levers.geometry",
+   "note": "Lever lengths/shapes from fiche F 03-F 05 + photos."
+  }
+ ]
+}

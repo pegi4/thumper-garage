@@ -1,0 +1,248 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "bodywork",
+  "title": "Bodywork envelopes (photo-scaled side view)",
+  "fiche": [
+   "FIG.420A",
+   "FIG.445A",
+   "FIG.451A",
+   "FIG.474A",
+   "FIG.505A"
+  ],
+  "units": "m",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "bodywork.tank_cap_top": {
+   "value": [
+    0.826,
+    1.067,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.tank_cap_top.estimated"
+    ]
+   },
+   "tol": 0.015,
+   "verified": false
+  },
+  "bodywork.tank.span_x": {
+   "value": [
+    0.77,
+    1.05
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "note": "E-photo",
+    "ids": []
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "bodywork.seat.rear_top": {
+   "value": [
+    0.05,
+    0.94,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "note": "shifted -0.02 for topped-out photo bike",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(165,141)"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "bodywork.seat.front_top": {
+   "value": [
+    0.771,
+    1.02,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "note": "seat front / tank join, shifted -0.02",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(362,120)"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "bodywork.seat.low_point": {
+   "value": [
+    0.507,
+    0.885,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.seat_lowest_point.photo",
+     "dim:vehicle.seat_height"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "bodywork.seat.width": {
+   "value": 0.24,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "not documented; fit to rear ortho",
+    "ids": []
+   },
+   "tol": 0.04,
+   "verified": false
+  },
+  "bodywork.headlamp_housing.top": {
+   "value": [
+    1.082,
+    1.21,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(447, 74)"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "bodywork.headlamp_housing.front": {
+   "value": [
+    1.264,
+    1.09,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(497, 107)"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "bodywork.front_fender.tip": {
+   "value": [
+    1.696,
+    0.788,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(615, 190)"
+    ]
+   },
+   "tol": 0.015,
+   "verified": false
+  },
+  "bodywork.rear_fender.tip": {
+   "value": [
+    -0.407,
+    0.873,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(40, 165)"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "bodywork.mirror.top": {
+   "value": [
+    0.946,
+    1.382,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(410, 27)"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "bodywork.front_extreme_x": {
+   "value": 1.8393,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:vehicle.wheelbase",
+     "dim:tyres.front.overall_diameter",
+     "dim:tyres.rear.overall_diameter"
+    ]
+   },
+   "verified": true,
+   "formula": "front axle x + front tyre radius (photo 1.838)"
+  },
+  "bodywork.rear_extreme_x": {
+   "value": -0.4157,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:vehicle.overall_length.us",
+     "dim:vehicle.wheelbase",
+     "dim:tyres.front.overall_diameter",
+     "dim:tyres.rear.overall_diameter"
+    ]
+   },
+   "verified": true,
+   "formula": "front extreme - overall length 2.255 (licence-plate bracket, US); long fender: -0.506"
+  },
+  "bodywork.side_cover.panel": {
+   "value": "COVER,FRAME RH/LH 47111/47211-32E10 (-019 black / -30H white)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "FIG.445A",
+    "ids": []
+   },
+   "verified": true
+  }
+ }
+}

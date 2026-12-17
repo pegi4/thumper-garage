@@ -1,0 +1,230 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "exhaust"
+ },
+ "params": {
+  "exhaust.header.od": {
+   "value": 38.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "sheet:4 exhaust",
+     "owner:primary OD 35 mm, primary ID 32 mm, outlet OD 42 mm"
+    ],
+    "note": "MODELING-SHEET: 2 x 38 mm EST (not documented); no stock-pipe tape found (OWNER-MEASUREMENTS 'Header'); a stainless replacement for all XT600 is 35 OD primary / 42 OD outlet (motogadgets, not the Yamaha part)"
+   },
+   "tol": 5.0,
+   "verified": false
+  },
+  "exhaust.header_front_bend": {
+   "value": [
+    0.9416,
+    0.5357,
+    0.05
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:header_front_bend",
+     "photo:header_front_bend"
+    ],
+    "note": "front-most bend of the downpipes (louvred shield) on the brochure photo, z +0.05 (near pipe)"
+   },
+   "tol": [
+    0.02,
+    0.02,
+    0.03
+   ],
+   "verified": false
+  },
+  "exhaust.joint_clamp": {
+   "value": {
+    "thread": "M8x1.25",
+    "torque_Nm": 20.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "45/50",
+    "ptr": [
+     "sd:torque_engine/35"
+    ]
+   },
+   "verified": false
+  },
+  "exhaust.link_pipe.od": {
+   "value": 45.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "sheet:4 exhaust"
+    ],
+    "note": "MODELING-SHEET: 45 mm EST"
+   },
+   "tol": 6.0,
+   "verified": false
+  },
+  "exhaust.muffler.od": {
+   "value": 110.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [],
+    "note": "no source: photo proportions of the round muffler body"
+   },
+   "tol": 20.0,
+   "verified": false
+  },
+  "exhaust.muffler_mount": {
+   "value": {
+    "thread": "M8x1.25",
+    "torque_Nm": 40.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "45/50",
+    "ptr": [
+     "sd:torque_engine/36"
+    ]
+   },
+   "verified": false
+  },
+  "exhaust.outlet": {
+   "value": [
+    -0.2407,
+    0.7787,
+    0.12
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "key:exhaust.outlet"
+    ],
+    "note": "= chassis.exhaust.outlet"
+   },
+   "tol": [
+    0.022,
+    0.012,
+    0.03
+   ],
+   "verified": false
+  },
+  "exhaust.port_centre": {
+   "value": [
+    0.8568,
+    0.6973,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "key:engine.crank_centre",
+     "key:engine.cyl_tilt_deg"
+    ],
+    "note": "crank + 0.27 m along the cylinder axis + 0.06 m forward (EST head geometry)"
+   },
+   "tol": [
+    0.05,
+    0.05,
+    0.0
+   ],
+   "verified": false,
+   "note": "two ports at z ~ +-0.025 (EST)"
+  },
+  "exhaust.port_flange_nut": {
+   "value": {
+    "thread": "M6x1.0",
+    "torque_Nm": 10.0,
+    "qty": 4
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "45/50",
+    "ptr": [
+     "sd:torque_engine/32"
+    ]
+   },
+   "verified": false
+  },
+  "exhaust.ports": {
+   "value": 2,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0010/ref22"
+    ],
+    "note": "2 port gaskets 5Y1-14613, 4 M6 flange nuts"
+   },
+   "verified": true
+  },
+  "exhaust.side": {
+   "value": "R",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [
+     "key:layout.side.exhaust"
+    ]
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "exhaust.topology": {
+   "value": "twin-port head, two downpipes (header 43F-14611) looping forward/down, merging, running back on the RIGHT to a high muffler 2KF-14711 under the side cover; outlet pipe 2KF-14752",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0010/ref01",
+     "fiche:2KF-EUR87-0010/ref06",
+     "fiche:2KF-EUR87-0010/ref11",
+     "fiche:2KF-EUR87-0010/ref22"
+    ]
+   },
+   "verified": true
+  }
+ }
+}

@@ -1,0 +1,1722 @@
+{
+ "bike": "xr650l",
+ "assembly": "engine_internals",
+ "planStep": 8,
+ "fiche": [
+  "E 02",
+  "E 03",
+  "E 04",
+  "E 05",
+  "E 07",
+  "E 08",
+  "E 10",
+  "E 11",
+  "E 12",
+  "E 14",
+  "E 15",
+  "E 16",
+  "E 17"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "engine.bore": {
+   "value": 100.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.bore",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.stroke": {
+   "value": 82.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.stroke",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "Follow-up 2026-12-16 cross-checks agree: Wiseco 2003 (XR650L 1996-98, 100 x 82) and Woessner 2022 (82.00)."
+  },
+  "engine.displacement": {
+   "value": 644,
+   "unit": "cm3",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.displacement",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.compression_ratio": {
+   "value": 8.3,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.compression_ratio",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.cylinder.id": {
+   "value": 100.005,
+   "min": 100.0,
+   "max": 100.01,
+   "limit": 100.12,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_piston[3]",
+    "item": "Cylinder I.D.",
+    "page": "1-8 (pdf p.14)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.piston.od": {
+   "value": 99.97,
+   "min": 99.96,
+   "max": 99.98,
+   "limit": 99.85,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_piston[8]",
+    "item": "Piston O.D.",
+    "page": "1-8 (pdf p.14)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "measured 25 mm from the skirt bottom"
+  },
+  "engine.piston.pin_bore": {
+   "value": 24.005,
+   "min": 24.002,
+   "max": 24.008,
+   "limit": 24.03,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_piston[10]",
+    "item": "Piston pin hole I.D.",
+    "page": "1-8 (pdf p.14)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.piston.pin_od": {
+   "value": 23.994,
+   "min": 23.992,
+   "max": 23.996,
+   "limit": 23.96,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_piston[12]",
+    "item": "Piston pin O.D.",
+    "page": "1-8 (pdf p.14)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.piston.pin_length": {
+   "value": 63.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "WISECO",
+    "ref": "dimensions.json#engine.piston.wiseco_pin",
+    "note": "pin 24 mm x 2.5 in long x 4.0 mm wall (listing for 4562M10100; same pin family) - dia x length x wall",
+    "url": "https://powersportjunkies.com/wiseco-piston-kit-101-00-mm-honda-4562m10100"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "sourceTag": "aftermarket-spec",
+   "tol": 2.0,
+   "note": "Value [24, 63.5, 4.0] = pin OD x length x wall from a Wiseco listing (unverified); length 63.5 used as estimate.",
+   "printed": [
+    24,
+    63.5,
+    4.0
+   ]
+  },
+  "engine.conrod.small_end_id": {
+   "value": 24.0305,
+   "min": 24.02,
+   "max": 24.041,
+   "limit": 24.07,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#crankshaft_conrod[1]",
+    "item": "Connecting rod small end I.D.",
+    "page": "1-8 (pdf p.14)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.rod_cc": {
+   "value": 132.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "PROX-WB",
+    "ref": "dimensions.json#engine.conrod.c2c",
+    "note": "ProX complete rod kit XR650L/NX650/FMX650/SLR650; also 2bros-mx.com listing",
+    "url": "http://web.archive.org/web/20240916032300/https://www.pro-x.com/product/engine/bottom-end/connecting-rod-kit/prox-complete-connecting-rod-kit-30/",
+    "superseded_url": "https://oro2u.com/connecting-rod-xr650l-nx650-prox-03-1660"
+   },
+   "verified": true,
+   "verification": "merge-xr650l 2026-12-16: re-read on PROX-WB + PE-0923 (follow-up verdict confirmed)",
+   "note": "Follow-up 2026-12-16: read on two readable pages of the same ProX 03.1660 kit (PROX-WB Wayback 2024-09-16 and PE-0923 Parts Europe 0923-0241); internal check 132 - 45/2 - 24/2 = 97.5 = published shaft length. One maker only; OEM crank 13000-MN9-000 is shared with the NX650 (same rod). C6 override to estimated +/-3 lifted."
+  },
+  "engine.conrod.eye_width": {
+   "value": 23.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "PROX-WB",
+    "ref": "dimensions.json#engine.conrod.end_width",
+    "note": "23.00 mm",
+    "url": "http://web.archive.org/web/20240916032300/https://www.pro-x.com/product/engine/bottom-end/connecting-rod-kit/prox-complete-connecting-rod-kit-30/",
+    "superseded_url": "https://oro2u.com/connecting-rod-xr650l-nx650-prox-03-1660"
+   },
+   "verified": true,
+   "verification": "merge-xr650l 2026-12-16: re-read on PROX-WB + PE-0923 (follow-up verdict confirmed)",
+   "note": "Both eyes 23.00 wide (PROX-WB, PE-0923). C6 override lifted."
+  },
+  "engine.conrod.small_end_bore_am": {
+   "value": 24.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "PROX-WB",
+    "ref": "dimensions.json#engine.conrod.small_end_bore",
+    "url": "http://web.archive.org/web/20240916032300/https://www.pro-x.com/product/engine/bottom-end/connecting-rod-kit/prox-complete-connecting-rod-kit-30/"
+   },
+   "verified": true,
+   "verification": "verify-xr650l 2026-12-16 - could not re-confirm: re-fetch HTTP 403; value kept as unconfirmed aftermarket data",
+   "note": "ProX pin-end bore 24.00 (PROX-WB, PE-0923); OEM small-end ID is engine.conrod.small_end_id, pin OD 23.994."
+  },
+  "engine.conrod.big_end_bore": {
+   "value": 45.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "PROX-WB",
+    "note": "Rod big-end eye bore (houses the needle cage) - NOT the crankpin diameter.",
+    "url": "http://web.archive.org/web/20240916032300/https://www.pro-x.com/product/engine/bottom-end/connecting-rod-kit/prox-complete-connecting-rod-kit-30/",
+    "verdict": "confirmed"
+   },
+   "verified": true
+  },
+  "engine.conrod.length_overall": {
+   "value": 179.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "PROX-WB",
+    "note": "Rod overall length (eye edge to eye edge).",
+    "url": "http://web.archive.org/web/20240916032300/https://www.pro-x.com/product/engine/bottom-end/connecting-rod-kit/prox-complete-connecting-rod-kit-30/",
+    "verdict": "confirmed"
+   },
+   "verified": true
+  },
+  "engine.conrod.shaft_length": {
+   "value": 97.5,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "PROX-WB",
+    "note": "Shank length between the eyes (= 132 - 45/2 - 24/2).",
+    "url": "http://web.archive.org/web/20240916032300/https://www.pro-x.com/product/engine/bottom-end/connecting-rod-kit/prox-complete-connecting-rod-kit-30/",
+    "verdict": "confirmed"
+   },
+   "verified": true
+  },
+  "engine.crank.crankpin": {
+   "value": [
+    36,
+    71.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PROX",
+    "ref": "dimensions.json#engine.crank.crankpin",
+    "note": "big end pin 36 x 71.00 mm",
+    "url": "https://oro2u.com/connecting-rod-xr650l-nx650-prox-03-1660"
+   },
+   "verified": false,
+   "verification": "verify-xr650l 2026-12-16 - could not re-confirm: re-fetch HTTP 403; value kept as unconfirmed aftermarket data",
+   "sourceTag": "aftermarket-spec",
+   "tol": 1.0,
+   "note": "[dia, length] ProX kit, unconfirmed. Follow-up 2026-12-16: the readable ProX pages give the big-end BORE 45 (rod eye), not the pin, so Ø36 stays unconfirmed; the owner-measurement pass saw \"big-end pin 36 x 71\" in a ProX table only as a search extract (\"only an indication\")."
+  },
+  "engine.piston.compression_height": {
+   "value": 29.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "WOESSNER",
+    "note": "Pin centre to crown, Woessner 8564D200 (XR 650 L 1993-2021, 8.3:1 = OEM ratio, flat top). Aftermarket piston: OEM may differ slightly (tol +/-1).",
+    "url": "https://www.woessner-kolben.de/fileadmin/Downloads/Wossner005-Powersports-Catalogue-2022-v1-3-14-10-2024-.pdf",
+    "verdict": "confirmed (medium)"
+   },
+   "verified": true,
+   "tol": 1.0
+  },
+  "engine.crank.throw": {
+   "value": 41.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.crank.crankpin_throw",
+    "note": "stroke/2",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "stroke / 2"
+  },
+  "engine.pin_height_tdc": {
+   "value": 173.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "rod_cc + stroke/2 (wrist-pin distance from crank centre at TDC)",
+   "inputs": [
+    "engine.rod_cc",
+    "engine.stroke"
+   ],
+   "verified": true
+  },
+  "engine.piston.crown_height_tdc": {
+   "value": 202.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "pin_height_tdc + compression_height (crown distance from crank centre at TDC, along the cylinder axis)",
+   "inputs": [
+    "engine.pin_height_tdc",
+    "engine.piston.compression_height"
+   ],
+   "verified": true,
+   "tol": 1.0
+  },
+  "engine.conrod.big_end_side_clearance": {
+   "value": 0.25,
+   "min": 0.05,
+   "max": 0.45,
+   "limit": 0.6,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#crankshaft_conrod[2]",
+    "item": "Big end side clearance",
+    "page": "1-8 (pdf p.14)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.conrod.big_end_radial_clearance": {
+   "value": 0.012,
+   "min": 0.006,
+   "max": 0.018,
+   "limit": 0.05,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#crankshaft_conrod[3]",
+    "item": "Big end radial clearance",
+    "page": "1-8 (pdf p.14)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.crank.type": {
+   "value": "Assembled (pressed) type, 2 main journals (ball bearings)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#crankshaft_conrod[0]",
+    "item": "Crankshaft type",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true
+  },
+  "engine.crank.main_bearings": {
+   "value": "2 radial ball bearings (91001-MN9-003, 91002-MN9-003)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "ref": "service-data.json#crankshaft_conrod[6]",
+    "item": "Main bearings",
+    "page": "E 14 refs 8,9"
+   },
+   "verified": true
+  },
+  "engine.balancer": {
+   "value": "single gear-driven balancer shaft with scissor (outer/inner driven gear + spring)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#crankshaft_conrod[5]",
+    "item": "Balancer",
+    "page": "10-12 (pdf p.115)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.valve.in.head_dia": {
+   "value": 36.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "KPMI",
+    "ref": "dimensions.json#engine.valve.in_head_dia",
+    "note": "36.00 mm head, 6.6 mm stem, 23deg tulip; fits 1993-2013 XR650L (lutzkasgarage.com/products/kw-30-3003)",
+    "url": "https://www.powersportsuperstore.com/products/kibblewhite-precision-machine-30-3003-black-diamond-intake-valve"
+   },
+   "verified": false,
+   "verification": "verify-xr650l 2026-12-16 - could not re-confirm: re-fetch page loaded but spec block not present in fetched text; value kept as unconfirmed aftermarket data",
+   "sourceTag": "aftermarket-spec",
+   "tol": 1.0,
+   "note": "C6: Kibblewhite 30-3003 replacement for the stock head (verified:false). Seat cutter 40 mm (SM93 1-17) bounds it. Follow-up 2026-12-16 (VALVE-AM2): Rams Head KPMI kit 30-33490 lists 36.00 as stock size and Ferrea F0137 lists 36 mm as the XR650L 1993-99 stock-size intake (independent maker). Links only, not archived -> kept estimated."
+  },
+  "engine.valve.ex.head_dia": {
+   "value": 31.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "KPMI",
+    "ref": "dimensions.json#engine.valve.ex_head_dia",
+    "note": "31.00 mm (1.220 in); also jj-motorsports.com/kibblewhite-exhaust-valve-30-3004",
+    "url": "https://www.lutzkasgarage.com/products/kw-30-3004"
+   },
+   "verified": false,
+   "verification": "verify-xr650l 2026-12-16 - could not re-confirm: re-fetch HTTP 429; value kept as unconfirmed aftermarket data",
+   "sourceTag": "aftermarket-spec",
+   "tol": 1.0,
+   "note": "C6: Kibblewhite 30-3004 (verified:false). Seat cutter 35 mm bounds it. Follow-up 2026-12-16: Rams Head KPMI kit 30-33490 lists 31.00 as stock size (same maker, not archived) -> kept estimated."
+  },
+  "engine.valve.in.stem_od": {
+   "value": 6.5825,
+   "min": 6.575,
+   "max": 6.59,
+   "limit": 6.56,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[11]",
+    "item": "Valve stem O.D. IN",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "engine.valve.ex.stem_od": {
+   "value": 6.57,
+   "min": 6.565,
+   "max": 6.575,
+   "limit": 6.55,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[12]",
+    "item": "Valve stem O.D. EX",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "engine.valve.guide_id": {
+   "value": 6.6075,
+   "min": 6.6,
+   "max": 6.615,
+   "limit": 6.63,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[13]",
+    "item": "Valve guide I.D. IN",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "engine.valve.guide_od": {
+   "value": 12.08,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "KPMI",
+    "ref": "service-data.json#cylinder_head_valves[34]",
+    "item": "Valve guide O.D. (standard)",
+    "page": "0.4755 in"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.1,
+   "note": "KPMI kit listing, unconfirmed."
+  },
+  "engine.valve.in.length": {
+   "value": 105.79,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "KPMI",
+    "ref": "dimensions.json#engine.valve.in_overall_length",
+    "note": "4.165 in",
+    "url": "https://www.powersportsuperstore.com/products/kibblewhite-precision-machine-30-3003-black-diamond-intake-valve"
+   },
+   "verified": false,
+   "verification": "verify-xr650l 2026-12-16 - could not re-confirm: re-fetch page loaded but spec block not present in fetched text; value kept as unconfirmed aftermarket data",
+   "sourceTag": "aftermarket-spec",
+   "tol": 2.0,
+   "note": "Kibblewhite, unconfirmed."
+  },
+  "engine.valve.ex.length": {
+   "value": 104.01,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "KPMI",
+    "ref": "dimensions.json#engine.valve.ex_overall_length",
+    "note": "4.095 in",
+    "url": "https://www.lutzkasgarage.com/products/kw-30-3004"
+   },
+   "verified": false,
+   "verification": "verify-xr650l 2026-12-16 - could not re-confirm: re-fetch HTTP 429; value kept as unconfirmed aftermarket data",
+   "sourceTag": "aftermarket-spec",
+   "tol": 2.0,
+   "note": "Kibblewhite, unconfirmed."
+  },
+  "engine.valve.in.tulip_deg": {
+   "value": 23,
+   "unit": "deg",
+   "tag": "estimated",
+   "source": {
+    "doc": "KPMI",
+    "ref": "dimensions.json#engine.valve.in_tulip",
+    "url": "https://www.powersportsuperstore.com/products/kibblewhite-precision-machine-30-3003-black-diamond-intake-valve"
+   },
+   "verified": false,
+   "verification": "verify-xr650l 2026-12-16 - could not re-confirm: re-fetch page loaded but spec block not present in fetched text; value kept as unconfirmed aftermarket data",
+   "sourceTag": "aftermarket-spec",
+   "tol": 3
+  },
+  "engine.valve.ex.tulip_deg": {
+   "value": 29,
+   "unit": "deg",
+   "tag": "estimated",
+   "source": {
+    "doc": "KPMI",
+    "ref": "dimensions.json#engine.valve.ex_tulip",
+    "url": "https://www.lutzkasgarage.com/products/kw-30-3004"
+   },
+   "verified": false,
+   "verification": "verify-xr650l 2026-12-16 - could not re-confirm: re-fetch HTTP 429; value kept as unconfirmed aftermarket data",
+   "sourceTag": "aftermarket-spec",
+   "tol": 3
+  },
+  "engine.valve.seat_width": {
+   "value": 1.3,
+   "min": 1.2,
+   "max": 1.4,
+   "limit": 2.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[17]",
+    "item": "Valve seat width IN/EX",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "engine.valve.spring_outer.free_length": {
+   "value": 36.0,
+   "limit": 35.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[18]",
+    "item": "Valve spring free length outer IN/EX",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true,
+   "note": "inch conversion for IN limit printed 1.34 (misprint; 35.0 mm=1.38 in) limit 35.0"
+  },
+  "engine.valve.spring_inner.free_length": {
+   "value": 35.1,
+   "limit": 34.1,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[19]",
+    "item": "Valve spring free length inner IN/EX",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true,
+   "note": "limit 34.1"
+  },
+  "engine.valve.spring.installed_height": {
+   "value": 30.73,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "KPMI",
+    "ref": "service-data.json#cylinder_head_valves[35]",
+    "item": "Valve spring installed height (kit)",
+    "page": "1.210 in"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 1.0,
+   "note": "KPMI kit value, not OEM."
+  },
+  "engine.valve.in.clearance": {
+   "value": 0.1,
+   "printed": "0.10+/-0.02",
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[4]",
+    "item": "Valve clearance IN",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true,
+   "note": "0.10 +/- 0.02"
+  },
+  "engine.valve.ex.clearance": {
+   "value": 0.12,
+   "printed": "0.12+/-0.02",
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[5]",
+    "item": "Valve clearance EX",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true,
+   "note": "0.12 +/- 0.02"
+  },
+  "engine.valves.qty": {
+   "value": "2 IN + 2 EX valves; 4 outer + 4 inner springs; 4 retainers; 8 cotters; 4 stem seals",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "ref": "service-data.json#cylinder_head_valves[29]",
+    "item": "Valves / springs / retainers / cotters qty",
+    "page": "E 03 refs 1,23-28"
+   },
+   "verified": true
+  },
+  "engine.valvetrain": {
+   "value": "SOHC, silent multi-link cam chain, rocker arms + sub-rocker arms; 4 valves radially arranged (RFVC)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[0]",
+    "item": "Valve train",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true
+  },
+  "engine.cam.lobe_in": {
+   "value": 31.221,
+   "min": 31.101,
+   "max": 31.341,
+   "limit": 30.48,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[7]",
+    "item": "Cam lobe height IN",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true,
+   "note": "limit 30.48"
+  },
+  "engine.cam.lobe_ex": {
+   "value": 31.192,
+   "min": 31.072,
+   "max": 31.312,
+   "limit": 30.45,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[8]",
+    "item": "Cam lobe height EX",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true,
+   "note": "limit 30.45"
+  },
+  "engine.cam.bearings": {
+   "value": "2 ball bearings (camshaft runs in ball bearings, not plain journals)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "ref": "service-data.json#cylinder_head_valves[10]",
+    "item": "Camshaft bearings",
+    "page": "E 03 refs 37,38"
+   },
+   "verified": true,
+   "note": "SM93 p.8-6 removal step (6) 'Camshaft bearing x2'"
+  },
+  "engine.cam.bearing_a": {
+   "value": [
+    18,
+    37,
+    9
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PZ",
+    "ref": "dimensions.json#partsbook.2009.91002-MN1-671",
+    "note": "partzilla 2009 camshaft (archived)",
+    "url": "https://web.archive.org/web/2019*/https://www.partzilla.com/catalog/honda/motorcycle/2009/xr650l-a-xr650l/camshaft",
+    "partNo": "91002-MN1-671"
+   },
+   "verified": true,
+   "note": "18x37x9"
+  },
+  "engine.cam.bearing_b": {
+   "value": [
+    20,
+    37,
+    9
+   ],
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PZ",
+    "ref": "dimensions.json#partsbook.2009.91003-KF0-008",
+    "note": "partzilla 2009 camshaft (archived); designation in Honda description, dims from ISO 15 standard table",
+    "url": "https://web.archive.org/web/2019*/https://www.partzilla.com/catalog/honda/motorcycle/2009/xr650l-a-xr650l/camshaft",
+    "partNo": "91003-KF0-008"
+   },
+   "verified": true,
+   "note": "6904 20x37x9"
+  },
+  "engine.rocker.arm_id": {
+   "value": 11.509,
+   "min": 11.5,
+   "max": 11.518,
+   "limit": 11.55,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[20]",
+    "item": "Rocker arm I.D. IN/EX",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "engine.rocker.shaft_od": {
+   "value": 11.475,
+   "min": 11.466,
+   "max": 11.484,
+   "limit": 11.41,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[23]",
+    "item": "Rocker arm shaft O.D. IN/EX",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "engine.rocker.sub_arm_id_in": {
+   "value": 8.0075,
+   "min": 8.0,
+   "max": 8.015,
+   "limit": 8.05,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[21]",
+    "item": "Sub-rocker arm I.D. IN",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "engine.rocker.sub_arm_id_ex": {
+   "value": 7.0075,
+   "min": 7.0,
+   "max": 7.015,
+   "limit": 7.05,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[22]",
+    "item": "Sub-rocker arm I.D. EX",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "engine.rocker.sub_shaft_od_in": {
+   "value": 7.9705,
+   "min": 7.969,
+   "max": 7.972,
+   "limit": 7.92,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[24]",
+    "item": "Sub-rocker arm shaft O.D. IN",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "engine.rocker.sub_shaft_od_ex": {
+   "value": 6.9705,
+   "min": 6.969,
+   "max": 6.972,
+   "limit": 6.92,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#cylinder_head_valves[25]",
+    "item": "Sub-rocker arm shaft O.D. EX",
+    "page": "1-7 (pdf p.13)"
+   },
+   "verified": true
+  },
+  "engine.rocker.arms": {
+   "value": "4 main rocker arms (A,B,C,D letter-coded) + 2 IN sub-rockers + L/R EX sub-rockers",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "ref": "service-data.json#cylinder_head_valves[28]",
+    "item": "Rocker arms",
+    "page": "E 03 refs 13-19"
+   },
+   "verified": true,
+   "note": "SM93 p.8-5"
+  },
+  "engine.timing.ivo_btdc": {
+   "value": 5,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.valve_timing.intake_opens_BTDC",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.timing.ivc_abdc": {
+   "value": 40,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.valve_timing.intake_closes_ABDC",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.timing.evo_bbdc": {
+   "value": 45,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.valve_timing.exhaust_opens_BBDC",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.timing.evc_atdc": {
+   "value": 5,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.valve_timing.exhaust_closes_ATDC",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.timing.ivo": {
+   "value": -5,
+   "unit": "deg",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "BikeModel convention: ivo = -IVO_BTDC",
+   "inputs": [
+    "engine.timing.ivo_btdc"
+   ],
+   "verified": true,
+   "note": "Crank degrees, 0 = TDC at the start of the intake stroke (overlap TDC); same convention as the xt600/nx650/dr650se modules."
+  },
+  "engine.timing.ivc": {
+   "value": 220,
+   "unit": "deg",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "180 + IVC_ABDC",
+   "inputs": [
+    "engine.timing.ivc_abdc"
+   ],
+   "verified": true
+  },
+  "engine.timing.evo": {
+   "value": 495,
+   "unit": "deg",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "540 - EVO_BBDC",
+   "inputs": [
+    "engine.timing.evo_bbdc"
+   ],
+   "verified": true
+  },
+  "engine.timing.evc": {
+   "value": 725,
+   "unit": "deg",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "720 + EVC_ATDC",
+   "inputs": [
+    "engine.timing.evc_atdc"
+   ],
+   "verified": true
+  },
+  "engine.valve.in.lift": {
+   "value": 8.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.2,
+   "source": {
+    "doc": "THIS",
+    "note": "NO SOURCE for stock lift (SM93 gives lobe heights only, no base circle). Placeholder for animation; Hot Cams stage 1 (NOT stock) is 8.8 mm, so stock is below that."
+   },
+   "verified": false
+  },
+  "engine.valve.ex.lift": {
+   "value": 7.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.2,
+   "source": {
+    "doc": "THIS",
+    "note": "NO SOURCE; placeholder (see engine.valve.in.lift)."
+   },
+   "verified": false
+  },
+  "engine.ignition.timing": {
+   "value": "8 deg BTDC at 1300 rpm; full advance 28 deg BTDC at 4000 rpm",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#electrical[8]",
+    "item": "Ignition timing F mark",
+    "page": "1-13 (pdf p.19)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "8 deg BTDC idle; 28 deg BTDC full advance at 4000 rpm"
+  },
+  "engine.idle_rpm": {
+   "value": 1300,
+   "unit": "rpm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.idle_speed",
+    "page": "1-7",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-7",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.gear.primary.drive": {
+   "value": 34,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.primary_drive",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.gear.primary.driven": {
+   "value": 69,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.primary_driven",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.gear.m1": {
+   "value": 12,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.m1",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.gear.c1": {
+   "value": 32,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.c1",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.ratio.gear1": {
+   "value": 2.666,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#drivetrain.ratio.gear1",
+    "page": "1-5",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-5",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.gear.m2": {
+   "value": 17,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.m2",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "M2: disassembly table prints 16T, ratio 28/17 => 17T (misprint)"
+  },
+  "engine.gear.c2": {
+   "value": 28,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.c2",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.ratio.gear2": {
+   "value": 1.647,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#drivetrain.ratio.gear2",
+    "page": "1-5",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-5",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.gear.m3": {
+   "value": 20,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.m3",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.gear.c3": {
+   "value": 25,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.c3",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.ratio.gear3": {
+   "value": 1.25,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#drivetrain.ratio.gear3",
+    "page": "1-5",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-5",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.gear.m4": {
+   "value": 23,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.m4",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.gear.c4": {
+   "value": 23,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.c4",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.ratio.gear4": {
+   "value": 1.0,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#drivetrain.ratio.gear4",
+    "page": "1-5",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-5",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.gear.m5": {
+   "value": 25,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.m5",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.gear.c5": {
+   "value": 21,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.gear_teeth.c5",
+    "note": "from ratio/teeth listed on SM 1-5 (driven/drive)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.ratio.gear5": {
+   "value": 0.84,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#drivetrain.ratio.gear5",
+    "page": "1-5",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-5",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.ratio.primary": {
+   "value": 2.029,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#drivetrain.ratio.primary",
+    "page": "1-5",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-5",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.ratio.gear1.check": {
+   "value": 2.666667,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "C1/M1 teeth",
+   "inputs": [
+    "engine.gear.m1",
+    "engine.gear.c1"
+   ],
+   "verified": true,
+   "note": "printed 2.666"
+  },
+  "engine.ratio.gear2.check": {
+   "value": 1.647059,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "C2/M2 teeth",
+   "inputs": [
+    "engine.gear.m2",
+    "engine.gear.c2"
+   ],
+   "verified": true,
+   "note": "printed 1.647"
+  },
+  "engine.ratio.gear3.check": {
+   "value": 1.25,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "C3/M3 teeth",
+   "inputs": [
+    "engine.gear.m3",
+    "engine.gear.c3"
+   ],
+   "verified": true,
+   "note": "printed 1.25"
+  },
+  "engine.ratio.gear4.check": {
+   "value": 1.0,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "C4/M4 teeth",
+   "inputs": [
+    "engine.gear.m4",
+    "engine.gear.c4"
+   ],
+   "verified": true,
+   "note": "printed 1.0"
+  },
+  "engine.ratio.gear5.check": {
+   "value": 0.84,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "C5/M5 teeth",
+   "inputs": [
+    "engine.gear.m5",
+    "engine.gear.c5"
+   ],
+   "verified": true,
+   "note": "printed 0.84"
+  },
+  "engine.gearbox.type": {
+   "value": "5-speed constant mesh, 1-N-2-3-4-5 left foot",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#transmission[0]",
+    "item": "Transmission",
+    "page": "1-5 (pdf p.11)"
+   },
+   "verified": true
+  },
+  "engine.gearbox.m4_gear_id": {
+   "value": 28.0305,
+   "min": 28.02,
+   "max": 28.041,
+   "limit": 28.1,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#transmission[8]",
+    "item": "Gear I.D. M4",
+    "page": "1-9 (pdf p.15)"
+   },
+   "verified": true
+  },
+  "engine.gearbox.mainshaft_od_m4": {
+   "value": 24.9825,
+   "min": 24.972,
+   "max": 24.993,
+   "limit": 24.92,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#transmission[25]",
+    "item": "Mainshaft O.D. at M4",
+    "page": "1-9 (pdf p.15)"
+   },
+   "verified": true
+  },
+  "engine.gearbox.countershaft_od_c1": {
+   "value": 19.9865,
+   "min": 19.98,
+   "max": 19.993,
+   "limit": 19.94,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#transmission[26]",
+    "item": "Countershaft O.D. at C1",
+    "page": "1-9 (pdf p.15)"
+   },
+   "verified": true
+  },
+  "engine.gearbox.countershaft_od_c2": {
+   "value": 24.9825,
+   "min": 24.972,
+   "max": 24.993,
+   "limit": 24.92,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#transmission[27]",
+    "item": "Countershaft O.D. at C2",
+    "page": "1-9 (pdf p.15)"
+   },
+   "verified": true
+  },
+  "engine.gearbox.countershaft_od_c3": {
+   "value": 24.9695,
+   "min": 24.959,
+   "max": 24.98,
+   "limit": 24.92,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#transmission[28]",
+    "item": "Countershaft O.D. at C3",
+    "page": "1-9 (pdf p.15)"
+   },
+   "verified": true
+  },
+  "engine.shift_fork.claw_thickness": {
+   "value": 4.965,
+   "min": 4.93,
+   "max": 5.0,
+   "limit": 4.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#transmission[31]",
+    "item": "Shift fork claw thickness L/C/R",
+    "page": "1-9 (pdf p.15)"
+   },
+   "verified": true
+  },
+  "engine.shift_fork.id": {
+   "value": 14.009,
+   "min": 14.0,
+   "max": 14.018,
+   "limit": 14.05,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#transmission[32]",
+    "item": "Shift fork I.D. L/R",
+    "page": "1-9 (pdf p.15)"
+   },
+   "verified": true
+  },
+  "engine.shift_fork.shaft_od": {
+   "value": 13.975,
+   "min": 13.966,
+   "max": 13.984,
+   "limit": 13.9,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#transmission[34]",
+    "item": "Shift fork shaft O.D.",
+    "page": "1-9 (pdf p.15)"
+   },
+   "verified": true
+  },
+  "engine.clutch.type": {
+   "value": "Wet multi-plate, cable operated",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#clutch[0]",
+    "item": "Clutch type",
+    "page": "1-5 (pdf p.11)"
+   },
+   "verified": true
+  },
+  "engine.clutch.friction_discs": {
+   "value": 7,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "ref": "service-data.json#clutch[9]",
+    "item": "Number of friction discs",
+    "page": "E 07 ref 6"
+   },
+   "verified": true,
+   "note": "SM93 p.7-5 removal table"
+  },
+  "engine.clutch.steel_plates": {
+   "value": 6,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "ref": "service-data.json#clutch[10]",
+    "item": "Number of steel plates",
+    "page": "E 07 ref 7"
+   },
+   "verified": true,
+   "note": "SM93 p.7-5 lists 6"
+  },
+  "engine.clutch.springs": {
+   "value": 4,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "ref": "service-data.json#clutch[11]",
+    "item": "Number of clutch springs",
+    "page": "E 07 ref 9"
+   },
+   "verified": true
+  },
+  "engine.clutch.disc_thickness": {
+   "value": 3.0,
+   "min": 2.92,
+   "max": 3.08,
+   "limit": 2.6,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#clutch[7]",
+    "item": "Clutch disc (friction) thickness",
+    "page": "1-10 (pdf p.16)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "limit 2.6"
+  },
+  "engine.clutch.spring.free_length": {
+   "value": 44.7,
+   "limit": 43.1,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#clutch[6]",
+    "item": "Clutch spring free length",
+    "page": "1-10 (pdf p.16)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "limit 43.1"
+  },
+  "engine.clutch.outer_id": {
+   "value": 27.0105,
+   "min": 27.0,
+   "max": 27.021,
+   "limit": 27.05,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#clutch[2]",
+    "item": "Clutch outer I.D.",
+    "page": "1-10 (pdf p.16)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.clutch.outer_guide_od": {
+   "value": 26.9695,
+   "min": 26.959,
+   "max": 26.98,
+   "limit": 26.91,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#clutch[3]",
+    "item": "Clutch outer guide O.D.",
+    "page": "1-10 (pdf p.16)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.clutch.mainshaft_od": {
+   "value": 21.9735,
+   "min": 21.967,
+   "max": 21.98,
+   "limit": 21.93,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#clutch[5]",
+    "item": "Mainshaft O.D. at clutch outer guide",
+    "page": "1-10 (pdf p.16)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.oil_pump.type": {
+   "value": "Trochoid (two rotor sets A and B: feed + scavenge)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#lubrication[5]",
+    "item": "Oil pump type",
+    "page": "1-4 / 4-4 (pdf p.10)"
+   },
+   "verified": true
+  },
+  "engine.oil.capacity_total": {
+   "value": 2.3,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#lubrication[1]",
+    "item": "Engine oil capacity at disassembly",
+    "page": "1-6 (pdf p.12)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.starter.type": {
+   "value": "Electric starter with one-way clutch (no kickstarter on XR650L)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#starter[0]",
+    "item": "Starting system",
+    "page": "1-5 (pdf p.11)"
+   },
+   "verified": true
+  },
+  "engine.starter.driven_gear_od": {
+   "value": 57.7615,
+   "min": 57.755,
+   "max": 57.768,
+   "limit": 57.66,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#starter[1]",
+    "item": "Starter driven gear O.D.",
+    "page": "1-13 (pdf p.19)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.starter.clutch_outer_id": {
+   "value": 74.427,
+   "min": 74.414,
+   "max": 74.44,
+   "limit": 74.46,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#starter[2]",
+    "item": "Starter clutch outer I.D.",
+    "page": "1-13 (pdf p.19)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "engine.starter.needle_bearing": {
+   "value": [
+    34,
+    40,
+    23.7
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PZ",
+    "ref": "dimensions.json#partsbook.2018.91061-MN9-003",
+    "note": "partzilla 2018 starting-clutch (archived)",
+    "url": "https://web.archive.org/web/2019*/https://www.partzilla.com/catalog/honda/motorcycle/2018/xr650l-a/starting-clutch",
+    "partNo": "91061-MN9-003"
+   },
+   "verified": true,
+   "note": "34x40x23.7"
+  },
+  "engine.alternator.output": {
+   "value": 186,
+   "unit": "W",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.alternator.output",
+    "page": "1-5",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-5 at 5000 rpm, 3-phase",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.oil_filter.od": {
+   "value": 50,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "HF113",
+    "ref": "dimensions.json#engine.oil_filter.od",
+    "note": "Width 50 mm (1-15/16 in); OEM 15412-HM5-010/A10 (sportsbikeshop.co.uk)",
+    "url": "https://www.partsdenmark.com/products/hiflofiltro-hf113-premium-oil-filter"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "sourceTag": "aftermarket-spec",
+   "tol": 1.0,
+   "note": "HF113 cartridge (aftermarket listing, unchecked)."
+  },
+  "engine.oil_filter.height": {
+   "value": 38,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "HF113",
+    "ref": "dimensions.json#engine.oil_filter.height",
+    "note": "Length 38 mm (1-1/2 in)",
+    "url": "https://www.partsdenmark.com/products/hiflofiltro-hf113-premium-oil-filter"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "sourceTag": "aftermarket-spec",
+   "tol": 1.0
+  }
+ },
+ "gaps": [
+  {
+   "key": "engine.valve.included_angles",
+   "note": "RFVC radial valve angles (included / radial tilt) not documented; estimate from SM head figures."
+  },
+  {
+   "key": "engine.cam.base_circle",
+   "note": "Cam base-circle dia not printed => stock valve lift unknown (placeholder used)."
+  },
+  {
+   "key": "engine.crank.web_dims",
+   "note": "Flywheel/web diameter and width not documented."
+  },
+  {
+   "key": "engine.gear.module",
+   "note": "Gear module/face widths not documented."
+  }
+ ]
+}

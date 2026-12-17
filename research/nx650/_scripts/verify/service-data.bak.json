@@ -1,0 +1,5456 @@
+{
+ "bike": "Honda NX650 Dominator (RD02, 1988-; primary reference 1988-89 'J/K')",
+ "generated": "2026-12-16",
+ "notes": [
+  "Primary numeric source is the US-market 1988-89 Honda service manual (SM88). US model has a rear DRUM brake (130 mm); European models (incl. early white/blue) have a 220 mm rear DISC with single-piston caliper - see parts catalogue PC88E F__1200/F__1300.",
+  "European gearing differs: 5th 0.800 and final 3.133 (47/15) per OM; US 5th 0.840, final 3.000 (45/15).",
+  "Where SM pages disagree (e.g. head bolt 30 vs 36 N.m, disc bolt 15 vs 38 N.m, handlebar holder 24 vs 26 N.m) both are recorded with notes.",
+  "No OCR text layer exists in the scanned PDFs; all values were transcribed visually from page images and should be spot-checked against pages/."
+ ],
+ "sources": [
+  {
+   "id": "SM88",
+   "title": "Honda Service Manual NX650 '88-'89 (US market, English)",
+   "edition": "Honda Motor Co. Service Publications Office, first issue ~Sept 1988 (covers 1988 J and 1989 K, US/California)",
+   "url": "https://en.enduro.team/images/8/81/Honda_NX650_1988-1989_Service_Manual.pdf",
+   "file": "raw/enduro-team-sm-1988/Honda_NX650_1988-1989_Service_Manual.pdf",
+   "pages": 234,
+   "nature": "oem-manual (scan hosted on enduro.team wiki)",
+   "notes": "Section 11 (Transmission), section 18 (Electric starter) and pages 17-5..17-7 are missing from this scan. PDF page = manual page mapping: 1-n = pdf n+2; 2-n = pdf n+21; 3-n = pdf n+35; 4-n = pdf n+51; 5-n = pdf n+72; 6-n = pdf n+78; 7-n = pdf n+99; 8-n = pdf n+106; 9-n = pdf n+117; 10-n = pdf n+127; 12-n = pdf n+140; 13-n = pdf n+162; 14-n = pdf n+185; 15-n = pdf n+196; 16-n = pdf n+204; 17-n = pdf n+212; 19-n = pdf n+216; 20-1/20-2 = pdf 226/227"
+  },
+  {
+   "id": "SM91",
+   "title": "Honda Service Manual NX650 (same Honda shop manual, per-section PDFs, labelled '1991' by uploader)",
+   "edition": "identical layout to SM88; section 11 Transmission used here",
+   "url": "https://web.archive.org/web/2004/http://www.eikholt.net/hpalt/download/ (original host eikholt.net/hpalt/dommi/manual.htm, offline)",
+   "file": "raw/wayback-eikholt-sm-1991/",
+   "pages": "per section",
+   "nature": "oem-manual (fan-site upload preserved on archive.org Wayback Machine)"
+  },
+  {
+   "id": "OM",
+   "title": "Honda NX500/NX650 Owner's Manual (English; Europe/Australia/Brazil codes IG, IIG, E, F, BR, SW, AR, ND, SP, U, ED)",
+   "edition": "approx. early 1990s (includes NX500 'AR' and Brazil); 46 PDF pages of 2-page spreads, manual pages 1-85",
+   "url": "https://en.enduro.team/images/9/9f/Honda_NX500-650_Owners_Manual.pdf",
+   "file": "raw/enduro-team-owners-manual/Honda_NX500-650_Owners_Manual.pdf",
+   "pages": 46,
+   "nature": "oem-manual (owner's manual scan on enduro.team)"
+  },
+  {
+   "id": "PC88E",
+   "title": "Honda parts catalogue NX650 Dominator 1988 (J) England/MKH (via CMSNL fiche)",
+   "edition": "1988 J, catalogue figures MN93-xxxx",
+   "url": "https://www.cmsnl.com/honda-nx650-dominator-1988-j-england-mkh_model3867/partslist/",
+   "file": "parts-catalogue_1988J_england.json / .md, fiche/nx650-1988-j-england/",
+   "pages": "50 assemblies",
+   "nature": "dealer fiche site reproducing OEM parts catalogue"
+  },
+  {
+   "id": "PC89US",
+   "title": "Honda parts catalogue NX650 1989 (K) USA (via CMSNL fiche)",
+   "edition": "1989 K USA incl. colour tables 88/89",
+   "url": "https://www.cmsnl.com/honda-nx650-dominator-1989-k-usa_model7485/partslist/",
+   "file": "parts-catalogue_1989K_usa.json / .md, fiche/nx650-1989-k-usa/",
+   "pages": "49 assemblies + front matter",
+   "nature": "dealer fiche site reproducing OEM parts catalogue"
+  },
+  {
+   "id": "HDE",
+   "title": "Honda Deutschland 'Unterschiedliche Motorleistungen' power-version sheets NX650 RD02 '88/'89, '90, '91, '92/'93, '94 and RD08",
+   "edition": "Honda Deutschland GmbH / TUeH, 2 pages each",
+   "url": "https://www.honda.de/content/dam/local/germany/motorcycles/pdf/service/leistungsumruestung/NX650_RD02_88_89.pdf (and _90, _91, _92_93, _94, NX650_RD08.pdf)",
+   "file": "raw/honda-de-leistungsumruestung/",
+   "pages": 12,
+   "nature": "oem official (Honda Germany)"
+  }
+ ],
+ "sections": {
+  "general_dimensions": [
+   {
+    "item": "Overall length",
+    "value": "2195",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    },
+    "note": "US 88-89 manual"
+   },
+   {
+    "item": "Overall width",
+    "value": "890",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Overall height",
+    "value": "1220",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Wheelbase",
+    "value": "1435",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Seat height",
+    "value": "870",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Ground clearance",
+    "value": "255",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Dry weight",
+    "value": "152",
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Curb weight",
+    "value": "168",
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Overall length (Europe except IG/IIG/ND)",
+    "value": "2185",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "81 (pdf p41)",
+     "kind": "oem-manual"
+    },
+    "note": "EU/AUS NX500/NX650 owner's manual"
+   },
+   {
+    "item": "Overall length (IG, IIG, ND = Germany/Finland/Denmark/Norway)",
+    "value": "2195",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "81 (pdf p41)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Overall width",
+    "value": "890",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "81 (pdf p41)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Overall height",
+    "value": "1223",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "81 (pdf p41)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Wheelbase",
+    "value": "1442",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "81 (pdf p41)",
+     "kind": "oem-manual"
+    },
+    "note": "US SM says 1435"
+   },
+   {
+    "item": "Dry weight",
+    "value": "152",
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "81 (pdf p41)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fuel tank",
+    "value": "16",
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "81 (pdf p41)",
+     "kind": "oem-manual"
+    },
+    "note": "this OM edition (incl. Brazil, NX500) says 16 L; US 88-89 SM says 13 L"
+   },
+   {
+    "item": "Fuel reserve",
+    "value": "2.5",
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "81 (pdf p41)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Maximum weight capacity",
+    "value": "180",
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "81 (pdf p41)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "frame": [
+   {
+    "item": "Frame type",
+    "value": "Semi-double cradle",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front suspension, travel",
+    "value": "Telescopic fork, 220",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear suspension, travel",
+    "value": "Swing arm (Pro-Link), 195",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front tyre size",
+    "value": "90/90-21 54S",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear tyre size",
+    "value": "120/90-17 64S",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cold tyre pressure rider only front/rear",
+    "value": "150 / 150",
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    },
+    "note": "1.50 kg/cm2, 22 psi"
+   },
+   {
+    "item": "Cold tyre pressure rider+passenger front/rear",
+    "value": "150 / 200",
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front brake",
+    "value": "Hydraulic, single disc",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear brake",
+    "value": "Internal expanding shoes (drum) - US model",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    },
+    "note": "European models use 220 mm rear disc (see parts fiche F__1200/F__1300)"
+   },
+   {
+    "item": "Fuel capacity",
+    "value": "13",
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fuel reserve capacity",
+    "value": "2.5",
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Caster angle",
+    "value": "28.5",
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    },
+    "note": "28 deg 30 min"
+   },
+   {
+    "item": "Trail",
+    "value": "117",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fork oil capacity (per leg)",
+    "value": "592",
+    "unit": "cc",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Caster (EU OM)",
+    "value": "28.5",
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "82 (pdf p42)",
+     "kind": "oem-manual"
+    },
+    "note": "28 deg 30 min"
+   },
+   {
+    "item": "Trail (EU OM)",
+    "value": "115",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "82 (pdf p42)",
+     "kind": "oem-manual"
+    },
+    "note": "US SM: 117 mm"
+   }
+  ],
+  "engine": [
+   {
+    "item": "Type",
+    "value": "Air cooled 4-stroke",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder arrangement",
+    "value": "Single cylinder, 15 deg inclined from vertical",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Bore x stroke",
+    "value": "100 x 82",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Displacement",
+    "value": "644.0",
+    "unit": "cc",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Compression ratio",
+    "value": "8.3:1",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve train",
+    "value": "OHC, chain drive, 4-valve",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oil capacity after disassembly",
+    "value": "2.3",
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oil capacity after draining",
+    "value": "1.9",
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Lubrication system",
+    "value": "Forced pressure and dry sump",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    },
+    "note": "oil tank in frame down tube"
+   },
+   {
+    "item": "Air filtration",
+    "value": "Paper filter",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder compression",
+    "value": "1250",
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    },
+    "note": "12.5 kg/cm2, 178 psi"
+   },
+   {
+    "item": "Intake valve opens / closes (at 1 mm lift)",
+    "value": "5 BTDC / 40 ABDC",
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Exhaust valve opens / closes (at 1 mm lift)",
+    "value": "45 BBDC / 5 ATDC",
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve clearance (cold) IN",
+    "value": "0.10",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve clearance (cold) EX",
+    "value": "0.12",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Engine dry weight",
+    "value": "50",
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Compression ratio NX500 (AR only)",
+    "value": "8.9:1",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "82 (pdf p42)",
+     "kind": "oem-manual"
+    },
+    "note": "NX500 = 92 x 75 mm, 498 cc"
+   },
+   {
+    "item": "Spark plug cold climate",
+    "value": "NGK DPR7EA-9 / ND X22EPR-U9",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "82 (pdf p42)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Idle speed SW",
+    "value": "1300 +/- 50",
+    "unit": "rpm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "82 (pdf p42)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "carburetor": [
+   {
+    "item": "Type",
+    "value": "Constant vacuum, single carburetor",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "I.D. number",
+    "value": "VE81A (California VE82A)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Main jet (US)",
+    "value": "#155",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Pilot screw opening",
+    "value": "3 turns out",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Float level",
+    "value": "18.5",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Idle speed",
+    "value": "1300 +/- 100",
+    "unit": "rpm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-3 (pdf p5)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "drive_train": [
+   {
+    "item": "Clutch",
+    "value": "Wet, multi-plate",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Transmission",
+    "value": "5-speed constant mesh",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Primary reduction",
+    "value": "2.029 (69/34)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    },
+    "note": "teeth: crank drive gear 34, clutch driven gear 69"
+   },
+   {
+    "item": "Final reduction (US)",
+    "value": "3.000 (45/15)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    },
+    "note": "teeth: drive sprocket 15, driven 45"
+   },
+   {
+    "item": "Gear ratio 1st",
+    "value": "2.666 (32/12)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear ratio 2nd",
+    "value": "1.750 (28/16)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear ratio 3rd",
+    "value": "1.250 (25/20)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear ratio 4th",
+    "value": "1.000 (23/23)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear ratio 5th",
+    "value": "0.840 (21/25)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear shift pattern",
+    "value": "Left foot return, 1-N-2-3-4-5",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Primary reduction (EU, except AR)",
+    "value": "2.029",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "83 (pdf p42)",
+     "kind": "oem-manual"
+    },
+    "note": "AR (NX500): 2.1875"
+   },
+   {
+    "item": "Gear ratio 2nd NX500",
+    "value": "1.647",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "83 (pdf p42)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear ratio 5th (EU NX650, except AR)",
+    "value": "0.800",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "83 (pdf p42)",
+     "kind": "oem-manual"
+    },
+    "note": "US SM: 0.840 (21/25); 0.800 = 20/25; AR (NX500) 0.840"
+   },
+   {
+    "item": "Final reduction SW (Switzerland)",
+    "value": "3.000",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "83 (pdf p42)",
+     "kind": "oem-manual"
+    },
+    "note": "45/15"
+   },
+   {
+    "item": "Final reduction AR (NX500)",
+    "value": "2.9333",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "83 (pdf p42)",
+     "kind": "oem-manual"
+    },
+    "note": "44/15"
+   },
+   {
+    "item": "Final reduction IIG (Germany limited power)",
+    "value": "3.333",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "83 (pdf p42)",
+     "kind": "oem-manual"
+    },
+    "note": "50/15"
+   },
+   {
+    "item": "Final reduction other EU (except AR, SW, IIG)",
+    "value": "3.133",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "83 (pdf p42)",
+     "kind": "oem-manual"
+    },
+    "note": "47/15 (matches Honda DE doc: rear sprocket 47T)"
+   }
+  ],
+  "electrical": [
+   {
+    "item": "Ignition",
+    "value": "DC-CDI",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Ignition timing initial",
+    "value": "8 BTDC at idle",
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Ignition timing full advance",
+    "value": "28 BTDC at 4000 rpm",
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Alternator",
+    "value": "AC generator 0.18 kW / 5000 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Battery capacity",
+    "value": "12V 8Ah",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Spark plug standard",
+    "value": "NGK DPR8EA-9 / ND X24EPR-U9",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Spark plug extended high speed",
+    "value": "NGK DPR9EA-9 / ND X27EPR-U9",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Spark plug gap",
+    "value": "0.8-0.9",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fuse main",
+    "value": "20",
+    "unit": "A",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fuse sub",
+    "value": "10A x2 + 15A",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Starting system",
+    "value": "Electric starter",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Headlight",
+    "value": "12V 60/55W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Tail/brake light",
+    "value": "12V 32/3cp",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front turn signal/running light",
+    "value": "12V 32cp x2",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear turn signal",
+    "value": "12V 32cp x2",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Meter lights",
+    "value": "12V 1.7W x4",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "High beam indicator",
+    "value": "12V 1.7W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Turn signal indicator",
+    "value": "12V 3.4W x2",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Neutral indicator",
+    "value": "12V 3.4W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-4 (pdf p6)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Tail/brake light (EU)",
+    "value": "12V 5/21W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "84 (pdf p43)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Turn signal front/rear (EU)",
+    "value": "12V 21W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "84 (pdf p43)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Side stand indicator",
+    "value": "12V 3.4W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "84 (pdf p43)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Position light",
+    "value": "12V 4W (E only: 3.4W)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "84 (pdf p43)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fuses",
+    "value": "Main 20A; others 10A, 15A",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM",
+     "page": "84 (pdf p43)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "torque_engine": [
+   {
+    "item": "Crankcase drain plug (qty 1, M12)",
+    "value": "25",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "thread 12 mm"
+   },
+   {
+    "item": "Oil filter cover bolt (qty 3, M6)",
+    "value": "9",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve adjusting screw lock nut (qty 4, M8)",
+    "value": "25",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder head bolt (qty 6, M9)",
+    "value": "36",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "apply oil to threads"
+   },
+   {
+    "item": "Cam sprocket bolt (qty 2, M7)",
+    "value": "20",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent"
+   },
+   {
+    "item": "Rocker arm shaft (qty 2, M14)",
+    "value": "28",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent"
+   },
+   {
+    "item": "Sub-rocker arm shaft IN (qty 2, M14)",
+    "value": "28",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent"
+   },
+   {
+    "item": "Sub-rocker arm shaft EX (qty 2, M12)",
+    "value": "23",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent"
+   },
+   {
+    "item": "Cylinder head cover bolt 8 mm (qty 1, M8)",
+    "value": "23",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder head cover bolt 6 mm (qty 1, M6)",
+    "value": "10",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder head cover bolt 6 mm SH (qty 11, M6)",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Spark plug (qty 1, M12)",
+    "value": "18",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder bolt (qty 4, M10)",
+    "value": "50",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "apply oil"
+   },
+   {
+    "item": "Cylinder nut (qty 2, M6)",
+    "value": "10",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Clutch lock nut (qty 1, M18)",
+    "value": "110",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Primary drive gear nut (qty 1, M18)",
+    "value": "110",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gearshift cam bolt (qty 1, M6)",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent"
+   },
+   {
+    "item": "Stopper arm bolt (qty 1, M8)",
+    "value": "25",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Right crankcase cover bolt/nut (qty 11, M6)",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Starter clutch bolt (qty 6, M8)",
+    "value": "30",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent"
+   },
+   {
+    "item": "Flywheel bolt (qty 1, M12)",
+    "value": "125",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "MoS2 paste on threads"
+   },
+   {
+    "item": "Left crankcase cover bolt (qty 7, M6)",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Starter gear cover (qty 5, M6)",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Crankcase bolt (qty 11, M6)",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Center shift fork bolt (qty 1, M7)",
+    "value": "15",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "torque_frame": [
+   {
+    "item": "Down tube (oil tank) drain plug (qty 1, M10)",
+    "value": "35",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oil strainer nut (qty 1, M18)",
+    "value": "40",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oil hose flare nut (qty 2, M16)",
+    "value": "40",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fuel valve cup (qty 1)",
+    "value": "4",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Spoke",
+    "value": "4",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Engine hanger nut 10 mm (qty 5, M10)",
+    "value": "60",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Engine hanger nut 8 mm (qty 6, M8)",
+    "value": "34",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Skid plate bolt (qty 3, M6)",
+    "value": "10",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oil pipe flare nut (qty 1, M18)",
+    "value": "40",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Handlebar upper holder (qty 4, M8)",
+    "value": "26",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Handlebar lower holder (qty 2, M8)",
+    "value": "26",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Brake disc bolt (qty 4, M8)",
+    "value": "38",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "front disc 4 bolts"
+   },
+   {
+    "item": "Front axle nut (qty 1, M12)",
+    "value": "65",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front axle holder nut (qty 4, M6)",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fork slider socket bolt (qty 2, M8)",
+    "value": "20",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent"
+   },
+   {
+    "item": "Lower fork pinch bolt (qty 4, M8)",
+    "value": "33",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fork cap bolt (qty 2)",
+    "value": "23",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Upper fork pinch bolt (qty 4, M8)",
+    "value": "28",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Brake caliper bracket bolt (qty 2, M8)",
+    "value": "27",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Steering adjustment nut (qty 1, M26)",
+    "value": "5",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Steering stem nut (qty 1, M24)",
+    "value": "100",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-5 (pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Driven sprocket nut (qty 6, M10)",
+    "value": "46",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    },
+    "note": "6 sprocket fasteners on rear hub flange"
+   },
+   {
+    "item": "Rear axle nut (qty 1, M16)",
+    "value": "95",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Brake arm nut (qty 1, M6)",
+    "value": "10",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    },
+    "note": "US drum brake"
+   },
+   {
+    "item": "Shock absorber spring lock nut (qty 1)",
+    "value": "90",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shock absorber mount nut (upper) (qty 1, M10)",
+    "value": "75",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shock absorber lower mount bolt (qty 1, M10)",
+    "value": "45",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shock arm-to-shock link nut (qty 1, M10)",
+    "value": "45",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shock link-to-swing arm nut (qty 1, M10)",
+    "value": "45",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shock arm-to-frame nut (qty 1, M10)",
+    "value": "45",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Swingarm pivot nut (qty 1, M14)",
+    "value": "110",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    },
+    "note": "swingarm pivot bolt is 14 mm"
+   },
+   {
+    "item": "Brake bleed valve (qty 1, M7)",
+    "value": "6",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front brake caliper bracket bolt (qty 2, M8)",
+    "value": "27",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Caliper hanger pin (qty 2, M10)",
+    "value": "18",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Hanger pin plug (qty 2, M10)",
+    "value": "2.5",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Brake lever pivot nut (qty 1, M6)",
+    "value": "6",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Master cylinder holder bolt (qty 2, M6)",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Brake hose nut, master cylinder side (qty 1, M10)",
+    "value": "35",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Brake hose joint nut (qty 1, M10)",
+    "value": "14",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Brake pipe nut (qty 1, M10)",
+    "value": "14",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Brake hose bolt (banjo) (qty 1, M10)",
+    "value": "35",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Caliper pin bolt (qty 1, M8)",
+    "value": "23",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent"
+   },
+   {
+    "item": "Caliper bracket pin bolt (qty 1, M8)",
+    "value": "13",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent"
+   },
+   {
+    "item": "Exhaust pipe joint nut (qty 4, M8)",
+    "value": "22",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    },
+    "note": "two exhaust ports, 2 studs each"
+   },
+   {
+    "item": "Exhaust pipe protector bolt (qty 2, M6)",
+    "value": "10",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Muffler band bolt (qty 2, M8)",
+    "value": "20",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Muffler mounting bolt (qty 3, M8)",
+    "value": "25",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Side stand pivot bolt (qty 1, M10)",
+    "value": "50",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear carrier mounting bolt, after '88 (qty 2, M8)",
+    "value": "35",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "torque_standard": [
+   {
+    "item": "5 mm bolt and nut",
+    "value": "5",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "6 mm bolt and nut",
+    "value": "10",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "8 mm bolt and nut",
+    "value": "22",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "10 mm bolt and nut",
+    "value": "35",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "12 mm bolt and nut",
+    "value": "55",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "5 mm screw",
+    "value": "4",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "6 mm screw",
+    "value": "9",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "6 mm bolt with 8 mm head",
+    "value": "9",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "6 mm flange bolt and nut",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "8 mm flange bolt and nut",
+    "value": "27",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "10 mm flange bolt and nut",
+    "value": "40",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "1-6 (pdf p8)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "lubrication": [
+   {
+    "item": "Oil capacity at engine assembly",
+    "value": "2.3",
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oil capacity at oil change",
+    "value": "1.9",
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oil capacity at oil and filter change",
+    "value": "1.95",
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Recommended oil",
+    "value": "Honda 4-stroke, API SE/SF, SAE 10W-40 or 20W-50",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oil pump tip clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.15 max",
+    "service_limit": "0.20",
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oil pump body clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.15-0.21",
+    "service_limit": "0.25",
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oil pump end clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.02-0.08",
+    "service_limit": "0.12",
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oil pump delivery pump A (feed)",
+    "value": "7.5 L/min at 5300 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    },
+    "note": "dual trochoid pump (dry sump: feed + scavenge)"
+   },
+   {
+    "item": "Oil pump delivery pump B (scavenge)",
+    "value": "10.0 L/min at 5300 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque crankcase drain plug",
+    "value": "25",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque down tube drain plug",
+    "value": "35",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque oil filter cover bolt",
+    "value": "9",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque oil strainer nut",
+    "value": "40",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque oil inlet hose nut",
+    "value": "40",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "2-2 (pdf p23)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "maintenance": [
+   {
+    "item": "Throttle grip free play",
+    "value": "2-6",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "3-1 (pdf p36)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder compression (right exhaust valve clearance ~1 mm, decompressor)",
+    "value": "12.5",
+    "unit": "kg/cm2",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "3-1 (pdf p36)",
+     "kind": "oem-manual"
+    },
+    "note": "177.75 psi"
+   },
+   {
+    "item": "Choke valve travel",
+    "value": "10-11",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "3-1 (pdf p36)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Drive chain slider service limit (wear depth)",
+    "value": "3",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "3-1 (pdf p36)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Drive chain slack",
+    "value": "30-40",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "3-1 (pdf p36)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear brake pedal free play (US drum)",
+    "value": "20-30",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "3-1 (pdf p36)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Clutch lever free play",
+    "value": "10-20",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "3-1 (pdf p36)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque fuel cup",
+    "value": "4",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "3-2 (pdf p37)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque spoke nipple",
+    "value": "4",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "3-2 (pdf p37)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Spoke wrench (spanner C)",
+    "value": "5.8 x 6.1",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "3-2 (pdf p37)",
+     "kind": "oem-manual"
+    },
+    "note": "tool 07701-0020300 -> spoke nipple flats"
+   }
+  ],
+  "fuel_system": [
+   {
+    "item": "Fuel tank capacity",
+    "value": "13.0",
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "4-1 (pdf p52)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fuel reserve capacity",
+    "value": "2.5",
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "4-1 (pdf p52)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Carburetor throttle bore",
+    "value": "42.5",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "4-1 (pdf p52)",
+     "kind": "oem-manual"
+    },
+    "note": "note: brochures/fan sites quote 40 mm or 39.5 mm CV"
+   },
+   {
+    "item": "Carburetor identification no.",
+    "value": "VE81A (California VE82A)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "4-1 (pdf p52)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Float level",
+    "value": "18.5",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "4-1 (pdf p52)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Main jet (US)",
+    "value": "#155",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "4-1 (pdf p52)",
+     "kind": "oem-manual"
+    },
+    "note": "European 33 kW = #155 (88-90), #148 (91-94); 20 kW = #162 / #150 (Honda DE docs)"
+   },
+   {
+    "item": "Slow jet",
+    "value": "#48",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "4-1 (pdf p52)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Idle speed",
+    "value": "1300 +/- 100",
+    "unit": "rpm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "4-1 (pdf p52)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Throttle grip free play",
+    "value": "2-6",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "4-1 (pdf p52)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Pilot screw opening",
+    "value": "3 turns out",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "4-1 (pdf p52)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Air cut-off valve operating pressure",
+    "value": "390 +/- 20",
+    "unit": "mmHg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "4-1 (pdf p52)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "engine_removal": [
+   {
+    "item": "Engine weight",
+    "value": "50",
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "5-1 (pdf p73)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque engine hanger nut 10 mm",
+    "value": "60",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "5-1 (pdf p73)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque engine hanger nut 8 mm",
+    "value": "34",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "5-1 (pdf p73)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque oil pipe flare nut",
+    "value": "40",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "5-1 (pdf p73)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque oil hose flare nut",
+    "value": "40",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "5-1 (pdf p73)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "cylinder_head_valves": [
+   {
+    "item": "Cylinder compression",
+    "value": "10.5-12.5",
+    "unit": "kg/cm2",
+    "standard": "10.5-12.5",
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cam lobe height IN ('88)",
+    "value": null,
+    "unit": "mm",
+    "standard": "31.155-31.315",
+    "service_limit": "31.05",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cam lobe height EX ('88)",
+    "value": null,
+    "unit": "mm",
+    "standard": "31.091-31.251",
+    "service_limit": "31.00",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cam lobe height IN (after '88)",
+    "value": null,
+    "unit": "mm",
+    "standard": "31.101-31.341",
+    "service_limit": "30.48",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cam lobe height EX (after '88)",
+    "value": null,
+    "unit": "mm",
+    "standard": "31.072-31.312",
+    "service_limit": "30.45",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Camshaft runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.04",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rocker arm I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "11.500-11.518",
+    "service_limit": "11.55",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    },
+    "note": "RFVC: 2 main rocker arms + 4 sub-rocker arms"
+   },
+   {
+    "item": "Sub-rocker arm I.D. IN",
+    "value": null,
+    "unit": "mm",
+    "standard": "8.000-8.015",
+    "service_limit": "8.05",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Sub-rocker arm I.D. EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "7.000-7.015",
+    "service_limit": "7.05",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rocker arm shaft O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "11.466-11.484",
+    "service_limit": "11.41",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Sub-rocker arm shaft O.D. IN",
+    "value": null,
+    "unit": "mm",
+    "standard": "7.969-7.972",
+    "service_limit": "7.92",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Sub-rocker arm shaft O.D. EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "6.969-6.972",
+    "service_limit": "6.92",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rocker arm shaft-to-arm clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.016-0.052",
+    "service_limit": "0.14",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Sub-rocker arm shaft-to-arm clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.013-0.043",
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve spring free length inner",
+    "value": null,
+    "unit": "mm",
+    "standard": "35.1",
+    "service_limit": "34.1",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve spring free length outer",
+    "value": null,
+    "unit": "mm",
+    "standard": "36",
+    "service_limit": "35.0",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve spring preload/length inner",
+    "value": "6.14 +/- 0.4 kg at 28 mm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve spring preload/length outer",
+    "value": "11.8 +/- 1.0 kg at 31.5 mm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve stem O.D. IN",
+    "value": null,
+    "unit": "mm",
+    "standard": "6.575-6.590",
+    "service_limit": "6.56",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve stem O.D. EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "6.565-6.575",
+    "service_limit": "6.55",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve guide I.D. IN",
+    "value": null,
+    "unit": "mm",
+    "standard": "6.600-6.615",
+    "service_limit": "6.63",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve guide I.D. EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "6.600-6.615",
+    "service_limit": "6.63",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Stem-to-guide clearance IN",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.010-0.040",
+    "service_limit": "0.060",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Stem-to-guide clearance EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.030-0.055",
+    "service_limit": "0.080",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve face width IN",
+    "value": null,
+    "unit": "mm",
+    "standard": "1.20-1.85",
+    "service_limit": "2.6",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve face width EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.9-1.7",
+    "service_limit": "2.4",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder head warpage",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve seat width IN/EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "1.2-1.4",
+    "service_limit": "2.0",
+    "source": {
+     "doc": "SM88",
+     "page": "6-1 (pdf p79)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque cylinder head bolt",
+    "value": "36",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "6-2 (pdf p80)",
+     "kind": "oem-manual"
+    },
+    "note": "6-2 prints '30 N.m (3.6 kg-m, 22 ft-lb)'; 1-5 gives 36 N.m (3.6 kg-m, 26 ft-lb) -> 36 N.m assumed, misprint on 6-2"
+   },
+   {
+    "item": "Torque cylinder head cover bolt 6 mm / 6 mm SH (per 6-2)",
+    "value": "12 / 10",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "6-2 (pdf p80)",
+     "kind": "oem-manual"
+    },
+    "note": "values swapped vs 1-5 (10 / 12) - manual inconsistency"
+   },
+   {
+    "item": "Torque oil pipe bolt (head external oil pipe)",
+    "value": "10",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "6-2 (pdf p80)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Valve guide remover size",
+    "value": "6.6",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "6-2 (pdf p80)",
+     "kind": "oem-manual"
+    },
+    "note": "tool 07742-0010200"
+   }
+  ],
+  "cylinder_piston": [
+   {
+    "item": "Cylinder I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "100.000-100.010",
+    "service_limit": "100.12",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder taper",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.05",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder out of round",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.05",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder warpage across top",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Piston O.D. at skirt",
+    "value": null,
+    "unit": "mm",
+    "standard": "99.960-99.980",
+    "service_limit": "99.85",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    },
+    "note": "measured 10 mm from bottom of skirt (7-4)"
+   },
+   {
+    "item": "Piston pin bore",
+    "value": null,
+    "unit": "mm",
+    "standard": "24.002-24.008",
+    "service_limit": "24.03",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Piston pin-to-piston clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.002-0.014",
+    "service_limit": "0.07",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Piston ring end gap top",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.20-0.40",
+    "service_limit": "0.50",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Piston ring end gap second",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.35-0.55",
+    "service_limit": "0.65",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Piston ring end gap oil (side rail)",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.2-0.9",
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Piston ring-to-groove clearance top",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.030-0.065",
+    "service_limit": "0.12",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Piston ring-to-groove clearance second",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.015-0.045",
+    "service_limit": "0.12",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Cylinder-to-piston clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.02-0.05",
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Piston pin O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "23.989-23.995",
+    "service_limit": "23.96",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Connecting rod small end I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "24.020-24.041",
+    "service_limit": "24.07",
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque cylinder bolt 10 mm",
+    "value": "50",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    },
+    "note": "oil threads"
+   },
+   {
+    "item": "Torque cylinder 6 mm SH bolt",
+    "value": "10",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "7-1 (pdf p100)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Oversize pistons available",
+    "value": "100.25 and 100.50",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "7-2 (pdf p101)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "clutch": [
+   {
+    "item": "Clutch lever free play (at lever end)",
+    "value": "10-20",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Clutch spring free length",
+    "value": null,
+    "unit": "mm",
+    "standard": "44.7",
+    "service_limit": "43.1",
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Clutch spring preload/length",
+    "value": "30 +/- 1.5 kg at 28.5 mm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Clutch disc (friction) thickness",
+    "value": null,
+    "unit": "mm",
+    "standard": "2.92-3.08",
+    "service_limit": "2.6",
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Clutch plate warpage",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.15",
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Clutch outer I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "27.000-27.021",
+    "service_limit": "27.05",
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Clutch outer guide O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "26.959-26.980",
+    "service_limit": "26.91",
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Clutch outer guide I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "21.990-22.035",
+    "service_limit": "22.05",
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    },
+    "note": "mainshaft dia at clutch ~22 mm (derived)"
+   },
+   {
+    "item": "Torque clutch lock nut",
+    "value": "110",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque primary drive gear nut",
+    "value": "110",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque gearshift cam bolt",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque stopper arm bolt",
+    "value": "25",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque right crankcase cover bolt/nut",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "8-1 (pdf p107)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Clutch springs / bolts",
+    "value": "4 springs, 4 x 6x25 bolts",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "8-2 (pdf p108)",
+     "kind": "oem-manual"
+    },
+    "note": "confirmed by parts list E__0700 (22401-MK2-003 x4, 92025-060-250A x4)"
+   },
+   {
+    "item": "Clutch friction discs",
+    "value": "7 pcs (22201-MK2-000)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC88E",
+     "page": "E__0700",
+     "kind": "oem-parts-catalogue (via fiche site)"
+    }
+   },
+   {
+    "item": "Clutch steel plates",
+    "value": "6 pcs (22321-MG3-000)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC88E",
+     "page": "E__0700",
+     "kind": "oem-parts-catalogue (via fiche site)"
+    }
+   },
+   {
+    "item": "Primary drive gear nut / clutch lock nut",
+    "value": "18 mm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC88E",
+     "page": "E__0700",
+     "kind": "oem-parts-catalogue (via fiche site)"
+    },
+    "note": "90235-MN1-670 NUT,18MM; 90236-HA0-000 NUT,LOCK,18MM"
+   },
+   {
+    "item": "Clutch lifter rod oil seal",
+    "value": "14x22x5",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC88E",
+     "page": "E__0700",
+     "kind": "oem-parts-catalogue (via fiche site)"
+    }
+   }
+  ],
+  "alternator_starter_clutch": [
+   {
+    "item": "Starter driven gear O.D. (boss)",
+    "value": null,
+    "unit": "mm",
+    "standard": "57.755-57.768",
+    "service_limit": "57.66",
+    "source": {
+     "doc": "SM88",
+     "page": "9-1 (pdf p118)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque starter clutch bolts",
+    "value": "30",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "9-1 (pdf p118)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent; Torx T40 heads"
+   },
+   {
+    "item": "Torque flywheel bolt",
+    "value": "125",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "9-1 (pdf p118)",
+     "kind": "oem-manual"
+    },
+    "note": "MoS2 paste"
+   },
+   {
+    "item": "Torque left crankcase cover bolt",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "9-1 (pdf p118)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque starter gear cover",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "9-1 (pdf p118)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "crankshaft_balancer": [
+   {
+    "item": "Connecting rod big end side clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.050-0.650",
+    "service_limit": "0.80",
+    "source": {
+     "doc": "SM88",
+     "page": "10-1 (pdf p128)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Connecting rod big end radial clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.006-0.018",
+    "service_limit": "0.05",
+    "source": {
+     "doc": "SM88",
+     "page": "10-1 (pdf p128)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Crankshaft runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM88",
+     "page": "10-1 (pdf p128)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque crankcase bolt",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "10-1 (pdf p128)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Bearing driver attachments listed (OD hints for crankcase bearings)",
+    "value": "52x55, 42x47, 32x35, 62x68, 72x75, 78x90 mm; pilots 20/25/35/40 mm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "10-1 (pdf p128)",
+     "kind": "oem-manual"
+    },
+    "note": "attachment size ~ bearing OD, pilot ~ bearing ID (derived hint, not a spec)"
+   }
+  ],
+  "front_wheel_suspension_steering": [
+   {
+    "item": "Front axle runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.2",
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front wheel rim runout radial",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "2.0",
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front wheel rim runout axial",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "2.0",
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fork spring free length",
+    "value": null,
+    "unit": "mm",
+    "standard": "599.3",
+    "service_limit": "593.3",
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fork tube runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.2",
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front fork oil capacity (per leg)",
+    "value": "592",
+    "unit": "cc",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Fork oil level (from top of tube, spring removed, fully compressed)",
+    "value": "120",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque handlebar upper holder",
+    "value": "24",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    },
+    "note": "1-5 says 26"
+   },
+   {
+    "item": "Torque handlebar lower holder",
+    "value": "24",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    },
+    "note": "1-5 says 26"
+   },
+   {
+    "item": "Torque front hub cover screw",
+    "value": "1.5",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque brake disc bolt",
+    "value": "15",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    },
+    "note": "1-5 says 38 (likely 1-5 is the correct one for M8; manual inconsistency)"
+   },
+   {
+    "item": "Torque front axle",
+    "value": "65",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque front axle holder nut",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque fork slider socket bolt",
+    "value": "20",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent"
+   },
+   {
+    "item": "Torque lower fork pinch bolt",
+    "value": "33",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque fork cap bolt",
+    "value": "23",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque upper fork pinch bolt",
+    "value": "24",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    },
+    "note": "1-5 says 28"
+   },
+   {
+    "item": "Torque brake caliper bracket bolt",
+    "value": "25",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    },
+    "note": "1-5 says 27"
+   },
+   {
+    "item": "Torque steering adjustment nut",
+    "value": "5",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque steering stem nut",
+    "value": "100",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-1 (pdf p141)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front wheel lacing: disc outside surface to side of rim",
+    "value": "22.25",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-8 (pdf p148)",
+     "kind": "oem-manual"
+    },
+    "note": "hub offset for wheel truing (gives hub/rim lateral position)"
+   },
+   {
+    "item": "Front wheel stack (axle, L->R)",
+    "value": "speedometer gearbox, speedo gear, dust seal, bearing, [hub], distance collar, bearing, dust seal, side collar; disc on left? see figure",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "12-8 (pdf p148)",
+     "kind": "oem-manual"
+    },
+    "note": "see pages/ image"
+   },
+   {
+    "item": "Front spokes (EU 88)",
+    "value": "SPOKE SET FR 446A0-MN9-000 qty 32 listed",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC88E",
+     "page": "F__1000",
+     "kind": "oem-parts-catalogue (via fiche site)"
+    },
+    "note": "qty as listed on fiche; verify against photos (36 also commonly reported)"
+   },
+   {
+    "item": "Front disc bolts (EU 88)",
+    "value": "8x24 x4 (90105-MN9-870)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC88E",
+     "page": "F__1000",
+     "kind": "oem-parts-catalogue (via fiche site)"
+    }
+   }
+  ],
+  "rear_wheel_brake_suspension": [
+   {
+    "item": "Rear wheel runout radial",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "2.0",
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear wheel runout axial",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "2.0",
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear axle runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.2",
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear brake drum I.D. (US model)",
+    "value": null,
+    "unit": "mm",
+    "standard": "130.0",
+    "service_limit": "131.0",
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear brake shoe lining thickness (US model)",
+    "value": null,
+    "unit": "mm",
+    "standard": "4.0",
+    "service_limit": "2.0",
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shock absorber spring free length",
+    "value": null,
+    "unit": "mm",
+    "standard": "237.5",
+    "service_limit": "235.1",
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear suspension damper compression force",
+    "value": null,
+    "unit": "kg",
+    "standard": "33",
+    "service_limit": "28",
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque driven sprocket nut",
+    "value": "46",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    },
+    "note": "oil threads"
+   },
+   {
+    "item": "Torque rear axle nut",
+    "value": "95",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque brake arm nut",
+    "value": "10",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque shock absorber spring lock nut",
+    "value": "90",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque shock absorber upper mount nut",
+    "value": "75",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque shock absorber lower mount bolt",
+    "value": "45",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque shock arm-to-shock link nut",
+    "value": "45",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque shock link-to-swing arm nut",
+    "value": "45",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque shock arm-to-frame nut",
+    "value": "45",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque swing arm pivot nut",
+    "value": "110",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Bearing remover size (swingarm/linkage needle bearings)",
+    "value": "20",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-1 (pdf p163)",
+     "kind": "oem-manual"
+    },
+    "note": "tool 07936-3710600 -> 20 mm ID bearings (derived hint)"
+   },
+   {
+    "item": "Rear wheel lacing: right end surface of hub to side of rim",
+    "value": "8",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-7 (pdf p169)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Spoke torque",
+    "value": "4",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-7 (pdf p169)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rim lock torque",
+    "value": "13",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-7 (pdf p169)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shock spring installed length standard",
+    "value": "237.5",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-15 (pdf p177)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shock spring installed length max / min",
+    "value": "239.9 / 235.1",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-15 (pdf p177)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shock spring adjuster pitch",
+    "value": "1.5 mm per turn",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "13-15 (pdf p177)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear spokes (EU 88)",
+    "value": "426A0 x16 + 426B0 x16 = 32",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC88E",
+     "page": "F__1400",
+     "kind": "oem-parts-catalogue (via fiche site)"
+    },
+    "note": "inner/outer spoke sets"
+   },
+   {
+    "item": "Rear disc (EU 88)",
+    "value": "43351-MN9-000 (to RD02-5013057) / -010 (from RD02-5013058); bolts 6x20 x4",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC88E",
+     "page": "F__1400",
+     "kind": "oem-parts-catalogue (via fiche site)"
+    },
+    "note": "EU model has rear disc, single-piston caliper (F__1300)"
+   },
+   {
+    "item": "Driven sprocket fixing",
+    "value": "6 bolts 90128-MM9-000 + 6 nuts 90304-GA6-003",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC88E",
+     "page": "F__1400",
+     "kind": "oem-parts-catalogue (via fiche site)"
+    }
+   }
+  ],
+  "hydraulic_brake": [
+   {
+    "item": "Front brake disc thickness",
+    "value": null,
+    "unit": "mm",
+    "standard": "3.5",
+    "service_limit": "3.0",
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front brake disc runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.30",
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front master cylinder I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "12.700-12.743",
+    "service_limit": "12.75",
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    },
+    "note": "1/2 in bore"
+   },
+   {
+    "item": "Front master piston O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "12.65-12.684",
+    "service_limit": "12.64",
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Front caliper cylinder I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "32.030-32.080",
+    "service_limit": "32.11",
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    },
+    "note": "twin-piston sliding caliper (Nissin)"
+   },
+   {
+    "item": "Front caliper piston O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "31.948-31.998",
+    "service_limit": "31.90",
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque bleed valve",
+    "value": "6",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque front brake caliper bracket bolt",
+    "value": "28",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque hanger pin",
+    "value": "18",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque hanger pin plug",
+    "value": "2.5",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    },
+    "note": "printed '25 N.m (0.25 kg-m)'; 2.5 N.m per kg-m"
+   },
+   {
+    "item": "Torque brake lever pivot nut",
+    "value": "6",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque brake light switch screw",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    },
+    "note": "as printed (likely 1.2 N.m)"
+   },
+   {
+    "item": "Torque master cylinder holder bolt",
+    "value": "12",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque brake hose nut (master cylinder side)",
+    "value": "35",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque brake hose joint nut",
+    "value": "14",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque brake hose bolt",
+    "value": "35",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque caliper pin bolt",
+    "value": "23",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque caliper bracket pin bolt",
+    "value": "13",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "14-1 (pdf p186)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Rear caliper (EU 88)",
+    "value": "single piston, caliper assy 43100-MN9-016, pads 43105/43106-KT7-762",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC88E",
+     "page": "F__1300",
+     "kind": "oem-parts-catalogue (via fiche site)"
+    }
+   }
+  ],
+  "fairing_exhaust": [
+   {
+    "item": "Torque exhaust pipe joint nut",
+    "value": "22",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "15-1 (pdf p197)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque muffler band bolt",
+    "value": "20",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "15-1 (pdf p197)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque muffler bolt",
+    "value": "25",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "15-1 (pdf p197)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque exhaust pipe heat protector bolt",
+    "value": "10",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "15-1 (pdf p197)",
+     "kind": "oem-manual"
+    },
+    "note": "locking agent"
+   },
+   {
+    "item": "Torque rear carrier mounting bolt (after '88)",
+    "value": "35",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "15-1 (pdf p197)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "battery_charging": [
+   {
+    "item": "Wire colour codes",
+    "value": "Bu blue, Bl black, Br brown, G green, Gr gray, Lb light blue, Lg light green, O orange, P pink, R red, W white, Y yellow",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "16-1 (pdf p205)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Battery capacity",
+    "value": "12V 8Ah",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "16-1 (pdf p205)",
+     "kind": "oem-manual"
+    },
+    "note": "sealed (MF) type"
+   },
+   {
+    "item": "Battery voltage at 20C fully charged",
+    "value": "13.0-13.2",
+    "unit": "V",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "16-1 (pdf p205)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Battery voltage needs charging",
+    "value": "12.3",
+    "unit": "V",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "16-1 (pdf p205)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Charging current / time",
+    "value": "0.9 A / 5 h",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "16-1 (pdf p205)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Regulator/rectifier type",
+    "value": "Three-phase / full-wave rectified",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "16-1 (pdf p205)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Regulated voltage",
+    "value": "13.5-15.5 V at 5000 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "16-1 (pdf p205)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Alternator charging coil resistance at 20C",
+    "value": "0.1-1.0",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "16-1 (pdf p205)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Alternator output",
+    "value": "0.182 kW at 5000 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "16-1 (pdf p205)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Charging start rpm",
+    "value": "1000 +/- 100",
+    "unit": "rpm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "16-1 (pdf p205)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "ignition": [
+   {
+    "item": "Spark plug standard",
+    "value": "NGK DPR8EA-9 / ND X24EPR-U9",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "17-1 (pdf p213)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Spark plug gap",
+    "value": "0.8-0.9",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "17-1 (pdf p213)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Ignition timing initial / full advance",
+    "value": "8 BTDC idle / 28 BTDC at 4000 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "17-1 (pdf p213)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Ignition coil primary resistance (20C)",
+    "value": "0.4-0.6",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "17-1 (pdf p213)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Ignition coil secondary without plug cap",
+    "value": "10.5-16.5",
+    "unit": "kohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "17-1 (pdf p213)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Ignition coil secondary with plug cap",
+    "value": "14-23",
+    "unit": "kohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "17-1 (pdf p213)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Pulse generator resistance (20C)",
+    "value": "420-520",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "17-1 (pdf p213)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "lights_instruments": [
+   {
+    "item": "Headlight",
+    "value": "12V 60/55W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "19-1 (pdf p217)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Stop/taillight",
+    "value": "12V 32/3cp",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "19-1 (pdf p217)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Turn signal front/rear",
+    "value": "12V 32cp x4",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "19-1 (pdf p217)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "License light",
+    "value": "12V 4cp",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "19-1 (pdf p217)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Meter light",
+    "value": "12V 1.7W x4",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "19-1 (pdf p217)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "High beam indicator",
+    "value": "12V 1.7W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "19-1 (pdf p217)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Neutral indicator",
+    "value": "12V 3.4W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM88",
+     "page": "19-1 (pdf p217)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "transmission": [
+   {
+    "item": "Gear I.D. M4, C3, C2",
+    "value": null,
+    "unit": "mm",
+    "standard": "28.020-28.041",
+    "service_limit": "28.10",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear I.D. M5",
+    "value": null,
+    "unit": "mm",
+    "standard": "28.000-28.021",
+    "service_limit": "28.08",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear I.D. C1",
+    "value": null,
+    "unit": "mm",
+    "standard": "25.020-25.041",
+    "service_limit": "25.10",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear bushing M5 O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "27.949-27.980",
+    "service_limit": "27.90",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear bushing C1 O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "24.984-25.005",
+    "service_limit": "24.93",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear bushing C1 I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "20.020-20.041",
+    "service_limit": "20.01",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    },
+    "note": "limit as printed"
+   },
+   {
+    "item": "Gear bushing M4, C3, C2 O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "27.979-28.000",
+    "service_limit": "27.93",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear bushing M4, C3, C2 I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "25.020-25.041",
+    "service_limit": "25.10",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear-to-bushing clearance M5",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.020-0.072",
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear-to-bushing clearance C1",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.015-0.057",
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Gear-to-bushing clearance M4, C2, C3",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.020-0.062",
+    "service_limit": "0.110",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Mainshaft O.D. at M4",
+    "value": null,
+    "unit": "mm",
+    "standard": "24.972-24.993",
+    "service_limit": "24.92",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Countershaft O.D. at C1",
+    "value": null,
+    "unit": "mm",
+    "standard": "19.980-19.993",
+    "service_limit": "19.94",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Countershaft O.D. at C2",
+    "value": null,
+    "unit": "mm",
+    "standard": "24.972-24.993",
+    "service_limit": "24.92",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Countershaft O.D. at C3",
+    "value": null,
+    "unit": "mm",
+    "standard": "24.959-24.980",
+    "service_limit": "24.92",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shaft-to-gear clearance M4",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.027-0.068",
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shaft-to-gear clearance C2",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.041-0.082",
+    "service_limit": "0.15",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shaft-to-bushing clearance C1",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.027-0.061",
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shaft-to-bushing clearance M4, C2",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.027-0.069",
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shift fork I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "14.000-14.018",
+    "service_limit": "14.05",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shift fork claw thickness",
+    "value": null,
+    "unit": "mm",
+    "standard": "4.93-5.00",
+    "service_limit": "4.5",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Shift fork shaft O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "13.966-13.984",
+    "service_limit": "13.90",
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Torque center shift fork bolt",
+    "value": "15",
+    "unit": "N.m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM91",
+     "page": "11-1 (sec11 pdf p2)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Mainshaft gear teeth M1/M2/M3/M4/M5",
+    "value": "12T (integral with mainshaft) / 16T / 20T / 23T / 25T",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM91",
+     "page": "11-6 (sec11 pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Countershaft gear teeth C1/C2/C3/C4/C5",
+    "value": "32T / 28T / 25T / 23T / 21T",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM91",
+     "page": "11-6 (sec11 pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Mainshaft stack order (clutch end -> left)",
+    "value": "see pages/sm91_11-6_transmission_assembly.png: needle brg, M2 16T, M5 25T + M5 bushing, M3 20T, M4 23T + M4 bushing, M1 12T/mainshaft",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM91",
+     "page": "11-6 (sec11 pdf p7)",
+     "kind": "oem-manual"
+    }
+   },
+   {
+    "item": "Countershaft stack order",
+    "value": "C2 28T + C2 bushing, countershaft, C5 21T, C3 bushing, C3 25T, C4 23T, C1 bushing, C1 32T",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM91",
+     "page": "11-6 (sec11 pdf p7)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "electric_starter": [
+   {
+    "item": "Starter motor brush length",
+    "value": null,
+    "unit": "mm",
+    "standard": "12.0-13.0",
+    "service_limit": "6.5",
+    "source": {
+     "doc": "SM91",
+     "page": "18-1 (sec18 pdf p2)",
+     "kind": "oem-manual"
+    }
+   }
+  ],
+  "power_versions_germany": [
+   {
+    "item": "NX650 RD02 '88/'89 version A 33 kW (VIN RD02-5000001-) intake joint / main jet",
+    "value": "16211-MN9-000 (no marking) / 99101-393-1550 (#155)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HDE",
+     "page": "NX650_RD02_88_89.pdf p1",
+     "kind": "oem-official"
+    }
+   },
+   {
+    "item": "NX650 RD02 '88/'89 version B 20 kW (VIN RD02-6000001-) intake joint / main jet",
+    "value": "16211-MN9-910 (marked HM20KW) / 99101-393-1620 (#162)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HDE",
+     "page": "NX650_RD02_88_89.pdf p1",
+     "kind": "oem-official"
+    }
+   },
+   {
+    "item": "NX650 RD02 '88/'89 33 kW: Vmax / power",
+    "value": "160 km/h / 33 kW at 6000 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HDE",
+     "page": "NX650_RD02_88_89.pdf p2",
+     "kind": "oem-official"
+    }
+   },
+   {
+    "item": "NX650 RD02 '88/'89 20 kW: Vmax / power",
+    "value": "135 km/h / 20 kW at 5500 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HDE",
+     "page": "NX650_RD02_88_89.pdf p2",
+     "kind": "oem-official"
+    }
+   },
+   {
+    "item": "NX650 RD02 '90 33 kW (RD02-5200001-) / 20 kW (RD02-6200001-)",
+    "value": "intake 16211-MN9-000 vs 16211-MN9-910; main jet #155 (99101-393-1550) vs #162 (99101-MN9-1620)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HDE",
+     "page": "NX650_RD02_90.pdf p1",
+     "kind": "oem-official"
+    }
+   },
+   {
+    "item": "NX650 RD02 '91 32 kW (RD02-5300001-/5400001-) / 20 kW (RD02-6400001-)",
+    "value": "intake 16211-MN9-000 vs 16211-MW2-941 (HM20KW); main jet #148 (99101-393-1480) vs #150 (99101-393-1500)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HDE",
+     "page": "NX650_RD02_91.pdf p1",
+     "kind": "oem-official"
+    }
+   },
+   {
+    "item": "NX650 RD02 '92/'93 32 kW (RD02-5500001-) / 20 kW (RD02-3500001-) / 25 kW",
+    "value": "main jet #148/#150/#150; intake 16211-MN9-000 / -MW2-941 / -MY2-961; rear sprocket 41200-MY2-700 47T (32/20 kW) or 41200-MY2-960 50T (25 kW); chain 110 / 112 links",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HDE",
+     "page": "NX650_RD02_92_93.pdf p1",
+     "kind": "oem-official"
+    }
+   },
+   {
+    "item": "NX650 RD02 '94 32 kW (RD02-5700001-) / 20 kW (RD02-3600001-) / 25 kW (RD02-7000001-)",
+    "value": "as '92/'93",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HDE",
+     "page": "NX650_RD02_94.pdf p1",
+     "kind": "oem-official"
+    }
+   },
+   {
+    "item": "NX650 RD08 32 kW (ZDCRD0870SF000001-) / 25 kW (ZDCRD0871SF000001-)",
+    "value": "intake 16211-MAN-620 vs 16211-MAN-770; rear sprocket 41200-MAN-620 46T vs 41200-MAN-770 48T (Italian-built RD08)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HDE",
+     "page": "NX650_RD08.pdf p1",
+     "kind": "oem-official"
+    }
+   }
+  ]
+ }
+}

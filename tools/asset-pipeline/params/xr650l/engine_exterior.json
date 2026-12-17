@@ -1,0 +1,328 @@
+{
+ "bike": "xr650l",
+ "assembly": "engine_exterior",
+ "planStep": 7,
+ "fiche": [
+  "E 01",
+  "E 02",
+  "E 05",
+  "E 06",
+  "E 09",
+  "E 13"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "engine.cyl_tilt_deg": {
+   "value": 15,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.cylinder_incline",
+    "page": "1-4",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-4 (single cylinder, 15 deg inclined)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "Forward of vertical."
+  },
+  "engine.cylinder_axis": {
+   "value": [
+    0.258819,
+    0.965926,
+    0.0
+   ],
+   "unit": "unit",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "(sin tilt, cos tilt, 0)",
+   "inputs": [
+    "engine.cyl_tilt_deg"
+   ],
+   "verified": true
+  },
+  "engine.envelope_side": {
+   "value": [
+    0.47,
+    0.99,
+    0.34,
+    0.92
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.engine_envelope_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration; head top hidden by tank - estimated",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.04,
+   "note": "[xmin, xmax, ymin, ymax] incl. head, excl. exhaust."
+  },
+  "engine.head_top_along_axis": {
+   "value": 0.385,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Head-cover top along the axis; hidden by the tank (MODELING-SHEET 3.5)."
+   },
+   "verified": false
+  },
+  "engine.clutch_cover.radius": {
+   "value": 71.7,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Circle fit to the right cover bulge (see engine.mainshaft_centre)."
+   },
+   "verified": false
+  },
+  "engine.oil_filter_cover.centre": {
+   "value": [
+    0.746,
+    0.519,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.01,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Circle fit (101 points, residual 1.7 px) to the small round right-side cover labelled \"Engine oil filter\" (OM18 p.16)."
+   },
+   "verified": false
+  },
+  "engine.oil_filter_cover.radius": {
+   "value": 28.6,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "same fit"
+   },
+   "verified": false
+  },
+  "engine.skid_plate.bottom_y": {
+   "value": 0.33,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "= ground clearance (lowest point under the engine)",
+   "inputs": [
+    "vehicle.ground_clearance"
+   ],
+   "verified": true,
+   "note": "Illustration reads ~0.340."
+  },
+  "engine.mass_dry": {
+   "value": 51.1,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#general_dimensions[17]",
+    "item": "Engine weight",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true
+  },
+  "engine.spark_plug.thread": {
+   "value": 12,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.spark_plug.thread",
+    "page": "1-14",
+    "note": "Honda XR650L Service Manual 1993, page 1-14 torque table: spark plug thread dia 12 mm, 17 N-m (NGK D-series = M12x1.25 cross-check)",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "engine.head_bolt.torque": {
+   "value": 36,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[27]",
+    "item": "Engine: Cylinder head bolt",
+    "page": "1-14/1-15 (pdf p.20-21)"
+   },
+   "verified": true,
+   "note": "qty 6; thread dia 9 mm; oil threads 6 x 9 mm flange bolts (3 x 9x83, 3 x 9x110)"
+  },
+  "engine.head_bolt_9x83": {
+   "value": [
+    9,
+    83
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.E02.90081-MN9-000",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly E 02 CYLINDER HEAD; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/E%20%2002.html",
+    "partNo": "90081-MN9-000"
+   },
+   "verified": true
+  },
+  "engine.head_bolt_9x110": {
+   "value": [
+    9,
+    110
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.E02.90082-MN9-000",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly E 02 CYLINDER HEAD; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/E%20%2002.html",
+    "partNo": "90082-MN9-000"
+   },
+   "verified": true
+  },
+  "engine.cylinder_bolt.torque": {
+   "value": 50,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[29]",
+    "item": "Engine: Cylinder bolt",
+    "page": "1-14/1-15 (pdf p.20-21)"
+   },
+   "verified": true,
+   "note": "qty 4; thread dia 10 mm; oil threads 4 x 10 mm"
+  },
+  "engine.cylinder_bolt_10x66": {
+   "value": [
+    10,
+    66
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.E05.90085-MG3-000",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly E 05 CYLINDER; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/E%20%2005.html",
+    "partNo": "90085-MG3-000"
+   },
+   "verified": true
+  },
+  "engine.crankcase_bolt.torque": {
+   "value": 12,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[37]",
+    "item": "Engine: Crankcase bolt",
+    "page": "1-14/1-15 (pdf p.20-21)"
+   },
+   "verified": true,
+   "note": "qty 11; thread dia 6 mm 11 x 6 mm"
+  },
+  "engine.oil_outlet_pipe.thread": {
+   "value": 16,
+   "printed": 40,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[15]",
+    "item": "Engine: Oil outlet pipe flare nut",
+    "page": "1-14/1-15 (pdf p.20-21)"
+   },
+   "verified": true,
+   "note": "qty 1; thread dia 16 mm flare nut 16 mm, 40 N-m"
+  },
+  "engine.oil_outlet_hose.thread": {
+   "value": 18,
+   "printed": 40,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[16]",
+    "item": "Engine: Oil outlet joint hose flare nut",
+    "page": "1-14/1-15 (pdf p.20-21)"
+   },
+   "verified": true,
+   "note": "qty 1; thread dia 18 mm flare nut 18 mm, 40 N-m"
+  },
+  "engine.oil_inlet_hose.thread": {
+   "value": 14,
+   "printed": 40,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[17]",
+    "item": "Engine: Oil inlet hose flare nut",
+    "page": "1-14/1-15 (pdf p.20-21)"
+   },
+   "verified": true,
+   "note": "qty 1; thread dia 14 mm flare nut 14 mm, 40 N-m"
+  },
+  "engine.crankcase_drain.thread": {
+   "value": 12,
+   "printed": 25,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[11]",
+    "item": "Engine: Crankcase drain plug",
+    "page": "1-14/1-15 (pdf p.20-21)"
+   },
+   "verified": true,
+   "note": "qty 1; thread dia 12 mm 12 mm, 25 N-m"
+  },
+  "engine.deck_along_axis": {
+   "value": 0.2025,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "(crown_height_tdc + 0.5 mm deck clearance est) / 1000",
+   "inputs": [
+    "engine.piston.crown_height_tdc"
+   ],
+   "verified": false,
+   "tol": 0.003,
+   "note": "Cylinder top face along the axis from the crank centre. Was EST 0.215 +/- 0.02 (OM18-ILL, MODELING-SHEET 3.5; hidden on the drawing) - 12.5 mm above the crown at TDC, too much for a flat-top 8.3:1 engine (FOLLOWUP 7 item 14). Deck clearance 0.5 +/- 1 mm is a generic assumption (no XR650L squish figure); tol also covers the AM piston CH (+/-1)."
+  }
+ },
+ "gaps": [
+  {
+   "key": "engine.width",
+   "note": "Crankcase/cover/head widths not documented anywhere (INDEX 4.2 gap 3)."
+  },
+  {
+   "key": "engine.head.fin_geometry",
+   "note": "Fin count/pitch: fit to SM figures and photos."
+  }
+ ]
+}

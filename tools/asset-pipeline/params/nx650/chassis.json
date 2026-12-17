@@ -1,0 +1,1026 @@
+{
+ "_meta": {
+  "bike": "nx650",
+  "target": "NX650 RD02 1991 M England (EU), scheme 1991-M-EU-white-blue; MW2 parts where 1990/91 differ (lead decision on errata E3)",
+  "frame": "metres for points, +X fwd, +Y up, +Z rider's right, rear axle x=0, ground y=0",
+  "generatedBy": "tools/asset-pipeline/params/nx650/build_params.py",
+  "docs": {
+   "SM88": "Honda Service Manual NX650 '88-'89 (US), enduro.team scan https://en.enduro.team/images/8/81/Honda_NX650_1988-1989_Service_Manual.pdf (research/nx650/raw/enduro-team-sm-1988/)",
+   "SM91": "Same Honda NX650 shop manual, per-section PDFs (section 11 Transmission), Wayback eikholt.net (research/nx650/raw/wayback-eikholt-sm-1991/)",
+   "OM": "Honda NX500/NX650 Owner's Manual (EU/AUS codes) https://en.enduro.team/images/9/9f/Honda_NX500-650_Owners_Manual.pdf. RE-DATED by research/nx650/FOLLOWUP.md 2026-12-16: its figures (16 L, WB 1442, H 1223, final 3.133, 5th 0.800) are identical to the (c) 1993 OM (cyclechaos), so it is the 1992+ edition, not 'c.1990-91'",
+   "OM90": "Honda NX650 Owner's Manual FR/DE/IT (c) 1990, publication 00X37-MW2-9000 (archive.org manualzilla-id-6329622) https://archive.org/details/manualzilla-id-6329622 (research/nx650/raw/followup-archive-manualzilla/6329622.pdf; OCR 6329622_djvu.txt FR spec page PDF p.91-92 = djvu lines 4842-4966, DE lines 10044-10171)",
+   "OM93": "Honda NX500/NX650 Owner's Manual EN/FR/DE (c) 1993 https://www.cyclechaos.com/images/2/2d/Honda_NX650_NX500_Owners_Manual_1993.pdf (research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf), manual pp.80-83",
+   "PIRELLI": "Pirelli Herstellerbescheinigung 16028 for ABE E 851, type RD 02: 'FELGE F/R 1.85 / 2.50' (rim sizes copied from the homologation) https://moto.permission.jfnet.de/PIRELLI/16028_MC_P.pdf (research/nx650/raw/followup-pirelli-freigabe-jfnet/16028_MC_P.pdf)",
+   "EBCF": "EBC MD6010D front disc data sheet (Brixia Moto): 'PCD 166 mm', OD 256, ID 144.2, 4 x 10.5 mm holes, 4 mm thick; NX650 1988-2000 (research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html)",
+   "EBCR": "EBC MD6013D rear disc data sheet (Brixia Moto): OD 220, ID 105.2, 'bolt hole spacing 125 mm', 4 x 10.5 mm holes, 4.5 mm; NX650 1988-1991 https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md6013d-290270.html (research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html); second source Braking HO03RI 220 x 105, 'NX650 DOMINATOR (90-91)' (research/nx650/raw/followup-braking-emoto/HO03RI.html)",
+   "SEALKIT": "Fork seal kits: All Balls 41x54 S2-AB-FDSK-27-HO46 'Honda NX650 Euro 1988-1999' (research/nx650/raw/followup-xpsa-allballs-fdsk-nx650/page.html) + SKF PRO-KITG-41S '41mm Showa, NX650 Dominator 1988-2002' (research/nx650/raw/followup-skf-storm-motor/skf-41s.html)",
+   "NXDOM": "nx650dominator.de Schraubertipps/Federbein (site author scrambler): 'nachgemessen RD02 mitte Federbeinauge - mitte Federbeinauge 345mm' http://nx650dominator.de/Schraubertipps/Federbein/ (research/nx650/raw/followup-nx650dominator-de/); restated on nx250.de/tieferlegung-nx650.html",
+   "OHLINS": "Ohlins MI HO837 (46DR, issued 990623): 'Total length 341,5 mm, Stroke 57,5 mm' https://www.mecadata.com/pdf/ohlins_w/MI_HO837.pdf (research/nx650/raw/followup-ohlins-mi/MI_HO837.pdf); fitment NX650 1988-94 + spring 150 N/mm from Teknik (research/nx650/raw/followup-teknik-ohlins/tek_ho837.html)",
+   "SHOCKAM": "aftermarket RD02 shock lengths: Bitubo H0040XZE01 343.5 (shaft 14) research/nx650/raw/followup-brixiamoto/brixia_bitubo_h0040xze01.html; YSS MZ456-345TRL-12-85 345.44 +-5 research/nx650/raw/followup-partseurope-yss/pe_13101806.html; YSS RD02 340/350 via forum.nx250.de f23 t1117",
+   "XC": "Cross-Center spoke sets 50-0375 (front 32 x 3.6x258) and 50-0024 (rear 16 x 3.6x210 + 16 x 3.6x212), nipples 7.0x20 (research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json)",
+   "PROXROD": "ProX 03.1660 rod kit c-c 132.00 mm (XR650L 93-16 / NX650 88-02 / FMX650 / SLR650, Parts Europe 0923-0241) research/xr650l/raw/followup-prox-wayback-rodkit-031660/; OEM identity: CRANK SHAFT COMP. 13000-MN9-000 (includes rod) on every NX650 1988-99 fiche and the XR650L fiche (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/E__1200.html)",
+   "OWN_ADV": "kylkim, ADVrider 'any honda dominator nx650 owners out there' p.247, 7 Dec 2017 (search extract; page HTTP 402): RD02 shock-arm eyes AB 90, BC 72, AC 42 mm; RD08 80/80/42 (research/nx650/OWNER-MEASUREMENTS.md, medium confidence)",
+   "OWN_SLEEVE": "hopper, forum.nx250.de t=1612 (15 Feb 2020): NX650 swingarm pivot sleeve length 204.6 mm measured (research/nx650/OWNER-MEASUREMENTS.md, high)",
+   "OWN_STEM": "MadMax, forum.nx250.de t=3184 (26 Oct 2024): NX650 steering stem length 226 mm, bearing seats 26 mm, bench comparison with NTV650 (high)",
+   "OWN_HDR": "scrambler, forum.nx250.de t=183 (15 Jul 2014): original 1990-95 header 'nur 28mm Durchmesser', necks to 27 mm after the head (stated, medium); Hank (17 Jun 2022, RD08): Turbokit header calipered 25 mm ID, 'half a millimetre smaller than OEM' (OEM ID ~25.5, low)",
+   "FERREA": "Ferrea F0137 36 mm intake valve listed as stock size for NX650 1988-89 / XL600R / XR600R / XR650L https://eliteracefab.com/products/ferrea-91-94-honda-cbr-600f2-36mm-head-6-57mm-stem-dia-competition-intake-valve-set-of-8 (OWNER-MEASUREMENTS.md)",
+   "FOLLOWUP": "research/nx650/FOLLOWUP.md (2026-12-16) + research/nx650/OWNER-MEASUREMENTS.md, merged into the params by merge-nx650 2026-12-16",
+   "PC88E": "Honda parts catalogue NX650J 1988 England/MKH via cmsnl https://www.cmsnl.com/honda-nx650-dominator-1988-j-england-mkh_model3867/partslist/ (research/nx650/parts.json)",
+   "PC91M": "Honda parts catalogue NX650 1991 M England via cmsnl https://www.cmsnl.com/x_model3898/partslist/ (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/, parts.json laterYearPartNumbers)",
+   "HDE": "Honda Deutschland Leistungsumruestung sheets NX650 RD02 '88/89 '90 '91 '92/93 '94 (research/nx650/raw/honda-de-leistungsumruestung/)",
+   "JT": "JT Sprockets catalogue s619 (1988), s620 (89-90), s621 (91-94) https://www.jtsprockets.com/catalogue/model/s619",
+   "NGB": "NG Brakes front disc 046 listing (50factory) https://en.50factory.com/parts%20news/177021-front-brake-disc-honda-cb-350-450-nx-650-dominator-xl-700-v-transalp-o256-mm-ng-brakes.html",
+   "STOPP": "Stopp DBFSCB386 front disc listing https://www.s3performance.com.au/front-brake-disc-honda-nx650-dominator-1992-2002/DBFSCB386.S04",
+   "PROX": "ProX piston 01.1660 listing https://www.motocrosscenter.com/shop/en/pistones/921642-prox-piston-honda-nx650-dominator-1996-2002-011660.html",
+   "WOSS": "Wossner piston 8564DA https://www.wossnerpistons.co.uk/product/xr650c-xr650l-93-19-nx650-dominator-forged-piston-88-04/",
+   "WIKI": "Wikipedia Honda NX650 Dominator (uncited) https://en.wikipedia.org/wiki/Honda_NX650_Dominator",
+   "PHOTO91": "cmsnl 1991 M England studio side photo research/nx650/fiche/model-photos/cmsnl-nx650-1991-m-england-3898.jpg; scale 3.369 mm/px from EU wheelbase; X=(px-176)*3.369, Y=(503-py)*3.369+10 mm; points marked on research/nx650/pages/verify_photo1991_measurement_points.png",
+   "SHEET": "research/nx650/MODELING-SHEET.md (verify-nx650, 2026-12-16)",
+   "XR650L": "research/xr650l/dimensions.json (shared Honda RFVC 644 cc air-cooled engine family)",
+   "ISO": "ISO/ETRTO nominal tyre and rim geometry (bead seat = nominal rim dia x 25.4; tyre OD = bead seat + 2 x aspect x width)"
+  },
+  "assembly": "chassis"
+ },
+ "vehicle.wheelbase": {
+  "value": 1442.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "OM93",
+   "page": "1993 OM p.81 (enduro.team copy pdf p41)",
+   "refs": [
+    "service-data.json#sections.general_dimensions[12]",
+    "dimensions.json#eu.overall.wheelbase",
+    "raw:research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf"
+   ],
+   "note": "merge-nx650: the source previously called 'EU OM c.1991' is the (c) 1993 edition. 1442 is kept for the 1991 M target because the 1991 fiche changes to the 47T sprocket 41200-MW2-780 + 110-link chain set 405A3-MW2-781, which moves the axle back by 7.36 mm (chain equation, drive.centre_distance.taut) vs 1442 - 1435 = 7. Not printed for 1991 in any Honda document (no 1991 OM found): verified false."
+  },
+  "verified": false,
+  "conflict": "NEW-NX4",
+  "appliesTo": "1991-on drivetrain (15/47T, 110 links) = target 1991 M; printed in the (c) 1993 OM",
+  "alt": {
+   "val": 1435.0,
+   "doc": "OM90",
+   "page": "FR PDF p.91 'Empattement 1 435 mm' / DE 'Radstand 1435 mm'",
+   "years": "1988-1990 (45T/108)",
+   "refs": [
+    "service-data.json#sections.general_dimensions[3]",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622.pdf",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ]
+  }
+ },
+ "vehicle.length": {
+  "value": 2185.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "OM90",
+   "page": "FR PDF p.91; 1993 OM p.81",
+   "refs": [
+    "service-data.json#sections.general_dimensions[8]",
+    "dimensions.json#eu.overall.length",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "note": "all codes except GI/GII/SD (1990 OM) = except IG/IIG/ND (1993 OM): 2185; those codes 2195 (= US SM 1-3). UK (England catalogue) = 2185. Same in both OM editions"
+  },
+  "verified": true
+ },
+ "vehicle.width": {
+  "value": 890.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "OM90",
+   "page": "FR PDF p.91; 1993 OM 81; SM 1-3",
+   "refs": [
+    "service-data.json#sections.general_dimensions[10]",
+    "service-data.json#sections.general_dimensions[1]",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ]
+  },
+  "verified": true
+ },
+ "vehicle.height": {
+  "value": 1220.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "OM90",
+   "page": "FR PDF p.91 'Hauteur hors-tout 1 220 mm'; SM 1-3 1220",
+   "refs": [
+    "service-data.json#sections.general_dimensions[2]",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622.pdf",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "note": "merge-nx650: was 1223 (1993 OM, 1992+). The 1991 M keeps the 1990 cowls/screen (64200/64210-MW2) and tank, so the 1990 OM figure is used"
+  },
+  "verified": true,
+  "alt": {
+   "val": 1223.0,
+   "doc": "OM93",
+   "page": "81",
+   "years": "1992+ (1993 OM)",
+   "refs": [
+    "service-data.json#sections.general_dimensions[11]"
+   ]
+  }
+ },
+ "vehicle.seat_height": {
+  "value": 870.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.general_dimensions[4]",
+    "dimensions.json#overall.seat_height"
+   ],
+   "note": "Only printed for the US 88-89 bike; neither the 1990 nor the 1993 OM prints a seat height (FOLLOWUP 2026-12-16). 880 (motoplanete) rejected as unverifiable. The 1990+ seat 77200-MW2-000 (target) may sit higher; the 1991 photo silhouette reads ~920 but tops of wide parts read 30-60 mm high from camera elevation. tol widened to 20 mm for the MW2 seat."
+  },
+  "tol": 20.0,
+  "verified": true,
+  "conflict": "C10"
+ },
+ "vehicle.ground_clearance": {
+  "value": 255.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.general_dimensions[5]"
+   ],
+   "note": "photo cross-check 256 (PHOTO91)"
+  },
+  "verified": true
+ },
+ "vehicle.dry_mass": {
+  "value": 152.0,
+  "unit": "kg",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "OM90",
+   "page": "FR PDF p.91; 1993 OM 81; SM 1-3",
+   "refs": [
+    "service-data.json#sections.general_dimensions[13]",
+    "service-data.json#sections.general_dimensions[6]",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ]
+  },
+  "verified": true
+ },
+ "vehicle.curb_mass": {
+  "value": 168.0,
+  "unit": "kg",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.general_dimensions[7]"
+   ],
+   "note": "US bike with 13 L tank (same capacity as the 1990-91 EU tank)"
+  },
+  "verified": true
+ },
+ "vehicle.wet_mass_target": {
+  "value": 168.0,
+  "unit": "kg",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "used for BikeModel.geometry.massKg. Same dry 152 kg in SM88, OM90, OM93"
+  },
+  "tol": 3.0,
+  "verified": false,
+  "inputs": [
+   "vehicle.curb_mass",
+   "fuel.tank.capacity",
+   "vehicle.dry_mass"
+  ],
+  "formula": "168 kg (US SM curb, 13 L tank) with the 1991 13 L tank: no tank correction (was 170.2 = +3 L for the 16 L tank, which is 1992+)"
+ },
+ "wheel.front.radius": {
+  "value": 347.7,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "ISO",
+   "refs": [
+    "dimensions.json#tyre.front.overall_dia",
+    "service-data.json#sections.frame[3]"
+   ],
+   "note": "nominal unladen; PHOTO91 loaded radius ~337 mm. Real tyre OD varies with make (OEM BS/Dunlop)"
+  },
+  "tol": 5.0,
+  "verified": true,
+  "formula": "21*25.4/2 + 0.90*90 (90/90-21 54S, SM 1-3)"
+ },
+ "wheel.rear.radius": {
+  "value": 323.9,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "ISO",
+   "refs": [
+    "dimensions.json#tyre.rear.overall_dia",
+    "service-data.json#sections.frame[4]"
+   ],
+   "note": "nominal unladen; PHOTO91 loaded ~315 mm"
+  },
+  "tol": 5.0,
+  "verified": true,
+  "formula": "17*25.4/2 + 0.90*120 (120/90-17 64S, SM 1-3)"
+ },
+ "wheel.rear.axle": {
+  "value": [
+   0,
+   0.3239,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "derived",
+  "source": {
+   "doc": "derived"
+  },
+  "tol": 0.005,
+  "verified": false,
+  "inputs": [
+   "wheel.rear.radius"
+  ],
+  "formula": "(0, R_r, 0) by project convention"
+ },
+ "wheel.front.axle": {
+  "value": [
+   1.442,
+   0.3477,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "derived",
+  "source": {
+   "doc": "derived"
+  },
+  "tol": 0.005,
+  "verified": false,
+  "inputs": [
+   "vehicle.wheelbase",
+   "wheel.front.radius"
+  ],
+  "formula": "(wheelbase, R_f, 0)"
+ },
+ "wheel.rear.contact": {
+  "value": [
+   0,
+   0,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "derived",
+  "source": {
+   "doc": "derived"
+  },
+  "tol": 0.001,
+  "verified": false,
+  "inputs": [
+   "wheel.rear.axle"
+  ],
+  "formula": "axle projected to ground"
+ },
+ "wheel.front.contact": {
+  "value": [
+   1.442,
+   0,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "derived",
+  "source": {
+   "doc": "derived"
+  },
+  "tol": 0.001,
+  "verified": false,
+  "inputs": [
+   "wheel.front.axle"
+  ],
+  "formula": "axle projected to ground"
+ },
+ "chassis.caster_deg": {
+  "value": 28.5,
+  "unit": "deg",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "OM90",
+   "page": "FR PDF p.92 'Angle de chasse 28 deg 30'; OM93 82; SM 1-3",
+   "refs": [
+    "service-data.json#sections.frame[14]",
+    "service-data.json#sections.frame[11]",
+    "dimensions.json#eu.steering.caster",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "note": "28 deg 30 min in SM88, OM90 and OM93"
+  },
+  "verified": true
+ },
+ "chassis.trail": {
+  "value": 115.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "OM90",
+   "page": "FR PDF p.92 'Longueur de chasse 115 mm'; OM93 82",
+   "refs": [
+    "service-data.json#sections.frame[15]",
+    "dimensions.json#eu.steering.trail",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "note": "EU figure, same in the 1990 and 1993 OM; US SM 1-3: 117 (alt)"
+  },
+  "verified": true,
+  "alt": {
+   "val": 117,
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.frame[12]"
+   ]
+  }
+ },
+ "chassis.fork_offset_total": {
+  "value": 64.84413,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "refs": [
+    "dimensions.json#geometry.fork_offset_total"
+   ],
+   "note": "perpendicular distance axle -> steering axis; tol from R_f +-5 mm (x sin c = 2.4 mm). With US trail 117: 63.1"
+  },
+  "tol": 2.5,
+  "verified": false,
+  "inputs": [
+   "wheel.front.radius",
+   "chassis.caster_deg",
+   "chassis.trail"
+  ],
+  "formula": "R_f*sin(caster) - trail*cos(caster) = 347.7*0.47716 - 115*0.87882"
+ },
+ "chassis.fork_axle_lead": {
+  "value": 0.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "axle assumed on the fork-tube centreline (axle holder 51634-MK5-003 under the slider); no drawing gives a lead"
+  },
+  "tol": 10.0,
+  "verified": false
+ },
+ "chassis.clamp_offset": {
+  "value": 64.84413,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "= total offset - axle lead; split between clamps and axle lead is undocumented (MODELING-SHEET 1.2)"
+  },
+  "tol": 10.0,
+  "verified": false,
+  "inputs": [
+   "chassis.fork_offset_total",
+   "chassis.fork_axle_lead"
+  ]
+ },
+ "chassis.fork_spacing": {
+  "value": 190.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "fork-tube centre-to-centre; MODELING-SHEET P6' half-spacing 0.095 EST. No source"
+  },
+  "tol": 15.0,
+  "verified": false
+ },
+ "chassis.steering_axis.ground": {
+  "value": [
+   1.557,
+   0,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "refs": [
+    "dimensions.json#geometry.steering_axis_ground_x"
+   ]
+  },
+  "tol": 0.001,
+  "verified": false,
+  "inputs": [
+   "vehicle.wheelbase",
+   "chassis.trail"
+  ],
+  "formula": "(wheelbase + trail, 0, 0)"
+ },
+ "chassis.steering_axis.dir": {
+  "value": [
+   -0.47716,
+   0.87882,
+   0.0
+  ],
+  "unit": "1",
+  "tag": "derived",
+  "source": {
+   "doc": "derived"
+  },
+  "tol": 0.0002,
+  "verified": false,
+  "inputs": [
+   "chassis.caster_deg"
+  ],
+  "formula": "(-sin caster, cos caster, 0): unit vector up the axis"
+ },
+ "chassis.bottom_bridge.underside": {
+  "value": [
+   1.08897,
+   0.862,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "PHOTO91",
+   "refs": [
+    "dimensions.json#geometry.bottom_bridge_underside_height"
+   ],
+   "note": "y from photo (boot tops py~250); x placed on the OEM steering axis (SHEET P6)"
+  },
+  "tol": 0.02,
+  "verified": false
+ },
+ "chassis.head.bottom": {
+  "value": [
+   1.07648,
+   0.885,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "SHEET P7: bottom bridge underside + ~25 mm bridge, on the OEM steering axis. tol is along the axis; normal to the axis the point is fixed by caster+trail (+-1 mm)"
+  },
+  "tol": 0.025,
+  "verified": false
+ },
+ "chassis.head.top": {
+  "value": [
+   0.98821,
+   1.04758,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "head bottom + chassis.head.length (185 mm, was 200 SHEET P8) along the OEM steering axis"
+  },
+  "tol": 0.02,
+  "verified": false
+ },
+ "chassis.head.length": {
+  "value": 185.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "OWN_STEM",
+   "refs": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "note": "merge-nx650: was 200 +-25 (SHEET, no source). A 200 mm head + 25 mm top bridge + nuts would need a stem > 237 mm, longer than the 226 mm measured stem (MadMax, forum.nx250.de t=3184). Head-tube length itself is still not measured"
+  },
+  "tol": 15.0,
+  "verified": false,
+  "formula": "stem 226 (owner) - top bridge ~25 EST - adjust nut + lock stack ~12 EST - 0..10 bearing/bottom-bridge reading ambiguity -> 179-189; 185 +-15"
+ },
+ "steering.stem.length": {
+  "value": 226.0,
+  "unit": "mm",
+  "tag": "owner-measured",
+  "source": {
+   "doc": "OWN_STEM",
+   "refs": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "note": "NX650 lower clamp/stem measured on the bench next to an NTV650 clamp (same upper threads). Bearing seats 26 mm top and bottom. Medium-high"
+  },
+  "tol": 2.0,
+  "verified": false
+ },
+ "chassis.fork_tube.top": {
+  "value": [
+   1.04168,
+   1.085,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "SHEET P9: top of fork tube on the fork-tube line through the axle (z = +-fork_spacing/2)"
+  },
+  "tol": 0.03,
+  "verified": false
+ },
+ "chassis.fork_tube.length_axle_to_top": {
+  "value": 838.96864,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "SHEET: fork length axle -> top of tube ~0.84 m (EST)"
+  },
+  "tol": 30.0,
+  "verified": false
+ },
+ "chassis.swingarm.pivot": {
+  "value": [
+   0.51,
+   0.408,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "PHOTO91",
+   "refs": [
+    "dimensions.json#geometry.swingarm_pivot_x",
+    "dimensions.json#geometry.swingarm_pivot_height"
+   ],
+   "note": "pivot cap 90302-MN9-000 at px (327.5, 385) on the 1991 M photo (= target MW2 swingarm). 1988 US photo gives ~0.53 (perspective)"
+  },
+  "tol": 0.025,
+  "verified": false
+ },
+ "chassis.swingarm.length": {
+  "value": 516.88762,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "refs": [
+    "dimensions.json#geometry.swingarm_length_axle_to_pivot"
+   ],
+   "note": "at the photographed chain-adjuster position"
+  },
+  "tol": 25.0,
+  "verified": false,
+  "inputs": [
+   "chassis.swingarm.pivot",
+   "wheel.rear.axle"
+  ],
+  "formula": "|pivot - rear axle|"
+ },
+ "chassis.swingarm.angle_deg": {
+  "value": 9.36392,
+  "unit": "deg",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "static (unladen) swingarm angle, pivot above axle"
+  },
+  "tol": 3.0,
+  "verified": false,
+  "inputs": [
+   "chassis.swingarm.pivot",
+   "wheel.rear.axle"
+  ],
+  "formula": "atan2(pivot.y - axle.y, pivot.x)"
+ },
+ "chassis.shock.eye_upper": {
+  "value": [
+   0.46835,
+   0.64204,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SM88",
+   "page": "13-0, 13-12 (layout only)",
+   "note": "Pro-Link: upper eye (M10, 75 N.m) on the frame cross-member above/behind the swingarm pivot, reached after removing the RIGHT side cover (SM 13-12). merge-nx650: was (0.470, 0.680) placed for ~0.35 m; placed by the NEW-NX5 kinematic fit (build_params.py LINK); no Honda dimension exists. Fit residuals: top-out at axle -20.1 mm (target -20), travel through the 57.5 stroke 195.2 mm (OEM 195)"
+  },
+  "tol": 0.04,
+  "verified": false
+ },
+ "chassis.shock.eye_lower": {
+  "value": [
+   0.40886,
+   0.30785,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SM88",
+   "page": "13-0",
+   "note": "lower eye on the shock arm (cushion arm 52460-MN9-000) below the swingarm, behind the pivot. merge-nx650: was (0.445, 0.330); placed by the NEW-NX5 kinematic fit (build_params.py LINK); no Honda dimension exists. Fit residuals: top-out at axle -20.1 mm (target -20), travel through the 57.5 stroke 195.2 mm (OEM 195)"
+  },
+  "tol": 0.04,
+  "verified": false
+ },
+ "chassis.shock.eye_to_eye": {
+  "value": 339.44369,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "mount distance in the model pose (S2). Free length is shock.eye_to_eye_free (345)"
+  },
+  "tol": 3.0,
+  "verified": false,
+  "inputs": [
+   "chassis.shock.eye_upper",
+   "chassis.shock.eye_lower"
+  ],
+  "formula": "|eye_upper - eye_lower| in the static (unladen) pose = shock.eye_to_eye_free - static compression"
+ },
+ "engine.crank_centre": {
+  "value": [
+   0.8,
+   0.435,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "refs": [
+    "dimensions.json#geometry.clutch_cover_centre"
+   ],
+   "note": "EST ~0.12 m ahead of the right-cover boss (PHOTO91 0.681/0.465). Cross-check: crank + 0.39 m along the 15 deg cylinder axis lands on the head-cover top EST (0.91, 0.81)"
+  },
+  "tol": 0.03,
+  "verified": false
+ },
+ "engine.cyl_tilt_deg": {
+  "value": 15.0,
+  "unit": "deg",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[1]",
+    "dimensions.json#engine.cylinder_incline"
+   ],
+   "note": "forward from vertical"
+  },
+  "verified": true
+ },
+ "engine.cylinder_axis": {
+  "value": [
+   0.25882,
+   0.96593,
+   0.0
+  ],
+  "unit": "1",
+  "tag": "derived",
+  "source": {
+   "doc": "derived"
+  },
+  "tol": 0.0005,
+  "verified": false,
+  "inputs": [
+   "engine.cyl_tilt_deg"
+  ],
+  "formula": "(sin 15, cos 15, 0): crank -> cylinder, forward tilt = +X"
+ },
+ "drive.countershaft": {
+  "value": [
+   0.61713,
+   0.4,
+   -0.09
+  ],
+  "unit": "m",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "SHEET EST was (0.585, 0.39): it would need a ~587 mm centre distance, 35 mm shorter than both OEM chain/sprocket combos allow (15/47/110 -> 621.8, 15/45/108 -> 614.4). Adopted the chain-derived x. Places the countershaft ~0.107 m ahead of the pivot"
+  },
+  "tol": 0.02,
+  "verified": false,
+  "inputs": [
+   "drive.chain.links",
+   "drive.sprocket.front.teeth",
+   "drive.sprocket.rear.teeth",
+   "drive.chain.pitch",
+   "wheel.rear.axle",
+   "drive.chain_line"
+  ],
+  "formula": "x = sqrt(C^2 - (y - R_r)^2) with C = taut centre distance of a 110-link 520 chain on 15T/47T (standard chain-length equation) = 621.8 mm; y = 0.400 EST (+-0.03); z = chain line EST"
+ },
+ "rider.seat_low_point": {
+  "value": [
+   0.38,
+   0.87,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "refs": [
+    "service-data.json#sections.general_dimensions[4]"
+   ],
+   "note": "y = OEM seat height 870 (SM 1-3, C10); x ~0.38 from PHOTO91 (+-0.05 in x)"
+  },
+  "tol": 0.02,
+  "verified": false
+ },
+ "rider.footpeg": {
+  "value": [
+   0.62,
+   0.39,
+   0.2
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "RIGHT footpeg (mirror z for left). SHEET EST, hidden by the photo watermark; step arms 50610/50615-MN9-870 (1990-92). Not measured"
+  },
+  "tol": 0.03,
+  "verified": false
+ },
+ "rider.grip": {
+  "value": [
+   0.84,
+   1.115,
+   0.43
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "PHOTO91",
+   "note": "RIGHT grip end. x,y photo; z from overall width 890 (knuckle guards) - EST"
+  },
+  "tol": 0.03,
+  "verified": false
+ },
+ "lamp.head.centre": {
+  "value": [
+   1.23,
+   1.06,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "inside the cowl behind the visor; 60/55 W headlight 33100-MN9-601 (1989-97)"
+  },
+  "tol": 0.03,
+  "verified": false
+ },
+ "lamp.tail.centre": {
+  "value": [
+   -0.31,
+   0.91,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "PHOTO91",
+   "note": "F__2700 taillight on the rear carrier"
+  },
+  "tol": 0.025,
+  "verified": false
+ },
+ "exhaust.outlet_r": {
+  "value": [
+   -0.09,
+   0.744,
+   0.16
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "PHOTO91",
+   "note": "right silencer 18310-MW2-780 (1991) tip; z EST. BikeModel.geometry.exhaustOutlet uses this one"
+  },
+  "tol": 0.03,
+  "verified": false
+ },
+ "exhaust.outlet_l": {
+  "value": [
+   -0.09,
+   0.744,
+   -0.16
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "PHOTO91",
+   "note": "left silencer 18410-MW2-780 (1991), mirrored (twin silencers, fiche F__2000)"
+  },
+  "tol": 0.03,
+  "verified": false
+ },
+ "fuel.tank.top": {
+  "value": [
+   0.86,
+   0.98,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "PHOTO91",
+   "note": "photo reads 1.00-1.04 but tops of wide parts read 30-60 mm high; corrected by -0.04"
+  },
+  "tol": 0.04,
+  "verified": false
+ },
+ "body.windscreen.top": {
+  "value": [
+   1.14,
+   1.22,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "PHOTO91",
+   "refs": [
+    "service-data.json#sections.general_dimensions[2]",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "note": "y = OEM overall height 1220 (1990 OM FR p.91 / SM 1-3; 1993 OM 1223); x photo"
+  },
+  "tol": 0.02,
+  "verified": false
+ },
+ "body.front_most": {
+  "value": [
+   1.7897,
+   0.3477,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "derived",
+  "source": {
+   "doc": "derived"
+  },
+  "tol": 0.005,
+  "verified": false,
+  "inputs": [
+   "wheel.front.axle",
+   "wheel.front.radius"
+  ],
+  "formula": "front axle + R_f (front tyre)"
+ },
+ "body.rear_most": {
+  "value": [
+   -0.3953,
+   0.42,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "PHOTO91 gives -0.418"
+  },
+  "tol": 0.01,
+  "verified": false,
+  "inputs": [
+   "body.front_most",
+   "vehicle.length"
+  ],
+  "formula": "x = front_most - OEM length 2185; y PHOTO ~0.42 (number-plate stay)"
+ },
+ "body.lowest": {
+  "value": {
+   "min": [
+    0.57,
+    0.255,
+    -0.08
+   ],
+   "max": [
+    0.99,
+    0.255,
+    0.08
+   ]
+  },
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "PHOTO91",
+   "refs": [
+    "service-data.json#sections.general_dimensions[5]"
+   ],
+   "note": "skid plate 50351-MN9-000 underside; y = OEM ground clearance, x range photo, z EST"
+  },
+  "tol": 0.02,
+  "verified": false
+ },
+ "vehicle.com_height": {
+  "value": 0.6,
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "no source; typical for a 150-170 kg enduro with the oil reservoir in the frame. Simulator use only"
+  },
+  "tol": 0.05,
+  "verified": false
+ },
+ "layout.side.chain": {
+  "value": "L",
+  "unit": "side",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "note": "ARCHITECTURE.md convention; drive sprocket on the left countershaft end (E__1400)"
+  },
+  "verified": true
+ },
+ "layout.side.disc_front": {
+  "value": "L",
+  "unit": "side",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "note": "fiche F__0900 CALIPER ASSY,L.F 45100-MW2-781 (1991): left front caliper, disc on the same side"
+  },
+  "verified": true
+ },
+ "layout.side.caliper_front": {
+  "value": "L",
+  "unit": "side",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "note": "fiche F__0900 'L.F'"
+  },
+  "verified": true
+ },
+ "layout.side.disc_rear": {
+  "value": "R",
+  "unit": "side",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "note": "EU rear disc 43351-MN9-020 (F__1400), visible on the right-side 1991 photo"
+  },
+  "verified": true
+ },
+ "layout.side.exhaust": {
+  "value": "LR",
+  "unit": "side",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "note": "twin silencers MUFFLER COMP.,R.EX 18310 + L.EX 18410 (F__2000)"
+  },
+  "verified": true
+ },
+ "layout.side.alternator": {
+  "value": "L",
+  "unit": "side",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "note": "E__0900 LEFT CRANKCASE COVER/GENERATOR"
+  },
+  "verified": true
+ },
+ "layout.side.clutch_cover": {
+  "value": "R",
+  "unit": "side",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "note": "E__0600 RIGHT CRANKCASE COVER (clutch E__0700)"
+  },
+  "verified": true
+ },
+ "layout.side.shift_lever": {
+  "value": "L",
+  "unit": "side",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "note": "SM 1-4: left foot operated return system"
+  },
+  "verified": true
+ }
+}

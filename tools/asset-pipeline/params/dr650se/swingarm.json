@@ -1,0 +1,297 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "swingarm",
+  "title": "Aluminium swingarm 61000-32E30",
+  "fiche": [
+   "FIG.541A"
+  ],
+  "units": "mm unless stated",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "swingarm.length": {
+   "value": 556.6,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "cgi:@px(992.8, 981.0)",
+     "img:pages/brochure2026-img/img-004.jpg@px(296.25, 283.75)",
+     "dim:vehicle.wheelbase",
+     "dim:geometry.swingarm.pivot_x.estimated",
+     "dim:geometry.swingarm.pivot_y.estimated",
+     "dim:vehicle.wheelbase",
+     "dim:tyres.front.overall_diameter",
+     "dim:tyres.rear.overall_diameter",
+     "fu:swingarm.length.owner",
+     "dim:geometry.swingarm.length.estimated"
+    ]
+   },
+   "tol": 8.0,
+   "verified": false,
+   "note": "= chassis.swingarm.length (pivot -> axle at the SM-wheelbase adjuster position); owner 553 +/-10, research photo key 542 +/-15"
+  },
+  "swingarm.length.owner": {
+   "value": 553.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-DRRIDERS",
+    "url": "https://drriders.com/rear-suspension-connecting-links-calculations-t8128.html",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Swingarm and linkage\"",
+    "verdict": "medium (Mi_ka 4 May 2013: used as length (B) in a linkage calculation, no tape described; chain-adjuster position unknown)",
+    "note": "swingarm pivot to rear axle",
+    "ids": [
+     "fu:swingarm.length.owner"
+    ]
+   },
+   "tol": 10.0,
+   "verified": false,
+   "note": "cross-check only (chassis.json S1)"
+  },
+  "swingarm.beam_height": {
+   "value": 62.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "photo-scaled silver beam 17 px tall at x=165-215 px. +/-8 mm",
+    "ids": [
+     "dim:geometry.swingarm.beam_height.estimated"
+    ]
+   },
+   "tol": 8.0,
+   "verified": false
+  },
+  "swingarm.pivot_bearing_outer.id": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "442",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.541A REAR SWINGINGARM ref 6 'BEARING (20X27X23.5)', archive.org all-manuals PDF p.442",
+    "ids": [
+     "dim:cat.541A.6.bearing.id"
+    ]
+   },
+   "verified": true,
+   "note": "needle bearing x2 (naming outer/inner is a guess)"
+  },
+  "swingarm.pivot_bearing_outer.od": {
+   "value": 27.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "442",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.541A REAR SWINGINGARM ref 6 'BEARING (20X27X23.5)', archive.org all-manuals PDF p.442",
+    "ids": [
+     "dim:cat.541A.6.bearing.od"
+    ]
+   },
+   "verified": true,
+   "note": "needle bearing x2 (naming outer/inner is a guess)"
+  },
+  "swingarm.pivot_bearing_outer.width": {
+   "value": 23.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "442",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.541A REAR SWINGINGARM ref 6 'BEARING (20X27X23.5)', archive.org all-manuals PDF p.442",
+    "ids": [
+     "dim:cat.541A.6.bearing.thickness_or_length"
+    ]
+   },
+   "verified": true,
+   "note": "needle bearing x2 (naming outer/inner is a guess)"
+  },
+  "swingarm.pivot_bearing_inner.id": {
+   "value": 22.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "442",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.541A REAR SWINGINGARM ref 7 'BEARING (22X29X30)', archive.org all-manuals PDF p.442",
+    "ids": [
+     "dim:cat.541A.7.bearing.id"
+    ]
+   },
+   "verified": true,
+   "note": "needle bearing x2 (naming outer/inner is a guess)"
+  },
+  "swingarm.pivot_bearing_inner.od": {
+   "value": 29.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "442",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.541A REAR SWINGINGARM ref 7 'BEARING (22X29X30)', archive.org all-manuals PDF p.442",
+    "ids": [
+     "dim:cat.541A.7.bearing.od"
+    ]
+   },
+   "verified": true,
+   "note": "needle bearing x2 (naming outer/inner is a guess)"
+  },
+  "swingarm.pivot_bearing_inner.width": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "442",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.541A REAR SWINGINGARM ref 7 'BEARING (22X29X30)', archive.org all-manuals PDF p.442",
+    "ids": [
+     "dim:cat.541A.7.bearing.thickness_or_length"
+    ]
+   },
+   "verified": true,
+   "note": "needle bearing x2 (naming outer/inner is a guess)"
+  },
+  "swingarm.pivot_seal.id": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "442",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.541A REAR SWINGINGARM ref 8 'OIL SEAL (20X27X5)', archive.org all-manuals PDF p.442",
+    "ids": [
+     "dim:cat.541A.8.oil_seal.id"
+    ]
+   },
+   "verified": true
+  },
+  "swingarm.pivot_seal.od": {
+   "value": 27.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "442",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.541A REAR SWINGINGARM ref 8 'OIL SEAL (20X27X5)', archive.org all-manuals PDF p.442",
+    "ids": [
+     "dim:cat.541A.8.oil_seal.od"
+    ]
+   },
+   "verified": true
+  },
+  "swingarm.pivot_seal.width": {
+   "value": 5.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "442",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.541A REAR SWINGINGARM ref 8 'OIL SEAL (20X27X5)', archive.org all-manuals PDF p.442",
+    "ids": [
+     "dim:cat.541A.8.oil_seal.thickness_or_length"
+    ]
+   },
+   "verified": true
+  },
+  "swingarm.pivot_shaft.dia": {
+   "value": 16,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PC-M1",
+    "note": "pivot shaft 64711-08D00 (\"AXLE,REAR\" in FIG.541A) with NUT 09159-16007 and WASHER 08322-0116A: both part numbers encode 16 mm; inner needle races ride on 20/22 mm spacers",
+    "ids": []
+   },
+   "verified": false
+  },
+  "swingarm.pivot_nut.torque": {
+   "value": 77,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Swingarm pivot nut",
+    "ids": [
+     "sd:tightening_torque_chassis/18"
+    ]
+   },
+   "verified": true
+  },
+  "swingarm.pivot_shaft.runout_limit": {
+   "value": 0.3,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-35",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-35",
+    "ids": [
+     "dim:suspension.rear.swingarm_pivot_runout_limit"
+    ]
+   },
+   "verified": true
+  },
+  "swingarm.pivot_spacer.length": {
+   "value": 150.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-DRRIDERS",
+    "url": "https://drriders.com/dr650-swingarm-torque-t11856.html",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Swingarm and linkage\"",
+    "verdict": "high (Dobbo 22 Jun 2014)",
+    "note": "inner swingarm pivot spacer length; with the bearing sleeves it protrudes ~1 mm beyond the swingarm pivot housing -> pivot housing width ~148 mm",
+    "ids": [
+     "fu:swingarm.pivot_spacer.owner"
+    ]
+   },
+   "tol": 1.0,
+   "verified": false
+  },
+  "swingarm.pivot_width_outer": {
+   "value": 205.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "outer width over the swingarm pivot bosses incl. dust seals/caps; no source. Must hold 2 x 23.5 + 2 x 30 mm needle bearings plus seals and fit inside the frame pivot plates (frame lower outer width ~215-220 mm from the 235 mm engine through-bolts). NOT the 150 mm inner spacer (owner) - that sets the pivot-housing length ~148 mm",
+    "ids": []
+   },
+   "tol": 15.0,
+   "verified": false
+  },
+  "swingarm.axle_slot_travel": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "chain-adjuster slot length not documented; typical; axle modelled at mid adjustment",
+    "ids": []
+   },
+   "tol": 10.0,
+   "verified": false
+  }
+ }
+}

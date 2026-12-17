@@ -1,0 +1,406 @@
+{
+ "bike": "xr650l",
+ "assembly": "shock_linkage",
+ "planStep": 5,
+ "fiche": [
+  "F 23"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "shock.wheel_travel": {
+   "value": 280,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#rear_suspension[1]",
+    "item": "Rear wheel travel",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true
+  },
+  "shock.eye_to_eye": {
+   "value": 378.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "ADV-MCCOYBOY",
+    "note": "Fully extended (topped-out) eye-to-eye of the stock Showa, 1995-on. Chosen as the middle of three 1995-on figures: TEK 375 (aftermarket-spec, raw saved, single source, gas pressure mismatch), ADV-MCCOYBOY 378 (14.88 in, stated, search extract), BIA-1999 381 (15 in, used shock 52410-MY6-771). tol +/-4 covers all three. 1993-94 shocks are shorter (368, shock.eye_to_eye_1993_94); AZ TOM in the same thread disputes the 1995 split. Model-year basis here is 2002-2024.",
+    "url": "https://www.advrider.com/f/threads/rear-shock-needed-for-a-xrl650-what-fits.857578/",
+    "verdict": "found-single-source (TEK) + owner reports (search extracts)"
+   },
+   "verified": false,
+   "tol": 4.0,
+   "alternatives": [
+    {
+     "value": 375,
+     "tag": "aftermarket-spec",
+     "doc": "TEK",
+     "years": "1993-2005 pages"
+    },
+    {
+     "value": 378,
+     "tag": "owner-measured",
+     "doc": "ADV-MCCOYBOY",
+     "years": "1995-on"
+    },
+    {
+     "value": 381,
+     "tag": "owner-measured",
+     "doc": "BIA-1999",
+     "years": "1999"
+    }
+   ]
+  },
+  "shock.eye_to_eye_1993_94": {
+   "value": 368.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "ADV-MCCOYBOY",
+    "note": "14.5 in, 1993-94 only (shorter early shock). Not used by the model (2002-2024 basis); kept for a 1993 variant.",
+    "url": "https://www.advrider.com/f/threads/rear-shock-needed-for-a-xrl650-what-fits.857578/",
+    "verdict": "single owner statement (search extract), medium"
+   },
+   "verified": false,
+   "tol": 4.0
+  },
+  "shock.stroke": {
+   "value": 83.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "TEK",
+    "note": "Damper stroke of the stock Showa (Teknik 1993-2005 pages). The OEM manuals publish no damper length or stroke (FOLLOWUP 2: only wheel travel and spring lengths).",
+    "url": "https://www.teknikmotorsport.com/bike-suspension-parts/honda/xr650l-electric-start/1995/",
+    "verdict": "confirmed (single source, medium)"
+   },
+   "verified": true
+  },
+  "shock.shaft_od": {
+   "value": 14.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "TEK",
+    "note": "Damper shaft OD (Teknik page).",
+    "url": "https://www.teknikmotorsport.com/bike-suspension-parts/honda/xr650l-electric-start/1995/",
+    "verdict": "single source"
+   },
+   "verified": true
+  },
+  "shock.body_id": {
+   "value": 46.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "TEK",
+    "note": "Damper body bore (Teknik); MCCOYBOY also says \"46 mm body\".",
+    "url": "https://www.teknikmotorsport.com/bike-suspension-parts/honda/xr650l-electric-start/1995/",
+    "verdict": "single source + owner statement"
+   },
+   "verified": true
+  },
+  "linkage.avg_ratio": {
+   "value": 3.373494,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "shock.wheel_travel (SM93 280) / shock.stroke (TEK 83)",
+   "inputs": [
+    "shock.wheel_travel",
+    "shock.stroke"
+   ],
+   "verified": true,
+   "note": "Average Pro-Link motion ratio; the linkage points must compress the shock ~83 mm over 280 mm of wheel travel. XR650R by the same method ~2.95."
+  },
+  "linkage.link_cc_est": {
+   "value": 82.6,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "STEBBINS",
+    "note": "Shock link (dog-bone) length: \"Stock link is 3 1/4 in\" (= 82.55 mm). Rounded figure, centre-to-centre not stated, no year -> tagged estimated (sourceTag owner-measured).",
+    "url": "https://thestebbins.com/michael/which-is-the-best-lowering-link-for-xr650l/"
+   },
+   "verified": false,
+   "tol": 6.0,
+   "sourceTag": "owner-measured"
+  },
+  "shock.static_compression_est": {
+   "value": 9.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "Shock compression at the model pose (bike on its wheels at curb mass, no rider = the pose of the press seat height and the unladen tyre radii). No XR650L sag figure exists in any source. 9 mm shock ~ 30 mm wheel at the 3.37 average ratio (about 11% of the 280 mm travel; the DR650SE table uses the same convention, ~8 mm). tol +/-6 mm covers 10-50 mm of free sag."
+   },
+   "verified": false,
+   "tol": 6.0
+  },
+  "shock.spring.free_length": {
+   "value": 225.3,
+   "limit": 223.1,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#rear_suspension[2]",
+    "item": "Shock spring free length",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true,
+   "note": "limit 223.1"
+  },
+  "shock.spring.installed_length": {
+   "value": 200.3,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#rear_suspension[3]",
+    "item": "Shock spring installed length (standard)",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true
+  },
+  "shock.spring.installed_range": {
+   "value": 200.0,
+   "min": 195.0,
+   "max": 205.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#rear_suspension[4]",
+    "item": "Shock spring installed length adjustable range",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true
+  },
+  "shock.gas_pressure": {
+   "value": 1471,
+   "unit": "kPa",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#rear_suspension[5]",
+    "item": "Damper gas pressure",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true,
+   "note": "nitrogen"
+  },
+  "shock.damper_rod_force_10mm": {
+   "value": 25.5,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#rear_suspension[6]",
+    "item": "Damper rod compressed force at 10 mm",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true
+  },
+  "shock.adjuster_locknut.thread": {
+   "value": 56,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#rear_suspension[7]",
+    "item": "Shock spring adjuster lock nut thread",
+    "page": "1-16 (pdf p.22)"
+   },
+   "verified": true
+  },
+  "shock.upper_bolt.torque": {
+   "value": 45,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[72]",
+    "item": "Frame: Shock absorber upper mounting bolt",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 10 mm; U-nut 10 mm, U-nut"
+  },
+  "shock.lower_bolt.torque": {
+   "value": 35,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[73]",
+    "item": "Frame: Shock absorber lower mounting bolt",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 10 mm 10 mm"
+  },
+  "linkage.shock_arm_swingarm_bolt.torque": {
+   "value": 70,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[75]",
+    "item": "Frame: Shock arm bolt (swingarm side)",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 12 mm 12 mm"
+  },
+  "linkage.link_frame_bolt.torque": {
+   "value": 55,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[76]",
+    "item": "Frame: Shock link frame side",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 10 mm 10 mm"
+  },
+  "linkage.link_arm_bolt.torque": {
+   "value": 45,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[77]",
+    "item": "Frame: Shock link shock-arm side",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 10 mm 10 mm"
+  },
+  "linkage.bolt_10x45": {
+   "value": [
+    10,
+    45
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F23.90103-KE8-003",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 23 REAR SHOCK ABSORBER; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2023.html",
+    "partNo": "90103-KE8-003"
+   },
+   "verified": true,
+   "note": "x2 (F 23 ref 21)"
+  },
+  "linkage.bolt_10x65": {
+   "value": [
+    10,
+    65
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F23.90151-MG3-000",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 23 REAR SHOCK ABSORBER; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2023.html",
+    "partNo": "90151-MG3-000"
+   },
+   "verified": true
+  },
+  "linkage.bolt_10x77": {
+   "value": [
+    10,
+    77
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F23.90129-KF0-000",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 23 REAR SHOCK ABSORBER; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2023.html",
+    "partNo": "90129-KF0-000"
+   },
+   "verified": true
+  },
+  "linkage.nut_12": {
+   "value": 12,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F23.90306-KF0-003",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 23 REAR SHOCK ABSORBER",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2023.html",
+    "partNo": "90306-KF0-003"
+   },
+   "verified": true
+  },
+  "linkage.bearings": {
+   "value": "shock link: 4 needle bearings; shock arm: 2 needle bearings + 1 spherical bearing",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#rear_suspension[11]",
+    "item": "Linkage bearings",
+    "page": "12-13 (pdf p.145)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "shock.type": {
+   "value": "Pro-Link, single shock, reservoir type",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#rear_suspension[0]",
+    "item": "Rear suspension",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true
+  },
+  "shock.rebound_adjuster_marker": {
+   "value": [
+    0.363,
+    0.589,
+    0.1
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "OM18 p.16 leader \"Rear suspension rebound damping adjuster\" tip (px 1007, 857). Marks where the adjuster is reached from the right. OM18 p.81 (OM18-P81) now shows the rebound adjuster at the LOWER clevis, but a lower eye near this leader would sit ~0.13 m above the swingarm centre-line, which contradicts the Pro-Link layout of SM93 12-6 (link and shock arm under the frame-upright bottoms). The adjuster of the shock fitted in chassis.shock.* is ~0.14 m from this point (chassis.json crossChecks): the leader is read as an access hint, NOT as a position (open item)."
+   },
+   "verified": false
+  }
+ },
+ "gaps": [
+  {
+   "key": "shock.eye_to_eye",
+   "note": "RESOLVED by the 2026-12-16 follow-up (378 +/- 4 mm, 1995-on; 368 for 1993-94). Still wanted: an owner tape of a 2002+ shock (Teknik covers only 1993-2005 and its gas pressure disagrees with OEM)."
+  },
+  {
+   "key": "linkage.points",
+   "note": "Shock-arm and shock-link pivot positions undocumented. Targets now known: average ratio 3.37 (280/83), dog-bone ~82.6 c-c (linkage.link_cc_est, rounded), shock eyes chassis.shock.eye_upper/lower. S3 rear travel 280 mm must be tuned with them."
+  }
+ ]
+}

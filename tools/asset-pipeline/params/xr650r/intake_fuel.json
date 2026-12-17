@@ -1,0 +1,240 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "intake_fuel",
+ "title": "Carburettor, air cleaner, fuel tank system (step 10)",
+ "fiche": "E-17, F-14, F-16",
+ "count": 14,
+ "params": {
+  "fuel.carb.model": {
+   "value": "Keihin PE78C",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#fuel.carb.model_ed",
+    "page": "1-6"
+   },
+   "verified": true,
+   "alt": [
+    {
+     "value": "Keihin PE78D",
+     "appliesTo": "U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#fuel.carb.model_u",
+      "page": "1-6"
+     }
+    }
+   ]
+  },
+  "fuel.carb.bore": {
+   "value": 42,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#fuel.carb.bore",
+    "page": "1-5",
+    "note": "C3: SM 42 mm throttle bore vs press \"Keihin 40 mm\"; SM value used for geometry."
+   },
+   "tol": 0.0,
+   "verified": true,
+   "alt": [
+    {
+     "value": 40,
+     "appliesTo": "US press release",
+     "source": {
+      "doc": "HN-2004-SPEC",
+      "entry": "dimensions.json#fuel.carb.bore_us"
+     }
+    }
+   ],
+   "conflict": "C3"
+  },
+  "fuel.carb.main_jet": {
+   "value": "#175",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#fuel.carb.main_jet_ed",
+    "page": "1-6"
+   },
+   "verified": true
+  },
+  "fuel.carb.slow_jet": {
+   "value": "#65",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#fuel.carb.slow_jet",
+    "page": "1-6"
+   },
+   "verified": true
+  },
+  "fuel.carb.float_level": {
+   "value": 16.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#fuel.carb.float_level",
+    "page": "1-6"
+   },
+   "verified": true
+  },
+  "fuel.carb.idle_rpm": {
+   "value": 1400,
+   "unit": "rpm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#fuel.carb.idle",
+    "page": "1-6"
+   },
+   "tol": 100,
+   "verified": true
+  },
+  "fuel.carb.insulator_clamp_gap": {
+   "value": 12,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#fuel.carb.insulator_clamp_gap",
+    "page": "1-13"
+   },
+   "tol": 1.0,
+   "verified": false
+  },
+  "fuel.throttle_freeplay": {
+   "value": 4.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#fuel.throttle_freeplay",
+    "page": "1-6"
+   },
+   "verified": true,
+   "min": 2.0,
+   "max": 6.0
+  },
+  "fuel.tank.capacity": {
+   "value": 10.0,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#fuel_tank.capacity",
+    "page": "1-4"
+   },
+   "tol": 0.0,
+   "verified": true
+  },
+  "fuel.tank.reserve": {
+   "value": 2.0,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#fuel_tank.reserve_us",
+    "page": "158"
+   },
+   "verified": true,
+   "alt": [
+    {
+     "value": 4.5,
+     "appliesTo": "SM ED/DK/U as printed (probably an error)",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#fuel_tank.reserve",
+      "page": "1-4"
+     }
+    }
+   ],
+   "conflict": "C3"
+  },
+  "air.filter": {
+   "value": "oiled polyurethane foam",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#air.filter",
+    "page": "1-4"
+   },
+   "verified": false,
+   "partNo": "17204-MBN-670"
+  },
+  "air.connecting_tube_band": {
+   "value": 68,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#air.connecting_tube_band",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/air-cleaner",
+    "note": "band 95018-68250: airbox-to-carb boot clamp diameter ~68 mm"
+   },
+   "verified": false,
+   "partNo": "95018-68250"
+  },
+  "air.vinyl_tube": {
+   "value": {
+    "id": 11,
+    "od": 15,
+    "L": 45
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#air.vinyl_tube",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/air-cleaner"
+   },
+   "verified": false,
+   "partNo": "17227-HC0-000"
+  },
+  "fuel.carb.centre": {
+   "value": [
+    0.674,
+    0.667,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM-2007-ART",
+    "note": "carburettor body behind the cylinder, OM p.57 (choke-lever / idle-speed arrows) px (1800, 1340) -> (674, 684) raw, y x0.975"
+   },
+   "tol": [
+    0.04,
+    0.04,
+    0.02
+   ],
+   "verified": false
+  }
+ },
+ "gaps": [
+  "airbox outline and volume",
+  "tank outer dimensions (only the cap top and the seat junction are read)",
+  "carb body dimensions (no Keihin PE drawing collected)"
+ ]
+}

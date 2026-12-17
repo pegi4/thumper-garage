@@ -1,0 +1,121 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "triple_clamp",
+ "title": "Top bridge, steering stem, head bearings (step 4)",
+ "fiche": "F-5, F-6",
+ "count": 7,
+ "params": {
+  "triple.top_pinch.thread": {
+   "value": 8,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#front.triple.top_pinch",
+    "page": "1-14",
+    "note": "27 N.m"
+   },
+   "verified": true,
+   "qty": 4
+  },
+  "triple.bottom_pinch.thread": {
+   "value": 8,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#front.triple.bottom_pinch",
+    "page": "1-14",
+    "note": "32 N.m"
+   },
+   "verified": true,
+   "qty": 4
+  },
+  "steering.stem_nut.thread": {
+   "value": 24,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#front.steering.stem_nut",
+    "page": "1-14",
+    "note": "98 N.m"
+   },
+   "verified": true
+  },
+  "steering.bearings": {
+   "value": "tapered roller (lower NTN 91015-KZ4-701, upper NACHI 91015-425-832)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#front.steering.bearings",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/handle-pipe-top-bridge"
+   },
+   "verified": false
+  },
+  "steering.head.clamp_spacing": {
+   "value": 0.1786,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "(head.top_y - head.bottom_y) / cos(caster)",
+    "inputs": [
+     "chassis.head.top_y",
+     "chassis.head.bottom_y",
+     "chassis.caster_deg"
+    ]
+   },
+   "tol": 0.04,
+   "verified": false,
+   "formula": "(head.top_y - head.bottom_y) / cos(caster)",
+   "inputs": [
+    "chassis.head.top_y",
+    "chassis.head.bottom_y",
+    "chassis.caster_deg"
+   ],
+   "note": "distance between the clamps along the steering axis (~ head-tube length + bearing stacks)"
+  },
+  "triple.part.top_bridge": {
+   "value": "53230-MBN-670",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "note": "F-5 handlebar / top bridge (MODELING-SHEET 4)"
+   },
+   "verified": false
+  },
+  "triple.part.stem": {
+   "value": "53219-MBN-640",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "note": "F-6 steering stem (MODELING-SHEET 4)"
+   },
+   "verified": false
+  }
+ },
+ "gaps": [
+  "clamp offset is owner-measured 24 +/-1 (chassis.clamp_offset); no OEM drawing",
+  "stem OD, clamp thickness and outline",
+  "tapered-bearing sizes (part numbers only)"
+ ]
+}

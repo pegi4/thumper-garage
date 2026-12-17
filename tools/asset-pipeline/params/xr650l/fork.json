@@ -1,0 +1,284 @@
+{
+ "bike": "xr650l",
+ "assembly": "fork",
+ "planStep": 4,
+ "fiche": [
+  "F 08"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "fork.tube_od": {
+   "value": 43.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[1]",
+    "item": "Fork inner tube diameter",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true
+  },
+  "fork.slider_od": {
+   "value": 56,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.fork_slider_od_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration: slider band 43 px wide; inner tube 43 mm is OEM (SM93 p.1-4)",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 4.0,
+   "note": "Re-measured here: 55 mm (42 px)."
+  },
+  "fork.travel": {
+   "value": 295,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[2]",
+    "item": "Front wheel travel",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true
+  },
+  "fork.spring.free_length": {
+   "value": 576.0,
+   "limit": 570,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[3]",
+    "item": "Fork spring free length",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true,
+   "note": "limit 570"
+  },
+  "fork.oil_level": {
+   "value": 145,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[7]",
+    "item": "Fork oil level",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true
+  },
+  "fork.oil_capacity": {
+   "value": 564,
+   "unit": "cm3",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[8]",
+    "item": "Fork oil capacity per leg",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true
+  },
+  "fork.air_pressure": {
+   "value": 0,
+   "unit": "kPa",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[9]",
+    "item": "Fork air pressure",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true
+  },
+  "fork.cap.thread": {
+   "value": 39,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[12]",
+    "item": "Fork cap bolt thread",
+    "page": "1-15 (pdf p.21)"
+   },
+   "verified": true
+  },
+  "fork.bottom_bolt.thread": {
+   "value": 14,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#fork.bottom_bolt_thread",
+    "page": "1-15",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-15",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "fork.damper_locknut.thread": {
+   "value": 10,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#fork.damper_locknut_thread",
+    "page": "1-15",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-15",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "fork.seal.size": {
+   "value": 43,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#fork.oil_seal_size",
+    "note": "SEAL SET,FR.FORK 51490-KA4-831 for 43 mm tube",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2008.html",
+    "partNo": "51490-KA4-831"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "SEAL SET 51490-KA4-831 for 43 mm tube."
+  },
+  "fork.cap.oring": {
+   "value": [
+    35.2,
+    2.4
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#fork.oring_cap",
+    "note": "O-RING,35.2X2.4 (ID x section)",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2008.html",
+    "partNo": "91356-KA4-711"
+   },
+   "verified": true
+  },
+  "fork.cap.torque": {
+   "value": 23,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[63]",
+    "item": "Frame: Fork cap bolt",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 2; thread dia 39 mm"
+  },
+  "fork.bottom_bolt.torque": {
+   "value": 35,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[62]",
+    "item": "Frame: Fork bottom bolt",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 2; thread dia 14 mm; locking agent"
+  },
+  "fork.bottom_piece_retainer.thread": {
+   "value": 22,
+   "printed": 4.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[65]",
+    "item": "Frame: Fork bottom piece retainer",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 2; thread dia 22 mm thread dia 22 mm; 4.5 N-m"
+  },
+  "fork.axle_holder_nut.torque": {
+   "value": 12,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[67]",
+    "item": "Frame: Front axle holder nut",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 4; thread dia 6 mm; U-nut 4 x 6 mm U-nuts"
+  },
+  "fork.length": {
+   "value": 960,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.fork_length_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration: slider bottom ~230 mm above ground, top cap ~1100 mm; (1100-230)/cos27",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 40.0
+  },
+  "fork.slider.bottom_y": {
+   "value": 0.23,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Axle-holder bottom height (static, unladen)."
+   },
+   "verified": false
+  },
+  "fork.slider.top_y": {
+   "value": 0.6,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Top of the outer tube / start of the fork boot (static)."
+   },
+   "verified": false
+  },
+  "fork.type": {
+   "value": "Air-assist telescopic, leading axle, Showa cartridge (16-pos compression adj. per HN08)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[0]",
+    "item": "Fork type",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true
+  }
+ },
+ "gaps": [
+  {
+   "key": "fork.stanchion_exposed_length",
+   "note": "Exposed inner-tube length and boot length not documented; fit to the illustration."
+  }
+ ]
+}

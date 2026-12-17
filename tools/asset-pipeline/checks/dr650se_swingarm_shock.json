@@ -1,0 +1,564 @@
+{
+ "about": "MODELING-PLAN section 6 swingarm / linkage / shock checks (S1-S4) + bearing-fit (W6-style) and hardware-count rows for public/models/dr650se_swingarm_shock.glb (FIG.541A + 543A). Measures run on the raw Blender export. S3 re-solves the planar linkage from the GLB node origins (validate.py measure linkage_travel); the usable stroke is the stroke to the bump rubber + the crushed bump-rubber height (rig_linkage extras, from params). S4 = spring length along the shock axis in the static model + (free - static eye-to-eye) = the set length at top-out (SM preload setting 247.5).",
+ "assemblies": [
+  "a_541a_rear_swingingarm",
+  "a_543a_rear_cushion_lever"
+ ],
+ "allowlist": [
+  "rig_fork_slider",
+  "swingarm_arm",
+  "cushion_lever_body",
+  "rear_shock_body",
+  "rear_shock_eye_bush",
+  "rear_shock_reservoir",
+  "rear_shock_adjuster",
+  "rear_shock_spring",
+  "rear_shock_lower",
+  "rear_shock_shaft",
+  "rear_shock_bumper",
+  "rear_shock_seat",
+  "rear_shock_clevis"
+ ],
+ "dims": [
+  {
+   "id": "S1.pivot_x",
+   "node": "rig_swingarm",
+   "measure": "origin_x",
+   "param": "chassis.swingarm.pivot",
+   "component": "x"
+  },
+  {
+   "id": "S1.rear_axle_x",
+   "node": "rig_rear_wheel",
+   "measure": "origin_x",
+   "param": "chassis.rear_axle",
+   "component": "x"
+  },
+  {
+   "id": "S1.pivot_y",
+   "node": "rig_swingarm",
+   "measure": "origin_y",
+   "param": "chassis.swingarm.pivot",
+   "component": "y"
+  },
+  {
+   "id": "S1.rear_axle_y",
+   "node": "rig_rear_wheel",
+   "measure": "origin_y",
+   "param": "chassis.rear_axle",
+   "component": "y"
+  },
+  {
+   "id": "S1.swingarm_length",
+   "measure": "distance",
+   "nodes": [
+    "rig_swingarm",
+    "rig_rear_wheel"
+   ],
+   "param": "swingarm.length.owner"
+  },
+  {
+   "id": "S1.pivot_width_outer",
+   "node": "swingarm_arm",
+   "measure": "size_z",
+   "centreNode": "rig_swingarm",
+   "band": {
+    "axis": "x",
+    "min": -30.0,
+    "max": 30.0
+   },
+   "param": "swingarm.pivot_width_outer"
+  },
+  {
+   "id": "S1.pivot_centre_spacer_len",
+   "node": "swingarm_pivot_spacer_centre",
+   "measure": "size_z",
+   "param": "swingarm.pivot_spacer.length",
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "S1.fit_pivot_bearing_id_on_spacer",
+   "node": "swingarm_pivot_bearing_spacer_l",
+   "measure": "od",
+   "axis": "z",
+   "param": "swingarm.pivot_bearing_inner.id",
+   "thresholdMm": 0.05,
+   "note": "needle bearings without inner race (std_parts envelope model): the inner race is the spacer, so the fit is spacer OD = bearing ID"
+  },
+  {
+   "id": "S1.fit_rod_bracket_bearing_id_on_spacer",
+   "node": "cushion_rod_spacer",
+   "measure": "od",
+   "axis": "z",
+   "param": "swingarm.pivot_bearing_outer.id",
+   "thresholdMm": 0.05,
+   "note": "needle bearings without inner race (std_parts envelope model): the inner race is the spacer, so the fit is spacer OD = bearing ID"
+  },
+  {
+   "id": "S1.rod_bracket_seal_id",
+   "node": "swingarm_rod_seal_l",
+   "measure": "id",
+   "axis": "z",
+   "centreNode": "swingarm_rod_bearing_l",
+   "param": "swingarm.pivot_seal.id",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S1.pivot_bearing_od",
+   "node": "swingarm_pivot_bearing_l",
+   "measure": "od",
+   "axis": "z",
+   "param": "swingarm.pivot_bearing_inner.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S1.rod_bracket_bearing_od",
+   "node": "swingarm_rod_bearing_r",
+   "measure": "od",
+   "axis": "z",
+   "param": "swingarm.pivot_bearing_outer.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S1.rod_bracket_seal_od",
+   "node": "swingarm_rod_seal_l",
+   "measure": "od",
+   "axis": "z",
+   "centreNode": "swingarm_rod_bearing_l",
+   "param": "swingarm.pivot_seal.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S1.pivot_bearing_width",
+   "node": "swingarm_pivot_bearing_l",
+   "measure": "size_z",
+   "param": "swingarm.pivot_bearing_inner.width",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S1.rod_bracket_bearing_width",
+   "node": "swingarm_rod_bearing_r",
+   "measure": "size_z",
+   "param": "swingarm.pivot_bearing_outer.width",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S1.pivot_shaft_dia",
+   "node": "swingarm_pivot_shaft",
+   "measure": "od",
+   "axis": "z",
+   "band": {
+    "axis": "z",
+    "min": 5.0,
+    "max": 400.0
+   },
+   "param": "swingarm.pivot_shaft.dia",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "TESS.pivot_housing",
+   "node": "swingarm_arm",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_swingarm",
+   "r": 22.0,
+   "ringTolMm": 0.05,
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "S2.shock_eye_to_eye_static",
+   "measure": "distance",
+   "nodes": [
+    "rig_shock",
+    "rear_shock_lower"
+   ],
+   "param": "shock.eye_to_eye_static"
+  },
+  {
+   "id": "S2.shock_upper_x",
+   "node": "rig_shock",
+   "measure": "origin_x",
+   "param": "chassis.shock.eye_upper",
+   "component": "x"
+  },
+  {
+   "id": "S2.shock_lower_x",
+   "node": "rear_shock_lower",
+   "measure": "origin_x",
+   "param": "linkage.shock_lower",
+   "component": "x"
+  },
+  {
+   "id": "S2.lever_frame_pivot_x",
+   "node": "rig_linkage",
+   "measure": "origin_x",
+   "param": "linkage.lever_frame_pivot",
+   "component": "x"
+  },
+  {
+   "id": "S2.rod_swingarm_pivot_x",
+   "node": "cushion_rod_l",
+   "measure": "origin_x",
+   "param": "linkage.rod_swingarm_pivot",
+   "component": "x"
+  },
+  {
+   "id": "S2.shock_upper_y",
+   "node": "rig_shock",
+   "measure": "origin_y",
+   "param": "chassis.shock.eye_upper",
+   "component": "y"
+  },
+  {
+   "id": "S2.shock_lower_y",
+   "node": "rear_shock_lower",
+   "measure": "origin_y",
+   "param": "linkage.shock_lower",
+   "component": "y"
+  },
+  {
+   "id": "S2.lever_frame_pivot_y",
+   "node": "rig_linkage",
+   "measure": "origin_y",
+   "param": "linkage.lever_frame_pivot",
+   "component": "y"
+  },
+  {
+   "id": "S2.rod_swingarm_pivot_y",
+   "node": "cushion_rod_l",
+   "measure": "origin_y",
+   "param": "linkage.rod_swingarm_pivot",
+   "component": "y"
+  },
+  {
+   "id": "S2.lever_bore_at_shock_eye",
+   "measure": "distance",
+   "nodes": [
+    "cushion_lever_spacer_shock",
+    "rear_shock_lower"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "the shock clevis bolt runs through the lever rear bore (B)"
+   },
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S2.rod_closure_l",
+   "measure": "distance_xy",
+   "nodes": [
+    "cushion_rod_l",
+    "cushion_lever_spacer_centre"
+   ],
+   "param": "linkage.rod.length"
+  },
+  {
+   "id": "S2.rod_closure_r",
+   "measure": "distance_xy",
+   "nodes": [
+    "cushion_rod_r",
+    "cushion_lever_spacer_centre"
+   ],
+   "param": "linkage.rod.length"
+  },
+  {
+   "id": "S2.lever_frame_to_rod",
+   "measure": "distance_xy",
+   "nodes": [
+    "rig_linkage",
+    "cushion_lever_spacer_centre"
+   ],
+   "param": "linkage.lever.frame_to_rod"
+  },
+  {
+   "id": "S2.lever_frame_to_shock",
+   "measure": "distance_xy",
+   "nodes": [
+    "rig_linkage",
+    "cushion_lever_spacer_shock"
+   ],
+   "param": "linkage.lever.frame_to_shock"
+  },
+  {
+   "id": "S2.lever_rod_to_shock",
+   "measure": "distance_xy",
+   "nodes": [
+    "cushion_lever_spacer_centre",
+    "cushion_lever_spacer_shock"
+   ],
+   "param": "linkage.lever.rod_to_shock"
+  },
+  {
+   "id": "S2.shock_free_length",
+   "measure": "extra",
+   "node": "rear_shock",
+   "path": [
+    "freeLengthMm"
+   ],
+   "param": "shock.eye_to_eye"
+  },
+  {
+   "id": "S2.clevis_inner_width",
+   "node": "rear_shock_clevis",
+   "measure": "gap",
+   "axis": "z",
+   "centreNode": "rear_shock_lower",
+   "rband": {
+    "axis": "z",
+    "min": 0.0,
+    "max": 6.0
+   },
+   "param": "shock.lower_clevis.width",
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "S2.eye_bush_id",
+   "node": "rear_shock_eye_bush",
+   "measure": "id",
+   "axis": "z",
+   "centreNode": "rig_shock",
+   "param": "shock.upper_eye.id",
+   "thresholdMm": 0.25
+  },
+  {
+   "id": "S2.fit_lever_bearing_front_id_on_spacer",
+   "node": "cushion_lever_spacer_front",
+   "measure": "od",
+   "axis": "z",
+   "param": "linkage.bearing_front.id",
+   "thresholdMm": 0.05,
+   "note": "needle bearings without inner race (std_parts envelope model): the inner race is the spacer, so the fit is spacer OD = bearing ID"
+  },
+  {
+   "id": "S2.lever_bearing_front_od",
+   "node": "cushion_lever_bearing_front",
+   "measure": "od",
+   "axis": "z",
+   "param": "linkage.bearing_front.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S2.lever_bearing_front_width",
+   "node": "cushion_lever_bearing_front",
+   "measure": "size_z",
+   "param": "linkage.bearing_front.width",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S2.fit_lever_bearing_centre_id_on_spacer",
+   "node": "cushion_lever_spacer_centre",
+   "measure": "od",
+   "axis": "z",
+   "param": "linkage.bearing_centre.id",
+   "thresholdMm": 0.05,
+   "note": "needle bearings without inner race (std_parts envelope model): the inner race is the spacer, so the fit is spacer OD = bearing ID"
+  },
+  {
+   "id": "S2.lever_bearing_centre_od",
+   "node": "cushion_lever_bearing_centre_l",
+   "measure": "od",
+   "axis": "z",
+   "param": "linkage.bearing_centre.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S2.lever_bearing_centre_width",
+   "node": "cushion_lever_bearing_centre_l",
+   "measure": "size_z",
+   "param": "linkage.bearing_centre.width",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S2.fit_lever_bearing_rear_id_on_spacer",
+   "node": "cushion_lever_spacer_shock",
+   "measure": "od",
+   "axis": "z",
+   "param": "linkage.bearing_rear.id",
+   "thresholdMm": 0.05,
+   "note": "needle bearings without inner race (std_parts envelope model): the inner race is the spacer, so the fit is spacer OD = bearing ID"
+  },
+  {
+   "id": "S2.lever_bearing_rear_od",
+   "node": "cushion_lever_bearing_shock",
+   "measure": "od",
+   "axis": "z",
+   "param": "linkage.bearing_rear.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S2.lever_bearing_rear_width",
+   "node": "cushion_lever_bearing_shock",
+   "measure": "size_z",
+   "param": "linkage.bearing_rear.width",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "S3.wheel_travel_bumper",
+   "measure": "linkage_travel",
+   "points": {
+    "P": "rig_swingarm",
+    "R": "rig_rear_wheel",
+    "A": "rig_shock",
+    "B": "rear_shock_lower",
+    "C": "cushion_lever_spacer_centre",
+    "D": "rig_linkage",
+    "E": "cushion_rod_l"
+   },
+   "free": {
+    "measure": "extra",
+    "node": "rear_shock",
+    "path": [
+     "freeLengthMm"
+    ]
+   },
+   "stroke": {
+    "measure": "extra",
+    "node": "rig_linkage",
+    "path": [
+     "kinematics",
+     "bumperFull",
+     "strokeMm"
+    ]
+   },
+   "param": "chassis.travel.rear",
+   "vehicleLevel": false,
+   "thresholdMm": 10.0
+  },
+  {
+   "id": "S3.stroke_to_bumper",
+   "measure": "combo",
+   "terms": [
+    [
+     1,
+     {
+      "measure": "size_along",
+      "node": "rear_shock_bumper",
+      "axisNodes": [
+       "rig_shock",
+       "rear_shock_lower"
+      ],
+      "stat": "min"
+     }
+    ],
+    [
+     -1,
+     {
+      "measure": "size_along",
+      "node": "rear_shock_body",
+      "axisNodes": [
+       "rig_shock",
+       "rear_shock_lower"
+      ],
+      "stat": "max"
+     }
+    ],
+    [
+     1,
+     {
+      "measure": "extra",
+      "node": "rear_shock",
+      "path": [
+       "freeLengthMm"
+      ]
+     }
+    ],
+    [
+     -1,
+     {
+      "measure": "distance",
+      "nodes": [
+       "rig_shock",
+       "rear_shock_lower"
+      ]
+     }
+    ]
+   ],
+   "param": "shock.stroke_to_bumper",
+   "thresholdMm": 0.5,
+   "note": "shaft travel from top-out until the bump rubber meets the body seal head = gap in the static model + (free - static)"
+  },
+  {
+   "id": "S4.spring_installed_length",
+   "measure": "combo",
+   "terms": [
+    [
+     1,
+     {
+      "measure": "size_along",
+      "node": "rear_shock_spring",
+      "axisNodes": [
+       "rig_shock",
+       "rear_shock_lower"
+      ]
+     }
+    ],
+    [
+     1,
+     {
+      "measure": "extra",
+      "node": "rear_shock",
+      "path": [
+       "freeLengthMm"
+      ]
+     }
+    ],
+    [
+     -1,
+     {
+      "measure": "distance",
+      "nodes": [
+       "rig_shock",
+       "rear_shock_lower"
+      ]
+     }
+    ]
+   ],
+   "param": "shock.spring.set_length",
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "COUNT.chain_buffer_screws",
+   "node": "chain_buffer_screws",
+   "measure": "count",
+   "catalogQty": "a_541a_rear_swingingarm__r17"
+  },
+  {
+   "id": "COUNT.chain_buffer_washers",
+   "node": "chain_buffer_washers",
+   "measure": "count",
+   "catalogQty": "a_541a_rear_swingingarm__r18"
+  },
+  {
+   "id": "COUNT.chain_case_bolts",
+   "node": "chain_case_bolts",
+   "measure": "count",
+   "catalogQty": "a_541a_rear_swingingarm__r20"
+  },
+  {
+   "id": "COUNT.chain_guide_bolts",
+   "node": "chain_guide_bolts",
+   "measure": "count",
+   "catalogQty": "a_541a_rear_swingingarm__r23"
+  },
+  {
+   "id": "COUNT.chain_guide_screws",
+   "node": "chain_guide_screws",
+   "measure": "count",
+   "catalogQty": "a_541a_rear_swingingarm__r24"
+  },
+  {
+   "id": "COUNT.swingarm_axle_plate_screws",
+   "node": "swingarm_axle_plate_screws",
+   "measure": "count",
+   "catalogQty": "a_541a_rear_swingingarm__r3"
+  }
+ ]
+}

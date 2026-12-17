@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Thumper Garage — engine sound bench</title>
+<style>
+  :root { --bg:#0f1114; --panel:#181b20; --line:#2a2f37; --fg:#e7e9ec; --dim:#8a919c; --acc:#ff6a2b; --ok:#5fd38d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { padding:16px 20px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:baseline; }
+  header h1 { margin:0; font-size:18px; letter-spacing:.02em; }
+  header span { color:var(--dim); }
+  main { display:grid; grid-template-columns: 340px 1fr; gap:16px; padding:16px 20px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.1em; color:var(--dim); margin:0 0 10px; }
+  .bikes { display:grid; grid-template-columns:1fr; gap:6px; }
+  .bikes button { text-align:left; }
+  button { background:#22262d; color:var(--fg); border:1px solid var(--line); border-radius:7px; padding:8px 10px; font:inherit; cursor:pointer; }
+  button:hover { border-color:#47505c; }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  button.on { border-color:var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
+  button.big { font-size:15px; padding:10px 14px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  label { color:var(--dim); font-size:12px; }
+  input[type=range] { width:100%; accent-color: var(--acc); }
+  .gauges { display:flex; gap:16px; flex-wrap:wrap; }
+  canvas { background:#0b0d10; border:1px solid var(--line); border-radius:8px; display:block; }
+  .kv { display:grid; grid-template-columns: auto 1fr; gap:2px 12px; font-variant-numeric: tabular-nums; }
+  .kv b { color:var(--dim); font-weight:500; }
+  .hint { color:var(--dim); font-size:12px; }
+  kbd { background:#262a31; border:1px solid #3a404a; border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:11px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:20px; background:#262a31; font-size:12px; }
+  .pill.run { background:#1c3b2a; color:var(--ok); }
+  #notes { color:var(--dim); font-size:12.5px; margin-top:8px; }
+</style>
+</head>
+<body>
+<header><h1>Thumper Garage · engine sound bench</h1><span>synthesized big-single four-stroke — no samples</span></header>
+<main>
+  <div>
+    <section>
+      <h2>Bike</h2>
+      <div class="bikes" id="bikes"></div>
+      <div id="notes"></div>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Engine</h2>
+      <div class="row">
+        <button class="big" id="start">Start <kbd>S</kbd></button>
+        <button class="big" id="kick">Kick</button>
+        <button class="big" id="elec">Electric</button>
+        <button class="big" id="stop">Kill <kbd>K</kbd></button>
+      </div>
+      <label>Throttle (hold <kbd>↑</kbd>/<kbd>W</kbd> to snap open to this, or drag)</label>
+      <input type="range" id="thr" min="0" max="1" step="0.01" value="0">
+      <div class="row">
+        <label style="flex:1">Snap throttle amount</label><input type="range" id="snap" min="0.1" max="1" step="0.05" value="1" style="width:160px">
+      </div>
+      <div class="row">
+        <button id="gdn">Gear − <kbd>Q</kbd></button><button id="gup">Gear + <kbd>E</kbd></button>
+        <button id="clutch">Clutch (hold <kbd>C</kbd>)</button>
+        <button id="brake">Brake (hold <kbd>B</kbd>)</button>
+      </div>
+      <div class="row">
+        <button data-sfx="land">Land</button><button data-sfx="skid">Skid</button><button data-sfx="backfire">Backfire</button><button data-sfx="horn">Horn <kbd>H</kbd></button>
+      </div>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Output</h2>
+      <label>Volume</label><input type="range" id="vol" min="0" max="1.2" step="0.01" value="0.8">
+      <div class="row">
+        <button id="mute">Mute <kbd>M</kbd></button>
+        <button id="envG" class="on">Garage</button><button id="envO">Outdoor</button>
+      </div>
+      <div class="hint" id="mode">audio locked — press any button</div>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Live</h2>
+      <div class="gauges">
+        <canvas id="tach" width="300" height="300"></canvas>
+        <div style="flex:1; min-width:260px">
+          <div class="kv" id="kv"></div>
+          <canvas id="scope" width="640" height="150" style="margin-top:12px; width:100%"></canvas>
+          <canvas id="spec" width="640" height="150" style="margin-top:8px; width:100%"></canvas>
+        </div>
+      </div>
+    </section>
+    <section style="margin-top:16px">
+      <h2>How to listen</h2>
+      <div class="hint">
+        Start the engine and let it idle: listen for the uneven big-single lope (one bang every two crank revolutions = rpm/120 Hz),
+        valve tick and cam-chain whirr on the air-cooled bikes. Snap the throttle (<kbd>↑</kbd>) to hear the intake honk and the bark,
+        hold it into the rev limiter for the ignition-cut stutter, then let go at high rpm for decel pops. Engage a gear (<kbd>E</kbd>)
+        and ride: load sharpens the exhaust, gear whine appears, wind and knobby-tyre roar build with speed. Shifting with
+        <kbd>Q</kbd>/<kbd>E</kbd> gives the gearbox clunk; in neutral at idle you hear the clutch basket rattle (pull the clutch to silence it).
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module">
+import { EngineSound } from '../src/audio/engine-sound.js';
+import { buildVoice } from '../src/audio/voices.js';
+import { LiteEngine } from './audio-scenarios.js';
+
+let SPECS = {};
+try { SPECS = (await import('../src/data/specs.js')).SPECS || {}; } catch (e) { console.info('specs.js unavailable, using voice defaults'); }
+let EngineSim = null, transmissionParams = null;
+try { ({ EngineSim } = await import('../src/sim/engine-sim.js')); ({ transmissionParams } = await import('../src/sim/params.js')); } catch (e) { console.info('EngineSim unavailable, using LiteEngine', e); }
+
+const BIKES = [
+  ['xr650r', 'Honda XR650R'], ['xr650l', 'Honda XR650L'], ['xt600', 'Yamaha XT600'], ['dr650se', 'Suzuki DR650SE'], ['nx650', 'Honda NX650 Dominator'],
+];
+const $ = (id) => document.getElementById(id);
+const snd = new EngineSound();
+let bike = new URLSearchParams(location.search).get('bike') || 'xr650l';
+let eng = null, voice = null, tr = null;
+let gear = 0, clutchHeld = false, brakeHeld = false, thrKey = false, speed = 0, analyser = null, unlocked = false;
+const state = { rpm: 0, throttle: 0, load: 0, gear: 0, clutch: 1, speed: 0, running: false, limiter: false };
+
+function setBike(id) {
+  bike = id;
+  const specs = SPECS[id];
+  voice = buildVoice(id, specs);
+  eng = EngineSim && specs ? new EngineSim(specs, { seed: 7 }) : new LiteEngine(voice);
+  tr = transmissionParams && specs ? transmissionParams(specs) : { ratios: voice.ratios, primary: voice.primaryRatio, final: 3, efficiency: 0.9 };
+  gear = 0; speed = 0;
+  snd.setBike(id, specs);
+  for (const b of document.querySelectorAll('#bikes button')) b.classList.toggle('on', b.dataset.id === id);
+  const s = specs && specs.sound;
+  $('notes').textContent = s ? s.notes : '';
+  $('kick').disabled = !(voice.starter.includes('kick'));
+  $('elec').disabled = !(voice.starter.includes('electric'));
+}
+for (const [id, name] of BIKES) {
+  const b = document.createElement('button'); b.textContent = name; b.dataset.id = id;
+  b.onclick = async () => { await unlock(); setBike(id); };
+  $('bikes').appendChild(b);
+}
+
+async function unlock() {
+  if (unlocked) return;
+  unlocked = true;
+  await snd.unlock();
+  snd.setBike(bike, SPECS[bike]);
+  analyser = snd.context.createAnalyser(); analyser.fftSize = 4096; analyser.smoothingTimeConstant = 0.6;
+  snd.output.connect(analyser);
+  $('mode').textContent = `audio: ${snd.mode === 'worklet' ? 'AudioWorklet' : 'ScriptProcessor fallback'} · ${snd.context.sampleRate} Hz`;
+}
+document.addEventListener('pointerdown', unlock, { once: false });
+document.addEventListener('keydown', unlock);
+
+function start(kind) {
+  if (eng.running || eng.starting) return;
+  kind = kind || (voice.starter === 'kick' ? 'kick' : 'electric');
+  if (eng.start(kind) !== false) snd.playStart(kind);
+}
+function stop() { eng.stop(); snd.playStop(); }
+function shift(d) {
+  const n = Math.max(0, Math.min(tr.ratios.length, gear + d));
+  if (n === gear) return;
+  snd.sfx(n === 0 ? 'neutral' : 'shift');
+  gear = n;
+}
+$('start').onclick = () => start();
+$('kick').onclick = () => start('kick');
+$('elec').onclick = () => start('electric');
+$('stop').onclick = stop;
+$('gup').onclick = () => shift(1);
+$('gdn').onclick = () => shift(-1);
+$('vol').oninput = (e) => snd.setVolume(+e.target.value);
+$('mute').onclick = () => { snd.setMuted(!snd.muted); $('mute').classList.toggle('on', snd.muted); };
+$('envG').onclick = () => { snd.setEnvironment('garage'); $('envG').classList.add('on'); $('envO').classList.remove('on'); };
+$('envO').onclick = () => { snd.setEnvironment('outdoor'); $('envO').classList.add('on'); $('envG').classList.remove('on'); };
+for (const b of document.querySelectorAll('[data-sfx]')) b.onclick = () => snd.sfx(b.dataset.sfx, 1);
+const hold = (id, set) => { const b = $(id); b.onpointerdown = () => set(true); b.onpointerup = b.onpointerleave = () => set(false); };
+hold('clutch', (v) => { if (v !== clutchHeld) snd.sfx('clutch', 0.6); clutchHeld = v; $('clutch').classList.toggle('on', v); });
+hold('brake', (v) => { brakeHeld = v; $('brake').classList.toggle('on', v); });
+addEventListener('keydown', (e) => {
+  if (e.repeat) return;
+  const k = e.key.toLowerCase();
+  if (k === 'arrowup' || k === 'w') thrKey = true;
+  else if (k === 's') start();
+  else if (k === 'k') stop();
+  else if (k === 'e') shift(1);
+  else if (k === 'q') shift(-1);
+  else if (k === 'c') { clutchHeld = true; snd.sfx('clutch', 0.6); }
+  else if (k === 'b') brakeHeld = true;
+  else if (k === 'h') snd.sfx('horn');
+  else if (k === 'm') $('mute').click();
+});
+addEventListener('keyup', (e) => {
+  const k = e.key.toLowerCase();
+  if (k === 'arrowup' || k === 'w') thrKey = false;
+  else if (k === 'c') { clutchHeld = false; snd.sfx('clutch', 0.4); }
+  else if (k === 'b') brakeHeld = false;
+});
+
+setBike(bike);
+
+// ── simulation loop: engine + a minimal longitudinal bike (clutch slip, drag, brake) ──
+const R_WHEEL = 0.33, MASS = 160 + 80;
+let thrNow = 0, last = performance.now(), wasSkid = false;
+function frame(now) {
+  const dtAll = Math.min(0.05, (now - last) / 1000); last = now;
+  const thrTarget = thrKey ? +$('snap').value : +$('thr').value;
+  thrNow += (thrTarget - thrNow) * (1 - Math.exp(-dtAll / 0.04));
+  const sub = 4, dt = dtAll / sub;
+  let load = 0;
+  for (let i = 0; i < sub; i++) {
+    const overall = gear > 0 ? tr.primary * tr.ratios[gear - 1] * tr.final : 0;
+    const engage = gear > 0 && !clutchHeld ? 1 : 0;
+    let slipT = 0;
+    if (engage && overall) {
+      const wheelRpm = (speed / (2 * Math.PI * R_WHEEL)) * 60 * overall;
+      slipT = Math.max(-110, Math.min(110, (eng.rpm - wheelRpm) * 0.3));
+    }
+    if (eng instanceof LiteEngine) eng.step(dt, thrNow, slipT * 40);
+    else eng.step(dt, { throttle: thrNow, loadTorque: slipT, clutch: 1 });
+    const drive = engage && overall ? (slipT * overall * (tr.efficiency || 0.9)) / R_WHEEL : 0;
+    const drag = 0.5 * 1.2 * 0.75 * speed * speed + 0.03 * MASS * 9.81 * (speed > 0.05 ? 1 : 0);
+    const brake = brakeHeld && speed > 0.05 ? 0.9 * MASS * 9.81 : 0;
+    speed = Math.max(0, speed + ((drive - drag - brake) / MASS) * dt);
+    load = engage && overall ? Math.max(-1, Math.min(1, slipT / 50)) : (eng.load ?? thrNow);
+  }
+  if (brakeHeld && speed > 6 && !wasSkid) snd.sfx('skid', Math.min(1, speed / 20));
+  wasSkid = brakeHeld && speed > 6;
+  if (eng.takeEvents) eng.takeEvents();
+  state.rpm = eng.rpm; state.throttle = thrNow; state.load = load; state.gear = gear; state.clutch = clutchHeld ? 0 : 1;
+  state.speed = speed; state.running = eng.running; state.limiter = eng.limiter;
+  snd.update(state);
+  draw();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ── visuals ──
+const tach = $('tach').getContext('2d'), scope = $('scope').getContext('2d'), spec = $('spec').getContext('2d');
+let tbuf = null, fbuf = null;
+function draw() {
+  const W = 300, c = tach, max = Math.ceil((voice.limiterRpm + 500) / 1000) * 1000;
+  c.clearRect(0, 0, W, W);
+  const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, ang = (r) => a0 + (a1 - a0) * Math.min(1, r / max);
+  c.lineWidth = 14; c.strokeStyle = '#22262d'; c.beginPath(); c.arc(150, 150, 118, a0, a1); c.stroke();
+  c.strokeStyle = '#8b2a14'; c.beginPath(); c.arc(150, 150, 118, ang(voice.redlineRpm), a1); c.stroke();
+  c.strokeStyle = state.limiter ? '#ff2b2b' : '#ff6a2b'; c.beginPath(); c.arc(150, 150, 118, a0, ang(Math.max(0, eng.rpm))); c.stroke();
+  c.fillStyle = '#8a919c'; c.font = '12px system-ui'; c.textAlign = 'center';
+  for (let r = 0; r <= max; r += 1000) { const a = ang(r); c.fillText(r / 1000, 150 + Math.cos(a) * 92, 154 + Math.sin(a) * 92); }
+  c.fillStyle = '#e7e9ec'; c.font = '600 40px system-ui'; c.fillText(Math.round(Math.max(0, eng.rpm)), 150, 160);
+  c.font = '13px system-ui'; c.fillStyle = '#8a919c'; c.fillText('rpm', 150, 182);
+  c.font = '600 22px system-ui'; c.fillStyle = gear ? '#e7e9ec' : '#5fd38d'; c.fillText(gear ? gear : 'N', 150, 230);
+  const kmh = speed * 3.6;
+  $('kv').innerHTML = `<b>state</b><span class="pill ${eng.running ? 'run' : ''}">${eng.running ? 'running' : eng.starting ? 'starting…' : 'off'}</span>
+    <b>firing</b><span>${(Math.max(0, eng.rpm) / 120).toFixed(1)} Hz (rpm/120)</span>
+    <b>throttle</b><span>${(thrNow * 100).toFixed(0)} %</span>
+    <b>load</b><span>${state.load.toFixed(2)}</span>
+    <b>speed</b><span>${kmh.toFixed(0)} km/h</span>
+    <b>engine</b><span>${eng instanceof LiteEngine ? 'LiteEngine (fallback)' : 'EngineSim (src/sim)'}</span>
+    <b>voice</b><span>${voice.cooling}, ${voice.pipes > 1 ? 'twin silencers' : 'single silencer'}, ${voice.starter} start, idle ${voice.idleRpm}, limiter ${voice.limiterRpm}</span>`;
+  if (!analyser) return;
+  if (!tbuf) { tbuf = new Float32Array(analyser.fftSize); fbuf = new Float32Array(analyser.frequencyBinCount); }
+  analyser.getFloatTimeDomainData(tbuf);
+  const sw = 640, sh = 150;
+  scope.fillStyle = '#0b0d10'; scope.fillRect(0, 0, sw, sh);
+  scope.strokeStyle = '#7cc4ff'; scope.lineWidth = 1.2; scope.beginPath();
+  for (let i = 0; i < sw; i++) { const v = tbuf[Math.floor(i * tbuf.length / sw)]; const y = sh / 2 - v * sh * 0.9; i ? scope.lineTo(i, y) : scope.moveTo(i, y); }
+  scope.stroke();
+  analyser.getFloatFrequencyData(fbuf);
+  spec.fillStyle = '#0b0d10'; spec.fillRect(0, 0, sw, sh);
+  spec.strokeStyle = '#ff6a2b'; spec.beginPath();
+  const sr = snd.context.sampleRate, n = fbuf.length;
+  for (let x = 0; x < sw; x++) {
+    const hz = 20 * Math.pow(8000 / 20, x / sw), bin = Math.min(n - 1, Math.round(hz / (sr / 2) * n));
+    const y = sh - (fbuf[bin] + 110) / 100 * sh;
+    x ? spec.lineTo(x, y) : spec.moveTo(x, y);
+  }
+  spec.stroke();
+  spec.fillStyle = '#5b636e'; spec.font = '10px system-ui';
+  for (const hz of [50, 100, 200, 500, 1000, 2000, 5000]) spec.fillText(hz >= 1000 ? hz / 1000 + 'k' : hz, Math.log(hz / 20) / Math.log(400) * sw + 2, sh - 4);
+}
+window.__ready = true;
+</script>
+</body>
+</html>

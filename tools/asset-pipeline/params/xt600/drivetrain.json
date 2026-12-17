@@ -1,0 +1,488 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "drivetrain"
+ },
+ "params": {
+  "clutch.boss_nut": {
+   "value": {
+    "thread": "M20x1.0",
+    "torque_Nm": 90.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "45/50",
+    "ptr": [
+     "sd:torque_engine/48"
+    ]
+   },
+   "verified": false
+  },
+  "clutch.friction_plate_a": {
+   "value": {
+    "thk": 2.8,
+    "qty": 6
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "42/47",
+    "ptr": [
+     "sd:clutch/1"
+    ],
+    "note": "2.72-2.88, limit 2.6"
+   },
+   "verified": true
+  },
+  "clutch.friction_plate_b": {
+   "value": {
+    "thk": 3.0,
+    "qty": 2
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "42/47",
+    "ptr": [
+     "sd:clutch/3"
+    ],
+    "note": "2.94-3.06, limit 2.8"
+   },
+   "verified": true
+  },
+  "clutch.spring": {
+   "value": {
+    "free_length": 34.6,
+    "limit": 32.6,
+    "qty": 5
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "42/47",
+    "ptr": [
+     "sd:clutch/8",
+     "dim:engine.clutch.spring_free_length_3aj"
+    ]
+   },
+   "verified": true,
+   "note": "2KF-SI1 = 3AJ-SE1 (cross-checked by build_params.py)"
+  },
+  "clutch.steel_plate": {
+   "value": {
+    "thk": 1.2,
+    "qty": 7
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "42/47",
+    "ptr": [
+     "sd:clutch/5"
+    ]
+   },
+   "verified": true
+  },
+  "drive.chain.inner_width": {
+   "value": 6.35,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "dim:chassis.drive.chain_inner_width"
+    ],
+    "note": "520 = 1/4 in between inner plates"
+   },
+   "tol": 0.0,
+   "verified": true,
+   "formula": "0.25*25.4"
+  },
+  "drive.chain.links": {
+   "value": 102,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:drive_chain/1",
+     "dim:chassis.drive.chain"
+    ]
+   },
+   "verified": true
+  },
+  "drive.chain.pitch": {
+   "value": 15.875,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "dim:chassis.drive.chain_pitch"
+    ],
+    "note": "520 = 5/8 in pitch (ISO 606 10A)"
+   },
+   "tol": 0.0,
+   "verified": true,
+   "formula": "5/8*25.4"
+  },
+  "drive.chain.roller_dia": {
+   "value": 10.16,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "dim:chassis.drive.chain_roller_dia"
+    ],
+    "note": "ISO 606 10A / ANSI 50 roller 0.400 in"
+   },
+   "tol": 0.0,
+   "verified": true,
+   "formula": "0.4*25.4"
+  },
+  "drive.chain.slack": {
+   "value": 35.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:drive_chain/2"
+    ]
+   },
+   "verified": true,
+   "min": 30.0,
+   "max": 40.0
+  },
+  "drive.chain.type": {
+   "value": "DAIDO 520VC (94580-40102), joint 94680-50011",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "48/53",
+    "ptr": [
+     "sd:drive_chain/0"
+    ]
+   },
+   "verified": true
+  },
+  "drive.chain_line_z": {
+   "value": -0.085,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "sheet:P14"
+    ],
+    "note": "= chassis.drive.chain_line_z"
+   },
+   "tol": 0.01,
+   "verified": false
+  },
+  "drive.countershaft_to_axle": {
+   "value": 0.5922,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [],
+    "note": "= chassis.drive.countershaft_to_axle"
+   },
+   "tol": 0.01,
+   "verified": false,
+   "formula": "chain formula"
+  },
+  "drive.sprocket.front.nut": {
+   "value": {
+    "thread": "M18x1.0",
+    "torque_Nm": 110.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "46/51",
+    "ptr": [
+     "sd:torque_engine/52"
+    ]
+   },
+   "verified": false
+  },
+  "drive.sprocket.front.part": {
+   "value": "9383R-15148 (15T)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "XT600DE-WARTUNG",
+    "page": null,
+    "ptr": [
+     "dim:chassis.drive.front_sprocket_teeth"
+    ]
+   },
+   "verified": true
+  },
+  "drive.sprocket.front.pitch_dia": {
+   "value": 76.35,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:drive.sprocket.front.teeth"
+    ],
+    "note": "p / sin(180/N)"
+   },
+   "tol": 0.05,
+   "verified": true,
+   "formula": "15.875/sin(pi/N)"
+  },
+  "drive.sprocket.front.teeth": {
+   "value": 15,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:transmission/5",
+     "dim:chassis.drive.front_sprocket_teeth"
+    ],
+    "note": "39/15 (2.600) 2KF; 2NF 40/15"
+   },
+   "verified": true
+  },
+  "drive.sprocket.rear.part": {
+   "value": "5Y1-25439-20-33 (Yamaha black), 4 x stud bolts 90116-10348 (M10 per the Yamaha 90116-10xxx code; derived)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0028/ref10",
+     "fiche:2KF-EUR87-0028/ref11"
+    ]
+   },
+   "verified": true
+  },
+  "drive.sprocket.rear.pitch_dia": {
+   "value": 197.29,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:drive.sprocket.rear.teeth"
+    ],
+    "note": "p / sin(180/N)"
+   },
+   "tol": 0.05,
+   "verified": true,
+   "formula": "15.875/sin(pi/N)"
+  },
+  "drive.sprocket.rear.teeth": {
+   "value": 39,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:transmission/5",
+     "dim:chassis.drive.rear_sprocket_teeth"
+    ]
+   },
+   "verified": true
+  },
+  "engine.primary.teeth": {
+   "value": {
+    "crank": 31,
+    "clutch": 74,
+    "ratio": 2.387
+   },
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:transmission/3",
+     "dim:engine.primary_reduction_3aj"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.gear1.teeth": {
+   "value": {
+    "driven": 31,
+    "drive": 12,
+    "ratio": 2.583
+   },
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:transmission/6"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.gear2.teeth": {
+   "value": {
+    "driven": 27,
+    "drive": 17,
+    "ratio": 1.588
+   },
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:transmission/7"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.gear3.teeth": {
+   "value": {
+    "driven": 24,
+    "drive": 20,
+    "ratio": 1.2
+   },
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:transmission/8"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.gear4.teeth": {
+   "value": {
+    "driven": 21,
+    "drive": 22,
+    "ratio": 0.954
+   },
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:transmission/9"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.gear5.teeth": {
+   "value": {
+    "driven": 19,
+    "drive": 24,
+    "ratio": 0.792
+   },
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:transmission/10"
+    ]
+   },
+   "verified": true
+  },
+  "gearbox.ratios": {
+   "value": [
+    2.583,
+    1.588,
+    1.2,
+    0.954,
+    0.792
+   ],
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:transmission/6",
+     "sd:transmission/7",
+     "sd:transmission/8",
+     "sd:transmission/9",
+     "sd:transmission/10"
+    ]
+   },
+   "verified": true
+  },
+  "kickstarter.idle_gear.teeth": {
+   "value": 31,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "page": "STARTER 0013 ref 17",
+    "ptr": [
+     "dim:engine.kickstarter.idle_gear_teeth"
+    ]
+   },
+   "verified": false
+  },
+  "shift_drum.bearing": {
+   "value": {
+    "designation": "16005",
+    "d": 25,
+    "D": 47,
+    "B": 8
+   },
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "ISO 15 dimensions for bearing designation given in Yamaha pa",
+    "page": null,
+    "ptr": [
+     "dim:engine.shift_drum.bearing"
+    ]
+   },
+   "verified": false,
+   "formula": "ISO 15 dimensions of 16005"
+  }
+ }
+}

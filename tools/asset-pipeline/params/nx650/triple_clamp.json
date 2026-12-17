@@ -1,0 +1,253 @@
+{
+ "_meta": {
+  "bike": "nx650",
+  "target": "NX650 RD02 1991 M England (EU), scheme 1991-M-EU-white-blue; MW2 parts where 1990/91 differ (lead decision on errata E3)",
+  "frame": "metres for points, +X fwd, +Y up, +Z rider's right, rear axle x=0, ground y=0",
+  "generatedBy": "tools/asset-pipeline/params/nx650/build_params.py",
+  "docs": {
+   "SM88": "Honda Service Manual NX650 '88-'89 (US), enduro.team scan https://en.enduro.team/images/8/81/Honda_NX650_1988-1989_Service_Manual.pdf (research/nx650/raw/enduro-team-sm-1988/)",
+   "SM91": "Same Honda NX650 shop manual, per-section PDFs (section 11 Transmission), Wayback eikholt.net (research/nx650/raw/wayback-eikholt-sm-1991/)",
+   "OM": "Honda NX500/NX650 Owner's Manual (EU/AUS codes) https://en.enduro.team/images/9/9f/Honda_NX500-650_Owners_Manual.pdf. RE-DATED by research/nx650/FOLLOWUP.md 2026-12-16: its figures (16 L, WB 1442, H 1223, final 3.133, 5th 0.800) are identical to the (c) 1993 OM (cyclechaos), so it is the 1992+ edition, not 'c.1990-91'",
+   "OM90": "Honda NX650 Owner's Manual FR/DE/IT (c) 1990, publication 00X37-MW2-9000 (archive.org manualzilla-id-6329622) https://archive.org/details/manualzilla-id-6329622 (research/nx650/raw/followup-archive-manualzilla/6329622.pdf; OCR 6329622_djvu.txt FR spec page PDF p.91-92 = djvu lines 4842-4966, DE lines 10044-10171)",
+   "OM93": "Honda NX500/NX650 Owner's Manual EN/FR/DE (c) 1993 https://www.cyclechaos.com/images/2/2d/Honda_NX650_NX500_Owners_Manual_1993.pdf (research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf), manual pp.80-83",
+   "PIRELLI": "Pirelli Herstellerbescheinigung 16028 for ABE E 851, type RD 02: 'FELGE F/R 1.85 / 2.50' (rim sizes copied from the homologation) https://moto.permission.jfnet.de/PIRELLI/16028_MC_P.pdf (research/nx650/raw/followup-pirelli-freigabe-jfnet/16028_MC_P.pdf)",
+   "EBCF": "EBC MD6010D front disc data sheet (Brixia Moto): 'PCD 166 mm', OD 256, ID 144.2, 4 x 10.5 mm holes, 4 mm thick; NX650 1988-2000 (research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html)",
+   "EBCR": "EBC MD6013D rear disc data sheet (Brixia Moto): OD 220, ID 105.2, 'bolt hole spacing 125 mm', 4 x 10.5 mm holes, 4.5 mm; NX650 1988-1991 https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md6013d-290270.html (research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html); second source Braking HO03RI 220 x 105, 'NX650 DOMINATOR (90-91)' (research/nx650/raw/followup-braking-emoto/HO03RI.html)",
+   "SEALKIT": "Fork seal kits: All Balls 41x54 S2-AB-FDSK-27-HO46 'Honda NX650 Euro 1988-1999' (research/nx650/raw/followup-xpsa-allballs-fdsk-nx650/page.html) + SKF PRO-KITG-41S '41mm Showa, NX650 Dominator 1988-2002' (research/nx650/raw/followup-skf-storm-motor/skf-41s.html)",
+   "NXDOM": "nx650dominator.de Schraubertipps/Federbein (site author scrambler): 'nachgemessen RD02 mitte Federbeinauge - mitte Federbeinauge 345mm' http://nx650dominator.de/Schraubertipps/Federbein/ (research/nx650/raw/followup-nx650dominator-de/); restated on nx250.de/tieferlegung-nx650.html",
+   "OHLINS": "Ohlins MI HO837 (46DR, issued 990623): 'Total length 341,5 mm, Stroke 57,5 mm' https://www.mecadata.com/pdf/ohlins_w/MI_HO837.pdf (research/nx650/raw/followup-ohlins-mi/MI_HO837.pdf); fitment NX650 1988-94 + spring 150 N/mm from Teknik (research/nx650/raw/followup-teknik-ohlins/tek_ho837.html)",
+   "SHOCKAM": "aftermarket RD02 shock lengths: Bitubo H0040XZE01 343.5 (shaft 14) research/nx650/raw/followup-brixiamoto/brixia_bitubo_h0040xze01.html; YSS MZ456-345TRL-12-85 345.44 +-5 research/nx650/raw/followup-partseurope-yss/pe_13101806.html; YSS RD02 340/350 via forum.nx250.de f23 t1117",
+   "XC": "Cross-Center spoke sets 50-0375 (front 32 x 3.6x258) and 50-0024 (rear 16 x 3.6x210 + 16 x 3.6x212), nipples 7.0x20 (research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json)",
+   "PROXROD": "ProX 03.1660 rod kit c-c 132.00 mm (XR650L 93-16 / NX650 88-02 / FMX650 / SLR650, Parts Europe 0923-0241) research/xr650l/raw/followup-prox-wayback-rodkit-031660/; OEM identity: CRANK SHAFT COMP. 13000-MN9-000 (includes rod) on every NX650 1988-99 fiche and the XR650L fiche (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/E__1200.html)",
+   "OWN_ADV": "kylkim, ADVrider 'any honda dominator nx650 owners out there' p.247, 7 Dec 2017 (search extract; page HTTP 402): RD02 shock-arm eyes AB 90, BC 72, AC 42 mm; RD08 80/80/42 (research/nx650/OWNER-MEASUREMENTS.md, medium confidence)",
+   "OWN_SLEEVE": "hopper, forum.nx250.de t=1612 (15 Feb 2020): NX650 swingarm pivot sleeve length 204.6 mm measured (research/nx650/OWNER-MEASUREMENTS.md, high)",
+   "OWN_STEM": "MadMax, forum.nx250.de t=3184 (26 Oct 2024): NX650 steering stem length 226 mm, bearing seats 26 mm, bench comparison with NTV650 (high)",
+   "OWN_HDR": "scrambler, forum.nx250.de t=183 (15 Jul 2014): original 1990-95 header 'nur 28mm Durchmesser', necks to 27 mm after the head (stated, medium); Hank (17 Jun 2022, RD08): Turbokit header calipered 25 mm ID, 'half a millimetre smaller than OEM' (OEM ID ~25.5, low)",
+   "FERREA": "Ferrea F0137 36 mm intake valve listed as stock size for NX650 1988-89 / XL600R / XR600R / XR650L https://eliteracefab.com/products/ferrea-91-94-honda-cbr-600f2-36mm-head-6-57mm-stem-dia-competition-intake-valve-set-of-8 (OWNER-MEASUREMENTS.md)",
+   "FOLLOWUP": "research/nx650/FOLLOWUP.md (2026-12-16) + research/nx650/OWNER-MEASUREMENTS.md, merged into the params by merge-nx650 2026-12-16",
+   "PC88E": "Honda parts catalogue NX650J 1988 England/MKH via cmsnl https://www.cmsnl.com/honda-nx650-dominator-1988-j-england-mkh_model3867/partslist/ (research/nx650/parts.json)",
+   "PC91M": "Honda parts catalogue NX650 1991 M England via cmsnl https://www.cmsnl.com/x_model3898/partslist/ (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/, parts.json laterYearPartNumbers)",
+   "HDE": "Honda Deutschland Leistungsumruestung sheets NX650 RD02 '88/89 '90 '91 '92/93 '94 (research/nx650/raw/honda-de-leistungsumruestung/)",
+   "JT": "JT Sprockets catalogue s619 (1988), s620 (89-90), s621 (91-94) https://www.jtsprockets.com/catalogue/model/s619",
+   "NGB": "NG Brakes front disc 046 listing (50factory) https://en.50factory.com/parts%20news/177021-front-brake-disc-honda-cb-350-450-nx-650-dominator-xl-700-v-transalp-o256-mm-ng-brakes.html",
+   "STOPP": "Stopp DBFSCB386 front disc listing https://www.s3performance.com.au/front-brake-disc-honda-nx650-dominator-1992-2002/DBFSCB386.S04",
+   "PROX": "ProX piston 01.1660 listing https://www.motocrosscenter.com/shop/en/pistones/921642-prox-piston-honda-nx650-dominator-1996-2002-011660.html",
+   "WOSS": "Wossner piston 8564DA https://www.wossnerpistons.co.uk/product/xr650c-xr650l-93-19-nx650-dominator-forged-piston-88-04/",
+   "WIKI": "Wikipedia Honda NX650 Dominator (uncited) https://en.wikipedia.org/wiki/Honda_NX650_Dominator",
+   "PHOTO91": "cmsnl 1991 M England studio side photo research/nx650/fiche/model-photos/cmsnl-nx650-1991-m-england-3898.jpg; scale 3.369 mm/px from EU wheelbase; X=(px-176)*3.369, Y=(503-py)*3.369+10 mm; points marked on research/nx650/pages/verify_photo1991_measurement_points.png",
+   "SHEET": "research/nx650/MODELING-SHEET.md (verify-nx650, 2026-12-16)",
+   "XR650L": "research/xr650l/dimensions.json (shared Honda RFVC 644 cc air-cooled engine family)",
+   "ISO": "ISO/ETRTO nominal tyre and rim geometry (bead seat = nominal rim dia x 25.4; tyre OD = bead seat + 2 x aspect x width)"
+  },
+  "assembly": "triple_clamp"
+ },
+ "chassis.clamp_offset": {
+  "value": 64.84413,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "duplicate of chassis.json for the generator"
+  },
+  "tol": 10.0,
+  "verified": false,
+  "inputs": [
+   "chassis.fork_offset_total"
+  ]
+ },
+ "chassis.fork_spacing": {
+  "value": 190.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "duplicate of chassis.json"
+  },
+  "tol": 15.0,
+  "verified": false
+ },
+ "steering.stem_nut": {
+  "value": "M24, 100 N.m",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-5",
+   "refs": [
+    "service-data.json#sections.torque_frame[20]"
+   ]
+  },
+  "verified": true
+ },
+ "steering.adjust_nut": {
+  "value": "M26, 5 N.m",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-5",
+   "refs": [
+    "service-data.json#sections.torque_frame[19]"
+   ]
+  },
+  "verified": true
+ },
+ "steering.stem.length": {
+  "value": 226.0,
+  "unit": "mm",
+  "tag": "owner-measured",
+  "source": {
+   "doc": "OWN_STEM",
+   "refs": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "note": "= chassis.json"
+  },
+  "tol": 2.0,
+  "verified": false
+ },
+ "steering.bearing_seat.dia": {
+  "value": 26.0,
+  "unit": "mm",
+  "tag": "owner-measured",
+  "source": {
+   "doc": "OWN_STEM",
+   "refs": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "note": "stem bearing seats top and bottom (MadMax, bench comparison with NTV650; same M26 adjust-nut thread as SM 1-5)"
+  },
+  "tol": 0.5,
+  "verified": false
+ },
+ "steering.bearings": {
+  "value": "2 x 91015-KV6-003 B/BRG RAD N/COM (radial ball, not taper)",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0600 ref 7"
+  },
+  "verified": false
+ },
+ "steering.stem.partno": {
+  "value": "53200-MN9-000",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0600 ref 1"
+  },
+  "verified": false
+ },
+ "steering.top_bridge.partno": {
+  "value": "53220-MN9-670",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC91M",
+   "page": "F__0500 ref 17 (1990-1994)"
+  },
+  "verified": false
+ },
+ "steering.bottom_bridge.underside": {
+  "value": [
+   1.08897,
+   0.862,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "PHOTO91",
+   "refs": [
+    "dimensions.json#geometry.bottom_bridge_underside_height"
+   ],
+   "note": "= chassis.bottom_bridge.underside"
+  },
+  "tol": 0.02,
+  "verified": false
+ },
+ "steering.bottom_bridge.thickness": {
+  "value": 25.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "SHEET P7 assumption"
+  },
+  "tol": 10.0,
+  "verified": false
+ },
+ "steering.top_bridge.top_y": {
+  "value": 1.085,
+  "unit": "m",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "SHEET P9 (top bridge top face ~ fork tube top)"
+  },
+  "tol": 0.03,
+  "verified": false
+ },
+ "steering.upper_pinch_torque": {
+  "value": 28.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-5",
+   "refs": [
+    "service-data.json#sections.torque_frame[17]",
+    "service-data.json#sections.front_wheel_suspension_steering[16]"
+   ],
+   "note": "12-1 prints 24; 1-5 and 12-16 print 28"
+  },
+  "verified": true,
+  "conflict": "C11",
+  "alt": 24.0
+ },
+ "steering.lower_pinch_torque": {
+  "value": 33.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-5",
+   "refs": [
+    "service-data.json#sections.torque_frame[15]"
+   ]
+  },
+  "verified": true
+ },
+ "handlebar.holder_torque": {
+  "value": 26.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-5",
+   "refs": [
+    "service-data.json#sections.torque_frame[9]",
+    "service-data.json#sections.front_wheel_suspension_steering[7]"
+   ]
+  },
+  "verified": true,
+  "conflict": "C11",
+  "alt": 24.0
+ },
+ "handlebar.holders": {
+  "value": "upper 4 x M8 (90111-362-000 8x36), lower 2 x M8",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0500; SM 1-5",
+   "refs": [
+    "service-data.json#sections.torque_frame[9]",
+    "service-data.json#sections.torque_frame[10]"
+   ]
+  },
+  "verified": true
+ }
+}

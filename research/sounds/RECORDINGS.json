@@ -1,0 +1,2203 @@
+[
+ {
+  "file": "raw/fs-671044-suzuki-drz400s-start-pass/671044-hq.ogg",
+  "slug": "fs-671044-suzuki-drz400s-start-pass",
+  "source": "freesound.org",
+  "bike": "Suzuki DR-Z400S (2007) - proxy for Suzuki DR650SE (same maker, big dual-sport single)",
+  "relation": "A",
+  "engineCc": 398,
+  "engine": "4-stroke single, DOHC 4-valve, liquid-cooled, e-start",
+  "exhaust": "not stated (presumably stock)",
+  "scenario": "cold?-start, idle, blips, departures and pass-bys in forest",
+  "durationS": 119.9,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "Flares.fr",
+  "attribution": "\"Suzuki DRZ with starts and passages in the forest\" by Flares.fr (freesound.org/s/671044/), CC0 1.0",
+  "url": "https://freesound.org/people/Flares.fr/sounds/671044/",
+  "originalDescription": "A Suzuki DRZ 400 S (2007) starting and rolling in the forest. Recorded with a Zoom H1n. Free to use for commercial or private projects. Credits not required but appreciated. Hope it helps ! :)",
+  "qualityNotes": "Zoom H1n handheld, outdoor forest ambience, distance varies; idle part close and clean; little energy below ~45 Hz (recorder low-cut / small capsules), so harmonics 1-3 at idle are under-represented.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-671044-suzuki-drz400s-start-pass.json",
+   "png": "analysis/fs-671044-suzuki-drz400s-start-pass.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    6.92,
+    37.85
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    830,
+    4543
+   ],
+   "voicedFrac": 0.47,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 13.9,
+    "t1": 17.9,
+    "f0Hz": 14.82,
+    "rpmIf4StrokeSingle": 1778,
+    "jitterRobustPct": 3.11,
+    "jitterLocalMedianPct": 2.16,
+    "shimmerPct": 6.1,
+    "spectralCentroidHz": 1767.1,
+    "centroidOverF0": 119.2,
+    "nhr_dB": {
+     "broadband": -0.3,
+     "lt500": -9.4,
+     "500_2k": 8.5,
+     "2k_8k": 18.3
+    },
+    "nhrSpectral_dB_0_2k": 3.1,
+    "harmonicsSync_dB": [
+     -43.4,
+     -23.0,
+     -33.0,
+     -11.4,
+     -3.0,
+     -0.1,
+     0.0,
+     -4.3,
+     -11.5,
+     -13.3,
+     -8.6,
+     -8.2,
+     -8.8,
+     -11.3,
+     -21.9,
+     -15.8,
+     -11.2,
+     -20.3,
+     -20.1,
+     -17.4
+    ],
+    "bandEnergyPct": {
+     "20_200": 40.0,
+     "200_1k": 16.7,
+     "1k_4k": 28.7,
+     "4k_16k": 14.6
+    },
+    "pulseEnvDuty50": 0.166,
+    "pulseCrest": 4.56
+   }
+  }
+ },
+ {
+  "file": "raw/bbc-07015174-norton-500-start-tickover-stop/07015174.wav",
+  "slug": "bbc-07015174-norton-500-start-tickover-stop",
+  "source": "BBC Sound Effects (RemArc)",
+  "bike": "Norton 500cc (model/year not stated; Norton built both 500 singles - ES2/International/Manx - and 500 twins - Model 7/88)",
+  "relation": "A?",
+  "engineCc": 500,
+  "engine": "unknown: single or 360-deg twin. As a single the tickover reads 905-1860 rpm",
+  "exhaust": "not stated (period stock)",
+  "scenario": "start, tickover (2+ minutes), switch off",
+  "durationS": 143.23,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "pcm_s16le",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "original WAV 44.1k/16-bit stereo",
+  "licence": "BBC RemArc licence: personal, educational or research use only; no commercial use; do not redistribute/ship in app",
+  "licenceUrls": [
+   "https://sound-effects.bbcrewind.co.uk/licensing"
+  ],
+  "author": "BBC",
+  "attribution": "BBC Sound Effects 07015174 \"Norton 500cc, start, tickover, switch off.\" - (c) BBC, RemArc licence",
+  "url": "https://sound-effects.bbcrewind.co.uk/search?q=07015174",
+  "originalDescription": "Norton 500cc, start, tickover, switch off.",
+  "qualityNotes": "BBC archive, analog-era recording, broadband hiss, strong low-cut below ~40 Hz; long steady tickover is useful for jitter / pulse-shape statistics.",
+  "shippableInApp": false,
+  "analysis": {
+   "json": "analysis/bbc-07015174-norton-500-start-tickover-stop.json",
+   "png": "analysis/bbc-07015174-norton-500-start-tickover-stop.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    6.58,
+    27.71
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    789,
+    3325
+   ],
+   "voicedFrac": 0.9,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 45.05,
+    "t1": 49.05,
+    "f0Hz": 14.254,
+    "rpmIf4StrokeSingle": 1710,
+    "jitterRobustPct": 5.04,
+    "jitterLocalMedianPct": 6.15,
+    "shimmerPct": 26.0,
+    "spectralCentroidHz": 811.7,
+    "centroidOverF0": 56.9,
+    "nhr_dB": {
+     "broadband": 8.4,
+     "lt500": 6.4,
+     "500_2k": 16.6,
+     "2k_8k": 16.8
+    },
+    "nhrSpectral_dB_0_2k": 1.0,
+    "harmonicsSync_dB": [
+     -26.3,
+     -26.0,
+     -16.9,
+     -0.9,
+     0.0,
+     -2.8,
+     -3.4,
+     -4.1,
+     -3.2,
+     -2.3,
+     -3.7,
+     -9.0,
+     -26.6,
+     -12.7,
+     -22.4,
+     -31.4,
+     -26.4,
+     -40.8,
+     -23.1,
+     -21.7
+    ],
+    "bandEnergyPct": {
+     "20_200": 53.7,
+     "200_1k": 20.8,
+     "1k_4k": 21.6,
+     "4k_16k": 4.0
+    },
+    "pulseEnvDuty50": 0.328,
+    "pulseCrest": 3.02
+   }
+  }
+ },
+ {
+  "file": "raw/bbc-07015180-norton-500-tickover-depart/07015180.wav",
+  "slug": "bbc-07015180-norton-500-tickover-depart",
+  "source": "BBC Sound Effects (RemArc)",
+  "bike": "Norton 500cc (as above)",
+  "relation": "A?",
+  "engineCc": 500,
+  "engine": "unknown: single or twin",
+  "exhaust": "not stated",
+  "scenario": "approach, tickover, depart",
+  "durationS": 43.29,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "pcm_s16le",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "original WAV 44.1k/16-bit stereo",
+  "licence": "BBC RemArc licence: personal, educational or research use only; no commercial use; do not redistribute/ship in app",
+  "licenceUrls": [
+   "https://sound-effects.bbcrewind.co.uk/licensing"
+  ],
+  "author": "BBC",
+  "attribution": "BBC Sound Effects 07015180 \"Norton 500cc, approach, tickover, depart.\" - (c) BBC, RemArc licence",
+  "url": "https://sound-effects.bbcrewind.co.uk/search?q=07015180",
+  "originalDescription": "Norton 500cc, approach, tickover, depart.",
+  "qualityNotes": "BBC archive; approach and departure include Doppler and distance changes.",
+  "shippableInApp": false,
+  "analysis": {
+   "json": "analysis/bbc-07015180-norton-500-tickover-depart.json",
+   "png": "analysis/bbc-07015180-norton-500-tickover-depart.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    8.97,
+    38.62
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    1076,
+    4634
+   ],
+   "voicedFrac": 0.81,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 3.1,
+    "t1": 7.1,
+    "f0Hz": 19.845,
+    "rpmIf4StrokeSingle": 2381,
+    "jitterRobustPct": 2.83,
+    "jitterLocalMedianPct": 1.52,
+    "shimmerPct": 30.1,
+    "spectralCentroidHz": 481.1,
+    "centroidOverF0": 24.2,
+    "nhr_dB": {
+     "broadband": 5.4,
+     "lt500": 3.6,
+     "500_2k": 14.5,
+     "2k_8k": 18.1
+    },
+    "nhrSpectral_dB_0_2k": 1.6,
+    "harmonicsSync_dB": [
+     -44.7,
+     -32.6,
+     -46.5,
+     -3.0,
+     -26.6,
+     -7.8,
+     -43.0,
+     -1.7,
+     -16.1,
+     -3.5,
+     -47.5,
+     -7.4,
+     -32.2,
+     -0.9,
+     -19.5,
+     0.0,
+     -10.9,
+     -15.7,
+     -22.6,
+     -6.4
+    ],
+    "bandEnergyPct": {
+     "20_200": 20.3,
+     "200_1k": 73.8,
+     "1k_4k": 5.4,
+     "4k_16k": 0.5
+    },
+    "pulseEnvDuty50": 0.308,
+    "pulseCrest": 3.36
+   }
+  }
+ },
+ {
+  "file": "raw/fs-499265-bmw-f650gs-start/499265-hq.ogg",
+  "slug": "fs-499265-bmw-f650gs-start",
+  "source": "freesound.org",
+  "bike": "BMW \"GS 650 F\" (F650GS). If 2000-07 model: 652 cc Rotax single (closest displacement to the targets); 2008+ F650GS is a 798 cc parallel twin",
+  "relation": "A?",
+  "engineCc": "652 (single) or 798 (twin) - unverified",
+  "engine": "probably 4-stroke single: idle firing 11.25 Hz = 1350 rpm as a single, 675 rpm as a 360-deg twin (implausible), and odd firing harmonics are present",
+  "exhaust": "not stated",
+  "scenario": "start-up (e-start), idle, ride away",
+  "durationS": 16.63,
+  "sampleRate": 48000,
+  "channels": 1,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "16HPanskaFantys_Tomas",
+  "attribution": "\"11_motorbike_650_starting_up\" by 16HPanskaFantys_Tomas (freesound.org/s/499265/), CC0 1.0",
+  "url": "https://freesound.org/people/16HPanskaFantys_Tomas/sounds/499265/",
+  "originalDescription": "Recording of driving away with my BMW GS 650 F. Recorded on Edirol R-4 PRO with Sennheiser E835S. 24-bit 48kHz mono",
+  "qualityNotes": "mono, Sennheiser e835 dynamic + Edirol R-4 Pro, 24/48; short (16.6 s); some handling noise.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-499265-bmw-f650gs-start.json",
+   "png": "analysis/fs-499265-bmw-f650gs-start.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    10.87,
+    46.33
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    1304,
+    5559
+   ],
+   "voicedFrac": 0.62,
+   "bestSegment": {
+    "name": "lowest-f0+longest-stable",
+    "t0": 1.55,
+    "t1": 3.95,
+    "f0Hz": 11.251,
+    "rpmIf4StrokeSingle": 1350,
+    "jitterRobustPct": 1.36,
+    "jitterLocalMedianPct": 1.89,
+    "shimmerPct": 74.8,
+    "spectralCentroidHz": 1279.1,
+    "centroidOverF0": 113.7,
+    "nhr_dB": {
+     "broadband": 6.9,
+     "lt500": 5.4,
+     "500_2k": 11.0,
+     "2k_8k": 11.2
+    },
+    "nhrSpectral_dB_0_2k": -3.3,
+    "harmonicsSync_dB": [
+     -22.7,
+     0.0,
+     -8.1,
+     -1.9,
+     -19.0,
+     -3.0,
+     -15.7,
+     -0.7,
+     -15.8,
+     -10.7,
+     -11.5,
+     -15.2,
+     -24.9,
+     -31.0,
+     -25.4,
+     -22.0,
+     -26.5,
+     -19.4,
+     -34.5,
+     -28.1
+    ],
+    "bandEnergyPct": {
+     "20_200": 54.5,
+     "200_1k": 12.3,
+     "1k_4k": 21.6,
+     "4k_16k": 11.7
+    },
+    "pulseEnvDuty50": 1.0,
+    "pulseCrest": 2.94
+   }
+  }
+ },
+ {
+  "file": "raw/bbc-07020207-scrambling-pre1965-250-500cc/07020207.wav",
+  "slug": "bbc-07020207-scrambling-pre1965-250-500cc",
+  "source": "BBC Sound Effects (RemArc)",
+  "bike": "Pre-1965 scrambles machines, 250-500 cc (mostly British 4-stroke singles, e.g. BSA Gold Star class; some 2-strokes possible)",
+  "relation": "A (mixed)",
+  "engineCc": "250-500",
+  "engine": "mixed, mostly 4-stroke singles",
+  "exhaust": "period open/megaphone scrambles pipes",
+  "scenario": "race atmosphere, many bikes",
+  "durationS": 192.27,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "pcm_s16le",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "original WAV 44.1k/16-bit stereo",
+  "licence": "BBC RemArc licence: personal, educational or research use only; no commercial use; do not redistribute/ship in app",
+  "licenceUrls": [
+   "https://sound-effects.bbcrewind.co.uk/licensing"
+  ],
+  "author": "BBC",
+  "attribution": "BBC Sound Effects 07020207 \"Motorcycle Scrambling: General atmosphere, pre-1965 machines, 250-500cc\" - (c) BBC, RemArc licence",
+  "url": "https://sound-effects.bbcrewind.co.uk/search?q=07020207",
+  "originalDescription": "Motorcycle Scrambling: General atmosphere, pre-1965 machines, 250-500cc",
+  "qualityNotes": "multiple bikes overlap; crowd/PA; use only for texture and band balance, not per-bike harmonics.",
+  "shippableInApp": false,
+  "analysis": {
+   "json": "analysis/bbc-07020207-scrambling-pre1965-250-500cc.json",
+   "png": "analysis/bbc-07020207-scrambling-pre1965-250-500cc.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    20.69,
+    60.57
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    2483,
+    7268
+   ],
+   "voicedFrac": 0.87,
+   "bestSegment": {
+    "name": "highest-f0",
+    "t0": 54.4,
+    "t1": 56.9,
+    "f0Hz": 57.552,
+    "rpmIf4StrokeSingle": 6906,
+    "jitterRobustPct": 5.0,
+    "jitterLocalMedianPct": 1.91,
+    "shimmerPct": 25.8,
+    "spectralCentroidHz": 454.9,
+    "centroidOverF0": 7.9,
+    "nhr_dB": {
+     "broadband": 3.9,
+     "lt500": 2.2,
+     "500_2k": 12.9,
+     "2k_8k": 22.7
+    },
+    "nhrSpectral_dB_0_2k": -3.4,
+    "harmonicsSync_dB": [
+     -9.8,
+     0.0,
+     -9.7,
+     -32.3,
+     -10.3,
+     -10.9,
+     -8.2,
+     -9.7,
+     -13.8,
+     -17.1,
+     -21.5,
+     -24.3,
+     -30.3,
+     -38.4,
+     -31.8,
+     -34.0,
+     -30.3,
+     -37.0,
+     -42.3,
+     -38.7
+    ],
+    "bandEnergyPct": {
+     "20_200": 32.9,
+     "200_1k": 55.0,
+     "1k_4k": 11.8,
+     "4k_16k": 0.3
+    },
+    "pulseEnvDuty50": 0.241,
+    "pulseCrest": 2.22
+   }
+  }
+ },
+ {
+  "file": "raw/fs-815156-supermoto-race-slomczyn/815156-hq.ogg",
+  "slug": "fs-815156-supermoto-race-slomczyn",
+  "source": "freesound.org",
+  "bike": "Polish Supermoto Championship field (mostly 450 cc 4-stroke race singles, class mix not stated)",
+  "relation": "A? (mixed)",
+  "engineCc": "~450 (mixed)",
+  "engine": "mostly 4-stroke singles",
+  "exhaust": "race exhausts (brands not stated)",
+  "scenario": "trackside race, several bikes at high rpm",
+  "durationS": 37.36,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "lapuafox",
+  "attribution": "\"Supermoto Polish Championship - May 2025 - vol.12 - Racing Circuit \"Slomczyn\"\" by lapuafox (freesound.org/s/815156/), CC0 1.0",
+  "url": "https://freesound.org/people/lapuafox/sounds/815156/",
+  "originalDescription": "Recorded on TASCAM - DR-05X; Field recording on the Slomczyn racetrack near Warsaw, PL; Supermoto Championship.",
+  "qualityNotes": "multiple bikes; distance; Tascam DR-05X.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-815156-supermoto-race-slomczyn.json",
+   "png": "analysis/fs-815156-supermoto-race-slomczyn.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    20.32,
+    101.47
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    2439,
+    12176
+   ],
+   "voicedFrac": 0.62
+  }
+ },
+ {
+  "file": "raw/fs-176089-royal-enfield-group-passby/176089-hq.ogg",
+  "slug": "fs-176089-royal-enfield-group-passby",
+  "source": "freesound.org",
+  "bike": "Group of Royal Enfield Bullets (350/500 cc long-stroke singles) at Wari-la, Ladakh (~5300 m)",
+  "relation": "A/B (mixed)",
+  "engineCc": "350/500",
+  "engine": "4-stroke single, air-cooled, pushrod",
+  "exhaust": "not stated (typical stock peashooter)",
+  "scenario": "group ride-by on mountain pass",
+  "durationS": 59.88,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC BY 4.0",
+  "licenceUrls": [
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "author": "LukeIRL",
+  "attribution": "\"20_enfields_warila.wav\" by LukeIRL (freesound.org/s/176089/), CC BY 4.0",
+  "url": "https://freesound.org/people/LukeIRL/sounds/176089/",
+  "originalDescription": "A group of Royal Enfields drive past me as they go over Wari-la, Ladakh, India",
+  "qualityNotes": "several bikes overlapping, very high altitude (thin air lowers sound power), wind.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-176089-royal-enfield-group-passby.json",
+   "png": "analysis/fs-176089-royal-enfield-group-passby.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    13.35,
+    27.49
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    1602,
+    3299
+   ],
+   "voicedFrac": 0.69,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 49.2,
+    "t1": 53.2,
+    "f0Hz": 20.15,
+    "rpmIf4StrokeSingle": 2418,
+    "jitterRobustPct": 3.33,
+    "jitterLocalMedianPct": 1.4,
+    "shimmerPct": 25.5,
+    "spectralCentroidHz": 148.4,
+    "centroidOverF0": 7.4,
+    "nhr_dB": {
+     "broadband": -2.7,
+     "lt500": -2.8,
+     "500_2k": 11.6,
+     "2k_8k": 18.4
+    },
+    "nhrSpectral_dB_0_2k": -1.4,
+    "harmonicsSync_dB": [
+     -36.1,
+     -26.6,
+     -15.7,
+     -9.0,
+     -2.4,
+     -1.9,
+     0.0,
+     -3.2,
+     -6.5,
+     -11.2,
+     -14.5,
+     -14.3,
+     -16.9,
+     -16.9,
+     -19.2,
+     -21.7,
+     -25.4,
+     -29.6,
+     -29.5,
+     -28.0
+    ],
+    "bandEnergyPct": {
+     "20_200": 92.3,
+     "200_1k": 7.6,
+     "1k_4k": 0.1,
+     "4k_16k": 0.0
+    },
+    "pulseEnvDuty50": 0.119,
+    "pulseCrest": 3.57
+   }
+  }
+ },
+ {
+  "file": "raw/fs-202809-honda-xl250s-kickstart-rev/202809-hq.ogg",
+  "slug": "fs-202809-honda-xl250s-kickstart-rev",
+  "source": "freesound.org",
+  "bike": "Honda XL250S (1981) - XR/XL lineage ancestor of the XR650L",
+  "relation": "B",
+  "engineCc": 249,
+  "engine": "4-stroke single, SOHC 4-valve, air-cooled, kick only",
+  "exhaust": "not stated (presumably stock)",
+  "scenario": "kick-start, idle, two revs, shut down",
+  "durationS": 14.31,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "bone666138",
+  "attribution": "\"Motorcycle Kickstart and Rev\" by bone666138 (freesound.org/s/202809/), CC0 1.0",
+  "url": "https://freesound.org/people/bone666138/sounds/202809/",
+  "originalDescription": "Kickstarting, reving and shutting down my 1981 Honda XL250s",
+  "qualityNotes": "close, clean, quiet background; best clean idle pulse shape in the set.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-202809-honda-xl250s-kickstart-rev.json",
+   "png": "analysis/fs-202809-honda-xl250s-kickstart-rev.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    6.96,
+    50.09
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    835,
+    6010
+   ],
+   "voicedFrac": 0.97,
+   "bestSegment": {
+    "name": "longest-stable+highest-f0",
+    "t0": 8.25,
+    "t1": 12.25,
+    "f0Hz": 12.201,
+    "rpmIf4StrokeSingle": 1464,
+    "jitterRobustPct": 2.14,
+    "jitterLocalMedianPct": 1.06,
+    "shimmerPct": 3.6,
+    "spectralCentroidHz": 162.7,
+    "centroidOverF0": 13.3,
+    "nhr_dB": {
+     "broadband": -9.7,
+     "lt500": -11.5,
+     "500_2k": 6.1,
+     "2k_8k": 16.2
+    },
+    "nhrSpectral_dB_0_2k": -5.1,
+    "harmonicsSync_dB": [
+     -35.5,
+     -24.4,
+     -28.0,
+     -11.3,
+     -1.5,
+     0.0,
+     -2.6,
+     -2.9,
+     -1.8,
+     -10.6,
+     -16.8,
+     -14.4,
+     -10.1,
+     -15.0,
+     -16.3,
+     -15.2,
+     -14.7,
+     -13.8,
+     -13.5,
+     -13.4
+    ],
+    "bandEnergyPct": {
+     "20_200": 87.4,
+     "200_1k": 10.7,
+     "1k_4k": 1.7,
+     "4k_16k": 0.2
+    },
+    "pulseEnvDuty50": 0.091,
+    "pulseCrest": 3.69
+   }
+  }
+ },
+ {
+  "file": "raw/fs-218352-nsu-max-250-engine/218352-hq.ogg",
+  "slug": "fs-218352-nsu-max-250-engine",
+  "source": "freesound.org",
+  "bike": "NSU Max 250 (1954)",
+  "relation": "B",
+  "engineCc": 247,
+  "engine": "4-stroke single, OHC (Ultramax), air-cooled",
+  "exhaust": "not stated (period stock)",
+  "scenario": "garage: idle and revs",
+  "durationS": 114.1,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC BY 3.0",
+  "licenceUrls": [
+   "http://creativecommons.org/licenses/by/3.0/"
+  ],
+  "author": "photomonster",
+  "attribution": "\"motorcycle_nsuMax_1954_engine.wav\" by photomonster (freesound.org/s/218352/), CC BY 3.0",
+  "url": "https://freesound.org/people/photomonster/sounds/218352/",
+  "originalDescription": "This is some engine sound of a NSU \"Max\" 250 cc four-stroke single cylinder motorcycle engine build in 1954, recorded in my garage with Pentax Optio S12. No post-processing.",
+  "qualityNotes": "recorded with a Pentax Optio S12 compact-camera mic in a garage (room reverb, AGC possible); no post-processing.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-218352-nsu-max-250-engine.json",
+   "png": "analysis/fs-218352-nsu-max-250-engine.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    7.94,
+    39.48
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    953,
+    4737
+   ],
+   "voicedFrac": 0.99,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 46.15,
+    "t1": 50.15,
+    "f0Hz": 9.265,
+    "rpmIf4StrokeSingle": 1112,
+    "jitterRobustPct": 2.78,
+    "jitterLocalMedianPct": 1.41,
+    "shimmerPct": 9.4,
+    "spectralCentroidHz": 222.9,
+    "centroidOverF0": 24.1,
+    "nhr_dB": {
+     "broadband": -3.9,
+     "lt500": -5.6,
+     "500_2k": 13.8,
+     "2k_8k": 15.4
+    },
+    "nhrSpectral_dB_0_2k": -0.7,
+    "harmonicsSync_dB": [
+     -19.5,
+     -14.2,
+     -21.0,
+     0.0,
+     -3.7,
+     -9.0,
+     -6.4,
+     -5.0,
+     -8.3,
+     -4.5,
+     -2.2,
+     -4.1,
+     -11.9,
+     -13.8,
+     -9.2,
+     -9.9,
+     -5.0,
+     -8.4,
+     -23.9,
+     -24.7
+    ],
+    "bandEnergyPct": {
+     "20_200": 87.2,
+     "200_1k": 8.3,
+     "1k_4k": 3.9,
+     "4k_16k": 0.6
+    },
+    "pulseEnvDuty50": 0.418,
+    "pulseCrest": 3.4
+   }
+  }
+ },
+ {
+  "file": "raw/fs-255704-royal-enfield-350-kickstarts/255704-hq.ogg",
+  "slug": "fs-255704-royal-enfield-350-kickstarts",
+  "source": "freesound.org",
+  "bike": "Royal Enfield Bullet 350 (1961)",
+  "relation": "B",
+  "engineCc": 346,
+  "engine": "4-stroke single, OHV",
+  "exhaust": "not stated",
+  "scenario": "failed kick-starts, creaks, final start",
+  "durationS": 44.29,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC BY 4.0",
+  "licenceUrls": [
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "author": "YleArkisto",
+  "attribution": "\"Moottoripyörä, vanha, epäonnistuneita käynnistyksiä, käynnistys / An old motorbike, start attemts, kick-starts, bike creaking, Royal Enfield 350 cm3, a 1961 model\" by YleArkisto (freesound.org/s/255704/), CC BY 4.0",
+  "url": "https://freesound.org/people/YleArkisto/sounds/255704/",
+  "originalDescription": "Royal Enfield 350 cm3, vm 1961. Käynnistysyrityksiä polkimella. Narinaa ja natinaa. Äänitetty / Rec: Analoginen nauha, Nagra / Analog tape, Nagra Paikka/Place: Suomi / Finland / Kitee, Kesälahti | Aika/Date: 19.08.1988",
+  "qualityNotes": "Nagra analog tape (1988); mostly kick attempts, very little steady running - cold-start transient reference.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-255704-royal-enfield-350-kickstarts.json",
+   "png": "analysis/fs-255704-royal-enfield-350-kickstarts.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    7.11,
+    42.17
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    853,
+    5061
+   ],
+   "voicedFrac": 0.34
+  }
+ },
+ {
+  "file": "raw/fs-255707-ajs-m350-passby/255707-hq.ogg",
+  "slug": "fs-255707-ajs-m350-passby",
+  "source": "freesound.org",
+  "bike": "AJS Model 16M 350 (1952)",
+  "relation": "B",
+  "engineCc": 348,
+  "engine": "4-stroke single, OHV, air-cooled",
+  "exhaust": "not stated (period stock)",
+  "scenario": "slow approach and pass-by on forest road",
+  "durationS": 98.53,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC BY 4.0",
+  "licenceUrls": [
+   "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "author": "YleArkisto",
+  "attribution": "\"Moottoripyörä, vanha, ohi metsätiellä / An old motorbike, passing by slowly on a forest road,  exhaust rolling, AJS M 350 cm3, a 1952 model\" by YleArkisto (freesound.org/s/255707/), CC BY 4.0",
+  "url": "https://freesound.org/people/YleArkisto/sounds/255707/",
+  "originalDescription": "AJS M 350 cm3, vm 1952. Lähestyy metsäpolulla, ajaa hitaasti ohi ja etääntyy. Pakoputki pärisee. Äänitetty / Rec: Analoginen nauha, Nagra / Analog tape, Nagra Paikka/Place: Suomi / Finland / Kitee / Kesälahti Aika/Date: 19.07.1982",
+  "qualityNotes": "Nagra analog tape (1982), Yle archive; slow pass gives steady low-rpm firing; distance changes.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-255707-ajs-m350-passby.json",
+   "png": "analysis/fs-255707-ajs-m350-passby.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    7.57,
+    18.39
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    908,
+    2207
+   ],
+   "voicedFrac": 0.43,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 47.05,
+    "t1": 51.05,
+    "f0Hz": 10.889,
+    "rpmIf4StrokeSingle": 1307,
+    "jitterRobustPct": 3.09,
+    "jitterLocalMedianPct": 0.88,
+    "shimmerPct": 20.3,
+    "spectralCentroidHz": 108.7,
+    "centroidOverF0": 10.0,
+    "nhr_dB": {
+     "broadband": -6.9,
+     "lt500": -7.1,
+     "500_2k": 12.8,
+     "2k_8k": 16.4
+    },
+    "nhrSpectral_dB_0_2k": -1.0,
+    "harmonicsSync_dB": [
+     -41.2,
+     -33.3,
+     -31.7,
+     -20.1,
+     -11.4,
+     -5.2,
+     -1.8,
+     0.0,
+     -0.1,
+     -5.9,
+     -7.2,
+     -6.9,
+     -7.3,
+     -9.0,
+     -9.9,
+     -11.9,
+     -15.1,
+     -18.9,
+     -27.9,
+     -53.0
+    ],
+    "bandEnergyPct": {
+     "20_200": 98.4,
+     "200_1k": 1.3,
+     "1k_4k": 0.2,
+     "4k_16k": 0.0
+    },
+    "pulseEnvDuty50": 0.158,
+    "pulseCrest": 3.24
+   }
+  }
+ },
+ {
+  "file": "raw/fs-274962-royal-enfield-350-firing/274962-hq.ogg",
+  "slug": "fs-274962-royal-enfield-350-firing",
+  "source": "freesound.org",
+  "bike": "Royal Enfield Classic 350",
+  "relation": "B",
+  "engineCc": 346,
+  "engine": "4-stroke single, long stroke (70x90 mm UCE)",
+  "exhaust": "not stated",
+  "scenario": "start and repeated revs",
+  "durationS": 20.1,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "rsn267",
+  "attribution": "\"350cc  bike firing.mp3\" by rsn267 (freesound.org/s/274962/), CC0 1.0",
+  "url": "https://freesound.org/people/rsn267/sounds/274962/",
+  "originalDescription": "A 350cc Royal Enfield classic bike firing sample...Recorded using a Zoom H4n",
+  "qualityNotes": "Zoom H4n; uploaded as MP3 (preview re-encoded); continuous revving, no steady idle; octave ambiguous at times.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-274962-royal-enfield-350-firing.json",
+   "png": "analysis/fs-274962-royal-enfield-350-firing.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    7.39,
+    32.91
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    886,
+    3949
+   ],
+   "voicedFrac": 0.86
+  }
+ },
+ {
+  "file": "raw/fs-361407-honda-crf250-leovince-onboard/361407-hq.ogg",
+  "slug": "fs-361407-honda-crf250-leovince-onboard",
+  "source": "freesound.org",
+  "bike": "Honda CRF250 (X/R not stated)",
+  "relation": "B",
+  "engineCc": 249,
+  "engine": "4-stroke single, 4-valve, liquid-cooled",
+  "exhaust": "AFTERMARKET: Leo Vince (model not stated)",
+  "scenario": "start-up, idle, ride away (onboard)",
+  "durationS": 76.02,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "richwise",
+  "attribution": "\"Single Cylinder Motorcycle\" by richwise (freesound.org/s/361407/), CC0 1.0",
+  "url": "https://freesound.org/people/richwise/sounds/361407/",
+  "originalDescription": "Start up and ride off aboard a little Honda CRF250 with Leo Vince exhaust. This was recorded on a Zoom H1 with home made external mics strapped to the outside of a backpack.",
+  "qualityNotes": "Zoom H1 with home-made external mics on a backpack: rider perspective; wind noise rises with speed; idle sections clean. Only freely licensed aftermarket-exhaust single found.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-361407-honda-crf250-leovince-onboard.json",
+   "png": "analysis/fs-361407-honda-crf250-leovince-onboard.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    6.05,
+    50.69
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    726,
+    6083
+   ],
+   "voicedFrac": 0.7,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 9.85,
+    "t1": 13.85,
+    "f0Hz": 18.504,
+    "rpmIf4StrokeSingle": 2221,
+    "jitterRobustPct": 1.43,
+    "jitterLocalMedianPct": 0.62,
+    "shimmerPct": 4.0,
+    "spectralCentroidHz": 247.1,
+    "centroidOverF0": 13.4,
+    "nhr_dB": {
+     "broadband": -6.5,
+     "lt500": -8.3,
+     "500_2k": 3.9,
+     "2k_8k": 18.3
+    },
+    "nhrSpectral_dB_0_2k": -5.4,
+    "harmonicsSync_dB": [
+     -15.2,
+     -5.0,
+     -26.9,
+     -6.8,
+     0.0,
+     -10.4,
+     -12.7,
+     -12.5,
+     -12.3,
+     -7.2,
+     -3.7,
+     -7.4,
+     -3.9,
+     -6.7,
+     -10.6,
+     -10.9,
+     -8.0,
+     -14.5,
+     -12.9,
+     -14.3
+    ],
+    "bandEnergyPct": {
+     "20_200": 42.0,
+     "200_1k": 57.1,
+     "1k_4k": 0.9,
+     "4k_16k": 0.0
+    },
+    "pulseEnvDuty50": 0.053,
+    "pulseCrest": 4.84
+   }
+  }
+ },
+ {
+  "file": "raw/fs-510230-yamaha-tenere250-exhaust/510230-hq.ogg",
+  "slug": "fs-510230-yamaha-tenere250-exhaust",
+  "source": "freesound.org",
+  "bike": "Yamaha XTZ250 Tenere",
+  "relation": "B",
+  "engineCc": 249,
+  "engine": "4-stroke single, air-cooled",
+  "exhaust": "not stated; mic close to the outlet",
+  "scenario": "idle at the exhaust outlet",
+  "durationS": 17.45,
+  "sampleRate": 96000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 96000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "Singular_Estudio",
+  "attribution": "\"Exhaust of a Motorcycle_Yamaha_Tenere_250CC.wav\" by Singular_Estudio (freesound.org/s/510230/), CC0 1.0",
+  "url": "https://freesound.org/people/Singular_Estudio/sounds/510230/",
+  "originalDescription": "Record with sound devices mixpre 3 96khz and a RODE NTG2 up close.",
+  "qualityNotes": "close to outlet, 96 kHz; outlet near-field.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-510230-yamaha-tenere250-exhaust.json",
+   "png": "analysis/fs-510230-yamaha-tenere250-exhaust.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    6.68,
+    22.42
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    802,
+    2690
+   ],
+   "voicedFrac": 0.98,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 5.6,
+    "t1": 9.6,
+    "f0Hz": 13.806,
+    "rpmIf4StrokeSingle": 1657,
+    "jitterRobustPct": 4.27,
+    "jitterLocalMedianPct": 1.57,
+    "shimmerPct": 10.9,
+    "spectralCentroidHz": 140.5,
+    "centroidOverF0": 10.2,
+    "nhr_dB": {
+     "broadband": -9.3,
+     "lt500": -10.3,
+     "500_2k": 8.9,
+     "2k_8k": 17.4
+    },
+    "nhrSpectral_dB_0_2k": -2.5,
+    "harmonicsSync_dB": [
+     -27.9,
+     -23.6,
+     -39.5,
+     -10.6,
+     -3.6,
+     -0.5,
+     0.0,
+     -3.4,
+     -7.7,
+     -20.6,
+     -14.1,
+     -11.2,
+     -11.4,
+     -11.0,
+     -15.0,
+     -16.1,
+     -19.8,
+     -22.5,
+     -39.0,
+     -35.9
+    ],
+    "bandEnergyPct": {
+     "20_200": 94.5,
+     "200_1k": 4.6,
+     "1k_4k": 0.8,
+     "4k_16k": 0.2
+    },
+    "pulseEnvDuty50": 0.173,
+    "pulseCrest": 3.22
+   }
+  }
+ },
+ {
+  "file": "raw/fs-510231-yamaha-tenere250-idle/510231-hq.ogg",
+  "slug": "fs-510231-yamaha-tenere250-idle",
+  "source": "freesound.org",
+  "bike": "Yamaha XTZ250 Tenere (250 cc dual-sport) - small cousin of the XT600",
+  "relation": "B",
+  "engineCc": 249,
+  "engine": "4-stroke single, air-cooled",
+  "exhaust": "not stated",
+  "scenario": "idle, some acceleration, close",
+  "durationS": 61.17,
+  "sampleRate": 96000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 96000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "Singular_Estudio",
+  "attribution": "\"Motorcycle_Yamaha_Tenere_250CC_Enduro_Idle.wav\" by Singular_Estudio (freesound.org/s/510231/), CC0 1.0",
+  "url": "https://freesound.org/people/Singular_Estudio/sounds/510231/",
+  "originalDescription": "Record with sound devices mixpre 3 96khz and a RODE NTG2 up close.",
+  "qualityNotes": "close shotgun mic (RODE NTG2), MixPre-3 96 kHz; clean. The automatic \"lowest-f0\" segment (7.0 Hz) is an octave error / stall - use the longest-stable idle (14.5 Hz).",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-510231-yamaha-tenere250-idle.json",
+   "png": "analysis/fs-510231-yamaha-tenere250-idle.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    6.62,
+    38.39
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    794,
+    4607
+   ],
+   "voicedFrac": 0.99,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 54.2,
+    "t1": 58.2,
+    "f0Hz": 14.524,
+    "rpmIf4StrokeSingle": 1743,
+    "jitterRobustPct": 3.75,
+    "jitterLocalMedianPct": 2.66,
+    "shimmerPct": 12.5,
+    "spectralCentroidHz": 269.9,
+    "centroidOverF0": 18.6,
+    "nhr_dB": {
+     "broadband": -1.7,
+     "lt500": -2.9,
+     "500_2k": 19.2,
+     "2k_8k": 17.4
+    },
+    "nhrSpectral_dB_0_2k": -0.8,
+    "harmonicsSync_dB": [
+     -30.1,
+     -25.8,
+     -25.3,
+     -8.3,
+     -2.8,
+     -0.8,
+     0.0,
+     -7.0,
+     -12.1,
+     -20.0,
+     -15.7,
+     -14.7,
+     -13.4,
+     -13.7,
+     -17.9,
+     -16.5,
+     -19.6,
+     -24.3,
+     -26.3,
+     -40.2
+    ],
+    "bandEnergyPct": {
+     "20_200": 82.3,
+     "200_1k": 12.3,
+     "1k_4k": 4.8,
+     "4k_16k": 0.6
+    },
+    "pulseEnvDuty50": 0.2,
+    "pulseCrest": 3.06
+   }
+  }
+ },
+ {
+  "file": "raw/fs-517605-honda-crf250m-exhaust-contact/517605-hq.ogg",
+  "slug": "fs-517605-honda-crf250m-exhaust-contact",
+  "source": "freesound.org",
+  "bike": "Honda CRF250M (supermoto road bike)",
+  "relation": "B",
+  "engineCc": 249,
+  "engine": "4-stroke single, DOHC 4-valve, liquid-cooled, e-start",
+  "exhaust": "not stated (presumably stock)",
+  "scenario": "start, revs, stop",
+  "durationS": 19.44,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "richwise",
+  "attribution": "\"Single cylinder motorcycle exhaust through contact mics\" by richwise (freesound.org/s/517605/), CC0 1.0",
+  "url": "https://freesound.org/people/richwise/sounds/517605/",
+  "originalDescription": "Stereo contact mics clipped to directly to the exhaust pipe of a honda crf250m motorcycle whilst the engine is started, revved and then stopped. Tascam DR-22WL, custom stereo contact mics. 20-05-10_102646_DR-22WL_CRF250M_exhaust_contact.wav",
+  "qualityNotes": "STRUCTURE-BORNE: stereo contact mics clipped to the header pipe - not airborne sound; spectrum is pipe-wall vibration (centroid ~1.8 kHz). Use for pulse timing/jitter only.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-517605-honda-crf250m-exhaust-contact.json",
+   "png": "analysis/fs-517605-honda-crf250m-exhaust-contact.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    17.6,
+    35.44
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    2112,
+    4252
+   ],
+   "voicedFrac": 0.88,
+   "bestSegment": {
+    "name": "lowest-f0+longest-stable",
+    "t0": 2.45,
+    "t1": 6.45,
+    "f0Hz": 18.206,
+    "rpmIf4StrokeSingle": 2185,
+    "jitterRobustPct": 1.67,
+    "jitterLocalMedianPct": 1.0,
+    "shimmerPct": 9.8,
+    "spectralCentroidHz": 1729.3,
+    "centroidOverF0": 95.0,
+    "nhr_dB": {
+     "broadband": 14.8,
+     "lt500": 5.8,
+     "500_2k": 18.9,
+     "2k_8k": 18.9
+    },
+    "nhrSpectral_dB_0_2k": 2.5,
+    "harmonicsSync_dB": [
+     -11.2,
+     0.0,
+     -11.3,
+     -4.4,
+     -11.7,
+     -5.2,
+     -7.0,
+     -2.5,
+     -2.5,
+     -7.7,
+     -5.5,
+     -9.7,
+     -6.3,
+     -3.6,
+     -12.2,
+     -23.3,
+     -12.9,
+     -6.7,
+     -17.3,
+     -27.8
+    ],
+    "bandEnergyPct": {
+     "20_200": 3.0,
+     "200_1k": 10.1,
+     "1k_4k": 80.1,
+     "4k_16k": 6.7
+    },
+    "pulseEnvDuty50": 0.77,
+    "pulseCrest": 3.31
+   }
+  }
+ },
+ {
+  "file": "raw/wc-suzuki-gz250-rev-idle/Suzuki_GZ250_Marauder_-_Acelerando_y_ralenti.ogg",
+  "slug": "wc-suzuki-gz250-rev-idle",
+  "source": "commons.wikimedia.org",
+  "bike": "Suzuki GZ250 Marauder",
+  "relation": "B",
+  "engineCc": 249,
+  "engine": "4-stroke single, air-cooled",
+  "exhaust": "not stated",
+  "scenario": "revs then idle",
+  "durationS": 11.52,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "original file",
+  "licence": "Public domain",
+  "licenceUrls": [],
+  "author": "Pablo Forcén Soler (Forcy)",
+  "attribution": "\"Suzuki_GZ250_Marauder_-_Acelerando_y_ralenti.ogg\" by Pablo Forcén Soler (Forcy), Wikimedia Commons, Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Suzuki_GZ250_Marauder_-_Acelerando_y_ralenti.ogg",
+  "originalDescription": "Sonido generado por la Suzuki GZ250 Marauder al acelerarla y al ralentí.",
+  "qualityNotes": "short (11.5 s).",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/wc-suzuki-gz250-rev-idle.json",
+   "png": "analysis/wc-suzuki-gz250-rev-idle.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    10.69,
+    45.32
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    1283,
+    5438
+   ],
+   "voicedFrac": 0.74
+  }
+ },
+ {
+  "file": "raw/wc-suzuki-gz250-start-idle/Suzuki_GZ250_Marauder_-_Arranque_y_ralenti.ogg",
+  "slug": "wc-suzuki-gz250-start-idle",
+  "source": "commons.wikimedia.org",
+  "bike": "Suzuki GZ250 Marauder",
+  "relation": "B",
+  "engineCc": 249,
+  "engine": "4-stroke single, air-cooled",
+  "exhaust": "not stated",
+  "scenario": "start and idle",
+  "durationS": 10.08,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "original file",
+  "licence": "Public domain",
+  "licenceUrls": [],
+  "author": "Pablo Forcén Soler (Forcy)",
+  "attribution": "\"Suzuki_GZ250_Marauder_-_Arranque_y_ralenti.ogg\" by Pablo Forcén Soler (Forcy), Wikimedia Commons, Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Suzuki_GZ250_Marauder_-_Arranque_y_ralenti.ogg",
+  "originalDescription": "Sonido generado por la Suzuki GZ250 Marauder al arrancarla y al ralentí.",
+  "qualityNotes": "short (10 s); phone-class recording.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/wc-suzuki-gz250-start-idle.json",
+   "png": "analysis/wc-suzuki-gz250-start-idle.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    10.53,
+    45.5
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    1263,
+    5460
+   ],
+   "voicedFrac": 0.88,
+   "bestSegment": {
+    "name": "lowest-f0+longest-stable",
+    "t0": 5.65,
+    "t1": 9.65,
+    "f0Hz": 11.187,
+    "rpmIf4StrokeSingle": 1342,
+    "jitterRobustPct": 2.58,
+    "jitterLocalMedianPct": 1.9,
+    "shimmerPct": 6.9,
+    "spectralCentroidHz": 112.6,
+    "centroidOverF0": 10.1,
+    "nhr_dB": {
+     "broadband": -6.4,
+     "lt500": -6.9,
+     "500_2k": 16.2,
+     "2k_8k": 16.0
+    },
+    "nhrSpectral_dB_0_2k": 0.7,
+    "harmonicsSync_dB": [
+     -8.8,
+     -5.1,
+     -8.6,
+     -4.0,
+     -0.5,
+     -4.6,
+     -1.7,
+     -0.5,
+     0.0,
+     -3.5,
+     -9.1,
+     -11.9,
+     -15.8,
+     -20.1,
+     -21.9,
+     -23.5,
+     -26.7,
+     -26.8,
+     -28.2,
+     -24.8
+    ],
+    "bandEnergyPct": {
+     "20_200": 96.5,
+     "200_1k": 2.2,
+     "1k_4k": 1.3,
+     "4k_16k": 0.0
+    },
+    "pulseEnvDuty50": 0.122,
+    "pulseCrest": 3.28
+   }
+  }
+ },
+ {
+  "file": "raw/bbc-07020194-honda-250-kickstart-rev/07020194.wav",
+  "slug": "bbc-07020194-honda-250-kickstart-rev",
+  "source": "BBC Sound Effects (RemArc)",
+  "bike": "Honda 250 (as above)",
+  "relation": "B?",
+  "engineCc": 250,
+  "engine": "unknown",
+  "exhaust": "not stated",
+  "scenario": "kick start, revving",
+  "durationS": 18.77,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "pcm_s16le",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "original WAV 44.1k/16-bit stereo",
+  "licence": "BBC RemArc licence: personal, educational or research use only; no commercial use; do not redistribute/ship in app",
+  "licenceUrls": [
+   "https://sound-effects.bbcrewind.co.uk/licensing"
+  ],
+  "author": "BBC",
+  "attribution": "BBC Sound Effects 07020194 \"Motor Cycles: Honda 250, kick start, revving\" - (c) BBC, RemArc licence",
+  "url": "https://sound-effects.bbcrewind.co.uk/search?q=07020194",
+  "originalDescription": "Motor Cycles: Honda 250, kick start, revving",
+  "qualityNotes": "BBC archive.",
+  "shippableInApp": false,
+  "analysis": {
+   "json": "analysis/bbc-07020194-honda-250-kickstart-rev.json",
+   "png": "analysis/bbc-07020194-honda-250-kickstart-rev.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    10.23,
+    85.44
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    1228,
+    10252
+   ],
+   "voicedFrac": 0.44
+  }
+ },
+ {
+  "file": "raw/bbc-07020195-honda-250-rev-close-exhaust/07020195.wav",
+  "slug": "bbc-07020195-honda-250-rev-close-exhaust",
+  "source": "BBC Sound Effects (RemArc)",
+  "bike": "Honda 250 (model not stated; could be a twin, e.g. CB/CD250, or an XL250 single)",
+  "relation": "B?",
+  "engineCc": 250,
+  "engine": "unknown",
+  "exhaust": "not stated; recorded close to exhaust",
+  "scenario": "revving, close to exhaust",
+  "durationS": 27.59,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "pcm_s16le",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "original WAV 44.1k/16-bit stereo",
+  "licence": "BBC RemArc licence: personal, educational or research use only; no commercial use; do not redistribute/ship in app",
+  "licenceUrls": [
+   "https://sound-effects.bbcrewind.co.uk/licensing"
+  ],
+  "author": "BBC",
+  "attribution": "BBC Sound Effects 07020195 \"Motor Cycles: Honda 250, revving. Recorded close to exhaust\" - (c) BBC, RemArc licence",
+  "url": "https://sound-effects.bbcrewind.co.uk/search?q=07020195",
+  "originalDescription": "Motor Cycles: Honda 250, revving. Recorded close to exhaust",
+  "qualityNotes": "BBC archive; close mic, tape-era hiss.",
+  "shippableInApp": false,
+  "analysis": {
+   "json": "analysis/bbc-07020195-honda-250-rev-close-exhaust.json",
+   "png": "analysis/bbc-07020195-honda-250-rev-close-exhaust.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    9.95,
+    68.02
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    1194,
+    8162
+   ],
+   "voicedFrac": 0.58,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 12.45,
+    "t1": 16.45,
+    "f0Hz": 10.296,
+    "rpmIf4StrokeSingle": 1236,
+    "jitterRobustPct": 2.94,
+    "jitterLocalMedianPct": 2.22,
+    "shimmerPct": 8.3,
+    "spectralCentroidHz": 128.6,
+    "centroidOverF0": 12.5,
+    "nhr_dB": {
+     "broadband": 3.5,
+     "lt500": 3.5,
+     "500_2k": 16.7,
+     "2k_8k": 15.9
+    },
+    "nhrSpectral_dB_0_2k": -4.6,
+    "harmonicsSync_dB": [
+     -44.3,
+     -46.9,
+     -53.4,
+     -46.9,
+     -54.7,
+     -40.4,
+     -40.0,
+     -14.9,
+     -18.3,
+     -3.1,
+     -8.4,
+     0.0,
+     -8.6,
+     -15.4,
+     -33.3,
+     -23.4,
+     -30.4,
+     -37.2,
+     -31.9,
+     -43.2
+    ],
+    "bandEnergyPct": {
+     "20_200": 98.5,
+     "200_1k": 1.3,
+     "1k_4k": 0.2,
+     "4k_16k": 0.0
+    },
+    "pulseEnvDuty50": 0.441,
+    "pulseCrest": 2.87
+   }
+  }
+ },
+ {
+  "file": "raw/fs-499236-yamaha-ybr125-idle/499236-hq.ogg",
+  "slug": "fs-499236-yamaha-ybr125-idle",
+  "source": "freesound.org",
+  "bike": "Yamaha YBR125",
+  "relation": "C",
+  "engineCc": 124,
+  "engine": "4-stroke single, air-cooled",
+  "exhaust": "not stated (stock)",
+  "scenario": "idle (98 s)",
+  "durationS": 97.77,
+  "sampleRate": 48000,
+  "channels": 1,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "16HPanskaFantys_Tomas",
+  "attribution": "\"05_motorbike_125_idle\" by 16HPanskaFantys_Tomas (freesound.org/s/499236/), CC0 1.0",
+  "url": "https://freesound.org/people/16HPanskaFantys_Tomas/sounds/499236/",
+  "originalDescription": "Recording of my Yamaha YBR 125 running idle. Recorded on Edirol R-4 PRO with Sennheiser E835S. 24-bit 48kHz mono",
+  "qualityNotes": "mono, e835 dynamic, 24/48; long steady idle, good for jitter statistics.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-499236-yamaha-ybr125-idle.json",
+   "png": "analysis/fs-499236-yamaha-ybr125-idle.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    9.22,
+    27.88
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    1107,
+    3345
+   ],
+   "voicedFrac": 0.93,
+   "bestSegment": {
+    "name": "longest-stable+highest-f0",
+    "t0": 57.35,
+    "t1": 61.35,
+    "f0Hz": 10.132,
+    "rpmIf4StrokeSingle": 1216,
+    "jitterRobustPct": 2.03,
+    "jitterLocalMedianPct": 0.76,
+    "shimmerPct": 3.5,
+    "spectralCentroidHz": 521.2,
+    "centroidOverF0": 51.4,
+    "nhr_dB": {
+     "broadband": -2.5,
+     "lt500": -6.1,
+     "500_2k": 12.6,
+     "2k_8k": 15.3
+    },
+    "nhrSpectral_dB_0_2k": -0.4,
+    "harmonicsSync_dB": [
+     -45.7,
+     -24.7,
+     -20.2,
+     -11.2,
+     -7.0,
+     -7.7,
+     -1.9,
+     0.0,
+     -2.3,
+     -8.8,
+     -12.2,
+     -11.3,
+     -9.8,
+     -9.5,
+     -12.0,
+     -4.0,
+     -16.4,
+     -7.5,
+     -5.8,
+     -7.7
+    ],
+    "bandEnergyPct": {
+     "20_200": 68.4,
+     "200_1k": 16.7,
+     "1k_4k": 12.8,
+     "4k_16k": 2.1
+    },
+    "pulseEnvDuty50": 0.358,
+    "pulseCrest": 3.63
+   }
+  }
+ },
+ {
+  "file": "raw/fs-575651-honda-xr125-no-muffler/575651-hq.ogg",
+  "slug": "fs-575651-honda-xr125-no-muffler",
+  "source": "freesound.org",
+  "bike": "Honda XR125L",
+  "relation": "C",
+  "engineCc": 124,
+  "engine": "4-stroke single, air-cooled",
+  "exhaust": "NO MUFFLER (open header) - straight-pipe reference",
+  "scenario": "revs",
+  "durationS": 13.56,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "DOD_IL",
+  "attribution": "\"motorcycle-xr-125-without-muffler-sound-exhaust-1.mp3\" by DOD_IL (freesound.org/s/575651/), CC0 1.0",
+  "url": "https://freesound.org/people/DOD_IL/sounds/575651/",
+  "originalDescription": "xr 125 without muffler,little windy.. good luck",
+  "qualityNotes": "\"little windy\" (uploader); MP3 source; continuous revving.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-575651-honda-xr125-no-muffler.json",
+   "png": "analysis/fs-575651-honda-xr125-no-muffler.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    12.53,
+    55.02
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    1503,
+    6603
+   ],
+   "voicedFrac": 0.9
+  }
+ },
+ {
+  "file": "raw/wc-pulsar-180-ug3/Pulsar2.ogg",
+  "slug": "wc-pulsar-180-ug3",
+  "source": "commons.wikimedia.org",
+  "bike": "Bajaj Pulsar 180 UG3",
+  "relation": "C",
+  "engineCc": 178.6,
+  "engine": "4-stroke single, air-cooled",
+  "exhaust": "not stated (stock)",
+  "scenario": "onboard riding, accelerations through the gears",
+  "durationS": 72.61,
+  "sampleRate": 44100,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 44100,
+  "downloadedVariant": "original file",
+  "licence": "CC BY 3.0",
+  "licenceUrls": [
+   "https://creativecommons.org/licenses/by/3.0/"
+  ],
+  "author": "Ashish j29",
+  "attribution": "\"Pulsar2.ogg\" by Ashish j29, Wikimedia Commons, CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pulsar2.ogg",
+  "originalDescription": "The sound of a Pulsar 180UG-3",
+  "qualityNotes": "heavy wind noise; octave ambiguous in places (flagged).",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/wc-pulsar-180-ug3.json",
+   "png": "analysis/wc-pulsar-180-ug3.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    24.67,
+    79.5
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    2961,
+    9540
+   ],
+   "voicedFrac": 0.77,
+   "bestSegment": {
+    "name": "highest-f0",
+    "t0": 53.1,
+    "t1": 57.1,
+    "f0Hz": 77.285,
+    "rpmIf4StrokeSingle": 9274,
+    "jitterRobustPct": 10.59,
+    "jitterLocalMedianPct": 11.36,
+    "shimmerPct": 6.8,
+    "spectralCentroidHz": 809.8,
+    "centroidOverF0": 10.5,
+    "nhr_dB": {
+     "broadband": 6.5,
+     "lt500": 3.1,
+     "500_2k": 22.0,
+     "2k_8k": 23.4
+    },
+    "nhrSpectral_dB_0_2k": 0.6,
+    "harmonicsSync_dB": [
+     -7.7,
+     0.0,
+     -7.1,
+     -9.4,
+     -29.9,
+     -18.5,
+     -20.4,
+     -25.4,
+     -34.8,
+     -29.0,
+     -36.1,
+     -35.1,
+     -37.3,
+     -27.8,
+     -27.2,
+     -28.3,
+     -41.0,
+     -29.3,
+     -33.6,
+     -33.0
+    ],
+    "bandEnergyPct": {
+     "20_200": 29.2,
+     "200_1k": 39.9,
+     "1k_4k": 29.3,
+     "4k_16k": 1.6
+    },
+    "pulseEnvDuty50": 1.0,
+    "pulseCrest": 2.2
+   }
+  }
+ },
+ {
+  "file": "raw/fs-516621-motorcycle-kickstart-idle-rideaway/516621-hq.ogg",
+  "slug": "fs-516621-motorcycle-kickstart-idle-rideaway",
+  "source": "freesound.org",
+  "bike": "unknown neighbour motorcycle (kick-started; idle firing 9.9 Hz -> 1180 rpm if 4-stroke single)",
+  "relation": "?",
+  "engineCc": null,
+  "engine": "probably 4-stroke single (kick start, ~1200 rpm idle firing pattern)",
+  "exhaust": "unknown",
+  "scenario": "kick-start, warm-up idle, ride away",
+  "durationS": 143.26,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "chromakei",
+  "attribution": "\"motorcycle kick-starts, idles for warm-up, and rides away\" by chromakei (freesound.org/s/516621/), CC0 1.0",
+  "url": "https://freesound.org/people/chromakei/sounds/516621/",
+  "originalDescription": "I was experimentally, recording the garage door opener, but then this happened: Next door neighbor kick-starts motorcycle, idles it, an aircraft passes by, and then the motorcyclist rides away. Recorded sound is indirect except for a brief moment when the motorcycle pulls past the open garage door in the alley outside. Set up with Schoeps CMC6-UXT/ MK41+MK8 MS Stereo in Rycote zeppelin on tripod in small suburban single-car garage that faces an alley between lots. MS-decoded and recorded as L+R channels on Sound Devices MixPre-6 @ 24/192. Some light post-processing to adjust levels as well as a little compression on the loudest moment.",
+  "qualityNotes": "indirect: recorded inside a garage through an open door (MS Schoeps, 24/192 original); an aircraft passes; the HQ preview is 48 kHz.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-516621-motorcycle-kickstart-idle-rideaway.json",
+   "png": "analysis/fs-516621-motorcycle-kickstart-idle-rideaway.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    8.02,
+    34.74
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    962,
+    4168
+   ],
+   "voicedFrac": 0.91,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 39.4,
+    "t1": 43.4,
+    "f0Hz": 18.362,
+    "rpmIf4StrokeSingle": 2203,
+    "jitterRobustPct": 2.02,
+    "jitterLocalMedianPct": 2.04,
+    "shimmerPct": 7.4,
+    "spectralCentroidHz": 495.3,
+    "centroidOverF0": 27.0,
+    "nhr_dB": {
+     "broadband": 8.9,
+     "lt500": 6.8,
+     "500_2k": 17.5,
+     "2k_8k": 18.0
+    },
+    "nhrSpectral_dB_0_2k": -4.6,
+    "harmonicsSync_dB": [
+     -21.8,
+     -1.2,
+     0.0,
+     -18.0,
+     -23.8,
+     -11.2,
+     -2.6,
+     -7.0,
+     -11.0,
+     -16.6,
+     -23.3,
+     -21.0,
+     -22.5,
+     -16.4,
+     -17.3,
+     -18.1,
+     -26.9,
+     -28.3,
+     -24.0,
+     -28.8
+    ],
+    "bandEnergyPct": {
+     "20_200": 43.7,
+     "200_1k": 48.2,
+     "1k_4k": 7.1,
+     "4k_16k": 1.1
+    },
+    "pulseEnvDuty50": 0.861,
+    "pulseCrest": 2.49
+   }
+  }
+ },
+ {
+  "file": "raw/fs-715695-dirtbike-pass/715695-hq.ogg",
+  "slug": "fs-715695-dirtbike-pass",
+  "source": "freesound.org",
+  "bike": "unknown small dirt bike",
+  "relation": "?",
+  "engineCc": null,
+  "engine": "unknown",
+  "exhaust": "unknown",
+  "scenario": "pass-by with revs",
+  "durationS": 22.47,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "TRP",
+  "attribution": "\"130914 Motorcycle dirt bike pass Sarah's cottage\" by TRP (freesound.org/s/715695/), CC0 1.0",
+  "url": "https://freesound.org/people/TRP/sounds/715695/",
+  "originalDescription": "Small motorcycle dirt bike pass. Sony M10.",
+  "qualityNotes": "Sony M10 handheld; distance/Doppler.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-715695-dirtbike-pass.json",
+   "png": "analysis/fs-715695-dirtbike-pass.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    22.87,
+    67.21
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    2744,
+    8065
+   ],
+   "voicedFrac": 0.96,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 16.15,
+    "t1": 19.15,
+    "f0Hz": 32.59,
+    "rpmIf4StrokeSingle": 3911,
+    "jitterRobustPct": 2.11,
+    "jitterLocalMedianPct": 0.99,
+    "shimmerPct": 21.3,
+    "spectralCentroidHz": 150.6,
+    "centroidOverF0": 4.6,
+    "nhr_dB": {
+     "broadband": -5.4,
+     "lt500": -5.7,
+     "500_2k": 3.6,
+     "2k_8k": 17.1
+    },
+    "nhrSpectral_dB_0_2k": -9.6,
+    "harmonicsSync_dB": [
+     -28.0,
+     0.0,
+     -26.1,
+     -0.3,
+     -34.5,
+     -6.1,
+     -45.3,
+     -10.6,
+     -43.4,
+     -7.8,
+     -44.8,
+     -8.8,
+     -39.6,
+     -13.9,
+     -44.8,
+     -21.7,
+     -53.2,
+     -30.7,
+     -54.6,
+     -40.9
+    ],
+    "bandEnergyPct": {
+     "20_200": 81.6,
+     "200_1k": 18.4,
+     "1k_4k": 0.0,
+     "4k_16k": 0.0
+    },
+    "pulseEnvDuty50": 0.208,
+    "pulseCrest": 1.94
+   }
+  }
+ },
+ {
+  "file": "raw/fs-450032-dirtbike-onboard/450032-hq.ogg",
+  "slug": "fs-450032-dirtbike-onboard",
+  "source": "freesound.org",
+  "bike": "unknown dirt bike (same session as 450034)",
+  "relation": "X",
+  "engineCc": null,
+  "engine": "unknown",
+  "exhaust": "unknown",
+  "scenario": "onboard riding, medium speed",
+  "durationS": 8.09,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "kyles",
+  "attribution": "\"motorcycle dirt bike motocross onboard riding medium speed stereo.wav\" by kyles (freesound.org/s/450032/), CC0 1.0",
+  "url": "https://freesound.org/people/kyles/sounds/450032/",
+  "originalDescription": "motorcycle dirt bike motocross onboard riding medium speed stereo",
+  "qualityNotes": "8 s; onboard.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-450032-dirtbike-onboard.json",
+   "png": "analysis/fs-450032-dirtbike-onboard.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    25.94,
+    27.05
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    3113,
+    3246
+   ],
+   "voicedFrac": 1.0,
+   "bestSegment": {
+    "name": "lowest-f0+longest-stable+highest-f0",
+    "t0": 2.0,
+    "t1": 6.0,
+    "f0Hz": 26.424,
+    "rpmIf4StrokeSingle": 3171,
+    "jitterRobustPct": 4.18,
+    "jitterLocalMedianPct": 5.78,
+    "shimmerPct": 5.8,
+    "spectralCentroidHz": 368.1,
+    "centroidOverF0": 13.9,
+    "nhr_dB": {
+     "broadband": 4.7,
+     "lt500": 3.9,
+     "500_2k": 18.4,
+     "2k_8k": 18.6
+    },
+    "nhrSpectral_dB_0_2k": -8.7,
+    "harmonicsSync_dB": [
+     -18.9,
+     -17.6,
+     -15.9,
+     -10.7,
+     0.0,
+     -12.5,
+     -23.9,
+     -25.0,
+     -31.8,
+     -27.1,
+     -33.8,
+     -31.8,
+     -37.0,
+     -32.8,
+     -32.5,
+     -37.2,
+     -32.1,
+     -41.3,
+     -44.7,
+     -38.6
+    ],
+    "bandEnergyPct": {
+     "20_200": 81.6,
+     "200_1k": 11.5,
+     "1k_4k": 5.8,
+     "4k_16k": 1.1
+    },
+    "pulseEnvDuty50": 1.0,
+    "pulseCrest": 2.5
+   }
+  }
+ },
+ {
+  "file": "raw/fs-450034-dirtbike-start-idle-rev-kick/450034-hq.ogg",
+  "slug": "fs-450034-dirtbike-start-idle-rev-kick",
+  "source": "freesound.org",
+  "bike": "unknown motocross bike",
+  "relation": "X",
+  "engineCc": null,
+  "engine": "LIKELY 2-STROKE: steady idle firing 37 Hz = 2220 rpm as a 2-stroke (4450 rpm would be an implausible 4-stroke idle)",
+  "exhaust": "unknown",
+  "scenario": "start, idle, rev, stop, kick start, false start, pull away / pull up",
+  "durationS": 269.19,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "kyles",
+  "attribution": "\"motorcycle dirt bike motocross start idle, rev, stop, kick start, false start, drive off pull away pull up stop.wav\" by kyles (freesound.org/s/450034/), CC0 1.0",
+  "url": "https://freesound.org/people/kyles/sounds/450034/",
+  "originalDescription": "motorcycle dirt bike motocross start idle, rev, stop, kick start, false start, drive off pull away pull up stop",
+  "qualityNotes": "close, clean, long (269 s). Contrast only - not a thumper target.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-450034-dirtbike-start-idle-rev-kick.json",
+   "png": "analysis/fs-450034-dirtbike-start-idle-rev-kick.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    6.57,
+    78.71
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    788,
+    9445
+   ],
+   "voicedFrac": 0.49,
+   "bestSegment": {
+    "name": "longest-stable",
+    "t0": 150.75,
+    "t1": 154.75,
+    "f0Hz": 37.067,
+    "rpmIf4StrokeSingle": 4448,
+    "jitterRobustPct": 2.07,
+    "jitterLocalMedianPct": 2.17,
+    "shimmerPct": 10.1,
+    "spectralCentroidHz": 614.1,
+    "centroidOverF0": 16.6,
+    "nhr_dB": {
+     "broadband": -4.4,
+     "lt500": -6.3,
+     "500_2k": 0.9,
+     "2k_8k": 19.1
+    },
+    "nhrSpectral_dB_0_2k": -7.2,
+    "harmonicsSync_dB": [
+     -19.3,
+     -3.2,
+     -13.3,
+     -10.1,
+     -7.4,
+     -6.2,
+     -5.5,
+     -8.6,
+     -0.2,
+     0.0,
+     -7.3,
+     -20.2,
+     -30.4,
+     -21.9,
+     -14.9,
+     -12.9,
+     -15.7,
+     -23.6,
+     -21.4,
+     -24.9
+    ],
+    "bandEnergyPct": {
+     "20_200": 17.4,
+     "200_1k": 75.0,
+     "1k_4k": 3.9,
+     "4k_16k": 3.7
+    },
+    "pulseEnvDuty50": 0.33,
+    "pulseCrest": 2.83
+   }
+  }
+ },
+ {
+  "file": "raw/fs-450038-dirtbike-passby-jump/450038-hq.ogg",
+  "slug": "fs-450038-dirtbike-passby-jump",
+  "source": "freesound.org",
+  "bike": "unknown dirt bike (same session as 450034, likely 2-stroke)",
+  "relation": "X",
+  "engineCc": null,
+  "engine": "unknown",
+  "exhaust": "unknown",
+  "scenario": "pass-by and jump",
+  "durationS": 11.34,
+  "sampleRate": 48000,
+  "channels": 2,
+  "codec": "vorbis",
+  "sampleRateOriginal": 48000,
+  "downloadedVariant": "Freesound public HQ preview (OGG Vorbis ~192 kbps, original sample rate kept); lossless original requires a Freesound login",
+  "licence": "CC0 1.0",
+  "licenceUrls": [
+   "http://creativecommons.org/publicdomain/zero/1.0/"
+  ],
+  "author": "kyles",
+  "attribution": "\"motorcycle dirt bike motocross pass by medium speed and jump dirt ramp2.wav\" by kyles (freesound.org/s/450038/), CC0 1.0",
+  "url": "https://freesound.org/people/kyles/sounds/450038/",
+  "originalDescription": "motorcycle dirt bike motocross pass by medium speed and jump dirt ramp",
+  "qualityNotes": "Doppler, distance.",
+  "shippableInApp": true,
+  "analysis": {
+   "json": "analysis/fs-450038-dirtbike-passby-jump.json",
+   "png": "analysis/fs-450038-dirtbike-passby-jump.png"
+  },
+  "analysisSummary": {
+   "f0RangeHz": [
+    24.14,
+    59.13
+   ],
+   "rpmRangeIf4StrokeSingle": [
+    2896,
+    7096
+   ],
+   "voicedFrac": 0.93
+  }
+ }
+]

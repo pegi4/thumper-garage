@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thumper Garage — GLB part test</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #20242b; font: 12px/1.35 system-ui, sans-serif; color: #e8e8e8; }
+  canvas { display: block; }
+  #hud { position: fixed; left: 10px; top: 8px; text-shadow: 0 1px 2px #000; }
+  #hud b { color: #ffd27a; font-size: 14px; }
+  #parts { position: fixed; right: 0; top: 0; bottom: 0; width: 330px; overflow: hidden; background: #0009; padding: 6px 8px; font-size: 10.5px; }
+  #parts h4 { margin: 6px 0 2px; color: #9fd0ff; font-size: 11px; }
+  #parts div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #parts .pn { color: #b8c0cc; }
+  #parts .est { color: #ffb070; }
+  .errors { position: fixed; left: 8px; bottom: 8px; right: 340px; max-height: 30%; overflow: hidden; white-space: pre-wrap; color: #ff7070; background: #000a; padding: 6px; font: 11px monospace; }
+</style>
+</head>
+<body>
+<div id="hud"></div>
+<div id="parts"></div>
+<script type="module" src="./glb-test.js"></script>
+</body>
+</html>

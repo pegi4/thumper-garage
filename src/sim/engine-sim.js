@@ -1,0 +1,260 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// EngineSim — single-cylinder four-stroke engine model shared by the garage
+// "rev" feature and the ride simulator (contract: ARCHITECTURE.md).
+//
+//  • crank + flywheel inertia (heavy-flywheel 650 single, crank-referred)
+//  • throttle → air "fill" model (carb throttle area vs. rpm-dependent demand),
+//    so part throttle gives lots of torque at low rpm and little at high rpm
+//  • friction (FMEP-style, rises with rpm²) + pumping loss at closed throttle
+//    → realistic engine braking
+//  • idle screw + gentle idle governor, fast-idle flare after starting
+//  • rev limiter: soft cut (random misfires) 200 rpm below the hard cut
+//  • stalls below ~stallRpm when running (e.g. clutch dumped in gear at a stop)
+//  • kick or electric start sequence with cranking rpm; kick stroke exposed
+//    as `kick` (0..1) for the kickstarter animation
+//  • crankAngle accumulates (rad, 0 = TDC compression); `fired` is true for a
+//    step in which a combustion event happened (one per 720°, not on cut cycles)
+//
+// step(dt, { throttle, loadTorque, clutch, extraInertia }):
+//   loadTorque  Nm at the crank resisting rotation (drivetrain / clutch torque)
+//   clutch      0..1 engagement multiplier applied to loadTorque & extraInertia
+//               (1 = fully coupled; NOTE: the opposite sense of BikeModel
+//               state.clutch, which is the lever position)
+//   extraInertia  kg·m² crank-referred inertia coupled through the clutch
+// No DOM / three.js dependency (node-testable).
+// ─────────────────────────────────────────────────────────────────────────────
+import { engineParams, interpTable } from './params.js';
+import { mulberry32 } from './noise.js';
+
+const TAU = Math.PI * 2;
+const CYCLE = 4 * Math.PI; // 720° per four-stroke cycle
+const RPM2W = Math.PI / 30;
+
+export class EngineSim {
+  /** @param {object} specs SPECS[id] @param {{rng?:Function, seed?:number}} [opts] */
+  constructor(specs, opts = {}) {
+    this.specs = specs;
+    this.p = engineParams(specs);
+    this.rng = opts.rng || mulberry32(opts.seed ?? 1234);
+    this.running = false;
+    this.starting = false;
+    this.rpm = 0;
+    this.omega = 0;           // rad/s
+    this.crankAngle = 0;      // accumulated rad
+    this.throttle = 0;        // rider throttle 0..1 (last step)
+    this.effThrottle = 0;     // throttle after idle screw/governor
+    this.torque = 0;          // last net crank torque (Nm)
+    this.load = 0;            // 0..1 indicated load (for sound)
+    this.limiter = false;     // true while the limiter is cutting
+    this.fired = false;
+    this.kick = 0;            // kickstarter stroke 0..1 (animation)
+    this.startKind = this.p.starter;
+    this.stalled = false;
+    this.events = [];         // 'started' | 'stalled' | 'stopped' | 'kick' (drained by the caller)
+    this._cycle = 0;
+    this._cut = false;
+    this._idleI = 0;
+    this._flare = 0;
+    this._startT = 0;
+    this._kicks = 0;
+    this._catchAt = 0;
+    this._kickT0 = 0;
+    // Swept volume → friction scale (Nm per bar of mean effective pressure)
+    this._nmPerBar = (this.p.cc * 1e-6 * 1e5) / (4 * Math.PI);
+    this.idleThrottle = this._solveIdleThrottle();
+  }
+
+  get idleRpm() { return this.p.idle; }
+  get redlineRpm() { return this.p.redline; }
+  get limiterRpm() { return this.p.limiter; }
+  get inertia() { return this.p.inertia; }
+
+  /** Full-throttle net torque from the curve (Nm). */
+  wotTorque(rpm) {
+    const c = this.p.curve;
+    if (rpm < c[0][0]) return c[0][1] * Math.max(0.45, rpm / c[0][0]);
+    return interpTable(c, rpm);
+  }
+
+  /** Friction torque (Nm, ≥0) – rings, bearings, valvetrain, oil pump, primary. */
+  friction(rpm) {
+    const n = Math.max(0, rpm) / 1000;
+    return (0.72 + 0.12 * n + 0.04 * n * n) * this._nmPerBar;
+  }
+
+  /** Pumping loss at fully closed throttle (Nm), scaled by (1 - fill). */
+  pumping(rpm) {
+    const n = Math.max(0, rpm) / 1000;
+    return (0.55 + 0.06 * n) * this._nmPerBar;
+  }
+
+  /** Volumetric fill 0..1 for throttle position thr at rpm. */
+  fill(rpm, thr) {
+    const a = Math.pow(Math.min(1, Math.max(0, thr)), 1.4);
+    const k = 0.035 + 0.24 * Math.max(0, rpm) / 7000;
+    return (a / Math.sqrt(a * a + k * k)) * Math.sqrt(1 + k * k);
+  }
+
+  /** Steady-state net crank torque (Nm) for a running engine at rpm & throttle (no limiter/governor). */
+  torqueAt(rpm, throttle = 1) {
+    const f = Math.min(1, this.fill(rpm, throttle));
+    const fr = this.friction(rpm);
+    return (this.wotTorque(rpm) + fr) * f - fr - this.pumping(rpm) * (1 - f);
+  }
+
+  _solveIdleThrottle() {
+    let lo = 0, hi = 0.4;
+    for (let i = 0; i < 40; i++) {
+      const mid = (lo + hi) / 2;
+      if (this.torqueAt(this.p.idle, mid) > 0) hi = mid; else lo = mid;
+    }
+    return (lo + hi) / 2;
+  }
+
+  /** Throttle actually seen by the engine: rider throttle or idle screw + governor, whichever is larger. */
+  _effThrottle(thr) {
+    const target = this.p.idle + this._flare;
+    const err = (target - this.rpm) / 1000;
+    const gov = Math.min(this.idleThrottle + 0.06, Math.max(0, this.idleThrottle + 0.11 * err + this._idleI));
+    return Math.max(thr, gov);
+  }
+
+  /** Net crank torque this engine produces right now (deterministic, no side effects). */
+  netTorque(throttle = this.throttle) {
+    const rpm = this.rpm;
+    const sgn = Math.tanh(this.omega / 4);
+    if (this.running) {
+      const thr = this._effThrottle(throttle);
+      if (this._cut) {
+        const f = this.fill(rpm, thr);
+        return -(this.friction(rpm) + this.pumping(rpm) * (1 - f));
+      }
+      return this.torqueAt(rpm, thr);
+    }
+    // not running: friction + compression (throttle closed) + starter/kick
+    let t = -(this.friction(rpm) + this.pumping(rpm) * 0.8 + 6) * sgn;
+    if (this.starting) t += this._starterTorque();
+    return t;
+  }
+
+  _starterTorque() {
+    const p = this.p;
+    if (this.startKind === 'electric') return Math.max(0, 34 * (1 - this.rpm / 380));
+    // kick: during each 0.22 s stroke the rider's leg drives the crank towards ~540 rpm
+    const ph = this._startT - this._kickT0;
+    if (ph >= 0 && ph < 0.22) {
+      const wT = 540 * RPM2W;
+      return Math.max(0, this.friction(this.rpm) + this.pumping(this.rpm) + 6 + (p.inertia * (wT - this.omega)) / 0.05);
+    }
+    return 0;
+  }
+
+  start(kind) {
+    if (this.running || this.starting) return false;
+    this.startKind = kind || this.p.starter;
+    this.starting = true;
+    this.stalled = false;
+    this._startT = 0;
+    this._kicks = 0;
+    this._kickT0 = 0;
+    if (this.startKind === 'electric') this._catchAt = 0.45 + this.rng() * 0.45;
+    else this._catchAt = this.rng() < 0.8 ? 0.2 : 1.05; // first kick usually catches
+    this.events.push(this.startKind === 'kick' ? 'kick' : 'crank');
+    return true;
+  }
+
+  stop() {
+    const was = this.running || this.starting;
+    this.running = false;
+    this.starting = false;
+    this.kick = 0;
+    if (was) this.events.push('stopped');
+  }
+
+  /**
+   * Advance the engine.
+   * @returns {{rpm:number, torque:number, fired:boolean}}
+   */
+  step(dt, { throttle = 0, loadTorque = 0, clutch = 1, extraInertia = 0 } = {}) {
+    if (!(dt > 0)) return { rpm: this.rpm, torque: this.torque, fired: false };
+    const thr = Math.min(1, Math.max(0, throttle));
+    this.throttle = thr;
+    const p = this.p;
+
+    // start sequence bookkeeping
+    if (this.starting) {
+      this._startT += dt;
+      if (this.startKind === 'kick') {
+        const ph = this._startT - this._kickT0;
+        this.kick = ph < 0.22 ? Math.sin((ph / 0.22) * Math.PI / 2) : Math.max(0, 1 - (ph - 0.22) / 0.3);
+        if (ph > 0.85 && this._startT < this._catchAt) { this._kickT0 = this._startT; this.events.push('kick'); }
+      }
+      if (this._startT >= this._catchAt && this.rpm > 160) {
+        this.starting = false;
+        this.running = true;
+        this._flare = 650;
+        this._idleI = 0;
+        this._caught = false;
+        this.events.push('started');
+      } else if (this._startT > 4) {
+        this.starting = false; // gave up
+      }
+    } else if (this.kick > 0) this.kick = Math.max(0, this.kick - dt / 0.3);
+
+    const T = this.netTorque(thr);
+    const k = Math.min(1, Math.max(0, clutch));
+    const I = p.inertia + extraInertia * k;
+    const w0 = this.omega;
+    this.omega += (dt * (T - loadTorque * k)) / I;
+    if (!this.running && !this.starting && Math.abs(this.omega) < 3 && Math.abs(loadTorque * k) < 8) this.omega *= Math.max(0, 1 - dt * 20);
+    if (this.omega < -30) this.omega = -30;
+    this.rpm = this.omega / RPM2W;
+    this.torque = T;
+    this.effThrottle = this.running ? this._effThrottle(thr) : 0;
+    const indicated = this.running && !this._cut ? (this.wotTorque(this.rpm) + this.friction(this.rpm)) * this.fill(this.rpm, this.effThrottle) : 0;
+    this.load = Math.min(1, Math.max(0, indicated / (p.peakTorque + this.friction(p.peakTorqueRpm))));
+
+    // crank angle & combustion events
+    this.crankAngle += 0.5 * (w0 + this.omega) * dt;
+    this.fired = false;
+    const cyc = Math.floor(this.crankAngle / CYCLE);
+    if (cyc !== this._cycle) {
+      const forward = cyc > this._cycle;
+      this._cycle = cyc;
+      if (forward && this.running) {
+        // decide the NEXT cycle: hard cut at the limiter, random soft cut just below
+        const soft = p.limiter - 200;
+        if (this.rpm >= p.limiter) this._cut = true;
+        else if (this.rpm >= soft) this._cut = this.rng() < (this.rpm - soft) / 200;
+        else this._cut = false;
+        this.fired = !this._cut;
+      } else this._cut = false;
+    }
+    this.limiter = this.running && this.rpm > p.limiter - 260 && (this._cut || this.rpm >= p.limiter - 60);
+
+    // idle governor integrator + flare decay
+    if (this.running) {
+      const target = p.idle + this._flare;
+      if (thr < this.idleThrottle + 0.02) this._idleI = Math.min(0.03, Math.max(-0.03, this._idleI + dt * 0.02 * (target - this.rpm) / 1000));
+      this._flare *= Math.exp(-dt / 1.4);
+      if (!this._caught && this.rpm > p.stallRpm + 150) this._caught = true;
+      if (this._caught && this.rpm < p.stallRpm) {
+        this.running = false;
+        this.stalled = true;
+        this._cut = false;
+        this.limiter = false;
+        this.events.push('stalled');
+      }
+    }
+    return { rpm: this.rpm, torque: T, fired: this.fired };
+  }
+
+  /** Drain pending events. */
+  takeEvents() {
+    const e = this.events;
+    this.events = [];
+    return e;
+  }
+}
+
+export default EngineSim;

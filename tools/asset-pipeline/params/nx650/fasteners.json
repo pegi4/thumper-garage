@@ -1,0 +1,1938 @@
+{
+ "_meta": {
+  "bike": "nx650",
+  "target": "NX650 RD02 1991 M England (EU), scheme 1991-M-EU-white-blue; MW2 parts where 1990/91 differ (lead decision on errata E3)",
+  "frame": "metres for points, +X fwd, +Y up, +Z rider's right, rear axle x=0, ground y=0",
+  "generatedBy": "tools/asset-pipeline/params/nx650/build_params.py",
+  "docs": {
+   "SM88": "Honda Service Manual NX650 '88-'89 (US), enduro.team scan https://en.enduro.team/images/8/81/Honda_NX650_1988-1989_Service_Manual.pdf (research/nx650/raw/enduro-team-sm-1988/)",
+   "SM91": "Same Honda NX650 shop manual, per-section PDFs (section 11 Transmission), Wayback eikholt.net (research/nx650/raw/wayback-eikholt-sm-1991/)",
+   "OM": "Honda NX500/NX650 Owner's Manual (EU/AUS codes) https://en.enduro.team/images/9/9f/Honda_NX500-650_Owners_Manual.pdf. RE-DATED by research/nx650/FOLLOWUP.md 2026-12-16: its figures (16 L, WB 1442, H 1223, final 3.133, 5th 0.800) are identical to the (c) 1993 OM (cyclechaos), so it is the 1992+ edition, not 'c.1990-91'",
+   "OM90": "Honda NX650 Owner's Manual FR/DE/IT (c) 1990, publication 00X37-MW2-9000 (archive.org manualzilla-id-6329622) https://archive.org/details/manualzilla-id-6329622 (research/nx650/raw/followup-archive-manualzilla/6329622.pdf; OCR 6329622_djvu.txt FR spec page PDF p.91-92 = djvu lines 4842-4966, DE lines 10044-10171)",
+   "OM93": "Honda NX500/NX650 Owner's Manual EN/FR/DE (c) 1993 https://www.cyclechaos.com/images/2/2d/Honda_NX650_NX500_Owners_Manual_1993.pdf (research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf), manual pp.80-83",
+   "PIRELLI": "Pirelli Herstellerbescheinigung 16028 for ABE E 851, type RD 02: 'FELGE F/R 1.85 / 2.50' (rim sizes copied from the homologation) https://moto.permission.jfnet.de/PIRELLI/16028_MC_P.pdf (research/nx650/raw/followup-pirelli-freigabe-jfnet/16028_MC_P.pdf)",
+   "EBCF": "EBC MD6010D front disc data sheet (Brixia Moto): 'PCD 166 mm', OD 256, ID 144.2, 4 x 10.5 mm holes, 4 mm thick; NX650 1988-2000 (research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html)",
+   "EBCR": "EBC MD6013D rear disc data sheet (Brixia Moto): OD 220, ID 105.2, 'bolt hole spacing 125 mm', 4 x 10.5 mm holes, 4.5 mm; NX650 1988-1991 https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md6013d-290270.html (research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html); second source Braking HO03RI 220 x 105, 'NX650 DOMINATOR (90-91)' (research/nx650/raw/followup-braking-emoto/HO03RI.html)",
+   "SEALKIT": "Fork seal kits: All Balls 41x54 S2-AB-FDSK-27-HO46 'Honda NX650 Euro 1988-1999' (research/nx650/raw/followup-xpsa-allballs-fdsk-nx650/page.html) + SKF PRO-KITG-41S '41mm Showa, NX650 Dominator 1988-2002' (research/nx650/raw/followup-skf-storm-motor/skf-41s.html)",
+   "NXDOM": "nx650dominator.de Schraubertipps/Federbein (site author scrambler): 'nachgemessen RD02 mitte Federbeinauge - mitte Federbeinauge 345mm' http://nx650dominator.de/Schraubertipps/Federbein/ (research/nx650/raw/followup-nx650dominator-de/); restated on nx250.de/tieferlegung-nx650.html",
+   "OHLINS": "Ohlins MI HO837 (46DR, issued 990623): 'Total length 341,5 mm, Stroke 57,5 mm' https://www.mecadata.com/pdf/ohlins_w/MI_HO837.pdf (research/nx650/raw/followup-ohlins-mi/MI_HO837.pdf); fitment NX650 1988-94 + spring 150 N/mm from Teknik (research/nx650/raw/followup-teknik-ohlins/tek_ho837.html)",
+   "SHOCKAM": "aftermarket RD02 shock lengths: Bitubo H0040XZE01 343.5 (shaft 14) research/nx650/raw/followup-brixiamoto/brixia_bitubo_h0040xze01.html; YSS MZ456-345TRL-12-85 345.44 +-5 research/nx650/raw/followup-partseurope-yss/pe_13101806.html; YSS RD02 340/350 via forum.nx250.de f23 t1117",
+   "XC": "Cross-Center spoke sets 50-0375 (front 32 x 3.6x258) and 50-0024 (rear 16 x 3.6x210 + 16 x 3.6x212), nipples 7.0x20 (research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json)",
+   "PROXROD": "ProX 03.1660 rod kit c-c 132.00 mm (XR650L 93-16 / NX650 88-02 / FMX650 / SLR650, Parts Europe 0923-0241) research/xr650l/raw/followup-prox-wayback-rodkit-031660/; OEM identity: CRANK SHAFT COMP. 13000-MN9-000 (includes rod) on every NX650 1988-99 fiche and the XR650L fiche (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/E__1200.html)",
+   "OWN_ADV": "kylkim, ADVrider 'any honda dominator nx650 owners out there' p.247, 7 Dec 2017 (search extract; page HTTP 402): RD02 shock-arm eyes AB 90, BC 72, AC 42 mm; RD08 80/80/42 (research/nx650/OWNER-MEASUREMENTS.md, medium confidence)",
+   "OWN_SLEEVE": "hopper, forum.nx250.de t=1612 (15 Feb 2020): NX650 swingarm pivot sleeve length 204.6 mm measured (research/nx650/OWNER-MEASUREMENTS.md, high)",
+   "OWN_STEM": "MadMax, forum.nx250.de t=3184 (26 Oct 2024): NX650 steering stem length 226 mm, bearing seats 26 mm, bench comparison with NTV650 (high)",
+   "OWN_HDR": "scrambler, forum.nx250.de t=183 (15 Jul 2014): original 1990-95 header 'nur 28mm Durchmesser', necks to 27 mm after the head (stated, medium); Hank (17 Jun 2022, RD08): Turbokit header calipered 25 mm ID, 'half a millimetre smaller than OEM' (OEM ID ~25.5, low)",
+   "FERREA": "Ferrea F0137 36 mm intake valve listed as stock size for NX650 1988-89 / XL600R / XR600R / XR650L https://eliteracefab.com/products/ferrea-91-94-honda-cbr-600f2-36mm-head-6-57mm-stem-dia-competition-intake-valve-set-of-8 (OWNER-MEASUREMENTS.md)",
+   "FOLLOWUP": "research/nx650/FOLLOWUP.md (2026-12-16) + research/nx650/OWNER-MEASUREMENTS.md, merged into the params by merge-nx650 2026-12-16",
+   "PC88E": "Honda parts catalogue NX650J 1988 England/MKH via cmsnl https://www.cmsnl.com/honda-nx650-dominator-1988-j-england-mkh_model3867/partslist/ (research/nx650/parts.json)",
+   "PC91M": "Honda parts catalogue NX650 1991 M England via cmsnl https://www.cmsnl.com/x_model3898/partslist/ (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/, parts.json laterYearPartNumbers)",
+   "HDE": "Honda Deutschland Leistungsumruestung sheets NX650 RD02 '88/89 '90 '91 '92/93 '94 (research/nx650/raw/honda-de-leistungsumruestung/)",
+   "JT": "JT Sprockets catalogue s619 (1988), s620 (89-90), s621 (91-94) https://www.jtsprockets.com/catalogue/model/s619",
+   "NGB": "NG Brakes front disc 046 listing (50factory) https://en.50factory.com/parts%20news/177021-front-brake-disc-honda-cb-350-450-nx-650-dominator-xl-700-v-transalp-o256-mm-ng-brakes.html",
+   "STOPP": "Stopp DBFSCB386 front disc listing https://www.s3performance.com.au/front-brake-disc-honda-nx650-dominator-1992-2002/DBFSCB386.S04",
+   "PROX": "ProX piston 01.1660 listing https://www.motocrosscenter.com/shop/en/pistones/921642-prox-piston-honda-nx650-dominator-1996-2002-011660.html",
+   "WOSS": "Wossner piston 8564DA https://www.wossnerpistons.co.uk/product/xr650c-xr650l-93-19-nx650-dominator-forged-piston-88-04/",
+   "WIKI": "Wikipedia Honda NX650 Dominator (uncited) https://en.wikipedia.org/wiki/Honda_NX650_Dominator",
+   "PHOTO91": "cmsnl 1991 M England studio side photo research/nx650/fiche/model-photos/cmsnl-nx650-1991-m-england-3898.jpg; scale 3.369 mm/px from EU wheelbase; X=(px-176)*3.369, Y=(503-py)*3.369+10 mm; points marked on research/nx650/pages/verify_photo1991_measurement_points.png",
+   "SHEET": "research/nx650/MODELING-SHEET.md (verify-nx650, 2026-12-16)",
+   "XR650L": "research/xr650l/dimensions.json (shared Honda RFVC 644 cc air-cooled engine family)",
+   "ISO": "ISO/ETRTO nominal tyre and rim geometry (bead seat = nominal rim dia x 25.4; tyre OD = bead seat + 2 x aspect x width)"
+  },
+  "assembly": "fasteners"
+ },
+ "fastener.air_cleaner": {
+  "value": [
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 25,
+    "qty": 1,
+    "partNo": "93500-040-250G"
+   },
+   {
+    "kind": "screw",
+    "d": 6,
+    "L": 18,
+    "qty": 4,
+    "partNo": "93500-060-180G"
+   },
+   {
+    "kind": "screw",
+    "d": 5,
+    "L": 12,
+    "qty": 3,
+    "partNo": "93903-35280"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 16,
+    "qty": 2,
+    "partNo": "95701-06016-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 35,
+    "qty": 1,
+    "partNo": "95701-06035-00"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1900 part names",
+   "refs": [
+    "dimensions.json#air_cleaner.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.battery": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 10,
+    "qty": 2,
+    "partNo": "90011-MN9-000"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1800 part names",
+   "refs": [
+    "dimensions.json#battery.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.cam_chain_tensioner": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 20,
+    "qty": 1,
+    "partNo": "90003-KN8-730"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 25,
+    "qty": 1,
+    "partNo": "90003-MM4-000"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__0400 part names",
+   "refs": [
+    "dimensions.json#cam_chain_tensioner.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.carburetor": {
+  "value": [
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 8,
+    "qty": 4,
+    "partNo": "93500-040-080A"
+   },
+   {
+    "kind": "screw",
+    "d": 6,
+    "L": 10,
+    "qty": 1,
+    "partNo": "93500-060-100A"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 10,
+    "qty": 2,
+    "partNo": "93892-04010-08"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__1700 part names",
+   "refs": [
+    "dimensions.json#carburetor.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.clutch": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 25,
+    "qty": 4,
+    "partNo": "92025-060-250A"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__0700 part names",
+   "refs": [
+    "dimensions.json#clutch.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.cowl": {
+  "value": [
+   {
+    "kind": "screw",
+    "d": 5,
+    "L": 12,
+    "qty": 2,
+    "partNo": "93891-05012-08"
+   },
+   {
+    "kind": "screw",
+    "d": 6,
+    "L": 12,
+    "qty": 4,
+    "partNo": "93892-06012-07"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 10,
+    "qty": 2,
+    "partNo": "93903-34280"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 10,
+    "qty": 10,
+    "partNo": "93903-34280"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 8,
+    "qty": 3,
+    "partNo": "93903-34180"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 10,
+    "qty": 2,
+    "partNo": "93903-34280"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__3100 part names",
+   "refs": [
+    "dimensions.json#cowl.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.crankcase": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 32,
+    "qty": 5,
+    "partNo": "90006-KN8-730"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 40,
+    "qty": 1,
+    "partNo": "90007-KN8-730"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 45,
+    "qty": 2,
+    "partNo": "90008-KN8-730"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 50,
+    "qty": 3,
+    "partNo": "90009-KN8-730"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 35,
+    "qty": 2,
+    "partNo": "92700-060-350E"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 50,
+    "qty": 1,
+    "partNo": "92700-060-500E"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 14,
+    "qty": 1,
+    "partNo": "96000-06014-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 16,
+    "qty": 2,
+    "partNo": "96000-06016-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__1100 part names",
+   "refs": [
+    "dimensions.json#crankcase.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.cylinder": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 66,
+    "qty": 2,
+    "partNo": "90085-MG3-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 110,
+    "qty": 2,
+    "partNo": "90086-MG3-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 32,
+    "qty": 2,
+    "partNo": "96000-06032-00"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__0500 part names",
+   "refs": [
+    "dimensions.json#cylinder.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.cylinder_head": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 9,
+    "L": 83,
+    "qty": 3,
+    "partNo": "90081-MN9-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 9,
+    "L": 110,
+    "qty": 3,
+    "partNo": "90082-MN9-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 25,
+    "qty": 3,
+    "partNo": "90091-KF0-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 40,
+    "qty": 4,
+    "partNo": "92700-080-400B"
+   },
+   {
+    "kind": "screw",
+    "d": 5,
+    "L": 28,
+    "qty": 1,
+    "partNo": "93500-050-280G"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 32,
+    "qty": 1,
+    "partNo": "96000-06032-00"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__0200 part names",
+   "refs": [
+    "dimensions.json#cylinder_head.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.cylinder_head_cover": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 115,
+    "qty": 1,
+    "partNo": "90025-MK4-600"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 70,
+    "qty": 1,
+    "partNo": "90044-MK4-600"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 32,
+    "qty": 1,
+    "partNo": "96000-06032-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 35,
+    "qty": 4,
+    "partNo": "96000-06035-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 40,
+    "qty": 2,
+    "partNo": "96000-06040-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 50,
+    "qty": 2,
+    "partNo": "96000-06050-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 65,
+    "qty": 2,
+    "partNo": "96000-06065-00"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__0100 part names",
+   "refs": [
+    "dimensions.json#cylinder_head_cover.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.exhaust_muffler": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 10,
+    "qty": 6,
+    "partNo": "90101-MM9-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 10,
+    "qty": 6,
+    "partNo": "90104-MN9-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 32,
+    "qty": 2,
+    "partNo": "90216-MM9-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 30,
+    "qty": 4,
+    "partNo": "96300-08030-07"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 50,
+    "qty": 2,
+    "partNo": "96300-08050-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2000 part names",
+   "refs": [
+    "dimensions.json#exhaust_muffler.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.fr_brake_master_cylinder": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 22,
+    "qty": 1,
+    "partNo": "90145-KM3-750"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 12,
+    "qty": 2,
+    "partNo": "93600-040-121G"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 12,
+    "qty": 1,
+    "partNo": "93893-04012-18"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 25,
+    "qty": 2,
+    "partNo": "96001-06025-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0400 part names",
+   "refs": [
+    "dimensions.json#fr_brake_master_cylinder.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.frame_body": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 80,
+    "qty": 1,
+    "partNo": "90101-MN9-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 73,
+    "qty": 2,
+    "partNo": "90105-HB3-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 110,
+    "qty": 2,
+    "partNo": "90105-MG3-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 65,
+    "qty": 1,
+    "partNo": "90108-KL4-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 242,
+    "qty": 1,
+    "partNo": "90117-KK0-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 12,
+    "qty": 1,
+    "partNo": "95701-06012-07"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 12,
+    "qty": 1,
+    "partNo": "96001-06012-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 16,
+    "qty": 3,
+    "partNo": "96300-06016-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 16,
+    "qty": 1,
+    "partNo": "92100-100-160A"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 65,
+    "qty": 2,
+    "partNo": "96500-08065-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 35,
+    "qty": 2,
+    "partNo": "96600-08035-17"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2900 part names",
+   "refs": [
+    "dimensions.json#frame_body.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.front_brake_caliper": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 40,
+    "qty": 1,
+    "partNo": "90131-MG3-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 50,
+    "qty": 1,
+    "partNo": "90132-MG3-000"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0900 part names",
+   "refs": [
+    "dimensions.json#front_brake_caliper.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.front_fender_front_disc_cover": {
+  "value": [
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 12,
+    "qty": 4,
+    "partNo": "93903243J0"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0700 part names",
+   "refs": [
+    "dimensions.json#front_fender_front_disc_cover.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.front_fork": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 8,
+    "qty": 2,
+    "partNo": "92101-060-080A"
+   },
+   {
+    "kind": "screw",
+    "d": 3,
+    "L": 20,
+    "qty": 2,
+    "partNo": "93500-030-200A"
+   },
+   {
+    "kind": "screw",
+    "d": 5,
+    "L": 20,
+    "qty": 1,
+    "partNo": "93500-050-200A"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 12,
+    "qty": 1,
+    "partNo": "96001-06012-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0800 part names",
+   "refs": [
+    "dimensions.json#front_fork.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.front_wheel": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 24,
+    "qty": 4,
+    "partNo": "90105-MN9-870"
+   },
+   {
+    "kind": "screw",
+    "d": 5,
+    "L": 20,
+    "qty": 1,
+    "partNo": "93700-050-200A"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1000 part names",
+   "refs": [
+    "dimensions.json#front_wheel.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.fuel_tank": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 14,
+    "qty": 1,
+    "partNo": "95701-08014-08"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1500 part names",
+   "refs": [
+    "dimensions.json#fuel_tank.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.handle_pipe_top_bridge": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 19,
+    "qty": 2,
+    "partNo": "90104-MJ1-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 36,
+    "qty": 4,
+    "partNo": "90111-362-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 10,
+    "qty": 1,
+    "partNo": "90170-MG3-000"
+   },
+   {
+    "kind": "screw",
+    "d": 3,
+    "L": 1,
+    "qty": 3,
+    "partNo": "91059-MK4-601"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 40,
+    "qty": 4,
+    "partNo": "96400-08040-00"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0500 part names",
+   "refs": [
+    "dimensions.json#handle_pipe_top_bridge.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.headlight": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 22,
+    "qty": 2,
+    "partNo": "95700-06022-07"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 40,
+    "qty": 2,
+    "partNo": "95701-08040-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0100 part names",
+   "refs": [
+    "dimensions.json#headlight.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.kick_starter_spindle": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 20,
+    "qty": 2,
+    "partNo": "90131-MA7-000"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__1500 part names",
+   "refs": [
+    "dimensions.json#kick_starter_spindle.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.left_crankcase_cover_generator": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 40,
+    "qty": 1,
+    "partNo": "90007-KN8-730"
+   },
+   {
+    "kind": "bolt",
+    "d": 12,
+    "L": 50,
+    "qty": 1,
+    "partNo": "90023-471-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 32,
+    "qty": 2,
+    "partNo": "90091-MG3-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 70,
+    "qty": 2,
+    "partNo": "90092-KK1-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 40,
+    "qty": 7,
+    "partNo": "90093-KF0-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 14,
+    "qty": 1,
+    "partNo": "96000-06014-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 32,
+    "qty": 3,
+    "partNo": "96001-06032-00"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__0900 part names",
+   "refs": [
+    "dimensions.json#left_crankcase_cover_generator.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.meter": {
+  "value": [
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 1,
+    "qty": 7,
+    "partNo": "90032-KW3-008"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 3,
+    "qty": 2,
+    "partNo": "90032-ML7-671"
+   },
+   {
+    "kind": "screw",
+    "d": 3,
+    "L": 8,
+    "qty": 2,
+    "partNo": "90102-KM9-008"
+   },
+   {
+    "kind": "screw",
+    "d": 6,
+    "L": 16,
+    "qty": 2,
+    "partNo": "93500-060-160A"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 12,
+    "qty": 1,
+    "partNo": "93903-24380"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0200 part names",
+   "refs": [
+    "dimensions.json#meter.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.oil_pump": {
+  "value": [
+   {
+    "kind": "screw",
+    "d": 5,
+    "L": 40,
+    "qty": 2,
+    "partNo": "93500-050-400A"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 55,
+    "qty": 1,
+    "partNo": "96000-06055-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 60,
+    "qty": 2,
+    "partNo": "96000-06060-00"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__0800 part names",
+   "refs": [
+    "dimensions.json#oil_pump.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.pedal_stand": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 45,
+    "qty": 1,
+    "partNo": "90101-KW3-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 20,
+    "qty": 1,
+    "partNo": "90102-MN1-670"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 28,
+    "qty": 1,
+    "partNo": "90215-KF0-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 25,
+    "qty": 1,
+    "partNo": "96001-06025-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2100 part names",
+   "refs": [
+    "dimensions.json#pedal_stand.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.rear_brake_caliper": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 49,
+    "qty": 1,
+    "partNo": "90180-MA3-006"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1300 part names",
+   "refs": [
+    "dimensions.json#rear_brake_caliper.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.rear_brake_master_cylinder": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 22,
+    "qty": 2,
+    "partNo": "90145-KM3-750"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 40,
+    "qty": 2,
+    "partNo": "93600-040-401G"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 12,
+    "qty": 1,
+    "partNo": "93893-04012-17"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 14,
+    "qty": 1,
+    "partNo": "95701-06014-07"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 20,
+    "qty": 3,
+    "partNo": "96300-06020-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 12,
+    "qty": 2,
+    "partNo": "96500-06012-00"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1200 part names",
+   "refs": [
+    "dimensions.json#rear_brake_master_cylinder.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.rear_cushion": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 70,
+    "qty": 1,
+    "partNo": "90128-GC5-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 105,
+    "qty": 1,
+    "partNo": "90153-MA1-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 43,
+    "qty": 1,
+    "partNo": "90153-MC4-003"
+   },
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 66,
+    "qty": 1,
+    "partNo": "90182-MB2-003"
+   },
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 100,
+    "qty": 1,
+    "partNo": "90188-MG7-003"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2400 part names",
+   "refs": [
+    "dimensions.json#rear_cushion.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.rear_fender": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 16,
+    "qty": 1,
+    "partNo": "96300-06016-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2500 part names",
+   "refs": [
+    "dimensions.json#rear_fender.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.rear_fork_chain_case": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 15,
+    "qty": 2,
+    "partNo": "90116-ME9-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 45,
+    "qty": 1,
+    "partNo": "90176-MG3-000"
+   },
+   {
+    "kind": "screw",
+    "d": 5,
+    "L": 8,
+    "qty": 3,
+    "partNo": "93901-25010"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 20,
+    "qty": 2,
+    "partNo": "96000-06020-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 12,
+    "qty": 1,
+    "partNo": "96500-06012-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2300 part names",
+   "refs": [
+    "dimensions.json#rear_fork_chain_case.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.rear_wheel": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 20,
+    "qty": 4,
+    "partNo": "90105-KS6-700"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1400 part names",
+   "refs": [
+    "dimensions.json#rear_wheel.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.right_crankcase_cover": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 30,
+    "qty": 1,
+    "partNo": "15531-KN8-730"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 30,
+    "qty": 1,
+    "partNo": "15532-MA6-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 25,
+    "qty": 6,
+    "partNo": "90091-KF0-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 40,
+    "qty": 2,
+    "partNo": "90093-KF0-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 16,
+    "qty": 2,
+    "partNo": "95700-06016-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 16,
+    "qty": 1,
+    "partNo": "95700-06016-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__0600 part names",
+   "refs": [
+    "dimensions.json#right_crankcase_cover.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.seat": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 18,
+    "qty": 6,
+    "partNo": "96001-06018-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 16,
+    "qty": 2,
+    "partNo": "96600-08016-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 20,
+    "qty": 2,
+    "partNo": "96600-08020-07"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 25,
+    "qty": 2,
+    "partNo": "96600-08025-07"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 65,
+    "qty": 2,
+    "partNo": "96600-08065-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1600 part names",
+   "refs": [
+    "dimensions.json#seat.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.shift_drum": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 7,
+    "L": 17,
+    "qty": 1,
+    "partNo": "90041-MB0-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 20,
+    "qty": 1,
+    "partNo": "95700-06020-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 20,
+    "qty": 1,
+    "partNo": "95800-08020-00"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__1600 part names",
+   "refs": [
+    "dimensions.json#shift_drum.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.side_cover": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 14,
+    "qty": 2,
+    "partNo": "90102-MM9-010"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 6,
+    "qty": 4,
+    "partNo": "93903-24020"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1700 part names",
+   "refs": [
+    "dimensions.json#side_cover.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.starting_motor": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 55,
+    "qty": 2,
+    "partNo": "95800-06055-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 16,
+    "qty": 1,
+    "partNo": "96000-06016-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__1000 part names",
+   "refs": [
+    "dimensions.json#starting_motor.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.steering_stem": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 12,
+    "qty": 2,
+    "partNo": "95701-06012-07"
+   },
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 40,
+    "qty": 4,
+    "partNo": "96400-08040-00"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0600 part names",
+   "refs": [
+    "dimensions.json#steering_stem.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.step": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 8,
+    "L": 20,
+    "qty": 4,
+    "partNo": "90157-MF5-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 10,
+    "L": 45,
+    "qty": 1,
+    "partNo": "90211-KF0-770"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 22,
+    "qty": 2,
+    "partNo": "95801-06022-07"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 22,
+    "qty": 2,
+    "partNo": "96700-06022-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2200 part names",
+   "refs": [
+    "dimensions.json#step.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.switch_cable": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 5,
+    "L": 12,
+    "qty": 1,
+    "partNo": "92201-050-120A"
+   },
+   {
+    "kind": "bolt",
+    "d": 5,
+    "L": 12,
+    "qty": 1,
+    "partNo": "92201-050-120G"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 32,
+    "qty": 1,
+    "partNo": "93500-040-320G"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 45,
+    "qty": 1,
+    "partNo": "93500-040-450G"
+   },
+   {
+    "kind": "screw",
+    "d": 5,
+    "L": 16,
+    "qty": 2,
+    "partNo": "93500-050-160G"
+   },
+   {
+    "kind": "screw",
+    "d": 5,
+    "L": 20,
+    "qty": 4,
+    "partNo": "93500-050-200G"
+   },
+   {
+    "kind": "screw",
+    "d": 3,
+    "L": 12,
+    "qty": 1,
+    "partNo": "93901-32320"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__0300 part names",
+   "refs": [
+    "dimensions.json#switch_cable.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.taillight": {
+  "value": [
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 1,
+    "qty": 2,
+    "partNo": "90101-GW6-000"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 1,
+    "qty": 2,
+    "partNo": "90102-GW6-000"
+   },
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 8,
+    "qty": 2,
+    "partNo": "93500-040-080G"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2700 part names",
+   "refs": [
+    "dimensions.json#taillight.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.transmission": {
+  "value": [
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 14,
+    "qty": 1,
+    "partNo": "90071-MF5-000"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 12,
+    "qty": 2,
+    "partNo": "90118-958-003"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__1400 part names",
+   "refs": [
+    "dimensions.json#transmission.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.winker": {
+  "value": [
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 12,
+    "qty": 2,
+    "partNo": "93891-04012-07"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2600 part names",
+   "refs": [
+    "dimensions.json#winker.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "fastener.wire_harness_ignition_coil": {
+  "value": [
+   {
+    "kind": "screw",
+    "d": 4,
+    "L": 10,
+    "qty": 2,
+    "partNo": "93500-040-100G"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 12,
+    "qty": 2,
+    "partNo": "96500-06012-00"
+   },
+   {
+    "kind": "bolt",
+    "d": 6,
+    "L": 16,
+    "qty": 2,
+    "partNo": "96500-06016-00"
+   }
+  ],
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__2800 part names",
+   "refs": [
+    "dimensions.json#wire_harness_ignition_coil.fasteners"
+   ],
+   "note": "thread d x length L parsed from Honda part names; head style/pitch from cad/lib/std_parts.json (stage 0.5)"
+  },
+  "verified": false
+ },
+ "torque.standard.5_mm_bolt_and_nut": {
+  "value": 5.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_standard[0]"
+   ]
+  },
+  "verified": false
+ },
+ "torque.standard.6_mm_bolt_and_nut": {
+  "value": 10.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_standard[1]"
+   ]
+  },
+  "verified": false
+ },
+ "torque.standard.8_mm_bolt_and_nut": {
+  "value": 22.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_standard[2]"
+   ]
+  },
+  "verified": false
+ },
+ "torque.standard.10_mm_bolt_and_nut": {
+  "value": 35.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_standard[3]"
+   ]
+  },
+  "verified": false
+ },
+ "torque.standard.12_mm_bolt_and_nut": {
+  "value": 55.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_standard[4]"
+   ]
+  },
+  "verified": false
+ },
+ "torque.standard.5_mm_screw": {
+  "value": 4.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_standard[5]"
+   ]
+  },
+  "verified": false
+ },
+ "torque.standard.6_mm_screw": {
+  "value": 9.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_standard[6]"
+   ]
+  },
+  "verified": false
+ },
+ "torque.standard.6_mm_bolt_with_8_mm_head": {
+  "value": 9.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_standard[7]"
+   ]
+  },
+  "verified": false
+ },
+ "torque.standard.6_mm_flange_bolt_and_nut": {
+  "value": 12.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_standard[8]"
+   ]
+  },
+  "verified": false
+ },
+ "torque.standard.8_mm_flange_bolt_and_nut": {
+  "value": 27.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_standard[9]"
+   ]
+  },
+  "verified": false
+ },
+ "torque.standard.10_mm_flange_bolt_and_nut": {
+  "value": 40.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_standard[10]"
+   ]
+  },
+  "verified": false
+ }
+}

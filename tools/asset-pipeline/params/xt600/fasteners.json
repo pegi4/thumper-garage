@@ -1,0 +1,564 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "fasteners"
+ },
+ "params": {
+  "fasteners.census": {
+   "value": {
+    "bearing": {
+     "rows": 19,
+     "qty": 22,
+     "examples": [
+      "93310-635B5-00 BEARING, CYLINDRICAL(2NX)",
+      "93310-635T4-00 BEARING, CYLINDRICAL(2KF)",
+      "93306-30710-00 BEARING(1JK)",
+      "93306-30525-00 BEARING (3Y1)"
+     ]
+    },
+    "bolt-flange:M10": {
+     "rows": 7,
+     "qty": 14,
+     "examples": [
+      "90105-10286-00 BOLT, WASHER BASED (39E)",
+      "95811-10100-00 BOLT, FLANGE (5Y1) (L~100)",
+      "90105-10308-00 BOLT, WASHER BASED(42X)",
+      "91021-10030-00 BOLT, FLANGE(1KT) (L~30)"
+     ]
+    },
+    "bolt-flange:M6": {
+     "rows": 8,
+     "qty": 17,
+     "examples": [
+      "95811-06012-00 BOLT, FLANGE (4H7) (L~12)",
+      "95811-06025-00 BOLT, FLANGE (24M) (L~25)",
+      "95806-06020-00 BOLT, FLANGE (29L)",
+      "95801-06020-00 BOLT, FLANGE (8F3) (L~20)"
+     ]
+    },
+    "bolt-flange:M7": {
+     "rows": 1,
+     "qty": 2,
+     "examples": [
+      "90105-07087-00 BOLT, WASHER BASED HEXAGON 1L9"
+     ]
+    },
+    "bolt-flange:M8": {
+     "rows": 8,
+     "qty": 21,
+     "examples": [
+      "90105-08505-00 BOLT, WASHER BASED(1VJ)",
+      "90105-08465-00 BOLT, WASHER BASED(2NX)",
+      "95816-08045-00 BOLT, FLANGE (4H3) (L~45)",
+      "95806-08040-00 BOLT, FLANGE(82U)"
+     ]
+    },
+    "bolt-hex": {
+     "rows": 7,
+     "qty": 9,
+     "examples": [
+      "90109-085E2-00 BOLT(2KF)",
+      "90109-085E3-00 BOLT(2KF)",
+      "90109-120A3-00 BOLT(34L)",
+      "90109-124A7-00 BOLT(55U)"
+     ]
+    },
+    "bolt-hex:M10": {
+     "rows": 9,
+     "qty": 19,
+     "examples": [
+      "90116-10378-00 BOLT, STUD (5Y1)",
+      "90116-10506-00 BOLT, STUD(1JK)",
+      "90116-10087-00 BOLT (363-11361-00)",
+      "90116-10263-00 BOLT, STUD (1W4)"
+     ]
+    },
+    "bolt-hex:M12": {
+     "rows": 1,
+     "qty": 1,
+     "examples": [
+      "90101-12498-00 BOLT (4X7)"
+     ]
+    },
+    "bolt-hex:M14": {
+     "rows": 1,
+     "qty": 1,
+     "examples": [
+      "90105-14102-00 BOLT (2A2)"
+     ]
+    },
+    "bolt-hex:M6": {
+     "rows": 51,
+     "qty": 129,
+     "examples": [
+      "90116-06475-00 BOLT, STUD(1JK)",
+      "91316-06125-00 BOLT (5Y1) (L~125)",
+      "91316-06025-00 BOLT (L~25)",
+      "91316-06040-00 BOLT (L~40)"
+     ]
+    },
+    "bolt-hex:M8": {
+     "rows": 4,
+     "qty": 8,
+     "examples": [
+      "97311-08030-00 BOLT",
+      "90109-08705-00 BOLT (23X)",
+      "90109-08397-00 BOLT (483 FORK)",
+      "90123-08046-00 BOLT, WIREADJUSTING"
+     ]
+    },
+    "circlip": {
+     "rows": 13,
+     "qty": 18,
+     "examples": [
+      "93440-12052-00 CIRCLIP (1L9)",
+      "93450-24028-00 CIRCLIP 256116340000",
+      "99009-11400-00 CIRCLIP(24H)",
+      "93410-20038-00 CIRCLIP (525)"
+     ]
+    },
+    "clip": {
+     "rows": 7,
+     "qty": 15,
+     "examples": [
+      "90467-10039-00 CLIP (3G0)",
+      "90467-14015-00 CLIP (371)",
+      "90467-10008-00 CLIP 1432435600",
+      "90468-12006-00 CLIP 136253750000"
+     ]
+    },
+    "collar": {
+     "rows": 23,
+     "qty": 34,
+     "examples": [
+      "90387-17783-00 COLLAR (3Y1)",
+      "90387-16782-00 COLLAR (3Y1)",
+      "90387-063F7-00 COLLAR (5Y1)",
+      "90387-065L7-00 COLLAR(51L)"
+     ]
+    },
+    "grommet": {
+     "rows": 9,
+     "qty": 14,
+     "examples": [
+      "90480-15363-00 GROMMET (29L)",
+      "90480-13197-00 GROMMET",
+      "90480-01141-00 GROMMET",
+      "90480-12325-00 GROMMET (10V)"
+     ]
+    },
+    "nut-flange:M12": {
+     "rows": 1,
+     "qty": 1,
+     "examples": [
+      "90185-12080-00 NUT, FLANG SELF-LOCKING (3L5)"
+     ]
+    },
+    "nut-flange:M5": {
+     "rows": 1,
+     "qty": 1,
+     "examples": [
+      "95701-05500-00 NUT, FLANGE(55X)"
+     ]
+    },
+    "nut-flange:M6": {
+     "rows": 1,
+     "qty": 2,
+     "examples": [
+      "95701-06500-00 NUT, FLANGE(34M)"
+     ]
+    },
+    "nut-u:M10": {
+     "rows": 1,
+     "qty": 1,
+     "examples": [
+      "90185-10037-00 NUT, U"
+     ]
+    },
+    "nut-u:M6": {
+     "rows": 3,
+     "qty": 4,
+     "examples": [
+      "95606-06100-00 NUT, U (4L0)",
+      "95606-06100-00 NUT, U (4L0)",
+      "95606-06100-00 NUT, U (4L0)"
+     ]
+    },
+    "nut:M10": {
+     "rows": 8,
+     "qty": 19,
+     "examples": [
+      "90179-10201-00 NUT (583 CYLINDER)",
+      "90179-10279-00 NUT (2Y5)",
+      "90185-10060-00 NUT, SELFLOCKING (533 FRAME)",
+      "90185-10060-00 NUT, SELFLOCKING (533 FRAME)"
+     ]
+    },
+    "nut:M12": {
+     "rows": 4,
+     "qty": 6,
+     "examples": [
+      "90185-12119-00 NUT, SELF LOCKING (23X)",
+      "90185-12119-00 NUT, SELF LOCKING (23X)",
+      "95301-12700-00 NUT, HEXAGON",
+      "95301-12700-00 NUT, HEXAGON"
+     ]
+    },
+    "nut:M14": {
+     "rows": 3,
+     "qty": 3,
+     "examples": [
+      "90179-14317-00 NUT",
+      "90185-14070-00 NUT, SELF-LOCKING (1J7)",
+      "90171-14020-00 NUT, CASTLE (525)"
+     ]
+    },
+    "nut:M16": {
+     "rows": 2,
+     "qty": 2,
+     "examples": [
+      "90170-16343-00 NUT(24V)",
+      "90171-16024-00 NUT, CASTLE (2H6)"
+     ]
+    },
+    "nut:M18": {
+     "rows": 1,
+     "qty": 1,
+     "examples": [
+      "90179-18552-00 NUT(2NX)"
+     ]
+    },
+    "nut:M20": {
+     "rows": 2,
+     "qty": 2,
+     "examples": [
+      "90170-20274-00 NUT (4X7)",
+      "90170-20327-00 NUT (34L)"
+     ]
+    },
+    "nut:M25": {
+     "rows": 1,
+     "qty": 1,
+     "examples": [
+      "90179-25033-00 NUT 1372345400"
+     ]
+    },
+    "nut:M5": {
+     "rows": 1,
+     "qty": 1,
+     "examples": [
+      "95301-05600-00 NUT"
+     ]
+    },
+    "nut:M6": {
+     "rows": 11,
+     "qty": 25,
+     "examples": [
+      "90170-06128-00 NUT HEXAGON 371121580000",
+      "90179-06499-00 NUT (58L)",
+      "95311-06700-00 NUT (3Y1)",
+      "95303-06600-00 NUT, HEXAGON(663)"
+     ]
+    },
+    "nut:M8": {
+     "rows": 5,
+     "qty": 10,
+     "examples": [
+      "90176-08026-00 NUT, CROWN (4G0)",
+      "95303-08600-00 NUT, HEXAGON (663)",
+      "95311-08600-00 NUT",
+      "90179-08148-00 NUT (168-26344-00)"
+     ]
+    },
+    "o-ring": {
+     "rows": 21,
+     "qty": 27,
+     "examples": [
+      "93210-14369-00 O-RING (2H9)",
+      "93210-32172-00 O-RING (341)",
+      "93210-62446-00 O-RING (4X7)",
+      "93210-19522-00 O-RING (5Y1)"
+     ]
+    },
+    "oil-seal": {
+     "rows": 14,
+     "qty": 16,
+     "examples": [
+      "93102-11262-00 OIL SEAL (5Y1)",
+      "93102-07261-00 OIL SEAL (5Y1)",
+      "93102-12106-00 OIL SEAL (12X22X5-371)",
+      "93101-25106-00 OIL SEAL (5Y1)"
+     ]
+    },
+    "other": {
+     "rows": 95,
+     "qty": 132,
+     "examples": [
+      "99510-10114-00 P1N, DOWEL",
+      "90340-14079-00 PLUG, STRAIGHT SCREW (5Y1)",
+      "94701-00241-00 PLUG, SPARK (DPR8EA-9)",
+      "90508-18551-00 SPRING, TORSION (5Y1)"
+     ]
+    },
+    "pin": {
+     "rows": 21,
+     "qty": 28,
+     "examples": [
+      "91810-05018-00 PIN, DOWEL (5Y1)",
+      "93605-10090-00 PIN, DOWEL",
+      "93604-10011-00 PIN,DOWEL (603)",
+      "93608-33046-00 PIN, DOWEL (102)"
+     ]
+    },
+    "screw:M3": {
+     "rows": 1,
+     "qty": 2,
+     "examples": [
+      "97801-03008-00 SCREW,PAN HEAD"
+     ]
+    },
+    "screw:M4": {
+     "rows": 7,
+     "qty": 18,
+     "examples": [
+      "98580-04016-00 SCREW, PANHEAD (796)",
+      "98503-04014-00 SCREW, PAN HEAD (481)",
+      "98580-04010-00 SCREW, PAN HEAD (E56)",
+      "98580-04010-00 SCREW, PAN HEAD (E56)"
+     ]
+    },
+    "screw:M40": {
+     "rows": 5,
+     "qty": 7,
+     "examples": [
+      "97706-40506-00 SCREW, PAN HEAD (34L)",
+      "97706-40620-00 SCREW, TAPPING (1LA)",
+      "97706-40620-00 SCREW, TAPPING (1LA)",
+      "97706-40620-00 SCREW, TAPPING (1LA)"
+     ]
+    },
+    "screw:M5": {
+     "rows": 9,
+     "qty": 22,
+     "examples": [
+      "90149-05110-00 SCREW (583)",
+      "98506-05016-00 SCREW, PAN HEAD (2N3) (L~16)",
+      "98501-05010-00 SCREW,PAN HEAD (L~10)",
+      "98501-05020-00 SCREW, PAN HEAD (L~20)"
+     ]
+    },
+    "screw:M6": {
+     "rows": 30,
+     "qty": 52,
+     "examples": [
+      "92706-06030-00 SCREW, FLAT HEAD (3U6)",
+      "92501-06014-00 SCREW, PAN HEAD (8F6) (L~14)",
+      "92501-06014-00 SCREW, PAN HEAD (8F6) (L~14)",
+      "98901-06008-00 SCREW, BIND (537)"
+     ]
+    },
+    "screw:M8": {
+     "rows": 2,
+     "qty": 3,
+     "examples": [
+      "90149-08067-00 SCREW 425163430000",
+      "92016-08035-00 SCREW(1GE)"
+     ]
+    },
+    "washer": {
+     "rows": 96,
+     "qty": 180,
+     "examples": [
+      "92906-06600-00 WASHER, PLATE (898 FRAME)",
+      "90201-080L8-00 WASHER, PLATE",
+      "90201-10590-00 WASHER, PLATE (583)",
+      "90201-10124-00 WASHER, PLATE 3711117500"
+     ]
+    }
+   },
+   "unit": "count",
+   "tag": "derived",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "research/xt600/parts.json (9xxxx standard parts, target-bike rows, market pages 0044-0050 excluded)"
+    ],
+    "note": "thread diameter from Yamaha standard-part number digits 6-7 where the prefix is a bolt/screw/nut family; lengths only for flange-bolt/screw families whose digits 8-10 are the length. Generators must still resolve stdSpec per item (plan 0.5)."
+   },
+   "verified": false,
+   "formula": "count of rows by kind/thread",
+   "note": "514 standard-part rows counted"
+  },
+  "fasteners.critical": {
+   "value": {
+    "axle_front": "M14x1.5 110 Nm",
+    "axle_rear": "M16x1.5 90 Nm",
+    "pivot_shaft": "M14x1.5 85 Nm",
+    "engine_mounts": "M10x1.25 64 Nm",
+    "shock_upper": "M12x1.25 59 Nm",
+    "relay_arm_swingarm": "M12x1.25 59 Nm",
+    "linkage_rod": "M10x1.25 32 Nm",
+    "caliper_front": "M10x1.25 35 Nm",
+    "disc_bolts": "M6 x6 per disc (90109-06757), 12 Nm (XT600E table)",
+    "stem_nut": "M14x1.25 95 Nm",
+    "fork_pinch": "M8x1.25 23 Nm",
+    "cylinder_nuts": "M10x1.25 42 Nm, M8 cap nuts 22 Nm",
+    "head_bolts": "M8 29 Nm, M10 studs 20 Nm"
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "44/49-50/55",
+    "ptr": [
+     "sd:torque_chassis/*",
+     "sd:torque_engine/*",
+     "dim:chassis.fastener.brake_disc_to_hub"
+    ]
+   },
+   "verified": true
+  },
+  "fasteners.hex_af_note": {
+   "value": "Yamaha (JIS) A/F: M6=10, M8=12, M10=14, M12=17, M14=19, M16=22 (2KF-SI1 p.53/58)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "53/58",
+    "ptr": [
+     "sd:general_torque/0",
+     "sd:general_torque/1",
+     "sd:general_torque/2",
+     "sd:general_torque/3",
+     "sd:general_torque/4",
+     "sd:general_torque/5"
+    ]
+   },
+   "verified": false
+  },
+  "fasteners.std.M10": {
+   "value": {
+    "nut_af": 14,
+    "torque_Nm": 30.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "53/58",
+    "ptr": [
+     "sd:general_torque/2"
+    ],
+    "note": "Yamaha general torque table: nut A/F + torque"
+   },
+   "verified": false
+  },
+  "fasteners.std.M12": {
+   "value": {
+    "nut_af": 17,
+    "torque_Nm": 55.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "53/58",
+    "ptr": [
+     "sd:general_torque/3"
+    ],
+    "note": "Yamaha general torque table: nut A/F + torque"
+   },
+   "verified": false
+  },
+  "fasteners.std.M14": {
+   "value": {
+    "nut_af": 19,
+    "torque_Nm": 85.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "53/58",
+    "ptr": [
+     "sd:general_torque/4"
+    ],
+    "note": "Yamaha general torque table: nut A/F + torque"
+   },
+   "verified": false
+  },
+  "fasteners.std.M16": {
+   "value": {
+    "nut_af": 22,
+    "torque_Nm": 130.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "53/58",
+    "ptr": [
+     "sd:general_torque/5"
+    ],
+    "note": "Yamaha general torque table: nut A/F + torque"
+   },
+   "verified": false
+  },
+  "fasteners.std.M6": {
+   "value": {
+    "nut_af": 10,
+    "torque_Nm": 6.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "53/58",
+    "ptr": [
+     "sd:general_torque/0"
+    ],
+    "note": "Yamaha general torque table: nut A/F + torque"
+   },
+   "verified": false
+  },
+  "fasteners.std.M8": {
+   "value": {
+    "nut_af": 12,
+    "torque_Nm": 15.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "53/58",
+    "ptr": [
+     "sd:general_torque/1"
+    ],
+    "note": "Yamaha general torque table: nut A/F + torque"
+   },
+   "verified": false
+  }
+ }
+}

@@ -1,0 +1,4814 @@
+{
+ "bike": "Honda XR650L (RD06, 1993-2024+)",
+ "baseline": "1993 Service Manual (SM93) unless stated; model essentially unchanged through 2024+, later-year deltas noted in 'note' fields and in sections.model_year_changes",
+ "units": "mm unless 'unit' says otherwise; standard/service_limit as printed (ranges as 'min-max' strings)",
+ "sources": [
+  {
+   "id": "SM93",
+   "title": "Honda XR650L Service Manual (model-specific; use with Honda Common Service Manual)",
+   "edition": "1993 model year, (C) Honda Motor Co. 1992, publication no. believed 61MY600 (cover code not legible in scan)",
+   "language": "en",
+   "nature": "oem-manual (scanned, OCR by archive.org)",
+   "url": "https://archive.org/details/honda-xr-650-l-service-manual",
+   "file": "research/xr650l/raw/archive-org-honda-xr650l-sm/Honda_XR650L_Service_Manual.pdf",
+   "ocr_text": "research/xr650l/text/xr650l-sm-1993-ocr.txt",
+   "pages": "210 PDF pages; spec tables book pp.1-4..1-16 = PDF pp.10-22",
+   "page_note": "page refs: 'book page (PDF page)'"
+  },
+  {
+   "id": "SM93-ZIP",
+   "title": "Same 1993 XR650L Service Manual split per chapter (00-20 PDFs)",
+   "edition": "1993",
+   "language": "en",
+   "nature": "oem-manual mirror (Google Drive link published on en.enduro.team)",
+   "url": "https://drive.google.com/open?id=0B-SYGAaTtZiuZEotc2RQX0RfMlk",
+   "file": "research/xr650l/raw/gdrive-enduroteam-xr650l-sm/56_Honda_XR650L-93.zip",
+   "pages": "21 chapter PDFs, image only"
+  },
+  {
+   "id": "OM02",
+   "title": "Honda XR650L Owner's Manual 2002",
+   "edition": "2002 (US)",
+   "language": "en",
+   "nature": "oem-manual (owner's), scanned",
+   "url": "https://drive.google.com/open?id=0B-SYGAaTtZiuaG14NnFVOEtVa3M",
+   "file": "research/xr650l/raw/gdrive-enduroteam-xr650l-om/XR650L-2002.pdf",
+   "pages": "230 PDF pages; specifications book pp.175-181 = PDF pp.185-191"
+  },
+  {
+   "id": "OM18",
+   "title": "Honda XR650L Owner's Manual 2018 (31MGW660)",
+   "edition": "2018 MY, printed 2017-09",
+   "language": "en",
+   "nature": "oem-manual (owner's), official Honda Motopub PDF",
+   "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf",
+   "file": "research/xr650l/raw/hondamotopub-om-2018/XR650L_31MGW660_0.pdf",
+   "pages": "128; specifications book pp.115-117"
+  },
+  {
+   "id": "OM21",
+   "title": "Honda XR650L Owner's Manual 2021",
+   "edition": "2021 MY, printed 2020-09",
+   "language": "en",
+   "nature": "oem-manual (owner's), copy hosted on a dealer Jimdo site",
+   "url": "https://s81b12f53dcca2766.jimcontent.com/download/version/1629092429/module/12848571926/name/'21%20Honda%20XR650L%20Motorcycle%20Owner's%20Manual%20PDF.pdf",
+   "file": "research/xr650l/raw/jimdo-2021-owners-manual/2021-XR650L-owners-manual.pdf",
+   "pages": "106; specifications book pp.100-102"
+  },
+  {
+   "id": "HN08",
+   "title": "2008 Honda XR650L Specifications (press release)",
+   "nature": "oem-brochure (American Honda press site)",
+   "url": "https://hondanews.com/en-US/powersports/releases/release-8952349198b42b1ae9f70e004c34bea3-2008-honda-xr650l-specifications",
+   "file": "research/xr650l/raw/hondanews-spec-sheets/"
+  },
+  {
+   "id": "HN12",
+   "title": "2012 Honda XR650L Specifications (press release)",
+   "nature": "oem-brochure",
+   "url": "https://hondanews.com/en-US/powersports/releases/release-ac10738367db487e90468719e0fa481c-2012-honda-xr650l-specifications",
+   "file": "research/xr650l/raw/hondanews-spec-sheets/"
+  },
+  {
+   "id": "HN17",
+   "title": "2017 Honda XR650L Specifications (press release)",
+   "nature": "oem-brochure",
+   "url": "https://hondanews.com/en-US/powersports/releases/release-e81396bae0034b04932ac1dc56f6ba5e-2017-honda-xr650l-specifications",
+   "file": "research/xr650l/raw/hondanews-spec-sheets/"
+  },
+  {
+   "id": "HN24",
+   "title": "2024 Honda XR650L Specifications (press release)",
+   "nature": "oem-brochure",
+   "url": "https://hondanews.com/en-US/powersports/releases/2024-honda-xr650l-specifications",
+   "file": "research/xr650l/raw/hondanews-spec-sheets/"
+  },
+  {
+   "id": "CMS98",
+   "title": "CMSNL parts fiche XR650L 1998 (W) USA (Honda catalogue id 6771, covers 1993-2000 incl. colour tables '93-'00)",
+   "nature": "dealer fiche site (Honda parts-catalogue data: ref no., part no., name, qty)",
+   "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/",
+   "file": "research/xr650l/fiche/cmsnl-xr650l-1998-usa-partslist.json"
+  },
+  {
+   "id": "KPMI",
+   "title": "Kibblewhite/KPMI cylinder head service kit 30-33490 for XR650L 1993-2022 (listing at Ramshead Service AU)",
+   "nature": "aftermarket-spec",
+   "url": "https://www.ramsheadservice.com.au/product/cylinder-head-service-kit-0-465-lift-honda-xr-650l-1993-2022-various-applications-30-33490/"
+  },
+  {
+   "id": "EBAY-RIM",
+   "title": "Aftermarket rim / spoke-set listings (Excel XS9-11187 18x2.15; front 21x1.60)",
+   "nature": "aftermarket-spec (seller listings, low confidence)",
+   "url": "https://www.ebay.com/b/Excel-Motorcycle-Wheels-and-Rims-for-Honda-XR650L/147699/bn_21205005"
+  }
+ ],
+ "sections": {
+  "general_dimensions": [
+   {
+    "item": "Overall length",
+    "value": 2185,
+    "unit": "mm",
+    "standard": 2185,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "1993 spec",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Overall width",
+    "value": 855,
+    "unit": "mm",
+    "standard": 855,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "1993 spec",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Overall height",
+    "value": 1245,
+    "unit": "mm",
+    "standard": 1245,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "1993 spec",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Wheelbase",
+    "value": 1455,
+    "unit": "mm",
+    "standard": 1455,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "1993 spec",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Seat height",
+    "value": 950,
+    "unit": "mm",
+    "standard": 950,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "1993 spec",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Footpeg height",
+    "value": 415,
+    "unit": "mm",
+    "standard": 415,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "1993 spec",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Ground clearance",
+    "value": 330,
+    "unit": "mm",
+    "standard": 330,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "1993 spec",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Dry weight",
+    "value": 147,
+    "unit": "kg",
+    "standard": 147,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "1993 spec",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Curb weight",
+    "value": 157,
+    "unit": "kg",
+    "standard": 157,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "1993 spec",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Maximum weight capacity",
+    "value": 149,
+    "unit": "kg",
+    "standard": 149,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "1993 spec",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Caster angle (as printed)",
+    "value": "63deg35'",
+    "unit": "deg",
+    "standard": "63deg35'",
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "Printed as 63deg35' (angle measured from horizontal). Equivalent rake from vertical = 26deg25' (derived). Later OEM docs give 27deg.",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Rake from vertical (derived from 63deg35')",
+    "value": 26.42,
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "confidence": "derived",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Trail",
+    "value": 97,
+    "unit": "mm",
+    "standard": 97,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "1993; later docs 102 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Fuel tank capacity",
+    "value": 10.5,
+    "unit": "L",
+    "standard": 10.5,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Fuel tank reserve",
+    "value": 2.3,
+    "unit": "L",
+    "standard": 2.3,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Frame type",
+    "value": "Semi-double cradle, steel pipe",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Cylinder arrangement",
+    "value": "Single cylinder, 15deg inclined from vertical (forward)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Engine weight",
+    "value": 51.1,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Overall length",
+    "value": 2190,
+    "unit": "mm",
+    "standard": 2190,
+    "service_limit": null,
+    "source": {
+     "doc": "OM02",
+     "page": "175 (pdf p.185)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with pages/om2002-p-185.png / p-189.png"
+   },
+   {
+    "item": "Overall length",
+    "value": 2190,
+    "unit": "mm",
+    "standard": 2190,
+    "service_limit": null,
+    "source": {
+     "doc": "OM18",
+     "page": "115"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/xr650l-om-2018-31MGW660.txt spec pages"
+   },
+   {
+    "item": "Overall length",
+    "value": 2190,
+    "unit": "mm",
+    "standard": 2190,
+    "service_limit": null,
+    "source": {
+     "doc": "OM21",
+     "page": "100"
+    }
+   },
+   {
+    "item": "Overall width",
+    "value": 855,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM18",
+     "page": "115"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/xr650l-om-2018-31MGW660.txt spec pages"
+   },
+   {
+    "item": "Overall height",
+    "value": 1245,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM18",
+     "page": "115"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/xr650l-om-2018-31MGW660.txt spec pages"
+   },
+   {
+    "item": "Wheelbase",
+    "value": 1455,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM18",
+     "page": "115"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/xr650l-om-2018-31MGW660.txt spec pages"
+   },
+   {
+    "item": "Minimum ground clearance",
+    "value": 330,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM18",
+     "page": "115"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/xr650l-om-2018-31MGW660.txt spec pages"
+   },
+   {
+    "item": "Caster angle",
+    "value": 27,
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM18",
+     "page": "115"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/xr650l-om-2018-31MGW660.txt spec pages"
+   },
+   {
+    "item": "Trail",
+    "value": 102,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM18",
+     "page": "115"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/xr650l-om-2018-31MGW660.txt spec pages"
+   },
+   {
+    "item": "Caster angle",
+    "value": 27,
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM02",
+     "page": "179 (pdf p.189)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with pages/om2002-p-185.png / p-189.png"
+   },
+   {
+    "item": "Trail",
+    "value": 102,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM02",
+     "page": "179 (pdf p.189)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with pages/om2002-p-185.png / p-189.png"
+   },
+   {
+    "item": "Dry weight",
+    "value": 148.7,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM02",
+     "page": "175 (pdf p.185)"
+    },
+    "note": "327.8 lb",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with pages/om2002-p-185.png / p-189.png"
+   },
+   {
+    "item": "Curb weight",
+    "value": 157,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM18",
+     "page": "115"
+    },
+    "note": "346 lb",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/xr650l-om-2018-31MGW660.txt spec pages"
+   },
+   {
+    "item": "Maximum luggage weight",
+    "value": 3,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM18",
+     "page": "115"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/xr650l-om-2018-31MGW660.txt spec pages"
+   },
+   {
+    "item": "Minimum turning radius",
+    "value": 1.6,
+    "unit": "m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM18",
+     "page": "115"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/xr650l-om-2018-31MGW660.txt spec pages"
+   },
+   {
+    "item": "Seat height",
+    "value": 37.0,
+    "unit": "in",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN08",
+     "page": "spec table"
+    },
+    "note": "= 940 mm (derived); 1993 SM says 950 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/hondanews-*.txt"
+   },
+   {
+    "item": "Seat height",
+    "value": 37.0,
+    "unit": "in",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN24",
+     "page": "spec table"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/hondanews-*.txt"
+   },
+   {
+    "item": "Overall length / width / height",
+    "value": "86.2 / 33.7 / 49 in",
+    "unit": "in",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN24",
+     "page": "spec table"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/hondanews-*.txt"
+   },
+   {
+    "item": "Ground clearance",
+    "value": 13.0,
+    "unit": "in",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN24",
+     "page": "spec table"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/hondanews-*.txt"
+   }
+  ],
+  "lubrication": [
+   {
+    "item": "Engine oil capacity at draining",
+    "value": 1.9,
+    "unit": "L",
+    "standard": 1.9,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Engine oil capacity at disassembly",
+    "value": 2.3,
+    "unit": "L",
+    "standard": 2.3,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Engine oil capacity at oil filter change",
+    "value": 1.95,
+    "unit": "L",
+    "standard": 1.95,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Recommended oil",
+    "value": "Honda GN4 4-stroke, API SE or SG, SAE 10W-40",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    },
+    "note": "OM18/OM21: API SG or higher, SAE 10W-30, JASO MA"
+   },
+   {
+    "item": "Lubrication system",
+    "value": "Forced pressure, dry sump (oil tank in frame down tube)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Oil pump type",
+    "value": "Trochoid (two rotor sets A and B: feed + scavenge)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 / 4-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Oil pump rotor tip clearance",
+    "value": 0.15,
+    "unit": "mm",
+    "standard": 0.15,
+    "service_limit": 0.2,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Oil pump rotor body clearance",
+    "value": "0.15-0.21",
+    "unit": "mm",
+    "standard": "0.15-0.21",
+    "service_limit": 0.25,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Oil pump rotor end clearance",
+    "value": "0.02-0.08",
+    "unit": "mm",
+    "standard": "0.02-0.08",
+    "service_limit": 0.12,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Oil strainer nut (frame) thread",
+    "value": 27,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   }
+  ],
+  "fuel_system": [
+   {
+    "item": "Carburetor type",
+    "value": "Constant velocity (CV), single",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Throttle bore",
+    "value": 42.5,
+    "unit": "mm",
+    "standard": 42.5,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "note": "HN12 lists 39.5 mm (likely press error; HN08/HN17/HN24 say 42.5 mm)",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Carburetor identification number",
+    "value": "VE85A (49-state/Canada), VE86A (California)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    },
+    "note": "CMS98 fiche also lists carburetor assy VE86B A"
+   },
+   {
+    "item": "Main jet 49-state frame PM-000001..PM-000958",
+    "value": "#155 (high altitude #152)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Main jet 49-state after PM-000958",
+    "value": "#152 (high altitude #150)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Main jet California PM-000001..PM-000078",
+    "value": "#155 (high altitude #152)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Main jet California after PM-000078",
+    "value": "#152 (high altitude #150)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Main jet Canada",
+    "value": "#152 (high altitude #150)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Slow jet",
+    "value": "#50",
+    "unit": null,
+    "standard": "#50",
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Jet needle clip position",
+    "value": "not adjustable (no value listed)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Pilot screw initial/final opening",
+    "value": "see SM p.5-10 (idle drop procedure)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-6 (pdf p.12)"
+    }
+   },
+   {
+    "item": "Float level",
+    "value": 18.5,
+    "unit": "mm",
+    "standard": 18.5,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Idle speed",
+    "value": "1300 +/- 100",
+    "unit": "rpm",
+    "standard": "1300+/-100",
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Throttle grip free play",
+    "value": "2-6",
+    "unit": "mm",
+    "standard": "2-6",
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Air injection control valve vacuum pressure",
+    "value": 330,
+    "unit": "mmHg",
+    "standard": 330,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Choke (by-starter) cable free play",
+    "value": "1-2",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "3-5 (pdf p.49)"
+    }
+   },
+   {
+    "item": "Fuel valve lock nut thread",
+    "value": 18,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15 (pdf p.21)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Air filtration",
+    "value": "Paper filter (wet type) per SM 1993",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   }
+  ],
+  "cylinder_head_valves": [
+   {
+    "item": "Valve train",
+    "value": "SOHC, silent multi-link cam chain, rocker arms + sub-rocker arms; 4 valves radially arranged (RFVC)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Valve timing IN opens / closes",
+    "value": "5deg BTDC / 40deg ABDC (at 1 mm lift)",
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Valve timing EX opens / closes",
+    "value": "45deg BBDC / 5deg ATDC (at 1 mm lift)",
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Cylinder compression at 400 rpm",
+    "value": "65 kPa (6.5 kg/cm2, 92 psi) as printed",
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "note": "Printed '65 kPa' is a misprint: 6.5 kg/cm2 = 637 kPa = 92 psi",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Valve clearance IN",
+    "value": "0.10+/-0.02",
+    "unit": "mm",
+    "standard": "0.10+/-0.02",
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Valve clearance EX",
+    "value": "0.12+/-0.02",
+    "unit": "mm",
+    "standard": "0.12+/-0.02",
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Cylinder head warpage",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Cam lobe height IN",
+    "value": "31.101-31.341",
+    "unit": "mm",
+    "standard": "31.101-31.341",
+    "service_limit": 30.48,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Cam lobe height EX",
+    "value": "31.072-31.312",
+    "unit": "mm",
+    "standard": "31.072-31.312",
+    "service_limit": 30.45,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Camshaft runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.03,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Camshaft bearings",
+    "value": "2 ball bearings (camshaft runs in ball bearings, not plain journals)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "E 03 refs 37,38"
+    },
+    "note": "SM93 p.8-6 removal step (6) 'Camshaft bearing x2'",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Valve stem O.D. IN",
+    "value": "6.575-6.590",
+    "unit": "mm",
+    "standard": "6.575-6.590",
+    "service_limit": 6.56,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Valve stem O.D. EX",
+    "value": "6.565-6.575",
+    "unit": "mm",
+    "standard": "6.565-6.575",
+    "service_limit": 6.55,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Valve guide I.D. IN",
+    "value": "6.600-6.615",
+    "unit": "mm",
+    "standard": "6.600-6.615",
+    "service_limit": 6.63,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Valve guide I.D. EX",
+    "value": "6.600-6.615",
+    "unit": "mm",
+    "standard": "6.600-6.615",
+    "service_limit": 6.63,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Stem-to-guide clearance IN",
+    "value": "0.010-0.040",
+    "unit": "mm",
+    "standard": "0.010-0.040",
+    "service_limit": 0.06,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Stem-to-guide clearance EX",
+    "value": "0.030-0.055",
+    "unit": "mm",
+    "standard": "0.030-0.055",
+    "service_limit": 0.08,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Valve seat width IN/EX",
+    "value": "1.2-1.4",
+    "unit": "mm",
+    "standard": "1.2-1.4",
+    "service_limit": 2.0,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Valve spring free length outer IN/EX",
+    "value": 36.0,
+    "unit": "mm",
+    "standard": 36.0,
+    "service_limit": 35.0,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "note": "inch conversion for IN limit printed 1.34 (misprint; 35.0 mm=1.38 in)",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Valve spring free length inner IN/EX",
+    "value": 35.1,
+    "unit": "mm",
+    "standard": 35.1,
+    "service_limit": 34.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Rocker arm I.D. IN/EX",
+    "value": "11.500-11.518",
+    "unit": "mm",
+    "standard": "11.500-11.518",
+    "service_limit": 11.55,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Sub-rocker arm I.D. IN",
+    "value": "8.000-8.015",
+    "unit": "mm",
+    "standard": "8.000-8.015",
+    "service_limit": 8.05,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Sub-rocker arm I.D. EX",
+    "value": "7.000-7.015",
+    "unit": "mm",
+    "standard": "7.000-7.015",
+    "service_limit": 7.05,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Rocker arm shaft O.D. IN/EX",
+    "value": "11.466-11.484",
+    "unit": "mm",
+    "standard": "11.466-11.484",
+    "service_limit": 11.41,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Sub-rocker arm shaft O.D. IN",
+    "value": "7.969-7.972",
+    "unit": "mm",
+    "standard": "7.969-7.972",
+    "service_limit": 7.92,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Sub-rocker arm shaft O.D. EX",
+    "value": "6.969-6.972",
+    "unit": "mm",
+    "standard": "6.969-6.972",
+    "service_limit": 6.92,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Rocker arm-to-shaft clearance",
+    "value": "0.016-0.052",
+    "unit": "mm",
+    "standard": "0.016-0.052",
+    "service_limit": 0.14,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Sub-rocker arm-to-shaft clearance",
+    "value": "0.028-0.046",
+    "unit": "mm",
+    "standard": "0.028-0.046",
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-7 (pdf p.13)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Rocker arms",
+    "value": "4 main rocker arms (A,B,C,D letter-coded) + 2 IN sub-rockers + L/R EX sub-rockers",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "E 03 refs 13-19"
+    },
+    "note": "SM93 p.8-5",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Valves / springs / retainers / cotters qty",
+    "value": "2 IN + 2 EX valves; 4 outer + 4 inner springs; 4 retainers; 8 cotters; 4 stem seals",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "E 03 refs 1,23-28"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Intake valve head diameter",
+    "value": 36.0,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KPMI",
+     "page": "product table"
+    },
+    "note": "Kibblewhite replacement valve for 'stock head'; forum measurement of an old OEM valve reported ~34 mm (unverified)",
+    "confidence": "aftermarket-spec"
+   },
+   {
+    "item": "Exhaust valve head diameter",
+    "value": 31.0,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KPMI",
+     "page": "product table"
+    },
+    "confidence": "aftermarket-spec"
+   },
+   {
+    "item": "Intake valve overall length",
+    "value": 105.79,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KPMI",
+     "page": "4.165 in"
+    },
+    "confidence": "aftermarket-spec (derived from inch)"
+   },
+   {
+    "item": "Exhaust valve overall length",
+    "value": 104.01,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KPMI",
+     "page": "4.095 in"
+    },
+    "confidence": "aftermarket-spec (derived from inch)"
+   },
+   {
+    "item": "Valve guide O.D. (standard)",
+    "value": 12.08,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KPMI",
+     "page": "0.4755 in"
+    },
+    "confidence": "aftermarket-spec (derived from inch)"
+   },
+   {
+    "item": "Valve spring installed height (kit)",
+    "value": 30.73,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "KPMI",
+     "page": "1.210 in"
+    },
+    "confidence": "aftermarket-spec (kit springs, not OEM)"
+   },
+   {
+    "item": "Cylinder head bolts",
+    "value": "6 x 9 mm flange bolts (3 x 9x83, 3 x 9x110) + 2 cap nuts 6 mm + 3 flange socket bolts (2 x 90080-MG8-000 ref 9, 1 x 90097-MY6-880 ref 10)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "E 02 refs 7-11"
+    },
+    "note": "SM93 p.1-14: cylinder head bolt 9 mm x6 36 N-m",
+    "correction": "verify-xr650l 2026-12-16: was \"2 socket bolts\"; parts list E02 ref 9 qty 2 + ref 10 qty 1 = 3",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - checked against CMS98 E02 refs 7-11"
+   }
+  ],
+  "cylinder_piston": [
+   {
+    "item": "Bore x stroke",
+    "value": "100 x 82",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Displacement",
+    "value": 644,
+    "unit": "cm3",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Compression ratio",
+    "value": "8.3:1",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Cylinder I.D.",
+    "value": "100.000-100.010",
+    "unit": "mm",
+    "standard": "100.000-100.010",
+    "service_limit": 100.12,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Cylinder out of round",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.05,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Cylinder taper",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.05,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Cylinder warpage",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Piston mark",
+    "value": "IN mark toward intake side",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Piston O.D.",
+    "value": "99.960-99.980",
+    "unit": "mm",
+    "standard": "99.960-99.980",
+    "service_limit": 99.85,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Piston O.D. measuring point",
+    "value": 25,
+    "unit": "mm from bottom of skirt",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Piston pin hole I.D.",
+    "value": "24.002-24.008",
+    "unit": "mm",
+    "standard": "24.002-24.008",
+    "service_limit": 24.03,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Cylinder-to-piston clearance",
+    "value": "0.020-0.050",
+    "unit": "mm",
+    "standard": "0.020-0.050",
+    "service_limit": 0.12,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Piston pin O.D.",
+    "value": "23.992-23.996",
+    "unit": "mm",
+    "standard": "23.992-23.996",
+    "service_limit": 23.96,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Piston-to-pin clearance",
+    "value": "0.006-0.016",
+    "unit": "mm",
+    "standard": "0.006-0.016",
+    "service_limit": 0.07,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Connecting rod-to-piston pin clearance",
+    "value": "0.024-0.049",
+    "unit": "mm",
+    "standard": "0.024-0.049",
+    "service_limit": "24.07 (as printed; this is the small-end ID limit)",
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Top ring-to-groove clearance",
+    "value": "0.015-0.045",
+    "unit": "mm",
+    "standard": "0.015-0.045",
+    "service_limit": 0.12,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Second ring-to-groove clearance",
+    "value": "0.015-0.045",
+    "unit": "mm",
+    "standard": "0.015-0.045",
+    "service_limit": 0.12,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Top ring end gap",
+    "value": "0.20-0.40",
+    "unit": "mm",
+    "standard": "0.20-0.40",
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Second ring end gap",
+    "value": "0.35-0.55",
+    "unit": "mm",
+    "standard": "0.35-0.55",
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Oil ring side rail end gap",
+    "value": "0.2-0.7",
+    "unit": "mm",
+    "standard": "0.2-0.7",
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Oversize pistons available",
+    "value": "0.25, 0.50",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "E 14 ref 4"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Cylinder fasteners",
+    "value": "2 x 10x66 + 2 x 10x11x (flange) bolts with 10 mm washers; 2 x 6x32 flange bolts; 2 dowels 12x20",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "E 05"
+    },
+    "note": "SM93 p.1-14: cylinder bolt 10 mm x4 50 N-m; p.9-3: cylinder bolt 8 mm head x2, 12 mm head x4",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   }
+  ],
+  "crankshaft_conrod": [
+   {
+    "item": "Crankshaft type",
+    "value": "Assembled (pressed) type, 2 main journals (ball bearings)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Connecting rod small end I.D.",
+    "value": "24.020-24.041",
+    "unit": "mm",
+    "standard": "24.020-24.041",
+    "service_limit": 24.07,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Big end side clearance",
+    "value": "0.050-0.450",
+    "unit": "mm",
+    "standard": "0.050-0.450",
+    "service_limit": 0.6,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Big end radial clearance",
+    "value": "0.006-0.018",
+    "unit": "mm",
+    "standard": "0.006-0.018",
+    "service_limit": 0.05,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Crankshaft runout (6 mm from ends)",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-8 (pdf p.14)"
+    }
+   },
+   {
+    "item": "Balancer",
+    "value": "single gear-driven balancer shaft with scissor (outer/inner driven gear + spring)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "10-12 (pdf p.115)"
+    }
+   },
+   {
+    "item": "Main bearings",
+    "value": "2 radial ball bearings (91001-MN9-003, 91002-MN9-003)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "E 14 refs 8,9"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   }
+  ],
+  "clutch": [
+   {
+    "item": "Clutch type",
+    "value": "Wet multi-plate, cable operated",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Clutch lever free play",
+    "value": "10-20",
+    "unit": "mm",
+    "standard": "10-20",
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-10 (pdf p.16)"
+    }
+   },
+   {
+    "item": "Clutch outer I.D.",
+    "value": "27.000-27.021",
+    "unit": "mm",
+    "standard": "27.000-27.021",
+    "service_limit": 27.05,
+    "source": {
+     "doc": "SM93",
+     "page": "1-10 (pdf p.16)"
+    }
+   },
+   {
+    "item": "Clutch outer guide O.D.",
+    "value": "26.959-26.980",
+    "unit": "mm",
+    "standard": "26.959-26.980",
+    "service_limit": 26.91,
+    "source": {
+     "doc": "SM93",
+     "page": "1-10 (pdf p.16)"
+    }
+   },
+   {
+    "item": "Clutch outer guide I.D.",
+    "value": "21.990-22.040",
+    "unit": "mm",
+    "standard": "21.990-22.040",
+    "service_limit": 22.05,
+    "source": {
+     "doc": "SM93",
+     "page": "1-10 (pdf p.16)"
+    }
+   },
+   {
+    "item": "Mainshaft O.D. at clutch outer guide",
+    "value": "21.967-21.980",
+    "unit": "mm",
+    "standard": "21.967-21.980",
+    "service_limit": 21.93,
+    "source": {
+     "doc": "SM93",
+     "page": "1-10 (pdf p.16)"
+    }
+   },
+   {
+    "item": "Clutch spring free length",
+    "value": 44.7,
+    "unit": "mm",
+    "standard": 44.7,
+    "service_limit": 43.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-10 (pdf p.16)"
+    }
+   },
+   {
+    "item": "Clutch disc (friction) thickness",
+    "value": "2.92-3.08",
+    "unit": "mm",
+    "standard": "2.92-3.08",
+    "service_limit": 2.6,
+    "source": {
+     "doc": "SM93",
+     "page": "1-10 (pdf p.16)"
+    }
+   },
+   {
+    "item": "Clutch plate warpage",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.15,
+    "source": {
+     "doc": "SM93",
+     "page": "1-10 (pdf p.16)"
+    }
+   },
+   {
+    "item": "Number of friction discs",
+    "value": 7,
+    "unit": "pcs",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "E 07 ref 6"
+    },
+    "note": "SM93 p.7-5 removal table",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Number of steel plates",
+    "value": 6,
+    "unit": "pcs",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "E 07 ref 7"
+    },
+    "note": "SM93 p.7-5 lists 6",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Number of clutch springs",
+    "value": 4,
+    "unit": "pcs",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "E 07 ref 9"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Primary reduction",
+    "value": "2.029 (69/34)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Clutch lock nut / primary drive gear nut thread",
+    "value": 18,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   }
+  ],
+  "transmission": [
+   {
+    "item": "Transmission",
+    "value": "5-speed constant mesh, 1-N-2-3-4-5 left foot",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Gear ratio 1st",
+    "value": "2.666 (32/12)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Gear ratio 2nd",
+    "value": "1.647 (28/17)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Gear ratio 3rd",
+    "value": "1.250 (25/20)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Gear ratio 4th",
+    "value": "1.000 (23/23)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Gear ratio 5th",
+    "value": "0.840 (21/25)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Final reduction",
+    "value": "3.000 (45/15)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Tooth counts (from disassembly tables)",
+    "value": "Mainshaft: M1 12T (integral), M2 16T as printed, M3 20T, M4 23T, M5 25T; Countershaft: C1 32T, C2 28T, C3 25T, C4 23T, C5 21T",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "10-9, 10-11 (pdf p.112, 114)"
+    },
+    "note": "M2 printed 16T but ratio 28/17 on p.1-5 => M2 = 17T; treat 16T as misprint"
+   },
+   {
+    "item": "Gear I.D. M4",
+    "value": "28.020-28.041",
+    "unit": "mm",
+    "standard": "28.020-28.041",
+    "service_limit": 28.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear bushing O.D. M4",
+    "value": "27.978-28.000",
+    "unit": "mm",
+    "standard": "27.978-28.000",
+    "service_limit": 27.93,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear bushing I.D. M4",
+    "value": "25.020-25.041",
+    "unit": "mm",
+    "standard": "25.020-25.041",
+    "service_limit": 25.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear I.D. M5",
+    "value": "28.000-28.021",
+    "unit": "mm",
+    "standard": "28.000-28.021",
+    "service_limit": 28.08,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear bushing O.D. M5",
+    "value": "27.949-27.980",
+    "unit": "mm",
+    "standard": "27.949-27.980",
+    "service_limit": 27.9,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear I.D. C1",
+    "value": "25.020-25.041",
+    "unit": "mm",
+    "standard": "25.020-25.041",
+    "service_limit": 25.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear bushing O.D. C1",
+    "value": "24.984-25.005",
+    "unit": "mm",
+    "standard": "24.984-25.005",
+    "service_limit": 24.93,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear bushing I.D. C1",
+    "value": "20.020-20.041",
+    "unit": "mm",
+    "standard": "20.020-20.041",
+    "service_limit": "20.01 (as printed; likely 20.10)",
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear I.D. C2",
+    "value": "28.020-28.041",
+    "unit": "mm",
+    "standard": "28.020-28.041",
+    "service_limit": 28.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear bushing O.D. C2",
+    "value": "27.979-28.000",
+    "unit": "mm",
+    "standard": "27.979-28.000",
+    "service_limit": 27.93,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear bushing I.D. C2",
+    "value": "25.020-25.041",
+    "unit": "mm",
+    "standard": "25.020-25.041",
+    "service_limit": 25.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear I.D. C3",
+    "value": "28.020-28.041",
+    "unit": "mm",
+    "standard": "28.020-28.041",
+    "service_limit": 28.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear bushing O.D. C3",
+    "value": "27.979-28.000",
+    "unit": "mm",
+    "standard": "27.979-28.000",
+    "service_limit": 27.93,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear bushing I.D. C3",
+    "value": "25.020-25.041",
+    "unit": "mm",
+    "standard": "25.020-25.041",
+    "service_limit": 25.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear-to-bushing clearance M5",
+    "value": "0.020-0.072",
+    "unit": "mm",
+    "standard": "0.020-0.072",
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear-to-bushing clearance C1",
+    "value": "0.015-0.057",
+    "unit": "mm",
+    "standard": "0.015-0.057",
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Gear-to-bushing clearance M4, C2",
+    "value": "0.020-0.062",
+    "unit": "mm",
+    "standard": "0.020-0.062",
+    "service_limit": 0.11,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Mainshaft O.D. at M4",
+    "value": "24.972-24.993",
+    "unit": "mm",
+    "standard": "24.972-24.993",
+    "service_limit": 24.92,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Countershaft O.D. at C1",
+    "value": "19.980-19.993",
+    "unit": "mm",
+    "standard": "19.980-19.993",
+    "service_limit": 19.94,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Countershaft O.D. at C2",
+    "value": "24.972-24.993",
+    "unit": "mm",
+    "standard": "24.972-24.993",
+    "service_limit": 24.92,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Countershaft O.D. at C3",
+    "value": "24.959-24.980",
+    "unit": "mm",
+    "standard": "24.959-24.980",
+    "service_limit": 24.92,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Bushing-to-shaft clearance C1",
+    "value": "0.027-0.061",
+    "unit": "mm",
+    "standard": "0.027-0.061",
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Bushing-to-shaft clearance M4, C2, C3",
+    "value": "0.027-0.069",
+    "unit": "mm",
+    "standard": "0.027-0.069",
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Shift fork claw thickness L/C/R",
+    "value": "4.930-5.000",
+    "unit": "mm",
+    "standard": "4.930-5.000",
+    "service_limit": 4.5,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Shift fork I.D. L/R",
+    "value": "14.000-14.018",
+    "unit": "mm",
+    "standard": "14.000-14.018",
+    "service_limit": 14.05,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Shift fork I.D. C",
+    "value": "14.000-14.015",
+    "unit": "mm",
+    "standard": "14.000-14.015",
+    "service_limit": 14.05,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Shift fork shaft O.D.",
+    "value": "13.966-13.984",
+    "unit": "mm",
+    "standard": "13.966-13.984",
+    "service_limit": 13.9,
+    "source": {
+     "doc": "SM93",
+     "page": "1-9 (pdf p.15)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-015.png"
+   },
+   {
+    "item": "Drive sprocket / driven sprocket",
+    "value": "15T / 45T",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM18",
+     "page": "116"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/xr650l-om-2018-31MGW660.txt spec pages"
+   },
+   {
+    "item": "Countershaft oil seal (sprocket side)",
+    "value": "25x45x7",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "E 16 ref 30"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   }
+  ],
+  "starter": [
+   {
+    "item": "Starting system",
+    "value": "Electric starter with one-way clutch (no kickstarter on XR650L)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Starter driven gear O.D.",
+    "value": "57.755-57.768",
+    "unit": "mm",
+    "standard": "57.755-57.768",
+    "service_limit": 57.66,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Starter clutch outer I.D.",
+    "value": "74.414-74.440",
+    "unit": "mm",
+    "standard": "74.414-74.440",
+    "service_limit": 74.46,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Starter brush spring tension",
+    "value": "920 +/- 140",
+    "unit": "g",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Starter brush length",
+    "value": 12.5,
+    "unit": "mm",
+    "standard": 12.5,
+    "service_limit": 6.5,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   }
+  ],
+  "wheels_tires": [
+   {
+    "item": "Front tyre",
+    "value": "3.00-21 51S tube type (Dunlop K850 1993; K850 / Bridgestone TW301 2018+)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "OM18 p.116",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Rear tyre",
+    "value": "4.60-18 63S tube type (Dunlop K850; Bridgestone TW52 2018+)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Cold tyre pressure F/R",
+    "value": 150,
+    "unit": "kPa",
+    "standard": 150,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Minimum tread depth F/R",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 3.0,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Axle runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.2,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Rim runout radial/axial",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 2.0,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Front hub-to-rim distance (offset)",
+    "value": 20.25,
+    "unit": "mm",
+    "standard": 20.25,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Rear hub-to-rim distance (offset)",
+    "value": 19.0,
+    "unit": "mm",
+    "standard": 19.0,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Drive chain slack",
+    "value": "35-45",
+    "unit": "mm",
+    "standard": "35-45",
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Drive chain",
+    "value": "DID 520V8 or RK 520MOZ6, 110 links",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Front wheel bearings",
+    "value": "6003 x2 (as printed in SM)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "11-7 (pdf p.124)"
+    },
+    "note": "CMS98 F 10 ref 21: 91065-KA3-832 x2",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-013.png"
+   },
+   {
+    "item": "Rear wheel bearings",
+    "value": "6203 + 6303 (Honda 96140-62030-10 / 96140-63030-10)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "F 13 refs 28,29"
+    },
+    "confidence": "derived (Honda 96140 code = bearing designation)",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Spokes front",
+    "value": "32 (spoke set x32)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "F 10 ref 6"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Spokes rear",
+    "value": "32 (16 A + 16 B)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "F 13 refs 9,10"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Rear sprocket bolts",
+    "value": "6 bolts + 6 U-nuts 10 mm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "F 13 refs 22,23"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Front rim size",
+    "value": "21 x 1.60",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "EBAY-RIM",
+     "page": null
+    },
+    "confidence": "aftermarket-spec (low)"
+   },
+   {
+    "item": "Rear rim size",
+    "value": "18 x 2.15",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "EBAY-RIM",
+     "page": null
+    },
+    "confidence": "aftermarket-spec (low)"
+   },
+   {
+    "item": "Front/rear axle thread",
+    "value": 16,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15 (pdf p.21)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-021.png"
+   }
+  ],
+  "brakes": [
+   {
+    "item": "Brake type front/rear",
+    "value": "Hydraulic single disc front (twin-piston caliper) / hydraulic single disc rear (single-piston)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "note": "piston counts: CMS98 F 09 (x2), F 12 (x1)",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Front disc diameter",
+    "value": 256,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN17",
+     "page": "spec table"
+    },
+    "confidence": "oem-brochure",
+    "verifierNote": "verify-xr650l 2026-12-16: confirmed in text/hondanews-2017/2020/2021/2024 (256 mm / 220 mm); front also confirmed by WRS HO03FI listing (256/144/4 mm, 4 holes 10.5 mm on 166 mm)",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/hondanews-*.txt"
+   },
+   {
+    "item": "Rear disc diameter",
+    "value": 220,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN17",
+     "page": "spec table"
+    },
+    "confidence": "oem-brochure",
+    "verifierNote": "verify-xr650l 2026-12-16: confirmed in text/hondanews-2017/2020/2021/2024 (256 mm / 220 mm); front also confirmed by WRS HO03FI listing (256/144/4 mm, 4 holes 10.5 mm on 166 mm)",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - compared with text/hondanews-*.txt"
+   },
+   {
+    "item": "Front disc thickness",
+    "value": 4.0,
+    "unit": "mm",
+    "standard": 4.0,
+    "service_limit": 3.5,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Front disc runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.3,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Front master cylinder I.D.",
+    "value": "12.700-12.743",
+    "unit": "mm",
+    "standard": "12.700-12.743",
+    "service_limit": 12.75,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Front master piston O.D.",
+    "value": "12.657-12.684",
+    "unit": "mm",
+    "standard": "12.657-12.684",
+    "service_limit": 12.64,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Front caliper cylinder I.D.",
+    "value": "27.000-27.050",
+    "unit": "mm",
+    "standard": "27.000-27.050",
+    "service_limit": 27.06,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Front caliper piston O.D.",
+    "value": "26.900-26.950",
+    "unit": "mm",
+    "standard": "26.900-26.950",
+    "service_limit": 26.85,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Rear disc thickness",
+    "value": 5.0,
+    "unit": "mm",
+    "standard": 5.0,
+    "service_limit": 4.0,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Rear disc runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.4,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Rear master cylinder I.D.",
+    "value": "12.700-12.743",
+    "unit": "mm",
+    "standard": "12.700-12.743",
+    "service_limit": 12.76,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Rear master piston O.D.",
+    "value": "12.657-12.684",
+    "unit": "mm",
+    "standard": "12.657-12.684",
+    "service_limit": 12.63,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Rear caliper cylinder I.D.",
+    "value": "27.000-27.050",
+    "unit": "mm",
+    "standard": "27.000-27.050",
+    "service_limit": 27.06,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Rear caliper piston O.D.",
+    "value": "26.935-26.968",
+    "unit": "mm",
+    "standard": "26.935-26.968",
+    "service_limit": 26.91,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Brake fluid",
+    "value": "DOT 4",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Rear master cylinder push rod length (joint centre to mounting)",
+    "value": 71,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "13-8 (pdf p.160)"
+    },
+    "note": "dimension shown on rear master cylinder exploded view",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value found in OCR text/xr650l-sm-1993-ocr.txt"
+   }
+  ],
+  "front_suspension": [
+   {
+    "item": "Fork type",
+    "value": "Air-assist telescopic, leading axle, Showa cartridge (16-pos compression adj. per HN08)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Fork inner tube diameter",
+    "value": 43.0,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Front wheel travel",
+    "value": 295,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Fork spring free length",
+    "value": 576.0,
+    "unit": "mm",
+    "standard": 576.0,
+    "service_limit": 570,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Fork spring direction",
+    "value": "tapered end facing down",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Fork tube runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.2,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Fork oil",
+    "value": "Honda Fork Fluid",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Fork oil level",
+    "value": 145,
+    "unit": "mm",
+    "standard": 145,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Fork oil capacity per leg",
+    "value": 564,
+    "unit": "cm3",
+    "standard": 564,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Fork air pressure",
+    "value": 0,
+    "unit": "kPa",
+    "standard": 0,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Steering bearing preload",
+    "value": "1.1-1.6",
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Steering head bearings",
+    "value": "Tapered roller bearings",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Fork cap bolt thread",
+    "value": 39,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15 (pdf p.21)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Steering stem nut thread",
+    "value": 24,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15 (pdf p.21)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Steering bearing adjustment nut thread",
+    "value": 26,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15 (pdf p.21)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Fork O-ring (cap)",
+    "value": "35.2x2.4",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "F 08 ref 39"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   }
+  ],
+  "rear_suspension": [
+   {
+    "item": "Rear suspension",
+    "value": "Pro-Link, single shock, reservoir type",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Rear wheel travel",
+    "value": 280,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-4 (pdf p.10)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-010.png"
+   },
+   {
+    "item": "Shock spring free length",
+    "value": 225.3,
+    "unit": "mm",
+    "standard": 225.3,
+    "service_limit": 223.1,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Shock spring installed length (standard)",
+    "value": 200.3,
+    "unit": "mm",
+    "standard": 200.3,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Shock spring installed length adjustable range",
+    "value": "195-205",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Damper gas pressure",
+    "value": 1471,
+    "unit": "kPa",
+    "standard": 1471,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "note": "nitrogen",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Damper rod compressed force at 10 mm",
+    "value": 25.5,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-11 (pdf p.17)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-017.png"
+   },
+   {
+    "item": "Shock spring adjuster lock nut thread",
+    "value": 56,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-16 (pdf p.22)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-022.png"
+   },
+   {
+    "item": "Swingarm pivot bolt thread",
+    "value": 14,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "F 22 ref 24 (U-nut 14 mm)"
+    },
+    "note": "SM93 p.1-16 lists swingarm pivot nut as 10 mm thread - conflicts with fiche 14 mm U-nut; verify",
+    "verifierNote": "verify-xr650l 2026-12-16: SM93 p.1-16 prints 10 mm (confirmed on page image). Treated as a misprint: parts list F22 ref 24/25 NUT,U,14MM 90305-GE8-003 and the 90 N-m torque (std 10 mm flange = 40 N-m) both point to a 14 mm pivot bolt. Model 14 mm.",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Shock arm bolt (swingarm side) thread",
+    "value": 12,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-16 (pdf p.22)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-022.png"
+   },
+   {
+    "item": "Swingarm pivot bearings",
+    "value": "2 needle bearings + 2 pivot thrust bushings",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "CMS98",
+     "page": "F 22 refs 8,27"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - ref/part no./qty compared with fiche/cmsnl-xr650l-1998-usa-partslist.json (F13,F06,F22 also re-fetched live)"
+   },
+   {
+    "item": "Linkage bearings",
+    "value": "shock link: 4 needle bearings; shock arm: 2 needle bearings + 1 spherical bearing",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "12-13 (pdf p.145)"
+    }
+   }
+  ],
+  "electrical": [
+   {
+    "item": "Ignition",
+    "value": "CDI with side-stand inhibitor and ignition cut-out",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Alternator",
+    "value": "3-phase, 186 W / 5000 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-5 (pdf p.11)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with OCR text/xr650l-sm-1993-ocr.txt (p.1-5 general cont.)"
+   },
+   {
+    "item": "Alternator charging coil resistance",
+    "value": "0.2-1.2",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Regulator/rectifier",
+    "value": "SCR shorted 3-phase full-wave; 14.7-15.5 V / 13 A at 5000 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Battery",
+    "value": "12 V 8 Ah (YTX9-BS on 2018+)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "note": "OM18 p.115",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Battery voltage fully charged",
+    "value": "13.0-13.2",
+    "unit": "V",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-12 (pdf p.18)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-018.png"
+   },
+   {
+    "item": "Spark plug standard",
+    "value": "NGK DPR8EA-9 / ND X24EPR-U9",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Spark plug gap",
+    "value": "0.8-0.9",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Ignition timing F mark",
+    "value": "8 deg BTDC at 1300 rpm; full advance 28 deg BTDC at 4000 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Ignition coil primary resistance",
+    "value": "0.19-0.23",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Ignition coil secondary with cap",
+    "value": "6.5-9.7",
+    "unit": "kohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Pulse generator resistance",
+    "value": "423-517",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Main fuse / other fuses",
+    "value": "20 A / 10 A x3",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Headlight",
+    "value": "12 V 60/55 W (halogen)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Tail/brake light",
+    "value": "12 V 3/32 cp (1993) ; 12 V 27/8 W (2018+)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    },
+    "note": "OM18 p.117"
+   },
+   {
+    "item": "Turn signals",
+    "value": "12 V 32 cp x4 (1993); 12 V 23 W x4 (2018+)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Instrument / indicator lamps",
+    "value": "instrument 12V 2cp; high beam 1cp; turn 2cp; neutral 2cp; side-stand 1cp",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-13 (pdf p.19)"
+    }
+   },
+   {
+    "item": "Wiring diagram",
+    "value": "Section 18 (diagram code 0030Z-MY6-6700)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "18-1 (pdf p.201)"
+    }
+   }
+  ],
+  "torque_values": [
+   {
+    "item": "Standard: 5 mm hex bolt/nut",
+    "value": 5,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   },
+   {
+    "item": "Standard: 6 mm hex bolt/nut",
+    "value": 10,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   },
+   {
+    "item": "Standard: 8 mm hex bolt/nut",
+    "value": 22,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   },
+   {
+    "item": "Standard: 10 mm hex bolt/nut",
+    "value": 35,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   },
+   {
+    "item": "Standard: 12 mm hex bolt/nut",
+    "value": 55,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   },
+   {
+    "item": "Standard: 5 mm screw",
+    "value": 4,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   },
+   {
+    "item": "Standard: 6 mm screw",
+    "value": 9,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   },
+   {
+    "item": "Standard: 6 mm flange bolt (8 mm head)",
+    "value": 9,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   },
+   {
+    "item": "Standard: 6 mm flange bolt (10 mm head) and nut",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   },
+   {
+    "item": "Standard: 8 mm flange bolt/nut",
+    "value": 27,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   },
+   {
+    "item": "Standard: 10 mm flange bolt/nut",
+    "value": 40,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14 (pdf p.20)"
+    },
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png"
+   },
+   {
+    "item": "Engine: Crankcase drain plug",
+    "value": 25,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 12 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Oil filter cover bolt",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 3; thread dia 6 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Down tube (frame) drain plug",
+    "value": 25,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 12 mm; OM02: 34 N-m; OM18/OM21: 39 N-m",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Oil strainer nut",
+    "value": 55,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 27 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Oil outlet pipe flare nut",
+    "value": 40,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 16 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Oil outlet joint hose flare nut",
+    "value": 40,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 18 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Oil inlet hose flare nut",
+    "value": 40,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 14 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Spark plug",
+    "value": 17,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 12 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Cylinder head cover bolt (8 mm)",
+    "value": 23,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 8 mm; Note 10 UBS bolt",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Cylinder head cover bolt (6 mm)",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 6 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Cylinder head cover bolt (6 mm small head)",
+    "value": 10,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 11; thread dia 6 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Rocker arm shaft",
+    "value": 27,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 2; thread dia 14 mm; locking agent",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Sub-rocker arm shaft IN",
+    "value": 27,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 2; thread dia 14 mm; locking agent",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Sub-rocker arm shaft EX",
+    "value": 23,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 2; thread dia 12 mm; locking agent",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Valve adjusting screw lock nut",
+    "value": 25,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 4; thread dia 8 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Cam sprocket bolt",
+    "value": 20,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 2; thread dia 7 mm; locking agent",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Cylinder head bolt",
+    "value": 36,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 6; thread dia 9 mm; oil threads",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Oil pass pipe stay bolt",
+    "value": 18,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 8 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Cylinder bolt",
+    "value": 50,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 4; thread dia 10 mm; oil threads",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Right crankcase cover bolt/nut",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 11; thread dia 6 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Clutch lock nut",
+    "value": 120,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 18 mm; stake, oil",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Primary drive gear nut",
+    "value": 110,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 18 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Gearshift cam bolt",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 6 mm; locking agent",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Stopper arm bolt",
+    "value": 25,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 8 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Gearshift pedal pinch bolt",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 6 mm; ALOC bolt, do not reuse",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Neutral switch",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia None mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Crankcase bolt",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 11; thread dia 6 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Center shift fork bolt",
+    "value": 15,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 7 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Mainshaft ball bearing stopper plate bolt",
+    "value": 25,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 8 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Left crankcase cover bolt",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 7; thread dia 6 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Flywheel bolt",
+    "value": 125,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 1; thread dia 12 mm; oil",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Starter one-way clutch torx bolt",
+    "value": 30,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 6; thread dia 8 mm; locking agent",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Engine: Starter gear cover",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-14/1-15 (pdf p.20-21)"
+    },
+    "note": "qty 5; thread dia 6 mm",
+    "verified": true,
+    "verifiedBy": "verify-xr650l 2026-12-16 - value compared with page image pages/sm1993-p-020.png, pages/sm1993-p-021.png"
+   },
+   {
+    "item": "Frame: Side stand pivot bolt",
+    "value": 10,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 10 mm"
+   },
+   {
+    "item": "Frame: Side stand pivot nut",
+    "value": 40,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 10 mm; U-nut"
+   },
+   {
+    "item": "Frame: Footpeg bracket (right) bolt",
+    "value": 65,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 10 mm; ALOC"
+   },
+   {
+    "item": "Frame: Footpeg bracket (right) nut",
+    "value": 65,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 10 mm; U-nut"
+   },
+   {
+    "item": "Frame: Muffler band bolt",
+    "value": 20,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Muffler mounting bolt front",
+    "value": 35,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Muffler mounting bolt rear",
+    "value": 35,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Exhaust pipe joint nut",
+    "value": 17,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 4; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Exhaust pipe protector bolt",
+    "value": 18,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 6 mm"
+   },
+   {
+    "item": "Frame: Fuel valve lock nut",
+    "value": 27,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 18 mm"
+   },
+   {
+    "item": "Frame: Engine hanger bracket 8 mm",
+    "value": 27,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 6; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Engine hanger bracket 10 mm",
+    "value": 50,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 5; thread dia 10 mm"
+   },
+   {
+    "item": "Frame: By-starter lever pivot bolt",
+    "value": 9,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 6 mm"
+   },
+   {
+    "item": "Frame: Handlebar upper holder bolt",
+    "value": 27,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 4; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Steering stem nut",
+    "value": 118,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 24 mm"
+   },
+   {
+    "item": "Frame: Steering bearing adjustment nut",
+    "value": 1.0,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 26 mm"
+   },
+   {
+    "item": "Frame: Fork top bridge pinch",
+    "value": 28,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 4; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Fork bottom bridge pinch",
+    "value": 33,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Fork bottom bolt",
+    "value": 35,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 14 mm; locking agent"
+   },
+   {
+    "item": "Frame: Fork cap bolt",
+    "value": 23,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 39 mm"
+   },
+   {
+    "item": "Frame: Fork damper lock nut",
+    "value": 20,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 10 mm"
+   },
+   {
+    "item": "Frame: Fork bottom piece retainer",
+    "value": 4.5,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 22 mm"
+   },
+   {
+    "item": "Frame: Front axle",
+    "value": 87,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 16 mm; OM18: 85 N-m"
+   },
+   {
+    "item": "Frame: Front axle holder nut",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 4; thread dia 6 mm; U-nut"
+   },
+   {
+    "item": "Frame: Rear axle nut",
+    "value": 90,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 16 mm; U-nut; OM02/OM18: 88 N-m"
+   },
+   {
+    "item": "Frame: Driven sprocket mounting nut",
+    "value": 64,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 6; thread dia 10 mm; U-nut"
+   },
+   {
+    "item": "Frame: Front hub cover",
+    "value": 1.5,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 4; thread dia 4 mm; locking agent"
+   },
+   {
+    "item": "Frame: Swingarm pivot nut",
+    "value": 90,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 10 mm; thread as printed 10 mm; fiche shows 14 mm U-nut",
+    "verifierNote": "verify-xr650l 2026-12-16: SM93 p.1-16 prints 10 mm (confirmed on page image). Treated as a misprint: parts list F22 ref 24/25 NUT,U,14MM 90305-GE8-003 and the 90 N-m torque (std 10 mm flange = 40 N-m) both point to a 14 mm pivot bolt. Model 14 mm."
+   },
+   {
+    "item": "Frame: Shock absorber upper mounting bolt",
+    "value": 45,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 10 mm; U-nut"
+   },
+   {
+    "item": "Frame: Shock absorber lower mounting bolt",
+    "value": 35,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 10 mm"
+   },
+   {
+    "item": "Frame: Shock spring adjuster lock nut",
+    "value": 90,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 56 mm"
+   },
+   {
+    "item": "Frame: Shock arm bolt (swingarm side)",
+    "value": 70,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 12 mm"
+   },
+   {
+    "item": "Frame: Shock link frame side",
+    "value": 55,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 10 mm"
+   },
+   {
+    "item": "Frame: Shock link shock-arm side",
+    "value": 45,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 10 mm"
+   },
+   {
+    "item": "Frame: Front caliper bracket mounting bolt",
+    "value": 31,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Brake hose oil bolt",
+    "value": 35,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 4; thread dia 10 mm"
+   },
+   {
+    "item": "Frame: Caliper pin bolt flange (front)",
+    "value": 23,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Caliper pin bolt socket (rear)",
+    "value": 28,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 1; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Caliper pin bolt inside hex",
+    "value": 13,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Brake pad pin",
+    "value": 18,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 10 mm"
+   },
+   {
+    "item": "Frame: Brake pad pin plug",
+    "value": 3,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 10 mm"
+   },
+   {
+    "item": "Frame: Caliper bleed valve",
+    "value": 6,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 8 mm"
+   },
+   {
+    "item": "Frame: Brake disc bolt front",
+    "value": 37,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 4; thread dia 8 mm; ALOC"
+   },
+   {
+    "item": "Frame: Brake disc bolt rear",
+    "value": 42,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 4; thread dia 8 mm; ALOC"
+   },
+   {
+    "item": "Frame: Brake lever pivot nut/bolt",
+    "value": 6,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 6 mm"
+   },
+   {
+    "item": "Frame: Front master cylinder holder bolt",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 6 mm"
+   },
+   {
+    "item": "Frame: Front reservoir cap screw",
+    "value": 1.5,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 4 mm"
+   },
+   {
+    "item": "Frame: Rear master cylinder mounting bolt",
+    "value": 15,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 6 mm"
+   },
+   {
+    "item": "Frame: Rear brake disc cover bolt",
+    "value": 12,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 6 mm"
+   },
+   {
+    "item": "Frame: Rear brake hose guide screw",
+    "value": 4,
+    "unit": "N-m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM93",
+     "page": "1-15/1-16 (pdf p.21-22)"
+    },
+    "note": "qty 2; thread dia 5 mm"
+   }
+  ],
+  "model_year_changes": [
+   {
+    "item": "Overall length",
+    "value": "2185 mm (1993 SM) -> 2190 mm (2002/2018/2021 OM)",
+    "source": {
+     "doc": "SM93/OM02/OM18",
+     "page": "1-4 / 175 / 115"
+    }
+   },
+   {
+    "item": "Rake/trail",
+    "value": "63deg35' (from horizontal; = 26.4deg rake) / 97 mm (1993) -> 27deg / 102 mm (2002+)",
+    "source": {
+     "doc": "SM93/OM02/OM18",
+     "page": "1-4 / 179 / 115"
+    }
+   },
+   {
+    "item": "Seat height",
+    "value": "950 mm (1993 SM) -> 37.0 in = 940 mm (2008+ press)",
+    "source": {
+     "doc": "SM93/HN08/HN24",
+     "page": "1-4"
+    }
+   },
+   {
+    "item": "Frame (down tube) drain bolt torque",
+    "value": "25 N-m (1993) -> 34 N-m (2002) -> 39 N-m (2018/2021)",
+    "source": {
+     "doc": "SM93/OM02/OM18",
+     "page": "1-14 / 181 / 117"
+    }
+   },
+   {
+    "item": "Bulbs",
+    "value": "tail 3/32 cp & turn 32 cp (1993/2002) -> 27/8 W & 23 W (2018+)",
+    "source": {
+     "doc": "SM93/OM18",
+     "page": "1-13 / 117"
+    }
+   },
+   {
+    "item": "Tyres",
+    "value": "Dunlop K850 F/R (1993) -> K850 or Bridgestone TW301/TW52 (2018+)",
+    "source": {
+     "doc": "SM93/OM18",
+     "page": "1-4 / 116"
+    }
+   },
+   {
+    "item": "Battery",
+    "value": "12V-8Ah (1993) -> YTX9-BS 12V-8Ah (2018+)",
+    "source": {
+     "doc": "SM93/OM18",
+     "page": "1-12 / 115"
+    }
+   },
+   {
+    "item": "Colour",
+    "value": "white/red '93-'00 per colour tables; Red 2008-2021 press; White 2024 press",
+    "source": {
+     "doc": "CMS98/HN08/HN24",
+     "page": "COLOR1-8"
+    }
+   },
+   {
+    "item": "Carburetor main jet",
+    "value": "#155 early frames -> #152 after PM-000958 (49st) / PM-000078 (Calif.)",
+    "source": {
+     "doc": "SM93",
+     "page": "1-6"
+    }
+   }
+  ]
+ },
+ "verification": {
+  "by": "verify-xr650l 2026-12-16",
+  "summary": "Entries carrying \"verified\" were checked against the cited page image/text; see VERIFICATION.md. Entries without the key were not individually checked.",
+  "counts": {
+   "true": 238,
+   "false": 0
+  }
+ }
+}

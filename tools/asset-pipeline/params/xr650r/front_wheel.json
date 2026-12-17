@@ -1,0 +1,289 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "front_wheel",
+ "title": "Front wheel: rim, hub, spokes, tyre, axle (step 2)",
+ "fiche": "F-10",
+ "count": 18,
+ "params": {
+  "wheel.front.rim.size": {
+   "value": "1.60 x 21",
+   "unit": "text",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#front.wheel.rim_width",
+    "note": "bead stopper 44715-MA0-770 \"STOPPER, BEAD, 1.60\"; rim flap 1.4x21"
+   },
+   "verified": false,
+   "formula": "rim width code from the bead-stopper part name",
+   "inputs": []
+  },
+  "wheel.front.rim.width": {
+   "value": 40.64,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#front.wheel.rim_width",
+    "note": "1.60 in x 25.4"
+   },
+   "tol": 0.5,
+   "verified": false,
+   "formula": "1.60 in x 25.4",
+   "inputs": [
+    "wheel.front.rim.size"
+   ],
+   "note": "Inside bead-seat width (rim size code). Single-source (part name)."
+  },
+  "wheel.front.spokes": {
+   "value": 36,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#front.wheel.spokes",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "SPOKE SET,FR x36 (fiche F-10 ref 1); SM 1-14 lists 68 spokes total = 36 + 32. src/data/specs.js says 32 front / 36 rear: that is swapped."
+   },
+   "verified": false,
+   "partNo": "06440-KCY-670"
+  },
+  "wheel.front.spoke.marking": {
+   "value": "E10 x 249",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#front.wheel.spoke_marking",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "\"249\" = spoke length in mm (confirmed by Cross-Center 50-0217, see wheel.front.spoke.size)."
+   },
+   "verified": false,
+   "partNo": "06440-KCY-670"
+  },
+  "wheel.front.spoke.size": {
+   "value": {
+    "d": 3.6,
+    "L": 249,
+    "qty": 36,
+    "nipple": "7.0 x 20 (9G/275)"
+   },
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "CROSSCENTER-SPOKES",
+    "entry": "followup.json#front.wheel.spoke_size",
+    "verdict": "found-by-verifier (single source)",
+    "quote": "50-0217: '36 spokes of 3.6x249 mm' for hub 44635-MBN-670; OEM ref chain ends at 06440-KCY-670 (= repo partNo)"
+   },
+   "tol": 0.1,
+   "verified": true,
+   "note": "Confirms that '249' in the fiche marking 'E10 x 249' is the length in mm. d = 3.6 mm shank (nipple thread BC3.5 per SM 1-14 is the thread, not the shank)."
+  },
+  "wheel.front.spoke.nipple_thread": {
+   "value": "BC3.5",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#wheels.spoke_thread",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "wheel.front.hub_to_rim_offset": {
+   "value": 20.3,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#front.wheel.hub_to_rim",
+    "page": "1-10",
+    "note": "SM 1-10 \"wheel hub-to-rim distance\"; lacing offset of the rim centre plane from the hub reference face"
+   },
+   "tol": 0.3,
+   "verified": true
+  },
+  "wheel.front.rim.runout_limit": {
+   "value": 2.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#front.wheel.rim_runout",
+    "page": "1-10"
+   },
+   "verified": true
+  },
+  "wheel.front.bearing": {
+   "value": {
+    "designation": "6003",
+    "d": 17,
+    "D": 35,
+    "B": 10,
+    "qty": 2
+   },
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#front.wheel.bearing",
+    "note": "ISO 15 dimensions for the 6003 designation in the catalogue part name"
+   },
+   "verified": false,
+   "formula": "ISO 15 table",
+   "inputs": [],
+   "partNo": "91065-KA3-832"
+  },
+  "wheel.front.dust_seal_1": {
+   "value": {
+    "d": 40,
+    "D": 50,
+    "B": 5
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#front.wheel.dust_seal_1",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "size printed in the part name (d x D x B)"
+   },
+   "verified": false,
+   "partNo": "91258-410-013"
+  },
+  "wheel.front.dust_seal_2": {
+   "value": {
+    "d": 24,
+    "D": 37,
+    "B": 7
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#front.wheel.dust_seal_2",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel"
+   },
+   "verified": false,
+   "partNo": "91259-KS6-831"
+  },
+  "wheel.front.axle.thread": {
+   "value": 16,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#front.axle.diameter",
+    "page": "1-14",
+    "note": "SM torque table \"front axle 16 mm, 88 N.m\". Bearing bore is 17 (6003): the axle body/collar diameter at the bearings is not printed. Model a 16 mm thread and 17 mm bearing seats with collars; flagged."
+   },
+   "verified": true,
+   "partNo": "44301-MBN-670"
+  },
+  "wheel.front.axle.torque": {
+   "value": 88,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[71]",
+    "item": "Front axle",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "wheel.front.axle.holder_nut": {
+   "value": 6,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#front.axle.holder_nuts",
+    "page": "1-14",
+    "note": "4 x M6 nuts, 12 N.m (leading-axle holder caps)"
+   },
+   "verified": true,
+   "qty": 4
+  },
+  "wheel.front.speedo_drive": {
+   "value": "hub-driven gearbox 44800-MBN-671",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#front.speedo_drive",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel"
+   },
+   "verified": false,
+   "partNo": "44800-MBN-671",
+   "appliesTo": "ED/DK/U (road-equipped)"
+  },
+  "wheel.front.tyre.pressure": {
+   "value": 100,
+   "unit": "kPa",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#front.tyre.pressure_us",
+    "page": "161"
+   },
+   "verified": true,
+   "alt": [
+    {
+     "value": 175,
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#front.tyre.pressure",
+      "page": "1-10"
+     }
+    }
+   ]
+  },
+  "wheel.front.tube": {
+   "value": "2.75/3.00-21",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#front.tube",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel"
+   },
+   "verified": false,
+   "partNo": "44712-446-631"
+  },
+  "wheel.front.rim.flap": {
+   "value": "21 in (flap 1.4x21)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#front.wheel.rim_size",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel"
+   },
+   "verified": false,
+   "partNo": "44701-MN1-671"
+  }
+ },
+ "gaps": [
+  "hub flange PCD and spoke-hole layout (not published; fit to fiche F-10 and photos)",
+  "hub width / bearing spacing; disc mounting-face z",
+  "spoke head / bend geometry (shank 3.6 x 249 is aftermarket-spec)"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "bike": "xr650l",
+ "_about": "See dr650se.json. Axle hard points: params chassis.axle.rear / chassis.axle.front.",
+ "fallback": {
+  "chassis.axle.rear": {
+   "v": [
+    0,
+    0.332,
+    0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.0075,
+   "src": {
+    "doc": "research/xr650l/MODELING-SHEET.md section 3.2",
+    "note": "R_rear EST (rear OD 0.660-0.668 nominal, 0.664 used)"
+   }
+  },
+  "chassis.axle.front": {
+   "v": [
+    1.455,
+    0.344,
+    0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.0075,
+   "src": {
+    "doc": "research/xr650l/MODELING-SHEET.md section 3.2",
+    "note": "x = OEM wheelbase 1455 (SM93 p.1-4); y = R_front EST (OD 0.686-0.693, 0.688 used)"
+   }
+  }
+ },
+ "images": [
+  {
+   "id": "hondanews_2024_right",
+   "file": "research/_3d-references/ortho/xr650l_hondanews_2024_rhp_preview.jpg",
+   "view": "right",
+   "kind": "calibrated-side",
+   "primary": true,
+   "axlesPx": "scales.json",
+   "note": "R-134 era press photo (928 px preview)"
+  },
+  {
+   "id": "om2018_p16_right",
+   "file": "research/xr650l/pages/om2018-p-020_rightside_600dpi_crop.png",
+   "view": "right",
+   "kind": "om-line-art",
+   "crop": [
+    0,
+    0,
+    1800,
+    960
+   ],
+   "axlesPx": {
+    "rear": [
+     329.89,
+     660.27
+    ],
+    "front": [
+     1437.6,
+     638.32
+    ],
+    "src": "derived: tools/asset-pipeline/refs_fit.py tyre-outline circle fit (robust LSQ), run 2026-12-16",
+    "rms_px": [
+     0.42,
+     0.4
+    ]
+   },
+   "note": "OM 2018 p.16 vector line art at 600 dpi (the ILL source of MODELING-SHEET). Fit wheelbase 1107.9 px vs 1106.9 px documented in VERIFICATION.md (0.1%)."
+  }
+ ]
+}

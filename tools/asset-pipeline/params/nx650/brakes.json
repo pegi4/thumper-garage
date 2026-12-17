@@ -1,0 +1,427 @@
+{
+ "_meta": {
+  "bike": "nx650",
+  "target": "NX650 RD02 1991 M England (EU), scheme 1991-M-EU-white-blue; MW2 parts where 1990/91 differ (lead decision on errata E3)",
+  "frame": "metres for points, +X fwd, +Y up, +Z rider's right, rear axle x=0, ground y=0",
+  "generatedBy": "tools/asset-pipeline/params/nx650/build_params.py",
+  "docs": {
+   "SM88": "Honda Service Manual NX650 '88-'89 (US), enduro.team scan https://en.enduro.team/images/8/81/Honda_NX650_1988-1989_Service_Manual.pdf (research/nx650/raw/enduro-team-sm-1988/)",
+   "SM91": "Same Honda NX650 shop manual, per-section PDFs (section 11 Transmission), Wayback eikholt.net (research/nx650/raw/wayback-eikholt-sm-1991/)",
+   "OM": "Honda NX500/NX650 Owner's Manual (EU/AUS codes) https://en.enduro.team/images/9/9f/Honda_NX500-650_Owners_Manual.pdf. RE-DATED by research/nx650/FOLLOWUP.md 2026-12-16: its figures (16 L, WB 1442, H 1223, final 3.133, 5th 0.800) are identical to the (c) 1993 OM (cyclechaos), so it is the 1992+ edition, not 'c.1990-91'",
+   "OM90": "Honda NX650 Owner's Manual FR/DE/IT (c) 1990, publication 00X37-MW2-9000 (archive.org manualzilla-id-6329622) https://archive.org/details/manualzilla-id-6329622 (research/nx650/raw/followup-archive-manualzilla/6329622.pdf; OCR 6329622_djvu.txt FR spec page PDF p.91-92 = djvu lines 4842-4966, DE lines 10044-10171)",
+   "OM93": "Honda NX500/NX650 Owner's Manual EN/FR/DE (c) 1993 https://www.cyclechaos.com/images/2/2d/Honda_NX650_NX500_Owners_Manual_1993.pdf (research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf), manual pp.80-83",
+   "PIRELLI": "Pirelli Herstellerbescheinigung 16028 for ABE E 851, type RD 02: 'FELGE F/R 1.85 / 2.50' (rim sizes copied from the homologation) https://moto.permission.jfnet.de/PIRELLI/16028_MC_P.pdf (research/nx650/raw/followup-pirelli-freigabe-jfnet/16028_MC_P.pdf)",
+   "EBCF": "EBC MD6010D front disc data sheet (Brixia Moto): 'PCD 166 mm', OD 256, ID 144.2, 4 x 10.5 mm holes, 4 mm thick; NX650 1988-2000 (research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html)",
+   "EBCR": "EBC MD6013D rear disc data sheet (Brixia Moto): OD 220, ID 105.2, 'bolt hole spacing 125 mm', 4 x 10.5 mm holes, 4.5 mm; NX650 1988-1991 https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md6013d-290270.html (research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html); second source Braking HO03RI 220 x 105, 'NX650 DOMINATOR (90-91)' (research/nx650/raw/followup-braking-emoto/HO03RI.html)",
+   "SEALKIT": "Fork seal kits: All Balls 41x54 S2-AB-FDSK-27-HO46 'Honda NX650 Euro 1988-1999' (research/nx650/raw/followup-xpsa-allballs-fdsk-nx650/page.html) + SKF PRO-KITG-41S '41mm Showa, NX650 Dominator 1988-2002' (research/nx650/raw/followup-skf-storm-motor/skf-41s.html)",
+   "NXDOM": "nx650dominator.de Schraubertipps/Federbein (site author scrambler): 'nachgemessen RD02 mitte Federbeinauge - mitte Federbeinauge 345mm' http://nx650dominator.de/Schraubertipps/Federbein/ (research/nx650/raw/followup-nx650dominator-de/); restated on nx250.de/tieferlegung-nx650.html",
+   "OHLINS": "Ohlins MI HO837 (46DR, issued 990623): 'Total length 341,5 mm, Stroke 57,5 mm' https://www.mecadata.com/pdf/ohlins_w/MI_HO837.pdf (research/nx650/raw/followup-ohlins-mi/MI_HO837.pdf); fitment NX650 1988-94 + spring 150 N/mm from Teknik (research/nx650/raw/followup-teknik-ohlins/tek_ho837.html)",
+   "SHOCKAM": "aftermarket RD02 shock lengths: Bitubo H0040XZE01 343.5 (shaft 14) research/nx650/raw/followup-brixiamoto/brixia_bitubo_h0040xze01.html; YSS MZ456-345TRL-12-85 345.44 +-5 research/nx650/raw/followup-partseurope-yss/pe_13101806.html; YSS RD02 340/350 via forum.nx250.de f23 t1117",
+   "XC": "Cross-Center spoke sets 50-0375 (front 32 x 3.6x258) and 50-0024 (rear 16 x 3.6x210 + 16 x 3.6x212), nipples 7.0x20 (research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json)",
+   "PROXROD": "ProX 03.1660 rod kit c-c 132.00 mm (XR650L 93-16 / NX650 88-02 / FMX650 / SLR650, Parts Europe 0923-0241) research/xr650l/raw/followup-prox-wayback-rodkit-031660/; OEM identity: CRANK SHAFT COMP. 13000-MN9-000 (includes rod) on every NX650 1988-99 fiche and the XR650L fiche (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/E__1200.html)",
+   "OWN_ADV": "kylkim, ADVrider 'any honda dominator nx650 owners out there' p.247, 7 Dec 2017 (search extract; page HTTP 402): RD02 shock-arm eyes AB 90, BC 72, AC 42 mm; RD08 80/80/42 (research/nx650/OWNER-MEASUREMENTS.md, medium confidence)",
+   "OWN_SLEEVE": "hopper, forum.nx250.de t=1612 (15 Feb 2020): NX650 swingarm pivot sleeve length 204.6 mm measured (research/nx650/OWNER-MEASUREMENTS.md, high)",
+   "OWN_STEM": "MadMax, forum.nx250.de t=3184 (26 Oct 2024): NX650 steering stem length 226 mm, bearing seats 26 mm, bench comparison with NTV650 (high)",
+   "OWN_HDR": "scrambler, forum.nx250.de t=183 (15 Jul 2014): original 1990-95 header 'nur 28mm Durchmesser', necks to 27 mm after the head (stated, medium); Hank (17 Jun 2022, RD08): Turbokit header calipered 25 mm ID, 'half a millimetre smaller than OEM' (OEM ID ~25.5, low)",
+   "FERREA": "Ferrea F0137 36 mm intake valve listed as stock size for NX650 1988-89 / XL600R / XR600R / XR650L https://eliteracefab.com/products/ferrea-91-94-honda-cbr-600f2-36mm-head-6-57mm-stem-dia-competition-intake-valve-set-of-8 (OWNER-MEASUREMENTS.md)",
+   "FOLLOWUP": "research/nx650/FOLLOWUP.md (2026-12-16) + research/nx650/OWNER-MEASUREMENTS.md, merged into the params by merge-nx650 2026-12-16",
+   "PC88E": "Honda parts catalogue NX650J 1988 England/MKH via cmsnl https://www.cmsnl.com/honda-nx650-dominator-1988-j-england-mkh_model3867/partslist/ (research/nx650/parts.json)",
+   "PC91M": "Honda parts catalogue NX650 1991 M England via cmsnl https://www.cmsnl.com/x_model3898/partslist/ (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/, parts.json laterYearPartNumbers)",
+   "HDE": "Honda Deutschland Leistungsumruestung sheets NX650 RD02 '88/89 '90 '91 '92/93 '94 (research/nx650/raw/honda-de-leistungsumruestung/)",
+   "JT": "JT Sprockets catalogue s619 (1988), s620 (89-90), s621 (91-94) https://www.jtsprockets.com/catalogue/model/s619",
+   "NGB": "NG Brakes front disc 046 listing (50factory) https://en.50factory.com/parts%20news/177021-front-brake-disc-honda-cb-350-450-nx-650-dominator-xl-700-v-transalp-o256-mm-ng-brakes.html",
+   "STOPP": "Stopp DBFSCB386 front disc listing https://www.s3performance.com.au/front-brake-disc-honda-nx650-dominator-1992-2002/DBFSCB386.S04",
+   "PROX": "ProX piston 01.1660 listing https://www.motocrosscenter.com/shop/en/pistones/921642-prox-piston-honda-nx650-dominator-1996-2002-011660.html",
+   "WOSS": "Wossner piston 8564DA https://www.wossnerpistons.co.uk/product/xr650c-xr650l-93-19-nx650-dominator-forged-piston-88-04/",
+   "WIKI": "Wikipedia Honda NX650 Dominator (uncited) https://en.wikipedia.org/wiki/Honda_NX650_Dominator",
+   "PHOTO91": "cmsnl 1991 M England studio side photo research/nx650/fiche/model-photos/cmsnl-nx650-1991-m-england-3898.jpg; scale 3.369 mm/px from EU wheelbase; X=(px-176)*3.369, Y=(503-py)*3.369+10 mm; points marked on research/nx650/pages/verify_photo1991_measurement_points.png",
+   "SHEET": "research/nx650/MODELING-SHEET.md (verify-nx650, 2026-12-16)",
+   "XR650L": "research/xr650l/dimensions.json (shared Honda RFVC 644 cc air-cooled engine family)",
+   "ISO": "ISO/ETRTO nominal tyre and rim geometry (bead seat = nominal rim dia x 25.4; tyre OD = bead seat + 2 x aspect x width)"
+  },
+  "assembly": "brakes"
+ },
+ "brake.front.disc.od": {
+  "value": 256.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "NGB",
+   "refs": [
+    "dimensions.json#brake.front.disc.od"
+   ],
+   "note": "NG 046; Stopp DBFSCB386 also 256"
+  },
+  "verified": true
+ },
+ "brake.front.disc.id": {
+  "value": 144.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "NGB",
+   "refs": [
+    "dimensions.json#brake.front.disc.id",
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html"
+   ],
+   "note": "centre bore (one-piece disc); EBC MD6010D prints 144.2"
+  },
+  "verified": true
+ },
+ "brake.front.disc.thk": {
+  "value": 3.5,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "14-1",
+   "refs": [
+    "dimensions.json#brake.front.disc_thickness",
+    "service-data.json#sections.hydraulic_brake[0]"
+   ],
+   "note": "standard 3.5, service limit 3.0. NG aftermarket disc is 4.0"
+  },
+  "verified": true,
+  "min": 3.0
+ },
+ "brake.front.disc.bolts": {
+  "value": 4,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1000 ref 18 BOLT,FR.DISK 8X24 x4",
+   "refs": [
+    "dimensions.json#brake.front.disc.bolt_count",
+    "service-data.json#sections.front_wheel_suspension_steering[23]"
+   ]
+  },
+  "verified": true
+ },
+ "brake.front.disc.bolt_pcd": {
+  "value": 166.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "EBCF",
+   "refs": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html",
+    "dimensions.json#brake.front.disc.hole_spacing_b",
+    "dimensions.json#brake.front.disc.hole_spacing_a"
+   ],
+   "note": "merge-nx650: tag derived -> aftermarket-spec (EBC MD6010D 'PCD 166 mm', NX Dominator 650 1988-2000). REPLACES the rectangle reading 118x166 (PCD 203.7, dimensions.json hole_pcd verified:false): holes at r=101.8 would sit inside the 144-256 friction ring, impossible for a one-piece disc. Square pattern on PCD 166 puts the hole centres at r=83, just outside the 144 centre bore"
+  },
+  "verified": true,
+  "formula": "EBC publishes 'PCD 166 mm'; check: adjacent spacing A = 166*sin45 = 117.4 ~ NG 'A' 118"
+ },
+ "brake.front.disc.bolt_hole_dia": {
+  "value": 10.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "NGB",
+   "refs": [
+    "dimensions.json#brake.front.disc.bolt_hole_dia",
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html"
+   ],
+   "note": "NG 10; EBC MD6010D 10.5 (aftermarket clearance). OEM bolt BOLT,FR.DISK 8X24"
+  },
+  "verified": true
+ },
+ "brake.front.disc.partno": {
+  "value": "45351-MN9-020",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC91M",
+   "page": "F__1000 ref 17 (1989-1994)"
+  },
+  "verified": false
+ },
+ "brake.front.disc.runout_limit": {
+  "value": 0.3,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "14-1",
+   "refs": [
+    "service-data.json#sections.hydraulic_brake[1]"
+   ]
+  },
+  "verified": true
+ },
+ "brake.front.caliper.piston_bore": {
+  "value": 32.055,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "14-1",
+   "refs": [
+    "service-data.json#sections.hydraulic_brake[4]",
+    "dimensions.json#brake.front.caliper_cyl_id"
+   ],
+   "note": "twin-piston sliding caliper; 1991 caliper assy 45100-MW2-781 (MW2), pistons 45107-ML7-692 x2 (1991-96) - bore assumed unchanged"
+  },
+  "verified": true,
+  "min": 32.03,
+  "max": 32.08
+ },
+ "brake.front.caliper.pistons": {
+  "value": 2,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC91M",
+   "page": "F__0900 ref 6 PISTON COMP qty 2"
+  },
+  "verified": false
+ },
+ "brake.front.caliper.piston_od": {
+  "value": 31.973,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "14-1",
+   "refs": [
+    "service-data.json#sections.hydraulic_brake[5]"
+   ]
+  },
+  "verified": true,
+  "min": 31.948,
+  "max": 31.998
+ },
+ "brake.front.master.bore": {
+  "value": 12.7215,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "14-1",
+   "refs": [
+    "service-data.json#sections.hydraulic_brake[2]",
+    "dimensions.json#brake.front.master_cyl_id"
+   ],
+   "note": "1/2 in; 1990-92 master cylinder 45500-MW2-006 (NH196 ZB for the white scheme)"
+  },
+  "verified": true,
+  "min": 12.7,
+  "max": 12.743
+ },
+ "brake.front.master.piston_od": {
+  "value": 12.667,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "14-1",
+   "refs": [
+    "service-data.json#sections.hydraulic_brake[3]"
+   ]
+  },
+  "verified": true,
+  "min": 12.65,
+  "max": 12.684
+ },
+ "brake.rear.type": {
+  "value": "disc (EU), single-piston caliper",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC91M",
+   "page": "F__1300/F__1400",
+   "refs": [
+    "service-data.json#sections.rear_wheel_brake_suspension[25]",
+    "service-data.json#sections.hydraulic_brake[18]"
+   ],
+   "note": "US 88-89: 130 mm drum (option slot rear_brake)"
+  },
+  "verified": false
+ },
+ "brake.rear.disc.partno": {
+  "value": "43351-MN9-020",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC91M",
+   "page": "F__1400 ref 17 (1989-1991)"
+  },
+  "verified": false
+ },
+ "brake.rear.disc.od": {
+  "value": 220.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "EBCR",
+   "refs": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html",
+    "raw:research/nx650/raw/followup-braking-emoto/HO03RI.html"
+   ],
+   "note": "merge-nx650: was estimated (fan site). EBC MD6013D (NX650 1988-91) and Braking HO03RI ('NX650 DOMINATOR (90-91)') both 220"
+  },
+  "verified": true
+ },
+ "brake.rear.disc.id": {
+  "value": 105.2,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "EBCR",
+   "refs": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html",
+    "raw:research/nx650/raw/followup-braking-emoto/HO03RI.html"
+   ],
+   "note": "merge-nx650: was 110 est (no source). EBC centre bore 105.2; Braking 220 x 105. OEM disc 43351-MN9-020 (1989-91) assumed the same bore"
+  },
+  "verified": true
+ },
+ "brake.rear.disc.thk": {
+  "value": 4.5,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "EBCR",
+   "refs": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html"
+   ],
+   "note": "EBC MD6013D 4.5 (aftermarket). OEM standard not available (US SM covers the drum). Front precedent: EBC 4.0 vs OEM 3.5, so OEM may be ~0.5 thinner"
+  },
+  "tol": 0.5,
+  "verified": false
+ },
+ "brake.rear.disc.bolts": {
+  "value": 4,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1400 ref 19 BOLT,DISK 6X20 x4; EBC 4 bolts",
+   "refs": [
+    "dimensions.json#brake.rear.disc.bolt_count",
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html"
+   ]
+  },
+  "verified": false
+ },
+ "brake.rear.disc.bolt_pcd": {
+  "value": 125.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "EBCR",
+   "refs": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html"
+   ],
+   "note": "merge-nx650: was 90 est (no source). The other reading (125 = adjacent chord) gives PCD 176.8: hole centres at r 88.4 with 10.5 holes reaching r 93.6 on a 220 disc leaves < 17 mm of pad track, impossible for a single-piston rear caliper. Open: EBC holes 10.5 vs OEM 'BOLT,DISK 6X20' (M6?) - recheck fiche F__1400"
+  },
+  "tol": 2.0,
+  "verified": false,
+  "conflict": "NEW-NX6",
+  "formula": "EBC 'bolt hole spacing 125 mm' read as the PCD (= diagonal of the 4-hole square, as on the front disc)"
+ },
+ "brake.rear.disc.bolt_hole_dia": {
+  "value": 10.5,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "EBCR",
+   "refs": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html"
+   ],
+   "note": "EBC 10.5; conflicts with the OEM M6 disc bolt name (6X20) - an aftermarket disc may be drilled oversize to fit several hubs"
+  },
+  "verified": false,
+  "conflict": "NEW-NX6"
+ },
+ "brake.rear.caliper.partno": {
+  "value": "43100-MN9-036",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC91M",
+   "page": "F__1300 ref 2 (1989-1991)"
+  },
+  "verified": false
+ },
+ "brake.rear.caliper.pistons": {
+  "value": 1,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1300/F__1200 PISTON 43107-KT7-761 qty 1",
+   "refs": [
+    "service-data.json#sections.hydraulic_brake[18]"
+   ]
+  },
+  "verified": false
+ },
+ "brake.rear.caliper.piston_bore": {
+  "value": 30.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "no source (US SM covers the drum only)"
+  },
+  "tol": 5.0,
+  "verified": false
+ },
+ "brake.rear.drum_id_us": {
+  "value": 130.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "13-1",
+   "refs": [
+    "service-data.json#sections.rear_wheel_brake_suspension[3]",
+    "dimensions.json#brake.rear.drum_id_us"
+   ]
+  },
+  "verified": true,
+  "max": 131.0,
+  "appliesTo": "US 1988-89 (option slot rear_brake=drum_us)"
+ },
+ "brake.front.disc_bolt_torque": {
+  "value": 38.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-5",
+   "refs": [
+    "service-data.json#sections.torque_frame[11]",
+    "service-data.json#sections.front_wheel_suspension_steering[10]"
+   ],
+   "note": "SM 12-1 prints 15; 1-5 summary 38 chosen (M8 disc bolt)"
+  },
+  "verified": true,
+  "conflict": "C11",
+  "alt": 15.0
+ },
+ "brake.front.caliper_bracket_torque": {
+  "value": 27.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-5",
+   "refs": [
+    "service-data.json#sections.torque_frame[18]",
+    "service-data.json#sections.front_wheel_suspension_steering[17]",
+    "service-data.json#sections.hydraulic_brake[7]"
+   ],
+   "note": "12-1: 25, 14-1: 28; 1-5 summary chosen"
+  },
+  "verified": true,
+  "conflict": "C11",
+  "alt": [
+   25.0,
+   28.0
+  ]
+ }
+}

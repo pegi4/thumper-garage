@@ -1,0 +1,3708 @@
+{
+ "_meta": {
+  "bike": "nx650",
+  "note": "canonical key -> source entry ids in research/nx650/dimensions.json (by key) and service-data.json (by section/index); 'xr650l:' = research/xr650l; parts.json refs are fiche rows; 'raw:' = a saved research file (repo-relative path, merge-nx650 follow-up sources). 'tables' lists the param files that carry the key. Keys with no refs are derived/estimated (see the record's formula/inputs/note)."
+ },
+ "keys": {
+  "vehicle.wheelbase": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[12]",
+    "dimensions.json#eu.overall.wheelbase",
+    "raw:research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.length": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[8]",
+    "dimensions.json#eu.overall.length",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.width": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[10]",
+    "service-data.json#sections.general_dimensions[1]",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.height": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[2]",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622.pdf",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.seat_height": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[4]",
+    "dimensions.json#overall.seat_height"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.ground_clearance": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[5]"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.dry_mass": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[13]",
+    "service-data.json#sections.general_dimensions[6]",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.curb_mass": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[7]"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.wet_mass_target": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.radius": {
+   "sources": [
+    "dimensions.json#tyre.front.overall_dia",
+    "service-data.json#sections.frame[3]"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.radius": {
+   "sources": [
+    "dimensions.json#tyre.rear.overall_dia",
+    "service-data.json#sections.frame[4]"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.axle": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.axle": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.contact": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.contact": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "chassis.caster_deg": {
+   "sources": [
+    "service-data.json#sections.frame[14]",
+    "service-data.json#sections.frame[11]",
+    "dimensions.json#eu.steering.caster",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "chassis.trail": {
+   "sources": [
+    "service-data.json#sections.frame[15]",
+    "dimensions.json#eu.steering.trail",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "chassis.fork_offset_total": {
+   "sources": [
+    "dimensions.json#geometry.fork_offset_total"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "chassis.fork_axle_lead": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.clamp_offset": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "triple_clamp"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.fork_spacing": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "triple_clamp"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.steering_axis.ground": {
+   "sources": [
+    "dimensions.json#geometry.steering_axis_ground_x"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "chassis.steering_axis.dir": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "chassis.bottom_bridge.underside": {
+   "sources": [
+    "dimensions.json#geometry.bottom_bridge_underside_height"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.head.bottom": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "frame"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.head.top": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "frame"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.head.length": {
+   "sources": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "estimated"
+  },
+  "steering.stem.length": {
+   "sources": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "tables": [
+    "chassis",
+    "triple_clamp"
+   ],
+   "tag": "owner-measured"
+  },
+  "chassis.fork_tube.top": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.fork_tube.length_axle_to_top": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.swingarm.pivot": {
+   "sources": [
+    "dimensions.json#geometry.swingarm_pivot_x",
+    "dimensions.json#geometry.swingarm_pivot_height"
+   ],
+   "tables": [
+    "chassis",
+    "swingarm",
+    "frame"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.swingarm.length": {
+   "sources": [
+    "dimensions.json#geometry.swingarm_length_axle_to_pivot"
+   ],
+   "tables": [
+    "chassis",
+    "swingarm"
+   ],
+   "tag": "derived"
+  },
+  "chassis.swingarm.angle_deg": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "chassis.shock.eye_upper": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "shock_linkage"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.shock.eye_lower": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "shock_linkage"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.shock.eye_to_eye": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "shock_linkage"
+   ],
+   "tag": "derived"
+  },
+  "engine.crank_centre": {
+   "sources": [
+    "dimensions.json#geometry.clutch_cover_centre"
+   ],
+   "tables": [
+    "chassis",
+    "engine_exterior"
+   ],
+   "tag": "estimated"
+  },
+  "engine.cyl_tilt_deg": {
+   "sources": [
+    "service-data.json#sections.engine[1]",
+    "dimensions.json#engine.cylinder_incline"
+   ],
+   "tables": [
+    "chassis",
+    "engine_exterior"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cylinder_axis": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "drive.countershaft": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "drivetrain"
+   ],
+   "tag": "derived"
+  },
+  "rider.seat_low_point": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[4]"
+   ],
+   "tables": [
+    "chassis",
+    "controls"
+   ],
+   "tag": "estimated"
+  },
+  "rider.footpeg": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "controls"
+   ],
+   "tag": "estimated"
+  },
+  "rider.grip": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "controls"
+   ],
+   "tag": "estimated"
+  },
+  "lamp.head.centre": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "electrical"
+   ],
+   "tag": "estimated"
+  },
+  "lamp.tail.centre": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "electrical"
+   ],
+   "tag": "estimated"
+  },
+  "exhaust.outlet_r": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "exhaust"
+   ],
+   "tag": "estimated"
+  },
+  "exhaust.outlet_l": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "exhaust"
+   ],
+   "tag": "estimated"
+  },
+  "fuel.tank.top": {
+   "sources": [],
+   "tables": [
+    "chassis",
+    "intake_fuel"
+   ],
+   "tag": "estimated"
+  },
+  "body.windscreen.top": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[2]",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "tables": [
+    "chassis",
+    "bodywork"
+   ],
+   "tag": "estimated"
+  },
+  "body.front_most": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "body.rear_most": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "derived"
+  },
+  "body.lowest": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[5]"
+   ],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "estimated"
+  },
+  "vehicle.com_height": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "estimated"
+  },
+  "layout.side.chain": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "layout.side.disc_front": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "layout.side.caliper_front": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "layout.side.disc_rear": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "layout.side.exhaust": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "layout.side.alternator": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "layout.side.clutch_cover": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "layout.side.shift_lever": {
+   "sources": [],
+   "tables": [
+    "chassis"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.tyre.size": {
+   "sources": [
+    "service-data.json#sections.frame[3]",
+    "dimensions.json#tyre.front.size"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.tyre.od": {
+   "sources": [
+    "dimensions.json#tyre.front.overall_dia"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.tyre.section_width": {
+   "sources": [
+    "dimensions.json#tyre.front.section_width"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.tyre.oem": {
+   "sources": [
+    "dimensions.json#tyre.oem_brands"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.rim.bead_seat_dia": {
+   "sources": [],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.rim.width": {
+   "sources": [
+    "dimensions.json#tyre.front.rim_size_typical",
+    "raw:research/nx650/raw/followup-pirelli-freigabe-jfnet/16028_MC_P.pdf",
+    "raw:research/nx650/raw/followup-kineo-bikehps/kineo-nx650.html"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "wheel.front.rim.partno": {
+   "sources": [],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.spokes": {
+   "sources": [
+    "dimensions.json#wheel.front.spoke_count",
+    "service-data.json#sections.front_wheel_suspension_steering[22]"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.spoke.size": {
+   "sources": [
+    "raw:research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "wheel.front.nipple.size": {
+   "sources": [
+    "raw:research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "wheel.front.hub_to_rim_offset": {
+   "sources": [
+    "service-data.json#sections.front_wheel_suspension_steering[20]"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.bearing": {
+   "sources": [
+    "dimensions.json#front_wheel.bearing_6202"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.bearing.d": {
+   "sources": [
+    "dimensions.json#front_wheel.bearing_6202"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.bearing.D": {
+   "sources": [
+    "dimensions.json#front_wheel.bearing_6202"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.bearing.B": {
+   "sources": [
+    "dimensions.json#front_wheel.bearing_6202"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.axle.dia": {
+   "sources": [],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.axle.thread": {
+   "sources": [
+    "service-data.json#sections.torque_frame[12]"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.seal.outer": {
+   "sources": [
+    "dimensions.json#front_wheel.oil_seal_21x37x7"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.seal.dust": {
+   "sources": [
+    "dimensions.json#front_wheel.dust_seal_40x50x5"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.axle.torque": {
+   "sources": [
+    "service-data.json#sections.torque_frame[12]"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.rim_runout_limit": {
+   "sources": [
+    "service-data.json#sections.front_wheel_suspension_steering[1]"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.spoke_torque": {
+   "sources": [
+    "service-data.json#sections.torque_frame[4]"
+   ],
+   "tables": [
+    "front_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.tyre.size": {
+   "sources": [
+    "service-data.json#sections.frame[4]",
+    "dimensions.json#tyre.rear.size"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.tyre.od": {
+   "sources": [
+    "dimensions.json#tyre.rear.overall_dia"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.tyre.section_width": {
+   "sources": [
+    "dimensions.json#tyre.rear.section_width"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.rim.bead_seat_dia": {
+   "sources": [],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.rim.width": {
+   "sources": [
+    "dimensions.json#tyre.rear.rim_size_typical",
+    "raw:research/nx650/raw/followup-pirelli-freigabe-jfnet/16028_MC_P.pdf",
+    "raw:research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "wheel.rear.rim.partno": {
+   "sources": [],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.spokes": {
+   "sources": [
+    "dimensions.json#wheel.rear.spoke_count",
+    "service-data.json#sections.rear_wheel_brake_suspension[24]"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.spoke.size": {
+   "sources": [
+    "raw:research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "wheel.rear.nipple.size": {
+   "sources": [
+    "raw:research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "wheel.rear.hub_to_rim_offset": {
+   "sources": [
+    "service-data.json#sections.rear_wheel_brake_suspension[18]"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.bearing": {
+   "sources": [
+    "dimensions.json#rear_wheel.bearing_6203",
+    "dimensions.json#rear_wheel.bearing_6204"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.bearing.d": {
+   "sources": [
+    "dimensions.json#rear_wheel.bearing_6203"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.bearing.D": {
+   "sources": [
+    "dimensions.json#rear_wheel.bearing_6203"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.bearing.B": {
+   "sources": [
+    "dimensions.json#rear_wheel.bearing_6203"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.flange_bearing.d": {
+   "sources": [
+    "dimensions.json#rear_wheel.bearing_6204"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.flange_bearing.D": {
+   "sources": [
+    "dimensions.json#rear_wheel.bearing_6204"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.flange_bearing.B": {
+   "sources": [
+    "dimensions.json#rear_wheel.bearing_6204"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.axle.thread": {
+   "sources": [
+    "service-data.json#sections.torque_frame[22]"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.axle.partno": {
+   "sources": [],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.seal.flange": {
+   "sources": [
+    "dimensions.json#rear_wheel.oilseal_28x47.2x7"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.seal.hub": {
+   "sources": [
+    "dimensions.json#rear_wheel.oil_seal_25x40x7"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.cush_rubbers": {
+   "sources": [
+    "dimensions.json#wheel.rear.cush_rubbers"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.axle.torque": {
+   "sources": [
+    "service-data.json#sections.torque_frame[22]"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.rim_runout_limit": {
+   "sources": [
+    "service-data.json#sections.rear_wheel_brake_suspension[0]"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.rim_lock_torque": {
+   "sources": [
+    "service-data.json#sections.rear_wheel_brake_suspension[20]"
+   ],
+   "tables": [
+    "rear_wheel"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.disc.od": {
+   "sources": [
+    "dimensions.json#brake.front.disc.od"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.front.disc.id": {
+   "sources": [
+    "dimensions.json#brake.front.disc.id",
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.front.disc.thk": {
+   "sources": [
+    "dimensions.json#brake.front.disc_thickness",
+    "service-data.json#sections.hydraulic_brake[0]"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.disc.bolts": {
+   "sources": [
+    "dimensions.json#brake.front.disc.bolt_count",
+    "service-data.json#sections.front_wheel_suspension_steering[23]"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.disc.bolt_pcd": {
+   "sources": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html",
+    "dimensions.json#brake.front.disc.hole_spacing_b",
+    "dimensions.json#brake.front.disc.hole_spacing_a"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.front.disc.bolt_hole_dia": {
+   "sources": [
+    "dimensions.json#brake.front.disc.bolt_hole_dia",
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.front.disc.partno": {
+   "sources": [],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.disc.runout_limit": {
+   "sources": [
+    "service-data.json#sections.hydraulic_brake[1]"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.caliper.piston_bore": {
+   "sources": [
+    "service-data.json#sections.hydraulic_brake[4]",
+    "dimensions.json#brake.front.caliper_cyl_id"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.caliper.pistons": {
+   "sources": [],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.caliper.piston_od": {
+   "sources": [
+    "service-data.json#sections.hydraulic_brake[5]"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.master.bore": {
+   "sources": [
+    "service-data.json#sections.hydraulic_brake[2]",
+    "dimensions.json#brake.front.master_cyl_id"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.master.piston_od": {
+   "sources": [
+    "service-data.json#sections.hydraulic_brake[3]"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.type": {
+   "sources": [
+    "service-data.json#sections.rear_wheel_brake_suspension[25]",
+    "service-data.json#sections.hydraulic_brake[18]"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.disc.partno": {
+   "sources": [],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.disc.od": {
+   "sources": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html",
+    "raw:research/nx650/raw/followup-braking-emoto/HO03RI.html"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.rear.disc.id": {
+   "sources": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html",
+    "raw:research/nx650/raw/followup-braking-emoto/HO03RI.html"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.rear.disc.thk": {
+   "sources": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.rear.disc.bolts": {
+   "sources": [
+    "dimensions.json#brake.rear.disc.bolt_count",
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.disc.bolt_pcd": {
+   "sources": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.rear.disc.bolt_hole_dia": {
+   "sources": [
+    "raw:research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.rear.caliper.partno": {
+   "sources": [],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.caliper.pistons": {
+   "sources": [
+    "service-data.json#sections.hydraulic_brake[18]"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.caliper.piston_bore": {
+   "sources": [],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "estimated"
+  },
+  "brake.rear.drum_id_us": {
+   "sources": [
+    "service-data.json#sections.rear_wheel_brake_suspension[3]",
+    "dimensions.json#brake.rear.drum_id_us"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.disc_bolt_torque": {
+   "sources": [
+    "service-data.json#sections.torque_frame[11]",
+    "service-data.json#sections.front_wheel_suspension_steering[10]"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.caliper_bracket_torque": {
+   "sources": [
+    "service-data.json#sections.torque_frame[18]",
+    "service-data.json#sections.front_wheel_suspension_steering[17]",
+    "service-data.json#sections.hydraulic_brake[7]"
+   ],
+   "tables": [
+    "brakes"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.tube.od": {
+   "sources": [
+    "dimensions.json#fork.tube.od",
+    "raw:research/nx650/raw/followup-xpsa-allballs-fdsk-nx650/page.html",
+    "raw:research/nx650/raw/followup-skf-storm-motor/skf-41s.html"
+   ],
+   "tables": [
+    "fork"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "fork.seal.size": {
+   "sources": [
+    "raw:research/nx650/raw/followup-xpsa-allballs-fdsk-nx650/page.html"
+   ],
+   "tables": [
+    "fork"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "fork.travel": {
+   "sources": [
+    "service-data.json#sections.frame[1]",
+    "dimensions.json#suspension.front.travel"
+   ],
+   "tables": [
+    "fork"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.spring.free_length": {
+   "sources": [
+    "service-data.json#sections.front_wheel_suspension_steering[3]",
+    "dimensions.json#fork.spring.free_length"
+   ],
+   "tables": [
+    "fork"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.oil.capacity": {
+   "sources": [
+    "service-data.json#sections.front_wheel_suspension_steering[5]"
+   ],
+   "tables": [
+    "fork"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.oil.level": {
+   "sources": [
+    "service-data.json#sections.front_wheel_suspension_steering[6]"
+   ],
+   "tables": [
+    "fork"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.length.axle_to_top": {
+   "sources": [],
+   "tables": [
+    "fork"
+   ],
+   "tag": "estimated"
+  },
+  "fork.slider.od": {
+   "sources": [
+    "raw:research/nx650/raw/followup-xpsa-allballs-fdsk-nx650/page.html"
+   ],
+   "tables": [
+    "fork"
+   ],
+   "tag": "estimated"
+  },
+  "fork.boot.top_y": {
+   "sources": [
+    "dimensions.json#geometry.bottom_bridge_underside_height"
+   ],
+   "tables": [
+    "fork"
+   ],
+   "tag": "estimated"
+  },
+  "fork.assy.partno": {
+   "sources": [],
+   "tables": [
+    "fork"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.axle_holder_nut": {
+   "sources": [
+    "service-data.json#sections.torque_frame[13]"
+   ],
+   "tables": [
+    "fork"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.slider_socket_bolt": {
+   "sources": [
+    "service-data.json#sections.torque_frame[14]"
+   ],
+   "tables": [
+    "fork"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.cap_bolt_torque": {
+   "sources": [
+    "service-data.json#sections.torque_frame[16]",
+    "service-data.json#sections.front_wheel_suspension_steering[15]"
+   ],
+   "tables": [
+    "fork"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.stem_nut": {
+   "sources": [
+    "service-data.json#sections.torque_frame[20]"
+   ],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.adjust_nut": {
+   "sources": [
+    "service-data.json#sections.torque_frame[19]"
+   ],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.bearing_seat.dia": {
+   "sources": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "owner-measured"
+  },
+  "steering.bearings": {
+   "sources": [],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.stem.partno": {
+   "sources": [],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.top_bridge.partno": {
+   "sources": [],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.bottom_bridge.underside": {
+   "sources": [
+    "dimensions.json#geometry.bottom_bridge_underside_height"
+   ],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "estimated"
+  },
+  "steering.bottom_bridge.thickness": {
+   "sources": [],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "estimated"
+  },
+  "steering.top_bridge.top_y": {
+   "sources": [],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "estimated"
+  },
+  "steering.upper_pinch_torque": {
+   "sources": [
+    "service-data.json#sections.torque_frame[17]",
+    "service-data.json#sections.front_wheel_suspension_steering[16]"
+   ],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.lower_pinch_torque": {
+   "sources": [
+    "service-data.json#sections.torque_frame[15]"
+   ],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "oem-manual"
+  },
+  "handlebar.holder_torque": {
+   "sources": [
+    "service-data.json#sections.torque_frame[9]",
+    "service-data.json#sections.front_wheel_suspension_steering[7]"
+   ],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "oem-manual"
+  },
+  "handlebar.holders": {
+   "sources": [
+    "service-data.json#sections.torque_frame[9]",
+    "service-data.json#sections.torque_frame[10]"
+   ],
+   "tables": [
+    "triple_clamp"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.partno": {
+   "sources": [],
+   "tables": [
+    "swingarm"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.pivot_bolt": {
+   "sources": [
+    "service-data.json#sections.torque_frame[30]",
+    "dimensions.json#swingarm.pivot_nut_torque"
+   ],
+   "tables": [
+    "swingarm"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.pivot_bolt.dia": {
+   "sources": [
+    "service-data.json#sections.torque_frame[30]"
+   ],
+   "tables": [
+    "swingarm"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.pivot_bearings": {
+   "sources": [],
+   "tables": [
+    "swingarm"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.pivot_span": {
+   "sources": [],
+   "tables": [
+    "swingarm"
+   ],
+   "tag": "estimated"
+  },
+  "swingarm.pivot_sleeve.length": {
+   "sources": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "tables": [
+    "swingarm"
+   ],
+   "tag": "owner-measured"
+  },
+  "swingarm.width_at_axle": {
+   "sources": [],
+   "tables": [
+    "swingarm"
+   ],
+   "tag": "estimated"
+  },
+  "swingarm.finish": {
+   "sources": [],
+   "tables": [
+    "swingarm"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.chain_slider": {
+   "sources": [],
+   "tables": [
+    "swingarm"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.axle_adjust": {
+   "sources": [],
+   "tables": [
+    "swingarm"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.eye_to_eye_free": {
+   "sources": [
+    "raw:research/nx650/raw/followup-nx650dominator-de/nx650dominator.de_Schraubertipps_Federbein_.html",
+    "raw:research/nx650/raw/followup-ohlins-mi/MI_HO837.pdf",
+    "raw:research/nx650/raw/followup-brixiamoto/brixia_bitubo_h0040xze01.html",
+    "raw:research/nx650/raw/followup-partseurope-yss/pe_13101806.html",
+    "raw:research/nx650/raw/followup-forum-nx250-de/forum.nx250.de_viewtopic.php_f_23_t_1117.html"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "owner-measured"
+  },
+  "shock.stroke": {
+   "sources": [
+    "raw:research/nx650/raw/followup-ohlins-mi/MI_HO837.pdf",
+    "raw:research/nx650/raw/followup-teknik-ohlins/tek_ho837.html"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "shock.eye_to_eye_compressed": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "derived"
+  },
+  "shock.eye_to_eye_static": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "estimated"
+  },
+  "suspension.rear.static_sag": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "estimated"
+  },
+  "suspension.rear.travel_through_stroke": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "derived"
+  },
+  "suspension.rear.linkage_ratio": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "derived"
+  },
+  "shock.upper_eye.bolt": {
+   "sources": [
+    "service-data.json#sections.torque_frame[25]"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.lower_clevis.gap": {
+   "sources": [
+    "raw:research/nx650/raw/followup-brixiamoto/brixia_yss_370.html"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "estimated"
+  },
+  "shock.shaft.od": {
+   "sources": [
+    "raw:research/nx650/raw/followup-brixiamoto/brixia_bitubo_h0040xze01.html",
+    "raw:research/nx650/raw/followup-teknik-ohlins/tek_ho837.html"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "shock.partno": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.spring.installed_length": {
+   "sources": [
+    "service-data.json#sections.rear_wheel_brake_suspension[21]"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.spring.free_length": {
+   "sources": [
+    "service-data.json#sections.rear_wheel_brake_suspension[5]",
+    "dimensions.json#shock.spring.free_length"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.spring.adjuster_pitch": {
+   "sources": [
+    "service-data.json#sections.rear_wheel_brake_suspension[23]"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.damper_compression_force": {
+   "sources": [
+    "service-data.json#sections.rear_wheel_brake_suspension[6]"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.body.od": {
+   "sources": [
+    "raw:research/nx650/raw/followup-teknik-ohlins/tek_ho837.html"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "estimated"
+  },
+  "shock.spring.od": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "estimated"
+  },
+  "suspension.rear.travel": {
+   "sources": [
+    "service-data.json#sections.frame[2]",
+    "dimensions.json#suspension.rear.travel"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.type": {
+   "sources": [
+    "service-data.json#sections.torque_frame[26]",
+    "service-data.json#sections.torque_frame[27]",
+    "service-data.json#sections.torque_frame[28]",
+    "service-data.json#sections.torque_frame[29]"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.arm.partno": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.rod.partno": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.bearings": {
+   "sources": [
+    "dimensions.json#rear_cushion.oil_seal17_5x26x5_17.5x26x5"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.bolts": {
+   "sources": [
+    "dimensions.json#rear_cushion.fasteners"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.arm_frame_pivot": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "estimated"
+  },
+  "linkage.arm_rod_joint": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "estimated"
+  },
+  "linkage.rod_swingarm_joint": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "estimated"
+  },
+  "linkage.arm.eye_spacing": {
+   "sources": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "owner-measured"
+  },
+  "linkage.rod.length": {
+   "sources": [],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "estimated"
+  },
+  "linkage.torques": {
+   "sources": [
+    "service-data.json#sections.torque_frame[25]",
+    "service-data.json#sections.torque_frame[26]"
+   ],
+   "tables": [
+    "shock_linkage"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.type": {
+   "sources": [
+    "service-data.json#sections.frame[0]",
+    "service-data.json#sections.engine[8]",
+    "service-data.json#sections.torque_frame[0]"
+   ],
+   "tables": [
+    "frame"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.partno": {
+   "sources": [],
+   "tables": [
+    "frame"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.engine_mount_width": {
+   "sources": [
+    "dimensions.json#geometry.engine_mount_width"
+   ],
+   "tables": [
+    "frame"
+   ],
+   "tag": "estimated"
+  },
+  "frame.engine_hangers": {
+   "sources": [
+    "service-data.json#sections.torque_frame[5]",
+    "service-data.json#sections.torque_frame[6]"
+   ],
+   "tables": [
+    "frame"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.engine_hanger_bolts": {
+   "sources": [
+    "dimensions.json#frame_body.fasteners"
+   ],
+   "tables": [
+    "frame"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.oil_drain_plug": {
+   "sources": [
+    "service-data.json#sections.torque_frame[0]"
+   ],
+   "tables": [
+    "frame"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.downtube.od": {
+   "sources": [],
+   "tables": [
+    "frame"
+   ],
+   "tag": "estimated"
+  },
+  "frame.main_tube.od": {
+   "sources": [],
+   "tables": [
+    "frame"
+   ],
+   "tag": "estimated"
+  },
+  "frame.cradle_tube.od": {
+   "sources": [],
+   "tables": [
+    "frame"
+   ],
+   "tag": "estimated"
+  },
+  "frame.subframe_tube.od": {
+   "sources": [],
+   "tables": [
+    "frame"
+   ],
+   "tag": "estimated"
+  },
+  "frame.skid_plate": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[5]"
+   ],
+   "tables": [
+    "frame"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.type": {
+   "sources": [
+    "service-data.json#sections.engine[0]",
+    "service-data.json#sections.engine[5]",
+    "service-data.json#sections.engine[8]",
+    "service-data.json#sections.electrical[10]"
+   ],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.dry_mass": {
+   "sources": [
+    "service-data.json#sections.engine[15]"
+   ],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch_cover.centre": {
+   "sources": [
+    "dimensions.json#geometry.clutch_cover_centre"
+   ],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "estimated"
+  },
+  "engine.clutch_cover.radius": {
+   "sources": [],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "estimated"
+  },
+  "engine.head_cover.top": {
+   "sources": [],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "estimated"
+  },
+  "engine.crankcase.width": {
+   "sources": [],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "estimated"
+  },
+  "engine.crankcase.bottom_y": {
+   "sources": [],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "estimated"
+  },
+  "engine.exhaust_ports": {
+   "sources": [
+    "service-data.json#sections.torque_frame[43]"
+   ],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cylinder.bolts": {
+   "sources": [
+    "service-data.json#sections.torque_engine[12]",
+    "dimensions.json#cylinder.fasteners"
+   ],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.head.bolts": {
+   "sources": [
+    "service-data.json#sections.torque_engine[3]",
+    "dimensions.json#cylinder_head.fasteners"
+   ],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cases.left_cover": {
+   "sources": [],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cases.right_cover": {
+   "sources": [],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cases.partno_r": {
+   "sources": [],
+   "tables": [
+    "engine_exterior"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.bore": {
+   "sources": [
+    "service-data.json#sections.engine[2]",
+    "dimensions.json#engine.bore"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.stroke": {
+   "sources": [
+    "service-data.json#sections.engine[2]",
+    "dimensions.json#engine.stroke"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.displacement": {
+   "sources": [
+    "service-data.json#sections.engine[3]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.compression_ratio": {
+   "sources": [
+    "service-data.json#sections.engine[4]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.rod_cc": {
+   "sources": [
+    "xr650l:dimensions.json#engine.conrod.c2c",
+    "raw:research/xr650l/raw/followup-prox-wayback-rodkit-031660/web.archive.org_20240916032300_pro-x.com_prox-complete-connecting-rod-kit-30.html",
+    "raw:research/nx650/raw/cmsnl-nx650-1991-m-england-3898/E__1200.html"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.cylinder.id": {
+   "sources": [
+    "service-data.json#sections.cylinder_piston[0]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.piston.skirt_od": {
+   "sources": [
+    "service-data.json#sections.cylinder_piston[4]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.piston_pin.od": {
+   "sources": [
+    "service-data.json#sections.cylinder_piston[13]",
+    "dimensions.json#engine.piston_pin.od"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.conrod.small_end_id": {
+   "sources": [
+    "service-data.json#sections.cylinder_piston[14]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.piston.compression_height": {
+   "sources": [
+    "dimensions.json#engine.piston.compression_height_pin_centre",
+    "dimensions.json#engine.piston.compression_height_wossner"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "derived"
+  },
+  "engine.piston.total_height": {
+   "sources": [
+    "dimensions.json#engine.piston.total_height_prox"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.piston.pin_boss_gap": {
+   "sources": [
+    "dimensions.json#engine.piston.pin_boss_internal_space"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.piston.crown": {
+   "sources": [
+    "dimensions.json#engine.piston.crown_type"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.deck.crank_to_crown_tdc": {
+   "sources": [],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "derived"
+  },
+  "engine.valves": {
+   "sources": [
+    "service-data.json#sections.engine[5]",
+    "service-data.json#sections.cylinder_head_valves[6]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.in.head_dia": {
+   "sources": [
+    "xr650l:dimensions.json#engine.valve.in_head_dia",
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.valve.ex.head_dia": {
+   "sources": [
+    "xr650l:dimensions.json#engine.valve.ex_head_dia"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.in.stem_od": {
+   "sources": [
+    "service-data.json#sections.cylinder_head_valves[18]",
+    "dimensions.json#engine.valve_in.stem_od"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.ex.stem_od": {
+   "sources": [
+    "service-data.json#sections.cylinder_head_valves[19]",
+    "dimensions.json#engine.valve_ex.stem_od"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.in.length": {
+   "sources": [
+    "xr650l:dimensions.json#engine.valve.in_overall_length"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.ex.length": {
+   "sources": [
+    "xr650l:dimensions.json#engine.valve.ex_overall_length"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.spring_outer.free_length": {
+   "sources": [
+    "service-data.json#sections.cylinder_head_valves[15]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.spring_inner.free_length": {
+   "sources": [
+    "service-data.json#sections.cylinder_head_valves[14]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.clearance.in": {
+   "sources": [
+    "service-data.json#sections.engine[13]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.clearance.ex": {
+   "sources": [
+    "service-data.json#sections.engine[14]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cam.lobe_height.in": {
+   "sources": [
+    "service-data.json#sections.cylinder_head_valves[3]",
+    "dimensions.json#engine.camshaft.lobe_height_in_89"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cam.lobe_height.ex": {
+   "sources": [
+    "service-data.json#sections.cylinder_head_valves[4]",
+    "dimensions.json#engine.camshaft.lobe_height_ex_89"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.lift.in": {
+   "sources": [
+    "xr650l:dimensions.json#engine.camshaft.aftermarket_stage1_lift"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.lift.ex": {
+   "sources": [
+    "xr650l:dimensions.json#engine.camshaft.aftermarket_stage1_lift"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "estimated"
+  },
+  "engine.timing.ivo_btdc": {
+   "sources": [
+    "service-data.json#sections.engine[11]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.timing.ivc_abdc": {
+   "sources": [
+    "service-data.json#sections.engine[11]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.timing.evo_bbdc": {
+   "sources": [
+    "service-data.json#sections.engine[12]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.timing.evc_atdc": {
+   "sources": [
+    "service-data.json#sections.engine[12]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.timing.ivo_cdeg": {
+   "sources": [],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "derived"
+  },
+  "engine.timing.ivc_cdeg": {
+   "sources": [],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "derived"
+  },
+  "engine.timing.evo_cdeg": {
+   "sources": [],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "derived"
+  },
+  "engine.timing.evc_cdeg": {
+   "sources": [],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "derived"
+  },
+  "engine.ignition.timing_idle_btdc": {
+   "sources": [
+    "service-data.json#sections.electrical[1]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.ignition.timing_full_btdc": {
+   "sources": [
+    "service-data.json#sections.electrical[2]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.idle_rpm": {
+   "sources": [
+    "service-data.json#sections.carburetor[5]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.primary.teeth_drive": {
+   "sources": [
+    "service-data.json#sections.drive_train[2]",
+    "dimensions.json#drivetrain.primary_drive_teeth"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.primary.teeth_driven": {
+   "sources": [
+    "service-data.json#sections.drive_train[2]",
+    "dimensions.json#drivetrain.primary_driven_teeth"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.primary.ratio": {
+   "sources": [
+    "service-data.json#sections.drive_train[2]",
+    "service-data.json#sections.drive_train[10]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear1.teeth": {
+   "sources": [
+    "service-data.json#sections.transmission[23]",
+    "service-data.json#sections.transmission[24]",
+    "service-data.json#sections.drive_train[4]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear1.ratio": {
+   "sources": [
+    "service-data.json#sections.drive_train[4]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear2.teeth": {
+   "sources": [
+    "service-data.json#sections.transmission[23]",
+    "service-data.json#sections.transmission[24]",
+    "service-data.json#sections.drive_train[5]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear2.ratio": {
+   "sources": [
+    "service-data.json#sections.drive_train[5]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear3.teeth": {
+   "sources": [
+    "service-data.json#sections.transmission[23]",
+    "service-data.json#sections.transmission[24]",
+    "service-data.json#sections.drive_train[6]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear3.ratio": {
+   "sources": [
+    "service-data.json#sections.drive_train[6]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear4.teeth": {
+   "sources": [
+    "service-data.json#sections.transmission[23]",
+    "service-data.json#sections.transmission[24]",
+    "service-data.json#sections.drive_train[7]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear4.ratio": {
+   "sources": [
+    "service-data.json#sections.drive_train[7]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear5.teeth": {
+   "sources": [
+    "service-data.json#sections.drive_train[12]",
+    "service-data.json#sections.transmission[23]",
+    "service-data.json#sections.transmission[24]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "derived"
+  },
+  "engine.gear5.ratio": {
+   "sources": [
+    "service-data.json#sections.drive_train[12]",
+    "dimensions.json#eu.drivetrain.gear5",
+    "raw:research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.mainshaft.od_at_m4": {
+   "sources": [
+    "service-data.json#sections.transmission[11]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.countershaft.od_at_c2": {
+   "sources": [
+    "service-data.json#sections.transmission[13]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.countershaft.spline_od": {
+   "sources": [
+    "dimensions.json#final.front_sprocket.jtf308.spline_od"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.clutch.friction_discs": {
+   "sources": [
+    "service-data.json#sections.clutch[14]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.steel_plates": {
+   "sources": [
+    "service-data.json#sections.clutch[15]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.springs": {
+   "sources": [
+    "service-data.json#sections.clutch[13]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.disc_thk": {
+   "sources": [
+    "service-data.json#sections.clutch[3]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.spring_free_length": {
+   "sources": [
+    "service-data.json#sections.clutch[1]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.balancer": {
+   "sources": [],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.starter.idle_gears": {
+   "sources": [
+    "dimensions.json#starting_motor.gear_b_idle_teeth",
+    "dimensions.json#starting_motor.gear_c_idle_teeth"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.kickstarter": {
+   "sources": [],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.oil.capacity_disassembly": {
+   "sources": [
+    "service-data.json#sections.engine[6]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.oil_pump": {
+   "sources": [
+    "service-data.json#sections.lubrication[7]",
+    "service-data.json#sections.lubrication[8]"
+   ],
+   "tables": [
+    "engine_internals"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.sprocket.front.teeth": {
+   "sources": [
+    "dimensions.json#final.front_sprocket.teeth",
+    "dimensions.json#transmission.sprocket_drive_teeth"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.sprocket.rear.teeth": {
+   "sources": [
+    "service-data.json#sections.drive_train[16]",
+    "service-data.json#sections.power_versions_germany[6]"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.chain.size": {
+   "sources": [
+    "dimensions.json#final.chain.pitch"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.chain.pitch": {
+   "sources": [
+    "dimensions.json#final.chain.pitch_mm"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "derived"
+  },
+  "drive.chain.roller_dia": {
+   "sources": [
+    "dimensions.json#final.chain.roller_dia"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "derived"
+  },
+  "drive.chain.inner_width": {
+   "sources": [
+    "dimensions.json#final.chain.roller_width"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "derived"
+  },
+  "drive.chain.links": {
+   "sources": [
+    "dimensions.json#final.chain.links_1988",
+    "service-data.json#sections.power_versions_germany[6]"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.final.ratio": {
+   "sources": [
+    "service-data.json#sections.drive_train[16]",
+    "dimensions.json#eu.drivetrain.final_ratio",
+    "raw:research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.sprocket.front.pitch_dia": {
+   "sources": [],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "derived"
+  },
+  "drive.sprocket.rear.pitch_dia": {
+   "sources": [],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "derived"
+  },
+  "drive.sprocket.rear.centre_bore": {
+   "sources": [
+    "dimensions.json#final.rear_sprocket.centre_bore"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.sprocket.rear.bolt_pcd": {
+   "sources": [
+    "dimensions.json#final.rear_sprocket.bolt_pcd"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.sprocket.rear.bolts": {
+   "sources": [
+    "dimensions.json#final.rear_sprocket.oem_fix",
+    "service-data.json#sections.rear_wheel_brake_suspension[26]"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.sprocket.rear.bolt_hole_dia": {
+   "sources": [
+    "dimensions.json#final.rear_sprocket.bolt_hole_dia"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.sprocket.front.spline": {
+   "sources": [
+    "dimensions.json#final.front_sprocket.jtf308.spline_od",
+    "dimensions.json#final.front_sprocket.jtf308.spline_root",
+    "dimensions.json#final.front_sprocket.jtf308.spline_count"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.sprocket.front.thickness": {
+   "sources": [
+    "dimensions.json#final.front_sprocket.jtf308.thickness"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.centre_distance.taut": {
+   "sources": [],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "derived"
+  },
+  "drive.centre_distance.taut_1990": {
+   "sources": [],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "derived"
+  },
+  "drive.chain_line": {
+   "sources": [],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "estimated"
+  },
+  "drive.chain.slack": {
+   "sources": [
+    "service-data.json#sections.maintenance[4]"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.sprocket.rear.nut_torque": {
+   "sources": [
+    "service-data.json#sections.torque_frame[21]"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.primary.ratio": {
+   "sources": [
+    "service-data.json#sections.drive_train[2]"
+   ],
+   "tables": [
+    "drivetrain"
+   ],
+   "tag": "oem-manual"
+  },
+  "fuel.tank.capacity": {
+   "sources": [
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622.pdf",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt",
+    "service-data.json#sections.frame[9]"
+   ],
+   "tables": [
+    "intake_fuel"
+   ],
+   "tag": "oem-manual"
+  },
+  "fuel.tank.reserve": {
+   "sources": [
+    "service-data.json#sections.general_dimensions[15]",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ],
+   "tables": [
+    "intake_fuel"
+   ],
+   "tag": "oem-manual"
+  },
+  "fuel.tank.partno": {
+   "sources": [],
+   "tables": [
+    "intake_fuel"
+   ],
+   "tag": "oem-manual"
+  },
+  "carb.type": {
+   "sources": [
+    "service-data.json#sections.carburetor[0]",
+    "service-data.json#sections.carburetor[1]"
+   ],
+   "tables": [
+    "intake_fuel"
+   ],
+   "tag": "oem-manual"
+  },
+  "carb.throttle_bore": {
+   "sources": [
+    "service-data.json#sections.fuel_system[2]",
+    "dimensions.json#carb.throttle_bore"
+   ],
+   "tables": [
+    "intake_fuel"
+   ],
+   "tag": "oem-manual"
+  },
+  "carb.main_jet": {
+   "sources": [
+    "service-data.json#sections.power_versions_germany[5]"
+   ],
+   "tables": [
+    "intake_fuel"
+   ],
+   "tag": "oem-manual"
+  },
+  "carb.slow_jet": {
+   "sources": [
+    "service-data.json#sections.fuel_system[6]"
+   ],
+   "tables": [
+    "intake_fuel"
+   ],
+   "tag": "oem-manual"
+  },
+  "carb.float_level": {
+   "sources": [
+    "service-data.json#sections.fuel_system[4]"
+   ],
+   "tables": [
+    "intake_fuel"
+   ],
+   "tag": "oem-manual"
+  },
+  "carb.body.envelope": {
+   "sources": [],
+   "tables": [
+    "intake_fuel"
+   ],
+   "tag": "estimated"
+  },
+  "intake.air_cleaner": {
+   "sources": [
+    "service-data.json#sections.engine[9]"
+   ],
+   "tables": [
+    "intake_fuel"
+   ],
+   "tag": "oem-manual"
+  },
+  "fuel.tube.id": {
+   "sources": [
+    "dimensions.json#fuel_tank.tube_fuel_7_3"
+   ],
+   "tables": [
+    "intake_fuel"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.layout": {
+   "sources": [],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.muffler.r.partno": {
+   "sources": [],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.muffler.l.partno": {
+   "sources": [],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.header.partno": {
+   "sources": [],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.muffler.front": {
+   "sources": [],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "estimated"
+  },
+  "exhaust.muffler.body_dia": {
+   "sources": [],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "estimated"
+  },
+  "exhaust.port.centre_r": {
+   "sources": [],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "estimated"
+  },
+  "exhaust.header.od": {
+   "sources": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "owner-measured"
+  },
+  "exhaust.header.od_after_neck": {
+   "sources": [
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "owner-measured"
+  },
+  "exhaust.joint_nuts": {
+   "sources": [
+    "service-data.json#sections.torque_frame[43]"
+   ],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.muffler_bolts": {
+   "sources": [
+    "service-data.json#sections.torque_frame[46]",
+    "service-data.json#sections.torque_frame[45]"
+   ],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.protector_finish": {
+   "sources": [],
+   "tables": [
+    "exhaust"
+   ],
+   "tag": "oem-manual"
+  },
+  "body.fuel_tank.envelope": {
+   "sources": [],
+   "tables": [
+    "bodywork"
+   ],
+   "tag": "estimated"
+  },
+  "body.seat.envelope": {
+   "sources": [],
+   "tables": [
+    "bodywork"
+   ],
+   "tag": "estimated"
+  },
+  "body.cowl.envelope": {
+   "sources": [],
+   "tables": [
+    "bodywork"
+   ],
+   "tag": "estimated"
+  },
+  "body.front_fender.envelope": {
+   "sources": [],
+   "tables": [
+    "bodywork"
+   ],
+   "tag": "estimated"
+  },
+  "body.side_cover.envelope": {
+   "sources": [],
+   "tables": [
+    "bodywork"
+   ],
+   "tag": "estimated"
+  },
+  "body.rear_fender.envelope": {
+   "sources": [],
+   "tables": [
+    "bodywork"
+   ],
+   "tag": "estimated"
+  },
+  "body.rear_carrier.envelope": {
+   "sources": [],
+   "tables": [
+    "bodywork"
+   ],
+   "tag": "estimated"
+  },
+  "body.disc_cover": {
+   "sources": [],
+   "tables": [
+    "bodywork"
+   ],
+   "tag": "oem-manual"
+  },
+  "body.colour_scheme": {
+   "sources": [],
+   "tables": [
+    "bodywork"
+   ],
+   "tag": "oem-manual"
+  },
+  "lamp.winker.front_r": {
+   "sources": [],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "estimated"
+  },
+  "lamp.winker.rear_r": {
+   "sources": [],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "estimated"
+  },
+  "lamp.head.bulb": {
+   "sources": [
+    "service-data.json#sections.electrical[11]",
+    "dimensions.json#electrical.headlight.bulb_type"
+   ],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "lamp.head.partno": {
+   "sources": [],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "lamp.position.bulb": {
+   "sources": [
+    "service-data.json#sections.electrical[22]"
+   ],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "lamp.tail.bulb": {
+   "sources": [
+    "service-data.json#sections.electrical[19]"
+   ],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "lamp.winker.bulb": {
+   "sources": [
+    "service-data.json#sections.electrical[20]",
+    "dimensions.json#winker.bulb_12v21w"
+   ],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "elec.battery": {
+   "sources": [
+    "service-data.json#sections.electrical[4]",
+    "service-data.json#sections.battery_charging[1]"
+   ],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "elec.fuses": {
+   "sources": [
+    "service-data.json#sections.electrical[8]",
+    "service-data.json#sections.electrical[9]"
+   ],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "elec.alternator_output": {
+   "sources": [
+    "service-data.json#sections.battery_charging[8]"
+   ],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "elec.ignition": {
+   "sources": [
+    "service-data.json#sections.electrical[0]"
+   ],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "elec.spark_plug": {
+   "sources": [
+    "service-data.json#sections.electrical[5]",
+    "dimensions.json#electrical.spark_plug.thread"
+   ],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "elec.harness.partno": {
+   "sources": [],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "elec.wiring_diagram": {
+   "sources": [],
+   "tables": [
+    "electrical"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.handlebar": {
+   "sources": [],
+   "tables": [
+    "controls"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.handlebar.dia": {
+   "sources": [],
+   "tables": [
+    "controls"
+   ],
+   "tag": "estimated"
+  },
+  "controls.handlebar.width": {
+   "sources": [],
+   "tables": [
+    "controls"
+   ],
+   "tag": "estimated"
+  },
+  "controls.knuckle_guards": {
+   "sources": [],
+   "tables": [
+    "controls"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.grips": {
+   "sources": [],
+   "tables": [
+    "controls"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.clutch_lever_free_play": {
+   "sources": [
+    "service-data.json#sections.maintenance[6]"
+   ],
+   "tables": [
+    "controls"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.throttle_free_play": {
+   "sources": [
+    "service-data.json#sections.maintenance[0]"
+   ],
+   "tables": [
+    "controls"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.shift": {
+   "sources": [
+    "service-data.json#sections.drive_train[9]"
+   ],
+   "tables": [
+    "controls"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.rear_brake": {
+   "sources": [],
+   "tables": [
+    "controls"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.step_arms": {
+   "sources": [],
+   "tables": [
+    "controls"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.sidestand": {
+   "sources": [
+    "service-data.json#sections.torque_frame[47]"
+   ],
+   "tables": [
+    "controls"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.meter": {
+   "sources": [],
+   "tables": [
+    "controls"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.air_cleaner": {
+   "sources": [
+    "dimensions.json#air_cleaner.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.battery": {
+   "sources": [
+    "dimensions.json#battery.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.cam_chain_tensioner": {
+   "sources": [
+    "dimensions.json#cam_chain_tensioner.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.carburetor": {
+   "sources": [
+    "dimensions.json#carburetor.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.clutch": {
+   "sources": [
+    "dimensions.json#clutch.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.cowl": {
+   "sources": [
+    "dimensions.json#cowl.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.crankcase": {
+   "sources": [
+    "dimensions.json#crankcase.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.cylinder": {
+   "sources": [
+    "dimensions.json#cylinder.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.cylinder_head": {
+   "sources": [
+    "dimensions.json#cylinder_head.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.cylinder_head_cover": {
+   "sources": [
+    "dimensions.json#cylinder_head_cover.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.exhaust_muffler": {
+   "sources": [
+    "dimensions.json#exhaust_muffler.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.fr_brake_master_cylinder": {
+   "sources": [
+    "dimensions.json#fr_brake_master_cylinder.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.frame_body": {
+   "sources": [
+    "dimensions.json#frame_body.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.front_brake_caliper": {
+   "sources": [
+    "dimensions.json#front_brake_caliper.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.front_fender_front_disc_cover": {
+   "sources": [
+    "dimensions.json#front_fender_front_disc_cover.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.front_fork": {
+   "sources": [
+    "dimensions.json#front_fork.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.front_wheel": {
+   "sources": [
+    "dimensions.json#front_wheel.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.fuel_tank": {
+   "sources": [
+    "dimensions.json#fuel_tank.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.handle_pipe_top_bridge": {
+   "sources": [
+    "dimensions.json#handle_pipe_top_bridge.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.headlight": {
+   "sources": [
+    "dimensions.json#headlight.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.kick_starter_spindle": {
+   "sources": [
+    "dimensions.json#kick_starter_spindle.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.left_crankcase_cover_generator": {
+   "sources": [
+    "dimensions.json#left_crankcase_cover_generator.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.meter": {
+   "sources": [
+    "dimensions.json#meter.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.oil_pump": {
+   "sources": [
+    "dimensions.json#oil_pump.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.pedal_stand": {
+   "sources": [
+    "dimensions.json#pedal_stand.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.rear_brake_caliper": {
+   "sources": [
+    "dimensions.json#rear_brake_caliper.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.rear_brake_master_cylinder": {
+   "sources": [
+    "dimensions.json#rear_brake_master_cylinder.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.rear_cushion": {
+   "sources": [
+    "dimensions.json#rear_cushion.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.rear_fender": {
+   "sources": [
+    "dimensions.json#rear_fender.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.rear_fork_chain_case": {
+   "sources": [
+    "dimensions.json#rear_fork_chain_case.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.rear_wheel": {
+   "sources": [
+    "dimensions.json#rear_wheel.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.right_crankcase_cover": {
+   "sources": [
+    "dimensions.json#right_crankcase_cover.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.seat": {
+   "sources": [
+    "dimensions.json#seat.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.shift_drum": {
+   "sources": [
+    "dimensions.json#shift_drum.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.side_cover": {
+   "sources": [
+    "dimensions.json#side_cover.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.starting_motor": {
+   "sources": [
+    "dimensions.json#starting_motor.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.steering_stem": {
+   "sources": [
+    "dimensions.json#steering_stem.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.step": {
+   "sources": [
+    "dimensions.json#step.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.switch_cable": {
+   "sources": [
+    "dimensions.json#switch_cable.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.taillight": {
+   "sources": [
+    "dimensions.json#taillight.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.transmission": {
+   "sources": [
+    "dimensions.json#transmission.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.winker": {
+   "sources": [
+    "dimensions.json#winker.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.wire_harness_ignition_coil": {
+   "sources": [
+    "dimensions.json#wire_harness_ignition_coil.fasteners"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "torque.standard.5_mm_bolt_and_nut": {
+   "sources": [
+    "service-data.json#sections.torque_standard[0]"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "torque.standard.6_mm_bolt_and_nut": {
+   "sources": [
+    "service-data.json#sections.torque_standard[1]"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "torque.standard.8_mm_bolt_and_nut": {
+   "sources": [
+    "service-data.json#sections.torque_standard[2]"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "torque.standard.10_mm_bolt_and_nut": {
+   "sources": [
+    "service-data.json#sections.torque_standard[3]"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "torque.standard.12_mm_bolt_and_nut": {
+   "sources": [
+    "service-data.json#sections.torque_standard[4]"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "torque.standard.5_mm_screw": {
+   "sources": [
+    "service-data.json#sections.torque_standard[5]"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "torque.standard.6_mm_screw": {
+   "sources": [
+    "service-data.json#sections.torque_standard[6]"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "torque.standard.6_mm_bolt_with_8_mm_head": {
+   "sources": [
+    "service-data.json#sections.torque_standard[7]"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "torque.standard.6_mm_flange_bolt_and_nut": {
+   "sources": [
+    "service-data.json#sections.torque_standard[8]"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "torque.standard.8_mm_flange_bolt_and_nut": {
+   "sources": [
+    "service-data.json#sections.torque_standard[9]"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  },
+  "torque.standard.10_mm_flange_bolt_and_nut": {
+   "sources": [
+    "service-data.json#sections.torque_standard[10]"
+   ],
+   "tables": [
+    "fasteners"
+   ],
+   "tag": "oem-manual"
+  }
+ }
+}

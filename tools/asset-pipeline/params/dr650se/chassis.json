@@ -1,0 +1,1632 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "chassis",
+  "title": "Hard-point skeleton (MODELING-PLAN 5.2 step 1)",
+  "fiche": [
+   "FIG.401A",
+   "FIG.524A",
+   "FIG.541A",
+   "FIG.543A"
+  ],
+  "units": "m, deg, kg (unless the record says otherwise)",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null,
+  "crossChecks": [
+   {
+    "check": "G1 wheelbase (front - rear axle x) vs SM 1490",
+    "model": 1.49,
+    "reference": 1.49,
+    "residual": 0.0,
+    "tolerance": 0.001,
+    "pass": true
+   },
+   {
+    "check": "G2 caster from head.top/head.bottom vs SM 28.5 deg",
+    "model": 28.49479,
+    "reference": 28.5,
+    "residual": -0.00521,
+    "tolerance": 0.1,
+    "pass": true
+   },
+   {
+    "check": "G3 trail from model (axis ground x - front contact) vs SM 111",
+    "model": 0.11092,
+    "reference": 0.111,
+    "residual": -8e-05,
+    "tolerance": 0.001,
+    "pass": true
+   },
+   {
+    "check": "F3 total fork offset from model vs derived 69.1 mm",
+    "model": 0.06913,
+    "reference": 0.0691,
+    "residual": 4e-05,
+    "tolerance": 0.001,
+    "pass": true
+   },
+   {
+    "check": "G4 front axle height = TW41 radius",
+    "model": 0.34925,
+    "reference": 0.34925,
+    "residual": 0.0,
+    "tolerance": 0.002,
+    "pass": true
+   },
+   {
+    "check": "G4 rear axle height = TW42 radius",
+    "model": 0.32385,
+    "reference": 0.32385,
+    "residual": 0.0,
+    "tolerance": 0.002,
+    "pass": true
+   },
+   {
+    "check": "S1 swingarm length from pivot/axle points vs owner 553 (+/-10 owner, +/-8 pivot)",
+    "model": 0.55665,
+    "reference": 0.553,
+    "residual": 0.00365,
+    "tolerance": 0.0128,
+    "pass": true
+   },
+   {
+    "check": "S1b swingarm length vs research photo key 542 (tyre-fit calibration, +/-15)",
+    "model": 0.55665,
+    "reference": 0.542,
+    "residual": 0.01465,
+    "tolerance": 0.017,
+    "pass": true
+   },
+   {
+    "check": "S1c pivot: CGI-only vs brochure-only reading (hub-calibrated), distance",
+    "model": 0.00673,
+    "reference": 0.0,
+    "residual": 0.00673,
+    "tolerance": 0.01,
+    "pass": true
+   },
+   {
+    "check": "S2 shock free length owner 454 (upper hole) vs Teknik stock data 456",
+    "model": 0.454,
+    "reference": 0.456,
+    "residual": -0.002,
+    "tolerance": 0.003,
+    "pass": true
+   },
+   {
+    "check": "S2b shock eyes at full extension (wheel -static sag) = owner free length 454",
+    "model": 0.454,
+    "reference": 0.454,
+    "residual": 0.0,
+    "tolerance": 0.0005,
+    "pass": true
+   },
+   {
+    "check": "S2c shock eyes at the modelled unladen position = chassis.shock.length_static",
+    "model": 0.44673,
+    "reference": 0.4468,
+    "residual": -7e-05,
+    "tolerance": 0.0001,
+    "pass": true
+   },
+   {
+    "check": "S3 shock upper eye: slide along the shock line vs raw SM 5-45 sketch point (<= tol 30 mm)",
+    "model": 0.01309,
+    "reference": 0.0,
+    "residual": 0.01309,
+    "tolerance": 0.03,
+    "pass": true
+   },
+   {
+    "check": "S3b shock upper eye vs CGI candidate bolt px (1030,710) at the backbone/seat-rail junction (NOT confirmed as the shock mount; may be a seat-rail bolt)",
+    "model": 0.02906,
+    "reference": 0.0,
+    "residual": 0.02906,
+    "tolerance": 0.03,
+    "pass": true
+   },
+   {
+    "check": "S4 lever/rod bolt C: kinematic solution vs photo bolt (CGI 0.8 / brochure 0.2)",
+    "model": 0.00892,
+    "reference": 0.0,
+    "residual": 0.00892,
+    "tolerance": 0.012,
+    "pass": true
+   },
+   {
+    "check": "S5 lever frame pivot D: SM sketch (rod-scaled) vs CGI boss",
+    "model": 0.00076,
+    "reference": 0.0,
+    "residual": 0.00076,
+    "tolerance": 0.01,
+    "pass": true
+   },
+   {
+    "check": "S6 cushion rod C-E on the CGI vs owner 113",
+    "model": 0.11323,
+    "reference": 0.113,
+    "residual": 0.00023,
+    "tolerance": 0.004,
+    "pass": true
+   },
+   {
+    "check": "S6b cushion rod C-E on the brochure photo vs owner 113",
+    "model": 0.11509,
+    "reference": 0.113,
+    "residual": 0.00209,
+    "tolerance": 0.008,
+    "pass": true
+   },
+   {
+    "check": "S6c rod/swingarm bolt E relative to the pivot: CGI vs brochure",
+    "model": 0.00451,
+    "reference": 0.0,
+    "residual": 0.00451,
+    "tolerance": 0.01,
+    "pass": true
+   },
+   {
+    "check": "D2 countershaft-to-axle from points vs derived",
+    "model": 0.64193,
+    "reference": 0.64198,
+    "residual": -5e-05,
+    "tolerance": 0.005,
+    "pass": true
+   },
+   {
+    "check": "D2 research value 642.7 (approx formula) vs exact taut",
+    "model": 0.6427,
+    "reference": 0.64271,
+    "residual": -1e-05,
+    "tolerance": 0.005,
+    "pass": true
+   },
+   {
+    "check": "trail with ISO-nominal front radius 347.7 instead of TW41 (sensitivity)",
+    "model": 0.11016,
+    "reference": 0.111,
+    "residual": -0.00084,
+    "tolerance": 0.002,
+    "pass": true
+   },
+   {
+    "check": "photo: fork-leg angle from slider centre-line vs caster",
+    "model": 28.67315,
+    "reference": 28.5,
+    "residual": 0.17315,
+    "tolerance": 1.0,
+    "pass": true
+   },
+   {
+    "check": "photo: rear extreme x (rear fender tip px 40) vs derived -0.416",
+    "model": -0.40673,
+    "reference": -0.41575,
+    "residual": 0.00902,
+    "tolerance": 0.02,
+    "pass": true
+   },
+   {
+    "check": "photo: overall length 2271 vs SM 2255",
+    "model": 2.271,
+    "reference": 2.255,
+    "residual": 0.016,
+    "tolerance": 0.0226,
+    "pass": true
+   },
+   {
+    "check": "photo: seat low point y 0.905 vs SM 885 (topped-out photo bike)",
+    "model": 0.905,
+    "reference": 0.885,
+    "residual": 0.02,
+    "tolerance": 0.025,
+    "pass": true
+   },
+   {
+    "check": "CGI 2027 (hub-calibrated): seat low point y 0.909 (alpha silhouette, x 0.53-0.54) vs SM 885",
+    "model": 0.909,
+    "reference": 0.885,
+    "residual": 0.024,
+    "tolerance": 0.025,
+    "pass": true
+   },
+   {
+    "check": "photo: lowest point y 0.276 vs SM ground clearance 265",
+    "model": 0.276,
+    "reference": 0.265,
+    "residual": 0.011,
+    "tolerance": 0.015,
+    "pass": true
+   },
+   {
+    "check": "C1 overall width = 2 x grip z",
+    "model": 0.865,
+    "reference": 0.865,
+    "residual": 0.0,
+    "tolerance": 0.005,
+    "pass": true
+   },
+   {
+    "check": "E1 displacement pi/4 B^2 S vs SM 644 cc",
+    "model": 644.02649,
+    "reference": 644,
+    "residual": 0.02649,
+    "tolerance": 1.0,
+    "pass": true
+   },
+   {
+    "check": "S9 static shock length inside [free - stroke, free] = [331, 454] mm",
+    "model": 446.799,
+    "reference": [
+     331.0,
+     454.0
+    ],
+    "residual": 0.0,
+    "tolerance": 0.0,
+    "pass": true
+   },
+   {
+    "check": "S7 shock compression at the 85 mm rider sag (from top-out) inside [0, 70] (before the bump rubber, owner)",
+    "model": 31.577,
+    "reference": [
+     0.0,
+     70.0
+    ],
+    "residual": 0.0,
+    "tolerance": 0.0,
+    "pass": true
+   },
+   {
+    "check": "S8 shock compression over the SM 260 mm wheel travel inside [70 bumper start, 123 stroke]",
+    "model": 104.353,
+    "reference": [
+     70.0,
+     123
+    ],
+    "residual": 0.0,
+    "tolerance": 0.0,
+    "pass": true
+   },
+   {
+    "check": "S8b linkage not locked over the owner 270 mm fender-limited arc (shock removed); compression <= stroke + 10",
+    "model": 109.373,
+    "reference": [
+     0.0,
+     133.0
+    ],
+    "residual": 0.0,
+    "tolerance": 0.0,
+    "pass": true
+   },
+   {
+    "check": "F4 front tyre to fork-slider clearance (spacing/2 - slider OD/2 - section/2) >= 5 mm",
+    "model": 17.85,
+    "reference": [
+     5.0,
+     999.0
+    ],
+    "residual": 0.0,
+    "tolerance": 0.0,
+    "pass": true
+   },
+   {
+    "check": "B1 rear disc PCD inside the geometric bounds [139, 145] (hole clears the 118 ID; inside the pad band)",
+    "model": 142.0,
+    "reference": [
+     139.0,
+     145.0
+    ],
+    "residual": 0.0,
+    "tolerance": 0.0,
+    "pass": true
+   },
+   {
+    "check": "B2 rear disc bolt-hole edge to disc ID >= 3 mm",
+    "model": 7.75,
+    "reference": [
+     3.0,
+     999.0
+    ],
+    "residual": 0.0,
+    "tolerance": 0.0,
+    "pass": true
+   },
+   {
+    "check": "gear 1st 29/12 vs SM ratio",
+    "model": 2.4167,
+    "reference": 2.416,
+    "residual": 0.0007,
+    "tolerance": 0.001,
+    "pass": true,
+    "note": "SM prints ratios truncated to 3 decimals"
+   },
+   {
+    "check": "gear 2nd 26/16 vs SM ratio",
+    "model": 1.625,
+    "reference": 1.625,
+    "residual": 0.0,
+    "tolerance": 0.001,
+    "pass": true,
+    "note": "SM prints ratios truncated to 3 decimals"
+   },
+   {
+    "check": "gear 3rd 26/21 vs SM ratio",
+    "model": 1.2381,
+    "reference": 1.238,
+    "residual": 0.0001,
+    "tolerance": 0.001,
+    "pass": true,
+    "note": "SM prints ratios truncated to 3 decimals"
+   },
+   {
+    "check": "gear 4th 21/21 vs SM ratio",
+    "model": 1.0,
+    "reference": 1.0,
+    "residual": 0.0,
+    "tolerance": 0.001,
+    "pass": true,
+    "note": "SM prints ratios truncated to 3 decimals"
+   },
+   {
+    "check": "gear 5th 19/23 vs SM ratio",
+    "model": 0.8261,
+    "reference": 0.826,
+    "residual": 0.0001,
+    "tolerance": 0.001,
+    "pass": true,
+    "note": "SM prints ratios truncated to 3 decimals"
+   },
+   {
+    "check": "D1 front sprocket pitch dia p/sin(180/N)",
+    "model": 76.355,
+    "reference": 76.35,
+    "residual": 0.005,
+    "tolerance": 0.05,
+    "pass": true
+   },
+   {
+    "check": "D1 rear sprocket pitch dia p/sin(180/N)",
+    "model": 212.431,
+    "reference": 212.43,
+    "residual": 0.001,
+    "tolerance": 0.05,
+    "pass": true
+   }
+  ],
+  "derivations": {
+   "axles": "rear (0, R_r, 0); front (WB, R_f, 0); R from OE Bridgestone TW41/TW42 ODs 698.5/647.7 mm",
+   "steering_axis": "meets ground at x = WB + trail = 1.601; direction (-sin 28.5, cos 28.5); x(y) = 1.601 - 0.54296 y",
+   "fork_offset_total": "R_f sin c - t cos c = 69.10 mm = clamp_offset (~27) + axle_lead (~42, photo)",
+   "fork_tubes": "parallel to the steering axis, clamp_offset ahead of it (perpendicular); axle sits axle_lead ahead of the tube axis",
+   "countershaft": "exact chain-length solve C = 642.7 mm taut, 642.0 mm at mid slack; y estimated 0.400",
+   "swingarm_pivot": "RH pivot plug on the 2027 CGI and 2026 brochure, both calibrated on the RH hub centres to the SM wheelbase",
+   "shock_linkage": "frame points A, D from the SM 5-45 sketch scaled by the 113 mm owner-measured rod; rod/swingarm bolt E from the photos; C, B by lever kinematics; A slid along the shock line so the 454 mm shock tops out at -20 mm wheel. Static length 446.8 mm",
+   "crank": "photo cam-cover top minus 0.3457 m along a 3 deg forward-tilted cylinder axis"
+  }
+ },
+ "params": {
+  "vehicle.wheelbase": {
+   "value": 1.49,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7 / 11-2; low-seat setting 1475 mm",
+    "ids": [
+     "dim:vehicle.wheelbase"
+    ]
+   },
+   "tol": 0.001,
+   "verified": true,
+   "note": "SM vehicle-level figure, rounded to mm; plan G1 tolerance +/-1 mm"
+  },
+  "vehicle.wheelbase.low_seat": {
+   "value": 1.475,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7",
+    "ids": [
+     "dim:vehicle.wheelbase.low_seat"
+    ]
+   },
+   "verified": true,
+   "appliesTo": "option seat_height=low (kit 42300-32820/-32810)"
+  },
+  "vehicle.length": {
+   "value": 2.255,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7 (1996) & 11-2 (02-08); E-17/28 (Sweden/Canada, longer rear fender): 2345 mm; low-seat versions -20 mm",
+    "ids": [
+     "dim:vehicle.overall_length.us"
+    ]
+   },
+   "verified": true,
+   "appliesTo": "all markets except E-17/18/22/28 (long rear fender)"
+  },
+  "vehicle.length.long_fender": {
+   "value": 2.345,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "11-2",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 11-2",
+    "ids": [
+     "dim:vehicle.overall_length.e28"
+    ]
+   },
+   "verified": true,
+   "appliesTo": "E-17/18/22/28 long rear fender"
+  },
+  "vehicle.width": {
+   "value": 0.865,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7 / 11-2",
+    "ids": [
+     "dim:vehicle.overall_width"
+    ]
+   },
+   "verified": true,
+   "note": "across handlebar / lever ends incl. bar-end balancers"
+  },
+  "vehicle.height": {
+   "value": 1.195,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "11-2",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 11-2 (2002-08); 1996-01: 1205 mm; low seat 1155 mm",
+    "ids": [
+     "dim:vehicle.overall_height"
+    ]
+   },
+   "verified": true,
+   "appliesTo": "2002-2027",
+   "note": "excludes mirrors (photo mirror top 1.382 m); 1996-2001 = 1.205 m"
+  },
+  "vehicle.height.1996_2001": {
+   "value": 1.205,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7",
+    "ids": [
+     "dim:vehicle.overall_height.1996"
+    ]
+   },
+   "verified": true,
+   "appliesTo": "1996-2001"
+  },
+  "vehicle.ground_clearance": {
+   "value": 0.265,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7; low seat 225 mm",
+    "ids": [
+     "dim:vehicle.ground_clearance"
+    ]
+   },
+   "verified": true
+  },
+  "vehicle.seat_height": {
+   "value": 0.885,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7; low seat 845 mm",
+    "ids": [
+     "dim:vehicle.seat_height"
+    ]
+   },
+   "verified": true
+  },
+  "vehicle.mass_dry": {
+   "value": 147.0,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7 / 11-2",
+    "ids": [
+     "dim:vehicle.dry_mass"
+    ]
+   },
+   "verified": true
+  },
+  "vehicle.mass_curb": {
+   "value": 166.0,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "125",
+    "note": "Suzuki DR650S owner's manual (2020 US); local copy raw/manua-ls-dr650s-2020-owners (manua.ls manual archive); spec page (PDF p.125)",
+    "ids": [
+     "dim:vehicle.curb_mass"
+    ]
+   },
+   "verified": true
+  },
+  "vehicle.com_height": {
+   "value": 0.6,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "no source; typical unladen dual-sport CoM height (engine ~0.40-0.75 m, tank 0.85-1.07 m); simulator input only",
+    "ids": []
+   },
+   "tol": 0.05,
+   "verified": false
+  },
+  "chassis.caster_deg": {
+   "value": 28.5,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-8",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-8; 28 deg 30 min",
+    "ids": [
+     "dim:chassis.caster"
+    ]
+   },
+   "verified": true,
+   "note": "28 deg 30 min (SM 1-8)"
+  },
+  "chassis.trail": {
+   "value": 0.111,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-8",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-8",
+    "ids": [
+     "dim:chassis.trail"
+    ]
+   },
+   "tol": 0.001,
+   "verified": true
+  },
+  "chassis.steering_lock_deg": {
+   "value": 43.0,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-8",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-8",
+    "ids": [
+     "dim:chassis.steering_angle"
+    ]
+   },
+   "verified": true
+  },
+  "chassis.turning_radius": {
+   "value": 2.5,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-8",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-8",
+    "ids": [
+     "dim:chassis.turning_radius"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.front.radius": {
+   "value": 0.34925,
+   "unit": "m",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-BRIDGESTONE",
+    "url": "https://www.totalmotorcycle.com/photos/tire-tyre-guide/Bridgestone-TW41",
+    "note": "art. 142700, O.E. DR650; converted from inches",
+    "ids": [
+     "dim:tyres.front.overall_diameter"
+    ]
+   },
+   "tol": 0.0015,
+   "verified": true,
+   "formula": "OD/2, Bridgestone TW41 90/90-21 OD 698.5 mm",
+   "note": "ISO nominal radius 0.3477 (OD 695.4) - see crossChecks"
+  },
+  "wheel.rear.radius": {
+   "value": 0.32385,
+   "unit": "m",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-BRIDGESTONE",
+    "url": "https://www.totalmotorcycle.com/photos/tire-tyre-guide/Bridgestone-TW42",
+    "note": "art. 142735, O.E. DR650; converted",
+    "ids": [
+     "dim:tyres.rear.overall_diameter"
+    ]
+   },
+   "tol": 0.0015,
+   "verified": true,
+   "formula": "OD/2, Bridgestone TW42 120/90-17 OD 647.7 mm",
+   "note": "ISO nominal radius 0.3239 (OD 647.8)"
+  },
+  "wheel.front.radius_iso": {
+   "value": 0.3477,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "ISO nominal",
+    "ids": [
+     "dim:tyres.front.overall_diameter_iso"
+    ]
+   },
+   "verified": true,
+   "formula": "(21*25.4 + 2*0.90*90)/2 mm"
+  },
+  "wheel.rear.radius_iso": {
+   "value": 0.3239,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "ISO nominal",
+    "ids": [
+     "dim:tyres.rear.overall_diameter_iso"
+    ]
+   },
+   "verified": true,
+   "formula": "(17*25.4 + 2*0.90*120)/2 mm"
+  },
+  "chassis.rear_axle": {
+   "value": [
+    0.0,
+    0.32385,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "x from SM wheelbase 1490; y = OE tyre radius (TW41/TW42 OD/2)",
+    "ids": [
+     "dim:vehicle.wheelbase",
+     "dim:tyres.front.overall_diameter",
+     "dim:tyres.rear.overall_diameter"
+    ]
+   },
+   "tol": 0.0015,
+   "verified": true,
+   "formula": "(0, R_rear, 0) by definition of the project frame",
+   "note": "photo circle fit: y 0.321 (tyre OD 641 vs 647.7)"
+  },
+  "chassis.front_axle": {
+   "value": [
+    1.49,
+    0.34925,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "x from SM wheelbase 1490; y = OE tyre radius (TW41/TW42 OD/2)",
+    "ids": [
+     "dim:vehicle.wheelbase",
+     "dim:tyres.front.overall_diameter",
+     "dim:tyres.rear.overall_diameter"
+    ]
+   },
+   "tol": 0.0015,
+   "verified": true,
+   "formula": "(wheelbase, R_front, 0)",
+   "note": "photo circle fit: y 0.347 (tyre OD 693 vs 698.5)"
+  },
+  "chassis.rear_contact": {
+   "value": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "x from SM wheelbase 1490; y = OE tyre radius (TW41/TW42 OD/2)",
+    "ids": [
+     "dim:vehicle.wheelbase",
+     "dim:tyres.front.overall_diameter",
+     "dim:tyres.rear.overall_diameter"
+    ]
+   },
+   "verified": true,
+   "formula": "below rear axle"
+  },
+  "chassis.front_contact": {
+   "value": [
+    1.49,
+    0.0,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "x from SM wheelbase 1490; y = OE tyre radius (TW41/TW42 OD/2)",
+    "ids": [
+     "dim:vehicle.wheelbase",
+     "dim:tyres.front.overall_diameter",
+     "dim:tyres.rear.overall_diameter"
+    ]
+   },
+   "verified": true,
+   "formula": "below front axle (wheelbase)"
+  },
+  "chassis.steering_axis.ground_point": {
+   "value": [
+    1.601,
+    0.0,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:vehicle.wheelbase",
+     "dim:chassis.trail",
+     "dim:geometry.steering_axis.ground_x.derived"
+    ]
+   },
+   "tol": 0.0015,
+   "verified": true,
+   "formula": "x = wheelbase + trail = 1.490 + 0.111"
+  },
+  "chassis.steering_axis.direction": {
+   "value": [
+    -0.477159,
+    0.878817,
+    0.0
+   ],
+   "unit": "unit vector",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:chassis.caster"
+    ]
+   },
+   "verified": true,
+   "formula": "(-sin caster, cos caster, 0); points up and back; x_axis(y) = x_ground - y*tan(caster)"
+  },
+  "chassis.fork_offset_total": {
+   "value": 0.0691,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.fork_offset_total.derived",
+     "dim:tyres.front.overall_diameter",
+     "dim:chassis.caster",
+     "dim:chassis.trail"
+    ]
+   },
+   "tol": 0.0015,
+   "verified": true,
+   "formula": "R_f*sin(caster) - trail*cos(caster) = 0.34925*0.47716 - 0.111*0.87882",
+   "note": "perpendicular distance front axle -> steering axis = clamp offset + axle lead; +/-1.5 mm from tyre radius uncertainty"
+  },
+  "chassis.axle_lead": {
+   "value": 0.042,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+     "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+     "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)"
+    ],
+    "note": "visible gold slider centre-line extrapolated to axle height passes 11.0 px behind the axle centre -> 35 mm perpendicular (lower bound: the lit gold band is narrower than the ~60 mm slider); fork-top point (432,108) on the same image gives ~55 mm. Chosen 42 mm."
+   },
+   "tol": 0.015,
+   "verified": false,
+   "formula": "perpendicular distance fork-tube axis -> axle centre (axle ahead of the tube axis)"
+  },
+  "chassis.clamp_offset": {
+   "value": 0.0271,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.fork_offset_total.derived",
+     "dim:tyres.front.overall_diameter",
+     "dim:chassis.caster",
+     "dim:chassis.trail",
+     "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+     "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+     "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)"
+    ]
+   },
+   "tol": 0.015,
+   "verified": false,
+   "formula": "fork_offset_total - axle_lead",
+   "note": "triple-clamp offset (stem axis -> fork-tube axis, perpendicular). Owner measurement wanted (MODELING-PLAN 8.1); sheet assumed lead 0 (clamp 69 mm) which the photo contradicts. 2026-12-16 follow-up: no stock clamp offset found; BergDonk \"axle CL to steering-head CL 60 mm\" (owner, medium, undefined direction) contradicts the SM-derived 69.1 total and is not adopted (decisions new-10)"
+  },
+  "chassis.fork_spacing": {
+   "value": 0.1857,
+   "unit": "m",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-REDDIT",
+    "url": "https://www.reddit.com/r/dr650/comments/ddrlkc/advice_please_dr650_fork_centres_width/",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Fork spacing and offset\"",
+    "verdict": "high (anoninor 6 Oct 2019, 7 5/16 in tape; Joerg/dr-650.de 20 May 2020: 185 mm vernier on the 41 mm SP44/SR41 forks)",
+    "note": "fork tube centre to centre (SE, 43 mm tubes); +/-1/16 in",
+    "ids": [
+     "fu:fork.spacing.owner"
+    ]
+   },
+   "tol": 0.0016,
+   "verified": false,
+   "formula": "fork-tube centre to centre (lateral)",
+   "note": "owner tape 7 5/16 in = 185.7 mm on a DR650SE (43 mm tubes); replaces the MODELING-SHEET assumption 0.200 +/-0.020 (task merge-dr650se). Tube gap 185.7 - 43 = 142.7 mm; front tyre section 90 mm"
+  },
+  "chassis.head.top": {
+   "value": [
+    1.0114,
+    1.086,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "y photo-scaled (partly hidden by headlamp housing); x placed on the derived steering axis",
+    "ids": [
+     "dim:geometry.top_clamp_top_y.estimated"
+    ]
+   },
+   "tol": 0.03,
+   "verified": false,
+   "formula": "(x_ground - y*tan(caster), y_photo, 0)",
+   "note": "top face of upper triple clamp, on the steering axis"
+  },
+  "chassis.head.bottom": {
+   "value": [
+    1.0925,
+    0.9366,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "note": "bottom face of lower clamp assumed 0.170 m below head.top along the axis (E)",
+    "ids": [
+     "dim:geometry.top_clamp_top_y.estimated"
+    ]
+   },
+   "tol": 0.03,
+   "verified": false,
+   "formula": "head.top - 0.170*axis_dir"
+  },
+  "chassis.head_tube.top": {
+   "value": [
+    1.0255,
+    1.06,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "note": "frame head tube spans between the clamps; y E",
+    "ids": []
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "chassis.head_tube.bottom": {
+   "value": [
+    1.0852,
+    0.95,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "note": "frame head tube spans between the clamps; y E",
+    "ids": []
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "chassis.fork_tube_top": {
+   "value": [
+    1.0422,
+    1.086,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.top_clamp_top_y.estimated",
+     "dim:geometry.fork_offset_total.derived",
+     "dim:tyres.front.overall_diameter",
+     "dim:chassis.caster",
+     "dim:chassis.trail",
+     "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+     "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+     "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)"
+    ]
+   },
+   "tol": 0.035,
+   "verified": false,
+   "formula": "steering-axis point at head.top height + clamp_offset/cos(caster) in x; z = +/- fork_spacing/2",
+   "note": "centre-plane projection of each fork-tube top (z = +/-0.09285)"
+  },
+  "chassis.fork_leg_length": {
+   "value": 0.8611,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.top_clamp_top_y.estimated",
+     "dim:geometry.fork_offset_total.derived",
+     "dim:tyres.front.overall_diameter",
+     "dim:chassis.caster",
+     "dim:chassis.trail",
+     "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+     "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+     "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)",
+     "dim:vehicle.wheelbase",
+     "dim:tyres.front.overall_diameter",
+     "dim:tyres.rear.overall_diameter"
+    ]
+   },
+   "tol": 0.035,
+   "verified": false,
+   "formula": "(fork_tube_top - front_axle) . axis_dir",
+   "note": "tube top to axle, measured along the fork axis at rest (unladen); sheet value 0.839 assumed lead 0"
+  },
+  "chassis.swingarm.pivot": {
+   "value": [
+    0.5416,
+    0.4524,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "CGI-2027 + BR2026-photo",
+    "file": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "ids": [
+     "cgi:@px(992.8, 981.0)",
+     "img:pages/brochure2026-img/img-004.jpg@px(296.25, 283.75)",
+     "dim:vehicle.wheelbase",
+     "dim:geometry.swingarm.pivot_x.estimated",
+     "dim:geometry.swingarm.pivot_y.estimated"
+    ],
+    "note": "RH frame pivot-plug centre: Suzuki USA 2027 CGI px (992.8, 981.0) -> (542.8, 452.8) mm at 1.0837 mm/px; 2026 brochure photo px (296.25, 283.75) -> (536.5, 450.7) mm at 3.6165 mm/px; both calibrated on the RH hub centres to the SM wheelbase / OE tyre radii, weighted 0.8/0.2. Replaces the research key (529, 441) +/-15, which used the same brochure pixel with the tyre-fit calibration. +/-8 mm = pick +/-2 px plus image suspension state vs SM unladen (both images read the seat ~20 mm above SM 885)"
+   },
+   "tol": 0.008,
+   "verified": false,
+   "partNo": "43585-32E00 / 43595-32E00 (pivot plugs)"
+  },
+  "chassis.swingarm.length": {
+   "value": 0.5566,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "cgi:@px(992.8, 981.0)",
+     "img:pages/brochure2026-img/img-004.jpg@px(296.25, 283.75)",
+     "dim:vehicle.wheelbase",
+     "dim:geometry.swingarm.pivot_x.estimated",
+     "dim:geometry.swingarm.pivot_y.estimated",
+     "dim:vehicle.wheelbase",
+     "dim:tyres.front.overall_diameter",
+     "dim:tyres.rear.overall_diameter",
+     "fu:swingarm.length.owner",
+     "dim:geometry.swingarm.length.estimated"
+    ]
+   },
+   "tol": 0.008,
+   "verified": false,
+   "formula": "|pivot - rear_axle| (rear axle at the SM-wheelbase chain-adjuster position)",
+   "note": "cross-checks (S1): owner 553 +/-10 (Mi_ka 2013, medium), research photo key 542 +/-15 (tyre-fit calibration)"
+  },
+  "chassis.swingarm.angle_deg": {
+   "value": 13.35,
+   "unit": "deg",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "cgi:@px(992.8, 981.0)",
+     "img:pages/brochure2026-img/img-004.jpg@px(296.25, 283.75)",
+     "dim:vehicle.wheelbase",
+     "dim:geometry.swingarm.pivot_x.estimated",
+     "dim:geometry.swingarm.pivot_y.estimated",
+     "dim:vehicle.wheelbase",
+     "dim:tyres.front.overall_diameter",
+     "dim:tyres.rear.overall_diameter"
+    ]
+   },
+   "tol": 0.9,
+   "verified": false,
+   "formula": "atan2(pivot.y - axle.y, pivot.x - axle.x)",
+   "note": "rising to the front; tol from +/-8 mm pivot"
+  },
+  "chassis.shock.eye_upper": {
+   "value": [
+    0.591,
+    0.7745,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM",
+    "page": "5-45",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(159.3, 286.7)",
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+     "fu:shock.e2e.owner",
+     "fu:linkage.rod.owner"
+    ],
+    "note": "SM 5-45 (pdf 158) \"Reassembling information\" left-side sketch, mirrored, placed at the pivot, scaled 1.992 mm/px by the owner-measured 113 mm cushion rod (sketch C-E). Sketch level (CGI F->D direction agrees within 1 deg). Raw sketch A (586.2, 762.4) slid 13.1 mm along the shock line so the 454 mm shock is at full extension at -20 mm wheel (static sag); hidden behind the side cover on both photos"
+   },
+   "tol": 0.03,
+   "verified": false,
+   "note": "shock upper eye (frame), bolt 10x48, 55 N.m. MODELING-SHEET estimate was (0.55,0.79) +/-0.04"
+  },
+  "chassis.shock.eye_lower": {
+   "value": [
+    0.4234,
+    0.3604,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+     "cgi:@px(841.0, 1066.0)",
+     "img:pages/brochure2026-img/img-004.jpg@px(251.9, 308.75)",
+     "fu:linkage.rod.owner"
+    ],
+    "note": "lever kinematics: rod/swingarm bolt E from the photos, rod 113 (owner), lever triangle D-C-B from the sketch"
+   },
+   "tol": 0.02,
+   "verified": false,
+   "note": "shock lower clevis, UPPER (standard) hole, on the cushion lever; bolt 10x48, 55 N.m. Clevis per SM 5-56"
+  },
+  "chassis.shock.eye_to_eye": {
+   "value": 0.454,
+   "unit": "m",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-DRRIDERS",
+    "url": "https://drriders.com/shock-swap-on-the-cheap-husqvarna-sm610-shock-onto-t32550-s30.html",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Rear shock, eye to eye\"",
+    "verdict": "high (barefoot_thumper_dumper 18 May 2026, re-measured stock shock, +/-1 mm; repeated by DReader01 and Wizbyu 22 Sep 2026)",
+    "note": "stock shock eye-to-eye, centre to centre, UPPER clevis hole = standard ride height",
+    "ids": [
+     "fu:shock.e2e.owner"
+    ]
+   },
+   "tol": 0.001,
+   "verified": false,
+   "note": "stock KYB free (topped-out) length at the upper (standard) clevis hole, owner tape; Teknik stock data 456, TracTive/Ohlins 455 (check S2). Lower (lowering) hole 440. Static unladen length: chassis.shock.length_static"
+  },
+  "chassis.shock.length_static": {
+   "value": 0.4468,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(159.3, 286.7)",
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+     "fu:shock.e2e.owner",
+     "fu:linkage.rod.owner",
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+     "cgi:@px(841.0, 1066.0)",
+     "img:pages/brochure2026-img/img-004.jpg@px(251.9, 308.75)",
+     "fu:linkage.rod.owner"
+    ]
+   },
+   "tol": 0.004,
+   "verified": false,
+   "formula": "|eye_upper - eye_lower| at the modelled unladen position",
+   "note": "= free 454 minus the static compression for 20 +/-10 mm wheel sag (~0.36 wheel/shock near top-out)"
+  },
+  "chassis.rear_sag.static": {
+   "value": 0.02,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "unladen (bike-only) rear sag, wheel, from top-out: no DR650SE figure found; typical 15-30 mm for a 260 mm travel dual-sport. Sets the shock upper-eye position along its axis",
+    "ids": []
+   },
+   "tol": 0.01,
+   "verified": false
+  },
+  "chassis.rear_sag.rider": {
+   "value": 0.085,
+   "unit": "m",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-TEKNIK",
+    "url": "https://www.teknikmotorsport.com/bike-suspension-parts/suzuki/dr650se/2019/?pgnum=4",
+    "raw": "research/dr650se/raw/followup-teknik-stockdata/dr650se-2019-pgnum4.html (+ raw/followup-verify-teknik-stockdata-years/)",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed (Cogent Dynamics Mojave manual: \"about 85 mm\")",
+    "note": "standard rear rider (race) sag, wheel, from top-out",
+    "ids": [
+     "fu:sag.rider"
+    ]
+   },
+   "verified": true,
+   "note": "standard rider (race) sag, wheel, from top-out (Teknik stock block; Cogent manual \"about 85 mm\"); check S7"
+  },
+  "drive.countershaft_to_axle": {
+   "value": 0.642,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:drivetrain.chain.links",
+     "dim:drivetrain.chain.pitch",
+     "dim:drivetrain.front_sprocket.teeth",
+     "dim:drivetrain.rear_sprocket.teeth",
+     "dim:drivetrain.chain.slack",
+     "dim:geometry.chain.centre_distance.derived"
+    ]
+   },
+   "tol": 0.005,
+   "verified": true,
+   "formula": "exact open-belt length 2C cos a + (pi+2a)D2/2 + (pi-2a)D1/2 = 110 x 15.875 -> C = 642.7 mm (taut); minus half the sag allowance 8s^2/(3C) at mid slack 37.5 mm -> 642.0 mm",
+   "note": "research value 642.7 used the approximate formula; plan D2 check +/-5 mm"
+  },
+  "drive.countershaft": {
+   "value": [
+    0.6374,
+    0.4,
+    -0.08
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:drivetrain.chain.links",
+     "dim:drivetrain.chain.pitch",
+     "dim:drivetrain.front_sprocket.teeth",
+     "dim:drivetrain.rear_sprocket.teeth",
+     "dim:drivetrain.chain.slack",
+     "dim:geometry.chain.centre_distance.derived",
+     "dim:geometry.swingarm.pivot_x.estimated"
+    ],
+    "note": "front-sprocket (Suzuki \"drive shaft\") centre. y estimated 0.400 (sheet E, typical ~0.04-0.05 below the pivot; with the 2026-12-16 pivot (0.541, 0.452) it sits ~0.10 ahead of / 0.05 below it); x from the derived centre distance; z = chain line (estimated). Not visible on the RH photos (chain on the left)"
+   },
+   "tol": 0.025,
+   "verified": false,
+   "formula": "x = sqrt(C^2 - (y - R_rear)^2)"
+  },
+  "drive.chain_line_z": {
+   "value": -0.08,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "note": "chain plane LH; no lateral source (VERIFICATION 7.2)",
+    "ids": []
+   },
+   "tol": 0.015,
+   "verified": false
+  },
+  "engine.cyl_tilt_deg": {
+   "value": 3.0,
+   "unit": "deg",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+    ],
+    "note": "cylinder fins on the 2026 brochure side view run within ~2-3 deg of horizontal (dark-fin rows at x=364 px: 215,218,221,224,227; at x=396 px: 216,219,222,225,227); forward tilt, not printed by Suzuki (E2 check)"
+   },
+   "tol": 5.0,
+   "verified": false,
+   "formula": "forward tilt of the cylinder axis from vertical (top toward +X)"
+  },
+  "engine.crank_centre": {
+   "value": [
+    0.837,
+    0.418,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.cylinder_head_top.estimated",
+     "dim:engine.stroke",
+     "fu:engine.piston.compression_height",
+     "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+    ],
+    "note": "cam-cover top point (photo, on the cylinder axis for this SOHC head) minus 0.3457 m along the axis (R 41 + rod ~136 E + pin-to-crown 28.7 (Woessner 8591, aftermarket-spec; was ~38 E -> crank 9 mm higher than the first pass) + head/cover ~140 mm E). Sheet estimate (0.82, 0.40) lies inside the tolerance. Crank-to-clutch-cover-centre distance 0.16 m is consistent with a 61/28 primary."
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "engine.cylinder_axis": {
+   "value": [
+    0.05234,
+    0.99863,
+    0.0
+   ],
+   "unit": "unit vector",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(360..400,205..240)"
+    ]
+   },
+   "tol": 0.09,
+   "verified": false,
+   "formula": "(sin tilt, cos tilt, 0)",
+   "note": "tol in vector components (= 5 deg)"
+  },
+  "rider.footpeg": {
+   "value": [
+    0.489,
+    0.338,
+    0.17
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "x,y photo-scaled (peg seen end-on behind the brake pedal) +/-25 mm; z = right peg centre, sheet E +/-30 mm (mirror for left)",
+    "ids": [
+     "dim:geometry.footpeg.estimated"
+    ]
+   },
+   "tol": 0.025,
+   "verified": false,
+   "tolZ": 0.03
+  },
+  "rider.grip": {
+   "value": [
+    0.884,
+    1.144,
+    0.4325
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "ids": [
+     "dim:geometry.handlebar_grip_end.estimated",
+     "dim:vehicle.overall_width"
+    ],
+    "note": "right grip outer end incl. bar-end balancer: x,y photo +/-20 mm; z = overall width/2 (SM 865 mm) +/-5 mm"
+   },
+   "tol": 0.02,
+   "verified": false,
+   "tolZ": 0.005
+  },
+  "rider.seat_low_point": {
+   "value": [
+    0.507,
+    0.885,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM+BR2026-photo",
+    "ids": [
+     "dim:geometry.seat_lowest_point.photo",
+     "dim:vehicle.seat_height"
+    ],
+    "note": "y = SM seat height 885 (photo reads 905, bike topped out); x photo-scaled +/-20 mm"
+   },
+   "tol": 0.02,
+   "verified": false,
+   "tolY": 0.001
+  },
+  "rider.seat_h_point": {
+   "value": [
+    0.492,
+    0.95,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.seat_lowest_point.photo",
+     "dim:vehicle.seat_height"
+    ],
+    "note": "rider hip point: seat low point + ~90 mm above the compressed cushion - ~25 mm cushion compression, 15 mm aft. Generic anthropometry, no DR source."
+   },
+   "tol": 0.04,
+   "verified": false
+  },
+  "lights.headlight": {
+   "value": [
+    1.246,
+    1.006,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(492,130)"
+    ],
+    "note": "headlamp lens centre inside the housing front face (housing front edge px (497,107) = (1.264,1.090))"
+   },
+   "tol": 0.025,
+   "verified": false
+  },
+  "lights.tail": {
+   "value": [
+    -0.304,
+    0.983,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "photo-scaled; +/-15 mm",
+    "ids": [
+     "dim:geometry.tail_lamp.estimated"
+    ]
+   },
+   "tol": 0.015,
+   "verified": false
+  },
+  "exhaust.outlet": {
+   "value": [
+    -0.295,
+    0.845,
+    0.15
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "muffler rear end on the axis (photo) extended 5 mm along the axis; z = +0.15 (RH, sheet E +/-30 mm)",
+    "ids": [
+     "dim:geometry.muffler_axis.estimated"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false,
+   "tolZ": 0.03
+  },
+  "bodywork.tank_cap_top": {
+   "value": [
+    0.826,
+    1.067,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "photo-scaled; +/-15 mm",
+    "ids": [
+     "dim:geometry.tank_cap_top.estimated"
+    ]
+   },
+   "tol": 0.015,
+   "verified": false
+  },
+  "layout.side.chain": {
+   "value": "L",
+   "unit": "side (L = -Z, R = +Z)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1 + BR2026-photo",
+    "note": "MODELING-SHEET \"Sides of the bike\": catalogue part names, SM figures, RH studio photo; matches ARCHITECTURE.md (chain on -Z). Errata E1/E2 concern the XR650R only.",
+    "ids": []
+   },
+   "verified": true,
+   "note": "drive chain + both sprockets"
+  },
+  "layout.side.disc_front": {
+   "value": "L",
+   "unit": "side (L = -Z, R = +Z)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1 + BR2026-photo",
+    "note": "MODELING-SHEET \"Sides of the bike\": catalogue part names, SM figures, RH studio photo; matches ARCHITECTURE.md (chain on -Z). Errata E1/E2 concern the XR650R only.",
+    "ids": []
+   },
+   "verified": true,
+   "note": "front disc + caliper (\"CALIPER ASSY,FRONT LH\" 59300-13E01)"
+  },
+  "layout.side.disc_rear": {
+   "value": "R",
+   "unit": "side (L = -Z, R = +Z)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1 + BR2026-photo",
+    "note": "MODELING-SHEET \"Sides of the bike\": catalogue part names, SM figures, RH studio photo; matches ARCHITECTURE.md (chain on -Z). Errata E1/E2 concern the XR650R only.",
+    "ids": []
+   },
+   "verified": true,
+   "note": "rear disc + caliper + rear master cylinder"
+  },
+  "layout.side.exhaust": {
+   "value": "R",
+   "unit": "side (L = -Z, R = +Z)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1 + BR2026-photo",
+    "note": "MODELING-SHEET \"Sides of the bike\": catalogue part names, SM figures, RH studio photo; matches ARCHITECTURE.md (chain on -Z). Errata E1/E2 concern the XR650R only.",
+    "ids": []
+   },
+   "verified": true,
+   "note": "header + muffler"
+  },
+  "layout.side.brake_pedal": {
+   "value": "R",
+   "unit": "side (L = -Z, R = +Z)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1 + BR2026-photo",
+    "note": "MODELING-SHEET \"Sides of the bike\": catalogue part names, SM figures, RH studio photo; matches ARCHITECTURE.md (chain on -Z). Errata E1/E2 concern the XR650R only.",
+    "ids": []
+   },
+   "verified": true,
+   "note": "rear brake pedal 43110-32E00"
+  },
+  "layout.side.shift_lever": {
+   "value": "L",
+   "unit": "side (L = -Z, R = +Z)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1 + BR2026-photo",
+    "note": "MODELING-SHEET \"Sides of the bike\": catalogue part names, SM figures, RH studio photo; matches ARCHITECTURE.md (chain on -Z). Errata E1/E2 concern the XR650R only.",
+    "ids": []
+   },
+   "verified": true,
+   "note": "gear-shift lever"
+  },
+  "layout.side.sidestand": {
+   "value": "L",
+   "unit": "side (L = -Z, R = +Z)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1 + BR2026-photo",
+    "note": "MODELING-SHEET \"Sides of the bike\": catalogue part names, SM figures, RH studio photo; matches ARCHITECTURE.md (chain on -Z). Errata E1/E2 concern the XR650R only.",
+    "ids": []
+   },
+   "verified": true,
+   "note": "prop stand 42310-32E20"
+  },
+  "layout.side.clutch_cover": {
+   "value": "R",
+   "unit": "side (L = -Z, R = +Z)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1 + BR2026-photo",
+    "note": "MODELING-SHEET \"Sides of the bike\": catalogue part names, SM figures, RH studio photo; matches ARCHITECTURE.md (chain on -Z). Errata E1/E2 concern the XR650R only.",
+    "ids": []
+   },
+   "verified": true,
+   "note": "clutch cover (round dome, photo px (337,281))"
+  },
+  "layout.side.generator_cover": {
+   "value": "L",
+   "unit": "side (L = -Z, R = +Z)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1 + BR2026-photo",
+    "note": "MODELING-SHEET \"Sides of the bike\": catalogue part names, SM figures, RH studio photo; matches ARCHITECTURE.md (chain on -Z). Errata E1/E2 concern the XR650R only.",
+    "ids": []
+   },
+   "verified": true,
+   "note": "magneto cover"
+  },
+  "chassis.travel.front": {
+   "value": 0.26,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-8",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-8 / 7-34; low seat 220 mm",
+    "ids": [
+     "dim:suspension.front.stroke"
+    ]
+   },
+   "verified": true,
+   "note": "C9: Teknik shop data 240 mm, SM 260 used; low seat 220"
+  },
+  "chassis.travel.rear": {
+   "value": 0.26,
+   "unit": "m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-8",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-8 / 7-35; low seat 220 mm",
+    "ids": [
+     "dim:suspension.rear.wheel_travel"
+    ]
+   },
+   "verified": true,
+   "note": "low seat 220"
+  }
+ }
+}

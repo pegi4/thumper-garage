@@ -1,0 +1,245 @@
+{
+ "bike": "xr650l",
+ "assembly": "rear_wheel",
+ "planStep": 3,
+ "fiche": [
+  "F 13"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "wheel.rear.tyre.size": {
+   "value": "4.60-18 63S tube type (Dunlop K850; Bridgestone TW52 2018+)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#wheels_tires[1]",
+    "item": "Rear tyre",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true
+  },
+  "wheel.rear.tyre.od": {
+   "value": 664.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "= chassis.tyre.rear.od_used",
+   "inputs": [
+    "chassis.tyre.rear.od_used"
+   ],
+   "verified": false,
+   "tol": 15
+  },
+  "wheel.rear.tyre.section_width": {
+   "value": 116.8,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#tyre.rear.section_width_nominal",
+    "note": "4.60 in x 25.4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 4
+  },
+  "wheel.rear.rim.bead_seat_dia": {
+   "value": 457.2,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#tyre.rear.rim_diameter",
+    "note": "18 in x 25.4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "18 in rim code (457.2)."
+  },
+  "wheel.rear.rim.width": {
+   "value": 54.6,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "EBAY-RIM",
+    "ref": "dimensions.json#wheel.rear.rim_width",
+    "note": "2.15 in",
+    "url": "https://www.ebay.com/b/Excel-Motorcycle-Wheels-and-Rims-for-Honda-XR650L/147699/bn_21205005"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "sourceTag": "derived",
+   "tol": 6.4,
+   "note": "C6: 2.15 in from an Excel XS9-11187 eBay listing only (verified:false). Overridden to estimated, tol +/-0.25 in."
+  },
+  "wheel.rear.spokes": {
+   "value": 32,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#wheel.rear.spokes",
+    "note": "parts book F13 SPOKE SET A/B qty 16+16",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2013.html",
+    "partNo": "42610-MY6-405"
+   },
+   "verified": true,
+   "note": "16 A (inner) + 16 B (outer)."
+  },
+  "wheel.rear.hub_to_rim_offset": {
+   "value": 19.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#wheel.rear.hub_to_rim",
+    "page": "1-11",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-11",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "wheel.rear.bearing_r": {
+   "value": [
+    17,
+    40,
+    12
+   ],
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F13.96140-62030-10",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 13 REAR WHEEL; Honda standard bearing numbering 96100/96140-6xxx0 encodes ISO designation (confirmed e.g. 96100-62010-00 = 6201 on partzilla); dims from ISO 15",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2013.html",
+    "partNo": "96140-62030-10"
+   },
+   "verified": true,
+   "note": "6203 RIGHT (disc side) per SM93 12-5 / MODELING-SHEET 4.1."
+  },
+  "wheel.rear.bearing_l": {
+   "value": [
+    17,
+    47,
+    14
+   ],
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F13.96140-63030-10",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 13 REAR WHEEL; Honda standard bearing numbering 96100/96140-6xxx0 encodes ISO designation (confirmed e.g. 96100-62010-00 = 6201 on partzilla); dims from ISO 15",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2013.html",
+    "partNo": "96140-63030-10"
+   },
+   "verified": true,
+   "note": "6303 LEFT (sprocket side)."
+  },
+  "wheel.rear.axle.thread": {
+   "value": 16,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#wheel.rear.axle_thread",
+    "page": "1-15",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-15 90 N-m; parts book NUT,U,16MM",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "wheel.rear.axle.body_dia": {
+   "value": 17.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "= 6203/6303 bearing bore",
+   "inputs": [
+    "wheel.rear.bearing_r"
+   ],
+   "verified": false,
+   "tol": 1.0,
+   "note": "OPEN as for the front: 16 mm U-nut vs 17 mm bearing bores."
+  },
+  "wheel.rear.axle.torque": {
+   "value": 90,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[68]",
+    "item": "Frame: Rear axle nut",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 16 mm; U-nut; OM02/OM18: 88 N-m OM02/OM18: 88 N-m."
+  },
+  "wheel.rear.oil_seal": {
+   "value": [
+    25,
+    40,
+    7
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F13.91216-729-921",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 13 REAR WHEEL",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2013.html",
+    "partNo": "91216-729-921"
+   },
+   "verified": true,
+   "note": "OIL SEAL 25x40x7 (x2 incl. 91252-428-000)."
+  },
+  "wheel.rear.sprocket_fixing": {
+   "value": "6 bolts + 6 U-nuts 10 mm",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS98",
+    "ref": "service-data.json#wheels_tires[14]",
+    "item": "Rear sprocket bolts",
+    "page": "F 13 refs 22,23"
+   },
+   "verified": true,
+   "note": "6 bolts + 6 U-nuts 10 mm"
+  },
+  "wheel.rear.sprocket_nut.torque": {
+   "value": 64,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[69]",
+    "item": "Frame: Driven sprocket mounting nut",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 6; thread dia 10 mm; U-nut"
+  }
+ },
+ "gaps": [
+  {
+   "key": "wheel.rear.cush_drive",
+   "note": "No cush-drive rubber listed in F 13 (sprocket bolts to the hub); confirm on fiche."
+  },
+  {
+   "key": "wheel.rear.hub.flange_pcd",
+   "note": "Spoke-flange PCD / hub width not documented."
+  }
+ ]
+}

@@ -1,0 +1,499 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "rear_wheel",
+  "title": "Rear wheel: hub, cush drum, rim, spokes, tyre, axle",
+  "fiche": [
+   "FIG.550A"
+  ],
+  "units": "mm unless stated",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "wheel.rear.rim.size": {
+   "value": "17 x MT2.50 (J17M/C x MT2.50)",
+   "unit": "in",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34 (pdf 235)",
+    "item": "Rear rim size",
+    "ids": [
+     "sd:wheels/1"
+    ]
+   },
+   "verified": true,
+   "partNo": "65311-32E01"
+  },
+  "wheel.rear.rim.bead_seat_dia": {
+   "value": 431.8,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "17 x 25.4",
+    "ids": [
+     "dim:wheels.rear.rim_bead_dia"
+    ]
+   },
+   "verified": true,
+   "formula": "ETRTO 17 in bead seat = 431.8 mm"
+  },
+  "wheel.rear.rim.width": {
+   "value": 63.5,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "2.50 x 25.4",
+    "ids": [
+     "dim:wheels.rear.rim_width"
+    ]
+   },
+   "verified": true,
+   "formula": "2.50 in x 25.4"
+  },
+  "wheel.rear.tyre.od": {
+   "value": 647.7,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-BRIDGESTONE",
+    "url": "https://www.totalmotorcycle.com/photos/tire-tyre-guide/Bridgestone-TW42",
+    "note": "art. 142735, O.E. DR650; converted",
+    "ids": [
+     "dim:tyres.rear.overall_diameter"
+    ]
+   },
+   "verified": true,
+   "partNo": "65110-32E00 TIRE,REAR (120/90-17 64S)"
+  },
+  "wheel.rear.tyre.od_iso": {
+   "value": 647.8,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "ISO nominal",
+    "ids": [
+     "dim:tyres.rear.overall_diameter_iso"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.tyre.tread_width": {
+   "value": 124.5,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-BRIDGESTONE",
+    "url": "https://www.totalmotorcycle.com/photos/tire-tyre-guide/Bridgestone-TW42",
+    "note": "converted",
+    "ids": [
+     "dim:tyres.rear.tread_width"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.tyre.section_width": {
+   "value": 120.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "from size designation",
+    "ids": [
+     "dim:tyres.rear.section_width_nominal"
+    ]
+   },
+   "verified": false
+  },
+  "wheel.rear.tyre.size": {
+   "value": "120/90-17 M/C 64S TT",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-34",
+    "ids": [
+     "dim:tyres.rear.size"
+    ]
+   },
+   "verified": true,
+   "note": "OE Bridgestone Trail Wing TW42"
+  },
+  "wheel.rear.spokes": {
+   "value": 36,
+   "unit": "count",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-CROSSCENTER",
+    "url": "https://www.cross-center.com/en/spokes-and-spoke-sets/all-spoke-sets/spoke-set-suzuki-dr-650-se-17x250-96-rear-wheel.html",
+    "raw": "research/dr650se/raw/followup-crosscenter-jsonrpc-dr650-spokes/article-161952235-rear-17x250-96.json",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed",
+    "note": "Cross-Center 50-0235 (hub 64111-15D10, 4-bolt disc, OEM ref 65320-32E00): 18 x 4x161 left + 18 x 4x171 right, nipple 7.6x20 (8G)",
+    "ids": [
+     "fu:wheel.rear.spokes"
+    ]
+   },
+   "verified": true,
+   "partNo": "65320-32E00 SPOKE SET (Cross-Center 50-0235)",
+   "note": "36 = 18 left + 18 right; was estimated 36 +/-4 until the 2026-12-16 follow-up"
+  },
+  "wheel.rear.spoke.d": {
+   "value": 4.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-CROSSCENTER",
+    "url": "https://www.cross-center.com/en/spokes-and-spoke-sets/all-spoke-sets/spoke-set-suzuki-dr-650-se-17x250-96-rear-wheel.html",
+    "raw": "research/dr650se/raw/followup-crosscenter-jsonrpc-dr650-spokes/article-161952235-rear-17x250-96.json",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed",
+    "note": "Cross-Center 50-0235 (hub 64111-15D10, 4-bolt disc, OEM ref 65320-32E00): 18 x 4x161 left + 18 x 4x171 right, nipple 7.6x20 (8G)",
+    "ids": [
+     "fu:wheel.rear.spokes"
+    ]
+   },
+   "verified": true,
+   "note": "spoke wire 4.0 mm (8G) per Cross-Center 50-0235"
+  },
+  "wheel.rear.spoke.length": {
+   "value": {
+    "left": 161.0,
+    "right": 171.0
+   },
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-CROSSCENTER",
+    "url": "https://www.cross-center.com/en/spokes-and-spoke-sets/all-spoke-sets/spoke-set-suzuki-dr-650-se-17x250-96-rear-wheel.html",
+    "raw": "research/dr650se/raw/followup-crosscenter-jsonrpc-dr650-spokes/article-161952235-rear-17x250-96.json",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed",
+    "note": "Cross-Center 50-0235 (hub 64111-15D10, 4-bolt disc, OEM ref 65320-32E00): 18 x 4x161 left + 18 x 4x171 right, nipple 7.6x20 (8G)",
+    "ids": [
+     "fu:wheel.rear.spokes"
+    ]
+   },
+   "verified": true,
+   "note": "18 per side; unequal lengths = dished hub (sprocket/cush drum left, disc right)"
+  },
+  "wheel.rear.spoke.nipple": {
+   "value": [
+    7.6,
+    20.0
+   ],
+   "unit": "mm (head d x L)",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-CROSSCENTER",
+    "url": "https://www.cross-center.com/en/spokes-and-spoke-sets/all-spoke-sets/spoke-set-suzuki-dr-650-se-17x250-96-rear-wheel.html",
+    "raw": "research/dr650se/raw/followup-crosscenter-jsonrpc-dr650-spokes/article-161952235-rear-17x250-96.json",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed",
+    "note": "Cross-Center 50-0235 (hub 64111-15D10, 4-bolt disc, OEM ref 65320-32E00): 18 x 4x161 left + 18 x 4x171 right, nipple 7.6x20 (8G)",
+    "ids": [
+     "fu:wheel.rear.spokes"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.hub_to_rim_offset": {
+   "value": 0.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "rim centre-plane minus bearing-span centre-plane, +Z right; rim assumed on bike centre-plane",
+    "ids": []
+   },
+   "tol": 8.0,
+   "verified": false
+  },
+  "wheel.rear.hub.bearing.id": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 3 'BEARING,REAR WHEEL HUB', archive.org all-manuals PDF p.444; bearing designation 6204 (Suzuki 08123-6204x = standard deep-groove ball bearing) -> ISO 15 dims",
+    "ids": [
+     "dim:cat.550A.3.bearing_rear_wheel_hub.bearing_id"
+    ]
+   },
+   "verified": true,
+   "partNo": "08123-6204B (6204) x2"
+  },
+  "wheel.rear.drum.bearing.id": {
+   "value": 25.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 20 'BEARING,REAR WHEEL', archive.org all-manuals PDF p.444; bearing designation 6205 (Suzuki 08123-6205x = standard deep-groove ball bearing) -> ISO 15 dims",
+    "ids": [
+     "dim:cat.550A.20.bearing_rear_wheel.bearing_id"
+    ]
+   },
+   "verified": true,
+   "partNo": "08123-6205B (6205) x1"
+  },
+  "wheel.rear.hub.bearing.od": {
+   "value": 47.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 3 'BEARING,REAR WHEEL HUB', archive.org all-manuals PDF p.444; bearing designation 6204 (Suzuki 08123-6204x = standard deep-groove ball bearing) -> ISO 15 dims",
+    "ids": [
+     "dim:cat.550A.3.bearing_rear_wheel_hub.bearing_od"
+    ]
+   },
+   "verified": true,
+   "partNo": "08123-6204B (6204) x2"
+  },
+  "wheel.rear.drum.bearing.od": {
+   "value": 52.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 20 'BEARING,REAR WHEEL', archive.org all-manuals PDF p.444; bearing designation 6205 (Suzuki 08123-6205x = standard deep-groove ball bearing) -> ISO 15 dims",
+    "ids": [
+     "dim:cat.550A.20.bearing_rear_wheel.bearing_od"
+    ]
+   },
+   "verified": true,
+   "partNo": "08123-6205B (6205) x1"
+  },
+  "wheel.rear.hub.bearing.width": {
+   "value": 14.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 3 'BEARING,REAR WHEEL HUB', archive.org all-manuals PDF p.444; bearing designation 6204 (Suzuki 08123-6204x = standard deep-groove ball bearing) -> ISO 15 dims",
+    "ids": [
+     "dim:cat.550A.3.bearing_rear_wheel_hub.bearing_width"
+    ]
+   },
+   "verified": true,
+   "partNo": "08123-6204B (6204) x2"
+  },
+  "wheel.rear.drum.bearing.width": {
+   "value": 15.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 20 'BEARING,REAR WHEEL', archive.org all-manuals PDF p.444; bearing designation 6205 (Suzuki 08123-6205x = standard deep-groove ball bearing) -> ISO 15 dims",
+    "ids": [
+     "dim:cat.550A.20.bearing_rear_wheel.bearing_width"
+    ]
+   },
+   "verified": true,
+   "partNo": "08123-6205B (6205) x1"
+  },
+  "wheel.rear.hub.seal_rh.id": {
+   "value": 26.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 4 'OIL SEAL (26X47X5)', archive.org all-manuals PDF p.444",
+    "ids": [
+     "dim:cat.550A.4.oil_seal.id"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.drum.seal.id": {
+   "value": 34.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 21 'OIL SEAL (34X52X6)', archive.org all-manuals PDF p.444",
+    "ids": [
+     "dim:cat.550A.21.oil_seal.id"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.axle_washer.id": {
+   "value": 19.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 10 'WASHER (19X32X3.2)', archive.org all-manuals PDF p.444",
+    "ids": [
+     "dim:cat.550A.10.washer.id"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.hub.seal_rh.od": {
+   "value": 47.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 4 'OIL SEAL (26X47X5)', archive.org all-manuals PDF p.444",
+    "ids": [
+     "dim:cat.550A.4.oil_seal.od"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.drum.seal.od": {
+   "value": 52.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 21 'OIL SEAL (34X52X6)', archive.org all-manuals PDF p.444",
+    "ids": [
+     "dim:cat.550A.21.oil_seal.od"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.axle_washer.od": {
+   "value": 32.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 10 'WASHER (19X32X3.2)', archive.org all-manuals PDF p.444",
+    "ids": [
+     "dim:cat.550A.10.washer.od"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.hub.seal_rh.width": {
+   "value": 5.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 4 'OIL SEAL (26X47X5)', archive.org all-manuals PDF p.444",
+    "ids": [
+     "dim:cat.550A.4.oil_seal.thickness_or_length"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.drum.seal.width": {
+   "value": 6.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 21 'OIL SEAL (34X52X6)', archive.org all-manuals PDF p.444",
+    "ids": [
+     "dim:cat.550A.21.oil_seal.thickness_or_length"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.axle_washer.width": {
+   "value": 3.2,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.550A REAR WHEEL ref 10 'WASHER (19X32X3.2)', archive.org all-manuals PDF p.444",
+    "ids": [
+     "dim:cat.550A.10.washer.thickness_or_length"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.rear.axle.dia": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:cat.550A.3.bearing_rear_wheel_hub.bearing_id"
+    ]
+   },
+   "verified": true,
+   "formula": "= 6204 bearing bore",
+   "partNo": "64710-32E00 AXLE,REAR (hollow)",
+   "note": "axle nut 08319-2118A and washer ID 19 suggest an M18 thread end (unverified)"
+  },
+  "wheel.rear.cush_rubbers": {
+   "value": 6,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-K6",
+    "page": "H-10 ref 18 (pdf 73)",
+    "item": "Rear hub cush rubbers",
+    "ids": [
+     "sd:wheels/9"
+    ]
+   },
+   "verified": true,
+   "partNo": "64651-32E00"
+  },
+  "wheel.rear.axle.torque": {
+   "value": 100,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Rear axle nut (Canada, USA)",
+    "ids": [
+     "sd:tightening_torque_chassis/27"
+    ]
+   },
+   "verified": true,
+   "appliesTo": "E-03/E-28 (USA, Canada); others 110 N.m"
+  }
+ }
+}

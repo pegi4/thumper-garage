@@ -1,0 +1,93 @@
+{
+ "bike": "xr650r",
+ "_about": "See dr650se.json. NOTE (errata E1/E2): the files *_065_LH_400dpi* (OM p.56) and *_066_RH_400dpi* (OM p.57) are named after the page side, not the bike side: p.56 shows the bike's RIGHT side (front to the right, rear brake caliper, muffler) and p.57 its LEFT side (front to the left, drive chain, alternator cover). Read the crank centre (alternator cover) on p.57.",
+ "fallback": {
+  "chassis.axle.rear": {
+   "v": [
+    0,
+    0.339,
+    0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "tol": 0.004,
+   "src": {
+    "doc": "research/xr650r/MODELING-SHEET.md section 3",
+    "note": "y = nominal 110/100-18 radius 338.6 mm"
+   }
+  },
+  "chassis.axle.front": {
+   "v": [
+    1.475,
+    0.347,
+    0
+   ],
+   "unit": "m",
+   "tag": "derived",
+   "tol": 0.004,
+   "src": {
+    "doc": "research/xr650r/MODELING-SHEET.md section 3",
+    "note": "x = OM07 p.158 US wheelbase 1475 (oem-manual); y = nominal 80/100-21 radius 346.7 mm"
+   }
+  }
+ },
+ "images": [
+  {
+   "id": "mcspecs_studio_right",
+   "file": "research/_3d-references/ortho/xr650r_mcspecs_right_studio.jpg",
+   "view": "right",
+   "kind": "calibrated-side",
+   "primary": true,
+   "axlesPx": "scales.json",
+   "note": "only studio side shot; length check -2.9%: treat as +-3%"
+  },
+  {
+   "id": "om2007_p56_right",
+   "file": "research/xr650r/pages/om2007_p065_LH_400dpi.png",
+   "view": "right",
+   "kind": "om-line-art",
+   "crop": [
+    800,
+    820,
+    2750,
+    1900
+   ],
+   "axlesPx": {
+    "rear": [
+     1205.0,
+     1594.4
+    ],
+    "front": [
+     2306.1,
+     1565.3
+    ],
+    "src": "research/xr650r/MODELING-SHEET.md section 2.3 'LH view' rim circle fits (verify/om_lh_px_to_mm.py); that page shows the RIGHT side"
+   },
+   "note": "OM 2007 p.56 Maintenance Component Locations; RIGHT side of the bike (see _about)"
+  },
+  {
+   "id": "om2007_p57_left",
+   "file": "research/xr650r/pages/om2007_p066_RH_400dpi.png",
+   "view": "left",
+   "kind": "om-line-art",
+   "crop": [
+    850,
+    820,
+    2750,
+    1950
+   ],
+   "axlesPx": {
+    "rear": [
+     2313.6,
+     1610.7
+    ],
+    "front": [
+     1183.2,
+     1592.0
+    ],
+    "src": "research/xr650r/MODELING-SHEET.md section 2.3 'RH view' rim circle fits (verify/om_rh_px_to_mm.py); that page shows the LEFT side"
+   },
+   "note": "OM 2007 p.57; LEFT side of the bike: chain, alternator cover (crank centre, erratum E2)"
+  }
+ ]
+}

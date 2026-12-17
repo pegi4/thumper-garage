@@ -1,0 +1,806 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "engine_internals"
+ },
+ "params": {
+  "engine.balancer": {
+   "value": {
+    "drive": "spur gear",
+    "gear_teeth": 44,
+    "gear_part": "5Y1-11531",
+    "weight": "34K-11454"
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "page": "CRANKSHAFT. PISTON 0004 ref 22",
+    "ptr": [
+     "dim:engine.balancer.weight_gear_teeth",
+     "sd:balancer/0"
+    ]
+   },
+   "verified": false
+  },
+  "engine.bore": {
+   "value": 95.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:engine/3",
+     "dim:engine.bore"
+    ]
+   },
+   "tol": 0.1,
+   "verified": true
+  },
+  "engine.cam.drive": {
+   "value": "chain, left side; cam chain 126 links (94590-27126); automatic tensioner",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "39/44",
+    "ptr": [
+     "sd:camshaft/0",
+     "sd:cam_chain/0",
+     "sd:cam_chain/1"
+    ]
+   },
+   "verified": false
+  },
+  "engine.cam.exhaust.base_circle": {
+   "value": 30.12,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "39/44",
+    "ptr": [
+     "sd:camshaft/7"
+    ]
+   },
+   "verified": false,
+   "min": 30.07,
+   "max": 30.17
+  },
+  "engine.cam.exhaust.lift": {
+   "value": 6.63,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "39/44",
+    "ptr": [
+     "sd:camshaft/8",
+     "dim:engine.camshaft.exhaust_lift_C"
+    ],
+    "note": "cam lobe lift A-B (plan E6)"
+   },
+   "tol": 0.1,
+   "verified": true,
+   "formula": "lobe_height - base_circle",
+   "note": "A_mid - B_mid = 6.63 (consistency check)"
+  },
+  "engine.cam.exhaust.lobe_height": {
+   "value": 36.75,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "39/44",
+    "ptr": [
+     "sd:camshaft/6"
+    ]
+   },
+   "verified": false,
+   "min": 36.7,
+   "max": 36.8
+  },
+  "engine.cam.intake.base_circle": {
+   "value": 30.06,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "39/44",
+    "ptr": [
+     "sd:camshaft/4"
+    ]
+   },
+   "verified": false,
+   "min": 30.01,
+   "max": 30.11
+  },
+  "engine.cam.intake.lift": {
+   "value": 6.51,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "39/44",
+    "ptr": [
+     "sd:camshaft/5",
+     "dim:engine.camshaft.intake_lift_C"
+    ],
+    "note": "cam lobe lift A-B (plan E6)"
+   },
+   "tol": 0.1,
+   "verified": true,
+   "formula": "lobe_height - base_circle",
+   "note": "A_mid - B_mid = 6.51 (consistency check)"
+  },
+  "engine.cam.intake.lobe_height": {
+   "value": 36.57,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "39/44",
+    "ptr": [
+     "sd:camshaft/3"
+    ]
+   },
+   "verified": false,
+   "min": 36.52,
+   "max": 36.62
+  },
+  "engine.cam.journal_dia": {
+   "value": 22.9735,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "39/44",
+    "ptr": [
+     "sd:camshaft/1"
+    ]
+   },
+   "verified": false,
+   "min": 22.967,
+   "max": 22.98
+  },
+  "engine.compression_ratio": {
+   "value": 8.5,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:engine/4"
+    ]
+   },
+   "verified": true
+  },
+  "engine.conrod.center_distance_3tb_proxy": {
+   "value": 135.5,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:| Connecting rod, ProX 03.2600 (OEM ref 3TB-11651-00-00) | c-c 135.50",
+     "followup:| Connecting rod, Chorng Ko aftermarket table, row",
+     "owner:centre-to-centre 135.50 mm"
+    ],
+    "note": "3TB-11651 rod (XT600 1990-99), NOT the 2KF rod: ProX 03.2600 and Chorng Ko agree; big end 43 x 22, small end 22 x 22, overall 181.3. The 2KF uses 1VJ-11651 (not measured) with the same crankpin 1VJ-11681 and wrist pin 1JK-11633"
+   },
+   "tol": 0.1,
+   "verified": true
+  },
+  "engine.crank.big_end_side_clearance": {
+   "value": 0.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "41/46",
+    "ptr": [
+     "sd:crankshaft/2"
+    ]
+   },
+   "verified": true,
+   "min": 0.25,
+   "max": 0.75
+  },
+  "engine.crank.main_bearings": {
+   "value": {
+    "left": "93306-30525 (3Y1)",
+    "right": "93306-30541 (34K)",
+    "crankpin_bearing": "93310-635T4 needle (2KF)"
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0004/ref24",
+     "fiche:2KF-EUR87-0004/ref25",
+     "fiche:2KF-EUR87-0004/ref05"
+    ],
+    "note": "sides not stated in the fiche"
+   },
+   "verified": true
+  },
+  "engine.crank.web_width": {
+   "value": 74.975,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "41/46",
+    "ptr": [
+     "sd:crankshaft/0",
+     "dim:engine.crankshaft.width_A"
+    ]
+   },
+   "verified": true,
+   "min": 74.95,
+   "max": 75.0
+  },
+  "engine.crank_throw": {
+   "value": 42.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:engine.stroke"
+    ],
+    "note": "stroke / 2"
+   },
+   "tol": 0.05,
+   "verified": true,
+   "formula": "stroke/2"
+  },
+  "engine.displacement": {
+   "value": 595.0,
+   "unit": "cm3",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:engine/2"
+    ]
+   },
+   "verified": true
+  },
+  "engine.ignition.timing": {
+   "value": {
+    "idle_btdc": 12,
+    "idle_rpm": 1200,
+    "max_btdc": 36,
+    "max_rpm": 4500
+   },
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "51/56",
+    "ptr": [
+     "sd:ignition/1",
+     "sd:ignition/2"
+    ]
+   },
+   "verified": true
+  },
+  "engine.oil_pump": {
+   "value": {
+    "type": "trochoid",
+    "tip_clearance": 0.12,
+    "side_clearance": [
+     0.03,
+     0.08
+    ]
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "43/48",
+    "ptr": [
+     "sd:lubrication/7",
+     "sd:lubrication/8",
+     "sd:lubrication/9"
+    ]
+   },
+   "verified": true
+  },
+  "engine.piston.compression_height": {
+   "value": 28.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:| Piston compression height and pin (Wössner 8501 / 4044 / 4043) | CH 28.00"
+    ],
+    "note": "Wössner 8501 forged piston, catalogued for all XT600 1984-2004 (stroke 84); OEM 2KF piston 34L-11631-02 may differ (single aftermarket source, proxy)"
+   },
+   "tol": 1.0,
+   "verified": false
+  },
+  "engine.piston.dia": {
+   "value": 94.94,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "41/46",
+    "ptr": [
+     "sd:piston/0"
+    ],
+    "note": "at 5 mm from the skirt bottom"
+   },
+   "verified": true,
+   "min": 94.915,
+   "max": 94.965
+  },
+  "engine.piston.pin_dia": {
+   "value": 22.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "XT600E-WM",
+    "page": "4-33",
+    "ptr": [
+     "text:XT600E_workshop_manual_en.txt#L6826",
+     "fiche:2KF-EUR87-0004/ref14"
+    ],
+    "note": "pin OD 21.991-22.000; applies because the 2KF pin 1JK-11633 is the same part number as the XT600E 3TB pin (3TB part list ref12)"
+   },
+   "verified": true,
+   "min": 21.991,
+   "max": 22.0
+  },
+  "engine.piston.pin_offset": {
+   "value": 2.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "41/46",
+    "ptr": [
+     "sd:piston/3"
+    ],
+    "note": "towards the intake side"
+   },
+   "verified": true
+  },
+  "engine.piston_pin.bore_and_length": {
+   "value": {
+    "od": 22.0,
+    "id": 14.0,
+    "length": 51.0
+   },
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:| Piston compression height and pin (Wössner 8501 / 4044 / 4043) | CH 28.00",
+     "key:engine.piston.pin_dia"
+    ],
+    "note": "Wössner pin WP009-SP 22 x 14 x 51; OD agrees with the OEM 22.0 (1JK-11633)"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "engine.ring.oil": {
+   "value": {
+    "B": 2.5,
+    "T": 3.4
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "41/46",
+    "ptr": [
+     "sd:rings/4"
+    ],
+    "note": "B axial height, T radial thickness"
+   },
+   "verified": true
+  },
+  "engine.ring.second": {
+   "value": {
+    "B": 1.2,
+    "T": 3.8
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "41/46",
+    "ptr": [
+     "sd:rings/3"
+    ],
+    "note": "B axial height, T radial thickness"
+   },
+   "verified": true
+  },
+  "engine.ring.top": {
+   "value": {
+    "B": 1.2,
+    "T": 3.8
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "41/46",
+    "ptr": [
+     "sd:rings/2"
+    ],
+    "note": "B axial height, T radial thickness"
+   },
+   "verified": true
+  },
+  "engine.rocker.ratio": {
+   "value": 1.3,
+   "unit": "ratio",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no source: SOHC rocker-arm valve/cam lever ratio (typical 1.2-1.4)"
+   },
+   "tol": 0.15,
+   "verified": false
+  },
+  "engine.rocker.shaft_dia": {
+   "value": 11.9835,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "39/44",
+    "ptr": [
+     "sd:rocker/1"
+    ]
+   },
+   "verified": false,
+   "min": 11.976,
+   "max": 11.991
+  },
+  "engine.rod_cc": {
+   "value": 135.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "key:engine.conrod.center_distance_3tb_proxy",
+     "fiche:2KF-EUR87-0004/ref07"
+    ],
+    "note": "2KF rod 1VJ-11651 length not published; modelled with the 3TB proxy 135.5 (same crankpin and wrist pin, same stroke 84). tol 4 covers a different 1VJ rod length (rod/stroke 1.57-1.66)"
+   },
+   "tol": 4.0,
+   "verified": false
+  },
+  "engine.starter": {
+   "value": "kick (decompressor synchronised with the kick pedal)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:engine/6",
+     "sd:decompression/0"
+    ]
+   },
+   "verified": true
+  },
+  "engine.stroke": {
+   "value": 84.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:engine/3",
+     "dim:engine.stroke"
+    ]
+   },
+   "tol": 0.1,
+   "verified": true
+  },
+  "engine.timing.valve_events": {
+   "value": {
+    "ivo_btdc": 30,
+    "ivc_abdc": 60,
+    "evo_bbdc": 60,
+    "evc_atdc": 30
+   },
+   "unit": "deg",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no OEM valve-timing data found in 2KF-SI1 / 3AJ-SE1 / XT600E WM; typical for a 1980s 595 cc 4V Yamaha single"
+   },
+   "tol": 10.0,
+   "verified": false,
+   "note": "crank degrees at 1 mm(?) lift convention unknown"
+  },
+  "engine.type_c_assumption": {
+   "value": "TYPE C engine (head 2KF-11101, 3AJ-type cylinder) assumed for the 1988-89 UK bike",
+   "unit": null,
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "fiche:2KF-EUR87-0002/ref01"
+    ],
+    "note": "C7: needs a VIN/engine number; TYPE A/B head 1VJ-11101 otherwise"
+   },
+   "tol": 0,
+   "verified": false
+  },
+  "engine.valve.count": {
+   "value": {
+    "intake": 2,
+    "exhaust": 2
+   },
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "40/45",
+    "ptr": [
+     "sd:valves/2"
+    ]
+   },
+   "verified": true
+  },
+  "engine.valve.exhaust.clearance_cold": {
+   "value": 0.145,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "39/44",
+    "ptr": [
+     "sd:valves/1"
+    ]
+   },
+   "verified": false,
+   "min": 0.12,
+   "max": 0.17
+  },
+  "engine.valve.exhaust.head_dia": {
+   "value": 32.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "40/45",
+    "ptr": [
+     "sd:valves/3",
+     "dim:engine.valve.exhaust_head_dia"
+    ],
+    "note": "part 1VJ-12121; 2KF-SI1 and 3AJ-SE1 agree: True"
+   },
+   "verified": true,
+   "min": 31.9,
+   "max": 32.1
+  },
+  "engine.valve.exhaust.lift": {
+   "value": 8.62,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "key:engine.cam.exhaust.lift",
+     "key:engine.rocker.ratio"
+    ],
+    "note": "cam lift x rocker ratio (EST)"
+   },
+   "tol": 1.09,
+   "verified": false,
+   "formula": "cam.lift * rocker.ratio"
+  },
+  "engine.valve.exhaust.stem_dia": {
+   "value": 6.9625,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "40/45",
+    "ptr": [
+     "sd:valves/9",
+     "dim:engine.valve.exhaust_stem_od"
+    ],
+    "note": "2KF-SI1 and 3AJ-SE1 agree: True"
+   },
+   "verified": true,
+   "min": 6.955,
+   "max": 6.97
+  },
+  "engine.valve.face_width": {
+   "value": 2.26,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "40/45",
+    "ptr": [
+     "sd:valves/4"
+    ]
+   },
+   "verified": false
+  },
+  "engine.valve.guide_id": {
+   "value": 7.006,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "40/45",
+    "ptr": [
+     "sd:valves/10"
+    ]
+   },
+   "verified": false,
+   "min": 7.0,
+   "max": 7.012
+  },
+  "engine.valve.intake.clearance_cold": {
+   "value": 0.095,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "39/44",
+    "ptr": [
+     "sd:valves/0"
+    ]
+   },
+   "verified": false,
+   "min": 0.07,
+   "max": 0.12
+  },
+  "engine.valve.intake.head_dia": {
+   "value": 37.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "40/45",
+    "ptr": [
+     "sd:valves/2",
+     "dim:engine.valve.intake_head_dia"
+    ],
+    "note": "part 1VJ-12111; 2KF-SI1 and 3AJ-SE1 agree: True"
+   },
+   "verified": true,
+   "min": 36.9,
+   "max": 37.1
+  },
+  "engine.valve.intake.lift": {
+   "value": 8.46,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "key:engine.cam.intake.lift",
+     "key:engine.rocker.ratio"
+    ],
+    "note": "cam lift x rocker ratio (EST)"
+   },
+   "tol": 1.08,
+   "verified": false,
+   "formula": "cam.lift * rocker.ratio"
+  },
+  "engine.valve.intake.stem_dia": {
+   "value": 6.9825,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "40/45",
+    "ptr": [
+     "sd:valves/8",
+     "dim:engine.valve.intake_stem_od"
+    ],
+    "note": "2KF-SI1 and 3AJ-SE1 agree: True"
+   },
+   "verified": true,
+   "min": 6.975,
+   "max": 6.99
+  },
+  "engine.valve_spring.inner_length": {
+   "value": 40.1,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "40/45",
+    "ptr": [
+     "sd:valve_springs/0",
+     "dim:engine.valve_spring.inner_free_length"
+    ]
+   },
+   "verified": true,
+   "note": "2KF-SI1 = 3AJ-SE1 (cross-checked by build_params.py)"
+  },
+  "engine.valve_spring.inner_set_length": {
+   "value": 22.7,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "40/45",
+    "ptr": [
+     "sd:valve_springs/2",
+     "dim:engine.valve_spring.inner_set_length"
+    ]
+   },
+   "verified": true,
+   "note": "2KF-SI1 = 3AJ-SE1 (cross-checked by build_params.py)"
+  },
+  "engine.valve_spring.outer_length": {
+   "value": 43.8,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "40/45",
+    "ptr": [
+     "sd:valve_springs/1",
+     "dim:engine.valve_spring.outer_free_length"
+    ]
+   },
+   "verified": true,
+   "note": "2KF-SI1 = 3AJ-SE1 (cross-checked by build_params.py)"
+  },
+  "engine.valve_spring.outer_set_length": {
+   "value": 34.2,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "40/45",
+    "ptr": [
+     "sd:valve_springs/3",
+     "dim:engine.valve_spring.outer_set_length"
+    ]
+   },
+   "verified": true,
+   "note": "2KF-SI1 = 3AJ-SE1 (cross-checked by build_params.py)"
+  }
+ }
+}

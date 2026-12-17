@@ -1,0 +1,312 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "rear_wheel",
+ "title": "Rear wheel: rim, hub, spokes, tyre, axle (step 3)",
+ "fiche": "F-13",
+ "count": 16,
+ "params": {
+  "wheel.rear.rim.size": {
+   "value": "2.15 x 18 (WM profile)",
+   "unit": "text",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "CROSSCENTER-SPOKES",
+    "entry": "followup.json#rear.wheel.rim_width_inferred",
+    "verdict": "found-in-merge (inference)",
+    "quote": "50-0216: 'Spoke size for WM rim (Original)' ... 'Excel WM rim 18x2,15 with article number 58-854 fits this spoke set'"
+   },
+   "tol": 0.15,
+   "verified": false,
+   "note": "The original rear rim is a WM profile and the spoke set for it is matched to an Excel WM 18 x 2.15 rim. Agrees with the sheet estimate 2.15 x 18 (which was only a flap-width guess). Front: 50-0217 lists an Excel 21 x 1.60 rim, matching the OEM bead stopper 1.60. tol in inches of rim width. Rim 42701-MN1-682 width is not printed; the flap is 1.85x18. The old estimate (2.15, flap-width guess, +/-0.30) is now backed by the matching-rim inference.",
+   "supersedes": {
+    "old": "2.15 x 18 (est)",
+    "tag": "estimated",
+    "entry": "dimensions.json#rear.wheel.rim_width_est"
+   }
+  },
+  "wheel.rear.rim.width": {
+   "value": 54.61,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "CROSSCENTER-SPOKES",
+    "entry": "followup.json#rear.wheel.rim_width_inferred",
+    "verdict": "found-in-merge (inference)",
+    "quote": "50-0216: 'Spoke size for WM rim (Original)' ... 'Excel WM rim 18x2,15 with article number 58-854 fits this spoke set'"
+   },
+   "tol": 3.8,
+   "verified": false,
+   "note": "The original rear rim is a WM profile and the spoke set for it is matched to an Excel WM 18 x 2.15 rim. Agrees with the sheet estimate 2.15 x 18 (which was only a flap-width guess). Front: 50-0217 lists an Excel 21 x 1.60 rim, matching the OEM bead stopper 1.60. 2.15 in x 25.4. Inference, verified=false.",
+   "supersedes": {
+    "old": 54.61,
+    "tag": "estimated",
+    "tol": 7.6
+   }
+  },
+  "wheel.rear.spoke.size": {
+   "value": {
+    "sprocket_side": {
+     "d": 3.6,
+     "L": 220,
+     "qty": 16
+    },
+    "disc_side": {
+     "d": 3.6,
+     "L": 223,
+     "qty": 16
+    },
+    "nipple": "7.0 x 20 (9G/275)"
+   },
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "CROSSCENTER-SPOKES",
+    "entry": "followup.json#rear.wheel.spoke_size",
+    "verdict": "found-by-verifier (single source)",
+    "quote": "50-0216: 'Spoke size for WM rim (Original): 16 of 3.6x220 mm. Sprocket side' / '16 of 3.6x223 mm. Disc side'; OEM refs 06420/06421-MBN-670"
+   },
+   "tol": 0.1,
+   "verified": true,
+   "note": "Lengths for the original WM rim; sprocket side = LEFT (E1).",
+   "alt": [
+    {
+     "value": {
+      "sprocket_side": 216,
+      "disc_side": 219
+     },
+     "source": {
+      "doc": "CROSSCENTER-SPOKES",
+      "entry": "followup.json#rear.wheel.spoke_size"
+     },
+     "note": "for an aftermarket MT 18x2.50 rim - not stock"
+    }
+   ]
+  },
+  "wheel.rear.spokes": {
+   "value": 32,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.wheel.spokes",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel",
+    "note": "16 x spoke set A 06420-MBN-670 + 16 x set B 06421-MBN-670 (fiche F-13)"
+   },
+   "verified": false,
+   "partNo": "06420-MBN-670/06421-MBN-670"
+  },
+  "wheel.rear.spoke.nipple_thread": {
+   "value": "BC3.5",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#wheels.spoke_thread",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "wheel.rear.hub_to_rim_offset": {
+   "value": 19.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#rear.wheel.hub_to_rim",
+    "page": "1-10"
+   },
+   "tol": 0.3,
+   "verified": true
+  },
+  "wheel.rear.rim.runout_limit": {
+   "value": 2.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.rear_wheel_suspension[4]",
+    "item": "Wheel rim runout radial/axial",
+    "page": "1-10"
+   },
+   "verified": true,
+   "limit": 2.0
+  },
+  "wheel.rear.bearing_l": {
+   "value": {
+    "designation": "6004",
+    "d": 20,
+    "D": 42,
+    "B": 12,
+    "qty": 1
+   },
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#rear.wheel.bearing_6004"
+   },
+   "verified": false,
+   "formula": "ISO 15 table",
+   "inputs": [],
+   "partNo": "96140-60040-10",
+   "note": "which side carries which bearing is not printed; 6204 (wider) usually on the sprocket side (LEFT)"
+  },
+  "wheel.rear.bearing_r": {
+   "value": {
+    "designation": "6204",
+    "d": 20,
+    "D": 47,
+    "B": 14,
+    "qty": 1
+   },
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#rear.wheel.bearing_6204"
+   },
+   "verified": false,
+   "formula": "ISO 15 table",
+   "inputs": [],
+   "partNo": "96140-62040-10",
+   "note": "see wheel.rear.bearing_l about sides"
+  },
+  "wheel.rear.seal_1": {
+   "value": {
+    "d": 28,
+    "D": 42,
+    "B": 7
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.wheel.seal_1",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel"
+   },
+   "verified": false,
+   "partNo": "91257-230-003"
+  },
+  "wheel.rear.seal_2": {
+   "value": {
+    "d": 28,
+    "D": 47.2,
+    "B": 7
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.wheel.seal_2",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel"
+   },
+   "verified": false,
+   "partNo": "91252-MC4-013"
+  },
+  "wheel.rear.axle.thread": {
+   "value": 18,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": [
+    {
+     "doc": "FICHE-AU-2004",
+     "note": "rear-wheel fiche F-13: 18 mm U-nut 90305-KZ4-891 and 18 x 32 x 2 washer",
+     "entry": "dimensions.json#rear.axle.thread"
+    }
+   ],
+   "verified": false,
+   "alt": [
+    {
+     "value": 16,
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#rear.axle.thread",
+      "page": "1-14",
+      "note": "SM 1-14 torque table prints 16 mm"
+     },
+     "verified": false
+    }
+   ],
+   "note": "C1 unresolved: SM 1-14 prints 16 mm, fiche hardware is 18 mm (\"large-diameter rear axle\", PRESS 2006). Modelled as 18 per MODELING-PLAN section 7; flagged.",
+   "conflict": "C1"
+  },
+  "wheel.rear.axle.torque": {
+   "value": 93,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[85]",
+    "item": "Rear axle nut",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "wheel.rear.tyre.pressure": {
+   "value": 100,
+   "unit": "kPa",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#rear.tyre.pressure_us",
+    "page": "161"
+   },
+   "verified": true,
+   "alt": [
+    {
+     "value": 125,
+     "appliesTo": "ED/DK/U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#rear.tyre.pressure",
+      "page": "1-10"
+     }
+    }
+   ]
+  },
+  "wheel.rear.tube": {
+   "value": "100/100-18",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.tube_au",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel"
+   },
+   "verified": false,
+   "partNo": "42712-KT1-671"
+  },
+  "wheel.rear.rim.flap": {
+   "value": "18 in (flap 1.85x18)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.wheel.rim_size",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel"
+   },
+   "verified": false,
+   "partNo": "42701-MN1-682"
+  }
+ },
+ "gaps": [
+  "rear rim width 2.15 is inferred from the matching replacement rim, not printed by Honda",
+  "hub flange PCD, hub width, cush drive (none on XR650R?)",
+  "which side carries the 6004 vs 6204 bearing"
+ ]
+}

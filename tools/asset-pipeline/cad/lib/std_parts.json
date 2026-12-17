@@ -1,0 +1,7557 @@
+{
+ "schema": "std_parts/1",
+ "title": "Standard hardware dimension table for the Thumper Garage catalogues (MODELING-PLAN stage 0.5)",
+ "units": "mm",
+ "generated": "2026-12-16",
+ "provenance": {
+  "tags": "aftermarket-spec = value copied from a published standard / maker table; derived = computed or mapped from tagged inputs (formula given, tol given); estimated = engineering estimate with tol",
+  "check": "per source: fetched (read from the document this session) | snippet (search extract, column mapping inferred) | recalled (standard value entered from knowledge, NOT re-read: verify) | oem",
+  "defaultTol": {
+   "aftermarket-spec": 0.5,
+   "derived": 0.5
+  }
+ },
+ "jpDefaultPitch": {
+  "values": {
+   "M5": 0.8,
+   "M6": 1.0,
+   "M7": 1.0,
+   "M8": 1.25,
+   "M9": 1.25,
+   "M10": 1.25,
+   "M12": 1.25,
+   "M14": 1.5,
+   "M16": 1.5,
+   "M17": 1.0,
+   "M18": 1.5,
+   "M20": 1.5,
+   "M22": 1.5,
+   "M24": 1.5
+  },
+  "tag": "derived",
+  "tol": null,
+  "src": "jis_b1189_1977",
+  "formula": "JIS fine pitch for M10/M12 (and M14+ axle threads) as used by Honda/Yamaha/Suzuki; coarse below M10. Per-bolt pitch is not in the fiche; geometry does not model threads."
+ },
+ "sources": {
+  "jis_b1189_1977": {
+   "title": "JIS B 1189 (Class 2) - 1977 Hexagon flange bolts (table reproduction)",
+   "url": "https://www.globalfastener.com/standards/detail.php?sid=MzEy",
+   "check": "fetched",
+   "note": "page text partly garbled; column mapping s/dc/k/c checked against JIS B 1190 nut values (McMaster) and Honda wrench sizes 8/10/12/14/17"
+  },
+  "iso_15071_2011": {
+   "title": "ISO 15071:2011 Hexagon bolts with flange - Small series - Product grade A (Table 1, iTeh preview)",
+   "url": "https://cdn.standards.iteh.ai/samples/56462/112b5057c3c04d55be1f26b53e4eb9f9/ISO-15071-2011.pdf",
+   "check": "fetched"
+  },
+  "honda_sm_std_torque": {
+   "title": "Honda XR650R service manual SM-2000-ED p.1-12 standard torque table: '6 mm flange bolt (8 mm head)' and '6 mm flange bolt (10 mm head) and nut'",
+   "url": "research/xr650r/service-data.json (SM-2000-ED p.1-12, pdf p.16); same rows in research/xr650l/service-data.json and research/nx650/service-data.json",
+   "check": "oem"
+  },
+  "jis_b1180_1985": {
+   "title": "JIS B 1180-1985 Hexagon bolts (part grade A) excerpt, Miki Pulley",
+   "url": "https://www.mikipulley.co.jp/en/resources/standards-hex-bolt",
+   "check": "fetched",
+   "note": "page machine-translation turned 16/18/24 into clock times; s values recovered from e min (17.77/20.03/26.75)"
+  },
+  "iso_4762_westfield": {
+   "title": "DIN 912 / ISO 4762 socket head cap screws, Westfield Fasteners Table 1",
+   "url": "https://www.westfieldfasteners.co.uk/Standards/ScrewBolt-SHCap-M.html",
+   "check": "fetched"
+  },
+  "din_934_westfield": {
+   "title": "DIN 934 / ISO 4032 full hex nuts, Westfield Fasteners (DIN 934 across-flats 17/19/22 for M10/M12/M14 = old JIS B 1181)",
+   "url": "https://www.westfieldfasteners.co.uk/Standards/Nut-Hex-M.html",
+   "check": "fetched"
+  },
+  "jis_b1190_mcmaster": {
+   "title": "JIS B 1190 hexagon flange nuts (McMaster-Carr catalogue listing: M6 s10/dc14, M8 dc17.5, M10 s14/dc21, M12 s17/dc25)",
+   "url": "https://www.mcmaster.com/products/nuts/jis-specification~jis",
+   "check": "snippet"
+  },
+  "iso_7089_westfield": {
+   "title": "DIN 125 / ISO 7089 Form A flat washers, Westfield Fasteners",
+   "url": "https://www.westfieldfasteners.co.uk/Standards/Washer-FormA-M.html",
+   "check": "fetched"
+  },
+  "din_127b": {
+   "title": "DIN 127 B helical spring washers, rectangular section, Westfield Fasteners table (d1 min, d2 max, s, b)",
+   "url": "https://www.westfieldfasteners.co.uk/Standards/Washer-SprgRec-M.html",
+   "check": "fetched"
+  },
+  "iso_1234_1997": {
+   "title": "ISO 1234:1997 Split pins, Table 1 (iTeh preview)",
+   "url": "https://cdn.standards.iteh.ai/samples/20000/20c8379e049642bc9694ccddf451fad5/ISO-1234-1997.pdf",
+   "check": "fetched"
+  },
+  "din_471_westfield": {
+   "title": "DIN 471 external circlips (retaining rings for shafts), Westfield Fasteners Table 1",
+   "url": "https://westfieldfasteners.co.uk/Standards/Clip-CircExt.pdf",
+   "check": "fetched"
+  },
+  "din_472_westfield": {
+   "title": "DIN 472 internal circlips (retaining rings for bores), Westfield Fasteners Table 1",
+   "url": "https://westfieldfasteners.co.uk/Standards/Clip-CircInt.pdf",
+   "check": "fetched"
+  },
+  "jis_b2401_polymax": {
+   "title": "JIS B 2401 O-ring sizes (P, G series), Polymax",
+   "url": "https://www.polymax.co.uk/media/documents/Oring_sizes_JISB2401.pdf",
+   "check": "fetched",
+   "note": "cross-section per series block: P3-P10 1.9, P10A-P22 2.4, P22A-P50 3.5, P48A-P150 5.7, G25-G145 3.1"
+  },
+  "iso_15_skf": {
+   "title": "ISO 15 boundary dimensions of radial ball bearings (SKF deep groove ball bearing catalogue pages)",
+   "url": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings",
+   "check": "recalled",
+   "note": "SKF product pages are script-rendered; values are the ISO 15 dimension-series values (60, 62, 63, 69, 160 series)"
+  },
+  "iso_355_taper": {
+   "title": "ISO 355 tapered roller bearings, metric series 302 / 320 (SKF tapered roller bearing pages)",
+   "url": "https://www.skf.com/group/products/rolling-bearings/roller-bearings/tapered-roller-bearings",
+   "check": "recalled"
+  },
+  "skf_32xx_double_row": {
+   "title": "SKF double row angular contact ball bearings 32xx A (= 52xx)",
+   "url": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/angular-contact-ball-bearings/double-row-angular-contact-ball-bearings",
+   "check": "recalled"
+  },
+  "nadella_nk": {
+   "title": "Nadella needle roller bearings with cage-guided needles, NK series table (Fw, D, C, r)",
+   "url": "https://www.ghbinroth.com/nadella/nadella-bearings-with-cage-guided-needles.pdf",
+   "check": "fetched"
+  },
+  "ntn_hk": {
+   "title": "NTN Bearing Finder drawn cup needle roller bearings HK (HK1010 10/14/10, HK1412 14/20/12, HK2020 20/26/20, HK3020 30/37/20, HK3520 35/42/20)",
+   "url": "https://bearingfinder.ntnamericas.com/item/needle-roller-bearings/drawn-cup-needle-roller-bearings/hk2020c",
+   "check": "snippet"
+  },
+  "iso_3245_hk": {
+   "title": "ISO 3245 drawn cup needle roller bearings: D for a given Fw (HK series), remaining sizes",
+   "url": "https://medias.schaeffler.com/en/drawn-cup-needle-roller-bearings",
+   "check": "recalled"
+  },
+  "jt_chain_2025": {
+   "title": "JT Sprockets drive chain spec sheet 2025 (roller diameter, pin length, plate thickness)",
+   "url": "https://www.jtsprockets.com/fileadmin/files/JT%20Drive%20Chain%20Spec%20Sheet%202025.pdf",
+   "check": "fetched"
+  },
+  "chain_size_cyclechaos": {
+   "title": "Motorcycle chain size: 5xx = 5/8 in pitch; xx0/xx5 = inner width 1/4 in (520) / 5/16 in (525)",
+   "url": "https://cyclechaos.com/wiki/Chain_size",
+   "check": "snippet"
+  },
+  "ansi_b29_1_no50": {
+   "title": "ANSI B29.1 No.50 roller chain (5/8 in pitch): roller 0.400 in, pin 0.200 in, plate height 0.594 in (Tsubaki catalogue)",
+   "url": "https://catalog.ustsubaki.com/view/303981549/127/",
+   "check": "recalled"
+  },
+  "oem_plug_lists": {
+   "title": "OEM spark-plug lists: XR650R SM (BKR7E-11 / K22PR-U11, BKR8E-11 / K24PR-U11), XR650L + NX650 SM (DPR7/8/9EA-9 / X22/24/27EPR-U9), DR650SE OM2020 (CR10E / U31ESR-N; fiche CR9E / U27ESR-N)",
+   "url": "research/xr650r/service-data.json; research/xr650l/service-data.json; research/nx650/service-data.json; research/dr650se/service-data.json",
+   "check": "oem"
+  },
+  "engineering_estimate": {
+   "title": "engineering estimate: no published dimension; value chosen for visual fidelity, carries tol",
+   "url": null,
+   "check": "estimate"
+  },
+  "denso_plug_numbering": {
+   "title": "DENSO spark plug part numbering: U = 10 mm thread / 16 mm hex, X = 12 mm / 18 mm, K = 14 mm / 16 mm, W = 14 mm / 20.6 mm; E = 19 mm reach",
+   "url": "https://www.densoautoparts.com/spark-plug-part-numbering",
+   "check": "fetched"
+  },
+  "ngk_plug_numbering": {
+   "title": "NGK spark plug code: B 14 mm/20.8 hex, BK 14 mm/16 hex, C 10 mm/16 hex, D 12 mm/18 hex; E = 19 mm reach; -9/-11 = 0.9/1.1 mm gap",
+   "url": "https://www.ngk.com/how-to-read-ngk-spark-plug-part-numbers",
+   "check": "recalled",
+   "note": "cross-checked by OEM-listed NGK = DENSO equivalents in research/*/service-data.json (DPR8EA-9 = X24EPR-U9, CR10E = U31ESR-N, BKR7E-11 = K22PR-U11)"
+  },
+  "iso_7045": {
+   "title": "ISO 7045 pan head screws with type H or Z cross recess (Multicomp Pro / Farnell datasheet: M3 dk 5.6 k 2.4, M5 dk 9.5 k 3.7, M6 dk 12 k 4.6)",
+   "url": "https://www.farnell.com/datasheets/3195204.pdf",
+   "check": "snippet",
+   "note": "M4 (8.0/3.1) and M8 (16.0/6.0) not in the extract; M8 matches Westfield DIN 7985 page"
+  },
+  "iso_7046": {
+   "title": "ISO 7046-1:2011 countersunk flat head screws, Table 1 (dk actual max, k max) (iTeh preview)",
+   "url": "https://cdn.standards.iteh.ai/samples/57373/eec1f81ca47845038a18aa4c66b91e22/ISO-7046-1-2011.pdf",
+   "check": "fetched"
+  }
+ },
+ "threads": {
+  "M3": {
+   "d": 3,
+   "pitch": 0.5,
+   "tag": "aftermarket-spec",
+   "src": "iso_4762_westfield"
+  },
+  "M4": {
+   "d": 4,
+   "pitch": 0.7,
+   "tag": "aftermarket-spec",
+   "src": "iso_4762_westfield"
+  },
+  "M5": {
+   "d": 5,
+   "pitch": 0.8,
+   "tag": "aftermarket-spec",
+   "src": "iso_4762_westfield"
+  },
+  "M6": {
+   "d": 6,
+   "pitch": 1.0,
+   "tag": "aftermarket-spec",
+   "src": "iso_4762_westfield"
+  },
+  "M7": {
+   "d": 7,
+   "pitch": 1.0,
+   "tag": "aftermarket-spec",
+   "src": "iso_4762_westfield"
+  },
+  "M8": {
+   "d": 8,
+   "pitch": 1.25,
+   "fine": [
+    1.0
+   ],
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M9": {
+   "d": 9,
+   "pitch": 1.25,
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M10": {
+   "d": 10,
+   "pitch": 1.5,
+   "fine": [
+    1.25,
+    1.0
+   ],
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M12": {
+   "d": 12,
+   "pitch": 1.75,
+   "fine": [
+    1.25,
+    1.5
+   ],
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M14": {
+   "d": 14,
+   "pitch": 2.0,
+   "fine": [
+    1.5
+   ],
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M16": {
+   "d": 16,
+   "pitch": 2.0,
+   "fine": [
+    1.5
+   ],
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M17": {
+   "d": 17,
+   "pitch": 1.0,
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M18": {
+   "d": 18,
+   "pitch": 2.5,
+   "fine": [
+    1.5
+   ],
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M20": {
+   "d": 20,
+   "pitch": 2.5,
+   "fine": [
+    1.5
+   ],
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M22": {
+   "d": 22,
+   "pitch": 2.5,
+   "fine": [
+    1.5
+   ],
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M24": {
+   "d": 24,
+   "pitch": 3.0,
+   "fine": [
+    2.0,
+    1.5
+   ],
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M27": {
+   "d": 27,
+   "pitch": 3.0,
+   "fine": [
+    2.0
+   ],
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  },
+  "M30": {
+   "d": 30,
+   "pitch": 3.5,
+   "fine": [
+    2.0
+   ],
+   "tag": "aftermarket-spec",
+   "src": "din_934_westfield"
+  }
+ },
+ "kinds": {
+  "bolt-flange": {
+   "standard": "JIS B 1189 hexagon flange bolt (Japanese OEM wrench sizes 8/10/12/14/17 for M5/M6/M8/M10/M12)",
+   "fields": {
+    "d": "thread nominal",
+    "s": "across flats",
+    "dc": "flange diameter",
+    "k": "overall head height incl. flange",
+    "c": "flange thickness at rim",
+    "e": "across corners (min)",
+    "L": "length under head = stdSpec.L"
+   },
+   "needs": [
+    "d",
+    "L"
+   ],
+   "sizes": {
+    "M4": {
+     "d": 4,
+     "s": 7,
+     "dc": 10.5,
+     "k": 4.2,
+     "c": 0.6,
+     "e": 7.74,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1189_1977"
+    },
+    "M5": {
+     "d": 5,
+     "s": 8,
+     "dc": 12,
+     "k": 5,
+     "c": 0.7,
+     "e": 8.87,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1189_1977"
+    },
+    "M6": {
+     "d": 6,
+     "s": 10,
+     "dc": 14,
+     "k": 6,
+     "c": 0.8,
+     "e": 11.05,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1189_1977"
+    },
+    "M8": {
+     "d": 8,
+     "s": 12,
+     "dc": 17.5,
+     "k": 8,
+     "c": 1.0,
+     "e": 13.25,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1189_1977"
+    },
+    "M10": {
+     "d": 10,
+     "s": 14,
+     "dc": 21,
+     "k": 10,
+     "c": 1.2,
+     "e": 15.51,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1189_1977"
+    },
+    "M12": {
+     "d": 12,
+     "s": 17,
+     "dc": 25,
+     "k": 11.5,
+     "c": 1.4,
+     "e": 18.9,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1189_1977"
+    },
+    "M14": {
+     "d": 14,
+     "s": 19,
+     "dc": 29,
+     "k": 13.5,
+     "c": 1.6,
+     "e": 21.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1189_1977"
+    },
+    "M16": {
+     "d": 16,
+     "s": 22,
+     "dc": 33,
+     "k": 15,
+     "c": 1.8,
+     "e": 24.49,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1189_1977"
+    }
+   },
+   "variants": {
+    "small-head": {
+     "use": "Honda 'SH' / '8 mm head' (and 'NSHF', unverified) 6 mm flange bolts (SM torque table lists 6 mm flange bolt (8 mm head) and (10 mm head))",
+     "sizes": {
+      "M5": {
+       "d": 5,
+       "s": 7,
+       "dc": 11.4,
+       "k": 5.6,
+       "c": 1.0,
+       "e": 7.59,
+       "tag": "aftermarket-spec",
+       "src": "iso_15071_2011"
+      },
+      "M6": {
+       "d": 6,
+       "s": 8,
+       "dc": 13.6,
+       "k": 6.9,
+       "c": 1.1,
+       "e": 8.71,
+       "tag": "aftermarket-spec",
+       "src": "iso_15071_2011"
+      },
+      "M8": {
+       "d": 8,
+       "s": 10,
+       "dc": 17,
+       "k": 8.5,
+       "c": 1.2,
+       "e": 10.95,
+       "tag": "aftermarket-spec",
+       "src": "iso_15071_2011"
+      },
+      "M10": {
+       "d": 10,
+       "s": 13,
+       "dc": 20.8,
+       "k": 9.7,
+       "c": 1.5,
+       "e": 14.26,
+       "tag": "aftermarket-spec",
+       "src": "iso_15071_2011"
+      },
+      "M12": {
+       "d": 12,
+       "s": 15,
+       "dc": 24.7,
+       "k": 12.1,
+       "c": 1.8,
+       "e": 16.5,
+       "tag": "aftermarket-spec",
+       "src": "iso_15071_2011"
+      },
+      "M14": {
+       "d": 14,
+       "s": 18,
+       "dc": 28.6,
+       "k": 12.9,
+       "c": 2.1,
+       "e": 19.86,
+       "tag": "aftermarket-spec",
+       "src": "iso_15071_2011"
+      },
+      "M16": {
+       "d": 16,
+       "s": 21,
+       "dc": 32.8,
+       "k": 15.2,
+       "c": 2.4,
+       "e": 23.15,
+       "tag": "aftermarket-spec",
+       "src": "iso_15071_2011"
+      }
+     },
+     "evidence": "honda_sm_std_torque"
+    }
+   }
+  },
+  "bolt-hex": {
+   "standard": "JIS B 1180-1985 (ISO-type) hexagon bolt; variant jp-small = Japanese OEM wrench sizes",
+   "fields": {
+    "d": "thread",
+    "s": "across flats",
+    "k": "head height",
+    "e": "across corners",
+    "L": "length under head"
+   },
+   "needs": [
+    "d",
+    "L"
+   ],
+   "defaultVariant": "jp-small",
+   "sizes": {
+    "M3": {
+     "d": 3,
+     "s": 5.5,
+     "k": 2.0,
+     "e": 6.01,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1180_1985"
+    },
+    "M4": {
+     "d": 4,
+     "s": 7,
+     "k": 2.8,
+     "e": 7.66,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1180_1985"
+    },
+    "M5": {
+     "d": 5,
+     "s": 8,
+     "k": 3.5,
+     "e": 8.79,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1180_1985"
+    },
+    "M6": {
+     "d": 6,
+     "s": 10,
+     "k": 4.0,
+     "e": 11.05,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1180_1985"
+    },
+    "M8": {
+     "d": 8,
+     "s": 13,
+     "k": 5.3,
+     "e": 14.38,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1180_1985"
+    },
+    "M10": {
+     "d": 10,
+     "s": 16,
+     "k": 6.4,
+     "e": 17.77,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1180_1985"
+    },
+    "M12": {
+     "d": 12,
+     "s": 18,
+     "k": 7.5,
+     "e": 20.03,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1180_1985"
+    },
+    "M16": {
+     "d": 16,
+     "s": 24,
+     "k": 10.0,
+     "e": 26.75,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1180_1985"
+    }
+   },
+   "variants": {
+    "jp-small": {
+     "use": "default for Honda/Yamaha/Suzuki plain hex bolts",
+     "sizes": {
+      "M5": {
+       "d": 5,
+       "s": 8,
+       "k": 3.5,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s from JIS B 1189 flange-bolt head (Honda/Yamaha/Suzuki wrench sizes); k from JIS B 1180 (M14 k 8.8 recalled)"
+      },
+      "M6": {
+       "d": 6,
+       "s": 10,
+       "k": 4.0,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s from JIS B 1189 flange-bolt head (Honda/Yamaha/Suzuki wrench sizes); k from JIS B 1180 (M14 k 8.8 recalled)"
+      },
+      "M8": {
+       "d": 8,
+       "s": 12,
+       "k": 5.3,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s from JIS B 1189 flange-bolt head (Honda/Yamaha/Suzuki wrench sizes); k from JIS B 1180 (M14 k 8.8 recalled)"
+      },
+      "M10": {
+       "d": 10,
+       "s": 14,
+       "k": 6.4,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s from JIS B 1189 flange-bolt head (Honda/Yamaha/Suzuki wrench sizes); k from JIS B 1180 (M14 k 8.8 recalled)"
+      },
+      "M12": {
+       "d": 12,
+       "s": 17,
+       "k": 7.5,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s from JIS B 1189 flange-bolt head (Honda/Yamaha/Suzuki wrench sizes); k from JIS B 1180 (M14 k 8.8 recalled)"
+      },
+      "M14": {
+       "d": 14,
+       "s": 19,
+       "k": 8.8,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s from JIS B 1189 flange-bolt head (Honda/Yamaha/Suzuki wrench sizes); k from JIS B 1180 (M14 k 8.8 recalled)"
+      },
+      "M16": {
+       "d": 16,
+       "s": 22,
+       "k": 10.0,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s from JIS B 1189 flange-bolt head (Honda/Yamaha/Suzuki wrench sizes); k from JIS B 1180 (M14 k 8.8 recalled)"
+      }
+     }
+    }
+   }
+  },
+  "bolt-socket": {
+   "standard": "ISO 4762 / DIN 912 hexagon socket head cap screw",
+   "fields": {
+    "dk": "head diameter",
+    "k": "head height",
+    "s": "socket across flats",
+    "t": "socket depth min"
+   },
+   "needs": [
+    "d",
+    "L"
+   ],
+   "sizes": {
+    "M3": {
+     "d": 3,
+     "dk": 5.5,
+     "k": 3,
+     "s": 2.5,
+     "t": 1.3,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M4": {
+     "d": 4,
+     "dk": 7,
+     "k": 4,
+     "s": 3,
+     "t": 2,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M5": {
+     "d": 5,
+     "dk": 8.5,
+     "k": 5,
+     "s": 4,
+     "t": 2.5,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M6": {
+     "d": 6,
+     "dk": 10,
+     "k": 6,
+     "s": 5,
+     "t": 3,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M8": {
+     "d": 8,
+     "dk": 13,
+     "k": 8,
+     "s": 6,
+     "t": 4,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M10": {
+     "d": 10,
+     "dk": 16,
+     "k": 10,
+     "s": 8,
+     "t": 5,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M12": {
+     "d": 12,
+     "dk": 18,
+     "k": 12,
+     "s": 10,
+     "t": 6,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M14": {
+     "d": 14,
+     "dk": 21,
+     "k": 14,
+     "s": 12,
+     "t": 7,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M16": {
+     "d": 16,
+     "dk": 24,
+     "k": 16,
+     "s": 14,
+     "t": 8,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    }
+   },
+   "variants": {
+    "flange-socket": {
+     "use": "Honda 'BOLT, FLANGE SOCKET' / 'SOCKET FLANGE': socket head on a JIS flange",
+     "sizes": {
+      "M5": {
+       "d": 5,
+       "dk": 8.5,
+       "k": 5,
+       "s": 4,
+       "t": 2.5,
+       "dc": 12,
+       "c": 0.7,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_4762_westfield",
+       "formula": "ISO 4762 head + JIS B 1189 flange dc/c (no standard; visual approximation)"
+      },
+      "M6": {
+       "d": 6,
+       "dk": 10,
+       "k": 6,
+       "s": 5,
+       "t": 3,
+       "dc": 14,
+       "c": 0.8,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_4762_westfield",
+       "formula": "ISO 4762 head + JIS B 1189 flange dc/c (no standard; visual approximation)"
+      },
+      "M8": {
+       "d": 8,
+       "dk": 13,
+       "k": 8,
+       "s": 6,
+       "t": 4,
+       "dc": 17.5,
+       "c": 1.0,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_4762_westfield",
+       "formula": "ISO 4762 head + JIS B 1189 flange dc/c (no standard; visual approximation)"
+      },
+      "M10": {
+       "d": 10,
+       "dk": 16,
+       "k": 10,
+       "s": 8,
+       "t": 5,
+       "dc": 21,
+       "c": 1.2,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_4762_westfield",
+       "formula": "ISO 4762 head + JIS B 1189 flange dc/c (no standard; visual approximation)"
+      }
+     }
+    }
+   }
+  },
+  "bolt-stud": {
+   "standard": "stud: plain thread both ends; geometry from thread only",
+   "needs": [
+    "d",
+    "L"
+   ],
+   "sizes": {
+    "M3": {
+     "d": 3,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M4": {
+     "d": 4,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M5": {
+     "d": 5,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M6": {
+     "d": 6,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M7": {
+     "d": 7,
+     "tag": "aftermarket-spec",
+     "src": "iso_4762_westfield"
+    },
+    "M8": {
+     "d": 8,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M9": {
+     "d": 9,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M10": {
+     "d": 10,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M12": {
+     "d": 12,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M14": {
+     "d": 14,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M16": {
+     "d": 16,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M17": {
+     "d": 17,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M18": {
+     "d": 18,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M20": {
+     "d": 20,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M22": {
+     "d": 22,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M24": {
+     "d": 24,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M27": {
+     "d": 27,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M30": {
+     "d": 30,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    }
+   }
+  },
+  "screw": {
+   "standard": "cross-recessed machine screws: pan ISO 7045, countersunk (flat) ISO 7046, raised countersunk (oval) ISO 7047, tapping ISO 7049",
+   "fields": {
+    "dk": "head diameter",
+    "k": "head height",
+    "f": "raised-countersunk dome height"
+   },
+   "needs": [
+    "d",
+    "L"
+   ],
+   "sizes": {
+    "M3": {
+     "d": 3,
+     "dk": 5.6,
+     "k": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "iso_7045"
+    },
+    "M4": {
+     "d": 4,
+     "dk": 8.0,
+     "k": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "iso_7045"
+    },
+    "M5": {
+     "d": 5,
+     "dk": 9.5,
+     "k": 3.7,
+     "tag": "aftermarket-spec",
+     "src": "iso_7045"
+    },
+    "M6": {
+     "d": 6,
+     "dk": 12.0,
+     "k": 4.6,
+     "tag": "aftermarket-spec",
+     "src": "iso_7045"
+    },
+    "M8": {
+     "d": 8,
+     "dk": 16.0,
+     "k": 6.0,
+     "tag": "aftermarket-spec",
+     "src": "iso_7045"
+    }
+   },
+   "variants": {
+    "countersunk": {
+     "sizes": {
+      "M3": {
+       "d": 3,
+       "dk": 5.5,
+       "k": 1.65,
+       "tag": "aftermarket-spec",
+       "src": "iso_7046"
+      },
+      "M4": {
+       "d": 4,
+       "dk": 8.4,
+       "k": 2.7,
+       "tag": "aftermarket-spec",
+       "src": "iso_7046"
+      },
+      "M5": {
+       "d": 5,
+       "dk": 9.3,
+       "k": 2.7,
+       "tag": "aftermarket-spec",
+       "src": "iso_7046"
+      },
+      "M6": {
+       "d": 6,
+       "dk": 11.3,
+       "k": 3.3,
+       "tag": "aftermarket-spec",
+       "src": "iso_7046"
+      },
+      "M8": {
+       "d": 8,
+       "dk": 15.8,
+       "k": 4.65,
+       "tag": "aftermarket-spec",
+       "src": "iso_7046"
+      }
+     }
+    },
+    "oval": {
+     "sizes": {
+      "M3": {
+       "d": 3,
+       "dk": 5.5,
+       "k": 1.65,
+       "f": 0.75,
+       "tag": "derived",
+       "src": "iso_7046",
+       "tol": 0.5,
+       "formula": "ISO 7046 head + f = 0.25 d (ISO 7047 approx.)"
+      },
+      "M4": {
+       "d": 4,
+       "dk": 8.4,
+       "k": 2.7,
+       "f": 1.0,
+       "tag": "derived",
+       "src": "iso_7046",
+       "tol": 0.5,
+       "formula": "ISO 7046 head + f = 0.25 d (ISO 7047 approx.)"
+      },
+      "M5": {
+       "d": 5,
+       "dk": 9.3,
+       "k": 2.7,
+       "f": 1.25,
+       "tag": "derived",
+       "src": "iso_7046",
+       "tol": 0.5,
+       "formula": "ISO 7046 head + f = 0.25 d (ISO 7047 approx.)"
+      },
+      "M6": {
+       "d": 6,
+       "dk": 11.3,
+       "k": 3.3,
+       "f": 1.5,
+       "tag": "derived",
+       "src": "iso_7046",
+       "tol": 0.5,
+       "formula": "ISO 7046 head + f = 0.25 d (ISO 7047 approx.)"
+      },
+      "M8": {
+       "d": 8,
+       "dk": 15.8,
+       "k": 4.65,
+       "f": 2.0,
+       "tag": "derived",
+       "src": "iso_7046",
+       "tol": 0.5,
+       "formula": "ISO 7046 head + f = 0.25 d (ISO 7047 approx.)"
+      }
+     }
+    },
+    "screw-washer": {
+     "use": "Honda SCREW-WASHER (pan head with captive washer)",
+     "sizes": {
+      "M3": {
+       "d": 3,
+       "dk": 5.6,
+       "k": 2.4,
+       "dw": 7.6,
+       "hw": 0.8,
+       "tag": "estimated",
+       "tol": 1.0,
+       "src": "iso_7045",
+       "formula": "pan head + plain washer dw = 2.2 d + 1 (estimate)"
+      },
+      "M4": {
+       "d": 4,
+       "dk": 8.0,
+       "k": 3.1,
+       "dw": 9.8,
+       "hw": 0.8,
+       "tag": "estimated",
+       "tol": 1.0,
+       "src": "iso_7045",
+       "formula": "pan head + plain washer dw = 2.2 d + 1 (estimate)"
+      },
+      "M5": {
+       "d": 5,
+       "dk": 9.5,
+       "k": 3.7,
+       "dw": 12.0,
+       "hw": 0.8,
+       "tag": "estimated",
+       "tol": 1.0,
+       "src": "iso_7045",
+       "formula": "pan head + plain washer dw = 2.2 d + 1 (estimate)"
+      },
+      "M6": {
+       "d": 6,
+       "dk": 12.0,
+       "k": 4.6,
+       "dw": 14.2,
+       "hw": 1.0,
+       "tag": "estimated",
+       "tol": 1.0,
+       "src": "iso_7045",
+       "formula": "pan head + plain washer dw = 2.2 d + 1 (estimate)"
+      },
+      "M8": {
+       "d": 8,
+       "dk": 16.0,
+       "k": 6.0,
+       "dw": 18.6,
+       "hw": 1.0,
+       "tag": "estimated",
+       "tol": 1.0,
+       "src": "iso_7045",
+       "formula": "pan head + plain washer dw = 2.2 d + 1 (estimate)"
+      }
+     }
+    }
+   }
+  },
+  "nut": {
+   "standard": "hex nut DIN 934 (= old JIS B 1181 across-flats); variants jp-small, castle, cap",
+   "fields": {
+    "s": "across flats",
+    "m": "height"
+   },
+   "needs": [
+    "d"
+   ],
+   "defaultVariant": "jp-small",
+   "sizes": {
+    "M3": {
+     "d": 3,
+     "s": 5.5,
+     "m": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M4": {
+     "d": 4,
+     "s": 7,
+     "m": 3.2,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M5": {
+     "d": 5,
+     "s": 8,
+     "m": 4,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M6": {
+     "d": 6,
+     "s": 10,
+     "m": 5,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M7": {
+     "d": 7,
+     "s": 11,
+     "m": 5.5,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M8": {
+     "d": 8,
+     "s": 13,
+     "m": 6.5,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M10": {
+     "d": 10,
+     "s": 17,
+     "m": 8,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M12": {
+     "d": 12,
+     "s": 19,
+     "m": 10,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M14": {
+     "d": 14,
+     "s": 22,
+     "m": 11,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M16": {
+     "d": 16,
+     "s": 24,
+     "m": 13,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M18": {
+     "d": 18,
+     "s": 27,
+     "m": 15,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M20": {
+     "d": 20,
+     "s": 30,
+     "m": 16,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M22": {
+     "d": 22,
+     "s": 32,
+     "m": 18,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M24": {
+     "d": 24,
+     "s": 36,
+     "m": 19,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M27": {
+     "d": 27,
+     "s": 41,
+     "m": 22,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    },
+    "M30": {
+     "d": 30,
+     "s": 46,
+     "m": 24,
+     "tag": "aftermarket-spec",
+     "src": "din_934_westfield"
+    }
+   },
+   "variants": {
+    "jp-small": {
+     "use": "Honda/Yamaha/Suzuki M5-M12 plain hex nuts",
+     "sizes": {
+      "M5": {
+       "d": 5,
+       "s": 8,
+       "m": 4,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s = Japanese OEM wrench size (JIS small series, as flange bolts); m from DIN 934"
+      },
+      "M6": {
+       "d": 6,
+       "s": 10,
+       "m": 5,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s = Japanese OEM wrench size (JIS small series, as flange bolts); m from DIN 934"
+      },
+      "M8": {
+       "d": 8,
+       "s": 12,
+       "m": 6.5,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s = Japanese OEM wrench size (JIS small series, as flange bolts); m from DIN 934"
+      },
+      "M10": {
+       "d": 10,
+       "s": 14,
+       "m": 8,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s = Japanese OEM wrench size (JIS small series, as flange bolts); m from DIN 934"
+      },
+      "M12": {
+       "d": 12,
+       "s": 17,
+       "m": 10,
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "s = Japanese OEM wrench size (JIS small series, as flange bolts); m from DIN 934"
+      }
+     }
+    },
+    "castle": {
+     "use": "axle / pivot castle and crown nuts (Yamaha 90171-14xxx M14x1.5, 90171-16xxx M16x1.5)",
+     "sizes": {
+      "M10": {
+       "d": 10,
+       "s": 17,
+       "m": 8,
+       "mTotal": 11.2,
+       "slots": 6,
+       "slotWidth": 2.8,
+       "slotDepth": 3.6,
+       "tag": "estimated",
+       "tol": 2.0,
+       "src": "iso_1234_1997",
+       "formula": "hex s,m from DIN 934; total height ~1.4 m and slot depth ~0.45 m estimated; slot width = ISO 1234 split-pin nominal for this bolt dia + 0.3"
+      },
+      "M12": {
+       "d": 12,
+       "s": 19,
+       "m": 10,
+       "mTotal": 14.0,
+       "slots": 6,
+       "slotWidth": 3.5,
+       "slotDepth": 4.5,
+       "tag": "estimated",
+       "tol": 2.0,
+       "src": "iso_1234_1997",
+       "formula": "hex s,m from DIN 934; total height ~1.4 m and slot depth ~0.45 m estimated; slot width = ISO 1234 split-pin nominal for this bolt dia + 0.3"
+      },
+      "M14": {
+       "d": 14,
+       "s": 22,
+       "m": 11,
+       "mTotal": 15.4,
+       "slots": 6,
+       "slotWidth": 3.5,
+       "slotDepth": 5.0,
+       "tag": "estimated",
+       "tol": 2.0,
+       "src": "iso_1234_1997",
+       "formula": "hex s,m from DIN 934; total height ~1.4 m and slot depth ~0.45 m estimated; slot width = ISO 1234 split-pin nominal for this bolt dia + 0.3"
+      },
+      "M16": {
+       "d": 16,
+       "s": 24,
+       "m": 13,
+       "mTotal": 18.2,
+       "slots": 6,
+       "slotWidth": 4.3,
+       "slotDepth": 5.9,
+       "tag": "estimated",
+       "tol": 2.0,
+       "src": "iso_1234_1997",
+       "formula": "hex s,m from DIN 934; total height ~1.4 m and slot depth ~0.45 m estimated; slot width = ISO 1234 split-pin nominal for this bolt dia + 0.3"
+      },
+      "M18": {
+       "d": 18,
+       "s": 27,
+       "m": 15,
+       "mTotal": 21.0,
+       "slots": 6,
+       "slotWidth": 4.3,
+       "slotDepth": 6.8,
+       "tag": "estimated",
+       "tol": 2.0,
+       "src": "iso_1234_1997",
+       "formula": "hex s,m from DIN 934; total height ~1.4 m and slot depth ~0.45 m estimated; slot width = ISO 1234 split-pin nominal for this bolt dia + 0.3"
+      },
+      "M20": {
+       "d": 20,
+       "s": 30,
+       "m": 16,
+       "mTotal": 22.4,
+       "slots": 6,
+       "slotWidth": 4.3,
+       "slotDepth": 7.2,
+       "tag": "estimated",
+       "tol": 2.0,
+       "src": "iso_1234_1997",
+       "formula": "hex s,m from DIN 934; total height ~1.4 m and slot depth ~0.45 m estimated; slot width = ISO 1234 split-pin nominal for this bolt dia + 0.3"
+      }
+     }
+    },
+    "cap": {
+     "use": "Honda NUT, HEX. CAP (acorn) / Yamaha NUT, CROWN",
+     "sizes": {
+      "M5": {
+       "d": 5,
+       "s": 8,
+       "m": 4,
+       "h": 9.0,
+       "tag": "estimated",
+       "tol": 1.5,
+       "src": "din_934_westfield",
+       "formula": "hex jp-small, dome total height h ~1.6 d + 1 (DIN 1587-like, estimated)"
+      },
+      "M6": {
+       "d": 6,
+       "s": 10,
+       "m": 5,
+       "h": 10.6,
+       "tag": "estimated",
+       "tol": 1.5,
+       "src": "din_934_westfield",
+       "formula": "hex jp-small, dome total height h ~1.6 d + 1 (DIN 1587-like, estimated)"
+      },
+      "M8": {
+       "d": 8,
+       "s": 12,
+       "m": 6.5,
+       "h": 13.8,
+       "tag": "estimated",
+       "tol": 1.5,
+       "src": "din_934_westfield",
+       "formula": "hex jp-small, dome total height h ~1.6 d + 1 (DIN 1587-like, estimated)"
+      },
+      "M10": {
+       "d": 10,
+       "s": 14,
+       "m": 8,
+       "h": 17.0,
+       "tag": "estimated",
+       "tol": 1.5,
+       "src": "din_934_westfield",
+       "formula": "hex jp-small, dome total height h ~1.6 d + 1 (DIN 1587-like, estimated)"
+      }
+     }
+    }
+   }
+  },
+  "nut-flange": {
+   "standard": "JIS B 1190 hexagon flange nut",
+   "fields": {
+    "s": "across flats",
+    "dc": "flange dia",
+    "m": "height",
+    "c": "flange thickness"
+   },
+   "needs": [
+    "d"
+   ],
+   "sizes": {
+    "M4": {
+     "d": 4,
+     "s": 7,
+     "dc": 10.5,
+     "m": 4,
+     "c": 0.6,
+     "tag": "derived",
+     "tol": 0.5,
+     "src": "jis_b1189_1977",
+     "formula": "s/dc/c mirror the JIS B 1189 bolt flange of the same size; m = d"
+    },
+    "M5": {
+     "d": 5,
+     "s": 8,
+     "dc": 12,
+     "m": 5,
+     "c": 0.7,
+     "tag": "derived",
+     "tol": 0.5,
+     "src": "jis_b1189_1977",
+     "formula": "s/dc/c mirror the JIS B 1189 bolt flange of the same size; m = d"
+    },
+    "M6": {
+     "d": 6,
+     "s": 10,
+     "dc": 14,
+     "m": 6,
+     "c": 0.8,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1190_mcmaster",
+     "note": "s, dc, c from listing; m (height) recalled = d"
+    },
+    "M8": {
+     "d": 8,
+     "s": 12,
+     "dc": 17.5,
+     "m": 8,
+     "c": 1.0,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1190_mcmaster",
+     "note": "s, dc, c from listing; m (height) recalled = d"
+    },
+    "M10": {
+     "d": 10,
+     "s": 14,
+     "dc": 21,
+     "m": 10,
+     "c": 1.2,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1190_mcmaster",
+     "note": "s, dc, c from listing; m (height) recalled = d"
+    },
+    "M12": {
+     "d": 12,
+     "s": 17,
+     "dc": 25,
+     "m": 12,
+     "c": 1.4,
+     "tag": "aftermarket-spec",
+     "src": "jis_b1190_mcmaster",
+     "note": "s, dc, c from listing; m (height) recalled = d"
+    },
+    "M14": {
+     "d": 14,
+     "s": 19,
+     "dc": 29,
+     "m": 14,
+     "c": 1.6,
+     "tag": "derived",
+     "tol": 0.5,
+     "src": "jis_b1189_1977",
+     "formula": "s/dc/c mirror the JIS B 1189 bolt flange of the same size; m = d"
+    },
+    "M16": {
+     "d": 16,
+     "s": 22,
+     "dc": 33,
+     "m": 16,
+     "c": 1.8,
+     "tag": "derived",
+     "tol": 0.5,
+     "src": "jis_b1189_1977",
+     "formula": "s/dc/c mirror the JIS B 1189 bolt flange of the same size; m = d"
+    }
+   }
+  },
+  "nut-u": {
+   "standard": "Honda 'U-nut' (prevailing torque, all-metal)",
+   "needs": [
+    "d"
+   ],
+   "sizes": {
+    "M6": {
+     "d": 6,
+     "s": 10,
+     "m": 7.5,
+     "tag": "estimated",
+     "tol": 1.0,
+     "src": "jis_b1189_1977",
+     "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit."
+    },
+    "M8": {
+     "d": 8,
+     "s": 12,
+     "m": 9.5,
+     "tag": "estimated",
+     "tol": 1.0,
+     "src": "jis_b1189_1977",
+     "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit."
+    },
+    "M10": {
+     "d": 10,
+     "s": 14,
+     "m": 11.5,
+     "tag": "estimated",
+     "tol": 1.0,
+     "src": "jis_b1189_1977",
+     "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit."
+    },
+    "M12": {
+     "d": 12,
+     "s": 17,
+     "m": 14.5,
+     "tag": "estimated",
+     "tol": 1.0,
+     "src": "jis_b1189_1977",
+     "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit."
+    },
+    "M14": {
+     "d": 14,
+     "s": 22,
+     "m": 16.5,
+     "tag": "estimated",
+     "tol": 2.0,
+     "src": "jis_b1189_1977",
+     "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit."
+    },
+    "M16": {
+     "d": 16,
+     "s": 24,
+     "m": 18.5,
+     "tag": "estimated",
+     "tol": 3.0,
+     "src": "jis_b1189_1977",
+     "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit."
+    },
+    "M18": {
+     "d": 18,
+     "s": 27,
+     "m": 20.5,
+     "tag": "estimated",
+     "tol": 3.0,
+     "src": "jis_b1189_1977",
+     "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit."
+    },
+    "M20": {
+     "d": 20,
+     "s": 30,
+     "m": 22.5,
+     "tag": "estimated",
+     "tol": 3.0,
+     "src": "jis_b1189_1977",
+     "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit."
+    }
+   },
+   "variants": {
+    "flange": {
+     "use": "NUT, U, FLANGE / NUT U FLANGE",
+     "sizes": {
+      "M6": {
+       "d": 6,
+       "s": 10,
+       "m": 7.5,
+       "tag": "estimated",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit.",
+       "dc": 14,
+       "c": 0.8
+      },
+      "M8": {
+       "d": 8,
+       "s": 12,
+       "m": 9.5,
+       "tag": "estimated",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit.",
+       "dc": 17.5,
+       "c": 1.0
+      },
+      "M10": {
+       "d": 10,
+       "s": 14,
+       "m": 11.5,
+       "tag": "estimated",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit.",
+       "dc": 21,
+       "c": 1.2
+      },
+      "M12": {
+       "d": 12,
+       "s": 17,
+       "m": 14.5,
+       "tag": "estimated",
+       "tol": 1.0,
+       "src": "jis_b1189_1977",
+       "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit.",
+       "dc": 25,
+       "c": 1.4
+      },
+      "M14": {
+       "d": 14,
+       "s": 22,
+       "m": 16.5,
+       "tag": "estimated",
+       "tol": 2.0,
+       "src": "jis_b1189_1977",
+       "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit.",
+       "dc": 29,
+       "c": 1.6
+      },
+      "M16": {
+       "d": 16,
+       "s": 24,
+       "m": 18.5,
+       "tag": "estimated",
+       "tol": 3.0,
+       "src": "jis_b1189_1977",
+       "formula": "Honda U-nut = all-metal prevailing-torque hex nut; s = JIS small wrench size up to M12, DIN 934 above; m = d + 1.5..2.5 (estimate). Verify axle-nut wrench sizes from the SM/owner tool kit.",
+       "dc": 33,
+       "c": 1.8
+      }
+     }
+    }
+   }
+  },
+  "washer": {
+   "standard": "plain washer ISO 7089 (default when only the thread size is named); all other washers take ID x OD x t from the name",
+   "fields": {
+    "d1": "inner dia",
+    "d2": "outer dia",
+    "h": "thickness"
+   },
+   "needs": [
+    "d1",
+    "d2",
+    "h"
+   ],
+   "parametric": "WASHER (IDxODxT) -> d1, d2, h straight from stdSpec (d, D, B)",
+   "sizes": {
+    "M3": {
+     "d1": 3.2,
+     "d2": 7,
+     "h": 0.5,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M4": {
+     "d1": 4.3,
+     "d2": 9,
+     "h": 0.8,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M5": {
+     "d1": 5.3,
+     "d2": 10,
+     "h": 1.0,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M6": {
+     "d1": 6.4,
+     "d2": 12,
+     "h": 1.6,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M7": {
+     "d1": 7.4,
+     "d2": 14,
+     "h": 1.6,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M8": {
+     "d1": 8.4,
+     "d2": 16,
+     "h": 1.6,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M10": {
+     "d1": 10.5,
+     "d2": 20,
+     "h": 2.0,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M12": {
+     "d1": 13,
+     "d2": 24,
+     "h": 2.5,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M14": {
+     "d1": 15,
+     "d2": 28,
+     "h": 2.5,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M16": {
+     "d1": 17,
+     "d2": 30,
+     "h": 3.0,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M18": {
+     "d1": 19,
+     "d2": 34,
+     "h": 3.0,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M20": {
+     "d1": 21,
+     "d2": 37,
+     "h": 3.0,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M22": {
+     "d1": 23,
+     "d2": 39,
+     "h": 3.0,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    },
+    "M24": {
+     "d1": 25,
+     "d2": 44,
+     "h": 4.0,
+     "tag": "aftermarket-spec",
+     "src": "iso_7089_westfield"
+    }
+   },
+   "variants": {
+    "spring": {
+     "use": "WASHER, SPRING / SPG-WASHER / Yamaha 'WASHER, SPRING'",
+     "sizes": {
+      "M3": {
+       "d1": 3.1,
+       "d2": 6.2,
+       "h": 0.8,
+       "b": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      },
+      "M4": {
+       "d1": 4.1,
+       "d2": 7.6,
+       "h": 0.9,
+       "b": 1.5,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      },
+      "M5": {
+       "d1": 5.1,
+       "d2": 9.2,
+       "h": 1.2,
+       "b": 1.8,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      },
+      "M6": {
+       "d1": 6.1,
+       "d2": 11.8,
+       "h": 1.6,
+       "b": 2.5,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      },
+      "M7": {
+       "d1": 7.1,
+       "d2": 12.8,
+       "h": 1.6,
+       "b": 2.5,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      },
+      "M8": {
+       "d1": 8.1,
+       "d2": 14.8,
+       "h": 2.0,
+       "b": 3.0,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      },
+      "M10": {
+       "d1": 10.2,
+       "d2": 18.1,
+       "h": 2.2,
+       "b": 3.5,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      },
+      "M12": {
+       "d1": 12.2,
+       "d2": 21.1,
+       "h": 2.5,
+       "b": 4.0,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      },
+      "M14": {
+       "d1": 14.2,
+       "d2": 24.1,
+       "h": 3.0,
+       "b": 4.5,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      },
+      "M16": {
+       "d1": 16.2,
+       "d2": 27.4,
+       "h": 3.5,
+       "b": 5.0,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      },
+      "M18": {
+       "d1": 18.2,
+       "d2": 29.4,
+       "h": 3.5,
+       "b": 5.0,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      },
+      "M20": {
+       "d1": 20.2,
+       "d2": 33.6,
+       "h": 4.0,
+       "b": 6.0,
+       "tag": "aftermarket-spec",
+       "src": "din_127b"
+      }
+     }
+    }
+   }
+  },
+  "collar": {
+   "standard": "collar / spacer / bush: plain tube, dims from the name (ID x OD x L); no standard table",
+   "parametric": "COLLAR (6.2X6.8) and similar two-number names are ambiguous (ID x L or OD x L): resolved as partial",
+   "needs": [
+    "d",
+    "D",
+    "L"
+   ],
+   "sizes": {}
+  },
+  "pin": {
+   "standard": "split (cotter) pins ISO 1234 (nominal = hole size); dowel / clevis / roller pins are plain cylinders d x L from the name",
+   "fields": {
+    "dPin": "wire dia max",
+    "a": "prong extension max",
+    "b": "eye length",
+    "c": "eye OD max"
+   },
+   "needs": [
+    "d",
+    "L"
+   ],
+   "sizes": {},
+   "variants": {
+    "cotter": {
+     "use": "PIN, COTTER / PIN, SPLIT; Honda/Yamaha nominal 3.0 -> ISO 3.2",
+     "sizes": {
+      "1": {
+       "nominal": 1.0,
+       "dPin": 0.9,
+       "a": 1.6,
+       "b": 3,
+       "c": 1.8,
+       "tag": "aftermarket-spec",
+       "src": "iso_1234_1997"
+      },
+      "1.2": {
+       "nominal": 1.2,
+       "dPin": 1.0,
+       "a": 2.5,
+       "b": 3,
+       "c": 2.0,
+       "tag": "aftermarket-spec",
+       "src": "iso_1234_1997"
+      },
+      "1.6": {
+       "nominal": 1.6,
+       "dPin": 1.4,
+       "a": 2.5,
+       "b": 3.2,
+       "c": 2.8,
+       "tag": "aftermarket-spec",
+       "src": "iso_1234_1997"
+      },
+      "2": {
+       "nominal": 2.0,
+       "dPin": 1.8,
+       "a": 2.5,
+       "b": 4,
+       "c": 3.6,
+       "tag": "aftermarket-spec",
+       "src": "iso_1234_1997"
+      },
+      "2.5": {
+       "nominal": 2.5,
+       "dPin": 2.3,
+       "a": 2.5,
+       "b": 5,
+       "c": 4.6,
+       "tag": "aftermarket-spec",
+       "src": "iso_1234_1997"
+      },
+      "3.2": {
+       "nominal": 3.2,
+       "dPin": 2.9,
+       "a": 3.2,
+       "b": 6.4,
+       "c": 5.8,
+       "tag": "aftermarket-spec",
+       "src": "iso_1234_1997"
+      },
+      "4": {
+       "nominal": 4.0,
+       "dPin": 3.7,
+       "a": 4,
+       "b": 8,
+       "c": 7.4,
+       "tag": "aftermarket-spec",
+       "src": "iso_1234_1997"
+      },
+      "5": {
+       "nominal": 5.0,
+       "dPin": 4.6,
+       "a": 4,
+       "b": 10,
+       "c": 9.2,
+       "tag": "aftermarket-spec",
+       "src": "iso_1234_1997"
+      },
+      "6.3": {
+       "nominal": 6.3,
+       "dPin": 5.9,
+       "a": 4,
+       "b": 12.6,
+       "c": 11.8,
+       "tag": "aftermarket-spec",
+       "src": "iso_1234_1997"
+      }
+     }
+    },
+    "dowel": {
+     "use": "PIN, DOWEL / DOWEL PIN / Honda PIN A (d x L)",
+     "sizes": {},
+     "parametric": true
+    }
+   },
+   "boltToSplitPin": {
+    "src": "iso_1234_1997",
+    "tag": "aftermarket-spec",
+    "table": [
+     [
+      2.5,
+      3.5,
+      0.8
+     ],
+     [
+      3.5,
+      4.5,
+      1.0
+     ],
+     [
+      4.5,
+      5.5,
+      1.2
+     ],
+     [
+      5.5,
+      7,
+      1.6
+     ],
+     [
+      7,
+      9,
+      2.0
+     ],
+     [
+      9,
+      11,
+      2.5
+     ],
+     [
+      11,
+      14,
+      3.2
+     ],
+     [
+      14,
+      20,
+      4.0
+     ],
+     [
+      20,
+      27,
+      5.0
+     ],
+     [
+      27,
+      39,
+      6.3
+     ]
+    ]
+   }
+  },
+  "circlip": {
+   "standard": "DIN 471 (external, shaft d1) / DIN 472 (internal, bore d1)",
+   "fields": {
+    "d1": "shaft/bore nominal",
+    "s": "thickness",
+    "d3": "free inner (ext) / outer (int) dia",
+    "a": "lug radial width",
+    "b": "section width opposite lugs",
+    "d5": "plier hole dia",
+    "d2": "groove dia",
+    "m": "groove width"
+   },
+   "needs": [
+    "d1"
+   ],
+   "defaultVariant": "external",
+   "sizes": {},
+   "variants": {
+    "external": {
+     "sizes": {
+      "3": {
+       "d1": 3.0,
+       "s": 0.4,
+       "d3": 2.7,
+       "a": 1.9,
+       "b": 0.8,
+       "d5": 1.0,
+       "d2": 2.8,
+       "m": 0.5,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "4": {
+       "d1": 4.0,
+       "s": 0.4,
+       "d3": 3.7,
+       "a": 2.2,
+       "b": 0.9,
+       "d5": 1.0,
+       "d2": 3.8,
+       "m": 0.5,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "5": {
+       "d1": 5.0,
+       "s": 0.6,
+       "d3": 4.7,
+       "a": 2.5,
+       "b": 1.1,
+       "d5": 1.0,
+       "d2": 4.8,
+       "m": 0.7,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "6": {
+       "d1": 6.0,
+       "s": 0.7,
+       "d3": 5.6,
+       "a": 2.7,
+       "b": 1.3,
+       "d5": 1.2,
+       "d2": 5.7,
+       "m": 0.8,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "7": {
+       "d1": 7.0,
+       "s": 0.8,
+       "d3": 6.5,
+       "a": 3.1,
+       "b": 1.4,
+       "d5": 1.2,
+       "d2": 6.7,
+       "m": 0.9,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "8": {
+       "d1": 8.0,
+       "s": 0.8,
+       "d3": 7.4,
+       "a": 3.2,
+       "b": 1.5,
+       "d5": 1.2,
+       "d2": 7.6,
+       "m": 0.9,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "9": {
+       "d1": 9.0,
+       "s": 1.0,
+       "d3": 8.4,
+       "a": 3.3,
+       "b": 1.7,
+       "d5": 1.2,
+       "d2": 8.6,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "10": {
+       "d1": 10.0,
+       "s": 1.0,
+       "d3": 9.3,
+       "a": 3.3,
+       "b": 1.8,
+       "d5": 1.5,
+       "d2": 9.6,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "11": {
+       "d1": 11.0,
+       "s": 1.0,
+       "d3": 10.2,
+       "a": 3.3,
+       "b": 1.8,
+       "d5": 1.5,
+       "d2": 10.5,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "12": {
+       "d1": 12.0,
+       "s": 1.0,
+       "d3": 11.0,
+       "a": 3.3,
+       "b": 1.8,
+       "d5": 1.7,
+       "d2": 11.5,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "13": {
+       "d1": 13.0,
+       "s": 1.0,
+       "d3": 11.9,
+       "a": 3.4,
+       "b": 2.0,
+       "d5": 1.7,
+       "d2": 12.4,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "14": {
+       "d1": 14.0,
+       "s": 1.0,
+       "d3": 12.9,
+       "a": 3.5,
+       "b": 2.1,
+       "d5": 1.7,
+       "d2": 13.4,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "15": {
+       "d1": 15.0,
+       "s": 1.0,
+       "d3": 13.8,
+       "a": 3.6,
+       "b": 2.2,
+       "d5": 1.7,
+       "d2": 14.3,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "16": {
+       "d1": 16.0,
+       "s": 1.0,
+       "d3": 14.7,
+       "a": 3.7,
+       "b": 2.2,
+       "d5": 1.7,
+       "d2": 15.2,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "17": {
+       "d1": 17.0,
+       "s": 1.0,
+       "d3": 15.7,
+       "a": 3.8,
+       "b": 2.3,
+       "d5": 1.7,
+       "d2": 16.2,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "18": {
+       "d1": 18.0,
+       "s": 1.2,
+       "d3": 16.5,
+       "a": 3.9,
+       "b": 2.4,
+       "d5": 2.0,
+       "d2": 17.0,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "19": {
+       "d1": 19.0,
+       "s": 1.2,
+       "d3": 17.5,
+       "a": 3.9,
+       "b": 2.5,
+       "d5": 2.0,
+       "d2": 18.0,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "20": {
+       "d1": 20.0,
+       "s": 1.2,
+       "d3": 18.5,
+       "a": 4.0,
+       "b": 2.6,
+       "d5": 2.0,
+       "d2": 19.0,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "21": {
+       "d1": 21.0,
+       "s": 1.2,
+       "d3": 19.5,
+       "a": 4.1,
+       "b": 2.7,
+       "d5": 2.0,
+       "d2": 20.0,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "22": {
+       "d1": 22.0,
+       "s": 1.2,
+       "d3": 20.5,
+       "a": 4.2,
+       "b": 2.8,
+       "d5": 2.0,
+       "d2": 21.0,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "24": {
+       "d1": 24.0,
+       "s": 1.2,
+       "d3": 22.2,
+       "a": 4.4,
+       "b": 3.0,
+       "d5": 2.0,
+       "d2": 22.9,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "25": {
+       "d1": 25.0,
+       "s": 1.2,
+       "d3": 23.2,
+       "a": 4.4,
+       "b": 3.0,
+       "d5": 2.0,
+       "d2": 23.9,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "26": {
+       "d1": 26.0,
+       "s": 1.2,
+       "d3": 24.2,
+       "a": 4.5,
+       "b": 3.1,
+       "d5": 2.0,
+       "d2": 24.9,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "28": {
+       "d1": 28.0,
+       "s": 1.5,
+       "d3": 25.9,
+       "a": 4.7,
+       "b": 3.2,
+       "d5": 2.0,
+       "d2": 26.6,
+       "m": 1.6,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "29": {
+       "d1": 29.0,
+       "s": 1.5,
+       "d3": 26.9,
+       "a": 4.8,
+       "b": 3.4,
+       "d5": 2.0,
+       "d2": 27.6,
+       "m": 1.6,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "30": {
+       "d1": 30.0,
+       "s": 1.5,
+       "d3": 27.9,
+       "a": 5.0,
+       "b": 3.5,
+       "d5": 2.0,
+       "d2": 28.6,
+       "m": 1.6,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "32": {
+       "d1": 32.0,
+       "s": 1.5,
+       "d3": 29.6,
+       "a": 5.2,
+       "b": 3.6,
+       "d5": 2.5,
+       "d2": 30.3,
+       "m": 1.6,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "34": {
+       "d1": 34.0,
+       "s": 1.5,
+       "d3": 31.5,
+       "a": 5.4,
+       "b": 3.8,
+       "d5": 2.5,
+       "d2": 32.3,
+       "m": 1.6,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "35": {
+       "d1": 35.0,
+       "s": 1.5,
+       "d3": 32.2,
+       "a": 5.6,
+       "b": 3.9,
+       "d5": 2.5,
+       "d2": 33.0,
+       "m": 1.6,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "36": {
+       "d1": 36.0,
+       "s": 1.75,
+       "d3": 33.2,
+       "a": 5.6,
+       "b": 4.0,
+       "d5": 2.5,
+       "d2": 34.0,
+       "m": 1.85,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "38": {
+       "d1": 38.0,
+       "s": 1.75,
+       "d3": 35.2,
+       "a": 5.8,
+       "b": 4.2,
+       "d5": 2.5,
+       "d2": 36.0,
+       "m": 1.85,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "40": {
+       "d1": 40.0,
+       "s": 1.75,
+       "d3": 36.5,
+       "a": 6.0,
+       "b": 4.4,
+       "d5": 2.5,
+       "d2": 37.5,
+       "m": 1.85,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "42": {
+       "d1": 42.0,
+       "s": 1.75,
+       "d3": 38.5,
+       "a": 6.5,
+       "b": 4.5,
+       "d5": 2.5,
+       "d2": 39.5,
+       "m": 1.85,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "45": {
+       "d1": 45.0,
+       "s": 1.75,
+       "d3": 41.5,
+       "a": 6.7,
+       "b": 4.7,
+       "d5": 2.5,
+       "d2": 42.5,
+       "m": 1.85,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "48": {
+       "d1": 48.0,
+       "s": 1.75,
+       "d3": 44.5,
+       "a": 6.9,
+       "b": 5.0,
+       "d5": 2.5,
+       "d2": 45.5,
+       "m": 1.85,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "50": {
+       "d1": 50.0,
+       "s": 2.0,
+       "d3": 45.8,
+       "a": 6.9,
+       "b": 5.1,
+       "d5": 2.5,
+       "d2": 47.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "52": {
+       "d1": 52.0,
+       "s": 2.0,
+       "d3": 47.8,
+       "a": 7.0,
+       "b": 5.2,
+       "d5": 2.5,
+       "d2": 49.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "55": {
+       "d1": 55.0,
+       "s": 2.0,
+       "d3": 50.8,
+       "a": 7.2,
+       "b": 5.4,
+       "d5": 2.5,
+       "d2": 52.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "56": {
+       "d1": 56.0,
+       "s": 2.0,
+       "d3": 51.5,
+       "a": 7.3,
+       "b": 5.5,
+       "d5": 2.5,
+       "d2": 53.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "58": {
+       "d1": 58.0,
+       "s": 2.0,
+       "d3": 53.5,
+       "a": 7.3,
+       "b": 5.6,
+       "d5": 2.5,
+       "d2": 55.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "60": {
+       "d1": 60.0,
+       "s": 2.0,
+       "d3": 55.8,
+       "a": 7.4,
+       "b": 5.8,
+       "d5": 2.5,
+       "d2": 57.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "62": {
+       "d1": 62.0,
+       "s": 2.0,
+       "d3": 57.8,
+       "a": 7.5,
+       "b": 6.0,
+       "d5": 2.5,
+       "d2": 59.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "63": {
+       "d1": 63.0,
+       "s": 2.0,
+       "d3": 58.8,
+       "a": 7.6,
+       "b": 6.2,
+       "d5": 2.5,
+       "d2": 60.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "65": {
+       "d1": 65.0,
+       "s": 2.5,
+       "d3": 60.8,
+       "a": 7.8,
+       "b": 6.3,
+       "d5": 3.0,
+       "d2": 62.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "68": {
+       "d1": 68.0,
+       "s": 2.5,
+       "d3": 63.5,
+       "a": 8.0,
+       "b": 6.5,
+       "d5": 3.0,
+       "d2": 65.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "70": {
+       "d1": 70.0,
+       "s": 2.5,
+       "d3": 65.5,
+       "a": 8.1,
+       "b": 6.6,
+       "d5": 3.0,
+       "d2": 67.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "72": {
+       "d1": 72.0,
+       "s": 2.5,
+       "d3": 67.5,
+       "a": 8.2,
+       "b": 6.8,
+       "d5": 3.0,
+       "d2": 69.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "75": {
+       "d1": 75.0,
+       "s": 2.5,
+       "d3": 70.5,
+       "a": 8.4,
+       "b": 7.0,
+       "d5": 3.0,
+       "d2": 72.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "78": {
+       "d1": 78.0,
+       "s": 2.5,
+       "d3": 73.5,
+       "a": 8.6,
+       "b": 7.3,
+       "d5": 3.0,
+       "d2": 75.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "80": {
+       "d1": 80.0,
+       "s": 2.5,
+       "d3": 74.5,
+       "a": 8.6,
+       "b": 7.4,
+       "d5": 3.0,
+       "d2": 76.5,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "82": {
+       "d1": 82.0,
+       "s": 2.5,
+       "d3": 76.5,
+       "a": 8.7,
+       "b": 7.6,
+       "d5": 3.0,
+       "d2": 78.5,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "85": {
+       "d1": 85.0,
+       "s": 3.0,
+       "d3": 79.5,
+       "a": 8.7,
+       "b": 7.8,
+       "d5": 3.5,
+       "d2": 81.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "88": {
+       "d1": 88.0,
+       "s": 3.0,
+       "d3": 82.5,
+       "a": 8.8,
+       "b": 8.0,
+       "d5": 3.5,
+       "d2": 84.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "90": {
+       "d1": 90.0,
+       "s": 3.0,
+       "d3": 84.5,
+       "a": 8.8,
+       "b": 8.2,
+       "d5": 3.5,
+       "d2": 86.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "95": {
+       "d1": 95.0,
+       "s": 3.0,
+       "d3": 89.5,
+       "a": 9.4,
+       "b": 8.6,
+       "d5": 3.5,
+       "d2": 91.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      },
+      "100": {
+       "d1": 100.0,
+       "s": 3.0,
+       "d3": 94.5,
+       "a": 9.6,
+       "b": 9.0,
+       "d5": 3.5,
+       "d2": 96.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_471_westfield"
+      }
+     }
+    },
+    "internal": {
+     "sizes": {
+      "8": {
+       "d1": 8.0,
+       "s": 0.8,
+       "d3": 8.7,
+       "a": 2.4,
+       "b": 1.1,
+       "d5": 1.0,
+       "d2": 8.4,
+       "m": 0.9,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "9": {
+       "d1": 9.0,
+       "s": 0.8,
+       "d3": 9.8,
+       "a": 2.5,
+       "b": 1.3,
+       "d5": 1.0,
+       "d2": 9.4,
+       "m": 0.9,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "10": {
+       "d1": 10.0,
+       "s": 1.0,
+       "d3": 10.8,
+       "a": 3.2,
+       "b": 1.4,
+       "d5": 1.2,
+       "d2": 10.4,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "11": {
+       "d1": 11.0,
+       "s": 1.0,
+       "d3": 11.8,
+       "a": 3.3,
+       "b": 1.5,
+       "d5": 1.2,
+       "d2": 11.4,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "12": {
+       "d1": 12.0,
+       "s": 1.0,
+       "d3": 13.0,
+       "a": 3.4,
+       "b": 1.7,
+       "d5": 1.5,
+       "d2": 12.5,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "13": {
+       "d1": 13.0,
+       "s": 1.0,
+       "d3": 14.1,
+       "a": 3.6,
+       "b": 1.8,
+       "d5": 1.5,
+       "d2": 13.6,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "14": {
+       "d1": 14.0,
+       "s": 1.0,
+       "d3": 15.1,
+       "a": 3.7,
+       "b": 1.9,
+       "d5": 1.7,
+       "d2": 14.6,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "15": {
+       "d1": 15.0,
+       "s": 1.0,
+       "d3": 16.2,
+       "a": 3.7,
+       "b": 2.0,
+       "d5": 1.7,
+       "d2": 15.7,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "16": {
+       "d1": 16.0,
+       "s": 1.0,
+       "d3": 17.3,
+       "a": 3.8,
+       "b": 2.0,
+       "d5": 1.7,
+       "d2": 16.8,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "17": {
+       "d1": 17.0,
+       "s": 1.0,
+       "d3": 18.3,
+       "a": 3.9,
+       "b": 2.1,
+       "d5": 1.7,
+       "d2": 17.8,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "18": {
+       "d1": 18.0,
+       "s": 1.0,
+       "d3": 19.5,
+       "a": 4.1,
+       "b": 2.2,
+       "d5": 2.0,
+       "d2": 19.0,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "19": {
+       "d1": 19.0,
+       "s": 1.0,
+       "d3": 20.5,
+       "a": 4.1,
+       "b": 2.2,
+       "d5": 2.0,
+       "d2": 20.0,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "20": {
+       "d1": 20.0,
+       "s": 1.0,
+       "d3": 21.5,
+       "a": 4.2,
+       "b": 2.3,
+       "d5": 2.0,
+       "d2": 21.0,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "21": {
+       "d1": 21.0,
+       "s": 1.0,
+       "d3": 22.5,
+       "a": 4.2,
+       "b": 2.4,
+       "d5": 2.0,
+       "d2": 22.0,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "22": {
+       "d1": 22.0,
+       "s": 1.0,
+       "d3": 23.5,
+       "a": 4.2,
+       "b": 2.5,
+       "d5": 2.0,
+       "d2": 23.0,
+       "m": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "24": {
+       "d1": 24.0,
+       "s": 1.2,
+       "d3": 25.9,
+       "a": 4.4,
+       "b": 2.6,
+       "d5": 2.0,
+       "d2": 25.2,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "25": {
+       "d1": 25.0,
+       "s": 1.2,
+       "d3": 26.9,
+       "a": 4.5,
+       "b": 2.7,
+       "d5": 2.0,
+       "d2": 26.2,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "26": {
+       "d1": 26.0,
+       "s": 1.2,
+       "d3": 27.9,
+       "a": 4.7,
+       "b": 2.8,
+       "d5": 2.0,
+       "d2": 27.2,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "28": {
+       "d1": 28.0,
+       "s": 1.2,
+       "d3": 30.1,
+       "a": 4.8,
+       "b": 2.9,
+       "d5": 2.0,
+       "d2": 29.4,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "30": {
+       "d1": 30.0,
+       "s": 1.2,
+       "d3": 32.1,
+       "a": 4.8,
+       "b": 3.0,
+       "d5": 2.0,
+       "d2": 31.4,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "31": {
+       "d1": 31.0,
+       "s": 1.5,
+       "d3": 33.4,
+       "a": 5.2,
+       "b": 3.2,
+       "d5": 2.5,
+       "d2": 32.7,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "32": {
+       "d1": 32.0,
+       "s": 1.5,
+       "d3": 34.4,
+       "a": 5.4,
+       "b": 3.2,
+       "d5": 2.5,
+       "d2": 33.7,
+       "m": 1.3,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "34": {
+       "d1": 34.0,
+       "s": 1.5,
+       "d3": 36.5,
+       "a": 5.4,
+       "b": 3.3,
+       "d5": 2.5,
+       "d2": 35.7,
+       "m": 1.6,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "35": {
+       "d1": 35.0,
+       "s": 1.5,
+       "d3": 37.8,
+       "a": 5.4,
+       "b": 3.4,
+       "d5": 2.5,
+       "d2": 37.0,
+       "m": 1.6,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "36": {
+       "d1": 36.0,
+       "s": 1.5,
+       "d3": 38.8,
+       "a": 5.4,
+       "b": 3.5,
+       "d5": 2.5,
+       "d2": 38.0,
+       "m": 1.6,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "37": {
+       "d1": 37.0,
+       "s": 1.5,
+       "d3": 39.8,
+       "a": 5.5,
+       "b": 3.6,
+       "d5": 2.5,
+       "d2": 39.0,
+       "m": 1.6,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "38": {
+       "d1": 38.0,
+       "s": 1.5,
+       "d3": 40.8,
+       "a": 5.5,
+       "b": 3.7,
+       "d5": 2.5,
+       "d2": 40.0,
+       "m": 1.6,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "40": {
+       "d1": 40.0,
+       "s": 1.75,
+       "d3": 43.5,
+       "a": 5.8,
+       "b": 3.9,
+       "d5": 2.5,
+       "d2": 42.5,
+       "m": 1.85,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "42": {
+       "d1": 42.0,
+       "s": 1.75,
+       "d3": 45.5,
+       "a": 5.9,
+       "b": 4.1,
+       "d5": 2.5,
+       "d2": 44.5,
+       "m": 1.85,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "45": {
+       "d1": 45.0,
+       "s": 1.75,
+       "d3": 48.5,
+       "a": 6.2,
+       "b": 4.3,
+       "d5": 2.5,
+       "d2": 47.5,
+       "m": 1.85,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "47": {
+       "d1": 47.0,
+       "s": 1.75,
+       "d3": 50.5,
+       "a": 6.4,
+       "b": 4.4,
+       "d5": 2.5,
+       "d2": 49.5,
+       "m": 1.85,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "48": {
+       "d1": 48.0,
+       "s": 1.75,
+       "d3": 51.5,
+       "a": 6.4,
+       "b": 4.5,
+       "d5": 2.5,
+       "d2": 50.5,
+       "m": 1.85,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "50": {
+       "d1": 50.0,
+       "s": 2.0,
+       "d3": 54.2,
+       "a": 6.5,
+       "b": 4.6,
+       "d5": 2.5,
+       "d2": 53.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "52": {
+       "d1": 52.0,
+       "s": 2.0,
+       "d3": 56.2,
+       "a": 6.7,
+       "b": 4.7,
+       "d5": 2.5,
+       "d2": 55.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "55": {
+       "d1": 55.0,
+       "s": 2.0,
+       "d3": 59.2,
+       "a": 6.8,
+       "b": 5.0,
+       "d5": 2.5,
+       "d2": 58.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "56": {
+       "d1": 56.0,
+       "s": 2.0,
+       "d3": 60.2,
+       "a": 6.8,
+       "b": 5.1,
+       "d5": 2.5,
+       "d2": 59.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "58": {
+       "d1": 58.0,
+       "s": 2.0,
+       "d3": 62.2,
+       "a": 6.9,
+       "b": 5.2,
+       "d5": 2.5,
+       "d2": 61.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "60": {
+       "d1": 60.0,
+       "s": 2.0,
+       "d3": 64.2,
+       "a": 7.3,
+       "b": 5.4,
+       "d5": 2.5,
+       "d2": 63.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "62": {
+       "d1": 62.0,
+       "s": 2.0,
+       "d3": 66.2,
+       "a": 7.3,
+       "b": 5.5,
+       "d5": 2.5,
+       "d2": 65.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "63": {
+       "d1": 63.0,
+       "s": 2.0,
+       "d3": 67.2,
+       "a": 7.3,
+       "b": 5.6,
+       "d5": 2.5,
+       "d2": 66.0,
+       "m": 2.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "65": {
+       "d1": 65.0,
+       "s": 2.5,
+       "d3": 69.2,
+       "a": 7.6,
+       "b": 5.8,
+       "d5": 3.0,
+       "d2": 68.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "68": {
+       "d1": 68.0,
+       "s": 2.5,
+       "d3": 72.5,
+       "a": 7.8,
+       "b": 6.1,
+       "d5": 3.0,
+       "d2": 71.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "70": {
+       "d1": 70.0,
+       "s": 2.5,
+       "d3": 74.5,
+       "a": 7.8,
+       "b": 6.2,
+       "d5": 3.0,
+       "d2": 73.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "72": {
+       "d1": 72.0,
+       "s": 2.5,
+       "d3": 76.5,
+       "a": 7.8,
+       "b": 6.4,
+       "d5": 3.0,
+       "d2": 75.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "75": {
+       "d1": 75.0,
+       "s": 2.5,
+       "d3": 79.5,
+       "a": 7.8,
+       "b": 6.6,
+       "d5": 3.0,
+       "d2": 78.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "78": {
+       "d1": 78.0,
+       "s": 2.5,
+       "d3": 82.5,
+       "a": 8.5,
+       "b": 6.8,
+       "d5": 3.0,
+       "d2": 81.0,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "80": {
+       "d1": 80.0,
+       "s": 2.5,
+       "d3": 85.5,
+       "a": 8.5,
+       "b": 7.0,
+       "d5": 3.0,
+       "d2": 83.5,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "82": {
+       "d1": 82.0,
+       "s": 2.5,
+       "d3": 87.5,
+       "a": 8.5,
+       "b": 7.0,
+       "d5": 3.0,
+       "d2": 85.5,
+       "m": 2.65,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "85": {
+       "d1": 85.0,
+       "s": 3.0,
+       "d3": 90.5,
+       "a": 8.6,
+       "b": 7.2,
+       "d5": 3.5,
+       "d2": 88.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "88": {
+       "d1": 88.0,
+       "s": 3.0,
+       "d3": 93.5,
+       "a": 8.6,
+       "b": 7.4,
+       "d5": 3.5,
+       "d2": 91.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "90": {
+       "d1": 90.0,
+       "s": 3.0,
+       "d3": 95.5,
+       "a": 8.6,
+       "b": 7.6,
+       "d5": 3.5,
+       "d2": 93.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "92": {
+       "d1": 92.0,
+       "s": 3.0,
+       "d3": 97.5,
+       "a": 8.7,
+       "b": 7.8,
+       "d5": 3.5,
+       "d2": 95.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "95": {
+       "d1": 95.0,
+       "s": 3.0,
+       "d3": 100.5,
+       "a": 8.8,
+       "b": 8.1,
+       "d5": 3.5,
+       "d2": 98.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "98": {
+       "d1": 98.0,
+       "s": 3.0,
+       "d3": 103.5,
+       "a": 9.0,
+       "b": 8.3,
+       "d5": 3.5,
+       "d2": 101.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      },
+      "100": {
+       "d1": 100.0,
+       "s": 3.0,
+       "d3": 105.5,
+       "a": 9.2,
+       "b": 8.4,
+       "d5": 3.5,
+       "d2": 103.5,
+       "m": 3.15,
+       "tag": "aftermarket-spec",
+       "src": "din_472_westfield"
+      }
+     }
+    }
+   }
+  },
+  "o-ring": {
+   "standard": "JIS B 2401 P/G series; other O-rings are parametric ID x CS from the name (O-RING 14.8X2.4, O-RING (D:2.4,ID:11.8))",
+   "fields": {
+    "id": "inside dia",
+    "cs": "cross-section dia"
+   },
+   "needs": [
+    "id",
+    "cs"
+   ],
+   "parametric": "id x cs",
+   "sizes": {
+    "P3": {
+     "id": 2.8,
+     "cs": 1.9,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P4": {
+     "id": 3.8,
+     "cs": 1.9,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P5": {
+     "id": 4.8,
+     "cs": 1.9,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P6": {
+     "id": 5.8,
+     "cs": 1.9,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P7": {
+     "id": 6.8,
+     "cs": 1.9,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P8": {
+     "id": 7.8,
+     "cs": 1.9,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P9": {
+     "id": 8.8,
+     "cs": 1.9,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P10": {
+     "id": 9.8,
+     "cs": 1.9,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P10A": {
+     "id": 9.8,
+     "cs": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P11": {
+     "id": 10.8,
+     "cs": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P12": {
+     "id": 11.8,
+     "cs": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P14": {
+     "id": 13.8,
+     "cs": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P15": {
+     "id": 14.8,
+     "cs": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P16": {
+     "id": 15.8,
+     "cs": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P18": {
+     "id": 17.8,
+     "cs": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P20": {
+     "id": 19.8,
+     "cs": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P21": {
+     "id": 20.8,
+     "cs": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P22": {
+     "id": 21.8,
+     "cs": 2.4,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G25": {
+     "id": 24.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G30": {
+     "id": 29.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G35": {
+     "id": 34.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G40": {
+     "id": 39.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G45": {
+     "id": 44.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G50": {
+     "id": 49.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G55": {
+     "id": 54.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G60": {
+     "id": 59.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G65": {
+     "id": 64.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G70": {
+     "id": 69.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G75": {
+     "id": 74.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G80": {
+     "id": 79.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G85": {
+     "id": 84.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G90": {
+     "id": 89.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G95": {
+     "id": 94.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G100": {
+     "id": 99.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G105": {
+     "id": 104.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G110": {
+     "id": 109.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G115": {
+     "id": 114.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G120": {
+     "id": 119.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G125": {
+     "id": 124.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G130": {
+     "id": 129.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G135": {
+     "id": 134.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G140": {
+     "id": 139.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "G145": {
+     "id": 144.4,
+     "cs": 3.1,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P22A": {
+     "id": 21.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P24": {
+     "id": 23.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P25": {
+     "id": 24.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P26": {
+     "id": 25.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P28": {
+     "id": 27.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P29": {
+     "id": 28.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P30": {
+     "id": 29.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P31": {
+     "id": 30.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P32": {
+     "id": 31.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P34": {
+     "id": 33.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P35": {
+     "id": 34.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P36": {
+     "id": 35.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P38": {
+     "id": 37.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P39": {
+     "id": 38.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P40": {
+     "id": 39.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P41": {
+     "id": 40.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P42": {
+     "id": 41.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P44": {
+     "id": 43.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P45": {
+     "id": 44.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P46": {
+     "id": 45.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P48": {
+     "id": 47.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P49": {
+     "id": 48.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P50": {
+     "id": 49.7,
+     "cs": 3.5,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P48A": {
+     "id": 47.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P50A": {
+     "id": 49.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P52": {
+     "id": 51.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P53": {
+     "id": 52.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P55": {
+     "id": 54.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P56": {
+     "id": 55.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P58": {
+     "id": 57.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P60": {
+     "id": 59.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P62": {
+     "id": 61.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P63": {
+     "id": 62.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P65": {
+     "id": 64.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P67": {
+     "id": 66.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P70": {
+     "id": 69.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P71": {
+     "id": 70.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P75": {
+     "id": 74.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P80": {
+     "id": 79.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P85": {
+     "id": 84.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P90": {
+     "id": 89.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P95": {
+     "id": 94.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P100": {
+     "id": 99.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P102": {
+     "id": 101.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P105": {
+     "id": 104.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P110": {
+     "id": 109.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P112": {
+     "id": 111.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P115": {
+     "id": 114.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P120": {
+     "id": 119.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P125": {
+     "id": 124.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P130": {
+     "id": 129.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P132": {
+     "id": 131.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P135": {
+     "id": 134.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P140": {
+     "id": 139.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P145": {
+     "id": 144.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    },
+    "P150": {
+     "id": 149.6,
+     "cs": 5.7,
+     "tag": "aftermarket-spec",
+     "src": "jis_b2401_polymax"
+    }
+   }
+  },
+  "oil-seal": {
+   "standard": "rotary shaft lip seal JIS B 2402 / ISO 6194: d (shaft) x D (bore) x B (width) from the name; profile TC (rubber OD, main lip + dust lip) assumed",
+   "needs": [
+    "d",
+    "D",
+    "B"
+   ],
+   "parametric": "d x D x B",
+   "sizes": {},
+   "profile": {
+    "lipDepthFrac": 0.55,
+    "caseRadialFrac": 0.25,
+    "tag": "estimated",
+    "tol": 1.0,
+    "src": "engineering_estimate",
+    "note": "visual profile only; seal internals are not dimensioned in any source"
+   },
+   "variants": {
+    "dust-seal": {
+     "use": "DUST SEAL (fork / linkage): same parametric ring",
+     "sizes": {}
+    }
+   }
+  },
+  "bearing-ball": {
+   "standard": "single-row deep groove ball bearings by ISO designation (suffixes ZZ/2RS/RS/LU/U/C3/SH2 ignored for geometry; ZZ/2RS -> shield faces)",
+   "fields": {
+    "d": "bore",
+    "D": "outside dia",
+    "B": "width"
+   },
+   "needs": [
+    "d",
+    "D",
+    "B"
+   ],
+   "parametric": "d x D x B when the name gives sizes but no designation",
+   "sizes": {
+    "6000": {
+     "designation": "6000",
+     "d": 10,
+     "D": 26,
+     "B": 8,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6000"
+    },
+    "6001": {
+     "designation": "6001",
+     "d": 12,
+     "D": 28,
+     "B": 8,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6001"
+    },
+    "6002": {
+     "designation": "6002",
+     "d": 15,
+     "D": 32,
+     "B": 9,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6002"
+    },
+    "6003": {
+     "designation": "6003",
+     "d": 17,
+     "D": 35,
+     "B": 10,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6003"
+    },
+    "6004": {
+     "designation": "6004",
+     "d": 20,
+     "D": 42,
+     "B": 12,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6004"
+    },
+    "6005": {
+     "designation": "6005",
+     "d": 25,
+     "D": 47,
+     "B": 12,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6005"
+    },
+    "6006": {
+     "designation": "6006",
+     "d": 30,
+     "D": 55,
+     "B": 13,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6006"
+    },
+    "6007": {
+     "designation": "6007",
+     "d": 35,
+     "D": 62,
+     "B": 14,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6007"
+    },
+    "6008": {
+     "designation": "6008",
+     "d": 40,
+     "D": 68,
+     "B": 15,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6008"
+    },
+    "6009": {
+     "designation": "6009",
+     "d": 45,
+     "D": 75,
+     "B": 16,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6009"
+    },
+    "6010": {
+     "designation": "6010",
+     "d": 50,
+     "D": 80,
+     "B": 16,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6010"
+    },
+    "6200": {
+     "designation": "6200",
+     "d": 10,
+     "D": 30,
+     "B": 9,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6200"
+    },
+    "6201": {
+     "designation": "6201",
+     "d": 12,
+     "D": 32,
+     "B": 10,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6201"
+    },
+    "6202": {
+     "designation": "6202",
+     "d": 15,
+     "D": 35,
+     "B": 11,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6202"
+    },
+    "6203": {
+     "designation": "6203",
+     "d": 17,
+     "D": 40,
+     "B": 12,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6203"
+    },
+    "6204": {
+     "designation": "6204",
+     "d": 20,
+     "D": 47,
+     "B": 14,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6204"
+    },
+    "6205": {
+     "designation": "6205",
+     "d": 25,
+     "D": 52,
+     "B": 15,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6205"
+    },
+    "6206": {
+     "designation": "6206",
+     "d": 30,
+     "D": 62,
+     "B": 16,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6206"
+    },
+    "6207": {
+     "designation": "6207",
+     "d": 35,
+     "D": 72,
+     "B": 17,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6207"
+    },
+    "6208": {
+     "designation": "6208",
+     "d": 40,
+     "D": 80,
+     "B": 18,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6208"
+    },
+    "6209": {
+     "designation": "6209",
+     "d": 45,
+     "D": 85,
+     "B": 19,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6209"
+    },
+    "6210": {
+     "designation": "6210",
+     "d": 50,
+     "D": 90,
+     "B": 20,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6210"
+    },
+    "62/22": {
+     "designation": "62/22",
+     "d": 22,
+     "D": 50,
+     "B": 14,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-62%2F22"
+    },
+    "62/28": {
+     "designation": "62/28",
+     "d": 28,
+     "D": 58,
+     "B": 16,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-62%2F28"
+    },
+    "62/32": {
+     "designation": "62/32",
+     "d": 32,
+     "D": 65,
+     "B": 17,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-62%2F32"
+    },
+    "6300": {
+     "designation": "6300",
+     "d": 10,
+     "D": 35,
+     "B": 11,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6300"
+    },
+    "6301": {
+     "designation": "6301",
+     "d": 12,
+     "D": 37,
+     "B": 12,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6301"
+    },
+    "6302": {
+     "designation": "6302",
+     "d": 15,
+     "D": 42,
+     "B": 13,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6302"
+    },
+    "6303": {
+     "designation": "6303",
+     "d": 17,
+     "D": 47,
+     "B": 14,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6303"
+    },
+    "6304": {
+     "designation": "6304",
+     "d": 20,
+     "D": 52,
+     "B": 15,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6304"
+    },
+    "6305": {
+     "designation": "6305",
+     "d": 25,
+     "D": 62,
+     "B": 17,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6305"
+    },
+    "6306": {
+     "designation": "6306",
+     "d": 30,
+     "D": 72,
+     "B": 19,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6306"
+    },
+    "6307": {
+     "designation": "6307",
+     "d": 35,
+     "D": 80,
+     "B": 21,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6307"
+    },
+    "6308": {
+     "designation": "6308",
+     "d": 40,
+     "D": 90,
+     "B": 23,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6308"
+    },
+    "6309": {
+     "designation": "6309",
+     "d": 45,
+     "D": 100,
+     "B": 25,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6309"
+    },
+    "63/22": {
+     "designation": "63/22",
+     "d": 22,
+     "D": 56,
+     "B": 16,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-63%2F22"
+    },
+    "63/28": {
+     "designation": "63/28",
+     "d": 28,
+     "D": 68,
+     "B": 18,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-63%2F28"
+    },
+    "6900": {
+     "designation": "6900",
+     "d": 10,
+     "D": 22,
+     "B": 6,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6900"
+    },
+    "6901": {
+     "designation": "6901",
+     "d": 12,
+     "D": 24,
+     "B": 6,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6901"
+    },
+    "6902": {
+     "designation": "6902",
+     "d": 15,
+     "D": 28,
+     "B": 7,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6902"
+    },
+    "6903": {
+     "designation": "6903",
+     "d": 17,
+     "D": 30,
+     "B": 7,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6903"
+    },
+    "6904": {
+     "designation": "6904",
+     "d": 20,
+     "D": 37,
+     "B": 9,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6904"
+    },
+    "6905": {
+     "designation": "6905",
+     "d": 25,
+     "D": 42,
+     "B": 9,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6905"
+    },
+    "6906": {
+     "designation": "6906",
+     "d": 30,
+     "D": 47,
+     "B": 9,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6906"
+    },
+    "16001": {
+     "designation": "16001",
+     "d": 12,
+     "D": 28,
+     "B": 7,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-16001"
+    },
+    "16002": {
+     "designation": "16002",
+     "d": 15,
+     "D": 32,
+     "B": 8,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-16002"
+    },
+    "16003": {
+     "designation": "16003",
+     "d": 17,
+     "D": 35,
+     "B": 8,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-16003"
+    },
+    "16004": {
+     "designation": "16004",
+     "d": 20,
+     "D": 42,
+     "B": 8,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-16004"
+    },
+    "16005": {
+     "designation": "16005",
+     "d": 25,
+     "D": 47,
+     "B": 8,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-16005"
+    },
+    "16006": {
+     "designation": "16006",
+     "d": 30,
+     "D": 55,
+     "B": 9,
+     "tag": "aftermarket-spec",
+     "src": "iso_15_skf",
+     "sourceUrl": "https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-16006"
+    }
+   },
+   "variants": {
+    "double-row-angular": {
+     "use": "32xx A / 52xx",
+     "sizes": {
+      "3203": {
+       "designation": "3203",
+       "alias": "5203",
+       "d": 17,
+       "D": 40,
+       "B": 17.5,
+       "rows": 2,
+       "tag": "aftermarket-spec",
+       "src": "skf_32xx_double_row"
+      },
+      "3204": {
+       "designation": "3204",
+       "alias": "5204",
+       "d": 20,
+       "D": 47,
+       "B": 20.6,
+       "rows": 2,
+       "tag": "aftermarket-spec",
+       "src": "skf_32xx_double_row"
+      },
+      "3205": {
+       "designation": "3205",
+       "alias": "5205",
+       "d": 25,
+       "D": 52,
+       "B": 20.6,
+       "rows": 2,
+       "tag": "aftermarket-spec",
+       "src": "skf_32xx_double_row"
+      },
+      "3206": {
+       "designation": "3206",
+       "alias": "5206",
+       "d": 30,
+       "D": 62,
+       "B": 23.8,
+       "rows": 2,
+       "tag": "aftermarket-spec",
+       "src": "skf_32xx_double_row"
+      }
+     }
+    }
+   }
+  },
+  "bearing-needle": {
+   "standard": "needle roller bearings: NK (machined, Nadella/INA table), HK (drawn cup, designation-coded); otherwise Fw x D x C from the name",
+   "needs": [
+    "d",
+    "D",
+    "B"
+   ],
+   "parametric": "Fw x D x C",
+   "sizes": {},
+   "variants": {
+    "NK": {
+     "sizes": {
+      "NK5/10": {
+       "designation": "NK5/10",
+       "d": 5.0,
+       "D": 10.0,
+       "B": 10.0,
+       "r": 0.2,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK5/12": {
+       "designation": "NK5/12",
+       "d": 5.0,
+       "D": 10.0,
+       "B": 12.0,
+       "r": 0.2,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK6/10": {
+       "designation": "NK6/10",
+       "d": 6.0,
+       "D": 12.0,
+       "B": 10.0,
+       "r": 0.2,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK6/12": {
+       "designation": "NK6/12",
+       "d": 6.0,
+       "D": 12.0,
+       "B": 12.0,
+       "r": 0.2,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK7/10": {
+       "designation": "NK7/10",
+       "d": 7.0,
+       "D": 14.0,
+       "B": 10.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK7/12": {
+       "designation": "NK7/12",
+       "d": 7.0,
+       "D": 14.0,
+       "B": 12.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK8/12": {
+       "designation": "NK8/12",
+       "d": 8.0,
+       "D": 15.0,
+       "B": 12.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK8/16": {
+       "designation": "NK8/16",
+       "d": 8.0,
+       "D": 15.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK9/12": {
+       "designation": "NK9/12",
+       "d": 9.0,
+       "D": 16.0,
+       "B": 12.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK9/16": {
+       "designation": "NK9/16",
+       "d": 9.0,
+       "D": 16.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK10/12": {
+       "designation": "NK10/12",
+       "d": 10.0,
+       "D": 17.0,
+       "B": 12.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK10/16": {
+       "designation": "NK10/16",
+       "d": 10.0,
+       "D": 17.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK12/12": {
+       "designation": "NK12/12",
+       "d": 12.0,
+       "D": 19.0,
+       "B": 12.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK12/16": {
+       "designation": "NK12/16",
+       "d": 12.0,
+       "D": 19.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK14/16": {
+       "designation": "NK14/16",
+       "d": 14.0,
+       "D": 22.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK14/20": {
+       "designation": "NK14/20",
+       "d": 14.0,
+       "D": 22.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK15/16": {
+       "designation": "NK15/16",
+       "d": 15.0,
+       "D": 23.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK15/20": {
+       "designation": "NK15/20",
+       "d": 15.0,
+       "D": 23.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK16/16": {
+       "designation": "NK16/16",
+       "d": 16.0,
+       "D": 24.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK16/20": {
+       "designation": "NK16/20",
+       "d": 16.0,
+       "D": 24.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK17/16": {
+       "designation": "NK17/16",
+       "d": 17.0,
+       "D": 25.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK17/20": {
+       "designation": "NK17/20",
+       "d": 17.0,
+       "D": 25.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK18/16": {
+       "designation": "NK18/16",
+       "d": 18.0,
+       "D": 26.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK18/20": {
+       "designation": "NK18/20",
+       "d": 18.0,
+       "D": 26.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK19/16": {
+       "designation": "NK19/16",
+       "d": 19.0,
+       "D": 27.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK19/20": {
+       "designation": "NK19/20",
+       "d": 19.0,
+       "D": 27.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK20/16": {
+       "designation": "NK20/16",
+       "d": 20.0,
+       "D": 28.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK20/20": {
+       "designation": "NK20/20",
+       "d": 20.0,
+       "D": 28.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK21/16": {
+       "designation": "NK21/16",
+       "d": 21.0,
+       "D": 29.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK21/20": {
+       "designation": "NK21/20",
+       "d": 21.0,
+       "D": 29.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK22/16": {
+       "designation": "NK22/16",
+       "d": 22.0,
+       "D": 30.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK22/20": {
+       "designation": "NK22/20",
+       "d": 22.0,
+       "D": 30.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK24/16": {
+       "designation": "NK24/16",
+       "d": 24.0,
+       "D": 32.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK24/20": {
+       "designation": "NK24/20",
+       "d": 24.0,
+       "D": 32.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK25/16": {
+       "designation": "NK25/16",
+       "d": 25.0,
+       "D": 33.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK25/20": {
+       "designation": "NK25/20",
+       "d": 25.0,
+       "D": 33.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK26/16": {
+       "designation": "NK26/16",
+       "d": 26.0,
+       "D": 34.0,
+       "B": 16.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK26/20": {
+       "designation": "NK26/20",
+       "d": 26.0,
+       "D": 34.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK28/20": {
+       "designation": "NK28/20",
+       "d": 28.0,
+       "D": 37.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK28/30": {
+       "designation": "NK28/30",
+       "d": 28.0,
+       "D": 37.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK29/20": {
+       "designation": "NK29/20",
+       "d": 29.0,
+       "D": 38.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK29/30": {
+       "designation": "NK29/30",
+       "d": 29.0,
+       "D": 38.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK30/20": {
+       "designation": "NK30/20",
+       "d": 30.0,
+       "D": 40.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK30/30": {
+       "designation": "NK30/30",
+       "d": 30.0,
+       "D": 40.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK32/20": {
+       "designation": "NK32/20",
+       "d": 32.0,
+       "D": 42.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK32/30": {
+       "designation": "NK32/30",
+       "d": 32.0,
+       "D": 42.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK35/20": {
+       "designation": "NK35/20",
+       "d": 35.0,
+       "D": 45.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK35/30": {
+       "designation": "NK35/30",
+       "d": 35.0,
+       "D": 45.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK37/20": {
+       "designation": "NK37/20",
+       "d": 37.0,
+       "D": 47.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK37/30": {
+       "designation": "NK37/30",
+       "d": 37.0,
+       "D": 47.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK38/20": {
+       "designation": "NK38/20",
+       "d": 38.0,
+       "D": 48.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK38/30": {
+       "designation": "NK38/30",
+       "d": 38.0,
+       "D": 48.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK40/20": {
+       "designation": "NK40/20",
+       "d": 40.0,
+       "D": 50.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK40/30": {
+       "designation": "NK40/30",
+       "d": 40.0,
+       "D": 50.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK42/20": {
+       "designation": "NK42/20",
+       "d": 42.0,
+       "D": 52.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK42/30": {
+       "designation": "NK42/30",
+       "d": 42.0,
+       "D": 52.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK43/20": {
+       "designation": "NK43/20",
+       "d": 43.0,
+       "D": 53.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK43/30": {
+       "designation": "NK43/30",
+       "d": 43.0,
+       "D": 53.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK45/20": {
+       "designation": "NK45/20",
+       "d": 45.0,
+       "D": 55.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK45/30": {
+       "designation": "NK45/30",
+       "d": 45.0,
+       "D": 55.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK47/20": {
+       "designation": "NK47/20",
+       "d": 47.0,
+       "D": 57.0,
+       "B": 20.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK47/30": {
+       "designation": "NK47/30",
+       "d": 47.0,
+       "D": 57.0,
+       "B": 30.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK50/25": {
+       "designation": "NK50/25",
+       "d": 50.0,
+       "D": 62.0,
+       "B": 25.0,
+       "r": 0.3,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK50/35": {
+       "designation": "NK50/35",
+       "d": 50.0,
+       "D": 62.0,
+       "B": 35.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK55/25": {
+       "designation": "NK55/25",
+       "d": 55.0,
+       "D": 68.0,
+       "B": 25.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK55/35": {
+       "designation": "NK55/35",
+       "d": 55.0,
+       "D": 68.0,
+       "B": 35.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK60/25": {
+       "designation": "NK60/25",
+       "d": 60.0,
+       "D": 72.0,
+       "B": 25.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK60/35": {
+       "designation": "NK60/35",
+       "d": 60.0,
+       "D": 72.0,
+       "B": 35.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK65/25": {
+       "designation": "NK65/25",
+       "d": 65.0,
+       "D": 78.0,
+       "B": 25.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK65/35": {
+       "designation": "NK65/35",
+       "d": 65.0,
+       "D": 78.0,
+       "B": 35.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK68/25": {
+       "designation": "NK68/25",
+       "d": 68.0,
+       "D": 82.0,
+       "B": 25.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK68/35": {
+       "designation": "NK68/35",
+       "d": 68.0,
+       "D": 82.0,
+       "B": 35.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK70/25": {
+       "designation": "NK70/25",
+       "d": 70.0,
+       "D": 85.0,
+       "B": 25.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK70/35": {
+       "designation": "NK70/35",
+       "d": 70.0,
+       "D": 85.0,
+       "B": 35.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK73/25": {
+       "designation": "NK73/25",
+       "d": 73.0,
+       "D": 90.0,
+       "B": 25.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK73/35": {
+       "designation": "NK73/35",
+       "d": 73.0,
+       "D": 90.0,
+       "B": 35.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK75/25": {
+       "designation": "NK75/25",
+       "d": 75.0,
+       "D": 92.0,
+       "B": 25.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK75/35": {
+       "designation": "NK75/35",
+       "d": 75.0,
+       "D": 92.0,
+       "B": 35.0,
+       "r": 0.6,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK80/25": {
+       "designation": "NK80/25",
+       "d": 80.0,
+       "D": 95.0,
+       "B": 25.0,
+       "r": 1.0,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK80/35": {
+       "designation": "NK80/35",
+       "d": 80.0,
+       "D": 95.0,
+       "B": 35.0,
+       "r": 1.0,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK85/25": {
+       "designation": "NK85/25",
+       "d": 85.0,
+       "D": 105.0,
+       "B": 25.0,
+       "r": 1.0,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK85/35": {
+       "designation": "NK85/35",
+       "d": 85.0,
+       "D": 105.0,
+       "B": 35.0,
+       "r": 1.0,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK90/25": {
+       "designation": "NK90/25",
+       "d": 90.0,
+       "D": 110.0,
+       "B": 25.0,
+       "r": 1.0,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK90/35": {
+       "designation": "NK90/35",
+       "d": 90.0,
+       "D": 110.0,
+       "B": 35.0,
+       "r": 1.0,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK95/26": {
+       "designation": "NK95/26",
+       "d": 95.0,
+       "D": 115.0,
+       "B": 26.0,
+       "r": 1.0,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK95/36": {
+       "designation": "NK95/36",
+       "d": 95.0,
+       "D": 115.0,
+       "B": 36.0,
+       "r": 1.0,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK100/26": {
+       "designation": "NK100/26",
+       "d": 100.0,
+       "D": 120.0,
+       "B": 26.0,
+       "r": 1.0,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK100/36": {
+       "designation": "NK100/36",
+       "d": 100.0,
+       "D": 120.0,
+       "B": 36.0,
+       "r": 1.0,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK105/26": {
+       "designation": "NK105/26",
+       "d": 105.0,
+       "D": 125.0,
+       "B": 26.0,
+       "r": 1.0,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK110/30": {
+       "designation": "NK110/30",
+       "d": 110.0,
+       "D": 130.0,
+       "B": 30.0,
+       "r": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      },
+      "NK110/40": {
+       "designation": "NK110/40",
+       "d": 110.0,
+       "D": 130.0,
+       "B": 40.0,
+       "r": 1.1,
+       "tag": "aftermarket-spec",
+       "src": "nadella_nk",
+       "type": "machined, no inner ring (Fw = shaft)"
+      }
+     }
+    },
+    "HK": {
+     "sizes": {
+      "HK0808": {
+       "designation": "HK0808",
+       "d": 8,
+       "D": 12,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK0810": {
+       "designation": "HK0810",
+       "d": 8,
+       "D": 12,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK0812": {
+       "designation": "HK0812",
+       "d": 8,
+       "D": 12,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK0814": {
+       "designation": "HK0814",
+       "d": 8,
+       "D": 12,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK0815": {
+       "designation": "HK0815",
+       "d": 8,
+       "D": 12,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK0816": {
+       "designation": "HK0816",
+       "d": 8,
+       "D": 12,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK0818": {
+       "designation": "HK0818",
+       "d": 8,
+       "D": 12,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK0820": {
+       "designation": "HK0820",
+       "d": 8,
+       "D": 12,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK0822": {
+       "designation": "HK0822",
+       "d": 8,
+       "D": 12,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK0825": {
+       "designation": "HK0825",
+       "d": 8,
+       "D": 12,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK0826": {
+       "designation": "HK0826",
+       "d": 8,
+       "D": 12,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK0830": {
+       "designation": "HK0830",
+       "d": 8,
+       "D": 12,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1008": {
+       "designation": "HK1008",
+       "d": 10,
+       "D": 14,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1010": {
+       "designation": "HK1010",
+       "d": 10,
+       "D": 14,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1012": {
+       "designation": "HK1012",
+       "d": 10,
+       "D": 14,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1014": {
+       "designation": "HK1014",
+       "d": 10,
+       "D": 14,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1015": {
+       "designation": "HK1015",
+       "d": 10,
+       "D": 14,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1016": {
+       "designation": "HK1016",
+       "d": 10,
+       "D": 14,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1018": {
+       "designation": "HK1018",
+       "d": 10,
+       "D": 14,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1020": {
+       "designation": "HK1020",
+       "d": 10,
+       "D": 14,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1022": {
+       "designation": "HK1022",
+       "d": 10,
+       "D": 14,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1025": {
+       "designation": "HK1025",
+       "d": 10,
+       "D": 14,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1026": {
+       "designation": "HK1026",
+       "d": 10,
+       "D": 14,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1030": {
+       "designation": "HK1030",
+       "d": 10,
+       "D": 14,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1208": {
+       "designation": "HK1208",
+       "d": 12,
+       "D": 18,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1210": {
+       "designation": "HK1210",
+       "d": 12,
+       "D": 18,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1212": {
+       "designation": "HK1212",
+       "d": 12,
+       "D": 18,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1214": {
+       "designation": "HK1214",
+       "d": 12,
+       "D": 18,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1215": {
+       "designation": "HK1215",
+       "d": 12,
+       "D": 18,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1216": {
+       "designation": "HK1216",
+       "d": 12,
+       "D": 18,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1218": {
+       "designation": "HK1218",
+       "d": 12,
+       "D": 18,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1220": {
+       "designation": "HK1220",
+       "d": 12,
+       "D": 18,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1222": {
+       "designation": "HK1222",
+       "d": 12,
+       "D": 18,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1225": {
+       "designation": "HK1225",
+       "d": 12,
+       "D": 18,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1226": {
+       "designation": "HK1226",
+       "d": 12,
+       "D": 18,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1230": {
+       "designation": "HK1230",
+       "d": 12,
+       "D": 18,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1408": {
+       "designation": "HK1408",
+       "d": 14,
+       "D": 20,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1410": {
+       "designation": "HK1410",
+       "d": 14,
+       "D": 20,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1412": {
+       "designation": "HK1412",
+       "d": 14,
+       "D": 20,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1414": {
+       "designation": "HK1414",
+       "d": 14,
+       "D": 20,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1415": {
+       "designation": "HK1415",
+       "d": 14,
+       "D": 20,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1416": {
+       "designation": "HK1416",
+       "d": 14,
+       "D": 20,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1418": {
+       "designation": "HK1418",
+       "d": 14,
+       "D": 20,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1420": {
+       "designation": "HK1420",
+       "d": 14,
+       "D": 20,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1422": {
+       "designation": "HK1422",
+       "d": 14,
+       "D": 20,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1425": {
+       "designation": "HK1425",
+       "d": 14,
+       "D": 20,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1426": {
+       "designation": "HK1426",
+       "d": 14,
+       "D": 20,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1430": {
+       "designation": "HK1430",
+       "d": 14,
+       "D": 20,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK1508": {
+       "designation": "HK1508",
+       "d": 15,
+       "D": 21,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1510": {
+       "designation": "HK1510",
+       "d": 15,
+       "D": 21,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1512": {
+       "designation": "HK1512",
+       "d": 15,
+       "D": 21,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1514": {
+       "designation": "HK1514",
+       "d": 15,
+       "D": 21,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1515": {
+       "designation": "HK1515",
+       "d": 15,
+       "D": 21,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1516": {
+       "designation": "HK1516",
+       "d": 15,
+       "D": 21,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1518": {
+       "designation": "HK1518",
+       "d": 15,
+       "D": 21,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1520": {
+       "designation": "HK1520",
+       "d": 15,
+       "D": 21,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1522": {
+       "designation": "HK1522",
+       "d": 15,
+       "D": 21,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1525": {
+       "designation": "HK1525",
+       "d": 15,
+       "D": 21,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1526": {
+       "designation": "HK1526",
+       "d": 15,
+       "D": 21,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1530": {
+       "designation": "HK1530",
+       "d": 15,
+       "D": 21,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1608": {
+       "designation": "HK1608",
+       "d": 16,
+       "D": 22,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1610": {
+       "designation": "HK1610",
+       "d": 16,
+       "D": 22,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1612": {
+       "designation": "HK1612",
+       "d": 16,
+       "D": 22,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1614": {
+       "designation": "HK1614",
+       "d": 16,
+       "D": 22,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1615": {
+       "designation": "HK1615",
+       "d": 16,
+       "D": 22,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1616": {
+       "designation": "HK1616",
+       "d": 16,
+       "D": 22,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1618": {
+       "designation": "HK1618",
+       "d": 16,
+       "D": 22,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1620": {
+       "designation": "HK1620",
+       "d": 16,
+       "D": 22,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1622": {
+       "designation": "HK1622",
+       "d": 16,
+       "D": 22,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1625": {
+       "designation": "HK1625",
+       "d": 16,
+       "D": 22,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1626": {
+       "designation": "HK1626",
+       "d": 16,
+       "D": 22,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1630": {
+       "designation": "HK1630",
+       "d": 16,
+       "D": 22,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1708": {
+       "designation": "HK1708",
+       "d": 17,
+       "D": 23,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1710": {
+       "designation": "HK1710",
+       "d": 17,
+       "D": 23,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1712": {
+       "designation": "HK1712",
+       "d": 17,
+       "D": 23,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1714": {
+       "designation": "HK1714",
+       "d": 17,
+       "D": 23,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1715": {
+       "designation": "HK1715",
+       "d": 17,
+       "D": 23,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1716": {
+       "designation": "HK1716",
+       "d": 17,
+       "D": 23,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1718": {
+       "designation": "HK1718",
+       "d": 17,
+       "D": 23,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1720": {
+       "designation": "HK1720",
+       "d": 17,
+       "D": 23,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1722": {
+       "designation": "HK1722",
+       "d": 17,
+       "D": 23,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1725": {
+       "designation": "HK1725",
+       "d": 17,
+       "D": 23,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1726": {
+       "designation": "HK1726",
+       "d": 17,
+       "D": 23,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1730": {
+       "designation": "HK1730",
+       "d": 17,
+       "D": 23,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1808": {
+       "designation": "HK1808",
+       "d": 18,
+       "D": 24,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1810": {
+       "designation": "HK1810",
+       "d": 18,
+       "D": 24,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1812": {
+       "designation": "HK1812",
+       "d": 18,
+       "D": 24,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1814": {
+       "designation": "HK1814",
+       "d": 18,
+       "D": 24,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1815": {
+       "designation": "HK1815",
+       "d": 18,
+       "D": 24,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1816": {
+       "designation": "HK1816",
+       "d": 18,
+       "D": 24,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1818": {
+       "designation": "HK1818",
+       "d": 18,
+       "D": 24,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1820": {
+       "designation": "HK1820",
+       "d": 18,
+       "D": 24,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1822": {
+       "designation": "HK1822",
+       "d": 18,
+       "D": 24,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1825": {
+       "designation": "HK1825",
+       "d": 18,
+       "D": 24,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1826": {
+       "designation": "HK1826",
+       "d": 18,
+       "D": 24,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK1830": {
+       "designation": "HK1830",
+       "d": 18,
+       "D": 24,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2008": {
+       "designation": "HK2008",
+       "d": 20,
+       "D": 26,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2010": {
+       "designation": "HK2010",
+       "d": 20,
+       "D": 26,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2012": {
+       "designation": "HK2012",
+       "d": 20,
+       "D": 26,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2014": {
+       "designation": "HK2014",
+       "d": 20,
+       "D": 26,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2015": {
+       "designation": "HK2015",
+       "d": 20,
+       "D": 26,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2016": {
+       "designation": "HK2016",
+       "d": 20,
+       "D": 26,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2018": {
+       "designation": "HK2018",
+       "d": 20,
+       "D": 26,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2020": {
+       "designation": "HK2020",
+       "d": 20,
+       "D": 26,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2022": {
+       "designation": "HK2022",
+       "d": 20,
+       "D": 26,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2025": {
+       "designation": "HK2025",
+       "d": 20,
+       "D": 26,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2026": {
+       "designation": "HK2026",
+       "d": 20,
+       "D": 26,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2030": {
+       "designation": "HK2030",
+       "d": 20,
+       "D": 26,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK2208": {
+       "designation": "HK2208",
+       "d": 22,
+       "D": 28,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2210": {
+       "designation": "HK2210",
+       "d": 22,
+       "D": 28,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2212": {
+       "designation": "HK2212",
+       "d": 22,
+       "D": 28,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2214": {
+       "designation": "HK2214",
+       "d": 22,
+       "D": 28,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2215": {
+       "designation": "HK2215",
+       "d": 22,
+       "D": 28,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2216": {
+       "designation": "HK2216",
+       "d": 22,
+       "D": 28,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2218": {
+       "designation": "HK2218",
+       "d": 22,
+       "D": 28,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2220": {
+       "designation": "HK2220",
+       "d": 22,
+       "D": 28,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2222": {
+       "designation": "HK2222",
+       "d": 22,
+       "D": 28,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2225": {
+       "designation": "HK2225",
+       "d": 22,
+       "D": 28,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2226": {
+       "designation": "HK2226",
+       "d": 22,
+       "D": 28,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2230": {
+       "designation": "HK2230",
+       "d": 22,
+       "D": 28,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2508": {
+       "designation": "HK2508",
+       "d": 25,
+       "D": 32,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2510": {
+       "designation": "HK2510",
+       "d": 25,
+       "D": 32,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2512": {
+       "designation": "HK2512",
+       "d": 25,
+       "D": 32,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2514": {
+       "designation": "HK2514",
+       "d": 25,
+       "D": 32,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2515": {
+       "designation": "HK2515",
+       "d": 25,
+       "D": 32,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2516": {
+       "designation": "HK2516",
+       "d": 25,
+       "D": 32,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2518": {
+       "designation": "HK2518",
+       "d": 25,
+       "D": 32,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2520": {
+       "designation": "HK2520",
+       "d": 25,
+       "D": 32,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2522": {
+       "designation": "HK2522",
+       "d": 25,
+       "D": 32,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2525": {
+       "designation": "HK2525",
+       "d": 25,
+       "D": 32,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2526": {
+       "designation": "HK2526",
+       "d": 25,
+       "D": 32,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2530": {
+       "designation": "HK2530",
+       "d": 25,
+       "D": 32,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2808": {
+       "designation": "HK2808",
+       "d": 28,
+       "D": 35,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2810": {
+       "designation": "HK2810",
+       "d": 28,
+       "D": 35,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2812": {
+       "designation": "HK2812",
+       "d": 28,
+       "D": 35,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2814": {
+       "designation": "HK2814",
+       "d": 28,
+       "D": 35,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2815": {
+       "designation": "HK2815",
+       "d": 28,
+       "D": 35,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2816": {
+       "designation": "HK2816",
+       "d": 28,
+       "D": 35,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2818": {
+       "designation": "HK2818",
+       "d": 28,
+       "D": 35,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2820": {
+       "designation": "HK2820",
+       "d": 28,
+       "D": 35,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2822": {
+       "designation": "HK2822",
+       "d": 28,
+       "D": 35,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2825": {
+       "designation": "HK2825",
+       "d": 28,
+       "D": 35,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2826": {
+       "designation": "HK2826",
+       "d": 28,
+       "D": 35,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK2830": {
+       "designation": "HK2830",
+       "d": 28,
+       "D": 35,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "derived",
+       "tol": 1.0,
+       "src": "iso_3245_hk",
+       "formula": "HK FwC: Fw and C from the designation, D recalled for this Fw (ISO 3245)"
+      },
+      "HK3008": {
+       "designation": "HK3008",
+       "d": 30,
+       "D": 37,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3010": {
+       "designation": "HK3010",
+       "d": 30,
+       "D": 37,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3012": {
+       "designation": "HK3012",
+       "d": 30,
+       "D": 37,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3014": {
+       "designation": "HK3014",
+       "d": 30,
+       "D": 37,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3015": {
+       "designation": "HK3015",
+       "d": 30,
+       "D": 37,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3016": {
+       "designation": "HK3016",
+       "d": 30,
+       "D": 37,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3018": {
+       "designation": "HK3018",
+       "d": 30,
+       "D": 37,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3020": {
+       "designation": "HK3020",
+       "d": 30,
+       "D": 37,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3022": {
+       "designation": "HK3022",
+       "d": 30,
+       "D": 37,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3025": {
+       "designation": "HK3025",
+       "d": 30,
+       "D": 37,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3026": {
+       "designation": "HK3026",
+       "d": 30,
+       "D": 37,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3030": {
+       "designation": "HK3030",
+       "d": 30,
+       "D": 37,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3508": {
+       "designation": "HK3508",
+       "d": 35,
+       "D": 42,
+       "B": 8,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3510": {
+       "designation": "HK3510",
+       "d": 35,
+       "D": 42,
+       "B": 10,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3512": {
+       "designation": "HK3512",
+       "d": 35,
+       "D": 42,
+       "B": 12,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3514": {
+       "designation": "HK3514",
+       "d": 35,
+       "D": 42,
+       "B": 14,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3515": {
+       "designation": "HK3515",
+       "d": 35,
+       "D": 42,
+       "B": 15,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3516": {
+       "designation": "HK3516",
+       "d": 35,
+       "D": 42,
+       "B": 16,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3518": {
+       "designation": "HK3518",
+       "d": 35,
+       "D": 42,
+       "B": 18,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3520": {
+       "designation": "HK3520",
+       "d": 35,
+       "D": 42,
+       "B": 20,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3522": {
+       "designation": "HK3522",
+       "d": 35,
+       "D": 42,
+       "B": 22,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3525": {
+       "designation": "HK3525",
+       "d": 35,
+       "D": 42,
+       "B": 25,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3526": {
+       "designation": "HK3526",
+       "d": 35,
+       "D": 42,
+       "B": 26,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      },
+      "HK3530": {
+       "designation": "HK3530",
+       "d": 35,
+       "D": 42,
+       "B": 30,
+       "type": "drawn cup, open ends",
+       "tag": "aftermarket-spec",
+       "src": "ntn_hk",
+       "formula": "HK FwC: Fw and C from the designation, D verified for this Fw"
+      }
+     }
+    }
+   }
+  },
+  "bearing-taper": {
+   "standard": "ISO 355 metric tapered roller bearings (steering head bearings are usually OEM specials: give d x D x T)",
+   "needs": [
+    "d",
+    "D",
+    "B"
+   ],
+   "parametric": "d x D x T",
+   "sizes": {
+    "30203": {
+     "designation": "30203",
+     "d": 17,
+     "D": 40,
+     "B": 13.25,
+     "tag": "aftermarket-spec",
+     "src": "iso_355_taper"
+    },
+    "30204": {
+     "designation": "30204",
+     "d": 20,
+     "D": 47,
+     "B": 15.25,
+     "tag": "aftermarket-spec",
+     "src": "iso_355_taper"
+    },
+    "30205": {
+     "designation": "30205",
+     "d": 25,
+     "D": 52,
+     "B": 16.25,
+     "tag": "aftermarket-spec",
+     "src": "iso_355_taper"
+    },
+    "30206": {
+     "designation": "30206",
+     "d": 30,
+     "D": 62,
+     "B": 17.25,
+     "tag": "aftermarket-spec",
+     "src": "iso_355_taper"
+    },
+    "32004": {
+     "designation": "32004",
+     "d": 20,
+     "D": 42,
+     "B": 15,
+     "tag": "aftermarket-spec",
+     "src": "iso_355_taper"
+    },
+    "32005": {
+     "designation": "32005",
+     "d": 25,
+     "D": 47,
+     "B": 15,
+     "tag": "aftermarket-spec",
+     "src": "iso_355_taper"
+    },
+    "32006": {
+     "designation": "32006",
+     "d": 30,
+     "D": 55,
+     "B": 17,
+     "tag": "aftermarket-spec",
+     "src": "iso_355_taper"
+    },
+    "32007": {
+     "designation": "32007",
+     "d": 35,
+     "D": 62,
+     "B": 18,
+     "tag": "aftermarket-spec",
+     "src": "iso_355_taper"
+    }
+   }
+  },
+  "chain": {
+   "standard": "motorcycle roller drive chain 5xx (= 5/8 in pitch)",
+   "fields": {
+    "pitch": "",
+    "innerWidth": "between inner plates",
+    "rollerDia": "",
+    "pinDia": "",
+    "plateHeight": "inner plate height",
+    "plateThkInner": "",
+    "plateThkOuter": "",
+    "pinLength": "overall, sealed X-ring version"
+   },
+   "sizes": {
+    "520": {
+     "pitch": 15.875,
+     "innerWidth": 6.35,
+     "rollerDia": 10.22,
+     "rollerDiaNominal": 10.16,
+     "pinDia": 5.08,
+     "plateHeight": 15.09,
+     "plateThkInner": 2.0,
+     "plateThkOuter": 2.0,
+     "pinLength": 20.3,
+     "pinLengthNonSealed": 17.8,
+     "tag": "aftermarket-spec",
+     "src": "jt_chain_2025",
+     "srcByField": {
+      "pitch": "chain_size_cyclechaos",
+      "innerWidth": "chain_size_cyclechaos",
+      "rollerDiaNominal": "ansi_b29_1_no50",
+      "pinDia": "ansi_b29_1_no50",
+      "plateHeight": "ansi_b29_1_no50"
+     },
+     "tolByField": {
+      "pinDia": 0.2,
+      "plateHeight": 0.6
+     },
+     "note": "rollerDia/pin length/plate thickness = JT 520 X1R (X-ring); OEM: XR650R DID520VM/RK520KZO, XR650L DID520V8/RK520MOZ6, XT600 DAIDO 520VC"
+    },
+    "525": {
+     "pitch": 15.875,
+     "innerWidth": 7.94,
+     "rollerDia": 10.22,
+     "rollerDiaNominal": 10.16,
+     "pinDia": 5.08,
+     "plateHeight": 15.09,
+     "plateThkInner": 2.4,
+     "plateThkOuter": 2.2,
+     "pinLength": 22.6,
+     "tag": "aftermarket-spec",
+     "src": "jt_chain_2025",
+     "srcByField": {
+      "pitch": "chain_size_cyclechaos",
+      "innerWidth": "chain_size_cyclechaos",
+      "rollerDiaNominal": "ansi_b29_1_no50",
+      "pinDia": "ansi_b29_1_no50",
+      "plateHeight": "ansi_b29_1_no50"
+     },
+     "tolByField": {
+      "pinDia": 0.2,
+      "plateHeight": 0.6
+     },
+     "note": "JT 525 X1R3; OEM: DR650SE DID 525V8/V9/V11"
+    }
+   }
+  },
+  "spark-plug": {
+   "standard": "decoded from NGK / DENSO codes; thread x reach x hex (gasket seat)",
+   "fields": {
+    "thread": "M thread dia",
+    "pitch": "",
+    "reach": "",
+    "hex": "across flats",
+    "gap": "electrode gap"
+   },
+   "decode": {
+    "ngk": {
+     "prefixes": {
+      "BK": [
+       14,
+       16
+      ],
+      "B": [
+       14,
+       20.8
+      ],
+      "C": [
+       10,
+       16
+      ],
+      "D": [
+       12,
+       18
+      ]
+     },
+     "reach": {
+      "E": 19.0,
+      "H": 12.7,
+      "L": 11.2
+     },
+     "pitch": {
+      "10": 1.0,
+      "12": 1.25,
+      "14": 1.25
+     },
+     "tag": "derived",
+     "src": "ngk_plug_numbering",
+     "formula": "NGK prefix letter -> thread/hex; validated by OEM NGK=DENSO equivalence with the fetched DENSO table"
+    },
+    "denso": {
+     "prefixes": {
+      "U": [
+       10,
+       16
+      ],
+      "X": [
+       12,
+       18
+      ],
+      "K": [
+       14,
+       16
+      ],
+      "W": [
+       14,
+       20.6
+      ],
+      "Q": [
+       14,
+       16
+      ]
+     },
+     "reach": {
+      "E": 19.0
+     },
+     "tag": "aftermarket-spec",
+     "src": "denso_plug_numbering"
+    },
+    "hondaPartNo": {
+     "98069-5H916": "NGK DPR{H}EA-9",
+     "98069-5H926": "DENSO X{2H+8}EPR-U9 (H=7 -> X22, 8 -> X24, 9 -> X27)",
+     "tag": "derived",
+     "src": "honda_sm_std_torque",
+     "formula": "98069-5H9M6: H = NGK heat range digit, M = 1 NGK / 2 DENSO",
+     "note": "pattern inferred from the NX650/XR650L SM plug lists (DPR7EA-9/X22EPR-U9, DPR8EA-9/X24EPR-U9, DPR9EA-9/X27EPR-U9)"
+    }
+   },
+   "oemEquivalents": {
+    "pairs": {
+     "DPR7EA-9": "X22EPR-U9",
+     "DPR8EA-9": "X24EPR-U9",
+     "DPR9EA-9": "X27EPR-U9",
+     "CR10E": "U31ESR-N",
+     "CR9E": "U27ESR-N",
+     "BKR7E-11": "K22PR-U11",
+     "BKR8E-11": "K24PR-U11"
+    },
+    "tag": "oem-manual",
+    "src": "oem_plug_lists",
+    "note": "NGK = DENSO pairs printed in the OEM manuals; a code that does not decode on its own (DENSO K..PR-U11 has no reach letter) takes the geometry of its pair"
+   },
+   "envelope": {
+    "insulatorAboveHex": 26.0,
+    "hexHeight": 8.0,
+    "terminalDia": 8.0,
+    "tag": "estimated",
+    "tol": 4.0,
+    "src": "engineering_estimate",
+    "note": "visual envelope only"
+   },
+   "sizes": {}
+  }
+ },
+ "kindAliases": {
+  "bolt": "bolt-flange",
+  "bolt-washer": "bolt-flange",
+  "bolt-hexagon": "bolt-hex",
+  "stud": "bolt-stud",
+  "nut-hex": "nut",
+  "nut-castle": "nut",
+  "nut-cap": "nut",
+  "nut-lock": "nut",
+  "u-nut": "nut-u",
+  "cotter-pin": "pin",
+  "split-pin": "pin",
+  "dowel": "pin",
+  "snap-ring": "circlip",
+  "dust-seal": "oil-seal",
+  "bearing": "bearing-ball",
+  "bearing-roller": "bearing-needle",
+  "spark plug": "spark-plug",
+  "screw-pan": "screw",
+  "screw-flat": "screw",
+  "screw-tapping": "screw",
+  "spacer": "collar",
+  "bush": "collar"
+ }
+}

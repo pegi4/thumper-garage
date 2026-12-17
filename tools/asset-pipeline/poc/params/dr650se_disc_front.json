@@ -1,0 +1,154 @@
+{
+ "_about": "TOOLING FIXTURE for the end-to-end pipeline proof (poc/run_poc.sh). Records copied from research/dr650se/dimensions.json (keys in `fromKey`) plus clearly tagged estimates for things no source gives. This is NOT the DR650SE pilot parameter table (that lives in tools/asset-pipeline/params/dr650se/, owned by the params task).",
+ "brake.front.disc.od": {
+  "v": 290,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "verified": true,
+  "fromKey": "brakes.front.disc_od",
+  "src": {
+   "url": "https://www.s3performance.com.au/disc-rotor-front-dr650-1996-2014/DBFSDR696",
+   "note": "Stopp DBFSDR696 (DR650SE 96-17); same 290 mm in the 2025/2026 US brochures (oem-brochure)"
+  }
+ },
+ "brake.front.disc.id": {
+  "v": 121,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "verified": true,
+  "fromKey": "brakes.front.disc_id",
+  "src": {
+   "url": "https://www.s3performance.com.au/disc-rotor-front-dr650-1996-2014/DBFSDR696",
+   "note": "Stopp DBFSDR696"
+  }
+ },
+ "brake.front.disc.thk": {
+  "v": 4.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "verified": true,
+  "fromKey": "brakes.front.disc_thickness",
+  "src": {
+   "doc": "Suzuki DR650SE SM 1996 (+supplements)",
+   "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+   "note": "standard value; service limit 3.5 is metadata"
+  }
+ },
+ "brake.front.disc.bolt_pcd": {
+  "v": 142,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "verified": true,
+  "fromKey": "brakes.front.disc_bolt_circle",
+  "src": {
+   "url": "https://www.s3performance.com.au/disc-rotor-front-dr650-1996-2014/DBFSDR696",
+   "note": "Stopp DBFSDR696 \"Bolt Centre: 142mm\""
+  }
+ },
+ "brake.front.disc.bolts": {
+  "v": 6,
+  "unit": "count",
+  "tag": "oem-manual",
+  "verified": true,
+  "fromKey": "brakes.front.disc_bolts",
+  "src": {
+   "doc": "Suzuki parts catalogue M1 (2021)",
+   "note": "FIG.530A ref 9 BOLT (8X20) x6, 09106-08155"
+  }
+ },
+ "brake.front.disc.bolt_hole": {
+  "v": 10,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "verified": true,
+  "fromKey": "brakes.front.disc_bolt_hole",
+  "src": {
+   "url": "https://www.s3performance.com.au/disc-rotor-front-dr650-1996-2014/DBFSDR696",
+   "note": "listed as \"Bolt Diameter 10mm\"; used here as the hole diameter (OEM bolts are M8)"
+  }
+ },
+ "hardware.bolt_m8x20.d": {
+  "v": 8,
+  "unit": "mm",
+  "tag": "derived",
+  "tol": 0.1,
+  "src": {
+   "doc": "Suzuki parts catalogue M1 (2021)",
+   "note": "stdSpec parsed from the name 'BOLT (8X20)' (FIG.530A ref 9)"
+  }
+ },
+ "hardware.bolt_m8x20.L": {
+  "v": 20,
+  "unit": "mm",
+  "tag": "derived",
+  "tol": 0.1,
+  "src": {
+   "doc": "Suzuki parts catalogue M1 (2021)",
+   "note": "stdSpec parsed from the name 'BOLT (8X20)'"
+  }
+ },
+ "hardware.bolt_m8x20.head_af": {
+  "v": 12,
+  "unit": "mm",
+  "tag": "estimated",
+  "tol": 1.0,
+  "src": {
+   "note": "typical Japanese 8 mm flange-bolt head (12 mm spanner); not verified for 09106-08155. Real value from the standard-parts table (stage 0.5)"
+  }
+ },
+ "hardware.bolt_m8x20.head_h": {
+  "v": 6,
+  "unit": "mm",
+  "tag": "estimated",
+  "tol": 1.5,
+  "src": {
+   "note": "placeholder head height; standard-parts table (stage 0.5) will replace it"
+  }
+ },
+ "hardware.bolt_m8x20.flange_d": {
+  "v": 17,
+  "unit": "mm",
+  "tag": "estimated",
+  "tol": 1.5,
+  "src": {
+   "note": "placeholder flange diameter; standard-parts table (stage 0.5) will replace it"
+  }
+ },
+ "chassis.axle.front": {
+  "v": [
+   1.49,
+   0.349,
+   0
+  ],
+  "unit": "m",
+  "tag": "derived",
+  "tol": 0.001,
+  "src": {
+   "doc": "research/dr650se/MODELING-SHEET.md section 2",
+   "note": "x = wheelbase 1490 (SM 1-7, oem-manual); y = TW41 OD 698.5/2 (aftermarket-spec)"
+  }
+ },
+ "brake.front.disc.offset_z": {
+  "v": -0.06,
+  "unit": "m",
+  "tag": "estimated",
+  "tol": 0.015,
+  "src": {
+   "note": "PLACEHOLDER lateral position of the disc mid-plane (left side, -Z) for the tooling proof only; the pilot derives it from hub geometry"
+  }
+ },
+ "chassis.steer_axis.ground": {
+  "v": [
+   1.601,
+   0.0,
+   0.0
+  ],
+  "unit": "m",
+  "tag": "derived",
+  "tol": 0.001,
+  "src": {
+   "doc": "research/dr650se/MODELING-SHEET.md section 2",
+   "note": "x = wheelbase 1490 + trail 111 (SM 1-7/1-8, oem-manual); point where the steering axis meets the ground"
+  }
+ }
+}

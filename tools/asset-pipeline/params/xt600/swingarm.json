@@ -1,0 +1,312 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "swingarm"
+ },
+ "params": {
+  "swingarm.caliper_bracket": {
+   "value": {
+    "partNo": "2KF-25819",
+    "bolt": "M10x1.25",
+    "torque_Nm": 45.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/34",
+     "fiche:2KF-EUR87-0028/ref30"
+    ]
+   },
+   "verified": true
+  },
+  "swingarm.chain_adjuster": {
+   "value": {
+    "pullers": [
+     "3Y1-25388-01",
+     "3Y1-25389"
+    ],
+    "torque_Nm": 23.0,
+    "thread": "M8x1.25"
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/24",
+     "fiche:2KF-EUR87-0028/ref25",
+     "fiche:2KF-EUR87-0028/ref26"
+    ]
+   },
+   "verified": true
+  },
+  "swingarm.chain_case": {
+   "value": "34L-22311-01 CASE, CHAIN; guard 34L-22153; protector 2KF-22147",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0021/ref44",
+     "fiche:2KF-EUR87-0021/ref13",
+     "fiche:2KF-EUR87-0021/ref15"
+    ]
+   },
+   "verified": true
+  },
+  "swingarm.free_play_limit": {
+   "value": 1.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:swingarm/0",
+     "dim:chassis.swingarm.free_play_limit_end"
+    ],
+    "note": "service limit at the swingarm end"
+   },
+   "verified": true
+  },
+  "swingarm.inside_legs": {
+   "value": 265.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-XT600",
+    "ptr": [
+     "owner:C, inside the swingarm legs: 265 mm"
+    ],
+    "note": "Yami (Tomas), tenere.co.uk 17 Apr 2013, 2KF steel arm off the bike (43F: 222); clear width for the 120/90-17 tyre and sprocket"
+   },
+   "tol": 3.0,
+   "verified": false
+  },
+  "swingarm.length": {
+   "value": 501.997,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:chassis.swingarm.length"
+    ],
+    "note": "= chassis.swingarm.length"
+   },
+   "tol": 8.0,
+   "verified": false
+  },
+  "swingarm.mass": {
+   "value": 8.0,
+   "unit": "kg",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-XT600",
+    "ptr": [
+     "owner:2KF steel swingarm, linkage included, weight 8.0 kg"
+    ],
+    "note": "Yami (Tomas), tenere.co.uk 17 Apr 2013, 2KF steel arm off the bike; linkage included"
+   },
+   "tol": 0.3,
+   "verified": false
+  },
+  "swingarm.material": {
+   "value": "box-section high-tensile steel, grease nipples at the pivot (2KF; 43F had aluminium)",
+   "unit": null,
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "BROCHURE-88E",
+    "ptr": [
+     "followup:box-section high-tensile steel, grease nipples at pivot",
+     "dim:chassis.swingarm.material_2kf"
+    ],
+    "note": "brochure caption (clipped at the gutter); steel also in dimensions.json"
+   },
+   "verified": true
+  },
+  "swingarm.part": {
+   "value": "2KF-22110-00/-01 REAR ARM COMP.",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0021/ref01"
+    ]
+   },
+   "verified": true
+  },
+  "swingarm.pivot": {
+   "value": [
+    0.4886,
+    0.4352,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88+OWNER-XT600",
+    "ptr": [
+     "key:chassis.swingarm.pivot"
+    ],
+    "note": "= chassis.swingarm.pivot"
+   },
+   "tol": [
+    0.012,
+    0.012,
+    0.0
+   ],
+   "verified": false
+  },
+  "swingarm.pivot_bearing": {
+   "value": {
+    "partNo": "93317-32231",
+    "type": "cylindrical (needle) bearing",
+    "qty": 2
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0021/ref03"
+    ]
+   },
+   "verified": true
+  },
+  "swingarm.pivot_seal": {
+   "value": {
+    "d": 35,
+    "D": 41.5,
+    "B": 8,
+    "qty": 3
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "page": null,
+    "ptr": [
+     "dim:chassis.swingarm.pivot_oil_seal"
+    ],
+    "note": "93108-35004 x3 (fiche 0021 ref07)"
+   },
+   "verified": true
+  },
+  "swingarm.pivot_shaft": {
+   "value": {
+    "partNo": "34K-22141-01",
+    "thread": "M14x1.5",
+    "torque_Nm": 85.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/19",
+     "fiche:2KF-EUR87-0021/ref48"
+    ]
+   },
+   "verified": true
+  },
+  "swingarm.pivot_shaft.dia": {
+   "value": 17.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no source; > thread M14 (lower bound, sd:derived_for_modelling/2); bushes 90380-22111 suggest a 22 mm bore of the needle race"
+   },
+   "tol": 3.0,
+   "verified": false
+  },
+  "swingarm.pivot_to_slot_front": {
+   "value": 485.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-XT600",
+    "ptr": [
+     "owner:B, centre of the pivot bolt to the first opening of the wheel-axle gap: 485 mm"
+    ],
+    "note": "Yami (Tomas), tenere.co.uk 17 Apr 2013, 2KF steel arm off the bike; NOT pivot-to-axle: stops at the front of the axle slot (lower bound for swingarm.length = 485 + axle radius)"
+   },
+   "tol": 3.0,
+   "verified": false
+  },
+  "swingarm.section": {
+   "value": {
+    "w": 40,
+    "h": 60
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [],
+    "note": "no source: steel box section at the pivot end, photo proportions"
+   },
+   "tol": 10.0,
+   "verified": false
+  },
+  "swingarm.side_clearance": {
+   "value": 0.55,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:swingarm/1"
+    ]
+   },
+   "verified": true,
+   "min": 0.4,
+   "max": 0.7
+  },
+  "swingarm.width_over_dust_caps": {
+   "value": 205.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-XT600",
+    "ptr": [
+     "owner:A, outside dust cap to outside dust cap: 205 mm"
+    ],
+    "note": "Yami (Tomas), tenere.co.uk 17 Apr 2013, 2KF steel arm off the bike (43F aluminium arm also 205)"
+   },
+   "tol": 3.0,
+   "verified": false
+  }
+ }
+}

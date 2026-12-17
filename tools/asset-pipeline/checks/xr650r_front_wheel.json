@@ -1,0 +1,348 @@
+{
+ "about": "MODELING-PLAN section 6 wheel (W1-W6) and brake (B1-B3) checks for public/models/xr650r_front_wheel.glb (pilot, reuse of the DR650SE generators). Rim bands follow cad/lib/wheel.py rim(): 1.60 rim half width 20.32, bead-seat flat 7.11 mm (W1 band |z| 13.0-19.9: vertex rings at 13.21 and 20.32, flange lip ring at 20.02); flange inner face rings at r = bead_r + flange_h - 1.2 = 278.5 (W2 band r 270-278.6, flange_h 13). W3 tyre OD: the 80/100-21 OD is derived from the size designation, so the 1 % rule applies (6.9 mm).",
+ "assemblies": [
+  "a_f10_front_wheel",
+  "a_f9_1_front_brake_caliper"
+ ],
+ "allowlist": [
+  "spokes_front_l_in",
+  "spokes_front_l_out",
+  "spokes_front_r_in",
+  "spokes_front_r_out",
+  "caliper_housing_front"
+ ],
+ "dims": [
+  {
+   "id": "W1.rim_bead_seat_dia",
+   "node": "rim_front",
+   "measure": "od",
+   "axis": "z",
+   "band": {
+    "axis": "z",
+    "min": 13.0,
+    "max": 19.9,
+    "abs": true
+   },
+   "param": "wheel.front.rim.bead_seat_dia",
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "W2.rim_width",
+   "node": "rim_front",
+   "measure": "gap",
+   "axis": "z",
+   "rband": {
+    "axis": "z",
+    "min": 270.0,
+    "max": 278.6
+   },
+   "param": "wheel.front.rim.width",
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "W3.tyre_od",
+   "node": "tyre_front",
+   "measure": "od",
+   "axis": "z",
+   "param": "wheel.front.tyre.od",
+   "thresholdMm": 6.9
+  },
+  {
+   "id": "W3.tyre_section_width",
+   "node": "tyre_front",
+   "measure": "size_z",
+   "rband": {
+    "axis": "z",
+    "min": 266.0,
+    "max": 312.0
+   },
+   "param": "wheel.front.tyre.section_width",
+   "thresholdMm": 3.0
+  },
+  {
+   "id": "W3.tyre_overall_width",
+   "node": "tyre_front",
+   "measure": "size_z",
+   "param": "wheel.front.tyre.section_width",
+   "thresholdMm": 3.0
+  },
+  {
+   "id": "W4.hub_left_end_to_rim_side",
+   "measure": "combo",
+   "param": "wheel.front.hub_to_rim_offset",
+   "thresholdMm": 0.3,
+   "terms": [
+    [
+     1.0,
+     {
+      "node": "rim_front",
+      "measure": "min_z"
+     }
+    ],
+    [
+     -1.0,
+     {
+      "node": "hub_front",
+      "measure": "min_z"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "W5.spoke_count",
+   "node": "spokes_front",
+   "measure": "count",
+   "param": "wheel.front.spokes"
+  },
+  {
+   "id": "W5.spoke_count_eq_fiche",
+   "node": "spokes_front",
+   "measure": "count",
+   "catalogQty": "a_f10_front_wheel__r1"
+  },
+  {
+   "id": "W6.bearing_l_bore",
+   "node": "hub_bearing_front_l",
+   "measure": "id",
+   "axis": "z",
+   "param": "wheel.front.bearing",
+   "field": "d",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.bearing_r_bore",
+   "node": "hub_bearing_front_r",
+   "measure": "id",
+   "axis": "z",
+   "param": "wheel.front.bearing",
+   "field": "d",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.bearing_od",
+   "node": "hub_bearing_front_l",
+   "measure": "od",
+   "axis": "z",
+   "param": "wheel.front.bearing",
+   "field": "D",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.bearing_width",
+   "node": "hub_bearing_front_r",
+   "measure": "size_z",
+   "param": "wheel.front.bearing",
+   "field": "B",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.bearing_bore_eq_axle",
+   "measure": "combo",
+   "thresholdMm": 0.05,
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 W6: bearing bore = axle diameter"
+   },
+   "terms": [
+    [
+     1.0,
+     {
+      "node": "hub_bearing_front_l",
+      "measure": "id",
+      "axis": "z"
+     }
+    ],
+    [
+     -1.0,
+     {
+      "node": "axle_front",
+      "measure": "od",
+      "axis": "z",
+      "band": {
+       "axis": "z",
+       "min": -90,
+       "max": -70
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "id": "W6.seal_l_id",
+   "node": "hub_seal_front_l",
+   "measure": "id",
+   "axis": "z",
+   "param": "wheel.front.dust_seal_2",
+   "field": "d",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.seal_l_od",
+   "node": "hub_seal_front_l",
+   "measure": "od",
+   "axis": "z",
+   "param": "wheel.front.dust_seal_2",
+   "field": "D",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.seal_l_width",
+   "node": "hub_seal_front_l",
+   "measure": "size_z",
+   "param": "wheel.front.dust_seal_2",
+   "field": "B",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.seal_r_id",
+   "node": "hub_seal_front_r",
+   "measure": "id",
+   "axis": "z",
+   "param": "wheel.front.dust_seal_1",
+   "field": "d",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.seal_r_od",
+   "node": "hub_seal_front_r",
+   "measure": "od",
+   "axis": "z",
+   "param": "wheel.front.dust_seal_1",
+   "field": "D",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.seal_r_width",
+   "node": "hub_seal_front_r",
+   "measure": "size_z",
+   "param": "wheel.front.dust_seal_1",
+   "field": "B",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "B1.disc_od",
+   "node": "disc_front",
+   "measure": "od",
+   "axis": "z",
+   "param": "brake.front.disc.od",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "B1.disc_id",
+   "node": "disc_front",
+   "measure": "id",
+   "axis": "z",
+   "param": "brake.front.disc.id",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "B1.disc_thk",
+   "node": "disc_front",
+   "measure": "size_z",
+   "param": "brake.front.disc.thk",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "B2.disc_bolt_count_eq_fiche",
+   "node": "disc_bolts_front",
+   "measure": "count",
+   "catalogQty": "a_f10_front_wheel__r18"
+  },
+  {
+   "id": "B2.disc_bolt_count_eq_param",
+   "node": "disc_bolts_front",
+   "measure": "count",
+   "param": "brake.front.disc.bolts"
+  },
+  {
+   "id": "B2.disc_bolt_pcd",
+   "node": "disc_bolts_front",
+   "measure": "pcd",
+   "axis": "z",
+   "centreNode": "disc_front",
+   "param": "brake.front.disc.bolt_pcd",
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "B3.caliper_bore",
+   "node": "caliper_housing_front",
+   "measure": "id",
+   "axis": "z",
+   "centreNode": "caliper_piston_front_1",
+   "rband": {
+    "axis": "z",
+    "min": 0,
+    "max": 14.0
+   },
+   "param": "brake.front.caliper.piston_bore",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "B3.caliper_piston_od",
+   "node": "caliper_piston_front_1",
+   "measure": "od",
+   "axis": "z",
+   "param": "brake.front.caliper.piston_od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "TESS.rim_flange",
+   "node": "rim_front",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_front_wheel",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "TESS.rim_bead_seat",
+   "node": "rim_front",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_front_wheel",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.2,
+   "r": 266.7
+  },
+  {
+   "id": "TESS.disc_od",
+   "node": "disc_front",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_front_wheel",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "TESS.hub_od",
+   "node": "hub_front",
+   "measure": "chord",
+   "axis": "z",
+   "centreNode": "rig_front_wheel",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.2
+  }
+ ]
+}

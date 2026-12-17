@@ -1,0 +1,721 @@
+{
+ "about": "MODELING-PLAN section 6 checks for public/models/dr650se_frame.glb (FIG.401A frame, 407A stand + brake pedal, 415A footrests, + the 108A engine-mount bolts / spacers / nuts this package models): G1/S1 rig hard points and cross-package joints, FR1 thread protrusion from the GLB bolt/nut instances, FR2 head-bore axis fit vs rig_steer (+ caster, fork-package joint, cup bore), G5 ground clearance / footpeg, FR3 interpenetration (pairwise inside this GLB + against the swingarm_shock, fork_steering, front_wheel and rear-wheel master-cylinder raw exports), G7 side-view overlay residual (blender/frame_overlay.py report), TESS chords. Measures run on the raw Blender export (build/dr650se_frame.raw.glb). New measures: common/frame_measures.py.",
+ "assemblies": [
+  "a_401a_frame",
+  "a_407a_stand",
+  "a_415a_footrest"
+ ],
+ "allowlist": [
+  "engine_bolt_front_upper",
+  "engine_bolts_long",
+  "engine_bolt_rear_lower",
+  "engine_mount_nuts",
+  "engine_spacer_rear_upper",
+  "engine_spacer_rear_lower"
+ ],
+ "dims": [
+  {
+   "id": "G1.wheelbase",
+   "measure": "distance_x",
+   "nodes": [
+    "rig_rear_wheel",
+    "rig_front_wheel"
+   ],
+   "param": "vehicle.wheelbase",
+   "vehicleLevel": true
+  },
+  {
+   "id": "S1.pivot_x",
+   "node": "rig_swingarm",
+   "measure": "origin_x",
+   "param": "chassis.swingarm.pivot",
+   "component": "x"
+  },
+  {
+   "id": "S1.pivot_y",
+   "node": "rig_swingarm",
+   "measure": "origin_y",
+   "param": "chassis.swingarm.pivot",
+   "component": "y"
+  },
+  {
+   "id": "S1.shock_upper_x",
+   "node": "rig_shock",
+   "measure": "origin_x",
+   "param": "frame.shock_upper_mount",
+   "component": "x"
+  },
+  {
+   "id": "S1.shock_upper_y",
+   "node": "rig_shock",
+   "measure": "origin_y",
+   "param": "frame.shock_upper_mount",
+   "component": "y"
+  },
+  {
+   "id": "S1.lever_frame_pivot_x",
+   "node": "rig_linkage",
+   "measure": "origin_x",
+   "param": "linkage.lever_frame_pivot",
+   "component": "x"
+  },
+  {
+   "id": "S1.lever_frame_pivot_y",
+   "node": "rig_linkage",
+   "measure": "origin_y",
+   "param": "linkage.lever_frame_pivot",
+   "component": "y"
+  },
+  {
+   "id": "S1.pivot_matches_swingarm_package",
+   "measure": "ext_origin_distance",
+   "node": "rig_swingarm",
+   "glb": "public/models/dr650se_swingarm_shock.glb",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "same pivot in both packages"
+   },
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "S1.shock_eye_matches_swingarm_package",
+   "measure": "ext_origin_distance",
+   "node": "rig_shock",
+   "glb": "public/models/dr650se_swingarm_shock.glb",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "same upper shock eye in both packages"
+   },
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "S1.pivot_plate_inner_z",
+   "measure": "combo",
+   "terms": [
+    [
+     0.5,
+     {
+      "node": "frame",
+      "measure": "gap",
+      "axis": "z",
+      "centreNode": "rig_swingarm",
+      "rband": {
+       "axis": "z",
+       "min": 7.5,
+       "max": 9.0
+      }
+     }
+    ]
+   ],
+   "param": {
+    "v": 113.0,
+    "unit": "mm",
+    "tag": "derived",
+    "tol": 3.0,
+    "src": "geom.frame.pivot_plate.inner_z (build/cad/dr650se/frame/manifest.json paramsUsed) = geom.swingarm.pivot.housing_len/2 + 1 + washer + dust_cover_t = the swingarm package's pivot_frame_inner (cad/lib/swingarm_shock_build.py)"
+   },
+   "thresholdMm": 0.1,
+   "note": "half the clear width between the pivot-plate inner faces, read on the pivot-shaft hole rims (8.25 mm from the pivot axis) = the swingarm package's pivot_frame_inner"
+  },
+  {
+   "id": "FR2.head_bore_axis_offset",
+   "measure": "bore_axis",
+   "node": "frame",
+   "axisNode": "rig_steer",
+   "r": [
+    26.0,
+    23.0
+   ],
+   "ringTolMm": 0.1,
+   "band": {
+    "min": -60.0,
+    "max": 160.0
+   },
+   "stat": "offset",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR2: head-tube axis on the steering axis (rig_steer local +Y) +-0.5 mm"
+   },
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "FR2.head_bore_axis_angle",
+   "measure": "bore_axis",
+   "node": "frame",
+   "axisNode": "rig_steer",
+   "r": [
+    26.0,
+    23.0
+   ],
+   "ringTolMm": 0.1,
+   "band": {
+    "min": -60.0,
+    "max": 160.0
+   },
+   "stat": "angle",
+   "param": {
+    "v": 0,
+    "unit": "deg",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR2: head-tube axis parallel to the steering axis +-0.05 deg"
+   },
+   "thresholdDeg": 0.05
+  },
+  {
+   "id": "FR2.steering_axis_caster",
+   "measure": "axis_angle",
+   "a": {
+    "node": "rig_steer"
+   },
+   "param": "chassis.caster_deg",
+   "thresholdDeg": 0.05
+  },
+  {
+   "id": "FR2.rig_steer_matches_fork_package",
+   "measure": "ext_origin_distance",
+   "node": "rig_steer",
+   "glb": "public/models/dr650se_fork_steering.glb",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "same steering-axis origin as the fork package"
+   },
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "FR2.front_axle_matches_fork_package",
+   "measure": "ext_origin_distance",
+   "node": "rig_front_wheel",
+   "glb": "public/models/dr650se_fork_steering.glb",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "same front axle as the fork package"
+   },
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "FR2.cup_bore_dia",
+   "node": "frame",
+   "measure": "id",
+   "axis": "y",
+   "frameNode": "rig_steer",
+   "centreNode": "rig_steer",
+   "band": {
+    "axis": "y",
+    "min": -48.0,
+    "max": -32.0
+   },
+   "rband": {
+    "axis": "y",
+    "min": 24.0,
+    "max": 28.0
+   },
+   "param": "geom.triple_clamp.bearing",
+   "field": "D",
+   "thresholdMm": 0.05,
+   "note": "lower bearing cup bore (16 mm deep from the head-tube bottom face) = steering bearing OD"
+  },
+  {
+   "id": "FR1.engine_through_bolts_min",
+   "measure": "thread_protrusion",
+   "bolt": [
+    "engine_bolt_front_upper",
+    "engine_bolts_long",
+    "engine_bolt_rear_lower"
+   ],
+   "nut": "engine_mount_nuts",
+   "pairs": 4,
+   "stat": "min",
+   "param": {
+    "v": 3.4375,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR1: thread protrusion beyond the nut in [1.5 p, 4 p] = [1.875, 5.0] mm (p 1.25, ISO coarse/fine per std_parts)"
+   },
+   "thresholdMm": 1.5625,
+   "note": "SM 3-6 bolts 10x130 / 2 x 10x235 / 10x100 with M10 nuts (108A refs 17-19, 22)"
+  },
+  {
+   "id": "FR1.engine_through_bolts_max",
+   "measure": "thread_protrusion",
+   "bolt": [
+    "engine_bolt_front_upper",
+    "engine_bolts_long",
+    "engine_bolt_rear_lower"
+   ],
+   "nut": "engine_mount_nuts",
+   "pairs": 4,
+   "stat": "max",
+   "param": {
+    "v": 3.4375,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR1: thread protrusion beyond the nut in [1.5 p, 4 p] = [1.875, 5.0] mm (p 1.25, ISO coarse/fine per std_parts)"
+   },
+   "thresholdMm": 1.5625,
+   "note": "SM 3-6 bolts 10x130 / 2 x 10x235 / 10x100 with M10 nuts (108A refs 17-19, 22)"
+  },
+  {
+   "id": "FR1.front_plate_bolts_min",
+   "measure": "thread_protrusion",
+   "bolt": "engine_plate_front_bolts",
+   "nut": "engine_plate_front_nuts",
+   "pairs": 2,
+   "stat": "min",
+   "param": {
+    "v": 3.4375,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR1: thread protrusion beyond the nut in [1.5 p, 4 p] = [1.875, 5.0] mm (p 1.25, ISO coarse/fine per std_parts)"
+   },
+   "thresholdMm": 1.5625,
+   "note": "401A refs 4/5: 8x100 + M8 nuts"
+  },
+  {
+   "id": "FR1.front_plate_bolts_max",
+   "measure": "thread_protrusion",
+   "bolt": "engine_plate_front_bolts",
+   "nut": "engine_plate_front_nuts",
+   "pairs": 2,
+   "stat": "max",
+   "param": {
+    "v": 3.4375,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR1: thread protrusion beyond the nut in [1.5 p, 4 p] = [1.875, 5.0] mm (p 1.25, ISO coarse/fine per std_parts)"
+   },
+   "thresholdMm": 1.5625,
+   "note": "401A refs 4/5: 8x100 + M8 nuts"
+  },
+  {
+   "id": "FR1.head_hanger_bolts_min",
+   "measure": "thread_protrusion",
+   "bolt": "engine_plate_upper_bolts",
+   "nut": "engine_plate_upper_nuts",
+   "pairs": 2,
+   "stat": "min",
+   "param": {
+    "v": 3.4375,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR1: thread protrusion beyond the nut in [1.5 p, 4 p] = [1.875, 5.0] mm (p 1.25, ISO coarse/fine per std_parts)"
+   },
+   "thresholdMm": 1.5625,
+   "note": "401A refs 7/8: 8x55 + M8 nuts"
+  },
+  {
+   "id": "FR1.head_hanger_bolts_max",
+   "measure": "thread_protrusion",
+   "bolt": "engine_plate_upper_bolts",
+   "nut": "engine_plate_upper_nuts",
+   "pairs": 2,
+   "stat": "max",
+   "param": {
+    "v": 3.4375,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR1: thread protrusion beyond the nut in [1.5 p, 4 p] = [1.875, 5.0] mm (p 1.25, ISO coarse/fine per std_parts)"
+   },
+   "thresholdMm": 1.5625,
+   "note": "401A refs 7/8: 8x55 + M8 nuts"
+  },
+  {
+   "id": "FR1.side_stand_bolt_min",
+   "measure": "thread_protrusion",
+   "bolt": "side_stand_bolt",
+   "nut": "side_stand_nut",
+   "pairs": 1,
+   "stat": "min",
+   "param": {
+    "v": 3.4375,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR1: thread protrusion beyond the nut in [1.5 p, 4 p] = [1.875, 5.0] mm (p 1.25, ISO coarse/fine per std_parts)"
+   },
+   "thresholdMm": 1.5625,
+   "note": "407A refs 4/5: 10x30 + M10 nut"
+  },
+  {
+   "id": "FR1.side_stand_bolt_max",
+   "measure": "thread_protrusion",
+   "bolt": "side_stand_bolt",
+   "nut": "side_stand_nut",
+   "pairs": 1,
+   "stat": "max",
+   "param": {
+    "v": 3.4375,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR1: thread protrusion beyond the nut in [1.5 p, 4 p] = [1.875, 5.0] mm (p 1.25, ISO coarse/fine per std_parts)"
+   },
+   "thresholdMm": 1.5625,
+   "note": "407A refs 4/5: 10x30 + M10 nut"
+  },
+  {
+   "id": "FR1.lower_outer_width",
+   "node": "frame",
+   "measure": "size_z",
+   "centreNode": "rig_swingarm",
+   "band": {
+    "axis": "x",
+    "min": 291.5,
+    "max": 301.5
+   },
+   "param": "frame.lower_mount.outer_width",
+   "note": "frame width across the front-lower engine-bolt bosses (x 833-843 mm): bolt 235 - nut - protrusion (SM 3-6)"
+  },
+  {
+   "id": "G5.ground_clearance_frame",
+   "node": "frame",
+   "measure": "min_y",
+   "param": "vehicle.ground_clearance",
+   "thresholdMm": 5.0,
+   "note": "lowest point of the frame (cradle rails); MODELING-PLAN 6 G5 ground clearance +-5 mm"
+  },
+  {
+   "id": "G5.lowest_point_frame_x",
+   "node": "frame",
+   "measure": "lowest_span",
+   "param": "frame.lowest_point",
+   "component": "x",
+   "note": "the cradle bottom is a straight run: x-span of the frame's lowest 0.5 mm (y 268.0-268.5) must contain frame.lowest_point x (photo, estimated +-20); value = the param x clamped into the span",
+   "tolYmm": 0.5
+  },
+  {
+   "id": "G5.footpeg_x",
+   "node": "footrest_r",
+   "measure": "mid_x",
+   "band": {
+    "axis": "z",
+    "min": 170.0,
+    "max": 230.0
+   },
+   "param": "rider.footpeg",
+   "component": "x"
+  },
+  {
+   "id": "G5.footpeg_y",
+   "node": "footrest_r",
+   "measure": "mid_y",
+   "band": {
+    "axis": "z",
+    "min": 170.0,
+    "max": 230.0
+   },
+   "param": "rider.footpeg",
+   "component": "y"
+  },
+  {
+   "id": "G5.footpeg_z",
+   "node": "footrest_r",
+   "measure": "mid_z",
+   "param": "rider.footpeg",
+   "component": "z",
+   "note": "peg centre (knuckle + body) z; pin pushed outboard of the bracket eyes (geom.footrest.pin_z)"
+  },
+  {
+   "id": "FR3.frame_package_pairwise",
+   "measure": "penetration",
+   "nodes": "*",
+   "pairwise": true,
+   "epsMm": 0.2,
+   "allow": {
+    "engine_bolt_front_upper": 0.7,
+    "engine_bolts_long": 0.7,
+    "engine_bolt_rear_lower": 0.7,
+    "engine_mount_nuts": 0.7,
+    "engine_plate_front_bolts": 0.7,
+    "engine_plate_front_nuts": 0.7,
+    "engine_plate_upper_bolts": 0.7,
+    "engine_plate_upper_nuts": 0.7,
+    "engine_plate_rear_bolts": 0.7,
+    "side_stand_bolt": 0.7,
+    "side_stand_nut": 0.7,
+    "chain_roller_bolts": 0.7,
+    "footrest_bracket_bolts": 0.7,
+    "pillion_bracket_bolts": 0.7,
+    "stop_switch_screw": 0.7,
+    "tool_holder_bolts": 0.7,
+    "battery_holder_bolts": 0.7,
+    "battery_holder_front_bolt": 0.7,
+    "battery_fitting_bolts": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3: no interpenetration in the rest pose; contact only at declared mounts (fasteners: thread engagement (d - d1)/2 = 0.54 p + chord <= 0.7 mm)"
+   },
+   "thresholdMm": 0.2,
+   "note": "every pair of nodes of this GLB (frame body included); epsMm 0.2 = the TESS chord tolerance"
+  },
+  {
+   "id": "FR3.vs_swingarm_shock",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_swingarm_shock.raw.glb",
+   "epsMm": 0.2,
+   "allow": {
+    "engine_bolt_front_upper": 0.7,
+    "engine_bolts_long": 0.7,
+    "engine_bolt_rear_lower": 0.7,
+    "engine_mount_nuts": 0.7,
+    "engine_plate_front_bolts": 0.7,
+    "engine_plate_front_nuts": 0.7,
+    "engine_plate_upper_bolts": 0.7,
+    "engine_plate_upper_nuts": 0.7,
+    "engine_plate_rear_bolts": 0.7,
+    "side_stand_bolt": 0.7,
+    "side_stand_nut": 0.7,
+    "chain_roller_bolts": 0.7,
+    "footrest_bracket_bolts": 0.7,
+    "pillion_bracket_bolts": 0.7,
+    "stop_switch_screw": 0.7,
+    "tool_holder_bolts": 0.7,
+    "battery_holder_bolts": 0.7,
+    "battery_holder_front_bolt": 0.7,
+    "battery_fitting_bolts": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 against the swingarm/shock package (raw export, rest pose)"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "FR3.vs_fork_steering",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_fork_steering.raw.glb",
+   "epsMm": 0.2,
+   "allow": {
+    "engine_bolt_front_upper": 0.7,
+    "engine_bolts_long": 0.7,
+    "engine_bolt_rear_lower": 0.7,
+    "engine_mount_nuts": 0.7,
+    "engine_plate_front_bolts": 0.7,
+    "engine_plate_front_nuts": 0.7,
+    "engine_plate_upper_bolts": 0.7,
+    "engine_plate_upper_nuts": 0.7,
+    "engine_plate_rear_bolts": 0.7,
+    "side_stand_bolt": 0.7,
+    "side_stand_nut": 0.7,
+    "chain_roller_bolts": 0.7,
+    "footrest_bracket_bolts": 0.7,
+    "pillion_bracket_bolts": 0.7,
+    "stop_switch_screw": 0.7,
+    "tool_holder_bolts": 0.7,
+    "battery_holder_bolts": 0.7,
+    "battery_holder_front_bolt": 0.7,
+    "battery_fitting_bolts": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 against the fork/steering package (raw export); bearing cups pressed in the head tube = contact"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "FR3.vs_front_wheel",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_front_wheel.raw.glb",
+   "epsMm": 0.2,
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 against the front-wheel package (raw export)"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "FR3.vs_rear_brake_master_cylinder",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/cad/dr650se/rear_wheel.glb",
+   "otherNodes": [
+    "reservoir_body_rear",
+    "reservoir_bolt_rear",
+    "reservoir_cap_rear",
+    "reservoir_guard_rear",
+    "reservoir_plate_rear",
+    "brake_union_rear_1",
+    "brake_washers_rear",
+    "mc_body_rear",
+    "mc_boot_rear",
+    "mc_circlip_rear",
+    "mc_connector_rear",
+    "mc_cotter_pin_rear",
+    "mc_o_ring_rear",
+    "mc_piston_rear",
+    "mc_push_rod_rear",
+    "mc_rod_nut_rear_1",
+    "mc_rod_nut_rear_2",
+    "mc_screws_rear",
+    "mc_yoke_pin_rear",
+    "mc_yoke_rear",
+    "mc_yoke_washer_rear",
+    "reservoir_hose_clips_rear",
+    "caliper_bracket_rear",
+    "axle_adjuster_rear_r",
+    "axle_nut_rear",
+    "axle_rear"
+   ],
+   "epsMm": 0.2,
+   "allow": {
+    "engine_bolt_front_upper": 0.7,
+    "engine_bolts_long": 0.7,
+    "engine_bolt_rear_lower": 0.7,
+    "engine_mount_nuts": 0.7,
+    "engine_plate_front_bolts": 0.7,
+    "engine_plate_front_nuts": 0.7,
+    "engine_plate_upper_bolts": 0.7,
+    "engine_plate_upper_nuts": 0.7,
+    "engine_plate_rear_bolts": 0.7,
+    "side_stand_bolt": 0.7,
+    "side_stand_nut": 0.7,
+    "chain_roller_bolts": 0.7,
+    "footrest_bracket_bolts": 0.7,
+    "pillion_bracket_bolts": 0.7,
+    "stop_switch_screw": 0.7,
+    "tool_holder_bolts": 0.7,
+    "battery_holder_bolts": 0.7,
+    "battery_holder_front_bolt": 0.7,
+    "battery_fitting_bolts": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 against the rear-wheel package's master cylinder / reservoir / axle hardware (raw export; the wheel, tyre, spokes, sprocket and disc stay > 100 mm from every frame-package part)"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "G7.frame_overlay_mean",
+   "measure": "json_value",
+   "file": "build/review/dr650se_frame/overlay/frame_overlay.json",
+   "path": [
+    "summary",
+    "meanAbsMm"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 G7: mean silhouette-edge distance to the calibrated CGI <= 8 mm (DR650SE); frame body only, 25 edge key points (refs/dr650se_frame_keypoints.json, blender/frame_overlay.py)"
+   },
+   "thresholdMm": 8.0
+  },
+  {
+   "id": "G7.frame_overlay_points",
+   "measure": "json_value",
+   "file": "build/review/dr650se_frame/overlay/frame_overlay.json",
+   "path": [
+    "summary",
+    "pointsMeanMm"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "mean distance of the 5 CGI point features (pivot cap, footrest-bracket bolts, front engine bolts) to the model"
+   },
+   "thresholdMm": 8.0
+  },
+  {
+   "id": "TESS.pivot_boss",
+   "node": "frame",
+   "measure": "frame_chord",
+   "frameNode": "rig_swingarm",
+   "axis": "z",
+   "band": {
+    "axis": "z",
+    "min": 120.0,
+    "max": 134.0
+   },
+   "r": 20.0,
+   "ringTolMm": 0.05,
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.2,
+   "note": "boss OD 40 end rings (z 121.5 / 133 about the pivot axis)"
+  },
+  {
+   "id": "TESS.head_tube",
+   "node": "frame",
+   "measure": "frame_chord",
+   "frameNode": "rig_steer",
+   "axis": "y",
+   "band": {
+    "axis": "y",
+    "min": 130.0,
+    "max": 141.0
+   },
+   "r": 30.0,
+   "ringTolMm": 0.05,
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.2,
+   "note": "head tube OD 60 top end ring (y 140.4 along the steering axis); mid-span has vertices only where gussets meet it"
+  },
+  {
+   "id": "TESS.head_cup",
+   "node": "frame",
+   "measure": "frame_chord",
+   "frameNode": "rig_steer",
+   "axis": "y",
+   "band": {
+    "axis": "y",
+    "min": -48.5,
+    "max": -31.5
+   },
+   "r": 26.0,
+   "ringTolMm": 0.05,
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "TESS.engine_bolt_shank",
+   "node": "engine_bolt_front_upper",
+   "measure": "chord",
+   "axis": "z",
+   "r": 5.0,
+   "ringTolMm": 0.05,
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm) - review 2026-12-16"
+   },
+   "thresholdMm": 0.2
+  }
+ ]
+}

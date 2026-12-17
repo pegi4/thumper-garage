@@ -1,0 +1,1502 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "engine_internals",
+ "title": "Crank, rod, piston, valves, cams, gearbox, clutch, kick, oil pump (step 8)",
+ "fiche": "E-3, E-4, E-7, E-8, E-11, E-13, E-14, E-15, E-16",
+ "count": 103,
+ "params": {
+  "engine.bore": {
+   "value": 100.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.bore",
+    "page": "1-4",
+    "note": "nominal; cylinder ID 100.000-100.015 below"
+   },
+   "tol": 0.0,
+   "verified": true
+  },
+  "engine.stroke": {
+   "value": 82.6,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.stroke",
+    "page": "1-4",
+    "note": "Cross-checked 2026-12-16 against Wiseco 2003 and Woessner 2022 (82.6); see followup.json#engine.stroke_check."
+   },
+   "tol": 0.0,
+   "verified": true
+  },
+  "engine.displacement": {
+   "value": 649,
+   "unit": "cm3",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.displacement",
+    "page": "1-4"
+   },
+   "verified": true
+  },
+  "engine.displacement_calc": {
+   "value": 648.7,
+   "unit": "cm3",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "pi/4 x bore^2 x stroke",
+    "inputs": [
+     "engine.bore",
+     "engine.stroke"
+    ]
+   },
+   "tol": 0.1,
+   "verified": true,
+   "formula": "pi/4 x bore^2 x stroke",
+   "inputs": [
+    "engine.bore",
+    "engine.stroke"
+   ]
+  },
+  "engine.compression_ratio": {
+   "value": 10.0,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.compression_ratio",
+    "page": "1-4"
+   },
+   "verified": true
+  },
+  "engine.rod_cc": {
+   "value": 140.25,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "PROX-031661",
+    "entry": "followup.json#engine.conrod.cc_length",
+    "verdict": "confirmed",
+    "quote": "Center To Center Length 140.25 MM"
+   },
+   "tol": 0.1,
+   "verified": true,
+   "note": "Aftermarket replacement rods; the OEM rod is only sold inside crank assembly 13000-MBN-670. Replacement rods must keep the OEM c-c (deck height / compression). Fills dimensions.json gap engine.conrod.cc_length_est.",
+   "supersedes": {
+    "old": 140.0,
+    "tag": "estimated",
+    "tol": 10.0,
+    "doc": "SPECS-JS"
+   },
+   "alt": [
+    {
+     "value": 140.25,
+     "source": {
+      "doc": "WOESSNER-2022",
+      "entry": "followup.json#engine.conrod.cc_length"
+     },
+     "note": "rod P4056 p.314 (independent maker)"
+    },
+    {
+     "value": 140.3,
+     "source": {
+      "doc": "CARRILLO-JSD",
+      "entry": "followup.json#engine.conrod.cc_length"
+     },
+     "note": "rounded to 0.1"
+    }
+   ]
+  },
+  "engine.conrod.big_end_bore": {
+   "value": 50.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "PROX-031661",
+    "entry": "followup.json#engine.conrod.big_end_bore",
+    "verdict": "confirmed",
+    "quote": "Big End Bore 50.00 MM"
+   },
+   "tol": 0.01,
+   "verified": true,
+   "alt": [
+    {
+     "value": 50.0,
+     "source": {
+      "doc": "WOESSNER-2022",
+      "entry": "followup.json#engine.conrod.big_end_bore"
+     }
+    },
+    {
+     "value": 50.008,
+     "source": {
+      "doc": "CARRILLO-JSD",
+      "entry": "followup.json#engine.conrod.big_end_bore"
+     }
+    }
+   ]
+  },
+  "engine.conrod.big_end_width": {
+   "value": 23.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "PROX-031661",
+    "entry": "followup.json#engine.conrod.big_end_width",
+    "verdict": "confirmed",
+    "quote": "Big End Width 23.00 MM"
+   },
+   "tol": 0.1,
+   "verified": true,
+   "note": "OEM big-end side clearance (engine.conrod.big_end_side_clearance) applies to this width.",
+   "alt": [
+    {
+     "value": 23.0,
+     "source": {
+      "doc": "WOESSNER-2022",
+      "entry": "followup.json#engine.conrod.big_end_width"
+     }
+    }
+   ]
+  },
+  "engine.conrod.small_end_width": {
+   "value": 23.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "PROX-031661",
+    "entry": "followup.json#engine.conrod.small_end_width",
+    "verdict": "confirmed",
+    "quote": "Pin End Bore Width 23.00 MM"
+   },
+   "tol": 0.1,
+   "verified": true
+  },
+  "engine.conrod.overall_length": {
+   "value": 190.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "PROX-031661",
+    "entry": "followup.json#engine.conrod.overall_length",
+    "verdict": "confirmed",
+    "quote": "Length 190.00 MM"
+   },
+   "tol": 0.2,
+   "verified": true,
+   "note": "190.00 - 140.25 = 49.75 = sum of the two eye outer radii (aftermarket rod shape). Aftermarket rod outline; use for the eye outer radii (sum 49.75), not as an OEM figure.",
+   "alt": [
+    {
+     "value": 189.9,
+     "source": {
+      "doc": "MOTOSTORM-PROX",
+      "entry": "followup.json#engine.conrod.overall_length"
+     },
+     "note": "letter F"
+    }
+   ]
+  },
+  "engine.crank.pin_dia": {
+   "value": 38.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "MOTOSTORM-PROX",
+    "entry": "followup.json#engine.crank.pin_dia",
+    "verdict": "found-by-verifier (single source)"
+   },
+   "tol": 0.5,
+   "verified": false,
+   "note": "Letter H decoded from the Motostorm diagram; agrees with an older repo note '38 x 65'. Needle rollers (50 - 38)/2 = 6 mm (derived)."
+  },
+  "engine.crank.pin_length": {
+   "value": 65.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "MOTOSTORM-PROX",
+    "entry": "followup.json#engine.crank.pin_length",
+    "verdict": "found-by-verifier (single source)"
+   },
+   "tol": 1.0,
+   "verified": false,
+   "note": "Letter I decoded from the Motostorm diagram."
+  },
+  "engine.cylinder.id": {
+   "value": 100.0075,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.cylinder.bore_id",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 100.0,
+   "max": 100.015,
+   "limit": 100.05,
+   "partNo": "12100-MBN-670"
+  },
+  "engine.cylinder.liner": {
+   "value": "Nikasil-plated aluminium (no sleeve)",
+   "unit": "text",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN-2006-FB",
+    "entry": "dimensions.json#engine.cylinder.liner"
+   },
+   "verified": false
+  },
+  "engine.piston.od": {
+   "value": 99.975,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.piston.od",
+    "page": "1-8",
+    "note": "measured 20 mm from the skirt bottom"
+   },
+   "verified": true,
+   "min": 99.96,
+   "max": 99.99,
+   "limit": 99.86,
+   "partNo": "13101-MBN-670"
+  },
+  "engine.piston.pin_bore": {
+   "value": 23.005,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.piston.pin_bore",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 23.002,
+   "max": 23.008,
+   "partNo": "13101-MBN-670"
+  },
+  "engine.piston.pin_od": {
+   "value": 22.997,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.piston.pin_od",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 22.994,
+   "max": 23.0,
+   "partNo": "13111-HN8-A60"
+  },
+  "engine.piston.pin_clip": {
+   "value": 23,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.piston.pin_clip",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankshaft-piston"
+   },
+   "verified": false,
+   "partNo": "90602-MBN-670",
+   "qty": 2
+  },
+  "engine.piston.ring_gap_top": {
+   "value": 0.325,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.piston.ring_gap_top",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 0.25,
+   "max": 0.4,
+   "partNo": "13011-MBN-305"
+  },
+  "engine.piston.ring_gap_second": {
+   "value": 0.475,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.piston.ring_gap_second",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 0.4,
+   "max": 0.55
+  },
+  "engine.piston.ring_gap_oil": {
+   "value": 0.45,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.piston.ring_gap_oil",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 0.2,
+   "max": 0.7
+  },
+  "engine.piston.compression_height": {
+   "value": 29.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "WOESSNER-2022",
+    "entry": "followup.json#engine.piston.compression_height_aftermarket",
+    "verdict": "confirmed"
+   },
+   "tol": 1.0,
+   "verified": true,
+   "note": "Aftermarket forged piston; the OEM 13101-MBN-670 is not published and may differ by ~1 mm.",
+   "supersedes": {
+    "old": 30.0,
+    "tag": "estimated",
+    "tol": 5.0
+   }
+  },
+  "engine.piston.crown_at_tdc": {
+   "value": 210.55,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "rod c-c + stroke/2 + compression height (along the cylinder axis, from the crank axis)",
+    "inputs": [
+     "engine.rod_cc",
+     "engine.stroke",
+     "engine.piston.compression_height"
+    ]
+   },
+   "tol": 1.1,
+   "verified": true,
+   "formula": "rod c-c + stroke/2 + compression height (along the cylinder axis, from the crank axis)",
+   "inputs": [
+    "engine.rod_cc",
+    "engine.stroke",
+    "engine.piston.compression_height"
+   ],
+   "note": "Piston crown edge at TDC; the head-gasket face sits just above (deck clearance not published)."
+  },
+  "engine.conrod.small_end_id": {
+   "value": 23.0305,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.conrod.small_end_id",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 23.02,
+   "max": 23.041
+  },
+  "engine.conrod.big_end_side_clearance": {
+   "value": 0.35,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.conrod.big_end_side_clearance",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 0.05,
+   "max": 0.65
+  },
+  "engine.crank.runout_limit": {
+   "value": 0.05,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.crank.runout_limit",
+    "page": "1-9"
+   },
+   "verified": true
+  },
+  "engine.crank.bearing_left": {
+   "value": {
+    "designation": "6308",
+    "d": 40,
+    "D": 90,
+    "B": 23
+   },
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#engine.crank.bearing_left"
+   },
+   "verified": false,
+   "formula": "ISO 15 table for the catalogue designation",
+   "inputs": [],
+   "partNo": "91002-MN9-003"
+  },
+  "engine.balancer.bearing": {
+   "value": {
+    "d": 16,
+    "D": 44,
+    "B": 13
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.crank.bearing_balancer",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankshaft-piston"
+   },
+   "verified": false,
+   "partNo": "91005-MK4-701",
+   "qty": 2
+  },
+  "engine.crank.seal_left": {
+   "value": {
+    "d": 34,
+    "D": 54,
+    "B": 6
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.crank.seal_left",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankcase"
+   },
+   "verified": false,
+   "partNo": "91203-MBN-671"
+  },
+  "engine.crank.timing_sprocket": {
+   "value": 19,
+   "unit": "teeth",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#engine.crank.timing_sprocket"
+   },
+   "verified": true,
+   "partNo": "14312-MAN-620",
+   "formula": "cam sprocket 38T driven at half crank speed -> 19T (catalogue lists 14312-MAN-620 without tooth count)",
+   "inputs": []
+  },
+  "engine.cam.sprocket": {
+   "value": 38,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.camshaft.sprocket",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/cam-chain-tensioner"
+   },
+   "verified": false,
+   "partNo": "14321-MBN-670"
+  },
+  "engine.cam.chain_links": {
+   "value": 122,
+   "unit": "links",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.cam_chain.links",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/cam-chain-tensioner"
+   },
+   "verified": false,
+   "partNo": "14401-MBN-671"
+  },
+  "engine.cam.lobe_height_in": {
+   "value": 41.278,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.camshaft.lobe_in",
+    "page": "1-7"
+   },
+   "verified": true,
+   "min": 41.158,
+   "max": 41.398,
+   "limit": 41.0
+  },
+  "engine.cam.lobe_height_ex": {
+   "value": 41.316,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.camshaft.lobe_ex",
+    "page": "1-7"
+   },
+   "verified": true,
+   "min": 41.196,
+   "max": 41.436,
+   "limit": 41.05
+  },
+  "engine.cam.bearing": {
+   "value": {
+    "designation": "6904",
+    "d": 20,
+    "D": 37,
+    "B": 9,
+    "qty": 2
+   },
+   "unit": "mm",
+   "tag": "derived",
+   "source": [
+    {
+     "doc": "DER",
+     "entry": "dimensions.json#engine.camshaft.bearing_r"
+    },
+    {
+     "doc": "DER",
+     "entry": "dimensions.json#engine.camshaft.bearing_l"
+    }
+   ],
+   "verified": false,
+   "formula": "ISO 15 table",
+   "inputs": []
+  },
+  "engine.valve.in.head_dia": {
+   "value": 37,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN-2006-FB",
+    "entry": "dimensions.json#engine.valve.in_head_dia"
+   },
+   "tol": 0.05,
+   "verified": true,
+   "partNo": "14711-MBN-670",
+   "qty": 2
+  },
+  "engine.valve.ex.head_dia": {
+   "value": 32,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN-2006-FB",
+    "entry": "dimensions.json#engine.valve.ex_head_dia"
+   },
+   "tol": 0.05,
+   "verified": true,
+   "partNo": "14721-MBN-670",
+   "qty": 2
+  },
+  "engine.valve.in.stem_od": {
+   "value": 6.5825,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve.in_stem_od",
+    "page": "1-7"
+   },
+   "verified": true,
+   "min": 6.575,
+   "max": 6.59,
+   "partNo": "14711-MBN-670"
+  },
+  "engine.valve.ex.stem_od": {
+   "value": 6.5625,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve.ex_stem_od",
+    "page": "1-7"
+   },
+   "verified": true,
+   "min": 6.555,
+   "max": 6.57,
+   "partNo": "14721-MBN-670"
+  },
+  "engine.valve.guide_id": {
+   "value": 6.6075,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve.guide_id",
+    "page": "1-7"
+   },
+   "verified": true,
+   "min": 6.6,
+   "max": 6.615
+  },
+  "engine.valve.guide_projection": {
+   "value": 16.4,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve.guide_projection",
+    "page": "1-7"
+   },
+   "verified": true,
+   "min": 16.3,
+   "max": 16.5
+  },
+  "engine.valve.seat_width_in": {
+   "value": 1.2,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve.seat_width_in",
+    "page": "1-7"
+   },
+   "verified": true,
+   "min": 1.1,
+   "max": 1.3
+  },
+  "engine.valve.seat_width_ex": {
+   "value": 1.4,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve.seat_width_ex",
+    "page": "1-7"
+   },
+   "verified": true,
+   "min": 1.3,
+   "max": 1.5
+  },
+  "engine.valve.seat_angle": {
+   "value": 45,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve.seat_angle",
+    "page": "8-15"
+   },
+   "verified": false
+  },
+  "engine.valve.clearance_in": {
+   "value": 0.15,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve.clearance_in",
+    "page": "1-7"
+   },
+   "verified": true
+  },
+  "engine.valve.clearance_ex": {
+   "value": 0.2,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve.clearance_ex",
+    "page": "1-7"
+   },
+   "verified": true
+  },
+  "engine.valve.spring_inner_free": {
+   "value": 44.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve_spring.inner_free",
+    "page": "1-7"
+   },
+   "verified": true,
+   "limit": 43.0,
+   "partNo": "14761-MBN-670",
+   "qty": 4
+  },
+  "engine.valve.spring_outer_free": {
+   "value": 45.2,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve_spring.outer_free",
+    "page": "1-7"
+   },
+   "verified": true,
+   "limit": 44.2,
+   "partNo": "14751-MBN-670",
+   "qty": 4
+  },
+  "engine.rocker.id": {
+   "value": 14.009,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.rocker.id",
+    "page": "1-7"
+   },
+   "verified": true,
+   "min": 14.0,
+   "max": 14.018
+  },
+  "engine.rocker.shaft_od": {
+   "value": 13.975,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.rocker.shaft_od",
+    "page": "1-7"
+   },
+   "verified": true,
+   "min": 13.966,
+   "max": 13.984,
+   "partNo": "14451-MBN-670",
+   "qty": 2
+  },
+  "engine.rocker.roller": {
+   "value": {
+    "d": 4,
+    "L": 10
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.rocker.roller",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/camshaft-valve"
+   },
+   "verified": false,
+   "partNo": "14115-MN1-670",
+   "qty": 4
+  },
+  "engine.valve.in.lift": {
+   "value": 9.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "SPECS-JS",
+    "note": "not published. src/data/specs.js estimate 9.5; L/D 0.25-0.27 for a 37 mm valve. Cam lobe heights (41.158-41.398) cannot give lift without the base circle and rocker ratio."
+   },
+   "tol": 1.5,
+   "verified": false
+  },
+  "engine.valve.ex.lift": {
+   "value": 9.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "SPECS-JS",
+    "note": "not published. src/data/specs.js estimate 9.0; L/D ~0.28 for a 32 mm valve."
+   },
+   "tol": 1.5,
+   "verified": false
+  },
+  "engine.timing.ivo_btdc": {
+   "value": 15,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve_timing.in_open",
+    "page": "1-4",
+    "note": "at 1 mm lift (SM 1-4)"
+   },
+   "verified": true
+  },
+  "engine.timing.ivc_abdc": {
+   "value": 45,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve_timing.in_close",
+    "page": "1-4",
+    "note": "at 1 mm lift (SM 1-4)"
+   },
+   "verified": true
+  },
+  "engine.timing.evo_bbdc": {
+   "value": 45,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve_timing.ex_open",
+    "page": "1-4",
+    "note": "at 1 mm lift (SM 1-4)"
+   },
+   "verified": true
+  },
+  "engine.timing.evc_atdc": {
+   "value": 15,
+   "unit": "deg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.valve_timing.ex_close",
+    "page": "1-4",
+    "note": "at 1 mm lift (SM 1-4)"
+   },
+   "verified": true
+  },
+  "engine.timing.crank_deg": {
+   "value": {
+    "ivo": -15,
+    "ivc": 225,
+    "evo": 495,
+    "evc": 735
+   },
+   "unit": "deg",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "BikeModel.engineParams convention (bike-model.js defaults ivo -10 / ivc 220 / evo 500 / evc 730): ivo = -IVO_BTDC, ivc = 180 + IVC_ABDC, evo = 540 - EVO_BBDC, evc = 720 + EVC_ATDC",
+    "inputs": [
+     "engine.timing.ivo_btdc",
+     "engine.timing.ivc_abdc",
+     "engine.timing.evo_bbdc",
+     "engine.timing.evc_atdc"
+    ]
+   },
+   "tol": 0.0,
+   "verified": true,
+   "formula": "BikeModel.engineParams convention (bike-model.js defaults ivo -10 / ivc 220 / evo 500 / evc 730): ivo = -IVO_BTDC, ivc = 180 + IVC_ABDC, evo = 540 - EVO_BBDC, evc = 720 + EVC_ATDC",
+   "inputs": [
+    "engine.timing.ivo_btdc",
+    "engine.timing.ivc_abdc",
+    "engine.timing.evo_bbdc",
+    "engine.timing.evc_atdc"
+   ],
+   "note": "0 deg = the TDC at which the intake opens, as the contract defaults imply."
+  },
+  "engine.ignition.initial": {
+   "value": 6,
+   "unit": "deg BTDC",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#electrical.timing_initial",
+    "page": "1-11",
+    "note": "at 1,300 rpm"
+   },
+   "verified": true
+  },
+  "engine.ignition.full": {
+   "value": 31,
+   "unit": "deg BTDC",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#electrical.timing_full",
+    "page": "1-11",
+    "note": "at 3,500 rpm"
+   },
+   "verified": true
+  },
+  "engine.primary.drive_teeth": {
+   "value": 43,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.primary.drive_teeth",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/clutch"
+   },
+   "verified": false,
+   "partNo": "23121-MBN-670"
+  },
+  "engine.primary.driven_teeth": {
+   "value": 71,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.primary.driven_teeth",
+    "page": "1-5"
+   },
+   "verified": true
+  },
+  "engine.primary.ratio": {
+   "value": 1.651,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.primary.ratio",
+    "page": "1-5"
+   },
+   "verified": true
+  },
+  "engine.gear.1.teeth": {
+   "value": {
+    "countershaft": 37,
+    "mainshaft": 12
+   },
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.1st_teeth",
+    "page": "1-5"
+   },
+   "verified": true
+  },
+  "engine.gear.1.ratio": {
+   "value": 3.083,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.1st_ratio",
+    "page": "1-5"
+   },
+   "verified": true
+  },
+  "engine.gear.2.teeth": {
+   "value": {
+    "countershaft": 34,
+    "mainshaft": 16
+   },
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.2nd_teeth",
+    "page": "1-5"
+   },
+   "verified": true,
+   "partNo": "23421-MBN-670/23431-MBN-670"
+  },
+  "engine.gear.2.ratio": {
+   "value": 2.125,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.2nd_ratio",
+    "page": "1-5"
+   },
+   "verified": true
+  },
+  "engine.gear.3.teeth": {
+   "value": {
+    "countershaft": 30,
+    "mainshaft": 18
+   },
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.3rd_teeth",
+    "page": "1-5"
+   },
+   "verified": true,
+   "partNo": "23441-MBN-670/23451-MBN-670"
+  },
+  "engine.gear.3.ratio": {
+   "value": 1.666,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.3rd_ratio",
+    "page": "1-5"
+   },
+   "verified": true
+  },
+  "engine.gear.4.teeth": {
+   "value": {
+    "countershaft": 28,
+    "mainshaft": 21
+   },
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.4th_teeth",
+    "page": "1-5"
+   },
+   "verified": true,
+   "partNo": "23461-MBN-670/23471-MBN-671"
+  },
+  "engine.gear.4.ratio": {
+   "value": 1.333,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.4th_ratio",
+    "page": "1-5"
+   },
+   "verified": true
+  },
+  "engine.gear.5.teeth": {
+   "value": {
+    "countershaft": 29,
+    "mainshaft": 26
+   },
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.5th_teeth",
+    "page": "1-5"
+   },
+   "verified": true,
+   "partNo": "23481-MBN-670/23491-MBN-671"
+  },
+  "engine.gear.5.ratio": {
+   "value": 1.115,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.5th_ratio",
+    "page": "1-5"
+   },
+   "verified": true
+  },
+  "engine.gearbox.type": {
+   "value": "Constant mesh, 5-speed",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.drive_train[2]",
+    "item": "Transmission",
+    "page": "1-5"
+   },
+   "verified": true
+  },
+  "engine.gearbox.shift_pattern": {
+   "value": "Left foot return, 1-N-2-3-4-5",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.drive_train[11]",
+    "item": "Gearshift pattern",
+    "page": "1-5"
+   },
+   "verified": true
+  },
+  "engine.gearbox.mainshaft_od_m4": {
+   "value": 24.9735,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.mainshaft_od_m4",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 24.967,
+   "max": 24.98
+  },
+  "engine.gearbox.countershaft_od_c1": {
+   "value": 19.9865,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.countershaft_od_c1",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 19.98,
+   "max": 19.993
+  },
+  "engine.gearbox.countershaft_od_c2": {
+   "value": 24.9825,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.countershaft_od_c2",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 24.972,
+   "max": 24.993
+  },
+  "engine.gearbox.countershaft_od_c3": {
+   "value": 27.9695,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.countershaft_od_c3",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 27.959,
+   "max": 27.98
+  },
+  "engine.gearbox.gear_id_m4m5c2": {
+   "value": 28.0105,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.gear_id_m4m5c2",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 28.0,
+   "max": 28.021
+  },
+  "engine.gearbox.gear_id_c1": {
+   "value": 23.0105,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.gear_id_c1",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 23.0,
+   "max": 23.021
+  },
+  "engine.gearbox.gear_id_c3": {
+   "value": 31.0125,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.gearbox.gear_id_c3",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 31.0,
+   "max": 31.025
+  },
+  "engine.gearbox.bearing_6204": {
+   "value": {
+    "designation": "6204",
+    "d": 20,
+    "D": 47,
+    "B": 14
+   },
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#engine.gearbox.bearing_6204"
+   },
+   "verified": false,
+   "partNo": "91001-GM4-033",
+   "formula": "standard ISO 15 deep-groove ball bearing dimensions for designation 6204 (bore x OD x width), designation from Honda parts catalogue",
+   "inputs": []
+  },
+  "engine.gearbox.bearing_6305": {
+   "value": {
+    "designation": "6305",
+    "d": 25,
+    "D": 62,
+    "B": 17
+   },
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#engine.gearbox.bearing_6305"
+   },
+   "verified": false,
+   "partNo": "91024-MBN-671",
+   "formula": "standard ISO 15 deep-groove ball bearing dimensions for designation 6305 (bore x OD x width), designation from Honda parts catalogue",
+   "inputs": []
+  },
+  "engine.gearbox.bearing_5205": {
+   "value": {
+    "designation": "5205",
+    "d": 25,
+    "D": 52,
+    "B": 20.6
+   },
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#engine.gearbox.bearing_5205"
+   },
+   "verified": false,
+   "partNo": "91003-MBN-671",
+   "formula": "standard double-row angular-contact bearing 5205 (bore 25, OD 52, width 20.6); designation from Honda parts catalogue",
+   "inputs": []
+  },
+  "engine.gearbox.countershaft_seal": {
+   "value": {
+    "d": 25,
+    "D": 36,
+    "B": 5
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.gearbox.countershaft_seal",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/transmission"
+   },
+   "verified": false,
+   "partNo": "91205-MBN-672"
+  },
+  "engine.shift.fork_id": {
+   "value": 14.0105,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.shift.fork_id",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 14.0,
+   "max": 14.021
+  },
+  "engine.shift.fork_claw": {
+   "value": 5.965,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.shift.fork_claw_thickness",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 5.93,
+   "max": 6.0
+  },
+  "engine.shift.fork_shaft_od": {
+   "value": 13.9625,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.shift.fork_shaft_od",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 13.957,
+   "max": 13.968
+  },
+  "engine.shift.drum_od_r": {
+   "value": 19.9695,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.shift.drum_od_r",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 19.959,
+   "max": 19.98
+  },
+  "engine.shift.drum_od_l": {
+   "value": 11.975,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.shift.drum_od_l",
+    "page": "1-9"
+   },
+   "verified": true,
+   "min": 11.966,
+   "max": 11.984
+  },
+  "engine.clutch.friction_a": {
+   "value": 3.3,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.clutch.friction_A_thickness",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 3.22,
+   "max": 3.38,
+   "limit": 3.0,
+   "partNo": "22201-MW3-960",
+   "qty": 6
+  },
+  "engine.clutch.friction_b": {
+   "value": 3.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.clutch.friction_B_thickness",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 2.92,
+   "max": 3.08,
+   "limit": 2.69,
+   "partNo": "22201-MBN-670",
+   "qty": 1
+  },
+  "engine.clutch.plates": {
+   "value": 6,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.clutch.plates",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/clutch"
+   },
+   "verified": false,
+   "partNo": "22321-KA4-710"
+  },
+  "engine.clutch.spring_free": {
+   "value": 49.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.clutch.spring_free",
+    "page": "1-8"
+   },
+   "verified": true,
+   "limit": 46.0,
+   "partNo": "22401-MBN-670",
+   "qty": 4
+  },
+  "engine.clutch.outer_id": {
+   "value": 29.0105,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.clutch.outer_id",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 29.0,
+   "max": 29.021
+  },
+  "engine.clutch.outer_guide_od": {
+   "value": 28.9695,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.clutch.outer_guide_od",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 28.959,
+   "max": 28.98
+  },
+  "engine.mainshaft.od_at_clutch": {
+   "value": 21.9735,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.mainshaft.od_at_clutch",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 21.967,
+   "max": 21.98
+  },
+  "engine.kick.idle_gear_teeth": {
+   "value": {
+    "large": 36,
+    "small": 24
+   },
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#engine.kick.idle_gear_teeth",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/kick-starter-spindle"
+   },
+   "verified": false,
+   "partNo": "28220-MBN-670"
+  },
+  "engine.kick.spindle_od": {
+   "value": 21.9695,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.kick.spindle_od",
+    "page": "1-8"
+   },
+   "verified": true,
+   "min": 21.959,
+   "max": 21.98
+  },
+  "engine.oil_pump.tip_clearance": {
+   "value": 0.15,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.oil_pump.tip_clearance",
+    "page": "1-6"
+   },
+   "verified": true,
+   "limit": 0.2
+  },
+  "engine.oil_pump.body_clearance": {
+   "value": 0.185,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.oil_pump.body_clearance",
+    "page": "1-6"
+   },
+   "verified": true,
+   "min": 0.15,
+   "max": 0.22,
+   "limit": 0.35
+  },
+  "engine.oil.capacity_total": {
+   "value": 2.0,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#engine.oil.capacity_total",
+    "page": "1-6"
+   },
+   "verified": true
+  }
+ },
+ "gaps": [
+  "valve lift is EST; rod c-c / rod eyes / piston compression height are aftermarket-part figures (OEM rod and piston not published)",
+  "crank web/flywheel diameters and widths",
+  "valve included angles and cam/rocker geometry of the radial head",
+  "gear module/face widths",
+  "balancer shaft position"
+ ]
+}

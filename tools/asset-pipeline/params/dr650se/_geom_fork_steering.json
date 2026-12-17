@@ -1,0 +1,1414 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "fork_steering (geometry inputs for cad/lib/fork.py, triple_clamp.py, handlebar.py)",
+  "generated": "2026-12-16 by hand, task dr-fork_steering (MODELING-PLAN 5.2 step 4)",
+  "units": "mm unless stated. t = distance along the fork axis from the axle foot point (the point of the fork-tube axis nearest the front axle), + up; app frame (+X fwd, +Y up, +Z rider right)",
+  "rule": "every value estimated (tol mandatory) or derived (formula + inputs) or taken from a named catalogue / manual figure; none overrides a sourced key of the merged tables",
+  "cgiMeasure": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png, 1.0954 mm/px at the axle plane (scales.json); app (x, y) = (1490 + (px - 1863) * 1.0954, 349.25 - (py - 1066.7) * 1.0954); positions read on the near (right) leg along the chassis fork axis (direction chassis.steering_axis.direction through the axle foot point); the near leg is ~93 mm closer to the camera than the calibration plane (perspective error < 1 %)",
+  "conflicts": [
+   {
+    "keys": [
+     "chassis.head.bottom",
+     "triple_clamp.json stem.length_clamp_to_clamp",
+     "frame.head_tube.bottom"
+    ],
+    "issue": "The CGI side view shows the lower bracket (silver cast boss with two pinch-bolt heads, ref 524A-1) at app y 860-902 on the fork axis, i.e. bottom face 604.6 mm above the axle foot along the fork axis. chassis.head.bottom (936.6, assumed 170 mm below head.top, E +-30) puts it ~89 mm higher; stem.length_clamp_to_clamp 170 +-30 vs 271 implied; the frame head-tube bottom (y 950) would leave the lower bearing ~55 mm below the head tube.",
+    "chosen": "fork_steering uses the CGI lower-bracket faces (geom.triple_clamp.lower.bottom_t / top_t). The rig_steer origin stays at chassis.head.bottom (any point on the steering axis is kinematically equivalent and the front-wheel GLB uses it). Implied head-tube faces (bearing cups flush): see the fork_steering manifest 'impliedHeadTube' (top s matches frame.head_tube.top within 2 mm; bottom ~56 mm lower than frame.head_tube.bottom). Frame package to confirm. 2026-12-17 update: the head bearings now sit flush with the frame package's head-tube faces (geom.frame.head_tube.bottom_t -48 = lower-bracket top + 6 mm stem seat collar; frame.head_tube.top), registered as fs.lower_bearing_bottom_v / fs.upper_bearing_bottom_v; manifest impliedHeadTube deltas 0.0 / 0.0 mm (validate FR2.lower_cup_on_head_tube_bottom).",
+    "owner": "frame + fork_steering packages"
+   },
+   {
+    "keys": [
+     "chassis.fork_tube_top",
+     "chassis.head.top",
+     "chassis.fork_leg_length"
+    ],
+    "issue": "Both points were given y 1.086. A clamp face is perpendicular to the steering axis and the inner tube top is flush with it (SM 5-19), so the tube top on the fork axis sits clamp_offset * sin(caster) = 12.9 mm higher than head.top.",
+    "chosen": "upper-bracket top plane through chassis.head.top; fork-tube top y 1.0989 (within +-0.035 of chassis.fork_tube_top); leg length 875.8 (within 861.1 +-35)",
+    "owner": "fork_steering"
+   },
+   {
+    "keys": [
+     "geom.brake.front.disc.lat",
+     "geom.front_fork.lug_inner_lat"
+    ],
+    "issue": "with the disc mid-plane at -60 the disc-bolt heads (to z -70) sweep through the left slider foot (OD 60 at z -62.85..-122.85, 42 mm behind the axle).",
+    "chosen": "geom.brake.front.disc.lat moved to -54 (EST +-6) in _geom_front_wheel.json by this task; the front wheel was rebuilt. Bolt heads now end at z -64 < slider foot inner surface at its widest (-62.85 only on the axle lug, which is inside the bolt circle).",
+    "owner": "fork_steering (resolves the front-wheel conflict of 2026-12-16)"
+   },
+   {
+    "keys": [
+     "geom.brake.front.mc.inboard_from_grip"
+    ],
+    "issue": "MC clamp 175 mm inboard of the grip end puts the MC body (z 242-308) over the throttle grip / throttle case (grip 122 mm + case 42 mm from the bar end at z 402.5).",
+    "chosen": "243 mm (EST +-15) from the OM 2020 p.23 cockpit drawing (reservoir ~182-200 mm from the bar centre, overall width 865 = 475 px) and the grip + case stack; updated in _geom_front_wheel.json; front wheel rebuilt.",
+    "owner": "fork_steering"
+   }
+  ]
+ },
+ "params": {
+  "geom.fork.static_sag": {
+   "value": 25.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "unladen front sag from top-out (no source; rear unladen sag chassis.rear_sag.static is 20 +-10 EST); sets where the rest pose sits inside the 260 mm stroke"
+   }
+  },
+  "geom.fork.slider.bottom_t": {
+   "value": -76.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 12.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "slider (outer tube) bottom end at px (1838, 1146) -> app y 262.4 on the fork axis"
+   }
+  },
+  "geom.fork.slider.foot_top_t": {
+   "value": 18.6,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "silver foot casting / gold anodised tube junction at px y 1070 (app y 345.6)"
+   }
+  },
+  "geom.fork.slider.top_t": {
+   "value": 290.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "boot guide 51203 from t 249 to 274 (px y 885 / 865), boot lower band at app y ~584 (t 290); the slider top (dust-seal lip) is under the band"
+   }
+  },
+  "geom.fork.slider.body_od": {
+   "value": 50.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "gold tube section measured 45.5-47 mm across perpendicular to the axis at t 30-230 (dark limb pixels lost: +2..4)"
+   }
+  },
+  "geom.fork.slider.seal_housing_len": {
+   "value": 42.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "OD-60 seal housing at the slider top: dust seal + stopper ring + oil seal 10.5 + washer + slide metal"
+   }
+  },
+  "geom.fork.slider.floor_t": {
+   "value": 12.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "slider floor thickness under the damper-rod bolt 10x25 (521A-19): 25 - floor = thread engagement in the rod"
+   }
+  },
+  "geom.fork.inner_tube.wall": {
+   "value": 1.8,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.4,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "chromed steel inner tube wall, KYB 43 mm conventional"
+   }
+  },
+  "geom.fork.inner_tube.lip_t": {
+   "value": 6.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "internal shoulder at the inner-tube bottom (rebound-spring seat)"
+   }
+  },
+  "geom.fork.inner_tube.lip_id": {
+   "value": 24.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "bore of the inner-tube bottom shoulder (clears the damper rod)"
+   }
+  },
+  "geom.fork.bushing.width": {
+   "value": 14.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "inner-tube bushing (521A-10 ..PISTON, SM 5-14 'inner tube metal') and slide metal (521A-4) width"
+   }
+  },
+  "geom.fork.bushing.thk": {
+   "value": 1.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.5,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "bushing radial thickness"
+   }
+  },
+  "geom.fork.oil_lock.len": {
+   "value": 22.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "oil lock piece 51195-06C00 height (bottom-out stop for the inner tube)"
+   }
+  },
+  "geom.fork.oil_lock.od": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "oil lock piece OD"
+   }
+  },
+  "geom.fork.cylinder.od": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "damper rod (521A-11 CYLINDER) tube OD"
+   }
+  },
+  "geom.fork.cylinder.head_len": {
+   "value": 18.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "damper-rod head (carries the piston ring 521A-13)"
+   }
+  },
+  "geom.fork.rebound_spring.solid": {
+   "value": 14.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "rebound spring 51177-14330 solid height = top-out stop"
+   }
+  },
+  "geom.fork.rebound_spring.wire": {
+   "value": 2.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.5,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "rebound spring wire"
+   }
+  },
+  "geom.fork.spring.free_length": {
+   "value": 556.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "verified": false,
+   "source": {
+    "doc": "derived",
+    "note": "new free length not printed; > SM 7-34 service limit 548 (fork.spring.free_length_limit) by an EST 8 mm"
+   }
+  },
+  "geom.fork.spring.preload": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "spring compression at top-out (sets the spacer 51176 length)"
+   }
+  },
+  "geom.fork.spring.wire": {
+   "value": 4.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.5,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "main spring wire; 0.4 kg/mm progressive (fork.json AFT-TEKNIK note)"
+   }
+  },
+  "geom.fork.spring.od": {
+   "value": 37.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "spring OD inside the 39.4 mm inner-tube bore"
+   }
+  },
+  "geom.fork.spring.coils": {
+   "value": 54,
+   "unit": "count",
+   "tag": "estimated",
+   "tol": 8,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "active + closed coils; progressive: close-pitch half at the top (SM 5-18 'install the fork spring close pitch side up')"
+   }
+  },
+  "geom.fork.spacer.od": {
+   "value": 36.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "spacer 51176-32E00 tube OD"
+   }
+  },
+  "geom.fork.spacer.wall": {
+   "value": 1.6,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.5,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "spacer tube wall"
+   }
+  },
+  "geom.fork.spring_washer.thk": {
+   "value": 2.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.5,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "washer 51172-32E00 between spacer and spring"
+   }
+  },
+  "geom.fork.cap.insert": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "cap 51351-31D00 thread engagement below the tube top"
+   }
+  },
+  "geom.fork.cap.above": {
+   "value": 12.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "cap flange + hex height above the tube top"
+   }
+  },
+  "geom.fork.cap.hex_af": {
+   "value": 24.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "cap hex across flats"
+   }
+  },
+  "geom.fork.seal.dust_h": {
+   "value": 9.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "dust seal 51173-14330 height (43 mm bore)"
+   }
+  },
+  "geom.fork.boot.od": {
+   "value": 64.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "bellows crest width 58-66 mm across, perpendicular to the axis"
+   }
+  },
+  "geom.fork.boot.pitch": {
+   "value": 9.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "bellows rib pitch along the axis"
+   }
+  },
+  "geom.fork.boot.wall": {
+   "value": 1.8,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.6,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "rubber wall"
+   }
+  },
+  "geom.fork.boot_guide.len": {
+   "value": 26.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "white guide ring t 249-274 (px y 885-865) along the axis"
+   }
+  },
+  "geom.fork.boot_guide.od": {
+   "value": 66.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "guide ring width across the leg"
+   }
+  },
+  "geom.fork.band.width": {
+   "value": 8.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "boot band width"
+   }
+  },
+  "geom.fork.axle_boss.r": {
+   "value": 19.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "axle boss / holder outer radius about the axle (foot crop px 1835-1900)"
+   }
+  },
+  "geom.fork.axle_holder.stud_dy": {
+   "value": 13.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "holder studs above / below the axle centre (holder 51132-32E00, 4 nuts 51168-32E40, 10 N.m SM 5-14 -> M6)"
+   }
+  },
+  "geom.fork.axle_holder.stud_d": {
+   "value": 6.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0,
+   "verified": false,
+   "source": {
+    "doc": "SM",
+    "page": "5-14",
+    "note": "holder nut torque 10 N.m (item C) is the Suzuki M6 standard torque; diameter inferred"
+   }
+  },
+  "geom.fork.caliper_lug.r": {
+   "value": 11.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "caliper-mount lug boss radius on the LH slider (bolts 535A-15 8x40)"
+   }
+  },
+  "geom.triple_clamp.lower.bottom_t": {
+   "value": 604.6,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "lower bracket fork-boss bottom face at px (1567.5, 600) -> app y 860.5 on the fork axis"
+   }
+  },
+  "geom.triple_clamp.lower.top_t": {
+   "value": 651.6,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "lower bracket fork-boss top face at px (1552.5, 562.5) -> app y 901.6 (black rubber cushion 524A-22 above it to y 918)"
+   }
+  },
+  "geom.triple_clamp.lower.web_t": {
+   "value": 24.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "lower bracket web thickness between the bosses (top-aligned)"
+   }
+  },
+  "geom.triple_clamp.upper.thk": {
+   "value": 18.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "upper bracket 51311-32E00 thickness at the fork bores; leaves 11 mm between the frame head-tube top (frame.head_tube.top) and the bracket for the stem nut + bearing cone"
+   }
+  },
+  "geom.triple_clamp.boss_wall": {
+   "value": 8.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "wall around the 43 mm fork bores (upper and lower bracket)"
+   }
+  },
+  "geom.triple_clamp.stem_boss_od": {
+   "value": 52.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "stem boss OD of both brackets"
+   }
+  },
+  "geom.triple_clamp.stem.bore": {
+   "value": 18.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "hollow stem bore (cap 524A-25 OD 20 plugs its top)"
+   }
+  },
+  "geom.triple_clamp.stem_nut.h": {
+   "value": 8.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "slotted steering stem nut 51631-28E00 height"
+   }
+  },
+  "geom.triple_clamp.stem_nut.od": {
+   "value": 40.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "stem nut OD (special tool 09940-14960 socket)"
+   }
+  },
+  "geom.triple_clamp.head_nut.af": {
+   "value": 36.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "stem head nut 51353-32E00 across flats (M24 fine thread from the 24.5 mm washer ID, 90 N.m)"
+   }
+  },
+  "geom.triple_clamp.head_nut.h": {
+   "value": 14.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "head nut height"
+   }
+  },
+  "geom.triple_clamp.bearing": {
+   "value": {
+    "d": 30.0,
+    "D": 52.0,
+    "B": 16.0
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": false,
+   "source": {
+    "doc": "SUZ-PC-K6",
+    "page": "FIG.45 (H-4)",
+    "url": "research/dr650se/fiche/H-4_steering-stem_K7-L0.png",
+    "note": "K6/K7-L0 catalogue 'BEARING, UPPER (30X52X16)' 09265-30014; the 2021 M1 rows 524A-2/3 are 09265-30035 without size (assumed same size, supersession; taper roller per SM 2-? 'Taper roller type bearings are used on the steering system')"
+   }
+  },
+  "geom.handlebar.bar_h": {
+   "value": 38.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "bar axis above the upper-bracket top along the steering axis (rubber-mounted holders 524A-10/12/13/16)"
+   }
+  },
+  "geom.handlebar.holder_z": {
+   "value": 50.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "verified": false,
+   "source": {
+    "doc": "OM-2020",
+    "page": "23",
+    "url": "research/dr650se/pages/om2020-p23_location-of-parts-cockpit.png",
+    "note": "holder centres +-27 px at 1.82 mm/px (bar ends 475 px = 865 mm)"
+   }
+  },
+  "geom.handlebar.holder_x": {
+   "value": 0.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "holder boss offset ahead of the steering axis (perpendicular)"
+   }
+  },
+  "geom.handlebar.centre_half": {
+   "value": 95.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "verified": false,
+   "source": {
+    "doc": "M1-462A",
+    "url": "research/dr650se/fiche/M1_462A_1-D-11_handlebar.png",
+    "note": "straight knurled clamp section half-length (fiche drawing proportion)"
+   }
+  },
+  "geom.handlebar.grip_section_z": {
+   "value": 150.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 20.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "z where the bar reaches the lateral grip line through rider.grip (the pilot MC frame takes the bar as lateral at the grip x, y)"
+   }
+  },
+  "geom.handlebar.bend_r": {
+   "value": 45.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "bend radius of the bar centre line"
+   }
+  },
+  "geom.handlebar.wall": {
+   "value": 2.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.5,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "steel bar wall"
+   }
+  },
+  "geom.handlebar.balancer.od": {
+   "value": 28.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "bar-end weight 56200-29832 diameter"
+   }
+  },
+  "geom.handlebar.balancer.out_len": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "weight length outboard of the bar end (overall width 865 is measured over the weights)"
+   }
+  },
+  "geom.handlebar.balancer.expander_len": {
+   "value": 38.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "rubber expander 56272-10G20 inside the bar"
+   }
+  },
+  "geom.controls.grip.od": {
+   "value": 32.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "grip OD"
+   }
+  },
+  "geom.controls.grip.len": {
+   "value": 122.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "verified": false,
+   "source": {
+    "doc": "OM-2020",
+    "page": "23",
+    "note": "grip length (cockpit drawing ~80 px = 145 mm incl. flange + weight, perspective)"
+   }
+  },
+  "geom.controls.grip.flange_od": {
+   "value": 42.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "M1-468A",
+    "note": "throttle grip flange (468A-1 drawing)"
+   }
+  },
+  "geom.controls.switch_r.width": {
+   "value": 42.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "verified": false,
+   "source": {
+    "doc": "OM-2020",
+    "page": "23",
+    "note": "RH switch housing 37200-32E31 + throttle case 57100-14D00 clamshell width along the bar"
+   }
+  },
+  "geom.controls.switch_l.width": {
+   "value": 46.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "verified": false,
+   "source": {
+    "doc": "OM-2020",
+    "page": "23",
+    "note": "LH switch housing 37400-32E00 width along the bar"
+   }
+  },
+  "geom.controls.switch.depth": {
+   "value": 50.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "verified": false,
+   "source": {
+    "doc": "M1-355A",
+    "note": "switch housing fore-aft depth"
+   }
+  },
+  "geom.controls.switch.height": {
+   "value": 56.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "verified": false,
+   "source": {
+    "doc": "M1-355A",
+    "note": "switch housing height"
+   }
+  },
+  "geom.controls.perch.width": {
+   "value": 24.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "M1-469A",
+    "note": "clutch lever holder clamp width"
+   }
+  },
+  "geom.controls.lever.len": {
+   "value": 180.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "pivot to lever tip (brake 57421-13001, clutch 57421-12E30)"
+   }
+  },
+  "geom.controls.lever.pivot_fwd": {
+   "value": 40.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "lever pivot ahead of the bar axis"
+   }
+  },
+  "geom.controls.lever.gap": {
+   "value": 28.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "lever blade ahead of the grip surface at rest"
+   }
+  },
+  "geom.controls.mirror.top": {
+   "value": [
+    0.946,
+    1.382,
+    0.3
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "verified": false,
+   "source": {
+    "doc": "MODELING-SHEET",
+    "file": "research/dr650se/MODELING-SHEET.md 'Mirror tops 0.946 1.382 +-~0.30 (E)'",
+    "note": "E-photo; z (+-0.30) is E"
+   }
+  },
+  "geom.controls.mirror.head": {
+   "value": [
+    62.0,
+    115.0,
+    22.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "verified": false,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "mirror head width (fore-aft / lateral face), height, depth: rectangular head 56500-06G30 (px 1360-1415, 130-250 top crop)"
+   }
+  },
+  "geom.controls.mirror.stem_d": {
+   "value": 9.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "mirror stem rod (M10 threaded base)"
+   }
+  },
+  "geom.controls.knuckle_cover.size": {
+   "value": [
+    150.0,
+    95.0,
+    3.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "verified": false,
+   "source": {
+    "doc": "M1-468A/469A",
+    "note": "hand guard (COVER,KNUCKLE) lateral length, height, shell thickness (fiche drawing proportion vs lever)"
+   }
+  },
+  "geom.fork.seal.oil_h": {
+   "value": 10.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "fork oil seal 51153-14330 height: KYB 43 mm conventional-fork seal 43 x 55 x 10.5 pattern (d = fork.tube.od, D = fork.slider.bore)"
+   }
+  },
+  "geom.fork.seal.washer_t": {
+   "value": 1.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.5,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "seal backing washer 51158-14200 thickness"
+   }
+  },
+  "geom.fork.seal.stopper_t": {
+   "value": 1.6,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.4,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "seal stopper ring (circlip) 51156-14200 wire/section height"
+   }
+  },
+  "geom.fork.seal.dust_flange_od": {
+   "value": 58.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "dust seal 51173-14330 top flange OD (sits on the slider top, inside the boot cuff)"
+   }
+  },
+  "geom.fork.cap.flange_t": {
+   "value": 4.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.5,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "fork cap 51351-31D00 flange on the tube top; the hex above = cap.above - flange_t"
+   }
+  },
+  "geom.fork.cap.oring_cs": {
+   "value": 2.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.5,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "cap O-ring 51117-14201 cross-section"
+   }
+  },
+  "geom.fork.cylinder.thread_bore": {
+   "value": 8.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.5,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "damper-rod bottom tapped bore for the M10 cylinder bolt (minor dia)"
+   }
+  },
+  "geom.fork.cylinder.ring_w": {
+   "value": 4.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "piston ring 51196-31D00 width"
+   }
+  },
+  "geom.fork.gasket": {
+   "value": [
+    10.2,
+    16.0,
+    1.5
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "cylinder-bolt gasket 51148-41310 (d x D x t), copper sealing washer for M10"
+   }
+  },
+  "geom.fork.boot.cuff_len": {
+   "value": 14.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "gaiter cuff length at each end (under the bands)"
+   }
+  },
+  "geom.fork.band.thk": {
+   "value": 1.2,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.4,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "boot band (51575 / 51576) strip thickness"
+   }
+  },
+  "geom.fork.axle_holder.front_t": {
+   "value": 8.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "axle holder 51132-32E00 flange thickness in front of the axle centre plane"
+   }
+  },
+  "geom.fork.boot_guide.lug": {
+   "value": [
+    14.0,
+    22.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "boot guide 51203 clamp lug: rearward length, lateral width"
+   }
+  },
+  "geom.fork.hose_clamp": {
+   "value": [
+    22.0,
+    10.0,
+    1.5
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "brake-hose clamp 59346 (537A-15): length, width, strip thickness"
+   }
+  },
+  "geom.triple_clamp.pinch.ear": {
+   "value": [
+    14.0,
+    18.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "pinch-bolt ear behind each fork boss: rearward length, lateral width (CGI: two bolt heads on the lower bracket, one on the upper)"
+   }
+  },
+  "geom.triple_clamp.handle_mount.upper_damper": {
+   "value": [
+    28.0,
+    6.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "DAMPER, UPPER 56241-14A00 (OD, height) between the lower holder and the bracket top"
+   }
+  },
+  "geom.triple_clamp.handle_mount.lower_rubber": {
+   "value": [
+    28.0,
+    8.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "RUBBER, LOWER 56242-14200 (OD, height) under the bracket"
+   }
+  },
+  "geom.triple_clamp.handle_mount.sleeve_od": {
+   "value": 16.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "rubber-mount sleeve spigot of the lower holder through the bracket (hole = OD + 0.4)"
+   }
+  },
+  "geom.handlebar.holder.size": {
+   "value": [
+    30.0,
+    34.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "handlebar holder 56211 / 56221 lateral width, fore-aft depth"
+   }
+  },
+  "geom.handlebar.holder.cap_thk": {
+   "value": 7.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "upper holder wall over the bar"
+   }
+  },
+  "geom.handlebar.holder.bolt_dx": {
+   "value": 16.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "holder bolts 51321-31D20 fore-aft offset from the bar axis"
+   }
+  },
+  "geom.triple_clamp.fork_cover.ring": {
+   "value": [
+    56.0,
+    10.0,
+    3.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "COVER, FORK 51530/51540 ring OD, ring height, strap thickness (fiche 524A shape)"
+   }
+  },
+  "geom.triple_clamp.fork_cover.ear": {
+   "value": [
+    50.0,
+    30.0,
+    16.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "headlamp-housing ear: forward reach from the fork axis, height, strap width"
+   }
+  },
+  "geom.triple_clamp.reflector_bracket": {
+   "value": [
+    75.0,
+    14.0,
+    3.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "BRACKET, FR SIDE REFLECTOR 35956/35957: drop length, width, thickness (fiche 524A)"
+   }
+  },
+  "geom.triple_clamp.hose_guide": {
+   "value": [
+    30.0,
+    16.0,
+    2.5
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "GUIDE, BRAKE HOSE LOWER 51453: reach, width, thickness"
+   }
+  },
+  "geom.triple_clamp.clip": {
+   "value": [
+    12.0,
+    10.0,
+    1.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "CLIP 51288-32E00 (cable clip on the upper bracket): width, height, thickness"
+   }
+  },
+  "geom.triple_clamp.cap_h": {
+   "value": 5.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "CAP (OD:20) 09250-12006 height"
+   }
+  },
+  "geom.controls.stack_gap": {
+   "value": 2.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "assembly gap between neighbouring handlebar controls along the bar"
+   }
+  },
+  "geom.controls.housing_offset": {
+   "value": [
+    4.0,
+    -3.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "switch housing / throttle case centre offset (fwd, up) from the bar axis"
+   }
+  },
+  "geom.controls.lever.eye_h": {
+   "value": 12.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "lever pivot eye height"
+   }
+  },
+  "geom.controls.lever.section": {
+   "value": [
+    12.0,
+    7.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "lever blade section: height (y) x thickness"
+   }
+  },
+  "geom.controls.lever.ball_r": {
+   "value": 6.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "lever tip ball radius"
+   }
+  },
+  "geom.controls.perch.wall": {
+   "value": 5.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.5,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "clutch-lever holder clamp wall"
+   }
+  },
+  "geom.controls.perch.boss": {
+   "value": [
+    7.0,
+    12.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "clutch-lever holder pivot boss radius, height"
+   }
+  },
+  "geom.controls.perch.adjuster": {
+   "value": [
+    10.0,
+    22.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "cable adjuster 57441 OD, length"
+   }
+  },
+  "geom.controls.knuckle_cover.clearance": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "hand-guard front wall ahead of the lever blade"
+   }
+  },
+  "geom.controls.mirror.base": {
+   "value": [
+    12.0,
+    14.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "mirror threaded base: boss diameter, height"
+   }
+  },
+  "geom.controls.switch_box": {
+   "value": [
+    14.0,
+    10.0,
+    18.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "front-brake / clutch switch body (57460 / 57560) x, y, z size"
+   }
+  },
+  "geom.handlebar.balancer.nut_h": {
+   "value": 10.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "verified": false,
+   "source": {
+    "doc": "EST",
+    "note": "balancer expander nut 56273 length"
+   }
+  }
+ }
+}

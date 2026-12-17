@@ -1,0 +1,283 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "triple_clamp"
+ },
+ "params": {
+  "handlebar.dia": {
+   "value": 22.2,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "sheet:4 handlebar"
+    ],
+    "note": "7/8 in bar 47N-26111 (EST; not printed)"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "handlebar.holder_lower_nut": {
+   "value": {
+    "thread": "M10x1.25",
+    "torque_Nm": 30.0,
+    "qty": 2
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/11"
+    ]
+   },
+   "verified": true
+  },
+  "handlebar.holder_upper_bolt": {
+   "value": {
+    "thread": "M8x1.25",
+    "torque_Nm": 20.0,
+    "qty": 4
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/2"
+    ]
+   },
+   "verified": true
+  },
+  "handlebar.width": {
+   "value": 820.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "sheet:4 handlebar"
+    ],
+    "note": "sheet: 0.80-0.83 EST"
+   },
+   "tol": 20.0,
+   "verified": false
+  },
+  "steering.bearing.lower": {
+   "value": {
+    "partNo": "93332-00023",
+    "d": 30,
+    "D": 55,
+    "B": 17,
+    "type": "taper roller"
+   },
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "CMSNL listing of SSH90-1 tapered steering bearing kit offere",
+    "page": null,
+    "ptr": [
+     "dim:chassis.steering.bearing_lower_aftermarket"
+    ],
+    "note": "fiche name '47MM' conflicts with D=55 of the kit listing; unresolved"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "steering.bearing.upper": {
+   "value": {
+    "partNo": "93332-00008",
+    "d": 25,
+    "D": 47,
+    "B": 15,
+    "type": "taper roller"
+   },
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "CMSNL listing of SSH90-1 tapered steering bearing kit offere",
+    "page": null,
+    "ptr": [
+     "dim:chassis.steering.bearing_upper_aftermarket"
+    ],
+    "note": "SSH90-1 kit listing on CMSNL"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "steering.lock_deg": {
+   "value": 40.0,
+   "unit": "deg",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "photo_xcheck/camera_fl9.json"
+    ],
+    "note": "no source; photo fit found ~30 deg of steer on the parked bike (not necessarily at the stop)"
+   },
+   "tol": 8.0,
+   "verified": false
+  },
+  "steering.ring_nut": {
+   "value": {
+    "thread": "M25x1.0",
+    "torque_Nm": 6.0,
+    "seat_torque_Nm": 38
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/3"
+    ],
+    "note": "tighten to ~38 Nm, back off one turn, then 6 Nm"
+   },
+   "verified": true
+  },
+  "steering.stem.dia_lower": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:steering.bearing.lower"
+    ],
+    "note": "bore of the lower steering bearing (aftermarket kit)"
+   },
+   "tol": 0.5,
+   "verified": false,
+   "formula": "bearing d"
+  },
+  "steering.stem_nut": {
+   "value": {
+    "thread": "M14x1.25",
+    "torque_Nm": 95.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/1"
+    ]
+   },
+   "verified": true
+  },
+  "triple_clamp.crown.part": {
+   "value": "43F-23435-00-35 (silver)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0023/ref18"
+    ]
+   },
+   "verified": true
+  },
+  "triple_clamp.crown.pinch_bolt": {
+   "value": {
+    "thread": "M8x1.25",
+    "torque_Nm": 23.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/0"
+    ]
+   },
+   "verified": true
+  },
+  "triple_clamp.fork_spacing": {
+   "value": 195.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "key:chassis.fork_spacing"
+    ],
+    "note": "= chassis.fork_spacing"
+   },
+   "tol": 10.0,
+   "verified": false
+  },
+  "triple_clamp.offset": {
+   "value": 17.9373,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived+PHOTO-BRO88",
+    "ptr": [
+     "key:chassis.clamp_offset"
+    ],
+    "note": "= chassis.clamp_offset"
+   },
+   "tol": 10.4,
+   "verified": false
+  },
+  "triple_clamp.under.pinch_bolt": {
+   "value": {
+    "thread": "M8x1.25",
+    "torque_Nm": 23.0,
+    "qty": 4
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/8"
+    ],
+    "note": "bolts 90109-08397 x4 (fiche 0024 ref53)"
+   },
+   "verified": true
+  },
+  "triple_clamp.under_bracket.part": {
+   "value": "2KF-23340-00",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0024/ref51"
+    ]
+   },
+   "verified": true
+  }
+ }
+}

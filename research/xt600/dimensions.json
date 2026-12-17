@@ -1,0 +1,3988 @@
+{
+ "bike": "Yamaha XT600 2KF (EUR/UK 1987-89), target UK 1988-89 White/Fire Red",
+ "notes": [
+  "No aftermarket maker data sheets (Wiseco, JT, EBC, Kibblewhite...) could be retrieved: WebSearch budget for the session was exhausted and ebcbrakes.com returned 403; aftermarket-spec entries are limited to CMSNL-listed alternatives.",
+  "Entries from the 3AJ-SE1 (Tenere 1988) manual apply to the shared engine top end (2KF TYPE C, 3AJ cylinder) and to shared brake components; chassis values from 3AJ/XT600E are flagged as related-model and must not be used blindly for 2KF geometry.",
+  "xt600.de Wartungsdaten 2KF column is the only 2KF-specific factory data table found (secondary transcription)."
+ ],
+ "entries": [
+  {
+   "key": "engine.bore",
+   "component": "cylinder",
+   "value": 95.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.37"
+   }
+  },
+  {
+   "key": "engine.stroke",
+   "component": "crankshaft",
+   "value": 84.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.37"
+   }
+  },
+  {
+   "key": "engine.displacement",
+   "component": "engine",
+   "value": 595,
+   "unit": "cm3",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.37"
+   }
+  },
+  {
+   "key": "engine.compression_ratio",
+   "component": "engine",
+   "value": 8.5,
+   "unit": ":1",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.37"
+   }
+  },
+  {
+   "key": "engine.compression_pressure_std",
+   "component": "engine",
+   "value": 1100,
+   "unit": "kPa",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.37"
+   }
+  },
+  {
+   "key": "engine.bore_x_stroke_2kf",
+   "component": "engine",
+   "value": "95.0 x 84.0",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)",
+    "note": "2KF column"
+   }
+  },
+  {
+   "key": "engine.power_2kf",
+   "component": "engine",
+   "value": "33 kW @ 6500 rpm",
+   "unit": "kW",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: transcription matches raw/xt600de-wartungsdaten/wartungsdaten_xt600.htm 1987 2KF column"
+  },
+  {
+   "key": "engine.torque_2kf",
+   "component": "engine",
+   "value": "50 Nm @ 5500 rpm",
+   "unit": "Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: transcription matches raw/xt600de-wartungsdaten/wartungsdaten_xt600.htm 1987 2KF column"
+  },
+  {
+   "key": "engine.power_2nf_restricted",
+   "component": "engine",
+   "value": "20 kW @ 6000 rpm",
+   "unit": "kW",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)",
+    "note": "2NF restricted version column"
+   }
+  },
+  {
+   "key": "engine.cylinder_head.warp_limit",
+   "component": "cylinder head",
+   "value": 0.03,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   }
+  },
+  {
+   "key": "engine.cylinder.bore_size_min",
+   "component": "cylinder",
+   "value": 94.97,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: identical value in 2KF-SI1 (PDF p.44/46)"
+  },
+  {
+   "key": "engine.cylinder.bore_size_max",
+   "component": "cylinder",
+   "value": 95.02,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: identical value in 2KF-SI1 (PDF p.44/46)"
+  },
+  {
+   "key": "engine.cylinder.bore_wear_limit",
+   "component": "cylinder",
+   "value": 95.1,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   }
+  },
+  {
+   "key": "engine.cylinder.bore_measuring_point",
+   "component": "cylinder",
+   "value": 40,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40",
+    "note": "3AJ: 40 mm from top; XT600E manual says 50 mm"
+   }
+  },
+  {
+   "key": "engine.camshaft.journal_od_min",
+   "component": "camshaft",
+   "value": 22.967,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   }
+  },
+  {
+   "key": "engine.camshaft.journal_od_max",
+   "component": "camshaft",
+   "value": 22.98,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   }
+  },
+  {
+   "key": "engine.camshaft.cap_clearance",
+   "component": "camshaft",
+   "value": "0.020-0.054",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   }
+  },
+  {
+   "key": "engine.camshaft.intake_lobe_height_A",
+   "component": "camshaft",
+   "value": "36.52-36.62",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   },
+   "partNo": "1JK-12171-00-00"
+  },
+  {
+   "key": "engine.camshaft.intake_base_circle_B",
+   "component": "camshaft",
+   "value": "30.01-30.11",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   }
+  },
+  {
+   "key": "engine.camshaft.intake_lift_C",
+   "component": "camshaft",
+   "value": 6.51,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: identical value in 2KF-SI1 (PDF p.44/46)"
+  },
+  {
+   "key": "engine.camshaft.exhaust_lobe_height_A",
+   "component": "camshaft",
+   "value": "36.70-36.80",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   }
+  },
+  {
+   "key": "engine.camshaft.exhaust_base_circle_B",
+   "component": "camshaft",
+   "value": "30.07-30.17",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   }
+  },
+  {
+   "key": "engine.camshaft.exhaust_lift_C",
+   "component": "camshaft",
+   "value": 6.63,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   }
+  },
+  {
+   "key": "engine.camshaft.runout_limit",
+   "component": "camshaft",
+   "value": 0.03,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.40"
+   }
+  },
+  {
+   "key": "engine.camshaft.intake_lobe_height_A_xt600e",
+   "component": "camshaft",
+   "value": "36.47-36.57",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-4"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.camshaft.exhaust_lobe_height_A_xt600e",
+   "component": "camshaft",
+   "value": "36.62-36.72",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-4"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.cam_chain.type",
+   "component": "cam chain",
+   "value": "75-010",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   },
+   "partNo": "94590-27126-00"
+  },
+  {
+   "key": "engine.cam_chain.links",
+   "component": "cam chain",
+   "value": 126,
+   "unit": "links",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41",
+    "note": "part no. suffix 126 also encodes link count"
+   },
+   "partNo": "94590-27126-00"
+  },
+  {
+   "key": "engine.rocker_arm.bore",
+   "component": "rocker arm",
+   "value": "12.000-12.018",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.rocker_shaft.od",
+   "component": "rocker shaft",
+   "value": "11.976-11.991",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.clearance_intake_cold",
+   "component": "valve",
+   "value": "0.07-0.12",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.clearance_exhaust_cold",
+   "component": "valve",
+   "value": "0.12-0.17",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.clearance_2kf",
+   "component": "valve",
+   "value": "0.07-0.12 / 0.12-0.17",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)",
+    "note": "2KF column, IN/EX"
+   }
+  },
+  {
+   "key": "engine.valve.intake_head_dia",
+   "component": "intake valve",
+   "value": "36.9-37.1",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   },
+   "partNo": "1VJ-12111-00-00"
+  },
+  {
+   "key": "engine.valve.exhaust_head_dia",
+   "component": "exhaust valve",
+   "value": "31.9-32.1",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   },
+   "partNo": "1VJ-12121-00-00"
+  },
+  {
+   "key": "engine.valve.face_width",
+   "component": "valve",
+   "value": 2.26,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.seat_width",
+   "component": "valve",
+   "value": "1.0-1.2",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.intake_margin",
+   "component": "intake valve",
+   "value": "1.0-1.4",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.exhaust_margin",
+   "component": "exhaust valve",
+   "value": "0.8-1.2",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.intake_stem_od",
+   "component": "intake valve",
+   "value": "6.975-6.990",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.exhaust_stem_od",
+   "component": "exhaust valve",
+   "value": "6.955-6.970",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.guide_id",
+   "component": "valve guide",
+   "value": "7.000-7.012",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.stem_guide_clearance_in",
+   "component": "valve",
+   "value": "0.010-0.037",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.stem_guide_clearance_ex",
+   "component": "valve",
+   "value": "0.030-0.057",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.stem_runout_limit",
+   "component": "valve",
+   "value": 0.01,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.41"
+   }
+  },
+  {
+   "key": "engine.valve.count",
+   "component": "valve",
+   "value": 4,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "VALVE 0005",
+    "note": "2 intake (1VJ-12111) + 2 exhaust (1VJ-12121) per fiche qty"
+   }
+  },
+  {
+   "key": "engine.valve_spring.inner_free_length",
+   "component": "valve spring",
+   "value": 40.1,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   },
+   "partNo": "5Y1-12113-00-00",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "engine.valve_spring.outer_free_length",
+   "component": "valve spring",
+   "value": 43.8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   },
+   "partNo": "5Y1-12114-00-00",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "engine.valve_spring.inner_set_length",
+   "component": "valve spring",
+   "value": 22.7,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "engine.valve_spring.outer_set_length",
+   "component": "valve spring",
+   "value": 34.2,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "engine.valve_spring.tilt_limit",
+   "component": "valve spring",
+   "value": "2.5 deg / 1.7 mm",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   }
+  },
+  {
+   "key": "engine.piston.size_std",
+   "component": "piston",
+   "value": "94.915-94.965",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   },
+   "partNo": "34L-11631-02-Y0",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "engine.piston.measuring_point_from_skirt",
+   "component": "piston",
+   "value": 5.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   }
+  },
+  {
+   "key": "engine.piston.oversize_2",
+   "component": "piston",
+   "value": 95.5,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   },
+   "partNo": "34L-11636-02-00"
+  },
+  {
+   "key": "engine.piston.oversize_4",
+   "component": "piston",
+   "value": 96.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   },
+   "partNo": "34L-11638-02-00"
+  },
+  {
+   "key": "engine.piston.offset",
+   "component": "piston",
+   "value": 2.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42",
+    "note": "towards intake side"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "engine.piston.clearance",
+   "component": "piston",
+   "value": "0.045-0.065",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   }
+  },
+  {
+   "key": "engine.piston.clearance_limit",
+   "component": "piston",
+   "value": 0.1,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   }
+  },
+  {
+   "key": "engine.piston_ring.top_B_x_T",
+   "component": "piston ring",
+   "value": "1.2 x 3.8",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42",
+    "note": "barrel face"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "engine.piston_ring.second_B_x_T",
+   "component": "piston ring",
+   "value": "1.2 x 3.8",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42",
+    "note": "plain"
+   }
+  },
+  {
+   "key": "engine.piston_ring.oil_B_x_T",
+   "component": "piston ring",
+   "value": "2.5 x 3.4",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "engine.piston_ring.top_end_gap",
+   "component": "piston ring",
+   "value": "0.30-0.45",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "engine.piston_ring.second_end_gap",
+   "component": "piston ring",
+   "value": "0.30-0.45",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   }
+  },
+  {
+   "key": "engine.piston_ring.oil_end_gap",
+   "component": "piston ring",
+   "value": "0.20-0.70",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.42"
+   }
+  },
+  {
+   "key": "engine.piston_ring.top_side_clearance",
+   "component": "piston ring",
+   "value": "0.04-0.08",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.piston_ring.second_side_clearance",
+   "component": "piston ring",
+   "value": "0.03-0.07",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.piston_ring.oil_side_clearance",
+   "component": "piston ring",
+   "value": "0.02-0.06",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-6"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.crankshaft.width_A",
+   "component": "crankshaft",
+   "value": "74.95-75.00",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: identical value in 2KF-SI1 (PDF p.44/46)"
+  },
+  {
+   "key": "engine.crankshaft.runout_limit",
+   "component": "crankshaft",
+   "value": 0.03,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.crankshaft.big_end_side_clearance",
+   "component": "crankshaft",
+   "value": "0.25-0.75",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.crankshaft.small_end_free_play",
+   "component": "crankshaft",
+   "value": "0.8-1.0",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.crankshaft.stroke_derived_throw",
+   "component": "crankshaft",
+   "value": 42.0,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "stroke/2",
+    "note": "crank throw radius = 84/2"
+   }
+  },
+  {
+   "key": "engine.balancer.drive",
+   "component": "balancer",
+   "value": "spur gear",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.balancer.weight_gear_teeth",
+   "component": "balancer",
+   "value": 44,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "CRANKSHAFT. PISTON 0004 ref 22",
+    "note": "from description 'GEAR, BALANCE WT 44T'"
+   },
+   "partNo": "5Y1-11531-00-00"
+  },
+  {
+   "key": "engine.clutch.friction_plate_thickness",
+   "component": "clutch",
+   "value": "2.72-2.88",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   },
+   "partNo": "5Y1-16321-00-00"
+  },
+  {
+   "key": "engine.clutch.friction_plate_qty",
+   "component": "clutch",
+   "value": 6,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.clutch.friction_plate_wear_limit",
+   "component": "clutch",
+   "value": 2.6,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.clutch.friction_plate2_thickness",
+   "component": "clutch",
+   "value": "2.94-3.06",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   },
+   "partNo": "5Y1-16331-01-00"
+  },
+  {
+   "key": "engine.clutch.friction_plate2_qty",
+   "component": "clutch",
+   "value": 2,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.clutch.friction_plate2_wear_limit",
+   "component": "clutch",
+   "value": 2.8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.clutch.steel_plate_thickness",
+   "component": "clutch",
+   "value": 1.2,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   },
+   "partNo": "360-16325-00-00"
+  },
+  {
+   "key": "engine.clutch.steel_plate_qty",
+   "component": "clutch",
+   "value": 7,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.clutch.steel_plate_warp_limit",
+   "component": "clutch",
+   "value": 0.2,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.clutch.spring_free_length_3aj",
+   "component": "clutch spring",
+   "value": 34.6,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43",
+    "note": "3AJ value; XT600E (and possibly 2KF) 42.8 mm - check part 90501-26148"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: 2KF-SI1 p.42 (PDF 47) confirms 34.6 mm / limit 32.6 mm also for 2KF",
+   "appliesTo": "3AJ and 2KF (confirmed)"
+  },
+  {
+   "key": "engine.clutch.spring_min_length_3aj",
+   "component": "clutch spring",
+   "value": 32.6,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.clutch.spring_free_length_xt600e",
+   "component": "clutch spring",
+   "value": 42.8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-6"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.clutch.spring_min_length_xt600e",
+   "component": "clutch spring",
+   "value": 40.8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-6"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.clutch.spring_qty",
+   "component": "clutch spring",
+   "value": 5,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "CLUTCH 0014 ref 12"
+   },
+   "partNo": "90501-26148-00"
+  },
+  {
+   "key": "engine.clutch.housing_thrust_clearance",
+   "component": "clutch",
+   "value": "0.070-0.071",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.transmission.main_axle_runout_limit",
+   "component": "transmission",
+   "value": 0.08,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.transmission.drive_axle_runout_limit",
+   "component": "transmission",
+   "value": 0.08,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.43"
+   }
+  },
+  {
+   "key": "engine.transmission.gear1_teeth",
+   "component": "transmission",
+   "value": "31/12",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.38",
+    "note": "ratio 2.583; identical in XT600E manual p.2-2"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "engine.transmission.gear2_teeth",
+   "component": "transmission",
+   "value": "27/17",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.38",
+    "note": "ratio 1.588; identical in XT600E manual p.2-2"
+   }
+  },
+  {
+   "key": "engine.transmission.gear3_teeth",
+   "component": "transmission",
+   "value": "24/20",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.38",
+    "note": "ratio 1.200; identical in XT600E manual p.2-2"
+   }
+  },
+  {
+   "key": "engine.transmission.gear4_teeth",
+   "component": "transmission",
+   "value": "21/22",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.38",
+    "note": "ratio 0.954; identical in XT600E manual p.2-2"
+   }
+  },
+  {
+   "key": "engine.transmission.gear5_teeth",
+   "component": "transmission",
+   "value": "19/24",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.38",
+    "note": "ratio 0.792; identical in XT600E manual p.2-2"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "engine.primary_reduction_3aj",
+   "component": "primary drive",
+   "value": "74/31 (2.387)",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.38",
+    "note": "3AJ; XT600E: 71/34 (2.088); 2KF uses 34K-16111 drive / 34K-16150 driven gear - value for 2KF not confirmed"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: 2KF-SI1 p.37 (PDF 42) confirms 74/31 (2.387) for 2KF"
+  },
+  {
+   "key": "engine.primary_reduction_xt600e",
+   "component": "primary drive",
+   "value": "71/34 (2.088)",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-2"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches text/XT600E_workshop_manual_en.txt (XT600E 1990 values; NOT 2KF)"
+  },
+  {
+   "key": "engine.kickstarter.idle_gear_teeth",
+   "component": "kickstarter",
+   "value": 31,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "STARTER 0013 ref 17",
+    "note": "'GEAR, SPROCKET IDLE 31T'"
+   },
+   "partNo": "5Y1-15651-01-00"
+  },
+  {
+   "key": "engine.carburettor.model",
+   "component": "carburettor",
+   "value": "TEIKEI Y27PV (2KF 10)",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)",
+    "note": "2-stage (primary slide + secondary CV) carburettor; I.D. mark 2KF 10"
+   }
+  },
+  {
+   "key": "engine.carburettor.primary_bore_nominal",
+   "component": "carburettor",
+   "value": 27,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "https://www.motorcyclespecs.co.za/model/yamaha/yamaha_xt600%2088.htm; local raw/motorcyclespecs-co-za/",
+    "doc": "motorcyclespecs.co.za Yamaha XT600 1988-89 (secondary compilation of brochure/press data)",
+    "note": "'27mm Dual stage Teikei Y 27 PV'; Y27PV naming implies 27 mm primary - secondary bore not published here"
+   },
+   "verificationNote": "verify-xt600 2026-12-16: spec site is not a brochure; 27 mm is derived from model designation Y27PV"
+  },
+  {
+   "key": "engine.carburettor.main_jet_primary",
+   "component": "carburettor",
+   "value": 125,
+   "unit": "#",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: CORRECTED - xt600.de column is the German-market setting. #125 for UK/EUR; #135 is the GERMANY (G) setting, #138 for 2NF",
+   "valueAsTranscribedFromXt600de": 135,
+   "appliesTo": "UK/EUR 2KF (target bike)",
+   "oemSource": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.42 / PDF p.47",
+    "image": "pages/2KF-SI1_ita_p-47.png"
+   }
+  },
+  {
+   "key": "engine.carburettor.main_jet_secondary",
+   "component": "carburettor",
+   "value": 120,
+   "unit": "#",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: transcription matches raw/xt600de-wartungsdaten/wartungsdaten_xt600.htm 1987 2KF column"
+  },
+  {
+   "key": "engine.carburettor.jet_needle_primary",
+   "component": "carburettor",
+   "value": "5C41 clip 4/5",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: CORRECTED - xt600.de column is the German-market setting. 5C41-4/5 for UK/EUR; 5C42-3/5 is (G) and 2NF",
+   "valueAsTranscribedFromXt600de": "5C42 clip 3rd from top",
+   "appliesTo": "UK/EUR 2KF (target bike)",
+   "oemSource": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.43 / PDF p.48",
+    "image": "pages/2KF-SI1_ita_p-48.png"
+   }
+  },
+  {
+   "key": "engine.carburettor.jet_needle_secondary",
+   "component": "carburettor",
+   "value": "5X74 clip 3/5",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: CORRECTED - xt600.de column is the German-market setting. 5X74-3/5 for UK/EUR; 5X74-4/5 is (G) and 2NF",
+   "valueAsTranscribedFromXt600de": "5X74 clip 4th from top",
+   "appliesTo": "UK/EUR 2KF (target bike)",
+   "oemSource": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.43 / PDF p.48",
+    "image": "pages/2KF-SI1_ita_p-48.png"
+   }
+  },
+  {
+   "key": "engine.carburettor.needle_jet",
+   "component": "carburettor",
+   "value": "2.6 mm (N.J. phi 2.6)",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "valueAsTranscribedFromXt600de": "primary V00 / secondary 00",
+   "appliesTo": "UK/EUR 2KF (target bike)",
+   "oemSource": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.43 / PDF p.48",
+    "image": "pages/2KF-SI1_ita_p-48.png"
+   },
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: CORRECTED - xt600.de column is the German-market setting. 2KF-SI1 gives N.J. phi 2.6; xt600.de 'V00/00' are Teikei size codes (secondary)"
+  },
+  {
+   "key": "engine.carburettor.pilot_jet",
+   "component": "carburettor",
+   "value": 46,
+   "unit": "#",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "partNo": "43F-14342-24-00",
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: CORRECTED - xt600.de column is the German-market setting. #46 for UK/EUR; #48 is (G) and 2NF",
+   "valueAsTranscribedFromXt600de": 48,
+   "appliesTo": "UK/EUR 2KF (target bike)",
+   "oemSource": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.43 / PDF p.48",
+    "image": "pages/2KF-SI1_ita_p-48.png"
+   }
+  },
+  {
+   "key": "engine.carburettor.fuel_level",
+   "component": "carburettor",
+   "value": "5.0-7.0",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "valueXt600de": "6-8",
+   "oemSource": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.43 / PDF p.48",
+    "image": "pages/2KF-SI1_ita_p-48.png"
+   },
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: CORRECTED to OEM 5.0-7.0 mm (xt600.de says 6-8)"
+  },
+  {
+   "key": "engine.carburettor.float_height",
+   "component": "carburettor",
+   "value": "25-27",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.carburettor.pilot_screw_turns_out",
+   "component": "carburettor",
+   "value": 1.5,
+   "unit": "turns",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: CORRECTED - xt600.de column is the German-market setting. 1-1/2 turns out for UK/EUR; 3 turns out is (G) and 2NF",
+   "valueAsTranscribedFromXt600de": 3,
+   "appliesTo": "UK/EUR 2KF (target bike)",
+   "oemSource": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.43 / PDF p.48",
+    "image": "pages/2KF-SI1_ita_p-48.png"
+   }
+  },
+  {
+   "key": "engine.carburettor.secondary_opening_sync",
+   "component": "carburettor",
+   "value": 7,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.idle_speed",
+   "component": "engine",
+   "value": "1300 +/- 50",
+   "unit": "rpm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.carburettor.3aj_valve_seat",
+   "component": "carburettor",
+   "value": 2.5,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.44"
+   }
+  },
+  {
+   "key": "engine.carburettor.3aj_cutaway",
+   "component": "carburettor",
+   "value": 5.5,
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.44"
+   }
+  },
+  {
+   "key": "engine.carburettor.3aj_starter_jet",
+   "component": "carburettor",
+   "value": 80,
+   "unit": "#",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.44"
+   }
+  },
+  {
+   "key": "engine.lubrication.oil_pump_tip_clearance",
+   "component": "oil pump",
+   "value": 0.12,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.44"
+   }
+  },
+  {
+   "key": "engine.lubrication.oil_pump_side_clearance",
+   "component": "oil pump",
+   "value": "0.03-0.08",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.44"
+   }
+  },
+  {
+   "key": "engine.lubrication.bypass_valve_pressure",
+   "component": "oil pump",
+   "value": "80-120",
+   "unit": "kPa",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.44"
+   }
+  },
+  {
+   "key": "engine.lubrication.oil_pressure",
+   "component": "oil",
+   "value": "13 kPa @ 1300 rpm",
+   "unit": "kPa",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.44"
+   }
+  },
+  {
+   "key": "engine.oil.total_capacity_2kf",
+   "component": "oil",
+   "value": 2.4,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.oil.change_with_filter_2kf",
+   "component": "oil",
+   "value": 2.1,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.oil.change_without_filter_2kf",
+   "component": "oil",
+   "value": 2.0,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.oil.grade",
+   "component": "oil",
+   "value": "SAE 20W40 / 10W30",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.oil_tank.part",
+   "component": "oil tank",
+   "value": "34L-21750-02-00",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "SIDE COVER . OIL TANK 0020 ref 24",
+    "note": "frame-side oil tank (dry sump) behind right side cover"
+   },
+   "partNo": "34L-21750-02-00"
+  },
+  {
+   "key": "engine.spark_plug.type",
+   "component": "spark plug",
+   "value": "NGK DPR8EA-9",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "CYLINDER HEAD 0002 ref 10"
+   },
+   "partNo": "94701-00241-00"
+  },
+  {
+   "key": "engine.spark_plug.gap",
+   "component": "spark plug",
+   "value": "0.8-0.9",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.spark_plug.thread",
+   "component": "spark plug",
+   "value": "M12 x 1.25",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8",
+    "note": "torque 18 Nm"
+   }
+  },
+  {
+   "key": "engine.spark_plug.reach",
+   "component": "spark plug",
+   "value": 19.0,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "https://www.ngk.com (NGK plug code nomenclature)",
+    "doc": "NGK code: D=12mm thread/18mm hex, E=19mm reach",
+    "note": "derived from NGK designation"
+   }
+  },
+  {
+   "key": "engine.spark_plug.hex",
+   "component": "spark plug",
+   "value": 18,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "NGK nomenclature",
+    "doc": "D-prefix = 18 mm hex"
+   }
+  },
+  {
+   "key": "engine.ignition.timing",
+   "component": "ignition",
+   "value": "12 deg BTDC @ 1200 rpm; 36 deg @ 4500 rpm",
+   "unit": "deg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "oemSource": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.51 / PDF p.56",
+    "image": "pages/2KF-SI1_ita_p-56.png"
+   },
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: CORRECTED rpm 1300->1200 per 2KF-SI1 (xt600.de typo)"
+  },
+  {
+   "key": "engine.ignition.type",
+   "component": "ignition",
+   "value": "CDI (flywheel magneto)",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "partNo": "2KF-85540-50-00"
+  },
+  {
+   "key": "engine.ignition.coil_primary_resistance",
+   "component": "ignition coil",
+   "value": "0.23-0.38",
+   "unit": "ohm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "partNo": "2KF-82310-50-00"
+  },
+  {
+   "key": "engine.ignition.coil_secondary_resistance",
+   "component": "ignition coil",
+   "value": "3.4-5.2",
+   "unit": "kohm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.ignition.pickup_coil_resistance",
+   "component": "pickup coil",
+   "value": "90-130",
+   "unit": "ohm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.ignition.charge_coil_resistance",
+   "component": "charge coil",
+   "value": "160-240",
+   "unit": "ohm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.generator.lighting_coil_resistance",
+   "component": "stator",
+   "value": "0.2-0.6",
+   "unit": "ohm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "engine.cylinder_head.studs",
+   "component": "cylinder head",
+   "value": "M10 x 1.25 stud 20 Nm; M8 flange bolt 29 Nm (XT600E) / M8 25 Nm, M6 7 Nm (43F per xt600.de)",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.cylinder.cap_nut",
+   "component": "fastener",
+   "value": "M8 x 1.25, 22 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.cylinder.nut_m10",
+   "component": "fastener",
+   "value": "M10 x 1.25, 42 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.balancer_gear_nut",
+   "component": "fastener",
+   "value": "M16 x 1.0, 60 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.rotor_nut",
+   "component": "fastener",
+   "value": "M14 x 1.5, 120 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: XT600E value 120 Nm; 2KF-SI1 p.44 (PDF 49) gives 90 Nm for 2KF - use 90",
+   "value2KF": "M14 x 1.5, 90 Nm"
+  },
+  {
+   "key": "engine.fastener.valve_adjuster_locknut",
+   "component": "fastener",
+   "value": "M6 x 1.0, 14 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.cam_sprocket_bolt",
+   "component": "fastener",
+   "value": "M7 x 1.0, 20 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.cam_chain_tensioner_cap",
+   "component": "fastener",
+   "value": "M16 x 1.0, 20 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.oil_drain_plug_crankcase",
+   "component": "fastener",
+   "value": "M14 x 1.5, 30 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.tappet_cover_exhaust",
+   "component": "fastener",
+   "value": "M32 x 1.5, 12 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.engine_oil_delivery_union_bolt",
+   "component": "fastener",
+   "value": "M8 x 1.25, 18 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.exhaust_pipe_flange_nut",
+   "component": "fastener",
+   "value": "M6 x 1.0, 10 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.muffler_flange_bolt",
+   "component": "fastener",
+   "value": "M8 x 1.25, 40 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.clutch_boss_nut",
+   "component": "fastener",
+   "value": "M20 x 1.0, 90 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.primary_drive_gear_nut",
+   "component": "fastener",
+   "value": "M20 x 1.0, 120 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.drive_sprocket_nut",
+   "component": "fastener",
+   "value": "M18 x 1.0, 110 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.neutral_switch",
+   "component": "fastener",
+   "value": "M10 x 1.25, 20 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-8/2-9"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "engine.fastener.oil_hose_union_nut",
+   "component": "fastener",
+   "value": "M16 x 1.5, 50 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.46"
+   }
+  },
+  {
+   "key": "chassis.dimensions.overall_length",
+   "component": "vehicle",
+   "value": 2210,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.36 / PDF p.41",
+    "image": "pages/2KF-SI1_ita_p-41.png"
+   },
+   "secondarySource": {
+    "type": "oem-brochure",
+    "url": "https://www.motorcyclespecs.co.za/model/yamaha/yamaha_xt600%2088.htm; local raw/motorcyclespecs-co-za/",
+    "doc": "motorcyclespecs.co.za Yamaha XT600 1988-89 (secondary compilation of brochure/press data)",
+    "note": "Motorrad&Reisen lists 2290 mm (likely market variant with long rear fender)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: confirmed in OEM 2KF-SI1; source upgraded from spec site to OEM",
+   "note": "2290 mm for Germany/Denmark/Norway/Sweden (longer rear plate holder); UK = 2210"
+  },
+  {
+   "key": "chassis.dimensions.overall_width",
+   "component": "vehicle",
+   "value": 885,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.36 / PDF p.41",
+    "image": "pages/2KF-SI1_ita_p-41.png"
+   },
+   "valueSpecSite": 845,
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: CORRECTED 845 -> 885 mm (2KF-SI1). motorcyclespecs '845 mm / 34.8 in' is internally inconsistent (34.8 in = 885 mm)"
+  },
+  {
+   "key": "chassis.dimensions.overall_height",
+   "component": "vehicle",
+   "value": 1230,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.36 / PDF p.41",
+    "image": "pages/2KF-SI1_ita_p-41.png"
+   },
+   "secondarySource": {
+    "type": "oem-brochure",
+    "url": "https://www.motorcyclespecs.co.za/model/yamaha/yamaha_xt600%2088.htm; local raw/motorcyclespecs-co-za/",
+    "doc": "motorcyclespecs.co.za Yamaha XT600 1988-89 (secondary compilation of brochure/press data)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: confirmed in OEM 2KF-SI1; source upgraded from spec site to OEM"
+  },
+  {
+   "key": "chassis.dimensions.wheelbase",
+   "component": "vehicle",
+   "value": 1440,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.36 / PDF p.41",
+    "image": "pages/2KF-SI1_ita_p-41.png"
+   },
+   "secondarySource": {
+    "type": "oem-brochure",
+    "url": "https://www.motorcyclespecs.co.za/model/yamaha/yamaha_xt600%2088.htm; local raw/motorcyclespecs-co-za/",
+    "doc": "motorcyclespecs.co.za Yamaha XT600 1988-89 (secondary compilation of brochure/press data)",
+    "note": "Motorrad&Reisen also 1440"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: confirmed in OEM 2KF-SI1; source upgraded from spec site to OEM"
+  },
+  {
+   "key": "chassis.dimensions.seat_height",
+   "component": "vehicle",
+   "value": 885,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.36 / PDF p.41",
+    "image": "pages/2KF-SI1_ita_p-41.png"
+   },
+   "secondarySource": {
+    "type": "oem-brochure",
+    "url": "https://www.motorcyclespecs.co.za/model/yamaha/yamaha_xt600%2088.htm; local raw/motorcyclespecs-co-za/",
+    "doc": "motorcyclespecs.co.za Yamaha XT600 1988-89 (secondary compilation of brochure/press data)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: confirmed in OEM 2KF-SI1; source upgraded from spec site to OEM"
+  },
+  {
+   "key": "chassis.dimensions.ground_clearance",
+   "component": "vehicle",
+   "value": 265,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.36 / PDF p.41",
+    "image": "pages/2KF-SI1_ita_p-41.png"
+   },
+   "secondarySource": {
+    "type": "oem-brochure",
+    "url": "https://www.motorcyclespecs.co.za/model/yamaha/yamaha_xt600%2088.htm; local raw/motorcyclespecs-co-za/",
+    "doc": "motorcyclespecs.co.za Yamaha XT600 1988-89 (secondary compilation of brochure/press data)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: confirmed in OEM 2KF-SI1; source upgraded from spec site to OEM"
+  },
+  {
+   "key": "chassis.weight.dry",
+   "component": "vehicle",
+   "value": 140,
+   "unit": "kg",
+   "source": {
+    "type": "estimated",
+    "url": "https://www.motorcyclespecs.co.za/model/yamaha/yamaha_xt600%2088.htm; local raw/motorcyclespecs-co-za/",
+    "doc": "motorcyclespecs.co.za Yamaha XT600 1988-89 (secondary compilation of brochure/press data)",
+    "note": "Motorrad&Reisen: 153 kg dry; Wikipedia: 163 kg (1987) / 153 kg (1989) unladen"
+   },
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: unsupported by OEM; 2KF-SI1 gives only 153 kg with oil and full fuel. Spec-site value, treat as estimated"
+  },
+  {
+   "key": "chassis.weight.wet",
+   "component": "vehicle",
+   "value": 153,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.36 / PDF p.41",
+    "image": "pages/2KF-SI1_ita_p-41.png"
+   },
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: OEM value is 153 kg (2KF-SI1 p.36); 154 is spec-site rounding"
+  },
+  {
+   "key": "chassis.weight.unladen_1987",
+   "component": "vehicle",
+   "value": 163,
+   "unit": "kg",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XT_600",
+    "doc": "Wikipedia Yamaha XT 600 model table (secondary)"
+   },
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: de.wikipedia now lists 2KF = 153 kg; 163 kg not supported by OEM -> do not use"
+  },
+  {
+   "key": "chassis.weight.unladen_1989",
+   "component": "vehicle",
+   "value": 153,
+   "unit": "kg",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://en.wikipedia.org/wiki/Yamaha_XT_600",
+    "doc": "Wikipedia Yamaha XT 600 model table (secondary)"
+   }
+  },
+  {
+   "key": "chassis.suspension.front_travel",
+   "component": "front fork",
+   "value": 255,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.38 / PDF p.43",
+    "image": "pages/2KF-SI1_ita_p-43.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: 2KF-SI1 p.38 255 mm"
+  },
+  {
+   "key": "chassis.suspension.rear_travel",
+   "component": "rear suspension",
+   "value": 235,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.38 / PDF p.43",
+    "image": "pages/2KF-SI1_ita_p-43.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: 2KF-SI1 p.38 235 mm"
+  },
+  {
+   "key": "chassis.front_fork.stanchion_diameter",
+   "component": "front fork",
+   "value": 41,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "doc": "secondary: de.wikipedia.org/wiki/Yamaha_XT_600 ('Standrohrdurchmesser 41 mm', not model-specific); Motorrad&Reisen 2KF page (unreliable: also claims rear drum brake and 17-inch rear)",
+    "url": "https://de.wikipedia.org/wiki/Yamaha_XT_600"
+   },
+   "partNo": "2KF-23110-00-00",
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: no OEM confirmation; consistent with fork cap thread M38x1.0 (2KF-SI1 p.49). Keep 41 mm as best estimate"
+  },
+  {
+   "key": "chassis.front_fork.oil_per_leg",
+   "component": "front fork",
+   "value": 537,
+   "unit": "cm3",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: transcription matches raw/xt600de-wartungsdaten/wartungsdaten_xt600.htm 1987 2KF column"
+  },
+  {
+   "key": "chassis.front_fork.oil_grade",
+   "component": "front fork",
+   "value": "SAE 10W fork oil",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "chassis.front_fork.air_pressure",
+   "component": "front fork",
+   "value": "0 std / max 1.0",
+   "unit": "bar",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)",
+    "note": "air valve on each fork cap"
+   },
+   "partNo": "4V4-23190-L0-00"
+  },
+  {
+   "key": "chassis.front_fork.spring_free_length_3aj",
+   "component": "fork spring",
+   "value": 603,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48",
+    "note": "3AJ Tenere spring; 2KF spring 2KF-23141-00-00 length unknown"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.front_fork.spring_rate_k1_3aj",
+   "component": "fork spring",
+   "value": 2.25,
+   "unit": "N/mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.front_fork.spring_rate_k2_3aj",
+   "component": "fork spring",
+   "value": 4.6,
+   "unit": "N/mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.front_fork.oil_level_3aj",
+   "component": "front fork",
+   "value": 120,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48",
+    "note": "from top of inner tube fully compressed, without spring"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.front_fork.spring_free_length_xt600e",
+   "component": "fork spring",
+   "value": 478.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-11"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches text/XT600E_workshop_manual_en.txt (XT600E 1990 values; NOT 2KF)"
+  },
+  {
+   "key": "chassis.rear_shock.travel_3aj",
+   "component": "rear shock",
+   "value": 74,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.rear_shock.spring_free_length_3aj",
+   "component": "rear shock spring",
+   "value": 244.5,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.rear_shock.spring_fitted_length_3aj",
+   "component": "rear shock spring",
+   "value": 235,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.rear_shock.spring_rate_3aj",
+   "component": "rear shock spring",
+   "value": 90,
+   "unit": "N/mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.rear_shock.gas_pressure_3aj",
+   "component": "rear shock",
+   "value": 1500,
+   "unit": "kPa",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.rear_shock.travel_xt600e",
+   "component": "rear shock",
+   "value": 71,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-11"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches text/XT600E_workshop_manual_en.txt (XT600E 1990 values; NOT 2KF)"
+  },
+  {
+   "key": "chassis.rear_shock.spring_free_length_xt600e",
+   "component": "rear shock spring",
+   "value": 255,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-11"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches text/XT600E_workshop_manual_en.txt (XT600E 1990 values; NOT 2KF)"
+  },
+  {
+   "key": "chassis.swingarm.free_play_limit_end",
+   "component": "swingarm",
+   "value": 1.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.swingarm.pivot_side_clearance",
+   "component": "swingarm",
+   "value": 0.3,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.swingarm.material_2kf",
+   "component": "swingarm",
+   "value": "steel (new for 2KF, replacing alloy swingarm of 43F)",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_stammbaum/modellgeschichte_87-89.htm",
+    "doc": "xt600.de model history 2KF (secondary)"
+   }
+  },
+  {
+   "key": "chassis.steering.caster_3aj",
+   "component": "frame",
+   "value": 27.5,
+   "unit": "deg",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.38"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.steering.trail_3aj",
+   "component": "frame",
+   "value": 109,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.38"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches 3AJ-SE1 page image (pages/3AJ-SE1_specs-44/48/54.png)"
+  },
+  {
+   "key": "chassis.steering.caster_xt600e",
+   "component": "frame",
+   "value": 27.75,
+   "unit": "deg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-2"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches text/XT600E_workshop_manual_en.txt (XT600E 1990 values; NOT 2KF)"
+  },
+  {
+   "key": "chassis.steering.trail_xt600e",
+   "component": "frame",
+   "value": 116,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-2"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches text/XT600E_workshop_manual_en.txt (XT600E 1990 values; NOT 2KF)"
+  },
+  {
+   "key": "chassis.steering.bearing_type",
+   "component": "steering head",
+   "value": "taper roller (upper 93332-00008, lower 93332-00023 47 mm)",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "STEERING 0023",
+    "note": "lower bearing description 'BRG,TAPERED ROLLER 47MM'"
+   },
+   "partNo": "93332-00023-00"
+  },
+  {
+   "key": "chassis.steering.bearing_upper_aftermarket",
+   "component": "steering head",
+   "value": "25 x 47 x 15",
+   "unit": "mm",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/tapered-steering-bearing-kit-japan_ssh901/; local raw/cmsnl-alternatives/",
+    "doc": "CMSNL listing of SSH90-1 tapered steering bearing kit offered as alternative for 2KF steering bearing 93332-00008",
+    "note": "SSH90-1 kit upper bearing (ID x OD x width)"
+   }
+  },
+  {
+   "key": "chassis.steering.bearing_lower_aftermarket",
+   "component": "steering head",
+   "value": "30 x 55 x 17",
+   "unit": "mm",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/tapered-steering-bearing-kit-japan_ssh901/; local raw/cmsnl-alternatives/",
+    "doc": "CMSNL listing of SSH90-1 tapered steering bearing kit offered as alternative for 2KF steering bearing 93332-00008",
+    "note": "SSH90-1 kit lower bearing; OEM lower described as 47 mm OD - kit sizes may not equal OEM"
+   }
+  },
+  {
+   "key": "chassis.steering.stem_nut_thread",
+   "component": "steering",
+   "value": "M25 x 1.0 ring nut",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.wheel.front_rim_size",
+   "component": "front rim",
+   "value": "1.60 x 21 (DAIDO, gold anodised aluminium)",
+   "unit": "in",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "FRONT WHEEL 0027 ref 08"
+   },
+   "partNo": "94416-21449-00"
+  },
+  {
+   "key": "chassis.wheel.rear_rim_size",
+   "component": "rear rim",
+   "value": "2.50 x 18 (DAIDO, gold anodised aluminium)",
+   "unit": "in",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "REAR WHEEL 0028 ref 16",
+    "note": "3AJ manual: MT2.50x18 aluminium"
+   },
+   "partNo": "94425-18450-00"
+  },
+  {
+   "key": "chassis.wheel.front_rim_width",
+   "component": "front rim",
+   "value": 40.6,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "1.60 in x 25.4"
+   },
+   "partNo": "94416-21449-00"
+  },
+  {
+   "key": "chassis.wheel.rear_rim_width",
+   "component": "rear rim",
+   "value": 63.5,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "2.50 in x 25.4"
+   },
+   "partNo": "94425-18450-00"
+  },
+  {
+   "key": "chassis.wheel.front_rim_bead_dia",
+   "component": "front rim",
+   "value": 533.4,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "21 in nominal x 25.4 (ETRTO code 21 = 533 mm)"
+   }
+  },
+  {
+   "key": "chassis.wheel.rear_rim_bead_dia",
+   "component": "rear rim",
+   "value": 457.2,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "18 in nominal x 25.4 (ETRTO code 18 = 457 mm)"
+   }
+  },
+  {
+   "key": "chassis.wheel.rim_runout_limit",
+   "component": "rims",
+   "value": 2.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.48-49",
+    "note": "vertical and lateral"
+   },
+   "oemSource2KF": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.48 / PDF p.53",
+    "image": "pages/2KF-SI1_ita_p-53.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: also confirmed in 2KF-SI1 (2KF-specific)"
+  },
+  {
+   "key": "chassis.wheel.front_spokes",
+   "component": "front wheel",
+   "value": "spoke set 34L-25104-00-00",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "0027 ref 07"
+   },
+   "partNo": "34L-25104-00-00"
+  },
+  {
+   "key": "chassis.wheel.rear_spokes",
+   "component": "rear wheel",
+   "value": "spoke set 5Y1-25304-00-00",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "0028 ref 15"
+   },
+   "partNo": "5Y1-25304-00-00"
+  },
+  {
+   "key": "chassis.wheel.spoke_count_each",
+   "component": "wheels",
+   "value": 36,
+   "unit": "spokes",
+   "source": {
+    "type": "estimated",
+    "url": "",
+    "doc": "typical Yamaha XT/Daido enduro rims of the era",
+    "note": "not confirmed by document"
+   },
+   "verified": false,
+   "verificationNote": "verify-xt600 2026-12-16: still unconfirmed (fiche sells spokes as a set)"
+  },
+  {
+   "key": "chassis.tyre.front_size",
+   "component": "front tyre",
+   "value": "3.00-21 (3.00S21 4PR); OE Dunlop 94130-214F8 or Bridgestone",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "0027 ref 09"
+   },
+   "partNo": "94130-214F8-00"
+  },
+  {
+   "key": "chassis.tyre.rear_size",
+   "component": "rear tyre",
+   "value": "4.60-18 (4.60S18 4PR); OE Bridgestone 94146-181N2 / Dunlop 94146-185F0",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "0028 ref 17"
+   },
+   "partNo": "94146-185F0-00"
+  },
+  {
+   "key": "chassis.tyre.front_section_width_nominal",
+   "component": "front tyre",
+   "value": 76.2,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "3.00 in x 25.4"
+   }
+  },
+  {
+   "key": "chassis.tyre.rear_section_width_nominal",
+   "component": "rear tyre",
+   "value": 116.8,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "4.60 in x 25.4"
+   }
+  },
+  {
+   "key": "chassis.tyre.front_overall_dia_est",
+   "component": "front tyre",
+   "value": 683.0,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "",
+    "doc": "bias-ply ~98% aspect: rim + 2 x 0.98 x section",
+    "note": "check maker data (e.g. Dunlop K850A 3.00-21 approx 690 mm)"
+   }
+  },
+  {
+   "key": "chassis.tyre.rear_overall_dia_est",
+   "component": "rear tyre",
+   "value": 679.0,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": "",
+    "doc": "rim + 2 x 0.95 x section"
+   }
+  },
+  {
+   "key": "chassis.tyre.pressure_front",
+   "component": "front tyre",
+   "value": 1.5,
+   "unit": "bar",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "chassis.tyre.pressure_rear",
+   "component": "rear tyre",
+   "value": 2.2,
+   "unit": "bar",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)",
+    "note": "at permitted load"
+   }
+  },
+  {
+   "key": "chassis.front_axle.nut_torque",
+   "component": "front axle",
+   "value": 110,
+   "unit": "Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: transcription matches raw/xt600de-wartungsdaten/wartungsdaten_xt600.htm 1987 2KF column"
+  },
+  {
+   "key": "chassis.rear_axle.nut_torque",
+   "component": "rear axle",
+   "value": 90,
+   "unit": "Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: transcription matches raw/xt600de-wartungsdaten/wartungsdaten_xt600.htm 1987 2KF column"
+  },
+  {
+   "key": "chassis.front_axle.clamp_torque",
+   "component": "front axle",
+   "value": 8,
+   "unit": "Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "chassis.front_axle.part",
+   "component": "front axle",
+   "value": "34L-25181-00-00",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "0027 ref 16"
+   },
+   "partNo": "34L-25181-00-00"
+  },
+  {
+   "key": "chassis.rear_axle.thread",
+   "component": "rear axle",
+   "value": "M16 x 1.5",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "partNo": "43F-25381-00-00",
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.front_axle.thread",
+   "component": "front axle",
+   "value": "M14 x 1.5 (castle nut 90171-14020)",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.rear_wheel.bearing",
+   "component": "rear hub",
+   "value": "6203RS (17 x 40 x 12)",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "ISO 15 dimensions for bearing designation given in Yamaha part description",
+    "note": "qty 2; fiche 0028 ref 04"
+   },
+   "partNo": "93306-20310-00"
+  },
+  {
+   "key": "chassis.rear_wheel.sprocket_hub_bearing",
+   "component": "rear clutch hub",
+   "value": "6304LU (20 x 52 x 15)",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "ISO 15 dimensions for bearing designation given in Yamaha part description",
+    "note": "qty 1; fiche 0028 ref 07"
+   },
+   "partNo": "93306-30416-00"
+  },
+  {
+   "key": "engine.shift_drum.bearing",
+   "component": "shift drum",
+   "value": "16005 (25 x 47 x 8)",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "ISO 15 dimensions for bearing designation given in Yamaha part description",
+    "note": "qty 1; fiche 0016 ref 03"
+   },
+   "partNo": "93316-00503-00"
+  },
+  {
+   "key": "chassis.front_wheel.bearing",
+   "component": "front hub",
+   "value": "6202 (15 x 35 x 11)",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "doc": "Yamaha bearing code 93306-202xx = 6202 (same scheme as 93306-20310 = 6203, 93306-30525 = B6305 in the same books); part number + qty 2 listed in US 43F/XT600 parts book (text/XT600_1983-89_Parts-catalogue.txt line 764, front wheel ref 3)"
+   },
+   "partNo": "93306-20209-00",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: supported by 43F catalogue; bore 15 mm -> front axle body 15 mm"
+  },
+  {
+   "key": "engine.cylinder_head.oil_seal_tach",
+   "component": "oil seal",
+   "value": "12 x 22 x 5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "note": "size from Yamaha part description"
+   },
+   "partNo": "93102-12106-00"
+  },
+  {
+   "key": "engine.kickstarter.oil_seal",
+   "component": "oil seal",
+   "value": "20 x 30 x 7",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "note": "size from Yamaha part description"
+   },
+   "partNo": "93102-20108-00"
+  },
+  {
+   "key": "engine.kickstarter.oil_seal_2",
+   "component": "oil seal",
+   "value": "10 x 21 x 5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "note": "size from Yamaha part description"
+   },
+   "partNo": "93102-10207-00"
+  },
+  {
+   "key": "chassis.swingarm.pivot_oil_seal",
+   "component": "oil seal",
+   "value": "35 x 41.5 x 8",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "note": "size from Yamaha part description"
+   },
+   "partNo": "93108-35004-00"
+  },
+  {
+   "key": "chassis.rear_wheel.oil_seal",
+   "component": "oil seal",
+   "value": "30 x 52 x 8",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "note": "size from Yamaha part description"
+   },
+   "partNo": "93102-30072-00"
+  },
+  {
+   "key": "chassis.drive.chain",
+   "component": "drive chain",
+   "value": "DAIDO 520 VC, 102 links",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "partNo": "94580-40102-00",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: transcription matches raw/xt600de-wartungsdaten/wartungsdaten_xt600.htm 1987 2KF column"
+  },
+  {
+   "key": "chassis.drive.chain_pitch",
+   "component": "drive chain",
+   "value": 15.875,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "520 chain = 5/8 in pitch (ANSI 50)"
+   }
+  },
+  {
+   "key": "chassis.drive.chain_inner_width",
+   "component": "drive chain",
+   "value": 6.35,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "520 = 1/4 in roller width"
+   }
+  },
+  {
+   "key": "chassis.drive.chain_roller_dia",
+   "component": "drive chain",
+   "value": 10.16,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "ISO 10A/ANSI 50 roller 0.400 in"
+   }
+  },
+  {
+   "key": "chassis.drive.chain_length",
+   "component": "drive chain",
+   "value": 1619.2,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "102 links x 15.875 mm"
+   }
+  },
+  {
+   "key": "chassis.drive.front_sprocket_teeth",
+   "component": "drive sprocket",
+   "value": 15,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "partNo": "9383R-15148-00",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: 2KF-SI1 p.37 39/15"
+  },
+  {
+   "key": "chassis.drive.rear_sprocket_teeth",
+   "component": "driven sprocket",
+   "value": 39,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)",
+    "note": "confirmed by CMSNL alternative \"SPROCKET, DRIVEN (39T)\""
+   },
+   "partNo": "5Y1-25439-20-33",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: 2KF-SI1 p.37 39/15"
+  },
+  {
+   "key": "chassis.drive.front_sprocket_pcd",
+   "component": "drive sprocket",
+   "value": 76.35,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "PCD = p / sin(180/N)"
+   }
+  },
+  {
+   "key": "chassis.drive.rear_sprocket_pcd",
+   "component": "driven sprocket",
+   "value": 197.29,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": "",
+    "doc": "PCD = p / sin(180/N)"
+   }
+  },
+  {
+   "key": "chassis.drive.secondary_ratio",
+   "component": "final drive",
+   "value": "39/15 = 2.600",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "chassis.drive.chain_slack",
+   "component": "drive chain",
+   "value": "30-40",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49"
+   },
+   "oemSource2KF": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.48 / PDF p.53",
+    "image": "pages/2KF-SI1_ita_p-53.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: also confirmed in 2KF-SI1 (2KF-specific)"
+  },
+  {
+   "key": "chassis.brake.front_disc_od",
+   "component": "front disc",
+   "value": 267,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49",
+    "note": "3AJ value (same 1VJ single-piston caliper as 2KF); motorcyclespecs gives 267 mm for 1988-89 XT600"
+   },
+   "partNo": "43F-25831-00-00",
+   "oemSource2KF": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.48 / PDF p.53",
+    "image": "pages/2KF-SI1_ita_p-53.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: also confirmed in 2KF-SI1 (2KF-specific)"
+  },
+  {
+   "key": "chassis.brake.front_disc_thickness",
+   "component": "front disc",
+   "value": 4.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49",
+    "note": "3AJ; XT600E 4.5 mm"
+   },
+   "oemSource2KF": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.48 / PDF p.53",
+    "image": "pages/2KF-SI1_ita_p-53.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: also confirmed in 2KF-SI1 (2KF-specific)"
+  },
+  {
+   "key": "chassis.brake.front_pad_thickness",
+   "component": "front pad",
+   "value": 6.8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49"
+   },
+   "partNo": "55W-W0045-00-00"
+  },
+  {
+   "key": "chassis.brake.front_pad_wear_limit",
+   "component": "front pad",
+   "value": 0.8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49"
+   }
+  },
+  {
+   "key": "chassis.brake.front_master_cyl_bore",
+   "component": "front master cylinder",
+   "value": 12.7,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49"
+   }
+  },
+  {
+   "key": "chassis.brake.front_caliper_bore",
+   "component": "front caliper",
+   "value": 38.1,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49",
+    "note": "single piston"
+   },
+   "partNo": "1VJ-25810-10-00",
+   "oemSource2KF": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.48 / PDF p.53",
+    "image": "pages/2KF-SI1_ita_p-53.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: also confirmed in 2KF-SI1 (2KF-specific)"
+  },
+  {
+   "key": "chassis.brake.rear_disc_od",
+   "component": "rear disc",
+   "value": 220,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49",
+    "note": "same 2KF-25831-50 disc listed in 3TB parts list; XT600E manual also 220 mm"
+   },
+   "partNo": "2KF-25831-50-00",
+   "oemSource2KF": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.48 / PDF p.53",
+    "image": "pages/2KF-SI1_ita_p-53.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: also confirmed in 2KF-SI1 (2KF-specific)"
+  },
+  {
+   "key": "chassis.brake.rear_disc_thickness",
+   "component": "rear disc",
+   "value": 5.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49"
+   },
+   "oemSource2KF": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.48 / PDF p.53",
+    "image": "pages/2KF-SI1_ita_p-53.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: also confirmed in 2KF-SI1 (2KF-specific)"
+  },
+  {
+   "key": "chassis.brake.rear_pad_thickness",
+   "component": "rear pad",
+   "value": 6.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49"
+   },
+   "partNo": "34X-W0046-01-00"
+  },
+  {
+   "key": "chassis.brake.rear_master_cyl_bore",
+   "component": "rear master cylinder",
+   "value": 12.7,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49"
+   }
+  },
+  {
+   "key": "chassis.brake.rear_caliper_bore",
+   "component": "rear caliper",
+   "value": 34.9,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49"
+   },
+   "oemSource2KF": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.48 / PDF p.53",
+    "image": "pages/2KF-SI1_ita_p-53.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: also confirmed in 2KF-SI1 (2KF-specific)"
+  },
+  {
+   "key": "chassis.brake.disc_bolts_front",
+   "component": "front disc",
+   "value": 6,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "0027 ref 06",
+    "note": "M6 bolts (XT600E: disc-to-wheel M6, 12 Nm)"
+   },
+   "partNo": "90109-06757-00"
+  },
+  {
+   "key": "chassis.brake.fluid",
+   "component": "brakes",
+   "value": "DOT 3 / DOT 4",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "chassis.brake.lever_free_play",
+   "component": "brake lever",
+   "value": "2.0-5.0",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49"
+   }
+  },
+  {
+   "key": "chassis.clutch.lever_free_play",
+   "component": "clutch lever",
+   "value": "2.0-3.0",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49"
+   }
+  },
+  {
+   "key": "chassis.throttle.free_play",
+   "component": "throttle",
+   "value": "2.0-5.0",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "http://xt600.ru/files/XT600Z_1988_Service-manual.pdf (archived https://web.archive.org/web/20180419103959/http://xt600.ru:80/files/XT600Z_1988_Service-manual.pdf); local raw/xt600ru-xt600z_1988_service-manual/",
+    "doc": "Yamaha XT600Z(U) 1988 Service Information 3AJ-SE1 (1st ed. Dec 1987) - Tenere 3AJ; engine top-end (3AJ cylinder) shared with 2KF TYPE C engine from 1988",
+    "page": "p.49"
+   }
+  },
+  {
+   "key": "chassis.fastener.handle_crown_inner_tube",
+   "component": "fastener",
+   "value": "M8 x 1.25, 23 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.fastener.handle_crown_steering_shaft",
+   "component": "fastener",
+   "value": "M14 x 1.25, 72 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: matches text/XT600E_workshop_manual_en.txt (XT600E 1990 values; NOT 2KF)",
+   "value2KF": "M14 x 1.25, 95 Nm (2KF-SI1 p.49 / PDF 54); 3AJ 77 Nm"
+  },
+  {
+   "key": "chassis.fastener.lower_bracket_inner_tube",
+   "component": "fastener",
+   "value": "M8 x 1.25, 23 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.fastener.handlebar_holder",
+   "component": "fastener",
+   "value": "M8 x 1.25, 20 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.fastener.engine_mounts",
+   "component": "fastener",
+   "value": "M10 x 1.25, 64 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.fastener.swingarm_pivot_shaft",
+   "component": "fastener",
+   "value": "M14 x 1.5, 85 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.fastener.rear_shock_to_frame",
+   "component": "fastener",
+   "value": "M12 x 1.25, 59 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.fastener.front_caliper_to_fork",
+   "component": "fastener",
+   "value": "M10 x 1.25, 35 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.fastener.brake_union_bolt",
+   "component": "fastener",
+   "value": "M8 x 1.25, 26 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.fastener.brake_disc_to_hub",
+   "component": "fastener",
+   "value": "M6 x 1.0, 12 Nm",
+   "unit": "thread/Nm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.angelofarina.it/Public/Yamaha-XT-600E/Yamaha%20XT600E%20Workshop%20Manual_verysmall.pdf; local raw/angelofarina/XT600E_Workshop_Manual_verysmall.pdf, text/XT600E_workshop_manual_en.txt",
+    "doc": "Yamaha XT600EA/EAC Service Manual LIT-11616-07-43, 1st ed. Jan 1990 (USA) - later 3TB/3UY family, same 95x84 engine; chassis differs from 2KF",
+    "page": "p.2-13"
+   },
+   "appliesTo": "XT600E 1990 manual; same engine family (95x84); verify for 2KF"
+  },
+  {
+   "key": "chassis.fuel_tank.capacity",
+   "component": "fuel tank",
+   "value": 13.0,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   },
+   "partNo": "2KF-24110-00-01",
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: transcription matches raw/xt600de-wartungsdaten/wartungsdaten_xt600.htm 1987 2KF column"
+  },
+  {
+   "key": "chassis.fuel_tank.reserve",
+   "component": "fuel tank",
+   "value": 2.0,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "chassis.fuel_tank.colour_part_white",
+   "component": "fuel tank",
+   "value": "2KF-24110-00-01 CLEAN WHITE",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "0025 ref 01"
+   },
+   "partNo": "2KF-24110-00-01"
+  },
+  {
+   "key": "engine.air_filter.elements",
+   "component": "air filter",
+   "value": "2 foam elements: 34L-14451-00-00 + 34L-14461-00-00 (element 2)",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "INTAKE 0008 ref 11/13"
+   }
+  },
+  {
+   "key": "engine.oil_filter.element",
+   "component": "oil filter",
+   "value": "4X7-13440-90-00 paper element",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "OIL PUMP 0007 ref 14"
+   },
+   "partNo": "4X7-13440-90-00"
+  },
+  {
+   "key": "electrical.battery",
+   "component": "battery",
+   "value": "12 V 4 Ah",
+   "unit": "V/Ah",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)",
+    "note": "kick-start-only 2KF"
+   }
+  },
+  {
+   "key": "electrical.headlight_bulb",
+   "component": "headlight",
+   "value": "12 V 60/55 W",
+   "unit": "W",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "electrical.tail_brake_bulb",
+   "component": "taillight",
+   "value": "12 V 5/21 W",
+   "unit": "W",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.xt600.de/xt_werkstatt/_technische-referenz/-wartungsdaten/wartungsdaten_xt600.htm; local raw/xt600de/wartungsdaten_xt600.htm",
+    "doc": "xt600.de Wartungsdaten XT600-Modelle, column 1987 XT600 2KF (factory data transcribed by workshop MiGa-Tech; secondary transcription)"
+   }
+  },
+  {
+   "key": "electrical.flasher_bulb",
+   "component": "flasher",
+   "value": "12 V 21 W (306-83311-40)",
+   "unit": "W",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "FLASHER LIGHT 0036"
+   },
+   "partNo": "306-83311-40-00"
+  },
+  {
+   "key": "electrical.flasher_count",
+   "component": "flasher",
+   "value": 4,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "0036"
+   }
+  },
+  {
+   "key": "electrical.meter_bulb",
+   "component": "meter",
+   "value": "T-10 12 V 3.4 W (4G1-84744-00)",
+   "unit": "W",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "METER 0037"
+   },
+   "partNo": "4G1-84744-00-00"
+  },
+  {
+   "key": "electrical.fuse",
+   "component": "fuse",
+   "value": "2 x fuse 148-82151-00 (holder 1E2-82150)",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "ELECTRICAL 1 0041 ref 16"
+   },
+   "partNo": "148-82151-00-00"
+  },
+  {
+   "key": "electrical.uk_speedometer",
+   "component": "meter",
+   "value": "UK speedometer 34L-83570-F1 / 43F-83570-G1 (mph)",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "ELECTRICAL (FOR ENGLAND) 0043",
+    "note": "UK-only items"
+   },
+   "partNo": "34L-83570-F1-00"
+  },
+  {
+   "key": "electrical.uk_headlight",
+   "component": "headlight",
+   "value": "UK headlight unit 43F-84303-H0, lens 51Y-84320-H0, rim 47J-84115",
+   "unit": "",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/",
+    "doc": "Yamaha parts catalogue XT600 2KF EUR MY1987 (272KF-300E2) via CMSNL fiche - part description strings",
+    "page": "0043"
+   }
+  },
+  {
+   "key": "chassis.steering.caster_2kf",
+   "component": "steering",
+   "value": 27.25,
+   "unit": "deg",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.37 / PDF p.42",
+    "image": "pages/2KF-SI1_ita_p-42.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "27.12 deg only with 4.00S18 rear tyre (Germany)"
+  },
+  {
+   "key": "chassis.steering.trail_2kf",
+   "component": "steering",
+   "value": 109,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.37 / PDF p.42",
+    "image": "pages/2KF-SI1_ita_p-42.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "107 mm with 4.00S18 rear tyre"
+  },
+  {
+   "key": "chassis.front_fork.spring_free_length_2kf",
+   "component": "front_fork",
+   "value": 414.5,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.47 / PDF p.52",
+    "image": "pages/2KF-SI1_ita_p-52.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "limit 410.0 mm; single rate K1 4.6 N/mm over 0-255 mm"
+  },
+  {
+   "key": "chassis.front_fork.spring_rate_2kf",
+   "component": "front_fork",
+   "value": 4.6,
+   "unit": "N/mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.47 / PDF p.52",
+    "image": "pages/2KF-SI1_ita_p-52.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added"
+  },
+  {
+   "key": "chassis.front_fork.oil_level_2kf",
+   "component": "front_fork",
+   "value": 140,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.47 / PDF p.52",
+    "image": "pages/2KF-SI1_ita_p-52.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "from top of inner tube, fully compressed, spring removed"
+  },
+  {
+   "key": "chassis.front_fork.travel_2kf",
+   "component": "front_fork",
+   "value": 255,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.47 / PDF p.52",
+    "image": "pages/2KF-SI1_ita_p-52.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added"
+  },
+  {
+   "key": "chassis.rear_shock.travel_2kf",
+   "component": "rear_shock",
+   "value": 82,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.47 / PDF p.52",
+    "image": "pages/2KF-SI1_ita_p-52.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "shock stroke; wheel travel 235 mm -> mean leverage 2.87 (derived)"
+  },
+  {
+   "key": "chassis.rear_shock.spring_free_length_2kf",
+   "component": "rear_shock",
+   "value": 253.5,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.47 / PDF p.52",
+    "image": "pages/2KF-SI1_ita_p-52.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added"
+  },
+  {
+   "key": "chassis.rear_shock.spring_fitted_length_2kf",
+   "component": "rear_shock",
+   "value": 241.5,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.47 / PDF p.52",
+    "image": "pages/2KF-SI1_ita_p-52.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "exploded-diagram box PDF p.27: standard 239, min 226.5, max 247.5"
+  },
+  {
+   "key": "chassis.rear_shock.spring_rate_2kf",
+   "component": "rear_shock",
+   "value": 100,
+   "unit": "N/mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.47 / PDF p.52",
+    "image": "pages/2KF-SI1_ita_p-52.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added"
+  },
+  {
+   "key": "chassis.swingarm.pivot_side_clearance_2kf",
+   "component": "swingarm",
+   "value": "0.4-0.7",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.47 / PDF p.52",
+    "image": "pages/2KF-SI1_ita_p-52.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "3AJ: 0.3 mm"
+  },
+  {
+   "key": "chassis.dimensions.turning_radius",
+   "component": "chassis",
+   "value": 2200,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.36 / PDF p.41",
+    "image": "pages/2KF-SI1_ita_p-41.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added"
+  },
+  {
+   "key": "chassis.weight.wet_oem",
+   "component": "chassis",
+   "value": 153,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "doc": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, May 1987)",
+    "url": "https://www.4shared.com/office/IIYmjidr/Manuale_yamaha_XT_600_2kf-_ser.html",
+    "page": "manual p.36 / PDF p.41",
+    "image": "pages/2KF-SI1_ita_p-41.png"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "with oil and full fuel tank"
+  },
+  {
+   "key": "chassis.front_wheel.axle_body_dia",
+   "component": "front_wheel",
+   "value": 15,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "doc": "bore of 6202 hub bearings (93306-20209)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "thread M14x1.5"
+  },
+  {
+   "key": "chassis.rear_wheel.axle_body_dia",
+   "component": "rear_wheel",
+   "value": 17,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "doc": "bore of 6203 hub bearings (93306-20310)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "thread M16x1.5"
+  },
+  {
+   "key": "chassis.front_fork.total_offset_derived",
+   "component": "front_fork",
+   "value": 60,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "doc": "offset = R_f*sin(27.25) - trail*cos(27.25) with R_f = 343 mm (3.00-21 nominal), trail 109 (2KF-SI1)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "perpendicular distance front axle -> steering axis; split between triple clamp offset and axle lead unknown"
+  },
+  {
+   "key": "chassis.drive.sprocket_centre_distance_derived",
+   "component": "drive",
+   "value": 592,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "doc": "chain-length formula, 102 links x 15.875, 15T/39T (2KF-SI1 p.37, p.48)"
+   },
+   "verified": true,
+   "verificationNote": "verify-xt600 2026-12-16: added",
+   "note": "countershaft-to-rear-axle distance at the chain length fitted (mid adjuster)"
+  }
+ ],
+ "verification": {
+  "by": "verify-xt600 2026-12-16",
+  "entriesChecked": 95,
+  "verifiedTrue": 81,
+  "corrected_or_rejected": 14,
+  "see": "VERIFICATION.md"
+ }
+}

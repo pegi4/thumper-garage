@@ -1,0 +1,1014 @@
+{
+ "_meta": {
+  "bike": "nx650",
+  "target": "NX650 RD02 1991 M England (EU), scheme 1991-M-EU-white-blue; MW2 parts where 1990/91 differ (lead decision on errata E3)",
+  "frame": "metres for points, +X fwd, +Y up, +Z rider's right, rear axle x=0, ground y=0",
+  "generatedBy": "tools/asset-pipeline/params/nx650/build_params.py",
+  "docs": {
+   "SM88": "Honda Service Manual NX650 '88-'89 (US), enduro.team scan https://en.enduro.team/images/8/81/Honda_NX650_1988-1989_Service_Manual.pdf (research/nx650/raw/enduro-team-sm-1988/)",
+   "SM91": "Same Honda NX650 shop manual, per-section PDFs (section 11 Transmission), Wayback eikholt.net (research/nx650/raw/wayback-eikholt-sm-1991/)",
+   "OM": "Honda NX500/NX650 Owner's Manual (EU/AUS codes) https://en.enduro.team/images/9/9f/Honda_NX500-650_Owners_Manual.pdf. RE-DATED by research/nx650/FOLLOWUP.md 2026-12-16: its figures (16 L, WB 1442, H 1223, final 3.133, 5th 0.800) are identical to the (c) 1993 OM (cyclechaos), so it is the 1992+ edition, not 'c.1990-91'",
+   "OM90": "Honda NX650 Owner's Manual FR/DE/IT (c) 1990, publication 00X37-MW2-9000 (archive.org manualzilla-id-6329622) https://archive.org/details/manualzilla-id-6329622 (research/nx650/raw/followup-archive-manualzilla/6329622.pdf; OCR 6329622_djvu.txt FR spec page PDF p.91-92 = djvu lines 4842-4966, DE lines 10044-10171)",
+   "OM93": "Honda NX500/NX650 Owner's Manual EN/FR/DE (c) 1993 https://www.cyclechaos.com/images/2/2d/Honda_NX650_NX500_Owners_Manual_1993.pdf (research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf), manual pp.80-83",
+   "PIRELLI": "Pirelli Herstellerbescheinigung 16028 for ABE E 851, type RD 02: 'FELGE F/R 1.85 / 2.50' (rim sizes copied from the homologation) https://moto.permission.jfnet.de/PIRELLI/16028_MC_P.pdf (research/nx650/raw/followup-pirelli-freigabe-jfnet/16028_MC_P.pdf)",
+   "EBCF": "EBC MD6010D front disc data sheet (Brixia Moto): 'PCD 166 mm', OD 256, ID 144.2, 4 x 10.5 mm holes, 4 mm thick; NX650 1988-2000 (research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html)",
+   "EBCR": "EBC MD6013D rear disc data sheet (Brixia Moto): OD 220, ID 105.2, 'bolt hole spacing 125 mm', 4 x 10.5 mm holes, 4.5 mm; NX650 1988-1991 https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md6013d-290270.html (research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html); second source Braking HO03RI 220 x 105, 'NX650 DOMINATOR (90-91)' (research/nx650/raw/followup-braking-emoto/HO03RI.html)",
+   "SEALKIT": "Fork seal kits: All Balls 41x54 S2-AB-FDSK-27-HO46 'Honda NX650 Euro 1988-1999' (research/nx650/raw/followup-xpsa-allballs-fdsk-nx650/page.html) + SKF PRO-KITG-41S '41mm Showa, NX650 Dominator 1988-2002' (research/nx650/raw/followup-skf-storm-motor/skf-41s.html)",
+   "NXDOM": "nx650dominator.de Schraubertipps/Federbein (site author scrambler): 'nachgemessen RD02 mitte Federbeinauge - mitte Federbeinauge 345mm' http://nx650dominator.de/Schraubertipps/Federbein/ (research/nx650/raw/followup-nx650dominator-de/); restated on nx250.de/tieferlegung-nx650.html",
+   "OHLINS": "Ohlins MI HO837 (46DR, issued 990623): 'Total length 341,5 mm, Stroke 57,5 mm' https://www.mecadata.com/pdf/ohlins_w/MI_HO837.pdf (research/nx650/raw/followup-ohlins-mi/MI_HO837.pdf); fitment NX650 1988-94 + spring 150 N/mm from Teknik (research/nx650/raw/followup-teknik-ohlins/tek_ho837.html)",
+   "SHOCKAM": "aftermarket RD02 shock lengths: Bitubo H0040XZE01 343.5 (shaft 14) research/nx650/raw/followup-brixiamoto/brixia_bitubo_h0040xze01.html; YSS MZ456-345TRL-12-85 345.44 +-5 research/nx650/raw/followup-partseurope-yss/pe_13101806.html; YSS RD02 340/350 via forum.nx250.de f23 t1117",
+   "XC": "Cross-Center spoke sets 50-0375 (front 32 x 3.6x258) and 50-0024 (rear 16 x 3.6x210 + 16 x 3.6x212), nipples 7.0x20 (research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json)",
+   "PROXROD": "ProX 03.1660 rod kit c-c 132.00 mm (XR650L 93-16 / NX650 88-02 / FMX650 / SLR650, Parts Europe 0923-0241) research/xr650l/raw/followup-prox-wayback-rodkit-031660/; OEM identity: CRANK SHAFT COMP. 13000-MN9-000 (includes rod) on every NX650 1988-99 fiche and the XR650L fiche (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/E__1200.html)",
+   "OWN_ADV": "kylkim, ADVrider 'any honda dominator nx650 owners out there' p.247, 7 Dec 2017 (search extract; page HTTP 402): RD02 shock-arm eyes AB 90, BC 72, AC 42 mm; RD08 80/80/42 (research/nx650/OWNER-MEASUREMENTS.md, medium confidence)",
+   "OWN_SLEEVE": "hopper, forum.nx250.de t=1612 (15 Feb 2020): NX650 swingarm pivot sleeve length 204.6 mm measured (research/nx650/OWNER-MEASUREMENTS.md, high)",
+   "OWN_STEM": "MadMax, forum.nx250.de t=3184 (26 Oct 2024): NX650 steering stem length 226 mm, bearing seats 26 mm, bench comparison with NTV650 (high)",
+   "OWN_HDR": "scrambler, forum.nx250.de t=183 (15 Jul 2014): original 1990-95 header 'nur 28mm Durchmesser', necks to 27 mm after the head (stated, medium); Hank (17 Jun 2022, RD08): Turbokit header calipered 25 mm ID, 'half a millimetre smaller than OEM' (OEM ID ~25.5, low)",
+   "FERREA": "Ferrea F0137 36 mm intake valve listed as stock size for NX650 1988-89 / XL600R / XR600R / XR650L https://eliteracefab.com/products/ferrea-91-94-honda-cbr-600f2-36mm-head-6-57mm-stem-dia-competition-intake-valve-set-of-8 (OWNER-MEASUREMENTS.md)",
+   "FOLLOWUP": "research/nx650/FOLLOWUP.md (2026-12-16) + research/nx650/OWNER-MEASUREMENTS.md, merged into the params by merge-nx650 2026-12-16",
+   "PC88E": "Honda parts catalogue NX650J 1988 England/MKH via cmsnl https://www.cmsnl.com/honda-nx650-dominator-1988-j-england-mkh_model3867/partslist/ (research/nx650/parts.json)",
+   "PC91M": "Honda parts catalogue NX650 1991 M England via cmsnl https://www.cmsnl.com/x_model3898/partslist/ (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/, parts.json laterYearPartNumbers)",
+   "HDE": "Honda Deutschland Leistungsumruestung sheets NX650 RD02 '88/89 '90 '91 '92/93 '94 (research/nx650/raw/honda-de-leistungsumruestung/)",
+   "JT": "JT Sprockets catalogue s619 (1988), s620 (89-90), s621 (91-94) https://www.jtsprockets.com/catalogue/model/s619",
+   "NGB": "NG Brakes front disc 046 listing (50factory) https://en.50factory.com/parts%20news/177021-front-brake-disc-honda-cb-350-450-nx-650-dominator-xl-700-v-transalp-o256-mm-ng-brakes.html",
+   "STOPP": "Stopp DBFSCB386 front disc listing https://www.s3performance.com.au/front-brake-disc-honda-nx650-dominator-1992-2002/DBFSCB386.S04",
+   "PROX": "ProX piston 01.1660 listing https://www.motocrosscenter.com/shop/en/pistones/921642-prox-piston-honda-nx650-dominator-1996-2002-011660.html",
+   "WOSS": "Wossner piston 8564DA https://www.wossnerpistons.co.uk/product/xr650c-xr650l-93-19-nx650-dominator-forged-piston-88-04/",
+   "WIKI": "Wikipedia Honda NX650 Dominator (uncited) https://en.wikipedia.org/wiki/Honda_NX650_Dominator",
+   "PHOTO91": "cmsnl 1991 M England studio side photo research/nx650/fiche/model-photos/cmsnl-nx650-1991-m-england-3898.jpg; scale 3.369 mm/px from EU wheelbase; X=(px-176)*3.369, Y=(503-py)*3.369+10 mm; points marked on research/nx650/pages/verify_photo1991_measurement_points.png",
+   "SHEET": "research/nx650/MODELING-SHEET.md (verify-nx650, 2026-12-16)",
+   "XR650L": "research/xr650l/dimensions.json (shared Honda RFVC 644 cc air-cooled engine family)",
+   "ISO": "ISO/ETRTO nominal tyre and rim geometry (bead seat = nominal rim dia x 25.4; tyre OD = bead seat + 2 x aspect x width)"
+  },
+  "assembly": "engine_internals"
+ },
+ "engine.bore": {
+  "value": 100.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[2]",
+    "dimensions.json#engine.bore"
+   ]
+  },
+  "verified": true
+ },
+ "engine.stroke": {
+  "value": 82.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[2]",
+    "dimensions.json#engine.stroke"
+   ]
+  },
+  "verified": true
+ },
+ "engine.displacement": {
+  "value": 644.0,
+  "unit": "cm3",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[3]"
+   ],
+   "note": "check: pi/4 x 10.0^2 x 8.2 = 644.0 cm3"
+  },
+  "verified": true
+ },
+ "engine.compression_ratio": {
+  "value": 8.3,
+  "unit": "ratio",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[4]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.rod_cc": {
+  "value": 132.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "PROXROD",
+   "refs": [
+    "xr650l:dimensions.json#engine.conrod.c2c",
+    "raw:research/xr650l/raw/followup-prox-wayback-rodkit-031660/web.archive.org_20240916032300_pro-x.com_prox-complete-connecting-rod-kit-30.html",
+    "raw:research/nx650/raw/cmsnl-nx650-1991-m-england-3898/E__1200.html"
+   ],
+   "note": "merge-nx650 (FOLLOWUP: confirmed): ProX 03.1660 'center-to-center 132.00 MM' (Wayback copy), Parts Europe 0923-0241 lists NX 650 Dominator 88-02; OEM identity: crank assembly 13000-MN9-000 (rod included) on the 1991 M England fiche E__1200 and the XR650L fiche. Small end 24, big end 45 (ProX table). NX500 rod 0923-0179 (134.00) is different"
+  },
+  "tol": 0.1,
+  "verified": true
+ },
+ "engine.cylinder.id": {
+  "value": 100.005,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "7-1",
+   "refs": [
+    "service-data.json#sections.cylinder_piston[0]"
+   ]
+  },
+  "verified": true,
+  "min": 100.0,
+  "max": 100.01
+ },
+ "engine.piston.skirt_od": {
+  "value": 99.97,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "7-1",
+   "refs": [
+    "service-data.json#sections.cylinder_piston[4]"
+   ]
+  },
+  "verified": true,
+  "min": 99.96,
+  "max": 99.98
+ },
+ "engine.piston_pin.od": {
+  "value": 23.992,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "7-1",
+   "refs": [
+    "service-data.json#sections.cylinder_piston[13]",
+    "dimensions.json#engine.piston_pin.od"
+   ]
+  },
+  "verified": true,
+  "min": 23.989,
+  "max": 23.995
+ },
+ "engine.conrod.small_end_id": {
+  "value": 24.0305,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "7-1",
+   "refs": [
+    "service-data.json#sections.cylinder_piston[14]"
+   ]
+  },
+  "verified": true,
+  "min": 24.02,
+  "max": 24.041
+ },
+ "engine.piston.compression_height": {
+  "value": 29.1,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "PROX",
+   "refs": [
+    "dimensions.json#engine.piston.compression_height_pin_centre",
+    "dimensions.json#engine.piston.compression_height_wossner"
+   ],
+   "note": "Wossner states 29 (pin centre to crown): consistent"
+  },
+  "tol": 0.5,
+  "verified": false,
+  "formula": "ProX 17.10 (crown to top of pin bore) + 24/2"
+ },
+ "engine.piston.total_height": {
+  "value": 56.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "PROX",
+   "refs": [
+    "dimensions.json#engine.piston.total_height_prox"
+   ]
+  },
+  "verified": false
+ },
+ "engine.piston.pin_boss_gap": {
+  "value": 32.9,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "PROX",
+   "refs": [
+    "dimensions.json#engine.piston.pin_boss_internal_space"
+   ]
+  },
+  "verified": false
+ },
+ "engine.piston.crown": {
+  "value": "flat (CR 8.3:1)",
+  "unit": "text",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "PROX",
+   "refs": [
+    "dimensions.json#engine.piston.crown_type"
+   ]
+  },
+  "verified": false
+ },
+ "engine.deck.crank_to_crown_tdc": {
+  "value": 202.1,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived"
+  },
+  "tol": 1.5,
+  "verified": false,
+  "inputs": [
+   "engine.rod_cc",
+   "engine.stroke",
+   "engine.piston.compression_height"
+  ],
+  "formula": "rod + stroke/2 + compression height"
+ },
+ "engine.valves": {
+  "value": "4 (2 IN, 2 EX), radial (RFVC), rocker + sub-rocker arms",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3, 6-1",
+   "refs": [
+    "service-data.json#sections.engine[5]",
+    "service-data.json#sections.cylinder_head_valves[6]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.valve.in.head_dia": {
+  "value": 36.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "FERREA",
+   "refs": [
+    "xr650l:dimensions.json#engine.valve.in_head_dia",
+    "raw:research/nx650/OWNER-MEASUREMENTS.md"
+   ],
+   "note": "merge-nx650: was estimated. Ferrea F0137 lists 36 mm as the stock intake head for NX650 1988-89 (+ XL600R/XR600R/XR650L); Kibblewhite 30-3003 36 for the XR650L. Catalogue listing, URL only (no saved copy)"
+  },
+  "tol": 0.5,
+  "verified": false
+ },
+ "engine.valve.ex.head_dia": {
+  "value": 31.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "XR650L",
+   "refs": [
+    "xr650l:dimensions.json#engine.valve.ex_head_dia"
+   ],
+   "note": "as intake: XR650L aftermarket, unverified for NX"
+  },
+  "tol": 1.0,
+  "verified": false
+ },
+ "engine.valve.in.stem_od": {
+  "value": 6.5825,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "6-1",
+   "refs": [
+    "service-data.json#sections.cylinder_head_valves[18]",
+    "dimensions.json#engine.valve_in.stem_od"
+   ]
+  },
+  "verified": true,
+  "min": 6.575,
+  "max": 6.59
+ },
+ "engine.valve.ex.stem_od": {
+  "value": 6.57,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "6-1",
+   "refs": [
+    "service-data.json#sections.cylinder_head_valves[19]",
+    "dimensions.json#engine.valve_ex.stem_od"
+   ]
+  },
+  "verified": true,
+  "min": 6.565,
+  "max": 6.575
+ },
+ "engine.valve.in.length": {
+  "value": 105.79,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "XR650L",
+   "refs": [
+    "xr650l:dimensions.json#engine.valve.in_overall_length"
+   ],
+   "note": "XR650L aftermarket valve"
+  },
+  "tol": 1.5,
+  "verified": false
+ },
+ "engine.valve.ex.length": {
+  "value": 104.01,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "XR650L",
+   "refs": [
+    "xr650l:dimensions.json#engine.valve.ex_overall_length"
+   ],
+   "note": "XR650L aftermarket valve"
+  },
+  "tol": 1.5,
+  "verified": false
+ },
+ "engine.valve.spring_outer.free_length": {
+  "value": 36.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "6-1",
+   "refs": [
+    "service-data.json#sections.cylinder_head_valves[15]"
+   ]
+  },
+  "verified": true,
+  "min": 35.0
+ },
+ "engine.valve.spring_inner.free_length": {
+  "value": 35.1,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "6-1",
+   "refs": [
+    "service-data.json#sections.cylinder_head_valves[14]"
+   ]
+  },
+  "verified": true,
+  "min": 34.1
+ },
+ "engine.valve.clearance.in": {
+  "value": 0.1,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[13]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.valve.clearance.ex": {
+  "value": 0.12,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[14]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.cam.lobe_height.in": {
+  "value": 31.221,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "6-1 (after '88)",
+   "refs": [
+    "service-data.json#sections.cylinder_head_valves[3]",
+    "dimensions.json#engine.camshaft.lobe_height_in_89"
+   ],
+   "note": "after-'88 cam (target 1991, camshaft 14100-MN9-872 1991-99); '88: 31.155-31.315"
+  },
+  "verified": true,
+  "min": 31.101,
+  "max": 31.341
+ },
+ "engine.cam.lobe_height.ex": {
+  "value": 31.192,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "6-1 (after '88)",
+   "refs": [
+    "service-data.json#sections.cylinder_head_valves[4]",
+    "dimensions.json#engine.camshaft.lobe_height_ex_89"
+   ]
+  },
+  "verified": true,
+  "min": 31.072,
+  "max": 31.312
+ },
+ "engine.valve.lift.in": {
+  "value": 8.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "XR650L",
+   "refs": [
+    "xr650l:dimensions.json#engine.camshaft.aftermarket_stage1_lift"
+   ],
+   "note": "NO stock lift figure found (base circle and RFVC rocker ratio unknown). Bounded above by the 8.8 mm aftermarket stage-1 cam for the same engine"
+  },
+  "tol": 1.2,
+  "verified": false
+ },
+ "engine.valve.lift.ex": {
+  "value": 8.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "XR650L",
+   "refs": [
+    "xr650l:dimensions.json#engine.camshaft.aftermarket_stage1_lift"
+   ],
+   "note": "as intake; EX lobe within 0.03 mm of IN"
+  },
+  "tol": 1.2,
+  "verified": false
+ },
+ "engine.timing.ivo_btdc": {
+  "value": 5.0,
+  "unit": "deg",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[11]"
+   ],
+   "note": "IN opens 5 BTDC at 1 mm lift"
+  },
+  "verified": true
+ },
+ "engine.timing.ivc_abdc": {
+  "value": 40.0,
+  "unit": "deg",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[11]"
+   ],
+   "note": "IN closes 40 ABDC at 1 mm lift"
+  },
+  "verified": true
+ },
+ "engine.timing.evo_bbdc": {
+  "value": 45.0,
+  "unit": "deg",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[12]"
+   ],
+   "note": "EX opens 45 BBDC at 1 mm lift"
+  },
+  "verified": true
+ },
+ "engine.timing.evc_atdc": {
+  "value": 5.0,
+  "unit": "deg",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[12]"
+   ],
+   "note": "EX closes 5 ATDC at 1 mm lift"
+  },
+  "verified": true
+ },
+ "engine.timing.ivo_cdeg": {
+  "value": -5.0,
+  "unit": "deg",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "BikeModel.engineParams crank-degree convention (bike-model.js defaults -10/220/500/730 => 0 = overlap TDC / start of intake; its comment says 'TDC compression'). Events at 1 mm lift"
+  },
+  "tol": 0.0,
+  "verified": true,
+  "inputs": [
+   "engine.timing.ivo_btdc",
+   "engine.timing.ivc_abdc",
+   "engine.timing.evo_bbdc",
+   "engine.timing.evc_atdc"
+  ],
+  "formula": "-IVO_BTDC"
+ },
+ "engine.timing.ivc_cdeg": {
+  "value": 220.0,
+  "unit": "deg",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "BikeModel.engineParams crank-degree convention (bike-model.js defaults -10/220/500/730 => 0 = overlap TDC / start of intake; its comment says 'TDC compression'). Events at 1 mm lift"
+  },
+  "tol": 0.0,
+  "verified": true,
+  "inputs": [
+   "engine.timing.ivo_btdc",
+   "engine.timing.ivc_abdc",
+   "engine.timing.evo_bbdc",
+   "engine.timing.evc_atdc"
+  ],
+  "formula": "180 + IVC_ABDC"
+ },
+ "engine.timing.evo_cdeg": {
+  "value": 495.0,
+  "unit": "deg",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "BikeModel.engineParams crank-degree convention (bike-model.js defaults -10/220/500/730 => 0 = overlap TDC / start of intake; its comment says 'TDC compression'). Events at 1 mm lift"
+  },
+  "tol": 0.0,
+  "verified": true,
+  "inputs": [
+   "engine.timing.ivo_btdc",
+   "engine.timing.ivc_abdc",
+   "engine.timing.evo_bbdc",
+   "engine.timing.evc_atdc"
+  ],
+  "formula": "540 - EVO_BBDC"
+ },
+ "engine.timing.evc_cdeg": {
+  "value": 725.0,
+  "unit": "deg",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "BikeModel.engineParams crank-degree convention (bike-model.js defaults -10/220/500/730 => 0 = overlap TDC / start of intake; its comment says 'TDC compression'). Events at 1 mm lift"
+  },
+  "tol": 0.0,
+  "verified": true,
+  "inputs": [
+   "engine.timing.ivo_btdc",
+   "engine.timing.ivc_abdc",
+   "engine.timing.evo_bbdc",
+   "engine.timing.evc_atdc"
+  ],
+  "formula": "720 + EVC_ATDC"
+ },
+ "engine.ignition.timing_idle_btdc": {
+  "value": 8.0,
+  "unit": "deg",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-4",
+   "refs": [
+    "service-data.json#sections.electrical[1]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.ignition.timing_full_btdc": {
+  "value": 28.0,
+  "unit": "deg",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-4 (at 4000 rpm)",
+   "refs": [
+    "service-data.json#sections.electrical[2]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.idle_rpm": {
+  "value": 1300.0,
+  "unit": "rpm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.carburetor[5]"
+   ]
+  },
+  "tol": 100.0,
+  "verified": true
+ },
+ "engine.primary.teeth_drive": {
+  "value": 34,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-4",
+   "refs": [
+    "service-data.json#sections.drive_train[2]",
+    "dimensions.json#drivetrain.primary_drive_teeth"
+   ]
+  },
+  "verified": true
+ },
+ "engine.primary.teeth_driven": {
+  "value": 69,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-4",
+   "refs": [
+    "service-data.json#sections.drive_train[2]",
+    "dimensions.json#drivetrain.primary_driven_teeth"
+   ]
+  },
+  "verified": true
+ },
+ "engine.primary.ratio": {
+  "value": 2.029,
+  "unit": "ratio",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-4; OM 83",
+   "refs": [
+    "service-data.json#sections.drive_train[2]",
+    "service-data.json#sections.drive_train[10]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.gear1.teeth": {
+  "value": {
+   "main": 12,
+   "counter": 32
+  },
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM91",
+   "page": "11-6; SM88 1-4",
+   "refs": [
+    "service-data.json#sections.transmission[23]",
+    "service-data.json#sections.transmission[24]",
+    "service-data.json#sections.drive_train[4]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.gear1.ratio": {
+  "value": 2.667,
+  "unit": "ratio",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-4",
+   "refs": [
+    "service-data.json#sections.drive_train[4]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.gear2.teeth": {
+  "value": {
+   "main": 16,
+   "counter": 28
+  },
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM91",
+   "page": "11-6; SM88 1-4",
+   "refs": [
+    "service-data.json#sections.transmission[23]",
+    "service-data.json#sections.transmission[24]",
+    "service-data.json#sections.drive_train[5]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.gear2.ratio": {
+  "value": 1.75,
+  "unit": "ratio",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-4",
+   "refs": [
+    "service-data.json#sections.drive_train[5]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.gear3.teeth": {
+  "value": {
+   "main": 20,
+   "counter": 25
+  },
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM91",
+   "page": "11-6; SM88 1-4",
+   "refs": [
+    "service-data.json#sections.transmission[23]",
+    "service-data.json#sections.transmission[24]",
+    "service-data.json#sections.drive_train[6]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.gear3.ratio": {
+  "value": 1.25,
+  "unit": "ratio",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-4",
+   "refs": [
+    "service-data.json#sections.drive_train[6]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.gear4.teeth": {
+  "value": {
+   "main": 23,
+   "counter": 23
+  },
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM91",
+   "page": "11-6; SM88 1-4",
+   "refs": [
+    "service-data.json#sections.transmission[23]",
+    "service-data.json#sections.transmission[24]",
+    "service-data.json#sections.drive_train[7]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.gear4.ratio": {
+  "value": 1.0,
+  "unit": "ratio",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-4",
+   "refs": [
+    "service-data.json#sections.drive_train[7]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.gear5.teeth": {
+  "value": {
+   "main": 25,
+   "counter": 20
+  },
+  "unit": "count",
+  "tag": "derived",
+  "source": {
+   "doc": "OM93",
+   "refs": [
+    "service-data.json#sections.drive_train[12]",
+    "service-data.json#sections.transmission[23]",
+    "service-data.json#sections.transmission[24]"
+   ],
+   "note": "US SM and the (c) 1990 OM: 0.8400 (21/25). The 1991 M fiche introduces countershaft gears 23451/23491-MW2-780 (1991-99): the 0.800 5th is the 1991-on gear"
+  },
+  "tol": 0.0,
+  "verified": false,
+  "formula": "EU 5th 0.800 (1993 OM 83) with M5 25T unchanged (23481-MN9-000 1988-99) -> C5 = 20T"
+ },
+ "engine.gear5.ratio": {
+  "value": 0.8,
+  "unit": "ratio",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "OM93",
+   "page": "83",
+   "refs": [
+    "service-data.json#sections.drive_train[12]",
+    "dimensions.json#eu.drivetrain.gear5",
+    "raw:research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf"
+   ],
+   "note": "printed in the (c) 1993 OM (EU except AR); 1990 OM prints 0.8400. Adopted for 1991 M from the fiche gear change (inference, verified false)"
+  },
+  "verified": false,
+  "conflict": "NEW-NX4",
+  "appliesTo": "1991-on (new MW2-780 countershaft gears)",
+  "alt": {
+   "val": 0.84,
+   "doc": "OM90 / SM88",
+   "years": "1988-1990",
+   "refs": [
+    "service-data.json#sections.drive_train[8]",
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt"
+   ]
+  }
+ },
+ "engine.mainshaft.od_at_m4": {
+  "value": 24.9825,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM91",
+   "page": "11-1",
+   "refs": [
+    "service-data.json#sections.transmission[11]"
+   ]
+  },
+  "verified": false
+ },
+ "engine.countershaft.od_at_c2": {
+  "value": 24.9825,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM91",
+   "page": "11-1",
+   "refs": [
+    "service-data.json#sections.transmission[13]"
+   ]
+  },
+  "verified": false
+ },
+ "engine.countershaft.spline_od": {
+  "value": 25.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "JT",
+   "page": "JTF308 diagram",
+   "refs": [
+    "dimensions.json#final.front_sprocket.jtf308.spline_od"
+   ]
+  },
+  "verified": false
+ },
+ "engine.clutch.friction_discs": {
+  "value": 7,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__0700",
+   "refs": [
+    "service-data.json#sections.clutch[14]"
+   ]
+  },
+  "verified": false
+ },
+ "engine.clutch.steel_plates": {
+  "value": 6,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__0700",
+   "refs": [
+    "service-data.json#sections.clutch[15]"
+   ]
+  },
+  "verified": false
+ },
+ "engine.clutch.springs": {
+  "value": 4,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "8-2",
+   "refs": [
+    "service-data.json#sections.clutch[13]"
+   ]
+  },
+  "verified": false
+ },
+ "engine.clutch.disc_thk": {
+  "value": 3.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "8-1",
+   "refs": [
+    "service-data.json#sections.clutch[3]"
+   ]
+  },
+  "verified": false,
+  "min": 2.92,
+  "max": 3.08
+ },
+ "engine.clutch.spring_free_length": {
+  "value": 44.7,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "8-1",
+   "refs": [
+    "service-data.json#sections.clutch[1]"
+   ]
+  },
+  "verified": false,
+  "min": 43.1
+ },
+ "engine.balancer": {
+  "value": "gear-driven balancer shaft (E__1300)",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__1300"
+  },
+  "verified": false
+ },
+ "engine.starter.idle_gears": {
+  "value": {
+   "B": 21,
+   "C": 52
+  },
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "E__1000",
+   "refs": [
+    "dimensions.json#starting_motor.gear_b_idle_teeth",
+    "dimensions.json#starting_motor.gear_c_idle_teeth"
+   ]
+  },
+  "verified": false
+ },
+ "engine.kickstarter": {
+  "value": "none on the 1991 target (E__1500 KICK STARTER SPINDLE exists in the 1988 catalogue only)",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC91M",
+   "page": "assembly list (no E__1500)"
+  },
+  "verified": false
+ },
+ "engine.oil.capacity_disassembly": {
+  "value": 2.3,
+  "unit": "l",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-3",
+   "refs": [
+    "service-data.json#sections.engine[6]"
+   ]
+  },
+  "verified": true
+ },
+ "engine.oil_pump": {
+  "value": "dual trochoid (feed 7.5 L/min, scavenge 10.0 L/min at 5300 rpm)",
+  "unit": "text",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "2-2",
+   "refs": [
+    "service-data.json#sections.lubrication[7]",
+    "service-data.json#sections.lubrication[8]"
+   ]
+  },
+  "verified": false
+ }
+}

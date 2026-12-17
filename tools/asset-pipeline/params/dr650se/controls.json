@@ -1,0 +1,140 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "controls",
+  "title": "Handlebar, levers, pedal, shifter",
+  "fiche": [
+   "FIG.462A",
+   "FIG.468A",
+   "FIG.469A",
+   "FIG.355A",
+   "FIG.407A",
+   "FIG.415A",
+   "FIG.558A"
+  ],
+  "units": "m for points, mm otherwise",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "rider.grip_r": {
+   "value": [
+    0.884,
+    1.144,
+    0.4325
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.handlebar_grip_end.estimated",
+     "dim:vehicle.overall_width"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "handlebar.span": {
+   "value": 865,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-7 / 11-2",
+    "ids": [
+     "dim:vehicle.overall_width"
+    ]
+   },
+   "verified": true,
+   "note": "= overall width (bar ends incl. balancers 56200-29832 x2)"
+  },
+  "controls.clutch_lever_play": {
+   "value": 12.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31",
+    "ids": [
+     "dim:engine.clutch.lever_play"
+    ]
+   },
+   "verified": true,
+   "min": 10,
+   "max": 15
+  },
+  "controls.throttle_cable_play": {
+   "value": 3.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "11-7",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 11-7; 1996: 0.5-1.0 mm",
+    "ids": [
+     "dim:fuel.carburetor.throttle_cable_play"
+    ]
+   },
+   "verified": false,
+   "min": 2.0,
+   "max": 4.0,
+   "appliesTo": "2002+"
+  },
+  "controls.brake_pedal.top_below_peg": {
+   "value": 5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-33",
+    "ids": [
+     "dim:brakes.rear.pedal_height"
+    ]
+   },
+   "verified": true
+  },
+  "controls.brake_pedal.side": {
+   "value": "R",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "derived",
+    "ids": []
+   },
+   "verified": true
+  },
+  "controls.shift_lever.side": {
+   "value": "L",
+   "unit": "side",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "derived",
+    "ids": []
+   },
+   "verified": true
+  },
+  "controls.knuckle_guards": {
+   "value": "COVER,KNUCKLE RH 57341-05D10 / LH 57541-31D20 (-019 / -30H)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "FIG.468A/469A",
+    "ids": []
+   },
+   "verified": true
+  }
+ }
+}

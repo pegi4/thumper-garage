@@ -1,0 +1,650 @@
+{
+ "bike": "Yamaha XT600 2KF (EUR incl. England), MY1987 catalogue; target bike = UK 1988-89 registration, white bodywork, red frame, gold rims",
+ "identification": {
+  "conclusion": "The described bike (white/red, red frame, gold rims) matches 2KF colour type B \"WHITE\" (code 0036, abbrev WW) of the 1987-model EUR catalogue 272KF-300E2: frame 2KF-21110-00-FH is FIRE RED for colour types W and YB, rims are DAIDO gold, seat/fork boots/caliper cover CHAPPY RED, air scoops RED/BLACK. It is NOT the 1989 EUR scheme (Bluish Green Solid 1 with Deep Violet frame), nor a 3AJ Tenere (electric start, 23 L tank) nor a 3TB XT600E (1990+, steel rims).",
+  "modelCode": "2KF (2NF = restricted 20 kW variant, same parts)",
+  "frameNumberRange": "2KF-000101 ... (3PW1 FRA 1989 starts at 2KF-019101)",
+  "engineTypeNote": "1988-89 builds most likely engine TYPE C (3AJ-11310-00 cylinder, 2KF-11101 head, longer head studs) per fiche TYPE notes + xt600.de typenkunde",
+  "sources": [
+   {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0001.html (catalogue preface image fiche/2KF-EUR87-0001_catalog-preface.gif)"
+   },
+   {
+    "type": "oem-brochure",
+    "url": "https://www.xt600.de/xt_stammbaum/xt_typenkunde.html",
+    "note": "2KF/2NF 87-89, 13 L tank, from MY88 3AJ cylinder with long head bolts"
+   },
+   {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1989-2wj2-switzerland-292wj-361e1_model37435/partslist/0001.html",
+    "note": "1989 colour = 00D8 Bluish Green Solid 1"
+   },
+   {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1989-3pw1-france-293pw-351f1_model37833/partslist/0001.html",
+    "note": "1989 colour = 00D8 Bluish Green Solid 1; frames from 2KF-019101"
+   }
+  ]
+ },
+ "colourTypes_1987_2KF_EUR": [
+  {
+   "type": "A",
+   "code": "0033",
+   "name": "YAMAHA BLACK",
+   "abbrev": "YB",
+   "frame": "FIRE RED (suffix FH)",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0001.html (catalogue preface image fiche/2KF-EUR87-0001_catalog-preface.gif)"
+   }
+  },
+  {
+   "type": "B",
+   "code": "0036",
+   "name": "WHITE",
+   "abbrev": "WW",
+   "frame": "FIRE RED (suffix FH)",
+   "isTargetBike": true,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0001.html (catalogue preface image fiche/2KF-EUR87-0001_catalog-preface.gif)"
+   }
+  },
+  {
+   "type": "C",
+   "code": "00NJ",
+   "name": "FARAWAY BLUE",
+   "abbrev": "FWB",
+   "frame": "RADICAL WHITE (suffix UJ)",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0001.html (catalogue preface image fiche/2KF-EUR87-0001_catalog-preface.gif)"
+   }
+  }
+ ],
+ "colourTypes_1989_EUR": [
+  {
+   "type": "A",
+   "code": "00D8",
+   "name": "BLUISH GREEN SOLID 1",
+   "abbrev": "BGS1",
+   "frame": "DEEP VIOLET SOLID 1 (suffix P0)",
+   "markets": "2WJ2 Switzerland, 3PW1 France (2KF-based)",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1989-2wj2-switzerland-292wj-361e1_model37435/partslist/0001.html"
+   }
+  }
+ ],
+ "colourSuffixCodes": {
+  "FH": "FIRE RED (frame, engine stay 3, engine protector; W & YB versions 1987-88)",
+  "UJ": "RADICAL WHITE (frame parts, FWB version)",
+  "P0": "DEEP VIOLET SOLID 1 (frame parts 1989)",
+  "98": "LOW GLOSS BLACK (hubs, handle lower holder)",
+  "33": "YAMAHA BLACK (rear shock & spring, driven sprocket)",
+  "35": "SILVER (upper handle crown 43F-23435-00-35)",
+  "90": "UNI-CHROME (BLACK) (footrests, brake pedal, licence bracket)",
+  "R4": "BLACK (electrodeposition) (footrest brackets, side stand)",
+  "note": "Suffix meanings read from the colour notes attached to each part in the fiche (sources above)."
+ },
+ "targetBikePartColours": [
+  {
+   "part": "FRAME COMP.",
+   "partNo": "2KF-21110-00-FH",
+   "colour": "FIRE RED",
+   "assembly": "0018",
+   "ref": "01",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0018.html"
+   }
+  },
+  {
+   "part": "STAY, ENGINE 3",
+   "partNo": "1VJ-21316-00-FH",
+   "colour": "FIRE RED",
+   "assembly": "0018",
+   "ref": "03",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0018.html"
+   }
+  },
+  {
+   "part": "PROTECTOR, ENGINE (bash plate)",
+   "partNo": "2KF-W2147-00-FH",
+   "colour": "FIRE RED",
+   "assembly": "0018",
+   "ref": "12",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0018.html"
+   }
+  },
+  {
+   "part": "FUEL TANK COMP.",
+   "partNo": "2KF-24110-00-01",
+   "colour": "CLEAN WHITE",
+   "assembly": "0025",
+   "ref": "01",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0025.html"
+   },
+   "note": "superseded by 2KF-24110-G0-01"
+  },
+  {
+   "part": "GRAPHIC SET (tank, large outline \"XT\" logo per diagram)",
+   "partNo": "2KF-24240-00-00",
+   "colour": "for W (graphic colours not stated in fiche)",
+   "assembly": "0025",
+   "ref": "02",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0025.html"
+   }
+  },
+  {
+   "part": "SCOOP COMP. AIR 1 (tank shroud L)",
+   "partNo": "2KF-W2131-00-00",
+   "colour": "RED/BLACK",
+   "assembly": "0025",
+   "ref": "20",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0025.html"
+   }
+  },
+  {
+   "part": "SCOOP COMP. AIR 2 (tank shroud R)",
+   "partNo": "2KF-W2132-00-00",
+   "colour": "RED/BLACK",
+   "assembly": "0025",
+   "ref": "21",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0025.html"
+   }
+  },
+  {
+   "part": "FENDER, FRONT",
+   "partNo": "34K-21511-00-00",
+   "colour": "CLEAN WHITE",
+   "assembly": "0019",
+   "ref": "01",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0019.html"
+   }
+  },
+  {
+   "part": "FENDER, REAR",
+   "partNo": "2KF-21611-00-00",
+   "colour": "WHITE",
+   "assembly": "0019",
+   "ref": "04",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0019.html"
+   }
+  },
+  {
+   "part": "COVER, SIDE 1",
+   "partNo": "2KF-21711-00-1X",
+   "colour": "WHITE",
+   "assembly": "0020",
+   "ref": "01",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0020.html"
+   }
+  },
+  {
+   "part": "COVER, SIDE 2",
+   "partNo": "2KF-21721-00-00",
+   "colour": "WHITE",
+   "assembly": "0020",
+   "ref": "05",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0020.html"
+   }
+  },
+  {
+   "part": "EMBLEM 1 (\"600\")",
+   "partNo": "2KF-21781-01-00",
+   "colour": "for W (colour not stated)",
+   "assembly": "0020",
+   "ref": "10",
+   "qty": 2,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0020.html"
+   }
+  },
+  {
+   "part": "EMBLEM 2 (\"4-VALVES\")",
+   "partNo": "2KF-21782-00-00",
+   "colour": "for W (colour not stated)",
+   "assembly": "0020",
+   "ref": "11",
+   "qty": 2,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0020.html"
+   }
+  },
+  {
+   "part": "GRAPHIC 1 (side cover stripe)",
+   "partNo": "2KF-2173E-00-00",
+   "colour": "for W (colour not stated)",
+   "assembly": "0020",
+   "ref": "12",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0020.html"
+   }
+  },
+  {
+   "part": "GRAPHIC 2 (side cover stripe)",
+   "partNo": "2KF-2173F-00-00",
+   "colour": "for W (colour not stated)",
+   "assembly": "0020",
+   "ref": "13",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0020.html"
+   }
+  },
+  {
+   "part": "BODY, COWLING (headlight cowl)",
+   "partNo": "1VJ-W2834-00-00",
+   "colour": "WHITE",
+   "assembly": "0034",
+   "ref": "01",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0034.html"
+   }
+  },
+  {
+   "part": "EMBLEM (cowling)",
+   "partNo": "1VJ-28368-00-00",
+   "colour": "for W, YB",
+   "assembly": "0034",
+   "ref": "02",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0034.html"
+   }
+  },
+  {
+   "part": "EMBLEM, REAR ARM",
+   "partNo": "3AJ-2218A-00-00",
+   "colour": "for W, YB",
+   "assembly": "0021",
+   "ref": "02",
+   "qty": 2,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0021.html"
+   },
+   "note": "see parts.json REAR ARM"
+  },
+  {
+   "part": "SEMI-DOUBLE SEAT ASSY",
+   "partNo": "2KF-24770-00-00",
+   "colour": "CHAPPY RED",
+   "assembly": "0026",
+   "ref": "01",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0026.html"
+   }
+  },
+  {
+   "part": "COVER, SEAT",
+   "partNo": "2KF-24731-00-00",
+   "colour": "CHAPPY RED",
+   "assembly": "0026",
+   "ref": "02",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0026.html"
+   }
+  },
+  {
+   "part": "BAND, SEAT",
+   "partNo": "2KF-24734-00-00",
+   "colour": "CHAPPY RED",
+   "assembly": "0026",
+   "ref": "03",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0026.html"
+   }
+  },
+  {
+   "part": "BOOT (fork gaiter)",
+   "partNo": "43F-23191-10-00",
+   "colour": "CHAPPY RED",
+   "assembly": "0024",
+   "ref": "49",
+   "qty": 2,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0024.html"
+   }
+  },
+  {
+   "part": "COVER 1 (front caliper cover)",
+   "partNo": "1VJ-25715-00-00",
+   "colour": "CHAPPY RED",
+   "assembly": "0027",
+   "ref": "32",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0027.html"
+   }
+  },
+  {
+   "part": "GUARD, BRUSH 1 (hand guard)",
+   "partNo": "1LN-26141-00-00",
+   "colour": "WHITE",
+   "assembly": "0030",
+   "ref": "14",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0030.html"
+   }
+  },
+  {
+   "part": "GUARD, BRUSH 2 (hand guard)",
+   "partNo": "1LN-26142-00-00",
+   "colour": "WHITE",
+   "assembly": "0030",
+   "ref": "15",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0030.html"
+   }
+  },
+  {
+   "part": "RIM (1.60-21)",
+   "partNo": "94416-21449-00",
+   "colour": "DAIDO / GOLD",
+   "assembly": "0027",
+   "ref": "08",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0027.html"
+   }
+  },
+  {
+   "part": "RIM (2.50-18)",
+   "partNo": "94425-18450-00",
+   "colour": "DAIDO / GOLD",
+   "assembly": "0028",
+   "ref": "16",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0028.html"
+   }
+  },
+  {
+   "part": "HUB, FRONT",
+   "partNo": "34L-25111-00-98",
+   "colour": "LOW GLOSS BLACK",
+   "assembly": "0027",
+   "ref": "01",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0027.html"
+   }
+  },
+  {
+   "part": "HUB, REAR",
+   "partNo": "2KF-25311-00-98",
+   "colour": "LOW GLOSS BLACK",
+   "assembly": "0028",
+   "ref": "01",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0028.html"
+   }
+  },
+  {
+   "part": "CLUTCH, HUB (rear sprocket carrier)",
+   "partNo": "5Y1-25366-00-98",
+   "colour": "LOW GLOSS BLACK",
+   "assembly": "0028",
+   "ref": "06",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0028.html"
+   }
+  },
+  {
+   "part": "SPROCKET, DRIVEN 39T",
+   "partNo": "5Y1-25439-20-33",
+   "colour": "YAMAHA BLACK",
+   "assembly": "0028",
+   "ref": "10",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0028.html"
+   }
+  },
+  {
+   "part": "CALIPER ASSY (front)",
+   "partNo": "1VJ-25810-10-00",
+   "colour": "TITANIC GRAY METALLIC",
+   "assembly": "0027",
+   "ref": "21",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0027.html"
+   }
+  },
+  {
+   "part": "SHOCK ABSORBER ASSY, REAR",
+   "partNo": "2KF-22210-00-33",
+   "colour": "YAMAHA BLACK",
+   "assembly": "0022",
+   "ref": "01",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0022.html"
+   }
+  },
+  {
+   "part": "SPRING (rear shock)",
+   "partNo": "2KF-22212-00-33",
+   "colour": "YAMAHA BLACK",
+   "assembly": "0022",
+   "ref": "13",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0022.html"
+   }
+  },
+  {
+   "part": "HANDLEBAR",
+   "partNo": "47N-26111-00-00",
+   "colour": "YAMAHA BLACK",
+   "assembly": "0030",
+   "ref": "01",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0030.html"
+   }
+  },
+  {
+   "part": "CROWN, HANDLE (upper triple clamp)",
+   "partNo": "43F-23435-00-35",
+   "colour": "SILVER",
+   "assembly": "0023",
+   "ref": "18",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0023.html"
+   }
+  },
+  {
+   "part": "HOLDER, HANDLE LOWER",
+   "partNo": "3Y6-23442-00-98",
+   "colour": "LOW GLOSS BLACK",
+   "assembly": "0023",
+   "ref": "22",
+   "qty": 2,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0023.html"
+   }
+  },
+  {
+   "part": "FOOTREST 1/2",
+   "partNo": "22W-27411-01-90 / 22W-27421-01-90",
+   "colour": "UNI-CHROME (BLACK)",
+   "assembly": "0032",
+   "ref": "01/07",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0032.html"
+   }
+  },
+  {
+   "part": "BRACKET, FOOTREST 1/2",
+   "partNo": "34L-27412-00-R4 / 2KF-27422-00-R4",
+   "colour": "BLACK",
+   "assembly": "0032",
+   "ref": "02/08",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0032.html"
+   }
+  },
+  {
+   "part": "STAND, SIDE",
+   "partNo": "55W-27311-00-R4",
+   "colour": "BLACK",
+   "assembly": "0032",
+   "ref": "13",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0032.html"
+   }
+  },
+  {
+   "part": "PEDAL, BRAKE",
+   "partNo": "2KF-27200-00-90",
+   "colour": "UNI-CHROME (BLACK)",
+   "assembly": "0033",
+   "ref": "01",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0033.html"
+   }
+  },
+  {
+   "part": "CRANKCASE ASSY / CRANKCASE COVERS 1,2,3 / OIL ELEMENT COVER",
+   "partNo": "2KF-15100-00-00, 5Y1-15411-00-00, 5Y1-15421-02-00, 5Y1-15431-03-00, 583-13447-01-00",
+   "colour": "YB (Yamaha Black) - original engine finish in 1987 catalogue",
+   "assembly": "0011/0012/0007",
+   "ref": "01..",
+   "qty": 1,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/0011/0012/0007.html"
+   },
+   "note": "Same refs also list 2WK-coded parts marked CIS. (= Circuit Silver), which are the 1989 (2WJ2/3PW1) finish; a 1988-89 UK engine may be either - check the bike"
+  }
+ ],
+ "otherColourVersions_1987": {
+  "YB_YamahaBlack": "black tank/fenders/side covers/cowl/hand guards, Fire Red frame, red/black scoops, Chappy Red seat & boots (same as W)",
+  "FWB_FarawayBlue": "Faraway Blue bodywork, Radical White frame parts, blue/black scoops, Pastel Blue seat, Ink Blue fork boots & caliper cover",
+  "source": {
+   "type": "oem-manual",
+   "url": "https://www.cmsnl.com/yamaha-xt600-1987-2kf-europe-272kf-300e2_model37387/partslist/"
+  }
+ },
+ "scheme_1989_2WJ2_3PW1": {
+  "bodywork": "BLUISH GREEN SOLID 1 (tank 2KF-24110-00-04, fenders 2KF-21511-50/60, 2KF-21611-60/70, side covers 2KF-21711-30-1X, cowl 3PW-W2834-00)",
+  "frame": "DEEP VIOLET SOLID 1 (2KF/2WJ-21110-00-P0)",
+  "seat": "DEEP VIOLET (2KF-24770-40-00)",
+  "forkBoots": "DEEP VIOLET SOLID 1 (3BJ-23191-00)",
+  "airScoops": "VIOLET/BLACK (2KF-W2131-20 / W2132-20)",
+  "forkOuterTubes": "SILVER (2KF-23126-01 / 23136-01)",
+  "crankcase": "CIRCUIT SILVER (2WK-15100-00)",
+  "rims": "DAIDO GOLD (unchanged)",
+  "graphics": "3PW-24244-00 tank graphic, 3PW-2173E/2173F side cover graphics",
+  "sources": [
+   {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1989-2wj2-switzerland-292wj-361e1_model37435/partslist/"
+   },
+   {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/yamaha-xt600-1989-3pw1-france-293pw-351f1_model37833/partslist/"
+   }
+  ]
+ },
+ "renderHintsEstimatedRGB": {
+  "note": "Approximate sRGB values for the configurator - ESTIMATED from colour names, not from Yamaha paint data; verify against photos/paint codes",
+  "FIRE_RED": "#C8102E",
+  "WHITE_0036": "#F2F2EE",
+  "CLEAN_WHITE": "#F4F4F0",
+  "CHAPPY_RED": "#B3121F",
+  "YAMAHA_BLACK_0033": "#111111",
+  "LOW_GLOSS_BLACK": "#1C1C1C",
+  "DAIDO_GOLD_ANODISED": "#C9A13B",
+  "TITANIC_GRAY_METALLIC": "#6E7073",
+  "SILVER": "#B8BBBE",
+  "CIRCUIT_SILVER": "#A9ACAE",
+  "FARAWAY_BLUE": "#1F4E9C",
+  "BLUISH_GREEN_SOLID_1": "#1E8C8A",
+  "DEEP_VIOLET_SOLID_1": "#4B2A6B"
+ },
+ "gaps": [
+  "Exact colours/print of the graphic set 2KF-24240-00, side-cover graphics 2KF-2173E/F-00 and emblems 2KF-21781/21782 are not stated in the fiche (decal colours for the white bike typically red/black on white - needs photo confirmation)",
+  "No official Yamaha paint RGB/Lab data found; no UK 1988 brochure retrieved (web search budget exhausted)",
+  "Engine case finish for a 1988-89 UK bike (Yamaha Black vs Circuit Silver) not resolved"
+ ]
+}

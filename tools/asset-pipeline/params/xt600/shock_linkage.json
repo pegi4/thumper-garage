@@ -1,0 +1,614 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "shock_linkage"
+ },
+ "params": {
+  "linkage.est.rear_load_share": {
+   "value": 0.47,
+   "unit": "ratio",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no source: unladen rear axle load share typical of a 1987 enduro; sag balance input"
+   },
+   "tol": 0.03,
+   "verified": false
+  },
+  "linkage.est.unsprung_rear": {
+   "value": 23.0,
+   "unit": "kg",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "key:swingarm.mass"
+    ],
+    "note": "no source: wheel+tyre+disc+caliper+sprocket+half chain+half arm (arm 8.0 kg owner) + linkage; sag balance input"
+   },
+   "tol": 4.0,
+   "verified": false
+  },
+  "linkage.leverage_curve": {
+   "value": {
+    "wheel_travel_mm": [
+     0.0,
+     46.6,
+     93.9,
+     141.3,
+     188.5,
+     235.0
+    ],
+    "shock_compression_mm": [
+     0.0,
+     14.7,
+     30.1,
+     46.2,
+     63.4,
+     82.0
+    ],
+    "leverage_at": [
+     3.203,
+     3.089,
+     2.916,
+     2.671,
+     2.386
+    ]
+   },
+   "unit": null,
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:linkage.relay_arm.pivot_on_swingarm",
+     "key:linkage.rod.frame_eye",
+     "key:chassis.shock.eye_upper",
+     "key:chassis.travel.rear"
+    ],
+    "note": "planar linkage solve (estimated relay/rod geometry): wheel travel vs shock compression, 0 -> 235 mm; rising rate = leverage falls"
+   },
+   "verified": false,
+   "formula": "circle-circle linkage closure per swingarm angle"
+  },
+  "linkage.mean_leverage": {
+   "value": 2.866,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:chassis.travel.rear",
+     "key:shock.stroke"
+    ],
+    "note": "rear wheel travel / shock stroke (progressive; mean only)"
+   },
+   "tol": 0.02,
+   "verified": true,
+   "formula": "235/82"
+  },
+  "linkage.parts": {
+   "value": {
+    "relay_arm": "34L-2217A",
+    "connecting_rod": "34L-2217F",
+    "rod_bearing": "93315-31732",
+    "relay_bushes": "90386-20120 x2"
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0021/ref22",
+     "fiche:2KF-EUR87-0021/ref30",
+     "fiche:2KF-EUR87-0021/ref31",
+     "fiche:2KF-EUR87-0021/ref23"
+    ]
+   },
+   "verified": true
+  },
+  "linkage.relay_arm.pivot_on_swingarm": {
+   "value": [
+    0.3715,
+    0.3655,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "fiche:2KF-EUR87-0021/ref22",
+     "key:chassis.swingarm.pivot"
+    ],
+    "note": "relay pivot 130 mm behind the swingarm pivot along the arm, 41 mm below it; no source (OWNER-MEASUREMENTS: no linkage tape; FOLLOWUP: none); Monocross relay geometry chosen so that, with the OEM stroke 82 and travel 235 and the 395 shock, the solved frame eye lands under the seat and the leverage rises (planar solver in build_params)"
+   },
+   "tol": [
+    0.03,
+    0.03,
+    0.0
+   ],
+   "verified": false
+  },
+  "linkage.relay_arm.rod_eye": {
+   "value": [
+    0.3865,
+    0.2955,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "fiche:2KF-EUR87-0021/ref22",
+     "key:linkage.relay_arm.pivot_on_swingarm"
+    ],
+    "note": "relay-arm eye for the connecting rod, (0.015, -0.07) m from the relay pivot; no source (OWNER-MEASUREMENTS: no linkage tape; FOLLOWUP: none); Monocross relay geometry chosen so that, with the OEM stroke 82 and travel 235 and the 395 shock, the solved frame eye lands under the seat and the leverage rises (planar solver in build_params)"
+   },
+   "tol": [
+    0.03,
+    0.03,
+    0.0
+   ],
+   "verified": false
+  },
+  "linkage.relay_arm.to_rod": {
+   "value": {
+    "thread": "M10x1.25",
+    "torque_Nm": 32.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/21"
+    ]
+   },
+   "verified": true
+  },
+  "linkage.relay_arm.to_swingarm": {
+   "value": {
+    "thread": "M12x1.25",
+    "torque_Nm": 59.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/20"
+    ]
+   },
+   "verified": true
+  },
+  "linkage.rod.frame_eye": {
+   "value": [
+    0.5116,
+    0.3252,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "fiche:2KF-EUR87-0021/ref30",
+     "key:chassis.swingarm.pivot"
+    ],
+    "note": "connecting-rod anchor on the frame cradle (0.023, -0.11) m from the swingarm pivot; no source (OWNER-MEASUREMENTS: no linkage tape; FOLLOWUP: none); Monocross relay geometry chosen so that, with the OEM stroke 82 and travel 235 and the 395 shock, the solved frame eye lands under the seat and the leverage rises (planar solver in build_params)"
+   },
+   "tol": [
+    0.03,
+    0.03,
+    0.0
+   ],
+   "verified": false
+  },
+  "linkage.rod.length": {
+   "value": 128.6074,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:linkage.relay_arm.rod_eye",
+     "key:linkage.rod.frame_eye"
+    ],
+    "note": "|rod_eye - frame_eye| at rest"
+   },
+   "tol": 15.0,
+   "verified": false,
+   "formula": "|C0 - ROD_FRAME|"
+  },
+  "linkage.rod.to_frame": {
+   "value": {
+    "thread": "M10x1.25",
+    "torque_Nm": 32.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/22"
+    ]
+   },
+   "verified": true
+  },
+  "shock.body_od": {
+   "value": 50.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no source: damper body OD of a 1987 Kayaba/Soqi monoshock (typical 46-54)"
+   },
+   "tol": 5.0,
+   "verified": false
+  },
+  "shock.damping_positions": {
+   "value": 5,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "22/27",
+    "ptr": [
+     "sd:rear_suspension/8"
+    ],
+    "note": "5-4 hard, 3 std, 2-1 soft"
+   },
+   "verified": true
+  },
+  "shock.eye_lower": {
+   "value": [
+    0.4415,
+    0.3485,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "key:chassis.shock.eye_lower"
+    ],
+    "note": "= chassis.shock.eye_lower"
+   },
+   "tol": [
+    0.04,
+    0.04,
+    0.0
+   ],
+   "verified": false
+  },
+  "shock.eye_lower.bore": {
+   "value": 14.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600+OWNER-XT600",
+    "ptr": [
+     "followup:Top 12x34mm, Bottom 14x36/38mm",
+     "owner:Lower eye 34 mm wide, ID 14 mm",
+     "fiche:2KF-EUR87-0022/ref18"
+    ],
+    "note": "YSS 'Bottom 14x36/38' and becki 'ID 14'; clevis pin 90240-14106 (14 mm)"
+   },
+   "tol": 0.5,
+   "verified": true
+  },
+  "shock.eye_lower.width": {
+   "value": 34.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-XT600",
+    "ptr": [
+     "owner:Lower eye 34 mm wide, ID 14 mm"
+    ],
+    "note": "becki 2014 (medium confidence); YSS replacement 36/38"
+   },
+   "tol": 2.0,
+   "verified": false
+  },
+  "shock.eye_to_eye": {
+   "value": 395.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "key:chassis.shock.eye_to_eye"
+    ],
+    "note": "= chassis.shock.eye_to_eye (YSS MZ456-395TRL-02 / Works 15.56 in)"
+   },
+   "tol": 8.0,
+   "verified": true
+  },
+  "shock.eye_upper": {
+   "value": [
+    0.4706,
+    0.7424,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived+PLAN",
+    "ptr": [
+     "key:chassis.shock.eye_upper"
+    ],
+    "note": "= chassis.shock.eye_upper"
+   },
+   "tol": [
+    0.04,
+    0.04,
+    0.0
+   ],
+   "verified": false
+  },
+  "shock.eye_upper.bore": {
+   "value": 12.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600+OWNER-XT600",
+    "ptr": [
+     "followup:Top 12x34mm, Bottom 14x36/38mm",
+     "owner:Upper eye 35 mm wide, ID 12 mm",
+     "key:shock.mount_upper"
+    ],
+    "note": "YSS fitment 'Top 12x34' (pin bore x width, FOLLOWUP's reading) and becki 2014 'ID 12'; M12 frame bolt (SI torque table)"
+   },
+   "tol": 0.5,
+   "verified": true
+  },
+  "shock.eye_upper.width": {
+   "value": 35.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-XT600",
+    "ptr": [
+     "owner:Upper eye 35 mm wide, ID 12 mm"
+    ],
+    "note": "becki 2014 (medium confidence); YSS replacement 34"
+   },
+   "tol": 1.5,
+   "verified": false
+  },
+  "shock.gas_pressure": {
+   "value": 1500.0,
+   "unit": "kPa",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:rear_suspension/5"
+    ]
+   },
+   "verified": true
+  },
+  "shock.length_full_bump": {
+   "value": 313.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:chassis.shock.eye_to_eye",
+     "key:shock.stroke"
+    ],
+    "note": "eye-to-eye fully compressed = 395 - OEM stroke 82"
+   },
+   "tol": 8.0,
+   "verified": false,
+   "formula": "E2E - stroke"
+  },
+  "shock.length_rest": {
+   "value": 395.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:chassis.shock.length_rest"
+    ],
+    "note": "= chassis.shock.length_rest"
+   },
+   "tol": 4.0,
+   "verified": false
+  },
+  "shock.mount_lower": {
+   "value": {
+    "torque_Nm": 70.0,
+    "pin": "90240-14106 clevis pin (14 mm, Yamaha 90240-14xxx)"
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "22/27",
+    "ptr": [
+     "sd:torque_chassis/55"
+    ],
+    "note": "thread not stated; clevis pin 90240-14106 + cotter (fiche 0022 ref18/20)"
+   },
+   "verified": true
+  },
+  "shock.mount_upper": {
+   "value": {
+    "thread": "M12x1.25",
+    "torque_Nm": 59.0,
+    "bolt": "90101-12498"
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/23"
+    ]
+   },
+   "verified": true
+  },
+  "shock.part": {
+   "value": "2KF-22210-00-33 (black), spring 2KF-22212-00-33 (black)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0022/ref01",
+     "fiche:2KF-EUR87-0022/ref13"
+    ]
+   },
+   "verified": true
+  },
+  "shock.rod_dia": {
+   "value": 16.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "key:shock.gas_pressure"
+    ],
+    "note": "damper rod of the YSS MZ456 replacement (16 mm); OEM 2KF rod not documented; used for the gas force in the sag balance"
+   },
+   "tol": 2.0,
+   "verified": false
+  },
+  "shock.spring.coil_od": {
+   "value": 95.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no source: 100 N/mm spring for a 50 mm body (typical 90-100)"
+   },
+   "tol": 8.0,
+   "verified": false
+  },
+  "shock.spring.free_length": {
+   "value": 253.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:rear_suspension/1"
+    ]
+   },
+   "verified": true
+  },
+  "shock.spring.installed_length": {
+   "value": 239.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "22/27",
+    "ptr": [
+     "sd:rear_suspension/6"
+    ],
+    "note": "SI exploded-view box (p.22/27): std 239, min 226.5, max 247.5; the spec table p.47 says 241.5 'fitting length'"
+   },
+   "verified": true,
+   "min": 226.5,
+   "max": 247.5
+  },
+  "shock.spring.rate": {
+   "value": 100.0,
+   "unit": "N/mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:rear_suspension/3"
+    ]
+   },
+   "verified": true
+  },
+  "shock.static_force": {
+   "value": 1537.0,
+   "unit": "N",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:linkage.est.rear_load_share",
+     "key:linkage.est.unsprung_rear",
+     "key:linkage.leverage_curve",
+     "key:vehicle.mass_wet"
+    ],
+    "note": "rear sprung weight x initial leverage 3.20; compare preload 1450 N + gas 302 N"
+   },
+   "verified": false,
+   "formula": "(m_wet*share - m_unsprung)*g*LEV0"
+  },
+  "shock.static_sag": {
+   "value": 0.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "key:chassis.shock.length_rest"
+    ],
+    "note": "static (unladen) compression at the shock from the force balance in chassis.shock.length_rest"
+   },
+   "tol": 5.0,
+   "verified": false,
+   "formula": "max(0, (F_static - F_preload - F_gas)/k)"
+  },
+  "shock.stroke": {
+   "value": 82.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:rear_suspension/0"
+    ]
+   },
+   "tol": 1.0,
+   "verified": true
+  }
+ }
+}

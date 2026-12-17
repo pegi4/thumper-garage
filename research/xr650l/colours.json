@@ -1,0 +1,617 @@
+{
+ "bike": "Honda XR650L",
+ "colourCodes": [
+  {
+   "code": "NH138",
+   "name": "Shasta White",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/COLOR1.html",
+    "note": "Honda colour table XR650L 93-99 (fiche/cms98_COLOR1..7)"
+   },
+   "hexApprox": null
+  },
+  {
+   "code": "R134",
+   "name": "Fighting Red",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/COLOR6.html",
+    "note": "Honda colour table XR650L 00-06 (fiche/cms98_COLOR8, COLOR1..6)"
+   },
+   "hexApprox": null
+  },
+  {
+   "code": "NH196",
+   "name": "Ross White",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://web.archive.org/web/2023/https://www.partzilla.com/catalog/honda/motorcycle/2021/xr650l-a-xr650l/side-cover",
+    "note": "partzilla description \"COVER SET, R. SIDE *NH196* (WOL)(ROSS WHITE)\""
+   },
+   "hexApprox": null
+  },
+  {
+   "code": "NH146M",
+   "name": "Accurate Silver Metallic",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://web.archive.org/web/2023/https://www.partzilla.com/catalog/honda/motorcycle/2009/xr650l-a-xr650l/rear-fender",
+    "note": "partzilla description \"PIPE, RR. FENDER *NH146M* (ACCURATE SILVER METALLIC)\""
+   },
+   "hexApprox": null
+  },
+  {
+   "code": "NH1",
+   "name": "Black",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://web.archive.org/web/2023/https://www.partzilla.com/catalog/honda/motorcycle/2009/xr650l-a-xr650l/fuel-tank",
+    "note": "partzilla description \"PANEL, R. SHROUD (INNER) *NH1* (BLACK)\""
+   },
+   "hexApprox": null
+  },
+  {
+   "code": "NH333",
+   "name": null,
+   "note": "frame colour 1993-1999 (FRAME BODY*NH333*); colour name not given in any source obtained",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2029.html",
+    "note": "1998 listing"
+   }
+  },
+  {
+   "code": "NH157R",
+   "name": null,
+   "note": "inner shroud panels 1993-1999; name not given",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2014.html",
+    "note": "1998 listing"
+   }
+  },
+  {
+   "code": "NH106",
+   "name": null,
+   "note": "exhaust pipe protector (heat shield) all years 1993-2006; name not given (probably black)",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2018.html",
+    "note": "PROTECTOR,*NH106*"
+   }
+  },
+  {
+   "code": "Atomic red",
+   "name": "Atomic Red",
+   "note": "stripe colour on 1998 fuel-tank (shroud) mark, position B",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%203305.html",
+    "note": "fiche/cms98_F3305_mark-98-chart.gif"
+   }
+  }
+ ],
+ "byYear": [
+  {
+   "years": "1993-1999",
+   "modelCodes": "XR650LP(93) R S T V W X(99)",
+   "baseColour": "NH138 Shasta White",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/",
+    "note": "colour tables COLOR1-7 of Honda catalogue 6771: base colour NH138 Shasta White every year 93-99"
+   }
+  },
+  {
+   "years": "2000-2006",
+   "modelCodes": "XR650LY(00), 1,2,3,4,5,6",
+   "baseColour": "R134 Fighting Red",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/",
+    "note": "colour tables: cms98 COLOR8 ('00) and 2006 catalogue COLOR1-6 ('01-'06) all R134 Fighting Red"
+   }
+  },
+  {
+   "years": "2007",
+   "baseColour": null,
+   "note": "no source obtained for 2007"
+  },
+  {
+   "years": "2008-2021",
+   "baseColour": "Red (press); R134 Fighting Red shrouds confirmed 2009 (partzilla), bike-parts-honda.ca lists 2020 XR650LL colour R134",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/powersports/releases/",
+    "note": "Honda press spec sheets 2008/2012/2017/2020/2021: \"Color: Red\" (text/hondanews-*.txt); 2009 partzilla fuel-tank page"
+   }
+  },
+  {
+   "years": "2022-2023",
+   "baseColour": null,
+   "note": "model code XR650L2 from 2022 (partzilla archive URLs xr650l2-a); colour not captured"
+  },
+  {
+   "years": "2024",
+   "baseColour": "White (press sheet); Honda colour code not obtained",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/powersports/releases/",
+    "note": "2024 Honda XR650L specifications: \"Color: White\" (text/hondanews-2024-honda-xr650l-specifications.txt)"
+   }
+  }
+ ],
+ "partColours": [
+  {
+   "part": "Shroud R/L (tank side panels)",
+   "partNo": "19030/19040-MY6-700-ZA",
+   "colour": "NH138 Shasta White",
+   "years": "1998",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2014.html",
+    "note": "1998 (W) listing, Honda catalogue 1993-2000"
+   },
+   "notes": null
+  },
+  {
+   "part": "Shroud R/L",
+   "partNo": "19030/19040-MY6-700-ZB",
+   "colour": "R134 Fighting Red",
+   "years": "2001-2006, 2009",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2014.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": "2009 confirmed on partzilla archive"
+  },
+  {
+   "part": "Inner shroud panel R/L",
+   "partNo": "19050/19060/19065-MY6-xxx-ZA",
+   "colour": "NH157R (name n/a)",
+   "years": "1998",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2014.html",
+    "note": "1998 (W) listing, Honda catalogue 1993-2000"
+   },
+   "notes": null
+  },
+  {
+   "part": "Inner shroud panel R/L",
+   "partNo": "19050/19060-MY6-700-ZB, 19065-MY6-690-ZB",
+   "colour": "NH1 Black",
+   "years": "2006, 2009",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2014.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": null
+  },
+  {
+   "part": "Front fender",
+   "partNo": "61105-MY6-770-ZA",
+   "colour": "NH138 Shasta White",
+   "years": "1998",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2007.html",
+    "note": "1998 (W) listing, Honda catalogue 1993-2000"
+   },
+   "notes": null
+  },
+  {
+   "part": "Front fender",
+   "partNo": "61105-MY6-770-ZB",
+   "colour": "R134 Fighting Red",
+   "years": "2006",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2007.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": null
+  },
+  {
+   "part": "Rear fender",
+   "partNo": "80100-KV6-000-ZA",
+   "colour": "NH138 Shasta White",
+   "years": "1998",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2024.html",
+    "note": "1998 (W) listing, Honda catalogue 1993-2000"
+   },
+   "notes": null
+  },
+  {
+   "part": "Rear fender",
+   "partNo": "80100-KV6-000-ZD",
+   "colour": "colour not named in 2006 listing (suffix ZD)",
+   "years": "2006",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2024.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": null
+  },
+  {
+   "part": "Rear fender",
+   "partNo": "80100-KV6-000-ZE",
+   "colour": "NH196 Ross White",
+   "years": "2009",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://web.archive.org/web/2023/https://www.partzilla.com/catalog/honda/motorcycle/2009/xr650l-a-xr650l/rear-fender",
+    "note": "partzilla archive"
+   },
+   "notes": null
+  },
+  {
+   "part": "Rear fender pipe (sub-frame loop)",
+   "partNo": "80110-MY6-670-ZA",
+   "colour": "NH138 Shasta White",
+   "years": "1998",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2024.html",
+    "note": "1998 (W) listing, Honda catalogue 1993-2000"
+   },
+   "notes": null
+  },
+  {
+   "part": "Rear fender pipe",
+   "partNo": "80110-MY6-670-ZB",
+   "colour": "NH146M Accurate Silver Metallic",
+   "years": "2006, 2009",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2024.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": null
+  },
+  {
+   "part": "Side cover R/L (with graphics, \"SET ILLUST\")",
+   "partNo": "83520/83620-MY6-920-ZA",
+   "colour": "NH138 Shasta White",
+   "years": "1998",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2016.html",
+    "note": "1998 (W) listing, Honda catalogue 1993-2000"
+   },
+   "notes": null
+  },
+  {
+   "part": "Side cover R/L",
+   "partNo": "83520/83620-MY6-920-ZB",
+   "colour": "NH196 Ross White",
+   "years": "2006, 2009, 2015, 2021",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2016.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": "partzilla 2009/2015/2021 confirm; R cover listed (WOL) without label, L cover (WL) with label"
+  },
+  {
+   "part": "Knuckle (hand) guards",
+   "partNo": "53185-MK5-000 / 53180-KF0-770 ZA/ZB",
+   "colour": "NH138 Shasta White",
+   "years": "1998",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2003.html",
+    "note": "L guard in F03, R guard in F04 (1998 listing)"
+   },
+   "notes": null
+  },
+  {
+   "part": "Knuckle (hand) guards",
+   "partNo": "53185-MK5-000-ZB / 53180-KF0-770-ZD",
+   "colour": "R134 Fighting Red",
+   "years": "2006",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2003.html",
+    "note": "L guard F03 *R-134*, R guard F04 *R-134* (2006 listing)"
+   },
+   "notes": null
+  },
+  {
+   "part": "Front visor / headlight number plate (SET ILLUST)",
+   "partNo": "87125-MY6-880-ZA",
+   "colour": "NH138 Shasta White",
+   "years": "1998",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2001.html",
+    "note": "1998 (W) listing, Honda catalogue 1993-2000"
+   },
+   "notes": null
+  },
+  {
+   "part": "Front visor (SET ILLUST)",
+   "partNo": "87125-MY6-A20-ZA",
+   "colour": "R134 Fighting Red",
+   "years": "2006",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2001.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": null
+  },
+  {
+   "part": "Frame body",
+   "partNo": "50100-MY6-690/700-ZA",
+   "colour": "NH333 (name n/a)",
+   "years": "1998",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2029.html",
+    "note": "1998 (W) listing, Honda catalogue 1993-2000"
+   },
+   "notes": null
+  },
+  {
+   "part": "Frame body (49-state)",
+   "partNo": "50100-MY6-A00-ZA",
+   "colour": "NH146M Accurate Silver Metallic",
+   "years": "2006",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2029.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": "California frame 50100-MY6-L00-ZA same suffix"
+  },
+  {
+   "part": "Skid pipe (frame under-loop)",
+   "partNo": "50360-MY6-670-ZA",
+   "colour": "NH138 Shasta White",
+   "years": "1998",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2029.html",
+    "note": "1998 (W) listing, Honda catalogue 1993-2000"
+   },
+   "notes": null
+  },
+  {
+   "part": "Skid pipe",
+   "partNo": "50360-MY6-670-ZB",
+   "colour": "NH146M Accurate Silver Metallic",
+   "years": "2006",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2029.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": null
+  },
+  {
+   "part": "Handlebar",
+   "partNo": "53100-MY6-A40-ZA",
+   "colour": "NH146M Accurate Silver Metallic",
+   "years": "2006",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2005.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": null
+  },
+  {
+   "part": "Rear turn signal stays R/L",
+   "partNo": "33605/33606-MY6-670-ZA",
+   "colour": "NH138 Shasta White",
+   "years": "1998",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/F%20%2025.html",
+    "note": "1998 (W) listing, Honda catalogue 1993-2000"
+   },
+   "notes": null
+  },
+  {
+   "part": "Rear turn signal stays R/L",
+   "partNo": "33605/33606-MY6-670-ZB",
+   "colour": "NH146M Accurate Silver Metallic",
+   "years": "2006",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2025.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": null
+  },
+  {
+   "part": "Front fork boots",
+   "partNo": "51611-MN1-671-ZD",
+   "colour": "NH1 Black",
+   "years": "1998-2006",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2008.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": "superseded by 51611-MN1-672-ZD"
+  },
+  {
+   "part": "Exhaust pipe protector (heat shield)",
+   "partNo": "18325-MY6-670-ZA",
+   "colour": "NH106 (name n/a)",
+   "years": "1993-2006",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2018.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": null
+  },
+  {
+   "part": "Seat",
+   "partNo": "77200-MY6-A20-ZA",
+   "colour": "*TYPE1* (black cover - colour not named in source)",
+   "years": "2006",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2015.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": null
+  },
+  {
+   "part": "Fuel tank (natural plastic with marks, \"TANK SET (WL)\")",
+   "partNo": "17520-MY6-A60-ZA (2006), 17520-MY6-A90-ZB (2009 TYPE1)",
+   "colour": "not stated",
+   "years": "2006/2009",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2014.html",
+    "note": "2006 (6) listing, Honda catalogue 2001-2006"
+   },
+   "notes": null
+  }
+ ],
+ "decalsAndEmblems": [
+  {
+   "name": "MARK, R. FUEL TANK",
+   "partNo": {
+    "1993": "87123-MY6-670-ZA",
+    "1998": "87123-MY6-920-ZA (TYPE1)",
+    "2006": "87123-MY6-A60-ZA"
+   },
+   "location": "right shroud (\"XR 650L\" logo graphic; MARKS diagram refs 5-14 show the year variants)",
+   "colours": {
+    "1998": "on Shasta White: position A Black, position B Atomic Red"
+   },
+   "diagram": "fiche/F_33_MARKS.gif",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2033.html",
+    "note": "MARKS F33; colour chart fiche/cms98_F3305_mark-98-chart.gif"
+   }
+  },
+  {
+   "name": "MARK, L. FUEL TANK",
+   "partNo": {
+    "1993": "87124-MY6-670-ZA",
+    "1998": "87124-MY6-920-ZA (TYPE1)",
+    "2006": "87124-MY6-A60-ZA"
+   },
+   "location": "left shroud",
+   "colours": {
+    "1998": "Black / Atomic Red on white"
+   },
+   "diagram": "fiche/F_33_MARKS.gif",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2033.html",
+    "note": ""
+   }
+  },
+  {
+   "name": "SHEET, FR. VISOR",
+   "partNo": {
+    "2006": "87122-MY6-A20"
+   },
+   "location": "front number plate/visor, \"HONDA\" lettering (MARKS ref 1)",
+   "colours": null,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2033.html",
+    "note": ""
+   }
+  },
+  {
+   "name": "MARKS ref 2/3 \"HONDA 650L\" shroud graphic (early style)",
+   "partNo": null,
+   "location": "shrouds; early years per diagram",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2033.html",
+    "note": "refs not listed for 2006"
+   }
+  },
+  {
+   "name": "LABEL, AIR/C CASE",
+   "partNo": {
+    "2006": "87507-MY6-670"
+   },
+   "location": "air-cleaner case/side (MARKS ref 4)",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2033.html",
+    "note": ""
+   }
+  },
+  {
+   "name": "MARK, WING (Honda wing emblem)",
+   "partNo": {
+    "2006": "87122-KW3-770"
+   },
+   "location": "handlebar/top-bridge area (assembly F05)",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2005.html",
+    "note": ""
+   }
+  },
+  {
+   "name": "SET ILLUST side covers (side panel graphics included)",
+   "partNo": {
+    "1998": "83520/83620-MY6-920-ZA",
+    "2006-2021": "83520/83620-MY6-920-ZB"
+   },
+   "location": "side covers under seat",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2016.html",
+    "note": ""
+   }
+  },
+  {
+   "name": "LABEL, COLOR",
+   "partNo": {
+    "1993": "87565-MY6-670-ZA",
+    "2006": "87565-MY6-A60-ZA"
+   },
+   "location": "colour label (frame)",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2032.html",
+    "note": ""
+   }
+  },
+  {
+   "name": "Caution/info labels",
+   "partNo": {
+    "2006": "38215-MY6-671 fuse, 87505-MY6-A40 tire, 87507-MY6-A40 drive chain, 87508-KCN-300 chain adj, 87512-MCR-A20 loading, 87515-MY6-770-ZA engine oil caution, 87560-MZ0-670 drive, 87579-MY6-670 brake cap"
+   },
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2032.html",
+    "note": "LABELS F32"
+   }
+  }
+ ],
+ "colourTables": {
+  "1993": "parts.json assembly COLOR1-1993 (fiche/cms98_COLOR1_color-table-xr650l-93.gif)",
+  "1994-2000": "fiche/cms98_COLOR2..8_*.gif",
+  "2001-2006": "fiche/COLOR1..6_COLOR-TABLE-XR650L-0x.gif; 2006 transcribed in parts.json assembly COLOR6"
+ },
+ "gaps": [
+  "Rim colour: not given in parts book (RIM,FRONT 44701-MY6-671 / RIM,REAR 42701-MY6-671 have no colour code) - commonly natural/silver aluminium, unverified",
+  "Hub, engine cases, cylinder fin colours: not colour-coded in parts book",
+  "2007 and 2022-2023 colours; 2024 white colour code (NH-xxx) not obtained",
+  "Exact names for NH333, NH157R, NH106",
+  "Tank (shroud) mark artwork/colours for years other than 1998; 2006+ stripe colours"
+ ]
+}

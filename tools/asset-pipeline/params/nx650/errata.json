@@ -1,0 +1,80 @@
+{
+ "_stage0_1": {
+  "bike": "nx650",
+  "E3": {
+   "status": "resolved (lead decision)",
+   "decision": "Target = 1990-91 EU white/blue (1991 M England catalogue and studio photo). Use MW2 parts where they differ from 1988: tank 17510-MN9-872 (13 L per the (c) 1990 OM; merge-nx650), seat 77200-MW2-000ZD, swingarm 52100-MW2-780, cowls 64200/64210-MW2-000ZF, disc cover 45320-MW2-000ZD, master cyl 45500-MW2-006ZB, front caliper 45100-MW2-781, mufflers 18310/18410-MW2-780, rear sprocket 41200-MW2-780 (47T), chain set 405A3-MW2-781 (110 links), harness 32100-MW2-900. Geometry: WB 1442 + final 3.133 + 5th 0.800 (the 1991-on drivetrain, printed in the (c) 1993 OM; see NEW-NX4), trail 115, L 2185, H 1220 and tank 13 L ((c) 1990 OM). Tell the specs owner: src/data/specs.js variant text '1988-89 European model in white/blue' should read 1990-91 (not edited here)."
+  },
+  "C10": {
+   "status": "values chosen per target year",
+   "tank": "13 L ((c) 1990 OM; 1990-91 tank 17510-MN9-872) - 16 L (1993 OM, 1992+ tank 17520-MY2-620) kept as alt (merge-nx650)",
+   "seat": "870 (SM 88-89, only OEM figure) with tol 20 mm because the MW2 seat may sit higher; photo ~920 is camera elevation",
+   "fork_od": "41, aftermarket-spec, verified (All Balls 41x54 + SKF 41S seal kits; merge-nx650)",
+   "sprockets": "15/47 + 110 links (1991) - 15/45 + 108 (1988-90) kept as alt"
+  },
+  "C11": {
+   "status": "values chosen",
+   "rule": "SM 1-5/1-6 summary torque table preferred; alternatives recorded in `alt`",
+   "head_bolt": "36 (alt 30)",
+   "disc_bolt": "38 (alt 15)",
+   "handlebar_holder": "26 (alt 24)",
+   "upper_fork_pinch": "28 (alt 24)",
+   "caliper_bracket": "27 (alt 25/28)"
+  },
+  "C1-C9, C12": "do not touch the NX650",
+  "E1, E2, E4, E5": "do not touch the NX650",
+  "NEW-NX1": {
+   "status": "fixed in params",
+   "issue": "dimensions.json brake.front.disc.hole_pcd 203.7 (118x166 rectangle) is geometrically impossible: holes at r=101.8 fall inside the 144-256 mm friction ring of a one-piece disc",
+   "decision": "4 holes on PCD 166 (NG 'B' = Stopp 'bolt offset 166'); A=118 is the adjacent-hole chord 166*sin45 = 117.4",
+   "key": "brake.front.disc.bolt_pcd"
+  },
+  "NEW-NX2": {
+   "status": "fixed in params",
+   "issue": "MODELING-SHEET countershaft EST x=0.585 implies a 587 mm sprocket centre distance; 110-link chain on 15/47 needs ~622 mm (108 on 15/45 needs ~614)",
+   "decision": "countershaft x derived from chain length (0.617), y EST 0.40",
+   "key": "drive.countershaft"
+  },
+  "NEW-NX3": {
+   "status": "noted",
+   "issue": "bike-model.js comment says crank 0 = TDC compression, but its default timing numbers (ivo -10, ivc 220, evo 500, evc 730) put 0 at overlap TDC (start of intake)",
+   "decision": "engine.timing.*_cdeg follow the numbers, not the comment"
+  },
+  "NEW-NX4": {
+   "status": "decided (merge-nx650, 2026-12-16)",
+   "issue": "FOLLOWUP: the 'EU OM c.1991' is the (c) 1993 edition (16 L / WB 1442 / H 1223 / final 3.133 / 5th 0.800); the (c) 1990 OM 00X37-MW2-9000 prints 13.0 L / 1435 / 1220 / 3.0000 / 0.8400. The task brief proposed 1435 + 3.000 for the 1990-91 target",
+   "evidence": "1991 M England fiche: new sprocket 41200-MW2-780 + chain set 405A3-MW2-781 (1991-92; JT s621 1991-94 = 47T/110), new countershaft gears 23451/23491-MW2-780 (1991-99), swingarm 52100-MW2-780 (1991 only), but tank 17510-MN9-872 shared with 1990 (16 L tank 17520-MY2-620 from 1992). Chain equation: 15/47/110 vs 15/45/108 moves the axle back 7.36 mm = 1442 - 1435 (7)",
+   "decision": "target 1991 M keeps WB 1442, final 3.133 (47/15, 110 links), 5th 0.800 (all verified:false, inferred from the fiche) and takes tank 13.0 L, height 1220 from the 1990 OM. 1435 / 3.000 / 0.840 are recorded as 'alt' for 1990 L. Photo scale (PHOTO91, 1442 mm / 428 px) unchanged; a 1990 vs 1991 photo comparison cannot resolve 7 mm (0.5%, below the photo precision)",
+   "keys": [
+    "vehicle.wheelbase",
+    "vehicle.height",
+    "fuel.tank.capacity",
+    "drive.final.ratio",
+    "engine.gear5.ratio",
+    "vehicle.wet_mass_target"
+   ]
+  },
+  "NEW-NX5": {
+   "status": "fixed in params (merge-nx650)",
+   "issue": "shock mounts were placed for an assumed ~0.35 m; RD02 shock is 345 free (owner-measured) / 341.5-345 aftermarket, stroke 57.5 (Ohlins HO837); 195 mm wheel travel must come out of that stroke",
+   "decision": "shock eyes and Pro-Link points re-placed by a kinematic fit (see shock_linkage.json linkage.fit): arm triangle = owner 90/72/42, top-out at 345, full bump at 345-57.5, unladen static sag 20 mm EST; S2/S3 checks in validate_params.py"
+  },
+  "NEW-NX6": {
+   "status": "open",
+   "issue": "rear disc: EBC MD6013D 'bolt hole spacing 125 mm' + 10.5 mm holes vs OEM BOLT,DISK 6X20 (90105-KS6-700, 1988-91)",
+   "decision": "PCD 125 (diagonal reading; the chord reading is geometrically impossible); hole size left at the EBC 10.5 with a conflict flag"
+  },
+  "NX-RIM-F": {
+   "status": "decided",
+   "issue": "front rim 1.85x21 (ABE E 851 via Pirelli 16028) vs 1.60x21 (Kineo, enduroshop.de)",
+   "decision": "1.85 (homologation data); 1.60 recorded as alt"
+  },
+  "layout.side": {
+   "chain": "L",
+   "disc_front": "L",
+   "disc_rear": "R",
+   "exhaust": "LR (twin)",
+   "agrees_with": "ARCHITECTURE.md (chain/sprockets -Z)"
+  }
+ }
+}

@@ -1,0 +1,514 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "brakes",
+ "title": "Discs, calipers, master cylinders (steps 2-3)",
+ "fiche": "F-4-1, F-9-1, F-10, F-11, F-12, F-13",
+ "count": 29,
+ "params": {
+  "brake.front.disc.od": {
+   "value": 240,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN-2004-SPEC",
+    "entry": "dimensions.json#front.brake.disc_od",
+    "note": "American Honda spec \"240 mm disc\" (brochure rounding)"
+   },
+   "tol": 0.5,
+   "verified": true
+  },
+  "brake.front.disc.bolts": {
+   "value": 4,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#front.brake.disc_bolts",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "BOLT 6 x 17, qty 4"
+   },
+   "verified": false,
+   "partNo": "90105-KAE-870"
+  },
+  "brake.front.disc.bolt_size": {
+   "value": "M6 x 17",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#front.brake.disc_bolts",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel"
+   },
+   "verified": false,
+   "note": "SM torque table: disc bolt 20 N.m"
+  },
+  "brake.rear.disc.od": {
+   "value": 240,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN-2004-SPEC",
+    "entry": "dimensions.json#rear.brake.disc_od",
+    "note": "American Honda spec \"240 mm disc\" (brochure rounding)"
+   },
+   "tol": 0.5,
+   "verified": true
+  },
+  "brake.rear.disc.bolts": {
+   "value": 4,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.brake.disc_bolts",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel",
+    "note": "BOLT 6 x 17, qty 4"
+   },
+   "verified": false,
+   "partNo": "90105-KAE-870"
+  },
+  "brake.rear.disc.bolt_size": {
+   "value": "M6 x 17",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.brake.disc_bolts",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel"
+   },
+   "verified": false,
+   "note": "SM torque table: disc bolt 20 N.m"
+  },
+  "brake.front.disc.thk": {
+   "value": 3.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#front.brake.disc_thickness_ed",
+    "page": "1-11"
+   },
+   "verified": true,
+   "min": 2.8,
+   "max": 3.2,
+   "limit": 2.5,
+   "appliesTo": "ED/DK (US assumed the same disc); U type 3.3-3.7 / limit 3.0",
+   "alt": [
+    {
+     "value": 3.5,
+     "min": 3.3,
+     "max": 3.7,
+     "limit": 3.0,
+     "appliesTo": "U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#front.brake.disc_thickness_u",
+      "page": "1-11"
+     }
+    }
+   ]
+  },
+  "brake.rear.disc.thk": {
+   "value": 4.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#rear.brake.disc_thickness_ed",
+    "page": "1-11"
+   },
+   "verified": true,
+   "min": 3.8,
+   "max": 4.2,
+   "limit": 3.5,
+   "appliesTo": "ED/DK (US assumed the same disc); U type 4.3-4.7 / limit 4.0",
+   "alt": [
+    {
+     "value": 4.5,
+     "min": 4.3,
+     "max": 4.7,
+     "limit": 4.0,
+     "appliesTo": "U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#rear.brake.disc_thickness_u",
+      "page": "1-11"
+     }
+    }
+   ]
+  },
+  "brake.front.disc.id": {
+   "value": 118.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "STOPP-DBFSXR284",
+    "entry": "followup.json#front.brake.disc_id",
+    "verdict": "confirmed",
+    "quote": "Stopp 'Inner Clearance 118mm'; EBC 'Inner diameter: 118.2 mm'"
+   },
+   "tol": 0.5,
+   "verified": true,
+   "supersedes": {
+    "old": 100.0,
+    "tag": "estimated",
+    "tol": 20.0
+   },
+   "alt": [
+    {
+     "value": 118.2,
+     "source": {
+      "doc": "EBC-MD6001D",
+      "entry": "followup.json#front.brake.disc_id"
+     }
+    },
+    {
+     "value": 118.0,
+     "source": {
+      "doc": "EBC-MD6001D",
+      "entry": "followup.json#front.brake.disc_id"
+     },
+     "note": "TRW MST300"
+    }
+   ]
+  },
+  "brake.front.disc.bolt_pcd": {
+   "value": 134.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "STOPP-DBFSXR284",
+    "entry": "followup.json#front.brake.disc_pcd",
+    "verdict": "confirmed",
+    "quote": "Stopp 'Bolt Centre 134mm'; EBC 'Bolt hole spacing 134'"
+   },
+   "tol": 0.5,
+   "verified": true,
+   "supersedes": {
+    "old": 116.0,
+    "tag": "estimated",
+    "tol": 15.0
+   },
+   "alt": [
+    {
+     "value": 134.0,
+     "source": {
+      "doc": "EBC-MD6001D",
+      "entry": "followup.json#front.brake.disc_pcd"
+     }
+    }
+   ]
+  },
+  "brake.front.disc.bolt_hole": {
+   "value": 6.5,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "EBC-MD6001D",
+    "entry": "followup.json#front.brake.disc_hole",
+    "verdict": "confirmed",
+    "quote": "Bolt hole diameter: 6.5 mm"
+   },
+   "tol": 0.1,
+   "verified": true,
+   "note": "Stopp 'Bolt Diameter 6mm' is the bolt (M6), not the hole. 4 holes for the OEM 6 x 17 disc bolts."
+  },
+  "brake.rear.disc.id": {
+   "value": 105.2,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "EBC-MD6181D",
+    "entry": "followup.json#rear.brake.disc_id",
+    "verdict": "confirmed (rear position inferred)",
+    "quote": "Inner diameter: 105.2 mm"
+   },
+   "tol": 0.5,
+   "verified": false,
+   "note": "Listing gives no position; rear inferred because the XR650R front disc is the 134-PCD family shared with XR250R/400R and MD6181 fits the XR650R only. Thickness 4 mm matches OEM ED/DK 3.8-4.2.  Rear position INFERRED (EBC gives none; MD6181 fits the XR650R only).",
+   "supersedes": {
+    "old": 100.0,
+    "tag": "estimated",
+    "tol": 20.0
+   }
+  },
+  "brake.rear.disc.bolt_pcd": {
+   "value": 125.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "EBC-MD6181D",
+    "entry": "followup.json#rear.brake.disc_pcd",
+    "verdict": "confirmed (rear position inferred)",
+    "quote": "bolt hole spacing is 125 mm"
+   },
+   "tol": 0.5,
+   "verified": false,
+   "note": " Rear position INFERRED (EBC gives none; MD6181 fits the XR650R only).",
+   "supersedes": {
+    "old": 116.0,
+    "tag": "estimated",
+    "tol": 15.0
+   }
+  },
+  "brake.rear.disc.bolt_hole": {
+   "value": 6.5,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "EBC-MD6181D",
+    "entry": "followup.json#rear.brake.disc_hole",
+    "verdict": "confirmed (rear position inferred)",
+    "quote": "Bolt hole diameter of 6.5 mm"
+   },
+   "tol": 0.1,
+   "verified": false,
+   "note": "4 holes for the OEM 6 x 17 disc bolts. Rear position INFERRED (EBC gives none; MD6181 fits the XR650R only)."
+  },
+  "brake.front.caliper.piston_bore": {
+   "value": 27.025,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.hydraulic_brakes[6]",
+    "item": "Front caliper cylinder I.D. (x2 pistons)",
+    "page": "1-11"
+   },
+   "verified": true,
+   "min": 27.0,
+   "max": 27.05,
+   "limit": 27.06,
+   "pistons": 2
+  },
+  "brake.front.caliper.piston_od": {
+   "value": 26.925,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.hydraulic_brakes[7]",
+    "item": "Front caliper piston O.D.",
+    "page": "1-11",
+    "appliesTo": "ED, DK"
+   },
+   "verified": true,
+   "min": 26.9,
+   "max": 26.95,
+   "limit": 26.89,
+   "appliesTo": "ED/DK; U 26.935-26.968",
+   "alt": [
+    {
+     "min": 26.935,
+     "max": 26.968,
+     "limit": 26.91,
+     "appliesTo": "U",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "service-data.json#sections.hydraulic_brakes[8]",
+      "item": "Front caliper piston O.D.",
+      "page": "1-11",
+      "appliesTo": "U"
+     }
+    }
+   ]
+  },
+  "brake.front.caliper.pistons": {
+   "value": 2,
+   "unit": "pcs",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN-2004-SPEC",
+    "entry": "dimensions.json#front.brake.caliper"
+   },
+   "verified": false,
+   "note": "twin-piston (2 x 27 mm)"
+  },
+  "brake.rear.caliper.piston_bore": {
+   "value": 27.025,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.hydraulic_brakes[14]",
+    "item": "Rear caliper cylinder I.D.",
+    "page": "1-11"
+   },
+   "verified": true,
+   "min": 27.0,
+   "max": 27.05,
+   "limit": 27.06,
+   "pistons": 1
+  },
+  "brake.rear.caliper.piston_od": {
+   "value": 26.9515,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.hydraulic_brakes[15]",
+    "item": "Rear caliper piston O.D.",
+    "page": "1-11"
+   },
+   "verified": true,
+   "min": 26.935,
+   "max": 26.968,
+   "limit": 26.89
+  },
+  "brake.rear.caliper.pistons": {
+   "value": 1,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.frame_chassis[14]",
+    "item": "Rear brake",
+    "page": "1-4"
+   },
+   "verified": true
+  },
+  "brake.front.master.bore": {
+   "value": 12.7215,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.hydraulic_brakes[4]",
+    "item": "Front master cylinder I.D.",
+    "page": "1-11",
+    "note": "front master cylinder is the CR250R unit (PRESS 2006)"
+   },
+   "verified": true,
+   "min": 12.7,
+   "max": 12.743,
+   "limit": 12.76
+  },
+  "brake.front.master.piston_od": {
+   "value": 12.6705,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.hydraulic_brakes[5]",
+    "item": "Front master piston O.D.",
+    "page": "1-11"
+   },
+   "verified": true,
+   "min": 12.657,
+   "max": 12.684,
+   "limit": 12.64
+  },
+  "brake.rear.master.bore": {
+   "value": 12.7215,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.hydraulic_brakes[12]",
+    "item": "Rear master cylinder I.D.",
+    "page": "1-11"
+   },
+   "verified": true,
+   "min": 12.7,
+   "max": 12.743,
+   "limit": 12.76
+  },
+  "brake.rear.master.piston_od": {
+   "value": 12.6705,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.hydraulic_brakes[13]",
+    "item": "Rear master piston O.D.",
+    "page": "1-11"
+   },
+   "verified": true,
+   "min": 12.657,
+   "max": 12.684,
+   "limit": 12.64
+  },
+  "brake.front.disc.runout_limit": {
+   "value": 0.2,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.hydraulic_brakes[3]",
+    "item": "Front disc runout",
+    "page": "1-11"
+   },
+   "verified": true,
+   "limit": 0.2,
+   "valueIs": "service limit (no standard value printed)"
+  },
+  "brake.rear.disc.runout_limit": {
+   "value": 0.3,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.hydraulic_brakes[11]",
+    "item": "Rear disc runout",
+    "page": "1-11"
+   },
+   "verified": true,
+   "limit": 0.3,
+   "valueIs": "service limit (no standard value printed)"
+  },
+  "brake.fluid": {
+   "value": "DOT 4",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.hydraulic_brakes[0]",
+    "item": "Brake fluid",
+    "page": "1-11"
+   },
+   "verified": true
+  },
+  "brake.front.disc.z": {
+   "value": -0.062,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "EST",
+    "note": "front disc mid-plane, LEFT (layout E1). Inside the left fork leg: fork tube at z -0.105 (EST) minus slider and caliper body. Not published."
+   },
+   "tol": 0.015,
+   "verified": false
+  },
+  "brake.rear.disc.z": {
+   "value": 0.068,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "EST",
+    "note": "rear disc mid-plane, RIGHT (layout E1). Hub half-width + disc carrier. Not published."
+   },
+   "tol": 0.015,
+   "verified": false
+  }
+ },
+ "gaps": [
+  "disc drilling / slot pattern (ID, PCD, holes are aftermarket-spec; rear position inferred)",
+  "caliper bracket geometry and mount points",
+  "pad sizes (no EBC/aftermarket pad drawing collected)"
+ ]
+}

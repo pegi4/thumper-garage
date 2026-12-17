@@ -1,0 +1,6874 @@
+{
+ "bike": "Honda XR650R (RE01) 2000-2007",
+ "units_default": "mm",
+ "notes": [
+  "Primary source is the 2000 Honda service manual for ED (European direct sales), U (Australia) and DK/D (general export) types. US-type (no lights in early years? see OM) values from official Honda USA owner's manuals 2005-2007 and American Honda press releases.",
+  "'standard' = standard/new value, 'service_limit' = wear limit; 'value' used where only one spec is given.",
+  "OCR of the scan was checked against page images for sections 1-4..1-15 (pages/sm2000_p008..p019_specs-*.png)."
+ ],
+ "sources": [
+  {
+   "id": "SM-2000-ED",
+   "title": "Honda XR650R Service Manual (European/Australian/General-export edition; type codes ED, U, D(DK))",
+   "edition": "Date of issue February 2000, Honda Motor Co. Service Publication Office (scan by 'batboy' 2002, OCR 2019). Not the US 61MBN00 edition but same content structure; US-type differences noted where known.",
+   "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+   "file": "raw/cyclechaos-sm/Honda_XR650R_service_manual.pdf",
+   "pages": 325,
+   "page_note": "pdf_page = manual page + 4 in section 1 (1-1 = pdf 5); see text/sm2000-pagemap.tsv for all sections"
+  },
+  {
+   "id": "OM-2005",
+   "title": "2005 Honda XR650R Owner's Manual (31MBN650)",
+   "edition": "USA/Canada, 2004 print",
+   "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2005/2005_XR650R.pdf",
+   "file": "raw/honda-owners-om-2005/2005_XR650R.pdf",
+   "pages": 205
+  },
+  {
+   "id": "OM-2006",
+   "title": "2006 Honda XR650R Owner's Manual (31MBN660)",
+   "edition": "USA/Canada",
+   "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2006/2006_XR650R.pdf",
+   "file": "raw/honda-owners-om-2006/2006_XR650R.pdf",
+   "pages": 205
+  },
+  {
+   "id": "OM-2007",
+   "title": "2007 Honda XR650R Owner's Manual (31MBN670)",
+   "edition": "USA/Canada, 2006 print",
+   "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+   "file": "raw/honda-owners-om-2007/2007_XR650R.pdf",
+   "pages": 205,
+   "page_note": "page = printed page number in manual"
+  },
+  {
+   "id": "HN-2005-SPEC",
+   "title": "2005 Honda XR650R Specifications (American Honda press release)",
+   "url": "https://hondanews.com/en-US/releases/release-830e7f8b6c3ae5cc542e50004c34c3f1-2005-honda-xr650r-specifications",
+   "file": "raw/hondanews-press/2005-specs.html"
+  },
+  {
+   "id": "HN-2004-SPEC",
+   "title": "2004 Honda XR650R Specifications (American Honda press release)",
+   "url": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications",
+   "file": "raw/hondanews-press/2004-specs.html",
+   "note": "identical values to 2005"
+  },
+  {
+   "id": "FICHE-CMSNL-2004-ED",
+   "title": "Honda parts catalogue XR650R 2004 (4) European Direct Sales, as mirrored by CMSNL dealer fiche",
+   "url": "https://www.cmsnl.com/honda-xr650r-2004-4-european-direct-sales_model6946/partslist/",
+   "file": "fiche/xr650r-2004-ed/parts.json (+ .gif diagrams)"
+  },
+  {
+   "id": "WEB-OFFROAD-2000",
+   "title": "Off-Road.com '2000 Honda off-road motorcycles' launch article (quotes Honda press kit)",
+   "url": "https://off-road.com/dirtbike/2000-honda-offroad-motorcycles-22438.html",
+   "file": null,
+   "note": "page behind bot paywall (tollbit); value taken from search snippet only — low confidence"
+  }
+ ],
+ "sections": {
+  "general_dimensions": [
+   {
+    "item": "Overall length",
+    "value": 2255,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED/DK/U (SM 2000 edition)",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Overall width",
+    "value": 825,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Overall height",
+    "value": 1245,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Wheelbase",
+    "value": 1485,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED, DK types",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Wheelbase",
+    "value": 1490,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "U type (Australia)",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Seat height",
+    "value": 939,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Footpeg height",
+    "value": 411,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Ground clearance",
+    "value": 305,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Dry weight",
+    "value": 131,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED, DK",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Dry weight",
+    "value": 133,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Curb weight",
+    "value": 142,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED, DK",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Curb weight",
+    "value": 144,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Engine dry weight",
+    "value": 40.9,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Overall length",
+    "value": 2195,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2005",
+     "page": "160",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2005",
+    "verified": true,
+    "verifiedAgainst": "OM text p.160"
+   },
+   {
+    "item": "Overall width",
+    "value": 825,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2005",
+     "page": "160",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2005",
+    "verified": true,
+    "verifiedAgainst": "OM text p.160"
+   },
+   {
+    "item": "Overall height",
+    "value": 1240,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2005",
+     "page": "160",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2005",
+    "verified": true,
+    "verifiedAgainst": "OM text p.160"
+   },
+   {
+    "item": "Wheelbase",
+    "value": 1475,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2005",
+     "page": "160",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2005",
+    "verified": true,
+    "verifiedAgainst": "OM text p.160"
+   },
+   {
+    "item": "Overall length",
+    "value": 2195,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2006",
+     "page": "160",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2006",
+    "verified": true,
+    "verifiedAgainst": "OM text p.160"
+   },
+   {
+    "item": "Overall width",
+    "value": 825,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2006",
+     "page": "160",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2006",
+    "verified": true,
+    "verifiedAgainst": "OM text p.160"
+   },
+   {
+    "item": "Overall height",
+    "value": 1240,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2006",
+     "page": "160",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2006",
+    "verified": true,
+    "verifiedAgainst": "OM text p.160"
+   },
+   {
+    "item": "Wheelbase",
+    "value": 1475,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2006",
+     "page": "160",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2006",
+    "verified": true,
+    "verifiedAgainst": "OM text p.160"
+   },
+   {
+    "item": "Overall length",
+    "value": 2195,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "158",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2007",
+    "verified": true,
+    "verifiedAgainst": "OM text p.158"
+   },
+   {
+    "item": "Overall width",
+    "value": 825,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "158",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2007",
+    "verified": true,
+    "verifiedAgainst": "OM text p.158"
+   },
+   {
+    "item": "Overall height",
+    "value": 1240,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "158",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2007",
+    "verified": true,
+    "verifiedAgainst": "OM text p.158"
+   },
+   {
+    "item": "Wheelbase",
+    "value": 1475,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "158",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA/Canada 2007",
+    "verified": true,
+    "verifiedAgainst": "OM text p.158"
+   },
+   {
+    "item": "Dry weight",
+    "value": 125.5,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2005",
+     "page": "160",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA 2005-2006 (49-state); 127 kg California",
+    "verified": true,
+    "verifiedAgainst": "OM text p.160"
+   },
+   {
+    "item": "Wheelbase",
+    "value": 58.3,
+    "unit": "in",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN-2005-SPEC",
+     "page": "web",
+     "pdf_page": null
+    },
+    "nature": "oem-brochure",
+    "applies_to": "USA 2004/2005 press spec (=1481 mm derived)"
+   },
+   {
+    "item": "Seat height",
+    "value": 36.8,
+    "unit": "in",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN-2005-SPEC",
+     "page": "web",
+     "pdf_page": null
+    },
+    "nature": "oem-brochure",
+    "applies_to": "USA 2004/2005 press spec (=935 mm derived)"
+   },
+   {
+    "item": "Ground clearance",
+    "value": 12.0,
+    "unit": "in",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN-2005-SPEC",
+     "page": "web",
+     "pdf_page": null
+    },
+    "nature": "oem-brochure",
+    "applies_to": "USA 2004/2005 press spec (=305 mm)"
+   },
+   {
+    "item": "Dry weight",
+    "value": 277,
+    "unit": "lb",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN-2005-SPEC",
+     "page": "web",
+     "pdf_page": null
+    },
+    "nature": "oem-brochure",
+    "applies_to": "USA 2004/2005 press spec (=125.6 kg)"
+   }
+  ],
+  "frame_chassis": [
+   {
+    "item": "Frame type",
+    "value": "Semi-double cradle",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "note": "frame material not stated in SM; bolt-on sub-frame (sec 2-5); frame down tube is the engine-oil reservoir (oil strainer M27 + drain bolt M8 in down tube, torque table 1-14). See fiche F-25/F__2600 FRAME BODY drawing.",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Front suspension",
+    "value": "Telescopic fork (46 mm leading-axle Kayaba cartridge fork per US press release)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Front cushion stroke",
+    "value": 285,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Rear suspension",
+    "value": "Swingarm (Pro-Link)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Rear wheel travel",
+    "value": 307,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Rear wheel travel",
+    "value": 308,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "161",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA OM",
+    "verified": true,
+    "verifiedAgainst": "OM text p.161"
+   },
+   {
+    "item": "Rear damper",
+    "value": "Nitrogen gas filled damper with reserve tank",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Front tire size",
+    "value": "3.00-21 51P",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED/DK/U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Rear tire size",
+    "value": "4.50-18 70P",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED/DK/U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Tire brand (F/R)",
+    "value": "IRC TR8 / TR8",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED/DK/U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Front tire size",
+    "value": "80/100-21M/C 51M",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "161",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA 2005-2007",
+    "verified": true,
+    "verifiedAgainst": "OM text p.161"
+   },
+   {
+    "item": "Rear tire size",
+    "value": "110/100-18M/C 64M",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "161",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA 2005-2007",
+    "verified": true,
+    "verifiedAgainst": "OM text p.161"
+   },
+   {
+    "item": "Tire type",
+    "value": "bias-ply, tube type",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2005",
+     "page": "163",
+     "pdf_page": null
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Front brake",
+    "value": "Hydraulic single disc (240 mm disc, twin-piston caliper per US press)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Rear brake",
+    "value": "Hydraulic single disc (240 mm disc, single-piston caliper per US press)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Brake disc diameter front",
+    "value": 240,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN-2005-SPEC",
+     "page": "web",
+     "pdf_page": null
+    },
+    "nature": "oem-brochure"
+   },
+   {
+    "item": "Brake disc diameter rear",
+    "value": 240,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN-2005-SPEC",
+     "page": "web",
+     "pdf_page": null
+    },
+    "nature": "oem-brochure"
+   },
+   {
+    "item": "Fork tube (stanchion) diameter",
+    "value": 46,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN-2005-SPEC",
+     "page": "web",
+     "pdf_page": null
+    },
+    "nature": "oem-brochure"
+   },
+   {
+    "item": "Caster angle",
+    "value": "27°32'",
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED/DK/U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Trail length",
+    "value": 108,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED/DK/U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Caster angle",
+    "value": "27°47'",
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "161",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA 2005-2007",
+    "verified": true,
+    "verifiedAgainst": "OM text p.161"
+   },
+   {
+    "item": "Trail length",
+    "value": 111,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "161",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA 2005-2007",
+    "verified": true,
+    "verifiedAgainst": "OM text p.161"
+   },
+   {
+    "item": "Fuel tank capacity",
+    "value": 10.0,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Fuel tank reserve capacity",
+    "value": 4.5,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED/DK/U SM (as printed; US OM gives 2.0 L)",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Fuel tank reserve capacity",
+    "value": 2.0,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "158",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA 2005-2007",
+    "verified": true,
+    "verifiedAgainst": "OM text p.158"
+   },
+   {
+    "item": "Passenger capacity",
+    "value": "operator only",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "159",
+     "pdf_page": null
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Maximum weight capacity",
+    "value": 100,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "159",
+     "pdf_page": null
+    },
+    "nature": "oem-manual"
+   }
+  ],
+  "engine_general": [
+   {
+    "item": "Type",
+    "value": "Gasoline, liquid cooled 4-stroke SOHC (RFVC radial 4-valve)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Cylinder arrangement",
+    "value": "Single cylinder inclined 13° (from vertical)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Bore x stroke",
+    "value": "100.0 x 82.6",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Displacement",
+    "value": 649,
+    "unit": "cm3",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Compression ratio",
+    "value": "10.0:1",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Valve train",
+    "value": "4-valve, single chain driven SOHC",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Intake valve opens",
+    "value": "15° BTDC",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "note": "valve timing at 1 mm lift",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Intake valve closes",
+    "value": "45° ABDC",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Exhaust valve opens",
+    "value": "45° BBDC",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Exhaust valve closes",
+    "value": "15° ATDC",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Lubrication system",
+    "value": "Forced pressure and dry sump (oil tank in frame down tube)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Oil pump type",
+    "value": "Trochoid / double rotor",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Cooling",
+    "value": "Liquid cooled",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Air filtration",
+    "value": "Oiled polyurethane foam",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-4",
+     "pdf_page": 8
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-4"
+   },
+   {
+    "item": "Carburetor type",
+    "value": "Piston valve type (Keihin, 40 mm per US press release)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Throttle bore",
+    "value": 42,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "note": "US press release says 'Keihin 40mm piston-valve'",
+    "applies_to": "SM ED/DK/U as printed",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Carburetor bore",
+    "value": 40,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "HN-2005-SPEC",
+     "page": "web",
+     "pdf_page": null
+    },
+    "nature": "oem-brochure",
+    "applies_to": "USA press"
+   }
+  ],
+  "drive_train": [
+   {
+    "item": "Clutch system",
+    "value": "Multi-plate, wet",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Clutch operation",
+    "value": "Cable operated",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Transmission",
+    "value": "Constant mesh, 5-speed",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Primary reduction",
+    "value": "1.651 (71/43)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "note": "primary drive gear 43T, driven (clutch outer) 71T",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Gear ratio 1st",
+    "value": "3.083 (37/12)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "note": "tooth counts countershaft/mainshaft in parentheses",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Gear ratio 2nd",
+    "value": "2.125 (34/16)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "note": "tooth counts countershaft/mainshaft in parentheses",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Gear ratio 3rd",
+    "value": "1.666 (30/18)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "note": "tooth counts countershaft/mainshaft in parentheses",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Gear ratio 4th",
+    "value": "1.333 (28/21)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "note": "tooth counts countershaft/mainshaft in parentheses",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Gear ratio 5th",
+    "value": "1.115 (29/26)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "note": "tooth counts countershaft/mainshaft in parentheses",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Final reduction",
+    "value": "3.429 (48/14)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED, DK and USA",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Final reduction",
+    "value": "2.733 (41/15)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "applies_to": "U type (Australia)",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Gearshift pattern",
+    "value": "Left foot return, 1-N-2-3-4-5",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Drive chain size/links",
+    "value": "DID520VM or RK520KZO, 110 links",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED, DK",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Drive chain size/links",
+    "value": "DID520VM or RK520KZO, 108 links",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "applies_to": "U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Drive chain slack",
+    "value": "20-30",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Drive chain length at 41 pins/40 links",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 638,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "New drive chain length 41 pins",
+    "value": 635,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "161",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "OM text p.161"
+   },
+   {
+    "item": "Master link pin projection",
+    "value": "1.2-1.4",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "3-17",
+     "pdf_page": 57
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Master link staked diameter",
+    "value": "5.50-5.80",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "3-18",
+     "pdf_page": 58
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Chain slipper groove depth limit",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 8,
+    "source": {
+     "doc": "OM-2007",
+     "page": "125",
+     "pdf_page": null
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Chain roller min diameter",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 25,
+    "source": {
+     "doc": "OM-2007",
+     "page": "125",
+     "pdf_page": null
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Drive sprocket",
+    "value": "14T",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "160",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA",
+    "verified": true,
+    "verifiedAgainst": "OM text p.160"
+   },
+   {
+    "item": "Driven sprocket",
+    "value": "48T",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "160",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA",
+    "verified": true,
+    "verifiedAgainst": "OM text p.160"
+   }
+  ],
+  "electrical": [
+   {
+    "item": "Ignition system",
+    "value": "CDI (capacitive discharge)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   },
+   {
+    "item": "Spark plug standard",
+    "value": "NGK BKR7E-11 / DENSO K22PR-U11",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Spark plug optional",
+    "value": "NGK BKR8E-11 / DENSO K24PR-U11",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Spark plug gap",
+    "value": "1.00-1.10",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Ignition coil primary peak voltage",
+    "value": "100 V minimum",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Ignition pulse generator peak voltage",
+    "value": "0.7 V minimum",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Exciter coil peak voltage",
+    "value": "100 V minimum",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Ignition timing initial",
+    "value": "6° BTDC at 1,300 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Ignition timing full advance",
+    "value": "31° BTDC at 3,500 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "AC regulator regulated voltage",
+    "value": "13.5-14.5 V / 4,500 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Lighting coil resistance (20°C)",
+    "value": "0.1-1.0",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Regulator/rectifier regulated voltage",
+    "value": "13.7-15.3 V / 4,500 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "DC coil resistance (20°C)",
+    "value": "0.2-1.2",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Headlight bulb",
+    "value": "12V 35/35W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED/DK/U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Position light",
+    "value": "12V 5W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Tail/brake light",
+    "value": "12V 21/5W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED/DK/U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Turn signal light",
+    "value": "12V 21W x 4",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "applies_to": "DK/U (turn signals)",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Meter light",
+    "value": "12V 3.4W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Turn signal indicator (U type)",
+    "value": "12V 3.4W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "18-5",
+     "pdf_page": 317
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "High beam indicator (U type)",
+    "value": "12V 1.7W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "18-5",
+     "pdf_page": 317
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Wiring diagram part number (U type)",
+    "value": "0030Z-MBN-6500",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "18-5",
+     "pdf_page": 317
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Electrical components on U-type wiring diagram",
+    "value": "AC regulator, condenser, regulator/rectifier, alternator (lighting + DC coils), ignition pulse generator, ignition coil, ICM, front/rear brake light switches, engine stop switch, lighting/dimmer/horn/turn-signal switch, horn, turn signal relay, speedometer (meter light, turn & high-beam indicators), headlight 12V35/35W, brake/taillight 12V5/21W, 4 turn signals 12V21W. No battery.",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "18-5",
+     "pdf_page": 317
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Alternator output",
+    "value": "0.074 kW / 5,000 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "162",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA",
+    "verified": true,
+    "verifiedAgainst": "OM text p.162"
+   },
+   {
+    "item": "Headlight",
+    "value": "12V-35W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "162",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA",
+    "verified": true,
+    "verifiedAgainst": "OM text p.162"
+   },
+   {
+    "item": "Taillight",
+    "value": "12V-3.4W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "162",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA",
+    "verified": true,
+    "verifiedAgainst": "OM text p.162"
+   },
+   {
+    "item": "Battery",
+    "value": "none (no battery; AC lighting + DC circuit via regulator/rectifier and condenser on ED/DK/U per wiring diagram)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "18 (wiring)",
+     "pdf_page": 313
+    },
+    "nature": "oem-manual",
+    "note": "derived from wiring diagram: no battery shown; condenser fitted"
+   }
+  ],
+  "lubrication": [
+   {
+    "item": "Engine oil capacity at draining",
+    "value": 1.56,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Engine oil capacity at oil filter change",
+    "value": 1.6,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Engine oil capacity at disassembly",
+    "value": 2.0,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Recommended oil",
+    "value": "Honda 4-stroke, API SE/SF/SG (SM); SAE 10W-30 JASO MA (US OM 2007)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Oil pump rotor A,B body clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.15-0.22",
+    "service_limit": 0.35,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Oil pump rotor tip clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.15",
+    "service_limit": 0.2,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Oil pump rotor side clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.03-0.08",
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   }
+  ],
+  "fuel_system": [
+   {
+    "item": "Carburetor identification number",
+    "value": "PE78C",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED, DK",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Carburetor identification number",
+    "value": "PE78D",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "applies_to": "U (Australia)",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Main jet",
+    "value": "#175",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED, DK",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Main jet",
+    "value": "#112",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "applies_to": "U (Australia, restricted)",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Slow jet",
+    "value": "#65",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Jet needle clip position",
+    "value": "3rd groove from top",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Pilot screw initial opening",
+    "value": "1 3/4 turns out",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "5-15",
+     "pdf_page": 91
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Pilot screw final opening (after idle-drop)",
+    "value": "3/4 turns out",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "5-15",
+     "pdf_page": 91
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Float level",
+    "value": 16.0,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Idle speed",
+    "value": "1,400 ± 100",
+    "unit": "rpm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Throttle grip free play",
+    "value": "2.0-6.0",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Carburetor insulator clamp gap",
+    "value": "12 ± 1",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   }
+  ],
+  "cooling": [
+   {
+    "item": "Coolant capacity radiator and engine",
+    "value": 1.52,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Coolant capacity reserve tank",
+    "value": 0.2,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Cooling system capacity (US OM)",
+    "value": 1.72,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "158",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "OM text p.158"
+   },
+   {
+    "item": "Radiator cap relief pressure",
+    "value": "108-137",
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Thermostat begin to open",
+    "value": "80-84",
+    "unit": "°C",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Thermostat fully open",
+    "value": 95,
+    "unit": "°C",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Thermostat valve lift",
+    "value": "8 minimum",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   },
+   {
+    "item": "Standard coolant concentration",
+    "value": "50% with soft water",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-6",
+     "pdf_page": 10
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-6"
+   }
+  ],
+  "cylinder_head_valves": [
+   {
+    "item": "Decompressor lever free play",
+    "value": "5.0-8.0",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Compression (decompressor applied)",
+    "value": "600 kPa at 400 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Compression (decompressor not applied, valve clearance at 1 mm)",
+    "value": "1,100 kPa at 400 rpm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Cylinder head warpage",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Valve clearance IN",
+    "value": "0.15 ± 0.02",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Valve clearance EX",
+    "value": "0.20 ± 0.02",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Valve stem O.D. IN",
+    "value": null,
+    "unit": "mm",
+    "standard": "6.575-6.590",
+    "service_limit": 6.56,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Valve stem O.D. EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "6.555-6.570",
+    "service_limit": 6.55,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Valve guide I.D. IN/EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "6.600-6.615",
+    "service_limit": 6.655,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Stem-to-guide clearance IN",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.010-0.040",
+    "service_limit": 0.12,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Stem-to-guide clearance EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.030-0.060",
+    "service_limit": 0.14,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Valve guide projection above cylinder head IN/EX",
+    "value": "16.3-16.5",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Valve seat width IN",
+    "value": null,
+    "unit": "mm",
+    "standard": "1.1-1.3",
+    "service_limit": 2.0,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Valve seat width EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "1.3-1.5",
+    "service_limit": 2.0,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Valve spring free length inner IN/EX",
+    "value": null,
+    "unit": "mm",
+    "standard": 44.0,
+    "service_limit": 43.0,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Valve spring free length outer IN/EX",
+    "value": null,
+    "unit": "mm",
+    "standard": 45.2,
+    "service_limit": 44.2,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Rocker arm I.D. IN/EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "14.000-14.018",
+    "service_limit": 14.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Rocker arm shaft O.D. IN/EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "13.966-13.984",
+    "service_limit": 13.91,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Rocker arm-to-shaft clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.016-0.052",
+    "service_limit": 0.14,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Cam lobe height IN",
+    "value": null,
+    "unit": "mm",
+    "standard": "41.158-41.398",
+    "service_limit": 41.0,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Cam lobe height EX",
+    "value": null,
+    "unit": "mm",
+    "standard": "41.196-41.436",
+    "service_limit": 41.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Camshaft runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.03,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-7",
+     "pdf_page": 11
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-7"
+   },
+   {
+    "item": "Valve seat cutter sizes (implies seat OD)",
+    "value": "IN seat 35 mm 45°, flat 35 mm 32°; EX seat 40 mm 45°, flat 42 mm 32°; interior 37.5 mm 60°",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-16",
+     "pdf_page": 20
+    },
+    "nature": "derived",
+    "note": "cutter diameters from Tools list; approximate seat/valve-head size"
+   },
+   {
+    "item": "Valve head diameter IN / EX",
+    "value": "37 / 32",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "WEB-OFFROAD-2000",
+     "page": "web",
+     "pdf_page": null
+    },
+    "nature": "estimated",
+    "note": "LOW CONFIDENCE: only from a web-search snippet of the 2000 US launch article on off-road.com (page itself behind bot paywall, not read). Consistent with seat-cutter sizes 35/40 mm in Tools list? EX cutter 40 > 32 so treat as unverified."
+   },
+   {
+    "item": "Cylinder stud bolt projection",
+    "value": "167 ± 1",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   }
+  ],
+  "cylinder_piston": [
+   {
+    "item": "Cylinder I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "100.000-100.015",
+    "service_limit": 100.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Cylinder taper",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Cylinder out of round",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Cylinder warpage",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Piston mark direction",
+    "value": "'IN' mark toward intake side",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Piston O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "99.96-99.99",
+    "service_limit": 99.86,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Piston O.D. measurement point",
+    "value": "20 mm from bottom of skirt",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Piston pin bore I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "23.002-23.008",
+    "service_limit": 23.03,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Piston pin O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "22.994-23.000",
+    "service_limit": 22.98,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Piston-to-pin clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.002-0.014",
+    "service_limit": 0.04,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Ring-to-groove clearance top",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.045-0.080",
+    "service_limit": 0.095,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Ring-to-groove clearance second",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.025-0.060",
+    "service_limit": 0.075,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Ring end gap top",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.25-0.40",
+    "service_limit": 0.55,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Ring end gap second",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.40-0.55",
+    "service_limit": 0.7,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Ring end gap oil side rail",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.20-0.70",
+    "service_limit": 0.9,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Piston ring marks",
+    "value": "Top 'R', Second 'RN'",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Cylinder-to-piston clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.010-0.055",
+    "service_limit": 0.19,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Connecting rod small end I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "23.020-23.041",
+    "service_limit": 23.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Conrod-to-piston pin clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.020-0.047",
+    "service_limit": 0.067,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Ring gap measuring depth in bore",
+    "value": "~43 mm (1.7 in) from bottom",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "9-6",
+     "pdf_page": 147
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Oil ring side rail gap stagger",
+    "value": "40 mm or more apart",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "9-8",
+     "pdf_page": 149
+    },
+    "nature": "oem-manual"
+   }
+  ],
+  "clutch_kickstarter_gearshift": [
+   {
+    "item": "Clutch lever free play",
+    "value": "10-20",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Clutch spring free length",
+    "value": null,
+    "unit": "mm",
+    "standard": 49.0,
+    "service_limit": 46.0,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "note": "4 springs (4 clutch spring bolts)",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Clutch disc A thickness (6 discs)",
+    "value": null,
+    "unit": "mm",
+    "standard": "3.22-3.38",
+    "service_limit": 3.0,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Clutch disc B thickness (1 disc)",
+    "value": null,
+    "unit": "mm",
+    "standard": "2.92-3.08",
+    "service_limit": 2.69,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Clutch plate warpage",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.3,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Clutch outer I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "29.000-29.021",
+    "service_limit": 29.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Clutch outer guide I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "21.990-22.035",
+    "service_limit": 22.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Clutch outer guide O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "28.959-28.980",
+    "service_limit": 28.91,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Mainshaft O.D. at clutch outer guide",
+    "value": null,
+    "unit": "mm",
+    "standard": "21.967-21.980",
+    "service_limit": 21.94,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Starter idle gear I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "23.000-23.021",
+    "service_limit": 23.11,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Starter idle gear bushing I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "20.013-20.031",
+    "service_limit": 20.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Starter idle gear bushing O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "22.959-22.980",
+    "service_limit": 22.9,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Kickstarter pinion gear I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "22.020-22.041",
+    "service_limit": 22.09,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Kickstarter spindle O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "21.959-21.980",
+    "service_limit": 21.91,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Countershaft O.D. at starter idle gear",
+    "value": null,
+    "unit": "mm",
+    "standard": "19.980-19.993",
+    "service_limit": 19.94,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-8",
+     "pdf_page": 12
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-8"
+   },
+   {
+    "item": "Gearshift cam bolt locking agent band",
+    "value": "6.5 ± 1.0 from tip",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "10-20",
+     "pdf_page": 172
+    },
+    "nature": "oem-manual"
+   }
+  ],
+  "crankcase_crankshaft_balancer": [
+   {
+    "item": "Conrod big end side clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.05-0.65",
+    "service_limit": 0.8,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Crankshaft runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Conrod big end radial clearance",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   }
+  ],
+  "transmission": [
+   {
+    "item": "Gear I.D. M4, M5, C2",
+    "value": null,
+    "unit": "mm",
+    "standard": "28.000-28.021",
+    "service_limit": 28.04,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Gear I.D. C1",
+    "value": null,
+    "unit": "mm",
+    "standard": "23.000-23.021",
+    "service_limit": 23.04,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Gear I.D. C3",
+    "value": null,
+    "unit": "mm",
+    "standard": "31.000-31.025",
+    "service_limit": 31.05,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing O.D. M4, M5",
+    "value": null,
+    "unit": "mm",
+    "standard": "27.959-27.980",
+    "service_limit": 27.93,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing O.D. C1",
+    "value": null,
+    "unit": "mm",
+    "standard": "22.959-22.979",
+    "service_limit": 22.93,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing O.D. C2",
+    "value": null,
+    "unit": "mm",
+    "standard": "27.959-27.980",
+    "service_limit": 27.93,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing O.D. C3",
+    "value": null,
+    "unit": "mm",
+    "standard": "30.950-30.975",
+    "service_limit": 30.92,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing I.D. M4",
+    "value": null,
+    "unit": "mm",
+    "standard": "24.985-25.006",
+    "service_limit": 25.02,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing I.D. C1",
+    "value": null,
+    "unit": "mm",
+    "standard": "20.000-20.021",
+    "service_limit": 20.04,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing I.D. C2",
+    "value": null,
+    "unit": "mm",
+    "standard": "25.000-25.021",
+    "service_limit": 25.04,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing I.D. C3",
+    "value": null,
+    "unit": "mm",
+    "standard": "27.995-28.016",
+    "service_limit": 28.04,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Gear-to-bushing clearance M4, M5, C2",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.020-0.062",
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Gear-to-bushing clearance C1",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.021-0.062",
+    "service_limit": 0.1,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Gear-to-bushing clearance C3",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.025-0.075",
+    "service_limit": 0.13,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Mainshaft O.D. at M4",
+    "value": null,
+    "unit": "mm",
+    "standard": "24.967-24.980",
+    "service_limit": 24.94,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Mainshaft O.D. at clutch outer guide",
+    "value": null,
+    "unit": "mm",
+    "standard": "21.967-21.980",
+    "service_limit": 21.94,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Countershaft O.D. at C1",
+    "value": null,
+    "unit": "mm",
+    "standard": "19.980-19.993",
+    "service_limit": 19.94,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Countershaft O.D. at C2",
+    "value": null,
+    "unit": "mm",
+    "standard": "24.972-24.993",
+    "service_limit": 24.95,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Countershaft O.D. at C3",
+    "value": null,
+    "unit": "mm",
+    "standard": "27.959-27.980",
+    "service_limit": 27.93,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Countershaft O.D. at starter idle gear",
+    "value": null,
+    "unit": "mm",
+    "standard": "19.980-19.993",
+    "service_limit": 19.94,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing-to-shaft clearance M4",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.005-0.039",
+    "service_limit": 0.06,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing-to-shaft clearance C1",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.007-0.041",
+    "service_limit": 0.06,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing-to-shaft clearance C2",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.007-0.049",
+    "service_limit": 0.06,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Bushing-to-shaft clearance C3",
+    "value": null,
+    "unit": "mm",
+    "standard": "0.015-0.057",
+    "service_limit": 0.06,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Shift fork I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "14.000-14.021",
+    "service_limit": 14.03,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Shift fork claw (operation area) thickness",
+    "value": null,
+    "unit": "mm",
+    "standard": "5.93-6.00",
+    "service_limit": 5.9,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Shift fork shaft O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "13.957-13.968",
+    "service_limit": 13.95,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Shift drum O.D. at right crankcase bearing side",
+    "value": null,
+    "unit": "mm",
+    "standard": "19.959-19.980",
+    "service_limit": 19.93,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Shift drum O.D. at left journal side",
+    "value": null,
+    "unit": "mm",
+    "standard": "11.966-11.984",
+    "service_limit": 11.95,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-9",
+     "pdf_page": 13
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-9"
+   },
+   {
+    "item": "Gear tooth counts (from ratios)",
+    "value": "Primary 43/71; 1st 12/37; 2nd 16/34; 3rd 18/30; 4th 21/28; 5th 26/29 (M/C)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-5",
+     "pdf_page": 9
+    },
+    "nature": "derived",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-5"
+   }
+  ],
+  "front_wheel_suspension_steering": [
+   {
+    "item": "Cold tire pressure front",
+    "value": 175,
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED/DK/U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Cold tire pressure front",
+    "value": 100,
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "161",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA",
+    "verified": true,
+    "verifiedAgainst": "OM text p.161"
+   },
+   {
+    "item": "Axle runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.2,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Wheel rim runout radial",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 2.0,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Wheel rim runout axial",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 2.0,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Wheel hub-to-rim distance (offset)",
+    "value": 20.3,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Fork spring free length",
+    "value": null,
+    "unit": "mm",
+    "standard": 506,
+    "service_limit": 496,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Fork tube runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.2,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Recommended fork oil",
+    "value": "Fork fluid",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Fork fluid level",
+    "value": 120,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Fork fluid level adjustable range",
+    "value": "90-155",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "~100",
+     "pdf_page": null
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Fork fluid capacity (each leg)",
+    "value": 637,
+    "unit": "cm3",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Fork compression damping standard",
+    "value": "11 clicks out from full in",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Fork rebound damping standard",
+    "value": "9 clicks out from full in",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Spokes",
+    "value": "68 total, nipple thread BC3.5 (torque table)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "item": "Front spokes",
+    "value": 36,
+    "unit": "pcs",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "FICHE-CMSNL-2004-ED",
+     "page": "F__1000 ref 1 (06440-KCY-670 SPOKE SET,FR x36)",
+     "pdf_page": null
+    },
+    "nature": "oem-manual"
+   }
+  ],
+  "rear_wheel_suspension": [
+   {
+    "item": "Rear spokes",
+    "value": "32 (16 x spoke set A 06420-MBN-670 + 16 x spoke set B 06421-MBN-670)",
+    "unit": "pcs",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "FICHE-CMSNL-2004-ED",
+     "page": "F__1300 refs 1-2",
+     "pdf_page": null
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Cold tire pressure rear",
+    "value": 125,
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED/DK/U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Cold tire pressure rear",
+    "value": 100,
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "161",
+     "pdf_page": null
+    },
+    "nature": "oem-manual",
+    "applies_to": "USA",
+    "verified": true,
+    "verifiedAgainst": "OM text p.161"
+   },
+   {
+    "item": "Axle runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.2,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Wheel rim runout radial/axial",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 2.0,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Wheel hub-to-rim distance (offset)",
+    "value": 19.0,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Shock damper gas pressure",
+    "value": 981,
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Shock damper gas",
+    "value": "Nitrogen",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Shock oil",
+    "value": "Fork fluid",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Shock spring direction",
+    "value": "Narrow wound coil facing down",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Shock spring installed length (standard)",
+    "value": 236.5,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Shock spring installed length range",
+    "value": "230.5-244",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "~103",
+     "pdf_page": null
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Shock spring free length",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 240,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "15-10",
+     "pdf_page": 248
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Preload change per adjuster turn",
+    "value": "1.5 mm / 14.3 kg (=> spring rate ~9.5 kgf/mm, ~93 N/mm derived)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "103",
+     "pdf_page": null
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Shock compression damping standard",
+    "value": "6-10 clicks out from full in",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Shock rebound damping standard",
+    "value": "11-15 clicks out from full in",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-10",
+     "pdf_page": 14
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-10"
+   },
+   {
+    "item": "Shock reservoir chamber cap depth below stop ring groove",
+    "value": "1-2",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "15-12",
+     "pdf_page": 250
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Shock lower needle bearing depth below pivot surface",
+    "value": 3.5,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "15-23",
+     "pdf_page": 261
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Shock arm needle bearings (shock-link side pivot) depth below arm end",
+    "value": "6.0-6.2",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "15-27",
+     "pdf_page": 265
+    },
+    "nature": "oem-manual",
+    "note": "2 bearings; driver pilot 20 mm (=> pivot bolt/collar ~20 mm OD, derived)"
+   },
+   {
+    "item": "Shock arm needle bearing (swingarm side pivot) depth below arm end",
+    "value": "5.4-5.6",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "15-27",
+     "pdf_page": 265
+    },
+    "nature": "oem-manual",
+    "note": "pilot 20 mm"
+   },
+   {
+    "item": "Shock arm needle bearing (shock absorber side) depth below arm end",
+    "value": "1.9-2.1",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "15-27",
+     "pdf_page": 265
+    },
+    "nature": "oem-manual",
+    "note": "pilot 17 mm"
+   },
+   {
+    "item": "Shock link needle bearings depth below link end",
+    "value": "6.0-6.3",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "15-28",
+     "pdf_page": 266
+    },
+    "nature": "oem-manual",
+    "note": "pilot 20 mm"
+   },
+   {
+    "item": "Linkage bearing attachment size",
+    "value": "24 x 26 mm attachment (=> needle bearing OD ~24-26 mm, derived)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "15-27",
+     "pdf_page": 265
+    },
+    "nature": "derived"
+   },
+   {
+    "item": "Swingarm pivot needle bearing press depth",
+    "value": 4.0,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "15-32",
+     "pdf_page": 270
+    },
+    "nature": "oem-manual"
+   }
+  ],
+  "hydraulic_brakes": [
+   {
+    "item": "Brake fluid",
+    "value": "DOT 4",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Front disc thickness",
+    "value": null,
+    "unit": "mm",
+    "standard": "2.8-3.2",
+    "service_limit": 2.5,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED, DK",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Front disc thickness",
+    "value": null,
+    "unit": "mm",
+    "standard": "3.3-3.7",
+    "service_limit": 3.0,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "applies_to": "U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Front disc runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.2,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Front master cylinder I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "12.700-12.743",
+    "service_limit": 12.76,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Front master piston O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "12.657-12.684",
+    "service_limit": 12.64,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Front caliper cylinder I.D. (x2 pistons)",
+    "value": null,
+    "unit": "mm",
+    "standard": "27.000-27.050",
+    "service_limit": 27.06,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Front caliper piston O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "26.900-26.950",
+    "service_limit": 26.89,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED, DK",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Front caliper piston O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "26.935-26.968",
+    "service_limit": 26.91,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "applies_to": "U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Rear disc thickness",
+    "value": null,
+    "unit": "mm",
+    "standard": "3.8-4.2",
+    "service_limit": 3.5,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "applies_to": "ED, DK",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Rear disc thickness",
+    "value": null,
+    "unit": "mm",
+    "standard": "4.3-4.7",
+    "service_limit": 4.0,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "applies_to": "U",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Rear disc runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.3,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Rear master cylinder I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "12.700-12.743",
+    "service_limit": 12.76,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Rear master piston O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "12.657-12.684",
+    "service_limit": 12.64,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Rear caliper cylinder I.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "27.000-27.050",
+    "service_limit": 27.06,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Rear caliper piston O.D.",
+    "value": null,
+    "unit": "mm",
+    "standard": "26.935-26.968",
+    "service_limit": 26.89,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-11",
+     "pdf_page": 15
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-11"
+   },
+   {
+    "item": "Brake disc warpage (runout) limit in procedure",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 0.15,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "16-7",
+     "pdf_page": 281
+    },
+    "nature": "oem-manual",
+    "note": "OCR value on disc page; table says 0.20 front/0.30 rear"
+   },
+   {
+    "item": "Brake pedal height",
+    "value": 68,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "3-2",
+     "pdf_page": 42
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Brake pad wear",
+    "value": "to the indicator",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "16-1",
+     "pdf_page": 275
+    },
+    "nature": "oem-manual"
+   }
+  ],
+  "maintenance_misc": [
+   {
+    "item": "Minimum tire tread depth",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": 3,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "3-2",
+     "pdf_page": 42
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "Throttle grip free play",
+    "value": "2.0-6.0",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "3-2",
+     "pdf_page": 42
+    },
+    "nature": "oem-manual"
+   }
+  ],
+  "torque_values": [
+   {
+    "item": "STANDARD: 5 mm hex bolt and nut",
+    "qty": null,
+    "thread_dia_mm": 5,
+    "value": 5,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "STANDARD: 6 mm hex bolt and nut",
+    "qty": null,
+    "thread_dia_mm": 6,
+    "value": 10,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "STANDARD: 8 mm hex bolt and nut",
+    "qty": null,
+    "thread_dia_mm": 8,
+    "value": 22,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "STANDARD: 10 mm hex bolt and nut",
+    "qty": null,
+    "thread_dia_mm": 10,
+    "value": 34,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "STANDARD: 12 mm hex bolt and nut",
+    "qty": null,
+    "thread_dia_mm": 12,
+    "value": 54,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "STANDARD: 5 mm screw",
+    "qty": null,
+    "thread_dia_mm": 5,
+    "value": 4,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "STANDARD: 6 mm screw",
+    "qty": null,
+    "thread_dia_mm": 6,
+    "value": 9,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "STANDARD: 6 mm flange bolt (8 mm head)",
+    "qty": null,
+    "thread_dia_mm": 6,
+    "value": 9,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "STANDARD: 6 mm flange bolt (10 mm head) and nut",
+    "qty": null,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "STANDARD: 8 mm flange bolt and nut",
+    "qty": null,
+    "thread_dia_mm": 8,
+    "value": 26,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "item": "STANDARD: 10 mm flange bolt and nut",
+    "qty": null,
+    "thread_dia_mm": 10,
+    "value": 39,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/MAINTENANCE",
+    "item": "Valve adjust hole cover bolt",
+    "qty": 4,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/MAINTENANCE",
+    "item": "Crankcase oil drain bolt",
+    "qty": 1,
+    "thread_dia_mm": 12,
+    "value": 25,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/MAINTENANCE",
+    "item": "Valve adjust screw lock nut",
+    "qty": 4,
+    "thread_dia_mm": 8,
+    "value": 25,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/MAINTENANCE",
+    "item": "Spark plug",
+    "qty": 1,
+    "thread_dia_mm": 14,
+    "value": 18,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/MAINTENANCE",
+    "item": "Oil filter cover bolt",
+    "qty": null,
+    "thread_dia_mm": null,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "3-2",
+     "pdf_page": 42
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/LUBRICATION",
+    "item": "Oil pump plate bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/LUBRICATION",
+    "item": "Outer rotor set plate screw",
+    "qty": 1,
+    "thread_dia_mm": 4,
+    "value": 2,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/FUEL",
+    "item": "Throttle cable guide screw",
+    "qty": 1,
+    "thread_dia_mm": 5,
+    "value": 4,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/FUEL",
+    "item": "Link arm screw",
+    "qty": 2,
+    "thread_dia_mm": 3,
+    "value": 1,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/FUEL",
+    "item": "Link arm set screw",
+    "qty": 1,
+    "thread_dia_mm": 4,
+    "value": 2,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/FUEL",
+    "item": "Baffle plate screw",
+    "qty": 1,
+    "thread_dia_mm": 3,
+    "value": 1,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/FUEL",
+    "item": "Air cut-off valve cover screw",
+    "qty": 2,
+    "thread_dia_mm": 4,
+    "value": 2,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/FUEL",
+    "item": "Float chamber screw",
+    "qty": 4,
+    "thread_dia_mm": 4,
+    "value": 2,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/FUEL",
+    "item": "Carburetor top cover screw",
+    "qty": 2,
+    "thread_dia_mm": 4,
+    "value": 2,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/FUEL",
+    "item": "Choke lever set screw",
+    "qty": 1,
+    "thread_dia_mm": 5,
+    "value": 4,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/COOLING",
+    "item": "Water pump assembly bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 13,
+    "unit": "N·m",
+    "remarks": "CT bolt",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/COOLING",
+    "item": "Thermostat housing cover bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/REMOVAL",
+    "item": "Drive sprocket bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-12",
+     "pdf_page": 16
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CYL HEAD",
+    "item": "Cylinder head 10 mm nut",
+    "qty": 4,
+    "thread_dia_mm": 10,
+    "value": 67,
+    "unit": "N·m",
+    "remarks": "oil threads & seat",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CYL HEAD",
+    "item": "Cylinder head 5 mm socket bolt",
+    "qty": 1,
+    "thread_dia_mm": 5,
+    "value": 3,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CYL HEAD",
+    "item": "Valve lifter (decompressor) lever stopper bolt",
+    "qty": 1,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CYL HEAD",
+    "item": "Cylinder head cover 8 mm bolt",
+    "qty": 2,
+    "thread_dia_mm": 8,
+    "value": 23,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CYL HEAD",
+    "item": "Cylinder head cover 6 mm bolt",
+    "qty": 8,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CYL HEAD",
+    "item": "Cam sprocket bolt",
+    "qty": 2,
+    "thread_dia_mm": 7,
+    "value": 20,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CYL HEAD",
+    "item": "Cam chain tensioner bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CYLINDER",
+    "item": "Cylinder bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CLUTCH",
+    "item": "Clutch spring bolt",
+    "qty": 4,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CLUTCH",
+    "item": "Clutch center lock nut",
+    "qty": 1,
+    "thread_dia_mm": 18,
+    "value": 118,
+    "unit": "N·m",
+    "remarks": "stake; oil threads & seat",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CLUTCH",
+    "item": "Primary drive gear nut",
+    "qty": 1,
+    "thread_dia_mm": 18,
+    "value": 118,
+    "unit": "N·m",
+    "remarks": "oil threads & seat",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CLUTCH",
+    "item": "Right crankcase cover bolt",
+    "qty": 11,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/GEARSHIFT",
+    "item": "Gearshift cam stopper arm pivot bolt",
+    "qty": 1,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/GEARSHIFT",
+    "item": "Gearshift cam bolt",
+    "qty": 1,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/KICK",
+    "item": "Kickstarter pedal bolt",
+    "qty": 1,
+    "thread_dia_mm": 8,
+    "value": 37,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/ALTERNATOR",
+    "item": "Flywheel bolt",
+    "qty": 1,
+    "thread_dia_mm": 12,
+    "value": 123,
+    "unit": "N·m",
+    "remarks": "oil threads & seat",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/ALTERNATOR",
+    "item": "Stator mounting bolt",
+    "qty": 3,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/ALTERNATOR",
+    "item": "Ignition pulse generator bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/ALTERNATOR",
+    "item": "Left crankcase cover bolt",
+    "qty": 4,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CRANKCASE",
+    "item": "Crankcase bolt",
+    "qty": 13,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CRANKCASE",
+    "item": "Mainshaft bearing set plate bolt",
+    "qty": 1,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/CRANKCASE",
+    "item": "Cam chain tensioner (lower) bolt",
+    "qty": 1,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "ENGINE/ELECTRICAL",
+    "item": "Timing hole cap",
+    "qty": 1,
+    "thread_dia_mm": 14,
+    "value": 10,
+    "unit": "N·m",
+    "remarks": "grease threads",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-13",
+     "pdf_page": 17
+    },
+    "nature": "oem-manual"
+   },
+   {
+    "group": "FRAME/BODY",
+    "item": "Exhaust pipe joint nut",
+    "qty": 4,
+    "thread_dia_mm": 8,
+    "value": 18,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/BODY",
+    "item": "Exhaust pipe clamp bolt",
+    "qty": 1,
+    "thread_dia_mm": 8,
+    "value": 20,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/BODY",
+    "item": "Muffler clamp bolt",
+    "qty": 1,
+    "thread_dia_mm": 8,
+    "value": 20,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/BODY",
+    "item": "Muffler mounting bolt",
+    "qty": 2,
+    "thread_dia_mm": 8,
+    "value": 32,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/BODY",
+    "item": "Exhaust pipe protector bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/MAINTENANCE",
+    "item": "Fuel valve mounting bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 9,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/MAINTENANCE",
+    "item": "Down tube (frame oil tank) drain bolt",
+    "qty": 1,
+    "thread_dia_mm": 8,
+    "value": 39,
+    "unit": "N·m",
+    "remarks": "US OM 2007 gives 26 N·m (19 lbf·ft) frame drain bolt",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/MAINTENANCE",
+    "item": "Rear brake pedal adjuster lock nut",
+    "qty": 1,
+    "thread_dia_mm": 8,
+    "value": 18,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/MAINTENANCE",
+    "item": "Side stand pivot bolt",
+    "qty": 1,
+    "thread_dia_mm": 10,
+    "value": null,
+    "unit": "N·m",
+    "remarks": "see page 3-22",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/MAINTENANCE",
+    "item": "Side stand pivot nut",
+    "qty": 1,
+    "thread_dia_mm": 10,
+    "value": 39,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/MAINTENANCE",
+    "item": "Spark arrester bolt",
+    "qty": 3,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/MAINTENANCE",
+    "item": "Spoke (nipple)",
+    "qty": 68,
+    "thread_dia_mm": "BC3.5",
+    "value": 4,
+    "unit": "N·m",
+    "remarks": "68 spokes total",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/MAINTENANCE",
+    "item": "Rim lock",
+    "qty": 2,
+    "thread_dia_mm": 8,
+    "value": 13,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/LUBRICATION",
+    "item": "Down tube oil strainer",
+    "qty": 1,
+    "thread_dia_mm": 27,
+    "value": 54,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/LUBRICATION",
+    "item": "Oil inlet pipe bolt",
+    "qty": 1,
+    "thread_dia_mm": 12,
+    "value": 37,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/ENGINE MOUNT",
+    "item": "Engine hanger plate nut (8 mm)",
+    "qty": 8,
+    "thread_dia_mm": 8,
+    "value": 26,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/ENGINE MOUNT",
+    "item": "Engine hanger plate nut (10 mm)",
+    "qty": 4,
+    "thread_dia_mm": 10,
+    "value": 54,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/ENGINE MOUNT",
+    "item": "Right footpeg mounting bolt",
+    "qty": 2,
+    "thread_dia_mm": 10,
+    "value": 54,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Front brake disc bolt",
+    "qty": 4,
+    "thread_dia_mm": 6,
+    "value": 20,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Front axle",
+    "qty": 1,
+    "thread_dia_mm": 16,
+    "value": 88,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Axle holder nut",
+    "qty": 4,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": "U-nut",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Fork center bolt",
+    "qty": 2,
+    "thread_dia_mm": 27,
+    "value": 54,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Fork cap (to damper rod)",
+    "qty": 2,
+    "thread_dia_mm": 12,
+    "value": 15,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Fork cap bolt",
+    "qty": 2,
+    "thread_dia_mm": 43,
+    "value": 30,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Top bridge pinch bolt",
+    "qty": 4,
+    "thread_dia_mm": 8,
+    "value": 27,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Bottom bridge pinch bolt",
+    "qty": 4,
+    "thread_dia_mm": 8,
+    "value": 32,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Master cylinder holder bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 10,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Clutch lever bracket holder bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 10,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Steering head adjusting nut",
+    "qty": 1,
+    "thread_dia_mm": 24,
+    "value": null,
+    "unit": "N·m",
+    "remarks": "see page 14-28",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/FRONT",
+    "item": "Steering stem nut",
+    "qty": 1,
+    "thread_dia_mm": 24,
+    "value": 98,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Rear brake disc bolt",
+    "qty": 4,
+    "thread_dia_mm": 6,
+    "value": 20,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Driven sprocket nut",
+    "qty": 6,
+    "thread_dia_mm": 8,
+    "value": 42,
+    "unit": "N·m",
+    "remarks": "U-nut",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Drive chain slider screw",
+    "qty": 3,
+    "thread_dia_mm": 5,
+    "value": 4,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Rear axle nut",
+    "qty": 1,
+    "thread_dia_mm": 16,
+    "value": 93,
+    "unit": "N·m",
+    "remarks": "U-nut",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Swingarm pivot nut",
+    "qty": 1,
+    "thread_dia_mm": 18,
+    "value": 108,
+    "unit": "N·m",
+    "remarks": "U-nut",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Shock absorber mounting nut (upper)",
+    "qty": 1,
+    "thread_dia_mm": 10,
+    "value": 44,
+    "unit": "N·m",
+    "remarks": "U-nut",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Shock absorber mounting nut (lower)",
+    "qty": 1,
+    "thread_dia_mm": 10,
+    "value": 44,
+    "unit": "N·m",
+    "remarks": "U-nut",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Shock arm nut (swingarm side)",
+    "qty": 1,
+    "thread_dia_mm": 12,
+    "value": 78,
+    "unit": "N·m",
+    "remarks": "U-nut",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Shock arm nut (shock link side)",
+    "qty": 1,
+    "thread_dia_mm": 12,
+    "value": 69,
+    "unit": "N·m",
+    "remarks": "U-nut",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Shock link nut",
+    "qty": 1,
+    "thread_dia_mm": 12,
+    "value": 69,
+    "unit": "N·m",
+    "remarks": "U-nut",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Shock absorber spring lock nut",
+    "qty": 1,
+    "thread_dia_mm": 56,
+    "value": 29,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Damper rod end nut",
+    "qty": 1,
+    "thread_dia_mm": 12,
+    "value": 26,
+    "unit": "N·m",
+    "remarks": "stake",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Damping adjuster",
+    "qty": 1,
+    "thread_dia_mm": 24,
+    "value": 20,
+    "unit": "N·m",
+    "remarks": "stake",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Swingarm pivot adjusting bolt",
+    "qty": 1,
+    "thread_dia_mm": 28,
+    "value": null,
+    "unit": "N·m",
+    "remarks": "see page 15-33",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Swingarm pivot lock nut",
+    "qty": 1,
+    "thread_dia_mm": 28,
+    "value": 64,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Side stand mounting bolt (8 mm socket bolt)",
+    "qty": 1,
+    "thread_dia_mm": 8,
+    "value": 26,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/REAR",
+    "item": "Side stand mounting bolt (10 mm socket bolt)",
+    "qty": 2,
+    "thread_dia_mm": 10,
+    "value": 39,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-14",
+     "pdf_page": 18
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-14"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Brake hose oil bolt",
+    "qty": 4,
+    "thread_dia_mm": 10,
+    "value": 34,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Brake lever pivot bolt/nut",
+    "qty": "1/1",
+    "thread_dia_mm": 6,
+    "value": 6,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Brake lever adjuster lock nut",
+    "qty": 1,
+    "thread_dia_mm": 5,
+    "value": 6,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Front master cylinder reservoir cover screw",
+    "qty": 2,
+    "thread_dia_mm": 4,
+    "value": 2,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Front master cylinder holder bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 10,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Front caliper mounting bolt",
+    "qty": 2,
+    "thread_dia_mm": 8,
+    "value": 29,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Caliper bleed valve",
+    "qty": 2,
+    "thread_dia_mm": 8,
+    "value": 6,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Rear brake disc cover screw",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 7,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Rear master cylinder mounting bolt",
+    "qty": 2,
+    "thread_dia_mm": 6,
+    "value": 12,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Brake pad pin",
+    "qty": 2,
+    "thread_dia_mm": 10,
+    "value": 18,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Brake pad pin plug",
+    "qty": 2,
+    "thread_dia_mm": 10,
+    "value": 3,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Front caliper pin bolt A",
+    "qty": 1,
+    "thread_dia_mm": 8,
+    "value": 23,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Front caliper bracket pin bolt",
+    "qty": 1,
+    "thread_dia_mm": 8,
+    "value": 23,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Rear caliper pin bolt",
+    "qty": 1,
+    "thread_dia_mm": 12,
+    "value": 27,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Rear caliper bracket pin bolt",
+    "qty": 1,
+    "thread_dia_mm": 8,
+    "value": 13,
+    "unit": "N·m",
+    "remarks": "locking agent",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Brake pedal pivot bolt",
+    "qty": 1,
+    "thread_dia_mm": 8,
+    "value": 25,
+    "unit": "N·m",
+    "remarks": "SM p.1-15 table image prints 26 N.m (2.6 kgf.m, 19 lbf.ft); chapter text prints 25 N.m (2.6 kgf.m). Internal SM inconsistency.",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "FRAME/BRAKE",
+    "item": "Rear master cylinder push rod lock nut",
+    "qty": 1,
+    "thread_dia_mm": 8,
+    "value": 18,
+    "unit": "N·m",
+    "remarks": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM-2000-ED",
+     "page": "1-15",
+     "pdf_page": 19
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "SM page image 1-15"
+   },
+   {
+    "group": "US OM",
+    "item": "Crankcase drain bolt (US OM)",
+    "qty": null,
+    "thread_dia_mm": null,
+    "value": 25,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2005",
+     "page": "164"
+    },
+    "nature": "oem-manual",
+    "remarks": "OM 2005/2006 value; OM 2007 p.162 and its oil-change procedure print 24 N.m (18 lbf.ft)"
+   },
+   {
+    "group": "US OM",
+    "item": "Crankcase drain bolt (US OM)",
+    "qty": null,
+    "thread_dia_mm": null,
+    "value": 24,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "162"
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "OM text p.162"
+   },
+   {
+    "group": "US OM",
+    "item": "Frame drain bolt (US OM)",
+    "qty": null,
+    "thread_dia_mm": null,
+    "value": 26,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "162"
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "OM text p.162"
+   },
+   {
+    "group": "US OM",
+    "item": "Front wheel axle (US OM)",
+    "qty": null,
+    "thread_dia_mm": null,
+    "value": 88,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "162"
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "OM text p.162"
+   },
+   {
+    "group": "US OM",
+    "item": "Rear wheel axle (US OM)",
+    "qty": null,
+    "thread_dia_mm": null,
+    "value": 93,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "162"
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "OM text p.162"
+   },
+   {
+    "group": "US OM",
+    "item": "Fork caps (US OM)",
+    "qty": null,
+    "thread_dia_mm": null,
+    "value": 30,
+    "unit": "N·m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM-2007",
+     "page": "162"
+    },
+    "nature": "oem-manual",
+    "verified": true,
+    "verifiedAgainst": "OM text p.162"
+   }
+  ]
+ },
+ "verification": {
+  "by": "verify-xr650r 2026-12-16",
+  "rowsMarkedVerified": 327,
+  "method": "page images sm2000_p008..p019 viewed; OM 2007 text p.158-162 read",
+  "errorsFound": 0,
+  "notes": [
+   "brake pedal pivot torque 25 vs 26 inconsistency annotated"
+  ]
+ }
+}

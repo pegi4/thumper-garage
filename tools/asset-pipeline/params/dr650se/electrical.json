@@ -1,0 +1,227 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "electrical",
+  "title": "Lamps, meter, battery, generator, harness",
+  "fiche": [
+   "FIG.301A",
+   "FIG.303A",
+   "FIG.310A",
+   "FIG.312A",
+   "FIG.330A",
+   "FIG.333A",
+   "FIG.334A",
+   "FIG.339A",
+   "FIG.350A"
+  ],
+  "units": "mm unless stated",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "lights.headlight": {
+   "value": [
+    1.246,
+    1.006,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(492,130)"
+    ]
+   },
+   "tol": 0.025,
+   "verified": false
+  },
+  "lights.tail": {
+   "value": [
+    -0.304,
+    0.983,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.tail_lamp.estimated"
+    ]
+   },
+   "tol": 0.015,
+   "verified": false
+  },
+  "lights.headlight.bulb": {
+   "value": "12 V 60/55 W H4",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33 (pdf 234); OM2020 p.126",
+    "item": "Headlight",
+    "ids": [
+     "sd:electrical/14"
+    ]
+   },
+   "verified": true
+  },
+  "lights.tail.bulb": {
+   "value": "12 V 5/21 W",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33",
+    "item": "Tail/brake light",
+    "ids": [
+     "sd:electrical/17"
+    ]
+   },
+   "verified": true
+  },
+  "lights.turn.bulb": {
+   "value": "12 V 21 W",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33",
+    "item": "Turn signal light",
+    "ids": [
+     "sd:electrical/16"
+    ]
+   },
+   "verified": true
+  },
+  "battery.length": {
+   "value": 152.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-YUASA",
+    "url": "https://cdn.shopify.com/s/files/1/0550/4227/7628/files/YTX9-BS_DATASHEET.pdf",
+    "note": "Yuasa datasheet (via search summary) 152 x 87 x 107 mm +/-2; retailers quote 150 x 87 x 105",
+    "ids": [
+     "dim:electrical.battery.length"
+    ]
+   },
+   "verified": true,
+   "note": "YTX9-BS (33630-32C00)"
+  },
+  "battery.width": {
+   "value": 87.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-YUASA",
+    "url": "https://cdn.shopify.com/s/files/1/0550/4227/7628/files/YTX9-BS_DATASHEET.pdf",
+    "ids": [
+     "dim:electrical.battery.width"
+    ]
+   },
+   "verified": true,
+   "note": "YTX9-BS (33630-32C00)"
+  },
+  "battery.height": {
+   "value": 107.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-YUASA",
+    "url": "https://cdn.shopify.com/s/files/1/0550/4227/7628/files/YTX9-BS_DATASHEET.pdf",
+    "ids": [
+     "dim:electrical.battery.height"
+    ]
+   },
+   "verified": true,
+   "note": "YTX9-BS (33630-32C00)"
+  },
+  "battery.mass": {
+   "value": 3.1,
+   "unit": "kg",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-YUASA",
+    "url": "https://cdn.shopify.com/s/files/1/0550/4227/7628/files/YTX9-BS_DATASHEET.pdf",
+    "ids": [
+     "dim:electrical.battery.mass"
+    ]
+   },
+   "verified": true,
+   "note": "YTX9-BS (33630-32C00)"
+  },
+  "battery.position": {
+   "value": [
+    0.4,
+    0.72,
+    0.05
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "under the seat behind the RH side cover (SM 6-3 component locations p174); fit in stage 0.6",
+    "ids": []
+   },
+   "tol": 0.06,
+   "verified": false
+  },
+  "generator.max_output": {
+   "value": 200.0,
+   "unit": "W",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-33",
+    "ids": [
+     "dim:electrical.generator.max_output"
+    ]
+   },
+   "verified": true,
+   "note": "three-phase AC at 5000 r/min"
+  },
+  "generator.rotor_bolt": {
+   "value": [
+    14,
+    43
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "413",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.303A MAGNETO ref 4 'BOLT (14X43)', archive.org all-manuals PDF p.413",
+    "ids": [
+     "dim:cat.303A.4.bolt.thread_dia",
+     "dim:cat.303A.4.bolt.length"
+    ]
+   },
+   "verified": true,
+   "note": "160 N.m; 36 mm head (SM tool)"
+  },
+  "fuse.main": {
+   "value": 30.0,
+   "unit": "A",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-33",
+    "ids": [
+     "dim:electrical.fuse.main"
+    ]
+   },
+   "verified": true
+  }
+ }
+}

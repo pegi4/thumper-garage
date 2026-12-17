@@ -1,0 +1,240 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "fork",
+  "title": "Front fork (KYB conventional, rubber gaiters)",
+  "fiche": [
+   "FIG.521A"
+  ],
+  "units": "mm unless stated",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "fork.tube.od": {
+   "value": 43.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-TEKNIK",
+    "url": "https://www.teknikmotorsport.com/bike-suspension-parts/suzuki/dr650se/2019/?pgnum=4",
+    "note": "Teknik Motorsport suspension data \"KYB Conventional 43 mm OD\", stock spring 0.4 kg/mm progressive (via search summary)",
+    "ids": [
+     "dim:suspension.front.fork_tube_od"
+    ]
+   },
+   "verified": true,
+   "partNo": "51110-32E00 TUBE,INNER x2",
+   "note": "also from fork seal 43x55x10.5 (AFT-WRP)"
+  },
+  "fork.slider.bore": {
+   "value": 55.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "AFT-WRP",
+    "note": "fork oil seal 43x55x10.5 OD = slider seal bore",
+    "ids": [
+     "sd:front_suspension/6"
+    ]
+   },
+   "verified": true
+  },
+  "fork.slider.od": {
+   "value": 60.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "note": "seal bore 55 + ~2.5 mm wall; photo slider reads 50-60 mm wide",
+    "ids": [
+     "sd:front_suspension/6"
+    ]
+   },
+   "tol": 4.0,
+   "verified": false,
+   "partNo": "51130-32E00 RH / 51140-32E00 LH"
+  },
+  "fork.stroke": {
+   "value": 260.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-8",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 1-8 / 7-34; low seat 220 mm",
+    "ids": [
+     "dim:suspension.front.stroke"
+    ]
+   },
+   "verified": true,
+   "note": "C9: Teknik 240 mm; SM 260 used. Low seat 220"
+  },
+  "fork.oil_level": {
+   "value": 164,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34 (pdf 235)",
+    "item": "Fork oil level (spring removed, fork compressed)",
+    "ids": [
+     "sd:front_suspension/3"
+    ]
+   },
+   "verified": true,
+   "note": "spring removed, fork compressed; C9 Teknik 130 mm; low seat 150"
+  },
+  "fork.oil_capacity": {
+   "value": 565,
+   "unit": "ml",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-35 (pdf 236)",
+    "item": "Fork oil capacity each leg",
+    "ids": [
+     "sd:front_suspension/5"
+    ]
+   },
+   "verified": true
+  },
+  "fork.spring.free_length_limit": {
+   "value": 548,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34 (pdf 235)",
+    "item": "Fork spring free length",
+    "ids": [
+     "sd:front_suspension/2"
+    ]
+   },
+   "verified": true,
+   "note": "service limit; new length not printed"
+  },
+  "fork.leg_length": {
+   "value": 861.1,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:geometry.top_clamp_top_y.estimated",
+     "dim:geometry.fork_offset_total.derived",
+     "dim:tyres.front.overall_diameter",
+     "dim:chassis.caster",
+     "dim:chassis.trail",
+     "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+     "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+     "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)",
+     "dim:vehicle.wheelbase",
+     "dim:tyres.front.overall_diameter",
+     "dim:tyres.rear.overall_diameter"
+    ]
+   },
+   "tol": 35.0,
+   "verified": false,
+   "note": "= chassis.fork_leg_length"
+  },
+  "fork.axle_lead": {
+   "value": 42.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(525.5,270)",
+     "img:pages/brochure2026-img/img-004.jpg@px(543.0,302)",
+     "img:pages/brochure2026-img/img-004.jpg@px(558.66,310.48)"
+    ]
+   },
+   "tol": 15.0,
+   "verified": false,
+   "note": "= chassis.axle_lead (axle holder 51132-32E00 clamps the axle ahead of the tube axis)"
+  },
+  "fork.spacing": {
+   "value": 185.7,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-REDDIT",
+    "url": "https://www.reddit.com/r/dr650/comments/ddrlkc/advice_please_dr650_fork_centres_width/",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Fork spacing and offset\"",
+    "verdict": "high (anoninor 6 Oct 2019, 7 5/16 in tape; Joerg/dr-650.de 20 May 2020: 185 mm vernier on the 41 mm SP44/SR41 forks)",
+    "note": "fork tube centre to centre (SE, 43 mm tubes); +/-1/16 in",
+    "ids": [
+     "fu:fork.spacing.owner"
+    ]
+   },
+   "tol": 1.6,
+   "verified": false,
+   "note": "= chassis.fork_spacing (owner tape 185.7; was assumed 200 +/-20)"
+  },
+  "fork.cylinder_bolt": {
+   "value": 25.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "436",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.521A FRONT FORK DAMPER ref 19 'BOLT,FORK CYLINDER (10X25)', archive.org all-manuals PDF p.436",
+    "ids": [
+     "dim:cat.521A.19.bolt_fork_cylinder.length"
+    ]
+   },
+   "verified": true,
+   "note": "BOLT,FORK CYLINDER (10X25)"
+  },
+  "fork.damper_rod_bolt.torque": {
+   "value": 30,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Front fork damper rod bolt",
+    "ids": [
+     "sd:tightening_torque_chassis/2"
+    ]
+   },
+   "verified": true
+  },
+  "fork.cap_bolt.torque": {
+   "value": 23,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Front fork cap bolt",
+    "ids": [
+     "sd:tightening_torque_chassis/5"
+    ]
+   },
+   "verified": true
+  },
+  "fork.gaiters": {
+   "value": true,
+   "unit": "bool",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-8 (pdf 15)",
+    "item": "Type",
+    "ids": [
+     "sd:front_suspension/0"
+    ]
+   },
+   "verified": true,
+   "note": "BOOT,FRONT FORK 51571-32E01 x2"
+  }
+ }
+}

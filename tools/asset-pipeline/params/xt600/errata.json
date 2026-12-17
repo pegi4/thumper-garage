@@ -1,0 +1,178 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "scope": "MODELING-PLAN stage 0.1 items touching the XT600 + new findings of this pass"
+ },
+ "items": [
+  {
+   "id": "C7",
+   "status": "partly resolved (merge-xt600)",
+   "issue": "TYPE C engine for a 1988-89 UK bike is an inference; fork tube 41 mm and 36 spokes unconfirmed",
+   "decision": "model TYPE C (head 2KF-11101, 3AJ cylinder) - still an inference; fork.tube_od 41 now oem-brochure (MC-XT600-88E '41mm-diameter stanchions' + seal 41x53x10.5 x2 sources); spokes 36 now aftermarket-spec (rear 2 sources, front 1)",
+   "keys": [
+    "engine.type_c_assumption",
+    "fork.tube_od",
+    "wheel.front.spokes",
+    "wheel.rear.spokes"
+   ]
+  },
+  {
+   "id": "C12",
+   "status": "resolved",
+   "issue": "fiche names disc 43F-25831 'RIGHT' but caliper 1VJ-25810 'LEFT'",
+   "decision": "front disc + caliper LEFT (-Z). New evidence: the SG2012 1988 photo (right side) shows the front disc and red caliper only through the spokes on the far side; rear disc + caliper bracket on the near (right) side",
+   "keys": [
+    "layout.side.disc_front",
+    "layout.side.caliper_front",
+    "layout.side.disc_rear"
+   ]
+  },
+  {
+   "id": "E5",
+   "status": "noted",
+   "issue": "Sketchfab 'XT600 YAMAHA' is a modern MX bike",
+   "decision": "not used"
+  },
+  {
+   "id": "N1",
+   "status": "superseded (merge-xt600)",
+   "issue": "MODELING-SHEET P9/P10 (clamps at axle + 0.640/0.830 along the leg) put the upper clamp 19 mm BELOW the upper head bearing P7, and the lower clamp 18 mm below P6: the clamp spacing (0.19) equals the head length, impossible",
+   "decision": "clamps now measured on the brochure photo (axial positions from the front axle); head bearings 25 mm above the lower / below the upper clamp (EST); clamp spacing 199 mm, head 149 mm, axle-to-cap 856 mm (sheet 850, previous 899)",
+   "keys": [
+    "chassis.lower_clamp.centre",
+    "chassis.upper_clamp.centre",
+    "chassis.fork.length_axle_to_cap"
+   ]
+  },
+  {
+   "id": "N2",
+   "status": "for the xt600 JS owner (not edited)",
+   "issue": "src/bikes/xt600/layout.js uses primary 71/34 and module-2.5 gearbox centres (XT600E 3TB values), pivot (0.575, 0.44), crank (0.80, 0.42), tilt 10 deg (default), fork spacing 0.19",
+   "decision": "2KF is 74/31 (SI 37/42); adopt geometry.js from this folder",
+   "keys": [
+    "engine.primary.teeth"
+   ]
+  },
+  {
+   "id": "N3",
+   "status": "for the core owner (not edited)",
+   "issue": "bike-model.js comments 'crank degrees, 0 = TDC compression' but its defaults (ivo -10, ivc 220, evo 500, evc 730) are only consistent with 0 = TDC at the start of the intake stroke (overlap)",
+   "decision": "geometry.js timing uses the same convention as the defaults (0 = TDC overlap) and says so"
+  },
+  {
+   "id": "N4",
+   "status": "changed (merge-xt600)",
+   "issue": "swingarm pivot / crank were pure typical-geometry guesses",
+   "decision": "pivot = (0.4886, 0.4352) (brochure pivot nut, distance combined with the owner bound 485 + 8.5 mm: length 502.0 +- 8 mm); crank = (0.735, 0.449) (brochure clutch centre + 115 mm primary EST and the small round cover, +-0.02/0.045); tilt 13.6 deg (brochure fins 1.5 deg weight + SG2012). The SG2012 'rear engine mount candidate' is the pivot nut: frame.engine_mount.rear_candidate removed",
+   "keys": [
+    "chassis.swingarm.pivot",
+    "engine.crank_centre",
+    "engine.cyl_tilt_deg"
+   ]
+  },
+  {
+   "id": "N5",
+   "status": "noted",
+   "issue": "rear shock spring installed length: SI exploded view says 239 (226.5-247.5), SI spec table says 241.5",
+   "decision": "239 used (adjustment-box standard; plan S4 uses 239)",
+   "keys": [
+    "shock.spring.installed_length"
+   ]
+  },
+  {
+   "id": "N6",
+   "status": "noted",
+   "issue": "lower steering bearing: fiche name '47MM' vs aftermarket kit 30x55x17",
+   "decision": "aftermarket dims kept, verified:false"
+  },
+  {
+   "id": "N7",
+   "status": "resolved by photo (merge-xt600)",
+   "issue": "rear tyre radius: 4.60S18 OD is not published; dims.json estimate 679 (aspect 0.95) vs service-data derived 691 (aspect 1.0). SI p.37: caster 27.12 deg / trail 107 with the alternative 4.00S18, i.e. the 4.00S18 stands ~3.3 mm taller in radius (0.13 deg x 1440 mm)",
+   "decision": "brochure photo with the gold rims as scale gauges: R_r = 0.32 +-0.006 (OD 640), R_f = 0.348 +-0.005; the old 679 and 691 assumed aspect 0.95-1.0, the photo gives ~0.78 (= the 120/80-18 metric equivalent). Still worth a tape on a TW26",
+   "keys": [
+    "wheel.rear.tyre.od",
+    "wheel.rear.radius",
+    "wheel.front.tyre.od",
+    "wheel.front.radius"
+   ]
+  },
+  {
+   "id": "N8",
+   "status": "superseded (merge-xt600)",
+   "issue": "the SG2012 photo front calibration is unreliable (bars turned ~30 deg, front-axle pitch at its bound)",
+   "decision": "hard points now come from the UK 1988 brochure side photo (straight wheels, both axles visible; brochure_fit.py). SG2012 points are kept only as cross-checks (pivot, crank, tilt)"
+  },
+  {
+   "id": "N9",
+   "status": "new (merge-xt600)",
+   "issue": "rear shock length: sheet 0.335 EST had no source",
+   "decision": "395 mm aftermarket-spec (YSS MZ456-395TRL-02 Wemoto 2KF 1987 + Works Performance 1999 15.56 in); owner 388/405/410 as alternates. Linkage solved (estimated relay/rod geometry): rest 395.0, full bump 313, leverage 3.20 -> 2.39, mean 2.866 (235/82 = 2.866); unladen static sag at the shock 0.0 mm (shock force 1537 N < preload 1450 + gas 302 N: bike tops out); upper eye [0.4706, 0.7424]",
+   "keys": [
+    "chassis.shock.eye_to_eye",
+    "chassis.shock.length_rest",
+    "chassis.shock.eye_upper",
+    "chassis.shock.eye_lower",
+    "linkage.leverage_curve"
+   ]
+  },
+  {
+   "id": "N10",
+   "status": "new (merge-xt600)",
+   "issue": "front axle position relative to the fork legs",
+   "decision": "brochure photo: the axle leads the leg axis by 44 +- 10 mm (leading-axle slider); clamp offset = total offset 62.4 - lead = 17.9 mm; photo leg angle 27.97 deg vs caster 27.25",
+   "keys": [
+    "chassis.fork_axle_lead",
+    "chassis.clamp_offset",
+    "fork.leg_axis_r.bottom_at_axle"
+   ]
+  },
+  {
+   "id": "N11",
+   "status": "new (merge-xt600)",
+   "issue": "front-most point: the plan assumed the high front fender",
+   "decision": "brochure: the fender tip ends 145 mm behind the tyre; front_end_x = WB + R_f; rear_end_x = front_end_x - 2210 (number-plate holder)",
+   "keys": [
+    "vehicle.front_end_x",
+    "vehicle.rear_end_x",
+    "bodywork.front_fender.tip"
+   ]
+  },
+  {
+   "id": "N12",
+   "status": "new (merge-xt600)",
+   "issue": "engine internals without 2KF sources",
+   "decision": "rod 135.5 +-4 from the 3TB proxy (ProX + Chorng Ko; 2KF rod 1VJ-11651 not measured); compression height 28.0 Wossner (all XT600, single source); deck height 205.5",
+   "keys": [
+    "engine.rod_cc",
+    "engine.conrod.center_distance_3tb_proxy",
+    "engine.piston.compression_height",
+    "engine.deck_height"
+   ]
+  },
+  {
+   "id": "N13",
+   "status": "new (merge-xt600)",
+   "issue": "disc ID / PCD were fiche-drawing proportions",
+   "decision": "front 132 / PCD 150 / hole 6.4 (Stopp DBFSXT684, single source); rear 86 / PCD 102 / 6 holes (cross-ref OEM 2KF-25831-50)",
+   "keys": [
+    "brake.front.disc.id",
+    "brake.front.disc.bolt_pcd",
+    "brake.front.disc.bolt_hole",
+    "brake.rear.disc.id",
+    "brake.rear.disc.bolt_pcd"
+   ]
+  },
+  {
+   "id": "N14",
+   "status": "new (merge-xt600)",
+   "issue": "dry mass and wet mass",
+   "decision": "dry 140 kg now oem-brochure (MC-XT600-88E); wet 153 stays SI; motorcyclespecs HTML 154 wet rejected",
+   "keys": [
+    "vehicle.mass_dry",
+    "vehicle.mass_wet"
+   ]
+  }
+ ]
+}

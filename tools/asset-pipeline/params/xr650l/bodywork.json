@@ -1,0 +1,159 @@
+{
+ "bike": "xr650l",
+ "assembly": "bodywork",
+ "planStep": 12,
+ "fiche": [
+  "F 07",
+  "F 14",
+  "F 15",
+  "F 16",
+  "F 24"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "bodywork.tank.envelope_side": {
+   "value": [
+    0.59,
+    1.1,
+    0.64,
+    1.095
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.tank_envelope_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.03,
+   "note": "[xmin, xmax, ymin, ymax] tank shell incl. shrouds."
+  },
+  "bodywork.seat.low_point": {
+   "value": [
+    0.55,
+    0.9398,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "= rider.seat_low_point",
+   "inputs": [
+    "rider.seat_low_point"
+   ],
+   "verified": false,
+   "tol": 0.02
+  },
+  "bodywork.front_fender.tip": {
+   "value": [
+    1.63,
+    0.8
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.front_fender_tip_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.03,
+   "note": "High fender under the lower clamp (4 bolts)."
+  },
+  "bodywork.visor.envelope_side": {
+   "value": [
+    1.065,
+    1.15,
+    1.015,
+    1.24
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.headlight_est",
+    "page": "16 (pdf p.20)",
+    "note": "illustration",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.025,
+   "note": "Headlight / number-plate cowl [xmin,xmax,ymin,ymax]."
+  },
+  "bodywork.rear_end_x_sheet": {
+   "value": -0.391,
+   "unit": "m",
+   "tag": "derived",
+   "source": {
+    "doc": "OM18-ILL",
+    "ref": "dimensions.json#geometry.rear_end_x",
+    "page": "16 (pdf p.20)",
+    "note": "= front-tyre front (1455+344) - overall length 2190 (OM02/OM18); illustration reads ~-360",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 0.015,
+   "note": "MODELING-SHEET value (= vehicle.rear_end_x)."
+  },
+  "bodywork.mirror_top_y": {
+   "value": 1.48,
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Mirror tops (MODELING-SHEET 2: excluded from OEM height 1.245)."
+   },
+   "verified": false
+  },
+  "bodywork.turn_signal.rear": {
+   "value": [
+    -0.1,
+    0.925,
+    0.12
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Rear turn-signal (hexagon) centre read on the drawing; z estimated."
+   },
+   "verified": false
+  },
+  "bodywork.tank.volume_check": {
+   "value": 10.5,
+   "unit": "L",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "= fuel.tank.capacity (BW2)",
+   "inputs": [
+    "fuel.tank.capacity"
+   ],
+   "verified": true
+  }
+ },
+ "gaps": [
+  {
+   "key": "bodywork.side_cover.outline",
+   "note": "Side covers, rear fender and shroud outlines: trace from the illustration (no dimensions)."
+  }
+ ]
+}

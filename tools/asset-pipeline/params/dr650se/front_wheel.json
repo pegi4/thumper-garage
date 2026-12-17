@@ -1,0 +1,407 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "front_wheel",
+  "title": "Front wheel: hub, rim, spokes, tyre, axle (pilot assembly)",
+  "fiche": [
+   "FIG.530A"
+  ],
+  "units": "mm unless stated",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "wheel.front.rim.size": {
+   "value": "21 x 1.85 (J21 x 1.85, aluminium)",
+   "unit": "in",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34 (pdf 235)",
+    "item": "Front rim size",
+    "ids": [
+     "sd:wheels/0"
+    ]
+   },
+   "verified": true,
+   "partNo": "55311-44B00"
+  },
+  "wheel.front.rim.bead_seat_dia": {
+   "value": 533.4,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "21 x 25.4",
+    "ids": [
+     "dim:wheels.front.rim_bead_dia"
+    ]
+   },
+   "verified": true,
+   "formula": "ETRTO 21 in bead seat = 533.4 mm"
+  },
+  "wheel.front.rim.width": {
+   "value": 47.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "1.85 x 25.4",
+    "ids": [
+     "dim:wheels.front.rim_width"
+    ]
+   },
+   "verified": true,
+   "formula": "1.85 in x 25.4"
+  },
+  "wheel.front.tyre.od": {
+   "value": 698.5,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-BRIDGESTONE",
+    "url": "https://www.totalmotorcycle.com/photos/tire-tyre-guide/Bridgestone-TW41",
+    "note": "art. 142700, O.E. DR650; converted from inches",
+    "ids": [
+     "dim:tyres.front.overall_diameter"
+    ]
+   },
+   "verified": true,
+   "partNo": "55110-32E00 TIRE,FRONT (90/90-21 54S)"
+  },
+  "wheel.front.tyre.od_iso": {
+   "value": 695.4,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "ISO nominal",
+    "ids": [
+     "dim:tyres.front.overall_diameter_iso"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.front.tyre.tread_width": {
+   "value": 91.4,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-BRIDGESTONE",
+    "url": "https://www.totalmotorcycle.com/photos/tire-tyre-guide/Bridgestone-TW41",
+    "note": "converted",
+    "ids": [
+     "dim:tyres.front.tread_width"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.front.tyre.section_width": {
+   "value": 90.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "note": "from size designation",
+    "ids": [
+     "dim:tyres.front.section_width_nominal"
+    ]
+   },
+   "verified": false
+  },
+  "wheel.front.tyre.size": {
+   "value": "90/90-21 M/C 54S TT",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-34",
+    "ids": [
+     "dim:tyres.front.size"
+    ]
+   },
+   "verified": true,
+   "note": "OE Bridgestone Trail Wing TW41"
+  },
+  "wheel.front.spokes": {
+   "value": 36,
+   "unit": "count",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-CROSSCENTER",
+    "url": "https://www.cross-center.com/backend/jsonrpc/v1/?webshop=39518&language=en (Article.list \"50-0213\")",
+    "raw": "research/dr650se/raw/followup-crosscenter-jsonrpc-dr650-spokes/articlelist-search-50-0213.json",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "found-by-verifier",
+    "note": "Cross-Center 50-0213 (hub 54111-31D00/31D01/31D10, OEM ref 55320-31D00): 18 x 3.6x225 outer + 18 x 3.6x227 inner, nipple 7.0x20 (9G)",
+    "ids": [
+     "fu:wheel.front.spokes"
+    ]
+   },
+   "verified": true,
+   "partNo": "55320-31D00 SPOKE SET (Cross-Center 50-0213)",
+   "note": "36 = 18 outer + 18 inner; was estimated 36 +/-4 (plan W5 flag) until the 2026-12-16 follow-up"
+  },
+  "wheel.front.spoke.d": {
+   "value": 3.6,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-CROSSCENTER",
+    "url": "https://www.cross-center.com/backend/jsonrpc/v1/?webshop=39518&language=en (Article.list \"50-0213\")",
+    "raw": "research/dr650se/raw/followup-crosscenter-jsonrpc-dr650-spokes/articlelist-search-50-0213.json",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "found-by-verifier",
+    "note": "Cross-Center 50-0213 (hub 54111-31D00/31D01/31D10, OEM ref 55320-31D00): 18 x 3.6x225 outer + 18 x 3.6x227 inner, nipple 7.0x20 (9G)",
+    "ids": [
+     "fu:wheel.front.spokes"
+    ]
+   },
+   "verified": true,
+   "note": "spoke wire 3.6 mm (9G) per Cross-Center 50-0213; OEM gauge not printed"
+  },
+  "wheel.front.spoke.length": {
+   "value": {
+    "outer": 225.0,
+    "inner": 227.0
+   },
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-CROSSCENTER",
+    "url": "https://www.cross-center.com/backend/jsonrpc/v1/?webshop=39518&language=en (Article.list \"50-0213\")",
+    "raw": "research/dr650se/raw/followup-crosscenter-jsonrpc-dr650-spokes/articlelist-search-50-0213.json",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "found-by-verifier",
+    "note": "Cross-Center 50-0213 (hub 54111-31D00/31D01/31D10, OEM ref 55320-31D00): 18 x 3.6x225 outer + 18 x 3.6x227 inner, nipple 7.0x20 (9G)",
+    "ids": [
+     "fu:wheel.front.spokes"
+    ]
+   },
+   "verified": true,
+   "note": "18 of each; outer / inner spokes on both sides (Cross-Center wording)"
+  },
+  "wheel.front.spoke.nipple": {
+   "value": [
+    7.0,
+    20.0
+   ],
+   "unit": "mm (head d x L)",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-CROSSCENTER",
+    "url": "https://www.cross-center.com/backend/jsonrpc/v1/?webshop=39518&language=en (Article.list \"50-0213\")",
+    "raw": "research/dr650se/raw/followup-crosscenter-jsonrpc-dr650-spokes/articlelist-search-50-0213.json",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "found-by-verifier",
+    "note": "Cross-Center 50-0213 (hub 54111-31D00/31D01/31D10, OEM ref 55320-31D00): 18 x 3.6x225 outer + 18 x 3.6x227 inner, nipple 7.0x20 (9G)",
+    "ids": [
+     "fu:wheel.front.spokes"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.front.hub_to_rim_offset": {
+   "value": 0.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "defined here as rim centre-plane minus wheel (bearing-span) centre-plane, +Z right. Rim assumed on the bike centre-plane; no Suzuki figure",
+    "ids": []
+   },
+   "tol": 5.0,
+   "verified": false
+  },
+  "wheel.front.hub.bearing.id": {
+   "value": 17.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PC-M1",
+    "page": "439",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.530A FRONT WHEEL ref 3 'BEARING,FRONT HUB', archive.org all-manuals PDF p.439; bearing designation 6003 (Suzuki 08123-6003x = standard deep-groove ball bearing) -> ISO 15 dims",
+    "ids": [
+     "dim:cat.530A.3.bearing_front_hub.bearing_id"
+    ]
+   },
+   "verified": true,
+   "partNo": "08123-6003B (6003) x2"
+  },
+  "wheel.front.hub.bearing.od": {
+   "value": 35.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PC-M1",
+    "page": "439",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.530A FRONT WHEEL ref 3 'BEARING,FRONT HUB', archive.org all-manuals PDF p.439; bearing designation 6003 (Suzuki 08123-6003x = standard deep-groove ball bearing) -> ISO 15 dims",
+    "ids": [
+     "dim:cat.530A.3.bearing_front_hub.bearing_od"
+    ]
+   },
+   "verified": true,
+   "partNo": "08123-6003B (6003) x2"
+  },
+  "wheel.front.hub.bearing.width": {
+   "value": 10.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "PC-M1",
+    "page": "439",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.530A FRONT WHEEL ref 3 'BEARING,FRONT HUB', archive.org all-manuals PDF p.439; bearing designation 6003 (Suzuki 08123-6003x = standard deep-groove ball bearing) -> ISO 15 dims",
+    "ids": [
+     "dim:cat.530A.3.bearing_front_hub.bearing_width"
+    ]
+   },
+   "verified": true,
+   "partNo": "08123-6003B (6003) x2"
+  },
+  "wheel.front.hub.seal_lh.id": {
+   "value": 23.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "439",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.530A FRONT WHEEL ref 4 'OIL SEAL (23X35X6)', archive.org all-manuals PDF p.439",
+    "ids": [
+     "dim:cat.530A.4.oil_seal.id"
+    ]
+   },
+   "verified": true,
+   "partNo": "09284-23001"
+  },
+  "wheel.front.hub.seal_lh.od": {
+   "value": 35.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "439",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.530A FRONT WHEEL ref 4 'OIL SEAL (23X35X6)', archive.org all-manuals PDF p.439",
+    "ids": [
+     "dim:cat.530A.4.oil_seal.od"
+    ]
+   },
+   "verified": true,
+   "partNo": "09284-23001"
+  },
+  "wheel.front.hub.seal_lh.width": {
+   "value": 6.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "439",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.530A FRONT WHEEL ref 4 'OIL SEAL (23X35X6)', archive.org all-manuals PDF p.439",
+    "ids": [
+     "dim:cat.530A.4.oil_seal.thickness_or_length"
+    ]
+   },
+   "verified": true,
+   "partNo": "09284-23001"
+  },
+  "wheel.front.axle.dia": {
+   "value": 17.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:cat.530A.3.bearing_front_hub.bearing_id"
+    ]
+   },
+   "verified": true,
+   "formula": "= 6003 bearing bore",
+   "partNo": "54711-05D01 AXLE,FRONT (hollow, BR2026)"
+  },
+  "wheel.front.axle.torque": {
+   "value": 65,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Front axle",
+    "ids": [
+     "sd:tightening_torque_chassis/0"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.front.axle_holder_nut.torque": {
+   "value": 10,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Front axle holder nut",
+    "ids": [
+     "sd:tightening_torque_chassis/1"
+    ]
+   },
+   "verified": true,
+   "note": "4 nuts 51168-32E40 per side clamp"
+  },
+  "wheel.spoke_nipple.torque": {
+   "value": 4.5,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Spoke nipple",
+    "ids": [
+     "sd:tightening_torque_chassis/30"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.front.rim.runout_limit": {
+   "value": 2.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-34",
+    "ids": [
+     "dim:wheels.rim_runout_limit"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.front.balancer_mass.alt1": {
+   "value": 20.0,
+   "unit": "g",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "439",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.530A FRONT WHEEL ref 15-1 'BALANCER,WHEEL (20G)', archive.org all-manuals PDF p.439",
+    "ids": [
+     "dim:cat.530A.15-1.balancer_wheel.mass"
+    ]
+   },
+   "verified": true,
+   "note": "qty AR - not modelled"
+  }
+ }
+}

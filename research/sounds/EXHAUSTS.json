@@ -1,0 +1,5271 @@
+{
+ "_meta": {
+  "title": "Thumper Garage - exhaust & intake option catalogue (configurator + sound sim)",
+  "generated": "2026-12-16",
+  "schema": "{bike: {stock:{...}, options:[{id, brand, model, type, fits, status, geometry:{header_od_mm, header_len_mm, canister_len_mm, canister_od_mm, outlet_mm, core, packing}, geometry_notes:{field:{pm, basis, source}}, materials, weightKg, dB:{value, method, source}, power, sound, urls:[...], photo, sim, confidence}], intake:[...]}}",
+  "core_enum": [
+   "straight-through",
+   "reverse-flow",
+   "disc-stack",
+   "baffled"
+  ],
+  "packing_enum": [
+   "fiberglass",
+   "steel wool",
+   "none"
+  ],
+  "basis_enum": {
+   "maker": "manufacturer or retailer spec sheet",
+   "measured": "third-party measurement",
+   "derived": "arithmetic from sourced numbers",
+   "est": "engineering estimate - treat value +/- pm"
+  },
+  "sim_note": "sim blocks are ESTIMATED suggestions relative to the bike's stock voice in src/audio/voices.js (dB_vs_stock = loudness change at ~half-redline, mufFc_scale multiplies the silencer low-pass corner, openness 0..1 absolute). See EXHAUSTS.md.",
+  "confidence_enum": {
+   "high": "product page / document read",
+   "medium": "retailer or search-result data, not opened in full",
+   "low": "forum mention or existence only"
+  },
+  "units": "mm, kg, dB(A) unless stated; header_od_mm = outside diameter of the pipe that leaves the head (per primary if twin-port); header_len_mm = port flange to silencer inlet along the pipe"
+ },
+ "notes": {
+  "disc_stack": {
+   "source": "White Brothers E-Series manual (research/sounds/raw/exhaust-docs/white-brothers-e-series-manual-xr600r-xr650l.pdf) + SuperTrapp 2012 catalogue",
+   "rule": "Outlet flow area grows with disc count: more discs = louder, brighter, more top-end, leaner; fewer = quieter, more bottom end, richer. 4 discs ~ stock-system flow. Open end cap = +3..6 discs (SuperTrapp) and kills the spark-arrestor function.",
+   "disc_flow_table_WB": [
+    [
+     4,
+     0.96
+    ],
+    [
+     8,
+     1.36
+    ],
+    [
+     12,
+     1.66
+    ],
+    [
+     16,
+     1.92
+    ],
+    [
+     18,
+     2.03
+    ],
+    [
+     24,
+     2.35
+    ],
+    [
+     28,
+     2.54
+    ]
+   ],
+   "disc_flow_table_units": "[discs, equivalent straight-through hole diameter in inches] (manual column \"cubic inches of flow (size of hole/or core straight through)\")",
+   "xr650l_dyno_WB": "WB manual dyno: stock 1998 XR650L 34.6 hp (Dynojet, rear wheel) vs 50.6 hp with E-Series MEG 12 discs + piston + cam + 41 mm FCR - NOT an exhaust-only gain. Best range 6-15 discs on that bike."
+  },
+  "akrapovic": "Only ONE real Akrapovic product for these five bikes was found: S-H6SO4-MTT titanium slip-on for Honda XR650R (early-2000s, DISCONTINUED; listed on carpimoto.com and an eBay AU catalogue page; a YouTube clip \"AKRAPOVIC SOUND HONDA XR 650 R\" exists). No Akrapovic product was found for XR650L, NX650, XT600 or DR650 (searches of retailers + Akrapovic model lists). For those bikes the catalogue carries a clearly-labelled VIRTUAL option \"Akrapovic-style titanium slip-on\" (status: virtual) modelled on Akrapovic Slip-On Line construction (titanium sleeve, carbon end cap, perforated straight-through core, absorptive packing, removable dB-killer) for the sound sim only.",
+  "stock_db_limits": "Street-legal stock: US EPA motorcycle noise limit 80 dB(A) drive-by (40 CFR 205, applies to XR650L/DR650 US); EU drive-by limits under 78/1015/EEC were 86 dB(A) (>500 cc) stepping to 82 dB(A) around 1988-89 - XT600 2KF and NX650 RD02 were homologated under these. Stationary (Standgeraeusch) values are in each bike's papers (field U.1) and were NOT found online; motorradundreisen.de only says \"usually below 95 dB(A)\" for the XT600 2KF.",
+  "header_resonance": "quarter-wave pipe resonance f = c/(4L), c ~ 500-560 m/s in 500-700 C exhaust gas; e.g. L = 1.0 m -> ~130 Hz fundamental. Larger header OD lowers velocity, softens low-end, adds volume."
+ },
+ "xr650r": {
+  "stock": {
+   "description": "Twin exhaust ports (RFVC head, 2 x 32 mm exhaust valves, 4 joint nuts) -> short 2-into-1 stainless head pipe down the RIGHT side -> repackable aluminium-body silencer with spark arrester high on the right under the side number plate. US (U) model: restrictive muffler insert (Honda P/N 18317-MBN-640) + airbox snorkel/restrictor + 40 mm carb spec; ED/DK (Europe) model is the \"open\" version (42 mm PE78C carb, #175 main).",
+   "layout": "2-into-1, single silencer RIGHT",
+   "ports": 2,
+   "geometry": {
+    "header_od_mm": 38,
+    "header_len_mm": 1000,
+    "canister_len_mm": 480,
+    "canister_od_mm": 120,
+    "outlet_mm": 30,
+    "core": "straight-through",
+    "packing": "fiberglass",
+    "collector_od_mm": 45,
+    "muffler_volume_l": 4.5,
+    "primary_len_mm": 250
+   },
+   "geometry_notes": {
+    "header_od_mm": {
+     "pm": 4,
+     "basis": "est",
+     "source": "per primary; ThumperTalk Moriwaki thread quotes 1 3/8 in (35 mm) stock header, another post 1 in ID - conflicting; EST 38 +/-4"
+    },
+    "collector_od_mm": {
+     "pm": 5,
+     "basis": "est",
+     "source": "Two Brothers XR650R V.A.L.E. slips its S-bend tube into the stock head pipe; ~1.75 in typical"
+    },
+    "header_len_mm": {
+     "pm": 150,
+     "basis": "est",
+     "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+    },
+    "primary_len_mm": {
+     "pm": 80,
+     "basis": "est",
+     "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+    },
+    "canister_len_mm": {
+     "pm": 60,
+     "basis": "est",
+     "source": "photo scale vs 21 in wheel"
+    },
+    "canister_od_mm": {
+     "pm": 15,
+     "basis": "est",
+     "source": "oval body, major axis"
+    },
+    "outlet_mm": {
+     "pm": 8,
+     "basis": "est",
+     "source": "ED tailpipe; US insert reduces it (insert ID not published)"
+    },
+    "muffler_volume_l": {
+     "pm": 1.5,
+     "basis": "derived",
+     "source": "pi/4 x 0.11^2 x 0.48"
+    }
+   },
+   "materials": "stainless head pipe; aluminium silencer body, steel spark-arrester/insert",
+   "weightKg": 4.0,
+   "weight_note": "EST +/-1 kg - no published figure found",
+   "spark_arrestor": true,
+   "dB": {
+    "value": null,
+    "method": "not published",
+    "source": "competition/off-road model; no Honda dB figure found. US insert + spark arrester made it \"corked\""
+   },
+   "sound": "Big, hard, barky 650 thump even stock; un-corked (insert out) it becomes the loud open \"Baja\" bark the bike is famous for.",
+   "variants": [
+    {
+     "id": "xr650r-stock-us-insert",
+     "name": "US stock with muffler insert 18317-MBN-640",
+     "sim": {
+      "dB_vs_stock": 0,
+      "mufFc_scale": 1.0,
+      "openness": 0.65,
+      "bark": null,
+      "crackle": null,
+      "note": ""
+     }
+    },
+    {
+     "id": "xr650r-stock-uncorked",
+     "name": "Insert removed (ED-spec outlet) + snorkel out + #175 main",
+     "sim": {
+      "dB_vs_stock": 4,
+      "mufFc_scale": 1.25,
+      "openness": 0.85,
+      "bark": 0.95,
+      "crackle": 0.6,
+      "note": "forum uncork recipe; 175 main / 68 pilot, Keihin 99101-357-1750"
+     }
+    }
+   ],
+   "sources": [
+    "research/xr650r/service-data.json (exhaust.headers, joint nuts)",
+    "https://www.thumpertalk.com/forums/topic/142044-moriwaki-xr650r-exhaust/",
+    "https://www.supermotojunkie.com/threads/uncorking-stock-xr650r-muffler.141486/",
+    "https://forums.4wdmechanix.com/topic/234-avoid-honda-xr650r-motorcycle-engine-damage%E2%80%94use-the-correct-main-and-pilot-jets/"
+   ],
+   "specs_js_discrepancy": "src/data/specs.js says \"Single port -> single header\"; research/xr650r/service-data.json + SM torque table (4 joint nuts) show TWO ports into a 2-into-1 head pipe."
+  },
+  "options": [
+   {
+    "id": "xr650r-akrapovic-ti-slipon",
+    "brand": "Akrapovic",
+    "model": "Slip-On (titanium) S-H6SO4-MTT \"Racing exhaust for Honda XR 650\"",
+    "type": "slip-on (muffler + link pipe)",
+    "fits": "Honda XR650R 2000-2007 (\"all years\" per eBay catalogue)",
+    "status": "discontinued",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1000,
+     "canister_len_mm": 430,
+     "canister_od_mm": 125,
+     "outlet_mm": 42,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "Akrapovic off-road oval of the era"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "oval major axis"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "titanium sleeve + titanium link pipe (Akrapovic off-road slip-ons were titanium-only); end cap material unknown",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not found",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Only real Akrapovic for any of the five bikes. Expect the typical Akrapovic off-road tone: deep, crisp, less raspy than disc mufflers; a YouTube sound clip exists (link only).",
+    "urls": [
+     "https://www.carpimoto.com/en-TW/Exhaust/14017_S-H6SO4-MTT-Akrapovic-Racing-Exhaust-for-Honda-XR-650-DISCONTINUED-PART-NO-MORE-AVAILABLE-.htm",
+     "https://www.ebay.com.au/p/702896835",
+     "https://www.youtube.com/watch?v=CfeqCxGgKKE",
+     "https://www.thumpertalk.com/forums/topic/136518-akrapovic-exhaust-honda-xr-650r/"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 4,
+     "mufFc_scale": 1.4,
+     "openness": 0.85,
+     "bark": 0.9,
+     "crackle": 0.55,
+     "note": "Akrapovic-type: straight perforated core in Ti, crisp, lower rasp than disc stacks"
+    },
+    "confidence": "low"
+   },
+   {
+    "id": "xr650r-fmf-q4",
+    "brand": "FMF",
+    "model": "Q4 spark-arrestor slip-on (XR650R 2000-07)",
+    "type": "slip-on",
+    "fits": "Honda XR650R 2000-2007",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1000,
+     "canister_len_mm": 450,
+     "canister_od_mm": 110,
+     "outlet_mm": 38,
+     "core": "baffled",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "Q4 body"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "oval/round body"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "with quiet insert smaller"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header (FMF supplies a spacer for the OEM pipe)"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "aluminium body, stainless mid-pipe and end cap",
+    "weightKg": 2.8,
+    "dB": {
+     "value": 96,
+     "method": "maker claim \"max 96 dB, most models below 93 dB\"; SAE J1287 stationary (0.5 m / 20 in, 45 deg from outlet, half of rpm at peak power) - US off-road convention; maker did not state method explicitly",
+     "source": "FMF Q4 listings (XR650L/DR650 pages); assumed same family claim for XR650R"
+    },
+    "power": null,
+    "sound": "Quiet, deep, muffled thump - \"quiet performance\" muffler with chambers + baffles + multistage packing; less bark than stock un-corked.",
+    "urls": [
+     "https://www.sportbiketrackgear.com/fmf-honda-xr650r-2000-2007-q4-slip-on-muffler",
+     "https://fmfracing.com/products/q4-muffler-041597"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": -1,
+     "mufFc_scale": 0.9,
+     "openness": 0.55,
+     "bark": 0.6,
+     "crackle": 0.3,
+     "note": ""
+    },
+    "confidence": "medium",
+    "weight_note": "EST +/-0.5 kg from Q4 6.1 lb (DR650 listing)"
+   },
+   {
+    "id": "xr650r-fmf-powercore4",
+    "brand": "FMF",
+    "model": "PowerCore 4 spark-arrestor slip-on, item 041023",
+    "type": "slip-on",
+    "fits": "Honda XR650R 2000-2007",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1000,
+     "canister_len_mm": 430,
+     "canister_od_mm": 105,
+     "outlet_mm": 42,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "aluminium body, stainless end cap / mid-pipe",
+    "weightKg": 2.2,
+    "dB": {
+     "value": 99,
+     "method": "retailer: \"approximately 99 dB stock or about 94-96 dB with optional Quiet Insert\"; SAE J1287 stationary (0.5 m / 20 in, 45 deg from outlet, half of rpm at peak power) - US off-road convention; maker did not state method explicitly",
+     "source": "ProCycle PowerCore 4 + Quiet Insert listings"
+    },
+    "power": null,
+    "sound": "Louder and sharper than the Q4: open, crackly thumper bark with strong popping on decel when lean.",
+    "urls": [
+     "https://www.fmfracing.com/products/powercore-4-041023",
+     "https://www.revzilla.com/motorcycle/fmf-powercore-4-slip-on-exhaust-honda-xr650r-2000-2007-"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 4,
+     "mufFc_scale": 1.35,
+     "openness": 0.85,
+     "bark": 0.95,
+     "crackle": 0.6,
+     "note": ""
+    },
+    "confidence": "medium",
+    "weight_note": "4.9 lb (maker listing via search result)"
+   },
+   {
+    "id": "xr650r-fmf-powerbomb-q4",
+    "brand": "FMF",
+    "model": "PowerBomb stainless header 040021 (+ Q4 or PowerCore 4)",
+    "type": "full system (header + slip-on)",
+    "fits": "Honda XR650R 2000-2005 (per FMF page via search result)",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 41,
+     "header_len_mm": 1000,
+     "canister_len_mm": 450,
+     "canister_od_mm": 110,
+     "outlet_mm": 38,
+     "core": "baffled",
+     "packing": "fiberglass",
+     "bomb_chamber": true
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "FMF headers are larger than stock; outlet differs from OEM so the OEM muffler will not fit"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "304 stainless header with expansion \"bomb\" chamber",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "\"bomb\" acts as a pre-muffler taking the edge off the sound (ProCycle PowerBomb text)"
+    },
+    "power": null,
+    "sound": "Bomb chamber smooths the sharp blowdown edge: a rounder, slightly deeper bark; more mid-range flow.",
+    "urls": [
+     "https://www.fmfracing.com/products/s-s-powerbomb-header-040021",
+     "https://partsgiant.com/p325342-fmf-stainless-steel-powerbomb-header"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 1,
+     "mufFc_scale": 1.1,
+     "openness": 0.6,
+     "bark": 0.75,
+     "crackle": 0.35,
+     "note": "add a small expansion-chamber low-pass on the header"
+    },
+    "confidence": "medium"
+   },
+   {
+    "id": "xr650r-procircuit-t4-full",
+    "brand": "Pro Circuit",
+    "model": "T-4 complete exhaust system 4H04650",
+    "type": "full system",
+    "fits": "Honda XR650R 2000-2007",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 42,
+     "header_len_mm": 1000,
+     "canister_len_mm": 440,
+     "canister_od_mm": 115,
+     "outlet_mm": 40,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "no published diameter"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "removable spark arrestor/race tip"
+     }
+    },
+    "materials": "stainless head pipe, mid-pipe and end cap; brushed aluminium canister",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "retailers: \"meets AMA and FIM sound restrictions\" with race tip"
+    },
+    "power": null,
+    "sound": "Crisp, loud race-bred bark; removable USFS screen (\"race tip\" when removed) - louder and more open without it.",
+    "urls": [
+     "https://www.revzilla.com/dirt-bike/pro-circuit-t-4-exhaust-system-honda-xr650r-2000-2007",
+     "https://www.greenlandmx.com/int/en/pro_circuit_t4_complete_exhaust_system_honda_xr_650_r_00-22/4H04650.html",
+     "https://mojomotosport.com/products/pro-circuit-t-4-exhaust-system-4h04650"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 5,
+     "mufFc_scale": 1.4,
+     "openness": 0.9,
+     "bark": 1.0,
+     "crackle": 0.6,
+     "note": ""
+    },
+    "confidence": "medium"
+   },
+   {
+    "id": "xr650r-procircuit-t4-slipon",
+    "brand": "Pro Circuit",
+    "model": "T-4 slip-on",
+    "type": "slip-on",
+    "fits": "Honda XR650R 2000-2007",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1000,
+     "canister_len_mm": 440,
+     "canister_od_mm": 115,
+     "outlet_mm": 40,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "aluminium canister, stainless mid-pipe + end cap",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "As T-4 full but keeps the stock header: a bit less top-end rasp.",
+    "urls": [
+     "https://www.cyclegear.com/parts/pro-circuit-t-4-slip-on-exhaust-honda-xr650r-2000-2007"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 4,
+     "mufFc_scale": 1.3,
+     "openness": 0.85,
+     "bark": 0.9,
+     "crackle": 0.5,
+     "note": ""
+    },
+    "confidence": "medium"
+   },
+   {
+    "id": "xr650r-biggun-evor-slipon",
+    "brand": "Big Gun",
+    "model": "EVO R slip-on 09-1632",
+    "type": "slip-on",
+    "fits": "Honda XR650R 2000-2007/08",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1000,
+     "canister_len_mm": 420,
+     "canister_od_mm": 115,
+     "outlet_mm": 38,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "oval"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "hard-anodised oval aluminium muffler, 304 stainless mid-pipe, red powder-coated stainless end tip",
+    "weightKg": null,
+    "dB": {
+     "value": 97,
+     "method": "maker claim \"96-98 dB track and trail legal (with Vortex insert sold separately)\"",
+     "source": "Big Gun application list via search result"
+    },
+    "power": "claim +4-8 hp \"most models\" (generic)",
+    "sound": "Loud, raw, raspy; Big Gun claims \"4-8 hp on most models\" (generic claim).",
+    "urls": [
+     "https://www.autobarn.net/products/big-gun-big-gun-00-08-honda-xr-650r-evo-r-series-slip-on-exhaust-t14-648013",
+     "https://www.socalpowersports.com/i-31915856-big-gun-evo-r-slip-on-09-1632.html"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 5,
+     "mufFc_scale": 1.4,
+     "openness": 0.9,
+     "bark": 1.0,
+     "crackle": 0.65,
+     "note": ""
+    },
+    "confidence": "medium"
+   },
+   {
+    "id": "xr650r-dg-v2",
+    "brand": "DG Performance",
+    "model": "V2 slip-on",
+    "type": "slip-on",
+    "fits": "Honda XR650R 2000-2007",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1000,
+     "canister_len_mm": 400,
+     "canister_od_mm": 105,
+     "outlet_mm": 38,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "quiet-core inserts 1.0/1.25/1.375/1.5 in"
+     }
+    },
+    "materials": "aluminium body, stainless inlet tube",
+    "weightKg": 2.5,
+    "dB": {
+     "value": 98,
+     "method": "retailer: \"standard sound level approximately 98 dB\"; quiet cores reduce 1-6 dB",
+     "source": "ProCycle DG V2 listing (DR650/XR650L); XR650R assumed same family"
+    },
+    "power": null,
+    "sound": "Loud, open; DG quiet cores (1.0-1.5 in) tune it from barky to near-stock.",
+    "urls": [
+     "https://www.revzilla.com/motorcycle/dg-performance-v2-slip-on-exhaust-honda-xr650r-2000-2007"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 5,
+     "mufFc_scale": 1.4,
+     "openness": 0.9,
+     "bark": 1.0,
+     "crackle": 0.6,
+     "note": ""
+    },
+    "confidence": "medium",
+    "weight_note": "5.5 lb per ProCycle (DR650/XR650L version)"
+   },
+   {
+    "id": "xr650r-twobrothers-m7-vale",
+    "brand": "Two Brothers Racing",
+    "model": "M-7 V.A.L.E. slip-on 005-540406V (canister 005-54-206M)",
+    "type": "slip-on",
+    "fits": "Honda XR650R 2000-2007",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1000,
+     "canister_len_mm": 430,
+     "canister_od_mm": 110,
+     "outlet_mm": 40,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stainless S-bend tube 005-5401S slips INTO the stock head pipe"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "M-7 oval"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "removable P-tips change dB 3-8 dB (reseller)"
+     }
+    },
+    "materials": "aluminium M-7 canister, stainless S-bend tube, X-Lite ring",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Open, deep \"M-7\" note; P-tip end caps trade 3-8 dB.",
+    "urls": [
+     "https://cdn.shopify.com/s/files/1/1391/6795/files/2000-07_Honda_TM_XR650R_Slip-on.pdf"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 4,
+     "mufFc_scale": 1.3,
+     "openness": 0.85,
+     "bark": 0.9,
+     "crackle": 0.5,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650r-gpr-furore",
+    "brand": "GPR",
+    "model": "Homologated slip-on H.83 (Furore Nero / Satinox / Trioval)",
+    "type": "slip-on",
+    "fits": "Honda XR650R 2000-2008",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1000,
+     "canister_len_mm": 400,
+     "canister_od_mm": 120,
+     "outlet_mm": 45,
+     "core": "straight-through",
+     "packing": "fiberglass",
+     "canister_minor_mm": 90
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "KGL Racing: \"silencer body length 400mm\""
+     },
+     "canister_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "elliptical 90x120"
+     },
+     "canister_minor_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "elliptical 90x120"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "removable dB-killer"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "Furore Nero: black aluminium body + CNC Avional caps; Satinox: brushed 304 stainless; Trioval: stainless tri-oval",
+    "weightKg": 1.8,
+    "dB": {
+     "value": null,
+     "method": "EU homologated (road-legal level with dB-killer fitted)",
+     "source": "KGL Racing product page"
+    },
+    "power": null,
+    "sound": "Road-homologated Italian can: deeper and fuller than stock with dB-killer, much louder without it.",
+    "urls": [
+     "https://kglracing.com/shop/exhausts_by_brand/gpr_2022/moto/honda/gpr_for_honda_xr_650_r_2000_08_homologated_slip-on_furore_nero",
+     "https://www.sixty61.com/collections/gpr-honda-exhausts/products/honda-xr650r-2000-2008-exhaust-gpr-slip-on-satinox"
+    ],
+    "photo": "https://kglracing.com/shop/images/GPR_2022/FURORE-NERO_03.jpg",
+    "sim": {
+     "dB_vs_stock": 2,
+     "mufFc_scale": 1.2,
+     "openness": 0.7,
+     "bark": 0.8,
+     "crackle": 0.4,
+     "note": "dB-killer out: +5 dB, openness 0.9"
+    },
+    "confidence": "high",
+    "weight_note": "Satinox 1.8 kg (3.96 lb) per sixty61 listing via search"
+   },
+   {
+    "id": "xr650r-supertrapp-ids2",
+    "brand": "SuperTrapp",
+    "model": "IDS2 Racing Series 3\" internal-disc 613-3651",
+    "type": "slip-on",
+    "fits": "Honda XR650R 2000-2007",
+    "status": "catalogued 2012 (likely discontinued)",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1000,
+     "canister_len_mm": 400,
+     "canister_od_mm": 89,
+     "outlet_mm": null,
+     "core": "disc-stack",
+     "packing": "fiberglass",
+     "discs_default": 12,
+     "discs_min": 4,
+     "discs_max": 18
+    },
+    "geometry_notes": {
+     "canister_od_mm": {
+      "pm": 6,
+      "basis": "est",
+      "source": "maker: 3 in (76 mm) internal discs; canister OD ~3.5 in estimated"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "discs": {
+      "pm": 4,
+      "basis": "est",
+      "source": "IDS2 kits ship ~12 discs (catalogue footnotes: 8/12/18 disc kits)"
+     }
+    },
+    "materials": "brushed aluminium canister, stainless internal discs, contoured end cap",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "more discs = louder (catalogue)"
+    },
+    "power": null,
+    "sound": "Disc-stack rasp, tunable: 4-6 discs ~ stock restriction (torquey, quiet), 12+ loud and crackly. Internal discs do not clog with mud.",
+    "urls": [
+     "http://www.vleonline.com/Counter%20PDF/CAT_39/EXHAUST/SUPERTRAPP_DIRT_EXHAUST_39_WEB.pdf"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 5,
+     "mufFc_scale": 1.6,
+     "openness": 0.85,
+     "bark": 0.95,
+     "crackle": 0.6,
+     "note": "map disc count via notes.disc_stack"
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650r-whitebros-eseries",
+    "brand": "White Brothers",
+    "model": "E-Series elliptical disc muffler (S-Bend or Meg core)",
+    "type": "slip-on",
+    "fits": "manual lists XR600R/XR650L; XR650R version used per forums (fitment unverified)",
+    "status": "discontinued (used market)",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1000,
+     "canister_len_mm": 400,
+     "canister_od_mm": 115,
+     "outlet_mm": null,
+     "core": "disc-stack",
+     "packing": "fiberglass",
+     "discs_default": 12,
+     "discs_min": 4,
+     "discs_max": 28,
+     "core_od_mm": 50.8
+    },
+    "geometry_notes": {
+     "core_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "WB manual: most E-Series have a 2.0 in round or 2.25 in elliptical core"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "elliptical extrusion 6063 aluminium"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "6063 extruded aluminium (or carbon) body, 304 stainless, end cap WITHOUT outlet hole (gas exits radially between discs)",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "owners: \"by design a very loud muffler. It'll never be quiet\" (ThumperTalk)"
+    },
+    "power": null,
+    "sound": "Loud, raspy, radial \"hiss-bark\" from the disc gaps; owners called it the number-one pipe for the 650R. Soots the rear fender.",
+    "urls": [
+     "https://www.xr600.de/pdfs/whitebrother.pdf",
+     "https://www.thumpertalk.com/forums/topic/184122-help-white-bros-e-series-exhaust-disc-question/",
+     "https://www.thumpertalk.com/reviews/product/42790-white-brothers-e-series-muffler/"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 7,
+     "mufFc_scale": 1.7,
+     "openness": 0.95,
+     "bark": 1.0,
+     "crackle": 0.7,
+     "note": "radial diffuser: extra broadband HF hiss"
+    },
+    "confidence": "medium"
+   },
+   {
+    "id": "xr650r-moriwaki",
+    "brand": "Moriwaki",
+    "model": "XR650R exhaust (details unknown)",
+    "type": "unknown",
+    "fits": "Honda XR650R",
+    "status": "historic, unverified",
+    "geometry": {
+     "header_od_mm": null,
+     "header_len_mm": null,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": {},
+    "materials": "unknown",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "unknown",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Existence only (ThumperTalk thread title \"Moriwaki XR650R Exhaust\").",
+    "urls": [
+     "https://www.thumpertalk.com/forums/topic/142044-moriwaki-xr650r-exhaust/"
+    ],
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   },
+   {
+    "id": "xr650r-supertrapp-4in-universal",
+    "brand": "SuperTrapp",
+    "model": "4\" Aluminum Racing Series universal disc muffler (1.75\" core, part 412-17500)",
+    "type": "slip-on (universal, needs custom link pipe)",
+    "fits": "universal (any of the five bikes with a fabricated link pipe)",
+    "status": "current (2012 catalogue)",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1000,
+     "canister_len_mm": 330,
+     "canister_od_mm": 101.6,
+     "outlet_mm": null,
+     "core": "disc-stack",
+     "packing": "fiberglass",
+     "discs_default": 8,
+     "discs_min": 4,
+     "discs_max": 22
+    },
+    "geometry_notes": {
+     "canister_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "SuperTrapp 2012 dirt catalogue: 4 in external tunable disc mufflers, brushed aluminium canister"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "catalogue lists 9 in (229 mm) replacement cores; body length estimated"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "uses the bike's stock header; see stock entry"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "discs": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "catalogue: \"+ includes 8 discs\"; 3-pack bolts hold 8-22 discs; open end cap = +3..6 discs equivalent"
+     }
+    },
+    "materials": "brushed aluminium canister, stainless discs (304)",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "SuperTrapp catalogue gives no dB; disc count sets level (more discs = louder)"
+    },
+    "power": null,
+    "sound": "Classic 80s/90s thumper \"SuperTrapp bark\": raspy, crackly, very open at 12+ discs; tame and torquey at 4-6 discs. Discs ARE the spark arrestor.",
+    "urls": [
+     "http://www.vleonline.com/Counter%20PDF/CAT_39/EXHAUST/SUPERTRAPP_DIRT_EXHAUST_39_WEB.pdf"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 6,
+     "mufFc_scale": 1.8,
+     "openness": 0.8,
+     "bark": 0.9,
+     "crackle": 0.6,
+     "note": "scale openness/mufFc with disc count: see disc_flow table in root.notes.disc_stack"
+    },
+    "confidence": "medium"
+   }
+  ],
+  "not_found": {
+   "FMF Megabomb": "no XR650R listing found (Megabomb is for modern MX 4-strokes)",
+   "Yoshimura": "no XR650R RS-2/RS-4 listing found (only XR650L/DR650)",
+   "Leo Vince, Arrow, Remus, Sebring, Devil, Giannelli, Staintune, Hindle, Delkevic, Black Widow, Wings, Scorpion": "no XR650R fitment found"
+  },
+  "intake": [
+   {
+    "id": "xr650r-intake-stock",
+    "name": "Stock airbox, lid + snorkel fitted",
+    "sound": "reference: intake honk well muffled; mostly exhaust heard from the saddle",
+    "sim": {
+     "honk_scale": 1.0,
+     "hiss_scale": 1.0,
+     "airboxHz_scale": 1.0
+    },
+    "jetting": "stock"
+   },
+   {
+    "id": "xr650r-intake-snorkel-out",
+    "name": "Airbox snorkel / inlet restrictor removed, lid on",
+    "sound": "noticeably more induction honk/roar at part- to full-throttle; owners compare it to a car cold-air intake. Little change at idle.",
+    "sim": {
+     "honk_scale": 1.6,
+     "hiss_scale": 1.3,
+     "airboxHz_scale": 1.08
+    },
+    "jetting": "usually richer main/pilot needed; lean surge reported without",
+    "sources": [
+     "https://www.ninjette.org/forums/archive/index.php/t-10090.html",
+     "https://planetklx2.netlify.app/docs/engine/intake"
+    ]
+   },
+   {
+    "id": "xr650r-intake-lid-off",
+    "name": "Airbox lid removed / holed, snorkel out",
+    "sound": "loud gulping intake bark on throttle openings, audible carb hiss and slide/air rush; becomes a large part of what the rider hears",
+    "sim": {
+     "honk_scale": 2.2,
+     "hiss_scale": 1.8,
+     "airboxHz_scale": 1.15
+    },
+    "jetting": "rejet required; water/dust ingress risk"
+   },
+   {
+    "id": "xr650r-intake-pod",
+    "name": "Pod (cone) filter on the carb, airbox removed",
+    "sound": "no airbox Helmholtz resonance any more: induction noise becomes a raw, broadband snarl + strong hiss; loses the hollow \"honk\"",
+    "sim": {
+     "honk_scale": 0.6,
+     "hiss_scale": 2.5,
+     "airboxHz_scale": 1.6,
+     "note": "airbox resonance largely disappears; boost broadband induction noise"
+    },
+    "jetting": "large rejet, often poor low-speed running"
+   },
+   {
+    "id": "xr650r-intake-us-uncork",
+    "name": "US uncork: remove small rubber snorkel + rectangular plastic restrictor in airbox (+ muffler insert, #175 main / #68 pilot)",
+    "sound": "much freer induction roar and sharper exhaust bark; the famous \"uncorked 650R\"",
+    "sim": {
+     "honk_scale": 1.7,
+     "hiss_scale": 1.4,
+     "airboxHz_scale": 1.1
+    },
+    "jetting": "175 main is the ED factory jet; forum reports 165-175 depending on altitude/temp",
+    "sources": [
+     "https://www.thumpertalk.com/forums/topic/692017-xr650r-uncork-help/",
+     "https://www.xr650r.co.uk/service/carb/carb.shtml"
+    ]
+   },
+   {
+    "id": "xr650r-intake-twinair-powerflow",
+    "name": "Twin Air Powerflow kit (cage + filter, opens the airbox side)",
+    "sound": "louder intake snarl, similar to lid-off",
+    "sim": {
+     "honk_scale": 2.0,
+     "hiss_scale": 1.7,
+     "airboxHz_scale": 1.15
+    },
+    "jetting": "rejet",
+    "sources": [
+     "https://www.revzilla.com/motorcycle/twin-air-powerflow-kit-honda-xr650r-2000-2007"
+    ]
+   }
+  ]
+ },
+ "xr650l": {
+  "stock": {
+   "description": "RFVC twin exhaust ports (2 joint flanges, 4 nuts) -> two short primaries joining 2-into-1 in front of the engine -> single pipe along the RIGHT side -> large upswept steel silencer with heat shield + spark arrester under the right side panel. EPA street-legal, heavily muffled.",
+   "layout": "2-into-1, single silencer RIGHT",
+   "ports": 2,
+   "geometry": {
+    "header_od_mm": 30,
+    "header_len_mm": 1050,
+    "canister_len_mm": 560,
+    "canister_od_mm": 110,
+    "outlet_mm": 25,
+    "core": "baffled",
+    "packing": "fiberglass",
+    "collector_od_mm": 41,
+    "secondary_od_mm": 38,
+    "muffler_volume_l": 5.0
+   },
+   "geometry_notes": {
+    "header_od_mm": {
+     "pm": 3,
+     "basis": "est",
+     "source": "ProCycle SS Pro-Flow (an UPSIZED header) uses 1-1/4 in (31.8 mm) primaries -> stock primaries smaller; EST 30 +/-3"
+    },
+    "collector_od_mm": {
+     "pm": 3,
+     "basis": "est",
+     "source": "Pro-Flow collector 1-3/4 in (44.5 mm) is upsized; stock EST 41"
+    },
+    "secondary_od_mm": {
+     "pm": 3,
+     "basis": "est",
+     "source": "Pro-Flow secondary 1-5/8 in (41.3 mm); stock EST 38"
+    },
+    "header_len_mm": {
+     "pm": 150,
+     "basis": "est",
+     "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+    },
+    "canister_len_mm": {
+     "pm": 60,
+     "basis": "est",
+     "source": "research/xr650l dimensions.json geometry.muffler_est (end cap x=-265, front joint x=200)"
+    },
+    "canister_od_mm": {
+     "pm": 30,
+     "basis": "est",
+     "source": "research/xr650l body diameter ~100 +/-30"
+    },
+    "outlet_mm": {
+     "pm": 6,
+     "basis": "est",
+     "source": "small spark-arrester tailpipe"
+    },
+    "muffler_volume_l": {
+     "pm": 1.5,
+     "basis": "derived",
+     "source": "from length x diameter"
+    }
+   },
+   "materials": "steel (chromed/black) header, painted steel silencer with heat shield",
+   "weightKg": 6.4,
+   "weight_note": "DERIVED +/-1 kg: ProCycle says FMF Q4 is \"8 pounds lighter than the stock muffler\"; Q4 weighs 6.1 lb -> stock ~14 lb",
+   "spark_arrestor": true,
+   "dB": {
+    "value": 80,
+    "method": "US EPA street-motorcycle drive-by limit (40 CFR 205) - regulatory limit the bike was certified to; actual label not read",
+    "source": "notes.stock_db_limits"
+   },
+   "sound": "Soft, muffled, low \"thud-thud\" thump with lots of mechanical clatter (air-cooled RFVC); very tame in stock form.",
+   "sources": [
+    "research/xr650l/MODELING-SHEET.md 3.6",
+    "https://procycle.us/product/3038",
+    "https://procycle.us/product/1090"
+   ]
+  },
+  "options": [
+   {
+    "id": "xr650l-fmf-q4",
+    "brand": "FMF",
+    "model": "Q4 slip-on 041597",
+    "type": "slip-on",
+    "fits": "Honda XR650L 1993-2025",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 450,
+     "canister_od_mm": 110,
+     "outlet_mm": 38,
+     "core": "baffled",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "quiet insert included"
+     }
+    },
+    "materials": "aircraft-grade aluminium body, stainless mid-pipe + end cap",
+    "weightKg": 2.77,
+    "dB": {
+     "value": 96,
+     "method": "maker \"max 96 dB, most models below 93 dB\"; SAE J1287 stationary (0.5 m / 20 in, 45 deg from outlet, half of rpm at peak power) - US off-road convention; maker did not state method explicitly",
+     "source": "ProCycle Q4 listing"
+    },
+    "power": null,
+    "sound": "Quiet-performance: deeper and a little louder than stock, smooth, no harsh rasp.",
+    "urls": [
+     "https://procycle.us/product/1090",
+     "https://fmfracing.com/products/q4-muffler-041597",
+     "https://www.revzilla.com/motorcycle/fmf-q4-slip-on-exhaust-honda-xr650l-1993-2009-2012-2020"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/fmf-q4_0.jpg",
+    "sim": {
+     "dB_vs_stock": 4,
+     "mufFc_scale": 1.25,
+     "openness": 0.55,
+     "bark": 0.6,
+     "crackle": 0.3,
+     "note": ""
+    },
+    "confidence": "high",
+    "weight_note": "6.1 lb (ProCycle); \"8 lb lighter than stock\""
+   },
+   {
+    "id": "xr650l-fmf-powercore4",
+    "brand": "FMF",
+    "model": "PowerCore 4 slip-on 041596 (041425 with spark arrestor)",
+    "type": "slip-on",
+    "fits": "Honda XR650L 1993-2026",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 430,
+     "canister_od_mm": 105,
+     "outlet_mm": 42,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "aluminium body, stainless end cap",
+    "weightKg": 2.2,
+    "dB": {
+     "value": 99,
+     "method": "retailer \"approximately 99 dB stock or about 94 dB with optional Quiet Insert\" (insert page says ~96)",
+     "source": "ProCycle"
+    },
+    "power": null,
+    "sound": "Louder than the Q4: open, punchy, popping thumper.",
+    "urls": [
+     "https://procycle.us/product/2893",
+     "https://fmfracing.com/products/powercore-4-041596"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/fmf-pc4_2.jpg",
+    "sim": {
+     "dB_vs_stock": 8,
+     "mufFc_scale": 1.6,
+     "openness": 0.85,
+     "bark": 0.9,
+     "crackle": 0.55,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650l-fmf-powerbomb",
+    "brand": "FMF",
+    "model": "PowerBomb header (2-into-1 with \"bomb\" chamber)",
+    "type": "header",
+    "fits": "Honda XR600R/XR650L 1988-2020",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 32,
+     "header_len_mm": 1050,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null,
+     "bomb_chamber": true
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "larger than stock; FMF does not publish OD"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "304 stainless",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "n/a",
+     "source": "\"the bomb also acts as a pre-muffler taking the edge off overall sound levels\" (ProCycle)"
+    },
+    "power": null,
+    "sound": "Rounds off the blowdown edge; pairs with Q4/PowerCore.",
+    "urls": [
+     "https://procycle.us/product/1095",
+     "https://www.cyclegear.com/parts/fmf-powerbomb-header-honda-xr600r-xr650l-1988-2020"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 0,
+     "mufFc_scale": 1.05,
+     "openness": null,
+     "bark": 0.8,
+     "crackle": null,
+     "note": "header-only change: soften bark, small mid gain"
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650l-procycle-proflow",
+    "brand": "ProCycle",
+    "model": "SS Pro-Flow 2-into-1 header (3-piece welded)",
+    "type": "header",
+    "fits": "Honda XR650L 1993-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 31.75,
+     "header_len_mm": 1050,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null,
+     "collector_od_mm": 44.45,
+     "secondary_od_mm": 41.28
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "primary tubes 1-1/4 in"
+     },
+     "collector_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "collector 1-3/4 in"
+     },
+     "secondary_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "secondary 1-5/8 in"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "stainless steel, CNC mandrel-bent, made in USA",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "n/a",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Header only: slightly fuller, freer note.",
+    "urls": [
+     "https://procycle.us/product/3038"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/pc-headpipe-proflow-xrl.jpg",
+    "sim": {
+     "dB_vs_stock": 1,
+     "mufFc_scale": 1.05,
+     "openness": null,
+     "bark": 0.6,
+     "crackle": null,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650l-yoshimura-rs2",
+    "brand": "Yoshimura",
+    "model": "RS-2 stainless slip-on (also full system 2235703)",
+    "type": "slip-on",
+    "fits": "Honda XR650L 1993-2021 (ProCycle) / 1995-2024 (RevZilla)",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 420,
+     "canister_od_mm": 115,
+     "outlet_mm": 38,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "diamond/pyramidal sleeve"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "diamond-shaped stainless sleeve, stainless cone end cap + tail pipe",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published (Yoshimura does not list dB for all models)",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Larger core + more packing volume = \"quieter system\"; owners: \"a bit louder than stock\", adds low/mid.",
+    "urls": [
+     "https://procycle.us/product/2733",
+     "https://www.yoshimura-rd.com/products/honda-xr650l-exhaust-system-2235703",
+     "https://www.revzilla.com/motorcycle/yoshimura-rs-2-slip-on-exhaust-honda-xr650l-1995-2024"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/yosh-rs2-xrl.jpg",
+    "sim": {
+     "dB_vs_stock": 4,
+     "mufFc_scale": 1.25,
+     "openness": 0.65,
+     "bark": 0.7,
+     "crackle": 0.35,
+     "note": ""
+    },
+    "confidence": "high",
+    "weight_note": "ProCycle text: \".39 lbs lighter than stock configuration\" (sic)"
+   },
+   {
+    "id": "xr650l-biggun-evor-full",
+    "brand": "Big Gun",
+    "model": "EVO R full system (also slip-on + header separately)",
+    "type": "full system",
+    "fits": "Honda XR600R/XR650L 1985/1993-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 36,
+     "header_len_mm": 1050,
+     "canister_len_mm": 420,
+     "canister_od_mm": 115,
+     "outlet_mm": 38,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "\"larger diameter than stock head pipe\""
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "oval"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "hard-anodised oval aluminium muffler, 304 stainless head/mid pipe, red powder-coated stainless end tip",
+    "weightKg": null,
+    "dB": {
+     "value": 97,
+     "method": "maker \"96-98 dB with Vortex insert\"",
+     "source": "Big Gun application list via search result"
+    },
+    "power": null,
+    "sound": "\"sound tremendously better than stock\": loud, open, raspy.",
+    "urls": [
+     "https://procycle.us/product/1094",
+     "https://procycle.us/product/2912",
+     "https://procycle.us/product/2913"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/bg-headpipe-xr650l.jpg",
+    "sim": {
+     "dB_vs_stock": 9,
+     "mufFc_scale": 1.7,
+     "openness": 0.9,
+     "bark": 1.0,
+     "crackle": 0.65,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650l-biggun-exo",
+    "brand": "Big Gun",
+    "model": "EXO slip-on",
+    "type": "slip-on",
+    "fits": "Honda XR650L 1993-2023",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 400,
+     "canister_od_mm": 110,
+     "outlet_mm": 38,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "stainless/aluminium",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Open, loud.",
+    "urls": [
+     "https://www.revzilla.com/motorcycle/big-gun-exo-slip-on-exhaust-honda-xr650l-1993-2023"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 8,
+     "mufFc_scale": 1.6,
+     "openness": 0.85,
+     "bark": 0.95,
+     "crackle": 0.6,
+     "note": ""
+    },
+    "confidence": "low"
+   },
+   {
+    "id": "xr650l-dg-v2",
+    "brand": "DG Performance",
+    "model": "V2 slip-on",
+    "type": "slip-on",
+    "fits": "Honda XR650L 1993-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 400,
+     "canister_od_mm": 105,
+     "outlet_mm": 38,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "quiet cores 1.0-1.5 in"
+     }
+    },
+    "materials": "aluminium body, stainless inlet tube, TIG welded",
+    "weightKg": 2.49,
+    "dB": {
+     "value": 98,
+     "method": "retailer \"approximately 98 dB\"; quiet cores -1..-6 dB",
+     "source": "ProCycle"
+    },
+    "power": null,
+    "sound": "Loud, barky; tunable with quiet cores.",
+    "urls": [
+     "https://procycle.us/product/1166"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/dg-v2-muffler.jpg",
+    "sim": {
+     "dB_vs_stock": 9,
+     "mufFc_scale": 1.6,
+     "openness": 0.9,
+     "bark": 1.0,
+     "crackle": 0.6,
+     "note": ""
+    },
+    "confidence": "high",
+    "weight_note": "5.5 lb (ProCycle)"
+   },
+   {
+    "id": "xr650l-dg-rst",
+    "brand": "DG Performance",
+    "model": "RST (Reduced Sound Technology) slip-on",
+    "type": "slip-on",
+    "fits": "Honda XR650L 1993-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 450,
+     "canister_od_mm": 110,
+     "outlet_mm": 32,
+     "core": "baffled",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "aluminium body + end cap, stainless mid-pipe",
+    "weightKg": null,
+    "dB": {
+     "value": 89,
+     "method": "retailer \"Just 89 dB @ 3200 RPM\" (XR650L page; DR650 page says 84 dB) - stationary, distance not stated",
+     "source": "ProCycle"
+    },
+    "power": null,
+    "sound": "Quietest DG; dual-sport friendly, mellow.",
+    "urls": [
+     "https://procycle.us/product/1091"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/xrl-dg-rst-1%5B1%5D.jpg",
+    "sim": {
+     "dB_vs_stock": 2,
+     "mufFc_scale": 1.1,
+     "openness": 0.5,
+     "bark": 0.55,
+     "crackle": 0.25,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650l-leovince-x3evo",
+    "brand": "LeoVince",
+    "model": "X3 EVO slip-on (also LV-X EVO)",
+    "type": "slip-on",
+    "fits": "Honda XR650L 1993-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 400,
+     "canister_od_mm": 110,
+     "outlet_mm": 40,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "AISI 304 stainless body, 2x2 twill carbon end cap, USFS spark arrester",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published for XR650L",
+     "source": "see DR650 X3 Enduro 84 dB test"
+    },
+    "power": null,
+    "sound": "\"Direct interior ... to unleash a deep sound\"; unmistakable at low revs.",
+    "urls": [
+     "https://procycle.us/product/3079",
+     "https://www.revzilla.com/motorcycle/leovince-lv-x-evo-slip-on-muffler-honda-xr650l-1993-2026"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/lv-x3-evo-muffler.jpg",
+    "sim": {
+     "dB_vs_stock": 6,
+     "mufFc_scale": 1.4,
+     "openness": 0.8,
+     "bark": 0.85,
+     "crackle": 0.45,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650l-procircuit-t4-slipon",
+    "brand": "Pro Circuit",
+    "model": "T-4 slip-on (XR600R/XR650L)",
+    "type": "slip-on",
+    "fits": "Honda XR600R/XR650L 1985-2018",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 440,
+     "canister_od_mm": 115,
+     "outlet_mm": 40,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "aluminium canister, stainless mid-pipe + end cap",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Race-style crisp bark.",
+    "urls": [
+     "https://www.cyclegear.com/parts/pro-circuit-t-4-slip-on-exhaust-honda-xr650l-xr600r-1985-2018",
+     "https://www.mxstore.com.au/p/Pro-Circuit-Honda-XR600R-XR650L-T4-Exhaust-Muffler/PC4H85600"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 8,
+     "mufFc_scale": 1.6,
+     "openness": 0.85,
+     "bark": 0.95,
+     "crackle": 0.55,
+     "note": ""
+    },
+    "confidence": "medium"
+   },
+   {
+    "id": "xr650l-whitebros-eseries",
+    "brand": "White Brothers",
+    "model": "E-Series elliptical disc muffler (12 discs supplied)",
+    "type": "slip-on",
+    "fits": "Honda XR600R 85-87/91-98, XR650L 93-98 (manual)",
+    "status": "discontinued",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 400,
+     "canister_od_mm": 115,
+     "outlet_mm": null,
+     "core": "disc-stack",
+     "packing": "fiberglass",
+     "discs_default": 12,
+     "discs_min": 4,
+     "discs_max": 28,
+     "core_od_mm": 50.8
+    },
+    "geometry_notes": {
+     "core_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "2.0 in round / 2.25 in elliptical core (manual)"
+     },
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "6063 aluminium (or carbon) body, 304 stainless, CP titanium head pipes optional",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "owners: very loud"
+    },
+    "power": "see notes.disc_stack.xr650l_dyno_WB (not exhaust-only)",
+    "sound": "Loud radial disc rasp; 1998 test bike ran best with 6-15 discs.",
+    "urls": [
+     "https://www.xr600.de/pdfs/whitebrother.pdf"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 10,
+     "mufFc_scale": 1.8,
+     "openness": 0.95,
+     "bark": 1.0,
+     "crackle": 0.7,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650l-supertrapp-ids2",
+    "brand": "SuperTrapp",
+    "model": "IDS2 3\" internal disc: Racing 613-3601 / Quiet 611-3601",
+    "type": "slip-on",
+    "fits": "Honda XR600R 85-87/91-00, XR650L 92-09",
+    "status": "catalogued 2012",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 400,
+     "canister_od_mm": 89,
+     "outlet_mm": null,
+     "core": "disc-stack",
+     "packing": "fiberglass",
+     "discs_default": 12,
+     "discs_min": 4,
+     "discs_max": 18
+    },
+    "geometry_notes": {
+     "canister_od_mm": {
+      "pm": 6,
+      "basis": "est",
+      "source": "maker: 3 in (76 mm) internal discs; canister OD ~3.5 in estimated"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "brushed aluminium, stainless discs",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "Quiet series vs Racing series; forum: SuperTrapp IDS2 \"too loud on XR650L\""
+    },
+    "power": null,
+    "sound": "Tunable rasp; owners on XR650L found ~5 discs near stock restriction, 10+ loud.",
+    "urls": [
+     "http://www.vleonline.com/Counter%20PDF/CAT_39/EXHAUST/SUPERTRAPP_DIRT_EXHAUST_39_WEB.pdf",
+     "https://www.thumpertalk.com/forums/topic/806697-xr650l-with-supertrapp-ids2/",
+     "https://www.advrider.com/f/threads/supertrapp-too-loud-on-xr650l.971635/"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 8,
+     "mufFc_scale": 1.6,
+     "openness": 0.85,
+     "bark": 0.95,
+     "crackle": 0.6,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650l-supertrapp-4in-813",
+    "brand": "SuperTrapp",
+    "model": "4\" Aluminum Racing Series external disc 813-3601",
+    "type": "slip-on",
+    "fits": "Honda XR600R 85-87 / 91-00, XR650L 92-09",
+    "status": "catalogued 2012",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 330,
+     "canister_od_mm": 101.6,
+     "outlet_mm": null,
+     "core": "disc-stack",
+     "packing": "fiberglass",
+     "discs_default": 8,
+     "discs_min": 4,
+     "discs_max": 22
+    },
+    "geometry_notes": {
+     "canister_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "4 in"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "brushed aluminium, external stainless discs",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Classic exposed-disc look and crackle; open end cap = +3-6 discs.",
+    "urls": [
+     "http://www.vleonline.com/Counter%20PDF/CAT_39/EXHAUST/SUPERTRAPP_DIRT_EXHAUST_39_WEB.pdf"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 9,
+     "mufFc_scale": 1.8,
+     "openness": 0.9,
+     "bark": 1.0,
+     "crackle": 0.7,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650l-delkevic-350-oval-ss",
+    "brand": "Delkevic",
+    "model": "350 mm oval stainless silencer kit KIT04K4",
+    "type": "slip-on",
+    "fits": "Honda XR650L 1993-2023",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 350,
+     "canister_od_mm": 120,
+     "outlet_mm": 51,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "body 350 mm"
+     },
+     "outlet_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "inlet ID 51 mm is maker; outlet assumed similar"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "oval"
+     },
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "stainless steel, removable dB-killer",
+    "weightKg": 1.92,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Road-style can; deeper and louder than stock; dB-killer removable.",
+    "urls": [
+     "https://delkevic.co.uk/honda-xr650l-1993-2023-350mm-oval-stainless-exhaust-silencer-can-kit/"
+    ],
+    "photo": "https://delkevic.co.uk/wp-content/uploads/2026/05/product15982_1b-3.jpg",
+    "sim": {
+     "dB_vs_stock": 7,
+     "mufFc_scale": 1.5,
+     "openness": 0.8,
+     "bark": 0.85,
+     "crackle": 0.5,
+     "note": ""
+    },
+    "confidence": "high",
+    "inlet_id_mm": 51,
+    "kit_weightKg": 2.635
+   },
+   {
+    "id": "xr650l-delkevic-343-xoval-ti",
+    "brand": "Delkevic",
+    "model": "343 mm X-Oval titanium silencer kit KIT05K4",
+    "type": "slip-on",
+    "fits": "Honda XR650L 1993-2023",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 343,
+     "canister_od_mm": 120,
+     "outlet_mm": 51,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "343 mm"
+     },
+     "outlet_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "X-oval"
+     },
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "titanium sleeve; no spark arrestor available",
+    "weightKg": 1.724,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "maker FAQ: \"tone characteristic and volume is moderately aggressive\""
+    },
+    "power": null,
+    "sound": "Moderately aggressive (maker); closest Akrapovic-LOOKING real option for the XR650L (titanium oval).",
+    "urls": [
+     "https://delkevic.co.uk/honda-xr650l-1993-2023-343mm-x-oval-titanium-exhaust-silencer-can-kit/"
+    ],
+    "photo": "https://delkevic.co.uk/wp-content/uploads/2026/05/product15983_1b-3.jpg",
+    "sim": {
+     "dB_vs_stock": 8,
+     "mufFc_scale": 1.6,
+     "openness": 0.85,
+     "bark": 0.9,
+     "crackle": 0.55,
+     "note": ""
+    },
+    "confidence": "high",
+    "inlet_id_mm": 51,
+    "kit_weightKg": 2.394
+   },
+   {
+    "id": "xr650l-delkevic-reverse-cone",
+    "brand": "Delkevic",
+    "model": "Reverse-cone stainless silencer KIT50K4",
+    "type": "slip-on",
+    "fits": "Honda XR650L 1993-2023",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 300,
+     "canister_od_mm": 100,
+     "outlet_mm": 45,
+     "core": "baffled",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "not published"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "stainless steel, reverse-cone (classic megaphone-like) shape",
+    "weightKg": 1.7,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Retro reverse-cone look; louder, hollower tone.",
+    "urls": [
+     "https://delkevic.co.uk/honda-xr650l-1993-2023-delkevic-reverse-cone-stainless-exhaust-silencer/"
+    ],
+    "photo": "https://delkevic.co.uk/wp-content/uploads/2026/09/product15992_1b.jpg",
+    "sim": {
+     "dB_vs_stock": 8,
+     "mufFc_scale": 1.5,
+     "openness": 0.85,
+     "bark": 0.9,
+     "crackle": 0.5,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xr650l-akrapovic-style-virtual",
+    "brand": "Akrapovic-style (VIRTUAL)",
+    "model": "Titanium slip-on, carbon end cap (NOT a real product for this bike)",
+    "type": "slip-on (virtual)",
+    "fits": "none (no Akrapovic exists for XR650L)",
+    "status": "virtual",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 400,
+     "canister_od_mm": 125,
+     "outlet_mm": 45,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 20,
+      "basis": "est",
+      "source": "virtual preset modelled on Akrapovic Slip-On Line (titanium) for 650 singles (KTM 690 Enduro R A60605979001; Suzuki DR-Z4S 2025-26)"
+     },
+     "canister_od_mm": {
+      "pm": 20,
+      "basis": "est",
+      "source": "virtual preset modelled on Akrapovic Slip-On Line (titanium) for 650 singles (KTM 690 Enduro R A60605979001; Suzuki DR-Z4S 2025-26)"
+     },
+     "outlet_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "virtual preset modelled on Akrapovic Slip-On Line (titanium) for 650 singles (KTM 690 Enduro R A60605979001; Suzuki DR-Z4S 2025-26)"
+     },
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "titanium sleeve, carbon end cap, stainless link pipe (as Akrapovic Slip-On Line)",
+    "weightKg": 1.8,
+    "dB": {
+     "value": 95,
+     "method": "EST for sim (typical road-homologated Akrapovic slip-on with dB-killer ~ stock+3..5 dB)",
+     "source": "estimate"
+    },
+    "power": null,
+    "sound": "Sim-only \"what an Akrapovic would sound like\": deep, crisp, refined - less rasp than disc mufflers, more bass than stock.",
+    "urls": [
+     "https://ktmdirect.co.uk/products/akrapovic-slip-on-exhaust-a60605979001",
+     "https://www.revzilla.com/motorcycle/akrapovic-slip-on-exhausts-suzuki-dr-z4s-sm-sm-plus-2025-2026"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 6,
+     "mufFc_scale": 1.45,
+     "openness": 0.8,
+     "bark": 0.85,
+     "crackle": 0.45,
+     "note": "Akrapovic-style: boost 80-200 Hz, damp >3 kHz (packing)"
+    },
+    "confidence": "low"
+   }
+  ],
+  "not_found": {
+   "Hindle, Arrow, Remus, Sebring, Devil, Giannelli, Staintune, Black Widow, Wings, Scorpion, GPR": "no XR650L fitment found",
+   "Two Brothers M-7": "socalpowersports lists M-7 V.A.L.E. 005-640406 - bike not confirmed"
+  },
+  "intake": [
+   {
+    "id": "xr650l-intake-stock",
+    "name": "Stock airbox, lid + snorkel fitted",
+    "sound": "reference: intake honk well muffled; mostly exhaust heard from the saddle",
+    "sim": {
+     "honk_scale": 1.0,
+     "hiss_scale": 1.0,
+     "airboxHz_scale": 1.0
+    },
+    "jetting": "stock"
+   },
+   {
+    "id": "xr650l-intake-snorkel-out",
+    "name": "Airbox snorkel / inlet restrictor removed, lid on",
+    "sound": "noticeably more induction honk/roar at part- to full-throttle; owners compare it to a car cold-air intake. Little change at idle.",
+    "sim": {
+     "honk_scale": 1.6,
+     "hiss_scale": 1.3,
+     "airboxHz_scale": 1.08
+    },
+    "jetting": "usually richer main/pilot needed; lean surge reported without",
+    "sources": [
+     "https://www.ninjette.org/forums/archive/index.php/t-10090.html",
+     "https://planetklx2.netlify.app/docs/engine/intake"
+    ]
+   },
+   {
+    "id": "xr650l-intake-lid-off",
+    "name": "Airbox lid removed / holed, snorkel out",
+    "sound": "loud gulping intake bark on throttle openings, audible carb hiss and slide/air rush; becomes a large part of what the rider hears",
+    "sim": {
+     "honk_scale": 2.2,
+     "hiss_scale": 1.8,
+     "airboxHz_scale": 1.15
+    },
+    "jetting": "rejet required; water/dust ingress risk"
+   },
+   {
+    "id": "xr650l-intake-pod",
+    "name": "Pod (cone) filter on the carb, airbox removed",
+    "sound": "no airbox Helmholtz resonance any more: induction noise becomes a raw, broadband snarl + strong hiss; loses the hollow \"honk\"",
+    "sim": {
+     "honk_scale": 0.6,
+     "hiss_scale": 2.5,
+     "airboxHz_scale": 1.6,
+     "note": "airbox resonance largely disappears; boost broadband induction noise"
+    },
+    "jetting": "large rejet, often poor low-speed running"
+   },
+   {
+    "id": "xr650l-intake-3x3",
+    "name": "\"3x3 mod\": cut ~3 x 3 in hole in airbox top (under seat) + remove snorkel, rejet (larger main, e.g. from #152) ",
+    "sound": "intake honk becomes clearly audible from the saddle; deeper induction \"whoomp\" on throttle",
+    "sim": {
+     "honk_scale": 1.9,
+     "hiss_scale": 1.5,
+     "airboxHz_scale": 1.12
+    },
+    "jetting": "rejet needed - owners: \"will hardly run\" if snorkel out without rejet",
+    "sources": [
+     "https://horizonsunlimited.com/hubb/honda-tech/2000-xr650l-jetting-8568",
+     "https://www.thumpertalk.com/forums/topic/1139936-daves-mods"
+    ],
+    "confidence": "medium"
+   }
+  ]
+ },
+ "dr650se": {
+  "stock": {
+   "description": "Single exhaust port -> 2-piece stainless/steel head pipe (1.5 in OD) in front of the crankcase, back along the RIGHT side -> mid-pipe joint -> long oval silencer with black end cap and spark arrester, upswept along the right subframe. Very muffled.",
+   "layout": "single port, single silencer RIGHT",
+   "ports": 1,
+   "geometry": {
+    "header_od_mm": 38.1,
+    "header_len_mm": 1000,
+    "canister_len_mm": 560,
+    "canister_od_mm": 130,
+    "outlet_mm": 25,
+    "core": "baffled",
+    "packing": "fiberglass",
+    "muffler_volume_l": 6.0,
+    "midjoint_id_mm": 51
+   },
+   "geometry_notes": {
+    "header_od_mm": {
+     "pm": 0.5,
+     "basis": "maker",
+     "source": "ProCycle: \"1 3/4 in outer diameter, compared to the stock outer diameter of 1 1/2 in\""
+    },
+    "header_len_mm": {
+     "pm": 150,
+     "basis": "est",
+     "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos; ProCycle GSXR mid-pipe adapter is ~17 in (432 mm) - mid-pipe segment"
+    },
+    "canister_len_mm": {
+     "pm": 60,
+     "basis": "est",
+     "source": "photo"
+    },
+    "canister_od_mm": {
+     "pm": 15,
+     "basis": "est",
+     "source": "oval major axis"
+    },
+    "outlet_mm": {
+     "pm": 6,
+     "basis": "est",
+     "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+    },
+    "muffler_volume_l": {
+     "pm": 2,
+     "basis": "est",
+     "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+    },
+    "midjoint_id_mm": {
+     "pm": 3,
+     "basis": "est",
+     "source": "aftermarket slip-ons quote 51 mm inlet ID (Delkevic)"
+    }
+   },
+   "materials": "steel head pipe (heat-tinted), steel oval silencer with aluminium-look cover",
+   "weightKg": 4.6,
+   "weight_note": "Delkevic: OEM silencer 4.6 kg, OEM full system 6.0 kg (maker comparison table). Forum: \"stock DR exhaust nearly 15 lb\" (whole system, consistent).",
+   "spark_arrestor": true,
+   "dB": {
+    "value": 80,
+    "method": "US EPA street drive-by limit (regulatory, not measured); ProCycle notes LeoVince X3 (84 dB J1287) is \"a bit louder than stock\" -> stock ~80-83 dB J1287",
+    "source": "notes.stock_db_limits + ProCycle"
+   },
+   "sound": "Quiet, smooth, muted thud - the most muffled of the five; oil-cooled engine is also mechanically quiet.",
+   "sources": [
+    "https://procycle.us/model/suzuki/dr650/exhaust",
+    "https://delkevic.co.uk/suzuki-dr650se-1996-2023-full-exhaust-350mm-round-stainless-silencer-gl10/"
+   ]
+  },
+  "options": [
+   {
+    "id": "dr650-fmf-q4",
+    "brand": "FMF",
+    "model": "Q4 slip-on",
+    "type": "slip-on",
+    "fits": "Suzuki DR650 1996-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 450,
+     "canister_od_mm": 110,
+     "outlet_mm": 38,
+     "core": "baffled",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header 1.5 in"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "aircraft-grade aluminium, stainless mid-pipe + end cap; removable spark arrestor + quiet insert",
+    "weightKg": 2.77,
+    "dB": {
+     "value": 96,
+     "method": "maker \"max 96 dB (most models below 93 dB)\"; SAE J1287 stationary (0.5 m / 20 in, 45 deg from outlet, half of rpm at peak power) - US off-road convention; maker did not state method explicitly",
+     "source": "ProCycle"
+    },
+    "power": null,
+    "sound": "Quiet performance - deeper, fuller than stock without drone.",
+    "urls": [
+     "https://procycle.us/product/229"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/fmf-q4_1.jpg",
+    "sim": {
+     "dB_vs_stock": 6,
+     "mufFc_scale": 1.3,
+     "openness": 0.55,
+     "bark": 0.6,
+     "crackle": 0.3,
+     "note": ""
+    },
+    "confidence": "high",
+    "weight_note": "6.1 lb (ProCycle)"
+   },
+   {
+    "id": "dr650-fmf-q4-powerbomb",
+    "brand": "FMF",
+    "model": "Q4 + PowerBomb header full system",
+    "type": "full system",
+    "fits": "Suzuki DR650 1996-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 41,
+     "header_len_mm": 1000,
+     "canister_len_mm": 450,
+     "canister_od_mm": 110,
+     "outlet_mm": 38,
+     "core": "baffled",
+     "packing": "fiberglass",
+     "bomb_chamber": true
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "FMF header larger than stock 38.1"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "stainless header with expansion chamber, aluminium Q4",
+    "weightKg": null,
+    "dB": {
+     "value": 96,
+     "method": "maker Q4 rating",
+     "source": "ProCycle"
+    },
+    "power": null,
+    "sound": "Popular owner combo (\"Q4 + Powerbomb\"); smooth, deeper, more mid.",
+    "urls": [
+     "https://procycle.us/product/226",
+     "https://procycle.us/product/218"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/fmf-q4-fullsyst-dr650.jpg",
+    "sim": {
+     "dB_vs_stock": 6,
+     "mufFc_scale": 1.3,
+     "openness": 0.6,
+     "bark": 0.7,
+     "crackle": 0.3,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "dr650-fmf-powercore4",
+    "brand": "FMF",
+    "model": "PowerCore 4 slip-on",
+    "type": "slip-on",
+    "fits": "Suzuki DR650 1996-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 430,
+     "canister_od_mm": 105,
+     "outlet_mm": 42,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "aluminium, stainless end cap, USFS spark arrester",
+    "weightKg": 2.2,
+    "dB": {
+     "value": 99,
+     "method": "retailer \"approximately 99 dB stock or about 94 dB with optional Quiet Insert\"",
+     "source": "ProCycle"
+    },
+    "power": null,
+    "sound": "Louder than Q4, open bark.",
+    "urls": [
+     "https://procycle.us/product/2894"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/fmf-pc4_3.jpg",
+    "sim": {
+     "dB_vs_stock": 10,
+     "mufFc_scale": 1.6,
+     "openness": 0.85,
+     "bark": 0.9,
+     "crackle": 0.55,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "dr650-leovince-x3-enduro",
+    "brand": "LeoVince",
+    "model": "X3 Enduro slip-on",
+    "type": "slip-on",
+    "fits": "Suzuki DR650 1996-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 400,
+     "canister_od_mm": 110,
+     "outlet_mm": 38,
+     "core": "reverse-flow",
+     "packing": "none"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "aluminium outer shell, TIG-welded stainless internals; \"no repacking required\" (semi-direct chamber design)",
+    "weightKg": 3.86,
+    "dB": {
+     "value": 84,
+     "method": "MEASURED by ProCycle in-house, USFS / SAE J1287 procedure",
+     "source": "ProCycle"
+    },
+    "power": null,
+    "sound": "\"Quiet too\": a bit louder than stock but far quieter than other aftermarket cans; mellow chambered tone.",
+    "urls": [
+     "https://procycle.us/product/234",
+     "https://leovince.com/en-us/product/1821-1750-x3-suzuki-dr-650-se-1996-2024"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/lv-dr650.jpg",
+    "sim": {
+     "dB_vs_stock": 2,
+     "mufFc_scale": 1.1,
+     "openness": 0.45,
+     "bark": 0.5,
+     "crackle": 0.2,
+     "note": "chambered, packing-free: keep strong low-pass"
+    },
+    "confidence": "high",
+    "weight_note": "installed ~8.5 lb (ProCycle)",
+    "core_note": "semi-direct chamber, no packing -> mapped to reverse-flow / packing none"
+   },
+   {
+    "id": "dr650-leovince-x3evo",
+    "brand": "LeoVince",
+    "model": "X3 EVO slip-on (also LV-X EVO)",
+    "type": "slip-on",
+    "fits": "Suzuki DR650 1996-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 400,
+     "canister_od_mm": 110,
+     "outlet_mm": 40,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "AISI 304 stainless body, carbon end cap",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "\"Direct interior ... deep sound\".",
+    "urls": [
+     "https://procycle.us/product/3078"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/lv-x3-evo-muffler-dr650.jpg",
+    "sim": {
+     "dB_vs_stock": 7,
+     "mufFc_scale": 1.4,
+     "openness": 0.8,
+     "bark": 0.85,
+     "crackle": 0.45,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "dr650-dg-v2",
+    "brand": "DG Performance",
+    "model": "V2 slip-on",
+    "type": "slip-on",
+    "fits": "Suzuki DR650 1996-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 400,
+     "canister_od_mm": 105,
+     "outlet_mm": 38,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "quiet cores 1.0-1.5 in"
+     }
+    },
+    "materials": "aluminium body, stainless inlet",
+    "weightKg": 2.49,
+    "dB": {
+     "value": 98,
+     "method": "retailer \"approximately 98 dB\"",
+     "source": "ProCycle"
+    },
+    "power": null,
+    "sound": "Loud and open.",
+    "urls": [
+     "https://procycle.us/product/1166"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/dg-v2-muffler.jpg",
+    "sim": {
+     "dB_vs_stock": 11,
+     "mufFc_scale": 1.7,
+     "openness": 0.9,
+     "bark": 1.0,
+     "crackle": 0.6,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "dr650-dg-rst",
+    "brand": "DG Performance",
+    "model": "RST slip-on",
+    "type": "slip-on",
+    "fits": "Suzuki DR650 1996-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 450,
+     "canister_od_mm": 110,
+     "outlet_mm": 32,
+     "core": "baffled",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "aluminium end cap, stainless mid-pipe",
+    "weightKg": 3.49,
+    "dB": {
+     "value": 84,
+     "method": "retailer \"Just 84 dB @ 3200 RPM\" - stationary, distance not stated",
+     "source": "ProCycle"
+    },
+    "power": null,
+    "sound": "Dual-sport quiet; mellow.",
+    "urls": [
+     "https://procycle.us/product/232"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/dg-rst-dr650.jpg",
+    "sim": {
+     "dB_vs_stock": 2,
+     "mufFc_scale": 1.1,
+     "openness": 0.45,
+     "bark": 0.5,
+     "crackle": 0.2,
+     "note": ""
+    },
+    "confidence": "high",
+    "weight_note": "installed 7.7 lb (ProCycle)"
+   },
+   {
+    "id": "dr650-yoshimura-rs2",
+    "brand": "Yoshimura",
+    "model": "RS-2 stainless slip-on 116502C350",
+    "type": "slip-on",
+    "fits": "Suzuki DR650 1996-2026",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 420,
+     "canister_od_mm": 115,
+     "outlet_mm": 38,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "diamond sleeve"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "stainless sleeve (aluminium muffler version also listed), stainless cone end cap + tail pipe, USFS arrester",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "owners: \"a bit louder than stock\""
+    },
+    "power": null,
+    "sound": "Deeper than stock, adds low/mid; still civil.",
+    "urls": [
+     "https://procycle.us/product/222",
+     "https://www.yoshimura-rd.com/products/suzuki-dr650-exhaust-system-116502c350",
+     "https://www.mxstore.com.au/p/Yoshimura-Suzuki-DR650-1996-21-RS-2-Stainless-Slip/YO-116502C350"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/yosh-rs2-dr650.jpg",
+    "sim": {
+     "dB_vs_stock": 5,
+     "mufFc_scale": 1.3,
+     "openness": 0.65,
+     "bark": 0.7,
+     "crackle": 0.35,
+     "note": ""
+    },
+    "confidence": "high",
+    "weight_note": "\"6.8 lb lighter than stock\" (ProCycle)"
+   },
+   {
+    "id": "dr650-twobrothers-s1r",
+    "brand": "Two Brothers Racing",
+    "model": "S1R slip-on (aluminium, black or carbon variants)",
+    "type": "slip-on",
+    "fits": "Suzuki DR650 1998-2015+",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 400,
+     "canister_od_mm": 110,
+     "outlet_mm": 45,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "S1R oval"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "aluminium (black) or carbon sleeve, stainless",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": "+2.24 hp max, -10 lb (maker spec sheet via search)",
+    "sound": "Sporty, open; maker dyno sheet +2.24 hp.",
+    "urls": [
+     "https://www.revzilla.com/assets/0001/0740/two_brothers_s1_r_slip_on_exhaust_suzuki_dr650.pdf",
+     "https://twobros.com/products/suzuki-dr650-s1r-exhaust-two-brothers-racing"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 8,
+     "mufFc_scale": 1.5,
+     "openness": 0.85,
+     "bark": 0.9,
+     "crackle": 0.5,
+     "note": ""
+    },
+    "confidence": "medium"
+   },
+   {
+    "id": "dr650-procycle-proflow",
+    "brand": "ProCycle",
+    "model": "SS Pro-Flow 2-piece header 1.75 in",
+    "type": "header",
+    "fits": "Suzuki DR650 1996-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 44.45,
+     "header_len_mm": 1000,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "1 3/4 in OD, 18 gauge stainless (stock 1 1/2 in)"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "18-gauge stainless, CNC mandrel bent",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "n/a",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Header only: freer, slightly louder, more top-end (dyno chart on page).",
+    "urls": [
+     "https://procycle.us/product/2059"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/pc-headpipe-proflow-2pc-wm.jpg",
+    "sim": {
+     "dB_vs_stock": 1,
+     "mufFc_scale": 1.05,
+     "openness": null,
+     "bark": 0.6,
+     "crackle": null,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "dr650-procycle-gsxr-midpipe",
+    "brand": "ProCycle (+ any Suzuki GSX-R/Hayabusa can)",
+    "model": "GSXR mid-pipe adapter kit + used GSX-R silencer",
+    "type": "slip-on (adapter)",
+    "fits": "Suzuki DR650 1996-2027",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 450,
+     "canister_od_mm": 130,
+     "outlet_mm": 50,
+     "core": "straight-through",
+     "packing": "fiberglass",
+     "midpipe_len_mm": 432
+    },
+    "geometry_notes": {
+     "midpipe_len_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "\"approximately 17 in long\""
+     },
+     "canister_len_mm": {
+      "pm": 80,
+      "basis": "est",
+      "source": "depends on donor can"
+     },
+     "canister_od_mm": {
+      "pm": 20,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 10,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "stainless mid-pipe; donor can stainless/aluminium/titanium",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "depends on donor can",
+     "source": "ThumperTalk: suggested as quieter, cheaper alternative"
+    },
+    "power": null,
+    "sound": "Big-volume road can: deep, quiet-ish, smooth; popular budget DR mod.",
+    "urls": [
+     "https://procycle.us/product/230"
+    ],
+    "photo": "https://procycle.us/sites/default/files/images/products/pc-gsxr-midpipe1-wm.jpg",
+    "sim": {
+     "dB_vs_stock": 3,
+     "mufFc_scale": 1.2,
+     "openness": 0.6,
+     "bark": 0.65,
+     "crackle": 0.3,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "dr650-supertrapp",
+    "brand": "SuperTrapp",
+    "model": "IDS2 3\" Racing 613-5653 / Quiet 611-5653; 4\" aluminium 813-5653; E.A.R. 811-5653 (Euro 96-00)",
+    "type": "slip-on",
+    "fits": "Suzuki DR650S US 97-11 / Euro 1996 (IDS2); DR650S US 97-10 (4\")",
+    "status": "catalogued 2012",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 400,
+     "canister_od_mm": 89,
+     "outlet_mm": null,
+     "core": "disc-stack",
+     "packing": "fiberglass",
+     "discs_default": 12,
+     "discs_min": 4,
+     "discs_max": 18
+    },
+    "geometry_notes": {
+     "canister_od_mm": {
+      "pm": 6,
+      "basis": "est",
+      "source": "maker: 3 in (76 mm) internal discs; canister OD ~3.5 in estimated"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "brushed aluminium, stainless discs",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Tunable disc rasp; IDS2 is a tunable silencer with spark arrestor (DRRiders).",
+    "urls": [
+     "http://www.vleonline.com/Counter%20PDF/CAT_39/EXHAUST/SUPERTRAPP_DIRT_EXHAUST_39_WEB.pdf",
+     "https://drriders.com/supertrapp-exhaust-t19712.html"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 10,
+     "mufFc_scale": 1.7,
+     "openness": 0.85,
+     "bark": 0.95,
+     "crackle": 0.6,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "dr650-delkevic-gl10-full",
+    "brand": "Delkevic",
+    "model": "Full exhaust, 350 mm round stainless GL10 silencer COM31BF",
+    "type": "full system",
+    "fits": "Suzuki DR650SE 1996-2023",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 42,
+     "header_len_mm": 1000,
+     "canister_len_mm": 350,
+     "canister_od_mm": 100,
+     "outlet_mm": 51,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "350 mm"
+     },
+     "outlet_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "inlet ID 51 mm (maker)"
+     },
+     "canister_od_mm": {
+      "pm": 10,
+      "basis": "est",
+      "source": "round"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "Delkevic header OD not published"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "stainless steel",
+    "weightKg": 3.96,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Road-style round can; louder, deeper.",
+    "urls": [
+     "https://delkevic.co.uk/suzuki-dr650se-1996-2023-full-exhaust-350mm-round-stainless-silencer-gl10/"
+    ],
+    "photo": "https://delkevic.co.uk/wp-content/uploads/2026/10/product9566_1b-1.jpg",
+    "sim": {
+     "dB_vs_stock": 9,
+     "mufFc_scale": 1.6,
+     "openness": 0.85,
+     "bark": 0.9,
+     "crackle": 0.5,
+     "note": ""
+    },
+    "confidence": "high",
+    "weight_note": "3.96 kg vs OEM 6.0 kg (-2.04 kg) per maker; silencer 1.8 kg"
+   },
+   {
+    "id": "dr650-delkevic-gl10-slipon",
+    "brand": "Delkevic",
+    "model": "350 mm round stainless GL10 slip-on kit KIT31G7",
+    "type": "slip-on",
+    "fits": "Suzuki DR650SE 1996-2024",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 350,
+     "canister_od_mm": 100,
+     "outlet_mm": 51,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "350 mm"
+     },
+     "outlet_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 10,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "stainless steel",
+    "weightKg": 2.58,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Louder than stock; road-can tone.",
+    "urls": [
+     "https://delkevic.co.uk/suzuki-dr650-se-1996-2024-350mm-round-stainless-exhaust-silencer-can-kit-gl10/"
+    ],
+    "photo": "https://delkevic.co.uk/wp-content/uploads/2026/08/product9556_1b.jpg",
+    "sim": {
+     "dB_vs_stock": 8,
+     "mufFc_scale": 1.5,
+     "openness": 0.8,
+     "bark": 0.85,
+     "crackle": 0.5,
+     "note": ""
+    },
+    "confidence": "high",
+    "weight_note": "kit 2.58 kg vs OEM silencer 4.6 kg"
+   },
+   {
+    "id": "dr650-gpr",
+    "brand": "GPR",
+    "model": "Homologated slip-on (Furore Nero / Satinox / Trioval / Albus Ceramic), DR650SE SP46 1996-2011 and 2012-2016",
+    "type": "slip-on",
+    "fits": "Suzuki DR650SE 1996-2016 (also DR650 R/RS 1990-95)",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 400,
+     "canister_od_mm": 120,
+     "outlet_mm": 45,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 50,
+      "basis": "est",
+      "source": "GPR slip-ons for these singles are 400 mm on XR650R/XT600 pages"
+     },
+     "canister_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "Furore/Satinox 90x120 elliptical"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "dB-killer"
+     },
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "aluminium (Furore) / 304 stainless (Satinox, Trioval) / ceramic-coated (Albus)",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "EU homologated with dB-killer",
+     "source": "KGL Racing listing"
+    },
+    "power": null,
+    "sound": "Road-legal Italian can; deeper with dB-killer, loud without.",
+    "urls": [
+     "https://kglracing.com/shop/exaust/motorbike_exhausts/suzuki/dr_650"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 5,
+     "mufFc_scale": 1.3,
+     "openness": 0.7,
+     "bark": 0.8,
+     "crackle": 0.4,
+     "note": ""
+    },
+    "confidence": "medium"
+   },
+   {
+    "id": "dr650-akrapovic-style-virtual",
+    "brand": "Akrapovic-style (VIRTUAL)",
+    "model": "Titanium slip-on, carbon end cap (NOT a real product for this bike)",
+    "type": "slip-on (virtual)",
+    "fits": "none (no Akrapovic exists for DR650)",
+    "status": "virtual",
+    "geometry": {
+     "header_od_mm": 38.1,
+     "header_len_mm": 1000,
+     "canister_len_mm": 400,
+     "canister_od_mm": 125,
+     "outlet_mm": 45,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 40,
+      "basis": "est",
+      "source": "virtual preset, Akrapovic Slip-On Line proportions"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "virtual"
+     },
+     "outlet_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "virtual"
+     },
+     "header_od_mm": {
+      "pm": 0.5,
+      "basis": "maker",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "titanium sleeve, carbon end cap",
+    "weightKg": 1.8,
+    "dB": {
+     "value": null,
+     "method": "virtual",
+     "source": "estimate: stock +5..7 dB"
+    },
+    "power": null,
+    "sound": "Sim-only. Closest REAL Akrapovic for a Suzuki big single: DR-Z4S/SM 2025-26 slip-on (different bike).",
+    "urls": [
+     "https://www.revzilla.com/motorcycle/akrapovic-slip-on-exhausts-suzuki-dr-z4s-sm-sm-plus-2025-2026"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 7,
+     "mufFc_scale": 1.45,
+     "openness": 0.8,
+     "bark": 0.85,
+     "crackle": 0.45,
+     "note": ""
+    },
+    "confidence": "low"
+   }
+  ],
+  "not_found": {
+   "Staintune": "not found in search (Australian maker; DR650 product not confirmed)",
+   "Akrapovic": "none for DR650 (only V-Strom 650, DR-Z4S)",
+   "Arrow, Remus, Sebring, Devil, Giannelli, Hindle, Black Widow, Wings, Scorpion, Pro Circuit, White Brothers": "no DR650 fitment found"
+  },
+  "intake": [
+   {
+    "id": "dr650se-intake-stock",
+    "name": "Stock airbox, lid + snorkel fitted",
+    "sound": "reference: intake honk well muffled; mostly exhaust heard from the saddle",
+    "sim": {
+     "honk_scale": 1.0,
+     "hiss_scale": 1.0,
+     "airboxHz_scale": 1.0
+    },
+    "jetting": "stock"
+   },
+   {
+    "id": "dr650se-intake-snorkel-out",
+    "name": "Airbox snorkel / inlet restrictor removed, lid on",
+    "sound": "noticeably more induction honk/roar at part- to full-throttle; owners compare it to a car cold-air intake. Little change at idle.",
+    "sim": {
+     "honk_scale": 1.6,
+     "hiss_scale": 1.3,
+     "airboxHz_scale": 1.08
+    },
+    "jetting": "usually richer main/pilot needed; lean surge reported without",
+    "sources": [
+     "https://www.ninjette.org/forums/archive/index.php/t-10090.html",
+     "https://planetklx2.netlify.app/docs/engine/intake"
+    ]
+   },
+   {
+    "id": "dr650se-intake-lid-off",
+    "name": "Airbox lid removed / holed, snorkel out",
+    "sound": "loud gulping intake bark on throttle openings, audible carb hiss and slide/air rush; becomes a large part of what the rider hears",
+    "sim": {
+     "honk_scale": 2.2,
+     "hiss_scale": 1.8,
+     "airboxHz_scale": 1.15
+    },
+    "jetting": "rejet required; water/dust ingress risk"
+   },
+   {
+    "id": "dr650se-intake-pod",
+    "name": "Pod (cone) filter on the carb, airbox removed",
+    "sound": "no airbox Helmholtz resonance any more: induction noise becomes a raw, broadband snarl + strong hiss; loses the hollow \"honk\"",
+    "sim": {
+     "honk_scale": 0.6,
+     "hiss_scale": 2.5,
+     "airboxHz_scale": 1.6,
+     "note": "airbox resonance largely disappears; boost broadband induction noise"
+    },
+    "jetting": "large rejet, often poor low-speed running"
+   },
+   {
+    "id": "dr650-intake-snorkel-out",
+    "name": "Pop out the airbox snorkel (no cutting, no rejet)",
+    "sound": "slightly more induction noise; owner: no change in fuel mileage",
+    "sim": {
+     "honk_scale": 1.4,
+     "hiss_scale": 1.2,
+     "airboxHz_scale": 1.05
+    },
+    "jetting": "often left stock; jet kits usually also need airbox opening",
+    "sources": [
+     "https://kdxrider.net/forums/viewtopic.php?p=162021"
+    ],
+    "confidence": "medium"
+   }
+  ]
+ },
+ "xt600": {
+  "stock": {
+   "description": "Twin exhaust ports (2 port gaskets 5Y1-14613, 4 x M6 flange nuts) -> single header assembly 43F-14611 with two downpipes looping forward/down and merging (2-into-1) -> pipe back along the RIGHT side -> silencer 2KF-14711 high on the right under the side cover, heat shields 34K-14628 / 34L-14728, outlet (tail) pipe 2KF-14752.",
+   "layout": "2-into-1, single silencer RIGHT",
+   "ports": 2,
+   "geometry": {
+    "header_od_mm": 38,
+    "header_len_mm": 1100,
+    "canister_len_mm": 520,
+    "canister_od_mm": 115,
+    "outlet_mm": 25,
+    "core": "baffled",
+    "packing": "fiberglass",
+    "link_od_mm": 45,
+    "muffler_volume_l": 5.0
+   },
+   "geometry_notes": {
+    "header_od_mm": {
+     "pm": 4,
+     "basis": "est",
+     "source": "research/xt600/MODELING-SHEET.md: EST header 2 x 38 mm"
+    },
+    "link_od_mm": {
+     "pm": 3,
+     "basis": "est",
+     "source": "MODELING-SHEET EST 45; HUBB thread: XT600E muffler inlet 45 mm"
+    },
+    "header_len_mm": {
+     "pm": 150,
+     "basis": "est",
+     "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+    },
+    "canister_len_mm": {
+     "pm": 60,
+     "basis": "est",
+     "source": "photo"
+    },
+    "canister_od_mm": {
+     "pm": 15,
+     "basis": "est",
+     "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+    },
+    "outlet_mm": {
+     "pm": 6,
+     "basis": "est",
+     "source": "separate outlet pipe 2KF-14752"
+    },
+    "muffler_volume_l": {
+     "pm": 1.5,
+     "basis": "derived",
+     "source": "pi/4 x D^2 x L of the estimated canister (~0.10 m x 0.48 m internal)"
+    }
+   },
+   "materials": "chromed/steel header, aluminium/silver-finish steel silencer with black end cap",
+   "weightKg": 5.0,
+   "weight_note": "EST +/-1.5 kg",
+   "spark_arrestor": false,
+   "dB": {
+    "value": null,
+    "method": "EU homologation 78/1015/EEC drive-by limit 86 dB(A) (>500 cc) / 82 dB(A) from ~1988-89; stationary value in papers (U.1) not found; \"usually below 95 dB(A)\" (motorradundreisen)",
+    "source": "notes.stock_db_limits"
+   },
+   "sound": "Classic 80s Yamaha 4-valve thump: hollow, slightly honky, more open than the Hondas, with loud valve tick and fin ring.",
+   "sources": [
+    "research/xt600/parts.json (EUR 2KF catalogue)",
+    "research/xt600/MODELING-SHEET.md",
+    "https://www.horizonsunlimited.com/hubb/yamaha-tech/exhaust-muffler-inlet-pipe-diameter-48416-print"
+   ]
+  },
+  "options": [
+   {
+    "id": "xt600-gpr",
+    "brand": "GPR",
+    "model": "Homologated slip-on Y.58 (Furore Nero / Satinox / Trioval)",
+    "type": "slip-on",
+    "fits": "Yamaha XT600 E/K 1985-2002 (as listed - 2KF fit to be confirmed by dealer)",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1100,
+     "canister_len_mm": 400,
+     "canister_od_mm": 120,
+     "outlet_mm": 45,
+     "core": "straight-through",
+     "packing": "fiberglass",
+     "canister_minor_mm": 90
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "400 mm body"
+     },
+     "canister_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "90x120 elliptical"
+     },
+     "canister_minor_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "90x120 elliptical"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "dB-killer"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "Furore: black aluminium + CNC Avional caps; Satinox: brushed 304 stainless; Trioval: stainless",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "EU homologated with removable dB-killer",
+     "source": "KGL Racing"
+    },
+    "power": null,
+    "sound": "Fuller, deeper road-legal tone; loud with dB-killer out.",
+    "urls": [
+     "https://kglracing.com/shop/exhausts_by_brand/gpr_2022/moto/yamaha/gpr_for_yamaha_xt_600_-e-k_1985_02_homologated_slip-on_furore_nero"
+    ],
+    "photo": "https://kglracing.com/shop/images/GPR_2022/FURORE-NERO_03.jpg",
+    "sim": {
+     "dB_vs_stock": 4,
+     "mufFc_scale": 1.25,
+     "openness": 0.7,
+     "bark": 0.8,
+     "crackle": 0.4,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xt600-gpr-collettore",
+    "brand": "GPR",
+    "model": "Racing header (collettore) CO.Y.58.DEC",
+    "type": "header",
+    "fits": "Yamaha XT600 E/K 1985-2002",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 40,
+     "header_len_mm": 1100,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "not published"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "304 stainless",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "racing (not homologated)",
+     "source": "KGL"
+    },
+    "power": null,
+    "sound": "Header only, racing use.",
+    "urls": [
+     "https://kglracing.com/shop/exhausts_by_brand/gpr_2022/moto/yamaha/gpr_for_yamaha_xt_600_-e-k_1985_02_racing_decat_system_collettore"
+    ],
+    "photo": "https://kglracing.com/shop/images/GPR_2022/yamaha_xt600_manifold.2.jpg",
+    "sim": {
+     "dB_vs_stock": 1,
+     "mufFc_scale": 1.05,
+     "openness": null,
+     "bark": 0.7,
+     "crackle": null,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "xt600-marving-amacal",
+    "brand": "Marving",
+    "model": "Amacal silencer Y/AAA/34/BC (chrome + aluminium), XT600/Tenere 84-88",
+    "type": "slip-on",
+    "fits": "Yamaha XT600 / Tenere 1984-88 (2KF fit unverified)",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1100,
+     "canister_len_mm": 450,
+     "canister_od_mm": 110,
+     "outlet_mm": 40,
+     "core": "baffled",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "Marving Amacal round can, not published"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "Marving Amacal round can, not published"
+     },
+     "outlet_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "Marving Amacal round can, not published"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "chromed steel + aluminium sleeve",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "homologated (Italy/EU)",
+     "source": "KGL"
+    },
+    "power": null,
+    "sound": "Period-correct 80s Italian can; fuller than stock.",
+    "urls": [
+     "https://kglracing.com/shop/exhausts_by_brand/marving/yamaha/marving_silencer_yamaha_xt_600_tenere_84_88_amacal_100_chromium_aluminium"
+    ],
+    "photo": "https://kglracing.com/shop/images/marving/Y-AAA-34-BC.jpg",
+    "sim": {
+     "dB_vs_stock": 3,
+     "mufFc_scale": 1.2,
+     "openness": 0.6,
+     "bark": 0.7,
+     "crackle": 0.35,
+     "note": ""
+    },
+    "confidence": "medium"
+   },
+   {
+    "id": "xt600-sebring-enduro",
+    "brand": "Sebring",
+    "model": "Enduro / Enduro G (gold) silencer, ABE variant 29043",
+    "type": "slip-on",
+    "fits": "XT600 43F/2KF (forum)",
+    "status": "discontinued (used market)",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1100,
+     "canister_len_mm": 480,
+     "canister_od_mm": 120,
+     "outlet_mm": 40,
+     "core": "baffled",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "no data; gold-anodised round can"
+     },
+     "canister_od_mm": {
+      "pm": 20,
+      "basis": "est",
+      "source": "no data; gold-anodised round can"
+     },
+     "outlet_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "no data; gold-anodised round can"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "gold-anodised aluminium body (Enduro G), steel internals",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "German ABE (road-legal) for 29043 only",
+     "source": "xt-foren.de"
+    },
+    "power": null,
+    "sound": "Period German favourite; one 43F owner found it \"too loud with the original insert\". Larger resonance chamber can touch the front disc on 2KF if jumped.",
+    "urls": [
+     "https://xt-foren.de/xt-phpbb/viewtopic.php?t=156373",
+     "https://www.xt-foren.de/xt-phpbb/viewtopic.php?t=109514"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 5,
+     "mufFc_scale": 1.35,
+     "openness": 0.75,
+     "bark": 0.85,
+     "crackle": 0.45,
+     "note": ""
+    },
+    "confidence": "low"
+   },
+   {
+    "id": "xt600-devil-header",
+    "brand": "Devil",
+    "model": "Stainless header for XT600",
+    "type": "header",
+    "fits": "XT600 (43F/2KF per forum)",
+    "status": "discontinued (used market)",
+    "geometry": {
+     "header_od_mm": 40,
+     "header_len_mm": 1100,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "no data"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "stainless steel",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "n/a",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Forum: fitted without length problems; a can mount needed moving on a 43F.",
+    "urls": [
+     "https://www.kleinanzeigen.de/s-anzeige/xt600-sebring-auspuff-und-devil-kruemmer/3084146369-306-7526",
+     "https://forum.motorang.com/viewtopic.php?f=3&t=17913"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 1,
+     "mufFc_scale": 1.05,
+     "openness": null,
+     "bark": 0.7,
+     "crackle": null,
+     "note": ""
+    },
+    "confidence": "low"
+   },
+   {
+    "id": "xt600-laser",
+    "brand": "Laser",
+    "model": "Laser end silencer (period)",
+    "type": "slip-on",
+    "fits": "XT600 2KF (forum)",
+    "status": "discontinued",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1100,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "unknown",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "unknown",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "xt-foren: \"Den Laser Endtopf gibt es nirgends mehr zu kaufen\".",
+    "urls": [
+     "https://www.xt-foren.de/xt-phpbb/viewtopic.php?t=113743"
+    ],
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   },
+   {
+    "id": "xt600-leovince",
+    "brand": "LeoVince",
+    "model": "Leo Vince silencer for TT600 (fitted to 2KF)",
+    "type": "slip-on",
+    "fits": "TT600 part adapted to 2KF",
+    "status": "needs modification",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1100,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "unknown",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "unknown",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Forum: link pipe did not fit, needs rework + individual approval (Einzelabnahme).",
+    "urls": [
+     "https://www.xt-foren.de/xt-phpbb/viewtopic.php?t=113743"
+    ],
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   },
+   {
+    "id": "xt600-remus-typ80",
+    "brand": "Remus",
+    "model": "Typ 80 silencer (listing for XT600)",
+    "type": "slip-on",
+    "fits": "XT600 (variant unknown)",
+    "status": "used market",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1100,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "unknown",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "unknown",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Existence only; 2KF fit unverified.",
+    "urls": [
+     "https://www.kleinanzeigen.de/s-xt-600-auspuff/k0"
+    ],
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   },
+   {
+    "id": "xt600-arrow-paris-dakar",
+    "brand": "Arrow",
+    "model": "Paris-Dakar Replica silencer (XT600 Tenere 1986-92 / XT600E 1990-94 versions)",
+    "type": "slip-on",
+    "fits": "XT600 Tenere 86-92, XT600E 90-94 (not 2KF)",
+    "status": "current (other variants)",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1100,
+     "canister_len_mm": 450,
+     "canister_od_mm": 110,
+     "outlet_mm": 40,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "not published"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "not published"
+     },
+     "outlet_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "not published"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "aluminium/steel",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "unknown",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Rally-replica look; listed for Tenere/XT600E, NOT for 2KF - shown for completeness.",
+    "urls": [
+     "https://kglracing.com/shop/exaust/motorbike_exhausts/yamaha/xt_600"
+    ],
+    "photo": null,
+    "sim": null,
+    "confidence": "medium"
+   },
+   {
+    "id": "xt600-delkevic",
+    "brand": "Delkevic",
+    "model": "Silencer kits (350/450 mm stainless/carbon, 343 X-oval Ti)",
+    "type": "slip-on",
+    "fits": "XT600E 1990-2005 (not 2KF)",
+    "status": "current (other variant)",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1100,
+     "canister_len_mm": 350,
+     "canister_od_mm": 120,
+     "outlet_mm": 51,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "length in product name"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "51 mm inlet typical"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "stainless / carbon / titanium",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "BSAU (UK) versions exist",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Listed for XT600E 1990-2005 only - NOT 2KF.",
+    "urls": [
+     "https://delkevic.co.uk/yamaha-xt600e-1990-2005-343mm-x-oval-titanium-exhaust-silencer-can-kit/"
+    ],
+    "photo": null,
+    "sim": null,
+    "confidence": "high"
+   },
+   {
+    "id": "xt600-akrapovic-style-virtual",
+    "brand": "Akrapovic-style (VIRTUAL)",
+    "model": "Titanium slip-on, carbon end cap (NOT a real product for this bike)",
+    "type": "slip-on (virtual)",
+    "fits": "none (no Akrapovic exists for XT600 2KF)",
+    "status": "virtual",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1100,
+     "canister_len_mm": 400,
+     "canister_od_mm": 125,
+     "outlet_mm": 45,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 40,
+      "basis": "est",
+      "source": "virtual"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "virtual"
+     },
+     "outlet_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "virtual"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "titanium sleeve, carbon end cap",
+    "weightKg": 1.8,
+    "dB": {
+     "value": null,
+     "method": "virtual",
+     "source": "estimate"
+    },
+    "power": null,
+    "sound": "Sim-only.",
+    "urls": [],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 5,
+     "mufFc_scale": 1.4,
+     "openness": 0.8,
+     "bark": 0.85,
+     "crackle": 0.45,
+     "note": ""
+    },
+    "confidence": "low"
+   },
+   {
+    "id": "xt600-supertrapp-4in-universal",
+    "brand": "SuperTrapp",
+    "model": "4\" Aluminum Racing Series universal disc muffler (1.75\" core, part 412-17500)",
+    "type": "slip-on (universal, needs custom link pipe)",
+    "fits": "universal (any of the five bikes with a fabricated link pipe)",
+    "status": "current (2012 catalogue)",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 1100,
+     "canister_len_mm": 330,
+     "canister_od_mm": 101.6,
+     "outlet_mm": null,
+     "core": "disc-stack",
+     "packing": "fiberglass",
+     "discs_default": 8,
+     "discs_min": 4,
+     "discs_max": 22
+    },
+    "geometry_notes": {
+     "canister_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "SuperTrapp 2012 dirt catalogue: 4 in external tunable disc mufflers, brushed aluminium canister"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "catalogue lists 9 in (229 mm) replacement cores; body length estimated"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "uses the bike's stock header; see stock entry"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "discs": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "catalogue: \"+ includes 8 discs\"; 3-pack bolts hold 8-22 discs; open end cap = +3..6 discs equivalent"
+     }
+    },
+    "materials": "brushed aluminium canister, stainless discs (304)",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "SuperTrapp catalogue gives no dB; disc count sets level (more discs = louder)"
+    },
+    "power": null,
+    "sound": "Classic 80s/90s thumper \"SuperTrapp bark\": raspy, crackly, very open at 12+ discs; tame and torquey at 4-6 discs. Discs ARE the spark arrestor.",
+    "urls": [
+     "http://www.vleonline.com/Counter%20PDF/CAT_39/EXHAUST/SUPERTRAPP_DIRT_EXHAUST_39_WEB.pdf"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 6,
+     "mufFc_scale": 1.8,
+     "openness": 0.8,
+     "bark": 0.9,
+     "crackle": 0.6,
+     "note": "scale openness/mufFc with disc count: see disc_flow table in root.notes.disc_stack"
+    },
+    "confidence": "medium"
+   }
+  ],
+  "not_found": {
+   "Giannelli": "no XT600 fitment found (Giannelli lists small-cc, e.g. TDR125)",
+   "FMF, Yoshimura, Pro Circuit, Big Gun, DG, White Brothers, Two Brothers, Staintune, Hindle, Black Widow, Wings, Scorpion": "none for XT600 2KF"
+  },
+  "intake": [
+   {
+    "id": "xt600-intake-stock",
+    "name": "Stock airbox, lid + snorkel fitted",
+    "sound": "reference: intake honk well muffled; mostly exhaust heard from the saddle",
+    "sim": {
+     "honk_scale": 1.0,
+     "hiss_scale": 1.0,
+     "airboxHz_scale": 1.0
+    },
+    "jetting": "stock"
+   },
+   {
+    "id": "xt600-intake-snorkel-out",
+    "name": "Airbox snorkel / inlet restrictor removed, lid on",
+    "sound": "noticeably more induction honk/roar at part- to full-throttle; owners compare it to a car cold-air intake. Little change at idle.",
+    "sim": {
+     "honk_scale": 1.6,
+     "hiss_scale": 1.3,
+     "airboxHz_scale": 1.08
+    },
+    "jetting": "usually richer main/pilot needed; lean surge reported without",
+    "sources": [
+     "https://www.ninjette.org/forums/archive/index.php/t-10090.html",
+     "https://planetklx2.netlify.app/docs/engine/intake"
+    ]
+   },
+   {
+    "id": "xt600-intake-lid-off",
+    "name": "Airbox lid removed / holed, snorkel out",
+    "sound": "loud gulping intake bark on throttle openings, audible carb hiss and slide/air rush; becomes a large part of what the rider hears",
+    "sim": {
+     "honk_scale": 2.2,
+     "hiss_scale": 1.8,
+     "airboxHz_scale": 1.15
+    },
+    "jetting": "rejet required; water/dust ingress risk"
+   },
+   {
+    "id": "xt600-intake-pod",
+    "name": "Pod (cone) filter on the carb, airbox removed",
+    "sound": "no airbox Helmholtz resonance any more: induction noise becomes a raw, broadband snarl + strong hiss; loses the hollow \"honk\"",
+    "sim": {
+     "honk_scale": 0.6,
+     "hiss_scale": 2.5,
+     "airboxHz_scale": 1.6,
+     "note": "airbox resonance largely disappears; boost broadband induction noise"
+    },
+    "jetting": "large rejet, often poor low-speed running"
+   },
+   {
+    "id": "xt600-intake-duct-out",
+    "name": "Remove airbox inlet DUCT 34L-14437 (2KF 1987-88 part, deleted for 1989)",
+    "sound": "more honk from the twin-choke Teikei Y27PV intake; deeper \"whoomp\" when the secondary opens",
+    "sim": {
+     "honk_scale": 1.6,
+     "hiss_scale": 1.3,
+     "airboxHz_scale": 1.08
+    },
+    "jetting": "richer main advisable",
+    "sources": [
+     "research/xt600/parts.json"
+    ],
+    "confidence": "low"
+   }
+  ]
+ },
+ "nx650": {
+  "stock": {
+   "description": "RFVC twin exhaust ports -> TWO separate header pipes, PIPE A 18320-MN9-000 and PIPE B 18321-MN9-000 (2-into-2), with heat protector 18325 -> TWO short upswept silencers: RIGHT 18310 and LEFT 18410, each with muffler protector 18355 (qty 2), high under the seat. Same system for all RD02 (1988-94); RD08 (1995/96-2002) is different.",
+   "layout": "2-into-2, twin silencers LEFT + RIGHT",
+   "ports": 2,
+   "geometry": {
+    "header_od_mm": 35,
+    "header_len_mm": 900,
+    "canister_len_mm": 400,
+    "canister_od_mm": 100,
+    "outlet_mm": 25,
+    "core": "baffled",
+    "packing": "fiberglass",
+    "header_len_B_mm": 1050,
+    "muffler_volume_l_each": 2.6,
+    "silencers": 2
+   },
+   "geometry_notes": {
+    "header_od_mm": {
+     "pm": 4,
+     "basis": "est",
+     "source": "pipe diameters are a known gap (research/nx650 FOLLOWUP); same engine family as XR650L"
+    },
+    "header_len_mm": {
+     "pm": 150,
+     "basis": "est",
+     "source": "pipe A (right, shorter) EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+    },
+    "header_len_B_mm": {
+     "pm": 150,
+     "basis": "est",
+     "source": "pipe B (crosses to the left silencer)"
+    },
+    "canister_len_mm": {
+     "pm": 60,
+     "basis": "est",
+     "source": "research/nx650 MODELING-SHEET muffler body ~0.10 m Ø (PHOTO)"
+    },
+    "canister_od_mm": {
+     "pm": 15,
+     "basis": "est",
+     "source": "PHOTO"
+    },
+    "outlet_mm": {
+     "pm": 6,
+     "basis": "est",
+     "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+    },
+    "muffler_volume_l_each": {
+     "pm": 1.0,
+     "basis": "derived",
+     "source": "pi/4 x 0.10^2 x 0.33 (internal)"
+    }
+   },
+   "materials": "chromed/black steel pipes, black steel silencers with chrome end caps",
+   "weightKg": 5.5,
+   "weight_note": "EST +/-1.5 kg for both silencers",
+   "spark_arrestor": false,
+   "dB": {
+    "value": null,
+    "method": "EU drive-by limit era 86/82 dB(A); stationary value not found",
+    "source": "notes.stock_db_limits"
+   },
+   "sound": "Two pipes = two pulse paths of different length: a softer, richer, slightly \"doubled\" thump than the XR650L, stereo L/R at the rear.",
+   "sources": [
+    "research/nx650/parts-catalogue_1988J_england.md F__2000",
+    "research/nx650/MODELING-SHEET.md"
+   ],
+   "variant_note": "User target years 1990-91 and specs.js J/K (1988-89) are all RD02: identical exhaust."
+  },
+  "options": [
+   {
+    "id": "nx650-arrow-paris-dakar",
+    "brand": "Arrow",
+    "model": "Paris-Dakar Replica silencer 72602PD (homologated OM9)",
+    "type": "slip-on",
+    "fits": "Honda NX650 Dominator 1987-1993 (separate part for 1994-95)",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 35,
+     "header_len_mm": 900,
+     "canister_len_mm": 450,
+     "canister_od_mm": 110,
+     "outlet_mm": 40,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "not published"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "not published"
+     },
+     "outlet_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "not published"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "aluminium/stainless",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "EU homologated (OM9); dB-killer: NO",
+     "source": "KGL Racing"
+    },
+    "power": null,
+    "sound": "Rally-replica can. Whether 72602PD is a pair or a single replacing both stock cans is not stated - check Arrow diagram.",
+    "urls": [
+     "https://kglracing.com/shop/exhausts_by_brand/arrow_2023/honda/arrow_for_honda_nx_650_dominator_1987-1993_paris-dakar_replica_silencer_homologated"
+    ],
+    "photo": "https://kglracing.com/shop/images/Arrow_2023/ac43fd9b-4607-4d08-9f00-1ac1611ddb4d_Paris-Dakar_2.jpg",
+    "sim": {
+     "dB_vs_stock": 3,
+     "mufFc_scale": 1.25,
+     "openness": 0.7,
+     "bark": 0.75,
+     "crackle": 0.4,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "nx650-gpr-midline-2in1",
+    "brand": "GPR",
+    "model": "Homologated mid-line 2-in-1 RHS (Furore Nero / Poppy / Ghisa / Satinox / Trioval) H.154",
+    "type": "mid system (2-into-1 conversion)",
+    "fits": "Honda NX650 Dominator 1988-2001",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 35,
+     "header_len_mm": 900,
+     "canister_len_mm": 350,
+     "canister_od_mm": 120,
+     "outlet_mm": 45,
+     "core": "straight-through",
+     "packing": "fiberglass",
+     "silencers": 1
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "350 mm body"
+     },
+     "canister_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "Furore: elliptical 90x120"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "dB-killer"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock headers retained"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "Furore: black aluminium + Avional caps; Satinox: 304 stainless",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "EU homologated with dB-killer",
+     "source": "KGL Racing"
+    },
+    "power": null,
+    "sound": "Converts the twin system to ONE right-side can: the twin-pipe stereo character merges into a single, punchier bark.",
+    "urls": [
+     "https://kglracing.com/shop/exhausts_by_brand/gpr_2022/moto/honda/gpr_for_honda_dominator_nx_650_1988_01_homologated_mid-line_furore_nero"
+    ],
+    "photo": "https://kglracing.com/shop/images/GPR_2022/dominatorfune.1.jpg",
+    "sim": {
+     "dB_vs_stock": 4,
+     "mufFc_scale": 1.3,
+     "openness": 0.75,
+     "bark": 0.85,
+     "crackle": 0.45,
+     "note": "set pipes=1 after the merge (keep 2 header lengths into one collector)"
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "nx650-gpr-collettore",
+    "brand": "GPR",
+    "model": "Racing header (collettore) CO.H.154.DEC",
+    "type": "header",
+    "fits": "Honda NX650 Dominator 1988-2001",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 38,
+     "header_len_mm": 900,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": null,
+     "packing": null
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "not published"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "304 satin stainless, TIG",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "racing",
+     "source": "KGL"
+    },
+    "power": null,
+    "sound": "\"fits both original silencers and GPR pipes\".",
+    "urls": [
+     "https://kglracing.com/shop/exhausts_by_brand/gpr_2022/moto/honda/gpr_for_honda_dominator_nx_650_1988_01_racing_collettore"
+    ],
+    "photo": "https://kglracing.com/shop/images/GPR_2022/sitodomintcoll.1.jpg",
+    "sim": {
+     "dB_vs_stock": 1,
+     "mufFc_scale": 1.05,
+     "openness": null,
+     "bark": 0.6,
+     "crackle": null,
+     "note": ""
+    },
+    "confidence": "high"
+   },
+   {
+    "id": "nx650-marving-amacal",
+    "brand": "Marving",
+    "model": "Amacal silencers H/AAA/401/BC (chrome + aluminium)",
+    "type": "slip-on (pair assumed)",
+    "fits": "Honda NX650 Dominator (RD02; separate \"95\" part for later)",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 35,
+     "header_len_mm": 900,
+     "canister_len_mm": 400,
+     "canister_od_mm": 100,
+     "outlet_mm": 35,
+     "core": "baffled",
+     "packing": "fiberglass",
+     "silencers": 2
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "not published"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "not published"
+     },
+     "outlet_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "not published"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "chromed steel + aluminium sleeves",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "homologated",
+     "source": "KGL"
+    },
+    "power": null,
+    "sound": "Period Italian replacement pair; slightly freer than stock.",
+    "urls": [
+     "https://kglracing.com/shop/exhausts_by_brand/marving/honda/marving_silencers_honda_nx_650_dominator_amacal_100_chromium_aluminium"
+    ],
+    "photo": "https://kglracing.com/shop/images/marving/H-AAA-401-BC.jpg",
+    "sim": {
+     "dB_vs_stock": 2,
+     "mufFc_scale": 1.15,
+     "openness": 0.55,
+     "bark": 0.6,
+     "crackle": 0.3,
+     "note": ""
+    },
+    "confidence": "medium"
+   },
+   {
+    "id": "nx650-dominator-gp1",
+    "brand": "Dominator Exhaust (PL)",
+    "model": "GP1 slip-on with dB-killer medium, RD02 1988-1994",
+    "type": "slip-on",
+    "fits": "Honda NX650 RD02 1988-1994",
+    "status": "current",
+    "geometry": {
+     "header_od_mm": 35,
+     "header_len_mm": 900,
+     "canister_len_mm": null,
+     "canister_od_mm": null,
+     "outlet_mm": null,
+     "core": "straight-through",
+     "packing": "fiberglass"
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "stainless (typical for brand)",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "Budget aftermarket; twin or single not confirmed (page rate-limited).",
+    "urls": [
+     "https://msliders.com/products/honda-nx-650-dominator-rd02-1988-1994-exhaust-silencer-muffler-gp1-db-killer-medium",
+     "https://dominator.pl/en_US/c/NX-650-DOMINATOR-RD02-1988-1994/317"
+    ],
+    "photo": null,
+    "sim": null,
+    "confidence": "low"
+   },
+   {
+    "id": "nx650-delkevic-twin",
+    "brand": "Delkevic",
+    "model": "Twin silencer system (historic listing)",
+    "type": "slip-on (pair)",
+    "fits": "RD02 (historic); current kits RD08 only",
+    "status": "historic",
+    "geometry": {
+     "header_od_mm": 35,
+     "header_len_mm": 900,
+     "canister_len_mm": 350,
+     "canister_od_mm": 100,
+     "outlet_mm": 51,
+     "core": "straight-through",
+     "packing": "fiberglass",
+     "silencers": 2
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "stainless",
+    "weightKg": null,
+    "dB": {
+     "value": 97,
+     "method": "seller rating \"96-98 dB\" (method not stated)",
+     "source": "HUBB forum post quoting eBay listing"
+    },
+    "power": null,
+    "sound": "Owner found it too loud. Current Delkevic site lists only NX650 1995-2002 (single can, 51 mm inlet, \"LOUD even with the DB killer\").",
+    "urls": [
+     "https://www.horizonsunlimited.com/hubb/honda-tech/nx650-dominator-exhaust-102682",
+     "https://delkevic.co.uk/honda-nx650-dominator-1995-2002-200mm-round-stainless-silencer-exhaust-kit/"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 8,
+     "mufFc_scale": 1.6,
+     "openness": 0.85,
+     "bark": 0.9,
+     "crackle": 0.55,
+     "note": ""
+    },
+    "confidence": "low"
+   },
+   {
+    "id": "nx650-xr650l-2into1-conversion",
+    "brand": "DIY (Honda XR650L/SLR650 header)",
+    "model": "XR650L 2-into-1 header + single silencer conversion",
+    "type": "full system (conversion)",
+    "fits": "NX650 (forum report)",
+    "status": "DIY",
+    "geometry": {
+     "header_od_mm": 30,
+     "header_len_mm": 1050,
+     "canister_len_mm": 450,
+     "canister_od_mm": 110,
+     "outlet_mm": 38,
+     "core": "straight-through",
+     "packing": "fiberglass",
+     "silencers": 1
+    },
+    "geometry_notes": {
+     "header_od_mm": {
+      "pm": 3,
+      "basis": "est",
+      "source": "see xr650l stock"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "any XR650L slip-on"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     },
+     "outlet_mm": {
+      "pm": 8,
+      "basis": "est",
+      "source": "EST - no published dimension; typical proportions for this product class, scaled from product photos"
+     }
+    },
+    "materials": "steel/stainless",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "depends on can",
+     "source": "-"
+    },
+    "power": null,
+    "sound": "HUBB: headers off SLR650/FMX650/XR600/XR650L fit (same engine family); opens up the whole XR650L slip-on catalogue.",
+    "urls": [
+     "https://www.horizonsunlimited.com/hubb/honda-tech/nx650-dominator-exhaust-102682"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 5,
+     "mufFc_scale": 1.35,
+     "openness": 0.8,
+     "bark": 0.85,
+     "crackle": 0.45,
+     "note": ""
+    },
+    "confidence": "low"
+   },
+   {
+    "id": "nx650-akrapovic-style-virtual",
+    "brand": "Akrapovic-style (VIRTUAL)",
+    "model": "Twin titanium slip-ons, carbon end caps (NOT a real product)",
+    "type": "slip-on (virtual pair)",
+    "fits": "none (no Akrapovic exists for NX650)",
+    "status": "virtual",
+    "geometry": {
+     "header_od_mm": 35,
+     "header_len_mm": 900,
+     "canister_len_mm": 330,
+     "canister_od_mm": 110,
+     "outlet_mm": 40,
+     "core": "straight-through",
+     "packing": "fiberglass",
+     "silencers": 2
+    },
+    "geometry_notes": {
+     "canister_len_mm": {
+      "pm": 40,
+      "basis": "est",
+      "source": "virtual"
+     },
+     "canister_od_mm": {
+      "pm": 15,
+      "basis": "est",
+      "source": "virtual"
+     },
+     "outlet_mm": {
+      "pm": 5,
+      "basis": "est",
+      "source": "virtual"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "stock header retained - see <bike>.stock.geometry_notes.header_od_mm"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     }
+    },
+    "materials": "titanium, carbon end caps",
+    "weightKg": 2.6,
+    "dB": {
+     "value": null,
+     "method": "virtual",
+     "source": "estimate"
+    },
+    "power": null,
+    "sound": "Sim-only: keeps the twin-pipe stereo character with a crisper, deeper Akrapovic-type tone.",
+    "urls": [],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 5,
+     "mufFc_scale": 1.4,
+     "openness": 0.8,
+     "bark": 0.8,
+     "crackle": 0.45,
+     "note": ""
+    },
+    "confidence": "low"
+   },
+   {
+    "id": "nx650-supertrapp-4in-universal",
+    "brand": "SuperTrapp",
+    "model": "4\" Aluminum Racing Series universal disc muffler (1.75\" core, part 412-17500)",
+    "type": "slip-on (universal, needs custom link pipe)",
+    "fits": "universal (any of the five bikes with a fabricated link pipe)",
+    "status": "current (2012 catalogue)",
+    "geometry": {
+     "header_od_mm": 35,
+     "header_len_mm": 900,
+     "canister_len_mm": 330,
+     "canister_od_mm": 101.6,
+     "outlet_mm": null,
+     "core": "disc-stack",
+     "packing": "fiberglass",
+     "discs_default": 8,
+     "discs_min": 4,
+     "discs_max": 22
+    },
+    "geometry_notes": {
+     "canister_od_mm": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "SuperTrapp 2012 dirt catalogue: 4 in external tunable disc mufflers, brushed aluminium canister"
+     },
+     "canister_len_mm": {
+      "pm": 60,
+      "basis": "est",
+      "source": "catalogue lists 9 in (229 mm) replacement cores; body length estimated"
+     },
+     "header_od_mm": {
+      "pm": 4,
+      "basis": "est",
+      "source": "uses the bike's stock header; see stock entry"
+     },
+     "header_len_mm": {
+      "pm": 150,
+      "basis": "est",
+      "source": "EST from port spacing + routing in research/<bike>/MODELING-SHEET.md and side photos"
+     },
+     "discs": {
+      "pm": 0,
+      "basis": "maker",
+      "source": "catalogue: \"+ includes 8 discs\"; 3-pack bolts hold 8-22 discs; open end cap = +3..6 discs equivalent"
+     }
+    },
+    "materials": "brushed aluminium canister, stainless discs (304)",
+    "weightKg": null,
+    "dB": {
+     "value": null,
+     "method": "not published",
+     "source": "SuperTrapp catalogue gives no dB; disc count sets level (more discs = louder)"
+    },
+    "power": null,
+    "sound": "Classic 80s/90s thumper \"SuperTrapp bark\": raspy, crackly, very open at 12+ discs; tame and torquey at 4-6 discs. Discs ARE the spark arrestor.",
+    "urls": [
+     "http://www.vleonline.com/Counter%20PDF/CAT_39/EXHAUST/SUPERTRAPP_DIRT_EXHAUST_39_WEB.pdf"
+    ],
+    "photo": null,
+    "sim": {
+     "dB_vs_stock": 6,
+     "mufFc_scale": 1.8,
+     "openness": 0.8,
+     "bark": 0.9,
+     "crackle": 0.6,
+     "note": "scale openness/mufFc with disc count: see disc_flow table in root.notes.disc_stack"
+    },
+    "confidence": "medium"
+   }
+  ],
+  "not_found": {
+   "Devil": "no NX650 product found (Devil made headers for XT600)",
+   "Sebring, Remus, Laser": "none found for RD02 in this pass",
+   "Leo Vince": "custom builds only (bikeexif)",
+   "FMF, Yoshimura, Pro Circuit, Big Gun, DG, White Brothers, Two Brothers, Staintune, Hindle, Black Widow, Wings, Scorpion, Giannelli, Akrapovic": "none found"
+  },
+  "intake": [
+   {
+    "id": "nx650-intake-stock",
+    "name": "Stock airbox, lid + snorkel fitted",
+    "sound": "reference: intake honk well muffled; mostly exhaust heard from the saddle",
+    "sim": {
+     "honk_scale": 1.0,
+     "hiss_scale": 1.0,
+     "airboxHz_scale": 1.0
+    },
+    "jetting": "stock"
+   },
+   {
+    "id": "nx650-intake-snorkel-out",
+    "name": "Airbox snorkel / inlet restrictor removed, lid on",
+    "sound": "noticeably more induction honk/roar at part- to full-throttle; owners compare it to a car cold-air intake. Little change at idle.",
+    "sim": {
+     "honk_scale": 1.6,
+     "hiss_scale": 1.3,
+     "airboxHz_scale": 1.08
+    },
+    "jetting": "usually richer main/pilot needed; lean surge reported without",
+    "sources": [
+     "https://www.ninjette.org/forums/archive/index.php/t-10090.html",
+     "https://planetklx2.netlify.app/docs/engine/intake"
+    ]
+   },
+   {
+    "id": "nx650-intake-lid-off",
+    "name": "Airbox lid removed / holed, snorkel out",
+    "sound": "loud gulping intake bark on throttle openings, audible carb hiss and slide/air rush; becomes a large part of what the rider hears",
+    "sim": {
+     "honk_scale": 2.2,
+     "hiss_scale": 1.8,
+     "airboxHz_scale": 1.15
+    },
+    "jetting": "rejet required; water/dust ingress risk"
+   },
+   {
+    "id": "nx650-intake-pod",
+    "name": "Pod (cone) filter on the carb, airbox removed",
+    "sound": "no airbox Helmholtz resonance any more: induction noise becomes a raw, broadband snarl + strong hiss; loses the hollow \"honk\"",
+    "sim": {
+     "honk_scale": 0.6,
+     "hiss_scale": 2.5,
+     "airboxHz_scale": 1.6,
+     "note": "airbox resonance largely disappears; boost broadband induction noise"
+    },
+    "jetting": "large rejet, often poor low-speed running"
+   },
+   {
+    "id": "nx650-intake-snorkel-out",
+    "name": "Snorkel removal (HUBB \"NX650 snorkel removal - good idea?\")",
+    "sound": "more induction noise; rejet advised",
+    "sim": {
+     "honk_scale": 1.5,
+     "hiss_scale": 1.25,
+     "airboxHz_scale": 1.06
+    },
+    "jetting": "rejet",
+    "sources": [
+     "https://www.horizonsunlimited.com/hubb/honda-tech/nx650-snorkel-removal-good-idea-8592-print"
+    ],
+    "confidence": "low"
+   }
+  ]
+ }
+}

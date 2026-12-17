@@ -1,0 +1,1069 @@
+{
+ "_meta": {
+  "image": "research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg",
+  "size_px": [
+   1100,
+   784
+  ],
+  "generator": "tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py",
+  "source": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales (U.K.) Ltd), inside spread, right-side studio photo of the red/white 2KF; rehosted by motorcyclespecs.co.za (research/xt600/FOLLOWUP.md 2f)",
+  "frame": "metres; +X fwd, +Y up, +Z rider's right; rear axle x = 0; ground y = 0 (tyres at free radius)",
+  "anchors": {
+   "wheelbase": 1.44,
+   "caster_deg": 27.25,
+   "trail": 0.109,
+   "rim_bead_radius": [
+    0.2286,
+    0.2667
+   ],
+   "flange_prior_m": [
+    0.009,
+    0.003
+   ],
+   "axle_end_z": 0.11,
+   "axle_end_px": {
+    "rear": [
+     177.0,
+     543.0
+    ],
+    "front": [
+     860.0,
+     533.75
+    ]
+   }
+  },
+  "tolerance": "per axis: sqrt(camera-grid spread^2 + pick px tol^2 + z-plane tol^2); z component = z-plane tol"
+ },
+ "edges": {
+  "rim_r": {
+   "centre_px": [
+    178.73,
+    539.97
+   ],
+   "semi_axes_px": [
+    114.62,
+    113.89
+   ],
+   "rms_px": 0.367,
+   "n": 168
+  },
+  "rim_f": {
+   "centre_px": [
+    857.37,
+    530.87
+   ],
+   "semi_axes_px": [
+    130.63,
+    130.0
+   ],
+   "rms_px": 0.598,
+   "n": 232
+  },
+  "tyre_r": {
+   "median_radius_px": 152.03,
+   "n": 136
+  },
+  "tyre_f": {
+   "median_radius_px": 162.75,
+   "n": 324
+  }
+ },
+ "cameras": [
+  {
+   "f_px": 2500.0,
+   "cy_px": 242.0,
+   "rms_px": 1.372,
+   "valid": false,
+   "centre_m": [
+    0.551,
+    -0.04,
+    -5.334
+   ],
+   "R_r": 0.3193,
+   "R_f": 0.3497,
+   "steer_deg": 2.05,
+   "flange_mm": 11.6
+  },
+  {
+   "f_px": 2500.0,
+   "cy_px": 392.0,
+   "rms_px": 1.359,
+   "valid": true,
+   "centre_m": [
+    0.637,
+    0.419,
+    5.316
+   ],
+   "R_r": 0.3205,
+   "R_f": 0.3507,
+   "steer_deg": 1.78,
+   "flange_mm": 12.3
+  },
+  {
+   "f_px": 2500.0,
+   "cy_px": 542.0,
+   "rms_px": 1.342,
+   "valid": true,
+   "centre_m": [
+    0.688,
+    0.244,
+    5.305
+   ],
+   "R_r": 0.321,
+   "R_f": 0.351,
+   "steer_deg": 3.31,
+   "flange_mm": 12.6
+  },
+  {
+   "f_px": 4000.0,
+   "cy_px": 242.0,
+   "rms_px": 1.356,
+   "valid": false,
+   "centre_m": [
+    0.209,
+    0.452,
+    -8.493
+   ],
+   "R_r": 0.3194,
+   "R_f": 0.3501,
+   "steer_deg": 1.12,
+   "flange_mm": 11.8
+  },
+  {
+   "f_px": 4000.0,
+   "cy_px": 392.0,
+   "rms_px": 1.347,
+   "valid": true,
+   "centre_m": [
+    0.445,
+    0.187,
+    8.488
+   ],
+   "R_r": 0.3206,
+   "R_f": 0.3508,
+   "steer_deg": 2.62,
+   "flange_mm": 12.4
+  },
+  {
+   "f_px": 4000.0,
+   "cy_px": 542.0,
+   "rms_px": 1.338,
+   "valid": true,
+   "centre_m": [
+    0.528,
+    0.117,
+    8.482
+   ],
+   "R_r": 0.321,
+   "R_f": 0.351,
+   "steer_deg": 3.81,
+   "flange_mm": 12.6
+  },
+  {
+   "f_px": 6000.0,
+   "cy_px": 242.0,
+   "rms_px": 1.339,
+   "valid": false,
+   "centre_m": [
+    -0.618,
+    0.778,
+    -12.617
+   ],
+   "R_r": 0.3189,
+   "R_f": 0.3496,
+   "steer_deg": 2.14,
+   "flange_mm": 11.3
+  },
+  {
+   "f_px": 6000.0,
+   "cy_px": 392.0,
+   "rms_px": 1.338,
+   "valid": true,
+   "centre_m": [
+    -0.112,
+    -0.217,
+    12.677
+   ],
+   "R_r": 0.3202,
+   "R_f": 0.3506,
+   "steer_deg": 1.55,
+   "flange_mm": 12.1
+  },
+  {
+   "f_px": 6000.0,
+   "cy_px": 542.0,
+   "rms_px": 1.335,
+   "valid": true,
+   "centre_m": [
+    0.074,
+    -0.175,
+    12.694
+   ],
+   "R_r": 0.3207,
+   "R_f": 0.3508,
+   "steer_deg": 2.93,
+   "flange_mm": 12.4
+  },
+  {
+   "f_px": 9000.0,
+   "cy_px": 242.0,
+   "rms_px": 1.326,
+   "valid": false,
+   "centre_m": [
+    -2.127,
+    1.161,
+    -18.682
+   ],
+   "R_r": 0.3182,
+   "R_f": 0.3482,
+   "steer_deg": 2.91,
+   "flange_mm": 10.3
+  },
+  {
+   "f_px": 9000.0,
+   "cy_px": 392.0,
+   "rms_px": 1.328,
+   "valid": true,
+   "centre_m": [
+    -1.637,
+    -1.017,
+    18.768
+   ],
+   "R_r": 0.319,
+   "R_f": 0.3491,
+   "steer_deg": -0.96,
+   "flange_mm": 11.0
+  },
+  {
+   "f_px": 9000.0,
+   "cy_px": 542.0,
+   "rms_px": 1.328,
+   "valid": true,
+   "centre_m": [
+    -1.527,
+    -0.995,
+    18.793
+   ],
+   "R_r": 0.3192,
+   "R_f": 0.3493,
+   "steer_deg": -0.51,
+   "flange_mm": 11.2
+  },
+  {
+   "f_px": 15000.0,
+   "cy_px": 242.0,
+   "rms_px": 1.335,
+   "valid": true,
+   "centre_m": [
+    -2.414,
+    -1.531,
+    31.475
+   ],
+   "R_r": 0.3204,
+   "R_f": 0.3496,
+   "steer_deg": 2.29,
+   "flange_mm": 11.7
+  },
+  {
+   "f_px": 15000.0,
+   "cy_px": 392.0,
+   "rms_px": 1.334,
+   "valid": true,
+   "centre_m": [
+    -2.402,
+    -1.522,
+    31.473
+   ],
+   "R_r": 0.3204,
+   "R_f": 0.3496,
+   "steer_deg": 2.36,
+   "flange_mm": 11.7
+  },
+  {
+   "f_px": 15000.0,
+   "cy_px": 542.0,
+   "rms_px": 1.333,
+   "valid": true,
+   "centre_m": [
+    -2.37,
+    -1.521,
+    31.477
+   ],
+   "R_r": 0.3204,
+   "R_f": 0.3497,
+   "steer_deg": 2.44,
+   "flange_mm": 11.7
+  }
+ ],
+ "nominal_camera": {
+  "f_px": 6000.0,
+  "cy_px": 392.0,
+  "centre_m": [
+   -0.112,
+   -0.217,
+   12.677
+  ]
+ },
+ "tyre_radius": {
+  "rear": {
+   "value": 0.3202,
+   "valid_range": [
+    0.319,
+    0.321
+   ]
+  },
+  "front": {
+   "value": 0.3506,
+   "valid_range": [
+    0.3491,
+    0.351
+   ]
+  },
+  "flange_mm_range": [
+   11.0,
+   12.6
+  ],
+  "tyre_to_rim_px_ratio": {
+   "rear": 1.3306,
+   "front": 1.2489
+  }
+ },
+ "points": {
+  "pivot_nut": {
+   "px": [
+    407.4,
+    485.6
+   ],
+   "z_plane": 0.12,
+   "xyz": [
+    0.476,
+    0.4324,
+    0.12
+   ],
+   "tol": [
+    0.0127,
+    0.0086,
+    0.03
+   ],
+   "cam_spread": [
+    0.0109,
+    0.0056,
+    0.0
+   ],
+   "note": "hex nut + washer on the right frame gusset where the swingarm centreline (rear axle -> 'MONO CROSS' beam) meets the frame; pivot shaft 34K-22141 nut"
+  },
+  "footpeg_end": {
+   "px": [
+    407.5,
+    526.0
+   ],
+   "z_plane": 0.26,
+   "xyz": [
+    0.47,
+    0.3413,
+    0.26
+   ],
+   "tol": [
+    0.0253,
+    0.0181,
+    0.04
+   ],
+   "cam_spread": [
+    0.023,
+    0.0147,
+    0.0
+   ],
+   "note": "end view of the right rider footpeg (dark 30x14 px block below the pivot; bracket bolts at (384,534)/(394,546) px)"
+  },
+  "clutch_cover_centre": {
+   "px": [
+    476.5,
+    494.0
+   ],
+   "z_plane": 0.17,
+   "xyz": [
+    0.6183,
+    0.4132,
+    0.17
+   ],
+   "tol": [
+    0.0141,
+    0.0105,
+    0.03
+   ],
+   "cam_spread": [
+    0.0125,
+    0.0083,
+    0.0
+   ],
+   "note": "centre of the large round right clutch cover (mainshaft axis)"
+  },
+  "small_round_cover": {
+   "px": [
+    532.5,
+    460.0
+   ],
+   "z_plane": 0.16,
+   "xyz": [
+    0.736,
+    0.4857,
+    0.16
+   ],
+   "tol": [
+    0.0115,
+    0.0093,
+    0.03
+   ],
+   "cam_spread": [
+    0.0094,
+    0.0066,
+    0.0
+   ],
+   "note": "small round cover ahead of / above the clutch cover (crank end or oil filter)"
+  },
+  "leg_L1": {
+   "px": [
+    672.0,
+    210.0
+   ],
+   "z_plane": 0.0975,
+   "xyz": [
+    1.0341,
+    1.0206,
+    0.0975
+   ],
+   "tol": [
+    0.0038,
+    0.0063,
+    0.01
+   ],
+   "cam_spread": [
+    0.0018,
+    0.0053,
+    0.0
+   ],
+   "note": "right stanchion axis between the clamps (edge midpoint)"
+  },
+  "leg_L2": {
+   "px": [
+    698.0,
+    260.0
+   ],
+   "z_plane": 0.0975,
+   "xyz": [
+    1.0894,
+    0.915,
+    0.0975
+   ],
+   "tol": [
+    0.0037,
+    0.0057,
+    0.01
+   ],
+   "cam_spread": [
+    0.0016,
+    0.0046,
+    0.0
+   ],
+   "note": "right stanchion axis between the clamps (edge midpoint)"
+  },
+  "leg_S1": {
+   "px": [
+    788.0,
+    430.0
+   ],
+   "z_plane": 0.0975,
+   "xyz": [
+    1.2808,
+    0.5565,
+    0.0975
+   ],
+   "tol": [
+    0.0052,
+    0.0059,
+    0.01
+   ],
+   "cam_spread": [
+    0.0028,
+    0.0041,
+    0.0
+   ],
+   "note": "right slider axis (silver run midpoint)"
+  },
+  "leg_S2": {
+   "px": [
+    835.0,
+    520.0
+   ],
+   "z_plane": 0.0975,
+   "xyz": [
+    1.3806,
+    0.3669,
+    0.0975
+   ],
+   "tol": [
+    0.0057,
+    0.0067,
+    0.01
+   ],
+   "cam_spread": [
+    0.0036,
+    0.0052,
+    0.0
+   ],
+   "note": "right slider axis (silver run midpoint)"
+  },
+  "upper_clamp_leg": {
+   "px": [
+    664.4,
+    194.0
+   ],
+   "z_plane": 0.0975,
+   "xyz": [
+    1.0179,
+    1.0544,
+    0.0975
+   ],
+   "tol": [
+    0.0087,
+    0.0103,
+    0.01
+   ],
+   "cam_spread": [
+    0.0019,
+    0.0057,
+    0.0
+   ],
+   "note": "upper bracket mid-thickness on the right leg axis"
+  },
+  "lower_clamp_leg": {
+   "px": [
+    707.7,
+    277.5
+   ],
+   "z_plane": 0.0975,
+   "xyz": [
+    1.1101,
+    0.8781,
+    0.0975
+   ],
+   "tol": [
+    0.0087,
+    0.0097,
+    0.01
+   ],
+   "cam_spread": [
+    0.0015,
+    0.0045,
+    0.0
+   ],
+   "note": "under bracket mid-thickness on the right leg axis"
+  },
+  "fork_cap_top": {
+   "px": [
+    656.1,
+    178.5
+   ],
+   "z_plane": 0.0975,
+   "xyz": [
+    1.0002,
+    1.0872,
+    0.0975
+   ],
+   "tol": [
+    0.0088,
+    0.0105,
+    0.01
+   ],
+   "cam_spread": [
+    0.002,
+    0.0062,
+    0.0
+   ],
+   "note": "top of the right fork cap"
+  },
+  "front_axle_hole": {
+   "px": [
+    860.0,
+    533.75
+   ],
+   "z_plane": 0.11,
+   "xyz": [
+    1.4322,
+    0.3377,
+    0.11
+   ],
+   "tol": [
+    0.0064,
+    0.0076,
+    0.02
+   ],
+   "cam_spread": [
+    0.004,
+    0.0063,
+    0.0
+   ],
+   "note": "axle bore in the right slider axle boss (also a fit constraint)"
+  },
+  "rear_axle_nut": {
+   "px": [
+    177.0,
+    543.0
+   ],
+   "z_plane": 0.11,
+   "xyz": [
+    -0.0053,
+    0.3094,
+    0.11
+   ],
+   "tol": [
+    0.0166,
+    0.0091,
+    0.02
+   ],
+   "cam_spread": [
+    0.0154,
+    0.0066,
+    0.0
+   ],
+   "note": "rear axle nut / chain adjuster, right (also a fit constraint)"
+  },
+  "grip": {
+   "px": [
+    592.0,
+    135.0
+   ],
+   "z_plane": 0.36,
+   "xyz": [
+    0.8437,
+    1.149,
+    0.36
+   ],
+   "tol": [
+    0.0186,
+    0.0272,
+    0.04
+   ],
+   "cam_spread": [
+    0.0151,
+    0.0248,
+    0.0
+   ],
+   "note": "right grip centre"
+  },
+  "handguard_top": {
+   "px": [
+    648.0,
+    101.0
+   ],
+   "z_plane": 0.4,
+   "xyz": [
+    0.9564,
+    1.2164,
+    0.4
+   ],
+   "tol": [
+    0.0174,
+    0.0324,
+    0.05
+   ],
+   "cam_spread": [
+    0.0157,
+    0.0312,
+    0.0
+   ],
+   "note": "top of the right hand guard (mirrors not fitted in the photo)"
+  },
+  "seat_low": {
+   "px": [
+    380.0,
+    272.5
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    0.4213,
+    0.8908,
+    0.0
+   ],
+   "tol": [
+    0.0322,
+    0.0322,
+    0.03
+   ],
+   "cam_spread": [
+    0.0045,
+    0.0035,
+    0.0
+   ],
+   "note": "lowest stretch of the seat top line (flat from x 350 to 420 px)"
+  },
+  "tank_rear_top": {
+   "px": [
+    470.0,
+    245.0
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    0.6123,
+    0.9512,
+    0.0
+   ],
+   "tol": [
+    0.0098,
+    0.0097,
+    0.03
+   ],
+   "cam_spread": [
+    0.0045,
+    0.0037,
+    0.0
+   ],
+   "note": "seat / tank top junction"
+  },
+  "tank_top": {
+   "px": [
+    545.0,
+    192.0
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    0.7716,
+    1.0659,
+    0.0
+   ],
+   "tol": [
+    0.0067,
+    0.0067,
+    0.03
+   ],
+   "cam_spread": [
+    0.0047,
+    0.0042,
+    0.0
+   ],
+   "note": "highest point of the tank shell (filler cap excluded)"
+  },
+  "tank_top_front": {
+   "px": [
+    615.0,
+    196.0
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    0.9211,
+    1.0589,
+    0.0
+   ],
+   "tol": [
+    0.0099,
+    0.0099,
+    0.03
+   ],
+   "cam_spread": [
+    0.0044,
+    0.004,
+    0.0
+   ],
+   "note": "front top corner of the tank shell"
+  },
+  "fuel_cap_top": {
+   "px": [
+    575.0,
+    181.0
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    0.8356,
+    1.0901,
+    0.0
+   ],
+   "tol": [
+    0.0063,
+    0.0061,
+    0.01
+   ],
+   "cam_spread": [
+    0.0046,
+    0.0042,
+    0.0
+   ],
+   "note": "top of the filler cap"
+  },
+  "tail_lens": {
+   "px": [
+    38.0,
+    268.0
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    -0.3018,
+    0.8936,
+    0.0
+   ],
+   "tol": [
+    0.0099,
+    0.0095,
+    0.02
+   ],
+   "cam_spread": [
+    0.0052,
+    0.0039,
+    0.0
+   ],
+   "note": "tail-light lens centre"
+  },
+  "rear_fender_tip": {
+   "px": [
+    5.0,
+    290.0
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    -0.3708,
+    0.8464,
+    0.0
+   ],
+   "tol": [
+    0.0081,
+    0.0075,
+    0.02
+   ],
+   "cam_spread": [
+    0.0051,
+    0.0037,
+    0.0
+   ],
+   "note": "rear-most point of the rear fender (the plate holder below runs off the image edge)"
+  },
+  "muffler_outlet": {
+   "px": [
+    66.0,
+    318.0
+   ],
+   "z_plane": 0.12,
+   "xyz": [
+    -0.2407,
+    0.7787,
+    0.12
+   ],
+   "tol": [
+    0.0221,
+    0.012,
+    0.03
+   ],
+   "cam_spread": [
+    0.0194,
+    0.0053,
+    0.0
+   ],
+   "note": "rear end cap of the muffler"
+  },
+  "front_fender_tip": {
+   "px": [
+    951.7,
+    337.3
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    1.6428,
+    0.7633,
+    0.0
+   ],
+   "tol": [
+    0.0079,
+    0.0074,
+    0.02
+   ],
+   "cam_spread": [
+    0.0035,
+    0.0034,
+    0.0
+   ],
+   "note": "front tip of the high front fender (behind the front tyre's front-most point)"
+  },
+  "headlight_cowl_front": {
+   "px": [
+    751.0,
+    215.0
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    1.2121,
+    1.0212,
+    0.0
+   ],
+   "tol": [
+    0.0098,
+    0.0097,
+    0.02
+   ],
+   "cam_spread": [
+    0.0042,
+    0.0042,
+    0.0
+   ],
+   "note": "front edge of the headlight cowl at mid-height"
+  },
+  "fin_a": {
+   "px": [
+    520.0,
+    370.0
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    0.7196,
+    0.6859,
+    0.0
+   ],
+   "tol": [
+    0.004,
+    0.0035,
+    0.02
+   ],
+   "cam_spread": [
+    0.0032,
+    0.0025,
+    0.0
+   ],
+   "note": "cylinder fin line, structure-tensor direction 13.5 deg below horizontal (4 windows, coherence 0.85)"
+  },
+  "fin_b": {
+   "px": [
+    600.0,
+    389.18
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    0.8901,
+    0.6464,
+    0.0
+   ],
+   "tol": [
+    0.0038,
+    0.0034,
+    0.02
+   ],
+   "cam_spread": [
+    0.0027,
+    0.0022,
+    0.0
+   ],
+   "note": "cylinder fin line (80 px along the measured fin direction)"
+  },
+  "lowest_point": {
+   "px": [
+    495.0,
+    565.0
+   ],
+   "z_plane": 0.0,
+   "xyz": [
+    0.668,
+    0.2715,
+    0.0
+   ],
+   "tol": [
+    0.0068,
+    0.0065,
+    0.03
+   ],
+   "cam_spread": [
+    0.0015,
+    0.0007,
+    0.0
+   ],
+   "note": "lowest bike pixel under the engine (red cradle / skid plate) above the floor shadow"
+  },
+  "carb_body": {
+   "px": [
+    478.0,
+    362.0
+   ],
+   "z_plane": 0.03,
+   "xyz": [
+    0.6285,
+    0.7,
+    0.03
+   ],
+   "tol": [
+    0.013,
+    0.0133,
+    0.03
+   ],
+   "cam_spread": [
+    0.0023,
+    0.0031,
+    0.0
+   ],
+   "note": "Teikei Y27PV carburettor body behind the cylinder"
+  },
+  "header_front_bend": {
+   "px": [
+    626.0,
+    440.0
+   ],
+   "z_plane": 0.05,
+   "xyz": [
+    0.9416,
+    0.5357,
+    0.05
+   ],
+   "tol": [
+    0.0111,
+    0.0111,
+    0.03
+   ],
+   "cam_spread": [
+    0.0019,
+    0.003,
+    0.0
+   ],
+   "note": "front-most bend of the downpipes (louvred heat shield) ahead of the cylinder"
+  },
+  "side_cover_rear_top": {
+   "px": [
+    165.0,
+    290.0
+   ],
+   "z_plane": 0.15,
+   "xyz": [
+    -0.0345,
+    0.8368,
+    0.15
+   ],
+   "tol": [
+    0.0229,
+    0.0105,
+    0.03
+   ],
+   "cam_spread": [
+    0.0213,
+    0.0058,
+    0.0
+   ],
+   "note": "'600 4-VALVES' side cover, rear-top corner"
+  },
+  "side_cover_front_bottom": {
+   "px": [
+    445.0,
+    395.0
+   ],
+   "z_plane": 0.15,
+   "xyz": [
+    0.5525,
+    0.6214,
+    0.15
+   ],
+   "tol": [
+    0.0146,
+    0.0102,
+    0.03
+   ],
+   "cam_spread": [
+    0.0119,
+    0.0054,
+    0.0
+   ],
+   "note": "'600 4-VALVES' side cover, front-bottom corner"
+  }
+ }
+}

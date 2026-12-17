@@ -1,0 +1,896 @@
+{
+ "about": "MODELING-PLAN section 6 checks for public/models/dr650se_fork_steering.glb (FIG.521A front fork, 524A steering stem, 462A handlebar, 468A/469A levers, 355A switches): G2 caster / G3 trail / G4 axle from the rig, F1 tube + seal fits, F2 travel from the leg internals (bottom-out = inner tube on the oil-lock piece; top-out = rebound spring at its solid length), F3 total offset / clamp offset / axle lead / 185.7 mm fork centres, F4 parallelism (PCA axes of the tube meshes vs rig_steer), head-bearing fits + FR2 cross-check against the frame package's head-tube faces, cross-file joints with the pilot front-wheel GLB (axle, rig_steer), C1 width over the bar ends, TESS chords, hardware counts. Measures run on the raw Blender export. Leg frames fork_leg_* / fork_slider_*: origin = fork-axis foot point (nearest the axle), +Y = fork axis.",
+ "assemblies": [
+  "a_521a_front_fork_damper",
+  "a_524a_steering_stem",
+  "a_462a_handlebar",
+  "a_468a_rh_handle_lever",
+  "a_469a_lh_handle_lever",
+  "a_355a_handle_switch"
+ ],
+ "allowlist": [
+  "fork_leg_r",
+  "fork_leg_l",
+  "fork_slider_r",
+  "fork_slider_l",
+  "steering_frame",
+  "outer_tube_r_body",
+  "outer_tube_r_foot",
+  "outer_tube_l_body",
+  "outer_tube_l_foot",
+  "brake_hose_clamp_front",
+  "brake_hose_clamp_screw_front"
+ ],
+ "dims": [
+  {
+   "id": "G2.caster_rig_steer",
+   "measure": "axis_angle",
+   "a": {
+    "node": "rig_steer"
+   },
+   "param": "chassis.caster_deg",
+   "thresholdDeg": 0.1
+  },
+  {
+   "id": "G2.caster_stem_bearings",
+   "measure": "axis_angle",
+   "a": {
+    "node": "steering_frame"
+   },
+   "param": "chassis.caster_deg",
+   "thresholdDeg": 0.1
+  },
+  {
+   "id": "G3.trail",
+   "measure": "axis_ground_x",
+   "axis": {
+    "node": "rig_steer"
+   },
+   "minusNode": "rig_front_wheel",
+   "param": "chassis.trail",
+   "thresholdMm": 1.0
+  },
+  {
+   "id": "G4.front_axle_y",
+   "node": "rig_front_wheel",
+   "measure": "origin_y",
+   "param": "chassis.front_axle",
+   "component": "y",
+   "thresholdMm": 2.0
+  },
+  {
+   "id": "G1.front_axle_x",
+   "node": "rig_front_wheel",
+   "measure": "origin_x",
+   "param": "chassis.front_axle",
+   "component": "x",
+   "thresholdMm": 1.0
+  },
+  {
+   "id": "AX.front_axle_eq_front_wheel_glb",
+   "measure": "ext_origin_distance",
+   "node": "rig_front_wheel",
+   "glb": "public/models/dr650se_front_wheel.glb",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "the fork's axle (rig_front_wheel) must coincide with the pilot front-wheel GLB's axle"
+   },
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "AX.rig_steer_eq_front_wheel_glb",
+   "measure": "ext_origin_distance",
+   "node": "rig_steer",
+   "glb": "public/models/dr650se_front_wheel.glb",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "both GLBs map onto the same BikeModel rig.steer node"
+   },
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "AX.steer_axis_eq_front_wheel_glb",
+   "measure": "axis_angle",
+   "a": {
+    "node": "rig_steer"
+   },
+   "b": {
+    "node": "rig_steer"
+   },
+   "param": {
+    "v": 0,
+    "unit": "deg",
+    "tag": "derived",
+    "src": "self-check of the angle measure (0 by construction)"
+   },
+   "thresholdDeg": 1e-06
+  },
+  {
+   "id": "F1.inner_tube_od_r",
+   "node": "inner_tube_r",
+   "measure": "od",
+   "axis": "y",
+   "frameNode": "fork_leg_r",
+   "centreNode": "fork_leg_r",
+   "param": "fork.tube.od",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "F1.inner_tube_od_l",
+   "node": "inner_tube_l",
+   "measure": "od",
+   "axis": "y",
+   "frameNode": "fork_leg_l",
+   "centreNode": "fork_leg_l",
+   "param": "fork.tube.od",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "F1.oil_seal_id_eq_tube",
+   "node": "fork_oil_seal_r",
+   "measure": "id",
+   "axis": "y",
+   "frameNode": "fork_slider_r",
+   "centreNode": "fork_slider_r",
+   "param": "fork.tube.od",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "F1.oil_seal_od_eq_slider_bore",
+   "node": "fork_oil_seal_r",
+   "measure": "od",
+   "axis": "y",
+   "frameNode": "fork_slider_r",
+   "centreNode": "fork_slider_r",
+   "param": "fork.slider.bore",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "F1.dust_seal_id_eq_tube",
+   "node": "fork_dust_seal_r",
+   "measure": "id",
+   "axis": "y",
+   "frameNode": "fork_slider_r",
+   "centreNode": "fork_slider_r",
+   "param": "fork.tube.od",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "F1.slider_seal_housing_od",
+   "node": "outer_tube_r_body",
+   "measure": "od",
+   "axis": "y",
+   "frameNode": "fork_slider_r",
+   "centreNode": "fork_slider_r",
+   "band": {
+    "axis": "y",
+    "min": 247.0,
+    "max": 291.0
+   },
+   "param": "fork.slider.od",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "F2.travel_r",
+   "measure": "combo",
+   "param": "fork.stroke",
+   "thresholdMm": 2.0,
+   "terms": [
+    [
+     1,
+     {
+      "measure": "frame_extent",
+      "node": "inner_tube_r",
+      "frameNode": "fork_leg_r",
+      "stat": "min"
+     }
+    ],
+    [
+     -1,
+     {
+      "measure": "frame_extent",
+      "node": "oil_lock_piece_r",
+      "frameNode": "fork_slider_r",
+      "stat": "max"
+     }
+    ],
+    [
+     1,
+     {
+      "measure": "frame_extent",
+      "node": "rebound_spring_r",
+      "frameNode": "fork_slider_r",
+      "stat": "size"
+     }
+    ],
+    [
+     -1,
+     {
+      "measure": "param",
+      "param": "geom.fork.rebound_spring.solid"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "F2.travel_l",
+   "measure": "combo",
+   "param": "fork.stroke",
+   "thresholdMm": 2.0,
+   "terms": [
+    [
+     1,
+     {
+      "measure": "frame_extent",
+      "node": "inner_tube_l",
+      "frameNode": "fork_leg_l",
+      "stat": "min"
+     }
+    ],
+    [
+     -1,
+     {
+      "measure": "frame_extent",
+      "node": "oil_lock_piece_l",
+      "frameNode": "fork_slider_l",
+      "stat": "max"
+     }
+    ],
+    [
+     1,
+     {
+      "measure": "frame_extent",
+      "node": "rebound_spring_l",
+      "frameNode": "fork_slider_l",
+      "stat": "size"
+     }
+    ],
+    [
+     -1,
+     {
+      "measure": "param",
+      "param": "geom.fork.rebound_spring.solid"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "F2.bushing_overlap_topout_positive",
+   "measure": "combo",
+   "param": {
+    "v": 23.0,
+    "unit": "mm",
+    "tag": "estimated",
+    "tol": 23.0,
+    "src": "the inner-tube bushing must stay below the slide metal at top-out (gap > 0): 23 +- 23 means any gap 0..46 mm passes"
+   },
+   "terms": [
+    [
+     1,
+     {
+      "measure": "frame_extent",
+      "node": "slide_metal_r",
+      "frameNode": "fork_slider_r",
+      "stat": "min"
+     }
+    ],
+    [
+     -1,
+     {
+      "measure": "frame_extent",
+      "node": "inner_tube_bushing_r",
+      "frameNode": "fork_leg_r",
+      "stat": "max"
+     }
+    ],
+    [
+     -1,
+     {
+      "measure": "param",
+      "param": "geom.fork.static_sag"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "F3.total_fork_offset",
+   "measure": "axis_point_distance",
+   "axis": {
+    "node": "rig_steer"
+   },
+   "point": "rig_front_wheel",
+   "plane": "xy",
+   "param": "chassis.fork_offset_total",
+   "thresholdMm": 1.0
+  },
+  {
+   "id": "F3.clamp_offset_r",
+   "measure": "axis_point_distance",
+   "axis": {
+    "node": "rig_steer"
+   },
+   "point": "fork_leg_r",
+   "plane": "xy",
+   "param": "chassis.clamp_offset",
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "F3.axle_lead_r",
+   "measure": "axis_point_distance",
+   "axis": {
+    "node": "fork_leg_r"
+   },
+   "point": "rig_front_wheel",
+   "plane": "xy",
+   "param": "fork.axle_lead",
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "F3.clamp_offset_l",
+   "measure": "axis_point_distance",
+   "axis": {
+    "node": "rig_steer"
+   },
+   "point": "fork_leg_l",
+   "plane": "xy",
+   "param": "chassis.clamp_offset",
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "F3.axle_lead_l",
+   "measure": "axis_point_distance",
+   "axis": {
+    "node": "fork_leg_l"
+   },
+   "point": "rig_front_wheel",
+   "plane": "xy",
+   "param": "fork.axle_lead",
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "F3.clamp_offset_geometry",
+   "measure": "axis_point_distance",
+   "axis": {
+    "node": "inner_tube_r",
+    "how": "rings"
+   },
+   "point": "rig_steer",
+   "plane": "xy",
+   "param": "chassis.clamp_offset",
+   "thresholdMm": 0.5,
+   "note": "axis of the inner-tube vertex rings (validate _axis_of rings) through its node origin (the leg foot point)"
+  },
+  {
+   "id": "F3.fork_spacing",
+   "measure": "combo",
+   "param": "fork.spacing",
+   "thresholdMm": 0.1,
+   "terms": [
+    [
+     1,
+     {
+      "node": "inner_tube_r",
+      "measure": "mid_z"
+     }
+    ],
+    [
+     -1,
+     {
+      "node": "inner_tube_l",
+      "measure": "mid_z"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "F3.fork_spacing_lower_bracket_bores",
+   "measure": "combo",
+   "param": "fork.spacing",
+   "thresholdMm": 0.1,
+   "terms": [
+    [
+     1,
+     {
+      "node": "fork_leg_r",
+      "measure": "origin_z"
+     }
+    ],
+    [
+     -1,
+     {
+      "node": "fork_leg_l",
+      "measure": "origin_z"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "F4.inner_tube_parallel_r",
+   "measure": "axis_angle",
+   "a": {
+    "node": "inner_tube_r",
+    "how": "rings"
+   },
+   "b": {
+    "node": "rig_steer"
+   },
+   "param": {
+    "v": 0,
+    "unit": "deg",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.3 F4: fork legs parallel to the steering axis"
+   },
+   "thresholdDeg": 0.05
+  },
+  {
+   "id": "F4.slider_parallel_r",
+   "measure": "axis_angle",
+   "a": {
+    "node": "outer_tube_r_body",
+    "how": "rings"
+   },
+   "b": {
+    "node": "rig_steer"
+   },
+   "param": {
+    "v": 0,
+    "unit": "deg",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.3 F4: fork legs parallel to the steering axis"
+   },
+   "thresholdDeg": 0.05
+  },
+  {
+   "id": "F4.inner_tube_parallel_l",
+   "measure": "axis_angle",
+   "a": {
+    "node": "inner_tube_l",
+    "how": "rings"
+   },
+   "b": {
+    "node": "rig_steer"
+   },
+   "param": {
+    "v": 0,
+    "unit": "deg",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.3 F4: fork legs parallel to the steering axis"
+   },
+   "thresholdDeg": 0.05
+  },
+  {
+   "id": "F4.slider_parallel_l",
+   "measure": "axis_angle",
+   "a": {
+    "node": "outer_tube_l_body",
+    "how": "rings"
+   },
+   "b": {
+    "node": "rig_steer"
+   },
+   "param": {
+    "v": 0,
+    "unit": "deg",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.3 F4: fork legs parallel to the steering axis"
+   },
+   "thresholdDeg": 0.05
+  },
+  {
+   "id": "W6.head_bearing_lower_id",
+   "node": "steering_bearing_lower",
+   "measure": "id",
+   "axis": "y",
+   "frameNode": "steering_frame",
+   "centreNode": "steering_frame",
+   "param": "geom.triple_clamp.bearing",
+   "field": "d",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.head_bearing_lower_od",
+   "node": "steering_bearing_lower",
+   "measure": "od",
+   "axis": "y",
+   "frameNode": "steering_frame",
+   "centreNode": "steering_frame",
+   "param": "geom.triple_clamp.bearing",
+   "field": "D",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.head_bearing_lower_width",
+   "measure": "frame_extent",
+   "node": "steering_bearing_lower",
+   "frameNode": "steering_frame",
+   "stat": "size",
+   "param": "geom.triple_clamp.bearing",
+   "field": "B",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "FR2.head_bearing_lower_on_axis",
+   "measure": "axis_point_distance",
+   "axis": {
+    "node": "rig_steer"
+   },
+   "point": "steering_bearing_lower",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "bearing centre on the steering axis"
+   },
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.head_bearing_upper_id",
+   "node": "steering_bearing_upper",
+   "measure": "id",
+   "axis": "y",
+   "frameNode": "steering_frame",
+   "centreNode": "steering_frame",
+   "param": "geom.triple_clamp.bearing",
+   "field": "d",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.head_bearing_upper_od",
+   "node": "steering_bearing_upper",
+   "measure": "od",
+   "axis": "y",
+   "frameNode": "steering_frame",
+   "centreNode": "steering_frame",
+   "param": "geom.triple_clamp.bearing",
+   "field": "D",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.head_bearing_upper_width",
+   "measure": "frame_extent",
+   "node": "steering_bearing_upper",
+   "frameNode": "steering_frame",
+   "stat": "size",
+   "param": "geom.triple_clamp.bearing",
+   "field": "B",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "FR2.head_bearing_upper_on_axis",
+   "measure": "axis_point_distance",
+   "axis": {
+    "node": "rig_steer"
+   },
+   "point": "steering_bearing_upper",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "bearing centre on the steering axis"
+   },
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.stem_dia_at_head_bearings",
+   "node": "under_bracket",
+   "measure": "od",
+   "axis": "y",
+   "frameNode": "steering_frame",
+   "centreNode": "steering_frame",
+   "band": {
+    "axis": "y",
+    "min": -48.5,
+    "max": 149.5
+   },
+   "rband": {
+    "axis": "y",
+    "min": 0.0,
+    "max": 16.0
+   },
+   "param": "geom.triple_clamp.bearing",
+   "field": "d",
+   "thresholdMm": 0.05,
+   "note": "stem rings at the lower-bearing seat (v -48) and the thread start (v 149); bearings sit between"
+  },
+  {
+   "id": "FR2.lower_cup_on_head_tube_bottom",
+   "measure": "frame_extent",
+   "node": "steering_bearing_lower",
+   "frameNode": "steering_frame",
+   "stat": "min",
+   "param": "geom.frame.head_tube.bottom_t",
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "FR2.stem_head_washer_id",
+   "node": "steering_stem_washer",
+   "measure": "id",
+   "axis": "y",
+   "frameNode": "steering_frame",
+   "centreNode": "steering_frame",
+   "param": "stem.head_washer.id",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "FR2.stem_head_washer_od",
+   "node": "steering_stem_washer",
+   "measure": "od",
+   "axis": "y",
+   "frameNode": "steering_frame",
+   "centreNode": "steering_frame",
+   "param": "stem.head_washer.od",
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "W6.axle_bore_outer_tube_r_foot",
+   "node": "outer_tube_r_foot",
+   "measure": "id",
+   "axis": "z",
+   "centreNode": "rig_front_wheel",
+   "param": "wheel.front.axle.dia",
+   "thresholdMm": 0.25,
+   "note": "bore = axle + 0.2 mm diametral clearance (construction literal)"
+  },
+  {
+   "id": "W6.axle_bore_outer_tube_l_foot",
+   "node": "outer_tube_l_foot",
+   "measure": "id",
+   "axis": "z",
+   "centreNode": "rig_front_wheel",
+   "param": "wheel.front.axle.dia",
+   "thresholdMm": 0.25,
+   "note": "bore = axle + 0.2 mm diametral clearance (construction literal)"
+  },
+  {
+   "id": "W6.axle_bore_axle_holder_r",
+   "node": "axle_holder_r",
+   "measure": "id",
+   "axis": "z",
+   "centreNode": "rig_front_wheel",
+   "param": "wheel.front.axle.dia",
+   "thresholdMm": 0.25,
+   "note": "bore = axle + 0.2 mm diametral clearance (construction literal)"
+  },
+  {
+   "id": "C1.width_over_bar_ends",
+   "node": "rig_steer",
+   "measure": "size_z",
+   "param": "handlebar.span",
+   "thresholdMm": 5.0
+  },
+  {
+   "id": "HB.bar_dia",
+   "node": "handlebar",
+   "measure": "od",
+   "axis": "z",
+   "centreNode": "handlebar",
+   "band": {
+    "axis": "z",
+    "min": -67.5,
+    "max": 67.5
+   },
+   "param": "handlebar.dia",
+   "thresholdMm": 0.1,
+   "rband": {
+    "axis": "z",
+    "min": 0.0,
+    "max": 12.0
+   },
+   "note": "straight knurled centre section: bar polyline +-95 minus the 45 mm bend fillets -> tangent points at +-66.97"
+  },
+  {
+   "id": "HB.holder_centres",
+   "measure": "combo",
+   "param": {
+    "v": 100.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "2 x geom.handlebar.holder_z (50 EST +-10)",
+    "tol": 0.1
+   },
+   "terms": [
+    [
+     1,
+     {
+      "node": "handle_holder_r",
+      "measure": "mid_z"
+     }
+    ],
+    [
+     -1,
+     {
+      "node": "handle_holder_l",
+      "measure": "mid_z"
+     }
+    ]
+   ],
+   "thresholdMm": 0.1
+  },
+  {
+   "id": "TESS.inner_tube",
+   "measure": "frame_chord",
+   "node": "inner_tube_r",
+   "frameNode": "fork_leg_r",
+   "axis": "y",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm), 0.05 mm (< 150 mm)"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "TESS.slider_body",
+   "measure": "frame_chord",
+   "node": "outer_tube_r_body",
+   "frameNode": "fork_slider_r",
+   "axis": "y",
+   "r": 25.0,
+   "ringTolMm": 0.05,
+   "band": {
+    "axis": "y",
+    "min": 15.0,
+    "max": 250.0
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm), 0.05 mm (< 150 mm)"
+   },
+   "thresholdMm": 0.2
+  },
+  {
+   "id": "TESS.slider_foot",
+   "measure": "frame_chord",
+   "node": "outer_tube_r_foot",
+   "frameNode": "fork_slider_r",
+   "axis": "y",
+   "r": 30.0,
+   "ringTolMm": 0.05,
+   "band": {
+    "axis": "y",
+    "min": -80.0,
+    "max": 20.0
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm), 0.05 mm (< 150 mm)"
+   },
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "TESS.handlebar",
+   "measure": "frame_chord",
+   "node": "handlebar",
+   "frameNode": "handlebar",
+   "axis": "z",
+   "r": 11.1,
+   "ringTolMm": 0.05,
+   "band": {
+    "axis": "z",
+    "min": -67.5,
+    "max": 67.5
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm), 0.05 mm (< 150 mm)"
+   },
+   "thresholdMm": 0.2,
+   "note": "straight knurled centre section: bar polyline +-95 minus the 45 mm bend fillets -> tangent points at +-66.97"
+  },
+  {
+   "id": "TESS.head_bearing",
+   "measure": "frame_chord",
+   "node": "steering_bearing_lower",
+   "frameNode": "steering_frame",
+   "axis": "y",
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6.1 geometric tolerance: chord <= 0.2 mm (parts >= 150 mm), 0.05 mm (< 150 mm)"
+   },
+   "thresholdMm": 0.05
+  },
+  {
+   "id": "COUNT.axle_holder_nuts",
+   "node": "axle_holder_nuts",
+   "measure": "count",
+   "catalogQty": "a_521a_front_fork_damper__r22"
+  },
+  {
+   "id": "COUNT.under_bracket_bolts",
+   "node": "under_bracket_bolts",
+   "measure": "count",
+   "catalogQty": "a_524a_steering_stem__r6"
+  },
+  {
+   "id": "COUNT.upper_bracket_bolts",
+   "node": "upper_bracket_bolts",
+   "measure": "count",
+   "catalogQty": "a_524a_steering_stem__r19"
+  },
+  {
+   "id": "COUNT.handle_holder_bolts",
+   "node": "handle_holder_bolts",
+   "measure": "count",
+   "catalogQty": "a_524a_steering_stem__r17"
+  },
+  {
+   "id": "COUNT.handle_holder_lower_bolt",
+   "node": "handle_holder_lower_bolt",
+   "measure": "count",
+   "catalogQty": "a_524a_steering_stem__r11"
+  },
+  {
+   "id": "COUNT.handle_holder_damper",
+   "node": "handle_holder_damper",
+   "measure": "count",
+   "catalogQty": "a_524a_steering_stem__r12"
+  },
+  {
+   "id": "COUNT.handle_holder_rubber",
+   "node": "handle_holder_rubber",
+   "measure": "count",
+   "catalogQty": "a_524a_steering_stem__r13"
+  },
+  {
+   "id": "COUNT.handle_holder_washer",
+   "node": "handle_holder_washer",
+   "measure": "count",
+   "catalogQty": "a_524a_steering_stem__r14"
+  },
+  {
+   "id": "COUNT.handle_holder_nut",
+   "node": "handle_holder_nut",
+   "measure": "count",
+   "catalogQty": "a_524a_steering_stem__r15"
+  },
+  {
+   "id": "COUNT.headlamp_bracket_damper",
+   "node": "headlamp_bracket_damper",
+   "measure": "count",
+   "catalogQty": "a_524a_steering_stem__r22"
+  },
+  {
+   "id": "COUNT.handlebar_balancer_screw",
+   "node": "handlebar_balancer_screw",
+   "measure": "count",
+   "catalogQty": "a_462a_handlebar__r3"
+  },
+  {
+   "id": "COUNT.handlebar_balancer_washer",
+   "node": "handlebar_balancer_washer",
+   "measure": "count",
+   "catalogQty": "a_462a_handlebar__r4"
+  },
+  {
+   "id": "COUNT.handlebar_balancer_nut",
+   "node": "handlebar_balancer_nut",
+   "measure": "count",
+   "catalogQty": "a_462a_handlebar__r6"
+  },
+  {
+   "id": "COUNT.handle_switch_r_screws",
+   "node": "handle_switch_r_screws",
+   "measure": "count",
+   "catalogQty": "a_355a_handle_switch__r2"
+  },
+  {
+   "id": "COUNT.handle_switch_l_screws",
+   "node": "handle_switch_l_screws",
+   "measure": "count",
+   "catalogQty": "a_355a_handle_switch__r4"
+  }
+ ]
+}

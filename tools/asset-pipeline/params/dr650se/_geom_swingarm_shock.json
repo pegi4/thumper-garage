@@ -1,0 +1,833 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "swingarm_shock (geometry inputs for cad/lib/swingarm.py, linkage.py, shock.py)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/geom_swingarm_shock.py (task dr-swingarm_shock)",
+  "units": "mm unless stated; app frame (+X fwd, +Y up, +Z rider right)",
+  "rule": "every value estimated (tol mandatory) or derived (formula + inputs); none overrides a sourced key",
+  "conflicts": [
+   {
+    "keys": [
+     "swingarm.pivot_bearing_outer.*",
+     "swingarm.pivot_bearing_inner.*"
+    ],
+    "issue": "swingarm.json names BEARING 20X27X23.5 (ref 6) and 22X29X30 (ref 7) 'pivot outer / inner' (its note: 'naming outer/inner is a guess'). The 20 mm bore of ref 6 and its seals 20X27X5 (ref 8) match the cushion-rod spacer 14X20X74 (543A ref 16); ref 7 (bore 22) matches the pivot bearing spacers + seal 09285-22006 (22 mm). SM 5-45 draws one needle bearing in each end of the pivot tube (section F) and needle bearings in the rod bracket (section E).",
+    "chosen": "ref 7 x2 = swingarm pivot (one per housing end), ref 6 x2 + ref 8 x2 = cushion-rod bracket E",
+    "owner": "swingarm_shock package (this file); params dr650se"
+   },
+   {
+    "keys": [
+     "shock.eye_to_eye.low_hole",
+     "shock.clevis.hole_spacing"
+    ],
+    "issue": "the owner's 440 mm 'lower hole' is the lowering hole of the clevis; a shorter eye-to-eye needs the hole nearer the body, i.e. 14 mm ABOVE the standard hole along the axis",
+    "chosen": "standard hole at the far end of the clevis (454 free), lowering hole 14 mm nearer the eye",
+    "owner": "swingarm_shock package"
+   }
+  ]
+ },
+ "params": {
+  "geom.swingarm.arm.wall": {
+   "value": 4.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.5,
+   "source": {
+    "doc": "EST",
+    "note": "box wall (only the open end faces show it)"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.end.front_of_axle": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "note": "Suzuki USA 2027 CGI side view, 1.0954 mm/px (scales.json); box section ends ~27 px ahead of the RH axle centre; cast end piece carries the axle slot"
+   },
+   "verified": false,
+   "basis": "photo"
+  },
+  "geom.swingarm.end.behind_axle": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "note": "Suzuki USA 2027 CGI side view, 1.0954 mm/px (scales.json); end piece reaches ~18 px behind the axle centre"
+   },
+   "verified": false,
+   "basis": "photo"
+  },
+  "geom.swingarm.pivot.housing_od": {
+   "value": 44.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "source": {
+    "doc": "EST",
+    "note": "pivot cross-tube OD = needle-bearing OD 29 + 2 x 7.5 mm wall"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.pivot.seal_id": {
+   "value": 22.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.5,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; OIL SEAL 09285-22006 (541A ref 9): no size printed; Suzuki 09285-22xxx = 22 mm ID series, rides on the 22 mm bearing-spacer OD"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.swingarm.pivot.seal_od": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "source": {
+    "doc": "EST",
+    "note": "seal 09285-22006 OD (counterbore at the housing end)"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.pivot.seal_width": {
+   "value": 4.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.0,
+   "source": {
+    "doc": "EST",
+    "note": "seal 09285-22006 width"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.pivot.bearing_spacer.od": {
+   "value": 22.0,
+   "unit": "mm",
+   "tag": "derived",
+   "formula": "= inner race (needle) bore of BEARING 22X29X30 (541A ref 7)",
+   "inputs": [
+    "swingarm.pivot_bearing_inner.id"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "= inner race (needle) bore of BEARING 22X29X30 (541A ref 7)"
+   },
+   "verified": false
+  },
+  "geom.swingarm.pivot.bearing_spacer.len": {
+   "value": 34.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "formula": "bearing width 30 + seal width 4 (spacer 61251-14D00 runs through bearing and seal)",
+   "inputs": [
+    "swingarm.pivot_bearing_inner.width",
+    "geom.swingarm.pivot.seal_width"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "bearing width 30 + seal width 4 (spacer 61251-14D00 runs through bearing and seal)"
+   },
+   "verified": false,
+   "tol": 1.0
+  },
+  "geom.swingarm.pivot.housing_len": {
+   "value": 216.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "formula": "centre spacer 150 + 2 x bearing spacer 34 - 2 x 1 mm protrusion (owner: '150 mm + the bearing sleeves protrude about 1 mm beyond the housing')",
+   "inputs": [
+    "swingarm.pivot_spacer.length",
+    "geom.swingarm.pivot.bearing_spacer.len"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "cross-check: swingarm.pivot_width_outer 205 +/-15 (no source) -> 216 + 2 dust covers = 222, inside its tolerance band +2"
+   },
+   "verified": false,
+   "tol": 2.5
+  },
+  "geom.swingarm.pivot.dust_cover_t": {
+   "value": 3.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.0,
+   "source": {
+    "doc": "EST",
+    "note": "COVER,DUST 61262-28C11 (ref 12) wall over the housing end"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.pivot.dust_cover_od": {
+   "value": 46.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "EST",
+    "note": "dust cover OD (caps the 44 mm housing)"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.pivot.washer": {
+   "value": [
+    17.0,
+    34.0,
+    1.0
+   ],
+   "unit": "mm (ID x OD x t)",
+   "tag": "estimated",
+   "tol": 1.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; WASHER 08211-17341 (ref 11): Suzuki 08211-IIOOt pattern read as ID 17 x OD 34 x 1 (same pattern as 08211-14321 at the rod shaft)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.swingarm.pivot.frame_boss_t": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "EST",
+    "note": "frame pivot-boss thickness each side (frame package, FIG.401A) between the dust cover washer and the shaft head / washer"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.pivot.shaft_len": {
+   "value": 284.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "formula": "under-head length = housing 216 + 2 x (cover 3 + washer 1) + 2 x frame boss 20 + washer 3 + nut 13 + 4 mm thread protrusion",
+   "inputs": [
+    "geom.swingarm.pivot.housing_len",
+    "geom.swingarm.pivot.dust_cover_t",
+    "geom.swingarm.pivot.frame_boss_t"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "AXLE,REAR 64711-08D00 (the pivot shaft) length is not printed"
+   },
+   "verified": false,
+   "tol": 14.0
+  },
+  "geom.swingarm.crossmember.s": {
+   "value": 185.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 20.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "note": "Suzuki USA 2027 CGI side view, 1.0954 mm/px (scales.json); centre of the cross brace behind the shock, measured from the pivot along the arm axis; placed over the cushion-rod bracket (E is 181 mm aft along the arm, 53 mm below its axis)"
+   },
+   "verified": false,
+   "basis": "photo"
+  },
+  "geom.swingarm.crossmember.len": {
+   "value": 44.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "source": {
+    "doc": "EST",
+    "note": "cross brace length along the arm"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.crossmember.height": {
+   "value": 48.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "source": {
+    "doc": "EST",
+    "note": "cross brace height (normal to the arm)"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.rod_boss.od": {
+   "value": 38.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "EST",
+    "note": "cushion-rod bracket boss OD = needle bearing OD 27 + 2 x 5.5 wall"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.rod_boss.bearing": {
+   "value": [
+    20.0,
+    27.0,
+    23.5
+   ],
+   "unit": "mm (d x D x B)",
+   "tag": "derived",
+   "formula": "BEARING 20X27X23.5 x2 (541A ref 6) + OIL SEAL 20X27X5 x2 (ref 8) sit in the cushion-rod bracket: their 20 mm bore matches SPACER 14X20X74 (543A ref 16) on SHAFT 14X112 (ref 18); SM 5-45 section E draws needle bearings there",
+   "inputs": [
+    "swingarm.pivot_bearing_outer.id"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "BEARING 20X27X23.5 x2 (541A ref 6) + OIL SEAL 20X27X5 x2 (ref 8) sit in the cushion-rod bracket: their 20 mm bore matches SPACER 14X20X74 (543A ref 16) on SHAFT 14X112 (ref 18); SM 5-45 section E draws needle bearings there"
+   },
+   "verified": false
+  },
+  "geom.swingarm.chain_buffer.s0": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; chain buffer 61273-13E01 starts just behind the pivot boss (541A ref 16)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.swingarm.chain_buffer.len": {
+   "value": 230.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 30.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; buffer length ~ 0.42 x arm length on FIG.541A / SM 5-39"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.swingarm.chain_buffer.t": {
+   "value": 6.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "source": {
+    "doc": "EST",
+    "note": "rubber/resin wear-strip thickness"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.chain_case.s0": {
+   "value": 250.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 30.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; chain case 61311-01A03 front end along the arm (FIG.541A ref 19)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.swingarm.chain_case.len": {
+   "value": 250.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 30.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; chain case length"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.swingarm.chain_case.width": {
+   "value": 44.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "EST",
+    "note": "cover width over the chain upper run"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.chain_case.rise": {
+   "value": 36.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "source": {
+    "doc": "EST",
+    "note": "cover top above the arm top face"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.swingarm.chain_guide.s": {
+   "value": 420.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 40.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; chain guide 61340-15E00 + defense 61348-15E00 under the rear half of the left arm (FIG.541A refs 21/22)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.swingarm.chain_guide.len": {
+   "value": 110.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 20.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; guide bracket length along the arm"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.swingarm.chain_guide.drop": {
+   "value": 62.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; guide block bottom below the arm bottom face"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.linkage.lever.web_t": {
+   "value": 24.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "note": "Suzuki USA 2027 CGI side view, 1.0954 mm/px (scales.json); lever web thickness (z); CGI: cast lever, flanged web"
+   },
+   "verified": false,
+   "basis": "photo"
+  },
+  "geom.linkage.lever.boss_wall": {
+   "value": 6.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "source": {
+    "doc": "EST",
+    "note": "lever boss wall around the needle-bearing ODs"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.linkage.lever.seal_front_t": {
+   "value": 2.0,
+   "unit": "mm",
+   "tag": "derived",
+   "formula": "(front spacer length 34 - bearing 30) / 2 (SEAL,DUST 62162-28E01 x2)",
+   "inputs": [
+    "linkage.bearing_front.width"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "(front spacer length 34 - bearing 30) / 2 (SEAL,DUST 62162-28E01 x2)"
+   },
+   "verified": false
+  },
+  "geom.linkage.lever.seal_centre_t": {
+   "value": 4.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.5,
+   "source": {
+    "doc": "EST",
+    "note": "SEAL,RR CUSHION LEVER CENTER 62682-13E00 width"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.linkage.lever.seal_shock_t": {
+   "value": 5.0,
+   "unit": "mm",
+   "tag": "derived",
+   "formula": "(rear spacer length 30 - bearing 20) / 2 (SEAL,RR DUST 62624-13E00 x2)",
+   "inputs": [
+    "linkage.bearing_rear.width"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "(rear spacer length 30 - bearing 20) / 2 (SEAL,RR DUST 62624-13E00 x2)"
+   },
+   "verified": false
+  },
+  "geom.linkage.rod.waist": {
+   "value": 18.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "note": "Suzuki USA 2027 CGI side view, 1.0954 mm/px (scales.json); cushion-rod plate width at mid-length (~16 px)"
+   },
+   "verified": false,
+   "basis": "photo"
+  },
+  "geom.linkage.rod.end_od": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "note": "Suzuki USA 2027 CGI side view, 1.0954 mm/px (scales.json); cushion-rod eye OD (~27 px)"
+   },
+   "verified": false,
+   "basis": "photo"
+  },
+  "geom.shock.eye.od": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; upper eye boss OD (bolt 10, bushing)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.eye.width": {
+   "value": 28.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "EST",
+    "note": "upper eye width between the frame bracket plates"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.shock.head.od": {
+   "value": 46.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; top-out head casting OD (SM 5-53 section: ~0.9 x body OD)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.head.len": {
+   "value": 62.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; head casting length from the eye centre (SM 5-53)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.head.start": {
+   "value": 17.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "EST",
+    "note": "head casting top face below the eye centre: only the eye boss + neck pass between the frame upper-mount bracket plates, whose lobes reach r 14 mm below the eye (cad/dr650se/frame.py shock tabs) -> 14 + 3 mm clearance (was eye_od/4 = 7.5 implicit: frame-shock interference 6.4 mm, chassis_check rest)"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.shock.seat_to_hole": {
+   "value": 55.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 12.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; lower spring-seat face to the standard clevis hole along the axis (SM 5-53)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.clevis.depth": {
+   "value": 34.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; clevis block depth (in-plane, normal to the axis), SM 5-53"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.swingarm.pivot.centre_spacer_od": {
+   "value": 22.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "EST",
+    "note": "SPACER,SWGARM PIVOT,CENTER 61282-32E00 OD (inside the 29 mm housing bore)"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.linkage.frame_plate_t": {
+   "value": 8.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "formula": "frame lever-bracket plate thickness each side = (bolt 65 - lever boss 34 - nut 10 - 4 mm protrusion) / 2",
+   "inputs": [
+    "fastener.cushion_lever_bolts",
+    "linkage.spacers"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "frame package (FIG.401A) owns the bracket"
+   },
+   "verified": false,
+   "tol": 2.0
+  },
+  "geom.linkage.rod_washer": {
+   "value": [
+    14.2,
+    32.0,
+    1.0
+   ],
+   "unit": "mm (ID x OD x t)",
+   "tag": "estimated",
+   "tol": 1.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; WASHER 08211-14321 (543A ref 17) x2 on the rod shaft: Suzuki 08211-IIOOt pattern read as ID 14 x OD 32 x 1"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.upper_bracket_t": {
+   "value": 10.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "EST",
+    "note": "frame shock-bracket plate thickness each side of the eye (bolt 10x48 threads into the right plate)"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.shock.clevis.wall": {
+   "value": 8.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "source": {
+    "doc": "EST",
+    "note": "clevis leg thickness (inner width 30 = AM YSS)"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.shock.lower_seat.od": {
+   "value": 86.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; lower spring seat OD (spring OD + lip)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.lower_seat.t": {
+   "value": 10.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; lower spring seat thickness (SM 5-53 ref 4, hatched)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.adjuster.t": {
+   "value": 12.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; preload adjuster ring + lock ring stack (SM 5-46 photo)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.adjuster.od": {
+   "value": 76.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; preload adjuster ring OD (castellated, SM 5-46 / FIG.543A)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.bumper.od": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "source": {
+    "doc": "EST",
+    "note": "bump rubber OD on the 14 mm shaft"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.shock.bumper.crush_frac": {
+   "value": 0.3,
+   "unit": "ratio",
+   "tag": "estimated",
+   "tol": 0.1,
+   "source": {
+    "doc": "EST",
+    "note": "solid (fully crushed) height of the microcellular bump rubber as a fraction of its free height (MCU bump stops ~65-75 % compressible)"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.shock.reservoir.od": {
+   "value": 46.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; piggyback reservoir OD (SM 5-53 section: ~0.9 x body OD)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.reservoir.len": {
+   "value": 118.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; reservoir length (SM 5-53: ~0.27 x eye-to-eye)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.reservoir.offset": {
+   "value": 62.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; reservoir axis offset from the shock axis, rearward (SM 5-53 section; SM 5-45 side sketch shows it behind the body)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.reservoir.top": {
+   "value": 28.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; reservoir top below the eye centre along the axis"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.spring.wire_d": {
+   "value": 10.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 1.5,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; wire / coil OD ratio ~0.13 on FIG.543A ref 20 with ID 59 -> 10.4; cross-check: 6.5 active coils give ~55 N/mm (G 79.3 GPa)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.spring.coils_total": {
+   "value": 8.5,
+   "unit": "count",
+   "tag": "estimated",
+   "tol": 1.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 + SM",
+    "note": "FIG.541A / FIG.543A exploded views (research/dr650se/fiche/M1_541A*, M1_543A*); SM 5-39 / 5-45 / 5-53 drawings (research/dr650se/pages/sm9609-p152, p158, p166) - not to scale; coils counted on FIG.543A ref 20 / SM 5-53 (closed, ground ends: 1 inactive coil at each end)"
+   },
+   "verified": false,
+   "basis": "fiche"
+  },
+  "geom.shock.spring.free_length": {
+   "value": 260.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "EST",
+    "note": "stock spring free length not published: must exceed the softest set length 253.5 (SM 5-46) with some preload; 260 gives 12.5 mm preload at the standard 247.5. (TracTive 235 and YSS 245 are different springs)"
+   },
+   "verified": false,
+   "basis": "EST"
+  },
+  "geom.shock.body.od": {
+   "value": 50.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "formula": "= shock.body_od (estimated, tol 6)",
+   "inputs": [
+    "shock.body_od"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "= shock.body_od (estimated, tol 6)"
+   },
+   "verified": false,
+   "tol": 6.0
+  }
+ }
+}

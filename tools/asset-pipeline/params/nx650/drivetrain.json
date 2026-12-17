@@ -1,0 +1,387 @@
+{
+ "_meta": {
+  "bike": "nx650",
+  "target": "NX650 RD02 1991 M England (EU), scheme 1991-M-EU-white-blue; MW2 parts where 1990/91 differ (lead decision on errata E3)",
+  "frame": "metres for points, +X fwd, +Y up, +Z rider's right, rear axle x=0, ground y=0",
+  "generatedBy": "tools/asset-pipeline/params/nx650/build_params.py",
+  "docs": {
+   "SM88": "Honda Service Manual NX650 '88-'89 (US), enduro.team scan https://en.enduro.team/images/8/81/Honda_NX650_1988-1989_Service_Manual.pdf (research/nx650/raw/enduro-team-sm-1988/)",
+   "SM91": "Same Honda NX650 shop manual, per-section PDFs (section 11 Transmission), Wayback eikholt.net (research/nx650/raw/wayback-eikholt-sm-1991/)",
+   "OM": "Honda NX500/NX650 Owner's Manual (EU/AUS codes) https://en.enduro.team/images/9/9f/Honda_NX500-650_Owners_Manual.pdf. RE-DATED by research/nx650/FOLLOWUP.md 2026-12-16: its figures (16 L, WB 1442, H 1223, final 3.133, 5th 0.800) are identical to the (c) 1993 OM (cyclechaos), so it is the 1992+ edition, not 'c.1990-91'",
+   "OM90": "Honda NX650 Owner's Manual FR/DE/IT (c) 1990, publication 00X37-MW2-9000 (archive.org manualzilla-id-6329622) https://archive.org/details/manualzilla-id-6329622 (research/nx650/raw/followup-archive-manualzilla/6329622.pdf; OCR 6329622_djvu.txt FR spec page PDF p.91-92 = djvu lines 4842-4966, DE lines 10044-10171)",
+   "OM93": "Honda NX500/NX650 Owner's Manual EN/FR/DE (c) 1993 https://www.cyclechaos.com/images/2/2d/Honda_NX650_NX500_Owners_Manual_1993.pdf (research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf), manual pp.80-83",
+   "PIRELLI": "Pirelli Herstellerbescheinigung 16028 for ABE E 851, type RD 02: 'FELGE F/R 1.85 / 2.50' (rim sizes copied from the homologation) https://moto.permission.jfnet.de/PIRELLI/16028_MC_P.pdf (research/nx650/raw/followup-pirelli-freigabe-jfnet/16028_MC_P.pdf)",
+   "EBCF": "EBC MD6010D front disc data sheet (Brixia Moto): 'PCD 166 mm', OD 256, ID 144.2, 4 x 10.5 mm holes, 4 mm thick; NX650 1988-2000 (research/nx650/raw/followup-ebc-brixia/ebc-md6010d.html)",
+   "EBCR": "EBC MD6013D rear disc data sheet (Brixia Moto): OD 220, ID 105.2, 'bolt hole spacing 125 mm', 4 x 10.5 mm holes, 4.5 mm; NX650 1988-1991 https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md6013d-290270.html (research/nx650/raw/followup-ebc-brixia/ebc-md6013d.html); second source Braking HO03RI 220 x 105, 'NX650 DOMINATOR (90-91)' (research/nx650/raw/followup-braking-emoto/HO03RI.html)",
+   "SEALKIT": "Fork seal kits: All Balls 41x54 S2-AB-FDSK-27-HO46 'Honda NX650 Euro 1988-1999' (research/nx650/raw/followup-xpsa-allballs-fdsk-nx650/page.html) + SKF PRO-KITG-41S '41mm Showa, NX650 Dominator 1988-2002' (research/nx650/raw/followup-skf-storm-motor/skf-41s.html)",
+   "NXDOM": "nx650dominator.de Schraubertipps/Federbein (site author scrambler): 'nachgemessen RD02 mitte Federbeinauge - mitte Federbeinauge 345mm' http://nx650dominator.de/Schraubertipps/Federbein/ (research/nx650/raw/followup-nx650dominator-de/); restated on nx250.de/tieferlegung-nx650.html",
+   "OHLINS": "Ohlins MI HO837 (46DR, issued 990623): 'Total length 341,5 mm, Stroke 57,5 mm' https://www.mecadata.com/pdf/ohlins_w/MI_HO837.pdf (research/nx650/raw/followup-ohlins-mi/MI_HO837.pdf); fitment NX650 1988-94 + spring 150 N/mm from Teknik (research/nx650/raw/followup-teknik-ohlins/tek_ho837.html)",
+   "SHOCKAM": "aftermarket RD02 shock lengths: Bitubo H0040XZE01 343.5 (shaft 14) research/nx650/raw/followup-brixiamoto/brixia_bitubo_h0040xze01.html; YSS MZ456-345TRL-12-85 345.44 +-5 research/nx650/raw/followup-partseurope-yss/pe_13101806.html; YSS RD02 340/350 via forum.nx250.de f23 t1117",
+   "XC": "Cross-Center spoke sets 50-0375 (front 32 x 3.6x258) and 50-0024 (rear 16 x 3.6x210 + 16 x 3.6x212), nipples 7.0x20 (research/nx650/raw/followup-crosscenter-jsonrpc-nx650-spokes/articlelist-search-NX650.json)",
+   "PROXROD": "ProX 03.1660 rod kit c-c 132.00 mm (XR650L 93-16 / NX650 88-02 / FMX650 / SLR650, Parts Europe 0923-0241) research/xr650l/raw/followup-prox-wayback-rodkit-031660/; OEM identity: CRANK SHAFT COMP. 13000-MN9-000 (includes rod) on every NX650 1988-99 fiche and the XR650L fiche (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/E__1200.html)",
+   "OWN_ADV": "kylkim, ADVrider 'any honda dominator nx650 owners out there' p.247, 7 Dec 2017 (search extract; page HTTP 402): RD02 shock-arm eyes AB 90, BC 72, AC 42 mm; RD08 80/80/42 (research/nx650/OWNER-MEASUREMENTS.md, medium confidence)",
+   "OWN_SLEEVE": "hopper, forum.nx250.de t=1612 (15 Feb 2020): NX650 swingarm pivot sleeve length 204.6 mm measured (research/nx650/OWNER-MEASUREMENTS.md, high)",
+   "OWN_STEM": "MadMax, forum.nx250.de t=3184 (26 Oct 2024): NX650 steering stem length 226 mm, bearing seats 26 mm, bench comparison with NTV650 (high)",
+   "OWN_HDR": "scrambler, forum.nx250.de t=183 (15 Jul 2014): original 1990-95 header 'nur 28mm Durchmesser', necks to 27 mm after the head (stated, medium); Hank (17 Jun 2022, RD08): Turbokit header calipered 25 mm ID, 'half a millimetre smaller than OEM' (OEM ID ~25.5, low)",
+   "FERREA": "Ferrea F0137 36 mm intake valve listed as stock size for NX650 1988-89 / XL600R / XR600R / XR650L https://eliteracefab.com/products/ferrea-91-94-honda-cbr-600f2-36mm-head-6-57mm-stem-dia-competition-intake-valve-set-of-8 (OWNER-MEASUREMENTS.md)",
+   "FOLLOWUP": "research/nx650/FOLLOWUP.md (2026-12-16) + research/nx650/OWNER-MEASUREMENTS.md, merged into the params by merge-nx650 2026-12-16",
+   "PC88E": "Honda parts catalogue NX650J 1988 England/MKH via cmsnl https://www.cmsnl.com/honda-nx650-dominator-1988-j-england-mkh_model3867/partslist/ (research/nx650/parts.json)",
+   "PC91M": "Honda parts catalogue NX650 1991 M England via cmsnl https://www.cmsnl.com/x_model3898/partslist/ (research/nx650/raw/cmsnl-nx650-1991-m-england-3898/, parts.json laterYearPartNumbers)",
+   "HDE": "Honda Deutschland Leistungsumruestung sheets NX650 RD02 '88/89 '90 '91 '92/93 '94 (research/nx650/raw/honda-de-leistungsumruestung/)",
+   "JT": "JT Sprockets catalogue s619 (1988), s620 (89-90), s621 (91-94) https://www.jtsprockets.com/catalogue/model/s619",
+   "NGB": "NG Brakes front disc 046 listing (50factory) https://en.50factory.com/parts%20news/177021-front-brake-disc-honda-cb-350-450-nx-650-dominator-xl-700-v-transalp-o256-mm-ng-brakes.html",
+   "STOPP": "Stopp DBFSCB386 front disc listing https://www.s3performance.com.au/front-brake-disc-honda-nx650-dominator-1992-2002/DBFSCB386.S04",
+   "PROX": "ProX piston 01.1660 listing https://www.motocrosscenter.com/shop/en/pistones/921642-prox-piston-honda-nx650-dominator-1996-2002-011660.html",
+   "WOSS": "Wossner piston 8564DA https://www.wossnerpistons.co.uk/product/xr650c-xr650l-93-19-nx650-dominator-forged-piston-88-04/",
+   "WIKI": "Wikipedia Honda NX650 Dominator (uncited) https://en.wikipedia.org/wiki/Honda_NX650_Dominator",
+   "PHOTO91": "cmsnl 1991 M England studio side photo research/nx650/fiche/model-photos/cmsnl-nx650-1991-m-england-3898.jpg; scale 3.369 mm/px from EU wheelbase; X=(px-176)*3.369, Y=(503-py)*3.369+10 mm; points marked on research/nx650/pages/verify_photo1991_measurement_points.png",
+   "SHEET": "research/nx650/MODELING-SHEET.md (verify-nx650, 2026-12-16)",
+   "XR650L": "research/xr650l/dimensions.json (shared Honda RFVC 644 cc air-cooled engine family)",
+   "ISO": "ISO/ETRTO nominal tyre and rim geometry (bead seat = nominal rim dia x 25.4; tyre OD = bead seat + 2 x aspect x width)"
+  },
+  "assembly": "drivetrain"
+ },
+ "drive.sprocket.front.teeth": {
+  "value": 15,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC91M",
+   "page": "E__1400 SPROCKET,DRIVE (15T) 23801-MN9-980",
+   "refs": [
+    "dimensions.json#final.front_sprocket.teeth",
+    "dimensions.json#transmission.sprocket_drive_teeth"
+   ]
+  },
+  "verified": true
+ },
+ "drive.sprocket.rear.teeth": {
+  "value": 47,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC91M",
+   "page": "F__1400 41200-MW2-780 (1991-92, new part vs 41200-MN9-000 45T 1988-90); JT s621 (1991-94) 47T; HDE '92/93 41200-MY2-700 47T; 1993 OM 83 final 3.133 = 47/15",
+   "refs": [
+    "service-data.json#sections.drive_train[16]",
+    "service-data.json#sections.power_versions_germany[6]"
+   ]
+  },
+  "verified": true,
+  "conflict": "C10",
+  "alt": {
+   "val": 45,
+   "years": "1988-90",
+   "refs": [
+    "dimensions.json#final.rear_sprocket.teeth_1988",
+    "service-data.json#sections.drive_train[3]"
+   ]
+  }
+ },
+ "drive.chain.size": {
+  "value": "520",
+  "unit": "text",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "JT",
+   "refs": [
+    "dimensions.json#final.chain.pitch"
+   ]
+  },
+  "verified": true
+ },
+ "drive.chain.pitch": {
+  "value": 15.875,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "refs": [
+    "dimensions.json#final.chain.pitch_mm"
+   ]
+  },
+  "verified": true,
+  "formula": "520 = 5/8 in pitch"
+ },
+ "drive.chain.roller_dia": {
+  "value": 10.16,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "refs": [
+    "dimensions.json#final.chain.roller_dia"
+   ]
+  },
+  "verified": true,
+  "formula": "ANSI 50 roller 0.400 in"
+ },
+ "drive.chain.inner_width": {
+  "value": 6.35,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "refs": [
+    "dimensions.json#final.chain.roller_width"
+   ]
+  },
+  "verified": true,
+  "formula": "520 = 1/4 in between inner plates"
+ },
+ "drive.chain.links": {
+  "value": 110,
+  "unit": "count",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "JT",
+   "refs": [
+    "dimensions.json#final.chain.links_1988",
+    "service-data.json#sections.power_versions_germany[6]"
+   ],
+   "note": "1991-94 (JT s621, HDE '92/93 chain 110); 1991 chain set 405A3-MW2-781 (PC91M F__2300). 1988-90: 108"
+  },
+  "verified": false,
+  "conflict": "C10",
+  "alt": 108
+ },
+ "drive.final.ratio": {
+  "value": 3.133,
+  "unit": "ratio",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "OM93",
+   "page": "1993 OM p.83 (EU except AR/SW/IIG)",
+   "refs": [
+    "service-data.json#sections.drive_train[16]",
+    "dimensions.json#eu.drivetrain.final_ratio",
+    "raw:research/nx650/raw/followup-cyclechaos-om-1993/Honda_NX650_NX500_Owners_Manual_1993.pdf"
+   ],
+   "note": "merge-nx650: the source was mis-dated 'OM c.1991'; it is the (c) 1993 OM. 3.000 is the 1990 L figure. 3.133 kept for 1991 M because the 1991 fiche lists the new 47T-type sprocket and 110-link chain set (both 1991-92) - not printed for 1991 itself"
+  },
+  "verified": false,
+  "conflict": "NEW-NX4",
+  "appliesTo": "1991-on (47T sprocket 41200-MW2-780, 110 links)",
+  "alt": {
+   "val": 3.0,
+   "doc": "OM90",
+   "page": "FR PDF p.92 'Demultiplication finale 3,0000'",
+   "years": "1988-1990 (45/15)",
+   "refs": [
+    "raw:research/nx650/raw/followup-archive-manualzilla/6329622_djvu.txt",
+    "service-data.json#sections.drive_train[3]"
+   ]
+  }
+ },
+ "drive.sprocket.front.pitch_dia": {
+  "value": 76.35453,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived"
+  },
+  "verified": true,
+  "inputs": [
+   "drive.chain.pitch",
+   "drive.sprocket.front.teeth"
+  ],
+  "formula": "p / sin(180/N)"
+ },
+ "drive.sprocket.rear.pitch_dia": {
+  "value": 237.67591,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived"
+  },
+  "verified": true,
+  "inputs": [
+   "drive.chain.pitch",
+   "drive.sprocket.rear.teeth"
+  ],
+  "formula": "p / sin(180/N)"
+ },
+ "drive.sprocket.rear.centre_bore": {
+  "value": 130.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "JT",
+   "page": "JTR245 diagram",
+   "refs": [
+    "dimensions.json#final.rear_sprocket.centre_bore"
+   ]
+  },
+  "verified": false
+ },
+ "drive.sprocket.rear.bolt_pcd": {
+  "value": 150.0,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "JT",
+   "page": "JTR245 diagram",
+   "refs": [
+    "dimensions.json#final.rear_sprocket.bolt_pcd"
+   ]
+  },
+  "verified": false
+ },
+ "drive.sprocket.rear.bolts": {
+  "value": 6,
+  "unit": "count",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "PC88E",
+   "page": "F__1400 refs 20/21/23",
+   "refs": [
+    "dimensions.json#final.rear_sprocket.oem_fix",
+    "service-data.json#sections.rear_wheel_brake_suspension[26]"
+   ]
+  },
+  "verified": true
+ },
+ "drive.sprocket.rear.bolt_hole_dia": {
+  "value": 10.5,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "JT",
+   "refs": [
+    "dimensions.json#final.rear_sprocket.bolt_hole_dia"
+   ]
+  },
+  "verified": false
+ },
+ "drive.sprocket.front.spline": {
+  "value": "13 splines, OD 25, root 21.7 (JTF308, 1989+)",
+  "unit": "text",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "JT",
+   "refs": [
+    "dimensions.json#final.front_sprocket.jtf308.spline_od",
+    "dimensions.json#final.front_sprocket.jtf308.spline_root",
+    "dimensions.json#final.front_sprocket.jtf308.spline_count"
+   ]
+  },
+  "verified": false
+ },
+ "drive.sprocket.front.thickness": {
+  "value": 10.2,
+  "unit": "mm",
+  "tag": "aftermarket-spec",
+  "source": {
+   "doc": "JT",
+   "refs": [
+    "dimensions.json#final.front_sprocket.jtf308.thickness"
+   ]
+  },
+  "verified": false
+ },
+ "drive.countershaft": {
+  "value": [
+   0.61713,
+   0.4,
+   -0.09
+  ],
+  "unit": "m",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "= chassis.json"
+  },
+  "tol": 0.02,
+  "verified": false,
+  "inputs": [
+   "drive.chain.links"
+  ],
+  "formula": "x = sqrt(C^2 - (y - R_r)^2) with C = taut centre distance of a 110-link 520 chain on 15T/47T (standard chain-length equation) = 621.8 mm; y = 0.400 EST (+-0.03); z = chain line EST"
+ },
+ "drive.centre_distance.taut": {
+  "value": 621.80617,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "1988-90 combo (108 links, 15/45) gives 614.4: both within one pitch, so the countershaft position is consistent across years"
+  },
+  "tol": 8.0,
+  "verified": false,
+  "inputs": [
+   "drive.chain.links",
+   "drive.sprocket.front.teeth",
+   "drive.sprocket.rear.teeth"
+  ],
+  "formula": "L/p = 2C/p + (N1+N2)/2 + ((N2-N1)/2pi)^2 p/C solved for C (110 links, 15/47)"
+ },
+ "drive.centre_distance.taut_1990": {
+  "value": 614.44987,
+  "unit": "mm",
+  "tag": "derived",
+  "source": {
+   "doc": "derived",
+   "note": "merge-nx650: taut - taut_1990 = 7.36 mm = axle shift between the 1990 and 1991 drivetrains (1442 - 1435 = 7, NEW-NX4)"
+  },
+  "tol": 8.0,
+  "verified": false,
+  "inputs": [
+   "drive.chain.links",
+   "drive.sprocket.front.teeth"
+  ],
+  "formula": "same equation, 108 links on 15/45 (1988-90, OM90 final 3.0000)"
+ },
+ "drive.chain_line": {
+  "value": -90.0,
+  "unit": "mm",
+  "tag": "estimated",
+  "source": {
+   "doc": "SHEET",
+   "note": "z of the sprocket/chain centre plane (left). No source"
+  },
+  "tol": 10.0,
+  "verified": false
+ },
+ "drive.chain.slack": {
+  "value": 35.0,
+  "unit": "mm",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "3-1",
+   "refs": [
+    "service-data.json#sections.maintenance[4]"
+   ]
+  },
+  "verified": false,
+  "min": 30,
+  "max": 40
+ },
+ "drive.sprocket.rear.nut_torque": {
+  "value": 46.0,
+  "unit": "N.m",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-6",
+   "refs": [
+    "service-data.json#sections.torque_frame[21]"
+   ]
+  },
+  "verified": true
+ },
+ "drive.primary.ratio": {
+  "value": 2.029,
+  "unit": "ratio",
+  "tag": "oem-manual",
+  "source": {
+   "doc": "SM88",
+   "page": "1-4",
+   "refs": [
+    "service-data.json#sections.drive_train[2]"
+   ],
+   "note": "see engine_internals for gear teeth"
+  },
+  "verified": true
+ }
+}

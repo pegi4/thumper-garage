@@ -1,0 +1,529 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "brakes",
+  "title": "Discs, calipers, master cylinders",
+  "fiche": [
+   "FIG.530A",
+   "FIG.535A",
+   "FIG.537A",
+   "FIG.550A",
+   "FIG.555A",
+   "FIG.558A"
+  ],
+  "units": "mm unless stated",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "brake.front.disc.od": {
+   "value": 290.0,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "BR2026",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "2026 US DR650S brochure: \"290mm (11.4-inch) stainless steel floating-disc with a two-piston caliper\"",
+    "ids": [
+     "dim:brakes.front.disc_od.brochure2026"
+    ]
+   },
+   "verified": true,
+   "partNo": "59220-32E00",
+   "note": "also Stopp DBFSDR696 290 mm (aftermarket, verified); floating stainless"
+  },
+  "brake.front.disc.id": {
+   "value": 121.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-STOPP",
+    "url": "https://www.s3performance.com.au/disc-rotor-front-dr650-1996-2014/DBFSDR696",
+    "note": "Stopp DBFSDR696",
+    "ids": [
+     "dim:brakes.front.disc_id"
+    ]
+   },
+   "verified": true
+  },
+  "brake.front.disc.thk": {
+   "value": 4.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33 (pdf 234)",
+    "item": "Front brake disc thickness",
+    "ids": [
+     "sd:brakes/0"
+    ]
+   },
+   "verified": true,
+   "min": 3.8,
+   "max": 4.2,
+   "limit": 3.5
+  },
+  "brake.front.disc.bolts": {
+   "value": 6.0,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "M1 catalogue FIG.530A ref 9 BOLT (8X20) x6",
+    "ids": [
+     "dim:brakes.front.disc_bolts"
+    ]
+   },
+   "verified": true,
+   "note": "BOLT (8X20) 09106-08155 x6"
+  },
+  "brake.front.disc.bolt_pcd": {
+   "value": 142.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-STOPP",
+    "url": "https://www.s3performance.com.au/disc-rotor-front-dr650-1996-2014/DBFSDR696",
+    "note": "Stopp DBFSDR696 \"Bolt Centre: 142mm\"",
+    "ids": [
+     "dim:brakes.front.disc_bolt_circle"
+    ]
+   },
+   "verified": true
+  },
+  "brake.front.disc.bolt_hole": {
+   "value": 10.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-STOPP",
+    "url": "https://www.s3performance.com.au/disc-rotor-front-dr650-1996-2014/DBFSDR696",
+    "note": "listed \"Bolt Diameter 10mm\"; OEM bolts are M8 (catalogue BOLT 8X20)",
+    "ids": [
+     "dim:brakes.front.disc_bolt_hole"
+    ]
+   },
+   "verified": true
+  },
+  "brake.rear.disc.od": {
+   "value": 240.0,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "BR2026",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "2026 US DR650S brochure: \"240mm (9.4-inch) rear disc with a two-piston brake caliper\"",
+    "ids": [
+     "dim:brakes.rear.disc_od.brochure2026"
+    ]
+   },
+   "verified": true,
+   "partNo": "69211-32E01"
+  },
+  "brake.rear.disc.id": {
+   "value": 118,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-STOPP",
+    "url": "https://www.s3performance.com.au/disc-rotor-rear-dr650-96-08/DBRSDR696",
+    "raw": "research/dr650se/raw/followup-s3performance-dbrsdr696/page.html",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed (saved page)",
+    "note": "Stopp DBRSDR696 \"Inner Diameter: 118mm\"; fitment DR650SE 1996-2012",
+    "ids": [
+     "fu:brake.rear.disc.id"
+    ]
+   },
+   "verified": true,
+   "note": "C8b resolved 2026-12-16: saved Stopp DBRSDR696 page; the earlier MTX snippet (research key brakes.rear.disc_id, verified:false, not used as an input) agrees"
+  },
+  "brake.rear.disc.thk": {
+   "value": 4.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33 (pdf 234)",
+    "item": "Rear brake disc thickness",
+    "ids": [
+     "sd:brakes/1"
+    ]
+   },
+   "verified": true,
+   "min": 4.3,
+   "max": 4.7,
+   "limit": 4.0,
+   "note": "an eBay replacement lists 5 mm; SM value used"
+  },
+  "brake.rear.disc.bolts": {
+   "value": 4.0,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "M1 catalogue FIG.550A ref 6 BOLT (8X20) x4",
+    "ids": [
+     "dim:brakes.rear.disc_bolts"
+    ]
+   },
+   "verified": true,
+   "note": "BOLT (8X20) 09106-08155 x4"
+  },
+  "brake.rear.disc.bolt_pcd": {
+   "value": 142.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-STOPP",
+    "url": "https://www.s3performance.com.au/disc-rotor-rear-dr650-96-08/DBRSDR696",
+    "raw": "research/dr650se/raw/followup-s3performance-dbrsdr696/page.html",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed (saved page)",
+    "note": "Stopp DBRSDR696 \"Bolt Centre: 142mm\" (same PCD as the front)",
+    "ids": [
+     "fu:brake.rear.disc.pcd"
+    ]
+   },
+   "verified": true,
+   "note": "was estimated 141 +/-5 from geometric bounds (139..145: holes clear the 118 ID and stay inside the 158 mm pad band); the sourced 142 lies inside them"
+  },
+  "brake.rear.disc.bolt_hole": {
+   "value": 8.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "AFT-STOPP",
+    "url": "https://www.s3performance.com.au/disc-rotor-rear-dr650-96-08/DBRSDR696",
+    "raw": "research/dr650se/raw/followup-s3performance-dbrsdr696/page.html",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed, meaning ambiguous",
+    "note": "\"Bolt Diameter: 8mm\" - hole or bolt not stated (front Stopp page says 10 for M8); OEM bolts M8x20 -> hole taken as 8.5 clearance",
+    "ids": [
+     "fu:brake.rear.disc.bolt_hole"
+    ]
+   },
+   "tol": 1.5,
+   "verified": false,
+   "note": "M8x20 bolts (09106-08155); Stopp \"Bolt Diameter 8mm\" ambiguous (hole or bolt) -> 8.5 clearance hole assumed"
+  },
+  "brake.front.caliper.pistons": {
+   "value": 2,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-K6",
+    "page": "H-6",
+    "note": "fiche fiche/H-6_front-caliper_K6.png piston set shows 2 pistons; sliding caliper",
+    "ids": []
+   },
+   "verified": true,
+   "partNo": "59300-13E01-999 CALIPER ASSY,FRONT LH"
+  },
+  "brake.front.caliper.bore": {
+   "value": 27.025,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34 (pdf 235)",
+    "item": "Front caliper cylinder bore",
+    "ids": [
+     "sd:brakes/8"
+    ]
+   },
+   "verified": true,
+   "min": 27.0,
+   "max": 27.05
+  },
+  "brake.front.caliper.piston_od": {
+   "value": 26.925,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34 (pdf 235)",
+    "item": "Front caliper piston diameter",
+    "ids": [
+     "sd:brakes/9"
+    ]
+   },
+   "verified": true,
+   "min": 26.9,
+   "max": 26.95
+  },
+  "brake.rear.caliper.pistons": {
+   "value": 1,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-K6",
+    "page": "H-11",
+    "note": "fiche/H-11_rear-caliper_K6.png: one piston, two seals. C8: BR2025/2026 \"two-piston rear caliper\" is wrong",
+    "ids": []
+   },
+   "verified": true,
+   "partNo": "69100-32E00-999"
+  },
+  "brake.rear.caliper.bore": {
+   "value": 30.255,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34 (pdf 235)",
+    "item": "Rear caliper cylinder bore",
+    "ids": [
+     "sd:brakes/10"
+    ]
+   },
+   "verified": true,
+   "min": 30.23,
+   "max": 30.28
+  },
+  "brake.rear.caliper.piston_od": {
+   "value": 30.17,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34 (pdf 235)",
+    "item": "Rear caliper piston diameter",
+    "ids": [
+     "sd:brakes/11"
+    ]
+   },
+   "verified": true,
+   "min": 30.16,
+   "max": 30.18
+  },
+  "brake.front.pad.width": {
+   "value": 94.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-EBC",
+    "url": "https://www.ebcbrakes.com/wp-content/uploads/2023/11/EBC_UK_PAD_BUYERS_GUIDE_203.pdf",
+    "note": "EBC UK pad buyers guide issue 203, FA185 94 x 34 x 7 mm; DR 650 SE 96-22 F (text/ebc-uk-pad-buyers-guide.txt l.4350/4405)",
+    "ids": [
+     "dim:brakes.front.pad.width"
+    ]
+   },
+   "verified": true,
+   "note": "EBC FA185"
+  },
+  "brake.front.pad.height": {
+   "value": 34.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-EBC",
+    "url": "https://www.ebcbrakes.com/wp-content/uploads/2023/11/EBC_UK_PAD_BUYERS_GUIDE_203.pdf",
+    "note": "as above",
+    "ids": [
+     "dim:brakes.front.pad.height"
+    ]
+   },
+   "verified": true,
+   "note": "EBC FA185"
+  },
+  "brake.front.pad.thickness": {
+   "value": 7.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-EBC",
+    "url": "https://www.ebcbrakes.com/wp-content/uploads/2023/11/EBC_UK_PAD_BUYERS_GUIDE_203.pdf",
+    "note": "as above",
+    "ids": [
+     "dim:brakes.front.pad.thickness"
+    ]
+   },
+   "verified": true,
+   "note": "EBC FA185"
+  },
+  "brake.rear.pad.width": {
+   "value": 62.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-EBC",
+    "url": "https://www.ebcbrakes.com/wp-content/uploads/2023/11/EBC_UK_PAD_BUYERS_GUIDE_203.pdf",
+    "note": "FA152 62 x 41 x 9 mm; DR 650 SE 96-22 R (l.3352/3403)",
+    "ids": [
+     "dim:brakes.rear.pad.width"
+    ]
+   },
+   "verified": true,
+   "note": "EBC FA152"
+  },
+  "brake.rear.pad.height": {
+   "value": 41.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-EBC",
+    "url": "https://www.ebcbrakes.com/wp-content/uploads/2023/11/EBC_UK_PAD_BUYERS_GUIDE_203.pdf",
+    "note": "as above",
+    "ids": [
+     "dim:brakes.rear.pad.height"
+    ]
+   },
+   "verified": true,
+   "note": "EBC FA152"
+  },
+  "brake.rear.pad.thickness": {
+   "value": 9.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-EBC",
+    "url": "https://www.ebcbrakes.com/wp-content/uploads/2023/11/EBC_UK_PAD_BUYERS_GUIDE_203.pdf",
+    "note": "as above",
+    "ids": [
+     "dim:brakes.rear.pad.thickness"
+    ]
+   },
+   "verified": true,
+   "note": "EBC FA152"
+  },
+  "brake.front.master_cyl.bore": {
+   "value": 12.7215,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-34",
+    "ids": [
+     "dim:brakes.front.master_cylinder_bore"
+    ]
+   },
+   "verified": true,
+   "min": 12.7,
+   "max": 12.743
+  },
+  "brake.rear.master_cyl.bore": {
+   "value": 12.7215,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-34",
+    "ids": [
+     "dim:brakes.rear.master_cylinder_bore"
+    ]
+   },
+   "verified": true,
+   "min": 12.7,
+   "max": 12.743
+  },
+  "brake.master_cyl.piston_od": {
+   "value": 12.6705,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-34",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-34",
+    "ids": [
+     "dim:brakes.front.master_piston_od"
+    ]
+   },
+   "verified": true,
+   "min": 12.657,
+   "max": 12.684,
+   "note": "front and rear"
+  },
+  "brake.front.caliper.mount_bolt": {
+   "value": [
+    8,
+    40
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "440",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.535A FRONT CALIPER ref 15 'BOLT (8X40)', archive.org all-manuals PDF p.440",
+    "ids": [
+     "dim:cat.535A.15.bolt.thread_dia",
+     "dim:cat.535A.15.bolt.length"
+    ]
+   },
+   "verified": true,
+   "note": "M1 2021 catalogue 8x40; K6 2005 catalogue reads 8x41 (service-data) - use 8x40 for M1",
+   "conflict": "K6: 8x41"
+  },
+  "brake.disc_bolt.torque": {
+   "value": 23,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Brake disc mounting bolt F&R",
+    "ids": [
+     "sd:tightening_torque_chassis/17"
+    ]
+   },
+   "verified": true
+  },
+  "brake.front.caliper.mount_torque": {
+   "value": 26,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Front brake caliper mounting bolt",
+    "ids": [
+     "sd:tightening_torque_chassis/11"
+    ]
+   },
+   "verified": true
+  },
+  "brake.disc.runout_limit": {
+   "value": 0.3,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-33",
+    "ids": [
+     "dim:brakes.disc_runout_limit"
+    ]
+   },
+   "verified": true
+  },
+  "brake.rear.pedal_height": {
+   "value": 5.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-33",
+    "ids": [
+     "dim:brakes.rear.pedal_height"
+    ]
+   },
+   "verified": true,
+   "note": "pedal top 5 mm below footrest top face"
+  }
+ }
+}

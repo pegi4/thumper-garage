@@ -1,0 +1,219 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "engine_exterior",
+  "title": "Engine envelope: crankcase, covers, cylinder, head",
+  "fiche": [
+   "FIG.103A",
+   "FIG.107A",
+   "FIG.108A",
+   "FIG.112A",
+   "FIG.178A"
+  ],
+  "units": "m for points, mm otherwise",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "engine.crankcase.extent_x": {
+   "value": [
+    0.544,
+    0.975
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "photo-scaled px x=300 / 418 (rear edge just ahead of swingarm pivot); +/-20 mm",
+    "ids": [
+     "dim:geometry.crankcase_extent_x.estimated"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false,
+   "note": "[rear, front]"
+  },
+  "engine.crankcase.bottom_y": {
+   "value": 0.273,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(350,330)"
+    ],
+    "note": "MODELING-SHEET \"bottom 0.273\""
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "engine.head_cover.top": {
+   "value": [
+    0.855,
+    0.763,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "photo-scaled, top edge partially under tank; +/-20 mm",
+    "ids": [
+     "dim:geometry.cylinder_head_top.estimated"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false
+  },
+  "engine.cylinder.fin_envelope": {
+   "value": [
+    [
+     0.752,
+     0.566
+    ],
+    [
+     0.968,
+     0.731
+    ]
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "ids": [
+     "img:pages/brochure2026-img/img-004.jpg@px(357..416,205..250)"
+    ],
+    "note": "side-view box [x,y] lower-rear -> upper-front of the visible cylinder fins"
+   },
+   "tol": 0.015,
+   "verified": false
+  },
+  "engine.clutch_cover.centre": {
+   "value": [
+    0.679,
+    0.452,
+    0.15
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "BR2026-photo",
+    "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+    "note": "photo +/-15 mm; z outer face ~+0.15 (E)",
+    "ids": [
+     "dim:geometry.clutch_cover_centre.estimated"
+    ]
+   },
+   "tol": 0.015,
+   "verified": false,
+   "tolZ": 0.03
+  },
+  "engine.width_covers": {
+   "value": 0.36,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "none",
+    "note": "generator cover to clutch cover; no source (VERIFICATION 7.2); bounded by 235 mm through-bolts at the lower mounts and the 865 mm overall width",
+    "ids": []
+   },
+   "tol": 0.04,
+   "verified": false
+  },
+  "engine.spark_plugs": {
+   "value": 2,
+   "unit": "count",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "3-9 \"Remove the two spark plugs\" (pdf 46); PC-K6 B-3 ref 20 qty 2",
+    "item": "Spark plugs per cylinder",
+    "ids": [
+     "sd:engine_general/6"
+    ]
+   },
+   "verified": true,
+   "note": "twin plug head"
+  },
+  "engine.spark_plug.type": {
+   "value": "NGK CR10E (M10) 1996-2020 manuals; DR8EA (M12) per BR2025/26",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-33 (pdf 234)",
+    "item": "Spark plug",
+    "ids": [
+     "sd:electrical/1"
+    ]
+   },
+   "verified": true,
+   "conflict": "C8 unresolved (2022+ head 11100-32E30?); model the 1996-2021 head"
+  },
+  "engine.head_bolts": {
+   "value": "10x180 (2), 10x190 (1), 10x200 (1), 6x115 (2); cover 6x55 (4)",
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-K6",
+    "page": "B-3 (pdf 19)",
+    "item": "Cylinder head bolts",
+    "ids": [
+     "sd:camshaft_rocker_cylinder_head/14"
+    ]
+   },
+   "verified": true
+  },
+  "engine.head.intake_pipe_oring.id": {
+   "value": 46.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "392",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.103A CYLINDER HEAD ref 26 'O-RING (D:2.4,ID:46.0)', archive.org all-manuals PDF p.392",
+    "ids": [
+     "dim:cat.103A.26.o_ring.id"
+    ]
+   },
+   "verified": true,
+   "note": "O-ring on intake pipe 13110-32E00 -> carb spigot ~46 mm"
+  },
+  "engine.cooling": {
+   "value": "air/oil (SACS), oil cooler FIG.178A",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-7 (pdf 14); 10-1 drops \"SACS\"",
+    "item": "Type",
+    "ids": [
+     "sd:engine_general/0"
+    ]
+   },
+   "verified": true
+  },
+  "engine.oil_capacity": {
+   "value": 2400,
+   "unit": "ml",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "1-8 (pdf 15)",
+    "item": "Engine oil capacity, with filter change",
+    "ids": [
+     "sd:lubrication/2"
+    ]
+   },
+   "verified": true,
+   "note": "wet sump"
+  }
+ }
+}

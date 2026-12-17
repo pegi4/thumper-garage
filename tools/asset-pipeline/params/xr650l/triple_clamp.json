@@ -1,0 +1,178 @@
+{
+ "bike": "xr650l",
+ "assembly": "triple_clamp",
+ "planStep": 4,
+ "fiche": [
+  "F 05",
+  "F 06"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "steering.stem_nut.thread": {
+   "value": 24,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[13]",
+    "item": "Steering stem nut thread",
+    "page": "1-15 (pdf p.21)"
+   },
+   "verified": true
+  },
+  "steering.stem_nut.torque": {
+   "value": 118,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[58]",
+    "item": "Frame: Steering stem nut",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 24 mm"
+  },
+  "steering.adjust_nut.thread": {
+   "value": 26,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[14]",
+    "item": "Steering bearing adjustment nut thread",
+    "page": "1-15 (pdf p.21)"
+   },
+   "verified": true
+  },
+  "steering.bearing.type": {
+   "value": "Tapered roller bearings",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[11]",
+    "item": "Steering head bearings",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true,
+   "note": "F 06 ref 12: 91015-425-832 x2 (tapered roller). Sizes not published (All Balls 22-1021)."
+  },
+  "steering.bearing.preload": {
+   "value": 1.35,
+   "min": 1.1,
+   "max": 1.6,
+   "unit": "kg",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#front_suspension[10]",
+    "item": "Steering bearing preload",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true
+  },
+  "steering.top_pinch.torque": {
+   "value": 28,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[60]",
+    "item": "Frame: Fork top bridge pinch",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 4; thread dia 8 mm 4 x 8 mm"
+  },
+  "steering.bottom_pinch.torque": {
+   "value": 33,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[61]",
+    "item": "Frame: Fork bottom bridge pinch",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 2; thread dia 8 mm 2 x 8 mm"
+  },
+  "handlebar.dia": {
+   "value": 22.2,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#geometry.handlebar_dia",
+    "note": "parts book F05 refs 7,15; Honda 95014-22xxx holder family = 22 mm bars. Not printed as a dimension in any OEM doc obtained",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2005.html"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "handlebar.holder_bolt.torque": {
+   "value": 27,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[57]",
+    "item": "Frame: Handlebar upper holder bolt",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 4; thread dia 8 mm 4 x 8 mm"
+  },
+  "handlebar.holder_bolt": {
+   "value": [
+    8,
+    53
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F05.90103-MM0-620",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 05 HANDLEBAR - CHART; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2005.html",
+    "partNo": "90103-MM0-620"
+   },
+   "verified": true,
+   "note": "BOLT,FLANGE,8X53 x4 (F 05 ref 12)"
+  },
+  "steering.bottom_bridge_bolt": {
+   "value": [
+    8,
+    40
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F06.90107-KF0-000",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 06 STEERING STEM; Honda description gives nominal thread dia x underhead length",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2006.html",
+    "partNo": "90107-KF0-000"
+   },
+   "verified": true,
+   "note": "BOLT,FLANGE,8X40 x4 (F 06 ref 11)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "steering.stem.length",
+   "note": "Stem length and bearing sizes (cup/cone dims) not documented."
+  },
+  {
+   "key": "triple_clamp.thickness",
+   "note": "Top/bottom bridge thickness: fit to the illustration (top surface y 1.100, lower clamp y 0.960)."
+  }
+ ]
+}

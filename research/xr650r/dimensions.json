@@ -1,0 +1,4983 @@
+{
+ "bike": "Honda XR650R",
+ "modelYearReference": "2004 (XR650R4) unless noted; ED/U/DK values from the Feb-2000 service manual, USA values from 2007 OM / 2004-05 press specs",
+ "sources": {
+  "SM": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+  "OM2007": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+  "PRESS2004": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications",
+  "PRESS2006": "https://hondanews.com/en-US/releases/release-e7a5bf17005e902bb7dcd3004c34c203-2006-honda-xr650r-features-benefits",
+  "FICHE_AU_2004": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/frame-body",
+  "FICHE_USA_2004": "https://partscatalog.eu/en/honda/oem/motorcycle-parts/xr650r-2004-4-usa",
+  "JT": "https://www.jtsprockets.com/catalogue/model/s1131"
+ },
+ "notes": [
+  "value ranges are given as strings 'min-max'; serviceLimit where the manual lists one",
+  "'derived' bearing sizes come from the ISO 15 designation printed in the Honda parts catalogue",
+  "entries with gap=true could not be sourced (aftermarket maker sites Wiseco, All Balls, EBC, Race Tech, Kibblewhite returned HTTP 403/blocked and web-search budget was exhausted)"
+ ],
+ "entries": [
+  {
+   "key": "vehicle.overall_length",
+   "component": "overall length",
+   "value": 2255,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4; ED/DK/U types"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.overall_length_us",
+   "component": "overall length (USA)",
+   "value": 2195,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.158"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "vehicle.overall_width",
+   "component": "overall width",
+   "value": 825,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.overall_height",
+   "component": "overall height",
+   "value": 1245,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.overall_height_us",
+   "component": "overall height (USA)",
+   "value": 1240,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.158"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "vehicle.wheelbase_ed",
+   "component": "wheelbase ED/DK",
+   "value": 1485,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.wheelbase_u",
+   "component": "wheelbase U (Australia)",
+   "value": 1490,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.wheelbase_us",
+   "component": "wheelbase USA",
+   "value": 1475,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.158"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "vehicle.wheelbase_us_press",
+   "component": "wheelbase USA (press)",
+   "value": 58.3,
+   "unit": "in",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications",
+    "note": "American Honda 2004 XR650R specifications press release (identical 2005)"
+   },
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "vehicle.seat_height",
+   "component": "seat height",
+   "value": 939,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.seat_height_us",
+   "component": "seat height USA",
+   "value": 36.8,
+   "unit": "in",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications",
+    "note": "American Honda 2004 XR650R specifications press release (identical 2005)"
+   },
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "vehicle.footpeg_height",
+   "component": "footpeg height",
+   "value": 411,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.ground_clearance",
+   "component": "ground clearance",
+   "value": 305,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.dry_weight_ed",
+   "component": "dry weight ED/DK",
+   "value": 131,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.dry_weight_u",
+   "component": "dry weight U",
+   "value": 133,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.curb_weight_ed",
+   "component": "curb weight ED/DK",
+   "value": 142,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.curb_weight_u",
+   "component": "curb weight U",
+   "value": 144,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "vehicle.dry_weight_us",
+   "component": "dry weight USA",
+   "value": 277,
+   "unit": "lb",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications",
+    "note": "American Honda 2004 XR650R specifications press release (identical 2005)"
+   },
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "vehicle.max_load",
+   "component": "maximum weight capacity",
+   "value": 100,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.159"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "chassis.caster",
+   "component": "caster angle",
+   "value": 27.533,
+   "unit": "deg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4; 27deg32min"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "chassis.caster_us",
+   "component": "caster angle USA",
+   "value": 27.783,
+   "unit": "deg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.161; 27deg47min"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "chassis.trail",
+   "component": "trail",
+   "value": 108,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "chassis.trail_us",
+   "component": "trail USA",
+   "value": 111,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.161"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "chassis.front_travel",
+   "component": "front cushion stroke",
+   "value": 285,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "chassis.rear_travel",
+   "component": "rear wheel travel",
+   "value": 307,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "chassis.rear_travel_us",
+   "component": "rear axle travel USA",
+   "value": 308,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.161"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "chassis.frame_type",
+   "component": "frame type",
+   "value": "semi-double cradle, aluminium; removable aluminium subframe",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4; + Honda 2006 release"
+   },
+   "verifiedNote": "SM p.1-4 prints \"Semi-double cradle\"; aluminium per 2006 features release."
+  },
+  {
+   "key": "fuel_tank.capacity",
+   "component": "fuel tank capacity",
+   "value": 10.0,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "fuel_tank.reserve",
+   "component": "fuel tank reserve",
+   "value": 4.5,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4; ED/U manual value; USA OM gives 2.0 L"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "fuel_tank.reserve_us",
+   "component": "fuel tank reserve USA",
+   "value": 2.0,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.158"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "engine.bore",
+   "component": "bore",
+   "value": 100.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "engine.stroke",
+   "component": "stroke",
+   "value": 82.6,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "engine.displacement",
+   "component": "displacement",
+   "value": 649,
+   "unit": "cm3",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "engine.displacement_calc",
+   "component": "displacement (calc pi/4*B^2*S)",
+   "value": 648.7,
+   "unit": "cm3",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "from bore 100 x stroke 82.6"
+   },
+   "verified": true,
+   "verifiedAgainst": "arithmetic re-check"
+  },
+  {
+   "key": "engine.compression_ratio",
+   "component": "compression ratio",
+   "value": 10.0,
+   "unit": "ratio",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "engine.cylinder_incline",
+   "component": "cylinder inclination from vertical",
+   "value": 13,
+   "unit": "deg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "engine.dry_weight",
+   "component": "engine dry weight",
+   "value": 40.9,
+   "unit": "kg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "engine.valve_timing.in_open",
+   "component": "intake opens",
+   "value": 15,
+   "unit": "deg BTDC",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4; at 1 mm lift"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "engine.valve_timing.in_close",
+   "component": "intake closes",
+   "value": 45,
+   "unit": "deg ABDC",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "engine.valve_timing.ex_open",
+   "component": "exhaust opens",
+   "value": 45,
+   "unit": "deg BBDC",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "engine.valve_timing.ex_close",
+   "component": "exhaust closes",
+   "value": 15,
+   "unit": "deg ATDC",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "engine.cylinder.bore_id",
+   "component": "cylinder I.D. (std)",
+   "value": "100.000-100.015",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "partNo": "12100-MBN-670",
+   "serviceLimit": 100.05,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.cylinder.liner",
+   "component": "cylinder liner",
+   "value": "Nikasil-plated aluminium (no sleeve)",
+   "unit": "text",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/releases/release-e7a5bf17005e902bb7dcd3004c34c203-2006-honda-xr650r-features-benefits",
+    "note": "American Honda 2006 XR650R features & benefits release"
+   }
+  },
+  {
+   "key": "engine.cylinder.stud_projection",
+   "component": "cylinder stud projection above crankcase",
+   "value": 167,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-13; ±1 mm; stud 90031-MBN-670 'BOLT, STUD, 12X187' x4"
+   },
+   "partNo": "90031-MBN-670"
+  },
+  {
+   "key": "engine.cylinder.stud",
+   "component": "cylinder/head stud thread x length",
+   "value": "M12 x 187",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankcase",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "90031-MBN-670",
+   "qty": 4
+  },
+  {
+   "key": "engine.cylinder.dowel",
+   "component": "cylinder dowel pin dia x length",
+   "value": "14 x 20",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/cylinder",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "94301-14200",
+   "qty": 2
+  },
+  {
+   "key": "engine.cylinder_head.nut",
+   "component": "cylinder head nut thread",
+   "value": 10,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-13; 4 nuts, 67 N.m"
+   },
+   "partNo": "90204-634-000"
+  },
+  {
+   "key": "engine.cylinder_head.washer",
+   "component": "cylinder head nut washer ID x OD",
+   "value": "10.5 x 24",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/cylinder-head",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "90403-KM9-000"
+  },
+  {
+   "key": "engine.cylinder_head.warpage_limit",
+   "component": "cylinder head warpage limit",
+   "value": 0.1,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.piston.od",
+   "component": "piston O.D. (std)",
+   "value": "99.96-99.99",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8; measured 20 mm from bottom of skirt"
+   },
+   "partNo": "13101-MBN-670",
+   "serviceLimit": 99.86,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.piston.pin_bore",
+   "component": "piston pin bore I.D.",
+   "value": "23.002-23.008",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "partNo": "13101-MBN-670",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.piston.pin_od",
+   "component": "piston pin O.D.",
+   "value": "22.994-23.000",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "partNo": "13111-HN8-A60",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.piston.pin_clip",
+   "component": "piston pin clip size",
+   "value": 23,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankshaft-piston",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "90602-MBN-670",
+   "qty": 2
+  },
+  {
+   "key": "engine.piston.skirt_clearance",
+   "component": "cylinder-to-piston clearance",
+   "value": "0.010-0.055",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.piston.ring_gap_top",
+   "component": "top ring end gap",
+   "value": "0.25-0.40",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "partNo": "13011-MBN-305",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.piston.ring_gap_second",
+   "component": "second ring end gap",
+   "value": "0.40-0.55",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.piston.ring_gap_oil",
+   "component": "oil ring side-rail gap",
+   "value": "0.20-0.70",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.piston.ring_groove_top",
+   "component": "top ring-to-groove clearance",
+   "value": "0.045-0.080",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.piston.ring_groove_second",
+   "component": "second ring-to-groove clearance",
+   "value": "0.025-0.060",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.conrod.small_end_id",
+   "component": "connecting rod small end I.D.",
+   "value": "23.020-23.041",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.conrod.big_end_side_clearance",
+   "component": "conrod big-end side clearance",
+   "value": "0.05-0.65",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.crank.runout_limit",
+   "component": "crankshaft runout limit",
+   "value": 0.05,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.crank.bearing_left",
+   "component": "crank main bearing (designation 6308)",
+   "value": "40 x 90 x 23",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard ISO 15 deep-groove ball bearing dimensions for designation 6308 (bore x OD x width), designation from Honda parts catalogue"
+   },
+   "partNo": "91002-MN9-003"
+  },
+  {
+   "key": "engine.crank.bearing_balancer",
+   "component": "balancer bearing 16x44x13 (as named)",
+   "value": "16 x 44 x 13",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankshaft-piston",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91005-MK4-701",
+   "qty": 2
+  },
+  {
+   "key": "engine.crank.seal_left",
+   "component": "crankshaft L oil seal",
+   "value": "34 x 54 x 6",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankcase",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91203-MBN-671"
+  },
+  {
+   "key": "engine.crank.seal_35",
+   "component": "crankcase oil seal 35x45x6",
+   "value": "35 x 45 x 6",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankcase",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91207-MBN-671"
+  },
+  {
+   "key": "engine.crank.timing_sprocket",
+   "component": "crankshaft timing sprocket teeth",
+   "value": 19,
+   "unit": "teeth",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "cam sprocket 38T driven at half crank speed -> 19T (catalogue lists 14312-MAN-620 without tooth count)"
+   },
+   "partNo": "14312-MAN-620",
+   "verified": true,
+   "verifiedAgainst": "arithmetic re-check"
+  },
+  {
+   "key": "engine.camshaft.lobe_in",
+   "component": "cam lobe height IN",
+   "value": "41.158-41.398",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "serviceLimit": 41.0,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.camshaft.lobe_ex",
+   "component": "cam lobe height EX",
+   "value": "41.196-41.436",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "serviceLimit": 41.05,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.camshaft.bearing_r",
+   "component": "camshaft bearing 6904",
+   "value": "20 x 37 x 9",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard ISO 15 deep-groove ball bearing dimensions for designation 6904 (bore x OD x width), designation from Honda parts catalogue"
+   },
+   "partNo": "91003-KF0-008"
+  },
+  {
+   "key": "engine.camshaft.bearing_l",
+   "component": "camshaft bearing 6904C",
+   "value": "20 x 37 x 9",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard ISO 15 deep-groove ball bearing dimensions for designation 6904 (bore x OD x width), designation from Honda parts catalogue"
+   },
+   "partNo": "91002-MK5-008"
+  },
+  {
+   "key": "engine.camshaft.sprocket",
+   "component": "cam sprocket teeth",
+   "value": 38,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/cam-chain-tensioner",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "14321-MBN-670"
+  },
+  {
+   "key": "engine.cam_chain.links",
+   "component": "cam chain links",
+   "value": 122,
+   "unit": "links",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/cam-chain-tensioner",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name; Borg-Warner"
+   },
+   "partNo": "14401-MBN-671"
+  },
+  {
+   "key": "engine.valve.in_head_dia",
+   "component": "intake valve head diameter",
+   "value": 37,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/releases/release-e7a5bf17005e902bb7dcd3004c34c203-2006-honda-xr650r-features-benefits",
+    "note": "American Honda 2006 XR650R features & benefits release"
+   },
+   "partNo": "14711-MBN-670",
+   "qty": 2,
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)",
+   "verifiedNote": "Text \"37mm intake valves and 32mm exhaust valves\" present in raw/hondanews-specs/2006_features.html - upgrade from search-snippet to oem-brochure confirmed."
+  },
+  {
+   "key": "engine.valve.ex_head_dia",
+   "component": "exhaust valve head diameter",
+   "value": 32,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/releases/release-e7a5bf17005e902bb7dcd3004c34c203-2006-honda-xr650r-features-benefits",
+    "note": "American Honda 2006 XR650R features & benefits release"
+   },
+   "partNo": "14721-MBN-670",
+   "qty": 2,
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "engine.valve.in_stem_od",
+   "component": "intake valve stem O.D.",
+   "value": "6.575-6.590",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "partNo": "14711-MBN-670",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.valve.ex_stem_od",
+   "component": "exhaust valve stem O.D.",
+   "value": "6.555-6.570",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "partNo": "14721-MBN-670",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.valve.guide_id",
+   "component": "valve guide I.D.",
+   "value": "6.600-6.615",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.valve.guide_projection",
+   "component": "valve guide projection above head",
+   "value": "16.3-16.5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.valve.seat_width_in",
+   "component": "IN valve seat width",
+   "value": "1.1-1.3",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.valve.seat_width_ex",
+   "component": "EX valve seat width",
+   "value": "1.3-1.5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.valve.seat_angle",
+   "component": "valve seat angle (seat cutter)",
+   "value": 45,
+   "unit": "deg",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.8-15; seat cutters IN 35 mm / EX 40 mm 45deg; flat 32deg; interior 60deg"
+   }
+  },
+  {
+   "key": "engine.valve.seat_cutter_in",
+   "component": "IN seat cutter dia (approx. seat OD)",
+   "value": 35,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.8-15; tool 07780-0010400"
+   }
+  },
+  {
+   "key": "engine.valve.seat_cutter_ex",
+   "component": "EX seat cutter dia",
+   "value": 40,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.8-15; tool 07780-0010500"
+   }
+  },
+  {
+   "key": "engine.valve.clearance_in",
+   "component": "valve clearance IN",
+   "value": 0.15,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7; ±0.02"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.valve.clearance_ex",
+   "component": "valve clearance EX",
+   "value": 0.2,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7; ±0.02"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.valve_spring.inner_free",
+   "component": "inner valve spring free length",
+   "value": 44.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "partNo": "14761-MBN-670",
+   "serviceLimit": 43.0,
+   "qty": 4,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.valve_spring.outer_free",
+   "component": "outer valve spring free length",
+   "value": 45.2,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "partNo": "14751-MBN-670",
+   "serviceLimit": 44.2,
+   "qty": 4,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.rocker.id",
+   "component": "rocker arm I.D.",
+   "value": "14.000-14.018",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.rocker.shaft_od",
+   "component": "rocker shaft O.D.",
+   "value": "13.966-13.984",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "partNo": "14451-MBN-670",
+   "qty": 2,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.rocker.roller",
+   "component": "rocker roller (as named)",
+   "value": "4 x 10",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/camshaft-valve",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "14115-MN1-670",
+   "qty": 4
+  },
+  {
+   "key": "engine.rocker.wave_washer",
+   "component": "rocker shaft wave washer",
+   "value": 14,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/camshaft-valve",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "90402-MBN-670",
+   "qty": 3
+  },
+  {
+   "key": "engine.decomp.lever_freeplay",
+   "component": "decompressor lever free play",
+   "value": "5.0-8.0",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.compression.decomp_applied",
+   "component": "cylinder compression (decompressor applied)",
+   "value": 600,
+   "unit": "kPa",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-7; at 400 rpm"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-7 image"
+  },
+  {
+   "key": "engine.cylinder_head.seal_11x16x5",
+   "component": "cylinder head cover oil seal",
+   "value": "11 x 16 x 5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/tappet-cover",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91202-MG3-003"
+  },
+  {
+   "key": "engine.spark_plug.thread",
+   "component": "spark plug thread diameter",
+   "value": 14,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-12; spark plug 14 mm, 18 N.m"
+   }
+  },
+  {
+   "key": "engine.spark_plug.model",
+   "component": "spark plug (std)",
+   "value": "NGK BKR7E-11 / DENSO K22PR-U11",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "engine.spark_plug.reach",
+   "component": "spark plug reach",
+   "value": 19,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "NGK code 'E' = 19 mm reach; 'BK' = 14 mm thread with 16 mm (5/8 in) hex"
+   },
+   "verified": true,
+   "verifiedAgainst": "arithmetic re-check"
+  },
+  {
+   "key": "engine.spark_plug.hex",
+   "component": "spark plug hex",
+   "value": 16,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "NGK code 'BK' = 16 mm hex"
+   },
+   "verified": true,
+   "verifiedAgainst": "arithmetic re-check"
+  },
+  {
+   "key": "engine.spark_plug.gap",
+   "component": "spark plug gap",
+   "value": "1.00-1.10",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "engine.clutch.friction_A_thickness",
+   "component": "clutch disc A thickness (6 pcs)",
+   "value": "3.22-3.38",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "partNo": "22201-MW3-960",
+   "qty": 6,
+   "serviceLimit": 3.0,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.clutch.friction_B_thickness",
+   "component": "clutch disc B thickness (1 pc)",
+   "value": "2.92-3.08",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "partNo": "22201-MBN-670",
+   "qty": 1,
+   "serviceLimit": 2.69,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.clutch.plates",
+   "component": "clutch steel plates count",
+   "value": 6,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/clutch",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "22321-KA4-710"
+  },
+  {
+   "key": "engine.clutch.plate_warp",
+   "component": "clutch plate warpage limit",
+   "value": 0.3,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.clutch.spring_free",
+   "component": "clutch spring free length",
+   "value": 49.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "partNo": "22401-MBN-670",
+   "qty": 4,
+   "serviceLimit": 46.0,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.clutch.outer_id",
+   "component": "clutch outer I.D.",
+   "value": "29.000-29.021",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.clutch.outer_guide_od",
+   "component": "clutch outer guide O.D.",
+   "value": "28.959-28.980",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.clutch.outer_guide_id",
+   "component": "clutch outer guide I.D.",
+   "value": "21.990-22.035",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.mainshaft.od_at_clutch",
+   "component": "mainshaft O.D. at clutch outer guide",
+   "value": "21.967-21.980",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.clutch.lifter_bearing",
+   "component": "clutch lifter bearing 6001",
+   "value": "12 x 28 x 8",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard ISO 15 deep-groove ball bearing dimensions for designation 6001 (bore x OD x width), designation from Honda parts catalogue"
+   },
+   "partNo": "96100-60010-00"
+  },
+  {
+   "key": "engine.primary.drive_teeth",
+   "component": "primary drive gear teeth",
+   "value": 43,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/clutch",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name; + SM 1-5 primary 71/43"
+   },
+   "partNo": "23121-MBN-670"
+  },
+  {
+   "key": "engine.primary.driven_teeth",
+   "component": "primary driven gear (clutch outer) teeth",
+   "value": 71,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5; primary reduction 1.651 (71/43)"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.primary.ratio",
+   "component": "primary reduction",
+   "value": 1.651,
+   "unit": "ratio",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.clutch.lever_freeplay",
+   "component": "clutch lever free play",
+   "value": "10-20",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.kick.idle_gear_teeth",
+   "component": "kickstarter idle gear teeth",
+   "value": "36/24",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/kick-starter-spindle",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "28220-MBN-670"
+  },
+  {
+   "key": "engine.kick.spindle_od",
+   "component": "kickstarter spindle O.D.",
+   "value": "21.959-21.980",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.kick.pinion_id",
+   "component": "kickstarter pinion gear I.D.",
+   "value": "22.020-22.041",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.kick.idle_gear_id",
+   "component": "starter idle gear I.D.",
+   "value": "23.000-23.021",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-8"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-8 image"
+  },
+  {
+   "key": "engine.kick.seal",
+   "component": "kickstarter spindle oil seal (R cover)",
+   "value": "20 x 28 x 5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/right-crankcase-cover",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91204-KF0-003"
+  },
+  {
+   "key": "engine.kick.pedal_bolt",
+   "component": "kick pedal bolt thread",
+   "value": 8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-13; 37 N.m"
+   }
+  },
+  {
+   "key": "engine.gearbox.1st_teeth",
+   "component": "1st gear teeth (countershaft/mainshaft)",
+   "value": "37/12",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.gearbox.2nd_teeth",
+   "component": "2nd gear teeth (countershaft/mainshaft)",
+   "value": "34/16",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "partNo": "23421-MBN-670/23431-MBN-670",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.gearbox.3rd_teeth",
+   "component": "3rd gear teeth (countershaft/mainshaft)",
+   "value": "30/18",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "partNo": "23441-MBN-670/23451-MBN-670",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.gearbox.4th_teeth",
+   "component": "4th gear teeth (countershaft/mainshaft)",
+   "value": "28/21",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "partNo": "23461-MBN-670/23471-MBN-671",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.gearbox.5th_teeth",
+   "component": "5th gear teeth (countershaft/mainshaft)",
+   "value": "29/26",
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "partNo": "23481-MBN-670/23491-MBN-671",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.gearbox.1st_ratio",
+   "component": "1st gear ratio",
+   "value": 3.083,
+   "unit": "ratio",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.gearbox.2nd_ratio",
+   "component": "2nd gear ratio",
+   "value": 2.125,
+   "unit": "ratio",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.gearbox.3rd_ratio",
+   "component": "3rd gear ratio",
+   "value": 1.666,
+   "unit": "ratio",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.gearbox.4th_ratio",
+   "component": "4th gear ratio",
+   "value": 1.333,
+   "unit": "ratio",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.gearbox.5th_ratio",
+   "component": "5th gear ratio",
+   "value": 1.115,
+   "unit": "ratio",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "engine.gearbox.mainshaft_od_m4",
+   "component": "mainshaft O.D. at M4",
+   "value": "24.967-24.980",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.gearbox.countershaft_od_c1",
+   "component": "countershaft O.D. at C1",
+   "value": "19.980-19.993",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.gearbox.countershaft_od_c2",
+   "component": "countershaft O.D. at C2",
+   "value": "24.972-24.993",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.gearbox.countershaft_od_c3",
+   "component": "countershaft O.D. at C3",
+   "value": "27.959-27.980",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.gearbox.gear_id_m4m5c2",
+   "component": "gear I.D. M4/M5/C2",
+   "value": "28.000-28.021",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.gearbox.gear_id_c1",
+   "component": "gear I.D. C1",
+   "value": "23.000-23.021",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.gearbox.gear_id_c3",
+   "component": "gear I.D. C3",
+   "value": "31.000-31.025",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.gearbox.bearing_6204",
+   "component": "transmission bearing 6204",
+   "value": "20 x 47 x 14",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard ISO 15 deep-groove ball bearing dimensions for designation 6204 (bore x OD x width), designation from Honda parts catalogue"
+   },
+   "partNo": "91001-GM4-033"
+  },
+  {
+   "key": "engine.gearbox.bearing_6305",
+   "component": "transmission bearing 6305",
+   "value": "25 x 62 x 17",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard ISO 15 deep-groove ball bearing dimensions for designation 6305 (bore x OD x width), designation from Honda parts catalogue"
+   },
+   "partNo": "91024-MBN-671"
+  },
+  {
+   "key": "engine.gearbox.bearing_5205",
+   "component": "transmission double-row bearing 5205A",
+   "value": "25 x 52 x 20.6",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard double-row angular-contact bearing 5205 (bore 25, OD 52, width 20.6); designation from Honda parts catalogue"
+   },
+   "partNo": "91003-MBN-671"
+  },
+  {
+   "key": "engine.gearbox.countershaft_seal",
+   "component": "countershaft oil seal",
+   "value": "25 x 36 x 5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/transmission",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91205-MBN-672"
+  },
+  {
+   "key": "engine.gearbox.collar_25x28",
+   "component": "countershaft collar",
+   "value": "25 x 28 x 9.5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/transmission",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "23495-KV3-700"
+  },
+  {
+   "key": "engine.shift.fork_id",
+   "component": "shift fork I.D.",
+   "value": "14.000-14.021",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.shift.fork_claw_thickness",
+   "component": "shift fork claw thickness",
+   "value": "5.93-6.00",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.shift.fork_shaft_od",
+   "component": "shift fork shaft O.D.",
+   "value": "13.957-13.968",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.shift.drum_od_r",
+   "component": "shift drum O.D. (R crankcase journal)",
+   "value": "19.959-19.980",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.shift.drum_od_l",
+   "component": "shift drum O.D. (L journal)",
+   "value": "11.966-11.984",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-9"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-9 image"
+  },
+  {
+   "key": "engine.shift.drum_bearing",
+   "component": "shift drum bearing 6904",
+   "value": "20 x 37 x 9",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard ISO 15 deep-groove ball bearing dimensions for designation 6904 (bore x OD x width), designation from Honda parts catalogue"
+   },
+   "partNo": "91007-MN5-003"
+  },
+  {
+   "key": "engine.shift.spindle_seal",
+   "component": "gearshift spindle oil seal",
+   "value": "14 x 22 x 5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankcase",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91203-KK3-830"
+  },
+  {
+   "key": "engine.crankcase.needle_bearing",
+   "component": "crankcase needle bearing",
+   "value": "12 x 16 x 10",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankcase",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91053-719-005",
+   "qty": 3
+  },
+  {
+   "key": "engine.crankcase.dowel",
+   "component": "crankcase dowel",
+   "value": "8 x 14",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/crankcase",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "94301-08140",
+   "qty": 2
+  },
+  {
+   "key": "engine.crankcase.drain_bolt",
+   "component": "crankcase drain bolt thread",
+   "value": 12,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-12; 25 N.m"
+   },
+   "partNo": "90131-896-650"
+  },
+  {
+   "key": "engine.oil.capacity_drain",
+   "component": "engine oil capacity at draining",
+   "value": 1.56,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "engine.oil.capacity_filter",
+   "component": "engine oil capacity at filter change",
+   "value": 1.6,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "engine.oil.capacity_total",
+   "component": "engine oil capacity at disassembly",
+   "value": 2.0,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "engine.oil.system",
+   "component": "lubrication",
+   "value": "forced pressure, dry sump; oil tank in frame down-tube",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4; + Honda 2006 release"
+   }
+  },
+  {
+   "key": "engine.oil_pump.tip_clearance",
+   "component": "oil pump rotor tip clearance",
+   "value": 0.15,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "serviceLimit": 0.2,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "engine.oil_pump.body_clearance",
+   "component": "oil pump body clearance",
+   "value": "0.15-0.22",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "serviceLimit": 0.35,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "engine.oil_pump.side_clearance",
+   "component": "oil pump side clearance",
+   "value": "0.03-0.08",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "serviceLimit": 0.1,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "engine.oil_pump.seal",
+   "component": "oil pump shaft seal",
+   "value": "6 x 11 x 4",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/oil-pump",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91231-891-003"
+  },
+  {
+   "key": "frame.oil_strainer.thread",
+   "component": "down-tube oil strainer thread",
+   "value": 27,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 54 N.m"
+   },
+   "partNo": "15500-KCZ-000",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "frame.oil_strainer.oring",
+   "component": "down-tube strainer O-ring",
+   "value": "25 x 3",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/frame-body",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91305-384-750"
+  },
+  {
+   "key": "frame.oil_drain_bolt.thread",
+   "component": "down-tube (frame) oil drain bolt thread",
+   "value": 8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 39 N.m (OM: 26 N.m)"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "frame.oil_breather_tube",
+   "component": "frame breather tube ID x length",
+   "value": "7.3 x 335",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/frame-body",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "50185-MN1-670"
+  },
+  {
+   "key": "cooling.capacity",
+   "component": "coolant capacity radiator+engine",
+   "value": 1.52,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "cooling.reserve",
+   "component": "coolant reserve tank capacity",
+   "value": 0.2,
+   "unit": "L",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "cooling.cap_pressure",
+   "component": "radiator cap relief pressure",
+   "value": "108-137",
+   "unit": "kPa",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "cooling.thermostat_open",
+   "component": "thermostat begins to open",
+   "value": "80-84",
+   "unit": "degC",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "cooling.thermostat_full",
+   "component": "thermostat fully open",
+   "value": 95,
+   "unit": "degC",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "cooling.thermostat_lift",
+   "component": "thermostat valve lift (min)",
+   "value": 8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "cooling.thermostat_oring",
+   "component": "thermostat housing O-ring",
+   "value": "47.5 x 2",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/radiator-thermostat",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91311-MCE-900"
+  },
+  {
+   "key": "cooling.radiators",
+   "component": "radiators",
+   "value": "twin aluminium radiators (L 19015-MBN-670, R 19010-MBN-640 AU / 19010-MBN-671 US)",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/radiator-thermostat",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   }
+  },
+  {
+   "key": "cooling.water_pump.bearing",
+   "component": "water pump bearing 6001ZZ",
+   "value": "12 x 28 x 8",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard ISO 15 deep-groove ball bearing dimensions for designation 6001 (bore x OD x width), designation from Honda parts catalogue"
+   },
+   "partNo": "91053-SM4-951",
+   "qty": 2
+  },
+  {
+   "key": "cooling.water_pump.seal",
+   "component": "water pump oil seal",
+   "value": "12 x 22 x 5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/water-pump",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91201-965-000"
+  },
+  {
+   "key": "cooling.hose_clamps",
+   "component": "water hose clamps count",
+   "value": 10,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/radiator-thermostat",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "90670-GHB-650"
+  },
+  {
+   "key": "fuel.carb.model_ed",
+   "component": "carburettor identification ED/DK",
+   "value": "Keihin PE78C",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "fuel.carb.model_u",
+   "component": "carburettor identification U",
+   "value": "Keihin PE78D",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "fuel.carb.bore",
+   "component": "carburettor throttle bore (ED/U/DK)",
+   "value": 42,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "fuel.carb.bore_us",
+   "component": "carburettor size USA (press)",
+   "value": 40,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications",
+    "note": "American Honda 2004 XR650R specifications press release (identical 2005)"
+   },
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "fuel.carb.main_jet_ed",
+   "component": "main jet ED/DK",
+   "value": "#175",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "fuel.carb.slow_jet",
+   "component": "slow jet",
+   "value": "#65",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "fuel.carb.float_level",
+   "component": "float level",
+   "value": 16.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "fuel.carb.needle_clip",
+   "component": "jet needle clip position",
+   "value": "3rd groove from top",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "fuel.carb.idle",
+   "component": "idle speed",
+   "value": 1400,
+   "unit": "rpm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6; ±100"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "fuel.throttle_freeplay",
+   "component": "throttle grip free play",
+   "value": "2.0-6.0",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-6"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-6 image"
+  },
+  {
+   "key": "fuel.carb.insulator_clamp_gap",
+   "component": "carb insulator clamp gap",
+   "value": 12,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-13; ±1 mm"
+   }
+  },
+  {
+   "key": "air.filter",
+   "component": "air filter type",
+   "value": "oiled polyurethane foam",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "partNo": "17204-MBN-670"
+  },
+  {
+   "key": "air.connecting_tube_band",
+   "component": "air cleaner connecting tube band size",
+   "value": 68,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/air-cleaner",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name; band 68"
+   },
+   "partNo": "95018-68250"
+  },
+  {
+   "key": "air.vinyl_tube",
+   "component": "air cleaner vinyl tube",
+   "value": "11 x 15 x 45",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/air-cleaner",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "17227-HC0-000"
+  },
+  {
+   "key": "exhaust.headers",
+   "component": "exhaust layout",
+   "value": "two-into-one stainless steel headpipes, single muffler with spark arrester",
+   "unit": "text",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/releases/release-e7a5bf17005e902bb7dcd3004c34c203-2006-honda-xr650r-features-benefits",
+    "note": "American Honda 2006 XR650R features & benefits release"
+   },
+   "partNo": "18320-MBN-670/18420-MBN-670",
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "exhaust.joint_nut",
+   "component": "exhaust pipe joint nut thread",
+   "value": 8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 4 nuts 18 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "exhaust.gasket",
+   "component": "exhaust pipe gasket count",
+   "value": 2,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/exhaust-muffler",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "18291-MN5-650"
+  },
+  {
+   "key": "electrical.ignition",
+   "component": "ignition",
+   "value": "CDI, electronic advance; no battery (AC lighting)",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5"
+   }
+  },
+  {
+   "key": "electrical.timing_initial",
+   "component": "ignition timing initial",
+   "value": 6,
+   "unit": "deg BTDC",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11; at 1,300 rpm"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "electrical.timing_full",
+   "component": "ignition timing full advance",
+   "value": 31,
+   "unit": "deg BTDC",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11; at 3,500 rpm"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "electrical.alternator_output_us",
+   "component": "alternator output USA",
+   "value": 0.074,
+   "unit": "kW",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.162; at 5,000 rpm"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "electrical.headlight_bulb",
+   "component": "headlight bulb (ED/U/DK)",
+   "value": "12V 35/35W",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "electrical.headlight_bulb_us",
+   "component": "headlight bulb USA",
+   "value": "12V 35W",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.162"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "electrical.tail_bulb",
+   "component": "tail/brake bulb (ED/U/DK)",
+   "value": "12V 21/5W",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "partNo": "34906-447-711",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "electrical.tail_bulb_us",
+   "component": "taillight bulb USA",
+   "value": "12V 3.4W",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.162"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "electrical.turn_bulb",
+   "component": "turn signal bulbs (U/ED)",
+   "value": "12V 21W x4",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "partNo": "34908-634-611",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "electrical.meter_bulb",
+   "component": "meter bulb",
+   "value": "12V 3.4W",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "electrical.regulated_voltage",
+   "component": "AC regulator regulated voltage",
+   "value": "13.5-14.5",
+   "unit": "V",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11; at 4,500 rpm"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "front.fork.type",
+   "component": "front fork",
+   "value": "46 mm leading-axle Kayaba cartridge fork, compression & rebound adjustable",
+   "unit": "text",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications",
+    "note": "American Honda 2004 XR650R specifications press release (identical 2005)"
+   },
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "front.fork.tube_od",
+   "component": "fork inner tube O.D.",
+   "value": 46,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications",
+    "note": "American Honda 2004 XR650R specifications press release (identical 2005)"
+   },
+   "partNo": "51410-MBN-671",
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "front.fork.spring_free",
+   "component": "fork spring free length",
+   "value": 506,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "partNo": "51401-MBN-671",
+   "serviceLimit": 496,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "front.fork.oil_level",
+   "component": "fork oil level (std)",
+   "value": 120,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "front.fork.oil_level_range",
+   "component": "fork oil level adjustable range",
+   "value": "90-155",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.93"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.93/104"
+  },
+  {
+   "key": "front.fork.oil_capacity",
+   "component": "fork oil capacity per leg",
+   "value": 637,
+   "unit": "cm3",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "front.fork.comp_clicks",
+   "component": "fork compression adjuster std",
+   "value": 11,
+   "unit": "clicks out",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "front.fork.reb_clicks",
+   "component": "fork rebound adjuster std",
+   "value": 9,
+   "unit": "clicks out",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "front.fork.cap_thread",
+   "component": "fork cap bolt thread",
+   "value": 43,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 30 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "front.fork.centre_bolt_thread",
+   "component": "fork centre bolt thread",
+   "value": 27,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 54 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "front.fork.damper_rod_thread",
+   "component": "fork cap to damper rod thread",
+   "value": 12,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 15 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "front.fork.tube_runout",
+   "component": "fork tube runout limit",
+   "value": 0.2,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "front.triple.top_pinch",
+   "component": "top bridge pinch bolts",
+   "value": 8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 4 bolts 27 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "front.triple.bottom_pinch",
+   "component": "bottom bridge pinch bolts",
+   "value": 8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 4 bolts 32 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "front.steering.stem_nut",
+   "component": "steering stem nut thread",
+   "value": 24,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 98 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "front.steering.bearings",
+   "component": "steering head bearings",
+   "value": "tapered roller (lower NTN 91015-KZ4-701, upper NACHI 91015-425-832)",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/handle-pipe-top-bridge",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   }
+  },
+  {
+   "key": "front.axle.diameter",
+   "component": "front axle thread / diameter",
+   "value": 16,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; front axle 16 mm, 88 N.m"
+   },
+   "partNo": "44301-MBN-670",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "front.axle.holder_nuts",
+   "component": "front axle holder nuts",
+   "value": 6,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 4 nuts 12 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "front.wheel.bearing",
+   "component": "front wheel bearings 6003",
+   "value": "17 x 35 x 10",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard ISO 15 deep-groove ball bearing dimensions for designation 6003 (bore x OD x width), designation from Honda parts catalogue"
+   },
+   "partNo": "91065-KA3-832",
+   "qty": 2
+  },
+  {
+   "key": "front.wheel.dust_seal_1",
+   "component": "front wheel dust seal",
+   "value": "40 x 50 x 5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91258-410-013"
+  },
+  {
+   "key": "front.wheel.dust_seal_2",
+   "component": "front wheel dust seal",
+   "value": "24 x 37 x 7",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91259-KS6-831"
+  },
+  {
+   "key": "front.wheel.hub_to_rim",
+   "component": "front hub-to-rim offset distance",
+   "value": 20.3,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "front.wheel.spokes",
+   "component": "front spoke count",
+   "value": 36,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name; SPOKE SET, FR. (E10X249)"
+   },
+   "partNo": "06440-KCY-670"
+  },
+  {
+   "key": "front.wheel.spoke_marking",
+   "component": "front spoke set marking",
+   "value": "E10 x 249",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name; likely gauge code x length 249 mm - unverified"
+   },
+   "partNo": "06440-KCY-670"
+  },
+  {
+   "key": "wheels.spoke_thread",
+   "component": "spoke nipple thread",
+   "value": "BC3.5",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 68 spokes, 4 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "wheels.spokes_total",
+   "component": "total spokes",
+   "value": 68,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "front.wheel.rim_runout",
+   "component": "rim runout limit radial/axial",
+   "value": 2.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "front.wheel.rim_size",
+   "component": "front rim size",
+   "value": "21 in (flap 1.4x21)",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name; tire flap 1.4X21; rim width not printed"
+   },
+   "partNo": "44701-MN1-671"
+  },
+  {
+   "key": "front.tyre.size_ed",
+   "component": "front tyre size ED/U/DK",
+   "value": "3.00-21 51P",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "front.tyre.brand_ed",
+   "component": "front/rear tyre brand ED/U/DK",
+   "value": "IRC TR8",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "front.tyre.size_us",
+   "component": "front tyre size USA",
+   "value": "80/100-21 M/C 51M",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.161"
+   },
+   "partNo": "44711-MBN-671",
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "front.tyre.section_width",
+   "component": "front tyre nominal section width (80/100-21)",
+   "value": 80,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "ISO size 80/100-21"
+   }
+  },
+  {
+   "key": "front.tyre.overall_dia",
+   "component": "front tyre nominal overall diameter (80/100-21)",
+   "value": 693.4,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "533.4 + 2 x 80 x 100%"
+   },
+   "verified": true,
+   "verifiedAgainst": "arithmetic re-check"
+  },
+  {
+   "key": "front.tyre.pressure",
+   "component": "front tyre pressure (ED)",
+   "value": 175,
+   "unit": "kPa",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "front.tyre.pressure_us",
+   "component": "front tyre pressure USA",
+   "value": 100,
+   "unit": "kPa",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.161"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "front.tube",
+   "component": "front tube",
+   "value": "2.75/3.00-21",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "44712-446-631"
+  },
+  {
+   "key": "front.brake.disc_od",
+   "component": "front disc diameter",
+   "value": 240,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications",
+    "note": "American Honda 2004 XR650R specifications press release (identical 2005)"
+   },
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "front.brake.disc_thickness_ed",
+   "component": "front disc thickness ED/DK",
+   "value": "2.8-3.2",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "serviceLimit": 2.5,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "front.brake.disc_thickness_u",
+   "component": "front disc thickness U",
+   "value": "3.3-3.7",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "serviceLimit": 3.0,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "front.brake.disc_bolts",
+   "component": "front disc bolts",
+   "value": "6 x 17, 4 pcs",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "90105-KAE-870",
+   "qty": 4
+  },
+  {
+   "key": "front.brake.caliper",
+   "component": "front caliper",
+   "value": "twin-piston (2 x 27 mm)",
+   "unit": "text",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications",
+    "note": "American Honda 2004 XR650R specifications press release (identical 2005)"
+   },
+   "verifiedNote": "Press release says only \"twin-piston caliper\"; the 27 mm bore comes from SM p.1-11 (composite)."
+  },
+  {
+   "key": "front.brake.caliper_bore",
+   "component": "front caliper cylinder I.D.",
+   "value": "27.000-27.050",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "front.brake.caliper_piston",
+   "component": "front caliper piston O.D. (U)",
+   "value": "26.935-26.968",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "partNo": "45107-MY1-006",
+   "qty": 2,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image",
+   "appliesTo": "U type (Australia) only",
+   "verifiedNote": "Value is the U-type figure; ED/DK figure added as front.brake.caliper_piston_ed"
+  },
+  {
+   "key": "front.brake.caliper_piston_ed",
+   "component": "front caliper piston O.D. (ED, DK types)",
+   "value": "26.900-26.950",
+   "unit": "mm",
+   "serviceLimit": 26.89,
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11 (pdf p.15)"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image",
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "front.brake.master_bore",
+   "component": "front master cylinder I.D.",
+   "value": "12.700-12.743",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "front.brake.master_piston",
+   "component": "front master piston O.D.",
+   "value": "12.657-12.684",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "front.brake.mount_bolts",
+   "component": "front caliper mounting bolts",
+   "value": 8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-15; 29 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-15 image"
+  },
+  {
+   "key": "front.speedo_drive",
+   "component": "front speedometer gear box",
+   "value": "hub-driven gearbox 44800-MBN-671",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/front-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "44800-MBN-671"
+  },
+  {
+   "key": "rear.shock.type",
+   "component": "rear shock",
+   "value": "Kayaba 44 mm piggyback reservoir, fully adjustable, Pro-Link",
+   "unit": "text",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/releases/release-e7a5bf17005e902bb7dcd3004c34c203-2006-honda-xr650r-features-benefits",
+    "note": "American Honda 2006 XR650R features & benefits release"
+   },
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "rear.shock.body_dia",
+   "component": "shock damper body diameter (as marketed)",
+   "value": 44,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/releases/release-e7a5bf17005e902bb7dcd3004c34c203-2006-honda-xr650r-features-benefits",
+    "note": "American Honda 2006 XR650R features & benefits release"
+   },
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "rear.shock.spring_installed",
+   "component": "shock spring installed length (std)",
+   "value": 236.5,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "partNo": "52401-MBN-671",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "rear.shock.spring_installed_min",
+   "component": "shock spring installed length min",
+   "value": 230.5,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.104"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.93/104"
+  },
+  {
+   "key": "rear.shock.spring_installed_max",
+   "component": "shock spring installed length max",
+   "value": 244,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.104"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.93/104"
+  },
+  {
+   "key": "rear.shock.spring_free_limit",
+   "component": "shock spring free length service limit",
+   "value": 240,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.15-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.15-10 text"
+  },
+  {
+   "key": "rear.shock.preload_per_turn",
+   "component": "preload per adjuster turn",
+   "value": 1.5,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.104; =14.3 kg"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.93/104"
+  },
+  {
+   "key": "rear.shock.spring_rate",
+   "component": "shock spring rate",
+   "value": 93.5,
+   "unit": "N/mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "OM: 1 turn = 1.5 mm / 14.3 kg -> 9.53 kgf/mm"
+   },
+   "verifiedNote": "Arithmetic correct from OM 2007 p.104 \"one turn = 1.5 mm / 31.5 lbs (14.3 kg)\" -> 9.5 kgf/mm. PLAUSIBILITY WARNING: this is far stiffer than typical 650 off-road shock springs (~5-6 kgf/mm); the OM figure may describe something other than spring rate (e.g. preload force incl. linkage) - treat as unconfirmed.",
+   "verified": false,
+   "confidence": "low"
+  },
+  {
+   "key": "rear.shock.gas_pressure",
+   "component": "shock nitrogen pressure",
+   "value": 981,
+   "unit": "kPa",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "rear.shock.comp_clicks",
+   "component": "shock compression adjuster std",
+   "value": "6-10",
+   "unit": "clicks out",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "rear.shock.reb_clicks",
+   "component": "shock rebound adjuster std",
+   "value": "11-15",
+   "unit": "clicks out",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "rear.shock.spring_locknut",
+   "component": "shock spring lock nut thread",
+   "value": 56,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 29 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "rear.shock.rod_end_thread",
+   "component": "damper rod end thread",
+   "value": 12,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "rear.shock.mount_bolts",
+   "component": "shock upper/lower mount bolts",
+   "value": 10,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 44 N.m"
+   },
+   "partNo": "90126-MBN-670 (10x48), 90153-KZ4-710 (10x43.5)",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "rear.linkage.needle_20x26x20",
+   "component": "linkage needle bearings",
+   "value": "20 x 26 x 20",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91072-MY1-005",
+   "qty": 5
+  },
+  {
+   "key": "rear.linkage.needle_19x26x15",
+   "component": "linkage needle bearing",
+   "value": "19 x 26 x 15",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91074-KZ4-B01",
+   "qty": 1
+  },
+  {
+   "key": "rear.linkage.needle_16x22x12",
+   "component": "shock upper needle bearing",
+   "value": "16 x 22 x 12",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91077-GS2-702",
+   "qty": 1
+  },
+  {
+   "key": "rear.linkage.seal_20x26x4.5",
+   "component": "linkage dust seals",
+   "value": "20 x 26 x 4.5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91254-KS6-003",
+   "qty": 6
+  },
+  {
+   "key": "rear.linkage.seal_17x26x3",
+   "component": "linkage dust seals",
+   "value": "17 x 26 x 3",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91351-KZ4-B01",
+   "qty": 2
+  },
+  {
+   "key": "rear.linkage.bolts",
+   "component": "linkage bolts",
+   "value": "12 x 81, 12 x 99, 12 x 104 (socket)",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "90127-MBN-670/90128-MBN-670/90129-MBN-670"
+  },
+  {
+   "key": "rear.linkage.arm_nut_torque_thread",
+   "component": "shock arm / link nuts",
+   "value": 12,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 69-78 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "rear.swingarm.material",
+   "component": "swingarm",
+   "value": "tapered aluminium; pivot shared with rear engine mount",
+   "unit": "text",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/releases/release-e7a5bf17005e902bb7dcd3004c34c203-2006-honda-xr650r-features-benefits",
+    "note": "American Honda 2006 XR650R features & benefits release"
+   },
+   "partNo": "52200-MBN-650 (AU) / 52200-MBN-670 (US)"
+  },
+  {
+   "key": "rear.swingarm.pivot_thread",
+   "component": "swingarm pivot bolt",
+   "value": 18,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 108 N.m"
+   },
+   "partNo": "52101-MBN-670",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "rear.swingarm.pivot_adjust",
+   "component": "swingarm pivot adjusting bolt",
+   "value": 28,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; lock nut 64 N.m"
+   },
+   "partNo": "52109-MBN-670",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "rear.swingarm.needles",
+   "component": "swingarm pivot needle bearings count",
+   "value": 4,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/swingarm",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91071-MBN-671"
+  },
+  {
+   "key": "rear.swingarm.dust_seal",
+   "component": "swingarm pivot dust seal",
+   "value": "25 x 32 x 4",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/swingarm",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91262-KZ3-731",
+   "qty": 2
+  },
+  {
+   "key": "rear.swingarm.pivot_washer",
+   "component": "swingarm pivot washer",
+   "value": "18 x 32 x 2",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/swingarm",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "90401-KZ4-890"
+  },
+  {
+   "key": "rear.axle.thread",
+   "component": "rear axle thread",
+   "value": 16,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 93 N.m"
+   },
+   "partNo": "42301-KZ3-B00",
+   "verified": false,
+   "verifiedAgainst": "SM p.1-14 image",
+   "verifiedNote": "SM p.1-14 image prints thread 16 mm / 93 N.m, but fiche F-13 (rear wheel) lists 90305-KZ4-891 NUT U 18MM and 90401-KZ4-890 WASHER 18X32X2 (also in F-20 for the pivot). Press 2006: large-diameter rear axle. Unresolved conflict - do not rely on 16 mm."
+  },
+  {
+   "key": "rear.wheel.bearing_6004",
+   "component": "rear wheel bearing 6004",
+   "value": "20 x 42 x 12",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard ISO 15 deep-groove ball bearing dimensions for designation 6004 (bore x OD x width), designation from Honda parts catalogue"
+   },
+   "partNo": "96140-60040-10"
+  },
+  {
+   "key": "rear.wheel.bearing_6204",
+   "component": "rear wheel bearing 6204",
+   "value": "20 x 47 x 14",
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "standard ISO 15 deep-groove ball bearing dimensions for designation 6204 (bore x OD x width), designation from Honda parts catalogue"
+   },
+   "partNo": "96140-62040-10"
+  },
+  {
+   "key": "rear.wheel.seal_1",
+   "component": "rear wheel oil seal",
+   "value": "28 x 42 x 7",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91257-230-003"
+  },
+  {
+   "key": "rear.wheel.seal_2",
+   "component": "rear wheel oil seal",
+   "value": "28 x 47.2 x 7",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91252-MC4-013"
+  },
+  {
+   "key": "rear.wheel.hub_to_rim",
+   "component": "rear hub-to-rim distance",
+   "value": 19.0,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "rear.wheel.spokes",
+   "component": "rear spokes (16 L + 16 R)",
+   "value": 32,
+   "unit": "pcs",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "06420-MBN-670/06421-MBN-670"
+  },
+  {
+   "key": "rear.wheel.rim_size",
+   "component": "rear rim size",
+   "value": "18 in (flap 1.85x18)",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name; rim width not printed"
+   },
+   "partNo": "42701-MN1-682"
+  },
+  {
+   "key": "rear.tyre.size_ed",
+   "component": "rear tyre size ED/U/DK",
+   "value": "4.50-18 70P",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-4"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-4 image"
+  },
+  {
+   "key": "rear.tyre.size_us",
+   "component": "rear tyre size USA",
+   "value": "110/100-18 M/C 64M",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.161"
+   },
+   "partNo": "42711-ML3-911 (Dunlop)",
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "rear.tyre.section_width",
+   "component": "rear tyre nominal section width (110/100-18)",
+   "value": 110,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "ISO size 110/100-18"
+   }
+  },
+  {
+   "key": "rear.tyre.overall_dia",
+   "component": "rear tyre nominal overall diameter (110/100-18)",
+   "value": 677.2,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "457.2 + 2 x 110"
+   },
+   "verified": true,
+   "verifiedAgainst": "arithmetic re-check"
+  },
+  {
+   "key": "rear.tyre.pressure",
+   "component": "rear tyre pressure (ED)",
+   "value": 125,
+   "unit": "kPa",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "rear.tyre.pressure_us",
+   "component": "rear tyre pressure USA",
+   "value": 100,
+   "unit": "kPa",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.161"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "rear.tube_au",
+   "component": "rear tube (AU)",
+   "value": "100/100-18",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "42712-KT1-671"
+  },
+  {
+   "key": "rear.brake.disc_od",
+   "component": "rear disc diameter",
+   "value": 240,
+   "unit": "mm",
+   "source": {
+    "type": "oem-brochure",
+    "url": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications",
+    "note": "American Honda 2004 XR650R specifications press release (identical 2005)"
+   },
+   "verified": true,
+   "verifiedAgainst": "American Honda press HTML (raw/hondanews-specs)"
+  },
+  {
+   "key": "rear.brake.disc_thickness_ed",
+   "component": "rear disc thickness ED/DK",
+   "value": "3.8-4.2",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "serviceLimit": 3.5,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "rear.brake.disc_thickness_u",
+   "component": "rear disc thickness U",
+   "value": "4.3-4.7",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "serviceLimit": 4.0,
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "rear.brake.caliper_bore",
+   "component": "rear caliper cylinder I.D. (single piston)",
+   "value": "27.000-27.050",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "rear.brake.caliper_piston",
+   "component": "rear caliper piston O.D.",
+   "value": "26.935-26.968",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "partNo": "45107-ML4-006",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "rear.brake.master_bore",
+   "component": "rear master cylinder I.D.",
+   "value": "12.700-12.743",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-11"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-11 image"
+  },
+  {
+   "key": "rear.brake.disc_bolts",
+   "component": "rear disc bolts",
+   "value": "6 x 17, 4 pcs",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "90105-KAE-870",
+   "qty": 4
+  },
+  {
+   "key": "drive.chain.size",
+   "component": "drive chain size",
+   "value": 520,
+   "unit": "pitch code",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "drive.chain.pitch",
+   "component": "chain pitch",
+   "value": 15.875,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "520 chain = 5/8 in pitch"
+   },
+   "verified": true,
+   "verifiedAgainst": "arithmetic re-check"
+  },
+  {
+   "key": "drive.chain.links_ed",
+   "component": "drive chain links ED/DK",
+   "value": 110,
+   "unit": "links",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10 (also 3-17); DID520VM-110LE / RK520KZO-110LE"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "drive.chain.links_u",
+   "component": "drive chain links U",
+   "value": 108,
+   "unit": "links",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.3-17; DID520VM-108LE"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "drive.chain.length_41pins_limit",
+   "component": "chain length over 41 pins service limit",
+   "value": 638,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "drive.chain.length_41pins_new",
+   "component": "chain length over 41 pins new (USA)",
+   "value": 635,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.161"
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "drive.chain.slack",
+   "component": "drive chain slack",
+   "value": "20-30",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "drive.chain.oem_model",
+   "component": "OEM chain",
+   "value": "D.I.D 520VM or RK 520KZO (O-ring)",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-10"
+   },
+   "partNo": "06405-MBN-P00 / 06405-MBN-P10",
+   "verified": true,
+   "verifiedAgainst": "SM p.1-10 image"
+  },
+  {
+   "key": "drive.sprocket.front_teeth_us",
+   "component": "front sprocket teeth USA/ED",
+   "value": 14,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.160"
+   },
+   "partNo": "23801-MBN-670",
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "drive.sprocket.front_teeth_u",
+   "component": "front sprocket teeth U (AU)",
+   "value": 15,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5; final 41/15"
+   },
+   "partNo": "23801-MBN-650"
+  },
+  {
+   "key": "drive.sprocket.rear_teeth_us",
+   "component": "rear sprocket teeth USA/ED",
+   "value": 48,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 (USA) p.160"
+   },
+   "partNo": "41201-MBN-670",
+   "verified": true,
+   "verifiedAgainst": "OM 2007 text p.158-162"
+  },
+  {
+   "key": "drive.sprocket.rear_teeth_u",
+   "component": "rear sprocket teeth U (AU)",
+   "value": 41,
+   "unit": "teeth",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "41201-MBN-650"
+  },
+  {
+   "key": "drive.final_ratio_ed",
+   "component": "final reduction ED/DK/USA",
+   "value": 3.429,
+   "unit": "ratio",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5; 48/14"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "drive.final_ratio_u",
+   "component": "final reduction U",
+   "value": 2.733,
+   "unit": "ratio",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-5; 41/15"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-5 image"
+  },
+  {
+   "key": "drive.sprocket.front_14_pitch_dia",
+   "component": "14T sprocket pitch diameter",
+   "value": 71.34,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "PD = 15.875 / sin(180/14)"
+   },
+   "verified": true,
+   "verifiedAgainst": "arithmetic re-check"
+  },
+  {
+   "key": "drive.sprocket.front_15_pitch_dia",
+   "component": "15T sprocket pitch diameter",
+   "value": 76.35,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "PD = 15.875 / sin(180/15)"
+   },
+   "verified": true,
+   "verifiedAgainst": "arithmetic re-check"
+  },
+  {
+   "key": "drive.sprocket.rear_48_pitch_dia",
+   "component": "48T sprocket pitch diameter",
+   "value": 242.73,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "PD = 15.875 / sin(180/48)"
+   },
+   "verified": true,
+   "verifiedAgainst": "arithmetic re-check"
+  },
+  {
+   "key": "drive.sprocket.rear_41_pitch_dia",
+   "component": "41T sprocket pitch diameter",
+   "value": 207.38,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "PD = 15.875 / sin(180/41)"
+   },
+   "verified": true,
+   "verifiedAgainst": "arithmetic re-check"
+  },
+  {
+   "key": "drive.sprocket.front.aftermarket",
+   "component": "front sprocket aftermarket equivalent",
+   "value": "JTF1307 (14T, 15T)",
+   "unit": "text",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1307",
+    "note": "JT Sprockets catalogue drawing JTF1307 (fits XR650R 2000-07 per https://www.jtsprockets.com/catalogue/model/s1131)"
+   }
+  },
+  {
+   "key": "drive.sprocket.front.spline_count",
+   "component": "front sprocket spline count",
+   "value": 13,
+   "unit": "splines",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1307",
+    "note": "JT Sprockets catalogue drawing JTF1307 (fits XR650R 2000-07 per https://www.jtsprockets.com/catalogue/model/s1131); Z-13"
+   }
+  },
+  {
+   "key": "drive.sprocket.front.spline_major",
+   "component": "front sprocket spline major dia",
+   "value": 25,
+   "unit": "mm",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1307",
+    "note": "JT Sprockets catalogue drawing JTF1307 (fits XR650R 2000-07 per https://www.jtsprockets.com/catalogue/model/s1131)"
+   }
+  },
+  {
+   "key": "drive.sprocket.front.spline_minor",
+   "component": "front sprocket spline minor dia",
+   "value": 21.7,
+   "unit": "mm",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1307",
+    "note": "JT Sprockets catalogue drawing JTF1307 (fits XR650R 2000-07 per https://www.jtsprockets.com/catalogue/model/s1131)"
+   }
+  },
+  {
+   "key": "drive.sprocket.front.boss_dia",
+   "component": "front sprocket boss diameter",
+   "value": 41,
+   "unit": "mm",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1307",
+    "note": "JT Sprockets catalogue drawing JTF1307 (fits XR650R 2000-07 per https://www.jtsprockets.com/catalogue/model/s1131)"
+   }
+  },
+  {
+   "key": "drive.sprocket.front.width",
+   "component": "front sprocket hub width",
+   "value": 13.6,
+   "unit": "mm",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1307",
+    "note": "JT Sprockets catalogue drawing JTF1307 (fits XR650R 2000-07 per https://www.jtsprockets.com/catalogue/model/s1131)"
+   }
+  },
+  {
+   "key": "drive.sprocket.front.bolts",
+   "component": "front sprocket fixing bolts",
+   "value": "2 x M6",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-12; drive sprocket bolt 6 mm x2, 12 N.m"
+   }
+  },
+  {
+   "key": "drive.sprocket.rear.aftermarket",
+   "component": "rear sprocket aftermarket equivalent",
+   "value": "JTR210 / JTR210SC / JTA210",
+   "unit": "text",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR210",
+    "note": "JT Sprockets catalogue drawing JTR210 (fits XR650R 2000-07 per https://www.jtsprockets.com/catalogue/model/s1131)"
+   }
+  },
+  {
+   "key": "drive.sprocket.rear.pcd",
+   "component": "rear sprocket bolt PCD",
+   "value": 153,
+   "unit": "mm",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR210",
+    "note": "JT Sprockets catalogue drawing JTR210 (fits XR650R 2000-07 per https://www.jtsprockets.com/catalogue/model/s1131)"
+   }
+  },
+  {
+   "key": "drive.sprocket.rear.centre_bore",
+   "component": "rear sprocket centre bore",
+   "value": 125,
+   "unit": "mm",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR210",
+    "note": "JT Sprockets catalogue drawing JTR210 (fits XR650R 2000-07 per https://www.jtsprockets.com/catalogue/model/s1131)"
+   }
+  },
+  {
+   "key": "drive.sprocket.rear.bolt_hole",
+   "component": "rear sprocket bolt hole dia",
+   "value": 8.5,
+   "unit": "mm",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR210",
+    "note": "JT Sprockets catalogue drawing JTR210 (fits XR650R 2000-07 per https://www.jtsprockets.com/catalogue/model/s1131)"
+   }
+  },
+  {
+   "key": "drive.sprocket.rear.bolt_count",
+   "component": "rear sprocket bolt count",
+   "value": 6,
+   "unit": "pcs",
+   "source": {
+    "type": "aftermarket-spec",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR210",
+    "note": "JT Sprockets catalogue drawing JTR210 (fits XR650R 2000-07 per https://www.jtsprockets.com/catalogue/model/s1131); 6 holes in drawing; OEM: 6 nuts 8 mm, 42 N.m (SM 1-14)"
+   }
+  },
+  {
+   "key": "drive.chain_guide.roller",
+   "component": "chain roller",
+   "value": "52158-KA3-831 tensioner roller + 52158-HC0-000",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/swingarm",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   }
+  },
+  {
+   "key": "controls.handlebar",
+   "component": "handlebar",
+   "value": "aluminium, NH146M Accurate Silver Metallic; dims not published",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/handle-pipe-top-bridge",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "53100-MBN-651ZA (AU) / 53100-MBN-670ZB,-671ZB (US)"
+  },
+  {
+   "key": "controls.handlebar_clamp_bolts",
+   "component": "handlebar holder bolts (US)",
+   "value": "8 x 42, 4 pcs",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://partscatalog.eu/en/honda/oem/motorcycle-parts/xr650r-2004-4-usa",
+    "note": "Honda parts catalogue USA 2004, size printed in part name; BOLT,FLANGE 8X42"
+   },
+   "partNo": "90103-MBN-670",
+   "qty": 4
+  },
+  {
+   "key": "controls.brake_pedal_bolt",
+   "component": "brake pedal pivot bolt",
+   "value": 8,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-15; 25 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-15 image",
+   "verifiedNote": "Thread 8 mm confirmed. Torque: the p.1-15 table image prints \"26 (2.6, 19)\"; chapter text (7-x, 15-x) prints 25 N.m (2.6 kgf.m). SM is internally inconsistent; 2.6 kgf.m = 25.5 N.m."
+  },
+  {
+   "key": "controls.footpeg_bolts",
+   "component": "right footpeg mounting bolts",
+   "value": 10,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14; 2 bolts 54 N.m"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "controls.pedal_seal",
+   "component": "brake pedal pivot seals",
+   "value": "15 x 20 x 2.5",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/pedal-stand",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   },
+   "partNo": "91251-444-000",
+   "qty": 2
+  },
+  {
+   "key": "frame.engine_hangers",
+   "component": "engine hanger bolts",
+   "value": "8 mm x8 (26 N.m), 10 mm x4 (54 N.m)",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "frame.engine_bolts_lengths",
+   "component": "engine mount bolt lengths",
+   "value": "10x109, 10x111, 10x114, 8x72(2), 8x101(2), 8x65(2), 8x115",
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/frame-body",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   }
+  },
+  {
+   "key": "frame.sidestand_bolts",
+   "component": "side stand mount bolts",
+   "value": "8 mm socket x1, 10 mm socket x2",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "Honda XR650R Service Manual (ED/U/DK, Feb 2000) p.1-14"
+   },
+   "verified": true,
+   "verifiedAgainst": "SM p.1-14 image"
+  },
+  {
+   "key": "electrical.horn",
+   "component": "horn",
+   "value": "38120-MBN-652 (LOW)",
+   "unit": "text",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/wire-harness-dk-ed-u",
+    "note": "Honda parts catalogue (Australia 2004), size printed in part name"
+   }
+  },
+  {
+   "key": "controls.brake_pedal_height",
+   "component": "rear brake pedal height (above footpeg top)",
+   "value": 68,
+   "unit": "mm",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+    "note": "SM p.3-2 maintenance spec table (text line ~2015)"
+   },
+   "addedBy": "verify-xr650r 2026-12-16",
+   "verified": true,
+   "verifiedAgainst": "SM text"
+  },
+  {
+   "key": "chassis.steering_axis_ground_x_us",
+   "component": "steering axis ground intercept ahead of rear contact patch (US)",
+   "value": 1586,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "wheelbase 1475 + trail 111 (OM 2007 p.158/161)"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "chassis.steering_axis_ground_x_ed",
+   "component": "steering axis ground intercept (ED/DK)",
+   "value": 1593,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "wheelbase 1485 + trail 108 (SM p.1-4)"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "chassis.total_fork_offset_us",
+   "component": "perpendicular distance front axle -> steering axis (clamp offset + axle lead)",
+   "value": 63.5,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "R_front(80/100-21 nominal 346.7) * sin(27.78) - trail 111 * cos(27.78) = 161.6 - 98.2; ED: 343(3.00-21)*sin(27.53)-108*cos(27.53)=158.5-95.8=62.7"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "chassis.triple_clamp_offset_est",
+   "component": "triple clamp offset (fork tube axis to steering axis)",
+   "value": 45,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "split of the derived 63.5 mm total; OM line-art suggests 45-50 mm clamp offset and 13-18 mm axle lead. +/-10 mm. Not published by Honda in any document found."
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "chassis.axle_lead_est",
+   "component": "leading-axle offset (axle ahead of fork tube axis)",
+   "value": 18.5,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "total 63.5 minus clamp offset estimate; +/-10 mm"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "chassis.swingarm_pivot_x",
+   "component": "swingarm pivot horizontal distance ahead of rear axle",
+   "value": 512,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "mean of LH (516) and RH (509) OM illustration measurements; +/-25 mm; chain adjusters at drawn position | pages/om2007_p065_LH_400dpi.png & pages/om2007_p066_RH_400dpi.png (OEM OM 2007 p.56/57 line-art, scaled by wheelbase 1475 mm, see MODELING-SHEET.md)"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "chassis.swingarm_pivot_y",
+   "component": "swingarm pivot height above ground (unladen)",
+   "value": 460,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "LH 468 / RH 477 raw, x0.975 vertical correction (see sheet); +/-25 mm | pages/om2007_p065_LH_400dpi.png & pages/om2007_p066_RH_400dpi.png (OEM OM 2007 p.56/57 line-art, scaled by wheelbase 1475 mm, see MODELING-SHEET.md)"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "chassis.swingarm_length_est",
+   "component": "swingarm length pivot-to-axle",
+   "value": 526,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "from pivot estimate and rear axle (0, 338.6); hypot(512, 460-338.6)=526; +/-25 mm | pages/om2007_p065_LH_400dpi.png & pages/om2007_p066_RH_400dpi.png (OEM OM 2007 p.56/57 line-art, scaled by wheelbase 1475 mm, see MODELING-SHEET.md)"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "rear.shock.eye_to_eye_est",
+   "component": "rear shock eye-to-eye length (extended, unladen)",
+   "value": 430,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "OM RH view: upper eye (477,790) lower eye (394,372) mm -> 426 mm; +/-30 mm. Consistent with spring installed length 236.5 mm. No published figure found. | pages/om2007_p065_LH_400dpi.png & pages/om2007_p066_RH_400dpi.png (OEM OM 2007 p.56/57 line-art, scaled by wheelbase 1475 mm, see MODELING-SHEET.md)"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "chassis.fork_length_est",
+   "component": "front fork overall length (axle holder bottom to fork cap top)",
+   "value": 860,
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "top clamp height ~1058 mm, axle 347 mm, rake 27.8 deg -> 804 mm axle-to-top + ~40 mm below axle + cap; +/-40 mm | pages/om2007_p065_LH_400dpi.png & pages/om2007_p066_RH_400dpi.png (OEM OM 2007 p.56/57 line-art, scaled by wheelbase 1475 mm, see MODELING-SHEET.md)"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "front.wheel.rim_width",
+   "component": "front rim width",
+   "value": "1.60 x 21",
+   "unit": "in",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "bead stopper 44715-MA0-770 named \"STOPPER, BEAD, 1.60\" (Honda catalogue F-10); rim 44701-MN1-671"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "rear.wheel.rim_width_est",
+   "component": "rear rim width",
+   "value": "2.15 x 18",
+   "unit": "in",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "not printed in any catalogue/manual found (rim 42701-MN1-682); 2.15 is the usual Honda XR/CR 18in rear width - unconfirmed"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "vehicle.rear_overhang_us",
+   "component": "rear fender tip behind rear axle (US)",
+   "value": 373,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "overall length 2195 - wheelbase 1475 - front tyre radius 346.7 (front tyre is the foremost point in OM line art); illustration gives 387"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "vehicle.rear_overhang_ed",
+   "component": "rear fender/taillight tip behind rear axle (ED/DK)",
+   "value": 427,
+   "unit": "mm",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "2255 - 1485 - 343 (3.00-21 radius est.)"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "engine.crank_centre_est",
+   "component": "crankshaft centre (x from rear axle, y above ground) = alternator-cover centre, LEFT side",
+   "value": "760, 445",
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "alternator-cover centre plug on OM p.57 (left side), least-squares circle fit px (1731.9, 1514.4) r=12.9 px (outer cover r=57.6 px ~ 150 mm OD) -> verify/om_rh_px_to_mm.py (760, 456) raw -> y x0.975 = (760, 445); +/-30 mm. 13 deg cylinder axis through it bisects the drawn cylinder block. | pages/om2007_p065_LH_400dpi.png (= OM 2007 p.56, bike RIGHT side) & pages/om2007_p066_RH_400dpi.png (= OM 2007 p.57, bike LEFT side); OEM OM 2007 31MBN670 line art, scaled by wheelbase 1475 mm, heights x0.975 (see MODELING-SHEET.md section 2)"
+   },
+   "addedBy": "verify-xr650r 2026-12-16",
+   "supersedes": {
+    "value": "667, 531",
+    "reason": "E2: read on OM p.56, which shows the bike RIGHT side; that round cover is the clutch (right crankcase) cover, not the alternator cover. Kept as engine.clutch_cover_centre_est."
+   },
+   "revisedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E2"
+  },
+  {
+   "key": "chassis.steering_head_clamps_est",
+   "component": "bottom / top triple-clamp heights on steering axis",
+   "value": "900 / 1058",
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "OM LH view, x0.975; +/-30 mm | pages/om2007_p065_LH_400dpi.png & pages/om2007_p066_RH_400dpi.png (OEM OM 2007 p.56/57 line-art, scaled by wheelbase 1475 mm, see MODELING-SHEET.md)"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "chassis.drawing_checks",
+   "component": "illustration scale self-check",
+   "value": "rear fender tip -387 vs derived -373; seat low point 963 raw vs 939; handguard top 1278 raw vs 1240; front tyre top 678 vs 693",
+   "unit": "text",
+   "source": {
+    "type": "derived",
+    "url": null,
+    "note": "basis for x0.975 vertical correction"
+   },
+   "addedBy": "verify-xr650r 2026-12-16"
+  },
+  {
+   "key": "engine.clutch_cover_centre_est",
+   "component": "right crankcase (clutch) cover centre, RIGHT side",
+   "value": "664, 490",
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "centre of the large round cover on OM p.56 (right side): circle fit px (1697.8, 1461.4) r=56.5 px -> (664, 503) raw -> y x0.975; this is the reading that was wrongly used as the crank centre (E2); approximately the mainshaft/clutch axis; +/-40 mm | pages/om2007_p065_LH_400dpi.png (= OM 2007 p.56, bike RIGHT side) & pages/om2007_p066_RH_400dpi.png (= OM 2007 p.57, bike LEFT side); OEM OM 2007 31MBN670 line art, scaled by wheelbase 1475 mm, heights x0.975 (see MODELING-SHEET.md section 2)"
+   },
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)"
+  },
+  {
+   "key": "drive.countershaft_centre_est",
+   "component": "countershaft (drive sprocket) centre, LEFT side",
+   "value": "594, 475",
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "drive-sprocket hub circle fit on OM p.57 (left side) px (1859.4, 1492.0) -> (594, 487) raw -> y x0.975; +/-30 mm. Check: 14T/48T, 110 links gives 621 mm sprocket centre distance; drawing gives 609 mm (residual -12 mm, inside tolerance) | pages/om2007_p065_LH_400dpi.png (= OM 2007 p.56, bike RIGHT side) & pages/om2007_p066_RH_400dpi.png (= OM 2007 p.57, bike LEFT side); OEM OM 2007 31MBN670 line art, scaled by wheelbase 1475 mm, heights x0.975 (see MODELING-SHEET.md section 2)"
+   },
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)"
+  },
+  {
+   "key": "bodywork.fuel_cap_top_est",
+   "component": "fuel filler cap top",
+   "value": "871, 1101",
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "ridged cap dome on tank top, both views: p.56 (867, 1126) raw, p.57 (875, 1132) raw, mean, y x0.975; +/-30 mm. Supersedes MODELING-SHEET value (934, 1087) | pages/om2007_p065_LH_400dpi.png (= OM 2007 p.56, bike RIGHT side) & pages/om2007_p066_RH_400dpi.png (= OM 2007 p.57, bike LEFT side); OEM OM 2007 31MBN670 line art, scaled by wheelbase 1475 mm, heights x0.975 (see MODELING-SHEET.md section 2)"
+   },
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)"
+  },
+  {
+   "key": "rider.grip_end_est",
+   "component": "handlebar grip outer end (side-view projection)",
+   "value": "915, 1177",
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "bar-end circle, both views: p.56 (922, 1203) raw, p.57 (908, 1210) raw, mean, y x0.975; +/-30 mm. Supersedes MODELING-SHEET grip centre (970, 1170) | pages/om2007_p065_LH_400dpi.png (= OM 2007 p.56, bike RIGHT side) & pages/om2007_p066_RH_400dpi.png (= OM 2007 p.57, bike LEFT side); OEM OM 2007 31MBN670 line art, scaled by wheelbase 1475 mm, heights x0.975 (see MODELING-SHEET.md section 2)"
+   },
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)"
+  },
+  {
+   "key": "electrical.front_plate_headlight_centre_est",
+   "component": "front number plate / headlight centre (US)",
+   "value": "1110, 1108",
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "number-plate outline centre on p.57 px (1470, 990) -> (1110, 1136) raw -> y x0.975; plate spans y 0.955-1.248; +/-40 mm | pages/om2007_p065_LH_400dpi.png (= OM 2007 p.56, bike RIGHT side) & pages/om2007_p066_RH_400dpi.png (= OM 2007 p.57, bike LEFT side); OEM OM 2007 31MBN670 line art, scaled by wheelbase 1475 mm, heights x0.975 (see MODELING-SHEET.md section 2)"
+   },
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)"
+  },
+  {
+   "key": "engine.envelope_points_est",
+   "component": "crankcase envelope points (left view)",
+   "value": "case bottom 671, 369; skid-plate bottom 670, 318; case front 880, 461; case rear 542, 528; cylinder-head visible top-front 877, 761 (head top hidden by tank)",
+   "unit": "mm",
+   "source": {
+    "type": "estimated",
+    "url": null,
+    "note": "OM p.57 px (1800,1575) (1800,1615) (1640,1500) (1900,1450) (1645,1265), y x0.975; +/-35 mm. Skid-plate bottom vs OEM ground clearance 305: +13 mm | pages/om2007_p065_LH_400dpi.png (= OM 2007 p.56, bike RIGHT side) & pages/om2007_p066_RH_400dpi.png (= OM 2007 p.57, bike LEFT side); OEM OM 2007 31MBN670 line art, scaled by wheelbase 1475 mm, heights x0.975 (see MODELING-SHEET.md section 2)"
+   },
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)"
+  },
+  {
+   "key": "layout.side.chain",
+   "component": "chain side",
+   "value": "L",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": drive chain labelled on p.57 (left-side view). L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.sprocket_front",
+   "component": "sprocket front side",
+   "value": "L",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": drive sprocket visible on p.57 (left-side view). L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.sprocket_rear",
+   "component": "sprocket rear side",
+   "value": "L",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": driven sprocket under chain on p.57. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.disc_front",
+   "component": "disc front side",
+   "value": "L",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": front brake caliper labelled on p.57 (left-side view); disc on the same side. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.caliper_front",
+   "component": "caliper front side",
+   "value": "L",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": front brake caliper labelled on p.57. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.disc_rear",
+   "component": "disc rear side",
+   "value": "R",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": rear brake caliper labelled on p.56 (right-side view); disc on the same side. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.caliper_rear",
+   "component": "caliper rear side",
+   "value": "R",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": rear brake caliper labelled on p.56. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.brake_pedal",
+   "component": "brake pedal side",
+   "value": "R",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": rear brake pedal labelled on p.56. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.rear_master_cyl",
+   "component": "rear master cyl side",
+   "value": "R",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": rear brake fluid reservoir labelled on p.56. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.exhaust",
+   "component": "exhaust side",
+   "value": "R",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": spark arrester / muffler labelled on p.56. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.oil_filter",
+   "component": "oil filter side",
+   "value": "R",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": engine oil filter labelled on p.56. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.alternator",
+   "component": "alternator side",
+   "value": "L",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": alternator (left crankcase) cover drawn on p.57. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.clutch_cover",
+   "component": "clutch cover side",
+   "value": "R",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": right crankcase (clutch) cover drawn on p.56. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.coolant_reserve",
+   "component": "coolant reserve side",
+   "value": "L",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": coolant reserve tank labelled on p.57. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.shift_lever",
+   "component": "shift lever side",
+   "value": "L",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": Honda gearshift pattern left foot (SM p.1-5); lever drawn on p.57. L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  },
+  {
+   "key": "layout.side.kickstarter",
+   "component": "kickstarter side",
+   "value": "R",
+   "unit": "side",
+   "source": {
+    "type": "oem-manual",
+    "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+    "note": "2007 Honda XR650R Owner's Manual 31MBN670 p.56/57 \"Maintenance Component Locations\": kickstarter spindle in the right crankcase cover (fiche E-16 / E-6). L = -Z, R = +Z (ARCHITECTURE.md)."
+   },
+   "verified": true,
+   "verifiedAgainst": "OM 2007 p.56 (right side, pages/om2007_p065*.png) and p.57 (left side, pages/om2007_p066*.png) page images, re-read 2026-12-16",
+   "addedBy": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "erratum": "E1"
+  }
+ ],
+ "count": 380,
+ "gaps": [
+  {
+   "key": "engine.conrod.cc_length_est",
+   "component": "connecting rod centre-to-centre length",
+   "partNo": null,
+   "reason": "no sourced value; removed from entries by verification pass"
+  },
+  {
+   "key": "engine.valve.stem_seal",
+   "component": "valve stem seal",
+   "partNo": "12209-413-003",
+   "reason": "no sourced value; removed from entries by verification pass"
+  },
+  {
+   "key": "engine.oil_filter.element",
+   "component": "oil filter element (paper cartridge)",
+   "partNo": "15410-KF0-315",
+   "reason": "no sourced value; removed from entries by verification pass"
+  },
+  {
+   "key": "rear.shock.eye_to_eye",
+   "component": "shock eye-to-eye length",
+   "partNo": null,
+   "reason": "no sourced value; removed from entries by verification pass"
+  }
+ ],
+ "verification": {
+  "by": "verify-xr650r 2026-12-16",
+  "checkedEntries": 233,
+  "correctionsAndFlags": 6,
+  "removedPlaceholders": 4,
+  "added": 18,
+  "report": "VERIFICATION.md"
+ },
+ "errata": [
+  {
+   "id": "E1",
+   "by": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "what": "side layout was mirrored (chain RIGHT / rear disc LEFT / front disc RIGHT). Corrected: chain + sprockets LEFT, front disc + caliper LEFT, rear disc + caliper + brake pedal + muffler RIGHT. Added layout.side.* entries. The page files named \"_LH_\" (p.56) actually show the RIGHT side and \"_RH_\" (p.57) the LEFT side; entries that say \"LH view\"/\"RH view\" refer to those file names."
+  },
+  {
+   "id": "E2",
+   "by": "params-xr650r 2026-12-16 (MODELING-PLAN stage 0.1, errata E1/E2)",
+   "what": "engine.crank_centre_est 667,531 -> 760,445 (re-measured on p.57, alternator side). Old value kept as engine.clutch_cover_centre_est (664,490 after x0.975). Added drive.countershaft_centre_est, bodywork.fuel_cap_top_est, rider.grip_end_est, electrical.front_plate_headlight_centre_est, engine.envelope_points_est."
+  }
+ ]
+}

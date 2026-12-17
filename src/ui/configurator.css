@@ -1,0 +1,165 @@
+/* ───────────── Configurator panel (src/ui/configurator.js) — uses the app theme variables ───────────── */
+.cfg-launch {
+  position: fixed; z-index: 30; left: 50%; bottom: 18px; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 11px;
+  border-radius: 999px; border: 1px solid rgba(255,177,43,0.45); color: var(--accent);
+  background: linear-gradient(180deg, rgba(30,24,12,0.92), rgba(16,14,10,0.92)); box-shadow: var(--shadow);
+  font: 700 11px/1 var(--font); letter-spacing: 0.14em; text-transform: uppercase;
+}
+.cfg-launch:hover { background: linear-gradient(180deg, rgba(48,36,14,0.95), rgba(22,18,10,0.95)); }
+.cfg-launch .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); }
+.cfg-launch.mod .dot { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.cfg-launch.inline { position: static; transform: none; height: 30px; box-shadow: none; }
+.cfg-open .cfg-launch:not(.inline) { display: none; }
+
+.cfg {
+  position: fixed; z-index: 40; top: calc(var(--top-h, 56px) + 6px); right: 12px; bottom: 12px; width: min(420px, calc(100vw - 24px));
+  display: flex; flex-direction: column; overflow: hidden; color: var(--text); font: 12.5px/1.4 var(--font);
+  transform: translateX(calc(100% + 24px)); opacity: 0; pointer-events: none; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s;
+}
+.cfg.open { transform: none; opacity: 1; pointer-events: auto; }
+.cfg::before {
+  content: ""; position: absolute; inset: -1px; border-radius: var(--r); pointer-events: none; opacity: .55;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top left / 10px 1.5px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top left / 1.5px 10px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 10px 1.5px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom right / 1.5px 10px no-repeat;
+}
+.cfg-head, .cfg-tabs, .cfg-foot, .cfg-share { flex: none; }
+.cfg-head { display: flex; align-items: center; gap: 10px; padding: 12px 10px 10px 14px; border-bottom: 1px solid var(--line); }
+.cfg-head .ttl { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cfg-head .ttl b { font: 700 11px/1 var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-2); }
+.cfg-head .ttl span { font-size: 13px; font-weight: 650; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cfg-head .state { margin-left: auto; }
+.cfg-x { background: none; border: 0; color: var(--muted); width: 28px; height: 28px; border-radius: 6px; font-size: 18px; line-height: 1; }
+.cfg-x:hover { background: rgba(255,255,255,0.07); color: var(--text); }
+
+.cfg-tabs { display: flex; gap: 1px; padding: 6px 6px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.cfg-tab { flex: 1 0 auto; border: 0; background: none; height: 28px; padding: 0 6px; border-radius: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; text-transform: uppercase; color: var(--muted); position: relative; }
+.cfg-tab:hover { color: var(--text); }
+.cfg-tab.on { color: var(--accent); background: var(--accent-dim); }
+.cfg-tab .m { position: absolute; top: 4px; right: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+.cfg-body { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 12px 12px 16px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.15) transparent; }
+.cfg-sec { margin: 4px 0 14px; }
+.cfg-sec > h4 { margin: 0 0 8px; font: 700 10px/1 var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.cfg-sec > h4::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.cfg-note { color: var(--muted); font-size: 11.5px; margin: 6px 0; }
+.cfg-note.warn { color: #ffcf7a; }
+.cfg-note.ok { color: var(--good); }
+
+/* option cards */
+.cfg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cfg-list { display: flex; flex-direction: column; gap: 6px; }
+.cfg-card {
+  display: block; width: 100%; text-align: left; position: relative; padding: 9px 10px; border-radius: 8px;
+  border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.015));
+  transition: border-color .15s, background .15s;
+}
+.cfg-card:hover { border-color: rgba(255,255,255,0.26); background: rgba(255,255,255,0.07); }
+.cfg-card.on { border-color: rgba(255,177,43,0.7); background: linear-gradient(180deg, rgba(255,177,43,0.13), rgba(255,177,43,0.04)); box-shadow: 0 0 0 1px rgba(255,177,43,0.25) inset; }
+.cfg-card .t { font-weight: 650; font-size: 12.5px; color: var(--text); display: flex; align-items: center; gap: 6px; }
+.cfg-card .s { color: var(--text-2); font-size: 11.5px; margin-top: 2px; }
+.cfg-card .d { color: var(--muted); font-size: 11px; margin-top: 4px; }
+.cfg-card .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+.cfg-card.has-act .t { padding-right: 30px; }
+.cfg-card .act { position: absolute; top: 7px; right: 7px; display: flex; gap: 4px; }
+.cfg-card a, .cfg-note a { color: var(--cool); text-decoration: none; }
+.cfg-card a:hover, .cfg-note a:hover { text-decoration: underline; }
+.cfg-mono { font-family: var(--mono); font-size: 10.5px; color: var(--text-2); }
+
+.cfg-badge { display: inline-flex; align-items: center; height: 17px; padding: 0 6px; border-radius: 4px; font: 700 9px/1 var(--font); letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid var(--line-2); color: var(--text-2); white-space: nowrap; }
+.cfg-badge.exact, .cfg-badge.oem, .cfg-badge.current, .cfg-badge.stock { color: var(--good); border-color: rgba(61,220,151,0.35); }
+.cfg-badge.closest, .cfg-badge.catalogued, .cfg-badge.used { color: #ffcf7a; border-color: rgba(255,207,122,0.35); }
+.cfg-badge.none, .cfg-badge.virtual, .cfg-badge.discontinued { color: var(--cool); border-color: rgba(126,200,255,0.35); }
+.cfg-badge.mod { color: var(--accent); border-color: rgba(255,177,43,0.45); background: var(--accent-dim); }
+.cfg-badge.ab { color: #1a1205; background: var(--accent); border-color: var(--accent); }
+
+/* paint */
+.cfg-sw { display: flex; height: 26px; border-radius: 5px; overflow: hidden; border: 1px solid rgba(255,255,255,0.12); margin-bottom: 7px; }
+.cfg-sw i { flex: 1; }
+.cfg-sw i:first-child { flex: 2.2; }
+.cfg-codes { display: flex; flex-direction: column; gap: 4px; }
+.cfg-code { display: grid; grid-template-columns: 16px 74px 1fr auto; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; background: var(--panel-2, rgba(255,255,255,0.035)); border: 1px solid var(--line); }
+.cfg-code .chip { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.2); }
+.cfg-code .slot { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* rim chips */
+.cfg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cfg-chip { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px 0 7px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,0.04); font-weight: 600; font-size: 12px; }
+.cfg-chip:hover { border-color: rgba(255,255,255,0.26); }
+.cfg-chip.on { border-color: rgba(255,177,43,0.7); color: var(--accent); background: var(--accent-dim); }
+.cfg-chip .dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); box-shadow: inset 0 -3px 5px rgba(0,0,0,0.35), inset 0 2px 3px rgba(255,255,255,0.35); }
+
+/* segmented */
+.cfg-seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 8px; background: rgba(0,0,0,0.25); border: 1px solid var(--line); }
+.cfg-seg button { flex: 1 1 auto; border: 0; background: none; color: var(--text-2); height: 26px; padding: 0 9px; border-radius: 6px; font-size: 11px; font-weight: 650; }
+.cfg-seg button:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+.cfg-seg button.on { color: #1a1205; background: var(--accent); }
+
+/* exhaust */
+.cfg-ab { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: stretch; padding: 8px; border-radius: 9px; border: 1px solid var(--line-2); background: rgba(0,0,0,0.22); margin-bottom: 10px; }
+.cfg-ab .slot { padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line); min-width: 0; }
+.cfg-ab .slot.on { border-color: rgba(255,177,43,0.7); background: var(--accent-dim); }
+.cfg-ab .slot b { font: 800 10px/1 var(--mono); color: var(--accent); }
+.cfg-ab .slot div { font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+.cfg-ab .swap { align-self: center; }
+.cfg-dims { display: grid; grid-template-columns: repeat(4, auto); gap: 2px 10px; justify-content: start; font: 10.5px var(--mono); color: var(--text-2); margin-top: 5px; }
+.cfg-dims span { color: var(--muted); }
+.cfg-range { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.cfg-range input { flex: 1; accent-color: var(--accent); }
+.cfg-range output { font: 700 12px var(--mono); color: var(--accent); min-width: 22px; text-align: right; }
+.cfg-filter { margin-bottom: 10px; }
+
+/* parts list */
+.cfg-pl { width: 100%; border-collapse: collapse; font-size: 11.5px; table-layout: fixed; }
+.cfg-pl col.c-pn { width: 122px; } .cfg-pl col.c-q { width: 34px; }
+.cfg-pl th { text-align: left; font: 700 9.5px/1 var(--font); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 8px 6px 5px; border-bottom: 1px solid var(--line-2); }
+.cfg-pl td { padding: 5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.cfg-pl td.pn { font: 10.5px var(--mono); color: var(--text); overflow-wrap: normal; word-break: break-all; }
+.cfg-pl td.pn .cfg-badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.cfg-pl td.q { text-align: right; color: var(--muted); font-family: var(--mono); }
+.cfg-pl tr.sec td { padding-top: 12px; font: 700 10px/1 var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--line-2); }
+.cfg-pl .sub { color: var(--muted); font-size: 10.5px; }
+.cfg-pl a { color: var(--cool); text-decoration: none; }
+
+/* footer + builds */
+.cfg-foot { border-top: 1px solid var(--line); padding: 9px 10px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; background: rgba(0,0,0,0.18); }
+.cfg-foot .sp { flex: 1; }
+.cfg-builds { border-top: 1px solid var(--line); padding: 10px; display: none; flex-direction: column; gap: 6px; max-height: 40%; overflow: auto; background: rgba(0,0,0,0.25); }
+.cfg-builds.on { display: flex; }
+.cfg-builds form { display: flex; gap: 6px; }
+.cfg-in { flex: 1; height: 30px; border-radius: 7px; border: 1px solid var(--line-2); background: rgba(0,0,0,0.3); color: var(--text); padding: 0 9px; font: inherit; min-width: 0; }
+.cfg-in:focus { outline: none; border-color: rgba(255,177,43,0.6); }
+.cfg-build { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line); }
+.cfg-build .n { flex: 1; min-width: 0; }
+.cfg-build .n b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cfg-build .n span { font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
+.cfg-toast { position: absolute; left: 50%; bottom: 58px; transform: translate(-50%, 8px); background: #1d2026; border: 1px solid var(--line-2); border-radius: 7px; padding: 7px 12px; font-size: 12px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; }
+.cfg-toast.on { opacity: 1; transform: translate(-50%, 0); }
+.cfg-share { display: none; padding: 0 10px 10px; background: rgba(0,0,0,0.18); }
+.cfg-share.on { display: flex; gap: 6px; }
+
+@media (max-width: 720px) {
+  .cfg { top: auto; left: 8px; right: 8px; width: auto; height: 62vh; bottom: 8px; transform: translateY(calc(100% + 16px)); }
+  .cfg-grid { grid-template-columns: 1fr; }
+}
+
+/* engine controls inside the panel (Exhaust / Intake tabs) */
+.cfg-eng { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+.cfg-eng .btn.on { color: var(--accent); box-shadow: inset 0 0 0 1px rgba(255,177,43,0.45); }
+.cfg-eng [data-act="eng-rev"] { touch-action: none; user-select: none; }
+
+/* docked on the left (app shell): takes the Parts panel's place, the engine panel stays visible on the right */
+.cfg.dock-left { left: var(--gap, 12px); right: auto; top: calc(var(--top-h, 56px) + 4px); bottom: var(--gap, 12px); width: var(--cfg-w, 400px); transform: translateX(calc(-100% - 24px)); }
+.cfg.dock-left.open { transform: none; }
+body.cfg-open #app #left, body.cfg-open #app #left-tab { opacity: 0; pointer-events: none; }
+body.cfg-open #app #bottom { left: calc(var(--cfg-w, 400px) + var(--gap, 12px) * 2); }
+#app[data-mode="ride"] .cfg, #app.ui-hidden .cfg { display: none !important; }
+/* "Configure" toggle in the mode switcher */
+.modes .cfg-mode { position: relative; margin-left: 6px; }
+.modes .cfg-mode::before { content: ""; position: absolute; left: -5px; top: 7px; bottom: 7px; width: 1px; background: var(--line); }
+.modes .cfg-mode .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-left: 7px; vertical-align: 1px; background: transparent; box-shadow: inset 0 0 0 1px var(--muted); }
+.modes .cfg-mode.mod .dot { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+@media (max-width: 1080px) { :root { --cfg-w: 360px; } }

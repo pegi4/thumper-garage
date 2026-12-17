@@ -1,0 +1,55 @@
+{
+ "_about": "Dimension asserts for the tooling proof GLB (poc/run_poc.sh). Param keys resolve in poc/params/.",
+ "allowlist": [],
+ "dims": [
+  {
+   "id": "B1.disc_front.od",
+   "node": "disc_front",
+   "measure": "od",
+   "axis": "z",
+   "param": "brake.front.disc.od"
+  },
+  {
+   "id": "B1.disc_front.id",
+   "node": "disc_front",
+   "measure": "id",
+   "axis": "z",
+   "param": "brake.front.disc.id"
+  },
+  {
+   "id": "B1.disc_front.thk",
+   "node": "disc_front",
+   "measure": "size_z",
+   "param": "brake.front.disc.thk"
+  },
+  {
+   "id": "B2.disc_bolts_front.envelope",
+   "node": "disc_bolts_front",
+   "measure": "od",
+   "axis": "z",
+   "param": {
+    "v": 159.0,
+    "unit": "mm",
+    "tag": "derived",
+    "tol": 1.5,
+    "src": {
+     "note": "bolt PCD 142 (aftermarket-spec) + flange diameter 17 (estimated +-1.5) -> envelope of the 6 instanced bolts about the axle"
+    }
+   }
+  },
+  {
+   "id": "G.front_axle.x",
+   "node": "front_wheel",
+   "measure": "origin_x",
+   "param": "chassis.axle.front",
+   "component": "x",
+   "note": "vector param in m"
+  },
+  {
+   "id": "G.disc_front.z",
+   "node": "disc_front",
+   "measure": "origin_z",
+   "param": "brake.front.disc.offset_z"
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "bike": "xr650l",
+ "generated": "2026-12-16",
+ "modelYearBasis": "2002-2024 (OM02/OM18/HN): caster 27.0 deg, trail 102 mm, length 2190, seat 940. Mechanically unchanged 1993-2024 except 1993 caster 26.42 deg / trail 97 / length 2185 / seat 950.",
+ "files": [
+  "bodywork.json",
+  "brakes.json",
+  "chassis.json",
+  "controls.json",
+  "drivetrain.json",
+  "electrical.json",
+  "engine_exterior.json",
+  "engine_internals.json",
+  "exhaust.json",
+  "fasteners.json",
+  "fork.json",
+  "frame.json",
+  "front_wheel.json",
+  "intake_fuel.json",
+  "rear_wheel.json",
+  "shock_linkage.json",
+  "swingarm.json",
+  "triple_clamp.json",
+  "keymap.json",
+  "geometry.js"
+ ],
+ "counts": {
+  "chassis": 74,
+  "shock_linkage": 27,
+  "front_wheel": 18,
+  "rear_wheel": 15,
+  "brakes": 34,
+  "fork": 20,
+  "triple_clamp": 11,
+  "swingarm": 6,
+  "frame": 18,
+  "engine_exterior": 21,
+  "engine_internals": 118,
+  "drivetrain": 28,
+  "intake_fuel": 11,
+  "exhaust": 11,
+  "bodywork": 8,
+  "electrical": 11,
+  "controls": 10,
+  "fasteners": 213
+ },
+ "stage0_1": {
+  "errata": [
+   {
+    "id": "E4",
+    "status": "decided (lead)",
+    "decision": "Colour scheme: start with R-134 Fighting Red 2000-2021 (colours.json). Geometry is unaffected (no 2007+ mechanical change found).",
+    "followup2026_12_16": "2022-2025 = NH196 Ross White with black rims (RevZilla 2022 OEM label \"ROSS WHITE\" + Honda press \"White\"; code NH196 single-source via ZC shrouds); tank stripes red/black 2022-23, red/blue 2024. colours.json not edited here (not a parameter table)."
+   },
+   {
+    "id": "E1/E2",
+    "status": "not applicable",
+    "note": "XR650R only. XR650L sides checked against ARCHITECTURE.md: chain L, front disc L, rear disc R, exhaust R (chassis.json layout.side.*)."
+   },
+   {
+    "id": "E3/E5",
+    "status": "not applicable",
+    "note": "NX650 / XT600 only."
+   }
+  ],
+  "conflicts": [
+   {
+    "id": "C5",
+    "status": "chosen",
+    "value": "swingarm pivot bolt 14 mm",
+    "keys": [
+     "swingarm.pivot_bolt.dia",
+     "swingarm.pivot_thread_printed"
+    ],
+    "note": "SM93 p.1-16 prints 10 mm (kept as swingarm.pivot_thread_printed, verified:false). Parts book NUT,U,14MM 90305-GE8-003 and 90 N-m agree on 14."
+   },
+   {
+    "id": "C6",
+    "status": "overridden to estimated",
+    "keys": [
+     "wheel.front.rim.width",
+     "wheel.rear.rim.width",
+     "engine.valve.in.head_dia",
+     "engine.valve.ex.head_dia",
+     "brake.rear.disc.id"
+    ],
+    "note": "Unconfirmed aftermarket values kept as tag estimated with tol (DATA-MODEL 5 rule); originals in sourceTag/verification. engine.rod_cc and engine.conrod.eye_width left this list on 2026-12-16 (ProX 03.1660 read on two readable pages)."
+   },
+   {
+    "id": "C1-C4, C7-C12",
+    "status": "not applicable",
+    "note": "Other bikes."
+   }
+  ],
+  "newOpenItems": [
+   "Axle body diameter: SM93 torque table lists 16 mm axle threads, but the hub bearings (6003, 6203, 6303) have 17 mm bores. Body dia set to 17 (estimated) pending the SM wheel chapter figure.",
+   "Front disc \"hole spacing 166\" (WRS) read as the PCD; the square-pattern reading is geometrically impossible on a 256 mm disc.",
+   "Shock eye-to-eye now 378 +/- 4 (1995-on; follow-up 2026-12-16). Shock mounts re-placed so the shock fits at rest (0.369 m) by a 4-constraint solve; linkage pivots still unsourced. OM18 p.16 rebound-adjuster leader (0.363, 0.589) is ~0.14 m from the adjuster of the fitted shock although OM18 p.81 puts the adjuster at the lower clevis - unresolved; a right-side photo with the side cover off would settle the shock position.",
+   "Stock valve lift and cam base circle: no source; animation placeholders 8.0 / 7.5 mm.",
+   "COM height: no source; placeholder 0.62 +/- 0.08 m.",
+   "Catalogue names truncated at 17 characters (e.g. BOLT,FLANGE,10X10 90116-MN1-670): such fastener lengths are flagged verified:false.",
+   "HN12 press sheet prints a 39.5 mm carburettor; SM93 and HN08/17/24 print 42.5 mm (42.5 used)."
+  ],
+  "otherAgentsNote": "The current src/bikes/xr650l.js uses pivot (0.565, 0.455), crank (0.78, 0.50), footpeg x 0.598 and axle lead 0.020 - see the residual table in the params-xr650l report before adopting geometry.js."
+ },
+ "followupMerge": {
+  "inputs": [
+   "research/xr650l/FOLLOWUP.md",
+   "research/xr650l/OWNER-MEASUREMENTS.md",
+   "research/FOLLOWUP-SUMMARY.md",
+   "research/OWNER-MEASUREMENTS-SUMMARY.md"
+  ],
+  "changed": [
+   {
+    "key": "chassis.shock.eye_upper",
+    "old": [
+     0.58,
+     0.8,
+     0.0
+    ],
+    "oldTag": "estimated",
+    "oldTol": 0.05,
+    "oldVerified": false,
+    "new": [
+     0.543428,
+     0.747843,
+     0.0
+    ],
+    "tag": "estimated",
+    "tol": 0.04,
+    "verified": false,
+    "source": "THIS"
+   },
+   {
+    "key": "chassis.shock.eye_lower",
+    "old": [
+     0.47,
+     0.4,
+     0.0
+    ],
+    "oldTag": "estimated",
+    "oldTol": 0.05,
+    "oldVerified": false,
+    "new": [
+     0.384389,
+     0.414875,
+     0.0
+    ],
+    "tag": "estimated",
+    "tol": 0.04,
+    "verified": false,
+    "source": "THIS"
+   },
+   {
+    "key": "chassis.shock.eye_to_eye",
+    "old": 0.414849,
+    "oldTag": "estimated",
+    "oldTol": 0.06,
+    "oldVerified": false,
+    "new": 0.369,
+    "tag": "estimated",
+    "tol": 0.0072,
+    "verified": false,
+    "source": "THIS"
+   },
+   {
+    "key": "engine.rod_cc",
+    "old": 132.0,
+    "oldTag": "estimated",
+    "oldTol": 3.0,
+    "oldVerified": false,
+    "new": 132.0,
+    "tag": "aftermarket-spec",
+    "tol": null,
+    "verified": true,
+    "source": "PROX-WB"
+   },
+   {
+    "key": "engine.conrod.eye_width",
+    "old": 23.0,
+    "oldTag": "estimated",
+    "oldTol": 1.0,
+    "oldVerified": false,
+    "new": 23.0,
+    "tag": "aftermarket-spec",
+    "tol": null,
+    "verified": true,
+    "source": "PROX-WB"
+   },
+   {
+    "key": "engine.pin_height_tdc",
+    "old": 173.0,
+    "oldTag": "estimated",
+    "oldTol": 3.0,
+    "oldVerified": false,
+    "new": 173.0,
+    "tag": "derived",
+    "tol": null,
+    "verified": true,
+    "source": "THIS"
+   },
+   {
+    "key": "engine.deck_along_axis",
+    "old": 0.215,
+    "oldTag": "estimated",
+    "oldTol": 0.02,
+    "oldVerified": false,
+    "new": 0.2025,
+    "tag": "estimated",
+    "tol": 0.003,
+    "verified": false,
+    "source": "THIS"
+   },
+   {
+    "key": "brake.front.disc.bolt_pcd",
+    "old": 166,
+    "oldTag": "aftermarket-spec",
+    "oldTol": null,
+    "oldVerified": true,
+    "new": 166,
+    "tag": "aftermarket-spec",
+    "tol": null,
+    "verified": true,
+    "source": "WRS"
+   }
+  ],
+  "added": [
+   {
+    "key": "shock.eye_to_eye",
+    "value": 378.0,
+    "unit": "mm",
+    "tag": "owner-measured",
+    "tol": 4.0,
+    "verified": false,
+    "source": "ADV-MCCOYBOY"
+   },
+   {
+    "key": "shock.eye_to_eye_1993_94",
+    "value": 368.0,
+    "unit": "mm",
+    "tag": "owner-measured",
+    "tol": 4.0,
+    "verified": false,
+    "source": "ADV-MCCOYBOY"
+   },
+   {
+    "key": "shock.stroke",
+    "value": 83.0,
+    "unit": "mm",
+    "tag": "aftermarket-spec",
+    "tol": null,
+    "verified": true,
+    "source": "TEK"
+   },
+   {
+    "key": "shock.shaft_od",
+    "value": 14.0,
+    "unit": "mm",
+    "tag": "aftermarket-spec",
+    "tol": null,
+    "verified": true,
+    "source": "TEK"
+   },
+   {
+    "key": "shock.body_id",
+    "value": 46.0,
+    "unit": "mm",
+    "tag": "aftermarket-spec",
+    "tol": null,
+    "verified": true,
+    "source": "TEK"
+   },
+   {
+    "key": "shock.static_compression_est",
+    "value": 9.0,
+    "unit": "mm",
+    "tag": "estimated",
+    "tol": 6.0,
+    "verified": false,
+    "source": "THIS"
+   },
+   {
+    "key": "linkage.avg_ratio",
+    "value": 3.373494,
+    "unit": "ratio",
+    "tag": "derived",
+    "tol": null,
+    "verified": true,
+    "source": "THIS"
+   },
+   {
+    "key": "linkage.link_cc_est",
+    "value": 82.6,
+    "unit": "mm",
+    "tag": "estimated",
+    "tol": 6.0,
+    "verified": false,
+    "source": "STEBBINS"
+   },
+   {
+    "key": "chassis.shock.length_free",
+    "value": 0.378,
+    "unit": "m",
+    "tag": "owner-measured",
+    "tol": 0.004,
+    "verified": false,
+    "source": "THIS"
+   },
+   {
+    "key": "chassis.shock.length_static",
+    "value": 0.369,
+    "unit": "m",
+    "tag": "estimated",
+    "tol": 0.0072,
+    "verified": false,
+    "source": "THIS"
+   },
+   {
+    "key": "engine.conrod.small_end_bore_am",
+    "value": 24.0,
+    "unit": "mm",
+    "tag": "aftermarket-spec",
+    "tol": null,
+    "verified": true,
+    "source": "PROX-WB"
+   },
+   {
+    "key": "engine.conrod.big_end_bore",
+    "value": 45.0,
+    "unit": "mm",
+    "tag": "aftermarket-spec",
+    "tol": null,
+    "verified": true,
+    "source": "PROX-WB"
+   },
+   {
+    "key": "engine.conrod.length_overall",
+    "value": 179.0,
+    "unit": "mm",
+    "tag": "aftermarket-spec",
+    "tol": null,
+    "verified": true,
+    "source": "PROX-WB"
+   },
+   {
+    "key": "engine.conrod.shaft_length",
+    "value": 97.5,
+    "unit": "mm",
+    "tag": "aftermarket-spec",
+    "tol": null,
+    "verified": true,
+    "source": "PROX-WB"
+   },
+   {
+    "key": "engine.piston.compression_height",
+    "value": 29.0,
+    "unit": "mm",
+    "tag": "aftermarket-spec",
+    "tol": 1.0,
+    "verified": true,
+    "source": "WOESSNER"
+   },
+   {
+    "key": "engine.piston.crown_height_tdc",
+    "value": 202.0,
+    "unit": "mm",
+    "tag": "derived",
+    "tol": 1.0,
+    "verified": true,
+    "source": "THIS"
+   },
+   {
+    "key": "exhaust.header.id_est",
+    "value": 28.0,
+    "unit": "mm",
+    "tag": "estimated",
+    "tol": 2.0,
+    "verified": false,
+    "source": "HDR-SELLERS"
+   }
+  ],
+  "evaluatedNotApplied": {
+   "chassis.clamp_offset": "kept 0.024: TWTEX 22 mm is hearsay, TT850724 20.5+38 is a blocked snippet (both inside +/-10)",
+   "rider.footpeg_height": "kept OEM 415: MCN 406 is a magazine figure",
+   "engine.crank.crankpin": "kept estimated: ProX pages give the rod big-end bore 45, not the pin",
+   "engine.valve.in.head_dia": "kept estimated 36: two more makers list 36 as stock size, links not archived",
+   "engine.valve.ex.head_dia": "kept estimated 31: same maker (KPMI) only",
+   "engine.stroke": "no change; Wiseco 2003 + Woessner 2022 agree (82.0)",
+   "shock.rebound_adjuster_marker": "kept; conflict with the fitted shock documented (open item)"
+  },
+  "notForThisBike": "DR650SE / XR650R / NX650 / XT600 items of the summaries belong to the other bikes' params."
+ },
+ "recordFormatNote": "Task spec uses {value, source}; DATA-MODEL 4.6 sketches {v, src}. Same meaning; a converter is trivial."
+}

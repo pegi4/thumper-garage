@@ -1,0 +1,71 @@
+{
+ "bike": "xt600",
+ "_about": "See dr650se.json. Primary plane (merge-xt600): the UK 1988 brochure studio photo of the 2KF (right side, straight wheels), axle pixels = gold-rim ellipse centres from params/xt600/photo_xcheck/brochure_fit.py. It is a perspective photo: the similarity transform is exact only at the axles (points off the wheel plane drift by a few mm; the calibrated back-projection in brochure_points.json is the measuring tool, the plane is for visual comparison). The XT600E blueprint and the 43F photo are other generations, proportions only.",
+ "fallback": {
+  "chassis.axle.rear": {
+   "v": [
+    0,
+    0.32,
+    0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.006,
+   "src": {
+    "doc": "tools/asset-pipeline/params/xt600/photo_xcheck/brochure_points.json tyre_radius.rear",
+    "note": "free radius of the 4.60S-18 on the calibrated brochure photo (gold rims as scale); was 0.34 (aspect 0.95 guess)"
+   }
+  },
+  "chassis.axle.front": {
+   "v": [
+    1.44,
+    0.348,
+    0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.005,
+   "src": {
+    "doc": "tools/asset-pipeline/params/xt600/photo_xcheck/brochure_points.json tyre_radius.front",
+    "note": "x = OEM wheelbase 1440; y = brochure-photo free radius 350.6 - 2.5 mm tread-yaw correction"
+   }
+  }
+ },
+ "images": [
+  {
+   "id": "uk_brochure_1988_right",
+   "file": "research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg",
+   "view": "right",
+   "kind": "brochure",
+   "primary": true,
+   "axlesPx": {
+    "rear": [
+     178.73,
+     539.97
+    ],
+    "front": [
+     857.37,
+     530.87
+    ],
+    "src": "tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py (gold-rim ellipse fits, rms 0.37 / 0.60 px) -> brochure_points.json edges"
+   },
+   "note": "Yamaha UK brochure MC-XT600-88E inside spread, red/white 2KF, studio side view (~2.09 mm/px at the wheel plane)"
+  },
+  {
+   "id": "xt600e_2002_right",
+   "file": "research/_3d-references/ortho/xt600e_2002_theblueprints_free.gif",
+   "view": "right",
+   "kind": "calibrated-side",
+   "axlesPx": "scales.json",
+   "note": "XT600E (1990-2003), NOT the 2KF: proportions only"
+  },
+  {
+   "id": "xt600_43f_photo_right",
+   "file": "research/_3d-references/ortho/xt600_43f_commons_Gzen92_right_photo.jpg",
+   "view": "right",
+   "kind": "photo",
+   "axlesPx": "scales.json",
+   "note": "43F (1987-89) outdoor photo with perspective: proportions only"
+  }
+ ]
+}

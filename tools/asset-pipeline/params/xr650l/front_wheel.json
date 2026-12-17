@@ -1,0 +1,283 @@
+{
+ "bike": "xr650l",
+ "assembly": "front_wheel",
+ "planStep": 2,
+ "fiche": [
+  "F 10"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "wheel.front.tyre.size": {
+   "value": "3.00-21 51S tube type (Dunlop K850 1993; K850 / Bridgestone TW301 2018+)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#wheels_tires[0]",
+    "item": "Front tyre",
+    "page": "1-4 (pdf p.10)"
+   },
+   "verified": true,
+   "note": "OM18 p.116"
+  },
+  "wheel.front.tyre.od": {
+   "value": 688.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "= chassis.tyre.front.od_used (see derivation there)",
+   "inputs": [
+    "chassis.tyre.front.od_used"
+   ],
+   "verified": false,
+   "tol": 10
+  },
+  "wheel.front.tyre.section_width": {
+   "value": 76.2,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#tyre.front.section_width_nominal",
+    "note": "3.00 in x 25.4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "tol": 3,
+   "note": "Nominal 3.00 in; real K850/TW301 width not obtained (W3 uses +/-1% nominal or tol)."
+  },
+  "wheel.front.rim.bead_seat_dia": {
+   "value": 533.4,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#tyre.front.rim_diameter",
+    "note": "21 in x 25.4",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "21 in rim code; ETRTO 21 in = 533 mm nominal (533.4)."
+  },
+  "wheel.front.rim.width": {
+   "value": 40.6,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "EBAY-RIM",
+    "ref": "dimensions.json#wheel.front.rim_width",
+    "note": "1.60 in",
+    "url": "https://www.ebay.com/b/Excel-Motorcycle-Wheels-and-Rims-for-Honda-XR650L/147699/bn_21205005"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "sourceTag": "derived",
+   "tol": 6.4,
+   "note": "C6: 1.60 in from an eBay rim listing only (verified:false). Overridden to estimated, tol +/-0.25 in. DID rim 44701-MY6-671 width unconfirmed."
+  },
+  "wheel.front.spokes": {
+   "value": 32,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#wheel.front.spokes",
+    "note": "parts book F10 SPOKE SET,FR qty 32",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2010.html",
+    "partNo": "44610-MY6-405"
+   },
+   "verified": true
+  },
+  "wheel.front.hub_to_rim_offset": {
+   "value": 20.25,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#wheel.front.hub_to_rim",
+    "page": "1-11",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-11",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true,
+   "note": "SM93 p.1-11 \"hub-to-rim distance\" (lacing offset, measured from the hub flange face side per Honda procedure)."
+  },
+  "wheel.front.bearing": {
+   "value": "6003",
+   "printed": "6003 x2 (as printed in SM)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#wheels_tires[10]",
+    "item": "Front wheel bearings",
+    "page": "11-7 (pdf p.124)"
+   },
+   "verified": true,
+   "note": "CMS98 F 10 ref 21: 91065-KA3-832 x2 17 x 35 x 10 (ISO 15 6003)."
+  },
+  "wheel.front.bearing.dims": {
+   "value": [
+    17,
+    35,
+    10
+   ],
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "THIS",
+    "note": "ISO 15 deep-groove 6003: d x D x B."
+   },
+   "verified": true,
+   "formula": "ISO 15 dimension series 00, bore code 03 => 17 x 35 x 10"
+  },
+  "wheel.front.bearing.qty": {
+   "value": 2,
+   "unit": "pcs",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "page": "11-7",
+    "note": "CMS98 F 10 ref 21: 91065-KA3-832 x2."
+   },
+   "verified": true
+  },
+  "wheel.front.axle.thread": {
+   "value": 16,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#wheel.front.axle_thread",
+    "page": "1-15",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-15 87 N-m",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "wheel.front.axle.body_dia": {
+   "value": 17.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "THIS",
+    "note": "computed in build.py"
+   },
+   "formula": "= 6003 bearing bore (W6: bearing bore = axle dia)",
+   "inputs": [
+    "wheel.front.bearing.dims"
+   ],
+   "verified": false,
+   "tol": 1.0,
+   "note": "OPEN: SM93 torque table lists the front axle as 16 mm thread while 6003 has a 17 mm bore; body dia not printed. Check SM93 11-x axle runout figure / fiche F 10 axle 44301-xxx."
+  },
+  "wheel.front.axle.torque": {
+   "value": 87,
+   "unit": "N-m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#torque_values[66]",
+    "item": "Frame: Front axle",
+    "page": "1-15/1-16 (pdf p.21-22)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l",
+   "note": "qty 1; thread dia 16 mm; OM18: 85 N-m OM18: 85 N-m."
+  },
+  "wheel.front.dust_seal_a": {
+   "value": [
+    40,
+    50,
+    5
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F10.91258-410-013",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 10 FRONT WHEEL",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2010.html",
+    "partNo": "91258-410-013"
+   },
+   "verified": true,
+   "note": "DUST SEAL 40x50x5 [ID, OD, width]."
+  },
+  "wheel.front.dust_seal_b": {
+   "value": [
+    24,
+    37,
+    7
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMS06",
+    "ref": "dimensions.json#partsbook.F10.91259-KS6-831",
+    "note": "Honda parts catalogue 2001-2006 (CMSNL 2006 listing), assembly F 10 FRONT WHEEL",
+    "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/F%20%2010.html",
+    "partNo": "91259-KS6-831"
+   },
+   "verified": true,
+   "note": "DUST SEAL 24x37x7."
+  },
+  "wheel.front.tyre.pressure": {
+   "value": 150,
+   "unit": "kPa",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#wheels_tires[2]",
+    "item": "Cold tyre pressure F/R",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true
+  },
+  "wheel.tyre.models": {
+   "value": "Dunlop K850 F/R; Bridgestone TW301 F / TW52 R",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#tyre.models",
+    "page": "116",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.116",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": true,
+   "note": "front and rear"
+  },
+  "wheel.rim.runout_limit": {
+   "value": 2.0,
+   "printed": null,
+   "limit": 2.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#wheels_tires[5]",
+    "item": "Rim runout radial/axial",
+    "page": "1-11 (pdf p.17)"
+   },
+   "verified": true,
+   "note": "service limit radial/axial"
+  }
+ },
+ "gaps": [
+  {
+   "key": "wheel.front.spoke.gauge",
+   "note": "Spoke gauge / length not documented (INDEX 4.2 gap 3)."
+  },
+  {
+   "key": "wheel.front.hub.flange_pcd",
+   "note": "Spoke-flange PCD and hub width not documented: fit to fiche F 10 + photos (estimated)."
+  }
+ ]
+}

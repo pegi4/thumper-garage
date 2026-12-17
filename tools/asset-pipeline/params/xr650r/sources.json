@@ -1,0 +1,166 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "sources": {
+  "SM-2000-ED": {
+   "title": "Honda XR650R Service Manual, types ED/U/DK, Feb 2000",
+   "nature": "oem-manual",
+   "url": "https://www.cyclechaos.com/images/3/30/Honda_XR650R_service_manual.pdf",
+   "localPath": "research/xr650r/raw/cyclechaos-sm/Honda_XR650R_service_manual.pdf"
+  },
+  "OM-2005": {
+   "title": "2005 Honda XR650R Owner's Manual 31MBN650 (USA/CA)",
+   "nature": "oem-manual",
+   "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2005/2005_XR650R.pdf",
+   "localPath": "research/xr650r/raw/honda-owners-om-2005/2005_XR650R.pdf"
+  },
+  "OM-2007": {
+   "title": "2007 Honda XR650R Owner's Manual 31MBN670 (USA/CA)",
+   "nature": "oem-manual",
+   "url": "https://owners.honda.com/assets/OWNERLINK/model/own_man/powersports/2007/2007_XR650R.pdf",
+   "localPath": "research/xr650r/raw/honda-owners-om-2007/2007_XR650R.pdf"
+  },
+  "OM-2007-ART": {
+   "title": "OM 2007 p.56 (RIGHT side) / p.57 (LEFT side) line art, scaled by wheelbase 1475 mm, heights x0.975 (MODELING-SHEET.md section 2); ILL readings +/-25-40 mm",
+   "nature": "oem-manual",
+   "localPath": "research/xr650r/pages/om2007_p065_LH_400dpi.png (p.56 = RIGHT side), research/xr650r/pages/om2007_p066_RH_400dpi.png (p.57 = LEFT side)",
+   "tools": "research/xr650r/verify/om_lh_px_to_mm.py, om_rh_px_to_mm.py, circle_fit.py"
+  },
+  "HN-2004-SPEC": {
+   "title": "American Honda 2004 XR650R specifications press release",
+   "nature": "oem-brochure",
+   "url": "https://hondanews.com/en-US/powersports/releases/release-a7ce51a7682d3f2ab47fbb004c34c554-2004-honda-xr650r-specifications"
+  },
+  "HN-2005-SPEC": {
+   "title": "American Honda 2005 XR650R specifications press release",
+   "nature": "oem-brochure",
+   "url": "https://hondanews.com/en-US/releases/release-830e7f8b6c3ae5cc542e50004c34c3f1-2005-honda-xr650r-specifications"
+  },
+  "HN-2006-FB": {
+   "title": "American Honda 2006 XR650R features & benefits release",
+   "nature": "oem-brochure",
+   "url": "https://hondanews.com/en-US/releases/release-e7a5bf17005e902bb7dcd3004c34c203-2006-honda-xr650r-features-benefits"
+  },
+  "FICHE-AU-2004": {
+   "title": "Honda parts catalogue XR650R 2004 Australia (Sun City fiche; size in part name)",
+   "nature": "dealer-fiche",
+   "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/",
+   "localPath": "research/xr650r/parts.json, research/xr650r/fiche/"
+  },
+  "FICHE-USA-2004": {
+   "title": "Honda parts catalogue XR650R USA (partscatalog.eu)",
+   "nature": "dealer-fiche",
+   "url": "https://partscatalog.eu/en/honda/oem/motorcycle-parts/xr650r-2004-4-usa"
+  },
+  "FICHE-CMSNL-2004-ED": {
+   "title": "Honda parts catalogue XR650R 2004 ED (CMSNL)",
+   "nature": "dealer-fiche",
+   "url": "https://www.cmsnl.com/honda-xr650r-2004-4-european-direct-sales_model6946/partslist/"
+  },
+  "JT": {
+   "title": "JT Sprockets catalogue drawings JTF1307 / JTR210",
+   "nature": "aftermarket-spec",
+   "url": "https://www.jtsprockets.com/catalogue/model/s1131"
+  },
+  "WEB-OFFROAD-2000": {
+   "title": "Off-Road.com 2000 Honda launch article (search snippet only)",
+   "nature": "secondary",
+   "url": "https://off-road.com/dirtbike/2000-honda-offroad-motorcycles-22438.html"
+  },
+  "STD": {
+   "title": "Standard dimensions: ISO 15 bearing tables, ISO 606/ANSI B29.1 roller chain (#520 = 5/8 in pitch, 1/4 in inner width, 0.400 in roller), ETRTO/ISO nominal tyre and rim sizes",
+   "nature": "secondary"
+  },
+  "DER": {
+   "title": "computed in build_params.py from other parameters (formula and inputs on each record)",
+   "nature": "secondary"
+  },
+  "EST": {
+   "title": "engineering estimate made for modelling; reasoning on each record; replace when a source appears",
+   "nature": "secondary"
+  },
+  "SPECS-JS": {
+   "title": "src/data/specs.js (specs agent); listed there under \"estimated\"",
+   "nature": "secondary",
+   "localPath": "src/data/specs.js"
+  },
+  "TEKNIK-XR650R": {
+   "title": "Teknik Motorsport per-bike suspension database, Honda XR650R 2000-2007 (8 year pages, identical data)",
+   "nature": "aftermarket-spec",
+   "url": "https://www.teknikmotorsport.com/bike-suspension-parts/honda/xr650r/2004/",
+   "localPath": "research/xr650r/raw/followup-teknikmotorsport/tek_xr650r_2000.html .. tek_xr650r_2007.html"
+  },
+  "OHLINS-MI": {
+   "title": "Ohlins mounting instructions HO 086 (issued 2000-03-14) and HO 286 (2002-08-20), Honda XR 650R; Teknik retailer pages for both",
+   "nature": "aftermarket-spec",
+   "url": "https://www.mecadata.com/pdf/ohlins_w/MI_HO086.pdf",
+   "localPath": "research/xr650r/raw/followup-ohlins-mi/MI_HO086.pdf, MI_HO286.pdf; research/xr650r/raw/followup-teknik-ohlins/"
+  },
+  "PROX-031661": {
+   "title": "ProX 03.1661 complete connecting-rod kit, XR650R 00-07 (Wayback 2024-04-16)",
+   "nature": "aftermarket-spec",
+   "url": "http://web.archive.org/web/20240416012533/https://www.pro-x.com/product/engine/bottom-end/connecting-rod-kit/prox-complete-connecting-rod-kit-31/",
+   "localPath": "research/xr650r/raw/followup-prox-wayback-rodkit-031661/"
+  },
+  "WOESSNER-2022": {
+   "title": "Woessner Powersports Catalogue 2022 v1.3 (rod P4056 p.314; pistons 8575/8718 p.86-87; pin WP024-SP p.327)",
+   "nature": "aftermarket-spec",
+   "url": "https://www.woessner-kolben.de/fileadmin/Downloads/Wossner005-Powersports-Catalogue-2022-v1-3-14-10-2024-.pdf",
+   "localPath": "research/xr650r/raw/followup-woessner-powersports-catalogue-2022/"
+  },
+  "CARRILLO-JSD": {
+   "title": "JSD Machine Works listing, CP-Carrillo H-beam rod 00-07 XR650R",
+   "nature": "aftermarket-spec",
+   "url": "https://jsdmachineworks.com/00-07-honda-xr650r-carrillo-connecting-rod/",
+   "localPath": "research/xr650r/raw/followup-jsdmachineworks-carrillo/"
+  },
+  "MOTOSTORM-PROX": {
+   "title": "Motostorm ProX 03.1661 lettered rod table A-I and dimension-key diagram",
+   "nature": "aftermarket-spec",
+   "url": "https://www.motostorm.it/en/offroad/engine/prox-connetting-rods-honda-xr-650-r-0007-.html",
+   "localPath": "research/xr650r/raw/followup-motostorm-prox-031661/; research/xr650r/raw/followup-verify-motostorm-prox-diagram/bielle_prox_misure.jpg"
+  },
+  "WISECO-2003": {
+   "title": "Wiseco 2003 catalogue (MPS Racing mirror): XR650R 2000-03 100 x 82.6",
+   "nature": "aftermarket-spec",
+   "url": "https://www.mpsracing.com/instructions/Wiseco/2003_CB.pdf",
+   "localPath": "research/xr650r/raw/followup-mpsracing-wiseco-2003-catalog/2003_CB.pdf"
+  },
+  "TT-402662": {
+   "title": "ThumperTalk topic 402662 'Need help with dimensions for USD conversion', jesusgatos reply 9 Aug 2007 (Wayback 20210226162042)",
+   "nature": "owner-measured",
+   "url": "https://thumpertalk.com/forums/topic/402662-need-help-with-dimensions-for-usd-conversion/",
+   "localPath": "research/xr650r/raw/followup-thumpertalk-402662-wayback/page.html"
+  },
+  "SMJ-26379": {
+   "title": "SuperMotoJunkie 'XR650R CRF fork conversion issues', TACAN 17 Dec 2006 (search extract only; HTTP 402 on the page)",
+   "nature": "owner-measured",
+   "url": "https://www.supermotojunkie.com/threads/xr650r-crf-fork-conversion-issues.26379/",
+   "localPath": "none (quoted in research/xr650r/OWNER-MEASUREMENTS.md)"
+  },
+  "STOPP-DBFSXR284": {
+   "title": "S3 Performance Stopp DBFSXR284 front disc, fitment 'XR650 R Front 00-07'",
+   "nature": "aftermarket-spec",
+   "url": "https://www.s3performance.com.au/front-brake-disc-honda-xr250-xr250r-1996-2004/DBFSXR284.S19",
+   "localPath": "research/xr650r/raw/followup-s3performance-dbfsxr284/page.html"
+  },
+  "EBC-MD6001D": {
+   "title": "Brixiamoto EBC MD6001D disc (XR R 650 2000-2007) + TRW MST300",
+   "nature": "aftermarket-spec",
+   "url": "https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md6001d-290264.html",
+   "localPath": "research/xr650r/raw/followup-brixiamoto-ebc-md6001d/page.html; research/xr650r/raw/followup-brixiamoto-trw-mst300/page.html"
+  },
+  "EBC-MD6181D": {
+   "title": "Brixiamoto EBC MD6181D / MD6181CX disc (XR650R only; position not stated)",
+   "nature": "aftermarket-spec",
+   "url": "https://www.brixiamoto.com/en/ebc-motorcycle-brake-disc-md6181d-290383.html",
+   "localPath": "research/xr650r/raw/followup-brixiamoto-ebc-md6181d/page.html"
+  },
+  "CROSSCENTER-SPOKES": {
+   "title": "Cross-Center JSON-RPC article search 'XR 650 R': spoke sets 50-0217 (front) and 50-0216 (rear), rim notes",
+   "nature": "aftermarket-spec",
+   "url": "https://www.cross-center.com/backend/jsonrpc/v1/?webshop=39518&language=en",
+   "localPath": "research/xr650r/raw/followup-crosscenter-jsonrpc-xr650r-spokes/articlelist-search-XR650R.json"
+  }
+ }
+}

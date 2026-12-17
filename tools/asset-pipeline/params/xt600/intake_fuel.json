@@ -1,0 +1,213 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "intake_fuel"
+ },
+ "params": {
+  "carb.body_centre": {
+   "value": [
+    0.6285,
+    0.7,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:carb_body",
+     "photo:carb_body"
+    ],
+    "note": "Teikei body on the brochure photo, back-projected on z = +0.03, reported on the centre plane"
+   },
+   "tol": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "verified": false
+  },
+  "carb.float_height": {
+   "value": 26.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "43/48",
+    "ptr": [
+     "sd:carburetor/17"
+    ]
+   },
+   "verified": true,
+   "min": 25.0,
+   "max": 27.0
+  },
+  "carb.jetting": {
+   "value": {
+    "main_jet_primary": "#125 (#135 Germany); 2NF #138",
+    "main_jet_secondary": "#120",
+    "jet_needle_primary": "5C41-4/5 (Germany 5C42-3/5); 2NF 5C42-3/5",
+    "jet_needle_secondary": "5X74-3/5 (Germany 5X74-4/5); 2NF 5X74-4/5",
+    "needle_jet": 2.6,
+    "pilot_jet": "#46 (#48 Germany); 2NF #48",
+    "pilot_screw": "1-1/2 turns out (Germany 3 turns out); 2NF 3 turns out",
+    "starter_jet": "#76"
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "42/47-43/48",
+    "ptr": [
+     "sd:carburetor/3",
+     "sd:carburetor/4",
+     "sd:carburetor/6",
+     "sd:carburetor/7",
+     "sd:carburetor/8",
+     "sd:carburetor/11",
+     "sd:carburetor/13",
+     "sd:carburetor/15"
+    ],
+    "note": "UK/EUR values (not the German G set-up)"
+   },
+   "verified": true
+  },
+  "carb.model": {
+   "value": "TEIKEI Y27PV twin-choke (primary slide + secondary CV), ID mark 2KF 10",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:carburetor/0",
+     "sd:carburetor/2"
+    ]
+   },
+   "verified": true
+  },
+  "carb.primary_bore": {
+   "value": 27.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "motorcyclespecs.co.za Yamaha XT600 1988-89 (secondary compil",
+    "page": null,
+    "ptr": [
+     "dim:engine.carburettor.primary_bore_nominal"
+    ],
+    "note": "from the Y27PV designation"
+   },
+   "tol": 1.0,
+   "verified": false
+  },
+  "carb.secondary_bore": {
+   "value": 32.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no source: secondary CV barrel of the Teikei 27PV family (typical 30-34)"
+   },
+   "tol": 3.0,
+   "verified": false
+  },
+  "engine.idle_rpm": {
+   "value": 1300,
+   "unit": "rpm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "43/48",
+    "ptr": [
+     "sd:carburetor/18"
+    ]
+   },
+   "verified": true,
+   "min": 1250,
+   "max": 1350
+  },
+  "fuel.tank.capacity": {
+   "value": 13.0,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:fuel/1",
+     "dim:chassis.fuel_tank.capacity"
+    ]
+   },
+   "tol": 0.65,
+   "verified": true
+  },
+  "fuel.tank.reserve": {
+   "value": 2.0,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:fuel/2"
+    ]
+   },
+   "verified": true
+  },
+  "intake.air_filter": {
+   "value": "2 wet foam elements 34L-14451 + 34L-14461 in the air box under the seat",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "page": "INTAKE 0008 ref 11/13",
+    "ptr": [
+     "dim:engine.air_filter.elements",
+     "sd:air_filter/0"
+    ]
+   },
+   "verified": true
+  },
+  "intake.joint": {
+   "value": {
+    "bolt": "M6x1.0 10 Nm",
+    "clamp_screw": "M4x0.7 2 Nm"
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "45/50",
+    "ptr": [
+     "sd:torque_engine/29",
+     "sd:torque_engine/30"
+    ]
+   },
+   "verified": false
+  }
+ }
+}

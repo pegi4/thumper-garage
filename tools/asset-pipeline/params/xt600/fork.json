@@ -1,0 +1,270 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "fork"
+ },
+ "params": {
+  "fork.air_pressure": {
+   "value": 0,
+   "unit": "kPa",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:front_suspension/7"
+    ],
+    "note": "std 0, range 0-100"
+   },
+   "verified": true
+  },
+  "fork.boot": {
+   "value": "43F-23191-10 Chappy Red, x2",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0024/ref49"
+    ]
+   },
+   "verified": true
+  },
+  "fork.cap.thread": {
+   "value": "M38x1.0",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/9"
+    ]
+   },
+   "verified": true
+  },
+  "fork.cap.torque": {
+   "value": 23.0,
+   "unit": "Nm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/9"
+    ]
+   },
+   "verified": true
+  },
+  "fork.damper_bolt": {
+   "value": {
+    "thread": "M14x1.5",
+    "torque_Nm": 62.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/10"
+    ],
+    "note": "as printed; LOCTITE"
+   },
+   "verified": true
+  },
+  "fork.inner_tube.length": {
+   "value": 600.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no source: cap top to bottom of a 41 mm inner tube 2KF-23110 for 255 mm travel (typical); replace with a measurement"
+   },
+   "tol": 40.0,
+   "verified": false
+  },
+  "fork.leg_axis_r.bottom_at_axle": {
+   "value": [
+    1.4004,
+    0.3276,
+    0.0975
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived+PHOTO-BRO88",
+    "ptr": [
+     "key:chassis.axle.front",
+     "key:chassis.fork_axle_lead",
+     "key:chassis.fork_spacing"
+    ],
+    "note": "foot of the perpendicular from the front axle to the right leg axis (axle leads the leg by 44 mm, photo)"
+   },
+   "tol": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "verified": false,
+   "formula": "axle - fork_axle_lead * N"
+  },
+  "fork.length_axle_to_cap": {
+   "value": 856.223,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "key:chassis.fork.length_axle_to_cap"
+    ],
+    "note": "see chassis.fork.length_axle_to_cap"
+   },
+   "tol": 12.0,
+   "verified": false
+  },
+  "fork.oil.level": {
+   "value": 140.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:front_suspension/5"
+    ],
+    "note": "from top of inner tube, compressed, no spring"
+   },
+   "verified": true
+  },
+  "fork.oil.volume_per_leg": {
+   "value": 537.0,
+   "unit": "cm3",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:front_suspension/4"
+    ]
+   },
+   "verified": true
+  },
+  "fork.oil_seal": {
+   "value": {
+    "d": 41.0,
+    "D": 53.0,
+    "B": 10.5,
+    "partNo": "43F-23145-10",
+    "qty": 2
+   },
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:| Fork oil seal, Athena P40FORK455053 | 41 x 53 x 10.5",
+     "followup:| Fork oil seal, All Balls 55-116 | 41 x 53 x 10.5",
+     "fiche:2KF-EUR87-0024"
+    ],
+    "note": "Athena P40FORK455053 and All Balls 55-116 (XT600 1984-1995); the 2KF fiche lists OIL SEAL 43F-23145-10"
+   },
+   "tol": 0.1,
+   "verified": true
+  },
+  "fork.outer_tube.od": {
+   "value": 54.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no source: slider OD for a 41 mm stanchion (typical 52-56)"
+   },
+   "tol": 3.0,
+   "verified": false
+  },
+  "fork.spring.free_length": {
+   "value": 414.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:front_suspension/1"
+    ]
+   },
+   "verified": true,
+   "limit": 410.0
+  },
+  "fork.spring.rate": {
+   "value": 4.6,
+   "unit": "N/mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:front_suspension/2"
+    ]
+   },
+   "verified": true
+  },
+  "fork.travel": {
+   "value": 255.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:front_suspension/0"
+    ]
+   },
+   "tol": 1.0,
+   "verified": true
+  },
+  "fork.tube_od": {
+   "value": 41.0,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "BROCHURE-88E",
+    "ptr": [
+     "followup:| Fork stanchion diameter and front travel (brochure callout) | 41 (stanchion); 255 (travel)",
+     "followup:| Fork oil seal, Athena P40FORK455053 | 41 x 53 x 10.5",
+     "followup:| Fork oil seal, All Balls 55-116 | 41 x 53 x 10.5",
+     "fiche:2KF-EUR87-0024",
+     "dim:chassis.front_fork.stanchion_diameter"
+    ],
+    "note": "MC-XT600-88E inside spread callout '41mm-diameter stanchions' ('For 1987' = 2KF); cross-checks: seal 41x53x10.5 from two aftermarket listings = fiche seal 43F-23145-10 (shared 43F/2KF), TNK tube OD 41; was 'estimated' (de.wikipedia only, C7)"
+   },
+   "tol": 0.1,
+   "verified": true
+  }
+ }
+}

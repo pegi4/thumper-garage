@@ -1,0 +1,337 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "front_wheel"
+ },
+ "params": {
+  "wheel.front.axle.dia": {
+   "value": 15.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "bore of 6202 hub bearings (93306-20209)",
+    "page": null,
+    "ptr": [
+     "dim:chassis.front_wheel.axle_body_dia"
+    ],
+    "note": "bore of the 6202 hub bearings"
+   },
+   "tol": 0.05,
+   "verified": true,
+   "formula": "bearing 6202 bore"
+  },
+  "wheel.front.axle.nut_torque": {
+   "value": 110.0,
+   "unit": "Nm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/29"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.front.axle.thread": {
+   "value": "M14x1.5",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/29"
+    ],
+    "note": "castle nut 90171-14020"
+   },
+   "verified": true
+  },
+  "wheel.front.axle_holder.torque": {
+   "value": 8.0,
+   "unit": "Nm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/31"
+    ],
+    "note": "M6x1.0, holder 4V2-23167"
+   },
+   "verified": true
+  },
+  "wheel.front.bearing": {
+   "value": {
+    "designation": "6202",
+    "d": 15,
+    "D": 35,
+    "B": 11,
+    "qty": 2
+   },
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "Yamaha bearing code 93306-202xx = 6202 (same scheme as 93306",
+    "page": null,
+    "ptr": [
+     "dim:chassis.front_wheel.bearing"
+    ],
+    "note": "93306-20209 x2 (Yamaha 93306-202xx = 6202); supported by the 43F parts book"
+   },
+   "verified": true,
+   "formula": "ISO 15 dimensions of 6202"
+  },
+  "wheel.front.hub.part": {
+   "value": "34L-25111-00-98",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0027/ref01"
+    ]
+   },
+   "verified": true,
+   "note": "low-gloss black (-98)"
+  },
+  "wheel.front.hub_to_rim_offset": {
+   "value": 0.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [],
+    "note": "no source: rim assumed centred on the hub centre plane (lacing offset unknown)"
+   },
+   "tol": 8.0,
+   "verified": false
+  },
+  "wheel.front.oil_seal": {
+   "value": "93102-20281 OIL SEAL x1 (size not printed)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0027/ref04"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.front.radius": {
+   "value": 0.348,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "key:wheel.front.tyre.od"
+    ],
+    "note": "= tyre.od / 2, unladen free radius (no static deflection modelled, plan G4)"
+   },
+   "tol": 0.005,
+   "verified": false,
+   "formula": "tyre.od/2000"
+  },
+  "wheel.front.rim.bead_seat_dia": {
+   "value": 533.4,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "sd:front_wheel/1"
+    ],
+    "note": "ETRTO nominal 21 in rim bead-seat diameter = 21 x 25.4"
+   },
+   "tol": 0.2,
+   "verified": true,
+   "formula": "d_in * 25.4"
+  },
+  "wheel.front.rim.flange_height": {
+   "value": 10.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012+PHOTO-BRO88",
+    "ptr": [
+     "photo_xcheck/camera_fl9.json",
+     "photo_xcheck/brochure_points.json"
+    ],
+    "note": "rim-edge radius above the bead seat: SG2012 fit best with 9 mm (rms 0.60 px vs 0.63 @6 / 1.5 @12); brochure camera grid 11.0-12.6 mm with a 9 +- 3 prior; mean"
+   },
+   "tol": 3.0,
+   "verified": false
+  },
+  "wheel.front.rim.size": {
+   "value": "1.60 x 21",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "47/52",
+    "ptr": [
+     "sd:front_wheel/1",
+     "fiche:2KF-EUR87-0027/ref08"
+    ]
+   },
+   "verified": true,
+   "note": "Daido, gold anodised aluminium (94416-21449 front / 94425-18450 rear)"
+  },
+  "wheel.front.rim.width": {
+   "value": 40.6,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "sd:front_wheel/1"
+    ],
+    "note": "rim code 1.60 in between flanges x 25.4"
+   },
+   "tol": 0.5,
+   "verified": false,
+   "formula": "w_in * 25.4",
+   "note": "nominal; Daido flange profile not documented"
+  },
+  "wheel.front.speedo_drive": {
+   "value": "34L-25190-00 gear unit (left/disc side per fiche drawing)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "CMSNL-2KF-EU",
+    "ptr": [
+     "fiche:2KF-EUR87-0027/ref20"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.front.spoke_set": {
+   "value": {
+    "count": 36,
+    "outer": {
+     "qty": 18,
+     "d": 3.6,
+     "L": 239
+    },
+    "inner": {
+     "qty": 18,
+     "d": 3.6,
+     "L": 240
+    },
+    "nipple": "6.5x20 (9G/250)",
+    "oem_set": "34L-25104-00"
+   },
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:Front spoke set (hub 34L-25111-00-98, OEM set 34L-25104-00), Cross-Center 50-0563",
+     "fiche:2KF-EUR87-0027/ref07"
+    ],
+    "note": "Cross-Center 50-0563 (fitment 'XT 600 Dual Purpose 84-89'); raw research/xt600/raw/followup-crosscenter-jsonrpc-xt600-spokes/"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "wheel.front.spokes": {
+   "value": 36,
+   "unit": "count",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "FOLLOWUP-XT600",
+    "ptr": [
+     "followup:Front spoke set (hub 34L-25111-00-98, OEM set 34L-25104-00), Cross-Center 50-0563",
+     "fiche:2KF-EUR87-0027/ref07",
+     "dim:chassis.wheel.spoke_count_each"
+    ],
+    "note": "aftermarket spoke set Cross-Center 50-0563 = OEM set 34L-25104-00 on hub 34L-25111-00-98: 36 spokes (single source, FOLLOWUP 2c / summary: found-single-source)"
+   },
+   "verified": false,
+   "note": "was estimated 36 +-4 (C7); value unchanged, provenance upgraded"
+  },
+  "wheel.front.tyre.od": {
+   "value": 696.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "photo_xcheck/brochure_points.json",
+     "sd:tyres/1"
+    ],
+    "note": "free tyre radius fitted on the calibrated brochure photo: 350.6 mm (11 cameras [0.3491, 0.351]); silhouette/rim px ratio 1.2489 x rim-edge radius (bead + 10.5 +- 3 mm flange); -2.5 mm for the tread width seen ~7 deg off-plane. A 3.00-21 / 90/90-21 knobby is ~693-700 mm"
+   },
+   "tol": 10.0,
+   "verified": false,
+   "formula": "2 x photo radius"
+  },
+  "wheel.front.tyre.pressure": {
+   "value": 150,
+   "unit": "kPa",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "38/43",
+    "ptr": [
+     "sd:tyres/6"
+    ]
+   },
+   "verified": true
+  },
+  "wheel.front.tyre.section_width": {
+   "value": 76.2,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ptr": [
+     "sd:tyres/1"
+    ],
+    "note": "nominal inch section x 25.4"
+   },
+   "tol": 3.0,
+   "verified": false,
+   "formula": "section_in * 25.4"
+  },
+  "wheel.front.tyre.size": {
+   "value": "3.00S21-4PR",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "37/42",
+    "ptr": [
+     "sd:tyres/1",
+     "brochure:MC-XT600-88E spec table 3.00S-21 / 4.60S-18"
+    ]
+   },
+   "verified": true,
+   "note": "OE: Bridgestone TW25 / Dunlop K850A"
+  }
+ }
+}

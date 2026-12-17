@@ -1,0 +1,4908 @@
+{
+ "bike": "xr650l",
+ "generated": "2026-12-16",
+ "note": "canonical key -> source entry ids. dimensions.json entries are identified by their unique \"key\"; service-data.json rows by sections.<section>[index]. Derived keys list their canonical inputs.",
+ "sources": {
+  "SM93": {
+   "title": "Honda XR650L Service Manual 1993 MY (61MY600?)",
+   "nature": "oem-manual",
+   "url": "https://archive.org/details/honda-xr-650-l-service-manual",
+   "local": "research/xr650l/raw/archive-org-honda-xr650l-sm/Honda_XR650L_Service_Manual.pdf (page renders research/xr650l/pages/sm1993-p-*.png)"
+  },
+  "OM02": {
+   "title": "Honda XR650L Owner's Manual 2002 (US)",
+   "nature": "oem-manual",
+   "local": "research/xr650l/raw/gdrive-enduroteam-xr650l-om/XR650L-2002.pdf"
+  },
+  "OM18": {
+   "title": "Honda XR650L Owner's Manual 2018 (31MGW660)",
+   "nature": "oem-manual",
+   "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf",
+   "local": "research/xr650l/raw/hondamotopub-om-2018/XR650L_31MGW660_0.pdf"
+  },
+  "OM18-ILL": {
+   "title": "OM18 p.16 \"Parts Location\" right-side vector illustration, rendered 600 dpi and scaled wheelbase 1455 mm = 1106.9 px (1.3145 mm/px); rear tyre drawn ~6% small (perspective)",
+   "nature": "oem-manual (geometry read off a drawing => tag estimated)",
+   "local": "research/xr650l/pages/om2018-p-020_rightside_mmgrid.png"
+  },
+  "OM21": {
+   "title": "Honda XR650L Owner's Manual 2021",
+   "nature": "oem-manual",
+   "local": "research/xr650l/raw/jimdo-2021-owners-manual/2021-XR650L-owners-manual.pdf"
+  },
+  "HN": {
+   "title": "American Honda XR650L press spec sheets 2008/2012/2017/2020/2021/2024",
+   "nature": "oem-brochure",
+   "local": "research/xr650l/text/hondanews-*.txt"
+  },
+  "CMS06": {
+   "title": "Honda parts catalogue 2001-2006 (CMSNL 2006 USA listing) - primary BOM",
+   "nature": "oem-manual",
+   "url": "https://www.cmsnl.com/honda-xr650l-2006-6-usa_model35344/partslist/",
+   "local": "research/xr650l/parts.json, research/xr650l/fiche/E_*.gif F_*.gif"
+  },
+  "CMS98": {
+   "title": "Honda parts catalogue 1993-2000 (CMSNL 1998 W USA listing)",
+   "nature": "oem-manual",
+   "url": "https://www.cmsnl.com/honda-xr650l-1998-w-usa_model7794/partslist/",
+   "local": "research/xr650l/fiche/cmsnl-xr650l-1998-usa-partslist.json, fiche/cms98_*.gif"
+  },
+  "PZ": {
+   "title": "partzilla Honda fiche 2009-2018 (Wayback copies)",
+   "nature": "oem-manual",
+   "local": "research/xr650l/data/wayback_partzilla.json"
+  },
+  "JT": {
+   "title": "JT Sprockets JTF1309 / JTR301 drawings",
+   "nature": "aftermarket-spec",
+   "local": "research/xr650l/raw/jtsprockets/"
+  },
+  "WRS": {
+   "title": "WRS HO03FI front disc listing (256/144/4, 4 holes 10.5, spacing 166)",
+   "nature": "aftermarket-spec",
+   "url": "https://www.wrs.it/en/used-showcase/186760-ho03fi-left-braking-front-disc-r-fix-honda-xr-l-650-1993-2017.html"
+  },
+  "PROX": {
+   "title": "ProX 03.1660 con-rod kit listing (oro2u; HTTP 403 on re-fetch). Superseded as the citation by PROX-WB + PE-0923 (follow-up 2026-12-16)",
+   "nature": "aftermarket-spec",
+   "url": "https://oro2u.com/connecting-rod-xr650l-nx650-prox-03-1660"
+  },
+  "PROX-WB": {
+   "title": "ProX 03.1660 complete con-rod kit page, Wayback 2024-09-16 (readable): c-c 132.00, BE bore 45.00, BE width 23.00, overall 179.00, pin-end bore 24.00, pin-end width 23.00, shaft 97.50. Fitment XR650L 93-20, FMX650, SLR650, NX650",
+   "nature": "aftermarket-spec",
+   "url": "http://web.archive.org/web/20240916032300/https://www.pro-x.com/product/engine/bottom-end/connecting-rod-kit/prox-complete-connecting-rod-kit-30/",
+   "local": "research/xr650l/raw/followup-prox-wayback-rodkit-031660/"
+  },
+  "PE-0923": {
+   "title": "Parts Europe 0923-0241 (= ProX 03.1660) product page, same numbers as PROX-WB; Offroad 2026 catalogue p.1223 fitment XR 650L 93-16 / NX650 88-02 / FMX650 / SLR650",
+   "nature": "aftermarket-spec",
+   "url": "https://www.partseurope.eu/en/product/connecting-rod/09230241",
+   "local": "research/xr650l/raw/followup-partseurope-prox-031660/"
+  },
+  "WOESSNER": {
+   "title": "Woessner Powersports Catalogue 2022 pp.86-87: 8564D200 XR 650 L 1993-2021, 100.00 bore, 82.00 stroke, compression height 29.00, 8.3:1, flat top, pin WP057-SP",
+   "nature": "aftermarket-spec",
+   "url": "https://www.woessner-kolben.de/fileadmin/Downloads/Wossner005-Powersports-Catalogue-2022-v1-3-14-10-2024-.pdf",
+   "local": "research/xr650r/raw/followup-woessner-powersports-catalogue-2022/"
+  },
+  "WISECO03": {
+   "title": "Wiseco 2003 catalogue: XR650L 1996-98 100 x 82 (stroke cross-check)",
+   "nature": "aftermarket-spec",
+   "url": "https://www.mpsracing.com/instructions/Wiseco/2003_CB.pdf",
+   "local": "research/xr650r/raw/followup-mpsracing-wiseco-2003-catalog/"
+  },
+  "TEK": {
+   "title": "Teknik Motorsport XR650L (electric start) suspension spec pages 1993/94/95/98/2000/2005 (identical): stock Showa eye-to-eye 375 mm, stroke 83 mm, shaft 14 mm, body ID 46 mm, wheel travel 280 mm, N2 285 psi (does NOT match OEM 1471 kPa = 213 psi -> medium confidence). No page after 2005.",
+   "nature": "aftermarket-spec",
+   "url": "https://www.teknikmotorsport.com/bike-suspension-parts/honda/xr650l-electric-start/1995/",
+   "local": "research/xr650l/raw/followup-teknikmotorsport/"
+  },
+  "ADV-MCCOYBOY": {
+   "title": "ADVrider thread 857578, MCCOYBOY 22 Jan 2013 (search extract; page behind bot-check, not archived): 1993-94 shock 14.5 in (368 mm), 1995-on 14.88 in (378 mm) eye-to-eye, 46 mm body",
+   "nature": "owner-measured",
+   "url": "https://www.advrider.com/f/threads/rear-shock-needed-for-a-xrl650-what-fits.857578/",
+   "local": "research/xr650l/OWNER-MEASUREMENTS.md (quote only)"
+  },
+  "BIA-1999": {
+   "title": "Back in Action Powersports used-part listing: 1999 XR650L shock 52410-MY6-771 \"measures 15 in from eye to eye\" (381 mm)",
+   "nature": "owner-measured",
+   "url": "https://backinactionpowersports.com/products/1999-honda-xr650l-rear-shock-damper-showa-52410-my6-771-coilover-coil-over",
+   "local": "research/xr650l/OWNER-MEASUREMENTS.md (quote only)"
+  },
+  "STEBBINS": {
+   "title": "thestebbins.com lowering-link blog: \"Stock link is 3 1/4 in\" (rounded; c-c not stated; no year)",
+   "nature": "owner-measured",
+   "url": "https://thestebbins.com/michael/which-is-the-best-lowering-link-for-xr650l/",
+   "local": "research/xr650l/raw/followup-thestebbins/"
+  },
+  "TWTEX": {
+   "title": "Two Wheeled Texans RSW triples thread post #6: stock XRL offset \"22mm from what I have read\" (hearsay)",
+   "nature": "owner-measured (downgraded: hearsay)",
+   "url": "https://www.twtex.com/forums/threads/rsw-xr650l-conversion-triples-complete.110554/",
+   "local": "research/xr650l/raw/followup-twtex-rsw-conversion-triples/"
+  },
+  "EBC-6010": {
+   "title": "EBC MD6010D fixed disc (brixiamoto listing): OD 256, ID 144.2, \"PCD 166 mm\", 4 x 10.5 holes, 4 mm; fits NX650 1988-2000, XL600V 1997-2000, XR L 650 1993-1996, XR600R 1985-87",
+   "nature": "aftermarket-spec",
+   "url": "https://www.brixiamoto.com (EBC MD6010D page)",
+   "local": "research/nx650/raw/followup-ebc-brixia/"
+  },
+  "MCN-ADV": {
+   "title": "MCN comparison chart relayed on ADVrider (\"Flagger, Mar 2008): XR peg-to-ground 16 in, seat 37.0 in (magazine figure)",
+   "nature": "owner-measured (magazine relay)",
+   "url": "https://www.advrider.com/f/threads/which-bike-has-more-room-between-pegs-and-seat.317741/",
+   "local": "research/xr650l/OWNER-MEASUREMENTS.md"
+  },
+  "HDR-SELLERS": {
+   "title": "Header size seller claims: Dirt Bike Africa \"standard header 27 mm inside diameter\"; torqueandthrottle \"approximately 29 mm\" (no method). No owner caliper.",
+   "nature": "aftermarket-spec",
+   "url": "https://dirtbikeafrica.com/product/header-pipe-for-1993-2019-honda-xr650l",
+   "local": "research/xr650l/OWNER-MEASUREMENTS.md"
+  },
+  "VALVE-AM2": {
+   "title": "Rams Head KPMI head kit 30-33490 (stock size: IN head 36.00, EX head 31.00) and Ferrea F0137 (36 mm stock-size intake, XR650L 1993-99) - links only, not archived",
+   "nature": "aftermarket-spec",
+   "local": "research/xr650l/OWNER-MEASUREMENTS.md"
+  },
+  "OM18-P81": {
+   "title": "OM18 p.81 \"Adjusting the Rear Suspension - Rebound Damping\" figure: adjuster at the LOWER end of the shock (below the spring, at the lower clevis)",
+   "nature": "oem-manual",
+   "local": "research/xr650l/raw/hondamotopub-om-2018/XR650L_31MGW660_0.pdf (pdf p.85)"
+  },
+  "SM93-12-6": {
+   "title": "SM93 p.12-6 \"Shock Absorber Removal/Installation\" figure (pages/sm1993-p-138.png): upper bolt in a bracket on the cross-member at the top of the rear frame uprights; shock link + shock arm directly under the bottom of the uprights; lower bolt reached after dropping the link (\"raise the swingarm slowly\")",
+   "nature": "oem-manual",
+   "local": "research/xr650l/pages/sm1993-p-138.png"
+  },
+  "KPMI": {
+   "title": "Kibblewhite 30-3003 / 30-3004 valves, 30-33490 head kit listings (unconfirmed)",
+   "nature": "aftermarket-spec"
+  },
+  "EBAY-RIM": {
+   "title": "Excel rim listings 21x1.60 / 18x2.15 (eBay category page only, low confidence)",
+   "nature": "aftermarket-spec"
+  },
+  "MTX": {
+   "title": "MTX rear disc listing (firestorm; 404 on re-fetch)",
+   "nature": "aftermarket-spec"
+  },
+  "ALLBALLS": {
+   "title": "All Balls 22-1021 / 28-1020 bearing kit listings",
+   "nature": "aftermarket-spec"
+  },
+  "HF113": {
+   "title": "HiFlo HF113 oil filter listing",
+   "nature": "aftermarket-spec"
+  },
+  "HOTCAMS": {
+   "title": "Hot Cams 1004-1 stage 1 listing (NOT stock)",
+   "nature": "aftermarket-spec"
+  },
+  "WISECO": {
+   "title": "Wiseco 4562M piston listings",
+   "nature": "aftermarket-spec"
+  },
+  "NGK": {
+   "title": "NGK designation system (not fetched)",
+   "nature": "aftermarket-spec"
+  },
+  "THIS": {
+   "title": "params-xr650l task 2026-12-16: computed or read here (formula/method in the record)",
+   "nature": "derived"
+  }
+ },
+ "keys": {
+  "vehicle.wheelbase": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#overall.wheelbase",
+    "service-data.json#general_dimensions[3]",
+    "service-data.json#general_dimensions[23]"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.length": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#overall.length_2018",
+    "service-data.json#general_dimensions[18]",
+    "service-data.json#general_dimensions[19]",
+    "dimensions.json#overall.length"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.width": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#overall.width",
+    "service-data.json#general_dimensions[21]"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.height": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#overall.height",
+    "service-data.json#general_dimensions[22]"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.ground_clearance": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#overall.ground_clearance",
+    "service-data.json#general_dimensions[24]"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.mass_curb": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#mass.curb",
+    "service-data.json#general_dimensions[30]"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.mass_dry": {
+   "assembly": "chassis",
+   "sources": [
+    "service-data.json#general_dimensions[29]",
+    "dimensions.json#mass.dry"
+   ],
+   "tag": "oem-manual"
+  },
+  "vehicle.com_height": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "chassis.caster_deg": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#chassis.caster_angle_2018",
+    "service-data.json#general_dimensions[25]",
+    "service-data.json#general_dimensions[27]"
+   ],
+   "tag": "oem-manual"
+  },
+  "chassis.trail": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#chassis.trail_2018",
+    "service-data.json#general_dimensions[26]",
+    "service-data.json#general_dimensions[28]"
+   ],
+   "tag": "oem-manual"
+  },
+  "chassis.tyre.front.od_used": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.tyre_front_od_model",
+    "dimensions.json#tyre.front.rim_diameter",
+    "dimensions.json#tyre.front.section_width_nominal",
+    "dimensions.json#tyre.front.overall_diameter_est"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.tyre.rear.od_used": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.tyre_rear_od_model",
+    "dimensions.json#tyre.rear.rim_diameter",
+    "dimensions.json#tyre.rear.section_width_nominal",
+    "dimensions.json#tyre.rear.overall_diameter_est"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.wheel.front.radius": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.tyre.front.od_used"
+   ]
+  },
+  "chassis.wheel.rear.radius": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.tyre.rear.od_used"
+   ]
+  },
+  "chassis.axle.rear": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.wheel.rear.radius"
+   ]
+  },
+  "chassis.axle.front": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "vehicle.wheelbase",
+    "chassis.wheel.front.radius"
+   ]
+  },
+  "chassis.contact.rear": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "chassis.axle.rear"
+   ]
+  },
+  "chassis.contact.front": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "vehicle.wheelbase"
+   ]
+  },
+  "chassis.steering_axis.ground_x": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.steering_axis_ground_x"
+   ],
+   "tag": "derived",
+   "inputs": [
+    "vehicle.wheelbase",
+    "chassis.trail"
+   ]
+  },
+  "chassis.steering_axis.dir": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "chassis.caster_deg"
+   ]
+  },
+  "chassis.fork_offset_total": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.fork_total_offset"
+   ],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.wheel.front.radius",
+    "chassis.caster_deg",
+    "chassis.trail"
+   ]
+  },
+  "chassis.clamp_offset": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.triple_clamp_offset_est",
+    "research/xr650l/raw/followup-twtex-rsw-conversion-triples"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.fork_axle_lead": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.fork_axle_lead_est"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.fork_spacing": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "chassis.top_clamp.top_y": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.top_clamp_top_est"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.lower_clamp.y": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.lower_clamp_est"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.head.top": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.steering_axis.ground_x",
+    "chassis.caster_deg",
+    "chassis.top_clamp.top_y"
+   ]
+  },
+  "chassis.head.bottom": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.steering_axis.ground_x",
+    "chassis.caster_deg",
+    "chassis.lower_clamp.y"
+   ]
+  },
+  "chassis.head_tube.length": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "chassis.head_tube.centre": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.steering_axis.ground_x",
+    "chassis.caster_deg"
+   ]
+  },
+  "chassis.fork_axis.ground_x": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.steering_axis.ground_x",
+    "chassis.clamp_offset",
+    "chassis.caster_deg"
+   ]
+  },
+  "chassis.fork.cap_top_r": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.fork_axis.ground_x",
+    "chassis.top_clamp.top_y",
+    "chassis.fork_spacing"
+   ]
+  },
+  "chassis.swingarm.pivot_x": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.swingarm_pivot_x"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.swingarm.pivot_y": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.swingarm_pivot_y"
+   ],
+   "tag": "estimated"
+  },
+  "chassis.swingarm.pivot": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.swingarm.pivot_x",
+    "chassis.swingarm.pivot_y"
+   ]
+  },
+  "chassis.swingarm.length": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.swingarm_length_est"
+   ],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.axle.rear"
+   ]
+  },
+  "chassis.swingarm.static_angle_deg": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.axle.rear"
+   ]
+  },
+  "shock.wheel_travel": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#rear_suspension[1]",
+    "dimensions.json#shock.travel"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.eye_to_eye": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "research/xr650l/raw/followup-teknikmotorsport",
+    "research/xr650l/OWNER-MEASUREMENTS.md"
+   ],
+   "tag": "owner-measured"
+  },
+  "shock.eye_to_eye_1993_94": {
+   "assembly": "shock_linkage",
+   "sources": [],
+   "tag": "owner-measured"
+  },
+  "shock.stroke": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "research/xr650l/raw/followup-teknikmotorsport"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "shock.shaft_od": {
+   "assembly": "shock_linkage",
+   "sources": [],
+   "tag": "aftermarket-spec"
+  },
+  "shock.body_id": {
+   "assembly": "shock_linkage",
+   "sources": [],
+   "tag": "aftermarket-spec"
+  },
+  "linkage.avg_ratio": {
+   "assembly": "shock_linkage",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "shock.wheel_travel",
+    "shock.stroke"
+   ]
+  },
+  "linkage.link_cc_est": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "research/xr650l/raw/followup-thestebbins"
+   ],
+   "tag": "estimated"
+  },
+  "shock.static_compression_est": {
+   "assembly": "shock_linkage",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "chassis.shock.length_free": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "owner-measured",
+   "inputs": [
+    "shock.eye_to_eye"
+   ]
+  },
+  "chassis.shock.length_static": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "shock.eye_to_eye",
+    "shock.static_compression_est"
+   ]
+  },
+  "chassis.shock.eye_lower": {
+   "assembly": "chassis",
+   "sources": [
+    "research/xr650l/pages/sm1993-p-138.png"
+   ],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.axle.rear",
+    "chassis.shock.length_static",
+    "frame.rear_upright.top"
+   ]
+  },
+  "chassis.shock.eye_upper": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.shock.eye_lower",
+    "chassis.shock.length_static",
+    "frame.rear_upright.top"
+   ]
+  },
+  "chassis.shock.eye_to_eye": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.shock.eye_upper",
+    "chassis.shock.eye_lower"
+   ]
+  },
+  "engine.crank_centre": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.crank_centre_est"
+   ],
+   "tag": "estimated"
+  },
+  "engine.mainshaft_centre": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "drive.countershaft_to_axle": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.countershaft_to_axle"
+   ],
+   "tag": "derived"
+  },
+  "drive.countershaft.y": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "drive.chain.line_z": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "drive.countershaft": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "drive.countershaft_to_axle",
+    "drive.countershaft.y",
+    "chassis.wheel.rear.radius",
+    "drive.chain.line_z"
+   ]
+  },
+  "rider.seat_height": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#chassis.seat_height_2024",
+    "service-data.json#general_dimensions[33]",
+    "service-data.json#general_dimensions[34]",
+    "dimensions.json#overall.seat_height"
+   ],
+   "tag": "oem-brochure"
+  },
+  "rider.seat_profile": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.seat_profile_est"
+   ],
+   "tag": "estimated"
+  },
+  "rider.seat_low_point": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "rider.seat_profile",
+    "rider.seat_height"
+   ]
+  },
+  "rider.footpeg_height": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#overall.footpeg_height",
+    "service-data.json#general_dimensions[5]"
+   ],
+   "tag": "oem-manual"
+  },
+  "rider.footpeg_x": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.footpeg_x_est"
+   ],
+   "tag": "estimated"
+  },
+  "rider.footpeg_z": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "rider.footpeg": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "rider.footpeg_x",
+    "rider.footpeg_height",
+    "rider.footpeg_z"
+   ]
+  },
+  "rider.grip_xy": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.grip_end_est"
+   ],
+   "tag": "estimated"
+  },
+  "rider.grip": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "rider.grip_xy",
+    "vehicle.width"
+   ]
+  },
+  "rider.handlebar_clamp": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "lamp.headlight": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "lamp.tail": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.rear_end_x"
+   ],
+   "tag": "estimated"
+  },
+  "exhaust.muffler_est": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.muffler_est"
+   ],
+   "tag": "estimated"
+  },
+  "exhaust.outlet": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.muffler_est"
+   ],
+   "tag": "estimated"
+  },
+  "tank.filler_cap": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.tank_envelope_est"
+   ],
+   "tag": "estimated"
+  },
+  "vehicle.front_end_x": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "vehicle.wheelbase",
+    "chassis.wheel.front.radius"
+   ]
+  },
+  "vehicle.rear_end_x": {
+   "assembly": "chassis",
+   "sources": [
+    "dimensions.json#geometry.rear_end_x"
+   ],
+   "tag": "estimated",
+   "inputs": [
+    "vehicle.front_end_x",
+    "vehicle.length"
+   ]
+  },
+  "layout.side.chain": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "oem-manual"
+  },
+  "layout.side.disc_front": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "aftermarket-spec"
+  },
+  "layout.side.disc_rear": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "oem-manual"
+  },
+  "layout.side.exhaust": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "oem-manual"
+  },
+  "layout.side.brake_pedal": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "oem-manual"
+  },
+  "layout.side.shift_pedal": {
+   "assembly": "chassis",
+   "sources": [
+    "service-data.json#transmission[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "layout.side.side_stand": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "oem-manual"
+  },
+  "layout.side.alternator": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "oem-manual"
+  },
+  "layout.side.clutch": {
+   "assembly": "chassis",
+   "sources": [],
+   "tag": "oem-manual"
+  },
+  "wheel.front.tyre.size": {
+   "assembly": "front_wheel",
+   "sources": [
+    "service-data.json#wheels_tires[0]",
+    "dimensions.json#tyre.front.size",
+    "dimensions.json#partsbook.F10.44711-MY6-673"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.tyre.od": {
+   "assembly": "front_wheel",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.tyre.front.od_used"
+   ]
+  },
+  "wheel.front.tyre.section_width": {
+   "assembly": "front_wheel",
+   "sources": [
+    "dimensions.json#tyre.front.section_width_nominal"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.rim.bead_seat_dia": {
+   "assembly": "front_wheel",
+   "sources": [
+    "dimensions.json#tyre.front.rim_diameter"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.rim.width": {
+   "assembly": "front_wheel",
+   "sources": [
+    "dimensions.json#wheel.front.rim_width",
+    "dimensions.json#wheel.front.rim_size",
+    "service-data.json#wheels_tires[15]"
+   ],
+   "tag": "estimated"
+  },
+  "wheel.front.spokes": {
+   "assembly": "front_wheel",
+   "sources": [
+    "dimensions.json#wheel.front.spokes",
+    "service-data.json#wheels_tires[12]"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.hub_to_rim_offset": {
+   "assembly": "front_wheel",
+   "sources": [
+    "dimensions.json#wheel.front.hub_to_rim",
+    "service-data.json#wheels_tires[6]"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.bearing": {
+   "assembly": "front_wheel",
+   "sources": [
+    "service-data.json#wheels_tires[10]"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.bearing.dims": {
+   "assembly": "front_wheel",
+   "sources": [
+    "service-data.json#wheels_tires[10]"
+   ],
+   "tag": "derived"
+  },
+  "wheel.front.bearing.qty": {
+   "assembly": "front_wheel",
+   "sources": [
+    "service-data.json#wheels_tires[10]"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.axle.thread": {
+   "assembly": "front_wheel",
+   "sources": [
+    "dimensions.json#wheel.front.axle_thread",
+    "service-data.json#wheels_tires[17]"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.axle.body_dia": {
+   "assembly": "front_wheel",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "wheel.front.bearing.dims"
+   ]
+  },
+  "wheel.front.axle.torque": {
+   "assembly": "front_wheel",
+   "sources": [
+    "service-data.json#torque_values[66]"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.dust_seal_a": {
+   "assembly": "front_wheel",
+   "sources": [
+    "dimensions.json#partsbook.F10.91258-410-013"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.dust_seal_b": {
+   "assembly": "front_wheel",
+   "sources": [
+    "dimensions.json#partsbook.F10.91259-KS6-831"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.front.tyre.pressure": {
+   "assembly": "front_wheel",
+   "sources": [
+    "service-data.json#wheels_tires[2]"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.tyre.models": {
+   "assembly": "front_wheel",
+   "sources": [
+    "dimensions.json#tyre.models"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rim.runout_limit": {
+   "assembly": "front_wheel",
+   "sources": [
+    "service-data.json#wheels_tires[5]"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.tyre.size": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "service-data.json#wheels_tires[1]",
+    "dimensions.json#tyre.rear.size"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.tyre.od": {
+   "assembly": "rear_wheel",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.tyre.rear.od_used"
+   ]
+  },
+  "wheel.rear.tyre.section_width": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "dimensions.json#tyre.rear.section_width_nominal"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.rim.bead_seat_dia": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "dimensions.json#tyre.rear.rim_diameter"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.rim.width": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "dimensions.json#wheel.rear.rim_width",
+    "dimensions.json#wheel.rear.rim_size",
+    "service-data.json#wheels_tires[16]"
+   ],
+   "tag": "estimated"
+  },
+  "wheel.rear.spokes": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "dimensions.json#wheel.rear.spokes",
+    "service-data.json#wheels_tires[13]"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.hub_to_rim_offset": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "dimensions.json#wheel.rear.hub_to_rim",
+    "service-data.json#wheels_tires[7]"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.bearing_r": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "dimensions.json#partsbook.F13.96140-62030-10"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.bearing_l": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "dimensions.json#partsbook.F13.96140-63030-10"
+   ],
+   "tag": "derived"
+  },
+  "wheel.rear.axle.thread": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "dimensions.json#wheel.rear.axle_thread",
+    "dimensions.json#partsbook.F13.90305-GW2-711"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.axle.body_dia": {
+   "assembly": "rear_wheel",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "wheel.rear.bearing_r"
+   ]
+  },
+  "wheel.rear.axle.torque": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "service-data.json#torque_values[68]"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.oil_seal": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "dimensions.json#partsbook.F13.91216-729-921",
+    "dimensions.json#partsbook.F13.91252-428-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.sprocket_fixing": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "service-data.json#wheels_tires[14]",
+    "dimensions.json#wheel.rear.sprocket_bolts"
+   ],
+   "tag": "oem-manual"
+  },
+  "wheel.rear.sprocket_nut.torque": {
+   "assembly": "rear_wheel",
+   "sources": [
+    "service-data.json#torque_values[69]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.disc.od": {
+   "assembly": "brakes",
+   "sources": [
+    "dimensions.json#brake.front.disc_od",
+    "service-data.json#brakes[1]"
+   ],
+   "tag": "oem-brochure"
+  },
+  "brake.front.disc.id": {
+   "assembly": "brakes",
+   "sources": [
+    "dimensions.json#brake.front.disc_id"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.front.disc.thk": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[3]",
+    "dimensions.json#brake.front.disc_thickness"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.disc.bolts": {
+   "assembly": "brakes",
+   "sources": [
+    "dimensions.json#brake.front.disc_holes",
+    "dimensions.json#partsbook.F10.90105-ML0-730"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.front.disc.bolt_pcd": {
+   "assembly": "brakes",
+   "sources": [
+    "dimensions.json#brake.front.disc_hole_spacing",
+    "research/nx650/raw/followup-ebc-brixia"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.front.disc.bolt_hole_dia": {
+   "assembly": "brakes",
+   "sources": [
+    "dimensions.json#brake.front.disc_hole_dia"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "brake.front.disc.runout_limit": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[4]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.disc_bolt.torque": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#torque_values[86]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.caliper.bore": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[7]",
+    "dimensions.json#brake.front.caliper_bore"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.caliper.piston_od": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[8]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.caliper.pistons": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.caliper.side": {
+   "assembly": "brakes",
+   "sources": [],
+   "tag": "aftermarket-spec"
+  },
+  "brake.front.caliper.bracket_bolt_a": {
+   "assembly": "brakes",
+   "sources": [
+    "dimensions.json#partsbook.F09.90131-MY6-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.caliper.bracket_bolt_b": {
+   "assembly": "brakes",
+   "sources": [
+    "dimensions.json#partsbook.F09.90132-MY6-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.caliper.bracket_bolt.torque": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#torque_values[78]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.master.bore": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[5]",
+    "dimensions.json#brake.front.master_bore"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.front.master.piston_od": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[6]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.disc.od": {
+   "assembly": "brakes",
+   "sources": [
+    "dimensions.json#brake.rear.disc_od",
+    "service-data.json#brakes[2]"
+   ],
+   "tag": "oem-brochure"
+  },
+  "brake.rear.disc.id": {
+   "assembly": "brakes",
+   "sources": [
+    "dimensions.json#brake.rear.disc_id"
+   ],
+   "tag": "estimated"
+  },
+  "brake.rear.disc.thk": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[9]",
+    "dimensions.json#brake.rear.disc_thickness"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.disc.bolts": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#torque_values[87]",
+    "dimensions.json#partsbook.F13.90105-MK5-010"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.disc.bolt_pcd": {
+   "assembly": "brakes",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "brake.rear.disc.id",
+    "brake.front.disc.bolt_hole_dia"
+   ]
+  },
+  "brake.rear.disc_bolt.torque": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#torque_values[87]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.disc.runout_limit": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[10]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.caliper.bore": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[13]",
+    "dimensions.json#brake.rear.caliper_bore"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.caliper.piston_od": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[14]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.caliper.pistons": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.caliper.angle_deg": {
+   "assembly": "brakes",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "brake.rear.master.bore": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[11]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.master.piston_od": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[12]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.master.pushrod_length": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[16]"
+   ],
+   "tag": "oem-manual"
+  },
+  "brake.rear.master.centre": {
+   "assembly": "brakes",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "brake.rear.reservoir": {
+   "assembly": "brakes",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "brake.fluid": {
+   "assembly": "brakes",
+   "sources": [
+    "service-data.json#brakes[15]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.tube_od": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#front_suspension[1]",
+    "dimensions.json#fork.inner_tube_od"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.slider_od": {
+   "assembly": "fork",
+   "sources": [
+    "dimensions.json#geometry.fork_slider_od_est"
+   ],
+   "tag": "estimated"
+  },
+  "fork.travel": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#front_suspension[2]",
+    "dimensions.json#fork.travel"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.spring.free_length": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#front_suspension[3]",
+    "dimensions.json#fork.spring_free_length"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.oil_level": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#front_suspension[7]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.oil_capacity": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#front_suspension[8]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.air_pressure": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#front_suspension[9]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.cap.thread": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#front_suspension[12]",
+    "dimensions.json#fork.cap_thread"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.bottom_bolt.thread": {
+   "assembly": "fork",
+   "sources": [
+    "dimensions.json#fork.bottom_bolt_thread"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.damper_locknut.thread": {
+   "assembly": "fork",
+   "sources": [
+    "dimensions.json#fork.damper_locknut_thread"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.seal.size": {
+   "assembly": "fork",
+   "sources": [
+    "dimensions.json#fork.oil_seal_size"
+   ],
+   "tag": "derived"
+  },
+  "fork.cap.oring": {
+   "assembly": "fork",
+   "sources": [
+    "dimensions.json#fork.oring_cap"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.cap.torque": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#torque_values[63]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.bottom_bolt.torque": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#torque_values[62]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.bottom_piece_retainer.thread": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#torque_values[65]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.axle_holder_nut.torque": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#torque_values[67]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fork.length": {
+   "assembly": "fork",
+   "sources": [
+    "dimensions.json#geometry.fork_length_est"
+   ],
+   "tag": "estimated"
+  },
+  "fork.slider.bottom_y": {
+   "assembly": "fork",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "fork.slider.top_y": {
+   "assembly": "fork",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "fork.type": {
+   "assembly": "fork",
+   "sources": [
+    "service-data.json#front_suspension[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.stem_nut.thread": {
+   "assembly": "triple_clamp",
+   "sources": [
+    "service-data.json#front_suspension[13]",
+    "dimensions.json#steering.stem_nut_thread"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.stem_nut.torque": {
+   "assembly": "triple_clamp",
+   "sources": [
+    "service-data.json#torque_values[58]"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.adjust_nut.thread": {
+   "assembly": "triple_clamp",
+   "sources": [
+    "service-data.json#front_suspension[14]",
+    "dimensions.json#steering.adjust_nut_thread"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.bearing.type": {
+   "assembly": "triple_clamp",
+   "sources": [
+    "service-data.json#front_suspension[11]",
+    "dimensions.json#steering.bearing_type"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.bearing.preload": {
+   "assembly": "triple_clamp",
+   "sources": [
+    "service-data.json#front_suspension[10]"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.top_pinch.torque": {
+   "assembly": "triple_clamp",
+   "sources": [
+    "service-data.json#torque_values[60]"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.bottom_pinch.torque": {
+   "assembly": "triple_clamp",
+   "sources": [
+    "service-data.json#torque_values[61]"
+   ],
+   "tag": "oem-manual"
+  },
+  "handlebar.dia": {
+   "assembly": "triple_clamp",
+   "sources": [
+    "dimensions.json#geometry.handlebar_dia"
+   ],
+   "tag": "derived"
+  },
+  "handlebar.holder_bolt.torque": {
+   "assembly": "triple_clamp",
+   "sources": [
+    "service-data.json#torque_values[57]"
+   ],
+   "tag": "oem-manual"
+  },
+  "handlebar.holder_bolt": {
+   "assembly": "triple_clamp",
+   "sources": [
+    "dimensions.json#partsbook.F05.90103-MM0-620"
+   ],
+   "tag": "oem-manual"
+  },
+  "steering.bottom_bridge_bolt": {
+   "assembly": "triple_clamp",
+   "sources": [
+    "dimensions.json#partsbook.F06.90107-KF0-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.pivot_bolt.dia": {
+   "assembly": "swingarm",
+   "sources": [
+    "dimensions.json#geometry.swingarm_pivot_bolt_dia",
+    "service-data.json#rear_suspension[8]",
+    "dimensions.json#partsbook.F22.90305-GE8-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.pivot_thread_printed": {
+   "assembly": "swingarm",
+   "sources": [
+    "dimensions.json#swingarm.pivot_thread"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.pivot_nut.torque": {
+   "assembly": "swingarm",
+   "sources": [
+    "service-data.json#torque_values[71]"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.pivot.bearings": {
+   "assembly": "swingarm",
+   "sources": [
+    "service-data.json#rear_suspension[10]"
+   ],
+   "tag": "oem-manual"
+  },
+  "swingarm.bearing_kit": {
+   "assembly": "swingarm",
+   "sources": [
+    "dimensions.json#swingarm.bearing_kit"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "swingarm.chain_adjuster": {
+   "assembly": "swingarm",
+   "sources": [],
+   "tag": "oem-manual"
+  },
+  "shock.spring.free_length": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#rear_suspension[2]",
+    "dimensions.json#shock.spring_free_length"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.spring.installed_length": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#rear_suspension[3]",
+    "dimensions.json#shock.spring_installed_length"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.spring.installed_range": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#rear_suspension[4]"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.gas_pressure": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#rear_suspension[5]"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.damper_rod_force_10mm": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#rear_suspension[6]"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.adjuster_locknut.thread": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#rear_suspension[7]",
+    "dimensions.json#shock.adjuster_locknut_thread"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.upper_bolt.torque": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#torque_values[72]"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.lower_bolt.torque": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#torque_values[73]"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.shock_arm_swingarm_bolt.torque": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#torque_values[75]"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.link_frame_bolt.torque": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#torque_values[76]"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.link_arm_bolt.torque": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#torque_values[77]"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.bolt_10x45": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "dimensions.json#partsbook.F23.90103-KE8-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.bolt_10x65": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "dimensions.json#partsbook.F23.90151-MG3-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.bolt_10x77": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "dimensions.json#partsbook.F23.90129-KF0-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.nut_12": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "dimensions.json#partsbook.F23.90306-KF0-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "linkage.bearings": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#rear_suspension[11]"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.type": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "service-data.json#rear_suspension[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "shock.rebound_adjuster_marker": {
+   "assembly": "shock_linkage",
+   "sources": [
+    "research/xr650l/pages/sm1993-p-138.png"
+   ],
+   "tag": "estimated"
+  },
+  "frame.type": {
+   "assembly": "frame",
+   "sources": [
+    "service-data.json#general_dimensions[15]"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.oil_tank": {
+   "assembly": "frame",
+   "sources": [
+    "service-data.json#lubrication[4]"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.oil_drain_plug": {
+   "assembly": "frame",
+   "sources": [
+    "service-data.json#torque_values[13]"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.oil_strainer_nut.thread": {
+   "assembly": "frame",
+   "sources": [
+    "service-data.json#lubrication[9]"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.engine_hanger_8.torque": {
+   "assembly": "frame",
+   "sources": [
+    "service-data.json#torque_values[54]"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.engine_hanger_10.torque": {
+   "assembly": "frame",
+   "sources": [
+    "service-data.json#torque_values[55]"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.engine_bolt_10x115": {
+   "assembly": "frame",
+   "sources": [
+    "dimensions.json#partsbook.F29.90057-671-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.engine_bolt_8x82": {
+   "assembly": "frame",
+   "sources": [
+    "dimensions.json#partsbook.F29.90112-KN5-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.engine_bolt_8x65": {
+   "assembly": "frame",
+   "sources": [
+    "dimensions.json#partsbook.F29.96400-08065-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.plate_bolt_8x18": {
+   "assembly": "frame",
+   "sources": [
+    "dimensions.json#partsbook.F29.96300-08018-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.engine_bolt_90116": {
+   "assembly": "frame",
+   "sources": [
+    "dimensions.json#partsbook.F29.90116-MN1-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.engine_bolt_90117": {
+   "assembly": "frame",
+   "sources": [
+    "dimensions.json#partsbook.F29.90117-MN1-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "frame.engine_bolt_10x65": {
+   "assembly": "frame",
+   "sources": [],
+   "tag": "derived"
+  },
+  "frame.engine_bolt_10x75": {
+   "assembly": "frame",
+   "sources": [],
+   "tag": "derived"
+  },
+  "frame.engine_plates": {
+   "assembly": "frame",
+   "sources": [],
+   "tag": "oem-manual"
+  },
+  "frame.skid_pipe": {
+   "assembly": "frame",
+   "sources": [],
+   "tag": "oem-manual"
+  },
+  "frame.head_tube.axis": {
+   "assembly": "frame",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "chassis.head.bottom",
+    "chassis.head.top"
+   ]
+  },
+  "frame.rear_upright.top": {
+   "assembly": "frame",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "engine.cyl_tilt_deg": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "dimensions.json#engine.cylinder_incline",
+    "service-data.json#general_dimensions[16]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cylinder_axis": {
+   "assembly": "engine_exterior",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.cyl_tilt_deg"
+   ]
+  },
+  "engine.envelope_side": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "dimensions.json#geometry.engine_envelope_est"
+   ],
+   "tag": "estimated"
+  },
+  "engine.head_top_along_axis": {
+   "assembly": "engine_exterior",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "engine.clutch_cover.radius": {
+   "assembly": "engine_exterior",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "engine.oil_filter_cover.centre": {
+   "assembly": "engine_exterior",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "engine.oil_filter_cover.radius": {
+   "assembly": "engine_exterior",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "engine.skid_plate.bottom_y": {
+   "assembly": "engine_exterior",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "vehicle.ground_clearance"
+   ]
+  },
+  "engine.mass_dry": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "service-data.json#general_dimensions[17]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.spark_plug.thread": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "dimensions.json#engine.spark_plug.thread"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.head_bolt.torque": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "service-data.json#torque_values[27]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.head_bolt_9x83": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "dimensions.json#partsbook.E02.90081-MN9-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.head_bolt_9x110": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "dimensions.json#partsbook.E02.90082-MN9-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cylinder_bolt.torque": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "service-data.json#torque_values[29]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cylinder_bolt_10x66": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "dimensions.json#partsbook.E05.90085-MG3-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.crankcase_bolt.torque": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "service-data.json#torque_values[37]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.oil_outlet_pipe.thread": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "service-data.json#torque_values[15]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.oil_outlet_hose.thread": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "service-data.json#torque_values[16]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.oil_inlet_hose.thread": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "service-data.json#torque_values[17]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.crankcase_drain.thread": {
+   "assembly": "engine_exterior",
+   "sources": [
+    "service-data.json#torque_values[11]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.bore": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.bore",
+    "service-data.json#cylinder_piston[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.stroke": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.stroke",
+    "service-data.json#cylinder_piston[0]",
+    "research/xr650r/raw/followup-mpsracing-wiseco-2003-catalog",
+    "research/xr650r/raw/followup-woessner-powersports-catalogue-2022"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.displacement": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.displacement",
+    "dimensions.json#engine.displacement_check"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.compression_ratio": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.compression_ratio"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cylinder.id": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_piston[3]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.piston.od": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_piston[8]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.piston.pin_bore": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_piston[10]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.piston.pin_od": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_piston[12]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.piston.pin_length": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.piston.wiseco_pin"
+   ],
+   "tag": "estimated"
+  },
+  "engine.conrod.small_end_id": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#crankshaft_conrod[1]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.rod_cc": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.conrod.c2c",
+    "research/xr650l/raw/followup-prox-wayback-rodkit-031660",
+    "research/xr650l/raw/followup-partseurope-prox-031660"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.conrod.eye_width": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.conrod.end_width",
+    "research/xr650l/raw/followup-prox-wayback-rodkit-031660",
+    "research/xr650l/raw/followup-partseurope-prox-031660"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.conrod.small_end_bore_am": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.conrod.small_end_bore",
+    "research/xr650l/raw/followup-prox-wayback-rodkit-031660"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.conrod.big_end_bore": {
+   "assembly": "engine_internals",
+   "sources": [
+    "research/xr650l/raw/followup-prox-wayback-rodkit-031660",
+    "research/xr650l/raw/followup-partseurope-prox-031660"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.conrod.length_overall": {
+   "assembly": "engine_internals",
+   "sources": [
+    "research/xr650l/raw/followup-prox-wayback-rodkit-031660"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.conrod.shaft_length": {
+   "assembly": "engine_internals",
+   "sources": [
+    "research/xr650l/raw/followup-prox-wayback-rodkit-031660"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.crank.crankpin": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.crank.crankpin"
+   ],
+   "tag": "estimated"
+  },
+  "engine.piston.compression_height": {
+   "assembly": "engine_internals",
+   "sources": [
+    "research/xr650r/raw/followup-woessner-powersports-catalogue-2022"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "engine.crank.throw": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.crank.crankpin_throw"
+   ],
+   "tag": "derived"
+  },
+  "engine.pin_height_tdc": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.crank.piston_deck_height_est"
+   ],
+   "tag": "derived",
+   "inputs": [
+    "engine.rod_cc",
+    "engine.stroke"
+   ]
+  },
+  "engine.piston.crown_height_tdc": {
+   "assembly": "engine_internals",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.pin_height_tdc",
+    "engine.piston.compression_height"
+   ]
+  },
+  "engine.deck_along_axis": {
+   "assembly": "engine_exterior",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "engine.piston.crown_height_tdc"
+   ]
+  },
+  "engine.conrod.big_end_side_clearance": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#crankshaft_conrod[2]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.conrod.big_end_radial_clearance": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#crankshaft_conrod[3]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.crank.type": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#crankshaft_conrod[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.crank.main_bearings": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#crankshaft_conrod[6]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.balancer": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#crankshaft_conrod[5]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.in.head_dia": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.valve.in_head_dia",
+    "service-data.json#cylinder_head_valves[30]",
+    "dimensions.json#engine.valve.seat_cutter_in"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.ex.head_dia": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.valve.ex_head_dia",
+    "service-data.json#cylinder_head_valves[31]",
+    "dimensions.json#engine.valve.seat_cutter_ex"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.in.stem_od": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[11]",
+    "dimensions.json#engine.valve.stem_od_in"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.ex.stem_od": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[12]",
+    "dimensions.json#engine.valve.stem_od_ex"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.guide_id": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[13]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.guide_od": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[34]"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.in.length": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.valve.in_overall_length"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.ex.length": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.valve.ex_overall_length"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.in.tulip_deg": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.valve.in_tulip"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.ex.tulip_deg": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.valve.ex_tulip"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.seat_width": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[17]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.spring_outer.free_length": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[18]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.spring_inner.free_length": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[19]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.spring.installed_height": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[35]"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.in.clearance": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[4]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valve.ex.clearance": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[5]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valves.qty": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[29]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.valvetrain": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cam.lobe_in": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[7]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cam.lobe_ex": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[8]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cam.bearings": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[10]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cam.bearing_a": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#partsbook.2009.91002-MN1-671"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.cam.bearing_b": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#partsbook.2009.91003-KF0-008"
+   ],
+   "tag": "derived"
+  },
+  "engine.rocker.arm_id": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[20]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.rocker.shaft_od": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[23]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.rocker.sub_arm_id_in": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[21]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.rocker.sub_arm_id_ex": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[22]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.rocker.sub_shaft_od_in": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[24]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.rocker.sub_shaft_od_ex": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[25]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.rocker.arms": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#cylinder_head_valves[28]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.timing.ivo_btdc": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.valve_timing.intake_opens_BTDC"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.timing.ivc_abdc": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.valve_timing.intake_closes_ABDC"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.timing.evo_bbdc": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.valve_timing.exhaust_opens_BBDC"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.timing.evc_atdc": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.valve_timing.exhaust_closes_ATDC"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.timing.ivo": {
+   "assembly": "engine_internals",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.timing.ivo_btdc"
+   ]
+  },
+  "engine.timing.ivc": {
+   "assembly": "engine_internals",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.timing.ivc_abdc"
+   ]
+  },
+  "engine.timing.evo": {
+   "assembly": "engine_internals",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.timing.evo_bbdc"
+   ]
+  },
+  "engine.timing.evc": {
+   "assembly": "engine_internals",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.timing.evc_atdc"
+   ]
+  },
+  "engine.valve.in.lift": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.camshaft.aftermarket_stage1_lift"
+   ],
+   "tag": "estimated"
+  },
+  "engine.valve.ex.lift": {
+   "assembly": "engine_internals",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "engine.ignition.timing": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#electrical[8]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.idle_rpm": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.idle_speed"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear.primary.drive": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.primary_drive"
+   ],
+   "tag": "derived"
+  },
+  "engine.gear.primary.driven": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.primary_driven"
+   ],
+   "tag": "derived"
+  },
+  "engine.gear.m1": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.m1"
+   ],
+   "tag": "derived"
+  },
+  "engine.gear.c1": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.c1"
+   ],
+   "tag": "derived"
+  },
+  "engine.ratio.gear1": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#drivetrain.ratio.gear1",
+    "service-data.json#transmission[1]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear.m2": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.m2"
+   ],
+   "tag": "derived"
+  },
+  "engine.gear.c2": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.c2"
+   ],
+   "tag": "derived"
+  },
+  "engine.ratio.gear2": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#drivetrain.ratio.gear2",
+    "service-data.json#transmission[2]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear.m3": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.m3"
+   ],
+   "tag": "derived"
+  },
+  "engine.gear.c3": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.c3"
+   ],
+   "tag": "derived"
+  },
+  "engine.ratio.gear3": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#drivetrain.ratio.gear3",
+    "service-data.json#transmission[3]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear.m4": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.m4"
+   ],
+   "tag": "derived"
+  },
+  "engine.gear.c4": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.c4"
+   ],
+   "tag": "derived"
+  },
+  "engine.ratio.gear4": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#drivetrain.ratio.gear4",
+    "service-data.json#transmission[4]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gear.m5": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.m5"
+   ],
+   "tag": "derived"
+  },
+  "engine.gear.c5": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.gear_teeth.c5"
+   ],
+   "tag": "derived"
+  },
+  "engine.ratio.gear5": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#drivetrain.ratio.gear5",
+    "service-data.json#transmission[5]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.ratio.primary": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#drivetrain.ratio.primary",
+    "service-data.json#clutch[12]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.ratio.gear1.check": {
+   "assembly": "engine_internals",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.gear.m1",
+    "engine.gear.c1"
+   ]
+  },
+  "engine.ratio.gear2.check": {
+   "assembly": "engine_internals",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.gear.m2",
+    "engine.gear.c2"
+   ]
+  },
+  "engine.ratio.gear3.check": {
+   "assembly": "engine_internals",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.gear.m3",
+    "engine.gear.c3"
+   ]
+  },
+  "engine.ratio.gear4.check": {
+   "assembly": "engine_internals",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.gear.m4",
+    "engine.gear.c4"
+   ]
+  },
+  "engine.ratio.gear5.check": {
+   "assembly": "engine_internals",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.gear.m5",
+    "engine.gear.c5"
+   ]
+  },
+  "engine.gearbox.type": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#transmission[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gearbox.m4_gear_id": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#transmission[8]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gearbox.mainshaft_od_m4": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#transmission[25]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gearbox.countershaft_od_c1": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#transmission[26]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gearbox.countershaft_od_c2": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#transmission[27]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.gearbox.countershaft_od_c3": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#transmission[28]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.shift_fork.claw_thickness": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#transmission[31]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.shift_fork.id": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#transmission[32]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.shift_fork.shaft_od": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#transmission[34]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.type": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#clutch[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.friction_discs": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#clutch[9]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.steel_plates": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#clutch[10]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.springs": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#clutch[11]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.disc_thickness": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#clutch[7]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.spring.free_length": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#clutch[6]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.outer_id": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#clutch[2]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.outer_guide_od": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#clutch[3]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.clutch.mainshaft_od": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#clutch[5]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.oil_pump.type": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#lubrication[5]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.oil.capacity_total": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#lubrication[1]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.starter.type": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#starter[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.starter.driven_gear_od": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#starter[1]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.starter.clutch_outer_id": {
+   "assembly": "engine_internals",
+   "sources": [
+    "service-data.json#starter[2]"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.starter.needle_bearing": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#partsbook.2018.91061-MN9-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.alternator.output": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.alternator.output"
+   ],
+   "tag": "oem-manual"
+  },
+  "engine.oil_filter.od": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.oil_filter.od"
+   ],
+   "tag": "estimated"
+  },
+  "engine.oil_filter.height": {
+   "assembly": "engine_internals",
+   "sources": [
+    "dimensions.json#engine.oil_filter.height"
+   ],
+   "tag": "estimated"
+  },
+  "drive.sprocket.front.teeth": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.front.teeth",
+    "service-data.json#transmission[35]"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.sprocket.rear.teeth": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.rear.teeth",
+    "service-data.json#transmission[35]"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.chain.pitch": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#chain.pitch"
+   ],
+   "tag": "derived"
+  },
+  "drive.chain.links": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#chain.links",
+    "dimensions.json#chain.size",
+    "service-data.json#wheels_tires[9]"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.chain.size": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#chain.size"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.chain.inner_width": {
+   "assembly": "drivetrain",
+   "sources": [],
+   "tag": "derived"
+  },
+  "drive.chain.roller_dia": {
+   "assembly": "drivetrain",
+   "sources": [],
+   "tag": "derived"
+  },
+  "drive.chain.slack": {
+   "assembly": "drivetrain",
+   "sources": [
+    "service-data.json#wheels_tires[8]"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.sprocket.front.pitch_dia": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.front.pitch_diameter"
+   ],
+   "tag": "derived"
+  },
+  "drive.sprocket.rear.pitch_dia": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.rear.pitch_diameter"
+   ],
+   "tag": "derived"
+  },
+  "drive.sprocket.front.pitch_dia.check": {
+   "assembly": "drivetrain",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "drive.chain.pitch",
+    "drive.sprocket.front.teeth"
+   ]
+  },
+  "drive.sprocket.rear.pitch_dia.check": {
+   "assembly": "drivetrain",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "drive.chain.pitch",
+    "drive.sprocket.rear.teeth"
+   ]
+  },
+  "drive.sprocket.rear.bolt_pcd": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.rear.pcd"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.sprocket.rear.centre_bore": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.rear.centre_bore"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.sprocket.rear.bolt_hole_dia": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.rear.bolt_hole"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.sprocket.front.spline_major": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.front.spline_major"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.sprocket.front.spline_minor": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.front.spline_minor"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.sprocket.front.spline_count": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.front.spline_count"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.sprocket.front.boss_dia": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.front.hub_dia"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.sprocket.front.boss_width": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#sprocket.front.width"
+   ],
+   "tag": "aftermarket-spec"
+  },
+  "drive.countershaft.seal": {
+   "assembly": "drivetrain",
+   "sources": [
+    "service-data.json#transmission[36]"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.ratio.final": {
+   "assembly": "drivetrain",
+   "sources": [
+    "dimensions.json#drivetrain.ratio.final",
+    "service-data.json#transmission[6]"
+   ],
+   "tag": "oem-manual"
+  },
+  "drive.chain.links.check": {
+   "assembly": "drivetrain",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "drive.countershaft_to_axle",
+    "drive.chain.pitch",
+    "drive.sprocket.front.teeth",
+    "drive.sprocket.rear.teeth"
+   ]
+  },
+  "drive.overall_ratio.gear1": {
+   "assembly": "drivetrain",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.ratio.primary",
+    "engine.ratio.gear1",
+    "drive.ratio.final"
+   ]
+  },
+  "drive.overall_ratio.gear2": {
+   "assembly": "drivetrain",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.ratio.primary",
+    "engine.ratio.gear2",
+    "drive.ratio.final"
+   ]
+  },
+  "drive.overall_ratio.gear3": {
+   "assembly": "drivetrain",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.ratio.primary",
+    "engine.ratio.gear3",
+    "drive.ratio.final"
+   ]
+  },
+  "drive.overall_ratio.gear4": {
+   "assembly": "drivetrain",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.ratio.primary",
+    "engine.ratio.gear4",
+    "drive.ratio.final"
+   ]
+  },
+  "drive.overall_ratio.gear5": {
+   "assembly": "drivetrain",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "engine.ratio.primary",
+    "engine.ratio.gear5",
+    "drive.ratio.final"
+   ]
+  },
+  "intake.carb.throttle_bore": {
+   "assembly": "intake_fuel",
+   "sources": [
+    "service-data.json#fuel_system[1]",
+    "dimensions.json#engine.carburetor.throttle_bore"
+   ],
+   "tag": "oem-manual"
+  },
+  "intake.carb.type": {
+   "assembly": "intake_fuel",
+   "sources": [
+    "service-data.json#fuel_system[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "intake.carb.id": {
+   "assembly": "intake_fuel",
+   "sources": [
+    "service-data.json#fuel_system[2]"
+   ],
+   "tag": "oem-manual"
+  },
+  "intake.carb.main_jet": {
+   "assembly": "intake_fuel",
+   "sources": [
+    "service-data.json#fuel_system[4]"
+   ],
+   "tag": "oem-manual"
+  },
+  "intake.carb.slow_jet": {
+   "assembly": "intake_fuel",
+   "sources": [
+    "service-data.json#fuel_system[8]"
+   ],
+   "tag": "oem-manual"
+  },
+  "intake.carb.float_level": {
+   "assembly": "intake_fuel",
+   "sources": [
+    "service-data.json#fuel_system[11]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fuel.tank.capacity": {
+   "assembly": "intake_fuel",
+   "sources": [
+    "dimensions.json#fuel.tank_capacity",
+    "service-data.json#general_dimensions[13]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fuel.tank.reserve": {
+   "assembly": "intake_fuel",
+   "sources": [
+    "dimensions.json#fuel.reserve_capacity",
+    "service-data.json#general_dimensions[14]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fuel.valve_locknut.thread": {
+   "assembly": "intake_fuel",
+   "sources": [
+    "service-data.json#fuel_system[16]"
+   ],
+   "tag": "oem-manual"
+  },
+  "intake.air_filter": {
+   "assembly": "intake_fuel",
+   "sources": [
+    "service-data.json#fuel_system[17]"
+   ],
+   "tag": "oem-manual"
+  },
+  "intake.aicv_vacuum": {
+   "assembly": "intake_fuel",
+   "sources": [
+    "service-data.json#fuel_system[14]"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.ports": {
+   "assembly": "exhaust",
+   "sources": [],
+   "tag": "oem-manual"
+  },
+  "exhaust.muffler.end_cap": {
+   "assembly": "exhaust",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "exhaust.muffler_est"
+   ]
+  },
+  "exhaust.muffler.front_joint_x": {
+   "assembly": "exhaust",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "exhaust.muffler_est"
+   ]
+  },
+  "exhaust.muffler.body_dia": {
+   "assembly": "exhaust",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "exhaust.muffler_est"
+   ]
+  },
+  "exhaust.joint_nut.torque": {
+   "assembly": "exhaust",
+   "sources": [
+    "service-data.json#torque_values[51]"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.band_bolt.torque": {
+   "assembly": "exhaust",
+   "sources": [
+    "service-data.json#torque_values[48]"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.muffler_mount_front.torque": {
+   "assembly": "exhaust",
+   "sources": [
+    "service-data.json#torque_values[49]"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.muffler_mount_rear.torque": {
+   "assembly": "exhaust",
+   "sources": [
+    "service-data.json#torque_values[50]"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.mount_bolt_8x44": {
+   "assembly": "exhaust",
+   "sources": [
+    "dimensions.json#partsbook.F18.90154-KZ3-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.mount_bolt_8x28": {
+   "assembly": "exhaust",
+   "sources": [
+    "dimensions.json#partsbook.F18.90212-MN1-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "exhaust.header.id_est": {
+   "assembly": "exhaust",
+   "sources": [
+    "research/xr650l/OWNER-MEASUREMENTS.md"
+   ],
+   "tag": "estimated"
+  },
+  "bodywork.tank.envelope_side": {
+   "assembly": "bodywork",
+   "sources": [
+    "dimensions.json#geometry.tank_envelope_est"
+   ],
+   "tag": "estimated"
+  },
+  "bodywork.seat.low_point": {
+   "assembly": "bodywork",
+   "sources": [],
+   "tag": "estimated",
+   "inputs": [
+    "rider.seat_low_point"
+   ]
+  },
+  "bodywork.front_fender.tip": {
+   "assembly": "bodywork",
+   "sources": [
+    "dimensions.json#geometry.front_fender_tip_est"
+   ],
+   "tag": "estimated"
+  },
+  "bodywork.visor.envelope_side": {
+   "assembly": "bodywork",
+   "sources": [
+    "dimensions.json#geometry.headlight_est"
+   ],
+   "tag": "estimated"
+  },
+  "bodywork.rear_end_x_sheet": {
+   "assembly": "bodywork",
+   "sources": [
+    "dimensions.json#geometry.rear_end_x"
+   ],
+   "tag": "derived"
+  },
+  "bodywork.mirror_top_y": {
+   "assembly": "bodywork",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "bodywork.turn_signal.rear": {
+   "assembly": "bodywork",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "bodywork.tank.volume_check": {
+   "assembly": "bodywork",
+   "sources": [],
+   "tag": "derived",
+   "inputs": [
+    "fuel.tank.capacity"
+   ]
+  },
+  "electrical.battery": {
+   "assembly": "electrical",
+   "sources": [
+    "dimensions.json#electrical.battery",
+    "service-data.json#electrical[4]"
+   ],
+   "tag": "oem-manual"
+  },
+  "electrical.battery.case": {
+   "assembly": "electrical",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "electrical.headlight.bulb": {
+   "assembly": "electrical",
+   "sources": [
+    "dimensions.json#electrical.headlight_bulb",
+    "service-data.json#electrical[13]"
+   ],
+   "tag": "oem-manual"
+  },
+  "electrical.tail.bulb": {
+   "assembly": "electrical",
+   "sources": [
+    "dimensions.json#electrical.tail_bulb"
+   ],
+   "tag": "oem-manual"
+  },
+  "electrical.turn.bulbs": {
+   "assembly": "electrical",
+   "sources": [
+    "dimensions.json#electrical.turn_bulbs"
+   ],
+   "tag": "oem-manual"
+  },
+  "electrical.main_fuse": {
+   "assembly": "electrical",
+   "sources": [
+    "dimensions.json#electrical.main_fuse"
+   ],
+   "tag": "oem-manual"
+  },
+  "electrical.ignition": {
+   "assembly": "electrical",
+   "sources": [
+    "service-data.json#electrical[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "electrical.alternator": {
+   "assembly": "electrical",
+   "sources": [
+    "service-data.json#electrical[1]"
+   ],
+   "tag": "oem-manual"
+  },
+  "electrical.wiring_diagram": {
+   "assembly": "electrical",
+   "sources": [
+    "service-data.json#electrical[17]"
+   ],
+   "tag": "oem-manual"
+  },
+  "electrical.spark_plug": {
+   "assembly": "electrical",
+   "sources": [
+    "dimensions.json#engine.spark_plug.type"
+   ],
+   "tag": "oem-manual"
+  },
+  "electrical.turn_signal.front": {
+   "assembly": "electrical",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "controls.clutch_lever.free_play": {
+   "assembly": "controls",
+   "sources": [
+    "service-data.json#clutch[1]"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.throttle.free_play": {
+   "assembly": "controls",
+   "sources": [
+    "service-data.json#fuel_system[13]"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.brake_lever.pivot.torque": {
+   "assembly": "controls",
+   "sources": [
+    "service-data.json#torque_values[88]"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.front_master.holder_bolt.torque": {
+   "assembly": "controls",
+   "sources": [
+    "service-data.json#torque_values[89]"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.shift_pedal.pinch_bolt.torque": {
+   "assembly": "controls",
+   "sources": [
+    "service-data.json#torque_values[35]"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.footpeg_bracket.torque": {
+   "assembly": "controls",
+   "sources": [
+    "service-data.json#torque_values[46]"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.footpeg_bracket_bolt": {
+   "assembly": "controls",
+   "sources": [
+    "dimensions.json#partsbook.F20.90211-KF0-770"
+   ],
+   "tag": "oem-manual"
+  },
+  "controls.brake_pedal.tip": {
+   "assembly": "controls",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "controls.side_stand.pivot": {
+   "assembly": "controls",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "controls.side_stand.foot": {
+   "assembly": "controls",
+   "sources": [],
+   "tag": "estimated"
+  },
+  "fastener.e01_90025-mk4-600": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E01.90025-MK4-600"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e01_90044-mk4-600": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E01.90044-MK4-600"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e01_91352-mg2-792": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E01.91352-MG2-792"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e01_94301-08200": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E01.94301-08200"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e01_96001-06032-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E01.96001-06032-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e01_96001-06035-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E01.96001-06035-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e01_96001-06040-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E01.96001-06040-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e01_96001-06050-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E01.96001-06050-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e01_96001-06065-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E01.96001-06065-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e02_90201-415-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E02.90201-415-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e02_92900-08025-0b": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E02.92900-08025-0B"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e02_93500-05028-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E02.93500-05028-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e02_94301-12200": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E02.94301-12200"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e03_14115-mn1-670": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E03.14115-MN1-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e03_90702-mn1-670": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E03.90702-MN1-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e03_96220-40100": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E03.96220-40100"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e04_90003-mm4-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E04.90003-MM4-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e04_91303-mg2-792": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E04.91303-MG2-792"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e05_90086-my6-880": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E05.90086-MY6-880"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e05_92900-06022-0e": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E05.92900-06022-0E"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e06_15531-kn8-730": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E06.15531-KN8-730"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e06_15532-ma6-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E06.15532-MA6-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e06_90301-473-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E06.90301-473-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e06_91302-kf0-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E06.91302-KF0-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e06_95701-06012-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E06.95701-06012-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e06_95701-06016-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E06.95701-06016-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e07_90022-mm5-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E07.90022-MM5-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e07_90235-mn1-670": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E07.90235-MN1-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e07_90236-ha0-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E07.90236-HA0-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e07_91201-kf0-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E07.91201-KF0-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e07_96100-60010-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E07.96100-60010-00"
+   ],
+   "tag": "derived"
+  },
+  "fastener.e08_90014-ze6-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.90014-ZE6-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_90701-mg3-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.90701-MG3-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_91208-mn1-771": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.91208-MN1-771"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_91301-473-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.91301-473-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_91302-pj4-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.91302-PJ4-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_91302-pj4-004": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.91302-PJ4-004"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_91305-pe2-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.91305-PE2-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_91306-mg3-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.91306-MG3-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_94050-06080": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.94050-06080"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_94201-30250": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.94201-30250"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_94201-30450": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.94201-30450"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_94301-08140": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.94301-08140"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_96001-06055-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.96001-06055-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_96001-06060-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.96001-06060-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e08_96220-40158": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E08.96220-40158"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e09_90011-kn8-730": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E09.90011-KN8-730"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e09_91204-kk0-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E09.91204-KK0-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e09_91303-377-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E09.91303-377-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e09_91305-kf0-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E09.91305-KF0-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e10_90023-471-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E10.90023-471-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e10_90402-pb2-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E10.90402-PB2-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e10_96001-06014-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E10.96001-06014-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e10_96001-06028-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E10.96001-06028-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e12_90071-mb0-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E12.90071-MB0-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e12_91309-425-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E12.91309-425-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e12_91312-mg7-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E12.91312-MG7-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e12_95701-06055-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E12.95701-06055-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e12_96100-62010-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E12.96100-62010-00"
+   ],
+   "tag": "derived"
+  },
+  "fastener.e13_92900-06035-0e": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E13.92900-06035-0E"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e13_94301-14200": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E13.94301-14200"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e13_95701-06014-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E13.95701-06014-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e13_96001-06016-07": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E13.96001-06016-07"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e16_90071-mf5-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E16.90071-MF5-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e16_90118-958-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E16.90118-958-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e16_96140-62040-10": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E16.96140-62040-10"
+   ],
+   "tag": "derived"
+  },
+  "fastener.e16_91204-mg3-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E16.91204-MG3-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e16_91204-216-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E16.91204-216-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e17_90041-mb0-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E17.90041-MB0-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e17_91202-965-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E17.91202-965-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e17_94001-04000-0s": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E17.94001-04000-0S"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e17_95701-06020-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E17.95701-06020-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e17_95701-08020-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E17.95701-08020-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e17_96220-30085": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E17.96220-30085"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e18_90102-mj6-710": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E18.90102-MJ6-710"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e18_94050-06000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E18.94050-06000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e18_95701-06028-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E18.95701-06028-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e19_93500-04008-0a": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E19.93500-04008-0A"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e19_93500-04008-1a": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E19.93500-04008-1A"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e19_93500-04014-0a": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E19.93500-04014-0A"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e19_93500-04014-1a": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E19.93500-04014-1A"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e19_93500-06010": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E19.93500-06010"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e19_93500-06010-0a": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E19.93500-06010-0A"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e19_93500-06010-1a": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E19.93500-06010-1A"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e19_93892-04010-08": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E19.93892-04010-08"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.e19_93892-04010-18": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.E19.93892-04010-18"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.eop02_91307-kf0-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.EOP02.91307-KF0-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f01_93500-05010-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F01.93500-05010-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f01_94050-08070": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F01.94050-08070"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f01_96300-06014-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F01.96300-06014-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f01_96300-08012-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F01.96300-08012-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f02_90114-my6-700": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F02.90114-MY6-700"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f02_90158-km7-911": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F02.90158-KM7-911"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f02_93903-24380": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F02.93903-24380"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f02_94021-06000-0s": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F02.94021-06000-0S"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f02_94021-06020": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F02.94021-06020"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f03_90127-kf0-770": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F03.90127-KF0-770"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f03_92101-05012-0a": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F03.92101-05012-0A"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f03_92101-05012-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F03.92101-05012-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f03_93500-04032-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F03.93500-04032-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f03_93500-04045-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F03.93500-04045-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f03_93500-05016-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F03.93500-05016-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f03_93500-05020-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F03.93500-05020-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f03_93901-32320": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F03.93901-32320"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f03_90303-428-900": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F03.90303-428-900"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f03_94050-10070": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F03.94050-10070"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f04_90145-ms9-612": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F04.90145-MS9-612"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f04_93600-04012-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F04.93600-04012-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f04_93600-04012-1g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F04.93600-04012-1G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f04_93893-04012-07": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F04.93893-04012-07"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f04_93893-04012-17": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F04.93893-04012-17"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f04_96001-06022-07": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F04.96001-06022-07"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f05_90100-kae-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F05.90100-KAE-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f05_91059-ky2-711": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F05.91059-KY2-711"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f06_96001-06012-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F06.96001-06012-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f07_90545-292-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F07.90545-292-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f08_90202-mk2-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F08.90202-MK2-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f08_91356-ka4-711": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F08.91356-KA4-711"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f08_92900-06025-0e": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F08.92900-06025-0E"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f08_94001-05070-0s": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F08.94001-05070-0S"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f08_96300-06016-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F08.96300-06016-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f10_90105-ml0-730": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F10.90105-ML0-730"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f10_90204-mm9-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F10.90204-MM9-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f10_90309-ml4-901": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F10.90309-ML4-901"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f10_90309-mr1-770": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F10.90309-MR1-770"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f10_93700-05020-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F10.93700-05020-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f11_91212-422-006": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F11.91212-422-006"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f11_94002-08000-0s": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F11.94002-08000-0S"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f11_94201-20120": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F11.94201-20120"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f12_90020-zv0-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F12.90020-ZV0-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f13_90105-mk5-010": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F13.90105-MK5-010"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f13_90304-kae-871": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F13.90304-KAE-871"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f13_90305-gw2-711": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F13.90305-GW2-711"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f13_91252-428-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F13.91252-428-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f14_16195-657-300": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F14.16195-657-300"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f14_90112-ms2-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F14.90112-MS2-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f14_90124-my6-670": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F14.90124-MY6-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f14_90505-my6-700": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F14.90505-MY6-700"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f14_93903-24310": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F14.93903-24310"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f14_96300-06010-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F14.96300-06010-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f14_96300-06012-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F14.96300-06012-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f15_90104-my6-700": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F15.90104-MY6-700"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f15_90503-ke1-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F15.90503-KE1-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f15_96300-06020-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F15.96300-06020-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f15_96300-06025-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F15.96300-06025-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f15_96300-08014-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F15.96300-08014-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f16_17225-kn5-670": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F16.17225-KN5-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f17_93401-06012-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F17.93401-06012-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f17_94002-06070-0s": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F17.94002-06070-0S"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f18_93401-06012-07": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F18.93401-06012-07"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f18_94050-08000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F18.94050-08000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f18_95701-06008-07": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F18.95701-06008-07"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f18_96001-06012-07": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F18.96001-06012-07"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f19_90102-mn1-670": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F19.90102-MN1-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f19_91251-mt4-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F19.91251-MT4-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f20_90211-kt0-770": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F20.90211-KT0-770"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f20_90304-ge8-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F20.90304-GE8-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f20_94201-16150": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F20.94201-16150"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f20_94201-20150": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F20.94201-20150"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f21_90147-mce-950": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F21.90147-MCE-950"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f21_96001-06010-07": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F21.96001-06010-07"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f22_90104-ml7-920": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F22.90104-ML7-920"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f22_90113-my6-670": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F22.90113-MY6-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f22_90115-kv3-700": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F22.90115-KV3-700"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f22_90305-ge8-003": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F22.90305-GE8-003"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f22_90513-405-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F22.90513-405-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f22_90513-428-900": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F22.90513-428-900"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f22_93600-05010-0a": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F22.93600-05010-0A"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f22_93600-06045-0a": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F22.93600-06045-0A"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f22_96300-06012-07": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F22.96300-06012-07"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f23_90128-mn1-670": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F23.90128-MN1-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f24_90512-300-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F24.90512-300-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f24_90513-323-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F24.90513-323-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f25_93404-06055-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F25.93404-06055-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f25_94050-10000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F25.94050-10000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f26_90104-kaf-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F26.90104-KAF-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f26_93500-05018-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F26.93500-05018-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f26_93500-05025-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F26.93500-05025-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f26_94021-05020-0s": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F26.94021-05020-0S"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f27_90111-mr5-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F27.90111-MR5-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f27_92301-06010-0a": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F27.92301-06010-0A"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f27_95701-06022-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F27.95701-06022-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f27_95701-08040-07": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F27.95701-08040-07"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f28_90197-mn5-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F28.90197-MN5-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f28_93901-25220": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F28.93901-25220"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f29_91305-mn1-670": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F29.91305-MN1-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f29_91305-384-750": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F29.91305-384-750"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f29_92101-05022-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F29.92101-05022-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f29_94050-05070": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F29.94050-05070"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f17_93500-04025-0g": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F17.93500-04025-0G"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f04_90145-ms9-611": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F04.90145-MS9-611"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f19_91251-mt4-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F19.91251-MT4-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.f21_90147-mk6-671": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.F21.90147-MK6-671"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.2009_90401-mn1-670": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.2009.90401-MN1-670"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.2009_90004-ml4-610": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.2009.90004-ML4-610"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.2009_17225-kn5-671": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.2009.17225-KN5-671"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.2009_90004-ghb-630": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.2009.90004-GHB-630"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.2009_91320-mb0-000": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.2009.91320-MB0-000"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.2015_90505-my6-920": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.2015.90505-MY6-920"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.2018_94021-06020-0s": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.2018.94021-06020-0S"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.2018_94022-06020": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.2018.94022-06020"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.2018_96300-08035-00": {
+   "assembly": "fasteners",
+   "sources": [
+    "dimensions.json#partsbook.2018.96300-08035-00"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.std_torque.5_mm_hex_bolt_nut": {
+   "assembly": "fasteners",
+   "sources": [
+    "service-data.json#torque_values[0]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.std_torque.6_mm_hex_bolt_nut": {
+   "assembly": "fasteners",
+   "sources": [
+    "service-data.json#torque_values[1]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.std_torque.8_mm_hex_bolt_nut": {
+   "assembly": "fasteners",
+   "sources": [
+    "service-data.json#torque_values[2]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.std_torque.10_mm_hex_bolt_nut": {
+   "assembly": "fasteners",
+   "sources": [
+    "service-data.json#torque_values[3]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.std_torque.12_mm_hex_bolt_nut": {
+   "assembly": "fasteners",
+   "sources": [
+    "service-data.json#torque_values[4]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.std_torque.5_mm_screw": {
+   "assembly": "fasteners",
+   "sources": [
+    "service-data.json#torque_values[5]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.std_torque.6_mm_screw": {
+   "assembly": "fasteners",
+   "sources": [
+    "service-data.json#torque_values[6]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.std_torque.6_mm_flange_bolt_8_mm_head": {
+   "assembly": "fasteners",
+   "sources": [
+    "service-data.json#torque_values[7]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.std_torque.6_mm_flange_bolt_10_mm_head_and_nut": {
+   "assembly": "fasteners",
+   "sources": [
+    "service-data.json#torque_values[8]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.std_torque.8_mm_flange_bolt_nut": {
+   "assembly": "fasteners",
+   "sources": [
+    "service-data.json#torque_values[9]"
+   ],
+   "tag": "oem-manual"
+  },
+  "fastener.std_torque.10_mm_flange_bolt_nut": {
+   "assembly": "fasteners",
+   "sources": [
+    "service-data.json#torque_values[10]"
+   ],
+   "tag": "oem-manual"
+  }
+ }
+}

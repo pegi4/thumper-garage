@@ -1,0 +1,171 @@
+{
+ "bike": "xr650l",
+ "assembly": "electrical",
+ "planStep": 13,
+ "fiche": [
+  "F 01",
+  "F 02",
+  "F 25",
+  "F 26",
+  "F 27",
+  "F 28"
+ ],
+ "units": "metres unless unit says otherwise; +X forward, +Y up, +Z rider right, rear axle x=0, ground y=0, centre plane z=0",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/xr650l/build.py from research/xr650l/dimensions.json + service-data.json + follow-up 2026-12-16 values (FU records, see keymap.json sources)",
+ "recordFormat": "{value, unit, tag, source{doc,page,ref,...}, tol?, verified, min?, max?, limit?, formula?, inputs?, note?}",
+ "params": {
+  "electrical.battery": {
+   "value": "YTX9-BS 12V 8Ah",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#electrical.battery",
+    "page": "115",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.115; SM93 12V-8Ah",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf",
+    "partNo": "31500-HN1-003"
+   },
+   "verified": true
+  },
+  "electrical.battery.case": {
+   "value": [
+    150,
+    87,
+    105
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3,
+   "source": {
+    "doc": "THIS",
+    "note": "YTX9-BS case L x W x H as commonly catalogued by Yuasa; NOT fetched in the research (recalled) - verify before CAD."
+   },
+   "verified": false
+  },
+  "electrical.headlight.bulb": {
+   "value": "12V 60/55W",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#electrical.headlight_bulb",
+    "page": "117",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.117",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf",
+    "partNo": "34901-MC7-602"
+   },
+   "verified": true
+  },
+  "electrical.tail.bulb": {
+   "value": "12V 27/8W (SM93: 3/32 cp)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#electrical.tail_bulb",
+    "page": "117",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.117",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": true
+  },
+  "electrical.turn.bulbs": {
+   "value": "12V 23W x2 each",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#electrical.turn_bulbs",
+    "page": "117",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.117",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": true
+  },
+  "electrical.main_fuse": {
+   "value": 20,
+   "unit": "A",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM18",
+    "ref": "dimensions.json#electrical.main_fuse",
+    "page": "117",
+    "note": "Honda XR650L Owner's Manual 2018 (31MGW660), p.117",
+    "url": "https://2rom-prd-data.hondamotopub.com/om/AHM/XR650L/2018/XR650L_31MGW660_0.pdf"
+   },
+   "verified": true
+  },
+  "electrical.ignition": {
+   "value": "CDI with side-stand inhibitor and ignition cut-out",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#electrical[0]",
+    "item": "Ignition",
+    "page": "1-5 (pdf p.11)"
+   },
+   "verified": true
+  },
+  "electrical.alternator": {
+   "value": "3-phase, 186 W / 5000 rpm",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#electrical[1]",
+    "item": "Alternator",
+    "page": "1-5 (pdf p.11)"
+   },
+   "verified": true
+  },
+  "electrical.wiring_diagram": {
+   "value": "Section 18 (diagram code 0030Z-MY6-6700)",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "service-data.json#electrical[17]",
+    "item": "Wiring diagram",
+    "page": "18-1 (pdf p.201)"
+   },
+   "verified": false,
+   "verification": "unchecked by verify-xr650l"
+  },
+  "electrical.spark_plug": {
+   "value": "NGK DPR8EA-9 / ND X24EPR-U9",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM93",
+    "ref": "dimensions.json#engine.spark_plug.type",
+    "page": "1-13",
+    "note": "Honda XR650L Service Manual 1993 (archive.org scan), page 1-13; OM18 p.116 same",
+    "url": "https://archive.org/details/honda-xr-650-l-service-manual"
+   },
+   "verified": true
+  },
+  "electrical.turn_signal.front": {
+   "value": [
+    1.053,
+    1.142,
+    0.13
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.03,
+   "source": {
+    "doc": "OM18-ILL",
+    "note": "Front turn signal on the visor side (hexagon) read on the drawing; z estimated."
+   },
+   "verified": false
+  }
+ },
+ "gaps": [
+  {
+   "key": "electrical.meter.position",
+   "note": "Speedometer position: behind the visor, not visible; use F 02 + photos."
+  }
+ ]
+}

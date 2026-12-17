@@ -1,0 +1,441 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "shock_linkage",
+ "title": "Rear shock and Pro-Link linkage (step 5)",
+ "fiche": "F-21",
+ "count": 26,
+ "params": {
+  "shock.type": {
+   "value": "Kayaba 44 mm piggyback reservoir, fully adjustable, Pro-Link",
+   "unit": "text",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN-2006-FB",
+    "entry": "dimensions.json#rear.shock.type"
+   },
+   "verified": true
+  },
+  "shock.body_dia": {
+   "value": 44,
+   "unit": "mm",
+   "tag": "oem-brochure",
+   "source": {
+    "doc": "HN-2006-FB",
+    "entry": "dimensions.json#rear.shock.body_dia"
+   },
+   "tol": 0.5,
+   "verified": true
+  },
+  "shock.spring.installed_length": {
+   "value": 236.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#rear.shock.spring_installed",
+    "page": "1-10",
+    "note": "standard 236.5; adjustable range 230.5-244 (OM 2007 p.104)"
+   },
+   "verified": true,
+   "partNo": "52401-MBN-671",
+   "min": 230.5,
+   "max": 244.0
+  },
+  "shock.spring.free_length_limit": {
+   "value": 240,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#rear.shock.spring_free_limit",
+    "page": "15-10"
+   },
+   "verified": true
+  },
+  "shock.gas_pressure": {
+   "value": 981,
+   "unit": "kPa",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#rear.shock.gas_pressure",
+    "page": "1-10"
+   },
+   "verified": true
+  },
+  "shock.rod_end.thread": {
+   "value": 12,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#rear.shock.rod_end_thread",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "shock.spring_locknut": {
+   "value": 56,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#rear.shock.spring_locknut",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "shock.mount_bolts": {
+   "value": 10,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#rear.shock.mount_bolts",
+    "page": "1-14",
+    "note": "upper 10 x 48 socket 90126-MBN-670, lower 10 x 43.5 90153-KZ4-710; 44 N.m"
+   },
+   "verified": true,
+   "partNo": "90126-MBN-670 (10x48), 90153-KZ4-710 (10x43.5)"
+  },
+  "shock.preload_per_turn": {
+   "value": 1.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#rear.shock.preload_per_turn",
+    "page": "104"
+   },
+   "verified": true
+  },
+  "shock.clicks.compression": {
+   "value": 8.0,
+   "unit": "clicks out",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#rear.shock.comp_clicks",
+    "page": "1-10"
+   },
+   "verified": true,
+   "min": 6.0,
+   "max": 10.0
+  },
+  "shock.clicks.rebound": {
+   "value": 13.0,
+   "unit": "clicks out",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#rear.shock.reb_clicks",
+    "page": "1-10"
+   },
+   "verified": true,
+   "min": 11.0,
+   "max": 15.0
+  },
+  "shock.spring.rate": {
+   "value": 93.5,
+   "unit": "N/mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#rear.shock.spring_rate"
+   },
+   "verified": false,
+   "formula": "OM p.104: 1 turn = 1.5 mm / 14.3 kg",
+   "inputs": [],
+   "alt": [
+    {
+     "value": 93.2,
+     "tag": "aftermarket-spec",
+     "source": {
+      "doc": "TEKNIK-XR650R",
+      "entry": "followup.json#rear.shock.spring_rate_aftermarket",
+      "verdict": "confirmed",
+      "quote": "'Stock Shock Spring Rate 9.2' and 'Spring Rate - Claimed 9.5 kg/mm'"
+     },
+     "note": "Teknik claimed 9.5 kgf/mm (header 9.2)"
+    },
+    {
+     "value": 95.0,
+     "source": {
+      "doc": "OHLINS-MI",
+      "entry": "followup.json#rear.shock.spring_rate_aftermarket"
+     },
+     "note": "Ohlins HO086/HO286 standard spring 95.0 N/mm"
+    }
+   ],
+   "note": "C2 resolved by the follow-up merge: Teknik lists the stock KYB spring at 9.2-9.5 kgf/mm and the Ohlins bolt-in standard spring is 95.0 N/mm, so the OM-derived 93.5 N/mm is the real spring rate (the \"typical 50-60\" warning ignored the ~3:1 Pro-Link ratio: wheel rate ~ 93.5 / 2.96^2 ~ 10.7 N/mm).",
+   "conflict": "C2 (resolved 2026-12-16)"
+  },
+  "shock.stroke": {
+   "value": 104,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "TEKNIK-XR650R",
+    "entry": "followup.json#rear.shock.stroke",
+    "verdict": "confirmed",
+    "quote": "Shock Travel 104 mm"
+   },
+   "tol": 1.0,
+   "verified": true,
+   "note": "Teknik 'travel' may not be metal-to-metal; Ohlins' 105 is.",
+   "alt": [
+    {
+     "value": 105.0,
+     "source": {
+      "doc": "OHLINS-MI",
+      "entry": "followup.json#rear.shock.stroke"
+     },
+     "note": "Ohlins HO086/HO286 metal-to-metal stroke"
+    }
+   ]
+  },
+  "shock.length_compressed": {
+   "value": 341.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "eye_to_eye - stroke = 445 - 104",
+    "inputs": [
+     "chassis.shock.eye_to_eye",
+     "shock.stroke"
+    ]
+   },
+   "tol": 3.2,
+   "verified": true,
+   "formula": "eye_to_eye - stroke = 445 - 104",
+   "inputs": [
+    "chassis.shock.eye_to_eye",
+    "shock.stroke"
+   ],
+   "note": "Fully compressed (bump-stop ignored). Ohlins figures give 442 - 105 = 337."
+  },
+  "linkage.ratio_avg": {
+   "value": 2.962,
+   "unit": "ratio",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "rear wheel travel / shock stroke = 308 / 104",
+    "inputs": [
+     "chassis.travel.rear",
+     "shock.stroke"
+    ]
+   },
+   "tol": 0.05,
+   "verified": true,
+   "formula": "rear wheel travel / shock stroke = 308 / 104",
+   "inputs": [
+    "chassis.travel.rear",
+    "shock.stroke"
+   ],
+   "note": "Average Pro-Link motion ratio over the full travel (the real ratio rises through the stroke). ED 307 / 104 = 2.95; Ohlins 105 gives 2.93. Sanity value for pivot placement only."
+  },
+  "shock.sag.rider": {
+   "value": 85,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "TEKNIK-XR650R",
+    "entry": "followup.json#rear.shock.rider_sag",
+    "verdict": "found-in-merge",
+    "quote": "Standard Sag 85 mm (same on all 8 pages)"
+   },
+   "tol": 5.0,
+   "verified": true,
+   "note": "Rider-aboard sag recommended by the shop for the stock shock (ideal rider 72 kg). No OEM sag figure exists in the OM/SM. Used only for the shock-fit cross-check."
+  },
+  "shock.static_compression": {
+   "value": 7.78,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "eye_to_eye - mount_distance = 445 - 437.2",
+    "inputs": [
+     "chassis.shock.eye_to_eye",
+     "chassis.shock.mount_distance"
+    ]
+   },
+   "tol": 12.5,
+   "verified": false,
+   "formula": "eye_to_eye - mount_distance = 445 - 437.2",
+   "inputs": [
+    "chassis.shock.eye_to_eye",
+    "chassis.shock.mount_distance"
+   ],
+   "note": "Shock compression in the modelled unladen state. x avg ratio 2.96 -> about 23 mm of free sag at the wheel (bike only); must lie between 0 (topped out) and the 85 mm rider sag (Teknik)."
+  },
+  "linkage.needle_20x26x20": {
+   "value": {
+    "d": 20,
+    "D": 26,
+    "B": 20
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.linkage.needle_20x26x20",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion"
+   },
+   "verified": false,
+   "partNo": "91072-MY1-005",
+   "qty": 5
+  },
+  "linkage.needle_19x26x15": {
+   "value": {
+    "d": 19,
+    "D": 26,
+    "B": 15
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.linkage.needle_19x26x15",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion"
+   },
+   "verified": false,
+   "partNo": "91074-KZ4-B01",
+   "qty": 1
+  },
+  "linkage.needle_16x22x12": {
+   "value": {
+    "d": 16,
+    "D": 22,
+    "B": 12
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.linkage.needle_16x22x12",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion"
+   },
+   "verified": false,
+   "partNo": "91077-GS2-702",
+   "qty": 1
+  },
+  "linkage.seal_20x26x4_5": {
+   "value": {
+    "d": 20,
+    "D": 26,
+    "B": 4.5
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.linkage.seal_20x26x4.5",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion"
+   },
+   "verified": false,
+   "partNo": "91254-KS6-003",
+   "qty": 6
+  },
+  "linkage.seal_17x26x3": {
+   "value": {
+    "d": 17,
+    "D": 26,
+    "B": 3
+   },
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.linkage.seal_17x26x3",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion"
+   },
+   "verified": false,
+   "partNo": "91351-KZ4-B01",
+   "qty": 2
+  },
+  "linkage.bolts": {
+   "value": [
+    {
+     "d": 12,
+     "L": 81
+    },
+    {
+     "d": 12,
+     "L": 99
+    },
+    {
+     "d": 12,
+     "L": 104
+    }
+   ],
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "FICHE-AU-2004",
+    "entry": "dimensions.json#rear.linkage.bolts",
+    "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-cushion"
+   },
+   "verified": false,
+   "partNo": "90127-MBN-670/90128-MBN-670/90129-MBN-670"
+  },
+  "linkage.shock_arm_nut_swingarm.torque": {
+   "value": 78,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[89]",
+    "item": "Shock arm nut (swingarm side)",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "linkage.shock_arm_nut_link.torque": {
+   "value": 69,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[90]",
+    "item": "Shock arm nut (shock link side)",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "linkage.shock_link_nut.torque": {
+   "value": 69,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[91]",
+    "item": "Shock link nut",
+    "page": "1-14"
+   },
+   "verified": true
+  }
+ },
+ "gaps": [
+  "linkage pivot coordinates (shock arm on swingarm, link to frame): not measured; S3 travel check needs them",
+  "shock body / reservoir / clevis lengths (eye-to-eye 445 and stroke 104 are aftermarket-spec)",
+  "free (unladen) sag not published: shock.static_compression comes from the OM-art eyes"
+ ]
+}

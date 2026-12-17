@@ -1,0 +1,20 @@
+{
+ "schemaVersion": "1.0",
+ "bike": {"id": "dr650se", "name": "DR650SE (tooling proof subset)", "maker": "Suzuki", "modelCodes": ["SP46A"]},
+ "sources": [{"id": "PC-M1-2021", "title": "Suzuki DR650SE parts catalogue M1 (2021)", "nature": "dealer-fiche"}],
+ "variants": [{"id": "dr650se_m1_us", "label": "DR650SE M1 2021 US (fixture)", "years": [2021], "markets": ["US"]}],
+ "assemblies": [
+  {"id": "a_530a_front_wheel", "ficheCode": "FIG.530A", "title": "FRONT WHEEL", "group": "wheels", "items": [
+   {"id": "a_530a_front_wheel__r08", "ref": "8", "partNo": "59220-32E00", "oemName": "DISC,FRONT BRAKE", "qty": 1, "group": "brakes",
+    "binding": {"modelled": "full", "nodes": ["disc_front"], "side": "L", "rigParent": "frontWheel"}},
+   {"id": "a_530a_front_wheel__r09", "ref": "9", "partNo": "09106-08155", "oemName": "BOLT (8X20)", "qty": 6, "group": "hardware",
+    "binding": {"modelled": "full", "nodes": ["disc_bolt_front_1", "disc_bolt_front_2", "disc_bolt_front_3", "disc_bolt_front_4", "disc_bolt_front_5", "disc_bolt_front_6"],
+                "parentNode": "disc_bolts_front", "instancing": {"mesh": "disc_bolts_front", "count": 6}, "side": "L", "rigParent": "frontWheel"}},
+   {"id": "a_530a_front_wheel__r15_1", "ref": "15-1", "partNo": "55412-41F00", "oemName": "BALANCER,WHEEL (20G)", "qty": null, "qtyAR": true,
+    "binding": {"modelled": "not-modelled", "reason": "as required"}}
+  ]}
+ ],
+ "colourCodes": [],
+ "schemes": [],
+ "nodeAllowlist": []
+}

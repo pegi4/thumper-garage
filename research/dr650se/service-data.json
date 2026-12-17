@@ -1,0 +1,6823 @@
+{
+ "bike": "Suzuki DR650SE / DR650S (SP46A frame), 1996-present",
+ "generated_by": "_scripts/build_service_data.py",
+ "conventions": "All values in mm unless unit says otherwise. 'standard' = Suzuki STANDARD column, 'service_limit' = LIMIT column. Page refs: manual page + pdf page of source file. kind: oem-manual | oem-brochure | aftermarket-spec | owner-measured | derived | estimated. OCR'd tables were cross-checked against the born-digital K1/K2 supplement text and page images.",
+ "sources": [
+  {
+   "id": "SM",
+   "title": "Suzuki DR650SE Service Manual (base 1996 'T' model, (c) Suzuki Motor Corp. 1995) with bound-in supplements: DR650SEV/W/X/Y ('97-'00, sect. 9), DR650SEK1 ('01, sect. 10), DR650SEK2-K7 ('02-'08, sect. 11), DR650SEK9 ('09, sect. 12)",
+   "edition": "compiled OCR PDF (Suzuki document no. not printed in this copy; commonly catalogued as 99500-42110-01E)",
+   "language": "en",
+   "url": "https://en.enduro.team/images/a/aa/SuzukiDr650se96-09ShopManual.pdf",
+   "file": "raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf",
+   "pages": 277,
+   "nature": "oem-manual (owner-club wiki upload)",
+   "page_ref_format": "manual page (e.g. 7-28) + pdf page"
+  },
+  {
+   "id": "SM-scan01",
+   "title": "Suzuki DR650SE Service Manual (base + supplements to DR650SEK1 '01), high-quality colour scan, no text layer",
+   "edition": "scan dated 2003-07-19",
+   "language": "en",
+   "url": "https://en.enduro.team/images/f/fe/DR650manual.pdf",
+   "file": "raw/enduroteam-sm-96-01/DR650manual.pdf",
+   "pages": 264,
+   "nature": "oem-manual (owner-club wiki upload)"
+  },
+  {
+   "id": "OM2008",
+   "title": "Suzuki DR650SE Owner's Manual, Part No. 99011-32E63-03A, June 2008, EN",
+   "edition": "99011-32E63-03A",
+   "language": "en",
+   "url": "https://en.enduro.team/images/e/ef/DR650_OwnersManual_96_up.pdf",
+   "file": "raw/enduroteam-owners-96up/DR650_OwnersManual_96_up.pdf",
+   "pages": 116,
+   "nature": "oem-manual (owner-club wiki upload)"
+  },
+  {
+   "id": "OM2020",
+   "title": "Suzuki DR650S (2020) Owner's Manual (pdf2htmlEX rendering on manua.ls)",
+   "edition": "2020 model year (part no. not shown)",
+   "language": "en",
+   "url": "https://www.manua.ls/suzuki/dr650s-2020/manual",
+   "file": "raw/manua-ls-dr650s-2020-owners/",
+   "pages": 129,
+   "nature": "oem-manual (manual archive site)"
+  },
+  {
+   "id": "PC-K6",
+   "title": "Suzuki Parts Catalogue (SP46A) DR650SEK6, 2005-9 1st edition",
+   "edition": "2005-9 1st edition",
+   "language": "en",
+   "url": "http://mxrob.com/DR650Parts_05-09.pdf",
+   "file": "raw/mxrob-partscat-05-09/DR650Parts_05-09.pdf",
+   "pages": 86,
+   "nature": "oem-parts-catalogue (personal site upload)"
+  },
+  {
+   "id": "PC-K7L0",
+   "title": "Suzuki Parts Catalogue DR650 K7/K8/K9/L0, 2010-4 5th edition (Spanish preface, English tables)",
+   "edition": "2010-4 5th edition",
+   "language": "es/en",
+   "url": "https://www.moto4.ru/downloads/Suzuki-DR650SE-parts-catalog.pdf",
+   "file": "raw/moto4ru-partscat-10-14/Suzuki-DR650SE-parts-catalog.pdf",
+   "pages": 91,
+   "nature": "oem-parts-catalogue (dealer/forum site upload)"
+  },
+  {
+   "id": "BR2025",
+   "title": "Suzuki Motor USA 2025 DR650S product brochure / spec sheet",
+   "edition": "2025",
+   "language": "en",
+   "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2025/dualsport/2025dualsportdr650sosr30.pdf",
+   "file": "raw/suzukicycles-brochure-2025/2025dualsportdr650sosr30.pdf",
+   "pages": 4,
+   "nature": "oem-brochure (official)"
+  },
+  {
+   "id": "BR2026",
+   "title": "Suzuki Motor USA 2026 DR650S product brochure / spec sheet",
+   "edition": "2026",
+   "language": "en",
+   "url": "https://suzukicycles.com/-/media/project/cycles/files/product-brochures/2026/dualsport/2026dualsportdr650spbr20.pdf",
+   "file": "raw/suzukicycles-brochure-2026/2026dualsportdr650spbr20.pdf",
+   "pages": 4,
+   "nature": "oem-brochure (official)"
+  },
+  {
+   "id": "AFT-WRP",
+   "title": "WRP fork oil seal kit WY-55-122 listing for DR650SE 1996-2020 (43x55x10.5)",
+   "edition": "retail listing",
+   "language": "en",
+   "url": "https://www.threepiece.us/bikemaster-fork-seal-43-x-55-x-10-5-429022",
+   "file": null,
+   "pages": null,
+   "nature": "aftermarket-spec"
+  }
+ ],
+ "sections": {
+  "general_dimensions": [
+   {
+    "item": "Overall length",
+    "value": 2255,
+    "unit": "mm",
+    "standard": "2255",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14); 12-2 (pdf 276)"
+    },
+    "kind": "oem-manual",
+    "applies": "all markets except E-17/18/22 (and E-28 from 2001)",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Overall length (low seat)",
+    "value": 2235,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Overall length (E-17, E-18, E-22 / E-28 long rear fender version)",
+    "value": 2345,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14); 10-1 (pdf 254); 11-2 (pdf 266)"
+    },
+    "kind": "oem-manual",
+    "applies": "1996: E-18,22; 1997-2000: E-17,18,22; 2001: E-17,22,28; 2002-08: E-17,28",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Overall length (E-17/18/22/28, low seat)",
+    "value": 2325,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Overall width",
+    "value": 865,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Overall height",
+    "value": 1205,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14); 9-1; 10-1"
+    },
+    "kind": "oem-manual",
+    "applies": "1996-2001",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Overall height (low seat)",
+    "value": 1165,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "applies": "1996-2001",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Overall height",
+    "value": 1195,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "11-2 (pdf 266, marked * = changed); 12-2 (pdf 276)"
+    },
+    "kind": "oem-manual",
+    "applies": "2002 onward (also OM2020 p.125, BR2026)",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Overall height (low seat)",
+    "value": 1155,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "11-2 (pdf 266); 12-2 (pdf 276)"
+    },
+    "kind": "oem-manual",
+    "applies": "2002 onward",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Wheelbase",
+    "value": 1490,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Wheelbase (low seat)",
+    "value": 1475,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Ground clearance",
+    "value": 265,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Ground clearance (low seat)",
+    "value": 225,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Seat height",
+    "value": 885,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Seat height (low seat)",
+    "value": 845,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "note": "lowered 40 mm by relocating fork/shock internals + shorter silver side stand (SM 5-47)",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Dry mass",
+    "value": 147,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual",
+    "applies": "1996-2008",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Curb mass",
+    "value": 166,
+    "unit": "kg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "12-2 (pdf 276)"
+    },
+    "kind": "oem-manual",
+    "applies": "2009+ E-03/28/33 (165 kg E-24); OM2008 p.110 also 166 kg; BR2026 166 kg",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Caster (rake)",
+    "value": "28 deg 30 min",
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Trail",
+    "value": 111,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Steering angle (each side)",
+    "value": 43,
+    "unit": "deg",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15); 12-2"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Turning radius",
+    "value": 2.5,
+    "unit": "m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front fork stroke",
+    "value": 260,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front fork stroke (low seat)",
+    "value": 220,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear wheel travel",
+    "value": 260,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear wheel travel (low seat)",
+    "value": 220,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Brake pedal height (pedal top below footrest top face)",
+    "value": 5,
+    "unit": "mm",
+    "standard": "5",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "2-11 (pdf 28); 7-33"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-7/1-8, 11-2, 12-2 text [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "engine_general": [
+   {
+    "item": "Type",
+    "value": "four-stroke, air-cooled (oil-cooled head, \"SACS\" in 1996-2000 text), OHC (SOHC 4-valve, rocker arms)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14); 10-1 drops \"SACS\""
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Number of cylinders",
+    "value": 1,
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Bore",
+    "value": 100,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Stroke",
+    "value": 82,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Displacement",
+    "value": 644,
+    "unit": "cm3",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Compression ratio",
+    "value": "9.5:1",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Spark plugs per cylinder",
+    "value": 2,
+    "unit": "pcs",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-9 \"Remove the two spark plugs\" (pdf 46); PC-K6 B-3 ref 20 qty 2"
+    },
+    "kind": "oem-manual",
+    "note": "twin-plug head, one ignition coil with two HT leads (secondary resistance measured plug cap - plug cap)"
+   },
+   {
+    "item": "Compression pressure (auto decomp actuated)",
+    "value": 850,
+    "unit": "kPa",
+    "standard": "approx. 850 kPa (120 psi)",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Idle speed",
+    "value": "1500 +/- 100",
+    "unit": "r/min",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233)"
+    },
+    "kind": "oem-manual",
+    "note": "E-18: 1500 +/- 50"
+   },
+   {
+    "item": "Ignition timing",
+    "value": "10 deg BTDC at 1500 r/min",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Starter system",
+    "value": "electric, automatic decompression on camshaft",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7; 3-26 (pdf 63)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Lubrication",
+    "value": "wet sump, trochoid oil pump, oil cooler, oil jets to piston",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7; 4-15 (pdf 110)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Generator rotor bolt tool",
+    "value": "36 mm offset wrench used on generator rotor bolt (=> bolt head 36 mm across flats)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-11 (pdf 48); 3-52 (pdf 89)"
+    },
+    "kind": "derived"
+   }
+  ],
+  "engine_mounting": [
+   {
+    "item": "Engine mounting bolt (1) length",
+    "value": 53,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-6 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against page image pages/sm9609-p43_3-6_engine-mounting-bolts.png [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Engine mounting bolt (2) length",
+    "value": 100,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-6 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against page image pages/sm9609-p43_3-6_engine-mounting-bolts.png [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Engine mounting bolt (3) length (long through-bolt, inserted from left)",
+    "value": 235,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-6 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against page image pages/sm9609-p43_3-6_engine-mounting-bolts.png [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Engine mounting bolt (4) length (long through-bolt, inserted from left)",
+    "value": 235,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-6 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against page image pages/sm9609-p43_3-6_engine-mounting-bolts.png [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Engine mounting bolt (5) length",
+    "value": 130,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-6 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against page image pages/sm9609-p43_3-6_engine-mounting-bolts.png [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Engine mounting spacer (6) length",
+    "value": 27,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-6 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against page image pages/sm9609-p43_3-6_engine-mounting-bolts.png [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Engine mounting spacer (7) length",
+    "value": 65,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-6 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against page image pages/sm9609-p43_3-6_engine-mounting-bolts.png [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Engine mounting nut A torque",
+    "value": 40,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-6 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against page image pages/sm9609-p43_3-6_engine-mounting-bolts.png [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Engine mounting nuts B,C,D,E torque (10 mm)",
+    "value": 65,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-6 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against page image pages/sm9609-p43_3-6_engine-mounting-bolts.png [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Engine mounting nuts F,G torque",
+    "value": 40,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-6 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against page image pages/sm9609-p43_3-6_engine-mounting-bolts.png [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Engine mounting bracket bolts H torque",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-6 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against page image pages/sm9609-p43_3-6_engine-mounting-bolts.png [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "lubrication": [
+   {
+    "item": "Engine oil type",
+    "value": "SAE 10W-40, API SF or SG (OM2020: API SF/SG or SH/SJ with JASO MA)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-35 (pdf 236)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Engine oil capacity, oil change",
+    "value": 2300,
+    "unit": "ml",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Engine oil capacity, with filter change",
+    "value": 2400,
+    "unit": "ml",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Engine oil capacity, overhaul",
+    "value": 2600,
+    "unit": "ml",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Oil pump reduction ratio",
+    "value": "1.633 (61/28 x 30/20 x 15/30)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Oil pressure at 60 degC, 3000 r/min",
+    "value": "30-70",
+    "unit": "kPa",
+    "standard": "above 30 kPa, below 70 kPa",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Oil drain plug torque",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual",
+    "note": "2-8 (pdf 25) text says 24 N*m - table value 23 used"
+   }
+  ],
+  "fuel_system_carburetor": [
+   {
+    "item": "Carburetor type",
+    "value": "MIKUNI BST40SS (CV, 40 mm)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Bore size",
+    "value": 40,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "I.D. No.",
+    "value": "32E1 (E-03; E-28 from 2001), 32E6 (E-33), 32E5 (E-28 1996-2000), 32E2 (E-18), 32E0 (E-02/04/34), 32E8 (E-37), 32E3 (E-17/22/24), 32E4 (U-type E-22)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Float height",
+    "value": 14.7,
+    "unit": "mm",
+    "standard": "14.7 +/- 1.0",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Main jet (E-03/E-33; E-28 2001+)",
+    "value": "#140",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "10-6 (pdf 259) image"
+    },
+    "kind": "oem-manual",
+    "note": "OCR of 7-32 garbles as \"#JLIO\"; image of 10-6 reads #140"
+   },
+   {
+    "item": "Main jet (E-28 1996-2000; E-02/04/34/37/17/22/24)",
+    "value": "#140",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Main jet (E-18)",
+    "value": "#137.5",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Jet needle (E-03/E-33)",
+    "value": "6F23 (non-adjustable)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Jet needle (E-28 1996-2000 and Europe/Australia)",
+    "value": "6F19, 3rd clip",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Jet needle (E-18)",
+    "value": "6H21, 4th clip",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Needle jet",
+    "value": "Y-5M (E-03/33), Y-5 (others)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Throttle valve",
+    "value": "#95",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Pilot jet",
+    "value": "#42.5",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Starter jet (G.S.)",
+    "value": "#40",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Pilot screw",
+    "value": "PRE-SET (E-03/28/33 plugged); 1-1/2 turns back E-02/04/34; 1.0 turn E-17/22/24/18; 1-1/8 turns U-type E-22",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233); 9-7 (pdf 248); 10-6 (pdf 259, verified from image); 11-7 (pdf 271)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Throttle cable play",
+    "value": "0.5-1.0",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233)"
+    },
+    "kind": "oem-manual",
+    "applies": "1996-2001"
+   },
+   {
+    "item": "Throttle cable play",
+    "value": "2.0-4.0",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "11-7 (pdf 271)"
+    },
+    "kind": "oem-manual",
+    "applies": "2002-2008+"
+   },
+   {
+    "item": "Starter (choke) cable play",
+    "value": "0.5-1.0",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-32 (pdf 233)"
+    },
+    "kind": "oem-manual",
+    "applies": "1996-2001 (not listed 2002+)"
+   },
+   {
+    "item": "Fuel tank capacity incl. reserve",
+    "value": 13.0,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual",
+    "note": "12.0 L California E-33; BR2026 lists 12.0 L for all US 2026"
+   },
+   {
+    "item": "Fuel reserve",
+    "value": 3.0,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Fuel type",
+    "value": "unleaded, >= 87 pump octane (R+M)/2 (US); 85-95 RON (1996-2001 others), 91 RON (2002+ others)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-35 (pdf 236); 11-10"
+    },
+    "kind": "oem-manual"
+   }
+  ],
+  "valves_guides_springs": [
+   {
+    "item": "Valve head diameter IN",
+    "value": 33,
+    "unit": "mm",
+    "standard": "33",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve head diameter EX",
+    "value": 28,
+    "unit": "mm",
+    "standard": "28",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valves per cylinder",
+    "value": "4 (2 IN, 2 EX)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-10 refs 16,17 qty 2 each (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve clearance IN (cold)",
+    "value": "0.08-0.13",
+    "unit": "mm",
+    "standard": "0.08-0.13",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve clearance EX (cold)",
+    "value": "0.17-0.22",
+    "unit": "mm",
+    "standard": "0.17-0.22",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve guide to stem clearance IN",
+    "value": "0.010-0.037",
+    "unit": "mm",
+    "standard": "0.010-0.037",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve guide to stem clearance EX",
+    "value": "0.030-0.057",
+    "unit": "mm",
+    "standard": "0.030-0.057",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve stem deflection IN & EX",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.35",
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve guide I.D. IN & EX",
+    "value": "5.500-5.512",
+    "unit": "mm",
+    "standard": "5.500-5.512",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve stem O.D. IN",
+    "value": "5.475-5.490",
+    "unit": "mm",
+    "standard": "5.475-5.490",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve stem O.D. EX",
+    "value": "5.455-5.470",
+    "unit": "mm",
+    "standard": "5.455-5.470",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve stem runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.05",
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve head thickness",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.5",
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve stem end length",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "2.7",
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve seat width IN & EX",
+    "value": "0.9-1.1",
+    "unit": "mm",
+    "standard": "0.9-1.1",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve head radial runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.03",
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve spring free length INNER",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "34.4",
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve spring free length OUTER",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "38.1",
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve spring tension INNER",
+    "value": "5.9-6.7 kgf at 27.5 mm",
+    "unit": "kgf",
+    "standard": "5.9-6.7 @ 27.5 mm",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve spring tension OUTER",
+    "value": "13.8-15.8 kgf at 31.0 mm",
+    "unit": "kgf",
+    "standard": "13.8-15.8 @ 31.0 mm",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-28 (pdf 229)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve stem oil seal",
+    "value": "5.5 x 11 x 8.2",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-10 ref 22 (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Valve guide oversize available",
+    "value": "OS 0.3",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 ref 5 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-28 (pdf 229) [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "camshaft_rocker_cylinder_head": [
+   {
+    "item": "Cam lobe height IN",
+    "value": "33.710-33.750",
+    "unit": "mm",
+    "standard": "33.710-33.750",
+    "service_limit": "33.410",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Cam lobe height EX",
+    "value": "33.700-33.740",
+    "unit": "mm",
+    "standard": "33.700-33.740",
+    "service_limit": "33.400",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Camshaft journal oil clearance right & center",
+    "value": "0.032-0.066",
+    "unit": "mm",
+    "standard": "0.032-0.066",
+    "service_limit": "0.150",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Camshaft journal oil clearance left",
+    "value": "0.028-0.059",
+    "unit": "mm",
+    "standard": "0.028-0.059",
+    "service_limit": "0.150",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Camshaft journal holder I.D. right & center",
+    "value": "22.012-22.025",
+    "unit": "mm",
+    "standard": "22.012-22.025",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Camshaft journal holder I.D. left",
+    "value": "17.512-17.525",
+    "unit": "mm",
+    "standard": "17.512-17.525",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Camshaft journal O.D. right & center",
+    "value": "21.959-21.980",
+    "unit": "mm",
+    "standard": "21.959-21.980",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Camshaft journal O.D. left",
+    "value": "17.466-17.484",
+    "unit": "mm",
+    "standard": "17.466-17.484",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Camshaft runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rocker arm I.D.",
+    "value": "12.000-12.018",
+    "unit": "mm",
+    "standard": "12.000-12.018",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rocker arm shaft O.D.",
+    "value": "11.973-11.984",
+    "unit": "mm",
+    "standard": "11.973-11.984",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Cylinder head distortion",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.05",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Cylinder head cover distortion",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.05",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Cam sprocket teeth",
+    "value": 38,
+    "unit": "teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-10 ref 2 (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Cylinder head bolts",
+    "value": "10x180 (2), 10x190 (1), 10x200 (1), 6x115 (2), 6x55 (4, cover), nuts 8 mm (2), studs 8x30 (2)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Head bolt install positions",
+    "value": "A: 200 mm bolt, B: 190 mm bolt, C: 180 mm bolt",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-54 (pdf 91)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Head gasket sealant (K1+)",
+    "value": "SUZUKI BOND 1215 or 1207B on cylinder head cover / head mating face",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "10-10 (pdf 263)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29 (pdf 230) [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "cylinder_piston_rings": [
+   {
+    "item": "Piston to cylinder clearance",
+    "value": "0.020-0.030",
+    "unit": "mm",
+    "standard": "0.020-0.030",
+    "service_limit": "0.120",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Cylinder bore",
+    "value": "100.000-100.015",
+    "unit": "mm",
+    "standard": "100.000-100.015",
+    "service_limit": "nicks or scratches",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston diameter (measured 21 mm from skirt end)",
+    "value": "99.975-99.990",
+    "unit": "mm",
+    "standard": "99.975-99.990",
+    "service_limit": "99.880",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Cylinder distortion",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.05",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston ring free end gap 1st",
+    "value": 13.5,
+    "unit": "mm",
+    "standard": "approx. 13.5",
+    "service_limit": "10.8",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston ring free end gap 2nd",
+    "value": 11.4,
+    "unit": "mm",
+    "standard": "approx. 11.4",
+    "service_limit": "9.1",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston ring end gap 1st",
+    "value": "0.30-0.45",
+    "unit": "mm",
+    "standard": "0.30-0.45",
+    "service_limit": "0.50",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston ring end gap 2nd",
+    "value": "0.45-0.60",
+    "unit": "mm",
+    "standard": "0.45-0.60",
+    "service_limit": "1.00",
+    "source": {
+     "doc": "SM",
+     "page": "7-29 (pdf 230)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston ring to groove clearance 1st",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.180",
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston ring to groove clearance 2nd",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.150",
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston ring groove width 1st",
+    "value": "1.230-1.250",
+    "unit": "mm",
+    "standard": "1.230-1.250",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston ring groove width 2nd",
+    "value": "1.210-1.230",
+    "unit": "mm",
+    "standard": "1.210-1.230",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston ring groove width oil",
+    "value": "2.810-2.830",
+    "unit": "mm",
+    "standard": "2.810-2.830",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston ring thickness 1st",
+    "value": "1.170-1.190",
+    "unit": "mm",
+    "standard": "1.170-1.190",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston ring thickness 2nd",
+    "value": "1.150-1.170",
+    "unit": "mm",
+    "standard": "1.150-1.170",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston pin bore",
+    "value": "23.002-23.008",
+    "unit": "mm",
+    "standard": "23.002-23.008",
+    "service_limit": "23.030",
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Piston pin O.D.",
+    "value": "22.996-23.000",
+    "unit": "mm",
+    "standard": "22.996-23.000",
+    "service_limit": "22.980",
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Cylinder construction",
+    "value": "aluminium cylinder with SCEM plated bore",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "BR2026",
+     "page": "p.2"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "checked against SM 7-29/7-30 [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "conrod_crankshaft_balancer": [
+   {
+    "item": "Conrod small end I.D.",
+    "value": "23.006-23.014",
+    "unit": "mm",
+    "standard": "23.006-23.014",
+    "service_limit": "23.040",
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Conrod deflection",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "3.0",
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Conrod big end side clearance",
+    "value": "0.10-0.65",
+    "unit": "mm",
+    "standard": "0.10-0.65",
+    "service_limit": "1.00",
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Conrod big end width",
+    "value": "24.95-25.00",
+    "unit": "mm",
+    "standard": "24.95-25.00",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Crankshaft runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.05",
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Crank web to web width",
+    "value": "71.0 +/- 0.1",
+    "unit": "mm",
+    "standard": "71.0 +/- 0.1",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-30 (pdf 231); 3-43 (pdf 80)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Big-end needle bearing",
+    "value": "37 x 47 x 25",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-7 ref 4 (pdf 23)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Crank main bearing RH",
+    "value": "40 x 80 x 18",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-7 ref 8 (pdf 23)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Crank oil seal RH",
+    "value": "16 x 30 x 6",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-7 ref 10 (pdf 23)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Primary drive gear teeth",
+    "value": 28,
+    "unit": "teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-7 ref 14 (pdf 23)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Balancer bearings",
+    "value": "RH 22 x 56 x 16, LH 20 x 47 x 14",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-9 refs 2,3 (pdf 25)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Balancer driven gear teeth",
+    "value": 43,
+    "unit": "teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-9 ref 4 (pdf 25)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Crankshaft bearing ring nut torque",
+    "value": 80,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-30 [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "clutch": [
+   {
+    "item": "Clutch type",
+    "value": "wet multi-plate, rack-and-pinion push release, 4 coil springs",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-49 (pdf 86); PC-K6 C-9"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-31 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Clutch drive (friction) plates",
+    "value": "7 x No.1 + 1 x No.2 = 8",
+    "unit": "pcs",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-49 (pdf 86)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-31 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Clutch driven (steel) plates",
+    "value": "7 x No.1 (T 1.6) + 1 x No.2 thicker (T 2.0) = 8",
+    "unit": "pcs",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-49 (pdf 86); PC-K6 C-9 refs 11,15"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-31 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Drive plate thickness No.1 & No.2",
+    "value": "2.9-3.1",
+    "unit": "mm",
+    "standard": "2.9-3.1",
+    "service_limit": "2.6",
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-31 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Driven plate distortion",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.10",
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-31 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Clutch spring free length",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "33.0",
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-31 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Clutch lever play",
+    "value": "10-15",
+    "unit": "mm",
+    "standard": "10-15",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-31 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Clutch spring bolts",
+    "value": "6 x 16 (4)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 ref 18 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-31 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Judder washer / seat plate",
+    "value": "117 x 132.5 x 1.2",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 refs 14,15 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-31 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Primary driven gear teeth",
+    "value": "61 (and 20 = oil pump drive)",
+    "unit": "teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 ref 1 \"NT:61/20\" (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-31 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Primary reduction ratio",
+    "value": "2.178 (61/28)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-31 [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "transmission_drive": [
+   {
+    "item": "Transmission",
+    "value": "5-speed constant mesh, 1-down 4-up",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "1st (Low) ratio",
+    "value": "2.416 (29/12)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "2nd ratio",
+    "value": "1.625 (26/16)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "3rd ratio",
+    "value": "1.238 (26/21)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "4th ratio",
+    "value": "1.000 (21/21)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "5th (Top) ratio",
+    "value": "0.826 (19/23)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Countershaft tooth counts 1st..5th drive",
+    "value": "12 (integral), 16, 21, 21, 23",
+    "unit": "teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Driveshaft tooth counts 1st..5th driven",
+    "value": "29, 26, 26, 21, 19",
+    "unit": "teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10/C-11 (pdf 36-37)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Countershaft bearings",
+    "value": "RH 22 x 56 x 16, LH 17 x 40 x 12",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Driveshaft bearings",
+    "value": "RH 20 x 42 x 12, LH 25 x 62 x 17; LH oil seal 25 x 44 x 7",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-11 (pdf 37)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Final reduction ratio",
+    "value": "2.800 (42/15) E-03/28/33; 2.733 (41/15) others",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Engine (front) sprocket",
+    "value": 15,
+    "unit": "teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-11 ref 31 (pdf 37)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Rear sprocket",
+    "value": "42 (E-03/28/33); 41 others",
+    "unit": "teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 ref 12 (pdf 73)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Drive chain",
+    "value": "DID 525V9 (1996-2000), DID 525V8 (2001-2008), DID 525V9 (2009, OM2008, BR2025/2026), DID 525V11 (OM2020); 110 links",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7; 10-1; 11-2; 12-2"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Drive chain 20-pitch length",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "319.4",
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Drive chain slack",
+    "value": "30-45",
+    "unit": "mm",
+    "standard": "30-45",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual"
+   }
+  ],
+  "gearshift": [
+   {
+    "item": "Shift fork to groove clearance",
+    "value": "0.10-0.30",
+    "unit": "mm",
+    "standard": "0.10-0.30",
+    "service_limit": "0.50",
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Shift fork groove width",
+    "value": "5.0-5.1",
+    "unit": "mm",
+    "standard": "5.0-5.1",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Shift fork thickness",
+    "value": "4.8-4.9",
+    "unit": "mm",
+    "standard": "4.8-4.9",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-31 (pdf 232)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Gearshift arm stopper torque",
+    "value": 19,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   }
+  ],
+  "starter_kick": [
+   {
+    "item": "Kickstarter",
+    "value": "none (electric start only)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-7 (pdf 14)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Starter clutch slip (torque limiter) torque",
+    "value": "42-64",
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "3-35 (pdf 72)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Starter clutch bolt torque",
+    "value": 25,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Starter relay resistance",
+    "value": "3-5",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual"
+   }
+  ],
+  "electrical": [
+   {
+    "item": "Ignition type",
+    "value": "CDI (DC-CDI per BR2026)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Spark plug",
+    "value": "NGK CR10E or DENSO U31ESR-N (BR2025/2026 list NGK DR8EA / DENSO X24ESR-U - unverified, conflicts with OM2020)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Spark plug gap",
+    "value": "0.7-0.8",
+    "unit": "mm",
+    "standard": "0.7-0.8",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Spark performance",
+    "value": "over 8 mm at 1 atm",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Ignition coil primary resistance",
+    "value": "0.07-0.12",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Ignition coil secondary resistance (plug cap - plug cap)",
+    "value": "23-25",
+    "unit": "kohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Generator charging coil resistance (Y-Y)",
+    "value": "0.5-0.9",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Generator power source coil resistance (B-W)",
+    "value": "0.1-0.2",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Pick-up coil resistance (Bl-G)",
+    "value": "170-256",
+    "unit": "ohm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Generator no-load voltage",
+    "value": "> 75 V AC at 5000 r/min",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Generator max output",
+    "value": "approx. 200 W at 5000 r/min (three-phase AC)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Regulated voltage",
+    "value": "13.0-16.0 V at 5000 r/min",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Battery",
+    "value": "YTX9-BS, 12 V 28.8 kC (8 Ah)/10HR",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Fuses",
+    "value": "main 30 A; headlight HI 10 A; headlight LO 10 A",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Headlight",
+    "value": "12 V 60/55 W (H4)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234); OM2020 p.126"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Parking/position light",
+    "value": "12 V 4 W (except E-03/24/28/33)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Turn signal light",
+    "value": "12 V 21 W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Tail/brake light",
+    "value": "12 V 5/21 W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "License plate light",
+    "value": "12 V 5 W",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Speedometer light",
+    "value": "12 V 3 W (1996-2000), 12 V 1.7 W (2001+)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33; 10-1; 11-8"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Indicator lights (neutral, high beam, turn)",
+    "value": "12 V 2 W each",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-33"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33 [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "wheels": [
+   {
+    "item": "Front rim size",
+    "value": "J21 x 1.85 (aluminium rim, steel/stainless spokes)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34 / PC-K6 tables [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear rim size",
+    "value": "J17 x MT2.50",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34 / PC-K6 tables [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Wheel rim runout axial",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "2.0",
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34 / PC-K6 tables [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Wheel rim runout radial",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "2.0",
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34 / PC-K6 tables [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Wheel axle runout front",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.25",
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34 / PC-K6 tables [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Wheel axle runout rear",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.25",
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34 / PC-K6 tables [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front hub seal LH",
+    "value": "23 x 35 x 6",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-5 ref 4 (pdf 68)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Rear hub seal RH",
+    "value": "26 x 47 x 5",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 ref 4 (pdf 73)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Rear sprocket drum bearing",
+    "value": "25 x 52 x 15; dust seal 34 x 52 x 6",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 refs 20,21 (pdf 73)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Rear hub cush rubbers",
+    "value": 6,
+    "unit": "pcs",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 ref 18 (pdf 73)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Rear sprocket bolts",
+    "value": "8 x 30.5 (6)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 ref 13 (pdf 73)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34 / PC-K6 tables [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front disc bolts",
+    "value": "8 x 20 (6)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-5 ref 9 (pdf 68)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34 / PC-K6 tables [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear disc bolts",
+    "value": "4 pcs (09106-08155 = same part no. as front 8 x 20 bolt)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 ref 6 (pdf 73)"
+    },
+    "kind": "derived",
+    "verified": true,
+    "verification": "checked against SM 7-34 / PC-K6 tables [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Spoke nipple torque",
+    "value": 4.5,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34 / PC-K6 tables [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Axles",
+    "value": "hollow front and rear axles",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "BR2026",
+     "page": "p.2"
+    },
+    "kind": "oem-brochure"
+   }
+  ],
+  "tyres": [
+   {
+    "item": "Front tyre",
+    "value": "90/90-21 (M/C) 54S, tube type",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34/7-35 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear tyre",
+    "value": "120/90-17 (M/C) 64S, tube type",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34/7-35 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "OE tyre make (2005-2010 catalogue, 2020 OM)",
+    "value": "Bridgestone Trail Wing TW41 front / TW42 rear",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM2020",
+     "page": "p.123 (tyre label)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Tread depth limit",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "3.0",
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34/7-35 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Cold pressure solo F/R",
+    "value": "150 / 175",
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-35 (pdf 236)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34/7-35 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Cold pressure dual F/R",
+    "value": "175 / 200",
+    "unit": "kPa",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-35 (pdf 236)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34/7-35 [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "brakes": [
+   {
+    "item": "Front brake disc thickness",
+    "value": "4.0 +/- 0.2",
+    "unit": "mm",
+    "standard": "4.0 +/- 0.2",
+    "service_limit": "3.5",
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear brake disc thickness",
+    "value": "4.5 +/- 0.2",
+    "unit": "mm",
+    "standard": "4.5 +/- 0.2",
+    "service_limit": "4.0",
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Brake disc runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.30",
+    "source": {
+     "doc": "SM",
+     "page": "7-33 (pdf 234)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front brake disc outer diameter",
+    "value": 290,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "BR2026",
+     "page": "p.2 \"290mm stainless floating disc\""
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear brake disc outer diameter",
+    "value": 240,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "BR2026",
+     "page": "p.2"
+    },
+    "kind": "oem-brochure",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front master cylinder bore",
+    "value": "12.700-12.743",
+    "unit": "mm",
+    "standard": "12.700-12.743",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear master cylinder bore",
+    "value": "12.700-12.743",
+    "unit": "mm",
+    "standard": "12.700-12.743",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Master cylinder piston diameter F & R",
+    "value": "12.657-12.684",
+    "unit": "mm",
+    "standard": "12.657-12.684",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front caliper cylinder bore",
+    "value": "27.000-27.050",
+    "unit": "mm",
+    "standard": "27.000-27.050",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "note": "front caliper = 2-piston sliding (BR2026 \"two-piston\")",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front caliper piston diameter",
+    "value": "26.90-26.95",
+    "unit": "mm",
+    "standard": "26.90-26.95",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear caliper cylinder bore",
+    "value": "30.23-30.28",
+    "unit": "mm",
+    "standard": "30.23-30.28",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "note": "sliding caliper; brochure says two-piston - SM lists one bore value",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear caliper piston diameter",
+    "value": "30.16-30.18",
+    "unit": "mm",
+    "standard": "30.16-30.18",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front caliper mounting bolts",
+    "value": "8 x 41 (2)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-6 ref 15 (pdf 69)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Brake fluid",
+    "value": "DOT 4",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-35 (pdf 236)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-33/7-34; caliper piston count checked on fiche H-6 (2 pistons) / H-11 (1 piston) [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "front_suspension": [
+   {
+    "item": "Type",
+    "value": "telescopic, coil spring, oil damped, rubber gaiters",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Fork stroke",
+    "value": 260,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34/7-35 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Fork spring free length",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "548",
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34/7-35 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Fork oil level (spring removed, fork compressed)",
+    "value": 164,
+    "unit": "mm",
+    "standard": "164",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-34 (pdf 235)"
+    },
+    "kind": "oem-manual",
+    "note": "150 mm low seat",
+    "verified": true,
+    "verification": "checked against SM 7-34/7-35 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Fork oil type",
+    "value": "fork oil #10",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-35 (pdf 236)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-34/7-35 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Fork oil capacity each leg",
+    "value": 565,
+    "unit": "ml",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-35 (pdf 236)"
+    },
+    "kind": "oem-manual",
+    "note": "563 ml low seat",
+    "verified": true,
+    "verification": "checked against SM 7-34/7-35 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Fork inner tube diameter",
+    "value": 43,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "AFT-WRP",
+     "page": "seal 43x55x10.5 listed for DR650SE 1996-2020"
+    },
+    "kind": "aftermarket-spec",
+    "note": "derived from fork seal ID",
+    "verified": true,
+    "verification": "checked: teknikmotorsport.com stock data \"KYB conventional, 43 mm OD\" (re-fetched) [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Damper rod bolt",
+    "value": "8 mm hex socket; 30 N*m",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "5-15 (pdf 128); 7-26"
+    },
+    "kind": "oem-manual"
+   }
+  ],
+  "rear_suspension": [
+   {
+    "item": "Type",
+    "value": "link type (cushion lever + 2 rods), coil spring, oil damped (gas/oil 1996-2000), preload & compression adjustable, piggyback aluminium body",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15); 11-2; BR2026"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Rear wheel travel",
+    "value": 260,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-35 (pdf 236)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-35 and page image 5-46 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Shock spring pre-set length standard",
+    "value": 247.5,
+    "unit": "mm",
+    "standard": "247.5",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "5-46 (pdf 159); 7-35"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-35 and page image 5-46 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Shock spring pre-set length softest",
+    "value": 253.5,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "5-46 (pdf 159)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-35 and page image 5-46 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Shock spring pre-set length stiffest (minimum allowed)",
+    "value": 238.5,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "5-46 (pdf 159)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-35 and page image 5-46 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Compression damping standard",
+    "value": "8 clicks out from full stiff",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "5-46 (pdf 159); OM2008 3-17"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Swingarm pivot shaft runout",
+    "value": null,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": "0.3",
+    "source": {
+     "doc": "SM",
+     "page": "7-35 (pdf 236)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-35 and page image 5-46 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Cushion lever bearings",
+    "value": "front 20x27x30 (1), center 21x27x20 (2), rear 17x24x20 (1)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Cushion lever spacers",
+    "value": "front 12x20x34, center 15x21x74, rear 10x17x30, rod 14x20x74",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Cushion lever / rod bolts",
+    "value": "front 12x65, center 14x109, rod 14x112; shock bolts 10x48 (2)",
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Shock eye-to-eye length (stock KYB)",
+    "value": 456,
+    "unit": "mm",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "AFT-TEKNIK",
+     "page": "https://www.teknikmotorsport.com/bike-suspension-parts/suzuki/dr650se/2019/?pgnum=4"
+    },
+    "kind": "aftermarket-spec",
+    "note": "suspension shop stock data; travel 123 mm, shaft 14 mm, body ID 40 mm. Not in SM. TracTive replacement is 455 mm.",
+    "verified": true,
+    "verification": "fetched 2026-12-16 [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "tightening_torque_engine": [
+   {
+    "item": "Cylinder head cover bolt",
+    "value": 10,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Camshaft sprocket bolt",
+    "value": 15,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Cylinder head bolt (10 mm)",
+    "value": 38,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Cylinder head nut",
+    "value": 25,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Cylinder base nut",
+    "value": 10,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Cam drive chain tensioner fitting bolt",
+    "value": 13,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Generator rotor bolt",
+    "value": 160,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Cam drive chain adjuster mounting bolt",
+    "value": 10,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Spark plug",
+    "value": 11,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Crankcase bolt",
+    "value": 11,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "T.D.C. plug",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Oil gallery plug",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Oil nozzle bolt",
+    "value": 10,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Generator cover plug",
+    "value": 15,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Starter clutch bolt",
+    "value": 25,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Primary drive gear nut",
+    "value": 100,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Clutch spring mounting bolt",
+    "value": 10,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Clutch sleeve hub nut",
+    "value": 50,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Gearshift arm stopper",
+    "value": 19,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Engine oil drain plug",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Engine sprocket bolt",
+    "value": 6,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Engine mounting bolt 8 mm",
+    "value": 40,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Engine mounting bolt 10 mm",
+    "value": 65,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Engine mounting bracket bolt (upper and front)",
+    "value": 40,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Engine mounting bracket bolt (rear)",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Exhaust pipe bolt",
+    "value": 26,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Muffler mounting bolt",
+    "value": 26,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Crankshaft bearing ring nut",
+    "value": 80,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Oil pipe union bolt (cylinder head)",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Oil pipe union bolt (crankcase)",
+    "value": 20,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Oil cooler hose bolt",
+    "value": 10,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Cam drive chain adjuster cap bolt",
+    "value": 6,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-25 (pdf 226)"
+    },
+    "kind": "oem-manual"
+   }
+  ],
+  "tightening_torque_chassis": [
+   {
+    "item": "Front axle",
+    "value": 65,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front axle holder nut",
+    "value": 10,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front fork damper rod bolt",
+    "value": 30,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front fork lower clamp bolt",
+    "value": 26,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front fork upper clamp bolt",
+    "value": 29,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front fork cap bolt",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Steering stem head nut",
+    "value": 90,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Steering stem nut (pre-load, then back off)",
+    "value": 45,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "5-25 (pdf 138)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Handlebar clamp bolt",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Handlebar holder nut",
+    "value": 25,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front brake master cylinder mounting bolt",
+    "value": 10,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front brake caliper mounting bolt",
+    "value": 26,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Brake caliper axle bolt F&R (front 23 / 13)",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Brake hose union bolt F&R",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Brake pad mounting pin F&R",
+    "value": 18,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front brake pad mounting pin plug",
+    "value": 2.5,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Brake air bleeder valve",
+    "value": 8,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Brake disc mounting bolt F&R",
+    "value": 23,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Swingarm pivot nut",
+    "value": 77,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front footrest bolt",
+    "value": 39,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Chain roller mounting bolt",
+    "value": 40,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear brake master cylinder mounting bolt",
+    "value": 10,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear brake rod lock nut",
+    "value": 18,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear shock absorber bolt upper & lower",
+    "value": 55,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear cushion lever nut (front)",
+    "value": 80,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear cushion lever nut (center)",
+    "value": 100,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear cushion rod nut",
+    "value": 100,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear axle nut (Canada, USA)",
+    "value": 100,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear axle nut (others)",
+    "value": 110,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Rear sprocket mounting nut",
+    "value": 27,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Spoke nipple",
+    "value": 4.5,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-26 (pdf 227)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 7-26 (pdf 227) text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Side stand bolt",
+    "value": 50,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "5-57 (pdf 170)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Side stand nut",
+    "value": 55,
+    "unit": "N*m",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "5-57 (pdf 170)"
+    },
+    "kind": "oem-manual"
+   }
+  ],
+  "torque_chart_generic": [
+   {
+    "item": "Bolt diameter 4 mm",
+    "value": 4,
+    "unit": "mm",
+    "standard": "conventional/\"4\": 1.5 N*m; \"7\" marked: 2.3 N*m",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-27 (pdf 228)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Bolt diameter 5 mm",
+    "value": 5,
+    "unit": "mm",
+    "standard": "conventional/\"4\": 3 N*m; \"7\" marked: 4.5 N*m",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-27 (pdf 228)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Bolt diameter 6 mm",
+    "value": 6,
+    "unit": "mm",
+    "standard": "conventional/\"4\": 5.5 N*m; \"7\" marked: 10 N*m",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-27 (pdf 228)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Bolt diameter 8 mm",
+    "value": 8,
+    "unit": "mm",
+    "standard": "conventional/\"4\": 13 N*m; \"7\" marked: 23 N*m",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-27 (pdf 228)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Bolt diameter 10 mm",
+    "value": 10,
+    "unit": "mm",
+    "standard": "conventional/\"4\": 29 N*m; \"7\" marked: 50 N*m",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-27 (pdf 228)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Bolt diameter 12 mm",
+    "value": 12,
+    "unit": "mm",
+    "standard": "conventional/\"4\": 45 N*m; \"7\" marked: 85 N*m",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-27 (pdf 228)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Bolt diameter 14 mm",
+    "value": 14,
+    "unit": "mm",
+    "standard": "conventional/\"4\": 65 N*m; \"7\" marked: 135 N*m",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-27 (pdf 228)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Bolt diameter 16 mm",
+    "value": 16,
+    "unit": "mm",
+    "standard": "conventional/\"4\": 105 N*m; \"7\" marked: 210 N*m",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-27 (pdf 228)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "Bolt diameter 18 mm",
+    "value": 18,
+    "unit": "mm",
+    "standard": "conventional/\"4\": 160 N*m; \"7\" marked: 240 N*m",
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "7-27 (pdf 228)"
+    },
+    "kind": "oem-manual"
+   }
+  ],
+  "capacities": [
+   {
+    "item": "Fuel tank incl. reserve",
+    "value": 13.0,
+    "unit": "L",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual",
+    "note": "12.0 L E-33 (and US 2026 per BR2026)",
+    "verified": true,
+    "verification": "checked against SM 1-8 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Engine oil (change / filter / overhaul)",
+    "value": "2300 / 2400 / 2600",
+    "unit": "ml",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-8 [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "Front fork oil each leg",
+    "value": 565,
+    "unit": "ml",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "1-8 (pdf 15)"
+    },
+    "kind": "oem-manual",
+    "verified": true,
+    "verification": "checked against SM 1-8 [2026-12-16 verify-dr650se]"
+   }
+  ],
+  "model_year_changes": [
+   {
+    "item": "1996 (T)",
+    "value": "base manual; dry mass 147 kg; gas/oil shock; SACS wording; speedo light 3 W; DID525V9",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "sect.1, 7"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "1997-2000 (V/W/X/Y)",
+    "value": "specs unchanged vs 1996 (supplement 9); overall length 2345 for E-17 added",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "9-1..9-11 (pdf 241-252)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "2001 (K1)",
+    "value": "SACS dropped from type text; separate main fuse 30 A + 10/10 A; speedometer light 1.7 W; DID525V8 chain; E-28 adopts E-03 carb (32E1); shock \"oil damped\"; liquid gasket on head cover",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "10-1..10-10 (pdf 253-263)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "2002-2008 (K2-K8)",
+    "value": "overall height 1195 (low 1155); tyres M/C marked; throttle cable play 2.0-4.0 mm; fuel 91 RON for non-US",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "11-2..11-10 (pdf 265-274)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "2009 (K9)",
+    "value": "curb mass 166 kg (E-03/28/33), 165 kg (E-24); DID525V9; service data same as K8",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "SM",
+     "page": "12-1..12-3 (pdf 275-277)"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "2007-2010 parts",
+    "value": "fuel tank, frame covers, headlamp housing, left lever, rear wheel variants per model (K7 / K8-K9 / L0)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K7L0",
+     "page": "figs 34/34A/34B, 36/36A, 37/37A, 40/40A, 51/51A"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "2017+ US name DR650S",
+    "value": "same specs in OM2020; chain DID525V11; H4 headlight; Bridgestone TW41/TW42",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "OM2020",
+     "page": "pp.123-126"
+    },
+    "kind": "oem-manual"
+   },
+   {
+    "item": "2024-2027",
+    "value": "colour/graphics changes only per Suzuki USA brochures and press; BR2026 lists 12.0 L tank and NGK DR8EA plug (unconfirmed by manuals)",
+    "unit": null,
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "BR2026",
+     "page": "p.3-4"
+    },
+    "kind": "oem-brochure"
+   }
+  ],
+  "parts_catalogue_dimensions": [
+   {
+    "item": "B-2 GASKET SET ref 10 09280-15007 .O RING(D:2.4,ID:15.8)",
+    "value": "D:2.4,ID:15.8",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-2 (pdf 18)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-2 GASKET SET ref 11 09280-17003 .O RING(D:3.1 ID:16.8)",
+    "value": "D:3.1 ID:16.8",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-2 (pdf 18)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-2 GASKET SET ref 12 09280-46002 .O RING(D:2.4 ID:45.7)",
+    "value": "D:2.4 ID:45.7",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-2 (pdf 18)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-2 GASKET SET ref 13 09280-72001 .O RING(D:2.4 ID:73.0)",
+    "value": "D:2.4 ID:73.0",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-2 (pdf 18)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-3 CYLINDER HEAD ref 4 09103-06102 .BOLT(6X55)",
+    "value": "6X55",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-3 CYLINDER HEAD ref 8 01550-06253 BOLT(6X25)",
+    "value": "6X25",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-3 CYLINDER HEAD ref 9 01550-06303 BOLT(6X30)",
+    "value": "6X30",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-3 CYLINDER HEAD ref 10 09108-08142 STUD BOLT(8X30)",
+    "value": "8X30",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-3 CYLINDER HEAD ref 11 09103-06167 BOLT(6X115)",
+    "value": "6X115",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-3 CYLINDER HEAD ref 12 09103-10178 BOLT(10X180)",
+    "value": "10X180",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-3 CYLINDER HEAD ref 14 09103-10179 BOLT(10X190)",
+    "value": "10X190",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-3 CYLINDER HEAD ref 15 09103-10180 BOLT(10X200)",
+    "value": "10X200",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-3 CYLINDER HEAD ref 26 09280-46002 O RING(D:2.4 ID:45.7)",
+    "value": "D:2.4 ID:45.7",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-3 CYLINDER HEAD ref 27 09126-06014 SCREW(6X16)",
+    "value": "6X16",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-3 CYLINDER HEAD ref 29 09103-08332 BOLT(8X53)",
+    "value": "8X53",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-3 (pdf 19)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-5 CRANKCASE ref 5 01547-06803 .BOLT(6X80)",
+    "value": "6X80",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-5 (pdf 21)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 3",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-5 CRANKCASE ref 8 09106-06075 BOLT(6X12)",
+    "value": "6X12",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-5 (pdf 21)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-5 CRANKCASE ref 11 09280-04004 O RING(D:1.2 ID:4.0)",
+    "value": "D:1.2 ID:4.0",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-5 (pdf 21)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-5 CRANKCASE ref 18 09103-10110 BOLT(10X100)",
+    "value": "10X100",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-5 (pdf 21)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-5 CRANKCASE ref 19 09103-10237 BOLT(10X130)",
+    "value": "10X130",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-5 (pdf 21)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-5 CRANKCASE ref 20 09103-10239 BOLT(10X235)",
+    "value": "10X235",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-5 (pdf 21)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-6 CRANKCASE COVER ref 9 09168-06023 GASKET(5.8X13X1.2)",
+    "value": "5.8X13X1.2",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-6 (pdf 22)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-6 CRANKCASE COVER ref 11 09280-17003 O RING(D:3.1 ID:16.8)",
+    "value": "D:3.1 ID:16.8",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-6 (pdf 22)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-6 CRANKCASE COVER ref 19 09280-33004 O RING(D:3.1 ID:32.7)",
+    "value": "D:3.1 ID:32.7",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-6 (pdf 22)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-6 CRANKCASE COVER ref 25 01547-06353 BOLT(6X35)",
+    "value": "6X35",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-6 (pdf 22)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-6 CRANKCASE COVER ref 26 01547-06303 BOLT(6X30)",
+    "value": "6X30",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-6 (pdf 22)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-6 CRANKCASE COVER ref 27 01547-06203 BOLT(6X20)",
+    "value": "6X20",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-6 (pdf 22)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-7 CRANKSHAFT ref 4 09263-37004-0C0 .BEARING(37X47X25)",
+    "value": "37X47X25",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-7 (pdf 23)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-7 CRANKSHAFT ref 8 09262-40008 BEARING,RH(40X80X18)",
+    "value": "40X80X18",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-7 (pdf 23)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-7 CRANKSHAFT ref 10 09282-16002 OIL SEAL,RH(16X30X6)",
+    "value": "16X30X6",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-7 (pdf 23)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-7 CRANKSHAFT ref 14 21111-32E00 GEAR,PRIMARY DRIVE(NT:28)",
+    "value": "NT:28",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-7 (pdf 23)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-8 STARTER CLUTCH ref 7 09263-31009 .BEARING(31X39X17.8)",
+    "value": "31X39X17.8",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-8 (pdf 24)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-9 CRANK BALANCER ref 2 09262-22029 BEARING,RH(22X56X16)",
+    "value": "22X56X16",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-9 (pdf 25)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-9 CRANK BALANCER ref 3 09262-20121 BEARING,LH(20X47X14)",
+    "value": "20X47X14",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-9 (pdf 25)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-9 CRANK BALANCER ref 4 12666-32E00 GEAR,BALANCER DRIVEN(NT:43)",
+    "value": "NT:43",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-9 (pdf 25)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-10 CAM SHAFT - VALVE ref 2 12741-32E00 SPROCKET(NT:38)",
+    "value": "NT:38",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-10 (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-10 CAM SHAFT - VALVE ref 5 09111-06032 BOLT(6X10.5)",
+    "value": "6X10.5",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-10 (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "B-10 CAM SHAFT - VALVE ref 22 09289-05015 OIL SEAL(5.5X11X8.2)",
+    "value": "5.5X11X8.2",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "B-10 (pdf 26)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-2 CARBURETOR ref 18 13683-32E00 .HOSE(6.5X10.5X275)",
+    "value": "6.5X10.5X275",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-2 (pdf 28)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-3 CARBURETOR ref 39 09355-45855-600 .HOSE(4.5X8.5X600)",
+    "value": "4.5X8.5X600",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-3 (pdf 29)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-3 CARBURETOR ref 40 13684-32E10 .HOSE(3X5X450)",
+    "value": "3X5X450",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-3 (pdf 29)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-5 MUFFLER ref 5 09139-06091 BOLT(6X12)",
+    "value": "6X12",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-5 (pdf 31)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-5 MUFFLER ref 12 09139-06078 BOLT(6X10)",
+    "value": "6X10",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-5 (pdf 31)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-5 MUFFLER ref 15 09106-08131 BOLT(8X22)",
+    "value": "8X22",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-5 (pdf 31)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 3",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-5 MUFFLER ref 16 09180-08151 SPACER(8.6X12X17.5)",
+    "value": "8.6X12X17.5",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-5 (pdf 31)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 3",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-5 MUFFLER ref 18 09160-08135 WASHER(8.5X28X1.6)",
+    "value": "8.5X28X1.6",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-5 (pdf 31)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 3",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-5 MUFFLER ref 22 09139-06078 SCREW(6X10)",
+    "value": "6X10",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-5 (pdf 31)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-6 OIL PUMP ref 2 16331-32E00 GEAR,DRIVEN(NT:15)",
+    "value": "NT:15",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-6 (pdf 32)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-6 OIL PUMP ref 4 09181-10186 WASHER(10X20X0.5)",
+    "value": "10X20X0.5",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-6 (pdf 32)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-6 OIL PUMP ref 7 16321-32E00 GEAR,OIL PUMP DRIVE(NT:30)",
+    "value": "NT:30",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-6 (pdf 32)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-6 OIL PUMP ref 12 09103-06083 BOLT(6X12)",
+    "value": "6X12",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-6 (pdf 32)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-6 OIL PUMP ref 14 09280-15007 O RING(D:2.4,ID:15.8)",
+    "value": "D:2.4,ID:15.8",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-6 (pdf 32)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-6 OIL PUMP ref 16 09280-72001 O RING(D:2.4,ID:73)",
+    "value": "D:2.4,ID:73",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-6 (pdf 32)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-7 OIL COOLER ref 2 09116-08105 BOLT(8X28)",
+    "value": "8X28",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-7 (pdf 33)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-7 OIL COOLER ref 9 09280-12012 O RING(D:2.4,ID:11.8)",
+    "value": "D:2.4,ID:11.8",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-7 (pdf 33)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-8 OIL PIPE ref 2 09360-12008 BOLT,UNION(12X27)",
+    "value": "12X27",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-8 (pdf 34)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-8 OIL PIPE ref 4 09360-10032 BOLT,UNION(10X24)",
+    "value": "10X24",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-8 (pdf 34)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 1 21200-44B13 GEAR,PRIMARY(NT:61/20)",
+    "value": "NT:61/20",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 2 09160-22032 WASHER(22X32X3.0)",
+    "value": "22X32X3.0",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 7 09169-20005 WASHER(20.2X44X13)",
+    "value": "20.2X44X13",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 8 09160-22068 WASHER(22X44X2.0)",
+    "value": "22X44X2.0",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 9 21441-31D00 PLATE,DRIVE(T:3)",
+    "value": "T:3",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 7",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 10 21441-44B01 PLATE,DRIVE(T:3)",
+    "value": "T:3",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 11 21451-44B00 PLATE,DRIVEN,NO.1",
+    "value": "T:1.6",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 7",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 14 09164-00003 WASHER(117X132.5X1.2)",
+    "value": "117X132.5X1.2",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 15 21451-49200 PLATE(117X132.5X1.20)",
+    "value": "117X132.5X1.20",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 15 21451-49200 PLATE(117X132.5X1.20)",
+    "value": "T:2",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 18 09116-06168 BOLT(6X16)",
+    "value": "6X16",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 22 09285-10004 OIL SEAL(10X17X5)",
+    "value": "10X17X5",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-9 CLUTCH ref 25 09263-12024 BEARING(12X16X10)",
+    "value": "12X16X10",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-9 (pdf 35)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 1 24120-14810 COUNTERSHAFT(NT:12)",
+    "value": "NT:12",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 2 24221-14A10 GEAR,2ND DRIVE(NT:16)",
+    "value": "NT:16",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 3 24231-12D20 GEAR,3RD DRIVE(NT:21)",
+    "value": "NT:21",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 4 24241-14A10 GEAR,4TH DRIVE(NT:21)",
+    "value": "NT:21",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 6 24251-14A10 GEAR,5TH DRIVE(NT:23)",
+    "value": "NT:23",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 8 09181-25167 WASHER(25X34X1.0)",
+    "value": "25X34X1.0",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 10 09262-22028 BEARING,RH(22X56X16)",
+    "value": "22X56X16",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 11 09262-17046 BEARING,LH(17X40X12)",
+    "value": "17X40X12",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 15 24311-14A01 GEAR,1ST DRIVEN(NT:29)",
+    "value": "NT:29",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 17 09181-20195 WASHER(20X30X1.0)",
+    "value": "20X30X1.0",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 18 24321-14A10 GEAR,2ND DRIVEN(NT:26)",
+    "value": "NT:26",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-10 TRANSMISSION ref 21 24331-14A20 GEAR,3RD DRIVEN(NT:26)",
+    "value": "NT:26",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-10 (pdf 36)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-11 TRANSMISSION ref 26 24341-14A10 GEAR,4TH DRIVEN(NT:21)",
+    "value": "NT:21",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-11 (pdf 37)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-11 TRANSMISSION ref 27 24351-14A10 GEAR,5TH DRIVEN(NT:19)",
+    "value": "NT:19",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-11 (pdf 37)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-11 TRANSMISSION ref 28 09262-20059 BEARING,RH(20X42X12)",
+    "value": "20X42X12",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-11 (pdf 37)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-11 TRANSMISSION ref 29 09262-25125 BEARING,LH(25X62X17)",
+    "value": "25X62X17",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-11 (pdf 37)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-11 TRANSMISSION ref 30 09283-25096 OIL SEAL,LH(25X44X7)",
+    "value": "25X44X7",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-11 (pdf 37)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-11 TRANSMISSION ref 31 27511-31D00 SPROCKET(NT:15)",
+    "value": "NT:15",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-11 (pdf 37)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-11 TRANSMISSION ref 35 27600-32C10-110 CHAIN,DRIVE(DID525V8X110LE)",
+    "value": "DID525V8X110LE",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-11 (pdf 37)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-12 GEAR SHIFTING ref 13 09126-06011 SCREW(6X12)",
+    "value": "6X12",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-12 (pdf 38)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-12 GEAR SHIFTING ref 15 09126-06011 SCREW(6X12)",
+    "value": "6X12",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-12 (pdf 38)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "C-12 GEAR SHIFTING ref 26 09285-12002 OIL SEAL(12X22X9)",
+    "value": "12X22X9",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "C-12 (pdf 38)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-3 MAGNETO ref 4 09103-14001 BOLT(14X43)",
+    "value": "14X43",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-3 (pdf 41)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-4 BATTERY ref 5 33651-37000 CUSHION(170X95X3.0) (115X50) (130X60)",
+    "value": "170X95X3.0",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-4 (pdf 42)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-4 BATTERY ref 5 33651-37000 CUSHION(170X95X3.0) (115X50) (130X60)",
+    "value": "115X50",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-4 (pdf 42)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "manual: values on continuation lines of PC-K6 text l.2391-2393 (\"(115X50)\", \"(130X60)\") [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-4 BATTERY ref 5 33651-37000 CUSHION(170X95X3.0) (115X50) (130X60)",
+    "value": "130X60",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-4 (pdf 42)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "manual: values on continuation lines of PC-K6 text l.2391-2393 (\"(115X50)\", \"(130X60)\") [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-4 BATTERY ref 6 33652-08420 PROTECTOR(70X100X6)",
+    "value": "70X100X6",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-4 (pdf 42)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-5 ELECTRICAL ref 4 09128-06013 BOLT(6X8)",
+    "value": "6X8",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-5 (pdf 43)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-6 SPEEDOMETER ref 15 09116-06167 BOLT(6X20)",
+    "value": "6X20",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-6 (pdf 44)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-6 SPEEDOMETER ref 18 09160-06109 WASHER(6.5X16X1.2)",
+    "value": "6.5X16X1.2",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-6 (pdf 44)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-6 SPEEDOMETER ref 27 09180-04024 SPACER(4.5X6.5X25)",
+    "value": "4.5X6.5X25",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-6 (pdf 44)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-6 SPEEDOMETER ref 28 09180-06251 SPACER(6.1X8X15.5)",
+    "value": "6.1X8X15.5",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-6 (pdf 44)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-7 HEADLAMP ref 13 09116-06167 BOLT(6X20)",
+    "value": "6X20",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-7 (pdf 45)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-7 HEADLAMP ref 14 09180-06310 SPACER(6.5X10X10)",
+    "value": "6.5X10X10",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-7 (pdf 45)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 4",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-9 TAIL LAMP ref 3 09125-04501 .SCREW(4X45)",
+    "value": "4X45",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-9 (pdf 47)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-9 TAIL LAMP ref 8 09180-06248 SPACER(6.1X8X9.5)",
+    "value": "6.1X8X9.5",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-9 (pdf 47)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 3",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-9 TAIL LAMP ref 9 09160-06088 WASHER(6.5X20X1.6)",
+    "value": "6.5X20X1.6",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-9 (pdf 47)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 3",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "D-11 HANDLE SWITCH ref 2 09125-05066 .SCREW(5X25)",
+    "value": "5X25",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "D-11 (pdf 49)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-4 STEERING STEM ref 2 09265-30014 .BEARING(30X52X16)",
+    "value": "30X52X16",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-4 (pdf 67)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-4 STEERING STEM ref 3 09265-30014 BEARING,UPPER(30X52X16)",
+    "value": "30X52X16",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-4 (pdf 67)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-5 FRONT WHEEL ref 4 09284-23001 SEAL,HUB LH(23X35X6)",
+    "value": "23X35X6",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-5 (pdf 68)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-5 FRONT WHEEL ref 9 09106-08155 BOLT(8X20)",
+    "value": "8X20",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-5 (pdf 68)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 6",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-5 FRONT WHEEL ref 13 55311-44B00 RIM,FRONT WHEEL(1.85X21)",
+    "value": "1.85X21",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-5 (pdf 68)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-6 FRONT CALIPER ref 15 09103-08338 BOLT(8X41)",
+    "value": "8X41",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-6 (pdf 69)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-7 FRONT MASTER CYLINDER ref 10 09360-10042 BOLT(10X1.25X22)",
+    "value": "10X1.25X22",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-7 (pdf 70)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-8 REAR SWINGING ARM ref 3 09126-05009 .SCREW(5X8)",
+    "value": "5X8",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-8 (pdf 71)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-8 REAR SWINGING ARM ref 4 61431-13E00 .BOLT,STOPPER(10X17)",
+    "value": "10X17",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-8 (pdf 71)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-8 REAR SWINGING ARM ref 6 09263-20071 .BEARING,ROD(20X27X23.5)",
+    "value": "20X27X23.5",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-8 (pdf 71)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-8 REAR SWINGING ARM ref 7 09263-22017 .BEARING,PIVOT(22X29X30)",
+    "value": "22X29X30",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-8 (pdf 71)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-8 REAR SWINGING ARM ref 8 09283-20031 SEAL,ROD OIL(20X27X5)",
+    "value": "20X27X5",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-8 (pdf 71)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-8 REAR SWINGING ARM ref 9 09285-22001 SEAL,PIVOT OIL(22X29X4)",
+    "value": "22X29X4",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-8 (pdf 71)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-8 REAR SWINGING ARM ref 20 09116-06096 BOLT(6X10)",
+    "value": "6X10",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-8 (pdf 71)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-9 REAR CUSHION LEVER ref 2 09263-20073 .BEARING,FRONT(20X27X30)",
+    "value": "20X27X30",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-9 REAR CUSHION LEVER ref 3 09263-21012 .BEARING(21X27X20)",
+    "value": "21X27X20",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-9 REAR CUSHION LEVER ref 4 09263-17027 .BEARING,REAR(17X24X20)",
+    "value": "17X24X20",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-9 REAR CUSHION LEVER ref 5 62317-27C10 SPACER,FRONT(12X20X34)",
+    "value": "12X20X34",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-9 REAR CUSHION LEVER ref 7 62658-01C60 BOLT,FRONT(12X65)",
+    "value": "12X65",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-9 REAR CUSHION LEVER ref 9 62626-13E00 SPACER,CENTER(15X21X74)",
+    "value": "15X21X74",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-9 REAR CUSHION LEVER ref 11 62621-27C20 BOLT,CENTER(14X109)",
+    "value": "14X109",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-9 REAR CUSHION LEVER ref 13 62684-40A10 SPACER,REAR(10X17X30)",
+    "value": "10X17X30",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-9 REAR CUSHION LEVER ref 16 62626-14D00 SPACER,ROD(14X20X74)",
+    "value": "14X20X74",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-9 REAR CUSHION LEVER ref 18 62621-17C00 BOLT,ROD(14X112)",
+    "value": "14X112",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-9 REAR CUSHION LEVER ref 21 62648-14500 BOLT(10X48)",
+    "value": "10X48",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-9 (pdf 72)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-10 REAR WHEEL ref 4 09283-26019 SEAL,HUB RH(26X47X5)",
+    "value": "26X47X5",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 (pdf 73)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-10 REAR WHEEL ref 12 64511-32E00 SPROCKET,REAR(NT:42)",
+    "value": "NT:42",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 (pdf 73)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-10 REAR WHEEL ref 13 09120-08010 BOLT(8X30.5)",
+    "value": "8X30.5",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 (pdf 73)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 6",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-10 REAR WHEEL ref 20 09262-25061 BEARING(25X52X15)",
+    "value": "25X52X15",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 (pdf 73)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-10 REAR WHEEL ref 21 09283-34003 SEAL,DUST(34X52X6)",
+    "value": "34X52X6",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 (pdf 73)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-10 REAR WHEEL ref 22 65311-32E01 RIM,REAR WHEEL(MT2.50X17)",
+    "value": "MT2.50X17",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-10 (pdf 73)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 1",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-12 REAR MASTER CYLINDER ref 10 09139-06067 BOLT(6X16)",
+    "value": "6X16",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-12 (pdf 75)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   },
+   {
+    "item": "H-12 REAR MASTER CYLINDER ref 23 09360-10042 BOLT,UNION(10X1.25X22)",
+    "value": "10X1.25X22",
+    "unit": "mm (ID x OD x T / dia x length) or teeth",
+    "standard": null,
+    "service_limit": null,
+    "source": {
+     "doc": "PC-K6",
+     "page": "H-12 (pdf 75)"
+    },
+    "kind": "oem-manual",
+    "note": "qty 2",
+    "verified": true,
+    "verification": "automated: part no. and size found in catalogue text [2026-12-16 verify-dr650se]"
+   }
+  ]
+ }
+}

@@ -1,0 +1,223 @@
+{
+ "bike": "dr650se",
+ "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+ "stage": "MODELING-PLAN 0.1",
+ "errata": [
+  {
+   "id": "E1",
+   "applies": false,
+   "note": "XR650R only. DR650SE sides re-checked: chain/sprockets, front disc+caliper, shift lever, side stand, magneto cover LEFT (-Z); rear disc+caliper+master cyl, brake pedal, exhaust/muffler, clutch cover RIGHT (+Z). Matches ARCHITECTURE.md; keys layout.side.* in chassis.json."
+  },
+  {
+   "id": "E2",
+   "applies": false,
+   "note": "XR650R only. DR650SE crank centre is independently estimated (chassis.json engine.crank_centre)."
+  },
+  {
+   "id": "E3",
+   "applies": false,
+   "note": "NX650 only."
+  },
+  {
+   "id": "E4",
+   "applies": false,
+   "note": "XR650L only."
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "C8a",
+   "topic": "spark plug CR10E (M10, manuals) vs DR8EA (M12, BR2025/26)",
+   "chosen": "model the 1996-2021 head (11100-32E22, CR10E); thread/reach/hex values verified:false",
+   "keys": [
+    "engine_exterior:engine.spark_plug.type"
+   ],
+   "verified": false
+  },
+  {
+   "id": "C8b",
+   "topic": "rear disc ID 118 mm (aftermarket snippet only)",
+   "chosen": "RESOLVED 2026-12-16: Stopp DBRSDR696 (saved page) ID 118, PCD 142 (was estimated 141 +/-5, inside the bounds), aftermarket-spec; thickness stays OEM 4.5 (Stopp 4 rejected for OEM use)",
+   "keys": [
+    "brakes:brake.rear.disc.id",
+    "brakes:brake.rear.disc.bolt_pcd"
+   ],
+   "verified": true
+  },
+  {
+   "id": "C8c",
+   "topic": "colour codes YUD, A8W, GY8 enthusiast-only",
+   "chosen": "not a geometry parameter; left to the catalogue converter (colours.json flags)",
+   "keys": [],
+   "verified": false
+  },
+  {
+   "id": "C8d",
+   "topic": "brochure \"two-piston rear caliper\"",
+   "chosen": "rear caliper 1 piston (fiche H-11); front 2 pistons",
+   "keys": [
+    "brakes:brake.rear.caliper.pistons"
+   ],
+   "verified": true
+  },
+  {
+   "id": "C9a",
+   "topic": "fork travel / oil level / grade: SM 260/164/#10 vs Teknik 240/130/7.5",
+   "chosen": "SM",
+   "keys": [
+    "fork:fork.stroke",
+    "fork:fork.oil_level",
+    "chassis:chassis.travel.front"
+   ],
+   "verified": true
+  },
+  {
+   "id": "C9b",
+   "topic": "upper engine-mount bolt 53 (SM 1996) vs 8x55 (M1 2021)",
+   "chosen": "55 for the 2021-basis build; 53 noted",
+   "keys": [
+    "fasteners:fastener.engine_head_hanger_bolt",
+    "frame:frame.engine_mount.bolt_lengths"
+   ],
+   "verified": true
+  },
+  {
+   "id": "new-1",
+   "topic": "front caliper mount bolt 8x40 (M1 2021) vs 8x41 (K6 2005, service-data)",
+   "chosen": "8x40",
+   "keys": [
+    "brakes:brake.front.caliper.mount_bolt"
+   ],
+   "verified": true
+  },
+  {
+   "id": "new-2",
+   "topic": "total fork offset split: sheet assumed axle lead 0 (clamp offset 69 mm); brochure photo shows the axle ~35-55 mm ahead of the slider axis",
+   "chosen": "axle_lead 42 +/-15, clamp_offset 27 +/-15 (sum fixed at derived 69.1)",
+   "keys": [
+    "chassis:chassis.axle_lead",
+    "chassis:chassis.clamp_offset"
+   ],
+   "verified": false
+  },
+  {
+   "id": "new-3",
+   "topic": "shock eyes: sheet (0.55,0.79)/(0.47,0.34) +/-0.04 vs SM 5-45 sketch",
+   "chosen": "superseded 2026-12-16 (see new-9): frame points from the sketch scaled by the owner 113 mm rod, rod/swingarm bolt from the photos, lever by kinematics, upper eye slid along the shock line so the 454 mm shock tops out at -20 mm wheel",
+   "keys": [
+    "chassis:chassis.shock.eye_upper",
+    "chassis:chassis.shock.eye_lower"
+   ],
+   "verified": false
+  },
+  {
+   "id": "new-4",
+   "topic": "crank centre: sheet (0.82,0.40) vs this pass",
+   "chosen": "cylinder-axis construction from the photo head top, tilt 3 +/-5 deg (both inside +/-0.03)",
+   "keys": [
+    "chassis:engine.crank_centre",
+    "chassis:engine.cyl_tilt_deg"
+   ],
+   "verified": false
+  },
+  {
+   "id": "new-5",
+   "topic": "fuel tank 13.0 L (SM, OM) vs 12.0 L (California E-33; BR2026 all US 2026)",
+   "chosen": "13.0 L for BW2; 12.0 L as a market variant",
+   "keys": [
+    "intake_fuel:fuel.tank.capacity"
+   ],
+   "verified": true
+  },
+  {
+   "id": "new-6",
+   "topic": "chain centre distance 642.7 (approximate formula) vs exact",
+   "chosen": "exact 642.7 taut / 642.0 at mid slack",
+   "keys": [
+    "drivetrain:drive.countershaft_to_axle"
+   ],
+   "verified": true
+  },
+  {
+   "id": "new-7",
+   "topic": "fork spacing: MODELING-SHEET assumed 200 +/-20 vs owner tape 185.7 (anoninor, r/dr650, 7 5/16 in; Joerg measured 185 on the earlier 41 mm forks)",
+   "chosen": "185.7 +/-1.6 owner-measured (both tables)",
+   "keys": [
+    "chassis:chassis.fork_spacing",
+    "fork:fork.spacing"
+   ],
+   "verified": false,
+   "consequence": "geom.front_fork.lug_inner_lat (params/geom_front_wheel.py) 70 -> 62.85; front-wheel GLB built with 70 is stale"
+  },
+  {
+   "id": "new-8",
+   "topic": "swingarm pivot / length: research photo key (529,441) -> 542 +/-15 (brochure, tyre-fit axles) vs owner 553 (medium)",
+   "chosen": "pivot re-read on the 2027 CGI + 2026 brochure with hub-centre calibration -> (0.5416, 0.4524) +/-8, length 556.6; owner 553 within tolerance (S1)",
+   "keys": [
+    "chassis:chassis.swingarm.pivot",
+    "chassis:chassis.swingarm.length",
+    "swingarm:swingarm.length"
+   ],
+   "verified": false
+  },
+  {
+   "id": "new-9",
+   "topic": "shock eye-to-eye: Teknik stock data 456 vs owner tape 454 (upper clevis hole) / 440 (lower)",
+   "chosen": "454 owner-measured for the standard bike (Teknik does not name the hole; residual 2 mm), 440 for the low-seat option; lower mount is a clevis (SM 5-56); 1990-95 DR650 shocks (~385 mm) are a different part - never use",
+   "keys": [
+    "chassis:chassis.shock.eye_to_eye",
+    "shock_linkage:shock.eye_to_eye",
+    "shock_linkage:shock.eye_to_eye.low_hole"
+   ],
+   "verified": false
+  },
+  {
+   "id": "new-10",
+   "topic": "BergDonk \"axle CL to steering-head CL 60 mm\" vs SM-derived total offset 69.1",
+   "chosen": "not adopted (direction undefined, medium confidence, contradicts SM trail/caster/tyre radius); clamp/lead split stays 27/42 +/-15",
+   "keys": [
+    "chassis:chassis.clamp_offset",
+    "chassis:chassis.axle_lead"
+   ],
+   "verified": false
+  },
+  {
+   "id": "new-11",
+   "topic": "piston compression height: estimated 38 +/-5 vs Woessner 8591 28.70",
+   "chosen": "28.70 aftermarket-spec; crank-centre construction updated (crank 9 mm higher, inside its +/-30)",
+   "keys": [
+    "engine_internals:engine.piston.compression_height",
+    "chassis:engine.crank_centre"
+   ],
+   "verified": true
+  },
+  {
+   "id": "new-12",
+   "topic": "rear leverage: 260 / 123 = 2.11 assumed the full stroke is used",
+   "chosen": "kinematic value from the hard points; the owner 70 mm shaft-to-bumper figure means the last part of the 260 mm travel is on the bump rubber (S7/S8)",
+   "keys": [
+    "shock_linkage:linkage.leverage_mean"
+   ],
+   "verified": false
+  },
+  {
+   "id": "rejected-2026-12-16",
+   "topic": "not adopted from the follow-up",
+   "chosen": "Teknik fork travel 240 (C9a, SM 260 kept); Stopp rear disc 4 mm (OEM 4.5 kept); DRRiders 453/455 shock snippets (unverifiable; the 454 tape is used instead); Cross-Center 50-0298 front set (wrong part); task text stroke 80 (SM 82)",
+   "keys": [],
+   "verified": true
+  }
+ ],
+ "openAfterFollowup": [
+  "conrod centre distance (engine.rod_cc stays 136 +/-8 E)",
+  "cylinder tilt",
+  "stock triple-clamp offset (only the 69.1 total is sourced)",
+  "exhaust header OD (sellers say 38 / 1.5 in, medium -> 38.1 +/-2.5 E; no caliper reading)",
+  "shock upper-eye position (hidden on both photos)",
+  "unladen static sag (20 +/-10 E)"
+ ],
+ "notForThisBike": [
+  "C1-C7, C10-C12 concern XR650R, XR650L, XT600 or NX650"
+ ],
+ "contractNote": "src/core/bike-model.js comments say crank angle 0 = TDC compression, but the default timing (ivo -10, ivc 220, evo 500, evc 730) and the lift() window maths treat 0 as the overlap TDC at the start of the intake stroke. geometry.js follows the code (pose) convention; both are given in provenance."
+}

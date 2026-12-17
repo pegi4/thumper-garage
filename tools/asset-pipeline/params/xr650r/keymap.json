@@ -1,0 +1,4205 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "about": "canonical parameter key -> table file + source entry ids. \"entries\" are the research entries the value is read from (dimensions.json#<key>, service-data.json#sections.<section>[<index>] or followup.json#<key> = research/xr650r/data/followup.json); \"viaInputs\" are the entries behind the inputs of derived values.",
+ "hardPointSet": [
+  "vehicle.wheelbase",
+  "vehicle.length",
+  "vehicle.width",
+  "vehicle.height",
+  "chassis.caster_deg",
+  "chassis.trail",
+  "chassis.fork_offset_total",
+  "chassis.clamp_offset",
+  "chassis.fork_spacing",
+  "chassis.head.top",
+  "chassis.head.bottom",
+  "chassis.swingarm.pivot",
+  "chassis.swingarm.length",
+  "chassis.shock.eye_upper",
+  "chassis.shock.eye_lower",
+  "chassis.shock.eye_to_eye",
+  "engine.crank_centre",
+  "engine.cyl_tilt_deg",
+  "engine.bore",
+  "engine.stroke",
+  "engine.rod_cc",
+  "drive.countershaft",
+  "drive.sprocket.front.teeth",
+  "drive.sprocket.rear.teeth",
+  "drive.chain.pitch",
+  "drive.chain.links",
+  "wheel.front.tyre.od",
+  "wheel.rear.tyre.od",
+  "wheel.front.rim.bead_seat_dia",
+  "wheel.front.rim.width",
+  "wheel.front.spokes",
+  "wheel.front.hub_to_rim_offset",
+  "wheel.rear.rim.bead_seat_dia",
+  "wheel.rear.rim.width",
+  "wheel.rear.spokes",
+  "wheel.rear.hub_to_rim_offset",
+  "brake.front.disc.od",
+  "brake.front.disc.id",
+  "brake.front.disc.thk",
+  "brake.front.disc.bolts",
+  "brake.front.disc.bolt_pcd",
+  "brake.rear.disc.od",
+  "brake.rear.disc.id",
+  "brake.rear.disc.thk",
+  "brake.rear.disc.bolts",
+  "brake.rear.disc.bolt_pcd",
+  "rider.seat_low_point",
+  "rider.footpeg",
+  "rider.grip",
+  "layout.side.chain",
+  "layout.side.disc_front",
+  "layout.side.disc_rear",
+  "layout.side.exhaust"
+ ],
+ "chassisRequired": [
+  "chassis.axle.rear",
+  "chassis.axle.front",
+  "chassis.head.axis_ground",
+  "wheel.front.radius",
+  "wheel.rear.radius",
+  "rider.h_point",
+  "lights.headlight",
+  "lights.tail",
+  "exhaust.outlet",
+  "bodywork.fuel_cap_top",
+  "chassis.travel.front",
+  "chassis.travel.rear"
+ ],
+ "keys": {
+  "vehicle.wheelbase": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#vehicle.wheelbase_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#vehicle.wheelbase_ed",
+    "dimensions.json#vehicle.wheelbase_u",
+    "dimensions.json#vehicle.wheelbase_us_press"
+   ],
+   "hardPoint": true
+  },
+  "vehicle.length": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#vehicle.overall_length_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#vehicle.overall_length"
+   ],
+   "hardPoint": true
+  },
+  "vehicle.width": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#vehicle.overall_width"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "vehicle.height": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#vehicle.overall_height_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#vehicle.overall_height"
+   ],
+   "hardPoint": true
+  },
+  "vehicle.seat_height": {
+   "file": "chassis.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#vehicle.seat_height_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#vehicle.seat_height"
+   ]
+  },
+  "vehicle.ground_clearance": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#vehicle.ground_clearance"
+   ],
+   "viaInputs": []
+  },
+  "vehicle.footpeg_height": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#vehicle.footpeg_height"
+   ],
+   "viaInputs": []
+  },
+  "vehicle.mass_dry": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.general_dimensions[25]"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#vehicle.dry_weight_ed",
+    "service-data.json#sections.general_dimensions[25]"
+   ]
+  },
+  "vehicle.mass_wet": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "service-data.json#sections.general_dimensions[25]"
+   ],
+   "inputs": [
+    "vehicle.mass_dry"
+   ]
+  },
+  "vehicle.com_height": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "chassis.caster_deg": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.frame_chassis[20]"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "service-data.json#sections.frame_chassis[18]"
+   ],
+   "hardPoint": true
+  },
+  "chassis.trail": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#chassis.trail_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#chassis.trail"
+   ],
+   "hardPoint": true
+  },
+  "chassis.travel.front": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#chassis.front_travel"
+   ],
+   "viaInputs": []
+  },
+  "chassis.travel.rear": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#chassis.rear_travel_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#chassis.rear_travel"
+   ]
+  },
+  "wheel.front.rim.bead_seat_dia": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#front.wheel.rim_size"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "wheel.rear.rim.bead_seat_dia": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#rear.wheel.rim_size"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "wheel.front.tyre.size": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.tyre.size_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#front.tyre.size_ed"
+   ]
+  },
+  "wheel.rear.tyre.size": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.tyre.size_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#rear.tyre.size_ed"
+   ]
+  },
+  "wheel.front.tyre.section_width": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#front.tyre.section_width"
+   ],
+   "viaInputs": [
+    "dimensions.json#front.tyre.size_us"
+   ],
+   "inputs": [
+    "wheel.front.tyre.size"
+   ]
+  },
+  "wheel.rear.tyre.section_width": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#rear.tyre.section_width"
+   ],
+   "viaInputs": [
+    "dimensions.json#rear.tyre.size_us"
+   ],
+   "inputs": [
+    "wheel.rear.tyre.size"
+   ]
+  },
+  "wheel.front.tyre.od": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#front.tyre.overall_dia"
+   ],
+   "viaInputs": [
+    "dimensions.json#front.tyre.section_width",
+    "dimensions.json#front.tyre.size_us",
+    "dimensions.json#front.wheel.rim_size"
+   ],
+   "inputs": [
+    "wheel.front.rim.bead_seat_dia",
+    "wheel.front.tyre.section_width"
+   ],
+   "hardPoint": true
+  },
+  "wheel.rear.tyre.od": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#rear.tyre.overall_dia"
+   ],
+   "viaInputs": [
+    "dimensions.json#rear.tyre.section_width",
+    "dimensions.json#rear.tyre.size_us",
+    "dimensions.json#rear.wheel.rim_size"
+   ],
+   "inputs": [
+    "wheel.rear.rim.bead_seat_dia",
+    "wheel.rear.tyre.section_width"
+   ],
+   "hardPoint": true
+  },
+  "wheel.front.radius": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#front.tyre.overall_dia",
+    "dimensions.json#front.tyre.section_width",
+    "dimensions.json#front.tyre.size_us",
+    "dimensions.json#front.wheel.rim_size"
+   ],
+   "inputs": [
+    "wheel.front.tyre.od"
+   ]
+  },
+  "wheel.rear.radius": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#rear.tyre.overall_dia",
+    "dimensions.json#rear.tyre.section_width",
+    "dimensions.json#rear.tyre.size_us",
+    "dimensions.json#rear.wheel.rim_size"
+   ],
+   "inputs": [
+    "wheel.rear.tyre.od"
+   ]
+  },
+  "chassis.axle.rear": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#rear.tyre.overall_dia",
+    "dimensions.json#rear.tyre.section_width",
+    "dimensions.json#rear.tyre.size_us",
+    "dimensions.json#rear.wheel.rim_size"
+   ],
+   "inputs": [
+    "wheel.rear.radius"
+   ]
+  },
+  "chassis.axle.front": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#front.tyre.overall_dia",
+    "dimensions.json#front.tyre.section_width",
+    "dimensions.json#front.tyre.size_us",
+    "dimensions.json#front.wheel.rim_size",
+    "dimensions.json#vehicle.wheelbase_us"
+   ],
+   "inputs": [
+    "vehicle.wheelbase",
+    "wheel.front.radius"
+   ]
+  },
+  "chassis.contact.rear": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#rear.tyre.overall_dia",
+    "dimensions.json#rear.tyre.section_width",
+    "dimensions.json#rear.tyre.size_us",
+    "dimensions.json#rear.wheel.rim_size"
+   ],
+   "inputs": [
+    "chassis.axle.rear"
+   ]
+  },
+  "chassis.contact.front": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#front.tyre.overall_dia",
+    "dimensions.json#front.tyre.section_width",
+    "dimensions.json#front.tyre.size_us",
+    "dimensions.json#front.wheel.rim_size",
+    "dimensions.json#vehicle.wheelbase_us"
+   ],
+   "inputs": [
+    "chassis.axle.front"
+   ]
+  },
+  "chassis.head.axis_ground": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#chassis.trail_us",
+    "dimensions.json#vehicle.wheelbase_us"
+   ],
+   "inputs": [
+    "vehicle.wheelbase",
+    "chassis.trail"
+   ]
+  },
+  "chassis.head.axis_dir": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "service-data.json#sections.frame_chassis[20]"
+   ],
+   "inputs": [
+    "chassis.caster_deg"
+   ]
+  },
+  "chassis.fork_offset_total": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#chassis.total_fork_offset_us"
+   ],
+   "viaInputs": [
+    "dimensions.json#chassis.trail_us",
+    "dimensions.json#front.tyre.overall_dia",
+    "dimensions.json#front.tyre.section_width",
+    "dimensions.json#front.tyre.size_us",
+    "dimensions.json#front.wheel.rim_size",
+    "service-data.json#sections.frame_chassis[20]"
+   ],
+   "inputs": [
+    "wheel.front.radius",
+    "chassis.caster_deg",
+    "chassis.trail"
+   ],
+   "hardPoint": true
+  },
+  "chassis.clamp_offset": {
+   "file": "chassis.json",
+   "tag": "owner-measured",
+   "entries": [
+    "followup.json#chassis.triple_clamp_offset"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "followup.json#chassis.triple_clamp_offset"
+   ],
+   "hardPoint": true
+  },
+  "chassis.axle_lead": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [
+    "followup.json#chassis.axle_lead_tt"
+   ],
+   "viaInputs": [
+    "dimensions.json#chassis.total_fork_offset_us",
+    "dimensions.json#chassis.trail_us",
+    "dimensions.json#front.tyre.overall_dia",
+    "dimensions.json#front.tyre.section_width",
+    "dimensions.json#front.tyre.size_us",
+    "dimensions.json#front.wheel.rim_size",
+    "followup.json#chassis.triple_clamp_offset",
+    "service-data.json#sections.frame_chassis[20]"
+   ],
+   "altEntries": [
+    "followup.json#chassis.axle_lead_tacan",
+    "followup.json#chassis.axle_lead_tt"
+   ],
+   "inputs": [
+    "chassis.fork_offset_total",
+    "chassis.clamp_offset"
+   ]
+  },
+  "chassis.fork_spacing": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "chassis.head.bottom_y": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#chassis.steering_head_clamps_est"
+   ],
+   "viaInputs": []
+  },
+  "chassis.head.top_y": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#chassis.steering_head_clamps_est"
+   ],
+   "viaInputs": []
+  },
+  "chassis.head.bottom": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#chassis.steering_head_clamps_est"
+   ],
+   "viaInputs": [
+    "dimensions.json#chassis.trail_us",
+    "dimensions.json#vehicle.wheelbase_us"
+   ],
+   "inputs": [
+    "chassis.head.axis_ground",
+    "chassis.head.bottom_y"
+   ],
+   "hardPoint": true
+  },
+  "chassis.head.top": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#chassis.steering_head_clamps_est"
+   ],
+   "viaInputs": [
+    "dimensions.json#chassis.trail_us",
+    "dimensions.json#vehicle.wheelbase_us"
+   ],
+   "inputs": [
+    "chassis.head.axis_ground",
+    "chassis.head.top_y"
+   ],
+   "hardPoint": true
+  },
+  "chassis.swingarm.pivot": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#chassis.swingarm_pivot_x",
+    "dimensions.json#chassis.swingarm_pivot_y"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "chassis.swingarm.length": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#chassis.swingarm_length_est"
+   ],
+   "viaInputs": [
+    "dimensions.json#chassis.swingarm_pivot_x",
+    "dimensions.json#chassis.swingarm_pivot_y",
+    "dimensions.json#rear.tyre.overall_dia",
+    "dimensions.json#rear.tyre.section_width",
+    "dimensions.json#rear.tyre.size_us",
+    "dimensions.json#rear.wheel.rim_size"
+   ],
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.axle.rear"
+   ],
+   "hardPoint": true
+  },
+  "chassis.swingarm.angle_static_deg": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#chassis.swingarm_pivot_x",
+    "dimensions.json#chassis.swingarm_pivot_y",
+    "dimensions.json#rear.tyre.overall_dia",
+    "dimensions.json#rear.tyre.section_width",
+    "dimensions.json#rear.tyre.size_us",
+    "dimensions.json#rear.wheel.rim_size"
+   ],
+   "inputs": [
+    "chassis.swingarm.pivot",
+    "chassis.axle.rear"
+   ]
+  },
+  "chassis.shock.eye_upper": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#rear.shock.eye_to_eye_est"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "chassis.shock.eye_lower": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#rear.shock.eye_to_eye_est"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "chassis.shock.eye_to_eye": {
+   "file": "chassis.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#rear.shock.eye_to_eye"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "followup.json#rear.shock.eye_to_eye"
+   ],
+   "hardPoint": true
+  },
+  "chassis.shock.mount_distance": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#rear.shock.eye_to_eye_est"
+   ],
+   "inputs": [
+    "chassis.shock.eye_upper",
+    "chassis.shock.eye_lower"
+   ]
+  },
+  "engine.cyl_tilt_deg": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.cylinder_incline"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "engine.cyl_axis": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#engine.cylinder_incline"
+   ],
+   "inputs": [
+    "engine.cyl_tilt_deg"
+   ]
+  },
+  "engine.crank_centre": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#engine.crank_centre_est"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "drive.countershaft_ill": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#drive.countershaft_centre_est"
+   ],
+   "viaInputs": []
+  },
+  "rider.seat_low_point": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#vehicle.seat_height_us"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "rider.h_point": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "rider.footpeg": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#vehicle.footpeg_height"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "rider.grip": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#rider.grip_end_est"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "rider.handguard_tip": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#vehicle.overall_width"
+   ],
+   "viaInputs": []
+  },
+  "lights.headlight": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#electrical.front_plate_headlight_centre_est"
+   ],
+   "viaInputs": []
+  },
+  "lights.tail": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "exhaust.outlet": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "bodywork.fuel_cap_top": {
+   "file": "chassis.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#bodywork.fuel_cap_top_est"
+   ],
+   "viaInputs": []
+  },
+  "bodywork.front_tyre_front": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#front.tyre.overall_dia",
+    "dimensions.json#front.tyre.section_width",
+    "dimensions.json#front.tyre.size_us",
+    "dimensions.json#front.wheel.rim_size",
+    "dimensions.json#vehicle.wheelbase_us"
+   ],
+   "inputs": [
+    "chassis.axle.front",
+    "wheel.front.radius"
+   ]
+  },
+  "bodywork.rear_fender_tip": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#vehicle.rear_overhang_us"
+   ],
+   "viaInputs": [
+    "dimensions.json#front.tyre.overall_dia",
+    "dimensions.json#front.tyre.section_width",
+    "dimensions.json#front.tyre.size_us",
+    "dimensions.json#front.wheel.rim_size",
+    "dimensions.json#vehicle.overall_length_us",
+    "dimensions.json#vehicle.wheelbase_us"
+   ],
+   "inputs": [
+    "vehicle.length",
+    "vehicle.wheelbase",
+    "wheel.front.radius"
+   ]
+  },
+  "layout.side.chain": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.chain"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "layout.side.sprocket_front": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.sprocket_front"
+   ],
+   "viaInputs": []
+  },
+  "layout.side.sprocket_rear": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.sprocket_rear"
+   ],
+   "viaInputs": []
+  },
+  "layout.side.disc_front": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.disc_front"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "layout.side.caliper_front": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.caliper_front"
+   ],
+   "viaInputs": []
+  },
+  "layout.side.disc_rear": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.disc_rear"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "layout.side.caliper_rear": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.caliper_rear"
+   ],
+   "viaInputs": []
+  },
+  "layout.side.brake_pedal": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.brake_pedal"
+   ],
+   "viaInputs": []
+  },
+  "layout.side.rear_master_cyl": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.rear_master_cyl"
+   ],
+   "viaInputs": []
+  },
+  "layout.side.exhaust": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.exhaust"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "layout.side.oil_filter": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.oil_filter"
+   ],
+   "viaInputs": []
+  },
+  "layout.side.alternator": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.alternator"
+   ],
+   "viaInputs": []
+  },
+  "layout.side.clutch_cover": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.clutch_cover"
+   ],
+   "viaInputs": []
+  },
+  "layout.side.coolant_reserve": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.coolant_reserve"
+   ],
+   "viaInputs": []
+  },
+  "layout.side.shift_lever": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.shift_lever"
+   ],
+   "viaInputs": []
+  },
+  "layout.side.kickstarter": {
+   "file": "chassis.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.kickstarter"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.rim.size": {
+   "file": "front_wheel.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#front.wheel.rim_width"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.rim.width": {
+   "file": "front_wheel.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#front.wheel.rim_width"
+   ],
+   "viaInputs": [],
+   "inputs": [
+    "wheel.front.rim.size"
+   ],
+   "hardPoint": true
+  },
+  "wheel.front.spokes": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.wheel.spokes"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "wheel.front.spoke.marking": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.wheel.spoke_marking"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.spoke.size": {
+   "file": "front_wheel.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#front.wheel.spoke_size"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.spoke.nipple_thread": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#wheels.spoke_thread"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.hub_to_rim_offset": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.wheel.hub_to_rim"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "wheel.front.rim.runout_limit": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.wheel.rim_runout"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.bearing": {
+   "file": "front_wheel.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#front.wheel.bearing"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.dust_seal_1": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.wheel.dust_seal_1"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.dust_seal_2": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.wheel.dust_seal_2"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.axle.thread": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.axle.diameter"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.axle.torque": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[71]"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.axle.holder_nut": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.axle.holder_nuts"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.speedo_drive": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.speedo_drive"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.tyre.pressure": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.tyre.pressure_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#front.tyre.pressure"
+   ]
+  },
+  "wheel.front.tube": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.tube"
+   ],
+   "viaInputs": []
+  },
+  "wheel.front.rim.flap": {
+   "file": "front_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.wheel.rim_size"
+   ],
+   "viaInputs": []
+  },
+  "wheel.rear.rim.size": {
+   "file": "rear_wheel.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#rear.wheel.rim_width_inferred"
+   ],
+   "viaInputs": []
+  },
+  "wheel.rear.rim.width": {
+   "file": "rear_wheel.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#rear.wheel.rim_width_inferred"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "wheel.rear.spoke.size": {
+   "file": "rear_wheel.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#rear.wheel.spoke_size"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "followup.json#rear.wheel.spoke_size"
+   ]
+  },
+  "wheel.rear.spokes": {
+   "file": "rear_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.wheel.spokes"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "wheel.rear.spoke.nipple_thread": {
+   "file": "rear_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#wheels.spoke_thread"
+   ],
+   "viaInputs": []
+  },
+  "wheel.rear.hub_to_rim_offset": {
+   "file": "rear_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.wheel.hub_to_rim"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "wheel.rear.rim.runout_limit": {
+   "file": "rear_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.rear_wheel_suspension[4]"
+   ],
+   "viaInputs": []
+  },
+  "wheel.rear.bearing_l": {
+   "file": "rear_wheel.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#rear.wheel.bearing_6004"
+   ],
+   "viaInputs": []
+  },
+  "wheel.rear.bearing_r": {
+   "file": "rear_wheel.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#rear.wheel.bearing_6204"
+   ],
+   "viaInputs": []
+  },
+  "wheel.rear.seal_1": {
+   "file": "rear_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.wheel.seal_1"
+   ],
+   "viaInputs": []
+  },
+  "wheel.rear.seal_2": {
+   "file": "rear_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.wheel.seal_2"
+   ],
+   "viaInputs": []
+  },
+  "wheel.rear.axle.thread": {
+   "file": "rear_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.axle.thread"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#rear.axle.thread"
+   ]
+  },
+  "wheel.rear.axle.torque": {
+   "file": "rear_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[85]"
+   ],
+   "viaInputs": []
+  },
+  "wheel.rear.tyre.pressure": {
+   "file": "rear_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.tyre.pressure_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#rear.tyre.pressure"
+   ]
+  },
+  "wheel.rear.tube": {
+   "file": "rear_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.tube_au"
+   ],
+   "viaInputs": []
+  },
+  "wheel.rear.rim.flap": {
+   "file": "rear_wheel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.wheel.rim_size"
+   ],
+   "viaInputs": []
+  },
+  "brake.front.disc.od": {
+   "file": "brakes.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#front.brake.disc_od"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "brake.front.disc.bolts": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.brake.disc_bolts"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "brake.front.disc.bolt_size": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.brake.disc_bolts"
+   ],
+   "viaInputs": []
+  },
+  "brake.rear.disc.od": {
+   "file": "brakes.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#rear.brake.disc_od"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "brake.rear.disc.bolts": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.brake.disc_bolts"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "brake.rear.disc.bolt_size": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.brake.disc_bolts"
+   ],
+   "viaInputs": []
+  },
+  "brake.front.disc.thk": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.brake.disc_thickness_ed"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#front.brake.disc_thickness_u"
+   ],
+   "hardPoint": true
+  },
+  "brake.rear.disc.thk": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.brake.disc_thickness_ed"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#rear.brake.disc_thickness_u"
+   ],
+   "hardPoint": true
+  },
+  "brake.front.disc.id": {
+   "file": "brakes.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#front.brake.disc_id"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "followup.json#front.brake.disc_id"
+   ],
+   "hardPoint": true
+  },
+  "brake.front.disc.bolt_pcd": {
+   "file": "brakes.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#front.brake.disc_pcd"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "followup.json#front.brake.disc_pcd"
+   ],
+   "hardPoint": true
+  },
+  "brake.front.disc.bolt_hole": {
+   "file": "brakes.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#front.brake.disc_hole"
+   ],
+   "viaInputs": []
+  },
+  "brake.rear.disc.id": {
+   "file": "brakes.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#rear.brake.disc_id"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "brake.rear.disc.bolt_pcd": {
+   "file": "brakes.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#rear.brake.disc_pcd"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "brake.rear.disc.bolt_hole": {
+   "file": "brakes.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#rear.brake.disc_hole"
+   ],
+   "viaInputs": []
+  },
+  "brake.front.caliper.piston_bore": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.hydraulic_brakes[6]"
+   ],
+   "viaInputs": []
+  },
+  "brake.front.caliper.piston_od": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.hydraulic_brakes[7]"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "service-data.json#sections.hydraulic_brakes[8]"
+   ]
+  },
+  "brake.front.caliper.pistons": {
+   "file": "brakes.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#front.brake.caliper"
+   ],
+   "viaInputs": []
+  },
+  "brake.rear.caliper.piston_bore": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.hydraulic_brakes[14]"
+   ],
+   "viaInputs": []
+  },
+  "brake.rear.caliper.piston_od": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.hydraulic_brakes[15]"
+   ],
+   "viaInputs": []
+  },
+  "brake.rear.caliper.pistons": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.frame_chassis[14]"
+   ],
+   "viaInputs": []
+  },
+  "brake.front.master.bore": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.hydraulic_brakes[4]"
+   ],
+   "viaInputs": []
+  },
+  "brake.front.master.piston_od": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.hydraulic_brakes[5]"
+   ],
+   "viaInputs": []
+  },
+  "brake.rear.master.bore": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.hydraulic_brakes[12]"
+   ],
+   "viaInputs": []
+  },
+  "brake.rear.master.piston_od": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.hydraulic_brakes[13]"
+   ],
+   "viaInputs": []
+  },
+  "brake.front.disc.runout_limit": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.hydraulic_brakes[3]"
+   ],
+   "viaInputs": []
+  },
+  "brake.rear.disc.runout_limit": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.hydraulic_brakes[11]"
+   ],
+   "viaInputs": []
+  },
+  "brake.fluid": {
+   "file": "brakes.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.hydraulic_brakes[0]"
+   ],
+   "viaInputs": []
+  },
+  "brake.front.disc.z": {
+   "file": "brakes.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "brake.rear.disc.z": {
+   "file": "brakes.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "fork.tube.od": {
+   "file": "fork.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#front.fork.tube_od"
+   ],
+   "viaInputs": []
+  },
+  "fork.type": {
+   "file": "fork.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#front.fork.type"
+   ],
+   "viaInputs": []
+  },
+  "fork.make": {
+   "file": "fork.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#front.fork.make"
+   ],
+   "viaInputs": []
+  },
+  "fork.spring.free_length": {
+   "file": "fork.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.fork.spring_free"
+   ],
+   "viaInputs": []
+  },
+  "fork.oil.capacity": {
+   "file": "fork.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.fork.oil_capacity"
+   ],
+   "viaInputs": []
+  },
+  "fork.oil.level": {
+   "file": "fork.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.fork.oil_level"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#front.fork.oil_level_range"
+   ]
+  },
+  "fork.cap.thread": {
+   "file": "fork.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.fork.cap_thread"
+   ],
+   "viaInputs": []
+  },
+  "fork.centre_bolt.thread": {
+   "file": "fork.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.fork.centre_bolt_thread"
+   ],
+   "viaInputs": []
+  },
+  "fork.damper_rod.thread": {
+   "file": "fork.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.fork.damper_rod_thread"
+   ],
+   "viaInputs": []
+  },
+  "fork.tube.runout_limit": {
+   "file": "fork.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.fork.tube_runout"
+   ],
+   "viaInputs": []
+  },
+  "fork.clicks.compression": {
+   "file": "fork.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.fork.comp_clicks"
+   ],
+   "viaInputs": []
+  },
+  "fork.clicks.rebound": {
+   "file": "fork.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.fork.reb_clicks"
+   ],
+   "viaInputs": []
+  },
+  "fork.length": {
+   "file": "fork.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#chassis.fork_length_est"
+   ],
+   "viaInputs": []
+  },
+  "fork.tube_axis.offset_from_steer": {
+   "file": "fork.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "followup.json#chassis.triple_clamp_offset"
+   ],
+   "inputs": [
+    "chassis.clamp_offset"
+   ]
+  },
+  "fork.cap_top": {
+   "file": "fork.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#chassis.trail_us",
+    "dimensions.json#vehicle.wheelbase_us",
+    "followup.json#chassis.triple_clamp_offset"
+   ],
+   "inputs": [
+    "chassis.head.axis_ground",
+    "chassis.clamp_offset"
+   ]
+  },
+  "fork.axle_holder_bottom": {
+   "file": "fork.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#chassis.trail_us",
+    "dimensions.json#vehicle.wheelbase_us",
+    "followup.json#chassis.triple_clamp_offset"
+   ],
+   "inputs": [
+    "chassis.head.axis_ground",
+    "chassis.clamp_offset"
+   ]
+  },
+  "triple.top_pinch.thread": {
+   "file": "triple_clamp.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.triple.top_pinch"
+   ],
+   "viaInputs": []
+  },
+  "triple.bottom_pinch.thread": {
+   "file": "triple_clamp.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.triple.bottom_pinch"
+   ],
+   "viaInputs": []
+  },
+  "steering.stem_nut.thread": {
+   "file": "triple_clamp.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.steering.stem_nut"
+   ],
+   "viaInputs": []
+  },
+  "steering.bearings": {
+   "file": "triple_clamp.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.steering.bearings"
+   ],
+   "viaInputs": []
+  },
+  "steering.head.clamp_spacing": {
+   "file": "triple_clamp.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#chassis.steering_head_clamps_est",
+    "service-data.json#sections.frame_chassis[20]"
+   ],
+   "inputs": [
+    "chassis.head.top_y",
+    "chassis.head.bottom_y",
+    "chassis.caster_deg"
+   ]
+  },
+  "triple.part.top_bridge": {
+   "file": "triple_clamp.json",
+   "tag": "oem-manual",
+   "entries": [],
+   "viaInputs": []
+  },
+  "triple.part.stem": {
+   "file": "triple_clamp.json",
+   "tag": "oem-manual",
+   "entries": [],
+   "viaInputs": []
+  },
+  "swingarm.material": {
+   "file": "swingarm.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#rear.swingarm.material"
+   ],
+   "viaInputs": []
+  },
+  "swingarm.pivot_bolt.thread": {
+   "file": "swingarm.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.swingarm.pivot_thread"
+   ],
+   "viaInputs": []
+  },
+  "swingarm.pivot_adjust.thread": {
+   "file": "swingarm.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.swingarm.pivot_adjust"
+   ],
+   "viaInputs": []
+  },
+  "swingarm.pivot.needles": {
+   "file": "swingarm.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.swingarm.needles"
+   ],
+   "viaInputs": []
+  },
+  "swingarm.pivot.dust_seal": {
+   "file": "swingarm.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.swingarm.dust_seal"
+   ],
+   "viaInputs": []
+  },
+  "swingarm.pivot.washer": {
+   "file": "swingarm.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.swingarm.pivot_washer"
+   ],
+   "viaInputs": []
+  },
+  "swingarm.pivot.needle_depth": {
+   "file": "swingarm.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.rear_wheel_suspension[23]"
+   ],
+   "viaInputs": []
+  },
+  "swingarm.chain_slider_screw.torque": {
+   "file": "swingarm.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[84]"
+   ],
+   "viaInputs": []
+  },
+  "swingarm.chain_guide.roller": {
+   "file": "swingarm.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#drive.chain_guide.roller"
+   ],
+   "viaInputs": []
+  },
+  "shock.type": {
+   "file": "shock_linkage.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#rear.shock.type"
+   ],
+   "viaInputs": []
+  },
+  "shock.body_dia": {
+   "file": "shock_linkage.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#rear.shock.body_dia"
+   ],
+   "viaInputs": []
+  },
+  "shock.spring.installed_length": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.shock.spring_installed"
+   ],
+   "viaInputs": []
+  },
+  "shock.spring.free_length_limit": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.shock.spring_free_limit"
+   ],
+   "viaInputs": []
+  },
+  "shock.gas_pressure": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.shock.gas_pressure"
+   ],
+   "viaInputs": []
+  },
+  "shock.rod_end.thread": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.shock.rod_end_thread"
+   ],
+   "viaInputs": []
+  },
+  "shock.spring_locknut": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.shock.spring_locknut"
+   ],
+   "viaInputs": []
+  },
+  "shock.mount_bolts": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.shock.mount_bolts"
+   ],
+   "viaInputs": []
+  },
+  "shock.preload_per_turn": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.shock.preload_per_turn"
+   ],
+   "viaInputs": []
+  },
+  "shock.clicks.compression": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.shock.comp_clicks"
+   ],
+   "viaInputs": []
+  },
+  "shock.clicks.rebound": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.shock.reb_clicks"
+   ],
+   "viaInputs": []
+  },
+  "shock.spring.rate": {
+   "file": "shock_linkage.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#rear.shock.spring_rate"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "followup.json#rear.shock.spring_rate_aftermarket"
+   ]
+  },
+  "shock.stroke": {
+   "file": "shock_linkage.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#rear.shock.stroke"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "followup.json#rear.shock.stroke"
+   ]
+  },
+  "shock.length_compressed": {
+   "file": "shock_linkage.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "followup.json#rear.shock.eye_to_eye",
+    "followup.json#rear.shock.stroke"
+   ],
+   "inputs": [
+    "chassis.shock.eye_to_eye",
+    "shock.stroke"
+   ]
+  },
+  "linkage.ratio_avg": {
+   "file": "shock_linkage.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#chassis.rear_travel_us",
+    "followup.json#rear.shock.stroke"
+   ],
+   "inputs": [
+    "chassis.travel.rear",
+    "shock.stroke"
+   ]
+  },
+  "shock.sag.rider": {
+   "file": "shock_linkage.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#rear.shock.rider_sag"
+   ],
+   "viaInputs": []
+  },
+  "shock.static_compression": {
+   "file": "shock_linkage.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#rear.shock.eye_to_eye_est",
+    "followup.json#rear.shock.eye_to_eye"
+   ],
+   "inputs": [
+    "chassis.shock.eye_to_eye",
+    "chassis.shock.mount_distance"
+   ]
+  },
+  "linkage.needle_20x26x20": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.linkage.needle_20x26x20"
+   ],
+   "viaInputs": []
+  },
+  "linkage.needle_19x26x15": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.linkage.needle_19x26x15"
+   ],
+   "viaInputs": []
+  },
+  "linkage.needle_16x22x12": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.linkage.needle_16x22x12"
+   ],
+   "viaInputs": []
+  },
+  "linkage.seal_20x26x4_5": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.linkage.seal_20x26x4.5"
+   ],
+   "viaInputs": []
+  },
+  "linkage.seal_17x26x3": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.linkage.seal_17x26x3"
+   ],
+   "viaInputs": []
+  },
+  "linkage.bolts": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#rear.linkage.bolts"
+   ],
+   "viaInputs": []
+  },
+  "linkage.shock_arm_nut_swingarm.torque": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[89]"
+   ],
+   "viaInputs": []
+  },
+  "linkage.shock_arm_nut_link.torque": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[90]"
+   ],
+   "viaInputs": []
+  },
+  "linkage.shock_link_nut.torque": {
+   "file": "shock_linkage.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[91]"
+   ],
+   "viaInputs": []
+  },
+  "frame.type": {
+   "file": "frame.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#chassis.frame_type"
+   ],
+   "viaInputs": []
+  },
+  "frame.oil_tank": {
+   "file": "frame.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.oil.system"
+   ],
+   "viaInputs": []
+  },
+  "frame.oil_strainer.thread": {
+   "file": "frame.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#frame.oil_strainer.thread"
+   ],
+   "viaInputs": []
+  },
+  "frame.oil_strainer.oring": {
+   "file": "frame.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#frame.oil_strainer.oring"
+   ],
+   "viaInputs": []
+  },
+  "frame.oil_drain_bolt.thread": {
+   "file": "frame.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#frame.oil_drain_bolt.thread"
+   ],
+   "viaInputs": []
+  },
+  "frame.oil_breather_tube": {
+   "file": "frame.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#frame.oil_breather_tube"
+   ],
+   "viaInputs": []
+  },
+  "frame.engine_hangers": {
+   "file": "frame.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#frame.engine_hangers"
+   ],
+   "viaInputs": []
+  },
+  "frame.engine_bolt_lengths": {
+   "file": "frame.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#frame.engine_bolts_lengths"
+   ],
+   "viaInputs": []
+  },
+  "frame.sidestand_bolts": {
+   "file": "frame.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#frame.sidestand_bolts"
+   ],
+   "viaInputs": []
+  },
+  "frame.part.main": {
+   "file": "frame.json",
+   "tag": "oem-manual",
+   "entries": [],
+   "viaInputs": []
+  },
+  "frame.part.subframe": {
+   "file": "frame.json",
+   "tag": "oem-manual",
+   "entries": [],
+   "viaInputs": []
+  },
+  "engine.dry_weight": {
+   "file": "engine_exterior.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.dry_weight"
+   ],
+   "viaInputs": []
+  },
+  "engine.cylinder.stud": {
+   "file": "engine_exterior.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.cylinder.stud"
+   ],
+   "viaInputs": []
+  },
+  "engine.cylinder.stud_projection": {
+   "file": "engine_exterior.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.cylinder.stud_projection"
+   ],
+   "viaInputs": []
+  },
+  "engine.cylinder.dowel": {
+   "file": "engine_exterior.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.cylinder.dowel"
+   ],
+   "viaInputs": []
+  },
+  "engine.head.nut": {
+   "file": "engine_exterior.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.cylinder_head.nut"
+   ],
+   "viaInputs": []
+  },
+  "engine.head.washer": {
+   "file": "engine_exterior.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.cylinder_head.washer"
+   ],
+   "viaInputs": []
+  },
+  "engine.spark_plug.thread": {
+   "file": "engine_exterior.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.spark_plug.thread"
+   ],
+   "viaInputs": []
+  },
+  "engine.spark_plug.reach": {
+   "file": "engine_exterior.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#engine.spark_plug.reach"
+   ],
+   "viaInputs": []
+  },
+  "engine.spark_plug.hex": {
+   "file": "engine_exterior.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#engine.spark_plug.hex"
+   ],
+   "viaInputs": []
+  },
+  "engine.spark_plug.model": {
+   "file": "engine_exterior.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.spark_plug.model"
+   ],
+   "viaInputs": []
+  },
+  "engine.crankcase.drain_bolt": {
+   "file": "engine_exterior.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.crankcase.drain_bolt"
+   ],
+   "viaInputs": []
+  },
+  "engine.crankcase.dowel": {
+   "file": "engine_exterior.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.crankcase.dowel"
+   ],
+   "viaInputs": []
+  },
+  "engine.clutch_cover_centre": {
+   "file": "engine_exterior.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#engine.clutch_cover_centre_est"
+   ],
+   "viaInputs": []
+  },
+  "engine.alternator_cover.od": {
+   "file": "engine_exterior.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#engine.crank_centre_est"
+   ],
+   "viaInputs": []
+  },
+  "engine.clutch_cover.od": {
+   "file": "engine_exterior.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#engine.clutch_cover_centre_est"
+   ],
+   "viaInputs": []
+  },
+  "engine.oil_filter_cover.centre": {
+   "file": "engine_exterior.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "engine.envelope.case_bottom": {
+   "file": "engine_exterior.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#engine.envelope_points_est"
+   ],
+   "viaInputs": []
+  },
+  "engine.envelope.skid_bottom": {
+   "file": "engine_exterior.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#engine.envelope_points_est"
+   ],
+   "viaInputs": []
+  },
+  "engine.envelope.case_front": {
+   "file": "engine_exterior.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#engine.envelope_points_est"
+   ],
+   "viaInputs": []
+  },
+  "engine.envelope.case_rear": {
+   "file": "engine_exterior.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#engine.envelope_points_est"
+   ],
+   "viaInputs": []
+  },
+  "engine.envelope.head_visible_top_front": {
+   "file": "engine_exterior.json",
+   "tag": "estimated",
+   "entries": [
+    "dimensions.json#engine.envelope_points_est"
+   ],
+   "viaInputs": []
+  },
+  "engine.envelope.head_top": {
+   "file": "engine_exterior.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "engine.bore": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.bore"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "engine.stroke": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.stroke"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "engine.displacement": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.displacement"
+   ],
+   "viaInputs": []
+  },
+  "engine.displacement_calc": {
+   "file": "engine_internals.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#engine.bore",
+    "dimensions.json#engine.stroke"
+   ],
+   "inputs": [
+    "engine.bore",
+    "engine.stroke"
+   ]
+  },
+  "engine.compression_ratio": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.compression_ratio"
+   ],
+   "viaInputs": []
+  },
+  "engine.rod_cc": {
+   "file": "engine_internals.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#engine.conrod.cc_length"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "followup.json#engine.conrod.cc_length"
+   ],
+   "hardPoint": true
+  },
+  "engine.conrod.big_end_bore": {
+   "file": "engine_internals.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#engine.conrod.big_end_bore"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "followup.json#engine.conrod.big_end_bore"
+   ]
+  },
+  "engine.conrod.big_end_width": {
+   "file": "engine_internals.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#engine.conrod.big_end_width"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "followup.json#engine.conrod.big_end_width"
+   ]
+  },
+  "engine.conrod.small_end_width": {
+   "file": "engine_internals.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#engine.conrod.small_end_width"
+   ],
+   "viaInputs": []
+  },
+  "engine.conrod.overall_length": {
+   "file": "engine_internals.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#engine.conrod.overall_length"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "followup.json#engine.conrod.overall_length"
+   ]
+  },
+  "engine.crank.pin_dia": {
+   "file": "engine_internals.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#engine.crank.pin_dia"
+   ],
+   "viaInputs": []
+  },
+  "engine.crank.pin_length": {
+   "file": "engine_internals.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#engine.crank.pin_length"
+   ],
+   "viaInputs": []
+  },
+  "engine.cylinder.id": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.cylinder.bore_id"
+   ],
+   "viaInputs": []
+  },
+  "engine.cylinder.liner": {
+   "file": "engine_internals.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#engine.cylinder.liner"
+   ],
+   "viaInputs": []
+  },
+  "engine.piston.od": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.piston.od"
+   ],
+   "viaInputs": []
+  },
+  "engine.piston.pin_bore": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.piston.pin_bore"
+   ],
+   "viaInputs": []
+  },
+  "engine.piston.pin_od": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.piston.pin_od"
+   ],
+   "viaInputs": []
+  },
+  "engine.piston.pin_clip": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.piston.pin_clip"
+   ],
+   "viaInputs": []
+  },
+  "engine.piston.ring_gap_top": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.piston.ring_gap_top"
+   ],
+   "viaInputs": []
+  },
+  "engine.piston.ring_gap_second": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.piston.ring_gap_second"
+   ],
+   "viaInputs": []
+  },
+  "engine.piston.ring_gap_oil": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.piston.ring_gap_oil"
+   ],
+   "viaInputs": []
+  },
+  "engine.piston.compression_height": {
+   "file": "engine_internals.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "followup.json#engine.piston.compression_height_aftermarket"
+   ],
+   "viaInputs": []
+  },
+  "engine.piston.crown_at_tdc": {
+   "file": "engine_internals.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#engine.stroke",
+    "followup.json#engine.conrod.cc_length",
+    "followup.json#engine.piston.compression_height_aftermarket"
+   ],
+   "inputs": [
+    "engine.rod_cc",
+    "engine.stroke",
+    "engine.piston.compression_height"
+   ]
+  },
+  "engine.conrod.small_end_id": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.conrod.small_end_id"
+   ],
+   "viaInputs": []
+  },
+  "engine.conrod.big_end_side_clearance": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.conrod.big_end_side_clearance"
+   ],
+   "viaInputs": []
+  },
+  "engine.crank.runout_limit": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.crank.runout_limit"
+   ],
+   "viaInputs": []
+  },
+  "engine.crank.bearing_left": {
+   "file": "engine_internals.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#engine.crank.bearing_left"
+   ],
+   "viaInputs": []
+  },
+  "engine.balancer.bearing": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.crank.bearing_balancer"
+   ],
+   "viaInputs": []
+  },
+  "engine.crank.seal_left": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.crank.seal_left"
+   ],
+   "viaInputs": []
+  },
+  "engine.crank.timing_sprocket": {
+   "file": "engine_internals.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#engine.crank.timing_sprocket"
+   ],
+   "viaInputs": []
+  },
+  "engine.cam.sprocket": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.camshaft.sprocket"
+   ],
+   "viaInputs": []
+  },
+  "engine.cam.chain_links": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.cam_chain.links"
+   ],
+   "viaInputs": []
+  },
+  "engine.cam.lobe_height_in": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.camshaft.lobe_in"
+   ],
+   "viaInputs": []
+  },
+  "engine.cam.lobe_height_ex": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.camshaft.lobe_ex"
+   ],
+   "viaInputs": []
+  },
+  "engine.cam.bearing": {
+   "file": "engine_internals.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#engine.camshaft.bearing_l",
+    "dimensions.json#engine.camshaft.bearing_r"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.in.head_dia": {
+   "file": "engine_internals.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#engine.valve.in_head_dia"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.ex.head_dia": {
+   "file": "engine_internals.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#engine.valve.ex_head_dia"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.in.stem_od": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve.in_stem_od"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.ex.stem_od": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve.ex_stem_od"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.guide_id": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve.guide_id"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.guide_projection": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve.guide_projection"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.seat_width_in": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve.seat_width_in"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.seat_width_ex": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve.seat_width_ex"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.seat_angle": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve.seat_angle"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.clearance_in": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve.clearance_in"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.clearance_ex": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve.clearance_ex"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.spring_inner_free": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve_spring.inner_free"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.spring_outer_free": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve_spring.outer_free"
+   ],
+   "viaInputs": []
+  },
+  "engine.rocker.id": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.rocker.id"
+   ],
+   "viaInputs": []
+  },
+  "engine.rocker.shaft_od": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.rocker.shaft_od"
+   ],
+   "viaInputs": []
+  },
+  "engine.rocker.roller": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.rocker.roller"
+   ],
+   "viaInputs": []
+  },
+  "engine.valve.in.lift": {
+   "file": "engine_internals.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "engine.valve.ex.lift": {
+   "file": "engine_internals.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "engine.timing.ivo_btdc": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve_timing.in_open"
+   ],
+   "viaInputs": []
+  },
+  "engine.timing.ivc_abdc": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve_timing.in_close"
+   ],
+   "viaInputs": []
+  },
+  "engine.timing.evo_bbdc": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve_timing.ex_open"
+   ],
+   "viaInputs": []
+  },
+  "engine.timing.evc_atdc": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.valve_timing.ex_close"
+   ],
+   "viaInputs": []
+  },
+  "engine.timing.crank_deg": {
+   "file": "engine_internals.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#engine.valve_timing.ex_close",
+    "dimensions.json#engine.valve_timing.ex_open",
+    "dimensions.json#engine.valve_timing.in_close",
+    "dimensions.json#engine.valve_timing.in_open"
+   ],
+   "inputs": [
+    "engine.timing.ivo_btdc",
+    "engine.timing.ivc_abdc",
+    "engine.timing.evo_bbdc",
+    "engine.timing.evc_atdc"
+   ]
+  },
+  "engine.ignition.initial": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#electrical.timing_initial"
+   ],
+   "viaInputs": []
+  },
+  "engine.ignition.full": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#electrical.timing_full"
+   ],
+   "viaInputs": []
+  },
+  "engine.primary.drive_teeth": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.primary.drive_teeth"
+   ],
+   "viaInputs": []
+  },
+  "engine.primary.driven_teeth": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.primary.driven_teeth"
+   ],
+   "viaInputs": []
+  },
+  "engine.primary.ratio": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.primary.ratio"
+   ],
+   "viaInputs": []
+  },
+  "engine.gear.1.teeth": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.1st_teeth"
+   ],
+   "viaInputs": []
+  },
+  "engine.gear.1.ratio": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.1st_ratio"
+   ],
+   "viaInputs": []
+  },
+  "engine.gear.2.teeth": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.2nd_teeth"
+   ],
+   "viaInputs": []
+  },
+  "engine.gear.2.ratio": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.2nd_ratio"
+   ],
+   "viaInputs": []
+  },
+  "engine.gear.3.teeth": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.3rd_teeth"
+   ],
+   "viaInputs": []
+  },
+  "engine.gear.3.ratio": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.3rd_ratio"
+   ],
+   "viaInputs": []
+  },
+  "engine.gear.4.teeth": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.4th_teeth"
+   ],
+   "viaInputs": []
+  },
+  "engine.gear.4.ratio": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.4th_ratio"
+   ],
+   "viaInputs": []
+  },
+  "engine.gear.5.teeth": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.5th_teeth"
+   ],
+   "viaInputs": []
+  },
+  "engine.gear.5.ratio": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.5th_ratio"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.type": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.drive_train[2]"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.shift_pattern": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.drive_train[11]"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.mainshaft_od_m4": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.mainshaft_od_m4"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.countershaft_od_c1": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.countershaft_od_c1"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.countershaft_od_c2": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.countershaft_od_c2"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.countershaft_od_c3": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.countershaft_od_c3"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.gear_id_m4m5c2": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.gear_id_m4m5c2"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.gear_id_c1": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.gear_id_c1"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.gear_id_c3": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.gear_id_c3"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.bearing_6204": {
+   "file": "engine_internals.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#engine.gearbox.bearing_6204"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.bearing_6305": {
+   "file": "engine_internals.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#engine.gearbox.bearing_6305"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.bearing_5205": {
+   "file": "engine_internals.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#engine.gearbox.bearing_5205"
+   ],
+   "viaInputs": []
+  },
+  "engine.gearbox.countershaft_seal": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.gearbox.countershaft_seal"
+   ],
+   "viaInputs": []
+  },
+  "engine.shift.fork_id": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.shift.fork_id"
+   ],
+   "viaInputs": []
+  },
+  "engine.shift.fork_claw": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.shift.fork_claw_thickness"
+   ],
+   "viaInputs": []
+  },
+  "engine.shift.fork_shaft_od": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.shift.fork_shaft_od"
+   ],
+   "viaInputs": []
+  },
+  "engine.shift.drum_od_r": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.shift.drum_od_r"
+   ],
+   "viaInputs": []
+  },
+  "engine.shift.drum_od_l": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.shift.drum_od_l"
+   ],
+   "viaInputs": []
+  },
+  "engine.clutch.friction_a": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.clutch.friction_A_thickness"
+   ],
+   "viaInputs": []
+  },
+  "engine.clutch.friction_b": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.clutch.friction_B_thickness"
+   ],
+   "viaInputs": []
+  },
+  "engine.clutch.plates": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.clutch.plates"
+   ],
+   "viaInputs": []
+  },
+  "engine.clutch.spring_free": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.clutch.spring_free"
+   ],
+   "viaInputs": []
+  },
+  "engine.clutch.outer_id": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.clutch.outer_id"
+   ],
+   "viaInputs": []
+  },
+  "engine.clutch.outer_guide_od": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.clutch.outer_guide_od"
+   ],
+   "viaInputs": []
+  },
+  "engine.mainshaft.od_at_clutch": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.mainshaft.od_at_clutch"
+   ],
+   "viaInputs": []
+  },
+  "engine.kick.idle_gear_teeth": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.kick.idle_gear_teeth"
+   ],
+   "viaInputs": []
+  },
+  "engine.kick.spindle_od": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.kick.spindle_od"
+   ],
+   "viaInputs": []
+  },
+  "engine.oil_pump.tip_clearance": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.oil_pump.tip_clearance"
+   ],
+   "viaInputs": []
+  },
+  "engine.oil_pump.body_clearance": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.oil_pump.body_clearance"
+   ],
+   "viaInputs": []
+  },
+  "engine.oil.capacity_total": {
+   "file": "engine_internals.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.oil.capacity_total"
+   ],
+   "viaInputs": []
+  },
+  "cooling.capacity": {
+   "file": "cooling.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#cooling.capacity"
+   ],
+   "viaInputs": []
+  },
+  "cooling.reserve": {
+   "file": "cooling.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#cooling.reserve"
+   ],
+   "viaInputs": []
+  },
+  "cooling.cap_pressure": {
+   "file": "cooling.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#cooling.cap_pressure"
+   ],
+   "viaInputs": []
+  },
+  "cooling.thermostat_open": {
+   "file": "cooling.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#cooling.thermostat_open"
+   ],
+   "viaInputs": []
+  },
+  "cooling.radiators": {
+   "file": "cooling.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#cooling.radiators"
+   ],
+   "viaInputs": []
+  },
+  "cooling.water_pump.bearing": {
+   "file": "cooling.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#cooling.water_pump.bearing"
+   ],
+   "viaInputs": []
+  },
+  "cooling.water_pump.seal": {
+   "file": "cooling.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#cooling.water_pump.seal"
+   ],
+   "viaInputs": []
+  },
+  "cooling.thermostat_oring": {
+   "file": "cooling.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#cooling.thermostat_oring"
+   ],
+   "viaInputs": []
+  },
+  "cooling.coolant_reserve.side": {
+   "file": "cooling.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#layout.side.coolant_reserve"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.front.teeth": {
+   "file": "drivetrain.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#drive.sprocket.front_teeth_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#drive.sprocket.front_teeth_u"
+   ],
+   "hardPoint": true
+  },
+  "drive.sprocket.rear.teeth": {
+   "file": "drivetrain.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#drive.sprocket.rear_teeth_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#drive.sprocket.rear_teeth_u"
+   ],
+   "hardPoint": true
+  },
+  "drive.chain.size": {
+   "file": "drivetrain.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#drive.chain.size"
+   ],
+   "viaInputs": []
+  },
+  "drive.chain.pitch": {
+   "file": "drivetrain.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#drive.chain.pitch"
+   ],
+   "viaInputs": [],
+   "hardPoint": true
+  },
+  "drive.chain.links": {
+   "file": "drivetrain.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#drive.chain.links_ed"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#drive.chain.links_u"
+   ],
+   "hardPoint": true
+  },
+  "drive.chain.roller_dia": {
+   "file": "drivetrain.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#drive.chain.size"
+   ],
+   "inputs": [
+    "drive.chain.size"
+   ]
+  },
+  "drive.chain.inner_width": {
+   "file": "drivetrain.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#drive.chain.size"
+   ],
+   "inputs": [
+    "drive.chain.size"
+   ]
+  },
+  "drive.chain.model": {
+   "file": "drivetrain.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#drive.chain.oem_model"
+   ],
+   "viaInputs": []
+  },
+  "drive.chain.slack": {
+   "file": "drivetrain.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#drive.chain.slack"
+   ],
+   "viaInputs": []
+  },
+  "drive.chain.length_41pins_new": {
+   "file": "drivetrain.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#drive.chain.length_41pins_new"
+   ],
+   "viaInputs": []
+  },
+  "drive.chain.length_41pins_limit": {
+   "file": "drivetrain.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#drive.chain.length_41pins_limit"
+   ],
+   "viaInputs": []
+  },
+  "drive.final_ratio": {
+   "file": "drivetrain.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#drive.final_ratio_ed"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.front.pitch_dia": {
+   "file": "drivetrain.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#drive.sprocket.front_14_pitch_dia"
+   ],
+   "viaInputs": [
+    "dimensions.json#drive.chain.pitch",
+    "dimensions.json#drive.sprocket.front_teeth_us"
+   ],
+   "inputs": [
+    "drive.sprocket.front.teeth",
+    "drive.chain.pitch"
+   ]
+  },
+  "drive.sprocket.rear.pitch_dia": {
+   "file": "drivetrain.json",
+   "tag": "derived",
+   "entries": [
+    "dimensions.json#drive.sprocket.rear_48_pitch_dia"
+   ],
+   "viaInputs": [
+    "dimensions.json#drive.chain.pitch",
+    "dimensions.json#drive.sprocket.rear_teeth_us"
+   ],
+   "inputs": [
+    "drive.sprocket.rear.teeth",
+    "drive.chain.pitch"
+   ]
+  },
+  "drive.sprocket.front.spline_count": {
+   "file": "drivetrain.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "dimensions.json#drive.sprocket.front.spline_count"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.front.spline_major": {
+   "file": "drivetrain.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "dimensions.json#drive.sprocket.front.spline_major"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.front.spline_minor": {
+   "file": "drivetrain.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "dimensions.json#drive.sprocket.front.spline_minor"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.front.boss_dia": {
+   "file": "drivetrain.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "dimensions.json#drive.sprocket.front.boss_dia"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.front.width": {
+   "file": "drivetrain.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "dimensions.json#drive.sprocket.front.width"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.front.bolts": {
+   "file": "drivetrain.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#drive.sprocket.front.bolts"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.rear.pcd": {
+   "file": "drivetrain.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "dimensions.json#drive.sprocket.rear.pcd"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.rear.centre_bore": {
+   "file": "drivetrain.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "dimensions.json#drive.sprocket.rear.centre_bore"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.rear.bolt_hole": {
+   "file": "drivetrain.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "dimensions.json#drive.sprocket.rear.bolt_hole"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.rear.bolt_count": {
+   "file": "drivetrain.json",
+   "tag": "aftermarket-spec",
+   "entries": [
+    "dimensions.json#drive.sprocket.rear.bolt_count"
+   ],
+   "viaInputs": []
+  },
+  "drive.sprocket.rear.nut_torque": {
+   "file": "drivetrain.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[83]"
+   ],
+   "viaInputs": []
+  },
+  "drive.chain.centre_distance": {
+   "file": "drivetrain.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#drive.chain.links_ed",
+    "dimensions.json#drive.chain.pitch",
+    "dimensions.json#drive.sprocket.front_teeth_us",
+    "dimensions.json#drive.sprocket.rear_teeth_us"
+   ],
+   "inputs": [
+    "drive.chain.links",
+    "drive.sprocket.front.teeth",
+    "drive.sprocket.rear.teeth",
+    "drive.chain.pitch"
+   ]
+  },
+  "drive.chain.line_z": {
+   "file": "drivetrain.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "drive.countershaft": {
+   "file": "chassis.json",
+   "tag": "derived",
+   "entries": [],
+   "viaInputs": [
+    "dimensions.json#drive.chain.links_ed",
+    "dimensions.json#drive.chain.pitch",
+    "dimensions.json#drive.countershaft_centre_est",
+    "dimensions.json#drive.sprocket.front_teeth_us",
+    "dimensions.json#drive.sprocket.rear_teeth_us",
+    "dimensions.json#rear.tyre.overall_dia",
+    "dimensions.json#rear.tyre.section_width",
+    "dimensions.json#rear.tyre.size_us",
+    "dimensions.json#rear.wheel.rim_size"
+   ],
+   "inputs": [
+    "chassis.axle.rear",
+    "drive.countershaft_ill",
+    "drive.chain.centre_distance"
+   ],
+   "hardPoint": true
+  },
+  "fuel.carb.model": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#fuel.carb.model_ed"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#fuel.carb.model_u"
+   ]
+  },
+  "fuel.carb.bore": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#fuel.carb.bore"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#fuel.carb.bore_us"
+   ]
+  },
+  "fuel.carb.main_jet": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#fuel.carb.main_jet_ed"
+   ],
+   "viaInputs": []
+  },
+  "fuel.carb.slow_jet": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#fuel.carb.slow_jet"
+   ],
+   "viaInputs": []
+  },
+  "fuel.carb.float_level": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#fuel.carb.float_level"
+   ],
+   "viaInputs": []
+  },
+  "fuel.carb.idle_rpm": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#fuel.carb.idle"
+   ],
+   "viaInputs": []
+  },
+  "fuel.carb.insulator_clamp_gap": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#fuel.carb.insulator_clamp_gap"
+   ],
+   "viaInputs": []
+  },
+  "fuel.throttle_freeplay": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#fuel.throttle_freeplay"
+   ],
+   "viaInputs": []
+  },
+  "fuel.tank.capacity": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#fuel_tank.capacity"
+   ],
+   "viaInputs": []
+  },
+  "fuel.tank.reserve": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#fuel_tank.reserve_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#fuel_tank.reserve"
+   ]
+  },
+  "air.filter": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#air.filter"
+   ],
+   "viaInputs": []
+  },
+  "air.connecting_tube_band": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#air.connecting_tube_band"
+   ],
+   "viaInputs": []
+  },
+  "air.vinyl_tube": {
+   "file": "intake_fuel.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#air.vinyl_tube"
+   ],
+   "viaInputs": []
+  },
+  "fuel.carb.centre": {
+   "file": "intake_fuel.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "exhaust.layout": {
+   "file": "exhaust.json",
+   "tag": "oem-brochure",
+   "entries": [
+    "dimensions.json#exhaust.headers"
+   ],
+   "viaInputs": []
+  },
+  "exhaust.joint_nut": {
+   "file": "exhaust.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#exhaust.joint_nut"
+   ],
+   "viaInputs": []
+  },
+  "exhaust.gasket": {
+   "file": "exhaust.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#exhaust.gasket"
+   ],
+   "viaInputs": []
+  },
+  "exhaust.clamp_bolt.torque": {
+   "file": "exhaust.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[53]"
+   ],
+   "viaInputs": []
+  },
+  "exhaust.muffler_mount.torque": {
+   "file": "exhaust.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[55]"
+   ],
+   "viaInputs": []
+  },
+  "exhaust.spark_arrester_bolt.torque": {
+   "file": "exhaust.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[62]"
+   ],
+   "viaInputs": []
+  },
+  "exhaust.muffler.end": {
+   "file": "exhaust.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "exhaust.muffler.front": {
+   "file": "exhaust.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "exhaust.header.od": {
+   "file": "exhaust.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "exhaust.muffler.body_dia": {
+   "file": "exhaust.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "bodywork.tank.capacity": {
+   "file": "bodywork.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#fuel_tank.capacity"
+   ],
+   "viaInputs": []
+  },
+  "bodywork.seat.rear_top": {
+   "file": "bodywork.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "bodywork.seat.front_at_tank": {
+   "file": "bodywork.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "bodywork.tank.front_top": {
+   "file": "bodywork.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "bodywork.tank.width": {
+   "file": "bodywork.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "bodywork.shroud.bottom": {
+   "file": "bodywork.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "bodywork.front_fender.tip": {
+   "file": "bodywork.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "bodywork.front_plate.span_y": {
+   "file": "bodywork.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "electrical.ignition": {
+   "file": "electrical.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#electrical.ignition"
+   ],
+   "viaInputs": []
+  },
+  "electrical.headlight": {
+   "file": "electrical.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#electrical.headlight_bulb_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#electrical.headlight_bulb"
+   ]
+  },
+  "electrical.tail": {
+   "file": "electrical.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#electrical.tail_bulb_us"
+   ],
+   "viaInputs": [],
+   "altEntries": [
+    "dimensions.json#electrical.tail_bulb"
+   ]
+  },
+  "electrical.turn_signals": {
+   "file": "electrical.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#electrical.turn_bulb"
+   ],
+   "viaInputs": []
+  },
+  "electrical.meter_bulb": {
+   "file": "electrical.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#electrical.meter_bulb"
+   ],
+   "viaInputs": []
+  },
+  "electrical.alternator_output": {
+   "file": "electrical.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#electrical.alternator_output_us"
+   ],
+   "viaInputs": []
+  },
+  "electrical.regulated_voltage": {
+   "file": "electrical.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#electrical.regulated_voltage"
+   ],
+   "viaInputs": []
+  },
+  "electrical.battery": {
+   "file": "electrical.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.electrical[25]"
+   ],
+   "viaInputs": []
+  },
+  "electrical.horn": {
+   "file": "electrical.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#electrical.horn"
+   ],
+   "viaInputs": []
+  },
+  "electrical.spark_plug_gap": {
+   "file": "electrical.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.spark_plug.gap"
+   ],
+   "viaInputs": []
+  },
+  "controls.handlebar": {
+   "file": "controls.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#controls.handlebar"
+   ],
+   "viaInputs": []
+  },
+  "controls.handlebar.width": {
+   "file": "controls.json",
+   "tag": "estimated",
+   "entries": [],
+   "viaInputs": []
+  },
+  "controls.handlebar.clamp_bolts": {
+   "file": "controls.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#controls.handlebar_clamp_bolts"
+   ],
+   "viaInputs": []
+  },
+  "controls.brake_pedal.height": {
+   "file": "controls.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#controls.brake_pedal_height"
+   ],
+   "viaInputs": []
+  },
+  "controls.brake_pedal.pivot_bolt": {
+   "file": "controls.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#controls.brake_pedal_bolt"
+   ],
+   "viaInputs": []
+  },
+  "controls.footpeg.bolts": {
+   "file": "controls.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#controls.footpeg_bolts"
+   ],
+   "viaInputs": []
+  },
+  "controls.pedal_seal": {
+   "file": "controls.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#controls.pedal_seal"
+   ],
+   "viaInputs": []
+  },
+  "controls.clutch_lever.freeplay": {
+   "file": "controls.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.clutch.lever_freeplay"
+   ],
+   "viaInputs": []
+  },
+  "controls.decomp_lever.freeplay": {
+   "file": "controls.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.decomp.lever_freeplay"
+   ],
+   "viaInputs": []
+  },
+  "controls.kick_pedal.bolt": {
+   "file": "controls.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#engine.kick.pedal_bolt"
+   ],
+   "viaInputs": []
+  },
+  "fastener.std_torque.5_mm_hex": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[0]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.std_torque.6_mm_hex": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[1]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.std_torque.8_mm_hex": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[2]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.std_torque.10_mm_hex": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[3]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.std_torque.12_mm_hex": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[4]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.std_torque.5_mm_screw": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[5]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.std_torque.6_mm_screw": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[6]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.std_torque.6_mm_flange_bolt_8_mm_head": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[7]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.std_torque.6_mm_flange_bolt_10_mm_head": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[8]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.std_torque.8_mm_flange": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[9]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.std_torque.10_mm_flange": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[10]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.front_axle": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[71]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.rear_axle_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[85]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.swingarm_pivot_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[86]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.swingarm_pivot_lock_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[96]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.shock_upper_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[87]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.shock_lower_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[88]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.steering_stem_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[81]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.top_bridge_pinch": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[76]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.bottom_bridge_pinch": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[77]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.fork_cap": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[75]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.fork_centre_bolt": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[73]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.axle_holder_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[72]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.front_disc_bolt": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[70]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.rear_disc_bolt": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[82]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.front_caliper_mount": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[104]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.brake_hose_oil_bolt": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[99]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.driven_sprocket_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[83]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.drive_sprocket_bolt": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[28]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.engine_hanger_8": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[67]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.engine_hanger_10": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[68]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.footpeg_mount": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[69]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.cylinder_head_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[29]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.flywheel_bolt": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[44]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.clutch_centre_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[38]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.primary_gear_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[39]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.spark_plug": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[14]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.exhaust_joint_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[52]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.muffler_mount": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[55]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.spoke_nipple": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[63]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.rim_lock": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[64]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.sidestand_pivot_nut": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[61]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.oil_strainer": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[65]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.frame_drain_bolt": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[58]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.torque.crankcase_drain_bolt": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "service-data.json#sections.torque_values[12]"
+   ],
+   "viaInputs": []
+  },
+  "fastener.bolt.disc": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#front.brake.disc_bolts",
+    "dimensions.json#rear.brake.disc_bolts"
+   ],
+   "viaInputs": []
+  },
+  "fastener.bolt.engine_hangers": {
+   "file": "fasteners.json",
+   "tag": "oem-manual",
+   "entries": [
+    "dimensions.json#frame.engine_bolts_lengths"
+   ],
+   "viaInputs": []
+  }
+ }
+}

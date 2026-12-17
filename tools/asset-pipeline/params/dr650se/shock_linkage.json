@@ -1,0 +1,748 @@
+{
+ "meta": {
+  "bike": "dr650se",
+  "assembly": "shock_linkage",
+  "title": "Rear cushion lever, rods, KYB shock 62100-32E21-019",
+  "fiche": [
+   "FIG.543A"
+  ],
+  "units": "mm unless stated",
+  "schema": "thumper-garage/params@1 {value,unit,tag,source,tol?,verified,min?,max?,limit?,formula?,note?}",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/dr650se/build_params.py (task params-dr650se; follow-up + owner measurements merged by task merge-dr650se)",
+  "coordinates": "metres; +X forward, +Y up, +Z rider right; rear axle x=0; ground y=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, standard (not low-seat) suspension, rear axle at mid chain adjustment, tyres TW41/TW42",
+  "variant": "DR650SE/DR650S 1996-2027 (geometry unchanged); BOM basis DR650SEM1 2021 E24; colours 2025-27",
+  "note": null
+ },
+ "params": {
+  "shock.eye_to_eye": {
+   "value": 454.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-DRRIDERS",
+    "url": "https://drriders.com/shock-swap-on-the-cheap-husqvarna-sm610-shock-onto-t32550-s30.html",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Rear shock, eye to eye\"",
+    "verdict": "high (barefoot_thumper_dumper 18 May 2026, re-measured stock shock, +/-1 mm; repeated by DReader01 and Wizbyu 22 Sep 2026)",
+    "note": "stock shock eye-to-eye, centre to centre, UPPER clevis hole = standard ride height",
+    "ids": [
+     "fu:shock.e2e.owner"
+    ]
+   },
+   "tol": 1.0,
+   "verified": false,
+   "note": "free length (topped out), upper (standard) clevis hole; replaces Teknik stock-data 456 (kept as shock.eye_to_eye.teknik, residual 2 mm)"
+  },
+  "shock.eye_to_eye.teknik": {
+   "value": 456.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-TEKNIK",
+    "url": "https://www.teknikmotorsport.com/bike-suspension-parts/suzuki/dr650se/2019/?pgnum=4",
+    "note": "Teknik Motorsport stock suspension data for DR650SE: KYB shock, eye-to-eye 456 mm, travel 123 mm, shaft 14 mm, body ID 40 mm, sag 85 mm, N2 142 psi",
+    "ids": [
+     "dim:suspension.rear.shock.eye_to_eye.stock"
+    ],
+    "raw": "research/dr650se/raw/followup-teknik-stockdata/dr650se-2019-pgnum4.html (+ raw/followup-verify-teknik-stockdata-years/)"
+   },
+   "verified": true,
+   "note": "stock KYB, shop data (same block on the 1996/1997/2010/2019 pages); clevis hole not stated"
+  },
+  "shock.eye_to_eye.low_hole": {
+   "value": 440.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-DRRIDERS",
+    "url": "https://drriders.com/shock-swap-on-the-cheap-husqvarna-sm610-shock-onto-t32550-s30.html",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Rear shock, eye to eye\"",
+    "verdict": "high (same tape)",
+    "note": "LOWER clevis hole = factory lowering position (SM 5-47/5-56 low-seat kit 42300-32820/-32810)",
+    "ids": [
+     "fu:shock.e2e.owner.low_hole"
+    ]
+   },
+   "tol": 1.0,
+   "verified": false,
+   "appliesTo": "option seat_height=low (lower clevis hole)"
+  },
+  "shock.clevis.hole_spacing": {
+   "value": 14.0,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "fu:shock.e2e.owner",
+     "fu:shock.e2e.owner.low_hole"
+    ]
+   },
+   "tol": 1.4,
+   "verified": false,
+   "formula": "454 - 440 (two owner tapes, +/-1 each)",
+   "note": "centre distance of the two lower-clevis holes along the shock axis"
+  },
+  "shock.lower_mount.type": {
+   "value": "clevis (two holes: upper = standard, lower = lowering; plug 09248-10006 + plate 62184-32E00 in the low-seat kit)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "5-56",
+    "note": "SM 5-56 lowering illustration (pages/sm9609-p169_5-56_rear-shock-lowering.png) draws the lower mounting part of the shock as a clevis; SM 5-47 kit list. Resolves the FOLLOWUP.md open point \"clevis or eye\"",
+    "ids": [
+     "img:pages/sm9609-p169_5-56_rear-shock-lowering.png",
+     "img:pages/sm9609-p160_5-47_lowering-seat-height.png"
+    ]
+   },
+   "verified": true
+  },
+  "shock.lower_clevis.width": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-YSS",
+    "url": "https://www.brixiamoto.com/en/yss-rear-shock-absorber-mz456-460trl-10-x-357855.html",
+    "raw": "research/dr650se/raw/followup-brixiamoto-yss-bitubo/yss-mz456-460trl-10-x-357855.html",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed (replacement part)",
+    "note": "YSS drop-in clevis inner width; the clevis TYPE is OEM (SM 5-56 lowering illustration), the width is not OEM-confirmed",
+    "ids": [
+     "fu:shock.lower_clevis_width"
+    ]
+   },
+   "verified": true
+  },
+  "shock.upper_eye.id": {
+   "value": 10.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-YSS",
+    "url": "https://www.brixiamoto.com/en/yss-rear-shock-absorber-mz456-460trl-10-x-357855.html",
+    "raw": "research/dr650se/raw/followup-brixiamoto-yss-bitubo/yss-mz456-460trl-10-x-357855.html",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed",
+    "note": "YSS MZ456-460TRL-10 upper eye ID; matches the OEM M10x48 mount bolt",
+    "ids": [
+     "fu:shock.upper_eye_id"
+    ]
+   },
+   "verified": true
+  },
+  "shock.overall_length": {
+   "value": 485.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-DRRIDERS",
+    "url": "https://drriders.com/shock-swap-on-the-cheap-husqvarna-sm610-shock-onto-t32550-s30.html",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Rear shock, eye to eye\"",
+    "verdict": "high (same tape)",
+    "note": "overall length incl. eye and clevis ends",
+    "ids": [
+     "fu:shock.overall_length.owner"
+    ]
+   },
+   "tol": 1.0,
+   "verified": false
+  },
+  "shock.eye_to_eye_static": {
+   "value": 446.8,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(159.3, 286.7)",
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+     "fu:shock.e2e.owner",
+     "fu:linkage.rod.owner",
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+     "cgi:@px(841.0, 1066.0)",
+     "img:pages/brochure2026-img/img-004.jpg@px(251.9, 308.75)",
+     "fu:linkage.rod.owner"
+    ]
+   },
+   "tol": 4.0,
+   "verified": false,
+   "note": "= chassis.shock.length_static: free 454 minus the static compression at 20 +/-10 mm unladen wheel sag (linkage kinematics); was 448 +/-8 (456 - 8)"
+  },
+  "shock.stroke": {
+   "value": 123.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-TEKNIK",
+    "url": "https://www.teknikmotorsport.com/bike-suspension-parts/suzuki/dr650se/2019/?pgnum=4",
+    "note": "see eye_to_eye.stock",
+    "ids": [
+     "dim:suspension.rear.shock.stroke.stock"
+    ],
+    "raw": "research/dr650se/raw/followup-teknik-stockdata/dr650se-2019-pgnum4.html (+ raw/followup-verify-teknik-stockdata-years/)"
+   },
+   "verified": true,
+   "note": "stock KYB full stroke (Teknik); replacements 126 (TracTive) / 128 (Ohlins) metal-to-metal"
+  },
+  "shock.stroke_to_bumper": {
+   "value": 70.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-DRRIDERS",
+    "url": "https://drriders.com/shock-swap-on-the-cheap-husqvarna-sm610-shock-onto-t32550-s30.html",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Rear shock, eye to eye\"",
+    "verdict": "high (same tape)",
+    "note": "exposed shaft stroke before the bump rubber (NOT the 123 mm full stroke)",
+    "ids": [
+     "fu:shock.stroke_to_bumper.owner"
+    ]
+   },
+   "tol": 2.0,
+   "verified": false
+  },
+  "shock.shaft_od": {
+   "value": 14.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-TEKNIK",
+    "url": "https://www.teknikmotorsport.com/bike-suspension-parts/suzuki/dr650se/2019/?pgnum=4",
+    "note": "see eye_to_eye.stock",
+    "ids": [
+     "dim:suspension.rear.shock.shaft_od.stock"
+    ]
+   },
+   "verified": true
+  },
+  "shock.shaft.blank_length": {
+   "value": 230.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-TEKNIK",
+    "url": "https://teknikmotorsport.com/Suzuki-DR650-SE-new-replacement-shock-shaft",
+    "raw": "research/dr650se/raw/followup-teknik-shock-shaft/Suzuki-DR650-SE-new-replacement-shock-shaft.html",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed",
+    "note": "OEM-replacement shaft blank D14 x 230 (SKU 22-004-38): blank length, NOT the exposed length",
+    "ids": [
+     "fu:shock.shaft_blank"
+    ]
+   },
+   "verified": true
+  },
+  "shock.body_id": {
+   "value": 40.0,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-TEKNIK",
+    "url": "https://www.teknikmotorsport.com/bike-suspension-parts/suzuki/dr650se/2019/?pgnum=4",
+    "note": "\"KYB, 40 mm ID\"",
+    "ids": [
+     "dim:suspension.rear.shock.body_id.stock"
+    ]
+   },
+   "verified": true
+  },
+  "shock.n2_pressure": {
+   "value": 142,
+   "unit": "psi",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-TEKNIK",
+    "url": "https://www.teknikmotorsport.com/bike-suspension-parts/suzuki/dr650se/2019/?pgnum=4",
+    "raw": "research/dr650se/raw/followup-teknik-stockdata/dr650se-2019-pgnum4.html (+ raw/followup-verify-teknik-stockdata-years/)",
+    "file": "research/dr650se/FOLLOWUP.md 2a",
+    "verdict": "confirmed",
+    "note": "stock KYB reservoir nitrogen pressure (not geometry)",
+    "ids": [
+     "fu:shock.n2_pressure"
+    ]
+   },
+   "verified": true
+  },
+  "shock.body_od": {
+   "value": 50.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "note": "body ID 40 + ~5 mm wall (aluminium, piggyback reservoir); SM 5-45 sketch body width ~28 px x 2.0 mm/px = 56 mm incl. collar",
+    "ids": [
+     "dim:suspension.rear.shock.body_id.stock"
+    ]
+   },
+   "tol": 6.0,
+   "verified": false
+  },
+  "shock.spring.set_length": {
+   "value": 247.5,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-35",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-35",
+    "ids": [
+     "dim:suspension.rear.spring_preset_length"
+    ]
+   },
+   "verified": true,
+   "min": 238.5,
+   "max": 253.5,
+   "note": "range: stiffest 238.5 .. softest 253.5 (SM 5-46)"
+  },
+  "shock.spring.id": {
+   "value": 59,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "AFT-TRACTIVE",
+    "url": "https://www.teknikmotorsport.com/46su96-t4115-tr-suzuki-dr650-se-rear-shock",
+    "note": "TracTive spring 75/80-235",
+    "ids": [
+     "dim:suspension.rear.shock.spring_id"
+    ],
+    "raw": "research/dr650se/raw/followup-verify-teknik-xperience-live/46su96-t4115-tr-suzuki-dr650-se-rear-shock.html"
+   },
+   "verified": true,
+   "note": "TracTive X-PERIENCE replacement spring ID (live page re-cited 2026-12-16; the X-CITE URL is dead); stock assumed equal"
+  },
+  "shock.mount_bolt": {
+   "value": [
+    10,
+    48
+   ],
+   "unit": "mm (d x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-K6",
+    "url": "http://mxrob.com/DR650Parts_05-09.pdf",
+    "note": "PC-K6 H-9 BOLT 10x48 x2 (service-data rear_suspension)",
+    "ids": [
+     "dim:suspension.rear.shock.mount_bolt"
+    ]
+   },
+   "verified": true,
+   "note": "upper and lower, 55 N.m"
+  },
+  "linkage.leverage_mean": {
+   "value": 2.492,
+   "unit": "ratio",
+   "tag": "estimated",
+   "source": {
+    "doc": "derived",
+    "ids": [
+     "dim:suspension.rear.wheel_travel",
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(159.3, 286.7)",
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+     "fu:shock.e2e.owner",
+     "fu:linkage.rod.owner",
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+     "cgi:@px(841.0, 1066.0)",
+     "img:pages/brochure2026-img/img-004.jpg@px(251.9, 308.75)",
+     "fu:linkage.rod.owner"
+    ]
+   },
+   "tol": 0.25,
+   "verified": false,
+   "formula": "rear wheel travel 260 / shock compression over that travel from top-out (104.4 mm, linkage kinematics of the hard points)",
+   "note": "top-out rate 0.36; the earlier 260 / 123 = 2.11 assumed the full 123 mm stroke is used - the owner reports only 70 mm of shaft before the bump rubber, so 260 mm of wheel travel ends on the bumper (check S8)"
+  },
+  "linkage.lever_frame_pivot": {
+   "value": [
+    0.5217,
+    0.3608,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM 5-45 + CGI-2027 + BR2026-photo",
+    "page": "5-45",
+    "note": "SM 5-45 sketch relative to the pivot (SM 5-45 (pdf 158) \"Reassembling information\" left-side sketch, mirrored, placed at the pivot, scaled 1.992 mm/px by the owner-measured 113 mm cushion rod (sketch C-E). Sketch level (CGI F->D direction agrees within 1 deg).); CGI boss px (974.0, 1066.0) lies 0.8 mm away. Topology from torque table (front 80, centre 100, rod 100) and bolt list PC-K6 H-9.",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(191.7, 488.3)",
+     "cgi:@px(974.0, 1066.0)",
+     "sd:rear_suspension/9"
+    ]
+   },
+   "tol": 0.01,
+   "verified": false,
+   "note": "cushion lever pivot on the frame (bolt 12x65, nut 80 N.m)"
+  },
+  "linkage.lever_rod_pivot": {
+   "value": [
+    0.4739,
+    0.3014,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM 5-45 + CGI-2027 + BR2026-photo",
+    "page": "5-45",
+    "note": "solved: circle |D-C| 76.3 (sketch lever) x circle |E-C| = rod 113 (owner); photo bolt 8.9 mm away. Topology from torque table (front 80, centre 100, rod 100) and bolt list PC-K6 H-9.",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(209.3, 522.3)",
+     "fu:linkage.rod.owner",
+     "cgi:@px(933.6, 1114.4)",
+     "img:pages/brochure2026-img/img-004.jpg@px(280.6, 322.5)",
+     "sd:rear_suspension/9"
+    ]
+   },
+   "tol": 0.012,
+   "verified": false,
+   "note": "cushion lever <-> rods (bolt 14x109, nut 100 N.m)"
+  },
+  "linkage.rod_swingarm_pivot": {
+   "value": [
+    0.3778,
+    0.3608,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM 5-45 + CGI-2027 + BR2026-photo",
+    "page": "5-45",
+    "note": "photos: CGI px (841.0, 1066.0) and brochure px (251.9, 308.75), relative to each image's own pivot pick, weighted 0.8/0.2; the two agree within 4.5 mm. Sketch E is 21.0 mm lower/aft (sketch drawn near full extension). Topology from torque table (front 80, centre 100, rod 100) and bolt list PC-K6 H-9.",
+    "ids": [
+     "cgi:@px(841.0, 1066.0)",
+     "img:pages/brochure2026-img/img-004.jpg@px(251.9, 308.75)",
+     "sd:rear_suspension/9"
+    ]
+   },
+   "tol": 0.008,
+   "verified": false,
+   "note": "rods <-> swingarm bracket (bolt 14x112, nut 100 N.m)"
+  },
+  "linkage.shock_lower": {
+   "value": [
+    0.4234,
+    0.3604,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM 5-45 + CGI-2027 + BR2026-photo",
+    "page": "5-45",
+    "note": "lever triangle D-C-B from the sketch rotated to the solved C. Topology from torque table (front 80, centre 100, rod 100) and bolt list PC-K6 H-9.",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(240.0, 498.3)",
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(209.3, 522.3)",
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png@px(191.7, 488.3)",
+     "sd:rear_suspension/9"
+    ]
+   },
+   "tol": 0.02,
+   "verified": false,
+   "note": "shock lower clevis (upper hole) on the lever (bolt 10x48, 55 N.m)"
+  },
+  "linkage.lever.frame_to_rod": {
+   "value": 76.3,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM",
+    "page": "5-45",
+    "note": "distance D-C on the sketch scaled by the 113 mm rod",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png"
+    ]
+   },
+   "tol": 12.0,
+   "verified": false
+  },
+  "linkage.lever.frame_to_shock": {
+   "value": 98.3,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM",
+    "page": "5-45",
+    "note": "distance D-B on the sketch scaled by the 113 mm rod",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png"
+    ]
+   },
+   "tol": 12.0,
+   "verified": false
+  },
+  "linkage.lever.rod_to_shock": {
+   "value": 77.6,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "SM",
+    "page": "5-45",
+    "note": "distance C-B on the sketch scaled by the 113 mm rod",
+    "ids": [
+     "img:pages/sm9609-p158_5-45_rear-susp-reassembly-info.png"
+    ]
+   },
+   "tol": 12.0,
+   "verified": false
+  },
+  "linkage.rod.length": {
+   "value": 113.0,
+   "unit": "mm",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-DRRIDERS",
+    "url": "https://drriders.com/raising-links-dog-bones-t7274-s10.html",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Swingarm and linkage\"",
+    "verdict": "high (Mi_ka 8 May 2013 \"Measured mine at 113mm\"; foaminsert ~112 on the bike)",
+    "note": "stock cushion rods (dogbones) 62510-32E00, hole centre to hole centre; holes 14 (swingarm) / 15 (lever), plate 8 thick",
+    "ids": [
+     "fu:linkage.rod.owner"
+    ]
+   },
+   "tol": 1.0,
+   "verified": false,
+   "partNo": "62510-32E00 ROD,CUSHION LEVER x2",
+   "note": "was 114.2 +/-12 from the 456-scaled sketch; the photos read 113 (CGI) / 115 (brochure)"
+  },
+  "linkage.rod.holes": {
+   "value": [
+    14.0,
+    15.0,
+    8.0
+   ],
+   "unit": "mm (swingarm hole, lever hole, plate t)",
+   "tag": "owner-measured",
+   "source": {
+    "doc": "OWNER-DRRIDERS",
+    "url": "https://drriders.com/raising-links-dog-bones-t7274-s10.html",
+    "file": "research/dr650se/OWNER-MEASUREMENTS.md \"Swingarm and linkage\"",
+    "verdict": "high",
+    "note": "rod hole swingarm side / lever side / plate thickness",
+    "ids": [
+     "fu:linkage.rod.holes.owner"
+    ]
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "linkage.bearing_rear.id": {
+   "value": 17.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "443",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.543A REAR CUSHION LEVER ref 2 'BEARING (17X24X20)', archive.org all-manuals PDF p.443",
+    "ids": [
+     "dim:cat.543A.2.bearing.id"
+    ]
+   },
+   "verified": true,
+   "note": "per sd rear_suspension: front 20x27x30, centre 21x27x20 (x2), rear 17x24x20"
+  },
+  "linkage.bearing_rear.od": {
+   "value": 24.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "443",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.543A REAR CUSHION LEVER ref 2 'BEARING (17X24X20)', archive.org all-manuals PDF p.443",
+    "ids": [
+     "dim:cat.543A.2.bearing.od"
+    ]
+   },
+   "verified": true,
+   "note": "per sd rear_suspension: front 20x27x30, centre 21x27x20 (x2), rear 17x24x20"
+  },
+  "linkage.bearing_rear.width": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "443",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.543A REAR CUSHION LEVER ref 2 'BEARING (17X24X20)', archive.org all-manuals PDF p.443",
+    "ids": [
+     "dim:cat.543A.2.bearing.thickness_or_length"
+    ]
+   },
+   "verified": true,
+   "note": "per sd rear_suspension: front 20x27x30, centre 21x27x20 (x2), rear 17x24x20"
+  },
+  "linkage.bearing_centre.id": {
+   "value": 21.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "443",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.543A REAR CUSHION LEVER ref 3 'BEARING (21X27X20)', archive.org all-manuals PDF p.443",
+    "ids": [
+     "dim:cat.543A.3.bearing.id"
+    ]
+   },
+   "verified": true,
+   "note": "per sd rear_suspension: front 20x27x30, centre 21x27x20 (x2), rear 17x24x20"
+  },
+  "linkage.bearing_centre.od": {
+   "value": 27.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "443",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.543A REAR CUSHION LEVER ref 3 'BEARING (21X27X20)', archive.org all-manuals PDF p.443",
+    "ids": [
+     "dim:cat.543A.3.bearing.od"
+    ]
+   },
+   "verified": true,
+   "note": "per sd rear_suspension: front 20x27x30, centre 21x27x20 (x2), rear 17x24x20"
+  },
+  "linkage.bearing_centre.width": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "443",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.543A REAR CUSHION LEVER ref 3 'BEARING (21X27X20)', archive.org all-manuals PDF p.443",
+    "ids": [
+     "dim:cat.543A.3.bearing.thickness_or_length"
+    ]
+   },
+   "verified": true,
+   "note": "per sd rear_suspension: front 20x27x30, centre 21x27x20 (x2), rear 17x24x20"
+  },
+  "linkage.bearing_front.id": {
+   "value": 20.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "443",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.543A REAR CUSHION LEVER ref 4 'BEARING (20X27X30)', archive.org all-manuals PDF p.443",
+    "ids": [
+     "dim:cat.543A.4.bearing.id"
+    ]
+   },
+   "verified": true,
+   "note": "per sd rear_suspension: front 20x27x30, centre 21x27x20 (x2), rear 17x24x20"
+  },
+  "linkage.bearing_front.od": {
+   "value": 27.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "443",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.543A REAR CUSHION LEVER ref 4 'BEARING (20X27X30)', archive.org all-manuals PDF p.443",
+    "ids": [
+     "dim:cat.543A.4.bearing.od"
+    ]
+   },
+   "verified": true,
+   "note": "per sd rear_suspension: front 20x27x30, centre 21x27x20 (x2), rear 17x24x20"
+  },
+  "linkage.bearing_front.width": {
+   "value": 30.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-M1",
+    "page": "443",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 E24 parts catalogue (2020-5 1st ed.) FIG.543A REAR CUSHION LEVER ref 4 'BEARING (20X27X30)', archive.org all-manuals PDF p.443",
+    "ids": [
+     "dim:cat.543A.4.bearing.thickness_or_length"
+    ]
+   },
+   "verified": true,
+   "note": "per sd rear_suspension: front 20x27x30, centre 21x27x20 (x2), rear 17x24x20"
+  },
+  "linkage.spacers": {
+   "value": "front 12x20x34, centre 15x21x74, rear 10x17x30, rod 14x20x74",
+   "unit": "mm (ID x OD x L)",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "PC-K6",
+    "page": "H-9 (pdf 72)",
+    "item": "Cushion lever spacers",
+    "ids": [
+     "sd:rear_suspension/8"
+    ]
+   },
+   "verified": true
+  },
+  "linkage.torque.front_nut": {
+   "value": 80,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Rear cushion lever nut (front)",
+    "ids": [
+     "sd:tightening_torque_chassis/24"
+    ]
+   },
+   "verified": true
+  },
+  "linkage.torque.centre_nut": {
+   "value": 100,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Rear cushion lever nut (center)",
+    "ids": [
+     "sd:tightening_torque_chassis/25"
+    ]
+   },
+   "verified": true
+  },
+  "linkage.torque.rod_nut": {
+   "value": 100,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Rear cushion rod nut",
+    "ids": [
+     "sd:tightening_torque_chassis/26"
+    ]
+   },
+   "verified": true
+  },
+  "shock.mount_torque": {
+   "value": 55,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM",
+    "page": "7-26 (pdf 227)",
+    "item": "Rear shock absorber bolt upper & lower",
+    "ids": [
+     "sd:tightening_torque_chassis/23"
+    ]
+   },
+   "verified": true
+  }
+ }
+}

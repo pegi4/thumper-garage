@@ -1,0 +1,274 @@
+{
+ "_meta": {
+  "bike": "xt600",
+  "variant": "Yamaha XT600 2KF, UK 1988-89, colour type B '0036 WHITE' (Fire Red frame, gold Daido rims), TYPE C engine (C7)",
+  "generated": "2026-12-16 by tools/asset-pipeline/params/xt600/build_params.py (task params-xt600 + merge-xt600 follow-up)",
+  "schema": "{value,unit,tag,source:{doc,page?,ptr[],note?},tol?,verified,min?,max?,limit?,formula?,note?}",
+  "coordinates": "metres for points; +X forward, +Y up, +Z rider's right; rear axle x=0; ground y=0; centre plane z=0 (ARCHITECTURE.md)",
+  "loadState": "unladen, static, upright; tyres at free radius; rear axle at the fitted (mid) chain position",
+  "ptrSyntax": "sd:<section>/<i> = research/xt600/service-data.json sections.<section>[i]; dim:<key> = research/xt600/dimensions.json entries[] with that key; fiche:<page>/ref<n> = CMSNL fiche row; sheet:<Pn> = MODELING-SHEET.md point; photo:<feature> = photo_xcheck/photo_points.json; key:<canonical> = another record of this folder",
+  "sources": {
+   "2KF-SI1": "Yamaha XT600 '87 Service Information 2KF-SI1 (Italian, 1st ed. May 1987); pages cited as manual/PDF; images research/xt600/pages/2KF-SI1_ita_p-NN.png",
+   "3AJ-SE1": "Yamaha XT600Z(U) '88 Service Information 3AJ-SE1 (English, Dec 1987), Tenere 3AJ - shared TYPE C top end",
+   "XT600E-WM": "Yamaha XT600E(A/AC) workshop manual 1990 (English), research/xt600/text/XT600E_workshop_manual_en.txt",
+   "CMSNL-2KF-EU": "CMSNL fiche XT600 1987 2KF Europe 272KF-300E2, research/xt600/fiche/2KF-EUR87-00NN_*.gif + parts.json",
+   "XT600DE-WARTUNG": "xt600.de Wartungsdaten table, column 1987 2KF (German G set-up), secondary",
+   "MODELING-SHEET": "research/xt600/MODELING-SHEET.md (research task estimates, EST tolerances as stated there)",
+   "PHOTO-SG2012": "research/_3d-references/ortho/xt600_1988_commons_SG2012_photo.jpg, calibrated back-projection: tools/asset-pipeline/params/xt600/photo_xcheck/ (EXIF focal 28 mm -> 2373 px; pose fitted to the gold rim ellipses, rms 0.6 px; 3 camera solutions; front of bike excluded: bars turned)",
+   "PHOTO-BRO88": "Yamaha UK brochure MC-XT600-88E inside spread, right-side studio photo of the red/white 2KF (1100x784), research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/Yamaha XT600 88__2.jpg; calibrated back-projection tools/asset-pipeline/params/xt600/photo_xcheck/brochure_fit.py -> brochure_points.json (gold-rim ellipses rms 0.37/0.60 px + tyre silhouettes; OEM wheelbase/caster/trail; focal length not observable, so every point carries the spread of an 11-camera grid, f 2500-15000 px)",
+   "BROCHURE-88E": "Yamaha UK sales brochure MC-XT600-88E (Mitsui Machinery Sales UK), spec table 'Yamaha XT600 88.jpg' and text pages '__2/__3.jpg' (research/xt600/raw/followup-motorcyclespecs-uk-brochure-88E/; FOLLOWUP.md 2b/2d)",
+   "FOLLOWUP-XT600": "research/xt600/FOLLOWUP.md (follow-up research pass 2026-12-16; aftermarket and brochure values, verdicts)",
+   "OWNER-XT600": "research/xt600/OWNER-MEASUREMENTS.md (forum owner measurements 2011-2014; confidence as stated there)",
+   "ETRTO/ISO": "nominal rim/tyre/chain/bearing standards (ETRTO bead-seat diameters, ISO 606 chain 520, ISO 15 bearings)",
+   "PLAN": "research/MODELING-PLAN.md / INDEX.md decisions (errata, conflicts)"
+  },
+  "warning": "XT600 hard points beyond the OEM table (wheelbase, caster, trail, seat height, ground clearance, L/W/H) come from the calibrated UK 1988 brochure side photo (photo_xcheck/brochure_fit.py; gold rims + OEM wheelbase as scale, camera grid spread in tol, 12 mm floor): typically +-12-30 mm. Not photo-observable and still plain estimates: fork spacing, linkage relay/rod geometry (shock length 395 is aftermarket-spec), z-coordinates, clamp offset (derived from photo axle lead).",
+  "assembly": "engine_exterior"
+ },
+ "params": {
+  "engine.covers": {
+   "value": {
+    "clutch_cover": "R (round, photo)",
+    "magneto_cover": "L",
+    "tappet_cover_ex": "M32x1.5 screw cap, 12 Nm",
+    "oil_filter_cover": "R"
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "44/49",
+    "ptr": [
+     "sd:torque_engine/7",
+     "sd:torque_engine/25"
+    ]
+   },
+   "verified": true
+  },
+  "engine.crank_centre": {
+   "value": [
+    0.735,
+    0.449,
+    0.0
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "key:engine.crank_centre"
+    ],
+    "note": "= chassis.engine.crank_centre"
+   },
+   "tol": [
+    0.045,
+    0.045,
+    0.0
+   ],
+   "verified": false
+  },
+  "engine.crank_to_head_cover_top": {
+   "value": 440.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "sheet:4 engine"
+    ],
+    "note": "MODELING-SHEET: along the cylinder axis (EST)"
+   },
+   "tol": 40.0,
+   "verified": false
+  },
+  "engine.crankcase.width": {
+   "value": 320.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "sheet:4 engine"
+    ],
+    "note": "MODELING-SHEET: ~0.32 m cases, ~0.40 m over covers (EST)"
+   },
+   "tol": 30.0,
+   "verified": false
+  },
+  "engine.cyl_tilt_deg": {
+   "value": 13.6,
+   "unit": "deg",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "key:engine.cyl_tilt_deg"
+    ],
+    "note": "= chassis.engine.cyl_tilt_deg"
+   },
+   "tol": 4.0,
+   "verified": false
+  },
+  "engine.cylinder.fin_pitch": {
+   "value": 9.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-SG2012",
+    "ptr": [],
+    "note": "no source: photo proportions (~10 fins over the barrel)"
+   },
+   "tol": 2.0,
+   "verified": false
+  },
+  "engine.deck_height": {
+   "value": 205.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "PLAN",
+    "ptr": [
+     "key:engine.rod_cc",
+     "key:engine.piston.compression_height"
+    ],
+    "note": "crank centre -> piston crown at TDC = stroke/2 + rod c-c (3TB proxy) + compression height (Wossner proxy); the deck sits at about this height (gasket/squish not modelled)"
+   },
+   "tol": 5.1,
+   "verified": false,
+   "formula": "42 + rod_cc + compression_height"
+  },
+  "engine.layout": {
+   "value": "air-cooled SOHC 4-valve single, forward-inclined, dry sump with frame-separate oil tank, kick start",
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:engine/0",
+     "sd:engine/1",
+     "sd:lubrication/0"
+    ]
+   },
+   "verified": true
+  },
+  "engine.mount.bolts": {
+   "value": {
+    "thread": "M10x1.25",
+    "torque_Nm": 64.0,
+    "locations": [
+     "front bracket-frame",
+     "front bracket-engine",
+     "upper bracket-frame",
+     "upper bracket-engine",
+     "rear engine-frame"
+    ]
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "49/54",
+    "ptr": [
+     "sd:torque_chassis/13",
+     "sd:torque_chassis/14",
+     "sd:torque_chassis/15",
+     "sd:torque_chassis/16",
+     "sd:torque_chassis/17"
+    ]
+   },
+   "verified": true
+  },
+  "engine.oil.capacity_total": {
+   "value": 2.4,
+   "unit": "L",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:lubrication/4"
+    ]
+   },
+   "verified": true
+  },
+  "engine.oil_tank": {
+   "value": {
+    "part": "34L-21750-02",
+    "reserve_L": 1.7,
+    "side": "R",
+    "drain_bolt": "M8x1.25 18 Nm"
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "36/41",
+    "ptr": [
+     "sd:lubrication/5",
+     "dim:engine.oil_tank.part",
+     "sd:torque_chassis/44"
+    ]
+   },
+   "verified": true
+  },
+  "engine.photo.clutch_cover_centre": {
+   "value": [
+    0.6183,
+    0.4132,
+    0.17
+   ],
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "PHOTO-BRO88",
+    "ptr": [
+     "bro:clutch_cover_centre",
+     "photo:clutch_cover_centre"
+    ],
+    "note": "right clutch cover centre (mainshaft axis), brochure photo back-projected on z = +0.17; SG2012 gave (0.636, 0.465) in its own (R_r 0.34) frame"
+   },
+   "tol": [
+    0.014,
+    0.012,
+    0.02
+   ],
+   "verified": false
+  },
+  "engine.spark_plug": {
+   "value": {
+    "type": "NGK DPR8EA-9 (fiche); DR7ES / DPR7EA-9 alternatives",
+    "thread": "M12x1.25",
+    "reach": 19.0,
+    "hex": 18.0,
+    "torque_Nm": 18.0
+   },
+   "unit": null,
+   "tag": "oem-manual",
+   "source": {
+    "doc": "2KF-SI1",
+    "page": "44/49",
+    "ptr": [
+     "sd:torque_engine/4",
+     "sd:ignition/0",
+     "dim:engine.spark_plug.type"
+    ]
+   },
+   "verified": true
+  },
+  "engine.width_over_covers": {
+   "value": 400.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "source": {
+    "doc": "MODELING-SHEET",
+    "ptr": [
+     "sheet:4 engine"
+    ],
+    "note": "MODELING-SHEET (EST)"
+   },
+   "tol": 40.0,
+   "verified": false
+  }
+ }
+}

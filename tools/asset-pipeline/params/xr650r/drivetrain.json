@@ -1,0 +1,418 @@
+{
+ "bike": "xr650r",
+ "generatedBy": "tools/asset-pipeline/params/xr650r/build_params.py (params-xr650r + merge-xr650r follow-up, 2026-12-16)",
+ "baseline": "USA/Canada 2005-07 (OM 2007 31MBN670): 80/100-21 + 110/100-18 tyres, wheelbase 1475, caster 27deg47min, trail 111, 14/48 sprockets. ED/DK/U values are kept as alt/appliesTo.",
+ "coordinates": "metres for points: +X forward, +Y up, +Z rider right, rear axle x = 0, ground y = 0",
+ "recordFormat": "{value, unit, tag, source, tol?, verified, min?, max?, limit?, formula?, inputs?, alt?, appliesTo?, partNo?, note?}; tol mandatory for estimated; range values use the midpoint",
+ "researchFiles": [
+  "research/xr650r/dimensions.json",
+  "research/xr650r/service-data.json",
+  "research/xr650r/data/layout.json",
+  "research/xr650r/data/followup.json",
+  "research/xr650r/MODELING-SHEET.md"
+ ],
+ "errataApplied": [
+  "E1 sides (chain/front disc LEFT, rear disc/pedal/muffler RIGHT)",
+  "E2 crank centre re-measured on OM p.57 (left side)"
+ ],
+ "assembly": "drivetrain",
+ "title": "Sprockets, chain, chain line (step 9)",
+ "fiche": "E-14 (drive sprocket), F-13 (driven), F-20",
+ "count": 27,
+ "params": {
+  "drive.sprocket.front.teeth": {
+   "value": 14,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#drive.sprocket.front_teeth_us",
+    "page": "160"
+   },
+   "verified": true,
+   "partNo": "23801-MBN-670",
+   "alt": [
+    {
+     "value": 15,
+     "appliesTo": "U (Australia)",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#drive.sprocket.front_teeth_u",
+      "page": "1-5"
+     }
+    }
+   ]
+  },
+  "drive.sprocket.rear.teeth": {
+   "value": 48,
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#drive.sprocket.rear_teeth_us",
+    "page": "160"
+   },
+   "verified": true,
+   "partNo": "41201-MBN-670",
+   "alt": [
+    {
+     "value": 41,
+     "appliesTo": "U (Australia)",
+     "source": {
+      "doc": "FICHE-AU-2004",
+      "entry": "dimensions.json#drive.sprocket.rear_teeth_u",
+      "url": "https://shop.suncitymotorcycles.com.au/partFinder/fiche/honda-motorcycles/2004/xr650r/rear-wheel"
+     }
+    }
+   ]
+  },
+  "drive.chain.size": {
+   "value": "520",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#drive.chain.size",
+    "page": "1-10"
+   },
+   "verified": true
+  },
+  "drive.chain.pitch": {
+   "value": 15.875,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "entry": "dimensions.json#drive.chain.pitch"
+   },
+   "tol": 0.0,
+   "verified": true,
+   "formula": "520 chain = 5/8 in pitch",
+   "inputs": []
+  },
+  "drive.chain.links": {
+   "value": 110,
+   "unit": "links",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#drive.chain.links_ed",
+    "page": "1-10"
+   },
+   "verified": true,
+   "appliesTo": "ED/DK printed; US uses the same 14/48 sprockets and the same chain part (assumed 110)",
+   "alt": [
+    {
+     "value": 108,
+     "appliesTo": "U (15/41)",
+     "source": {
+      "doc": "SM-2000-ED",
+      "entry": "dimensions.json#drive.chain.links_u",
+      "page": "3-17"
+     }
+    }
+   ]
+  },
+  "drive.chain.roller_dia": {
+   "value": 10.16,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "STD",
+    "note": "#520 roller 0.400 in"
+   },
+   "tol": 0.05,
+   "verified": true,
+   "formula": "0.400 in x 25.4",
+   "inputs": [
+    "drive.chain.size"
+   ]
+  },
+  "drive.chain.inner_width": {
+   "value": 6.35,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "STD",
+    "note": "#520 inner width 1/4 in"
+   },
+   "tol": 0.05,
+   "verified": true,
+   "formula": "0.25 in x 25.4",
+   "inputs": [
+    "drive.chain.size"
+   ]
+  },
+  "drive.chain.model": {
+   "value": "D.I.D 520VM or RK 520KZO (O-ring)",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#drive.chain.oem_model",
+    "page": "1-10"
+   },
+   "verified": true,
+   "partNo": "06405-MBN-P00 / 06405-MBN-P10"
+  },
+  "drive.chain.slack": {
+   "value": 25.0,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#drive.chain.slack",
+    "page": "1-10"
+   },
+   "verified": true,
+   "min": 20.0,
+   "max": 30.0
+  },
+  "drive.chain.length_41pins_new": {
+   "value": 635,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "OM-2007",
+    "entry": "dimensions.json#drive.chain.length_41pins_new",
+    "page": "161"
+   },
+   "verified": true
+  },
+  "drive.chain.length_41pins_limit": {
+   "value": 638,
+   "unit": "mm",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#drive.chain.length_41pins_limit",
+    "page": "1-10"
+   },
+   "verified": true
+  },
+  "drive.final_ratio": {
+   "value": 3.429,
+   "unit": "ratio",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#drive.final_ratio_ed",
+    "page": "1-5",
+    "note": "48/14, ED/DK and USA"
+   },
+   "verified": true
+  },
+  "drive.sprocket.front.pitch_dia": {
+   "value": 71.342,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "p / sin(180/14) = 15.875 / sin(12.8571)",
+    "inputs": [
+     "drive.sprocket.front.teeth",
+     "drive.chain.pitch"
+    ]
+   },
+   "tol": 0.05,
+   "verified": true,
+   "formula": "p / sin(180/14) = 15.875 / sin(12.8571)",
+   "inputs": [
+    "drive.sprocket.front.teeth",
+    "drive.chain.pitch"
+   ],
+   "sourceEntry": "dimensions.json#drive.sprocket.front_14_pitch_dia"
+  },
+  "drive.sprocket.rear.pitch_dia": {
+   "value": 242.725,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "p / sin(180/48) = 15.875 / sin(3.7500)",
+    "inputs": [
+     "drive.sprocket.rear.teeth",
+     "drive.chain.pitch"
+    ]
+   },
+   "tol": 0.05,
+   "verified": true,
+   "formula": "p / sin(180/48) = 15.875 / sin(3.7500)",
+   "inputs": [
+    "drive.sprocket.rear.teeth",
+    "drive.chain.pitch"
+   ],
+   "sourceEntry": "dimensions.json#drive.sprocket.rear_48_pitch_dia"
+  },
+  "drive.sprocket.front.spline_count": {
+   "value": 13,
+   "unit": "pcs",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "entry": "dimensions.json#drive.sprocket.front.spline_count",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1307"
+   },
+   "verified": false
+  },
+  "drive.sprocket.front.spline_major": {
+   "value": 25,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "entry": "dimensions.json#drive.sprocket.front.spline_major",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1307"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "drive.sprocket.front.spline_minor": {
+   "value": 21.7,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "entry": "dimensions.json#drive.sprocket.front.spline_minor",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1307"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "drive.sprocket.front.boss_dia": {
+   "value": 41,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "entry": "dimensions.json#drive.sprocket.front.boss_dia",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1307"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "drive.sprocket.front.width": {
+   "value": 13.6,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "entry": "dimensions.json#drive.sprocket.front.width",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1307"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "drive.sprocket.front.bolts": {
+   "value": "2 x M6",
+   "unit": "text",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "dimensions.json#drive.sprocket.front.bolts",
+    "page": "1-12",
+    "note": "drive sprocket bolt 12 N.m (SM 1-12)"
+   },
+   "verified": false
+  },
+  "drive.sprocket.rear.pcd": {
+   "value": 153,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "entry": "dimensions.json#drive.sprocket.rear.pcd",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR210"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "drive.sprocket.rear.centre_bore": {
+   "value": 125,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "entry": "dimensions.json#drive.sprocket.rear.centre_bore",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR210"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "drive.sprocket.rear.bolt_hole": {
+   "value": 8.5,
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "entry": "dimensions.json#drive.sprocket.rear.bolt_hole",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR210"
+   },
+   "tol": 0.5,
+   "verified": false
+  },
+  "drive.sprocket.rear.bolt_count": {
+   "value": 6,
+   "unit": "pcs",
+   "tag": "aftermarket-spec",
+   "source": {
+    "doc": "JT",
+    "entry": "dimensions.json#drive.sprocket.rear.bolt_count",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTR210"
+   },
+   "verified": false
+  },
+  "drive.sprocket.rear.nut_torque": {
+   "value": 42,
+   "unit": "N.m",
+   "tag": "oem-manual",
+   "source": {
+    "doc": "SM-2000-ED",
+    "entry": "service-data.json#sections.torque_values[83]",
+    "item": "Driven sprocket nut",
+    "page": "1-14"
+   },
+   "verified": true
+  },
+  "drive.chain.centre_distance": {
+   "value": 621.1,
+   "unit": "mm",
+   "tag": "derived",
+   "source": {
+    "doc": "DER",
+    "formula": "solve 2c + (N1+N2)/2 + ((N2-N1)/2pi)^2 / c = links (c in pitches): c = 39.126 -> 621.1 mm",
+    "inputs": [
+     "drive.chain.links",
+     "drive.sprocket.front.teeth",
+     "drive.sprocket.rear.teeth",
+     "drive.chain.pitch"
+    ]
+   },
+   "tol": 8.0,
+   "verified": true,
+   "formula": "solve 2c + (N1+N2)/2 + ((N2-N1)/2pi)^2 / c = links (c in pitches): c = 39.126 -> 621.1 mm",
+   "inputs": [
+    "drive.chain.links",
+    "drive.sprocket.front.teeth",
+    "drive.sprocket.rear.teeth",
+    "drive.chain.pitch"
+   ],
+   "note": "tight-chain approximation; 20-30 mm slack shortens it by ~1.5 mm. tol = half a pitch."
+  },
+  "drive.chain.line_z": {
+   "value": -0.09,
+   "unit": "m",
+   "tag": "estimated",
+   "source": {
+    "doc": "EST",
+    "note": "chain/sprocket mid-plane, LEFT (E1). Must clear the 110 mm tyre: half-width 55 + >=20 clearance + half chain ~9 => >= 84 mm. Typical big-single chain line 85-100 mm. Not published."
+   },
+   "tol": 0.015,
+   "verified": false
+  }
+ },
+ "gaps": [
+  "exact chain line (z) and sprocket offsets",
+  "chain guide / slider / roller positions (F-20 diagram)"
+ ]
+}
