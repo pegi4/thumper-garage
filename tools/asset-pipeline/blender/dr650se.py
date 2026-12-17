@@ -1,8 +1,12 @@
-"""DR650SE rolling chassis (MODELING-PLAN 5.2 step 1 + Milestone M1): hard-point skeleton + package assembly.
+"""DR650SE bike assembly (MODELING-PLAN 5.2 steps 1-11; Milestones M1 rolling chassis + M2 engine): hard-point
+skeleton + package assembly.
 
     blender -b --factory-startup --python tools/asset-pipeline/blender/dr650se.py -- \
-        [out.raw.glb] [render_dir|-] [--no-overlay] [--no-poses]
+        [out.raw.glb] [render_dir|-] [--no-overlay] [--no-poses] [--chassis-only]
 Defaults: build/dr650se.raw.glb, build/review/dr650se.  Writes build/dr650se.assembly.json (sidecar report).
+--chassis-only: the M1 rolling chassis alone (front/rear wheel, fork, swingarm, frame) -> build/dr650se_chassis.raw.glb
+(+ build/dr650se_chassis.assembly.json); the package clearance reports (clearance_report.py, package FR3 checks)
+measure against that file, so they never see their own package inside the "chassis".
 
 1. Skeleton (step 1).  Rig empties from params/dr650se/chassis.json (+ shock_linkage.json for the lever pivot),
    BikeModel hierarchy:
@@ -14,9 +18,14 @@ Defaults: build/dr650se.raw.glb, build/review/dr650se.  Writes build/dr650se.ass
    plus hard-point markers (no kinematics, extras.hardPoint = param key): hp_steer_top (chassis.head.top),
    hp_steer_ground (chassis.steering_axis.ground_point), hp_front_contact / hp_rear_contact, hp_shock_lower
    (chassis.shock.eye_lower, rest pose).  Every empty carries extras.prov with the param records.
-2. Packages (steps 2-6): the raw Blender exports of front_wheel, rear_wheel, fork_steering, swingarm_shock and
-   frame are imported unchanged.  Their duplicate rig empties are merged onto the skeleton (the pose difference
-   is measured and must be < 0.01 mm / 0.001 deg, otherwise the build stops), GPU-instanced groups get their
+2. Packages (steps 2-11): the raw Blender exports of front_wheel, rear_wheel, fork_steering, swingarm_shock, frame
+   (M1) and engine_exterior, engine_internals, drivetrain, intake, exhaust (M2) are imported unchanged.  Their
+   duplicate rig empties are merged onto the skeleton (the pose difference is measured and must be < 0.01 mm /
+   0.001 deg, otherwise the build stops); package rig empties the skeleton does not have (engine internals: piston,
+   conrod, cam, intake/exhaust valves, rockers, balancer, clutch, gears, pumps) are adopted under the skeleton
+   counterpart of their package parent with their world pose and extras (kin, engineParams on rig_engine are copied
+   onto the skeleton's rig_engine), so the BikeModel rig engine > crank / piston / conrod / cams[] / valves is
+   complete in the bike GLB.  GPU-instanced groups get their
    instance node ids back (matched on the instance transforms of the source GLB), identical shared meshes and
    library materials are de-duplicated.
 3. KHR_materials_variants: one variant per catalogue scheme (gltfVariant).  Frame (paint_frame slot): S-YPT
@@ -49,13 +58,21 @@ from common import chassis_pose as CP             # noqa: E402
 BIKE = "dr650se"
 P = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))      # app -> Blender (x, -z, y)
 P_INV = P.inverted()
-PACKAGES = [   # (name, raw GLB (exact vertices), CAD manifest)
+PACKAGES_M1 = [   # (name, raw GLB (exact vertices), CAD manifest)
     ("front_wheel", "build/dr650se_front_wheel.raw.glb", "build/cad/dr650se/front_wheel/manifest.json"),
     ("rear_wheel", "build/cad/dr650se/rear_wheel.glb", "build/cad/dr650se/rear_wheel/manifest.json"),
     ("fork_steering", "build/dr650se_fork_steering.raw.glb", "build/cad/dr650se/fork_steering/manifest.json"),
     ("swingarm_shock", "build/dr650se_swingarm_shock.raw.glb", "build/cad/dr650se/swingarm_shock/manifest.json"),
     ("frame", "build/dr650se_frame.raw.glb", "build/cad/dr650se/frame/manifest.json"),
 ]
+PACKAGES_M2 = [   # MODELING-PLAN 5.2 steps 7-11
+    ("engine_exterior", "build/dr650se_engine_exterior.raw.glb", "build/cad/dr650se/engine_exterior/manifest.json"),
+    ("engine_internals", "build/dr650se_engine_internals.raw.glb", "build/cad/dr650se/engine_internals/manifest.json"),
+    ("drivetrain", "build/dr650se_drivetrain.raw.glb", "build/cad/dr650se/drivetrain/manifest.json"),
+    ("intake", "build/dr650se_intake.raw.glb", "build/cad/dr650se/intake/manifest.json"),
+    ("exhaust", "build/dr650se_exhaust.raw.glb", "build/cad/dr650se/exhaust/manifest.json"),
+]
+PACKAGES = PACKAGES_M1 + PACKAGES_M2
 # skeleton: name -> (rig id or None for a hard point, param key, parent, tilted onto the steering axis)
 SKELETON = [
     ("rig_steer", "steer", "chassis.head.bottom", None, True),
@@ -216,6 +233,10 @@ def _same_mesh(a, b):
     return bool(np.allclose(ca, cb, atol=1e-9))
 
 
+def _props_val(v):
+    return v.to_dict() if hasattr(v, "to_dict") else (list(v) if hasattr(v, "__len__") and not isinstance(v, str) else v)
+
+
 def import_package(pkg, glb_rel, man_rel, sk, report):
     path = os.path.join(REPO_DIR, glb_rel)
     before = set(bpy.data.objects.keys())
@@ -312,11 +333,30 @@ def import_package(pkg, glb_rel, man_rel, sk, report):
     # -- rig empties: merge onto the skeleton (children keep their world pose)
     rigs = [o for o in new if "rig" in o.keys()]
     moves = []
-    for r in rigs:
+    adopted = []
+    for r in sorted(rigs, key=_depth):              # parents first
         nm = _base(r.name) or r.name
         s = sk.get(nm)
         if s is None:
-            raise RuntimeError(f"{pkg}: rig {r.name} ({r['rig']}) has no skeleton counterpart")
+            # a rig the skeleton does not have (engine internals: piston, conrod, cam, valves, rockers, ...): adopt it
+            # under the skeleton counterpart of its package parent rig, world pose kept, extras kept
+            if r.name != nm:
+                raise RuntimeError(f"{pkg}: rig {r.name} clashes with an existing object {nm} that is not a rig")
+            pp = r.parent
+            if pp is not None and "rig" not in pp.keys():
+                raise RuntimeError(f"{pkg}: rig {r.name} has a non-rig parent {pp.name}")
+            par = sk.get(_base(pp.name) or pp.name) if pp is not None else None
+            if pp is not None and par is None:
+                raise RuntimeError(f"{pkg}: rig {r.name}: parent rig {pp.name} has no skeleton counterpart")
+            W = r.matrix_world.copy()
+            r.parent = par
+            r.matrix_parent_inverse.identity()
+            r.matrix_world = W
+            bpy.context.view_layer.update()
+            sk[nm] = r
+            adopted.append(r)
+            rep["rigMerged"][nm] = {"adopted": True, "parent": par.name if par is not None else None, "rig": r["rig"]}
+            continue
         if s["rig"] != r["rig"]:
             raise RuntimeError(f"{pkg}: rig {r.name} is {r['rig']}, skeleton {nm} is {s['rig']}")
         Ws, Wr = s.matrix_world, r.matrix_world
@@ -328,6 +368,8 @@ def import_package(pkg, glb_rel, man_rel, sk, report):
         for k in r.keys():                            # package-specific extras (e.g. the linkage pose table)
             if k not in ("rig", "prov", "note") and k not in s.keys():
                 s[k] = r[k]
+            elif k not in ("rig", "prov", "note") and _props_val(s[k]) != _props_val(r[k]):
+                raise RuntimeError(f"{pkg}: rig {nm} extras.{k} differs from the skeleton's")
         for c in r.children:
             if "rig" in c.keys():
                 continue
@@ -337,10 +379,11 @@ def import_package(pkg, glb_rel, man_rel, sk, report):
         c.matrix_parent_inverse.identity()
         c.matrix_world = W
     bpy.context.view_layer.update()
-    gone = {id(r) for r in rigs}
+    gone = {id(r) for r in rigs if r not in adopted}
     new = [o for o in new if id(o) not in gone]
     for r in rigs:
-        bpy.data.objects.remove(r)
+        if r not in adopted:
+            bpy.data.objects.remove(r)
     for o in new:
         nm = o.name
         if not re.match(r"^[a-z][a-z0-9_]*$", nm):
@@ -631,10 +674,15 @@ def pose_renders(render_dir, params, kin):
 
 # ------------------------------------------------------------------ main
 def main():
+    global PACKAGES
     raw_args = script_args()
     flags = {a for a in raw_args if a.startswith("--")}
     args = [a for a in raw_args if not a.startswith("--")]
-    out_glb = args[0] if args else os.path.join(REPO_DIR, "build", f"{BIKE}.raw.glb")
+    chassis_only = "--chassis-only" in flags
+    if chassis_only:
+        PACKAGES = list(PACKAGES_M1)
+    stem = f"{BIKE}_chassis" if chassis_only else BIKE
+    out_glb = args[0] if args else os.path.join(REPO_DIR, "build", f"{stem}.raw.glb")
     render_dir = args[1] if len(args) > 1 else os.path.join(REPO_DIR, "build", "review", BIKE)
     render_dir = None if render_dir == "-" else render_dir
     params = PR.load(BIKE)
@@ -651,13 +699,20 @@ def main():
     # nodes and rig check
     rig_mm = {n: [round(x * 1000.0, 4) for x in bl_to_app(o.matrix_world.translation)] for n, o in sk.items()}
     report["rigWorldMm"] = rig_mm
+    counts = {}
+    for o in bpy.data.objects:
+        if "rig" in o.keys():
+            counts[str(o["rig"])] = counts.get(str(o["rig"]), 0) + 1
+    report["rigCounts"] = counts
+    eng = bpy.data.objects.get("rig_engine")
+    report["rigEngineParams"] = int(eng is not None and "engineParams" in eng.keys())
     expect = []
     for pkg, glb_rel, _ in PACKAGES:
         gl, _b = G.read(os.path.join(REPO_DIR, glb_rel))
         expect += [n["name"] for n in gl["nodes"]]
     expect = sorted(set(expect) | set(sk))
-    bpy.context.scene["assetInfo"] = json.dumps({"bike": BIKE, "assembly": "rolling_chassis",
-                                                 "packages": [p[0] for p in PACKAGES]})
+    bpy.context.scene["assetInfo"] = json.dumps({"bike": BIKE, "assembly": "rolling_chassis" if chassis_only else
+                                                 "rolling_chassis+engine", "packages": [p[0] for p in PACKAGES]})
     summ = export_glb(out_glb, gpu_instances=True, expect_nodes=expect,
                       copyright="Thumper Garage: OEM-dimension model, not an OEM file")
     tris = sum(sum(len(pg.vertices) - 2 for pg in o.data.polygons) for o in bpy.context.scene.objects if o.type == "MESH")
@@ -669,7 +724,7 @@ def main():
     print("[assemble] export", json.dumps({k: v for k, v in report["export"].items() if k not in ("materials", "variants")}),
           f"variants {len(summ['variants'])}")
     report["export"]["instanceOrder"] = verify_instances(out_glb)
-    side = os.path.join(REPO_DIR, "build", f"{BIKE}.assembly.json")
+    side = os.path.join(REPO_DIR, "build", f"{stem}.assembly.json")
     json.dump(report, open(side, "w"), indent=1)
 
     if render_dir:

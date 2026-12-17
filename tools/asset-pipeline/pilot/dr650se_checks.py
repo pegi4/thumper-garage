@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Write tools/asset-pipeline/checks/dr650se.json: the rolling-chassis (Milestone M1) acceptance checks for the
-assembled public/models/dr650se.glb (+ build/dr650se.raw.glb), so that
+"""Write tools/asset-pipeline/checks/dr650se.json: the rolling-chassis + engine (Milestones M1 + M2) acceptance checks
+for the assembled public/models/dr650se.glb (+ build/dr650se.raw.glb), so that
 
     .asset-venv/bin/python -I tools/asset-pipeline/validate.py --bike dr650se
 
 runs every package check (front_wheel W/B/TESS, rear_wheel W/B/D/TESS, fork_steering G2-G4/F/W6/FR2/C1/TESS,
-swingarm_shock S1-S4, frame G1/S1/FR1-FR3/G5/G7/TESS) on the assembled GLB, plus the bike-level checks:
+swingarm_shock S1-S4, frame G1/S1/FR1-FR3/G5/G7/TESS; M2: engine_exterior E1-E3/FR3/TESS/COUNT, engine_internals
+E4-E7 (engine_kinematics_check.py report), drivetrain D1/D2, intake / exhaust X1/G7/COUNT) on the assembled GLB, plus
+the bike-level checks:
   G1 wheelbase, G4 axle heights, G10 tyre contact at y = 0 (static sag rest pose), V1 one variant per scheme,
   PRES package preservation, FR3 cross-package interference at rest, KIN steering / fork / rear sweeps
-  (chassis_check.py report), G7 overlay residuals at axles, pivot, steering head, seat rails (dr650se_overlay.py).
+  (chassis_check.py report), G7 overlay residuals at axles, pivot, steering head, seat rails (dr650se_overlay.py),
+  FLOAT detached parts, RIG the BikeModel engine rig in the bike GLB (assembly report), X1 exhaust / intake clearances
+  on the assembled bike in the posed states (chassis_check.py clearance rows).
+M2 package FR3 "allow" dicts (fastener thread engagement, node -> mm against any partner) become chassisCheck.allow rows
+{"a": node, "b": "*"}.
 Package dims keep their ids with the package as prefix ("rear_wheel.W1.rim_bead_seat_dia").  Cross-GLB checks of the
 packages ("otherGlb" penetration, "externalNodes") are replaced by the bike-level FR3 check, which tests every
 cross-package pair in one GLB.  The "chassisCheck" block configures chassis_check.py (declared mount contacts with
@@ -28,10 +34,22 @@ PACKAGES = {
     "fork_steering": "build/dr650se_fork_steering.raw.glb",
     "swingarm_shock": "build/dr650se_swingarm_shock.raw.glb",
     "frame": "build/dr650se_frame.raw.glb",
+    # Milestone M2 (MODELING-PLAN 5.2 steps 7-11)
+    "engine_exterior": "build/dr650se_engine_exterior.raw.glb",
+    "engine_internals": "build/dr650se_engine_internals.raw.glb",
+    "drivetrain": "build/dr650se_drivetrain.raw.glb",
+    "intake": "build/dr650se_intake.raw.glb",
+    "exhaust": "build/dr650se_exhaust.raw.glb",
 }
+M2 = ("engine_exterior", "engine_internals", "drivetrain", "intake", "exhaust")
 CHASSIS_REPORT = f"build/reports/{BIKE}_chassis.json"
 OVERLAY_REPORT = f"build/review/{BIKE}/overlay/{BIKE}_overlay.json"
 ASSEMBLY_REPORT = f"build/{BIKE}.assembly.json"
+COMPRESSION_REPORT = f"build/reports/{BIKE}_engine_compression.json"   # engine_compression.py
+# G9 coverage of the engine plates whose rows are split between the engine-exterior and engine-internals packages
+# (each package check limits G9 to its own plates; on the bike every node is there; review dr-m2-review)
+M2_SPLIT_PLATES = ["a_101a_gasket_set", "a_103a_cylinder_head", "a_107a_cylinder", "a_108a_crankcase",
+                   "a_112a_crankcase_cover", "a_117a_oil_pipe"]
 
 # Declared contacts between packages (mount joints whose holes / threads are not modelled in the receiving part).
 # depth allowance = the engaged length of the fastener in the un-holed part (+ chord); each row names its joint.
@@ -72,6 +90,43 @@ def inline(v, src, unit="mm", tag="derived", **kw):
     return {"v": v, "unit": unit, "tag": tag, "src": src, **kw}
 
 
+# M2 declared contacts between packages (each row names its joint; depth = engaged length in the un-holed part)
+ALLOW_M2 = [
+    {"a": "carburetor", "b": "intake_pipe", "mm": 3.0,
+     "why": "carburettor inlet spigot pushed into the rubber PIPE,INTAKE (130A) and clamped: the rubber is squeezed by "
+            "the clamp band; measured 2.5 mm overlap at rest (dr-m2-assemble rest scan), 3.0 = + 0.5 sampling margin"},
+    {"a": "engine_sprocket_plate_l", "b": "drive_shaft", "mm": 2.5,
+     "why": "PLATE,ENGINE SPROCKET (206A ref 33) is a splined lock plate that sits in the drive-shaft end groove: the "
+            "groove is not modelled in the internals' drive_shaft (measured 2.0 mm at rest; 2.5 = + 0.5 margin)"},
+    {"a": "bolt_155a", "b": "frame", "mm": 6.5,
+     "why": "air-cleaner bolts 6x12 (155A ref 23) thread into the LH seat-rail / spar bosses: the tapped bosses are "
+            "not modelled in the frame export (12 mm bolt - 2.5 box wall - washer = ~6 mm engagement; measured 6.0)"},
+]
+# float exceptions: parts whose mount partner is outside the modelled scope (each row names the missing part)
+FLOAT_ALLOW = [
+    {"nodes": ["fuel_cock", "bolt_hex_m6x20_421a"],
+     "why": "COCK ASSY,FUEL (421A) bolts up into the FUEL TANK (420A) by 2 x 6x20; the tank is bodywork (M3), not "
+            "modelled yet - the cock floats 46 mm below the frame by design until M3"},
+]
+
+
+def package_allow_rows():
+    """M2 package FR3 allow dicts {node: mm} (fastener / screw-in plug thread engagement) -> rows against any node."""
+    rows, seen = [], set()
+    for pkg in M2:
+        for d in load(pkg)["dims"]:
+            if d.get("measure") != "penetration":
+                continue
+            for n, mm in (d.get("allow") or {}).items():
+                if n in seen:
+                    continue
+                seen.add(n)
+                rows.append({"a": n, "b": "*", "mm": float(mm),
+                             "why": f"{pkg} package FR3 allow (checks/{BIKE}_{pkg}.json {d['id']}): thread engagement "
+                                    f"of a fastener / screw-in part, (d - d1)/2 = 0.54 p + chord"})
+    return rows
+
+
 def main():
     cat = json.load(open(os.path.join(REPO, "src", "data", "catalog", f"{BIKE}.catalog.json")))
     dims, assemblies, allowlist = [], [], []
@@ -84,6 +139,8 @@ def main():
         for n in c.get("allowlist", []):
             if n not in allowlist:
                 allowlist.append(n)
+        for n in (c.get("externalNodes") or {}):          # nodes of another package: in the bike GLB they are bound
+            pass
         for d in c["dims"]:
             if d.get("measure") == "penetration" and d.get("otherGlb"):
                 dropped.append(f"{pkg}.{d['id']}")
@@ -96,7 +153,9 @@ def main():
                 d["nodes"] = package_mesh_nodes(pkg)
                 d["scope"] = f"mesh nodes of the {pkg} package ({PACKAGES[pkg]}); was '*'"
             dims.append(d)
-    allowlist += ["hp_steer_top", "hp_steer_ground", "hp_front_contact", "hp_rear_contact", "hp_shock_lower"]
+    assemblies += [a for a in M2_SPLIT_PLATES if a not in assemblies]
+    allowlist += [n for n in ["hp_steer_top", "hp_steer_ground", "hp_front_contact", "hp_rear_contact", "hp_shock_lower"]
+                  if n not in allowlist]
 
     def jv(cid, file, path, param, thr=None, **kw):
         r = {"id": cid, "measure": "json_value", "file": file, "path": path, "param": param}
@@ -134,6 +193,10 @@ def main():
            inline(0.0, "fork top-out (-static sag) and bottom-out (260 - sag, SM 1-8): no collision"), 0.2),
         jv("KIN.rear_travel", CHASSIS_REPORT, ["summary", "rearWorstExcessMm"],
            inline(0.0, "rear top-out / mid / bottom-out from the linkage table: no collision"), 0.2),
+        jv("FLOAT.detached_parts", CHASSIS_REPORT, ["summary", "floatingNodes"],
+           inline(0, "pilot lesson 'parts must touch what they mount to': at rest every mesh node is joined to the frame "
+                     "through parts within chassisCheck.floatGapMm (chassis_check.py float section; declared exceptions "
+                     "in floatAllow)", unit="count"), 0),
         jv("KIN.rear_travel_range", CHASSIS_REPORT, ["summary", "rearTravelFromTopOutMm"], "chassis.travel.rear", vehicleLevel=True),
         jv("G7.axle_tyre_centre_max", OVERLAY_REPORT, ["summary", "tyreCentreResidualMmMax"],
            inline(0.0, "G7: model tyre-circle centre vs the CGI tyre-circle fit (scales.json), max of both axles"), 8.0),
@@ -153,9 +216,46 @@ def main():
         jv("G7.seat_rail_rear_bolt", OVERLAY_REPORT, ["seatRails", 1, "dvMm"],
            inline(0.0, "G7: RH upper seat-rail centre line vs the rear grab-handle bolt (CGI (413.1, 578.1) px)"), 8.0),
     ]
+    # ---- M2: the engine rig in the bike GLB (BikeModel contract, ARCHITECTURE.md: engine > crank, piston, conrod,
+    # cams[], intakeValves[], exhaustValves[]); counts from the assembly report (blender/dr650se.py rigCounts)
+    rig_src = "ARCHITECTURE.md BikeModel rig + service-data.json (SOHC 4-valve single: 1 cam, 2 intake + 2 exhaust valves)"
+    for rid, n in (("engine", 1), ("crank", 1), ("piston", 1), ("conrod", 1), ("cam", 1), ("intakeValve", 2),
+                   ("exhaustValve", 2)):
+        bike.append(jv(f"RIG.{rid}", ASSEMBLY_REPORT, ["rigCounts", rid],
+                       inline(n, rig_src, unit="count", tag="oem-manual"), 0))
+    bike.append(jv("RIG.engine_params_on_engine", ASSEMBLY_REPORT, ["rigEngineParams"],
+                   inline(1, "extras.engineParams (stroke, rod, valve lifts, timing) on rig_engine for pose()",
+                          unit="count", tag="derived"), 0))
+    # ---- M2: combustion chamber at firing TDC (engine_compression.py on build/dr650se.raw.glb; review dr-m2-review):
+    # compression ratio vs SM 1-7 and no chamber column open past the closed valves (port / well breakthrough)
+    bike += [
+        jv("E1.compression_ratio", COMPRESSION_REPORT, ["compressionRatio"],
+           inline(9.5, "SM 1-7 (pdf 14) compression ratio 9.5:1 (service-data.json engine_general); clearance volume by "
+                       "column ray cast at firing TDC (piston crown + reliefs, head roof, closed valves, plugs)",
+                  unit="ratio", tag="oem-manual"), threshold=0.15),
+        jv("E1.chamber_leak_volume", COMPRESSION_REPORT, ["leakVolumeCm3"],
+           inline(0.0, "chamber volume open into a port / well past the closed valves (columns whose roof is > 2 chamber "
+                       "depths + 5 mm above the deck); <= 1.5 cm3 tolerates the valve-head pocket clearance rings (~1 cm3), "
+                       "the 2026-12-17 exhaust-port breakthrough was 17 cm3", unit="cm3", tag="derived"), threshold=1.5),
+    ]
+    # ---- M2: X1 on the assembled bike (MODELING-PLAN 6.3 X1: >= 15 mm to bodywork and tyre at full compression)
+    bike += [
+        {"id": "X1.bike_exhaust_vs_tyre_rear_bottomed", "measure": "json_value", "file": CHASSIS_REPORT,
+         "path": ["clearance", "exhaust_to_tyre_rear_bottomed"], "minMm": 15.0,
+         "param": inline(15.0, "MODELING-PLAN 6.3 X1: exhaust clearance >= 15 mm to the tyre at full suspension compression "
+                               "(rear bottom-out, swingarm kinematics), measured on the assembled bike")},
+        {"id": "X1.bike_exhaust_vs_swingarm_bottomed", "measure": "json_value", "file": CHASSIS_REPORT,
+         "path": ["clearance", "exhaust_to_swingarm_bottomed"], "minMm": 15.0,
+         "param": inline(15.0, "X1 extension: exhaust to swingarm / shock / chain guard at rear bottom-out >= 15 mm (moving parts)")},
+        {"id": "X1.bike_intake_vs_shock_bottomed", "measure": "json_value", "file": CHASSIS_REPORT,
+         "path": ["clearance", "intake_to_shock_bottomed"], "minMm": 3.0,
+         "param": inline(3.0, "intake boot / air box to the shock body / reservoir at rear bottom-out (moving part): > 3 mm "
+                              "(the 4.1 mm package result, clearance_report.py X1.intake_vs_shock_bottom)")},
+    ]
     out = {
-        "about": "Milestone M1 (DR650SE rolling chassis) acceptance checks for public/models/dr650se.glb, generated by "
-                 "tools/asset-pipeline/pilot/dr650se_checks.py from the five package checks files + the bike-level checks "
+        "about": "Milestones M1 + M2 (DR650SE rolling chassis + engine, intake, exhaust, drivetrain) acceptance checks for "
+                 "public/models/dr650se.glb, generated by tools/asset-pipeline/pilot/dr650se_checks.py from the ten package "
+                 "checks files + the bike-level checks "
                  "(see the generator's docstring).  Package checks run unchanged on the assembled raw GLB "
                  "(build/dr650se.raw.glb) with the package name as id prefix; their cross-GLB penetration checks "
                  f"({', '.join(dropped)}) are replaced by FR3.cross_package_rest.",
@@ -166,7 +266,8 @@ def main():
             "manifests": {p: f"build/cad/{BIKE}/{p}/manifest.json" for p in PACKAGES},
             "spacingMm": 1.0, "epsMm": 0.2,
             "steerDeg": [-43.0, -35.0, 35.0, 43.0], "steerBottomedDeg": [-35.0, 35.0],
-            "allow": ALLOW,
+            "allow": ALLOW + ALLOW_M2 + package_allow_rows(),
+            "floatGapMm": 1.0, "floatAllow": FLOAT_ALLOW,
             "clearance": [
                 {"id": "tyre_front_to_lower_bracket_bottomed", "a": ["tyre_front"], "b": ["under_bracket"],
                  "state": {"frontTravel": "bottom"}, "what": "front tyre to the lower bracket at fork bottom-out"},
@@ -174,6 +275,14 @@ def main():
                  "state": {"rearTravel": "bottom"}, "what": "rear tyre to the frame (rear loop / cross members) at rear bottom-out"},
                 {"id": "tyre_rear_to_shock_bottomed", "a": ["tyre_rear"], "b": ["rear_shock_body", "rear_shock_reservoir"],
                  "state": {"rearTravel": "bottom"}, "what": "rear tyre to the shock at rear bottom-out"},
+                {"id": "exhaust_to_tyre_rear_bottomed", "a": package_mesh_nodes("exhaust"), "b": ["tyre_rear"],
+                 "state": {"rearTravel": "bottom"}, "what": "X1: exhaust (header, muffler, covers, mounts) to the rear tyre at rear bottom-out"},
+                {"id": "exhaust_to_swingarm_bottomed", "a": package_mesh_nodes("exhaust"),
+                 "b": ["swingarm_arm", "rear_shock_body", "rear_shock_reservoir", "chain_case", "chain_guide"],
+                 "state": {"rearTravel": "bottom"}, "what": "X1: exhaust to the swingarm / shock / chain guard at rear bottom-out"},
+                {"id": "intake_to_shock_bottomed", "a": package_mesh_nodes("intake"),
+                 "b": ["rear_shock_body", "rear_shock_reservoir", "rear_shock_adjuster", "swingarm_arm"],
+                 "state": {"rearTravel": "bottom"}, "what": "intake (boot, air box) to the shock / swingarm at rear bottom-out"},
                 {"id": "fork_to_frame_lock", "a": ["outer_tube_l_body", "outer_tube_r_body", "inner_tube_l", "inner_tube_r", "fork_boot_l", "fork_boot_r"], "b": ["frame"],
                  "state": {"steerDeg": 43.0}, "what": "fork legs to the frame at the SM steering lock (no stops modelled)"},
             ],

@@ -4,7 +4,9 @@
 //   node tools/shot.mjs --page tools/glb-test.html --out <dir> "model=dr650se_front_wheel&explode=0" "model=dr650se_front_wheel&explode=1"
 // URL params: model=<glb name in /models> (required) · explode=<0..1> · view=x,y,z (camera direction from
 //             the target, app frame) · focus=wheel|all (fit the camera to the wheel parts or everything)
-//             · spin=<rad> (front wheel rotation, tests the rig) · list=0 (hide the part list)
+//             · spin=<rad> (front wheel rotation, tests the rig) · crank=<deg> (engine crank angle, 0 = firing
+//             TDC: poses crank / piston / conrod / cams / valves + extras.kin spinners and rockers) · list=0
+//             (hide the part list). window.__pose(deg) re-poses the crank after load.
 // Sets window.__ready = true after the first frame and window.__report = { parts, triangles, drawCalls, ... }.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -53,6 +55,8 @@ async function main() {
   model.finalize();
   console.warn = warn;
   if (q.get('spin')) model.pose({ frontWheelAngle: parseFloat(q.get('spin')) });
+  if (q.get('crank')) model.pose({ crankAngle: THREE.MathUtils.degToRad(parseFloat(q.get('crank'))) });
+  window.__pose = (deg) => { model.pose({ crankAngle: THREE.MathUtils.degToRad(deg) }); model.root.updateMatrixWorld(true); };
   model.setExplode(explode);
   scene.add(model.root);
   model.root.updateMatrixWorld(true);
@@ -112,7 +116,8 @@ async function main() {
   window.__report = {
     model: modelName, explode, parts: model.parts.length, triangles: info.triangles, drawCalls: info.calls,
     loadMs: Math.round(loadMs), rig: res.rig, instanced: Object.fromEntries(Object.entries(res.instanced).map(([k, v]) => [k, v.length])),
-    glbTriangles: res.triangles, warnings: res.warnings, errors,
+    glbTriangles: res.triangles, warnings: res.warnings, errors, kin: res.kin, engineParams: res.engineParams,
+    crank: q.get('crank') ? parseFloat(q.get('crank')) : undefined,
     materials: [...new Set(model.parts.flatMap((p) => { const m = []; p.object.traverse((o) => { if (o.isMesh) m.push(o.material.name || o.material.type); }); return m; }))],
   };
   showErrors();

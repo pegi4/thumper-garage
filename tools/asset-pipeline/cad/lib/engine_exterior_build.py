@@ -374,6 +374,7 @@ def build(cfg, out_dir):
         hb = raw(K["head_body"])
         spw = raw(K["spark_plug_well"])
         ports = raw(K["ports"])
+        ch_depth = mm(K["chamber_depth"])
         carb = loc(mm(K["carb_position"]))
         n_cam, n_drv = pv.count(K["cam_sprocket_teeth"]), pv.count(K["cam_drive_teeth"])
         links = float(raw(K["cam_chain_links"]))
@@ -419,7 +420,11 @@ def build(cfg, out_dir):
                           [ECY.cyl((pin[0] - idir[0] * 25.0, pin[1] - idir[1] * 25.0, sz * scr_z),
                                    (pin[0] + idir[0] * 60.0, pin[1] + idir[1] * 60.0, sz * scr_z), 26.0)
                            for sz in (-1, 1)])
-    port_cuts = [ECY.cyl((10.0, ex_s, 0.0), (ex_face + 1.0, ex_s, 0.0), ex_d),
+    # exhaust port bore: clipped 1 mm above the chamber roof.  The straight cylinder from w 10 (over the exhaust valve
+    # heads) grazed the flat chamber (bottom s = ex_s - ex_d / 2 = 215.0 < roof 215.7) and opened a 10 x 40 mm slot
+    # from the chamber into the port past the closed valves (+17 cm3 clearance volume; review dr-m2-review)
+    port_cuts = [ECY.cyl((10.0, ex_s, 0.0), (ex_face + 1.0, ex_s, 0.0), ex_d)
+                 & ECY.box(-400.0, 400.0, joint + ch_depth + 1.0, 400.0, -300.0, 300.0),
                  ECY.cyl((pin[0] - idir[0] * 60.0, pin[1] - idir[1] * 60.0, 0.0),
                          (pin[0] + idir[0], pin[1] + idir[1], 0.0), in_d)]
     # spark-plug wells (RH from the CGI, LH clear of the cam-chain tunnel), axis down-inward
@@ -447,14 +452,18 @@ def build(cfg, out_dir):
         sp_ang = math.radians(float(spw.get("angle_deg_right", spw["angle_deg"]) if side > 0 else spw["angle_deg"]))
         o = (w_p, s_p, side * (hb_hw + 12.0))
         d = (0.0, -math.sin(sp_ang), -side * math.cos(sp_ang))      # into the head
+        # plug seat / tip as fitted against the valve heads with the roof 10 mm above the deck (the LH tip is ~1 mm
+        # from the closed LH exhaust valve: seating it at the lowered chamber roof clashes); the thread bore runs on
+        # to the actual roof (joint + ch_depth) so the recessed plug still opens into the chamber (review dr-m2-review)
         L_axis = (s_p - (joint + 10.0)) / math.sin(sp_ang)
+        L_open = (s_p - (joint + ch_depth)) / math.sin(sp_ang)
         seat = tuple(o[i] + d[i] * (L_axis - reach) for i in range(3))
-        plugs.append({"side": side, "out": o, "dir": d, "L": L_axis, "seat": seat})
+        plugs.append({"side": side, "out": o, "dir": d, "L": L_axis, "L_open": max(L_axis, L_open), "seat": seat})
     well_cuts, well_ko = [], []
     for p in plugs:
         o, d = p["out"], p["dir"]
         well_cuts.append(ECY.cyl(tuple(o[i] - d[i] * 20.0 for i in range(3)), p["seat"], well_d))
-        well_cuts.append(ECY.cyl(p["seat"], tuple(o[i] + d[i] * (p["L"] + 2.0) for i in range(3)), float(sd["thread"])))
+        well_cuts.append(ECY.cyl(p["seat"], tuple(o[i] + d[i] * (p["L_open"] + 2.0) for i in range(3)), float(sd["thread"])))
         well_ko.append(ECY.cyl(tuple(o[i] - d[i] * 30.0 for i in range(3)), p["seat"], well_d + 10.0))
     # head-hanger plate keep-out (frame upper plates: |z| >= z_head - GAP)
     hang_face = EC.lobes(hang_c, 13.0 + 1.5)
@@ -470,7 +479,7 @@ def build(cfg, out_dir):
         fin_half_width=fin_hw, fin_r=fin_r, core_front=core, core_rear=core, core_half=core, core_left=core_left,
         body_s0=body_s0, body_front=hb_f, body_rear=hb_r, body_half=hb_hw, body_left=body_left,
         bolt_pos=bpos, bolt_hole=10.0 + HOLE, bolt_seat_s=bolt_seat, small_bolts=[], small_hole=6.0 + HOLE,
-        tunnel_w=tw, tunnel_z=tz, chamber_depth=10.0, cam_axis_s=cam_s, cam_sprocket_r=cam_r,
+        tunnel_w=tw, tunnel_z=tz, chamber_depth=ch_depth, cam_axis_s=cam_s, cam_sprocket_r=cam_r,
         valve_cavity=(-48.0, 48.0, -52.0, 56.0, 22.0), keepouts=[ex_ko, in_ko] + well_ko,
         pads=[ex_pad, in_pad, top_fin], core_right=core_right,
         cutters=port_cuts + well_cuts + hang_ko + [ECY.box(-400.0, 400.0, top_s, top_s + 300.0, -300.0, 300.0),

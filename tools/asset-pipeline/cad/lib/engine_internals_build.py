@@ -576,10 +576,10 @@ def build(cfg, out_dir):
                     EL.circle_pts(cam_xy, cam_bolt_r + 7.0, 8, a0 + 70.0, a0), sp_z[0] - 1, sp_z[1] + 1)
                for a0 in (10.0, 100.0, 190.0, 280.0)]
     cs = cut_all(cs, holes + lighten)
-    add("cam_shaft_sprocket_l", cs, "rig_cam", mat="steel", side="R", roles=("cam_teeth", "int_cam_chain", "int_cam"),
+    add("cam_shaft_sprocket", cs, "rig_cam", mat="steel", side="R", roles=("cam_teeth", "int_cam_chain", "int_cam"),
         extra={"pitchDiaMm": round(2.0 * chain["r_cam"], 3)})
     wash_t = 1.0
-    add("sprocket_washer_l", cut_all(ES.bar(cam_bolts[0], cam_bolts[1], 10.0, sp_z[1], sp_z[1] + wash_t),
+    add("sprocket_washer", cut_all(ES.bar(cam_bolts[0], cam_bolts[1], 10.0, sp_z[1], sp_z[1] + wash_t),
                                      [zdisc(3.1, sp_z[1] - 1, sp_z[1] + 2, p) for p in cam_bolts]),
         "rig_cam", mat="steel", side="R", roles=("int_cam",))
     std("bolt_hex_m6x10p5_126a", "a_126a_camshaft_valve__r5",

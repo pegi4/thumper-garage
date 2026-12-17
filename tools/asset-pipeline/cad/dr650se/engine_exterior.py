@@ -43,7 +43,7 @@ KEYS = {
     "core_half": "geom.engine.cyl.core_half", "head_bolt_pos": "geom.engine.head_bolt.pos",
     "cam_tunnel": "geom.engine.cam_tunnel", "case_wall": "geom.engine.case.wall",
     "head_fin_s": "geom.engine.head.fin_s", "head_top_s": "geom.engine.head.top_s", "head_body": "geom.engine.head.body",
-    "spark_plug_well": "geom.engine.spark_plug.well", "ports": "geom.engine.ports", "carb_position": "carb.position",
+    "spark_plug_well": "geom.engine.spark_plug.well", "ports": "geom.engine.ports", "chamber_depth": "geom.engine.head.chamber_depth", "carb_position": "carb.position",
     "cam_sprocket_teeth": "engine.cam_sprocket.teeth", "cam_drive_teeth": "engine.cam_drive_sprocket.teeth",
     "cam_chain_links": "engine.cam_chain.links", "cover_top_s": "geom.engine.cover.top_s",
     "cover_body": "geom.engine.cover.body", "inspection_cap": "geom.engine.inspection_cap",

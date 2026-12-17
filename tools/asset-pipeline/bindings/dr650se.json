@@ -4,10 +4,10 @@
  "generatedBy": "tools/asset-pipeline/build_catalog.py (stage 0.4 skeleton)",
  "note": "Heuristic defaults for review by the bike modeller. Edit an entry and set \"locked\": true to keep it across re-runs (unlocked entries are regenerated). binding follows DATA-MODEL.md §4.7 / §9 $defs.binding; proposedNode is the suggested GLB node id (also given for alias / not-modelled rows).",
  "statusCounts": {
-  "not-modelled": 94,
   "alias": 30,
-  "full": 514,
-  "hidden": 223,
+  "full": 508,
+  "hidden": 220,
+  "not-modelled": 103,
   "runtime": 23,
   "simplified": 80,
   "texture": 9
@@ -1768,17 +1768,11 @@
   },
   "a_117a_oil_pipe__r3": {
    "binding": {
-    "modelled": "hidden",
-    "nodes": [
-     "gasket_117a_1",
-     "gasket_117a_2"
-    ],
-    "rigParent": "root",
-    "params": "a_117a_oil_pipe",
-    "paintSlot": null,
-    "lod": "internal"
+    "modelled": "not-modelled",
+    "reason": "consumable seal / gasket / O-ring: a sheet or ring between castings, not a shape at this LOD (oil-pipe union sealing washers; were bound \"hidden\" to nodes the engine-exterior export never had - review dr-m2-review)"
    },
-   "proposedNode": "gasket_117a"
+   "proposedNode": "gasket_117a",
+   "locked": true
   },
   "a_117a_oil_pipe__r4": {
    "binding": {
@@ -1808,19 +1802,11 @@
   },
   "a_117a_oil_pipe__r5": {
    "binding": {
-    "modelled": "hidden",
-    "nodes": [
-     "gasket_117a_r5_1",
-     "gasket_117a_r5_2",
-     "gasket_117a_r5_3",
-     "gasket_117a_r5_4"
-    ],
-    "rigParent": "root",
-    "params": "a_117a_oil_pipe",
-    "paintSlot": null,
-    "lod": "internal"
+    "modelled": "not-modelled",
+    "reason": "consumable seal / gasket / O-ring: a sheet or ring between castings, not a shape at this LOD (oil-pipe union sealing washers; were bound \"hidden\" to nodes the engine-exterior export never had - review dr-m2-review)"
    },
-   "proposedNode": "gasket_117a_r5"
+   "proposedNode": "gasket_117a_r5",
+   "locked": true
   },
   "a_120a_crankshaft__r1": {
    "binding": {
@@ -2638,7 +2624,7 @@
    "binding": {
     "modelled": "hidden",
     "nodes": [
-     "cam_shaft_sprocket_l"
+     "cam_shaft_sprocket"
     ],
     "side": "R",
     "rigParent": "rig_cam",
@@ -2651,7 +2637,7 @@
     ],
     "explodeDelay": 0.3
    },
-   "proposedNode": "cam_shaft_sprocket_l",
+   "proposedNode": "cam_shaft_sprocket",
    "locked": true
   },
   "a_126a_camshaft_valve__r3": {
@@ -2678,7 +2664,7 @@
    "binding": {
     "modelled": "hidden",
     "nodes": [
-     "sprocket_washer_l"
+     "sprocket_washer"
     ],
     "side": "R",
     "rigParent": "rig_cam",
@@ -2691,7 +2677,7 @@
     ],
     "explodeDelay": 0.3
    },
-   "proposedNode": "sprocket_washer_l",
+   "proposedNode": "sprocket_washer",
    "locked": true
   },
   "a_126a_camshaft_valve__r5": {
@@ -4686,32 +4672,15 @@
   },
   "a_170a_oil_pump__r11": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "oil_strainer_cap"
-    ],
-    "rigParent": "engine",
-    "params": "a_170a_oil_pump",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "not-modelled",
+    "reason": "oil strainer cap (crankcase bottom, outside): exterior casting detail, not in the engine-exterior package yet (engine internals model the strainer itself, engine_oil_strainer) (task dr-engine-internals 2026-12-17)"
    },
    "proposedNode": "oil_strainer_cap"
   },
   "a_170a_oil_pump__r12": {
    "binding": {
-    "modelled": "hidden",
-    "instancing": {
-     "mesh": "std_bolt_hex_m6x12",
-     "count": 2
-    },
-    "nodes": [
-     "bolt_hex_m6x12_170a_1",
-     "bolt_hex_m6x12_170a_2"
-    ],
-    "rigParent": "engine",
-    "params": "a_170a_oil_pump",
-    "paintSlot": null,
-    "lod": "internal"
+    "modelled": "not-modelled",
+    "reason": "the 2 strainer-cap bolts: belong with the strainer cap (r11, not modelled yet) (task dr-engine-internals 2026-12-17)"
    },
    "proposedNode": "bolt_hex_m6x12_170a"
   },
@@ -5477,27 +5446,15 @@
   },
   "a_201a_clutch__r23": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "clutch_release_arm"
-    ],
-    "rigParent": "engine",
-    "params": "a_201a_clutch",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "not-modelled",
+    "reason": "clutch release arm on the LH case (outside): exterior / controls part, not modelled yet (the internal release camshaft is modelled with the clutch) (task dr-engine-internals 2026-12-17)"
    },
    "proposedNode": "clutch_release_arm"
   },
   "a_201a_clutch__r24": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "bolt_201a"
-    ],
-    "rigParent": "engine",
-    "params": "a_201a_clutch",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "not-modelled",
+    "reason": "clamp bolt of the clutch release arm (r23, not modelled yet) (task dr-engine-internals 2026-12-17)"
    },
    "proposedNode": "bolt_201a"
   },
@@ -6768,38 +6725,22 @@
   },
   "a_212a_gear_shifting__r28": {
    "binding": {
-    "modelled": "full",
-    "parentNode": "gear_shift_lever",
-    "rigParent": "engine",
-    "params": "a_212a_gear_shifting",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "not-modelled",
+    "reason": "gear-shift lever (outside, LH): controls part, not modelled yet (the shift shaft is) (task dr-engine-internals 2026-12-17)"
    },
    "proposedNode": "gear_shift_lever"
   },
   "a_212a_gear_shifting__r29": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "gear_shift_pedal_rubber"
-    ],
-    "rigParent": "engine",
-    "params": "a_212a_gear_shifting",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "not-modelled",
+    "reason": "gear-shift pedal rubber: on the lever (r28, not modelled yet) (task dr-engine-internals 2026-12-17)"
    },
    "proposedNode": "gear_shift_pedal_rubber"
   },
   "a_212a_gear_shifting__r30": {
    "binding": {
-    "modelled": "full",
-    "nodes": [
-     "bolt_212a"
-    ],
-    "rigParent": "engine",
-    "params": "a_212a_gear_shifting",
-    "paintSlot": null,
-    "lod": "exterior"
+    "modelled": "not-modelled",
+    "reason": "gear-shift lever clamp bolt (r28, not modelled yet) (task dr-engine-internals 2026-12-17)"
    },
    "proposedNode": "bolt_212a"
   },

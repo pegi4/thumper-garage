@@ -1190,6 +1190,24 @@
    },
    "verified": false
   },
+  "geom.engine.head.chamber_depth": {
+   "value": 6.9,
+   "unit": "mm",
+   "tag": "estimated",
+   "formula": "depth such that (Vs + Vc) / Vc = engine.compression_ratio, Vc measured by engine_compression.py",
+   "inputs": [
+    "engine.compression_ratio",
+    "engine.bore",
+    "engine.stroke",
+    "engine.piston.compression_height"
+   ],
+   "source": {
+    "doc": "derived",
+    "note": "fitted to SM 1-7 CR 9.5:1 (column-cast clearance volume of build/dr650se.raw.glb); flat-chamber idealisation"
+   },
+   "verified": false,
+   "tol": 0.5
+  },
   "geom.engine.crank_chamber.clearance": {
    "value": 5.0,
    "unit": "mm",

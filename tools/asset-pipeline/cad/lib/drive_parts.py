@@ -184,10 +184,13 @@ def build(cfg, out_dir):
                           "toothFaces": [round(zc - tooth_t / 2, 2), round(zc + tooth_t / 2, 2)]}
     checks["front_pitch_dia_mm"] = round(info["pitch_d"], 3)
     checks["front_pitch_dia_formula_mm"] = round(pitch / math.sin(math.pi / teeth), 3)
-    # damper ring (ref 34): inboard face of the tooth plate, around the hub boss
+    # damper ring (ref 34): OUTBOARD face of the tooth plate, around the retainer plate and its bolt heads (param
+    # geom.drive.sprocket_front: "on the outboard face"; it was built on the inboard face until 2026-12-17, where it
+    # sat in the case recess on the internals' drive-shaft oil-seal retainer bolt). The chain's link plates ride on it
+    # (the noise damper's job).
     with pv.part(N["damper"]):
         pv.raw(K["geom"])
-    dmp = ring_z(float(damper["od"]), float(damper["id"]), zc + z_in, zc + z_in + float(damper["t"]), CS[0], CS[1])
+    dmp = ring_z(float(damper["od"]), float(damper["id"]), zc - z_in - float(damper["t"]), zc - z_in, CS[0], CS[1])
     P.design(N["damper"], dmp, M_s, material=MAT["damper"], side="L")
     # retainer plate (ref 33): outboard face
     with pv.part(N["plate"]):

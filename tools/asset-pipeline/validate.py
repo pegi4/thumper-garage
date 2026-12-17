@@ -803,6 +803,9 @@ def check_layout(rep, model, params):
         name, side = node.get("name", ""), node.get("extras", {}).get("side")
         if side not in ("L", "R"):
             continue
+        if node.get("extras", {}).get("lod") == "internal":
+            continue                             # layout.side.* = exterior parts (exhaust_valve_1 / the cam-chain
+            #                                      sprocket washer are positions inside the engine, not the pipe / drive chain)
         for prefixes, keys in LAYOUT_NODES:
             if not name.startswith(prefixes):
                 continue
@@ -931,6 +934,13 @@ def check_dims(rep, model, raw, checks, params, catalog_qty=None):
                     (f"catalogQty:{spec['catalogQty']}" if spec.get("catalogQty") else "inline"),
                     **({"verified": False} if rec.get("verified") is False else {}))
             continue
+        if rec.get("unit") in ("ratio", "cm3"):    # ratio / volume (E1 compression ratio, chamber leak; review dr-m2-review)
+            want, thr = float(rec["v"]), float(spec.get("threshold", rec.get("tol") or 0.01))
+            dv = float(val) - want
+            rep.add(cid, "pass" if abs(dv) <= thr + 1e-9 else "fail", spec.get("note"), measured_mm=round(float(val), 4),
+                    expected_mm=want, delta_mm=round(dv, 4), threshold_mm=thr, tag=rec.get("tag"), exact=exact,
+                    unit=rec["unit"], param=spec.get("param") if isinstance(spec.get("param"), str) else "inline")
+            continue
         if rec.get("unit") == "deg" or spec.get("thresholdDeg") is not None:
             # angles (G2 caster, F4 parallelism): degrees, threshold thresholdDeg (an estimated param keeps
             # max(thresholdDeg, its tol)); reported in the *_mm fields with unit "deg"
@@ -1010,8 +1020,13 @@ def main(argv=None):
 
     asm = a.assemblies.split(",") if a.assemblies else (checks or {}).get("assemblies")
     _EXTERNAL.clear()
+    ext_names = {}
     for n_, g_ in ((checks or {}).get("externalNodes") or {}).items():
-        if os.path.isfile(os.path.join(REPO, g_)) and n_ in {x.get("name") for x in Model(os.path.join(REPO, g_)).nodes}:
+        if g_ not in ext_names and os.path.isfile(os.path.join(REPO, g_)):
+            ns_ = Model(os.path.join(REPO, g_)).nodes
+            ext_names[g_] = ({x.get("name") for x in ns_} |                 # + GPU instances folded into a node
+                             {c for x in ns_ for c in x.get("extras", {}).get("instances", [])})
+        if n_ in ext_names.get(g_, ()):
             _EXTERNAL.add(n_)                    # only if that GLB really carries the node
     bound, _ = check_catalog(rep, catalog, bindf, model, schema, asm)
     if model is not None:
@@ -1039,7 +1054,7 @@ def main(argv=None):
     s = out["summary"]
     for c in rep.checks:
         d = c.get("detail")
-        extra = (f" {c['measured_mm']} vs {c['expected_mm']} mm (|d| {abs(c['delta_mm'])} <= {c['threshold_mm']}, {c['tag']})"
+        extra = (f" {c['measured_mm']} vs {c['expected_mm']} {c.get('unit') or 'mm'} (|d| {abs(c['delta_mm'])} <= {c['threshold_mm']}, {c['tag']})"
                  if "measured_mm" in c else (f" {d}" if isinstance(d, str) else ""))
         print(f"[validate] {c['status'].upper():4s} {c['id']}{extra}")
     print(f"[validate] {b}: {s['pass']} pass, {s['fail']} fail, {s['warn']} warn, {s['skip']} skip -> {os.path.relpath(repf, REPO)}")

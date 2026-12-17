@@ -4,7 +4,7 @@
     .asset-venv/bin/python -I tools/asset-pipeline/clearance_report.py exhaust|intake|drivetrain [out.json]
 
 Surface samples of the package's mesh nodes (common/frame_measures, 2 mm) are queried against obstacle fields
-(common/obstacles.Field): build/dr650se.raw.glb at rest and at rear bottom-out (swingarm kinematics), the engine
+(common/obstacles.Field): build/dr650se_chassis.raw.glb (M1 rolling chassis) at rest and at rear bottom-out (swingarm kinematics), the engine
 exterior export, and the provisional oil-cooler keep-out box (geom.exhaust.oil_cooler_keepout).  Output
 (default build/review/dr650se_<pkg>/clearance.json): per package node the nearest obstacle per pose, and the X1
 rows {id, nodes, obstacles, pose, minMm, at} that checks/dr650se_<pkg>.json reads with measure json_value.
@@ -26,7 +26,8 @@ from common import frame_measures as FM                 # noqa: E402
 from common import params as PR                         # noqa: E402
 from common.obstacles import Field                      # noqa: E402
 
-CHASSIS = "build/dr650se.raw.glb"
+CHASSIS = "build/dr650se_chassis.raw.glb"   # M1 rolling chassis only (blender/dr650se.py --chassis-only): the bike
+#                                           build/dr650se.raw.glb now also carries the engine / intake / exhaust packages
 ENGINE = "build/dr650se_engine_exterior.raw.glb"
 
 # X1 rows: package nodes vs obstacle-name prefixes, in a pose; "exclude_s" drops samples near declared mounts

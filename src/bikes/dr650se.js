@@ -157,4 +157,86 @@ function build({ specs, colorIndex = 0 } = {}) {
   return b.finalize();
 }
 
-export default { id: 'dr650se', build: ({ specs, colorIndex } = {}) => build({ specs, colorIndex }) };
+// ── "OEM build (beta)": the part-per-part CAD model (public/models/dr650se.glb, ./dr650se/oem-build.js) ──
+// Opt-in only; the hand-built model above stays the default. ?oem=1 / ?oem=0 in the URL (read once, when this module
+// is first loaded: the app rewrites the URL later) or the garage toggle (remembered in localStorage) switch it.
+const OEM_KEY = 'tg.dr650se.oem';
+const URL_OEM = (() => {
+  try {
+    const q = new URLSearchParams(globalThis.location?.search || '');
+    return q.has('oem') ? ['1', 'true', 'yes'].includes(q.get('oem')) : null;
+  } catch { return null; }
+})();
+let oemOverride = null;            // set by the toggle (this page session)
+export function oemWanted() {
+  if (oemOverride != null) return oemOverride;
+  if (URL_OEM != null) return URL_OEM;
+  try { return globalThis.localStorage?.getItem(OEM_KEY) === '1'; } catch { return false; }
+}
+
+// garage toggle: a small button next to the colour swatches, shown only while a DR650SE is the bike on stage.
+// The latest model is tracked by a counter, not a reference: holding the old root would keep a whole disposed
+// model's CPU-side geometry alive after the user switches to another bike.
+let toggleToken = 0;
+function oemToggle(model) {
+  const doc = globalThis.document;
+  if (!doc?.getElementById || !doc.getElementById('topbar')) return;
+  if (!doc.getElementById('oem-toggle-style')) {
+    const st = doc.createElement('style');
+    st.id = 'oem-toggle-style';
+    st.textContent = `.oem-toggle{display:none;align-items:center;gap:6px;margin-left:8px;padding:4px 10px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:inherit;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+      .oem-toggle.show{display:inline-flex}.oem-toggle:hover{border-color:rgba(255,255,255,.45)}
+      .oem-toggle i{width:26px;height:14px;border-radius:7px;background:rgba(255,255,255,.18);position:relative;transition:background .15s}
+      .oem-toggle i::after{content:'';position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#ddd;transition:left .15s}
+      .oem-toggle.on i{background:var(--accent,#ffb12b)}.oem-toggle.on i::after{left:14px}
+      .oem-toggle sup{font-size:9px;opacity:.7}
+      #app:not([data-mode=garage]) .oem-toggle{display:none}`;
+    doc.head.appendChild(st);
+  }
+  let btn = doc.getElementById('oem-toggle');
+  if (!btn) {
+    btn = doc.createElement('button');
+    btn.id = 'oem-toggle';
+    btn.className = 'oem-toggle';
+    btn.innerHTML = '<i></i><span>OEM build</span><sup>beta</sup>';
+    btn.addEventListener('click', async () => {
+      const on = !oemWanted();
+      oemOverride = on;
+      try { globalThis.localStorage?.setItem(OEM_KEY, on ? '1' : '0'); } catch { /* private mode */ }
+      btn.classList.toggle('on', on);
+      const app = globalThis.window?.__app;
+      if (app?.switchBike) await app.switchBike('dr650se', { colorIndex: app.state?.colorIndex || 0, keepCamera: true });
+      else { const q = new URLSearchParams(globalThis.location.search); q.set('bike', 'dr650se'); q.set('oem', on ? '1' : '0'); globalThis.location.search = q.toString(); }
+    });
+    const colors = doc.getElementById('colors');
+    if (colors?.parentNode) colors.parentNode.insertBefore(btn, colors.nextSibling);
+    else doc.getElementById('topbar').appendChild(btn);
+  }
+  const on = !!model.userData?.oem;
+  btn.classList.toggle('on', on);
+  btn.title = on
+    ? 'OEM build (beta): part-per-part CAD model from the Suzuki parts catalogue and service manual (frame, engine with working internals, running gear; bodywork not modelled yet). Click for the hand-built DR650SE.'
+    : 'Show the OEM build (beta): part-per-part CAD model from the Suzuki parts catalogue and service manual, with OEM part numbers and working engine internals.';
+  const token = ++toggleToken;
+  btn.classList.add('show');
+  model.root.addEventListener('removed', () => { if (token === toggleToken) btn.classList.remove('show'); });
+  model.root.addEventListener('added', () => { if (token === toggleToken) btn.classList.add('show'); });
+}
+
+async function buildOemOrFallback({ specs, colorIndex }) {
+  try {
+    const { buildOem } = await import('./dr650se/oem-build.js');
+    return await buildOem({ specs, colorIndex });
+  } catch (e) {
+    console.warn(`[dr650se] OEM build failed, showing the hand-built model: ${e?.message || e}`);
+    return build({ specs, colorIndex });
+  }
+}
+
+function buildEither({ specs, colorIndex } = {}) {
+  if (!oemWanted()) { const m = build({ specs, colorIndex }); oemToggle(m); return m; }
+  return buildOemOrFallback({ specs, colorIndex }).then((m) => { oemToggle(m); return m; });
+}
+
+export default { id: 'dr650se', build: ({ specs, colorIndex } = {}) => buildEither({ specs, colorIndex }) };

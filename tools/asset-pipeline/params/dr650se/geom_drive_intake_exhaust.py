@@ -186,13 +186,17 @@ est("geom.intake.fuel_cock", {"flange": [735.0, 800.0, -95.0], "body": [40.0, 30
     "itself not modelled (the cock mounts to nothing in this export)", src="OM")
 
 # ===================================================================== drivetrain (FIG.206A)
-est("geom.drive.sprocket_front", {"plate": {"od": 46.0, "t": 3.0}, "damper": {"od": 66.0, "id": 46.0, "t": 7.0},
+est("geom.drive.sprocket_front", {"plate": {"od": 46.0, "t": 3.0}, "damper": {"od": 66.0, "id": 54.0, "t": 7.0},
                                   "bolt_pcd": 38.0, "bolts": 3, "hub_od": 40.0},
     "mm", 4.0,
     "PLATE,ENGINE SPROCKET 27512-44B00 (ref 33) and DAMPER 27517-37400 (ref 34, rubber ring) on the outboard face "
     "of SPROCKET,ENGINE 15T (ref 32), 3 x BOLT 6x13 (ref 35, qty 3) through the plate into the sprocket (206A "
     "drawing: plate + ring drawn as one pulley-like disc with the bolt). Root dia of the 15T = 76.35 - 10.16 = 66.2 "
-    "-> damper OD 66 (E)", src="206A")
+    "-> damper OD 66 (E). Damper ID 46 -> 54 (dr-m2-assemble 2026-12-17): on the outboard face the ring sits around "
+    "the plate (OD 46) and the 3 bolt heads at PCD 38 (modelled flange head reaches r ~26 -> FR3 1.0 mm at ID 50); ID 54 "
+    "(r 27) clears them by ~1 mm (E). The ring was "
+    "built on the inboard face, where it collided with the drive-shaft oil-seal retainer bolt of the internals "
+    "package (FR3 on the assembled bike)", src="206A")
 meta = {"generated": "geom_drive_intake_exhaust.py", "task": "dr-drive-intake-exhaust", "date": "2026-12-17",
         "frames": "app mm (+X fwd, +Y up, +Z right; rear axle x 0, ground y 0)",
         "flags": [

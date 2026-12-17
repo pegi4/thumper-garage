@@ -10,7 +10,8 @@
 // shift clunk layered, listener follows the camera, trackside distance/doppler, tyre/surface
 // ambience, lean, suspension, wheels on ground, HUD) → garage → ride again · bike switching through
 // the picker (incl. while riding) with GPU/JS memory tracked for leaks · classic-synth fallback
-// without AudioWorklet · shot=1 creates no AudioContext · console errors.
+// without AudioWorklet · shot=1 creates no AudioContext · DR650SE "OEM build (beta)" (?oem=1: GLB parts + rig +
+// crank/piston, garage toggle, triangle budget with internals hidden, hand-built default) · console errors.
 // Configurator (per bike, through the panel): paint · rim finish · tyres · two aftermarket exhausts with the A/B
 // swap (visual + SoundHub.setExhaust + the physical model) · intake · accessory · pixel-diff of every visual step ·
 // aftermarket parts explode · share URL round-trip · reload / revisit restores the build · ride uses the build
@@ -581,6 +582,48 @@ try {
     const sh = await p3.evaluate(() => ({ ac: window.__acN, sound: !!window.__app.sound, panel: !!document.querySelector('.snd-ex') }));
     check('shot=1: silent (no AudioContext), sound panel still rendered', sh.ac === 0 && !sh.sound && sh.panel, JSON.stringify(sh));
     await p3.close();
+  }
+  // ── DR650SE "OEM build (beta)": opt-in part-per-part GLB (?oem=1 / garage toggle); hand-built stays the default ──
+  {
+    const p4 = await browser.newPage();
+    await p4.setViewport({ width: 1400, height: 900 });
+    p4.on('console', (m) => { if (['error'].includes(m.type())) logs.push(`[${m.type()}] (oem) ${m.text()}`); });
+    p4.on('pageerror', (e) => logs.push(`[pageerror] (oem) ${e.message}`));
+    const t4 = Date.now();
+    await p4.goto(`${base}?bike=dr650se&oem=1`, { waitUntil: 'load', timeout: 60000 });
+    await p4.waitForFunction('window.__ready === true && window.__report?.bike === "dr650se"', { timeout: 120000 });
+    const loadMs = Date.now() - t4;
+    const E4 = (fn, ...a) => p4.evaluate(fn, ...a);
+    await E4(() => window.__app.updateReport());
+    const o = await E4(() => {
+      const a = window.__app, m = a.model, r = m.rig, rep = window.__report, btn = document.querySelector('#oem-toggle');
+      return { oem: !!m.userData?.oem, parts: m.parts.length, tris: rep.triangles, dc: rep.drawCalls, loadMs: m.userData?.load?.ms,
+        rig: { crank: !!r.crank, piston: !!r.piston, conrod: !!r.conrod, cams: r.cams.length, iv: r.intakeValves.length, ev: r.exhaustValves.length, steer: !!r.steer, swingarm: !!r.swingarm },
+        partNo: m.parts.filter((p) => /^\d{5}-/.test(p.info?.partNo || '')).length,
+        toggle: !!btn && btn.classList.contains('show') && btn.classList.contains('on'), internals: m.userData?.internals?.shown };
+    });
+    check('OEM build: ?bike=dr650se&oem=1 loads the part-per-part GLB', o.oem && o.parts > 500 && o.partNo > 300, `${o.parts} parts (${o.partNo} with an OEM part number), page ${loadMs} ms, GLB build ${o.loadMs} ms`);
+    check('OEM build: rig steer / swingarm / crank / piston / conrod / cam / 2+2 valves', o.rig.steer && o.rig.swingarm && o.rig.crank && o.rig.piston && o.rig.conrod && o.rig.cams >= 1 && o.rig.iv === 2 && o.rig.ev === 2, JSON.stringify(o.rig));
+    check('OEM build: garage toggle shown and on', o.toggle);
+    check('OEM build: garage view within the triangle budget (internals hidden, <= 600k)', o.internals === false && o.tris <= 600000, `${o.tris} triangles, ${o.dc} draw calls, internals shown ${o.internals}`);
+    // crank pose drives the piston (TDC -> BDC moves it down by the stroke); x-ray shows the internals
+    const pz = await E4(() => {
+      const a = window.__app, m = a.model, V = m.rig.piston.position.constructor, at = (deg) => { m.pose({ crankAngle: (deg * Math.PI) / 180 }); m.root.updateMatrixWorld(true); return m.rig.piston.getWorldPosition(new V()); };
+      const p0 = at(0), p180 = at(180); a.setXray(true); m.pose({ crankAngle: 0 }); const shown = m.userData.internals.shown; a.updateReport(); const tri = window.__report.triangles; a.setXray(false); m.pose({ crankAngle: 0 });
+      return { travel: p0.distanceTo(p180), down: p0.y > p180.y, stroke: m.engineParams.stroke, shown, tri };
+    });
+    check('OEM build: crank pose moves the piston by the stroke; x-ray shows the internals (<= 1.5M triangles)', pz.down && Math.abs(pz.travel - pz.stroke) < 0.001 && pz.stroke > 0.05 && pz.shown && pz.tri <= 1500000, `piston TDC->BDC ${(pz.travel * 1000).toFixed(1)} mm vs engineParams.stroke ${(pz.stroke * 1000).toFixed(1)} mm, x-ray ${pz.tri} triangles`);
+    // the toggle switches to the hand-built model and remembers it; reload without ?oem gives the hand-built default
+    await p4.click('#oem-toggle');
+    await p4.waitForFunction('window.__app.model && !window.__app.model.userData?.oem && window.__report?.bike === "dr650se"', { timeout: 60000 }).catch(() => {});
+    const hb = await E4(() => ({ oem: !!window.__app.model.userData?.oem, parts: window.__app.model.parts.length, ls: localStorage.getItem('tg.dr650se.oem'), on: document.querySelector('#oem-toggle')?.classList.contains('on') }));
+    check('OEM build: toggle switches back to the hand-built DR650SE (remembered)', !hb.oem && hb.ls === '0' && hb.on === false, JSON.stringify(hb));
+    await E4(() => localStorage.removeItem('tg.dr650se.oem'));
+    await p4.goto(`${base}?bike=dr650se`, { waitUntil: 'load', timeout: 60000 });
+    await p4.waitForFunction('window.__ready === true && window.__report?.bike === "dr650se"', { timeout: 90000 });
+    const def = await E4(() => ({ oem: !!window.__app.model.userData?.oem, toggle: document.querySelector('#oem-toggle')?.classList.contains('on') }));
+    check('hand-built DR650SE stays the default (no ?oem)', !def.oem && def.toggle === false, JSON.stringify(def));
+    await p4.close();
   }
 } catch (e) {
   check('test harness', false, String(e?.stack || e));

@@ -308,7 +308,7 @@ def main():
 
     def excl(x, y, why):
         EXCL[frozenset((x, y))] = why
-    excl("cam_shaft_drive_chain", "cam_shaft_sprocket_l", "chain articulation is not animated (static chain on a "
+    excl("cam_shaft_drive_chain", "cam_shaft_sprocket", "chain articulation is not animated (static chain on a "
          "turning sprocket: teeth pass through the rollers by construction)")
     excl("cam_shaft_drive_chain", "crankshaft_r", "as above: the 19T drive sprocket is integral with the RH crank half")
     for k in range(1, 5):

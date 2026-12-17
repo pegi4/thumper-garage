@@ -356,5 +356,20 @@
    "note": "generator rotor rim (outermost ring) about the crank axis"
   }
  ],
- "allowlistWhy": "103A valve guides + snap rings and 108A oil jets are modelled here (they sit in the head / case bores) but their assemblies are bound across this package and engine_exterior: allowlisted, covered by G9 of the exterior's assemblies only where that GLB carries them"
+ "allowlistWhy": "103A valve guides + snap rings and 108A oil jets are modelled here (they sit in the head / case bores) but their assemblies are bound across this package and engine_exterior: allowlisted, covered by G9 of the exterior's assemblies only where that GLB carries them",
+ "externalNodes": {
+  "oil_filter_cap": "public/models/dr650se_engine_exterior.glb",
+  "oil_filter_cap_bolts": "public/models/dr650se_engine_exterior.glb",
+  "oil_filter_cap_bolts_1": "public/models/dr650se_engine_exterior.glb",
+  "oil_filter_cap_bolts_2": "public/models/dr650se_engine_exterior.glb",
+  "oil_filter_cap_bolts_3": "public/models/dr650se_engine_exterior.glb",
+  "engine_sprocket_l": "public/models/dr650se_drivetrain.glb",
+  "engine_sprocket_plate_l": "public/models/dr650se_drivetrain.glb",
+  "damper": "public/models/dr650se_drivetrain.glb",
+  "bolt_hex_m6x13_206a": "public/models/dr650se_drivetrain.glb",
+  "bolt_hex_m6x13_206a_1": "public/models/dr650se_drivetrain.glb",
+  "bolt_hex_m6x13_206a_2": "public/models/dr650se_drivetrain.glb",
+  "bolt_hex_m6x13_206a_3": "public/models/dr650se_drivetrain.glb"
+ },
+ "externalNodesWhy": "bound items of the checked assemblies (170A oil-filter cap + bolts, 206A engine sprocket / plate / damper / bolts) that live in the engine-exterior and drivetrain GLBs"
 }

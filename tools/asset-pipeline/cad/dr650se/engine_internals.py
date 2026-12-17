@@ -49,7 +49,7 @@ ITEMS = {
     "clip_124a": BA + "10", "key_124a": BA + "11",
     **{f"spring_124a_{k}": BA + "8" for k in range(1, 7)}, **{f"pin_m4p5x9p5_124a_{k}": BA + "9" for k in range(1, 4)},
     # 126A camshaft / valves
-    "camshaft": CA + "1", "cam_shaft_sprocket_l": CA + "2", "pin_m5x8_126a": CA + "3", "sprocket_washer_l": CA + "4",
+    "camshaft": CA + "1", "cam_shaft_sprocket": CA + "2", "pin_m5x8_126a": CA + "3", "sprocket_washer": CA + "4",
     "bolt_hex_m6x10p5_126a": CA + "5", "c_ring": CA + "6", "valve_rocker_in_arm": CA + "7",
     "tappet_adjusting_screw_126a_1": CA + "8", "tappet_adjusting_screw_126a_2": CA + "8",
     "adjusting_screw_nut_126a_1": CA + "9", "adjusting_screw_nut_126a_2": CA + "9", "valve_rocker_ex_arm": CA + "10",

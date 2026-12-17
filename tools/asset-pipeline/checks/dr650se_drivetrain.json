@@ -28,7 +28,7 @@
    "id": "FR3.drivetrain_vs_chassis",
    "measure": "penetration",
    "nodes": "*",
-   "otherGlb": "build/dr650se.raw.glb",
+   "otherGlb": "build/dr650se_chassis.raw.glb",
    "otherNodes": [
     "frame"
    ],
@@ -134,5 +134,43 @@
    },
    "thresholdMm": 0.5
   }
- ]
+ ],
+ "externalNodes": {
+  "bearing_206a": "public/models/dr650se_engine_internals.glb",
+  "bearing_206a_r11": "public/models/dr650se_engine_internals.glb",
+  "bearing_206a_r29": "public/models/dr650se_engine_internals.glb",
+  "bearing_206a_r30": "public/models/dr650se_engine_internals.glb",
+  "bolt_206a": "public/models/dr650se_engine_internals.glb",
+  "bolt_206a_1": "public/models/dr650se_engine_internals.glb",
+  "bolt_206a_2": "public/models/dr650se_engine_internals.glb",
+  "bolt_206a_3": "public/models/dr650se_engine_internals.glb",
+  "bush_206a": "public/models/dr650se_engine_internals.glb",
+  "bush_206a_r17": "public/models/dr650se_engine_internals.glb",
+  "bush_206a_r20": "public/models/dr650se_engine_internals.glb",
+  "circlip_09380_25003_206a": "public/models/dr650se_engine_internals.glb",
+  "circlip_09380_25003_206a_r21": "public/models/dr650se_engine_internals.glb",
+  "cntr_shaft": "public/models/dr650se_engine_internals.glb",
+  "cntr_shaft_bearing_retainer": "public/models/dr650se_engine_internals.glb",
+  "drive_shaft": "public/models/dr650se_engine_internals.glb",
+  "drive_shaft_oil_seal_retainer": "public/models/dr650se_engine_internals.glb",
+  "driven_gear_bush": "public/models/dr650se_engine_internals.glb",
+  "oil_seal_25x44x7_206a": "public/models/dr650se_engine_internals.glb",
+  "p_1_st_driven_gear": "public/models/dr650se_engine_internals.glb",
+  "p_2_nd_drive_gear": "public/models/dr650se_engine_internals.glb",
+  "p_2_nd_driven_gear": "public/models/dr650se_engine_internals.glb",
+  "p_3_rd_drive_gear": "public/models/dr650se_engine_internals.glb",
+  "p_3_rd_driven_gear": "public/models/dr650se_engine_internals.glb",
+  "p_4_th_drive_gear": "public/models/dr650se_engine_internals.glb",
+  "p_4_th_driven_gear": "public/models/dr650se_engine_internals.glb",
+  "p_5_th_drive_gear": "public/models/dr650se_engine_internals.glb",
+  "p_5_th_driven_gear": "public/models/dr650se_engine_internals.glb",
+  "shim_206a": "public/models/dr650se_engine_internals.glb",
+  "shim_206a_r18_1": "public/models/dr650se_engine_internals.glb",
+  "shim_206a_r18_2": "public/models/dr650se_engine_internals.glb",
+  "washer_25p1x31x1_206a": "public/models/dr650se_engine_internals.glb",
+  "washer_25p1x37x2p5_206a": "public/models/dr650se_engine_internals.glb",
+  "washer_25p1x41x1p5_206a": "public/models/dr650se_engine_internals.glb",
+  "washer_25p5x35x1_206a": "public/models/dr650se_engine_internals.glb"
+ },
+ "externalNodesWhy": "206A shafts / gears / bearings / shims / circlips / bolts / oil seal are built by the engine-internals package (public/models/dr650se_engine_internals.glb); only the engine sprocket group lives in this GLB (review dr-m2-review: G8/G9 failed on them)"
 }

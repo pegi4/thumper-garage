@@ -1,0 +1,45 @@
+{
+ "about": "Runtime LOD for public/models/dr650se.glb (bake.mjs --lod): the CAD export is tessellated at a 0.2 mm absolute chord, so coil springs, the cam chain, inner tubes and the big M2 castings / exhaust skins carry far more triangles than the garage view needs, which breaks the MODELING-PLAN 6.4 budget (<= 600 k garage with internals hidden / 1.5 M all shown). Only the matched meshes are simplified (meshoptimizer, borders locked) to the stated absolute error; every check measures build/dr650se.raw.glb (exact), never the baked file.",
+ "rules": [
+  {
+   "match": "spring",
+   "errorMm": 0.25,
+   "why": "coil springs (side stand, fork, rebound, valve, clutch, shock, footrest, pillion, pedal, shift, oil pump): helix sweeps, 0.25 mm on a 4-6 mm wire is invisible at garage distance"
+  },
+  {
+   "match": "^cam_shaft_drive_chain$",
+   "errorMm": 0.25,
+   "why": "cam chain (internal, 120 links as one mesh)"
+  },
+  {
+   "match": "^tube_(front|rear)$",
+   "errorMm": 0.5,
+   "why": "inner tubes, hidden inside the tyres"
+  },
+  {
+   "match": "^(crankcase_[lr]|cylinder_head|cylinder_head_cover|cylinder|clutch_cover|magneto_cover|gear_shift_cover|sprocket_cover)$",
+   "errorMm": 0.2,
+   "why": "M2 engine castings / covers (fillets + fins at the 0.2 mm export chord); 0.2 mm is a fifth of a pixel at garage distance (1.1 mm/px overlay scale)"
+  },
+  {
+   "match": "^(muffler_body_r|outlet_tube|inlet_tube|exhaust_pipe|muf_cover|heat_cover)$",
+   "errorMm": 0.1,
+   "why": "M2 exhaust skins: swept tubes / can shell"
+  },
+  {
+   "match": "^(tyre_(front|rear)|fork_boot_[lr])$",
+   "errorMm": 0.15,
+   "why": "tyre tread blocks and fork-boot bellows (M1): 0.15 mm on rubber at garage distance"
+  },
+  {
+   "match": "^(rim_(front|rear)|hub_(front|rear))$",
+   "errorMm": 0.1,
+   "why": "rims / hubs (M1 revolves + spoke holes)"
+  },
+  {
+   "match": "(bolts?|screws?|nuts?|washers?|studs?|cotter_pins?|e_rings?)(_|$)",
+   "errorMm": 0.05,
+   "why": "catalogue hardware (hex heads, washer faces, chamfers): ~180 k triangles over the bike; 0.05 mm keeps the head shapes"
+  }
+ ]
+}

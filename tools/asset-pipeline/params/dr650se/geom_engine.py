@@ -266,6 +266,17 @@ est("geom.engine.case.rear_x", 0.568, "m", 0.008,
 case_px = [(1238, 905), (1290, 925)]
 est("geom.engine.case.front_upper", [list(px(u, v)) for u, v in case_px], "m", 0.010,
     "crankcase front/top behind the header (above the right cover, below the cylinder base)", px_=case_px)
+# combustion chamber (review dr-m2-review 2026-12-17): the head chamber is a flat bore-diameter recess of this depth
+# above the deck (crown flush with the cylinder top at TDC, no gasket thickness); its depth is FITTED so that the
+# clearance volume of the assembled engine at firing TDC (column ray cast along the bore axis through piston crown /
+# valve reliefs, head roof, closed valves, plugs: tools/asset-pipeline/engine_compression.py) gives the SM 1-7
+# compression ratio 9.5:1 -> Vc = Vs / (CR - 1) = 644.0 / 8.5 = 75.8 cm3.  Was a hard-coded 10.0 mm (CR 7.66 with the
+# exhaust-port breakthrough; 8.6 mm gave CR 9.02).  The large valve reliefs of the piston (7.2 cm3, flat-ended tilted
+# cylinders) keep the fitted flat chamber shallow.  Real chamber: pent roof, not documented.
+der("geom.engine.head.chamber_depth", 6.9, "mm",
+    "depth such that (Vs + Vc) / Vc = engine.compression_ratio, Vc measured by engine_compression.py",
+    ["engine.compression_ratio", "engine.bore", "engine.stroke", "engine.piston.compression_height"], tol=0.5,
+    note="fitted to SM 1-7 CR 9.5:1 (column-cast clearance volume of build/dr650se.raw.glb); flat-chamber idealisation")
 est("geom.engine.crank_chamber.clearance", 5.0, "mm", 2.0, "radial clearance of the crank-web swing (web_dia/2)",
     src="E")
 est("geom.engine.crank.web_t", 22.0, "mm", 4.0, "crank web (flywheel) thickness, each side of the 71 mm web gap",

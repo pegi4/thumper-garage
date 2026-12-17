@@ -8,7 +8,8 @@ interference between packages, kinematic sweeps (steering, fork, rear linkage), 
 
 Configuration: the "chassisCheck" block of the bike's checks file:
   packages     {name: raw GLB} the packages the bike GLB was assembled from (blender/<bike>.py)
-  allow        [{"a": node, "b": node, "mm": depth, "why": text}] declared contacts (mount joints, threads)
+  allow        [{"a": node, "b": node, "mm": depth, "why": text}] declared contacts (mount joints, threads);
+               "b": "*" = the node against any partner (fastener thread engagement, M2 package allow dicts)
   steerDeg     steering angles to sweep (deg; the task asks +-35, the SM lock is chassis.steering_lock_deg)
   spacingMm    surface sample spacing of the inside test (default 1.0)
   clearance    [{"id", "a": [nodes], "b": [nodes], "poses": [pose ids]}] minimum distances to report
@@ -177,12 +178,19 @@ def min_distance(S, A, B):
 
 
 def allowed(allow, a, b):
+    """Declared contact depth for the pair (a, b): rows {"a", "b"} (either order), {"aPrefix", "b"}, or {"a", "b": "*"}
+    (a fastener / screw-in part against any partner: thread engagement; the largest matching row wins)."""
+    best = (0.0, None)
     for r in allow:
+        if r.get("b") == "*" and r.get("a") in (a, b):
+            if float(r["mm"]) > best[0]:
+                best = (float(r["mm"]), r.get("why"))
+            continue
         if (r["a"] == a and r["b"] == b) or (r["a"] == b and r["b"] == a):
             return float(r["mm"]), r.get("why")
         if r.get("aPrefix") and ((a.startswith(r["aPrefix"]) and b == r["b"]) or (b.startswith(r["aPrefix"]) and a == r["b"])):
             return float(r["mm"]), r.get("why")
-    return 0.0, None
+    return best
 
 
 def interfere(S, pairs, allow, eps, label, t0=None):
