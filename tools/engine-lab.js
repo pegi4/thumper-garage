@@ -47,8 +47,30 @@ for (const [label, set] of [['Game bikes', BIKE_ENGINES], ['Sound only (Engine L
 if (Q.get('quality')) { snd.setQuality(Q.get('quality')); $('quality').value = snd.quality; }
 fillSelect($('listener'), Object.entries(LISTENER_PRESETS).map(([id, p]) => ({ id, name: p.label })), snd.listener);
 
+// two-stroke engine kits (kits-2t.js): cylinder / carb / factory version, only for the Tomos defs that have them
+function fillKits(id) {
+  const k = snd.kitOptions(id);
+  for (const [key, el] of [['cyl', 'kitCyl'], ['carb', 'kitCarb'], ['restrict', 'kitRestrict']]) {
+    const show = !!(k && k[key] && k[key].length > 1);
+    $('k-' + key).classList.toggle('show', show);
+    if (k && k[key]) fillSelect($(el), k[key], k[key][0].id);
+    if (k && k[key]) for (const o of $(el).options) { const it = k[key].find((x) => x.id === o.value); if (it) o.title = it.provenance; }
+  }
+  const pre = Q.get('kit'); // URL preset e.g. kit=airsal65+sha1616+r25 (used once)
+  if (k && pre && !ui.kitPreset) { ui.kitPreset = true; for (const p of pre.split(/[+, ]/)) for (const el of ['kitCyl', 'kitCarb', 'kitRestrict']) if ([...$(el).options].some((o) => o.value === p.replace(/^r(?=\d)/, ''))) $(el).value = p.replace(/^r(?=\d)/, ''); }
+  snd.kit = k ? { cyl: $('kitCyl').value, carb: $('kitCarb').value, restrict: $('kitRestrict').value } : null;
+  $('k-auto').classList.toggle('show', !!(LAB_ENGINES[id] && LAB_ENGINES[id].drive && LAB_ENGINES[id].drive.type === 'auto2'));
+}
+function setKit() {
+  snd.setKit({ cyl: $('kitCyl').value, carb: $('kitCarb').value, restrict: $('kitRestrict').value });
+  applyExhaust(true);
+  if (ui.running) restartAfterChange();
+}
+function isAuto() { const e = snd.engine; return !!(e && e.drive && e.drive.type === 'auto2'); }
+
 function setBike(id) {
   ui.bike = id; $('bike').value = id;
+  fillKits(id);
   snd.setBike(id, SPECS[id]);
   const opts = snd.exhaustOptions(id);
   const list = opts.map((o) => ({ id: o.id, name: (o.virtual && !o.id.endsWith('-straight') ? '[VIRTUAL] ' : '') + o.name }));
@@ -114,12 +136,13 @@ $('killer').onchange = () => { $('killer').dataset.touched = '1'; applyExhaust(f
 $('pairing').onchange = () => { $('pairing').dataset.touched = '1'; applyExhaust(false); };
 $('pack').oninput = () => { $('o-pack').textContent = Math.round($('pack').value * 100) + '%'; applyExhaust(false); };
 $('intake').onchange = () => snd.setIntake($('intake').value);
+for (const el of ['kitCyl', 'kitCarb', 'kitRestrict']) $(el).onchange = setKit;
 $('listener').onchange = () => snd.setListener($('listener').value);
 $('quality').onchange = () => snd.setQuality($('quality').value);
 $('thr').oninput = () => { ui.thr = +$('thr').value; $('o-thr').textContent = Math.round(ui.thr * 100) + '%'; };
 $('snap').oninput = () => { ui.snap = +$('snap').value; $('o-snap').textContent = Math.round(ui.snap * 100) + '%'; };
 $('gear').oninput = () => { ui.gear = +$('gear').value; $('o-gear').textContent = ui.gear ? String(ui.gear) : 'N'; if (snd.ready) snd.sfx(ui.gear ? 'shift' : 'neutral', 0.7); };
-$('load').oninput = () => { ui.extra = +$('load').value; $('o-load').textContent = Math.round(ui.extra * 100) + '%'; };
+$('load').oninput = () => { ui.extra = +$('load').value; $('o-load').textContent = Math.round(ui.extra * 100) + '%'; if (isAuto()) snd.event({ type: 'road', grade: ui.extra * 0.18 }); };
 $('elec').onclick = () => start('electric');
 $('kick').onclick = () => start('kick');
 $('kill').onclick = () => { snd.playStop(); ui.running = false; };
@@ -161,6 +184,8 @@ function restartAfterChange() { snd.setState({ w: 0 }); ui.running = false; }
 // road load: bike + rider 200 kg, rear wheel r 0.33 m; gear → reflected inertia and load torque at the crank
 function roadLoad(w) {
   const e = snd.engine; if (!e || ui.gear === 0) return { T: 0, J: 0, clutch: 1, v: 0 };
+  // two-speed centrifugal automatic: the engine model drives its own rolling road through both clutches (twostroke.js)
+  if (isAuto()) return { T: 0, J: 0, clutch: 1, v: (snd.vis.frame[56] || 0) / 3.6 };
   const fd = e.finalDrive, prim = +e.primaryRatio || 2.2, fin = (typeof fd === 'number' ? fd : fd && fd.front ? fd.rear / fd.front : 0) || 3.0, gr = (e.ratios && e.ratios[ui.gear - 1]) || 1;
   const R = prim * gr * fin, rw = 0.33, m = 200;
   const v = Math.max(0, w) * rw / R;
@@ -333,13 +358,13 @@ function drawCrank(g, vs) {
   const X = (d) => L + (d / 720) * (R - L);
   const cyc = vs.cycle, have = vs.cycleN > 0;
   // strokes
-  const names = ['power', 'exhaust', 'intake', 'compression'];
+  const names = g.twoStroke ? ['expansion · blowdown', 'scavenge · compression', 'expansion · blowdown', 'scavenge · compression'] : ['power', 'exhaust', 'intake', 'compression'];
   for (let i = 0; i < 4; i++) {
     x.fillStyle = i % 2 ? '#14181e' : '#171b22'; x.fillRect(X(i * 180), T, X(180) - X(0), Bm - T);
     x.fillStyle = '#a3aab4'; x.font = '600 10px system-ui'; x.textAlign = 'center'; x.fillText(names[i].toUpperCase(), X(i * 180 + 90), Bm + 14); x.font = '10px system-ui';
   }
   x.textAlign = 'center';
-  for (const d of [0, 180, 360, 540, 720]) { x.fillStyle = '#2b313a'; x.fillRect(X(d), T, 1, Bm - T); x.fillStyle = '#6b727d'; x.fillText(d === 0 || d === 720 ? 'TDC firing' : d === 360 ? 'TDC overlap' : 'BDC', clamp(X(d), L + 24, R - 20), Bm + 14); }
+  for (const d of [0, 180, 360, 540, 720]) { x.fillStyle = '#2b313a'; x.fillRect(X(d), T, 1, Bm - T); x.fillStyle = '#6b727d'; x.fillText(d === 0 || d === 720 || (d === 360 && g.twoStroke) ? 'TDC firing' : d === 360 ? 'TDC overlap' : 'BDC', clamp(X(d), L + 24, R - 20), Bm + 14); }
   // valve lift curves
   let maxL = 1e-9; for (let d = 0; d < 720; d++) maxL = Math.max(maxL, g.liftIn[d], g.liftEx[d]);
   const lift = (arr, colr) => {
@@ -458,14 +483,15 @@ function drawSpec() {
   for (let db = -20; db >= dbBot; db -= 20) { const y = Y(db); x.beginPath(); x.moveTo(L, y); x.lineTo(R, y); x.stroke(); x.textAlign = 'right'; x.fillText(String(db), L - 4, y + 3); }
   // firing harmonics
   // cycle orders k·rpm/120; on a multi-cylinder engine the mean firing order (k = N) is drawn brighter
-  const ff = (S.rpm || 0) / 120, nC = (snd.geometry && snd.geometry.cylinders) || 1;
+  // two-strokes fire every revolution: 2 firings per 720° cycle (geometry.firingsPer720, twostroke.js)
+  const ff = (S.rpm || 0) / 120, nC = (snd.geometry && (snd.geometry.firingsPer720 || snd.geometry.cylinders)) || 1;
   if (ff > 2) {
     for (let k = 1; k <= 24 * nC; k++) {
       const f = ff * k; if (f > f1) break;
       x.fillStyle = k % nC ? 'rgba(255,106,43,0.10)' : 'rgba(255,106,43,0.25)'; x.fillRect(X(f) - 0.5, T, 1, Bm - T);
     }
     x.fillStyle = COL.acc; x.textAlign = 'left';
-    x.fillText(nC > 1 ? `cycle ${ff.toFixed(1)} Hz × k (firing order k = ${nC}m)` : `firing ${ff.toFixed(1)} Hz × k`, L + 6, Bm - 6);
+    x.fillText(snd.geometry && snd.geometry.twoStroke ? `two-stroke: firing ${(ff * 2).toFixed(1)} Hz (cycle order k = 2m; odd k = 4-stroking)` : nC > 1 ? `cycle ${ff.toFixed(1)} Hz × k (firing order k = ${nC}m)` : `firing ${ff.toFixed(1)} Hz × k`, L + 6, Bm - 6);
   }
   // curve (max-hold per pixel column)
   const df = fs / NFFT;
@@ -574,7 +600,7 @@ function readouts(vs) {
   $('r-rpm').textContent = Math.round(rpm).toString();
   const g = snd.geometry || {}, nC = g.cylinders || 1;
   if ($('quality').value !== snd.quality) $('quality').value = snd.quality; // follows automatic tier steps (index.js _autoQuality)
-  $('r-f0').textContent = (rpm / 120 * nC).toFixed(1); // mean firing frequency (uneven 270° twin: the average)
+  $('r-f0').textContent = (rpm / 120 * (g.firingsPer720 || nC)).toFixed(1); // mean firing frequency (uneven 270° twin: the average; 2T: rpm/60)
   const st = vs.stats || {};
   kvEl.innerHTML = [
     ['IMEP', (cyc[2] / 1e5).toFixed(2) + ' bar'], ['torque', (st.torque || 0).toFixed(1) + ' Nm'],
@@ -586,6 +612,10 @@ function readouts(vs) {
       ['IMEP / cyl', Array.from({ length: nC }, (_, i) => ((f[54 + i] || 0) / 1e5).toFixed(1)).join(' ') + ' bar']] : []),
   ].map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join('');
   $('p-db').textContent = `${(f[24] || 0).toFixed(0)} dB(A) @ listener`;
+  if (isAuto()) {
+    const st = (T, s, cap) => (cap < 0.05 ? '·' : Math.abs(s) < 60 ? '■' : '~') + ' ' + T.toFixed(1) + ' Nm';
+    $('o-auto').textContent = ui.gear ? `D: ${(f[56] || 0).toFixed(1)} km/h · clutch 1 ${st(f[57] || 0, f[59] || 0, f[61] || 0)} · clutch 2 ${st(f[58] || 0, f[60] || 0, f[62] || 0)}` : 'on the stand (gear ≥ 1 = D, rolling road)';
+  }
   const cpu = vs.cpu && vs.cpu.mean ? vs.cpu.mean : null;
   $('p-cpu').textContent = cpu != null ? `CPU ${(cpu * 100).toFixed(1)} % of block` : 'CPU —';
   $('p-mode').textContent = vs.mode === 'worklet' ? 'AudioWorklet' : vs.mode === 'script' ? 'ScriptProcessor' : 'preview (silent)';
@@ -600,7 +630,7 @@ function pushControls() {
   const rl = roadLoad(w);
   // auto-clutch: slip below 1.25 × idle with the throttle closed so the engine does not stall in gear
   const idle = snd.engine ? snd.engine.idle : 1300;
-  const want = ui.gear === 0 ? 1 : thr > 0.08 || lastRpm > idle * 1.25 ? 1 : 0;
+  const want = ui.gear === 0 || isAuto() ? 1 : thr > 0.08 || lastRpm > idle * 1.25 ? 1 : 0;
   ui.clutch += (want - ui.clutch) * 0.15;
   ctl.throttle = thr; ctl.gear = ui.gear; ctl.clutch = ui.gear ? ui.clutch : 1; ctl.loadTorque = rl.T; ctl.extraInertia = rl.J; ctl.speed = rl.v;
   ctl.rpm = lastRpm; ctl.running = true;

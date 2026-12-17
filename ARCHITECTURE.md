@@ -152,6 +152,12 @@ worklet, `index.js` (main-thread shadow / fallback models) and `tools/engine-lab
   select): `high` all cylinders physical; `low` ⌈N/2⌉ physical (N ≤ 2: all); `verylow` one physical cylinder. Cloned
   cylinders replay their master's port flows / p / T from 0.5° crank-angle tables with a per-cycle gain
   (static VE trim + CCV), so firing combs and the exhaust network stay exact; only the cylinder ODE is saved.
+  For N ≥ 3 the `verylow` cylinder is the second in firing order (an inline-4's inner one; cloning an outer cylinder
+  overstated the idle k12/k16 by 5 dB, MC5).
+- **N ≥ 3 fast path** (`MultiEngine.fast`, the inline-4's CPU budget): analytic-slope port Newtons with a 1 ppm early
+  exit (`mcOflD`), Woschni every 8 samples, table sine in the slap term. Not bit-identical to the exact path, so the
+  singles and twins never take it. Exact for every N: inlined event crossings, event-only modal banks (clutch / lever /
+  thump) skipped while exactly silent.
 - **Network spec** (`exhaust.graph` / `intake.graph`, built by `networks.js` `GraphBuilder`; old `{paths}` configs are
   converted by `pathsToNet` / `intakeToNet` and run the same arithmetic as `Chain`):
   ```js
@@ -176,6 +182,33 @@ worklet, `index.js` (main-thread shadow / fallback models) and `tools/engine-lab
   `node tools/engine-lab-orders.mjs fz6 --rpm 1300` (cycle orders, odd/even, non-firing/firing; `--ideal --net symmetric
   --src exhaust` for the ideal comb); tests MC0–MC6 + B1 multi-cylinder cases in `tools/engine-lab-test.mjs`.
 
+#### Two-stroke engines (`src/audio/physical/twostroke.js`, `networks-2t.js`)
+Design: `research/tomos/sounds/TWO-STROKE-DESIGN.md`. An engine def with `type:'2T'` (or `cycle:2`) makes
+`createEngine` return `TwoStrokeEngine extends PhysicalEngine`: one 360° cycle (0.25° tables), three control volumes
+(cylinder · crankcase pump V_cc = V_cc0 − A_p·x · pipes), piston-port areas from the factory port map
+(`ports.ex/tr/in {dur, width, height, cd}`, timing height h = S − x(180 − dur/2)), reed petal ODE in series with the
+piston window / piston-port skirt / rotary disc, implicit transfer orifice + duct lag, purity scavenging
+(`scav {ns, sc}`, short circuit → afterfire HC), burned fraction → 2T misfire rule (`misfire {xr0, kr, …}`) so
+part-load 4-stroking emerges, magneto (mm BTDC) or CDI curve, Livengood-Wu knock + cavity mode, sub-steps ×2/×3
+above 9000 / 14,000 rpm, torque = (imep − pmep − fmep)·Vd/2π. Exhaust and intake run on `Net` graphs: stock baffled
+silencers and expansion chambers compiled from geometric PARTS (`compileParts`: 25 mm staircase cones with lossless
+steps + junction `coneK` diffuser loss; `chamberFromRules` from the TF-EXP rules; `tunedLength`), per-spec `tDecay`
+(T(x) decay length), `shock`, `shell.modes` (sheet ring). Bikes: `LAB_ENGINES` `tomos_a35`, `tomos_apn6`,
+`tomos_d7`. `describe()` gives two revolutions (720°) with `twoStroke:true, firingsPer720:2`. Tests: T2 in
+`tools/engine-lab-test.mjs` (+ B1/B4 cases); renders `node tools/engine-lab-render.mjs --bikes tomos_a35,tomos_d7`.
+
+Kits and options (voice-tomos): `kits-2t.js` `twoStrokeKits(bike)` → `{cyl, carb, restrict}` lists,
+`applyTwoStrokeKit(engineDef, {cyl, carb, restrict})` (bore / ports / CR at the kept crankcase volume V_cc0, carb
+bore, factory speed version incl. intake / exhaust restrictor orifices and sprockets), `parseKit(bike, 'airsal65+sha1616+r25')`,
+`kitLabel(engine)`. `compileConfig(bike, specs, {…, kit})`; live: `snd.kit = {…}` before `setBike`, or `snd.setKit(kit)`
+(rebuilds the engine), `snd.kitOptions(bike)`. Tomos dealer pipes (Tecno Bullet / Cigar, Biturbo, LeoVince SiTo,
+Homoet P4 / 4P, 15SLC, APN protikonus) are `OPTIONS` in `networks-2t.js` built by `chamberFromRules({…, Lt})`;
+`STOCK_GEO` exports the stock pipe geometry. Automatic (`drive.type:'auto2'`, A35): `TwoStrokeEngine` runs two
+centrifugal clutches (clutch 1 on the crank with a freewheel, clutch 2 on the countershaft) plus the vehicle ODE in
+free mode when gear > 0; `event({type:'road', grade, brake})`; frame slots 56–62 = km/h, T1, T2, slip1, slip2, cap1,
+cap2. Render scenarios `sweep` (WOT dyno sweep, "coming on the pipe") and `roll` (rolling road: auto2 through both
+clutches, manual through the gearbox); CLI `--kit`.
+
 ### App sound: `SoundHub` (`src/ui/sound-hub.js`) = `window.__app.sound`
 The app never talks to an engine-sound class directly. `SoundHub` implements the `EngineSound` contract and runs
 **PhysicalEngineSound** by default, falling back to the classic **EngineSound** automatically (no AudioWorklet /
@@ -190,6 +223,15 @@ locked to the audio clock; `crankOffsetFor(engineParams)` maps the model's firin
 convention), `controls` (last update, for tests), `stats`. `update()` also takes `throttleEff` (throttle after the
 shift cut / traction control — what the cylinder gets). Exhaust changes are broadcast as
 `window` `'tg:sound'` events `{type:'exhaust'|'intake'|'listener'|'engine'|'ab', …}`. shot=1 never creates an AudioContext.
+Ride layers (30 Hz from the full SoundFrame: `wheelspin`, `skid`, `lean`, `tyreSlip`, `waterDepth`, `scrape` besides
+speed / surface / airborne) add wheelspin roost, skid / cornering / braking scrub, asphalt squeal, splash and prop scrape,
+calibrated 8–25 dB under the engine (`node tools/ride-sound.mjs --scen cal --layersOnly 1`); `sfx('land')` also plays
+a landing-body one-shot (`renderLandThud`). Output: per-listener trim (`LISTENER_TRIM_DB`, helmet −3 dB) → safety
+compressor → soft clipper; a camera cut (spatial delay jump > 20 ms) is bridged by a 20 ms dip instead of a delay sweep.
+Configurator exhaust knobs are remembered per bike + exhaust (`tg.exhaustKnobs`). Ride captures: `tools/ride-sound.mjs`
+(offline through the real hub, new vs pre-overhaul `build/oldsrc`), `tools/ride-sound-live.mjs` (real-time app, output
+recorded after the clipper). Pad rumble: `src/sim/feel-haptics.js` `RideHaptics` (engine heartbeat, shifts, limiter,
+landings, hits; `settings.rumble` 0..1), Node test `tools/feel-sound-test.mjs`.
 
 ## Ride mode (`src/sim/ride.js`)
 ```js

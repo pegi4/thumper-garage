@@ -35,8 +35,24 @@ best_ff=None; bsc=-1e9
 for ff in np.arange(ffmin,ffmax,0.02):
     K=int(min(8,3000/ff)); s=sum(math.log(amp(k*ff,0.015*ff*k**0.5)+1e-9) for k in range(1,K+1))/K
     if s>bsc: bsc=s; best_ff=ff
-# refine: centroid of the 1st firing harmonic peak
-ff=best_ff
+# refine (fz6-fix 2026-12-17). The coarse score is FLAT over ff' within about ±0.015/sqrt(k) of the true ff (every
+# window still holds its peak), and the strict '>' kept the LOWEST ff of that plateau: a systematic −0.5 % bias. On a
+# steady-rpm render the cycle lines are narrower than the ±0.03·fc reading window from k ≈ 8 up, so they were read off
+# the line (k9–16 came out 20–40 dB low on the FZ6 model at 4966 rpm). Fix: least-squares fit f_k = k·ff to the actual
+# peak frequencies of the firing harmonics found by the coarse search (amplitude-weighted, parabolic peak interpolation).
+def peakf(fr,tol):
+    m=np.where((f>fr-tol)&(f<fr+tol))[0]
+    if len(m)<3: return fr,0.0
+    i=m[np.argmax(X[m])]
+    if 0<i<len(X)-1:
+        a,b,c=math.log(X[i-1]+1e-30),math.log(X[i]+1e-30),math.log(X[i+1]+1e-30); d=a-2*b+c
+        dx=0.5*(a-c)/d if d<0 else 0.0
+    else: dx=0.0
+    return f[i]+dx*(f[1]-f[0]),X[i]
+K0=int(min(8,3000/best_ff)); num=0.0; den=0.0
+for k in range(1,K0+1):
+    fk,ak=peakf(k*best_ff,0.015*best_ff*k**0.5); w=ak*ak*k*k; num+=w*fk/k; den+=w
+ff=num/den if den>0 else best_ff
 fc=ff/nf; K=4*nf
 h=[amp(k*fc,0.03*fc) for k in range(1,K+1)]
 fl=[floor(k*fc,0.5*fc) for k in range(1,K+1)]

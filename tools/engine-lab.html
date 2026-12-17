@@ -80,6 +80,9 @@
   <aside>
     <h2>Machine</h2>
     <div class="row"><label for="bike">Bike</label><select id="bike"></select></div>
+    <div class="row knob" id="k-cyl"><label for="kitCyl">Cylinder</label><select id="kitCyl" title="Two-stroke cylinder kit (src/audio/physical/kits-2t.js; aftermarket port maps are EST)"></select></div>
+    <div class="row knob" id="k-carb"><label for="kitCarb">Carb</label><select id="kitCarb" title="Carburettor (throttle bore)"></select></div>
+    <div class="row knob" id="k-restrict"><label for="kitRestrict">Version</label><select id="kitRestrict" title="Factory speed version (A35: 50 / 40 km/h port maps; NL 25 km/h snor with restrictors and 26/33 sprockets)"></select></div>
     <div class="row"><label for="exA">Exhaust A</label><select id="exA"></select></div>
     <div class="ab"><select id="exB" title="Exhaust B for the A/B compare"></select><button id="abBtn" title="Instant A/B toggle (key B)">A / B</button></div>
     <div class="row knob" id="k-discs"><label>Discs</label><input type="range" id="discs" min="1" max="20" step="1" value="8"><output id="o-discs">8</output></div>
@@ -97,6 +100,7 @@
     <button id="hold" style="width:100%">Hold to rev <kbd>Space</kbd></button>
     <div class="row"><label>Snap to</label><input type="range" id="snap" min="0.1" max="1" step="0.05" value="1"><output id="o-snap">100%</output></div>
     <div class="row"><label>Gear</label><input type="range" id="gear" min="0" max="5" step="1" value="0"><output id="o-gear">N</output></div>
+    <div class="row knob" id="k-auto"><span class="u" id="o-auto" title="Two-speed centrifugal automatic on a rolling road (gear ≥ 1 = D): road speed, clutch 1 / 2 torque at the crank (· = open, ~ = slipping, ■ = locked)">D: 0 km/h</span></div>
     <div class="row"><label>Extra load</label><input type="range" id="load" min="0" max="1" step="0.01" value="0"><output id="o-load">0%</output></div>
 
     <h2>View</h2>

@@ -44,7 +44,15 @@ export const FZ6_GEOM = {
   catPipe: 0.85, cID: 46, catFace: 80,   // collector + rising catalyst pipe 5VX-14740-00: 50 OD ±5 × 1.0 ±0.2 m; Ø80 × 80 mm (EST)
   box1: 3.0e-3, box2: 3.6e-3,           // underseat shell 5VX-14710-00: 330 × 250 × 150 mm, 6–8 L → 2 sub-volumes (EST)
   stubD: 32, stubL: 0.12,               // two outlet stubs (fiche ref 11 + Commons photo) Ø32 × 0.12 (EST)
-  tubeD: 38, tubeL: 0.14,              // internal box-1 → box-2 tube (EST)
+  tubeD: 38, tubeL: 0.14,              // internal box-1 → box-2 tube (EST; used only by the lumped variant, boxL1 = 0)
+  // distributed shell chambers: the 330 mm shell split into two chambers of 0.14 + 0.16 m (Ø165 / Ø169 equivalent at
+  // box1 / box2) separated by a perforated baffle = one Ø60 orifice (Cd 0.75, 20 mm; EST, CAL fz6-fix: stock k4 leads
+  // to the redline, Lextek / LeoVince / decat louder than stock, R6 cruise 6429 non-firing in band). boxL1 = 0 → the
+  // old lumped two-volume box (ideal 24 dB/oct low-pass).
+  boxL1: 0.14, boxL2: 0.16, baffleD: 60, baffleL: 0.02,
+  // CPU (fz6-fix): the catalyst's 30 mm entry / exit cones are folded into the riser and the monolith faces (same
+  // lengths, abrupt Ø46 → Ø80 steps; differs from the 4-segment catalyst() only above ≈ 2 kHz). false → catalyst().
+  catMerge: true,
 };
 
 /** dB-killer insert at a can outlet: a perforated restrictor tube = non-linear orifice (Cd 0.8) of ~half the tip area */
@@ -115,9 +123,34 @@ function fz6(eng, can, o = {}, P = FZ6_GEOM) {
     G.branch(coll, out, [{ L: 0.5, d: 46, role: 'collector' }]);
     return G.note('straight: collector into open air (virtual physics reference)');
   }
-  const cat = o.decat ? [{ L: 0.12, d: P.cID, role: 'link' }] : catalyst(P.catFace, 0.08, P.cID);
-  const riser = [{ L: P.catPipe * 0.45, d: P.cID, role: 'link' }, ...cat, { L: P.catPipe * 0.45, d: P.cID, role: 'link' }];
+  let riser;
+  if (!o.decat && P.catMerge) {
+    const c4 = catalyst(P.catFace, 0.08, P.cID), cone = c4[0].L / 2;
+    riser = [{ L: P.catPipe * 0.45 + cone, d: P.cID, role: 'link' },
+      { ...c4[1], L: c4[1].L + cone }, { ...c4[2], L: c4[2].L + cone },
+      { L: P.catPipe * 0.45 + cone, d: P.cID, role: 'link' }];
+  } else {
+    const cat = o.decat ? [{ L: 0.12, d: P.cID, role: 'link' }] : catalyst(P.catFace, 0.08, P.cID);
+    riser = [{ L: P.catPipe * 0.45, d: P.cID, role: 'link' }, ...cat, { L: P.catPipe * 0.45, d: P.cID, role: 'link' }];
+  }
   G.note(o.decat ? 'catalyst element removed from the rising pipe' : `rising catalyst pipe Ø${P.cID} ID × ${P.catPipe} m with a Ø${P.catFace} × 80 mm monolith (EST)`);
+  if (can.stock && P.boxL1) {
+    // DISTRIBUTED shell chambers (same volumes as the lumped nodes): a chamber of length L and the box's volume, so the
+    // silencer keeps its expansion-chamber pass bands (kL = nπ) and a bounded transmission loss (≈ 20·log10(m/2) per
+    // chamber, m = area ratio). Lumped volume nodes are ideal 12 dB/oct low-passes with no box modes: the stock
+    // insertion loss grew from 14 dB at 4500 to 34–40 dB at 8–12k and the FZ6 got QUIETER towards the redline
+    // (fz6-fix 2026-12-17).
+    const chD = (V, L) => Math.sqrt(4 * V / (Math.PI * L)) / 1e-3;
+    const v2 = G.node('kl', { Kc: 0.3, Kd: 0.6 });
+    G.branch(coll, v2, [...riser,
+      { L: P.boxL1, d: chD(P.box1, P.boxL1), role: 'chamber' },
+      ...(P.baffleD ? [] : [{ L: P.tubeL, d: P.tubeD, role: 'tube' }]),
+      { L: P.boxL2, d: chD(P.box2, P.boxL2), role: 'chamber', j: P.baffleD ? { type: 'orifice', d: P.baffleD, cd: 0.75, L: P.baffleL || 0.02 } : { type: 'kl' } }]);
+    const oA = G.outlet(P.stubD, 0), oB = G.outlet(P.stubD, 1);
+    G.branch(v2, oA, [{ L: P.stubL, d: P.stubD, role: 'tail' }]);
+    G.branch(v2, oB, [{ L: P.stubL + 0.01, d: P.stubD, role: 'tail' }]);
+    return G.note(`underseat shell: 2 distributed chambers ${(P.box1 * 1e3).toFixed(1)} L × ${P.boxL1} m + ${(P.box2 * 1e3).toFixed(1)} L × ${P.boxL2} m ${P.baffleD ? `behind a perforated baffle (Ø${P.baffleD} orifice eq.)` : `linked by a Ø${P.tubeD} × ${P.tubeL} m tube`}, 2 outlet stubs Ø${P.stubD} × ${P.stubL} m (EST)`);
+  }
   if (can.stock) {
     const v1 = G.node('volume', { V: P.box1 }), v2 = G.node('volume', { V: P.box2 });
     G.branch(coll, v1, riser);
@@ -143,7 +176,11 @@ function fz6(eng, can, o = {}, P = FZ6_GEOM) {
 
 // ── catalogue rows (EXHAUSTS.md fields) + the graph each one builds ─────────────────────────────────────────────
 // sim.dB = the research files' expected level vs stock (maker / owner statements); used only by the loudness check.
-const SC = (Lc, Dc, core, out, kill, extra = []) => () => [...straightCan(Lc, Dc, core, out), ...(kill ? [killer(out)] : []), ...extra];
+// FZ6 cans (SC is used by the FZ6 rows only): straightCan's 40 mm unperforated core lead is folded into the first
+// perforated core segment (same core Ø, so the junction between them was transparent; one segment less per can for the
+// inline-4's CPU budget, fz6-fix 2026-12-17).
+const fz6Can = (Lc, Dc, core, out) => { const c = straightCan(Lc, Dc, core, out); return [{ ...c[1], L: c[1].L + c[0].L }, ...c.slice(2)]; };
+const SC = (Lc, Dc, core, out, kill, extra = []) => () => [...fz6Can(Lc, Dc, core, out), ...(kill ? [killer(out)] : []), ...extra];
 
 const F900_OPTIONS = [
   { v: 'stock', brand: 'OEM', model: 'BMW 18 51 8 394 361 manifold (pre-silencer + 3-way cat) + rear muffler 18 51 8 565 022', type: 'stock', status: 'oem', confidence: 'medium (fiche + photo; internals EST)', weightKg: 6.8, dB: { value: 92, method: 'stationary ECE R41 (secondary database, unverified)' },
@@ -266,7 +303,7 @@ export function buildMultiNetwork(eng, optionId, knobs = {}) {
 // node) → filter element → snorkel(s) → mouth(s). Airbox volumes and snorkels are not published (EST ±).
 export const INTAKE_GEOM = {
   f900xr: { portL: 0.173, tbL: 0.10, trumpetL: 0.106, V: 8.2, filterOpen: 0.5, snorkD: 60, snorkL: 0.16, mouths: 2 }, // 2 × 48 TB, manifolds 11 00 8 569 335, 2 snorkels 13 71 8 558 947/948
-  fz6: { portL: 0.212, tbL: 0.08, trumpetL: 0.03, V: 9, boxL: 0.30, filterOpen: 0.5, snorkD: 60, snorkL: 0.15, mouths: 1 },     // 4 × 36 (2 × Mikuni 36EIDW), down-draft box; boxL: distributed box, length EST ±0.06 (review 2026-12-17)
+  fz6: { portL: 0.212, tbL: 0.08, trumpetL: 0.03, V: 9, boxL: 0.30, filterOpen: 0.5, snorkD: 60, snorkL: 0.15, mouths: 1, mergeTB: true },     // 4 × 36 (2 × Mikuni 36EIDW), down-draft box; boxL: distributed box, length EST ±0.06 (review 2026-12-17); mergeTB: port + throttle body as one segment (CPU, fz6-fix)
 };
 const INTAKE_OPTIONS = {
   f900xr: [{ v: 'stock', name: 'Stock airbox 13 71 8 404 341, panel element 13 72 8 561 572, 2 snorkels', honk: 1, hiss: 1, open: 0 }],
@@ -293,9 +330,13 @@ export function buildMultiIntake(eng, intakeId, P = INTAKE_GEOM[eng.id]) {
   } else box = boxOut = G.node('volume', { V: P.V * 1e-3, Kin: 0.6, Kout: 0.3 });
   for (let i = 0; i < N; i++) {
     const d = bores[Math.min(i, bores.length - 1)];
+    // mergeTB: head port (d − 4) + throttle body (d) as ONE segment of the same length and volume (the 4 mm step reflects
+    // |R| ≈ 0.12; 4 segments less for the inline-4's CPU budget)
+    const run = P.mergeTB
+      ? [{ L: P.portL + P.tbL, d: Math.sqrt(((d - 4) ** 2 * P.portL + d * d * P.tbL) / (P.portL + P.tbL)), role: 'runner' }]
+      : [{ L: P.portL, d: d - 4, role: 'runner' }, { L: P.tbL, d, role: 'runner', j: { type: 'kl' } }];
     G.branch(G.port(i), box, [
-      { L: P.portL, d: d - 4, role: 'runner' },
-      { L: P.tbL, d, role: 'runner', j: { type: 'kl' } },
+      ...run,
       { L: P.trumpetL, d: d + 8, role: 'boot', j: { type: 'orifice', d, cd: 0.85, L: 0.02, throttle: true } },
     ]);
   }

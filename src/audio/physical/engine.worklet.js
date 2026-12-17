@@ -14,7 +14,8 @@
 //                       { type:'state', patch } (test hook: set model fields, e.g. { w: 130 })  { type:'dispose' }
 //                       { type:'quality', q:'high'|'low'|'verylow' } (multi-cylinder engines: phase-cloned tiers)
 // Engine class: createEngine() (multicyl.js) — single-cylinder configs run the untouched PhysicalEngine, multi-cylinder
-// or graph-network configs run MultiEngine; a config / exhaust / intake that needs the other class rebuilds the engine.
+// or graph-network configs run MultiEngine, two-stroke configs (type '2T') TwoStrokeEngine (twostroke.js); a config /
+// exhaust / intake that needs another class rebuilds the engine.
 // Messages out (port):  { type:'frame', buf:Float64Array }  { type:'cycle', buf:Float32Array }  { type:'strobe', buf }
 //                       { type:'stats', stats, cpu }  (2 Hz)   { type:'ready' }
 // ─────────────────────────────────────────────────────────────────────────────

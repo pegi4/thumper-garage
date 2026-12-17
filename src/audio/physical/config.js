@@ -2,9 +2,12 @@
 // from a bike id. Shared by index.js (browser), tools/engine-lab-render.mjs and tools/engine-lab-test.mjs.
 import { engineFor } from './bikes.js';
 import { buildExhaust, buildIntake, exhaustOptions, intakeOptions } from '../exhausts.js';
+import { applyTwoStrokeKit } from './kits-2t.js';
 
-export function compileConfig(bikeId, specs, { exhaust, intake, knobs, listener } = {}) {
-  const engine = engineFor(bikeId, specs);
+// kit (two-strokes only, kits-2t.js): { cyl, carb, restrict } option ids — applied to the engine def BEFORE the exhaust and
+// intake networks are built (a kit cylinder changes the bore / ports; a restricted version adds restrictors). Absent → stock.
+export function compileConfig(bikeId, specs, { exhaust, intake, knobs, listener, kit } = {}) {
+  const engine = kit ? applyTwoStrokeKit(engineFor(bikeId, specs), kit) : engineFor(bikeId, specs);
   const exId = exhaust || `${engine.id}-stock`;
   const ex = buildExhaust(engine, exId, knobs || {});
   const ins = intakeOptions(engine.id);

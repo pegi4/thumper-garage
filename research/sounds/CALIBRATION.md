@@ -862,3 +862,221 @@ from the ones below are superseded.
   brighter.
 - There is no high-rpm recording proxy for the FZ6.
 - F 900 verylow is not cheaper than high.
+
+## 12. FZ6 fix: high-rpm balance, CPU, idle details (fz6-fix, 2026-12-17)
+
+Outputs under `build/fz6-fix/` (scratch tools in `build/fz6-fix/scratch/`). The five app singles, the 20 audio-test
+app WAVs and every F 900 / SX 125 / SM 610 Engine Lab render are byte-identical to before (see Checks).
+
+**1. Why the FZ6 was mechanical above 8k and k4 was missing.** Two causes, both measured:
+- **The stock silencer was an ideal low-pass.** The underseat shell was two lumped volume nodes (3.0 + 3.6 L) joined
+  by a tube: two compliances in series, a 24 dB/oct low-pass with no box modes. Linear insertion loss vs the straight
+  pipe (`scratch/tf.mjs`, dB):
+
+  | Hz | 140 | 200 | 280 | 400 | 560 | 800 | 1120 | 1600 | 2240 | 3200 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | lumped (before) | −1 | +12 | 0 | −43 | −57 | −55 | −64 | −53 | −59 | −76 |
+  | distributed + baffle (now) | −1 | −3 | −10 | −21 | −19 | −28 | −34 | −12 | −23 | −34 |
+  | LeoVince twin (reference) | −1 | +3 | −9 | −19 | −26 | −25 | −22 | −24 | −37 | −48 |
+
+  k4 is 300–470 Hz at 9–14k, exactly where the lumped box removed 43–57 dB: the exhaust got quieter towards the
+  redline (exRad 98.8 dB at 4500 → 80.2 at 12 000) while the straight pipe rose 112.6 → 119.9. The shell is now two
+  DISTRIBUTED chambers, same volumes (0.14 m Ø165 + 0.16 m Ø169 eq.: the 330 mm shell), separated by a perforated
+  baffle modelled as one Ø60 orifice (Cd 0.75). `FZ6_GEOM.boxL1/boxL2/baffleD/baffleL`, EST; `boxL1 = 0` restores the
+  lumped box. Distributed chambers alone helped only above 1 kHz; the baffle (one effective expansion stage) is what
+  gives the −15…−25 dB at 400–800 Hz that keeps the slip-ons louder than stock.
+- **The per-cylinder mechanical excitation was still too high.** With `noiseBoreRef` (§11) the block roughness was
+  114 dB @ 1 m at 12k and grows ≈ 56·log N; its energy is the 1–2 kHz pressure-trace harmonics, so no LP / HP corner
+  change helps. The R6 / ZX-6R idle 2–4 kHz tilt pointed to −4…−9 dB. New opt-in `cal.mechGain` (× mechK, absent = 1);
+  FZ6 0.25 (0.35 gave gas − mech −1.5 dB at 12k). Per-cylinder variation was checked and is not a cause: the cruise
+  non-firing level does not move with the trims (×1 / ×0.5 / ×0 → −8.0 / −7.9 / −7.8 dB at 4471).
+- Also fixed: the shell layer was silent on the FZ6 (it reads the outlet branch's second-last segment and the FZ6
+  stubs have one segment); it now reads the chamber branch.
+
+Rear listener, WOT, gas − mechanical dB(A) (`scratch/diag.mjs`):
+
+| rpm | 1300 | 4500 | 8000 | 10 000 | 12 000 | 14 000 |
+|---|---|---|---|---|---|---|
+| stock, before (§11) | | +5.3 | −8 | −13…−17 | | |
+| stock, now | +11.5 | +16.3 | +5.9 | +2.6 | +0.6 | +2.6 |
+| LeoVince twin, now | +16.3 | +16.3 | +6.4 | +7.6 | +5.9 | +4.2 |
+| slip-on archetype, now | – | – | +9.1 | +9.1 | +10.2 | +8.3 |
+
+Orders at the rear listener, 2 s WOT holds (`build/fz6-fix/ab/fz6_stock_hold_rear_*.wav`), k4 re strongest order:
+before −11 / −18 / −9 dB at 10 / 12 / 14k (k8–k16 on top), now 0 / 0 / 0 (k4 leads; k8 −6…−14). At 8000 k8 still leads
+k4 by 9 dB (stock; LeoVince 4 dB): a header / collector response near 270 Hz that is in the gas-only signal too. At
+idle the k16 line (16 valve events per cycle) led before; now k4 leads (k8 −6, k12 −8, k16 −11; R6 recording −22 /
+−15 / −19).
+
+**2. Analyser bias (orders_multicyl.py).** The coarse fundamental score is flat over a plateau and the strict '>' kept
+its lowest ff (−0.5 %). On steady renders the cycle lines from k ≈ 8 up are narrower than the reading window, so they
+were read off the line: model R6 cruise 4966 k12 −50.9 dB → −16.6 with the fix (least-squares ff from the interpolated
+firing-harmonic peaks). Recordings barely move (4966 non-firing −10.7 → −9.5, 4471 −12.3 → −12.1). §10–§11 cruise
+numbers of the MODEL are superseded; the "k9–16 at −60…−78" of §10 open problem 1 was mostly this bias.
+
+**3. New high-rpm proxy.** "R6 cruise 6429" (R6 ride, steady 6th gear, k4 SNR 29 dB): the highest steady-rpm stock
+inline-4 segment in the free recordings. The "430 Hz dominant line" stretches of the R6 scan are k8 at 6400–7100 rpm,
+not k4 at 13k (k1/k3/k5 of the 6.5k cycle are present).
+
+**4. Calibration, final** (`build/fz6-fix/cal-final/report.json`, fixed analyser):
+
+| Proxy | Model | Recording | Target | |
+|---|---|---|---|---|
+| R6 idle 1586 | −19.7 | −18.3 | −24…−13 | ok |
+| R6 idle 1514 | −19.2 | −16.6 | −24…−13 | ok |
+| ZX-6R idle 1144 | −2.8 | −14.5 | −24…−13 | off (below the FZ6 idle) |
+| R6 cruise 4471 | −7.2 | −12.1 | −12.5…−10.5 | off |
+| R6 cruise 4966 | −8.4 | −9.5 | −12.5…−10.5 | off (recording itself now −9.5) |
+| R6 cruise 6429 (new) | −8.0 | −14.3 | −16…−9 | just off |
+| Lextek slip-on 1306 | −4.7 | −3.1 | −6.5…−2.5 | ok |
+| Bandit LeoVince 1404 | −16.9 | −19.4 | −20…−11 | ok |
+
+The Lextek value is chaotic: seeds 11–14 give −9.6 / −10.4 / −2.5 / −16.9 dB (Goertzel, `scratch/nfseeds.mjs`), with
+or without the CPU segment merges below; read it as "within the seed spread". M7 WOT torque: 55.5 / 63.1 Nm at 10 000
+(88 %), 48.7 / 57.3 at 12 000 (85 %), 66.3 kW at 13 500 (§10: 55.1 / 47.9 Nm).
+
+**5. Loudness M9** (stationary 6000 rpm, 'exhaust' listener, dB(A) re stock 95.8; and free idle, quick M9):
+
+| Option | 6000 (in / out) | Expected | Idle (in / out) | Before (6000 / idle) |
+|---|---|---|---|---|
+| LeoVince LV One twin | +3.4 / +6.3 | +4 / +8 | +1.6 / +4.1 | |
+| Two Brothers M-2 | +4.6 / +7.3 | +8 / +12 | – / +6.5 | |
+| GPR Ghost | +2.7 / +5.5 | +4 / +8 | +0.9 | |
+| GPR M3 Poppy | +4.8 / +7.3 | +6 / +10 | | |
+| Scorpion Factory | +3.0 | +3 | +1.2 | |
+| LeoVince full | +7.7 | +7 | | |
+| Akrapovič-style (virtual) | +3.7 / +6.6 | +4 / +8 | +2.4 | |
+| slip-on archetype | +6.8 | +7 | +4.5 | |
+| de-cat (virtual) | +1.5 | ≈ +1 | +0.6 | −2.1 / −1.2 |
+
+Killer-in slip-ons at idle were −1.6…−0.4 dB(A) re stock; now +0.9…+2.4.
+
+**6. Return to idle.** The ISC dashpot (D on falling rpm, kd 1) held 1.3–3.5 × idle air through the whole coast-down:
+2.6–2.9 s from a blip back to 1.15 × idle. New opt-in `cal.isc.dBand`: the dashpot acts only below dBand × idle (absent
+= always). FZ6 1.4: back in 1.63–1.70 s, 0 stalls in 22 runs (11 exhausts × seeds 11 / 23, 20 s with a blip and a
+2 s WOT limiter hold), idle 1269–1337 ± 58–135 rpm, post-blip minimum ≥ 785 rpm (straight pipe; ≥ 946 with a silencer).
+Misfires over the 22 runs rose 69 → 207 (≈ 0.3 % of combustion events; the approach to idle is faster and leaner).
+
+**7. CPU.** Profile (Node, FZ6 stock 12k): cylinders + orifice flows 32 %, network read / nodes / scatter 30 %,
+the rest of the sample loop 20 %. The exact micro-optimisations alone (`mcOflS` with a precomputed √(R·T) per side,
+per-cylinder port lists, hoisted Woschni bore term, reused crank acceleration) measured ±0. What helped:
+- **N ≥ 3 fast path** (`MultiEngine.fast`, off for the singles and twins, so they stay byte-identical): analytic-slope
+  port Newtons with a 1 ppm early exit (`mcOflD`: one flow call per iteration instead of two, 1–2 iterations warm,
+  was always 3 × 2), Woschni every 8 samples (staggered), table sine for slap and gear whine, exp/log Woschni.
+- **Exact for every bike:** inlined event crossings (`_x` was a call: `_step` is over TurboFan's inlining budget),
+  clutch / lever / thump modal banks skipped while exactly silent, rpm tested before the decompressor string compares,
+  the shell's straight-through string compare hoisted.
+- **FZ6 network segments 38 → 32 (twin cans 47 → 39):** catalyst cones folded into the riser / monolith faces
+  (`FZ6_GEOM.catMerge`), intake head port + throttle body as one equal-volume segment (`INTAKE_GEOM.fz6.mergeTB`), the
+  40 mm unperforated lead of the FZ6 cans folded into the first core segment.
+
+Node (`scratch/benchab.mjs`, same geometry both sides): −10…−14 % from the fast path alone. Headless Chrome worklet,
+same session, interleaved A/B, min of 3 (`scratch/cpuab.mjs`, load average 2.3–3.2):
+
+| Case | Before | Now |
+|---|---|---|
+| stock 14 000 | 22.6–23.0 % | 19.4–20.1 % |
+| stock 6000 | 22.3–22.9 % | 19.9–21.2 % |
+| LeoVince twin 12 000 | 23.3–24.8 % | 20.7–22.0 % |
+| Two Brothers twin 12 000 | 22.8 % | 20.8–21.3 % |
+| verylow 12 000 | 19.0–19.7 % | 17.0–17.4 % |
+
+**8. MC5 (verylow).** 'verylow' cloned cylinder #1 (outer: longest primary, no connecting pipe). Every cylinder then
+blew down like an outer one and the idle k12 / k16 came out 5.3 dB over 'high' (`scratch/mc5m.mjs`: master #1 / #4
+k16 −5.2 / −5.5 dB, master #2 / #3 −11.8 / −11.6, 'high' −10.5). For N ≥ 3 the verylow cylinder is now the second in
+firing order (an inline-4's inner cylinder for both 1-2-4-3 and 1-3-4-2): MC5 1.8 dB (limit 4). Its non-firing level
+stays low (−34 vs −21 dB): the clones differ only by the CCV gain.
+
+**Checks**
+- 72 single-bike library WAVs byte-identical; audio-test passes and its 20 app WAVs are byte-identical.
+- Engine Lab, all bikes × all exhausts × 4 scenarios (152 WAVs, `build/fz6-fix/post-lab` vs `pre-lab`): the 108
+  F 900 / SX 125 / SM 610 files byte-identical, the 44 FZ6 files differ; 0 NaN, 0 clipped.
+- SX 125 / SM 610 / F 900 (stock, Akrapovič, GPR; high and verylow) bit-identical sample by sample (`scratch/bitcmp.mjs`).
+- engine-lab-test: all passed (MC0–MC6, B1–B5). B1 (16 s offline WOT ramp 3000 → 6000 incl. JIT warm-up, load
+  average 3.1): FZ6 20.7 %, LeoVince twin 21.5 %, verylow 16.0 % (before: 22.8 / 20.4–22.8 / 16.8–19.3 %), F 900 15.1 %.
+
+**Open**
+- FZ6 cruise non-firing is 1–6 dB above the R6 at 4471 / 6429. It is geometric (insensitive to the trims; the 1+4 /
+  2+3 pairing is worse) and was not changed.
+- Stock at 8000: k8 leads k4 by 9 dB. Stock at 12k: gas − mech only +0.6 dB.
+- ZX-6R idle 1144 is below the FZ6 idle and stays off.
+- Two Brothers (+4.6 / +7.3) and the GPRs are 1–4 dB under their expected killer-in / out levels.
+- SX 125 / F 900 high-rpm mechanical dominance (§11) is unchanged (they had to stay byte-identical).
+- CPU margin is 1–4 % under the 25 % budget on this machine with other jobs running.
+
+## 13. Tomos A35 Automatic and APN 6 (voice-tomos, sound-only, Engine Lab) (2026-12-17)
+
+Code: `src/audio/physical/twostroke.js`, `networks-2t.js`, `kits-2t.js` (new), `bikes.js` (`tomos_a35`, `tomos_apn6`).
+Data: `research/tomos/sounds/{RECORDINGS.md, TUNING-2T.json, TWO-STROKE-DESIGN.md}`. Renders: `build/tomos-sound/`.
+
+### 13.1 Method
+- Tilt metric as in `tools/engine-lab.calibrate.py`: band levels re 60–200 Hz for 0.2–0.5 / 0.5–1 / 1–2 / 2–4 / 4–8 kHz,
+  plus the 60 Hz–8 kHz centroid. Recording windows are picked from the analysis f0 tracks (top two thirds by quality).
+- Model: steady operating points in follow mode, 4 s after 2.5 s warm-up, rear listener (`build/tomos-sound/cal-render.mjs`,
+  `cal-tilt.py`).
+- Freely licensed recordings only (RECORDINGS.md); no A35- or APN 6-specific recording is free, so the stock targets are
+  the closest relatives.
+
+### 13.2 Results
+
+| Recording / model | rpm | centroid Hz | 0.2–0.5k | 0.5–1k | 1–2k | 2–4k | 4–8k |
+|---|---|---|---|---|---|---|---|
+| fs-699628 old Tomos (piston-port 50, stock can) | 5310 | 1043 | 0.2 | 5.4 | 3.0 | −3.8 | −6.1 |
+| A35 stock, thr 0.8 | 5300 | 1045 | −4.0 | −7.3 | −1.4 | −6.5 | −8.6 |
+| APN 6 stock, thr 0.8 | 5300 | 869 | −2.2 | −4.3 | −5.4 | −5.8 | −9.6 |
+| fs-488695 Simson (fan-cooled 50, cruise) | 3705 | 814 | −0.9 | −5.5 | −4.7 | −9.4 | −8.5 |
+| APN 6 stock, thr 0.3 | 3700 | 694 | −0.5 | −4.7 | −7.4 | −6.4 | −12.0 |
+| fs-127592 Derbi GPR 50 Metrakit (race kit + pipe) | 11070 | 824 | 7.5 | 15.2 | 5.3 | −0.5 | −1.0 |
+| A35 Parmakit 70 + PHBG 17.5 + Homoet P4 | 11000 | 1951 | 6.2 | 17.0 | 24.8 | 19.0 | 11.9 |
+| WWS Tomos D7 (Commons) | 10290 | 2040 | 6.6 | 4.9 | 9.8 | 6.0 | 5.9 |
+| D7 chamber | 10300 | 2231 | 3.6 | 4.0 | 13.8 | 12.4 | 9.6 |
+
+### 13.3 What changed (all tagged CAL in the code)
+- **Intake silencers.** The A35 box went from 0.4 L / Ø14×80 to 0.8 L / Ø12×120 (Helmholtz ≈ 51 Hz). The APN 6 frame air
+  cleaner went from 0.35 to 1.5 L / Ø16×100.
+  - The old boxes resonated at 112 Hz, on the firing line, so the intake was as loud as the exhaust and the spectrum
+    was 8 dB too dark.
+- **Stock silencer and nobaffle/protikonus.** These now have `shock: 1` (finite-amplitude steepening in the short
+  header, which a stock can does not filter out).
+- **A35 header length.** It went from 0.72 to 0.84 m to restore the WOT calibration after the intake change:
+  - before: 3.06 Nm / 1.68 kW;
+  - after: 3.30 Nm @ 3500 (factory 3.5, −6 %) and 1.54 kW @ 5200 (factory 1.45, +6 %).
+- **APN 6 fan gain.** 0.02 → 0.1 (blade-pass audible at idle; negligible in the band table).
+- **Afterfire.** `cal.scHCfired` 0.08 sets how much of the short-circuited charge stays ignitable after a cycle that
+  fired. A quiet afterburn at exhaust opening (0–80 % by port temperature × charging efficiency) clears the HC/O2
+  pocket while the engine fires steadily.
+  - Before: the stock A35 popped 43 times in a WOT sweep above 7000 rpm, and piped kits popped 5–13 per second.
+  - Now: WOT sweeps give 0 pops.
+  - Overrun pops after misfire strings remain, but they are rarer than before (0–1 per decel render instead of 1–5).
+
+### 13.4 Mechanics checks (Node T2.9, `tools/engine-lab-test.mjs`)
+- **A35 rolling road** (28 s, free mode, own crank + two centrifugal clutches + vehicle 125 kg):
+  - clutch-1 stall 4170 rpm (design §11.2: 3500–4500);
+  - clutch 2 bites at 18.5 km/h (18–20 [C]) with a 1318 rpm drop;
+  - top speed 46.1 km/h;
+  - coasts down to idle (1590 rpm at 0.1 km/h) with the clutches open.
+- **NL 25 km/h version:** top 29.8 km/h; clutch 2 at 12.3 km/h.
+- **APN 6 through 4 gears:** top 50.3 km/h (TN 48).
+- **Pipe coming on** (A35 + Airsal 65 + SHA 16): Tecno Bullet 3.93 Nm @ 6000 → 5.05 @ 7700 (stock can 3.75 @ 7700).
+  - The sweep render rises about 5 dB over 1 s where the pipe comes on.
+
+### 13.5 Open problems
+- **Fit to the old-Tomos recording.** The A35 matches it in centroid, but every band sits 2.5–13 dB under it re
+  60–200 Hz (worst 0.5–1 kHz, −12.7 dB). The model carries too much firing-frequency bass relative to the rest. That recording is an unidentified older piston-port Tomos, not an A35.
+  - The fan does not explain the 500–1k gap.
+  - No free A35 or APN 6 recording exists to settle it.
+- **High rpm is too bright.** At 1–4 kHz the model is +8–20 dB brighter than the Derbi for race kits and +4–6 dB
+  brighter than the WWS recording for the D7.
+  - Race kits: the 2T mechanical bank (combustion roughness ∝ d²p, port ticks ∝ ω) adds about 11 dB at 1–2 kHz at
+    11,000 rpm. The exhaust alone is also +8 dB.
+  - D7: the exhaust alone accounts for it.
+  - The stock A35 at 5300 needs that mech level to reach the old-Tomos 1–2k, so the rpm law of the 2T mech (not its
+    level) is the suspect.
+  - Evidence is a single, non-Tomos race recording; left uncalibrated.
+- **APN 6 WOT torque** is 2.48 Nm @ 3500 (factory 4.02, −38 %) and 1.59 kW @ 5000 (1.85).
+  - None of these helped: trapped vs geometric CR 8.4, intake 140–150°, crankcase ratio 1.6, scavenging.
+  - The APN 6 port timing is EST (not published).
+- **D7 power:** 4.23 kW vs 7 kW (pre-existing).
+- **Estimated data:** aftermarket port maps (Airsal / Alukit / Parmakit, APN 6S, 74 cc) and dealer-pipe internals (lengths
+  from L_t = c·E_o/12N at the advertised peak rpm, bellies / cone angles from TF-EXP rules) are EST, with provenance on
+  every option.

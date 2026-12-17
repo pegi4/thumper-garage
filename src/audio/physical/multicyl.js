@@ -21,6 +21,8 @@
 //     throttles? (intake: junctions with throttle:true), mouthGain, hissGain, meta }
 // ─────────────────────────────────────────────────────────────────────────────
 import { PhysicalEngine, MODEL_INTERNALS, MASTER_GAIN, BLOWBY_AREA, LISTENER_PRESETS } from './model.js';
+// two-stroke engines (twostroke.js) run their pipes on Net: used at call time only, so the import cycle is safe
+import { TwoStrokeEngine, isTwoStroke } from './twostroke.js';
 
 const MCI = MODEL_INTERNALS;
 const MC_TAU = Math.PI * 2, MC_DEG = Math.PI / 180, MC_R2D = 180 / Math.PI;
@@ -31,7 +33,7 @@ export const MC_MAXCYL = 6;
 const MC_MAXS = 64, MC_MAXB = 32, MC_MAXN = 24, MC_MAXE = 96, MC_MAXP = 12, MC_MAXO = 6, MC_MAXR = 3;
 const mcClamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 // orifice flow with the out-parameter MC_OF[0] (same as model.js ofl: a double returned from a non-inlined call is boxed)
-const MC_OF = new Float64Array(1);
+const MC_OF = new Float64Array(3);
 function mcOfl(CdA, p1, T1, p2, T2, gw) {
   let sgn = 1, pu = p1, Tu = T1, pr = p2 / p1;
   if (p1 < p2) { sgn = -1; pu = p2; Tu = T2; pr = p1 / p2; }
@@ -41,6 +43,33 @@ function mcOfl(CdA, p1, T1, p2, T2, gw) {
   const b = HI[i] + (HI[i + 1] - HI[i]) * f;
   MC_OF[0] = sgn * CdA * pu / Math.sqrt(MC_RG * Tu) * (a + (b - a) * gw);
 }
+// the same orifice flow with √(R·T) of both sides precomputed (s1 = √(R·T1), s2 = √(R·T2)): bit-identical to mcOfl
+// (sgn·CdA·pu / √(R·Tu) · ψ, evaluated in the same order) without a square root per call. The port Newtons call it 6×
+// per open valve per sample; √(R·T) of the pipe gas only changes at control rate (Net.sRT, updateGas).
+function mcOflS(CdA, p1, s1, p2, s2, gw) {
+  let sgn = 1, pu = p1, su = s1, pr = p2 / p1;
+  if (p1 < p2) { sgn = -1; pu = p2; su = s2; pr = p1 / p2; }
+  const LO = MCI.PSI_LO, HI = MCI.PSI_HI;
+  const x = pr * MCI.PSI_N, i = x | 0, f = x - i;
+  const a = LO[i] + (LO[i + 1] - LO[i]) * f;
+  const b = HI[i] + (HI[i + 1] - HI[i]) * f;
+  MC_OF[0] = sgn * CdA * pu / su * (a + (b - a) * gw);
+}
+// the same flow plus its analytic partial derivatives (MC_OF[1] = ∂ṁ/∂p1, MC_OF[2] = ∂ṁ/∂p2) of the tabulated ψ: one
+// call per Newton iteration instead of two (finite-difference slope). Used only by the N ≥ 3 fast path (MultiEngine.fast).
+function mcOflD(CdA, p1, s1, p2, s2, gw) {
+  const fwd = p1 >= p2, pu = fwd ? p1 : p2, su = fwd ? s1 : s2, pr = fwd ? p2 / p1 : p1 / p2;
+  const LO = MCI.PSI_LO, HI = MCI.PSI_HI, NP = MCI.PSI_N;
+  const x = pr * NP, i = x | 0, f = x - i;
+  const a = LO[i] + (LO[i + 1] - LO[i]) * f, b = HI[i] + (HI[i + 1] - HI[i]) * f;
+  const psi = a + (b - a) * gw;
+  const dpsi = NP * ((LO[i + 1] - LO[i]) + ((HI[i + 1] - HI[i]) - (LO[i + 1] - LO[i])) * gw); // dψ/dpr
+  const k = CdA / su;
+  if (fwd) { MC_OF[0] = k * pu * psi; MC_OF[1] = k * (psi - pr * dpsi); MC_OF[2] = k * dpsi; }
+  else { MC_OF[0] = -k * pu * psi; MC_OF[1] = -k * dpsi; MC_OF[2] = -k * (psi - pr * dpsi); }
+}
+/** a Modal bank whose whole state is exactly 0 (after flush) */
+function mcSilent(m) { const y1 = m.y1, y2 = m.y2; for (let i = 0; i < m.n; i++) if (y1[i] !== 0 || y2[i] !== 0) return false; return true; }
 const mcGamma = (T) => mcClamp(1.392 - 8.13e-5 * T, 1.25, 1.40);
 // junction types inside a branch (between segment s and s+1)
 const GJ_NONE = -1, GJ_KL = 0, GJ_ORI = 1, GJ_SCR = 2, GJ_VOL = 3, GJ_CAT = 4;
@@ -61,7 +90,7 @@ export class Net {
     // The global write counter w runs modulo 1024 (a multiple of every lCap); segment position = w & (lCap − 1).
     this.lOff = new Int32Array(S); this.lMask = new Int32Array(S); this.lCap = F(S);
     this.L = F(S); this.A = F(S); this.d = F(S); this.xl = F(S); this.sBr = new Int16Array(S);
-    this.T = F(S); this.c = F(S); this.rho = F(S); this.Z = F(S); this.Y = F(S); this.N = F(S); this.sT = F(S);
+    this.T = F(S); this.sRT = F(S); this.c = F(S); this.rho = F(S); this.Z = F(S); this.Y = F(S); this.N = F(S); this.sT = F(S);
     this.lg = F(S); this.lk = F(S); this.la = F(S); this.lpF = F(S); this.lpB = F(S); this.dcF = F(S); this.dcB = F(S);
     this.fo = F(S); this.bo = F(S); this.fi = F(S); this.bi = F(S);
     this.nlK = F(S); this.nlF = F(S); this.nlB = F(S); this.nfE = F(S); this.nbE = F(S);
@@ -91,7 +120,8 @@ export class Net {
 
   /** compile a network spec into the flat arrays. hot = exhaust (gas temperatures from the ports) */
   configure(spec, fs, nPts, hot) {
-    this.spec = spec; this.fs = fs; this.hotNet = hot ? 1 : 0; this.w = 0; this.dcA = 1 - Math.exp(-MC_TAU * 2 / fs);
+    // tDec: T(x) decay length ℓ_T (m) of the pipe gas temperature (spec.tDecay, 2T chambers; default 2.6 as before)
+    this.spec = spec; this.fs = fs; this.hotNet = hot ? 1 : 0; this.tDec = spec.tDecay > 0 ? +spec.tDecay : 2.6; this.w = 0; this.dcA = 1 - Math.exp(-MC_TAU * 2 / fs);
     const br = spec.branches, nodes = spec.nodes || [], ports = spec.ports || [], outs = spec.outlets || [];
     if (br.length > MC_MAXB || nodes.length > MC_MAXN || ports.length > MC_MAXP || outs.length > MC_MAXO) throw new Error('network too large');
     let s = 0;
@@ -116,7 +146,7 @@ export class Net {
         this.sBr[k] = b;
         const lo = g.loss || { g: 0.995, k: 0.25, fc: 2600 };
         this.lg[k] = lo.g; this.lk[k] = lo.k; this.la[k] = 1 - Math.exp(-MC_TAU * lo.fc / fs);
-        this.lpF[k] = 0; this.lpB[k] = 0; this.dcF[k] = 0; this.dcB[k] = 0; this.T[k] = hot ? 600 : 305;
+        this.lpF[k] = 0; this.lpB[k] = 0; this.dcF[k] = 0; this.dcB[k] = 0; this.T[k] = hot ? 600 : 305; this.sRT[k] = Math.sqrt(MC_RG * this.T[k]);
         this.jt[k] = GJ_NONE; this.jq[k] = 0; this.js[k] = 0; this.jThr[k] = 0; this.jR[k] = 0; this.jG[k] = 0;
       }
       // 2-port junctions inside the branch: exactly model.js Chain.configure
@@ -140,10 +170,14 @@ export class Net {
       for (let j = 0; j < n - 1; j++) {
         const k = s + j;
         this.jKf[k] = 0; this.jKb[k] = 0; this.jAs[k] = 1;
-        if (this.jt[k] !== GJ_KL || (B.junc && B.junc[j] && B.junc[j].lossless)) continue;
+        const Jn = B.junc && B.junc[j], ck = Jn && Jn.coneK != null ? +Jn.coneK : -1;
+        if (this.jt[k] !== GJ_KL || (Jn && Jn.lossless && ck < 0)) continue;
         const a0 = this.A[k], a1 = this.A[k + 1], As = Math.min(a0, a1), sg = As / Math.max(a0, a1);
-        if (sg > 0.9) continue;
-        const Ke = (1 - sg) * (1 - sg), Kc = 0.5 * (1 - sg);
+        // coneK (2T chamber staircase, TWO-STROKE-DESIGN §8.3): distributed diffuser loss K = coneK·(1 − sg)² on every
+        // step, contraction 0.1·coneK·(1 − sg); without it the Borda–Carnot rule (skipped for sg > 0.9)
+        if (ck < 0 && sg > 0.9) continue;
+        if (ck === 0) continue;
+        const Ke = ck >= 0 ? ck * (1 - sg) * (1 - sg) : (1 - sg) * (1 - sg), Kc = ck >= 0 ? 0.1 * ck * (1 - sg) : 0.5 * (1 - sg);
         this.jAs[k] = As;
         if (a0 < a1) { this.jKf[k] = Ke; this.jKb[k] = Kc; } else { this.jKf[k] = Kc; this.jKb[k] = Ke; }
       }
@@ -263,7 +297,7 @@ export class Net {
         this.bTin[b] = mcClamp(sw > 1e-9 ? st / sw : cnt ? sa / cnt : this.bTin[b], MC_TAMB, 2500);
         this.bMd[b] = this.bBal[b] ? 0 : sw / Math.max(1, this.nOutN[n]);
       }
-      this.bTend[b] = MC_TAMB + (this.bTin[b] - MC_TAMB) * Math.exp(-this.bLen[b] / 2.6);
+      this.bTend[b] = MC_TAMB + (this.bTin[b] - MC_TAMB) * Math.exp(-this.bLen[b] / this.tDec);
     }
   }
 
@@ -272,12 +306,13 @@ export class Net {
     const fs = this.fs, hot = this.hotNet;
     for (let i = 0; i < this.nS; i++) {
       let T;
-      if (hot) { const xm = this.xl[i] + 0.5 * this.L[i]; T = MC_TAMB + (this.bTin[this.sBr[i]] - MC_TAMB) * Math.exp(-xm / 2.6); } else T = 300;
-      this.T[i] = T;
+      if (hot) { const xm = this.xl[i] + 0.5 * this.L[i]; T = MC_TAMB + (this.bTin[this.sBr[i]] - MC_TAMB) * Math.exp(-xm / this.tDec); } else T = 300;
+      this.T[i] = T; this.sRT[i] = Math.sqrt(MC_RG * T);
       const g = hot ? 1.34 : 1.40;
       const c = Math.sqrt(g * MC_RG * T), rho = MC_PATM / (MC_RG * T);
       this.c[i] = c; this.rho[i] = rho; this.Z[i] = rho * c / this.A[i]; this.Y[i] = 1 / this.Z[i];
-      const Nt = Math.max(1.0, this.L[i] * fs / c);
+      // (capped below the segment's line length: a reading past the line is undefined → NaN; never reached by sane gas)
+      const Nt = mcClamp(this.L[i] * fs / c, 1.0, this.lCap[i] - 4);
       if (snap) this.N[i] = Nt; else this.N[i] += mcClamp(Nt - this.N[i], -0.02, 0.02);
       this.nlK[i] = 0.5 * (g + 1) / (g * MC_PATM);
       if (snap) { this.nfE[i] = this.N[i]; this.nbE[i] = this.N[i]; this.nlF[i] = 0; this.nlB[i] = 0; }
@@ -555,6 +590,7 @@ export class MultiEngine extends PhysicalEngine {
     this.cphi = F(); this.tVE = F(); this.tAFR = F(); this.tIgn = F(); this.tBurn = F(); this.cGain = F(); this.cMaster = new Int8Array(MC_MAXCYL);
     this.cBin = new Int16Array(MC_MAXCYL); this.cSig = F();
     this.pmd = new Float64Array(MC_MAXP); this.pIn = new Float64Array(MC_MAXP);
+    this.exPorts = new Int16Array(MC_MAXP); this.exPortOff = new Int16Array(MC_MAXCYL + 1); this.inPort = new Int16Array(MC_MAXCYL).fill(-1); this.cAcc = F();
     // phase-cloned tier: one cycle of each physical cylinder's port flows, p and T in 0.5° bins (by its own crank angle)
     this.tabMdEx = []; this.tabMdIn = []; this.tabP = []; this.tabT = [];
     for (let i = 0; i < MC_MAXCYL; i++) { this.tabMdEx.push(new Float64Array(1441)); this.tabMdIn.push(new Float64Array(1441)); this.tabP.push(new Float64Array(1441).fill(MC_PATM)); this.tabT.push(new Float64Array(1441).fill(700)); }
@@ -572,6 +608,17 @@ export class MultiEngine extends PhysicalEngine {
     const stubIn = { segs: [{ L: 0.2, d: 0.04 }, { L: 0.1, d: 0.05 }], junc: [{ type: 'orifice', d: 30 }], outletD: 0.05, throttleJ: 0 };
     super.configure({ engine: e, exhaust: stub, intake: stubIn, listener: cfg.listener });
     const N = this.nCyl;
+    this.wB02 = Math.pow(this.B, -0.2); // Woschni bore term (constant)
+    // N ≥ 3 fast path (CPU budget of the inline-4, fz6-fix 2026-12-17): analytic-slope port Newtons with a 1 ppm early
+    // exit, Woschni every 8 samples (staggered), table sine in the slap term. Not bit-identical to the exact path, so it
+    // is off for the singles / twins (their renders stay byte-identical).
+    this.fast = N >= 3; this.wM = this.fast ? 7 : 3;
+    if (!this.sinT || this.sinT.length !== this.Vt.length) this.sinT = new Float64Array(this.Vt.length);
+    if (!this.slapT || this.slapT.length !== this.Vt.length) this.slapT = new Float64Array(this.Vt.length);
+    for (let k = 0; k < this.sinT.length; k++) {
+      const sn = Math.sin(k * 0.5 * MC_DEG); this.sinT[k] = sn;
+      this.slapT[k] = this.lam * sn / Math.sqrt(1 - this.lam * this.lam * sn * sn);
+    }
     this.native = !!(cfg.exhaust && cfg.exhaust.graph && !cfg.exhaust.converted) || N > 1;
     this.efi = !!(e.fuel === 'efi' || (e.throttle && (e.throttle.type === 'butterfly' || e.throttle.type === 'rbw')));
     this.rbw = !!(e.throttle && e.throttle.type === 'rbw');
@@ -590,9 +637,12 @@ export class MultiEngine extends PhysicalEngine {
     // 58–86 mm cylinder excites the block/head banks (B/B_ref)^2.5 as hard in amplitude. Without it a 65.5 mm four at
     // 14,000 rpm had its mechanical layer 35+ dB over the exhaust (friends-sound-review, 2026-12-17).
     this.mechK = ec.noiseBoreRef > 0 ? Math.pow(e.bore / ec.noiseBoreRef, 2.5) : 1;
+    // cal.mechGain (opt-in, default 1): per-bike trim of the same per-cylinder excitation, CAL against the idle 0.5–4 kHz
+    // tilt of same-layout proxy recordings (MULTI-CYLINDER-DESIGN §7: "CAL against the inline-4 idle tilt")
+    if (ec.mechGain > 0) this.mechK *= ec.mechGain;
     // EFI idle-speed control (ECU: bypass/ISC air, PI on the filtered crank speed); off unless cal.isc (the singles'
     // slow idle-air trim loop stays as it was)
-    this.isc = !!(this.efi && ec.isc); this.iscKp = (ec.isc && ec.isc.kp) || 2.5; this.iscKi = (ec.isc && ec.isc.ki) || 3; this.iscKd = (ec.isc && ec.isc.kd) || 0.3; this.iscKign = (ec.isc && ec.isc.kign) || 40; this.iscIgn = 0; this.iscGain = 1; this.iscW = 0; this.iscWp = 0;
+    this.isc = !!(this.efi && ec.isc); this.iscKp = (ec.isc && ec.isc.kp) || 2.5; this.iscKi = (ec.isc && ec.isc.ki) || 3; this.iscKd = (ec.isc && ec.isc.kd) || 0.3; this.iscKign = (ec.isc && ec.isc.kign) || 40; this.iscDBand = (ec.isc && ec.isc.dBand) || 0; this.iscIgn = 0; this.iscGain = 1; this.iscW = 0; this.iscWp = 0;
     this.mdRef = this.native ? 0.01 * this.Vd / 6.44e-4 : 0.01;
     // firing table: φᵢ = deg of cylinder i's firing TDC in the 720° cycle, normalised so cylinder 0 fires at 0
     const fir = Array.isArray(e.firing) && e.firing.length >= N ? e.firing : Array.from({ length: N }, (_, i) => i * 720 / N);
@@ -617,7 +667,10 @@ export class MultiEngine extends PhysicalEngine {
     const nPhys = this.quality === 'high' ? N : this.quality === 'low' ? (N <= 2 ? N : Math.ceil(N / 2)) : 1;
     // physical = the first nPhys cylinders in firing order; each clone replays the physical cylinder closest to 360° away
     const ord = Array.from({ length: N }, (_, i) => i).sort((a, b) => this.cphi[a] - this.cphi[b]);
-    const phys = ord.slice(0, nPhys);
+    // N ≥ 3 'verylow': the one physical cylinder is the SECOND in firing order (an inline-4's inner cylinder for both
+    // 1-2-4-3 and 1-3-4-2). Cloning an outer cylinder (#1: longest primary, no balance pipe) made the idle k12 / k16
+    // 5 dB stronger than 'high' (MC5); the inner one keeps them within 2 dB (fz6-fix 2026-12-17)
+    const phys = this.quality === 'verylow' && N >= 3 ? [ord[1]] : ord.slice(0, nPhys);
     for (let i = 0; i < N; i++) {
       if (phys.includes(i)) { this.cMaster[i] = -1; continue; }
       let best = phys[0], bd = 1e9;
@@ -639,25 +692,35 @@ export class MultiEngine extends PhysicalEngine {
     this.exG.configure(net, fs, MC_NPTS, true);
     this.exG.temps(this.cTp, this.cmdExMean); this.exG.updateGas(true);
     this.exMeta = net.meta || exCfg.meta || {}; this.slotDiscs = net.slot || 0;
+    this.shellCoreK = this.exMeta.core === 'straight-through' ? 0.6 : 1; // per-sample string compare hoisted (exact)
     this.exNet = net;
     this._afterNet();
     for (let p = 0; p < MC_MAXP; p++) this.pmd[p] = 0;
   }
   _afterNet() {
     const X = this.exG;
+    // per-cylinder exhaust port lists (the sample loop walks only its own ports)
+    { let k = 0; for (let i = 0; i < MC_MAXCYL; i++) { this.exPortOff[i] = k; for (let q = 0; q < X.nP; q++) if (X.pCyl[q] === i) this.exPorts[k++] = q; } this.exPortOff[MC_MAXCYL] = k; }
     let two = false; for (let o = 0; o < X.nO; o++) if (X.oSrc[o] === 1) two = true;
     this.nEx = two ? 2 : 1;
     // the cylinder's first port branch carries its afterfire (pop) source
     this.popBr.fill(-1);
     for (let p = 0; p < X.nP; p++) if (this.popBr[X.pCyl[p]] < 0) this.popBr[X.pCyl[p]] = X.pBr[p];
-    // muffler-shell excitation: the branch of outlet 0
+    // muffler-shell excitation: the branch of outlet 0. When that branch is only a short outlet stub fed by a node (FZ6
+    // stock: distributed shell chambers → node → 2 stubs) the shell is the branch ending at that node that carries the
+    // 'chamber' segments; without this the stub (< 3 segments) gave no shell radiation at all
     this.shellBr = X.nO > 0 ? X.oBr[0] : 0;
+    const spec = this.exNet || null, sb0 = this.shellBr;
+    if (spec && spec.branches && X.b1[sb0] - X.b0[sb0] < 3 && X.bSN[sb0] >= 0) {
+      for (let b = 0; b < X.nB; b++) if (X.bEN[b] === X.bSN[sb0] && spec.branches[b].segs.some((g) => g.role === 'chamber')) { this.shellBr = b; break; }
+    }
   }
   _promoteNext() {
     const t = this.exGOld; this.exGOld = this.exG; this.nExOldG = 1;
     this.exG = this.exGNext; this.exGNext = t; this.nExNextG = 0;
     this.fadeOld = 1; this.fadeNew = 0;
     this.exMeta = this.nextMeta; this.slotDiscs = this.nextSlot; this.exNet = this.nextNet;
+    this.shellCoreK = this.exMeta && this.exMeta.core === 'straight-through' ? 0.6 : 1;
     this._afterNet();
     const X = this.exG;
     for (let p = 0; p < X.nP; p++) this.pmd[p] = this.cmdExTot[X.pCyl[p]] * X.pShare[p];
@@ -672,6 +735,7 @@ export class MultiEngine extends PhysicalEngine {
     this.inNet = net;
     for (let i = 0; i < MC_MAXCYL; i++) this.cmdIn[i] = 0;
     // throttle junctions (one per throttle body)
+    for (let i = 0; i < MC_MAXCYL; i++) { this.inPort[i] = -1; for (let q = 0; q < this.inG.nP; q++) if (this.inG.pCyl[q] === i) { this.inPort[i] = q; break; } }
     const thr = []; for (let s = 0; s < this.inG.nS; s++) if (this.inG.jThr[s]) thr.push(s);
     this.thrJ = Int16Array.from(thr.length ? thr : [0]);
   }
@@ -882,7 +946,11 @@ export class MultiEngine extends PhysicalEngine {
       // D on the falling speed (anticipates a stall: the charge answers a cycle late); closing is gentle (a lean,
       // high-residual idle misfires), opening is strong
       const dw = on ? (this.iscW - this.iscWp) / dt / this.idleRpm : 0;
-      this.iscGain = mcClamp(1 + this.iscKp * e - this.iscKd * Math.min(0, dw), 0.7, 3.5);
+      // cal.isc.dBand (opt-in): the dashpot only acts below dBand × idle (the last part of the approach, where a late
+      // charge would stall). Above it, it held 1.3–3.5× idle air through the whole coast-down and the FZ6 needed 2.8 s
+      // to fall back to idle after a blip (fz6-fix 2026-12-17)
+      const dOn = !this.iscDBand || this.iscW < this.iscDBand * this.idleRpm;
+      this.iscGain = mcClamp(1 + this.iscKp * e - (dOn ? this.iscKd * Math.min(0, dw) : 0), 0.7, 3.5);
       // spark: the ECU's fast idle torque actuator (advance when the speed sags, retard when it overshoots)
       this.iscIgn = on ? mcClamp(this.iscKign * e - 0.5 * this.iscKign * 0.1 * dw, -8, 10) : 0;
       // integral anti-windup: integrate below idle always, above it only once the engine has stopped coasting down
@@ -929,6 +997,7 @@ export class MultiEngine extends PhysicalEngine {
     }
     this.exG.flush(); this.inG.flush();
     this.head.flush(); this.block.flush(); this.clutchB.flush(); this.lever.flush(); this.thump.flush(); this.shell.flush();
+    this.qClutch = mcSilent(this.clutchB); this.qLever = mcSilent(this.lever); this.qThump = mcSilent(this.thump);
   }
 
   render(outL, outR, offset, n) {
@@ -960,7 +1029,7 @@ export class MultiEngine extends PhysicalEngine {
   /** one physical cylinder for one sample: valve ports (Newton), Wiebe, Woschni, first law, composition, afterfire.
    *  Exactly PhysicalEngine._step's cylinder part (same operation order: with N = 1 the output matches to float noise). */
   _cyl(i, di, ix, fx, V, degN, th, w, rpm, dt, ph, nzT, rng, decompOK) {
-    const X = this.exG, I = this.inG;
+    const X = this.exG, I = this.inG, fast = this.fast;
     const p = this.cp[i];
     const LxT = this.LexT, LnT = this.LinT;
     let Lex = LxT[ix] + (LxT[ix + 1] - LxT[ix]) * fx, Lin = LnT[ix] + (LnT[ix + 1] - LnT[ix]) * fx;
@@ -975,21 +1044,32 @@ export class MultiEngine extends PhysicalEngine {
     const AIn = cdIn * Math.min(this.nvIn * Math.PI * this.dIn * lin, this.AthrIn) * (1 + this.tVE[i]);
     const gwC = mcClamp((g - 1.30) / 0.10, 0, 1);
     const mbm = this.cmb[i] / Math.max(this.cm[i], 1e-9);
+    const sT = Math.sqrt(MC_RG * T); // √(R·T) of the cylinder gas, shared by every flow call of this sample (mcOflS)
     let mdExTot = 0, energyEx = 0, mbEx = 0;
-    for (let q = 0; q < X.nP; q++) {
-      if (X.pCyl[q] !== i) continue;
+    const ePorts = this.exPorts, e0 = this.exPortOff[i], e1 = this.exPortOff[i + 1];
+    for (let qq = e0; qq < e1; qq++) {
+      const q = ePorts[qq];
       const s0 = X.b0[X.pBr[q]];
       const pm = X.bo[s0];
       const CdA = AEx * X.pShare[q];
-      const cA = X.c[s0] / X.A[s0], Tp = X.T[s0];
+      const cA = X.c[s0] / X.A[s0], Tp = X.T[s0], sTp = X.sRT[s0];
       let md = this.pmd[q];
-      if (CdA > 1e-9) {
+      if (CdA > 1e-9 && fast) {
+        // N ≥ 3 fast path: analytic slope, stop once the residual is below 1 ppm of the flow (≈ 1–2 iterations warm)
+        for (let it = 0; it < 4; it++) {
+          const ppr = MC_PATM + 2 * pm + cA * md, pp = ppr < 15000 ? 15000 : ppr;
+          mcOflD(CdA, p, sT, pp, sTp, gwC); const f0 = md - MC_OF[0];
+          if ((f0 < 0 ? -f0 : f0) <= 1e-12 + 1e-6 * (md < 0 ? -md : md)) break;
+          const d = 1 - (ppr < 15000 ? 0 : cA * MC_OF[2]);
+          md -= f0 / (d > 1 ? d : 1);
+        }
+      } else if (CdA > 1e-9) {
         for (let it = 0; it < 3; it++) {
           let pp = MC_PATM + 2 * pm + cA * md; if (pp < 15000) pp = 15000;
-          mcOfl(CdA, p, T, pp, Tp, gwC); const f0 = md - MC_OF[0];
+          mcOflS(CdA, p, sT, pp, sTp, gwC); const f0 = md - MC_OF[0];
           const h = 1e-6 + Math.abs(md) * 1e-3;
           let pp2 = pp + cA * h; if (pp2 < 15000) pp2 = 15000;
-          mcOfl(CdA, p, T, pp2, Tp, gwC); const f1 = md + h - MC_OF[0];
+          mcOflS(CdA, p, sT, pp2, sTp, gwC); const f1 = md + h - MC_OF[0];
           const d = (f1 - f0) / h;
           md -= f0 / (d > 1 ? d : 1);
         }
@@ -1014,18 +1094,27 @@ export class MultiEngine extends PhysicalEngine {
     // intake port
     let mi = this.cmdIn[i], finI = 0, pmi = 0, Ti = 300;
     {
-      let qi = -1; for (let q = 0; q < I.nP; q++) if (I.pCyl[q] === i) { qi = q; break; }
+      const qi = this.inPort[i];
       if (qi >= 0) {
         const s0 = I.b0[I.pBr[qi]];
         pmi = I.bo[s0];
         const cAi = I.c[s0] / I.A[s0]; Ti = I.T[s0];
-        if (AIn > 1e-9) {
+        const sTi = I.sRT[s0];
+        if (AIn > 1e-9 && fast) {
+          for (let it = 0; it < 4; it++) {
+            const ppr = MC_PATM + 2 * pmi - cAi * mi, pp = ppr < 8000 ? 8000 : ppr;
+            mcOflD(AIn, pp, sTi, p, sT, mi >= 0 ? 1 : gwC); const f0 = mi - MC_OF[0];
+            if ((f0 < 0 ? -f0 : f0) <= 1e-12 + 1e-6 * (mi < 0 ? -mi : mi)) break;
+            const d = 1 + (ppr < 8000 ? 0 : cAi * MC_OF[1]);
+            mi -= f0 / (d > 1 ? d : 1);
+          }
+        } else if (AIn > 1e-9) {
           for (let it = 0; it < 3; it++) {
             let pp = MC_PATM + 2 * pmi - cAi * mi; if (pp < 8000) pp = 8000;
-            mcOfl(AIn, pp, Ti, p, T, mi >= 0 ? 1 : gwC); const f0 = mi - MC_OF[0];
+            mcOflS(AIn, pp, sTi, p, sT, mi >= 0 ? 1 : gwC); const f0 = mi - MC_OF[0];
             const h = 1e-6 + Math.abs(mi) * 1e-3;
             let pp2 = pp - cAi * h; if (pp2 < 8000) pp2 = 8000;
-            mcOfl(AIn, pp2, Ti, p, T, mi >= 0 ? 1 : gwC); const f1 = mi + h - MC_OF[0];
+            mcOflS(AIn, pp2, sTi, p, sT, mi >= 0 ? 1 : gwC); const f1 = mi + h - MC_OF[0];
             const d = (f1 - f0) / h;
             mi -= f0 / (d > 1 ? d : 1);
           }
@@ -1047,7 +1136,7 @@ export class MultiEngine extends PhysicalEngine {
       if (x > 1.6) this.cburn[i] = 0;
     } else if (!this.cburn[i]) this.cxb[i] = 0;
     // Woschni every 4 samples, staggered across cylinders
-    if ((this.sampleIndex & 3) === (i & 3)) {
+    if ((this.sampleIndex & this.wM) === (i & this.wM)) {
       const Sp = Math.max(0.5, 2 * this.S * Math.abs(rpm) / 60);
       const closed = Lex < 0.05 && Lin < 0.05;
       let wv = (closed ? 2.28 : 6.18) * Sp;
@@ -1055,11 +1144,12 @@ export class MultiEngine extends PhysicalEngine {
         const pmot = this.cpivc[i] * Math.pow(this.cVivc[i] / V, 1.32);
         wv += 3.24e-3 * this.Vd * this.cTivc[i] / (this.cpivc[i] * this.cVivc[i]) * Math.max(0, p - pmot);
       }
-      this.chW[i] = 3.26 * Math.pow(this.B, -0.2) * Math.pow(p * 1e-3, 0.8) * Math.pow(T, -0.55) * Math.pow(wv, 0.8);
+      this.chW[i] = fast ? 3.26 * this.wB02 * Math.exp(0.8 * Math.log(p * 1e-3 * wv) - 0.55 * Math.log(T))
+        : 3.26 * this.wB02 * Math.pow(p * 1e-3, 0.8) * Math.pow(T, -0.55) * Math.pow(wv, 0.8);
     }
     const Awall = 2.2 * this.Ap + Math.PI * this.B * (V - this.Vc) / this.Ap;
     const dQw = this.chW[i] * Awall * (T - this.Twall) * dt;
-    let mbb = 0; if (p > MC_PATM) { mcOfl(BLOWBY_AREA, p, T, MC_PATM, MC_TAMB, gwC); mbb = MC_OF[0]; }
+    let mbb = 0; if (p > MC_PATM) { mcOflS(BLOWBY_AREA, p, sT, MC_PATM, 1, gwC); mbb = MC_OF[0]; } // forward only (p > p_atm)
     const dmEx = -mdExTot * dt, dmIn = mi * dt, dmBB = -mbb * dt;
     const TsrcIn = mi >= 0 ? Ti : T;
     let dNi = degN - this.cphi[i]; if (dNi < 0) dNi += 720;
@@ -1141,7 +1231,7 @@ export class MultiEngine extends PhysicalEngine {
     const dth = w * dt, thN = th + dth;
     let degN = (thN % (4 * Math.PI)) * MC_R2D; if (degN < 0) degN += 720;
     X.read(); I.read();
-    const decompOK = (this.E.decomp === 'auto' || this.E.decomp === 'manual') && rpm < 650;
+    const decompOK = rpm < 650 && (this.E.decomp === 'auto' || this.E.decomp === 'manual'); // rpm first: no string compares per sample
     let TgasSum = 0, TinSum = 0;
     this._d2 = 0; this._mdEx0 = 0; this._mi0 = 0; this._finI0 = 0; this._pmi0 = 0; this._portP = 0;
     for (let i = 0; i < NC; i++) {
@@ -1154,7 +1244,8 @@ export class MultiEngine extends PhysicalEngine {
       const mst = this.cMaster[i];
       const p = this.cp[i];
       TgasSum += (p - MC_PATM) * dVdth;
-      TinSum += -this.mRec * w * w * (aT[ix] + (aT[ix + 1] - aT[ix]) * fx) * dVdth / this.Ap;
+      const aI = aT[ix] + (aT[ix + 1] - aT[ix]) * fx; this.cAcc[i] = aI; // reused by the slap term below (same value as _tab(accT, di))
+      TinSum += -this.mRec * w * w * aI * dVdth / this.Ap;
       if (mst >= 0) { this._clone(i, mst, di, V, nzT); continue; }
       this._cyl(i, di, ix, fx, V, degN, th, w, rpm, dt, ph, nzT, rng, decompOK);
     }
@@ -1251,31 +1342,33 @@ export class MultiEngine extends PhysicalEngine {
     this.th = th + dth;
     // ── cycle events per cylinder (each at its own crank angle θ − φᵢ) ──
     const adv0 = this.isc ? this._advance(rpm) + this.iscIgn : this._advance(rpm), wa = Math.abs(w), lash = ph.lashScale;
+    const mv = dth > 0; // event crossings inlined (PhysicalEngine._x: _step is over TurboFan's inlining budget)
     for (let i = 0; i < NC; i++) {
       let di = deg - this.cphi[i]; if (di < 0) di += 720;
       let dNi = degN - this.cphi[i]; if (dNi < 0) dNi += 720;
       const wrapped = dth > 0 && dNi < di;
       const adv = adv0 + this.tIgn[i];
       const clone = this.cMaster[i] >= 0;
-      if (this._x(di, dNi, wrapped, dth, 720 - adv) || (adv <= 0 && this._x(di, dNi, wrapped, dth, -adv))) {
+      if ((mv && (wrapped ? (720 - adv > di || 720 - adv <= dNi) : (720 - adv > di && 720 - adv <= dNi))) || (adv <= 0 && (mv && (wrapped ? (-adv > di || -adv <= dNi) : (-adv > di && -adv <= dNi))))) {
         if (i === 0) this.limitCutNow = this.limitCut;
         if (clone) this._cloneSpark(i); else this._sparkC(i, rpm);
       }
       if (!clone) {
-        if (this._x(di, dNi, wrapped, dth, this.ivcDeg % 720)) { this.cTivc[i] = this.cT[i]; this.cpivc[i] = this.cp[i]; this.cVivc[i] = this.cV[i]; }
-        if (this._x(di, dNi, wrapped, dth, this.evoDeg)) { this.cFpipe[i] += Math.max(0, this.cmFuelUnb[i]); this.cOpipe[i] += Math.max(0, this.cmAirEx[i]) * 0.23; this.cmFuelUnb[i] = 0; this.cmAirEx[i] = 0; }
+        if ((mv && (wrapped ? (this.ivcDeg % 720 > di || this.ivcDeg % 720 <= dNi) : (this.ivcDeg % 720 > di && this.ivcDeg % 720 <= dNi)))) { this.cTivc[i] = this.cT[i]; this.cpivc[i] = this.cp[i]; this.cVivc[i] = this.cV[i]; }
+        if ((mv && (wrapped ? (this.evoDeg > di || this.evoDeg <= dNi) : (this.evoDeg > di && this.evoDeg <= dNi)))) { this.cFpipe[i] += Math.max(0, this.cmFuelUnb[i]); this.cOpipe[i] += Math.max(0, this.cmAirEx[i]) * 0.23; this.cmFuelUnb[i] = 0; this.cmAirEx[i] = 0; }
       }
       if (wrapped && (!clone || i === 0)) this._cycleEndC(i);
       // mechanical events: valve seating ticks and piston slap per cylinder into the shared banks
-      if (this._x(di, dNi, wrapped, dth, this.exEv.open0)) this.excHead += 0.0018 * this.lashEx * 1000 * wa * lash * this.mechK;
-      if (this._x(di, dNi, wrapped, dth, this.inEv.open0)) this.excHead += 0.0014 * this.lashIn * 1000 * wa * lash * this.mechK;
-      if (this._x(di, dNi, wrapped, dth, this.exEv.close0)) this.excHead += 0.00055 * this.exEv.slope * wa * this.mechK;
-      if (this._x(di, dNi, wrapped, dth, this.inEv.close0)) this.excHead += 0.00045 * this.inEv.slope * wa * this.mechK;
+      if ((mv && (wrapped ? (this.exEv.open0 > di || this.exEv.open0 <= dNi) : (this.exEv.open0 > di && this.exEv.open0 <= dNi)))) this.excHead += 0.0018 * this.lashEx * 1000 * wa * lash * this.mechK;
+      if ((mv && (wrapped ? (this.inEv.open0 > di || this.inEv.open0 <= dNi) : (this.inEv.open0 > di && this.inEv.open0 <= dNi)))) this.excHead += 0.0014 * this.lashIn * 1000 * wa * lash * this.mechK;
+      if ((mv && (wrapped ? (this.exEv.close0 > di || this.exEv.close0 <= dNi) : (this.exEv.close0 > di && this.exEv.close0 <= dNi)))) this.excHead += 0.00055 * this.exEv.slope * wa * this.mechK;
+      if ((mv && (wrapped ? (this.inEv.close0 > di || this.inEv.close0 <= dNi) : (this.inEv.close0 > di && this.inEv.close0 <= dNi)))) this.excHead += 0.00045 * this.inEv.slope * wa * this.mechK;
       {
-        const sn = Math.sin(th - this.cphi[i] * MC_DEG), lam = this.lam;
         const pOld = this.cpOld[i]; // pressure before this sample's update (PhysicalEngine uses the old p)
-        const Fax = (pOld - MC_PATM) * this.Ap - this.mRec * w * w * this._tab(this.accT, di);
-        const Fs = Fax * lam * sn / Math.sqrt(1 - lam * lam * sn * sn);
+        const Fax = (pOld - MC_PATM) * this.Ap - this.mRec * w * w * this.cAcc[i];
+        let Fs;
+        if (this.fast) { const xs = di * 2, is = xs | 0, sl = this.slapT; Fs = Fax * (sl[is] + (sl[is + 1] - sl[is]) * (xs - is)); } // λ·sinθ/√(1−λ²sin²θ) table
+        else { const sn = Math.sin(th - this.cphi[i] * MC_DEG), lam = this.lam; Fs = Fax * lam * sn / Math.sqrt(1 - lam * lam * sn * sn); }
         const sg = Fs > 0 ? 1 : -1;
         if (sg !== this.cslapSg[i]) { this.cslapSg[i] = sg; this.cslapArm[i] = 6 * MC_DEG; }
         if (this.cslapArm[i] > 0) {
@@ -1298,16 +1391,24 @@ export class MultiEngine extends PhysicalEngine {
     const K = MCI.MECH, lv = this.lvl;
     const head = K.head * this.head.run(this.excHead * (1 + 0.5 * noise)); this.excHead = 0;
     const block = K.block * this.block.run(this.excBlock + rough); this.excBlock = 0;
-    const clutch = K.clutch * this.clutchB.run(this.excClutch); this.excClutch = 0;
-    const lever = K.lever * this.lever.run(this.excLever); this.excLever = 0;
-    const thump = K.thump * this.thump.run(this.excThump); this.excThump = 0;
+    // event-only banks: skipped while exactly silent (state flushed to 0 and no excitation → the bank outputs exactly 0)
+    if (this.excClutch !== 0) this.qClutch = false;
+    if (this.excLever !== 0) this.qLever = false;
+    if (this.excThump !== 0) this.qThump = false;
+    const clutch = this.qClutch ? 0 : K.clutch * this.clutchB.run(this.excClutch); this.excClutch = 0;
+    const lever = this.qLever ? 0 : K.lever * this.lever.run(this.excLever); this.excLever = 0;
+    const thump = this.qThump ? 0 : K.thump * this.thump.run(this.excThump); this.excThump = 0;
     const crankHz = wa / MC_TAU;
     this.whPh += crankHz * this.primaryTeeth * dt; if (this.whPh > 1) this.whPh -= 1;
     const whAmp = K.whine * (0.25 + Math.min(1.5, Math.abs(this.TnetMean) / this.torquePeak)) * Math.min(1, rpm / 1500);
-    let whine = whAmp * Math.sin(MC_TAU * this.whPh);
+    const sT0 = this.sinT, fastS = this.fast; // N ≥ 3: table sine (0.5° steps, linear: error < 1e-5)
+    let whine;
+    if (fastS) { const x = this.whPh * 720, j = x | 0; whine = whAmp * (sT0[j] + (sT0[j + 1] - sT0[j]) * (x - j)); }
+    else whine = whAmp * Math.sin(MC_TAU * this.whPh);
     if (c.gear > 0 && c.clutch > 0.5) {
       this.whPh2 += crankHz / this.primaryRatio * 17 * dt; if (this.whPh2 > 1) this.whPh2 -= 1;
-      whine += whAmp * 0.7 * Math.sin(MC_TAU * this.whPh2);
+      if (fastS) { const x = this.whPh2 * 720, j = x | 0; whine += whAmp * 0.7 * (sT0[j] + (sT0[j + 1] - sT0[j]) * (x - j)); }
+      else whine += whAmp * 0.7 * Math.sin(MC_TAU * this.whPh2);
     }
     const cam = K.cam * Math.min(1.2, rpm / 4000) * this.camBP.run(noise);
     const ring = this.coolRing * 0.6 + 0.4;
@@ -1326,7 +1427,7 @@ export class MultiEngine extends PhysicalEngine {
     }
     const sb = this.shellBr, sn0 = X.b0[sb], sn = X.b1[sb] - sn0;
     const pin = sn > 2 ? X.fo[sn0 + sn - 2] : 0;
-    const shell = K.shell * this.shell.run(pin - this.shellPrev) * (this.exMeta && this.exMeta.core === 'straight-through' ? 0.6 : 1);
+    const shell = K.shell * this.shell.run(pin - this.shellPrev) * this.shellCoreK;
     this.shellPrev = pin;
     lv[0] += head * head; lv[1] += block * block; lv[2] += clutch * clutch; lv[3] += lever * lever; lv[4] += thump * thump;
     lv[5] += whine * whine; lv[6] += cam * cam; lv[7] += st * st; lv[8] += sfx * sfx; lv[9] += shell * shell; lv[10] += hiss * hiss;
@@ -1473,6 +1574,11 @@ export function needsMulti(cfg) {
 }
 /** factory used by the worklet, index.js and the offline tools */
 export function createEngine(fs, seed, cfg) {
+  if (isTwoStroke(cfg)) return new TwoStrokeEngine(fs, seed);
   return needsMulti(cfg) ? new MultiEngine(fs, seed) : new PhysicalEngine(fs, seed);
 }
-export function engineMatches(eng, cfg) { return !!eng && !!eng.isMulti === needsMulti(cfg); }
+export function engineMatches(eng, cfg) {
+  if (!eng) return false;
+  if (isTwoStroke(cfg)) return !!eng.isTwoStroke;
+  return !eng.isTwoStroke && !!eng.isMulti === needsMulti(cfg);
+}

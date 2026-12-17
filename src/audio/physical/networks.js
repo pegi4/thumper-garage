@@ -8,6 +8,7 @@
 //   symmetricNetwork(engine, opts)        → test network: one identical pipe per cylinder, outlets together
 //   GraphBuilder                           → small DSL used by the templates (and by tests)
 //
+// Two-strokes (Tomos, type '2T'): networks-2t.js (stock baffled silencers, expansion chambers from geometric parts).
 // exhausts.js dispatches here for every bike that is not in its CATALOGUE, so the five single-cylinder bikes keep
 // their old single-path networks untouched. All geometry here is EST unless tagged: no maker publishes header
 // lengths, box volumes or silencer internals for these bikes (sources: research/<bike>/MODELING-SHEET.md,
@@ -20,6 +21,8 @@ import { hasMultiNetwork, multiNetworkOptions, buildMultiNetwork, multiIntakeOpt
 // SX 125 and SM 610 i.e. (single-cylinder sound-only bikes): option tables + compilers in networks-singles.js (no import cycle:
 // GraphBuilder is passed in at call time)
 import { SINGLES, singleOptions, buildSingle, singleIntakeOptions, buildSingleIntake } from './networks-singles.js';
+// Tomos two-strokes (stock baffled silencers, expansion chambers): networks-2t.js (GraphBuilder passed in at call time)
+import { TWO_STROKES, twoStrokeOptions, buildTwoStroke, twoStrokeIntakeOptions, buildTwoStrokeIntake } from './networks-2t.js';
 
 const MM = 0.001;
 const L_PIPE = { g: 0.995, k: 0.25, fc: 2600 };
@@ -207,11 +210,12 @@ const VARIANTS = [
   { v: 'straight', name: 'Straight pipe (no silencer) — reference', kind: 'virtual', virtual: true, sound: 'Physics reference: the headers ending in open air. Illegal and extremely loud on a real bike.' },
 ];
 
-export function hasNetwork(bikeId) { return !!NETS[bikeId]; }
+export function hasNetwork(bikeId) { return !!NETS[bikeId] || TWO_STROKES.has(bikeId); }
 
 export function networkOptions(bikeId) {
   if (hasMultiNetwork(bikeId)) return multiNetworkOptions(bikeId);
   if (SINGLES.has(bikeId)) return singleOptions(bikeId);
+  if (TWO_STROKES.has(bikeId)) return twoStrokeOptions(bikeId);
   if (!NETS[bikeId]) return [];
   return VARIANTS.map((x) => ({
     id: `${bikeId}-${x.v}`, name: x.name, brand: x.virtual ? '—' : 'OEM', model: x.v, kind: x.kind, type: x.kind,
@@ -224,6 +228,7 @@ export function networkOptions(bikeId) {
 export function buildNetwork(eng, optionId, knobs = {}) {
   if (hasMultiNetwork(eng.id)) return buildMultiNetwork(eng, optionId, knobs);
   if (SINGLES.has(eng.id)) return buildSingle(GraphBuilder, eng, optionId, knobs);
+  if (TWO_STROKES.has(eng.id)) return buildTwoStroke(GraphBuilder, eng, optionId, knobs);
   const bikeId = eng.id, opts = networkOptions(bikeId);
   const opt = opts.find((o) => o.id === optionId) || opts[0];
   const v = opt.id.slice(bikeId.length + 1);
@@ -238,6 +243,7 @@ export function buildNetwork(eng, optionId, knobs = {}) {
 export function buildIntakeNetwork(eng, intakeId) {
   if (hasMultiNetwork(eng.id)) return buildMultiIntake(eng, intakeId);
   if (SINGLES.has(eng.id)) return buildSingleIntake(GraphBuilder, eng, intakeId);
+  if (TWO_STROKES.has(eng.id)) return buildTwoStrokeIntake(GraphBuilder, eng, intakeId);
   const G = new GraphBuilder({ name: 'intake' }); G.hot = false;
   const N = Math.max(1, eng.cylinders | 0 || 1);
   const bores = (eng.throttle && eng.throttle.bores) || [eng.carb.boreMm];
@@ -275,6 +281,7 @@ export function buildIntakeNetwork(eng, intakeId) {
 export function networkIntakeOptions(bikeId) {
   if (hasMultiNetwork(bikeId)) return multiIntakeOptions(bikeId);
   if (SINGLES.has(bikeId)) return singleIntakeOptions(bikeId);
+  if (TWO_STROKES.has(bikeId)) return twoStrokeIntakeOptions(bikeId);
   if (!NETS[bikeId]) return [];
   return [{ id: `${bikeId}-intake-stock`, name: 'Stock airbox', sound: '', jetting: 0, sim: {}, provenance: `src/audio/physical/networks.js · ${bikeId}` }];
 }

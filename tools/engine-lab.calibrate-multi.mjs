@@ -40,6 +40,10 @@ export const PROXIES = {
     { id: 'ZX-6R idle 1144', file: 'research/sounds/raw/friends/fs-211668-kawasaki-zx6r-start-idle/211668-hq.ogg', seg: [8.5, 11.5], rpm: 1144, ex: 'fz6-stock', listener: 'exhaust', idle: true, target: [-24, -13] },
     { id: 'R6 cruise 4471', file: 'research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg', seg: [2030, 2034], rpm: 4471, ex: 'fz6-stock', listener: 'exhaust', thr: 0.22, load: 0.3, target: [-12.5, -10.5] },
     { id: 'R6 cruise 4966', file: 'research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg', seg: [2180, 2184], rpm: 4966, ex: 'fz6-stock', listener: 'exhaust', thr: 0.25, load: 0.35, target: [-12.5, -10.5] },
+    // R6 ride, steady 6th-gear cruise ≈ 6430 rpm (k4 SNR 29 dB, k8 28 dB): the highest steady-rpm stock inline-4 segment
+    // found in the free recordings (fz6-fix 2026-12-17; the 420–470 Hz "dominant line" stretches of the r6 scan are k8 at
+    // 6400–7100 rpm, not k4 at 13,000: the odd orders k1/k3/k5 of the 6.5k cycle are present)
+    { id: 'R6 cruise 6429', file: 'research/sounds/raw/friends/fs-855305-yamaha-r6-ride/855305-hq.ogg', seg: [2166, 2169], rpm: 6429, ex: 'fz6-stock', listener: 'exhaust', thr: 0.32, load: 0.45, target: [-16, -9] },
     { id: 'ZX-6R Lextek slip-on idle 1306', file: 'research/sounds/raw/friends/wc-kawasaki-zx6r-2014-lextek-xp13c/file.ogg', seg: [46, 49], rpm: 1306, ex: 'fz6-slipon', listener: 'exhaust', idle: true, target: [-6.5, -2.5] },
     { id: 'Bandit 650 LeoVince idle 1404', file: 'research/sounds/raw/friends/fs-734195-suzuki-bandit650-leovince-onboard/734195-hq.ogg', seg: [50, 54], rpm: 1404, ex: 'fz6-leovince-lvone', listener: 'onboard', idle: true, target: [-20, -11] },
   ],

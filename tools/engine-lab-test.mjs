@@ -12,6 +12,10 @@
 //                FZ6 non-firing/firing — calibration targets reported as CAL lines, not failures) · MC4 robustness:
 //                NaN / floors / clip / clicks over scenarios × exhausts × quality tiers, exhaust A/B swaps · MC5 phase-
 //                cloned tiers keep the fingerprint · MC6 Node CPU per tier
+// Two-stroke:    T2 (twostroke.js): factory port map → timing heights / blowdown / mm→° · pressure traces (port event
+//                angles, blowdown, crankcase pump, pmax) · mass balance · part-load 4-stroking (misfire memory, SHR ≥ 8 dB
+//                over WOT) · on-pipe rpm vs the tuned length L_t = c·E_o/(12·N) · WOT torque vs factory · robustness
+//                incl. 16,000 rpm with ×3 sub-steps · Node cost
 // Browser:       B1 AudioWorklet loads in headless Chrome, renders the same model (OfflineAudioContext),
 //                CPU per 128-sample block < 25 % of the real-time budget; B2 ScriptProcessor fallback;
 //                B3 live context: crank angle published / extrapolated, visual buffers arrive, A/B swap
@@ -407,6 +411,242 @@ if (want('MC6')) {
   }
 }
 
+// ── T2 two-stroke engine (twostroke.js, networks-2t.js; research/tomos/sounds/TWO-STROKE-DESIGN.md) ────────────
+function make2T(bike, ex, { rpm = 4000, mode = 'follow', limiter = null, intake = null } = {}) {
+  const cfg = compileConfig(bike, null, { exhaust: ex, intake });
+  if (limiter) cfg.engine.limiter = limiter;
+  const m = createEngine(48000, 7, cfg); m.configure(cfg); m.setMode(mode);
+  m.w = rpm * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 });
+  return { m, cfg };
+}
+function run2T(m, sec, ctl, onSample) {
+  const N = Math.round(sec * 48000), L = new Float32Array(N), R = new Float32Array(N);
+  for (let i = 0; i < N; i += 128) {
+    const c = ctl(i / 48000); m.setControls(c[0], c[1], c[2] ?? 0.5, c[3] ?? 3, 1, 20, 1, 0);
+    if (!onSample) m.render(L, R, i, Math.min(128, N - i));
+    else for (let k = i; k < Math.min(i + 128, N); k++) { m.render(L, R, k, 1); onSample(m, k); }
+  }
+  return { L, R };
+}
+/** sub-harmonic ratio (dB): mean |X((k−½)·f1)| − mean |X(k·f1)|, k = 1…6, 1 s Hann frames (as _scripts/analyse_2t.py) */
+function shrDb(x, sr, t0, t1, f1) {
+  const out = [];
+  for (let t = t0; t + 1 <= t1; t += 0.5) {
+    const N = 1 << 16, a = Math.floor(t * sr), n = sr;
+    const re = new Float64Array(N), im = new Float64Array(N);
+    for (let i = 0; i < n; i++) re[i] = x[a + i] * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1)));
+    for (let i = 1, j = 0; i < N; i++) { let b = N >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+    for (let len = 2; len <= N; len <<= 1) { const ang = -2 * Math.PI / len; for (let i = 0; i < N; i += len) for (let k = 0; k < len / 2; k++) { const c = Math.cos(ang * k), s2 = Math.sin(ang * k); const ur = re[i + k], ui = im[i + k]; const vr = re[i + k + len / 2] * c - im[i + k + len / 2] * s2, vi = re[i + k + len / 2] * s2 + im[i + k + len / 2] * c; re[i + k] = ur + vr; im[i + k] = ui + vi; re[i + k + len / 2] = ur - vr; im[i + k + len / 2] = ui - vi; } }
+    const db = (f) => { const i = Math.round(f / (sr / N)); let m = 0; for (let q = i - 2; q <= i + 2; q++) m = Math.max(m, Math.hypot(re[q], im[q])); return 20 * Math.log10(m + 1e-12); };
+    let sh = 0, hh = 0; for (let k = 1; k <= 6; k++) { sh += db((k - 0.5) * f1); hh += db(k * f1); }
+    out.push((sh - hh) / 6);
+  }
+  out.sort((p, q) => p - q);
+  return out[Math.floor(out.length / 2)];
+}
+if (want('T2')) {
+  console.log('\nT2 two-stroke engine: ports → pressure traces, crankcase pump, mass, 4-stroking, tuned pipe, high rpm');
+  const { twoStrokeGeometry, twoStrokeMmToDeg, TwoStrokeEngine } = await import('../src/audio/physical/twostroke.js');
+  const { tunedLength } = await import('../src/audio/physical/networks-2t.js');
+  // T2.1 factory port map → timing heights, blowdown, ignition mm → ° (TWO-STROKE-DESIGN §4, §7.2 tables)
+  {
+    const e = compileConfig('tomos_a35', null).engine, G = twoStrokeGeometry(e);
+    const mm = [[0.8, 14.1], [1.5, 19.4], [2.0, 22.4], [3.5, 29.9]].map(([x, d]) => Math.abs(twoStrokeMmToDeg(x, 0.0215, 0.09) - d));
+    ok(Math.abs(G.exOpen - 112.5) < 0.01 && Math.abs(G.hEx * 1e3 - 11.05) < 0.06 && Math.abs(G.trOpen - 133) < 0.01 && Math.abs(G.hTr * 1e3 - 5.45) < 0.06 && G.blowdown === 20.5 && Math.max(...mm) < 0.15,
+      `A35 ports 135°/94°: EO ${G.exOpen}° ATDC, h_ex ${(G.hEx * 1e3).toFixed(2)} mm, TO ${G.trOpen}°, h_tr ${(G.hTr * 1e3).toFixed(2)} mm (step ${((G.hEx - G.hTr) * 1e3).toFixed(2)} vs 5.5 printed), blowdown ${G.blowdown}°, 1.5 mm BTDC = ${G.advDeg.toFixed(2)}°; mm→° table max error ${Math.max(...mm).toFixed(2)}°`);
+    const all = ['tomos_a35', 'tomos_apn6', 'tomos_d7'].every((b) => { const c = compileConfig(b, null); const m = createEngine(48000, 1, c); return m instanceof TwoStrokeEngine && m.kind === '2T'; });
+    const singles = BIKES.every((b) => createEngine(48000, 1, compileConfig(b, SPECS[b])).constructor === PhysicalEngine);
+    ok(all && singles, `createEngine(): type '2T' → TwoStrokeEngine for the three Tomos defs; the five app singles still get the unmodified PhysicalEngine`);
+  }
+  // T2.2 pressure traces over 3 revolutions at WOT 4000 (stock A35): event angles, blowdown, crankcase pump, pmax
+  {
+    const { m } = make2T('tomos_a35', 'tomos_a35-stock', { rpm: 4000 });
+    run2T(m, 1.5, () => [4000, 1]);
+    const tr = [];
+    run2T(m, 3 * 60 / 4000 + 0.002, () => [4000, 1], (mm) => tr.push({ d: mm._deg2(mm.th), p: mm.p, pc: mm.pc, md: mm.mdExP, mt: mm.mdTr, mi: mm.mdIn, ry: mm.reedY }));
+    const G = m.geo2, inWin = (d, a, b) => d >= a && d <= b;
+    const exLeak = tr.filter((s) => !inWin(s.d, G.exOpen - 0.5, G.exClose + 0.5) && s.md !== 0).length;
+    const trLeak = tr.filter((s) => !inWin(s.d, G.trOpen - 0.5, G.trClose + 0.5) && s.mt !== 0).length;
+    const near = (a) => tr.reduce((b, s) => (Math.abs(s.d - a) < Math.abs(b.d - a) ? s : b));
+    const pEO = near(G.exOpen).p, pTO = near(G.trOpen).p;
+    const fwd = tr.reduce((s, x) => s + Math.max(0, x.mt), 0), back = tr.reduce((s, x) => s + Math.max(0, -x.mt), 0);
+    let pk = tr[0], ck = tr[0], cn = tr[0]; for (const s of tr) { if (s.p > pk.p) pk = s; if (s.pc > ck.pc) ck = s; if (s.pc < cn.pc) cn = s; }
+    const pkA = pk.d > 180 ? pk.d - 360 : pk.d, cnA = cn.d > 180 ? cn.d - 360 : cn.d;
+    ok(exLeak === 0 && trLeak === 0, `exhaust flow only inside EO ${G.exOpen}°…EC ${G.exClose}°, transfer flow only inside TO ${G.trOpen}°…TC ${G.trClose}° (samples outside: ${exLeak} / ${trLeak})`);
+    const s10 = near(G.trOpen + 12);
+    ok(pEO > 2.5e5 && pTO < 0.6 * pEO && s10.p < s10.pc && fwd > 3 * back, `blowdown: p(EO) ${(pEO / 1e5).toFixed(2)} bar → p(TO) ${(pTO / 1e5).toFixed(2)} bar (< 0.6×), 12° after TO cylinder ${(s10.p / 1e5).toFixed(2)} < crankcase ${(s10.pc / 1e5).toFixed(2)} bar; transfer forward/back-flow mass ${(fwd / Math.max(back, 1e-12)).toFixed(0)} : 1 (> 3)`);
+    ok(pkA > 8 && pkA < 30 && pk.p > 15e5 && pk.p < 50e5, `pmax ${(pk.p / 1e5).toFixed(1)} bar at ${pkA.toFixed(1)}° ATDC (8…30°, 15…50 bar)`);
+    ok(ck.d > 90 && ck.d < 200 && cnA > -90 && cnA < 60 && ck.pc > 1.25e5 && cn.pc < 0.95e5, `crankcase pump: max ${(ck.pc / 1e5).toFixed(2)} bar at ${ck.d.toFixed(0)}° (piston descending, before/at TO), min ${(cn.pc / 1e5).toFixed(2)} bar at ${cnA.toFixed(0)}° (around TDC)`);
+    ok(tr.some((s) => s.ry > 1e-4) && tr.some((s) => s.ry === 0), `reed petal opens (max lift ${(Math.max(...tr.map((s) => s.ry)) * 1e3).toFixed(1)} mm) and seats again within a revolution`);
+  }
+  // T2.3 mass conservation: steady WOT 4500, 1 s: intake mass in = exhaust mass out (cylinder + crankcase store)
+  {
+    const { m } = make2T('tomos_a35', 'tomos_a35-stock', { rpm: 4500 });
+    run2T(m, 1.2, () => [4500, 1]);
+    let mIn = 0, mOut = 0; const s0 = m.m + m.mc;
+    run2T(m, 1.0, () => [4500, 1], (mm) => { mIn += mm.mdIn / 48000; mOut += mm.mdExP / 48000; });
+    const store = m.m + m.mc - s0, err = (mIn - mOut - store) / mIn;
+    ok(Math.abs(err) < 0.02, `mass balance over 1 s WOT 4500: in ${(mIn * 1e3).toFixed(3)} g, out ${(mOut * 1e3).toFixed(3)} g, store Δ ${(store * 1e6).toFixed(2)} mg → error ${(err * 100).toFixed(2)} % (< 2 %)`);
+  }
+  // T2.4 part load → x_r → misfire → period-2 "4-stroking" (emergent: no scripted pattern)
+  {
+    const res = {};
+    for (const [name, thr] of [['part', 0.06], ['wot', 1]]) {
+      const { m } = make2T('tomos_a35', 'tomos_a35-stock', { rpm: 3000 }); m.cycleLog = [];
+      const { L, R } = run2T(m, 4, () => [3000, thr]);
+      const cl = m.cycleLog.filter((c) => c.t > 1);
+      const mis = cl.map((c) => (c.complete < 0.5 ? 1 : 0)), n = mis.length;
+      let afterMis = 0, nMis = 0, afterFire = 0, nFire = 0, xrAfterMis = 0;
+      for (let i = 1; i < n; i++) { if (mis[i - 1]) { nMis++; afterMis += mis[i]; xrAfterMis += cl[i].xr; } else { nFire++; afterFire += mis[i]; } }
+      const mono = L.map((v, i) => 0.5 * (v + R[i]));
+      res[name] = { frac: mis.reduce((a, b) => a + b, 0) / n, pMM: nMis ? afterMis / nMis : 0, pFM: nFire ? afterFire / nFire : 0, xrMean: cl.reduce((a, c) => a + c.xr, 0) / n, xrAfterMis: nMis ? xrAfterMis / nMis : 0, shr: shrDb(mono, 48000, 1, 4, 3000 / 60), nan: m.stats.nan || 0 };
+    }
+    const p = res.part, w = res.wot;
+    ok(p.frac > 0.15 && w.frac < 0.02, `misfires: throttle 6 % ${(p.frac * 100).toFixed(0)} % of revolutions (> 15 %), WOT ${(w.frac * 100).toFixed(1)} % (< 2 %)`);
+    ok(p.pMM < p.pFM && p.xrAfterMis < p.xrMean, `memory: P(misfire | misfire before) ${p.pMM.toFixed(2)} < P(misfire | fired before) ${p.pFM.toFixed(2)}; x_r after a misfire ${p.xrAfterMis.toFixed(2)} < mean ${p.xrMean.toFixed(2)} (the unburned charge stays → next cycle fires)`);
+    ok(p.shr - w.shr >= 8, `sub-harmonic ratio (k − ½ orders): part load ${p.shr.toFixed(1)} dB vs WOT ${w.shr.toFixed(1)} dB → ${(p.shr - w.shr).toFixed(1)} dB apart (≥ 8, TWO-STROKE-DESIGN §16.3)`);
+  }
+  // T2.5 expansion chamber: on-pipe rpm vs the tuned length L_t = c·E_o/(12·N) (c = travel-time mean of the simulated T(x))
+  {
+    const ex = 'tomos_d7-chamber', rows = [];
+    for (let rpm = 9000; rpm <= 13000; rpm += 500) {
+      const { m, cfg } = make2T('tomos_d7', ex, { rpm, limiter: 20000 }); m.cycleLog = [];
+      run2T(m, QUICK ? 1.4 : 2, () => [rpm, 1]);
+      const cl = m.cycleLog.filter((c) => c.t > (QUICK ? 0.8 : 1));
+      const Lt = tunedLength(cfg.exhaust.meta.parts), X = m.exG; let x = 0, tt = 0;
+      for (let k = X.b0[X.pBr[0]]; k < X.b1[X.pBr[0]] && x < Lt; k++) { const l = Math.min(X.L[k], Lt - x); tt += l / X.c[k]; x += l; }
+      rows.push({ rpm, ce: cl.reduce((a, c) => a + c.ce, 0) / cl.length, Npred: (Lt / tt) * cfg.engine.ports.ex.dur / (12 * Lt), Lt, c: Lt / tt });
+    }
+    const best = rows.reduce((p, r) => (r.ce > p.ce ? r : p)), low = Math.min(...rows.filter((r) => r.rpm <= 10000).map((r) => r.ce));
+    const err = best.rpm / best.Npred - 1;
+    ok(Math.abs(err) <= 0.10, `D7 chamber (L_t ${(best.Lt * 1e3).toFixed(0)} mm, E_o 190°, c_eff ${best.c.toFixed(0)} m/s): trapped charge peaks at ${best.rpm} rpm, L_t predicts ${best.Npred.toFixed(0)} → ${(err * 100).toFixed(1)} % (±10 %)`);
+    ok(best.ce > 1.3 * low, `"on the pipe": charging efficiency ${best.ce.toFixed(2)} at ${best.rpm} vs ${low.toFixed(2)} below 10,000 rpm (× ${(best.ce / low).toFixed(2)}, > 1.3)`);
+    console.log('      CE: ' + rows.map((r) => `${r.rpm / 1000}k ${r.ce.toFixed(2)}`).join(' · '));
+  }
+  // T2.6 WOT torque / power vs the factory points (calibration targets, TWO-STROKE-DESIGN §15)
+  {
+    const tq = (bike, ex, rpm) => { const { m } = make2T(bike, ex, { rpm, limiter: 20000 }); m.cycleLog = []; run2T(m, 2, () => [rpm, 1]); const cl = m.cycleLog.filter((c) => c.t > 1); return cl.reduce((a, c) => a + c.torque, 0) / cl.length; };
+    const a1 = tq('tomos_a35', 'tomos_a35-stock', 3500), a2 = tq('tomos_a35', 'tomos_a35-stock', 5200);
+    ok(Math.abs(a1 / 3.5 - 1) <= 0.1 && Math.abs(a2 * 5200 * Math.PI / 30 / 1450 - 1) <= 0.1, `A35 stock WOT: ${a1.toFixed(2)} Nm @ 3500 (factory 3.5, ${((a1 / 3.5 - 1) * 100).toFixed(0)} %), ${(a2 * 5200 * Math.PI / 30 / 1000).toFixed(2)} kW @ 5200 (factory 1.45, ${((a2 * 5200 * Math.PI / 30 / 1450 - 1) * 100).toFixed(0)} %) — ±10 %`);
+    if (!QUICK) {
+      const b1 = tq('tomos_apn6', 'tomos_apn6-stock', 3500), b2 = tq('tomos_apn6', 'tomos_apn6-stock', 5000), d = tq('tomos_d7', 'tomos_d7-chamber', 11500);
+      cal(Math.abs(b1 / 4.02 - 1) <= 0.1, `APN 6 stock WOT ${b1.toFixed(2)} Nm @ 3500 (factory 4.02), ${(b2 * 5000 * Math.PI / 30 / 1000).toFixed(2)} kW @ 5000 (factory 1.85) — CR 6.5 caps it`);
+      cal(Math.abs(d * 12000 * Math.PI / 30 / 7000 - 1) <= 0.1, `D7 chamber WOT ${(d * 11500 * Math.PI / 30 / 1000).toFixed(2)} kW @ 11,500 (factory 7 kW @ 12,000)`);
+    }
+  }
+  // T2.7 robustness: every Tomos exhaust × scenario (NaN, floors, clicks), and the racer at 16,000 rpm with ×3 sub-steps
+  {
+    const list = QUICK ? [['tomos_a35', 'tomos_a35-stock']] : [['tomos_a35', 'tomos_a35-stock'], ['tomos_a35', 'tomos_a35-chamber-open'], ['tomos_a35', 'tomos_a35-homoet6p'], ['tomos_apn6', 'tomos_apn6-nobaffle'], ['tomos_d7', 'tomos_d7-chamber']];
+    for (const [bike, ex] of list) {
+      const bad = [];
+      for (const scen of ['idle', 'rev', 'decel', 'start']) {
+        const r = renderScenario(bike, ex, scen);
+        let nan = 0, pk = 0; for (let i = 0; i < r.L.length; i++) { const v = r.L[i]; if (v !== v) nan++; else pk = Math.max(pk, Math.abs(v)); }
+        const mono = r.L.map((v, i) => 0.5 * (v + r.R[i]));
+        // afterfire pops are real transients: with pops the outlier limit is wider
+        const cs = clickScore(mono, 48000, 0.2, r.dur), pops = r.model.stats.afterfires, lim = pops > 0 ? 25 : 12;
+        if (nan || pk > 6 || cs > lim) bad.push(`${scen}: NaN ${nan} peak ${pk.toFixed(2)} click ${cs} (pops ${pops})`);
+        else bad.push(`${scen} ok (pk ${(20 * Math.log10(pk)).toFixed(0)} dBFS, click ${cs}${pops ? `, ${pops} pops` : ''})`);
+      }
+      ok(bad.every((s) => / ok /.test(s)), `${ex}: ${bad.join(' · ')}`);
+    }
+    const { m } = make2T('tomos_d7', 'tomos_d7-homoet6p', { rpm: 16000, limiter: 17000 });
+    const { L } = run2T(m, 1.2, () => [16000, 1]);
+    let nan = 0, pk = 0; for (const v of L) { if (v !== v) nan++; else pk = Math.max(pk, Math.abs(v)); }
+    ok(nan === 0 && m.kSub === 3 && pk < 8 && (m.stats.nan || 0) === 0, `D7 + Homoet 6P at 16,000 rpm WOT: sub-steps ×${m.kSub}, NaN ${nan}, peak ${pk.toFixed(2)}, floors ${m.stats.floors}`);
+  }
+  // T2.7b live A/B swaps stock ↔ open chamber (+ intake swap): the fading pipe keeps its own port flow (no click)
+  {
+    const { m, cfg } = make2T('tomos_a35', 'tomos_a35-stock', { rpm: 3000 });
+    const exA = cfg.exhaust, exB = buildExhaust(cfg.engine, 'tomos_a35-chamber-open', {});
+    const { buildIntake } = await import('../src/audio/exhausts.js');
+    const sr = 48000, N = sr * 5.0, L = new Float32Array(N), R = new Float32Array(N), events = [];
+    for (let i = 0; i < N; i += 128) {
+      const t = i / sr;
+      if (t >= 0.8 + events.length * 0.8 && events.length < 5) { if (events.length < 4) m.setExhaust(events.length % 2 ? exA : exB, false); else m.setIntake(buildIntake(cfg.engine, 'tomos_a35-intake-open')); events.push(t); }
+      m.setControls(3000, 0.35, 0.3, 3, 1, 10, 1, 0); m.render(L, R, i, 128);
+    }
+    const mono = L.map((v, i) => 0.5 * (v + R[i]));
+    const p999 = (t0, t1) => { const d = []; for (let i = Math.floor(t0 * sr); i < Math.floor(t1 * sr); i++) d.push(Math.abs(mono[i] - mono[i - 1])); d.sort((a, b) => a - b); return d[Math.floor(d.length * 0.999)]; };
+    const per = []; let worst = 0;
+    for (const t of events) { const base = Math.max(p999(t - 0.35, t), p999(t + 0.45, t + 0.75)); let w = 0; for (let i = Math.floor(t * sr); i < Math.floor((t + 0.4) * sr); i++) w = Math.max(w, Math.abs(mono[i] - mono[i - 1]) / base); per.push(w.toFixed(2)); worst = Math.max(worst, w); }
+    ok(worst < 3, `A35 live swaps stock ↔ open chamber ×4 + intake swap: jump / steady p99.9 per event ${per.join(' ')} (< 3)`);
+  }
+  // T2.7c knock (Livengood-Wu end gas): none on the stock A35 (CR 9.1, premix EU95), every cycle at CR 11
+  {
+    const k = (cr) => { const { m, cfg } = make2T('tomos_a35', 'tomos_a35-stock', { rpm: 3500 }); cfg.engine.cr = cr; m.configure(cfg); m.setMode('follow'); m.w = 3500 * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 }); run2T(m, 2, () => [3500, 1]); return m.stats; };
+    const a = k(9.1), b = k(11);
+    ok(a.knocks === 0 && b.knocks > b.cycles * 0.5, `knock at WOT 3500: CR 9.1 → ${a.knocks} of ${a.cycles} cycles (none, TWO-STROKE-DESIGN §16.1-6), CR 11 → ${b.knocks} of ${b.cycles}`);
+  }
+  // T2.9 voice-tomos: engine kits (kits-2t.js), Tomos-specific exhausts, pipe coming on, the automatic on a rolling road
+  {
+    const { twoStrokeKits, parseKit } = await import('../src/audio/physical/kits-2t.js');
+    const { exhaustOptions } = await import('../src/audio/exhausts.js');
+    const vdc = (e) => Math.PI / 4 * e.bore * e.bore * e.stroke / 1000;
+    // kits: geometry rules (crankcase kept → ccr rises; bored barrel keeps the head volume → CR rises), factory 40 km/h map
+    const st = compileConfig('tomos_a35', null).engine, a65 = compileConfig('tomos_a35', null, { kit: { cyl: 'airsal65' } }).engine;
+    const vcc = (e) => e.crankcase.ccr * vdc(e) / (e.crankcase.ccr - 1);
+    const r40 = compileConfig('tomos_a35', null, { kit: { restrict: '40' } }).engine;
+    const ob = compileConfig('tomos_apn6', null, { kit: { cyl: 'overbore42' } }).engine, apn = compileConfig('tomos_apn6', null).engine;
+    const vcOb = vdc(ob) / (ob.cr - 1), vcSt = vdc(apn) / (apn.cr - 1);
+    const r25 = compileConfig('tomos_a35', null, { exhaust: 'tomos_a35-stock', kit: parseKit('tomos_a35', 'r25') });
+    const has25 = r25.intake.branches[0].junc.some((j) => j.type === 'orifice' && j.d === 6) && r25.exhaust.branches[0].junc.some((j) => j.type === 'orifice' && j.d === 10) && r25.engine.finalDrive.rear === 33;
+    ok(Math.abs(vdc(a65) - 65.4) < 0.5 && Math.abs(vcc(a65) - vcc(st)) < 0.1 && r40.ports.ex.dur === 130 && r40.ports.tr.dur === 88 && r40.ports.in.dur === 141 && r40.ign.deg === 17
+      && Math.abs(vcOb - vcSt) < 0.05 && ob.cr > apn.cr && has25 && compileConfig('xr650l', SPECS.xr650l, { kit: { cyl: 'airsal65' } }).engine.bore === 100,
+      `kits: Airsal 65 V_d ${vdc(a65).toFixed(1)} cc, V_cc0 kept (${vcc(st).toFixed(1)} cc → ccr ${st.crankcase.ccr} → ${a65.crankcase.ccr}); A35 40 km/h 130/88/141° 17° BTDC [F]; APN 42 mm overbore CR ${apn.cr} → ${ob.cr} at the same V_c; 25 km/h: Ø6 intake / Ø10 exhaust restrictors + 26/33; 4T defs ignore kits`);
+    const kl = ['tomos_a35', 'tomos_apn6'].map((b) => { const k = twoStrokeKits(b); return `${b} ${k.cyl.length} cyl / ${k.carb.length} carb / ${k.restrict.length} versions`; });
+    const exl = ['tomos_a35', 'tomos_apn6'].map((b) => exhaustOptions(b).length);
+    // every kit × a chamber compiles and runs 1 s at 6000 WOT without NaN
+    const badK = [];
+    for (const b of ['tomos_a35', 'tomos_apn6']) {
+      const k = twoStrokeKits(b);
+      for (const c of k.cyl) for (const cb of [k.carb[0], k.carb[k.carb.length - 1]]) {
+        const cfg = compileConfig(b, null, { exhaust: exhaustOptions(b).find((o) => o.type === 'expansion').id, kit: { cyl: c.id, carb: cb.id, restrict: k.restrict[k.restrict.length - 1].id } });
+        const m = createEngine(48000, 7, cfg); m.configure(cfg); m.setMode('follow'); m.w = 6000 * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 });
+        const { L } = run2T(m, 1, () => [6000, 1]); let nan = 0; for (const v of L) if (v !== v) nan++;
+        if (nan || m.stats.nan) badK.push(`${b} ${c.id}+${cb.id}`);
+      }
+    }
+    ok(badK.length === 0, `${kl.join(' · ')}; exhausts ${exl.join(' / ')}: every cylinder × {stock, biggest} carb × last version on a chamber runs 1 s at 6000 WOT, NaN-free${badK.length ? ' — BAD ' + badK.join(', ') : ''}`);
+    // pipe coming on: Airsal 65 + Tecno Bullet (L_t 0.84 m, EST) vs the same kit on the stock can, WOT torque 6000 → 7700
+    const tq = (ex, kit, rpm) => { const cfg = compileConfig('tomos_a35', null, { exhaust: ex, kit }); cfg.engine.limiter = 20000; const m = createEngine(48000, 7, cfg); m.configure(cfg); m.setMode('follow'); m.w = rpm * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 }); m.cycleLog = []; run2T(m, 2, () => [rpm, 1]); const cl = m.cycleLog.filter((c) => c.t > 1); return { tq: cl.reduce((a, c) => a + c.torque, 0) / cl.length, pops: m.stats.afterfires }; };
+    const kit = { cyl: 'airsal65', carb: 'sha1616' };
+    const b6 = tq('tomos_a35-tecno-bullet', kit, 6000), b77 = tq('tomos_a35-tecno-bullet', kit, 7700), s77 = tq('tomos_a35-stock', kit, 7700);
+    ok(b77.tq > 1.2 * b6.tq && b77.tq > 1.25 * s77.tq && b6.pops + b77.pops === 0, `pipe coming on (A35 + Airsal 65 + SHA 16): Tecno Bullet ${b6.tq.toFixed(2)} Nm @6000 → ${b77.tq.toFixed(2)} @7700 (stock can @7700 ${s77.tq.toFixed(2)}); WOT pops ${b6.pops + b77.pops} (quiet afterburn)`);
+    // the automatic on the rolling road (renderScenario 'roll'): clutch 1 stall speed, clutch 2 at ≈ 19 km/h with the rpm drop,
+    // top speed, coast-down release; the 25 km/h version
+    const roll = (kitS) => {
+      const tr = []; const r = renderScenario('tomos_a35', 'tomos_a35-stock', 'roll', { kit: kitS ? parseKit('tomos_a35', kitS) : null, onBlock: (m, t) => tr.push([t, m.w * 30 / Math.PI, m.adV * 3.6, m.adT2]) });
+      const at = (t) => tr.find((x) => x[0] >= t);
+      let shift = null; for (let i = 1; i < tr.length; i++) if (tr[i][3] > 2.5 && tr[i - 1][3] <= 2.5 && !shift) shift = tr[i];
+      const pre = shift ? tr.filter((x) => x[0] > shift[0] - 0.6 && x[0] < shift[0] - 0.2).reduce((a, x) => Math.max(a, x[1]), 0) : 0;
+      const post = shift ? tr.filter((x) => x[0] > shift[0] && x[0] < shift[0] + 1.2).reduce((a, x) => Math.min(a, x[1]), 1e9) : 0;
+      const mono = r.L.map((v, i) => 0.5 * (v + r.R[i]));
+      let nan = 0; for (const v of r.L) if (v !== v) nan++;
+      return { stall: at(3.5)[1], shiftKmh: shift ? shift[2] : 0, drop: pre - post, top: Math.max(...tr.map((x) => x[2])), end: at(27.5), cs: clickScore(mono, 48000, 0.3, r.dur), nan, pops: r.model.stats.afterfires };
+    };
+    const A = roll(null), S = roll('r25');
+    ok(A.stall > 3800 && A.stall < 4700 && A.shiftKmh > 16 && A.shiftKmh < 21 && A.drop > 500 && A.top > 42 && A.top < 52 && A.end[1] < 2600 && A.nan === 0 && A.cs < 12,
+      `A35 automatic, rolling road: clutch-1 stall ${A.stall.toFixed(0)} rpm (§11.2 3500–4500), clutch 2 bites at ${A.shiftKmh.toFixed(1)} km/h (18–20 [C]) with a ${A.drop.toFixed(0)} rpm drop, top ${A.top.toFixed(1)} km/h (45–50), after the coast-down ${A.end[1].toFixed(0)} rpm at ${A.end[2].toFixed(1)} km/h; click ${A.cs}, NaN ${A.nan}`);
+    ok(S.top > 24 && S.top < 33 && S.shiftKmh < 15 && S.nan === 0, `A35 NL 25 km/h version (restrictors + 26/33): top ${S.top.toFixed(1)} km/h, clutch 2 at ${S.shiftKmh.toFixed(1)} km/h (countershaft spins 1.5× faster)`);
+    // APN 6 4-speed on the rolling road: TN-APN6 top speed 48 km/h
+    let topP = 0, gears = 0; const rp = renderScenario('tomos_apn6', 'tomos_apn6-stock', 'roll', { onBlock: (m, t, c) => { topP = Math.max(topP, c[5] * 3.6); gears = Math.max(gears, c[3]); } });
+    let nanP = 0; for (const v of rp.L) if (v !== v) nanP++;
+    ok(topP > 44 && topP < 52 && gears === 4 && nanP === 0, `APN 6 rolling road through 4 gears: top ${topP.toFixed(1)} km/h (TN-APN6 48), NaN ${nanP}`);
+  }
+  // T2.8 Node cost per sample (informational; the browser budget is checked in B1)
+  {
+    const out = [];
+    for (const [bike, ex, rpm] of [['tomos_a35', 'tomos_a35-stock', 5000], ['tomos_a35', 'tomos_a35-chamber', 7000], ['tomos_d7', 'tomos_d7-homoet6p', 14500]]) {
+      const { m } = make2T(bike, ex, { rpm, limiter: 20000 });
+      run2T(m, 1, () => [rpm, 0.8]);
+      const t0 = performance.now(); run2T(m, 2, () => [rpm, 0.8]);
+      out.push(`${ex} @${rpm} ${((performance.now() - t0) / 2000 * 100).toFixed(1)} %`);
+    }
+    console.log(`    Node single-thread cost: ${out.join(' · ')} of one core`);
+  }
+}
+
 // ── Browser ─────────────────────────────────────────────────────────────────
 if (want('B')) {
 if (!args.has('--no-browser')) {
@@ -430,10 +670,11 @@ if (!args.has('--no-browser')) {
       const { PhysicalEngineSound } = await import('/src/audio/physical/index.js');
       const { SPECS } = await import('/src/data/specs.js');
       const out = {};
-      for (const [bike, ex, q] of [['xr650l', 'xr650l-stock'], ['nx650', 'nx650-stock'], ['dr650se', 'dr650-fmf-q4'], ['f900xr', 'f900xr-stock'], ['fz6', 'fz6-stock'], ['fz6', 'fz6-stock', 'verylow'], ['fz6', 'fz6-leovince-lvone'], ['f900xr', 'f900xr-akrapovic-ti'], ['sm610', 'sm610-stock'], ['sx125', 'sx125-stock'], ['sm610', 'sm610-gpr-furore-poppy-midfull']]) {
+      for (const [bike, ex, q, kit] of [['xr650l', 'xr650l-stock'], ['nx650', 'nx650-stock'], ['dr650se', 'dr650-fmf-q4'], ['f900xr', 'f900xr-stock'], ['fz6', 'fz6-stock'], ['fz6', 'fz6-stock', 'verylow'], ['fz6', 'fz6-leovince-lvone'], ['f900xr', 'f900xr-akrapovic-ti'], ['sm610', 'sm610-stock'], ['sx125', 'sx125-stock'], ['sm610', 'sm610-gpr-furore-poppy-midfull'], ['tomos_a35', 'tomos_a35-stock'], ['tomos_a35', 'tomos_a35-chamber'], ['tomos_d7', 'tomos_d7-homoet6p'], ['tomos_apn6', 'tomos_apn6-stock'], ['tomos_a35', 'tomos_a35-homoet-p4', null, { cyl: 'parmakit70', carb: 'phbg175' }]]) {
         const dur = 16, sr = 48000;
         const ctx = new OfflineAudioContext(2, dur * sr, sr);
         const s = new PhysicalEngineSound({ seed: 5, mode: 'follow', quality: q || 'high' });
+        if (kit) s.kit = kit;
         s.setBike(bike, SPECS[bike]); s.setExhaust(ex);
         const okU = await s.unlock(ctx);
         s.setState({ w: 3000 * Math.PI / 30 }); s.event({ type: 'warm', value: 1 });
@@ -445,7 +686,7 @@ if (!args.has('--no-browser')) {
         const ms = performance.now() - t0;
         const L = buf.getChannelData(0); let pk = 0, ss = 0, nan = 0;
         for (let i = 0; i < L.length; i++) { const v = L[i]; if (v !== v) nan++; else { pk = Math.max(pk, Math.abs(v)); ss += v * v; } }
-        out[bike + (q ? '/' + q : '') + (ex !== `${bike}-stock` ? ` (${ex})` : '')] = { ok: okU, mode: s.mode, ms, cpu: ms / (dur * 1000), rms: Math.sqrt(ss / L.length), pk, nan, frames: s.vis.cycleN, cyl: s.geometry && s.geometry.cylinders };
+        out[bike + (q ? '/' + q : '') + (kit ? '@' + kit.cyl : '') + (ex !== `${bike}-stock` ? ` (${ex})` : '')] = { ok: okU, mode: s.mode, ms, cpu: ms / (dur * 1000), rms: Math.sqrt(ss / L.length), pk, nan, frames: s.vis.cycleN, cyl: s.geometry && s.geometry.cylinders };
       }
       return out;
     });
@@ -514,7 +755,7 @@ if (!args.has('--no-browser')) {
       const c = await run('xr650l');
       // sound-only singles (networks-singles.js): start, then swap exhaust A and the intake live through the lab selects
       const singles = [];
-      for (const [bike, ex, inId] of [['sx125', 'sx125-leovince-lv-one-evo', 'sx125-intake-lid-off'], ['sm610', 'sm610-gpr-furore-poppy-midfull', 'sm610-intake-snorkel-out']]) {
+      for (const [bike, ex, inId] of [['sx125', 'sx125-leovince-lv-one-evo', 'sx125-intake-lid-off'], ['sm610', 'sm610-gpr-furore-poppy-midfull', 'sm610-intake-snorkel-out'], ['tomos_a35', 'tomos_a35-chamber', 'tomos_a35-intake-open']]) {
         const r = await run(bike);
         const exSel = document.getElementById('exA'), inSel = document.getElementById('intake');
         exSel.value = ex; exSel.onchange(); inSel.value = inId; inSel.onchange(); await sleep(1200);

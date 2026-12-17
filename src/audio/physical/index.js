@@ -8,7 +8,7 @@
 //   snd.setExhaust('xr650l-fmf-q4');                  // ids from exhaustOptions(bike) (src/audio/exhausts.js)
 //   snd.playStart('electric');  every frame: snd.update({ rpm, throttle, load, gear, clutch, speed, running, limiter });
 //
-// Extras: setIntake(id), setListener('rear'|'rider'|'front'|'side'|'onboard'|'exhaust'), setPhysicsParams(partial),
+// Extras: setKit({ cyl, carb, restrict }) + kitOptions() (two-strokes, kits-2t.js), setIntake(id), setListener('rear'|'rider'|'front'|'side'|'onboard'|'exhaust'), setPhysicsParams(partial),
 // setMode('follow'|'free') (follow: EngineSim owns mean rpm, the model adds the in-cycle physics; free: the model's
 // own crank ODE decides rpm — Engine Lab), getVisualState(), getCrank(), setGainMode('comfort'|'honest'),
 // setEnvironment('outdoor'|'garage'), startPreview() (silent main-thread model for visuals before unlock),
@@ -16,9 +16,10 @@
 //
 // Multi-cylinder engines (bikes.js LAB_ENGINES, cylinders > 1 or graph exhaust/intake networks) run MultiEngine
 // (multicyl.js) through the same transport; createEngine() picks the class, setQuality('high'|'low'|'verylow') picks the
-// phase-cloned tier. Single-cylinder configs keep the untouched PhysicalEngine code path.
+// phase-cloned tier. Single-cylinder configs keep the untouched PhysicalEngine code path. Two-stroke engines
+// (engine def type '2T', bikes.js Tomos entries) run TwoStrokeEngine (twostroke.js), picked by the same createEngine().
 //
-// Transport: AudioWorklet 'thumper-physical' (engine.worklet.js, imports model.js + multicyl.js). If addModule() of the
+// Transport: AudioWorklet 'thumper-physical' (engine.worklet.js, imports model.js + multicyl.js + twostroke.js). If addModule() of the
 // module URL fails (e.g. `vite build` copies the worklet as a bare asset whose import of model.js does not
 // resolve) the worklet is rebuilt as one Blob module from `?raw` sources; if that fails too, the same model
 // runs on the main thread in a ScriptProcessorNode.
@@ -28,6 +29,7 @@ import { createEngine, engineMatches } from './multicyl.js';
 import { compileConfig } from './config.js';
 import { engineFor } from './bikes.js';
 import { buildExhaust, buildIntake, exhaustOptions, intakeOptions, findExhaust } from '../exhausts.js';
+import { twoStrokeKits } from './kits-2t.js';
 
 const WORKLET_URL = new URL('./engine.worklet.js', import.meta.url);
 const PARAM_NAMES = ['rpm', 'throttle', 'load', 'gear', 'clutch', 'speed', 'running', 'limiter', 'loadTorque', 'extraInertia'];
@@ -59,13 +61,14 @@ function makeImpulse(ctx, seconds, decay, seed) {
 
 async function blobWorkletUrl() {
   // Vite-only: ?raw imports give the module sources as strings (bundled in production builds)
-  const [{ default: modelSrc }, { default: mcSrc }, { default: wSrc }] = await Promise.all([import('./model.js?raw'), import('./multicyl.js?raw'), import('./engine.worklet.js?raw')]);
-  // one classic-scope module: exports become plain declarations, the relative imports go (multicyl.js names are prefixed)
+  const [{ default: modelSrc }, { default: mcSrc }, { default: tsSrc }, { default: wSrc }] = await Promise.all([import('./model.js?raw'), import('./multicyl.js?raw'), import('./twostroke.js?raw'), import('./engine.worklet.js?raw')]);
+  // one classic-scope module: exports become plain declarations, the relative imports go (multicyl.js / twostroke.js names
+  // are prefixed; twostroke.js is used by multicyl.js createEngine only at call time, so the concatenation order is safe)
   const strip = (src) => src
-    .replace(/^import\s*\{[^}]*\}\s*from\s*['"]\.\/(model|multicyl)\.js['"];?\s*$/gm, '')
+    .replace(/^import\s*\{[^}]*\}\s*from\s*['"]\.\/(model|multicyl|twostroke)\.js['"];?\s*$/gm, '')
     .replace(/^export\s*\{[^}]*\};?\s*$/gm, '')
     .replace(/^export\s+(const|function|class|let)\s/gm, '$1 ');
-  const url = URL.createObjectURL(new Blob([strip(modelSrc), '\n', strip(mcSrc), '\n', strip(wSrc)], { type: 'text/javascript' }));
+  const url = URL.createObjectURL(new Blob([strip(modelSrc), '\n', strip(mcSrc), '\n', strip(tsSrc), '\n', strip(wSrc)], { type: 'text/javascript' }));
   return url;
 }
 
@@ -82,6 +85,7 @@ export class PhysicalEngineSound {
     this.simMode = opts.mode === 'free' ? 'free' : 'follow';
     this.bikeId = null; this.specs = null;
     this.exhaustId = null; this.intakeId = null; this.knobs = {}; this.listener = opts.listener || 'rear';
+    this.kit = null;              // two-stroke engine kit { cyl, carb, restrict } (kits-2t.js); null = stock
     this.physics = {}; this.quality = opts.quality || 'high';
     // automatic quality fallback (multi-cylinder engines only; MULTI-CYLINDER-DESIGN §9.3): opts.autoQuality === false disables
     this.autoQuality = opts.autoQuality !== false; this.qualityAuto = false; this._qHot = 0; this._qT = 0; this._qUser = this.quality;
@@ -111,7 +115,7 @@ export class PhysicalEngineSound {
     if (!this.exhaustId || !opts.some((o) => o.id === this.exhaustId)) this.exhaustId = `${id}-stock`;
     const ins = intakeOptions(id);
     if (!this.intakeId || !ins.some((o) => o.id === this.intakeId)) this.intakeId = ins[0] ? ins[0].id : null;
-    this.cfg = compileConfig(id, specs, { exhaust: this.exhaustId, intake: this.intakeId, knobs: this.knobs, listener: this.listener });
+    this.cfg = compileConfig(id, specs, { exhaust: this.exhaustId, intake: this.intakeId, knobs: this.knobs, listener: this.listener, kit: this.kit });
     this.engine = this.cfg.engine;
     this._qT = performance.now(); this._qHot = 0;
     this._refreshGeometry('config');
@@ -154,6 +158,10 @@ export class PhysicalEngineSound {
 
   setMode(m) { this.simMode = m === 'free' ? 'free' : 'follow'; this._send({ type: 'mode', mode: this.simMode }); }
 
+  /** Two-stroke engine kit (kits-2t.js): { cyl, carb, restrict } option ids from kitOptions(); null = stock. Rebuilds the
+   *  engine + networks (a new cylinder is a new engine: the model restarts like a bike change). */
+  setKit(kit) { this.kit = kit && Object.keys(kit).length ? { ...kit } : null; if (this.bikeId) this.setBike(this.bikeId, this.specs); return this.engine && this.engine.kit; }
+  kitOptions(bikeId = this.bikeId) { return twoStrokeKits(bikeId); }
   exhaustOptions(bikeId = this.bikeId) { return exhaustOptions(bikeId); }
   intakeOptions(bikeId = this.bikeId) { return intakeOptions(bikeId); }
   describeExhaust(id) { return findExhaust(this.bikeId, id); }
