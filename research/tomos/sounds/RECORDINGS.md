@@ -1,5 +1,7 @@
 # Tomos and small two-stroke recordings for sound calibration
 
+> See also **RECORDINGS-YT.md** (research/sounds/RECORDINGS-YT.md): the YouTube reference library for every bike (local measurement targets only — never shipped). Use it for calibration targets.
+
 Compiled 2026-12-17 by the task `tomos-2stroke-sound`. The machine-readable list is `RECORDINGS.json` (47 records, with attribution, licence, local path, conditions and an analysis summary for each). It is built by `_scripts/build_recordings.py`. This file and the simulator design in `TWO-STROKE-DESIGN.md` use the same ids.
 
 ## 1. Policy
