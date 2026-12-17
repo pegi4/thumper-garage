@@ -137,6 +137,45 @@ exhaustOptions(bike), intakeOptions(bike)   // ids, names, brand, status (virtua
 Loudness is calibrated (one master gain, no per-bike trims): a louder exhaust is louder. Lab: `tools/engine-lab.html`;
 tests `node tools/engine-lab-test.mjs`; WAVs `node tools/engine-lab-render.mjs`; recording comparison `tools/engine-lab.compare.mjs`.
 
+#### Multi-cylinder engines and exhaust networks (`src/audio/physical/multicyl.js`, `networks.js`)
+Design: `research/sounds/MULTI-CYLINDER-DESIGN.md`. `createEngine(fs, seed, cfg)` picks the class: a single-cylinder
+config with a catalogue exhaust runs the **unchanged** `PhysicalEngine` (model.js, bit-identical renders); a config with
+`engine.cylinders > 1` or a graph exhaust/intake (`exhaust.graph`) runs `MultiEngine extends PhysicalEngine`. The
+worklet, `index.js` (main-thread shadow / fallback models) and `tools/engine-lab-render.mjs` all go through
+`createEngine`, and swap the class when the bike or exhaust needs the other one (`engineMatches(eng, cfg)`).
+- **Cylinders**: N ≤ 6 copies of the calibrated single-cylinder physics (struct of arrays) on one crank,
+  θᵢ = θ − φᵢ from `engine.firing` (deg, cylinder 1 = 0), Σ gas + inertia torque, friction × N·Vd, per-cylinder
+  events (spark, IVC, EVO, cycle end), per-cylinder CCV RNG, seeded static trims `engine.trims {ve, afr, ign, burn}`
+  (× `setPhysicsParams({trimScale})`, 0 = perfectly matched cylinders). EFI bikes (`fuel:'efi'`): closed-loop AFR
+  14.6 → 13.0 at WOT, overrun fuel cut, throttle bodies per cylinder (`throttle.bodies`, ride-by-wire lag).
+- **Quality tiers** `setQuality('high'|'low'|'verylow')` (index.js, worklet message `{type:'quality', q}`, Engine Lab
+  select): `high` all cylinders physical; `low` ⌈N/2⌉ physical (N ≤ 2: all); `verylow` one physical cylinder. Cloned
+  cylinders replay their master's port flows / p / T from 0.5° crank-angle tables with a per-cycle gain
+  (static VE trim + CCV), so firing combs and the exhaust network stay exact; only the cylinder ODE is saved.
+- **Network spec** (`exhaust.graph` / `intake.graph`, built by `networks.js` `GraphBuilder`; old `{paths}` configs are
+  converted by `pathsToNet` / `intakeToNet` and run the same arithmetic as `Chain`):
+  ```js
+  { graph:1, ports:[{cyl, share}], outlets:[{d, src /*0|1 exhaust A/B, 2 intake*/}],
+    nodes:[{type:'kl'|'volume', V?, Kin?, Kout?}],
+    branches:[{ segs:[{L,d,role,…}], junc:[{type:'kl'|'orifice'|'screen'|'volume'|'catalyst', …}],
+                start:{port|node}, end:{node|outlet}, popJ?, balance?, muffler0? }],
+    routes?: [port…] /* drawn in the Engine Lab */, meta:{ name, optionId, virtual, … } }
+  ```
+  n-port nodes are Kelly–Lochbaum junctions with per-end Borda–Carnot loss (`kl`) or a compliant volume (`volume`,
+  collectors / boxes); `catalyst` is a 2-port Δp = R·Q + M·dQ/dt (laminar monolith). Several outlets radiate
+  separately to the listener (src 0/1). Gas temperatures follow mean-flow mixing in topological order.
+- **Engine schema** additions (`bikes.js`, comment block at the top): `cylinders`, `firing[]`, `exPortsPerCyl`,
+  `fuel`, `throttle{type, bores[]}`, `trims`, `exhaustPairing` ('14-23' | '12-34' for the FZ6 4-2-1), `cal.fmep0`,
+  `soundOnly`. Sound-only bikes live in `LAB_ENGINES` (`f900xr`, `fz6`, `sx125`, `sm610`; `engineDef(id)`,
+  `LAB_ENGINE_IDS`); `BIKE_IDS` (the app's bike list) is unchanged. Their exhaust/intake options come from
+  `networks.js` (`stock`, `decat`, `slipon` [VIRTUAL archetype], `straight`) through the usual
+  `exhaustOptions/buildExhaust` of `src/audio/exhausts.js`.
+- **Viz**: frame `[46]` = N, `[47]` = quality index, `[48..53]` per-cylinder pressure, `[54..59]` per-cylinder IMEP;
+  cycle buffer `[10]` = N, `[11..14]` per-cylinder IMEP; `describe()` adds `cylinders, firing, quality, network`.
+- **Tools**: `node tools/engine-lab-render.mjs --bikes lab [--quality verylow]`; firing fingerprints
+  `node tools/engine-lab-orders.mjs fz6 --rpm 1300` (cycle orders, odd/even, non-firing/firing; `--ideal --net symmetric
+  --src exhaust` for the ideal comb); tests MC0–MC6 + B1 multi-cylinder cases in `tools/engine-lab-test.mjs`.
+
 ### App sound: `SoundHub` (`src/ui/sound-hub.js`) = `window.__app.sound`
 The app never talks to an engine-sound class directly. `SoundHub` implements the `EngineSound` contract and runs
 **PhysicalEngineSound** by default, falling back to the classic **EngineSound** automatically (no AudioWorklet /

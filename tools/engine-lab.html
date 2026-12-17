@@ -84,9 +84,12 @@
     <div class="ab"><select id="exB" title="Exhaust B for the A/B compare"></select><button id="abBtn" title="Instant A/B toggle (key B)">A / B</button></div>
     <div class="row knob" id="k-discs"><label>Discs</label><input type="range" id="discs" min="1" max="20" step="1" value="8"><output id="o-discs">8</output></div>
     <div class="row knob" id="k-pack"><label>Packing</label><input type="range" id="pack" min="0" max="1.2" step="0.05" value="1"><output id="o-pack">100%</output></div>
+    <div class="row knob" id="k-killer"><label for="killer">dB killer</label><select id="killer"><option value="1">in</option><option value="0">out</option></select></div>
+    <div class="row knob" id="k-pairing"><label for="pairing">4→2 pairing</label><select id="pairing" title="FZ6 header: which primaries share a secondary (not published; 1+2/3+4 read from the parts-fiche drawing)"><option value="12-34">1+2 / 3+4 (fiche)</option><option value="14-23">1+4 / 2+3</option></select></div>
     <div id="exinfo"></div>
     <div class="row"><label for="intake">Intake</label><select id="intake"></select></div>
     <div class="row"><label for="listener">Listener</label><select id="listener"></select></div>
+    <div class="row"><label for="quality">Quality</label><select id="quality" title="Multi-cylinder engines: 'low' / 'very low' replay phase-cloned copies of the physical cylinders (cheaper; single-cylinder bikes ignore it)"><option value="high">high (all cylinders physical)</option><option value="low">low (half cloned)</option><option value="verylow">very low (1 physical)</option></select></div>
 
     <h2>Engine</h2>
     <div class="row"><button id="elec">Electric</button><button id="kick">Kick</button><button id="kill">Kill <kbd>K</kbd></button></div>

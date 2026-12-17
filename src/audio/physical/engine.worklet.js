@@ -12,10 +12,14 @@
 //                       { type:'params', on } (controls come from the k-rate AudioParams — default)
 //                       { type:'viz', on }  { type:'ret', kind, buf } (buffer returned to the pool)  { type:'sab', sab }
 //                       { type:'state', patch } (test hook: set model fields, e.g. { w: 130 })  { type:'dispose' }
+//                       { type:'quality', q:'high'|'low'|'verylow' } (multi-cylinder engines: phase-cloned tiers)
+// Engine class: createEngine() (multicyl.js) — single-cylinder configs run the untouched PhysicalEngine, multi-cylinder
+// or graph-network configs run MultiEngine; a config / exhaust / intake that needs the other class rebuilds the engine.
 // Messages out (port):  { type:'frame', buf:Float64Array }  { type:'cycle', buf:Float32Array }  { type:'strobe', buf }
 //                       { type:'stats', stats, cpu }  (2 Hz)   { type:'ready' }
 // ─────────────────────────────────────────────────────────────────────────────
-import { PhysicalEngine, VIZ } from './model.js';
+import { VIZ } from './model.js';
+import { createEngine, engineMatches } from './multicyl.js';
 
 const POOL = 4;
 export const PARAM_NAMES = ['rpm', 'throttle', 'load', 'gear', 'clutch', 'speed', 'running', 'limiter', 'loadTorque', 'extraInertia'];
@@ -28,7 +32,9 @@ class PhysicalProcessor extends AudioWorkletProcessor {
   constructor(options) {
     super();
     const o = (options && options.processorOptions) || {};
-    this.eng = new PhysicalEngine(sampleRate, o.seed >>> 0 || 0xC0FFEE);
+    this.seed = o.seed >>> 0 || 0xC0FFEE;
+    this.cfg = o.cfg || null; this.simMode = o.mode || null; this.physics = {}; this.listener = null; this.quality = 'high';
+    this.eng = createEngine(sampleRate, this.seed, o.cfg);
     this.alive = true;
     this.vizOn = o.viz !== false;
     this.pool = { frame: [], cycle: [], strobe: [] };
@@ -43,18 +49,43 @@ class PhysicalProcessor extends AudioWorkletProcessor {
     this.hasPerf = true;
     this.port.onmessage = (ev) => this._msg(ev.data);
     if (o.cfg) { this.eng.configure(o.cfg); if (o.mode) this.eng.setMode(o.mode); }
+    if (o.quality && this.eng.setQuality) { this.quality = o.quality; this.eng.setQuality(o.quality); }
     this.port.postMessage({ type: 'ready' });
+  }
+
+  // swap the engine class (single ⇄ multi-cylinder) keeping seed, mode, physics, listener, quality and viz state
+  _ensure(cfg) {
+    if (engineMatches(this.eng, cfg)) return false;
+    const old = this.eng, e = createEngine(sampleRate, this.seed, cfg);
+    e.vizOn = this.vizOn;
+    e.configure(cfg);
+    if (this.simMode) e.setMode(this.simMode);
+    if (Object.keys(this.physics).length) e.setPhysics(this.physics);
+    if (this.listener) e.setListener(this.listener);
+    if (e.setQuality) e.setQuality(this.quality);
+    Object.assign(e.c, old.c);
+    if (e.strobe.length !== this.pool.strobe[0]?.length) this.pool.strobe = [new Float32Array(e.strobe.length)];
+    this.eng = e;
+    return true;
   }
 
   _msg(m) {
     if (!m) return;
-    const e = this.eng;
+    let e = this.eng;
     switch (m.type) {
-      case 'config': e.configure(m.cfg); if (m.mode) e.setMode(m.mode); break;
-      case 'exhaust': e.setExhaust(m.ex, !!m.instant); break;
-      case 'intake': e.setIntake(m.inCfg); break;
-      case 'listener': e.setListener(m.name); break;
-      case 'mode': e.setMode(m.mode); break;
+      case 'config':
+        this.cfg = m.cfg; if (m.mode) this.simMode = m.mode;
+        if (!this._ensure(m.cfg)) { e.configure(m.cfg); if (m.mode) e.setMode(m.mode); }
+        break;
+      case 'exhaust':
+        if (this.cfg) { this.cfg = Object.assign({}, this.cfg, { exhaust: m.ex }); if (this._ensure(this.cfg)) break; }
+        e.setExhaust(m.ex, !!m.instant); break;
+      case 'intake':
+        if (this.cfg) { this.cfg = Object.assign({}, this.cfg, { intake: m.inCfg }); if (this._ensure(this.cfg)) break; }
+        e.setIntake(m.inCfg); break;
+      case 'quality': this.quality = m.q || 'high'; if (e.setQuality) e.setQuality(this.quality); break;
+      case 'listener': this.listener = m.name; e.setListener(m.name); break;
+      case 'mode': this.simMode = m.mode; e.setMode(m.mode); break;
       case 'params': this.useParams = !!m.on; break;
       case 'controls': {
         this.useParams = false;
@@ -63,7 +94,7 @@ class PhysicalProcessor extends AudioWorkletProcessor {
         e.c.loadTorque = v[8] || 0; e.c.extraInertia = v[9] || 0;
         break;
       }
-      case 'physics': e.setPhysics(m.p || {}); break;
+      case 'physics': Object.assign(this.physics, m.p || {}); e.setPhysics(m.p || {}); break;
       case 'event': e.event(m.e); break;
       case 'start': case 'stop': case 'sfx': case 'strobe': case 'reset': case 'warm': e.event(m); break;
       case 'viz': this.vizOn = !!m.on; e.vizOn = this.vizOn; break;

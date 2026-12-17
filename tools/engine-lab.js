@@ -7,7 +7,7 @@
 // URL: ?bike=xr650l&exhaust=<id>&b=<id>&listener=rear&rpm=3200&thr=0.45&deg=20&slow=1&shot=1
 // ─────────────────────────────────────────────────────────────────────────────
 import { PhysicalEngineSound } from '../src/audio/physical/index.js';
-import { BIKE_ENGINES } from '../src/audio/physical/bikes.js';
+import { BIKE_ENGINES, LAB_ENGINES } from '../src/audio/physical/bikes.js';
 import { LISTENER_PRESETS, VIZ } from '../src/audio/physical/model.js';
 import { SPECS } from '../src/data/specs.js';
 
@@ -22,7 +22,7 @@ const snd = new PhysicalEngineSound({ mode: 'free', gainMode: 'comfort', seed: 0
 window.__lab = { snd };
 
 // ── UI state ────────────────────────────────────────────────────────────────
-const ui = { bike: BIKE_ENGINES[Q.get('bike')] ? Q.get('bike') : 'xr650l', exA: Q.get('exhaust'), exB: Q.get('b'), ab: 'A',
+const ui = { bike: BIKE_ENGINES[Q.get('bike')] || LAB_ENGINES[Q.get('bike')] ? Q.get('bike') : 'xr650l', exA: Q.get('exhaust'), exB: Q.get('b'), ab: 'A',
   thr: 0, hold: false, snap: 1, gear: 0, extra: 0, slow: Q.get('slow') === '1', slowF: 0.02, clutch: 1, running: false };
 const ctl = { rpm: 0, throttle: 0, load: 0, gear: 0, clutch: 1, speed: 0, running: true, limiter: false, loadTorque: 0, extraInertia: 0 };
 
@@ -32,7 +32,19 @@ function fillSelect(sel, items, value) {
   if (value && items.some((i) => i.id === value)) sel.value = value;
 }
 
-for (const id of Object.keys(BIKE_ENGINES)) { const o = document.createElement('option'); o.value = id; o.textContent = (SPECS[id] && SPECS[id].name) || BIKE_ENGINES[id].name || id; $('bike').appendChild(o); }
+// app bikes, then the sound-only Engine Lab bikes (multi-cylinder / graph exhaust networks, multicyl.js)
+for (const [label, set] of [['Game bikes', BIKE_ENGINES], ['Sound only (Engine Lab)', LAB_ENGINES]]) {
+  const g = document.createElement('optgroup'); g.label = label;
+  for (const id of Object.keys(set)) {
+    const o = document.createElement('option'); o.value = id;
+    const n = set[id].cylinders > 1 ? ` (${set[id].cylinders} cyl)` : '';
+    // sound-only singles carry the model year / homologation variant they default to (e.g. SX 125 "E4 (2018–20, KX1)")
+    const vr = set[id].variant ? ` — ${set[id].variant}` : '';
+    o.textContent = ((SPECS[id] && SPECS[id].name) || set[id].name || id) + vr + n; g.appendChild(o);
+  }
+  $('bike').appendChild(g);
+}
+if (Q.get('quality')) { snd.setQuality(Q.get('quality')); $('quality').value = snd.quality; }
 fillSelect($('listener'), Object.entries(LISTENER_PRESETS).map(([id, p]) => ({ id, name: p.label })), snd.listener);
 
 function setBike(id) {
@@ -61,6 +73,12 @@ function applyExhaust(instant) {
   $('k-pack').classList.toggle('show', !!(o && o.knobs && o.knobs.packing != null));
   if (o && o.knobs && o.knobs.discs != null) knobs.discs = +$('discs').value;
   if (o && o.knobs && o.knobs.packing != null) knobs.packing = +$('pack').value;
+  // multi-cylinder networks (networks-multi.js): removable dB killer, FZ6 4→2 header pairing
+  for (const [k, el] of [['killer', 'killer'], ['pairing', 'pairing']]) {
+    const has = !!(o && o.knobs && o.knobs[k] != null);
+    $('k-' + el).classList.toggle('show', has);
+    if (has) { if (!$(el).dataset.touched) $(el).value = String(o.knobs[k]); knobs[k] = k === 'killer' ? +$(el).value : $(el).value; }
+  }
   snd.setExhaust(id, { instant: !!instant, knobs });
   $('abBtn').textContent = ui.ab === 'A' ? 'A ▸ B' : 'B ▸ A';
   $('abBtn').classList.toggle('on', ui.ab === 'B');
@@ -92,9 +110,12 @@ $('exA').onchange = () => { ui.ab = 'A'; applyExhaust(false); };
 $('exB').onchange = () => { ui.ab = 'B'; applyExhaust(false); };
 $('abBtn').onclick = () => { ui.ab = ui.ab === 'A' ? 'B' : 'A'; applyExhaust(false); };
 $('discs').oninput = () => { $('o-discs').textContent = $('discs').value; applyExhaust(false); };
+$('killer').onchange = () => { $('killer').dataset.touched = '1'; applyExhaust(false); };
+$('pairing').onchange = () => { $('pairing').dataset.touched = '1'; applyExhaust(false); };
 $('pack').oninput = () => { $('o-pack').textContent = Math.round($('pack').value * 100) + '%'; applyExhaust(false); };
 $('intake').onchange = () => snd.setIntake($('intake').value);
 $('listener').onchange = () => snd.setListener($('listener').value);
+$('quality').onchange = () => snd.setQuality($('quality').value);
 $('thr').oninput = () => { ui.thr = +$('thr').value; $('o-thr').textContent = Math.round(ui.thr * 100) + '%'; };
 $('snap').oninput = () => { ui.snap = +$('snap').value; $('o-snap').textContent = Math.round(ui.snap * 100) + '%'; };
 $('gear').oninput = () => { ui.gear = +$('gear').value; $('o-gear').textContent = ui.gear ? String(ui.gear) : 'N'; if (snd.ready) snd.sfx(ui.gear ? 'shift' : 'neutral', 0.7); };
@@ -436,11 +457,15 @@ function drawSpec() {
   for (const f of [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000]) { const px = X(f); x.beginPath(); x.moveTo(px, T); x.lineTo(px, Bm); x.stroke(); x.textAlign = 'center'; x.fillText(f >= 1000 ? f / 1000 + 'k' : String(f), px, Bm + 13); }
   for (let db = -20; db >= dbBot; db -= 20) { const y = Y(db); x.beginPath(); x.moveTo(L, y); x.lineTo(R, y); x.stroke(); x.textAlign = 'right'; x.fillText(String(db), L - 4, y + 3); }
   // firing harmonics
-  const ff = (S.rpm || 0) / 120;
+  // cycle orders k·rpm/120; on a multi-cylinder engine the mean firing order (k = N) is drawn brighter
+  const ff = (S.rpm || 0) / 120, nC = (snd.geometry && snd.geometry.cylinders) || 1;
   if (ff > 2) {
-    x.fillStyle = 'rgba(255,106,43,0.22)';
-    for (let k = 1; k <= 24; k++) { const f = ff * k; if (f > f1) break; x.fillRect(X(f) - 0.5, T, 1, Bm - T); }
-    x.fillStyle = COL.acc; x.textAlign = 'left'; x.fillText(`firing ${ff.toFixed(1)} Hz × k`, L + 6, Bm - 6);
+    for (let k = 1; k <= 24 * nC; k++) {
+      const f = ff * k; if (f > f1) break;
+      x.fillStyle = k % nC ? 'rgba(255,106,43,0.10)' : 'rgba(255,106,43,0.25)'; x.fillRect(X(f) - 0.5, T, 1, Bm - T);
+    }
+    x.fillStyle = COL.acc; x.textAlign = 'left';
+    x.fillText(nC > 1 ? `cycle ${ff.toFixed(1)} Hz × k (firing order k = ${nC}m)` : `firing ${ff.toFixed(1)} Hz × k`, L + 6, Bm - 6);
   }
   // curve (max-hold per pixel column)
   const df = fs / NFFT;
@@ -531,6 +556,7 @@ function drawPipe(g) {
 }
 // segment roles come from the exhaust/intake build (not in describe()): fetch once per layout
 function withRoles(ch, isIntake, lane) {
+  if (snd.cfg.exhaust.graph) return ch; // graph networks: describe() routes carry their segment roles
   if (!layoutPipe) {
     const ex = snd.cfg.exhaust.paths, inn = snd.cfg.intake;
     layoutPipe = { ex: ex.map((p) => p.segs.map((s) => s.role)), in: (inn.segs || []).map((s) => s.role) };
@@ -546,7 +572,9 @@ function readouts(vs) {
   const f = vs.frame, cyc = vs.cycle;
   const rpm = Math.max(0, f[21] || 0); lastRpm = rpm;
   $('r-rpm').textContent = Math.round(rpm).toString();
-  $('r-f0').textContent = (rpm / 120).toFixed(1);
+  const g = snd.geometry || {}, nC = g.cylinders || 1;
+  if ($('quality').value !== snd.quality) $('quality').value = snd.quality; // follows automatic tier steps (index.js _autoQuality)
+  $('r-f0').textContent = (rpm / 120 * nC).toFixed(1); // mean firing frequency (uneven 270° twin: the average)
   const st = vs.stats || {};
   kvEl.innerHTML = [
     ['IMEP', (cyc[2] / 1e5).toFixed(2) + ' bar'], ['torque', (st.torque || 0).toFixed(1) + ' Nm'],
@@ -554,6 +582,8 @@ function readouts(vs) {
     ['VE', ((cyc[5] || 0) * 100).toFixed(0) + ' %'], ['residual', ((cyc[6] || 0) * 100).toFixed(0) + ' %'],
     ['throttle', ((f[27] || 0) * 100).toFixed(0) + ' %'], ['port T', (f[15] || 0).toFixed(0) + ' K'],
     ['afterfires', String(f[32] | 0)], ['misfires', String(f[39] | 0)],
+    ...(nC > 1 ? [['cylinders', `${nC} · firing ${g.firing.map((v) => Math.round(v)).join('/')}°`], ['quality', g.quality || 'high'],
+      ['IMEP / cyl', Array.from({ length: nC }, (_, i) => ((f[54 + i] || 0) / 1e5).toFixed(1)).join(' ') + ' bar']] : []),
   ].map(([k, v]) => `<b>${k}</b><span>${v}</span>`).join('');
   $('p-db').textContent = `${(f[24] || 0).toFixed(0)} dB(A) @ listener`;
   const cpu = vs.cpu && vs.cpu.mean ? vs.cpu.mean : null;

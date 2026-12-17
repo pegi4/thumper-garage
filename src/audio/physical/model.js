@@ -1445,3 +1445,10 @@ function c_rpmTarget(e) { return e.c.rpm; }
 
 export const VIZ = { NPTS, NIPTS, NSTROBE, FRAME_LEN: 64 + NPTS * 2 + NIPTS, CYCLE_LEN: 16 + 720 * 6 };
 export { PATM, TAU };
+// Internals shared with the multi-cylinder engine (multicyl.js). Appended export only: nothing above changes.
+// kSlap / kRattle are getters because the calibration hook (_calSet) rebinds them.
+export const MODEL_INTERNALS = {
+  Rng, Biquad, Modal, Burst, MECH, K_ROUGH, K_VJ, BLOCK_MODES, SLAP_CLEAR, FMEP0, NSRC, DLEN, CTRL, CAP, NPTS, NIPTS, NSTROBE,
+  PSI_LO, PSI_HI, PSI_N,
+  get kSlap() { return K_SLAP; }, get kRattle() { return K_RATTLE; },
+};

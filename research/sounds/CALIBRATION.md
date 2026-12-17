@@ -622,3 +622,243 @@ Other checks:
 - `tools/engine-lab-render.mjs`: 80 ms export fade-in on idle, rev and decel.
 - `audio-samples/physical/*`: re-rendered.
 - This section.
+
+## 9. Friends' singles: Aprilia SX 125 and Husqvarna SM 610 i.e. (sound-only, Engine Lab) (2026-12-17)
+
+Engine defs: `src/audio/physical/bikes.js` `LAB_ENGINES.sx125` (default Euro 4, type KX1; E5 / E5+ noted) and `.sm610`.
+Exhaust and intake option tables (EXHAUSTS.json format, every geometry number with ± and basis) and their graph
+compilers: `src/audio/physical/networks-singles.js`. Calibration tool: `tools/engine-lab.calibrate-friends.mjs` (same
+method and distance terms as §1, engine built by `createEngine`, friends recordings analysed into `build/`).
+
+**What was set, and why**
+- SX 125 idle: 8–13 % misfires at the first try (residual fraction 0.47–0.54). Less valve overlap did not help; the cause
+  was the generic single intake chain (218 cm³ between valve and throttle for a 124 cm³ cylinder, so the IVO blow-back was
+  re-inhaled). Bike-specific intake (port + manifold Ø27 × 100 mm, 32 mm throttle body) plus `fmep0` 1.25 (EST ±0.3: plain
+  main bushings, small engine) → residual 0.36, 0 misfires at 1900 rpm. `ccv` 0.6 and J 0.0055 (EST ±40 %) bring jitter /
+  shimmer to the proxies' range (model 2.9 % / 4.1–4.5 %, recordings 2.0–2.5 % / 3.0–3.5 %).
+- SX 125 WOT (stock E4): 10.1 Nm at 8000 (spec 11.3, −11 %), 10.6 kW at 10,700 (spec 11, −4 %). SM 610 FULL POWER can:
+  54.2 Nm at 4500 (spec EST 53), 33.5 kW at 6500 (spec 39 kW, −14 %: the same breathing limit as the five singles).
+- **Absolute level check (SX 125, the only published stationary-noise figures):** exhaust listener 0.5 m / 45°, no load:
+
+  | Variant | rpm | Model dB(A) | RDW dB | Δ |
+  |---|---|---|---|---|
+  | E4 KX1 (stock) | 5350 | 89.9 | 85 | +4.9 |
+  | E5 KT | 5000 | 92.8 | 88 | +4.8 |
+  | E5+ XS | 5250 | 90.7 | 86 | +4.7 |
+
+  One constant offset (spread 0.2 dB): the three cans are ordered and spaced as homologated. The offset is the model's
+  usual one (the stock 650 singles sit +6…+9 dB over their J1287 claims, §5), half of it mechanical noise.
+
+**Results vs proxies (mean over seeds 11 and 23)**
+
+| Bike | Proxy | rpm (rec) | D | Notes |
+|---|---|---|---|---|
+| SX 125 | Gixxer 150 idle (CC0) | 1615 (1318) | 4.58 | render clamped to 85 % of the SX idle: the 125 cannot hold 1318 rpm. dH is rpm-shifted |
+| SX 125 | YBR125 idle (CC0) | 1615 (1216) | 5.18 | model tilt sits between the two proxies (Gixxer darker, YBR brighter) |
+| SM 610 | XL250S idle (CC0) | 1464 | 2.91 | as good as the best five-single pairs (§8.4) |
+| SM 610 | DR-Z400S idle (CC0) | 1778 | 9.10 | tilt term dominated by the recording's forest ambience above 1 kHz (as DR650SE: 7.76) |
+
+**Corrections to RECORDINGS-FRIENDS.** The Gixxer 150 idle is ≈ 1318 rpm (line spacing 10.7–11.0 Hz, analyse_recording
+and a 6 s Welch both), not 2076 rpm (the orders script locked onto 17.3 Hz). fs-499265 "F650GS" idles with the
+even-order comb of a 360° twin (the 2008+ 800 cc twin), so it is not a 652 cc single proxy; not used.
+
+**Checks:** 72 single-bike library WAVs re-rendered byte-identical; AudioWorklet CPU SX 125 13.1 %, SM 610 11.9 %
+(GPR mid-full 12.8 %); MC4 robustness 0 NaN, click 1.62–1.89; 68 option × scenario WAVs, 0 clipped samples.
+
+## 10. Friends' multis: BMW F 900 XR and Yamaha FZ6 Fazer S1 (sound-only, Engine Lab) (2026-12-17)
+
+Tool: `node tools/engine-lab.calibrate-multi.mjs [--bikes f900xr,fz6] [--parts torque,orders,loud,pairing] [--quick]`
+→ `build/friends-sound/cal/report.json` and one WAV per proxy. Networks: `src/audio/physical/networks-multi.js`. No
+recording of either bike is freely licensed, so every order comparison is against a **proxy of the same layout**
+(R6 / ZX-6R / Bandit 650 for the FZ6; 270° twins + the 360° F 800 GS contrast for the F 900). The same analyser
+(`research/sounds/scripts/orders_multicyl.py`) runs on the model and the recording.
+
+**Firing fingerprints (final model, stock, one point mic):**
+
+| Proxy | Model | Recording | Target | |
+|---|---|---|---|---|
+| F 900: Continental GT 650 idle 1469, odd/even | +1.0 dB | −2.8 | −9…+5 | ok |
+| F 900: Interceptor 650 idle 1428 | +2.8 | −2.5 | −9…+5 | ok |
+| F 900: CFMOTO 450MT 1968 (onboard) | +1.6 | −14.7 | −9…+5 | ok |
+| F 900: Africa Twin 1044 | +1.2 | −12.1 | −9…+5 | ok |
+| F 900 pipes on a 360° crank vs F 800 GS | −25.6 | −25.3 | −30…−20 | ok |
+| FZ6: R6 idle 1586, non-firing/firing | −18.8 | −18.3 | −24…−13 | ok |
+| FZ6: R6 idle 1514 | −18.8 | −16.6 | −24…−13 | ok |
+| FZ6: ZX-6R idle 1144 (below the FZ6's 1300 idle) | −7.9 | −13.3 | −24…−13 | off |
+| FZ6: R6 cruise 4471 | −10.1 | −12.3 | −12.5…−10.5 | just off |
+| FZ6: R6 cruise 4966 | −15.9 | −10.7 | −12.5…−10.5 | off |
+| FZ6 slip-on: ZX-6R Lextek 1306 | −14.2 | −3.0 | −6.5…−2.5 | off |
+| FZ6 LeoVince: Bandit 650 LeoVince 1404 (onboard) | −14.7 | −15.5 | −20…−11 | ok |
+
+The 270° k4 comb zero is kept at the listener (MC2: −31.5 dB, a local minimum). **FZ6 4→2 pairing bracket** (seeds
+11–14): '12-34' (default, from the fiche) keeps the R6 idle at −14.6…−18.8 dB, with the strongest non-firing order always
+k ≡ 2 (mod 4) as on the recordings. '14-23' scatters from −3.4 to −19.1 dB, and its strongest non-firing order is
+k ≡ 1/3 in half the runs. At cruise neither is clearly better (4471: −10.1 vs −8.4; 4966: −16.5 vs −13.5). So the
+default stays '12-34', still medium-low confidence.
+
+**WOT torque (M7):** the F 900 reaches 76.1 / 78.4 / 77.7 / 80.6 / 77.6 / 72.3 Nm against BMW's 76.9 / 87.1 / 90.1 /
+92 / 89.2 / 86.7 (3000…8500 rpm), 83–99 %. The FZ6 gives 55.1 / 47.9 Nm against 63.1 @ 10 000 and 57.3 @ 12 000
+(84–87 %). Timing, advance and pipe lengths were fitted inside their EST ranges. What remains is the model's VE ceiling
+(≈ 0.85–0.94), not the inputs.
+
+**Idle.** Both bikes stalled within 4–8 s on the generic idle-air trim. Two causes:
+- The 0-D gas exchange gives an idle residual of 0.75 (FZ6), where a real engine is about 0.3.
+- The torque–speed slope is positive below idle.
+
+Two opt-in, per-bike additions fix this. Both default to off, so the singles are untouched.
+- `cal.isc` is an EFI idle-speed controller: PI on the bypass air, plus a derivative "dashpot" on falling rpm, plus a
+  spark-advance term.
+- `cal.xrOff` is the residual offset seen by combustion.
+
+The gains were grid-searched over 2–3 seeds and every exhaust:
+- F 900: {kp 0.2, ki 0.5, kd 0.3, kign 5}, xrOff 0.3. Idle 1236–1249 ± 83–120 rpm, no stall on any exhaust.
+- FZ6: {kp 0.5, ki 0.5, kd 1, kign 10}, xrOff 0.4, J 0.012. Idle 1263–1300 ± 50–170 rpm. kd 1 is needed: with kd 0.3
+  the slip-on and the LeoVince full system stall.
+
+`cal.fmepA/B` (friction speed terms) also exist and default to the model constants. They are unused.
+
+**Loudness (M9).** Stationary rpm, 'exhaust' listener, dB(A) relative to stock:
+- F 900 (4250 rpm):
+  - Akrapovič +1.5 (expected about +2). It was −3 before the stock silencer got Ø32 inter-chamber tubes, a Ø40 tail
+    and 0.6 lining.
+  - SC Conic +1.6 with the killer in, +4.2 with it out.
+  - Mivv +2.3 / +4.6.
+  - LeoVince +0.8 / +3.4. The maker states 93 dB, about stock +1.
+  - Arrow +2.0 / +4.0.
+  - Remus +0.8.
+  - Generic slip-on +3.2.
+- FZ6 (6000 rpm):
+  - Aftermarket +1.6…+4.9 (expected +3…+12).
+  - De-cat −1.
+
+The order is right. The steps are about half of the research expectations, because the mechanical layer (≈ 93 dB(A)
+at the exhaust listener, the house model's known high value, §8 item 3) sets a floor under every option.
+
+**Open problems:**
+1. FZ6 stock cruise has too little 200–1000 Hz and too little in the high orders. k9–16 sit at −60…−78 dB against
+   −6…−35 on the R6. Even the straight pipe has them at −37…−60, so the deficit is in the source and pipe transfer, not
+   the silencer.
+2. The FZ6 slip-on raises the sub-firing orders by only about 5 dB, against about 15 on the Lextek proxy.
+3. MC5: the FZ6 'verylow' tier is 4.1 dB off 'high' at k4, against a 4.0 dB limit. It was 4.0 before the idle
+   calibration and 3.7 with xrOff 0, which stalls.
+
+**Checks:**
+- 72 single-bike library WAVs re-rendered byte-identical.
+- MC0 −199.8 dB.
+- MC1 combs ok. `--ideal` now also stiffens the crank ×20, because the firing-to-firing speed ripple of an uneven
+  twin had filled the 180° zero to −32.7 dB.
+- AudioWorklet CPU (headless Chrome, while another job held 6 cores):
+  - F 900 15.8 % (Akrapovič 15.1 %)
+  - FZ6 22.8 % (twin-can LeoVince 22.8 %, verylow 19.3 %)
+  - budget 25 %
+- 48 sample WAVs in `build/friends-sound/wav/`: 0 clipped, 0 NaN.
+
+## 11. Independent review of the friends' bikes (§9–§10) (2026-12-17)
+
+Everything re-run from scratch on the final code; outputs under `build/friends-review/`. Numbers in §9–§10 that differ
+from the ones below are superseded.
+
+**Defects found and fixed**
+1. **Mechanical layer drowned the gas sound at high rpm.** At the rear listener, WOT, gas minus mech was:
+   - FZ6: −35…−38 dB at 10–14k (mech ≈ 106 dB(A), gas 69)
+   - SX 125: −18 dB at 10.7k
+   - F 900: −14 dB at 7000
+   - XR650L reference: +0.5 dB
+
+   The per-cylinder roughness, slap and valve-tick excitation was the 100 mm-bore singles' value, applied to every
+   cylinder whatever its size. The fix is a new opt-in `cal.noiseBoreRef` (mm): excitation × (bore/ref)^2.5, an
+   Anderton-type law (intensity ∝ B^5). It is set to 100 for the four friends' bikes and is absent for the five
+   singles. Resulting mechK: FZ6 0.35 (−9.2 dB), F 900 0.69 (−3.3), SX 125 0.26 (−11.8), SM 610 0.95 (−0.4).
+2. **The FZ6 lumped airbox was an ideal low-pass.** Intake radiation was −12 dB re 1 Pa at 14k. The airbox is now a
+   distributed 0.30 m plenum (`INTAKE_GEOM.fz6.boxL`, EST ±0.06), which gives +4 dB re 1 Pa. WOT torque is unchanged
+   within 2 Nm.
+
+   Gas minus mech after fixes 1 and 2:
+   - FZ6: +5.3 at 4500, −8 at 8000, −13…−17 at 10–14k
+   - F 900: −10.7 at 7000
+   - SX 125: −6.2 at 10.7k
+   - SM 610: +4…+14
+3. **ISC integral wind-up stalled the EFI bikes after a blip.** Before the fix, FZ6 stalled in 10 of 22 runs and the
+   F 900 in 3 of 20 (20 s free run with a blip and a limiter hold, seeds 11/23, every exhaust). The integrator wound
+   the bypass air down during the coast-down. The fix is anti-windup: the integrator only integrates downward while rpm
+   is not falling fast. After the fix, 0 stalls in 44 runs:
+   - FZ6: idle 1258–1357, post-blip minimum ≥ 915, back to idle in 2.6–2.9 s.
+   - F 900: idle 1235–1244, post-blip minimum ≥ 795, back to idle in 1.6–1.9 s.
+4. **No automatic quality step-down existed**, although MULTI-CYLINDER-DESIGN §9.3 described one. `PhysicalEngineSound`
+   now steps multi-cylinder engines high → low → verylow after 3 consecutive stats reports with mean CPU > 50 %
+   (3 s grace after a bike change). A bike change restores the user's tier. Singles never step. This is covered by
+   engine-lab-test B5.
+
+**Checks**
+- **Regression:**
+  - 72 single-bike WAVs are byte-identical to HEAD.
+  - The 20 app WAVs from audio-test are byte-identical, and audio-test passes.
+  - MC0 −199.8 dB.
+  - vite build ok. The production preview runs the worklet through the blob fallback.
+- **Lab renders:** 152 WAVs in `build/friends-review/lab2/`, 0 NaN, 0 clipped. Only the straight pipes hit the export
+  limiter.
+- **270° twin (F 900):**
+  - The k4 and k12 comb zeros are kept as local minima at 3000–8500 rpm.
+  - Idle odd/even is +1.5…+3.4 dB on the proxies (target −9…+5).
+  - The 360° contrast gives −30.6 dB (target −30…−20; the recording is −25.3).
+- **FZ6:**
+  - R6 idle non-firing −15.9 / −18.7 dB: ok.
+  - Slip-on M8 −6.5 dB (Lextek −3.0, target −6.5…−2.5): now ok, was −14.2.
+  - R6 cruise −10.1 / −15.9 dB: still off.
+  - Above 8k the listener spectrum is k8/k12/k16 over k4 by 17–23 dB. The stock-silencer insertion loss is 30–34 dB at
+    8–12k, against 14 dB at 4500.
+- **Tilt residuals**, model minus recording, dB per band re 60–200 Hz (200–500 / 500–1k / 1–2k / 2–4k / 4–8k), mean
+  over the proxies:
+
+  | Bike | Proxies | 200–500 | 500–1k | 1–2k | 2–4k | 4–8k |
+  |---|---|---|---|---|---|---|
+  | F 900 | 4 | −9.1 | −4.4 | −5.3 | −5.1 | −8.7 |
+  | FZ6 | 7 | −16.2 | −12.5 | −6.7 | −2.1 | −2.5 |
+
+  The model is too dark in the low mids, the same direction as on the singles (§7).
+- **Loudness M9** (dB(A) re stock, killer in / out):
+
+  | Option | Model (in / out) | Expected (in / out) |
+  |---|---|---|
+  | F 900 Akrapovič | +2.2 | ≈ +2 |
+  | F 900 SC | +2.4 / +5.6 | +3 / +7 |
+  | F 900 Mivv | +3.3 / +6.0 | +3 / +7 |
+  | F 900 LeoVince | +1.2 / +4.6 | +1 / +5 |
+  | F 900 Arrow | +2.9 / +5.3 | +5 / +9 |
+  | F 900 Remus | +1.3 | ≈ +2 |
+  | FZ6 aftermarket | +1.8…+6.1 | +3…+12 |
+  | FZ6 de-cat | −2.1 | ≈ +1 |
+
+- **SX 125 RDW stationary test:**
+
+  | Variant | Model dB(A) | Homologated | Δ |
+  |---|---|---|---|
+  | E4 | 86.7 | 85 | +1.7 |
+  | E5 | 91.8 | 88 | +3.8 |
+  | E5+ | 88.7 | 86 | +2.7 |
+
+  The order is right and the absolute offset is smaller. The spread of the offsets grew from 0.2 to 2.1 dB: with the
+  mechanical floor lowered, the E5 can's own excess shows.
+- **CPU:** measured in headless Chrome while another job held 6 cores (load average 8–10).
+  - Offline, at top rpm WOT:
+
+    | Bike | CPU |
+    |---|---|
+    | xr650l | 10.8 % |
+    | sx125 | 12.4 % |
+    | sm610 | 12.8–13.1 % |
+    | f900xr | 16.1–17.1 % |
+    | fz6 (6000–14 000 rpm, all cans) | 25–29 % |
+
+  - FZ6 verylow costs 22.6 %, and the code before this review measured 24–28 % under the same load. The FZ6 is at the
+    25 % budget edge. That is pre-existing, and it fails engine-lab-test B1 when the machine is loaded.
+
+**Open:**
+- The FZ6 is mechanical-dominated above about 8k, and k4 is not dominant at high rpm.
+- FZ6 cruise non-firing is off.
+- FZ6 MC5 verylow is 4.2 dB against the 4.0 dB limit (was 4.1).
+- Four FZ6 slip-ons with the killer in are −0.9…−0.2 dB(A) re stock at idle, and up to −4 dB unweighted.
+- The SM 610 GPR Nero and LeoVince X3 have 12–14 dB less 1–8 kHz than stock at WOT, because the stock tailpipe jet is
+  brighter.
+- There is no high-rpm recording proxy for the FZ6.
+- F 900 verylow is not cheaper than high.

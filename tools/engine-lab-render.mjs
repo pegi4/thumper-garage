@@ -1,13 +1,15 @@
 // Offline renders of the PHYSICAL engine model (src/audio/physical/model.js) to WAV.
 //   node tools/engine-lab-render.mjs [--bikes xr650r,...] [--scen idle,rev,decel,start] [--ex auto|all|id,id]
-//        [--out audio-samples/physical] [--listener rear] [--fs 48000] [--seed 7]
+//        [--out audio-samples/physical] [--listener rear] [--fs 48000] [--seed 7] [--quality high|low|verylow]
+//   --bikes lab   renders the sound-only Engine Lab bikes (LAB_BIKES: multi-cylinder / graph-network engines, multicyl.js)
 // Writes <out>/<bike>_<exhaust>_<scenario>.wav (16-bit stereo) and <out>/index.json (levels, peaks, stats).
 // Loudness is NOT normalised: one fixed master gain (model.MASTER_GAIN) for every bike and exhaust, so a louder
 // exhaust is louder in the file. Scenario drivers are exported for tools/engine-lab-test.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { PhysicalEngine, MASTER_GAIN } from '../src/audio/physical/model.js';
+import { MASTER_GAIN } from '../src/audio/physical/model.js';
+import { createEngine } from '../src/audio/physical/multicyl.js';
 import { compileConfig } from '../src/audio/physical/config.js';
 import { SPECS } from '../src/data/specs.js';
 
@@ -19,6 +21,17 @@ export const SAMPLE_EXHAUSTS = {
   nx650: ['nx650-stock', 'nx650-akrapovic-style-virtual', 'nx650-gpr-midline-2in1'],
   xt600: ['xt600-stock', 'xt600-akrapovic-style-virtual', 'xt600-supertrapp-4in-universal'],
   dr650se: ['dr650se-stock', 'dr650-akrapovic-style-virtual', 'dr650-fmf-powercore4', 'dr650-fmf-q4'],
+};
+// sound-only Engine Lab bikes (bikes.js LAB_ENGINES): exhaust networks from src/audio/physical/networks.js
+export const LAB_BIKES = ['f900xr', 'fz6', 'sx125', 'sm610'];
+export const LAB_EXHAUSTS = {
+  // F 900 XR / FZ6: stock + the real slip-ons with the most research behind them (networks-multi.js); dB killers in
+  f900xr: ['f900xr-stock', 'f900xr-akrapovic-ti', 'f900xr-leovince-factory-s', 'f900xr-sc-conic', 'f900xr-arrow-indy-race', 'f900xr-decat'],
+  fz6: ['fz6-stock', 'fz6-leovince-lvone', 'fz6-twobrothers-m2', 'fz6-gpr-ghost', 'fz6-akrapovic-style-virtual', 'fz6-decat'],
+  // SX 125: E4 stock (default), E5 stock, a homologated slip-on (dB killer in) and the louder non-homologated one;
+  // SM 610 i.e.: Euro 3 stock, the OEM off-road FULL POWER can, a GPR megaphone slip-on and the reverse-flow X3 (networks-singles.js)
+  sx125: ['sx125-stock', 'sx125-stock-e5', 'sx125-arrow-thunder', 'sx125-leovince-lv-one-evo'],
+  sm610: ['sm610-stock', 'sm610-fullpower', 'sm610-gpr-furore-nero', 'sm610-leovince-x3'],
 };
 
 /**
@@ -73,10 +86,12 @@ export function scenario(name, eng) {
 }
 
 /** Render one scenario; returns { L, R, fs, model, frames } */
-export function renderScenario(bike, exhaust, scen, { fs = 48000, seed = 7, listener = 'rear', intake = null, knobs = {}, onBlock = null } = {}) {
+export function renderScenario(bike, exhaust, scen, { fs = 48000, seed = 7, listener = 'rear', intake = null, knobs = {}, onBlock = null, quality = 'high', physics = null } = {}) {
   const cfg = compileConfig(bike, SPECS[bike], { exhaust, intake, knobs, listener });
-  const m = new PhysicalEngine(fs, seed);
+  const m = createEngine(fs, seed, cfg); // single-cylinder configs: the untouched PhysicalEngine
   m.configure(cfg);
+  if (physics) m.setPhysics(physics);
+  if (m.setQuality) m.setQuality(quality);
   const sc = scenario(scen, cfg.engine);
   m.setMode(sc.mode);
   sc.setup(m);
@@ -151,20 +166,21 @@ export function levels(L, R, fs, t0 = 0, t1 = Infinity) {
 // ── CLI ──────────────────────────────────────────────────────────────────────
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
-  const opt = { bikes: BIKES.join(','), scen: 'idle,rev,decel,start', ex: 'auto', out: 'audio-samples/physical', listener: 'rear', fs: '48000', seed: '7' };
+  const opt = { bikes: BIKES.join(','), scen: 'idle,rev,decel,start', ex: 'auto', out: 'audio-samples/physical', listener: 'rear', fs: '48000', seed: '7', quality: 'high' };
   for (let i = 0; i < args.length; i++) if (args[i].startsWith('--')) opt[args[i].slice(2)] = args[++i];
+  if (opt.bikes === 'lab') opt.bikes = LAB_BIKES.join(',');
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
   const outDir = path.resolve(root, opt.out);
   const index = [];
   const t0 = Date.now();
   for (const bike of opt.bikes.split(',')) {
-    const exs = opt.ex === 'auto' ? SAMPLE_EXHAUSTS[bike] : opt.ex === 'all' ? null : opt.ex.split(',');
+    const exs = opt.ex === 'auto' ? SAMPLE_EXHAUSTS[bike] || LAB_EXHAUSTS[bike] : opt.ex === 'all' ? null : opt.ex.split(',');
     let list = exs;
     if (!list) { const { exhaustOptions } = await import('../src/audio/exhausts.js'); list = exhaustOptions(bike).map((o) => o.id); }
     for (const ex of list) {
       for (const scen of opt.scen.split(',')) {
         const t1 = Date.now();
-        const r = renderScenario(bike, ex, scen, { fs: +opt.fs, seed: +opt.seed, listener: opt.listener });
+        const r = renderScenario(bike, ex, scen, { fs: +opt.fs, seed: +opt.seed, listener: opt.listener, quality: opt.quality });
         const file = path.join(outDir, `${bike}_${ex}_${scen}.wav`);
         // the offline scenarios start from a primed cylinder already turning (not from rest): the first blow-down into the
         // idle pipe is an onset click (≈ 12 ms in, up to 21× the 99.9th-percentile sample step on open cans). It does not

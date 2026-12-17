@@ -186,10 +186,14 @@ export function discEquivalentDiameterMm(n) {
 
 const lc = (s) => String(s || '').toLowerCase();
 
+// Bikes outside the CATALOGUE (the friends' sound-only bikes: multi-cylinder or graph-native) are compiled by the
+// branching-network compiler src/audio/physical/networks.js. The five catalogue bikes never reach it.
+import { hasNetwork, networkOptions, networkIntakeOptions, buildNetwork, buildIntakeNetwork } from './physical/networks.js';
+
 /** Every simulatable exhaust option for a bike (stock first, then aftermarket, then virtual references). */
 export function exhaustOptions(bikeId) {
   const c = CATALOGUE[bikeId];
-  if (!c) return [];
+  if (!c) return hasNetwork(bikeId) ? networkOptions(bikeId) : [];
   const list = [];
   const st = c.stock;
   list.push(describe(bikeId, st, { id: `${bikeId}-stock`, name: 'Stock (OEM)', kind: 'stock' }));
@@ -240,7 +244,7 @@ function describe(bikeId, o, over) {
 
 export function intakeOptions(bikeId) {
   const c = CATALOGUE[bikeId];
-  if (!c) return [];
+  if (!c) return hasNetwork(bikeId) ? networkIntakeOptions(bikeId) : [];
   const seen = new Set();
   return c.intake.filter((i) => (seen.has(i.id) ? false : (seen.add(i.id), true))).map((i) => ({
     id: i.id, name: i.name, sound: i.sound, jetting: i.jetting, sim: i.sim,
@@ -309,6 +313,7 @@ const KL = { type: 'kl' };
  */
 export function buildExhaust(eng, optionId, knobs = {}) {
   const bikeId = eng.id;
+  if (!CATALOGUE[bikeId] && hasNetwork(bikeId)) return buildNetwork(eng, optionId, knobs);
   const cat = CATALOGUE[bikeId];
   const opt = findExhaust(bikeId, optionId);
   const stockG = cat.stock.geometry;
@@ -499,6 +504,7 @@ export function buildExhaust(eng, optionId, knobs = {}) {
 /** Intake: runner → carb throttle orifice → boot → filter → airbox (lumped volume) → snorkel → mouth. */
 export function buildIntake(eng, intakeId) {
   const bikeId = eng.id;
+  if (!CATALOGUE[bikeId] && hasNetwork(bikeId)) return buildIntakeNetwork(eng, intakeId);
   const list = intakeOptions(bikeId);
   const opt = list.find((i) => i.id === intakeId) || list[0] || { id: 'stock', sim: {} };
   const sim = opt.sim || {};

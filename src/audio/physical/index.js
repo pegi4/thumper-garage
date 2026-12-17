@@ -14,12 +14,17 @@
 // setEnvironment('outdoor'|'garage'), startPreview() (silent main-thread model for visuals before unlock),
 // dispose(); fields ready, context, mode ('worklet'|'script'|'preview'|'none'), output, analyser, cpu, stats.
 //
-// Transport: AudioWorklet 'thumper-physical' (engine.worklet.js, imports model.js). If addModule() of the
+// Multi-cylinder engines (bikes.js LAB_ENGINES, cylinders > 1 or graph exhaust/intake networks) run MultiEngine
+// (multicyl.js) through the same transport; createEngine() picks the class, setQuality('high'|'low'|'verylow') picks the
+// phase-cloned tier. Single-cylinder configs keep the untouched PhysicalEngine code path.
+//
+// Transport: AudioWorklet 'thumper-physical' (engine.worklet.js, imports model.js + multicyl.js). If addModule() of the
 // module URL fails (e.g. `vite build` copies the worklet as a bare asset whose import of model.js does not
 // resolve) the worklet is rebuilt as one Blob module from `?raw` sources; if that fails too, the same model
 // runs on the main thread in a ScriptProcessorNode.
 // ─────────────────────────────────────────────────────────────────────────────
-import { PhysicalEngine, VIZ, LISTENER_PRESETS } from './model.js';
+import { VIZ, LISTENER_PRESETS } from './model.js';
+import { createEngine, engineMatches } from './multicyl.js';
 import { compileConfig } from './config.js';
 import { engineFor } from './bikes.js';
 import { buildExhaust, buildIntake, exhaustOptions, intakeOptions, findExhaust } from '../exhausts.js';
@@ -54,12 +59,13 @@ function makeImpulse(ctx, seconds, decay, seed) {
 
 async function blobWorkletUrl() {
   // Vite-only: ?raw imports give the module sources as strings (bundled in production builds)
-  const [{ default: modelSrc }, { default: wSrc }] = await Promise.all([import('./model.js?raw'), import('./engine.worklet.js?raw')]);
-  const model = modelSrc
+  const [{ default: modelSrc }, { default: mcSrc }, { default: wSrc }] = await Promise.all([import('./model.js?raw'), import('./multicyl.js?raw'), import('./engine.worklet.js?raw')]);
+  // one classic-scope module: exports become plain declarations, the relative imports go (multicyl.js names are prefixed)
+  const strip = (src) => src
+    .replace(/^import\s*\{[^}]*\}\s*from\s*['"]\.\/(model|multicyl)\.js['"];?\s*$/gm, '')
     .replace(/^export\s*\{[^}]*\};?\s*$/gm, '')
     .replace(/^export\s+(const|function|class|let)\s/gm, '$1 ');
-  const worklet = wSrc.replace(/^import\s*\{[^}]*\}\s*from\s*['"]\.\/model\.js['"];?\s*$/m, '');
-  const url = URL.createObjectURL(new Blob([model, '\n', worklet], { type: 'text/javascript' }));
+  const url = URL.createObjectURL(new Blob([strip(modelSrc), '\n', strip(mcSrc), '\n', strip(wSrc)], { type: 'text/javascript' }));
   return url;
 }
 
@@ -76,11 +82,13 @@ export class PhysicalEngineSound {
     this.simMode = opts.mode === 'free' ? 'free' : 'follow';
     this.bikeId = null; this.specs = null;
     this.exhaustId = null; this.intakeId = null; this.knobs = {}; this.listener = opts.listener || 'rear';
-    this.physics = {};
+    this.physics = {}; this.quality = opts.quality || 'high';
+    // automatic quality fallback (multi-cylinder engines only; MULTI-CYLINDER-DESIGN §9.3): opts.autoQuality === false disables
+    this.autoQuality = opts.autoQuality !== false; this.qualityAuto = false; this._qHot = 0; this._qT = 0; this._qUser = this.quality;
     this.cfg = null; this.engine = null; this.geometry = null;
     this._shadow = null;          // main-thread PhysicalEngine used for describe() (geometry) — never rendered
     this._local = null;           // main-thread PhysicalEngine (script fallback / silent preview)
-    this._node = null; this._params = null;
+    this._node = null; this._params = null; this._spN = 0;
     this._vals = new Float64Array(NP).fill(NaN);
     this._cur = new Float64Array(NP); this._cur[4] = 1;
     this._ctl = new Float64Array(NP);
@@ -105,9 +113,11 @@ export class PhysicalEngineSound {
     if (!this.intakeId || !ins.some((o) => o.id === this.intakeId)) this.intakeId = ins[0] ? ins[0].id : null;
     this.cfg = compileConfig(id, specs, { exhaust: this.exhaustId, intake: this.intakeId, knobs: this.knobs, listener: this.listener });
     this.engine = this.cfg.engine;
+    this._qT = performance.now(); this._qHot = 0;
     this._refreshGeometry('config');
     this._send({ type: 'config', cfg: this.cfg, mode: this.simMode });
     if (Object.keys(this.physics).length) this._send({ type: 'physics', p: this.physics });
+    if (this.qualityAuto) this.setQuality(this._qUser); // a bike change undoes an automatic tier step
   }
 
   /** Swap exhaust (crossfaded; `instant` for A/B tests). knobs: { discs, packing, insert, sparkArrestor } */
@@ -149,14 +159,16 @@ export class PhysicalEngineSound {
   describeExhaust(id) { return findExhaust(this.bikeId, id); }
 
   _refreshGeometry(kind, x, instant) {
-    if (!this._shadow) this._shadow = new PhysicalEngine(48000, 1);
+    // single-cylinder configs use the untouched PhysicalEngine, multi-cylinder / graph ones MultiEngine (multicyl.js)
+    if (!engineMatches(this._shadow, this.cfg)) { this._shadow = createEngine(48000, 1, this.cfg); kind = 'config'; }
     const s = this._shadow;
     if (kind === 'config') s.configure(this.cfg);
     else if (kind === 'exhaust') s.setExhaust(x, true);
     else if (kind === 'intake') s.setIntake(x);
     this.geometry = s.describe();
     if (this._local) {
-      if (kind === 'config') { this._local.configure(this.cfg); this._local.setMode(this.simMode); }
+      if (!engineMatches(this._local, this.cfg)) this._swapLocal();
+      else if (kind === 'config') { this._local.configure(this.cfg); this._local.setMode(this.simMode); }
       // (exhaust / intake swaps reach the local model through _send)
     }
     void instant;
@@ -169,12 +181,30 @@ export class PhysicalEngineSound {
     if (this._unlocking && this._pending.length < 32) this._pending.push(msg);
   }
 
+  /** main-thread model of the other class (single ⇄ multi-cylinder), keeping seed, mode, physics, listener, quality */
+  _swapLocal() {
+    const old = this._local;
+    const e = this._makeLocal(old ? old.seed0 || 12345 : 12345);
+    if (old) { Object.assign(e.c, old.c); e.vizOn = old.vizOn; e.setListener(this.listener); }
+    return e;
+  }
+
+  /** multi-cylinder engines: 'high' (every cylinder physical) | 'low' | 'verylow' (phase-cloned cylinders, cheaper) */
+  setQuality(q, { auto = false } = {}) {
+    this.quality = q === 'low' || q === 'verylow' ? q : 'high';
+    this.qualityAuto = auto; this._qT = performance.now(); this._qHot = 0;
+    if (!auto) this._qUser = this.quality;
+    if (this._shadow && this._shadow.setQuality) { this._shadow.setQuality(this.quality); this.geometry = this._shadow.describe(); }
+    this._send({ type: 'quality', q: this.quality });
+  }
+
   _applyLocal(m) {
     const e = this._local;
     switch (m.type) {
       case 'config': if (e.E !== m.cfg.engine) e.configure(m.cfg); e.setMode(m.mode || this.simMode); break;
       case 'exhaust': e.setExhaust(m.ex, !!m.instant); break;
       case 'intake': e.setIntake(m.inCfg); break;
+      case 'quality': if (e.setQuality) e.setQuality(m.q); break;
       case 'listener': e.setListener(m.name); break;
       case 'mode': e.setMode(m.mode); break;
       case 'physics': e.setPhysics(m.p); break;
@@ -236,7 +266,7 @@ export class PhysicalEngineSound {
           await ctx.audioWorklet.addModule(url);
           src = new AudioWorkletNode(ctx, 'thumper-physical', {
             numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2],
-            processorOptions: { seed, cfg: this.cfg, mode: this.simMode, viz: this.opts.viz !== false },
+            processorOptions: { seed, cfg: this.cfg, mode: this.simMode, viz: this.opts.viz !== false, quality: this.quality },
           });
           break;
         } catch (err) {
@@ -258,9 +288,10 @@ export class PhysicalEngineSound {
     }
     if (!src) {
       if (!ctx.createScriptProcessor) throw new Error('no ScriptProcessorNode');
-      const e = this._makeLocal(seed);
+      this._makeLocal(seed);
       const sp = ctx.createScriptProcessor(1024, 0, 2);
       sp.onaudioprocess = (ev) => {
+        const e = this._local; // (rebuilt when the bike switches between single- and multi-cylinder)
         const ob = ev.outputBuffer;
         const L = ob.getChannelData(0), R = ob.numberOfChannels > 1 ? ob.getChannelData(1) : L;
         const t0 = performance.now();
@@ -272,6 +303,7 @@ export class PhysicalEngineSound {
         this._pollLocal(ev.playbackTime > 0 ? ev.playbackTime : ctx.currentTime, mt0);
         const dt = performance.now() - t0, budget = L.length / ctx.sampleRate * 1000;
         this.cpu.mean = this.cpu.mean * 0.9 + 0.1 * dt / budget; this.cpu.max = Math.max(this.cpu.max * 0.995, dt / budget);
+        if (++this._spN % 24 === 0) this._autoQuality(); // ≈ 2 Hz at 1024-sample buffers, as the worklet's stats
       };
       src = sp; this.mode = 'script';
     }
@@ -283,10 +315,12 @@ export class PhysicalEngineSound {
   }
 
   _makeLocal(seed) {
-    const e = new PhysicalEngine(this.context ? this.context.sampleRate : 48000, seed);
+    const e = createEngine(this.context ? this.context.sampleRate : 48000, seed, this.cfg);
+    e.seed0 = seed;
     if (this.cfg) e.configure(this.cfg);
     e.setMode(this.simMode);
     if (Object.keys(this.physics).length) e.setPhysics(this.physics);
+    if (e.setQuality) e.setQuality(this.quality);
     this._local = e;
     return e;
   }
@@ -312,8 +346,22 @@ export class PhysicalEngineSound {
       case 'frame': v.frame.set(m.buf); v.frameT = m.buf[1]; v.frameWall = performance.now(); node.port.postMessage({ type: 'ret', kind: 'frame', buf: m.buf }, [m.buf.buffer]); break;
       case 'cycle': v.cycle.set(m.buf); v.cycleN++; node.port.postMessage({ type: 'ret', kind: 'cycle', buf: m.buf }, [m.buf.buffer]); break;
       case 'strobe': if (!v.strobe) v.strobe = new Float32Array(m.buf.length); v.strobe.set(m.buf); v.strobeN++; node.port.postMessage({ type: 'ret', kind: 'strobe', buf: m.buf }, [m.buf.buffer]); break;
-      case 'stats': this.stats = m.stats; this.cpu = m.cpu; break;
+      case 'stats': this.stats = m.stats; this.cpu = m.cpu; this._autoQuality(); break;
     }
+  }
+
+  /**
+   * Automatic tier fallback for multi-cylinder engines (the design's "automatic downgrade", MULTI-CYLINDER-DESIGN §9.3):
+   * when the measured render cost stays above half the real-time block budget for ~1.5 s (3 stats messages at 2 Hz),
+   * step down one tier (high → low → verylow). Never steps up by itself (no oscillation); a bike change or an explicit
+   * setQuality() re-arms it. Single-cylinder engines (all app bikes) ignore quality, so nothing changes for them.
+   * Grace period 3 s after a change (JIT warm-up). this.qualityAuto = true marks an automatic step.
+   */
+  _autoQuality() {
+    if (!this.autoQuality || !this.cpu || !(this.geometry && this.geometry.cylinders > 1) || this.quality === 'verylow') return;
+    if (performance.now() - this._qT < 3000) return;
+    this._qHot = this.cpu.mean > 0.5 ? this._qHot + 1 : 0;
+    if (this._qHot >= 3) this.setQuality(this.quality === 'high' ? 'low' : 'verylow', { auto: true });
   }
 
   /**
