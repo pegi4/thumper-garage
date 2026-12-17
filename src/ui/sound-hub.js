@@ -11,7 +11,7 @@
 //               Also selectable by the user (engine panel → Sound → "Classic") and `?sound=legacy`.
 //
 // On top of the physical engine the hub adds (src/ui/sound-layers.js):
-//   • the old synth's crisp gear-change click, layered on every sfx('shift') / sfx('neutral')
+//   • (removed 2026-12-17 at the user's request: the gear-change click layer; shift/neutral sfx are dropped)
 //     (A/B in tools/shift-ab.mjs: the physical shift transient alone is ~5 dB less crisp),
 //   • ride ambience: tyre hum / surface noise (dirt, gravel crackle, grass swish, rock clatter, mud/water
 //     slosh, sand hiss, asphalt) and helmet wind buffeting, by speed and surface,
@@ -257,7 +257,7 @@ export class SoundHub {
     if (this.kind === 'physical') {
       this._amb = new Ambience(ctx, out);
       // classic clunk for the shift layer: load + pre-render now so the first shift is not late
-      loadLayers().then((m) => { if (m && this.kind === 'physical' && this.inner?.context === ctx) { for (const n of ['shift', 'neutral']) m.renderLegacySfx(this.bikeId || 'xr650l', this.specs, n, ctx.sampleRate); } });
+      loadLayers().then((m) => { if (m && this.kind === 'physical' && this.inner?.context === ctx) { } });
     }
     this._applySpatial(true);
   }
@@ -465,8 +465,9 @@ export class SoundHub {
   sfx(name, strength = 1) {
     const inner = this.inner;
     if (!inner) return;
+    if (name === 'shift' || name === 'neutral') return; // gear changes make no added sound (user request) — in every engine mode
     try { inner.sfx(name, strength); } catch (e) { console.warn(e); }
-    if (this.kind === 'physical' && this.shiftLayer && LAYERS?.LEGACY_SFX_GAIN[name]) this._layer(name, strength);
+    // no layered gear-change click: the user asked for shifts without any added sound (2026-12-17)
   }
   /** game cues (countdown, lap, …) are played by the ride's UI synth */
   hasSfx() { return false; }

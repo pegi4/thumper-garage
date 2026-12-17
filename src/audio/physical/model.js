@@ -740,8 +740,9 @@ export class PhysicalEngine {
     const fs = this.fs, rng = this.rng;
     s = clamp(+s || 0, 0, 2);
     switch (name) {
-      case 'shift': this.excThump += 0.9 * s; this.excLever += 0.3 * s; this.excBlock += 0.08 * s; this.misc.trigger(fs, 0.08 * s, 0.0008, 0.025, 1300, 0.9); break;
-      case 'neutral': this.excLever += 0.18 * s; this.excHead += 0.2 * s; this.excThump += 0.25 * s; break;
+      // 'shift' / 'neutral': no added sound — the user wants gear changes without an artificial click (2026-12-17);
+      // the engine's own rpm/load change across the shift is what you hear.
+      case 'shift': case 'neutral': break;
       case 'clutch': this.excHead += 0.15 * s; this.misc.trigger(fs, 0.06 * s, 0.0005, 0.01, 4200, 1.5); break;
       case 'land': this.excThump += 2.2 * s; this.excLever += 0.25 * s; this.burst.trigger(fs, 0.5 * s, 0.002, 0.12, 380, 0.6); break;
       case 'skid': this.skid.trigger(fs, 0.3 * s, 0.03, 0.18, 900 + 500 * rng.next(), 0.7); break;
