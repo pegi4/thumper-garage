@@ -191,6 +191,9 @@ Per 1M tokens, paid tier. No separate audio rate is listed for these models.
    roughness and tonality (TNR/PR, with the frequencies of the prominent tones) to `engine-lab.calibrate.py`, as new
    D terms and a per-bike table. Use a separate small venv (for example `.sq-venv`, with numpy, scipy and mosqito). The
    existing `.asset-venv` belongs to the DR650SE asset workflow and is on Python 3.14 with numpy and scipy only.
+   **Status (2026-12-18): built** as a separate toolchain. It lives in `research/sounds/scripts/psy/` with the venv
+   `tools/.psy-venv`. Results are in `research/sounds/PSY-METRICS.md` and `research/sounds/yt/analysis/psy-gap.json`.
+   The metrics are not yet D terms in `engine-lab.calibrate.*`.
 2. **Gemini blind A/B listener (`tools/ai-listen.mjs`, needs a key, about $2–4 per full pass).** It writes down what a
    listener notices. We validate it on known-answer probes every run, and use it as a hint generator and a trend line,
    never as the objective to minimise. If we optimise the synth to fool Gemini, it will learn Gemini's blind spots, not
@@ -209,7 +212,7 @@ Per 1M tokens, paid tier. No separate audio rate is listed for these models.
    - FAD with music CLAP;
    - asking any LLM for rpm, pitch or dB.
 
-### 6.2 How `tools/ai-listen.mjs` would work (design, not built)
+### 6.2 How `tools/ai-listen.mjs` would work (design; built 2026-12-18, see §10 for usage and what the controls showed)
 
 **Inputs.** Reuse the calibration pairing (`engine-lab.calibrate.mjs` already renders at the recording's rpm, listener
 and recorder high-pass):
@@ -318,7 +321,226 @@ The run reports the hit rate per control type. A tell type whose control fails i
   are tiny.
 - Spectrogram-to-Claude path works (`build/ai-listener-research/spec_xr650l_rev.png`, §2).
 
-## 10. Sources (accessed 2026-12-17)
+## 10. Usage: `tools/ai-listen.mjs` (§usage, built 2026-12-18)
+
+**Status:** built and smoke-tested through OpenRouter. **The listener did not pass its own known-answer controls.** On
+every model tried it almost never says "same" for two identical clips. It does not hear injected 2 ms clicks. It mostly
+prefers whichever clip comes first, or invents a difference.
+
+The only defect any model found in both orders was a strong narrow resonance: +20 dB, Q 30, at 2 kHz. Carbon, with
+both clips in one file, found it in 3 of 4 repeat pairs. So the default is **provisional**. Read every verdict as an
+unverified hint and check it against `--spectrogram` and our own metrics (§10.6).
+
+### 10.1 Requirements and money guards
+
+- Node 20+ (built-in `fetch`) and `ffmpeg`. No npm packages, no Python, no GPU. Memory is small: clips are at most
+  8 s at 16 kHz.
+- Key: `~/.config/thumper-garage/openrouter.key` (chmod 600). It is read inside the process only and sent in the
+  `Authorization` header. It is never printed, logged, written to a file or put on a command line.
+- Endpoint: `https://openrouter.ai/api/v1/chat/completions`. Audio goes in as `input_audio` (WAV, base64). The answer
+  uses `response_format: json_schema` (strict), `max_tokens` 3000 (Gemini reasons first), and `usage.include`.
+- **Ledger:** `build/ai-listen/ledger.jsonl`.
+  - Before each call, a `pending` line reserves the call's worst case: (prompt + audio tokens) × price +
+    `max_tokens` × output price, +20 %.
+  - After the call, a `done` / `error` line records `usage.cost`.
+  - A call killed in flight keeps its worst-case reservation. The ledger can over-count, never under-count.
+- **Refusals:**
+  - Before the first call, the run refuses if its estimate exceeds `--budget` (default $1) or would push the ledger past
+    the cap. `--partial` overrides this and runs until a guard stops it.
+  - Before each call, the call is refused if this run's spent + in-flight + worst case would exceed `--budget`, or the
+    ledger total + in-flight + worst case would exceed `capUSD`.
+  - The cap is `capUSD` in `~/.config/thumper-garage/ai-budget.json`. The tool creates it with 6.0 if it is missing.
+  - If only in-flight reservations block a call, the tool waits for them to settle first.
+- Prices come from the public `https://openrouter.ai/api/v1/models` list (no key), cached for 24 h in
+  `build/ai-listen/models-cache.json`. If that fails, a built-in table is used. A model with no known price is refused.
+- Measured cost per A/B call (two 8 s clips, about 1.7k prompt tokens incl. 480 audio tokens, 0.6–1.5k output tokens):
+
+  | model | cost per call |
+  |---|---|
+  | gemini-3.8-flash | $0.004 |
+  | gemini-4-hydrogen | $0.010 |
+  | gemini-4-carbon | $0.014 |
+
+### 10.2 Commands
+
+```
+node tools/ai-listen.mjs --list                               # the 38 matched operating points (idx_spec.json)
+node tools/ai-listen.mjs --idx 21,13 --dry-run                # prepare clips, print planned calls + estimated cost
+node tools/ai-listen.mjs --idx 21,13 --rerender               # re-render these points from the current src/ first
+node tools/ai-listen.mjs --idx 21,13                          # listen (default model, layout, 2 repeats, base controls)
+node tools/ai-listen.mjs --idx 21,13 --spectrogram --controls base   # PNGs only, no API calls
+node tools/ai-listen.mjs --select-model [m1,m2,...]           # controls only, on 3 models by default; writes model-select.md
+node tools/ai-listen.mjs --pool build/ai-listen/runA,build/ai-listen/runB --run pooled   # offline re-analysis, no calls
+node tools/ai-listen.mjs --reanalyse build/ai-listen/<run>    # rewrite one run's report with the current scoring code
+```
+
+**Pairs.**
+
+- `--idx` takes indices or key prefixes from `research/sounds/scripts/yt/idx/idx_spec.json`, for example `21`,
+  `21_dr650se` or `xr650l`.
+- **Real side:** the graded YouTube window `a0..a1` (centred, cut to the clip length). It is decoded from
+  `research/sounds/yt-raw/` by ffmpeg only, because those files are untrusted.
+- **Render side:** the window of the matching render from `idx_render.mjs`, taken from `build/yt-index-renders/` by
+  default.
+  - `--rerender` runs `idx_render.mjs` for the selected points into `build/ai-listen/renders/` under
+    `systemd-run --scope -p MemoryMax=2G`, so the current model is heard.
+  - `--renders <dir>` reuses a render folder.
+  - **Note:** `idle` points free-run at the model's own idle, so their rpm can differ from the recording (DR650 point 21:
+    1307 real vs 1513 model). `--list` shows both values.
+- `--pairs file.json` adds your own pairs:
+
+  ```json
+  {"pairs":[{"id":"x","render":{"file":"…","t0":3,"dur":8},
+             "real":{"file":"…","t0":12,"dur":8,"licence":"CC0 1.0","seg":[10,30]}}]}
+  ```
+
+  - `seg` is the steady segment the real-vs-real control may use.
+  - **Licence gate (§7):** sends only `own render`, `CC0`, `public domain`, `CC BY`, `CC BY-SA` and `YouTube-ref`
+    (≤ 8 s excerpts, user-directed, paid tier).
+  - **Refused:** anything with NC / ND / BBC / RemArc / "personal", and anything without a licence.
+
+**Options.**
+
+| option | default | meaning |
+|---|---|---|
+| `--model` | `google/gemini-4-carbon` | OpenRouter model id (`:batch` variants accepted) |
+| `--layout` | `concat` | `concat`: one WAV = clip A, a 1 s gap with two 1 kHz beeps, clip B. `separate`: two audio parts. `single`: each clip judged alone (pointwise; "more real" = higher score) |
+| `--repeats` / `--control-repeats` | 2 / same (1 in `--select-model`) | repeats per pair; each repeat runs both orders (A/B and B/A) |
+| `--controls` | `base` | `base` = realreal, self, clicks, resonance, pitch; `extended` adds hiss, lowpass, highpass; `none`; or a comma list (also `pitch_down`) |
+| `--control-src` | the selected pair with the longest real segment (else point 21) | the pair the controls are built from |
+| `--ctl-strength k` | 1 | scales click size and resonance gain (max +40 dB) and hiss level, for sensitivity sweeps |
+| `--clip` | 8 | clip length in s (hard limit 8) |
+| `--hp`, `--lufs` | 50 Hz, -23 LUFS | common high-pass and loudness target |
+| `--budget`, `--partial`, `--max-calls`, `--concurrency` | $1, off, all, 2 | money and rate guards |
+| `--max-tokens` | 3000 (minimum 2000) | output cap, including reasoning; sets the worst-case reservation |
+| `--run` | timestamp | output folder name under `build/ai-listen/` |
+
+### 10.3 What one run does
+
+1. **Clip chain, the same for both sides.** ffmpeg decodes the clip, mixes to mono, high-passes (2-pole, `--hp`), and
+   resamples to 16 kHz. EBU R128 integrated loudness (ffmpeg `ebur128`) is matched to `--lufs`. One common gain is
+   applied if any clip of the pair or control would pass -1 dBFS. Then 20 ms fades, written as a 16-bit WAV of 8 s or
+   less.
+2. **Known-answer controls, in every run.** They are built from one pair's render and real recording, and
+   loudness-matched like pairs.
+
+   | control | how it is built | expected answer |
+   |---|---|---|
+   | `realreal` | two non-overlapping windows from the same graded segment | "same" |
+   | `self` | the render against an identical copy | "same", no tells |
+   | `clicks` | 3 bursts of 2 ms decaying noise at 23 / 51 / 79 % of the clip, sizes 1.5, 3 and 5 × the 99.9th-percentile amplitude | unmodified clip more real; a `clicks` tell on the modified clip within ±0.6 s of each burst |
+   | `resonance` | +20 dB peaking filter, Q 30, at 2 kHz | unmodified clip more real; a `ringing` or `metallic` tell |
+   | `pitch` | +1 semitone by resampling (`pitch_down` = -1) | "same". Informational only: pitch is never asked and not scored |
+   | `hiss`, `lowpass`, `highpass` | extended set: noise high-passed at 2 kHz at -12 dB re RMS; 4th-order low-pass at 1 kHz; 4th-order high-pass at 300 Hz | the expected tell is `hiss`, `missing_high` or `missing_low` respectively |
+3. **Prompt.** The prompt is blind and says nothing about which clip is the render. It asks the model to ignore
+   ambience, wind and recording quality. The answer schema is
+   `{which_more_real: A|B|same, confidence 1–5, tells: [{clip, t_s, kind, note}], realism_A 1–5, realism_B 1–5}`, with
+   kind one of ringing, clicks, too_regular, hiss, metallic, buzzy, missing_low, missing_high, wrong_rhythm, other.
+   In `concat` the model gives times in the whole file; the tool maps them back to clip and clip-relative time.
+4. **Scoring.**
+   - **Position bias.**
+     - Preferences are order-balanced: the mean of the per-order rates, so a constant slot preference cancels out.
+     - Order consistency: did both orders of a repeat pick the same content?
+     - Slot-locked rate: did both orders pick the same slot?
+     - Realism scores are corrected by the A-B offset measured on the null controls.
+     - The run reports pick counts per slot.
+   - **Controls are scored paired:** a repeat is a hit only if *both* orders give the expected answer. Per-trial rates
+     are shown next to it. A slot-locked model would get 0.5 per trial on the defect controls for free, and 0 paired.
+   - **Discrimination J = sensitivity + specificity - 1.**
+     - Sensitivity = the paired verdict and expected-tell hit rates on the defect controls.
+     - Specificity = the paired "same" rate on the null controls.
+     - Reference points: 1 is perfect, 0 a constant "same", -1 locked on one slot, about -0.8 random.
+     - Control accuracy (the mean of the paired rates) is also reported, but a constant "same" passes the null controls,
+       so J is what counts.
+   - **Tell kinds.**
+     - Hit rate = this kind reported on the modified clip of its control. `ringing` and `metallic` share the resonance
+       control but are scored separately.
+     - False-alarm rate = this kind reported on the null controls.
+     - **reliable:** hit rate ≥ 0.5 and false alarms ≤ 0.25, with at least 4 trials each.
+     - **low-n:** would pass, but with fewer trials.
+     - **unreliable:** otherwise.
+     - **untested:** no control for this kind in the run.
+   - **Consensus tells per pair:** a (clip, kind) reported in at least half of the valid trials (at least 2).
+5. **Outputs** in `build/ai-listen/<run>/` (gitignored):
+   - `report.json` and `report.md`: settings, cost, position bias, the control table, the kind-reliability table, and per
+     pair the verdict, P(real) / P(render) / P(same), order consistency, corrected realism, and consensus tells with
+     times and notes.
+   - `clips/`: exactly what was sent.
+   - `calls/`: one JSON per call with the raw answer, usage and cost.
+   - `--select-model` also writes `model-select.json` and `.md`. `--spectrogram` writes `spectrograms/<item>__spec.png`
+     (ffmpeg `showspectrumpic`, 0–8 kHz, log magnitude, the two clips stacked and labelled). Claude can read these PNGs.
+
+### 10.4 Model choice (2026-12-18, controls from DR650SE point 21, $1.00 in total including the diagnostics)
+
+The base controls were run on the three candidates with one repeat × both orders. Carbon was re-checked with the
+concatenated layout over 2 more repeats. The pooled tables are in `build/ai-listen/pool-{separate,concat,single}/model-select.md`.
+
+| layout | model | J (sensitivity / specificity) | slot picks A / B / same | cost per call |
+|---|---|---|---|---|
+| separate | gemini-3.8-flash | -1 (0 / 0) | 8 / 1 / 1 | $0.004 |
+| separate | gemini-4-hydrogen | -1 (0 / 0) | 9 / 0 / 1 | $0.010 |
+| separate | gemini-4-carbon | -1 (0 / 0) | 5 / 3 / 2 | $0.015 |
+| concat | gemini-3.8-flash | -1 (0 / 0) | 10 / 0 / 0 | $0.004 |
+| concat | gemini-4-hydrogen | -0.75 (0.25 / 0) | 8 / 2 / 0 | $0.010 |
+| concat | **gemini-4-carbon** | **-0.5 (0.5 / 0)**: resonance right in both orders 2/2 | 11 / 6 / 0 | $0.014 |
+| single (pointwise) | gemini-3.8-flash | 0 (0 / 1): scores almost everything 5, which is a constant | — | $0.002 |
+| single (pointwise) | gemini-4-hydrogen | -0.25 (0.25 / 0.5) | — | $0.009 |
+| single (pointwise) | gemini-4-carbon | -0.25 (0.25 / 0.5) | — | $0.009 |
+
+**Selection rule.**
+
+- Among models with J > 0 (and within 0.1 of the best J), take the best J per dollar.
+- If no model has J > 0, take the highest paired defect sensitivity, the cheaper one on ties. A constant or
+  slot-locked answer has sensitivity 0 and is never picked.
+- No model reached J > 0. Carbon with `concat` had the highest sensitivity, so it is the default (`DEFAULT_MODEL` /
+  `DEFAULT_LAYOUT` in the script), **marked provisional**.
+
+**Sensitivity probe.** `--ctl-strength 4` (clicks up to 25 × P999, resonance +40 dB):
+
+- Hydrogen found the +40 dB resonance in both orders.
+- Neither Hydrogen nor Carbon reported the clicks.
+
+The 2 ms clicks are visible in the spectrogram but are not heard inside idle firing pulses.
+
+### 10.5 Smoke test (`build/ai-listen/smoke/`, $0.41, 28 calls, Carbon, concat, 2 repeats)
+
+- **Pairs:** DR650SE point 21 (warm idle, stock, rear) and XR650L point 13 (onboard cruise, 5707 rpm).
+  - In both pairs the real clip was preferred in all 4 trials, in both orders (order consistency 1).
+  - Corrected realism, render vs real: 2.0 vs 3.75 (DR650SE) and 2.0 vs 3.5 (XR650L).
+  - Consensus tells on the render:
+    - DR650SE: `too_regular` (4/4, "overly uniform firing") and `metallic` (3/4, "hollow").
+    - XR650L: `buzzy` (4/4, "saw-like buzz") and `too_regular` (4/4).
+- **Controls in the same run:**
+  - `realreal`: picked segment 2 in 4/4 trials. The preference follows the content, but the expected answer was "same".
+  - `self`: never "same".
+  - `clicks`: never heard.
+  - `resonance`: 1 of 2 repeat pairs right.
+  - Result: J -0.75. Both `too_regular` and `metallic` came out **unreliable**, because the model also says them about
+    identical clips (false alarms 1.0 and 0.88).
+- **Reading:** "the render sounds too regular and hollow or buzzy" agrees with the measured gap (RECORDINGS-YT §4: the
+  model's cycle-to-cycle variability is lower than real). But in this run the listener says the same words about clips
+  with no difference, so this is a hypothesis to check, not evidence.
+
+### 10.6 How to use it today
+
+1. Use `--spectrogram` (free) on every pair first. Fixed horizontal lines are ringing, vertical lines are clicks, gaps
+   are missing bands. The render at point 21 shows fixed lines near 2.4, 3.5, 4.8 and 6.2 kHz that do not follow the firing. The recording does not show them (`build/ai-listen/smoke-spec/`).
+2. Run the listener only as a trend line across model versions, with the same pairs and settings. Treat a tell as
+   actionable only if:
+   - its kind is **reliable** in that run's table;
+   - it is a consensus tell;
+   - the spectrogram or our metrics (click score, `idx_measure.py` jitter / tilt) show the same thing.
+3. Re-run `--select-model` when new audio models appear. It costs about $0.1–0.3 per model. A model worth trusting
+   must reach J ≥ 0.3: answer "same" on `self` and hear `clicks` / `resonance` in both orders.
+4. Ideas not yet tried:
+   - a "which clip has an artefact" framing (MRMAD style) instead of "which is more real";
+   - a few-shot prompt with a labelled clean/clicked example;
+   - `gemini-3.1-pro-preview` (the MRMAD leader) via `--model`.
+
+**Spend so far** (ledger at the end of this task): $1.42 in total. That is $1.00 for model selection and diagnostics
+(three layouts, the strength probe), $0.41 for the smoke test and $0.01 for the first API probe.
+
+## 11. Sources (accessed 2026-12-17)
 
 - Gemini models: https://aistudio.google.com/docs/models
 - Gemini audio understanding: https://aistudio.google.com/docs/audio
