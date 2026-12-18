@@ -28,10 +28,12 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 1000,
     rollupOptions: {
-      // The app plus the Engine Lab (linked from the garage's engine panel).
+      // The app plus the Engine Lab (linked from the garage's engine panel) and the Sound Compare page (linked from the
+      // Engine Lab: the physical model A/B against real recordings, excerpts in public/sound-refs/).
       input: {
         main: resolve(root, 'index.html'),
         engineLab: resolve(root, 'tools/engine-lab.html'),
+        soundCompare: resolve(root, 'tools/sound-compare.html'),
       },
     },
   },

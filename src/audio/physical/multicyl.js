@@ -20,7 +20,7 @@
 //     outlets:  [{ d, src }],                                             // radiating ends → listener source 0/1 (exhaust A/B) or 2 (intake)
 //     throttles? (intake: junctions with throttle:true), mouthGain, hissGain, meta }
 // ─────────────────────────────────────────────────────────────────────────────
-import { PhysicalEngine, MODEL_INTERNALS, MASTER_GAIN, BLOWBY_AREA, LISTENER_PRESETS } from './model.js';
+import { PhysicalEngine, MODEL_INTERNALS, MASTER_GAIN, BLOWBY_AREA, LISTENER_PRESETS, lineBoxMean } from './model.js';
 // two-stroke engines (twostroke.js) run their pipes on Net: used at call time only, so the import cycle is safe
 import { TwoStrokeEngine, isTwoStroke } from './twostroke.js';
 
@@ -370,14 +370,19 @@ export class Net {
       const off = lOff[i], cap = lCap[i], wl = w & lMask[i];
       let xf, xb;
       if (this.nl > 0) {
-        const kq = this.nlK[i] * this.nl, N0 = this.N[i];
+        // finite-amplitude read (Chain.read): read speed ≤ 2 samples per sample; an advance of more than one sample returns
+        // the box mean of the swept path (lineBoxMean, artifact-fixes A2: a point read dropped the overtaken samples)
+        const kq = this.nlK[i] * this.nl, N0 = this.N[i], nfP = this.nfE[i], nbP = this.nbE[i];
         let nf = N0 / (1 + kq * this.nlF[i]), nb = N0 / (1 + kq * this.nlB[i]);
-        if (nf > this.nfE[i] + 0.95) nf = this.nfE[i] + 0.95; if (nb > this.nbE[i] + 0.95) nb = this.nbE[i] + 0.95;
+        if (nf > nfP + 0.95) nf = nfP + 0.95; else if (nf < nfP - 1) nf = nfP - 1;
+        if (nb > nbP + 0.95) nb = nbP + 0.95; else if (nb < nbP - 1) nb = nbP - 1;
         nf = mcClamp(nf, 1, cap - 4); nb = mcClamp(nb, 1, cap - 4);
         this.nfE[i] = nf; this.nbE[i] = nb;
         let pf = wl - nf; if (pf < 0) pf += cap; let pb = wl - nb; if (pb < 0) pb += cap;
         const f0 = pf | 0, ff = pf - f0, f1 = f0 + 1 === cap ? 0 : f0 + 1, b0 = pb | 0, bfr = pb - b0, b1 = b0 + 1 === cap ? 0 : b0 + 1;
-        xf = lf[off + f0] + (lf[off + f1] - lf[off + f0]) * ff; xb = lb[off + b0] + (lb[off + b1] - lb[off + b0]) * bfr;
+        const aF = 1 + nfP - nf, aB = 1 + nbP - nb;
+        xf = aF > 1.1 ? lineBoxMean(lf, off, cap, pf, aF - 1) : lf[off + f0] + (lf[off + f1] - lf[off + f0]) * ff;
+        xb = aB > 1.1 ? lineBoxMean(lb, off, cap, pb, aB - 1) : lb[off + b0] + (lb[off + b1] - lb[off + b0]) * bfr;
         this.nlF[i] = mcClamp(xf - this.dcF[i], -0.6 / kq, 4 / kq); this.nlB[i] = mcClamp(xb - this.dcB[i], -0.6 / kq, 4 / kq);
       } else {
         let p = wl - this.N[i]; if (p < 0) p += cap;

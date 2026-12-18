@@ -21,6 +21,16 @@
 
 const MM = 0.001;
 const DX = 0.025;          // staircase step (§8.3: 20–30 mm, ≥ c/fs)
+// straight parts: segments of ≤ 0.10 m (artifact-fixes A2, REALISM-OVERHAUL.md §2). The finite-amplitude read steepens a
+// whole segment at once from the amplitude at its end: in the old 0.35 / 0.65 split of a 0.7–0.84 m stock header one
+// segment held 40–60 samples of delay and the read point jumped 8–17 samples in the strongest pulses (HF spikes). At
+// 0.1 m (≈ 9 samples in 850 K gas) the steepening builds up gradually along the pipe and the 2-samples-per-sample read
+// cap (twostroke.js t2ShockRead) rarely binds. The per-segment loss filter is redistributed so the part's total loss is
+// unchanged (segLoss).
+const SEG_MAX = 0.10;
+const LOSS_DEF = { g: 0.995, k: 0.25, fc: 2600 }; // multicyl.js Net default per-segment loss
+/** the loss of m default-loss segments spread over n segments: g^(m/n), HF mix k' = 1 − (1 − k)^(m/n) (same total at DC and HF) */
+const segLoss = (m, n) => ({ g: LOSS_DEF.g ** (m / n), k: 1 - (1 - LOSS_DEF.k) ** (m / n), fc: LOSS_DEF.fc });
 const PACK_RZ = 2;
 // weak-shock dissipation κ (1/m per unit p'/p_atm) for every Tomos pipe: twostroke.js t2ShockRead (derived order of
 // magnitude 1.1–2.0 /m for the 1–2 ms blow-down pulse; 1.5 removes the shock-onset jump of the stock pipes)
@@ -142,8 +152,10 @@ export function compileParts(parts) {
       const Vj = Math.PI / 4 * ((p.packed.D * MM) ** 2 - (d0 * MM) ** 2) * p.L;
       push({ L: p.L / 2, d: d0, role, j: p.j || { type: 'kl' } });
       push({ L: p.L / 2, d: d0, role, loss: { g: 0.99, k: 0.4, fc: 700, cal: true }, j: { type: 'volume', V: Vj * 0.4, rz: PACK_RZ } });
-    } else if (p.L > 0.3) {
-      push({ L: p.L * 0.35, d: d0, role, j: p.j }); push({ L: p.L * 0.65, d: d0, role });
+    } else if (p.L > SEG_MAX && !p.lined && !p.lossFilter) {
+      // (was: one segment, or 0.35 / 0.65 above 0.3 m) → ⌈L / 0.1 m⌉ equal segments carrying the same total loss
+      const n = Math.ceil(p.L / SEG_MAX - 1e-9), lo = segLoss(p.L > 0.3 ? 2 : 1, n);
+      for (let i = 0; i < n; i++) push({ L: p.L / n, d: d0, role, j: i === 0 ? p.j : undefined, loss: lo });
     } else push({ L: p.L, d: d0, role, j: p.j, lined: p.lined || 0, loss: p.lossFilter || null });
   }
   // GraphBuilder.branch puts parts[i].j BEFORE part i; the first part has none

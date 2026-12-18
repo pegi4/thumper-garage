@@ -134,8 +134,22 @@ getCrank()                 // { theta, deg (0..720), omega, rpm, cycle } — aud
 getVisualState()           // frame (p, T, V, lifts, pipe pressure profiles), cycle (720×1° p/ṁ/T), strobe, geometry
 exhaustOptions(bike), intakeOptions(bike)   // ids, names, brand, status (virtual = not a real product), provenance
 ```
-Loudness is calibrated (one master gain, no per-bike trims): a louder exhaust is louder. Lab: `tools/engine-lab.html`;
+Loudness is calibrated (one master gain, no per-bike trims): a louder exhaust is louder. Limiter: in `free` mode the
+model cuts at its limiter and re-fires 180 rpm lower; in `follow` mode it cuts exactly while the physics' `limiter`
+flag is set (no latch: EngineSim decides which cycles are cut — build/topspeed-sound/FIX.md). EngineSim's limiter is the bike's CDI
+(`src/sim/params.js` `CDI`): a deterministic per-cycle spark cut from the last revolution's period — regular fire-k / cut-1
+in gear, fire-1 / cut-2..3 in neutral, plus a skip-1-in-N soft band on the digital units (DR650SE, NX650). `limiter` = this
+cycle is cut; `limiterActive` = a cut in the last 0.25 s (HUD lamp, haptics, gear assist); `fires` / `cuts` count cycles. Lab: `tools/engine-lab.html`;
 tests `node tools/engine-lab-test.mjs`; WAVs `node tools/engine-lab-render.mjs`; recording comparison `tools/engine-lab.compare.mjs`.
+**Sound Compare** (`tools/sound-compare.html` + `.js`, linked from the Engine Lab, shipped on Pages): each card pairs a
+short CC0 / CC BY excerpt (`public/sound-refs/*.ogg` + `refs.json`, built by `python3 -I tools/sound-compare-refs.py`:
+licence-checked, ≤ 15 s, attribution line, rpm trace derived from the recording) with the live model driven along the
+same trace (`tools/sound-compare-drive.js` `renderClip()` = `compileConfig` + `createEngine` in follow mode, in a module
+worker; throttle = base + gain · d(rpm)/dt). Both clips are matched to −20 LUFS (BS.1770-4 integrated, one common peak
+guard), played sample-synchronously so Switch flips real ↔ model at the same instant; a live panel runs the AudioWorklet
+at the card's setup (rpm / throttle sliders or the recorded trace). Blind A/B/X trials (crypto RNG order, X = A or B,
+real pick + 1–5 realism per clip) are stored in `localStorage['thumperGarage.soundCompare.results.v1']` and exported as
+JSON (`summary` per card + every trial with the model setup and a render hash). Test: `node tools/sound-compare-test.mjs`.
 
 #### Multi-cylinder engines and exhaust networks (`src/audio/physical/multicyl.js`, `networks.js`)
 Design: `research/sounds/MULTI-CYLINDER-DESIGN.md`. `createEngine(fs, seed, cfg)` picks the class: a single-cylinder
@@ -197,9 +211,58 @@ steps + junction `coneK` diffuser loss; `chamberFromRules` from the TF-EXP rules
 `tomos_d7`. `describe()` gives two revolutions (720°) with `twoStroke:true, firingsPer720:2`. Tests: T2 in
 `tools/engine-lab-test.mjs` (+ B1/B4 cases); renders `node tools/engine-lab-render.mjs --bikes tomos_a35,tomos_d7`.
 
+Artifact fixes (REALISM-OVERHAUL A1–A8, `research/tomos/sounds/REALISM-OVERHAUL.md` §9, TWO-STROKE-DESIGN §7.4–§7.5,
+§8.8, §10): **no ignition cut** unless the def asks for one: `ign.limiter: 'none' | 'soft' | 'hard'` (default `'none'` for
+`type:'magneto'` and `system:'battery'`, `'hard'` only for another CDI), the rpm signs off on breathing, friction and the
+misfire rule, plus a random contact-breaker float / coil-dwell skip per revolution above `ign.floatRpm` (default 11 500
+magneto / 12 300 battery, span `ign.floatSpan` 1000; host `c.limiter` adds 0.3; `stats.floatSkips`). `engine.limiter`
+stays a host number (gauges, sim), not a spark cut; a kit's `limiter` moves `floatRpm` to max(11 500, limiter − 500).
+**Shock read**: equal-area box read (`lineBoxMean` in `model.js`, inlined in `t2ShockRead`), read advance ≤ 2
+samples/sample, straight pipe parts split into ≤ 0.10 m segments (`networks-2t.js` `SEG_MAX`, loss shared by `segLoss`).
+**Contact pulses**: slap, ring/port ticks and reed impacts are half-sine pulses in short rings (`_pulse`), τ₀ 0.25 ms
+slap / 0.1 ms tick / 0.3 ms reed, per bike `cal.slapTauMs` / `cal.tickTauMs`; knock drives its cavity mode through a
+0.1 ms raised cosine. **Idle-air trim** runs only unloaded (neutral or clutch pulled; the automatic only with clutch 1
+open), within 0.6–1.6 × `cal.abyp`, and resets on `configure()` and on a kick / start from stopped. **Noise**: eight
+xorshift streams per engine (`t2s`: port jet, tail jet, hiss, judder, mech, wind L/R, events); the shared `nzT`/`nzI`
+table of the 4T is not touched by a 2T render. Detectors: `tools/artifact-detect.mjs` (D1 phase-locked and D2
+phase-free sparks, D3 steps, D8 fire/no-fire line, D9 HF statistics); tests: ART in `tools/engine-lab-test.mjs`
+(offline + live worklet capture in the Engine Lab).
+
+Realism core (REALISM-OVERHAUL C1–C8, §10; TWO-STROKE-DESIGN §7.6, §8.9, §9.1, §10; SYNTH-DESIGN §9.5), all inside
+`twostroke.js`: **C1** per-revolution AR(1) draws of short circuit, displacement exponent, transfer C_d, fuel λ, spark
+angle and turbulence (`_c1Draw`, `cal.c1 = 0` off); **C2–C4** flow noise injected into the `Net` graph (port blow-down
+jet at the exhaust port, dipoles at every orifice / screen junction, outlet jet), each unit-RMS Strouhal band noise
+(`_svfBN`) with a 0-D turbulence state (`_tke`), `cal.kPJ / kSH / kPD / kOJ`; **C5** Poisson bearing train
+(`cal.brgGain`), gear transmission-error AM, fan broadband ∝ N^2.75; **C6** two-circuit slide carb + wall film (`_carb`,
+`afrFilm`, `cal.filmX / filmTau / pilotDp`); **C7** ground image per source / ear, ISO air absorption, a 4-line FDN for
+early reflections and `event({type:'env', name:'street'|'garage'|'field'|'anechoic'})` (default street). Fifteen noise
+streams (`T2_NS`; the 15th is the road wander, realism-fix-1; 16–18 hand, slide, facades, realism-fix-2). Tests: RC in `tools/engine-lab-test.mjs`; harness, scores and listening set in
+`build/sound-realism/core/`.
+
+Realism fixes (realism-fix-1, REALISM-OVERHAUL §11; TWO-STROKE-DESIGN §7.3, §7.5, §7.6, §9.1, §10): logistic misfire
+dilution limit (`misfire.xr50 / w`) and homogeneous purity after an unburned charge; contact-breaker BOUNCE above
+`ign.floatRpm` (late, scattered spark `T2_FLOAT_RET`, rare skips); pilot-jet law with Δp₀ / choke, slow laminar burn
+at a shut slide (`cal.burnLam`), settled-only idle trim, accessory drag (`fan.drag6k`, `cal.accDrag6k`); the bearing
+train drives 8 diffuse low-Q resonators (`brgB`, `_configureDiffuse`) at a load-change-modulated rate; a compliant
+driveline (crank ⇄ spring-damper ⇄ vehicle, `T2_DL_*`) and road wander in follow mode (stream 14, `T2_NS` 15); C4 outlet
+jet on the TKE state; a partially coherent ground image (coherent below f_c from the source extent `T2_GND_SIGH`, the
+rest through per-ear all-pass diffusers). Work files: `build/sound-realism/realism-fix-1/`.
+
+Realism fixes 2 (realism-fix-2, REALISM-OVERHAUL §12; TWO-STROKE-DESIGN §7.7–§7.9, §8.7, §10; CALIBRATION §20): afterfire
+ignition kernel (`igK`: a header pocket is lit by the last FIRED blow-down's gas, T_ig relaxes to the wall with τ_g 0.07 s;
+no more pops after the kill switch); hand on the grip (0.5–5 Hz, σ 1.5 %, `T2_HAND_*`, stream 15) and slide flutter
+(per-revolution AR(1) on the throat area, `T2_SLIDE_*`, stream 16); (a bearing impact-velocity law was tried and
+dropped, §7.9: it made single rattle impacts click); listener: phase-aligned coherent ground image (two one-poles
+read ahead by their group delay), finite-impedance grass ground for 'field' (Delany–Bazley + spherical-wave Q via the
+Faddeeva function → 128-tap FIR per path, `_groundFir`), two-pole air absorption (a rear crankcase shade, `T2_REAR_SHADE`,
+is coded but off: it unmasked exhaust pulse-front sparks), and two street FACADE image sources per ear whose setback / strength move with the
+distance ridden (`T2_FAC`, `_facUpdate`, stream 17, `T2_NS` 18). A35 `cal.accDrag6k` 0.09. model.js / multicyl.js /
+networks.js untouched. Work files: `build/sound-realism/realism-fix-2/`.
+
 Kits and options (voice-tomos): `kits-2t.js` `twoStrokeKits(bike)` → `{cyl, carb, restrict}` lists,
 `applyTwoStrokeKit(engineDef, {cyl, carb, restrict})` (bore / ports / CR at the kept crankcase volume V_cc0, carb
-bore, factory speed version incl. intake / exhaust restrictor orifices and sprockets), `parseKit(bike, 'airsal65+sha1616+r25')`,
+bore, factory speed version incl. intake / exhaust restrictor orifices and sprockets; a bigger cylinder also scales the idle-air
+gap `cal.abyp` by V_d'/V_d, the re-set idle screw, realism-review), `parseKit(bike, 'airsal65+sha1616+r25')`,
 `kitLabel(engine)`. `compileConfig(bike, specs, {…, kit})`; live: `snd.kit = {…}` before `setBike`, or `snd.setKit(kit)`
 (rebuilds the engine), `snd.kitOptions(bike)`. Tomos dealer pipes (Tecno Bullet / Cigar, Biturbo, LeoVince SiTo,
 Homoet P4 / 4P, 15SLC, APN protikonus) are `OPTIONS` in `networks-2t.js` built by `chamberFromRules({…, Lt})`;
@@ -224,7 +287,7 @@ convention), `controls` (last update, for tests), `stats`. `update()` also takes
 shift cut / traction control — what the cylinder gets). Exhaust changes are broadcast as
 `window` `'tg:sound'` events `{type:'exhaust'|'intake'|'listener'|'engine'|'ab', …}`. shot=1 never creates an AudioContext.
 Ride layers (30 Hz from the full SoundFrame: `wheelspin`, `skid`, `lean`, `tyreSlip`, `waterDepth`, `scrape` besides
-speed / surface / airborne) add wheelspin roost, skid / cornering / braking scrub, asphalt squeal, splash and prop scrape,
+speed / surface / airborne; optional `airSpeed` = air past the listener for the wind, the garage rolling road sends 0) add wheelspin roost, skid / cornering / braking scrub, asphalt squeal, splash and prop scrape,
 calibrated 8–25 dB under the engine (`node tools/ride-sound.mjs --scen cal --layersOnly 1`); `sfx('land')` also plays
 a landing-body one-shot (`renderLandThud`). Output: per-listener trim (`LISTENER_TRIM_DB`, helmet −3 dB) → safety
 compressor → soft clipper; a camera cut (spatial delay jump > 20 ms) is bridged by a 20 ms dip instead of a delay sweep.

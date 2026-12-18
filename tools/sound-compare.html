@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Thumper Garage — Sound Compare (physical model vs real recordings)</title>
+<style>
+  :root { --bg:#0d0f12; --panel:#15181d; --panel2:#1a1e24; --line:#262b33; --fg:#e8eaed; --dim:#8b929d; --dim2:#5d646f;
+          --acc:#ff6a2b; --ok:#5fd38d; --real:#4fa3ff; --model:#ff8a4a; --warn:#ffcc4d; --bad:#ff5a4a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:rgba(13,15,18,.96); backdrop-filter: blur(4px); min-height:50px; padding:6px 16px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; }
+  header h1 { margin:0; font-size:16px; letter-spacing:.02em; white-space:nowrap; }
+  header h1 b { color:var(--acc); font-weight:650; }
+  header a { color:#7fb2ff; text-decoration:none; }
+  header .sp { flex:1; }
+  .pill { display:inline-block; padding:2px 9px; border-radius:20px; background:#23272e; font-size:11.5px; color:var(--dim); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .pill.run { background:#173323; color:var(--ok); }
+  .pill.warn { background:#3a2d10; color:var(--warn); }
+  button, select, input[type=number], textarea { background:#1f232a; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:5px 9px; font:inherit; }
+  button { cursor:pointer; white-space:nowrap; }
+  button:hover:not(:disabled), select:hover { border-color:#47505c; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.primary { background:var(--acc); border-color:var(--acc); color:#160a03; font-weight:650; }
+  button.on { border-color:var(--acc); box-shadow: inset 0 0 0 1px var(--acc); color:#fff; }
+  button.real.on { border-color:var(--real); box-shadow: inset 0 0 0 1px var(--real); }
+  button.model.on { border-color:var(--model); box-shadow: inset 0 0 0 1px var(--model); }
+  input[type=range] { accent-color: var(--acc); }
+  input[type=number] { width:76px; padding:4px 6px; }
+  label.chk { display:inline-flex; gap:6px; align-items:center; color:var(--dim); cursor:pointer; user-select:none; }
+  main { max-width:1500px; margin:0 auto; padding:12px 16px 40px; }
+  .intro { color:#c9cdd3; max-width:1100px; margin:4px 0 12px; }
+  .intro b { color:var(--fg); }
+  .intro .k { color:var(--real); font-weight:600; } .intro .m { color:var(--model); font-weight:600; }
+  #grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 13px 12px; display:flex; flex-direction:column; gap:7px; min-width:0; }
+  .card.active { border-color:#3b4350; }
+  .card h2 { margin:0; font-size:14.5px; font-weight:650; }
+  .card .what { color:var(--dim); font-size:12.3px; }
+  .card .att { color:var(--dim2); font-size:11.3px; }
+  .card .att a { color:#6f9fe0; }
+  .card .note { color:#c9b98a; font-size:12px; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .row .grow { flex:1; }
+  .meta { font-size:11.8px; color:var(--dim); font-variant-numeric: tabular-nums; }
+  .meta b { color:#c9cdd3; font-weight:550; }
+  .plots { display:grid; grid-template-columns: 1fr 1fr; gap:6px; }
+  .plots canvas { width:100%; height:112px; background:var(--panel2); border:1px solid var(--line); border-radius:7px; display:block; }
+  .status { font-size:11.5px; color:var(--dim); min-height:16px; }
+  .status.err { color:var(--bad); }
+  details { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:5px 9px; }
+  details summary { cursor:pointer; color:#c9cdd3; font-size:12.3px; }
+  details .grid2 { display:grid; grid-template-columns: 92px 1fr; gap:5px 8px; align-items:center; margin:7px 0 3px; }
+  details .grid2 label { color:var(--dim); font-size:12px; }
+  details select { width:100%; }
+  .live .row label { color:var(--dim); font-size:12px; min-width:58px; }
+  .live output { min-width:70px; text-align:right; font-variant-numeric: tabular-nums; }
+  .blind { background:#191b22; border:1px dashed #3a3f4c; border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:7px; }
+  .blind .q { color:#c9cdd3; font-size:12.5px; }
+  .rate { display:inline-flex; gap:3px; }
+  .rate button { padding:3px 8px; min-width:28px; }
+  .verdict { font-weight:600; }
+  .verdict.ok { color:var(--ok); } .verdict.no { color:var(--bad); }
+  textarea { width:100%; min-height:34px; resize:vertical; font-size:12px; }
+  #results { margin-top:16px; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px 13px; }
+  #results h3 { margin:0 0 6px; font-size:13px; color:#c9cdd3; }
+  table { border-collapse:collapse; width:100%; font-size:12px; font-variant-numeric: tabular-nums; }
+  th, td { text-align:left; padding:3px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--dim); font-weight:550; }
+  .vol { display:inline-flex; gap:6px; align-items:center; color:var(--dim); }
+  .vol input { width:110px; }
+  kbd { background:#262a31; border:1px solid #3a404a; border-bottom-width:2px; border-radius:4px; padding:0 4px; font-size:10.5px; color:var(--dim); }
+  .credits { color:var(--dim2); font-size:11.3px; margin-top:16px; }
+  .credits li { margin:2px 0; }
+  .credits a { color:#6f9fe0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Thumper Garage · <b>Sound Compare</b></h1>
+  <a class="pill" href="./engine-lab.html">← Engine Lab</a>
+  <span class="sp"></span>
+  <label class="chk" title="Hide which clip is which: A and B are the real recording and the model in random order"><input type="checkbox" id="blind"> Blind A/B/X test</label>
+  <span class="vol">Volume <input type="range" id="vol" min="0" max="1.5" step="0.01" value="0.9"></span>
+  <span class="pill" id="p-render">model renders —</span>
+  <span class="pill" id="p-cpu" title="AudioWorklet render time per 128-sample block, % of the real-time budget (live model only)">live CPU —</span>
+  <button id="audio" class="primary">Enable audio</button>
+</header>
+<main>
+  <p class="intro">
+    Each card pairs a <span class="k">real recording</span> (a short excerpt of a CC0 / CC BY file) with the <span class="m">physical model</span>
+    (<code>src/audio/physical</code>, the same code the game and the Engine Lab run) driven along the <b>same rpm trace</b>, read from the recording.
+    The model uses the closest exhaust, kit and listener position. Both clips are <b>loudness-matched</b> (ITU-R BS.1770 integrated loudness).
+    Press <b>Real</b> or <b>Model</b>, then <b>Switch</b> (<kbd>S</kbd>) to flip between them at the same moment. <b>Live</b> runs the model in real time;
+    use the rpm and throttle sliders. With <b>Blind</b> on, A and B are shuffled. Pick the real one and rate how real each clip sounds (1–5).
+    Results are kept in this browser. Use <b>Export JSON</b> to send them.
+  </p>
+  <div id="grid"></div>
+  <section id="results">
+    <div class="row"><h3 class="grow">Results (stored in this browser)</h3>
+      <button id="exp">Export JSON</button><button id="copy">Copy JSON</button><button id="clear" title="Delete every stored trial">Clear</button></div>
+    <div id="summary" class="meta">no trials yet</div>
+  </section>
+  <section class="credits"><b>Recordings</b> (excerpts, re-encoded as Opus; full files and licences at the links):<ul id="credits"></ul></section>
+</main>
+<script type="module" src="./sound-compare.js"></script>
+</body>
+</html>

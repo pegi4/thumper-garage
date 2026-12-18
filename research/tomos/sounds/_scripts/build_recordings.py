@@ -25,6 +25,7 @@ add(id='wws-tomos-d9', cls='A-tomos', bike='Tomos D-9 racer (rotary disc, Dell\'
     use='Rotary-disc racer: brightest of the set (centroid ~2.5 kHz), rev range to ~9.3k (derived)', ship=True)
 add(id='fs-787922', cls='A-tomos', bike='Tomos Automatic (tag "Tomos-automatic"; model not stated, NL: most likely A3/A35)', family='automatic_a3',
     url=FS.format(787922), licence='CC BY 4.0', attribution='"moped tomos automatic passing 259 PM 170218_1087" by klankbeeld (freesound.org/s/787922/), CC BY 4.0',
+    conditions='author: credit klankbeeld + freesound.org; do NOT use in (royalty-free) stock material; do NOT put the raw file anywhere else (use inside the app only)',
     file='raw/automatic_a3/fs-787922-tomos-automatic-passing-hq.ogg', fetchedBy='automatic_a3 task', analysis='fs-787922-tomos-automatic-passby',
     use='Stock automatic cruising pass-by at ~50 m (MKH30/50 MS): steady-cruise firing rate, distance-filtered spectrum', ship=True)
 add(id='fs-699628', cls='A-tomos', bike='"old Tomos motorcycle" (model unknown; Lokanja vas SI)', family='colibri_puch / apn (unknown)',

@@ -673,6 +673,37 @@ at ≈ 1–2 kHz, which covers the engine and rider masking the far-side pipe.
 - Garage or room reverb (the existing ConvolverNode in `engine-sound.js`) stays after the worklet, with
   a fixed wet level.
 
+
+### 9.5 Two-stroke listener: ground image, air absorption, early reflections, environments (realism-core C7)
+
+Implemented in the two-stroke listener loop only (`TwoStrokeEngine._applyListener` and the per-sample listener code in
+`twostroke.js`; the 4T `model.js` / `multicyl.js` loops are unchanged, byte-identical renders). REALISM-OVERHAUL §3.3 C7.
+
+- **Ground image per source and ear.** An image source at −h_s (h_s ≥ 0.05 m); its own fractional-delay read from the same
+  ring buffer, path r_I from the geometry, gain |R|·g_direct·r_D/r_I (keeps the direct path's shading and side gains),
+  reflection loss as a one-pole low-pass at f_R. Rider and onboard listeners get the image at half strength (the bike
+  body shades most of the ground).
+- **Air absorption** by the exhaust distance (ISO 9613-1, 20 °C / 60 % RH, 0.0757 dB/m at 8 kHz): one one-pole per ear,
+  bypassed when its corner is above 0.4·fs (closer than ≈ 10 m).
+- **Early reflections:** a 4-line Hadamard feedback delay network (7.3 / 11.9 / 17.7 / 23.3 ms, gains for the
+  environment's RT60, damped above 5 kHz) fed with the mono mix; the ears take (y₀ − y₁ + y₂ − y₃)/2 and
+  (y₀ + y₁ − y₂ − y₃)/2, so the two sides decorrelate. Inside listeners −6 dB. The long tail stays the main-thread
+  convolver of §9.4.
+- **Environments** (`event({type:'env', name})`, applied at once, default `street`):
+
+  | name | ground | f_R | early reflections | RT60 |
+  |---|---|---|---|---|
+  | street | asphalt, R 0.95 | 8 kHz | −10 dB | 0.3 s |
+  | garage | concrete, R 0.95 | 6 kHz | −8 dB | 0.6 s |
+  | field | grass, R 0.6 | 500 Hz | none | – |
+  | anechoic | none | – | none | – |
+
+Measured: at the side listener (3000 rpm, neutral) the street is 2.6 dB louder than anechoic; four environment switches
+mid-render give no D3 step, NaN or clip (engine-lab-test RC.6). A static source and listener over asphalt keep a deep
+first comb notch (≈ 600–900 Hz at the side / rear presets). That is physical, but it costs the T1 static render ≈ 6 dB
+at 0.5–1 kHz; the pass-by emulation of the measurement harness (moving source, REALISM-OVERHAUL C8) smears it as in the
+recording. The ground image raised the pre-limiter peaks of close listeners (T2 at 1 m: raw peak 1.09–1.14).
+
 ---
 
 ## 10. Exhaust options → parameters

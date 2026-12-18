@@ -95,6 +95,28 @@ export function orificeFlow(CdA, p1, T1, p2, T2, gw) {
   return -CdA * p2 / Math.sqrt(RG * T2) * psi(p1 / p2, gw);
 }
 const gammaOf = (T) => clamp(1.392 - 8.13e-5 * T, 1.25, 1.40);
+/**
+ * Equal-area (box) read of a waveguide delay line for finite-amplitude propagation (artifact-fixes 2026-12-17,
+ * research/tomos/sounds/REALISM-OVERHAUL.md A2): the mean of the line's linear interpolant over [p − d, p] (positions
+ * modulo cap; buf[off … off + cap)). The callers use it only when a steepening compression makes the read point advance by
+ * a > 1 samples in one output sample, with d = a − 1 = the OVERTAKEN part of the path: a point read there drops the
+ * overtaken samples (their area vanishes, the output steps, and the dQ/dt outlet radiation turns the step into a
+ * one-sample spike); the box mean lets every overtaken sample contribute (Whitham's equal-area rule in discrete form: the
+ * overtaken part merges into the front) and band-limits the front. d = a − 1 (not a) keeps the read continuous at a = 1:
+ * the box shrinks to the point read (a full-path box at a = 1⁺ is a one-sample average → per-sample switching between a
+ * low-passed and a point read = HF crackle). Shared by Chain.read, Net.read and twostroke.js t2ShockRead.
+ */
+export function lineBoxMean(buf, off, cap, p, d) {
+  let x = p - d; if (x < 0) x += cap;
+  let s = 0, rem = d;
+  for (let it = 0; it < 8 && rem > 1e-9; it++) {
+    const k = x | 0, f0 = x - k, st = rem < 1 - f0 ? rem : 1 - f0, f1 = f0 + st, k1 = k + 1 === cap ? 0 : k + 1;
+    const v0 = buf[off + k], v1 = buf[off + k1];
+    s += v0 * st + (v1 - v0) * (f1 * f1 - f0 * f0) * 0.5;
+    rem -= st; x += st; if (x >= cap) x -= cap;
+  }
+  return s / d;
+}
 
 // ── small DSP ────────────────────────────────────────────────────────────────
 class Rng {
@@ -268,16 +290,20 @@ class Chain {
         // finite-amplitude propagation (opt-in, phys.shock): a wave sample of acoustic pressure p' travels at
         // c·(1 + β p'/(γ p0)) (β = (γ+1)/2), so its delay over the segment is N/(1 + β p'/(γ p0)); implicit in the output's
         // own amplitude (previous sample). Compressions arrive early and the front steepens into a shock (the read
-        // position jumps forward: the skipped samples are the shock's dissipation); it never moves backward (the delay may
-        // grow by < 1 sample per sample). Measured effect: research/sounds/CALIBRATION.md §7.
-        const kq = this.nlK[i] * this.nl, N0 = this.N[i];
+        // position moves forward faster); it never moves backward (the delay may grow by < 1 sample per sample). Measured
+        // effect: research/sounds/CALIBRATION.md §7. Read speed ≤ 2 samples per sample, and a read that advances by more
+        // than one sample returns the box mean of the swept path (lineBoxMean: no sample is dropped; artifact-fixes A2).
+        const kq = this.nlK[i] * this.nl, N0 = this.N[i], nfP = this.nfE[i], nbP = this.nbE[i];
         let nf = N0 / (1 + kq * this.nlF[i]), nb = N0 / (1 + kq * this.nlB[i]);
-        if (nf > this.nfE[i] + 0.95) nf = this.nfE[i] + 0.95; if (nb > this.nbE[i] + 0.95) nb = this.nbE[i] + 0.95;
+        if (nf > nfP + 0.95) nf = nfP + 0.95; else if (nf < nfP - 1) nf = nfP - 1;
+        if (nb > nbP + 0.95) nb = nbP + 0.95; else if (nb < nbP - 1) nb = nbP - 1;
         nf = clamp(nf, 1, CAP - 4); nb = clamp(nb, 1, CAP - 4);
         this.nfE[i] = nf; this.nbE[i] = nb;
         let pf = w - nf; if (pf < 0) pf += CAP; let pb = w - nb; if (pb < 0) pb += CAP;
         const f0 = pf | 0, ff = pf - f0, f1 = f0 + 1 === CAP ? 0 : f0 + 1, b0 = pb | 0, bfr = pb - b0, b1 = b0 + 1 === CAP ? 0 : b0 + 1;
-        xf = fb[f0] + (fb[f1] - fb[f0]) * ff; xb = bb[b0] + (bb[b1] - bb[b0]) * bfr;
+        const aF = 1 + nfP - nf, aB = 1 + nbP - nb;
+        xf = aF > 1.1 ? lineBoxMean(fb, 0, CAP, pf, aF - 1) : fb[f0] + (fb[f1] - fb[f0]) * ff;
+        xb = aB > 1.1 ? lineBoxMean(bb, 0, CAP, pb, aB - 1) : bb[b0] + (bb[b1] - bb[b0]) * bfr;
         this.nlF[i] = clamp(xf - this.dcF[i], -0.6 / kq, 4 / kq); this.nlB[i] = clamp(xb - this.dcB[i], -0.6 / kq, 4 / kq);
       } else {
         let p = w - this.N[i]; if (p < 0) p += CAP;

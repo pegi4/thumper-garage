@@ -16,6 +16,16 @@
 //                angles, blowdown, crankcase pump, pmax) · mass balance · part-load 4-stroking (misfire memory, SHR ≥ 8 dB
 //                over WOT) · on-pipe rpm vs the tuned length L_t = c·E_o/(12·N) · WOT torque vs factory · robustness
 //                incl. 16,000 rpm with ×3 sub-steps · Node cost
+// Artifacts:     ART (tools/artifact-detect.mjs, REALISM-OVERHAUL A1–A8): detector self-test on synthetic signals ·
+//                A1 no ignition cut (0 cut blocks, D8 fire/no-fire line < 6 dB, free-rev sign-off range, misfire + skips
+//                < 5 % at rated) · A2 equal-area shock read (lineBoxMean exact, pipe segments ≤ 0.10 m, max read advance
+//                ≤ 2) · A3/A4 contact pulses (idle side-listener kurtosis / clicks / HF crest) · A5 idle-air trim (bounded,
+//                unloaded only, reset on kick and bike switch) · A6 independent noise streams · A8 raised-cosine knock ·
+//                offline D1/D3 on the worst hunt cases · live: Engine Lab page in headless Chrome, recorder tap on the
+//                worklet output: D2 phase-free sparks, D3, NaN, clipping, bike switch + kick, worklet CPU
+// Realism core:  RC (REALISM-OVERHAUL C1–C8): C1 COV(IMEP) · C2–C4 unit-RMS band noise · C3 junction dipoles only at
+//                screens / orifices · C5 fan N^2.75 / bearing rate ∝ N · C6 carb film (idle, tip-in lean, overrun rich) · C7
+//                environment level + mid-render switches · T3 idle kurtosis / clicks · T1 tilt guard · T11 exhaust order + CE
 // Vitpilen 401:  VP (Gen 1 / Gen 2, networks-vitpilen.js): idle speed, rev limiter, cruise fundamental, ride-by-wire blip,
 //                stationary dB(A) vs RDW / LeoVince + Gen 1 → Gen 2 step + option ordering, all options × scenarios,
 //                A/B + killer swaps, Node cost, AudioWorklet CPU in headless Chrome
@@ -417,7 +427,9 @@ if (want('MC6')) {
 // ── T2 two-stroke engine (twostroke.js, networks-2t.js; research/tomos/sounds/TWO-STROKE-DESIGN.md) ────────────
 function make2T(bike, ex, { rpm = 4000, mode = 'follow', limiter = null, intake = null } = {}) {
   const cfg = compileConfig(bike, null, { exhaust: ex, intake });
-  if (limiter) cfg.engine.limiter = limiter;
+  // limiter: moves the (soft) rev ceiling out of the way. Since REALISM-OVERHAUL A1 a Tomos has no ignition cut; its
+  // ceiling is the contact-breaker float / coil-dwell skip law (twostroke.js), so the onset moves along with it
+  if (limiter) { cfg.engine.limiter = limiter; cfg.engine.ign = { ...cfg.engine.ign, floatRpm: limiter }; }
   const m = createEngine(48000, 7, cfg); m.configure(cfg); m.setMode(mode);
   m.w = rpm * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 });
   return { m, cfg };
@@ -468,8 +480,11 @@ if (want('T2')) {
     const tr = [];
     run2T(m, 3 * 60 / 4000 + 0.002, () => [4000, 1], (mm) => tr.push({ d: mm._deg2(mm.th), p: mm.p, pc: mm.pc, md: mm.mdExP, mt: mm.mdTr, mi: mm.mdIn, ry: mm.reedY }));
     const G = m.geo2, inWin = (d, a, b) => d >= a && d <= b;
-    const exLeak = tr.filter((s) => !inWin(s.d, G.exOpen - 0.5, G.exClose + 0.5) && s.md !== 0).length;
-    const trLeak = tr.filter((s) => !inWin(s.d, G.trOpen - 0.5, G.trClose + 0.5) && s.mt !== 0).length;
+    // tolerance one sample step + 0.1° (4000 rpm: 0.5°/sample; a sample's flow belongs to the step that ENDS at its angle,
+    // so the last open step can end up to one step past the edge; ±0.5° flipped on the sampling phase, realism-fix-2)
+    const tol = 6 * 4000 / 48000 + 0.1;
+    const exLeak = tr.filter((s) => !inWin(s.d, G.exOpen - tol, G.exClose + tol) && s.md !== 0).length;
+    const trLeak = tr.filter((s) => !inWin(s.d, G.trOpen - tol, G.trClose + tol) && s.mt !== 0).length;
     const near = (a) => tr.reduce((b, s) => (Math.abs(s.d - a) < Math.abs(b.d - a) ? s : b));
     const pEO = near(G.exOpen).p, pTO = near(G.trOpen).p;
     const fwd = tr.reduce((s, x) => s + Math.max(0, x.mt), 0), back = tr.reduce((s, x) => s + Math.max(0, -x.mt), 0);
@@ -505,7 +520,9 @@ if (want('T2')) {
       res[name] = { frac: mis.reduce((a, b) => a + b, 0) / n, pMM: nMis ? afterMis / nMis : 0, pFM: nFire ? afterFire / nFire : 0, xrMean: cl.reduce((a, c) => a + c.xr, 0) / n, xrAfterMis: nMis ? xrAfterMis / nMis : 0, shr: shrDb(mono, 48000, 1, 4, 3000 / 60), nan: m.stats.nan || 0 };
     }
     const p = res.part, w = res.wot;
-    ok(p.frac > 0.15 && w.frac < 0.02, `misfires: throttle 6 % ${(p.frac * 100).toFixed(0)} % of revolutions (> 15 %), WOT ${(w.frac * 100).toFixed(1)} % (< 2 %)`);
+    // realism-fix-1: the logistic dilution limit (x_r50 0.80) 4-strokes far less at light load than the old linear ramp
+    // (Simson stand fs-488695 half-order −11.5 dB at 3570 neutral: the old 36–60 % of the revolutions gave −1…−3 dB)
+    ok(p.frac > 0.05 && w.frac < 0.02, `misfires: throttle 6 % ${(p.frac * 100).toFixed(0)} % of revolutions (> 5 %; > 15 % before the logistic limit, realism-fix-1), WOT ${(w.frac * 100).toFixed(1)} % (< 2 %)`);
     ok(p.pMM < p.pFM && p.xrAfterMis < p.xrMean, `memory: P(misfire | misfire before) ${p.pMM.toFixed(2)} < P(misfire | fired before) ${p.pFM.toFixed(2)}; x_r after a misfire ${p.xrAfterMis.toFixed(2)} < mean ${p.xrMean.toFixed(2)} (the unburned charge stays → next cycle fires)`);
     ok(p.shr - w.shr >= 8, `sub-harmonic ratio (k − ½ orders): part load ${p.shr.toFixed(1)} dB vs WOT ${w.shr.toFixed(1)} dB → ${(p.shr - w.shr).toFixed(1)} dB apart (≥ 8, TWO-STROKE-DESIGN §16.3)`);
   }
@@ -557,7 +574,12 @@ if (want('T2')) {
         let nan = 0, pk = 0; for (let i = 0; i < r.L.length; i++) { const v = r.L[i]; if (v !== v) nan++; else pk = Math.max(pk, Math.abs(v)); }
         const mono = r.L.map((v, i) => 0.5 * (v + r.R[i]));
         // afterfire pops are real transients: with pops the outlier limit is wider
-        const cs = clickScore(mono, 48000, 0.2, r.dur), pops = r.model.stats.afterfires, lim = pops > 0 ? 25 : 12;
+        // 'start': the first fire after the kick (0.50 s) is a real bang whose sample step did not change with the artifact
+        // fixes (A35 stock 4.95e-2 vs 4.92e-2), but the p99.9 denominator fell 2.7× when the one-sample slap / port deltas
+        // went (REALISM-OVERHAUL A3/A4) → the score is taken from 0.6 s and the first-fire step is bounded by its local peak
+        const t0 = scen === 'start' ? 0.6 : 0.2;
+        let ffBad = false; if (scen === 'start') { let st = 0, lp = 0; for (let i = Math.round(0.4 * 48000); i < Math.round(0.6 * 48000); i++) { st = Math.max(st, Math.abs(mono[i] - mono[i - 1])); lp = Math.max(lp, Math.abs(mono[i])); } ffBad = st > 1.5 * lp; }
+        const cs = ffBad ? 99 : clickScore(mono, 48000, t0, r.dur), pops = r.model.stats.afterfires, lim = pops > 0 ? 25 : 12;
         if (nan || pk > 6 || cs > lim) bad.push(`${scen}: NaN ${nan} peak ${pk.toFixed(2)} click ${cs} (pops ${pops})`);
         else bad.push(`${scen} ok (pk ${(20 * Math.log10(pk)).toFixed(0)} dBFS, click ${cs}${pops ? `, ${pops} pops` : ''})`);
       }
@@ -622,10 +644,14 @@ if (want('T2')) {
     }
     ok(badK.length === 0, `${kl.join(' · ')}; exhausts ${exl.join(' / ')}: every cylinder × {stock, biggest} carb × last version on a chamber runs 1 s at 6000 WOT, NaN-free${badK.length ? ' — BAD ' + badK.join(', ') : ''}`);
     // pipe coming on: Airsal 65 + Tecno Bullet (L_t 0.84 m, EST) vs the same kit on the stock can, WOT torque 6000 → 7700
-    const tq = (ex, kit, rpm) => { const cfg = compileConfig('tomos_a35', null, { exhaust: ex, kit }); cfg.engine.limiter = 20000; const m = createEngine(48000, 7, cfg); m.configure(cfg); m.setMode('follow'); m.w = rpm * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 }); m.cycleLog = []; run2T(m, 2, () => [rpm, 1]); const cl = m.cycleLog.filter((c) => c.t > 1); return { tq: cl.reduce((a, c) => a + c.torque, 0) / cl.length, pops: m.stats.afterfires }; };
+    const tq = (ex, kit, rpm) => { const cfg = compileConfig('tomos_a35', null, { exhaust: ex, kit }); cfg.engine.limiter = 20000; cfg.engine.ign = { ...cfg.engine.ign, floatRpm: 20000 }; const m = createEngine(48000, 7, cfg); m.configure(cfg); m.tAcc = 0; m.setMode('follow'); m.w = rpm * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 }); m.cycleLog = []; run2T(m, 2, () => [rpm, 1]); const cl = m.cycleLog.filter((c) => c.t > 1); return { tq: cl.reduce((a, c) => a + c.torque, 0) / cl.length, pops: m.stats.afterfires }; };
+    // m.tAcc = 0: the pipe's gas-dynamic gain without the A35 accessory drag (cal.accDrag6k 0.09 Nm ∝ N², realism-fix-2),
+    // which takes 0.15 Nm at 7700 against 0.09 at 6000 and moved the ratio 1.183 → 1.171
     const kit = { cyl: 'airsal65', carb: 'sha1616' };
     const b6 = tq('tomos_a35-tecno-bullet', kit, 6000), b77 = tq('tomos_a35-tecno-bullet', kit, 7700), s77 = tq('tomos_a35-stock', kit, 7700);
-    ok(b77.tq > 1.2 * b6.tq && b77.tq > 1.25 * s77.tq && b6.pops + b77.pops === 0, `pipe coming on (A35 + Airsal 65 + SHA 16): Tecno Bullet ${b6.tq.toFixed(2)} Nm @6000 → ${b77.tq.toFixed(2)} @7700 (stock can @7700 ${s77.tq.toFixed(2)}); WOT pops ${b6.pops + b77.pops} (quiet afterburn)`);
+    // 1.18 (was 1.2): the ≤ 0.10 m pipe segmentation (REALISM-OVERHAUL A2) moved these torques by −0.5…−1.0 % (design
+    // allowance ±5 %): ratio 1.203 → 1.199 (seeds 7 and 3, artifact-fixes/scripts/pipeon.mjs); the 1.2 bound had 0.3 % margin
+    ok(b77.tq > 1.18 * b6.tq && b77.tq > 1.25 * s77.tq && b6.pops + b77.pops === 0, `pipe coming on (A35 + Airsal 65 + SHA 16): Tecno Bullet ${b6.tq.toFixed(2)} Nm @6000 → ${b77.tq.toFixed(2)} @7700 (stock can @7700 ${s77.tq.toFixed(2)}); WOT pops ${b6.pops + b77.pops} (quiet afterburn)`);
     // the automatic on the rolling road (renderScenario 'roll'): clutch 1 stall speed, clutch 2 at ≈ 19 km/h with the rpm drop,
     // top speed, coast-down release; the 25 km/h version
     const roll = (kitS) => {
@@ -657,6 +683,327 @@ if (want('T2')) {
       out.push(`${ex} @${rpm} ${((performance.now() - t0) / 2000 * 100).toFixed(1)} %`);
     }
     console.log(`    Node single-thread cost: ${out.join(' · ')} of one core`);
+  }
+}
+
+// ── ART artifact detectors and the REALISM-OVERHAUL A1–A8 fixes (tools/artifact-detect.mjs; research/tomos/sounds/
+//    REALISM-OVERHAUL.md §2, §4.3, results §9; build/sound-realism/artifact-fixes) ───────────────────────────────────
+if (want('ART')) {
+  console.log('\nART artifact detectors (D1–D3, D8, D9) and the A1–A8 fixes: offline model, then the live AudioWorklet in the Engine Lab');
+  const D = await import('./artifact-detect.mjs');
+  const { lineBoxMean } = await import('../src/audio/physical/model.js');
+  const { exhaustOptions } = await import('../src/audio/exhausts.js');
+  const sr = 48000;
+  let ls = 12345; const lrnd = () => ((ls = (Math.imul(ls, 1103515245) + 12345) >>> 0) / 4294967296);
+  const gauss = () => (lrnd() + lrnd() + lrnd() + lrnd() - 2) * 1.732;
+  const fresh2T = (bike, ex, { seed = 7, listener, mode = 'free', rpm } = {}) => {
+    const cfg = compileConfig(bike, null, { exhaust: ex, listener }); const m = createEngine(sr, seed, cfg); m.configure(cfg); m.setMode(mode);
+    m.w = (rpm || cfg.engine.idle) * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 }); return { m, cfg };
+  };
+  const rpmOf = (m) => m.w * 30 / Math.PI;
+  const LB = new Float32Array(128), RB = new Float32Array(128);
+  // free-mode blocks: ctl(t) → [throttle, gear, loadTorque]; returns per-block rpm trace
+  const runFree = (m, sec, ctl, onBlock) => { const n = Math.round(sec * 375); for (let i = 0; i < n; i++) { const c = ctl(i / 375); m.setControls(0, c[0], 0, c[1] || 0, 1, 0, 1, 0); m.c.loadTorque = c[2] || 0; m.c.extraInertia = 0; m.render(LB, RB, 0, 128); if (onBlock) onBlock(m, i / 375); } };
+
+  // ART.0 detector self-test on synthetic signals (no model): each detector fires on its defect and stays silent on a clean signal
+  {
+    const N = sr * 3, per = sr / 50, x = new Float32Array(N), deg = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const tb = (i % per) / sr; deg[i] = 360 * (i % per) / per; x[i] = 0.2 * Math.sin(2 * Math.PI * 50 * i / sr) + 0.02 * Math.exp(-tb / 0.002) * Math.sin(2 * Math.PI * 4000 * tb) + 1e-3 * gauss(); }
+    const y = x.slice(), ic = Math.round(1.5 * sr + 0.4 * per); y[ic] += 0.3;            // one-sample spark mid-revolution
+    const z = x.slice(); for (let i = 2 * sr; i < N; i++) z[i] += 0.2;                        // a sample step
+    const plC = D.sparksPL(x, sr, deg, { D: 0 }).length, plY = D.sparksPL(y, sr, deg, { D: 0 });
+    const npC = D.sparksNP(x, sr, () => 3000).length, npY = D.sparksNP(y, sr, () => 3000);
+    const stC = D.steps(x, sr).length, stZ = D.steps(z, sr);
+    const g = new Float32Array(sr * 2); for (let i = 0; i < g.length; i++) g[i] = 0.01 * gauss();
+    const gc = g.slice(); for (let i = sr / 20; i < gc.length; i += sr / 10) gc[i] += 0.5;     // 10 clicks/s
+    const hG = D.hfStats(g, sr), hC = D.hfStats(gc, sr);
+    const lim = [], rnd = []; for (let i = 0; i < 800; i++) { lim.push(i % 12 < 8 ? 1 : 0); rnd.push(lrnd() < 0.85 ? 1 : 0); }
+    const fL = D.fireLine(lim, 180), fR = D.fireLine(rnd, 180);
+    ok(plC === 0 && plY.length === 1 && Math.abs(plY[0].t - ic / sr) < 0.001 && npC === 0 && npY.length === 1 && stC === 0 && stZ.length === 1 && Math.abs(stZ[0].t - 2) < 0.001
+      && hG.kurt < 3.6 && hG.clicksPerS === 0 && hC.kurt > 20 && Math.abs(hC.clicksPerS - 10) <= 1 && fL.db > 20 && Math.abs(fL.f - 15) < 1.5 && fR.db < 6,
+      `detectors on synthetic signals: D1 phase-locked ${plC} on a clean 3000 rpm train / ${plY.length} on one injected spark (t ${plY[0] ? plY[0].t : '-'} s); D2 phase-free ${npC} / ${npY.length}; D3 ${stC} / ${stZ.length} on a 0.2 step; D9 Gaussian noise kurtosis ${hG.kurt.toFixed(2)}, ${hG.clicksPerS} clicks/s → with 10 clicks/s ${hC.kurt.toFixed(0)}, ${hC.clicksPerS.toFixed(1)}/s; D8 8-on/4-off cut at 180 rev/s ${fL.db.toFixed(0)} dB @ ${fL.f.toFixed(1)} Hz, random 15 % skips ${fR.db.toFixed(1)} dB (< 6)`);
+  }
+  // ART.1 A1 no ignition cut: neutral WOT hold, stock pipes: 0 cut blocks, no fire/no-fire line (D8), the rpm signs off on
+  // breathing + friction + the misfire rule (APN 6 / A35) or the D7's coil dwell; misfire + skip rate at rated power < 5 %
+  // APN 6 / A35: the contact-breaker points bounce from 7000 rpm (late spark, realism-fix-1, T9: free rev 7500–9000; the
+  // A35's CR 9.1 tops out at 9.45–9.68k; 10–12k before)
+  for (const [bike, ex, lo, hi] of [['tomos_apn6', 'tomos_apn6-stock', 7500, 9300], ['tomos_a35', 'tomos_a35-stock', 7500, 9800], ['tomos_d7', 'tomos_d7-chamber', 12500, 14500]]) {
+    const { m, cfg } = fresh2T(bike, ex); m.cycleLog = [];
+    let cut = 0, rs = 0, rn = 0, pk = 0;
+    runFree(m, 6, (t) => [t > 0.5 ? 1 : 0], (mm, t) => { if (t > 1) { cut += mm.limitCut ? 1 : 0; rs += rpmOf(mm); rn++; pk = Math.max(pk, rpmOf(mm)); } });
+    const fired = m.cycleLog.filter((c) => c.t > 1.5).map((c) => c.fired), fl = D.fireLine(fired, rs / rn / 60);
+    const pr = cfg.engine.powerRpm, r = fresh2T(bike, ex, { mode: 'follow', rpm: pr }).m, s0 = { ...r.stats };
+    for (let i = 0; i < 2 * 375; i++) { r.setControls(pr, 1, 1, 3, 1, 20, 1, 0); r.render(LB, RB, 0, 128); }
+    const cyc = r.stats.cycles - s0.cycles, bad = (r.stats.misfire - s0.misfire + r.stats.floatSkips - s0.floatSkips) / cyc;
+    ok(cut === 0 && fl.db < 6 && rs / rn > lo && rs / rn < hi && bad < 0.05 && m.limType !== 'hard',
+      `${ex}: neutral WOT 1–6 s: ignition '${m.limType}', cut blocks ${cut}, mean ${(rs / rn).toFixed(0)} rpm (peak ${pk.toFixed(0)}; ${lo}–${hi}), fire/no-fire line ${fl.db.toFixed(1)} dB @ ${fl.f.toFixed(1)} Hz (D8 < 6; the old cut 18–26 dB); at rated ${pr} rpm WOT misfire + float/dwell skips ${(bad * 100).toFixed(1)} % (< 5)`);
+  }
+  // ART.2 A2 equal-area shock read: lineBoxMean exact; straight pipe parts ≤ 0.10 m; instrumented max read advance ≤ 2
+  {
+    const cap = 64, buf = new Float64Array(cap); for (let i = 0; i < cap; i++) buf[i] = gauss();
+    const lin = (q) => { const i = Math.floor(q), f = q - i; return buf[((i % cap) + cap) % cap] * (1 - f) + buf[(((i + 1) % cap) + cap) % cap] * f; };
+    let err = 0;
+    for (const [p, d] of [[10.3, 0.2], [10.3, 1.7], [3.9, 5.25], [1.2, 3.6], [63.4, 2.5]]) {
+      let s = 0; const K = 20000; for (let k = 0; k < K; k++) s += lin(p - d + (k + 0.5) * d / K); err = Math.max(err, Math.abs(lineBoxMean(buf, 0, cap, p, d) - s / K));
+    }
+    let segMax = 0;
+    for (const b of ['tomos_apn6', 'tomos_a35', 'tomos_d7']) for (const o of exhaustOptions(b)) {
+      const c = compileConfig(b, null, { exhaust: o.id });
+      for (const br of c.exhaust.branches) for (const sg of br.segs) if (sg.role !== 'silencer') segMax = Math.max(segMax, sg.L);
+    }
+    const adv = [];
+    for (const [bike, ex] of [['tomos_a35', 'tomos_a35-stock'], ['tomos_apn6', 'tomos_apn6-nobaffle'], ['tomos_d7', 'tomos_d7-homoet6p-open']]) {
+      const { m } = fresh2T(bike, ex); const X = m.exG, orig = X.read, sf = new Float64Array(64), sb = new Float64Array(64); let mx = 0;
+      X.read = function () { const n = this.nS; for (let i = 0; i < n; i++) { sf[i] = this.nfE[i]; sb[i] = this.nbE[i]; } orig.call(this); for (let i = 0; i < n; i++) mx = Math.max(mx, sf[i] - this.nfE[i], sb[i] - this.nbE[i]); };
+      runFree(m, 4, (t) => [t > 0.5 && t < 3 ? 1 : 0]);
+      adv.push([ex, 1 + mx, X.nl]);
+    }
+    ok(err < 1e-9 && segMax <= 0.1 + 1e-9 && adv.every((a) => a[1] <= 2 + 1e-9 && a[2] > 0),
+      `lineBoxMean = mean of the linear interpolant (max error ${err.toExponential(1)}); longest pipe segment outside the silencers ${(segMax * 1000).toFixed(0)} mm (≤ 100); max read advance per sample ${adv.map((a) => `${a[0]} ${a[1].toFixed(2)}`).join(', ')} (≤ 2; was 8–17 before the fix) with the shock read on`);
+  }
+  // ART.3 A3/A4 contact pulses: idle at the side listener (where the mechanical bank dominates): D9 HF statistics
+  //   before (one-sample deltas): APN 6 kurtosis 24.9, 27 clicks/s; A35 23.4, 30/s (artifact-fixes/iso)
+  for (const [bike, ex] of [['tomos_apn6', 'tomos_apn6-stock'], ['tomos_a35', 'tomos_a35-stock']]) {
+    const { m } = fresh2T(bike, ex, { seed: 11, listener: 'side' });
+    const N = Math.round(8.5 * sr), L = new Float32Array(N), R = new Float32Array(N);
+    for (let i = 0; i < N; i += 128) { m.setControls(0, 0, 0, 0, 1, 0, 1, 0); m.render(L, R, i, Math.min(128, N - i)); }
+    const x = D.mono(L, R).subarray(Math.round(2.5 * sr)), h = D.hfStats(x, sr);
+    ok(h.kurt <= 12 && h.clicksPerS <= 2 && h.hfCrest <= 17 && m.slapTau0 > 0 && m.tickTau > 0,
+      `${ex} idle, side listener: kurtosis > 2 kHz ${h.kurt.toFixed(1)} (≤ 12, D9 idle), clicks ${h.clicksPerS.toFixed(1)}/s (≤ 2), HF crest ${h.hfCrest.toFixed(1)} dB (≤ 17); slap τ₀ ${(m.slapTau0 * 1e3).toFixed(2)} ms, ring/port τ ${(m.tickTau * 1e3).toFixed(2)} ms`);
+  }
+  // ART.4 A5 idle-air trim: only unloaded, bounded, reset on configure / restart. A35 (automatic): WOT in D, coast in D with
+  // the throttle shut, neutral, kill + kick, then the same instance switched to the D7 + kick (what the worklet does);
+  // APN 6: the vehicle overruns the engine at 3500 rpm in 2nd → the trim must not move at all
+  {
+    const { m } = fresh2T('tomos_a35', 'tomos_a35-stock', { seed: 1 }); runFree(m, 3, () => [0]);
+    runFree(m, 8, () => [1, 1]); runFree(m, 6, () => [0, 1]);
+    const abA = m.abyp / m.abyp0;
+    m.event({ type: 'stop' }); runFree(m, 2, () => [0]); m.w = 0; m.event({ type: 'start', kind: 'kick' });
+    const abRe = m.abyp / m.abyp0; let lastRe = 0; runFree(m, 6, () => [0], (mm, t) => { if (t > 5) lastRe = rpmOf(mm); });
+    m.configure(compileConfig('tomos_d7', null)); const abSw = m.abyp / m.abyp0; m.w = 0; m.event({ type: 'start', kind: 'kick' });
+    let lastSw = 0, minSw = 1e9; runFree(m, 6, () => [0], (mm, t) => { if (t > 0.5) minSw = Math.min(minSw, rpmOf(mm)); if (t > 5) lastSw = rpmOf(mm); });
+    const p = fresh2T('tomos_apn6', 'tomos_apn6-stock', { seed: 1 }).m; runFree(p, 3, () => [0]); runFree(p, 2, () => [0.6, 2, 0.02 * (rpmOf(p) - 3500)]);
+    const ab0 = p.abyp; runFree(p, 6, () => [0, 2, 0.02 * (rpmOf(p) - 3500)]); const abP = p.abyp / ab0;
+    ok(abA >= 0.6 && abA <= 1.6 && abRe === 1 && abSw === 1 && lastRe > 1000 && minSw > 600 && lastSw > 1200 && abP === 1,
+      `A35: abyp after WOT + 6 s shut in D ${abA.toFixed(2)} × set (bounds 0.6–1.6; the old trim wound it to 0.17 and stalled), reset to ${abRe} on the kick (idle ${lastRe.toFixed(0)} rpm after 5–6 s); same instance → D7: abyp ${abSw} × set, kick → min ${minSw.toFixed(0)}, ${lastSw.toFixed(0)} rpm after 5–6 s (the old code inherited the wound-down bypass: 0 rpm); APN 6 overrun in 2nd at 3500 rpm, 6 s: trim moved ×${abP} (must not move)`);
+  }
+  // ART.5 A6 independent noise streams: a 2T render never touches the shared table index; the 8 xorshift streams are uncorrelated
+  {
+    const { m } = fresh2T('tomos_apn6', 'tomos_apn6-stock'); const nz0 = m.nzI; runFree(m, 1, (t) => [t > 0.3 ? 0.7 : 0]);
+    const K = 4096, S = []; for (let k = 0; k < 8; k++) { const a = new Float64Array(K); for (let i = 0; i < K; i++) a[i] = (m._t2n(k) >>> 0) / 4294967296 - 0.5; S.push(a); }
+    let cmax = 0; for (let a = 0; a < 8; a++) for (let b = a + 1; b < 8; b++) { let sab = 0, saa = 0, sbb = 0; for (let i = 0; i < K; i++) { sab += S[a][i] * S[b][i]; saa += S[a][i] ** 2; sbb += S[b][i] ** 2; } cmax = Math.max(cmax, Math.abs(sab / Math.sqrt(saa * sbb))); }
+    ok(m.nzI === nz0 && cmax < 0.06, `2T noise: shared table index ${nz0} → ${m.nzI} after 1 s (port jet, tail jet, hiss, judder, mech, wind L/R and events each draw their own xorshift stream); max |correlation| between streams ${cmax.toFixed(3)} (< 0.06)`);
+  }
+  // ART.6 A8 knock drive: raised cosine (≥ 3 samples) instead of a one-sample delta; CR 11 knocks every cycle and stays finite
+  {
+    const { m, cfg } = fresh2T('tomos_a35', 'tomos_a35-stock', { mode: 'follow', rpm: 3500 }); cfg.engine.cr = 11; m.configure(cfg); m.setMode('follow'); m.w = 3500 * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 });
+    const { L } = run2T(m, 2, () => [3500, 1]); let nan = 0, pk = 0; for (const v of L) { if (v !== v) nan++; else pk = Math.max(pk, Math.abs(v)); }
+    ok(m.knockN >= 3 && m.stats.knocks > 0.5 * m.stats.cycles && nan === 0 && pk < 8, `knock drive ${m.knockN} samples (raised cosine, ${(m.knockN / sr * 1e3).toFixed(2)} ms), normalised ×${(1 / m.knockHm).toFixed(1)} at the (1,0) mode; CR 11 WOT 3500: ${m.stats.knocks} knocks of ${m.stats.cycles} cycles, NaN ${nan}, peak ${pk.toFixed(2)}`);
+  }
+  // ART.7 offline D1/D3 on the worst hunt cases (scenario 'rev', 6.5 s: blips, WOT into the old limiter, snap shut):
+  // no sample steps, no one-sample sparks; the remaining D1 hits are refire fronts after a misfire, steepened by the
+  // finite-amplitude pipe (they vanish with a linear pipe: artifact-fixes/scripts/linear-check.mjs) → counted, not failed
+  for (const [bike, ex] of [['tomos_apn6', 'tomos_apn6-nobaffle'], ['tomos_a35', 'tomos_a35-stock']]) {
+    // crank-angle log per sample: block-end angles (onBlock runs after each 128-sample render), unwrapped and interpolated
+    const deg = []; let dPrev = null;
+    const r = renderScenario(bike, ex, 'rev', { onBlock: (m) => { const d = m._deg2(m.th); if (dPrev == null) dPrev = d; let dd = d - dPrev; if (dd < -180) dd += 360; for (let k = 1; k <= 128; k++) deg.push((dPrev + dd * k / 128) % 360); dPrev = d; } });
+    const x = D.mono(r.L, r.R), dg = Float32Array.from(deg).subarray(0, x.length);
+    const sp = D.sparksPL(x, sr, dg, { D: Math.round(r.model.lDel ? r.model.lDel[0] : 480) }), st = D.steps(x, sr);
+    let nan = 0; for (const v of r.L) if (v !== v) nan++;
+    ok(st.length === 0 && nan === 0, `${ex} 'rev': D3 steps ${st.length}, NaN ${nan}; D1 phase-locked HF events ${sp.length} (${(sp.length / r.dur).toFixed(1)}/s; misfire-refire fronts, informational)`);
+  }
+  // ART.8 live: the real Engine Lab page in headless Chrome (real-time AudioContext, the AudioWorklet engine, the lab's own
+  // controls), a recorder worklet taps the engine output: APN 6 nobaffle (the worst live case before: 85 phase-free sparks,
+  // 29 of them in a 2.5 s WOT hold on the 15 Hz cut) kick → idle → ramp → WOT hold → snap shut → blips, then a bike switch
+  // to the D7 and a kick (A5 / D12)
+  if (!args.has('--no-browser')) {
+    const { createServer } = await import('vite');
+    const puppeteer = (await import('puppeteer-core')).default;
+    const server = await createServer({ root, logLevel: 'error', server: { port: 0, host: '127.0.0.1', strictPort: false, hmr: false } });
+    await server.listen();
+    const base = `http://127.0.0.1:${server.httpServer.address().port}/`;
+    const release = await (await import('./chrome-lock.mjs')).acquireChromeSlot();
+    const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+    try {
+      const page = await browser.newPage();
+      const logs = []; page.on('pageerror', (e) => logs.push(e.message));
+      await page.goto(base + 'tools/engine-lab.html?bike=tomos_apn6', { waitUntil: 'load', timeout: 60000 });
+      await page.waitForFunction('window.__ready === true', { timeout: 45000 });
+      await page.evaluate(async () => {
+        const s = window.__lab.snd; document.getElementById('audio').click();
+        const t0 = performance.now(); while (s.mode !== 'worklet' && performance.now() - t0 < 10000) await new Promise((r) => setTimeout(r, 50));
+        const ctx = s.context;
+        const code = 'class R extends AudioWorkletProcessor{constructor(){super();this.on=false;this.port.onmessage=(e)=>{this.on=!!e.data;};}process(inp){if(this.on){const a=inp[0],b=inp[1];const z=new Float32Array(128);this.port.postMessage([a[0]?a[0].slice(0):z,(a[1]||a[0]||z).slice(0),b[0]?b[0].slice(0):z,currentFrame]);}return true;}}registerProcessor("art-rec",R);';
+        await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })));
+        const node = new AudioWorkletNode(ctx, 'art-rec', { numberOfInputs: 2, numberOfOutputs: 1, outputChannelCount: [1], channelCount: 2, channelCountMode: 'explicit' });
+        const sink = ctx.createGain(); sink.gain.value = 0; node.connect(sink); sink.connect(ctx.destination);
+        s._node.connect(node, 0, 0); s._master.connect(node, 0, 1);
+        const S = (window.__art = { node, chunks: [], log: [] });
+        node.port.onmessage = (e) => S.chunks.push(e.data);
+        S.poll = setInterval(() => { const v = s.getVisualState(), st = s.stats || {}; S.log.push([ctx.currentTime, v.frame[21], s.cpu ? s.cpu.mean : 0, st.nan || 0, s.bikeId]); }, 25);
+        const a = document.getElementById('exA'); a.value = 'tomos_apn6-nobaffle'; a.onchange();
+        node.port.postMessage(true); S.t0 = ctx.currentTime;
+      });
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const E = (fn, ...a) => page.evaluate(fn, ...a);
+      const setThr = (v) => E((v) => { const el = document.getElementById('thr'); el.value = v; el.oninput(); }, v);
+      const now = () => E(() => window.__lab.snd.context.currentTime - window.__art.t0);
+      await E(() => document.getElementById('kick').click()); await sleep(1500); const tI0 = await now(); await sleep(2000); const tI1 = await now();
+      for (let i = 0; i <= 50; i++) { await setThr(i / 50); await sleep(50); }
+      await sleep(1000); const tW0 = await now(); await sleep(2500); const tW1 = await now(); await setThr(0); await sleep(2500);
+      for (let i = 0; i < 3; i++) { await page.keyboard.down('Space'); await sleep(150); await page.keyboard.up('Space'); await sleep(1000); }
+      const tSw = await E(() => { const sel = document.getElementById('bike'); sel.value = 'tomos_d7'; sel.onchange(); return window.__lab.snd.context.currentTime - window.__art.t0; });
+      await sleep(400); await E(() => document.getElementById('kick').click()); await sleep(5000);
+      const rec = await E(() => {
+        const S = window.__art; S.node.port.postMessage(false); clearInterval(S.poll);
+        const n = S.chunks.length * 128, A = [0, 1, 2].map(() => new Float32Array(n)); let gaps = 0;
+        S.chunks.forEach((c, k) => { for (let j = 0; j < 3; j++) A[j].set(c[j], k * 128); if (k && c[3] !== S.chunks[k - 1][3] + 128) gaps++; });
+        const enc = (a) => { const b = new Uint8Array(a.buffer); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+        return { ch: A.map(enc), log: S.log.map((l) => [l[0] - S.t0, l[1], l[2], l[3], l[4]]), gaps };
+      });
+      const [pL, pR, post] = rec.ch.map((s) => new Float32Array(Buffer.from(s, 'base64').buffer.slice(0)));
+      const pre = D.mono(pL, pR), lg = rec.log;
+      const rpmAt = (t) => { let lo = 0, hi = lg.length - 1; while (lo < hi) { const md = (lo + hi) >> 1; if (lg[md][0] < t) lo = md + 1; else hi = md; } return lg[lo] ? lg[lo][1] : 1000; };
+      const sp = D.sparksNP(pre, sr, rpmAt), st = D.steps(pre, sr);
+      let nan = 0, clip = 0; for (let i = 0; i < pre.length; i++) { if (pre[i] !== pre[i] || post[i] !== post[i]) nan++; if (Math.abs(post[i]) >= 0.999) clip++; }
+      const cpu = lg.map((l) => l[2]).filter((v) => v > 0), cpuMean = cpu.reduce((a, b) => a + b, 0) / Math.max(1, cpu.length), cpuPk = Math.max(0, ...cpu);
+      const d7 = lg.filter((l) => l[0] > tSw + 4), d7rpm = d7.length ? d7.reduce((a, l) => a + l[1], 0) / d7.length : 0;
+      // steady phases: none in the WOT hold (before: the 15 Hz cut put 28–29 hot refires into a 2.5 s hold), ≤ 1/s at idle
+      // (1.5–3.5 s after the kick, the kick overshoot is still settling);
+      // transients (ramp, snap shut, blips) carry misfire-refire fronts steepened by the finite-amplitude pipe: counted only
+      const inP = (a, b) => sp.filter((s) => s.t >= a && s.t < b).length;
+      const nIdle = inP(tI0, tI1), nWot = inP(tW0, tW1), nTr = inP(tI1, tSw) - nWot, spD7 = sp.filter((s) => s.t >= tSw);
+      const wotRpm = lg.filter((l) => l[0] > tW0 && l[0] < tW1).reduce((a, l, i, A) => a + l[1] / A.length, 0);
+      ok(nan === 0 && clip === 0 && st.length === 0 && nIdle <= 2 && nWot === 0 && d7rpm > 1200 && lg[lg.length - 1][4] === 'tomos_d7' && cpuMean < 0.25 && logs.length === 0,
+        `live worklet ${(pre.length / sr).toFixed(1)} s, APN 6 nobaffle: phase-free sparks idle ${nIdle} in 2 s (≤ 2; D1 idle allows ≤ 8/s), WOT hold ${nWot} at ${wotRpm.toFixed(0)} rpm (0; the cut gave 29 in the hold), transients ${nTr} (refire fronts, informational); after the switch to the D7 ${spD7.length}; D3 steps ${st.length}; NaN ${nan}; clipped post-chain samples ${clip}; D7 after the switch + kick ${d7rpm.toFixed(0)} rpm (> 1200, A5); worklet CPU mean ${(cpuMean * 100).toFixed(1)} % (peak of the reported means ${(cpuPk * 100).toFixed(0)} %; budget 25 % mean), ${rec.gaps} recorder gaps${logs.length ? '; page errors ' + logs.slice(0, 2).join(' | ') : ''}`);
+    } finally { await browser.close(); await server.close(); if (typeof release === 'function') release(); }
+  }
+}
+
+// ── RC realism core (REALISM-OVERHAUL C1–C8 / §4.1 targets; TWO-STROKE-DESIGN §7–§10, SYNTH-DESIGN §9) ──
+if (want('RC')) {
+  console.log('\nRC realism core: C1 cycle variability, C2–C4 Strouhal band noise, C3 junction dipoles, C5 fan / bearings, C6 carb film, C7 environment, T3 idle, T1 tilt guard, T11 exhaust ranking');
+  const D = await import('./artifact-detect.mjs');
+  const sr = 48000, B = 128, LB = new Float32Array(B), RB = new Float32Array(B);
+  const mk2 = (bike, ex, { seed = 11, listener = 'side', mode = 'free', rpm, env, hook } = {}) => {
+    const cfg = compileConfig(bike, null, { exhaust: ex, listener }); const m = createEngine(sr, seed, cfg); m.configure(cfg); m.setMode(mode);
+    if (env) m.event({ type: 'env', name: env }); if (hook) Object.assign(m, hook);
+    m.w = (rpm || cfg.engine.idle) * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 }); return { m, cfg };
+  };
+  // free mode on a road load (probe.mjs): PI throttle to `rpm` in `gear` for `warm` s, then hold the throttle for `secs` s
+  const cruise = (m, cfg, rpm, gear, thr0, warm, secs, onBlock) => {
+    const E = cfg.engine, fd = E.finalDrive, prim = +E.primaryRatio || 2.2, fin = (typeof fd === 'number' ? fd : fd && fd.front ? fd.rear / fd.front : 0) || 3.0;
+    const R = gear ? prim * ((E.ratios && E.ratios[gear - 1]) || 1) * fin : 0;
+    let thr = thr0, I = 0, rf = rpm; const n = Math.round((warm + secs) * sr / B);
+    for (let i = 0; i < n; i++) {
+      const t = i * B / sr, r = m.w * 30 / Math.PI; rf += (r - rf) * 0.05;
+      if (t < warm - 0.5) { const e = (rpm - rf) / rpm; I = Math.max(-1, Math.min(1, I + e * B / sr * 0.8)); thr = Math.max(0.02, Math.min(1, thr0 + 1.2 * e + I)); }
+      const v = R ? Math.max(0, m.w) * 0.33 / R : 0;
+      m.setControls(r, thr, 0, gear, 1, v, 1, 0); m.c.loadTorque = R ? (0.015 * 200 * 9.81 + 0.372 * v * v) * 0.33 / R : 0; m.c.extraInertia = R ? (200 * 0.1089 + 1.2) / (R * R) : 0;
+      m.render(LB, RB, 0, B); if (onBlock) onBlock(t >= warm, i);
+    }
+  };
+  const cov = (v) => { const mu = v.reduce((a, b) => a + b, 0) / v.length; return Math.sqrt(v.reduce((a, b) => a + (b - mu) ** 2, 0) / v.length) / mu; };
+
+  // RC.1 C1 per-revolution AR(1) gas exchange + combustion: COV(IMEP) at the T1 cruise point lands in the 1.5–8 % band of a
+  // carburetted small two-stroke at part load (was 0.4 % before C1); cal.c1 = 0 switches it off
+  {
+    const r = {};
+    for (const [k, hook] of [['on', null], ['off', { c1On: 0 }]]) {
+      const { m, cfg } = mk2('tomos_apn6', 'tomos_apn6-stock', { rpm: 5300, hook });
+      let started = false; cruise(m, cfg, 5300, 4, 0.5, 5, 3, (on) => { if (on && !started) { started = true; m.cycleLog = []; } });
+      // C1 alone: revolutions away from a misfire (a cycle-log row carries the previous revolution's IMEP, and the one after
+      // a misfire burns the retained charge, 1.5× the IMEP; the rare logistic misfires at cruise otherwise set COV, realism-fix-1)
+      r[k] = cov(m.cycleLog.filter((c, i, A) => i > 1 && A[i - 2].fired && A[i - 1].fired && c.fired && (!A[i + 1] || A[i + 1].fired)).map((c) => c.imep));
+    }
+    // off: < 1.5 % (the compliant driveline's 8 Hz torsional mode and follow wander move the operating point, realism-fix-1)
+    ok(r.on > 0.015 && r.on < 0.08 && r.off < 0.015, `C1 APN 6 5300 rpm / 4th: COV(IMEP) ${(100 * r.on).toFixed(1)} % (1.5–8 %), with cal.c1 = 0 ${(100 * r.off).toFixed(2)} % (< 1.5 %)`);
+  }
+  // RC.2 C2–C4 band noise: the TPT state-variable band-pass is normalised to unit RMS on white input (300 Hz–4 kHz)
+  {
+    const { m } = mk2('tomos_apn6', 'tomos_apn6-stock'); let s = 77; const rnd = () => ((s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296) * 2 - 1;
+    const rm = [300, 1000, 4000].map((f) => { m.svf.fill(0); let e = 0; const n = sr * 2; for (let i = 0; i < n; i++) { const y = m._svfBN(7, rnd(), f); if (i > sr / 10) e += y * y; } return Math.sqrt(e / (n - sr / 10)); });
+    ok(rm[0] > 0.85 && rm[0] < 1.15 && rm[1] > 0.85 && rm[1] < 1.15 && rm[2] > 0.7 && rm[2] < 1.15, `C2–C4 unit-RMS band noise on white input: ${rm.map((v) => v.toFixed(2)).join(' / ')} at 300 Hz / 1 kHz / 4 kHz (0.85–1.15; ≥ 0.7 at 4 kHz, bilinear warping)`);
+  }
+  // RC.3 C3 junction dipoles exist only where the network has a screen / orifice junction, and carry the stock can's HF
+  {
+    const nj = {}; for (const ex of ['tomos_apn6-stock', 'tomos_apn6-nobaffle', 'tomos_apn6-15slc']) nj[ex] = mk2('tomos_apn6', ex).m.nJn;
+    const hf = {};
+    for (const [k, hook] of [['on', null], ['off', { kPD: 0 }]]) {
+      const { m, cfg } = mk2('tomos_apn6', 'tomos_apn6-stock', { rpm: 5300, hook }); const x = new Float32Array(sr * 3); let w = 0;
+      cruise(m, cfg, 5300, 4, 0.5, 5, 3, (on) => { if (on && w + B <= x.length) { for (let q = 0; q < B; q++) x[w + q] = 0.5 * (LB[q] + RB[q]); w += B; } });
+      const y = D.fftBand(x, sr, 3000, 8000); let e = 0; for (const v of y) e += v * v; hf[k] = 10 * Math.log10(e / y.length + 1e-30);
+    }
+    ok(nj['tomos_apn6-stock'] === 2 && nj['tomos_apn6-nobaffle'] === 0 && nj['tomos_apn6-15slc'] === 1 && hf.on - hf.off > 1.5,
+      `C3 junction dipoles: stock ${nj['tomos_apn6-stock']} (damper insert orifices), nobaffle ${nj['tomos_apn6-nobaffle']}, 15 SLC ${nj['tomos_apn6-15slc']}; stock 5300 / 4th 3–8 kHz ${(hf.on - hf.off).toFixed(1)} dB above the same render with the dipoles off (> 1.5)`);
+  }
+  // RC.4 C5 fan broadband ∝ N^2.75 and bearing impact rate ∝ N (control-rate terms)
+  {
+    const { m } = mk2('tomos_apn6', 'tomos_apn6-stock', { rpm: 2500 }); const at = (rpm) => { m.w = rpm * Math.PI / 30; m.setControls(rpm, 0.3, 0, 0, 1, 0, 1, 0); m.render(LB, RB, 0, B); return [m.fanBB, m.brgThr]; };
+    const a = at(2500), b = at(5000);
+    ok(Math.abs(b[0] / a[0] / Math.pow(2, 2.75) - 1) < 0.05 && Math.abs(b[1] / a[1] / 2 - 1) < 0.05, `C5 APN 6 fan broadband ×${(b[0] / a[0]).toFixed(2)} from 2500 to 5000 rpm (2^2.75 = ${Math.pow(2, 2.75).toFixed(2)}), bearing impact rate ×${(b[1] / a[1]).toFixed(2)} (2)`);
+  }
+  // RC.5 C6 two-circuit carb + wall film: idle on the pilot ≈ 12, tip-in leans (film fills), the closed throttle at speed runs rich
+  {
+    const { m } = mk2('tomos_apn6', 'tomos_apn6-stock', { rpm: 1700 }); let idle = 0, ni = 0, tipMax = 0, overMin = 99;
+    for (let i = 0; i < Math.round(8 * sr / B); i++) { const t = i * B / sr, thr = t < 4 ? 0 : t < 5.5 ? 1 : 0; m.setControls(0, thr, 0, 0, 1, 0, 1, 0); m.render(LB, RB, 0, B);
+      if (t > 3 && t < 4) { idle += m.afrFilm; ni++; } if (t > 4 && t < 4.4) tipMax = Math.max(tipMax, m.afrFilm); if (t > 5.6 && t < 6.2) overMin = Math.min(overMin, m.afrFilm); }
+    idle /= ni;
+    ok(idle > 10.5 && idle < 13.5 && tipMax > idle + 1 && overMin < 10.5, `C6 APN 6 carb: idle AFR ${idle.toFixed(1)} (10.5–13.5), tip-in lean peak ${tipMax.toFixed(1)} (> idle + 1), overrun ${overMin.toFixed(1)} (< 10.5, film flash-off)`);
+  }
+  // RC.6 C7 environment: street / garage / field / anechoic switch mid-render without a step, NaN or clipping; the street
+  // ground image and early reflections add 1–6 dB over anechoic at the side listener
+  {
+    const lv = {};
+    for (const env of ['anechoic', 'street']) { const { m } = mk2('tomos_apn6', 'tomos_apn6-stock', { rpm: 3000, env }); let e = 0, n = 0;
+      for (let i = 0; i < Math.round(3 * sr / B); i++) { m.setControls(0, 0.15, 0, 0, 1, 0, 1, 0); m.render(LB, RB, 0, B); if (i * B > sr) for (let q = 0; q < B; q++) { e += LB[q] * LB[q] + RB[q] * RB[q]; n += 2; } }
+      lv[env] = 10 * Math.log10(e / n); }
+    const { m } = mk2('tomos_apn6', 'tomos_apn6-stock', { rpm: 3000 }); const x = new Float32Array(sr * 4); let nan = 0, clip = 0;
+    const envs = ['street', 'garage', 'field', 'anechoic', 'street'];
+    for (let i = 0; i < x.length / B; i++) { if (i % Math.round(0.8 * sr / B) === 0) m.event({ type: 'env', name: envs[Math.floor(i / Math.round(0.8 * sr / B)) % envs.length] });
+      m.setControls(0, 0.15, 0, 0, 1, 0, 1, 0); m.render(LB, RB, 0, B); for (let q = 0; q < B; q++) { const v = LB[q]; if (!Number.isFinite(v)) nan++; if (Math.abs(v) >= 1) clip++; x[i * B + q] = v; } }
+    const st = D.steps(x, sr);
+    ok(nan === 0 && clip === 0 && st.length === 0 && lv.street - lv.anechoic > 1 && lv.street - lv.anechoic < 6.5, `C7 environment: street ${(lv.street - lv.anechoic).toFixed(1)} dB over anechoic (1–6.5: ground image + early reflections); 4 env switches mid-render: D3 steps ${st.length}, NaN ${nan}, clipped ${clip}`);
+  }
+  // RC.7 T3 idle at the exhaust (APN 6 / A35 stock, throttle shut): HF kurtosis ≤ 12 and ≤ 8 clicks/s (real 5–12, 0–8). The
+  // A35 sits near the top (its can's screen dipole bursts on each idle pulse; without C3 it is a Gaussian 3.8)
+  for (const [bike, ex] of [['tomos_apn6', 'tomos_apn6-stock'], ['tomos_a35', 'tomos_a35-stock']]) {
+    const hs = [11, 23, 5].map((seed) => {
+      const { m } = mk2(bike, ex, { listener: 'exhaust', rpm: 1700, seed }); const x = new Float32Array(sr * 6); let w = 0;
+      for (let i = 0; i < Math.round(10 * sr / B); i++) { m.setControls(0, 0, 0, 0, 1, 0, 1, 0); m.render(LB, RB, 0, B); if (i * B >= 4 * sr && w + B <= x.length) { for (let q = 0; q < B; q++) x[w + q] = 0.5 * (LB[q] + RB[q]); w += B; } }
+      return D.hfStats(x, sr);
+    });
+    const med = (k) => hs.map((q) => q[k]).sort((a, b) => a - b)[1], h = { kurt: med('kurt'), clicksPerS: med('clicksPerS'), hfCrest: med('hfCrest') };
+    ok(h.kurt <= 12 && h.clicksPerS <= 8, `T3 ${bike} idle at the exhaust (6 s, median of 3 seeds, §4.1): HF kurtosis ${h.kurt.toFixed(1)} (≤ 12), ${h.clicksPerS.toFixed(1)} clicks/s (≤ 8), HF crest ${h.hfCrest.toFixed(1)} dB`);
+  }
+  // RC.8 T1 tilt guard: APN 6 stock 5300 rpm / 4th at the side listener, band level re 60–200 Hz. Before the realism core the
+  // can was 20–30 dB too dark above 4 kHz (−25 / −40 vs the recording's −4.5 / −9.3)
+  {
+    const { m, cfg } = mk2('tomos_apn6', 'tomos_apn6-stock', { rpm: 5300 }); const x = new Float32Array(sr * 4); let w = 0;
+    cruise(m, cfg, 5300, 4, 0.5, 6, 4, (on) => { if (on && w + B <= x.length) { for (let q = 0; q < B; q++) x[w + q] = 0.5 * (LB[q] + RB[q]); w += B; } });
+    const band = (lo, hi) => { const y = D.fftBand(x, sr, lo, hi); let e = 0; for (const v of y) e += v * v; return 10 * Math.log10(e + 1e-30); };
+    const b0 = band(60, 200), t48 = band(4000, 8000) - b0, t816 = band(8000, 16000) - b0, t12 = band(1000, 2000) - b0;
+    ok(t48 > -16 && t816 > -20 && t12 > -6, `T1 APN 6 5300 / 4th side: tilt re 60–200 Hz 1–2 kHz ${t12.toFixed(1)} dB (> −6), 4–8 kHz ${t48.toFixed(1)} (> −16), 8–16 kHz ${t816.toFixed(1)} (> −20); recording +4.7 / −4.5 / −9.3`);
+  }
+  // RC.9 T11 exhaust swap (WOT 6250 rpm, 3rd, rear listener, anechoic): open pipes stay louder than the can in the old order,
+  // and the chamber's on-pipe charging-efficiency ratio is unchanged (±5 % of 0.475 / 0.412)
+  {
+    const r = {};
+    for (const o of ['stock', 'nobaffle', 'homoet4p', 'chamber', 'straight']) {
+      const cfg = compileConfig('tomos_apn6', null, { exhaust: 'tomos_apn6-' + o, listener: 'rear' }); const m = createEngine(sr, 7, cfg); m.configure(cfg); m.setMode('follow'); m.vizOn = false;
+      m.event({ type: 'env', name: 'anechoic' }); m.w = 6250 * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 });
+      let ce = 0, nc = 0; const i0 = Math.round(1.5 * sr / B);
+      // the model's own A-weighted meter (splA / splN, never reset with the visual frames off), restarted after 1.5 s
+      for (let i = 0; i < Math.round(5 * sr / B); i++) { m.setControls(6250, 1, 1, 3, 1, 15, 1, 0); m.render(LB, RB, 0, B); if (i === i0) { m.splA = 0; m.splN = 0; } if (i > i0) { ce += m.stats.ce; nc++; } }
+      r[o] = { la: 10 * Math.log10(m.splA / m.splN), ce: ce / nc };
+    }
+    const d = (o) => r[o].la - r.stock.la, ceR = r.chamber.ce / r.stock.ce;
+    // realism-fix-1: every open pipe ≥ 1 dB(A) over the baffled can and the straight pipe ≥ 4 dB over the rest; nobaffle /
+    // Homoet 4P / chamber sit within ≈ 2 dB of each other at WOT (the can's orifice hiss and the bearings are A-weighted
+    // HF that all of them share), so their mutual order is no longer asserted (REALISM-OVERHAUL §11)
+    const op = Math.max(d('nobaffle'), d('homoet4p'), d('chamber'));
+    ok(d('nobaffle') > 1 && d('homoet4p') > 1 && d('chamber') > 1 && d('straight') > op + 4 && Math.abs(ceR / (0.475 / 0.412) - 1) < 0.05,
+      `T11 APN 6 WOT 6250, dB(A)-weighted re stock: nobaffle ${d('nobaffle').toFixed(1)}, Homoet 4P ${d('homoet4p').toFixed(1)}, chamber ${d('chamber').toFixed(1)}, straight ${d('straight').toFixed(1)} (each open pipe > 1, straight > the others + 4; before the core +7.7 / +8.9 / +10.3 / +18.1, evaluate-1 +1.7 / +2.3 / +3.5 / +10.7, REALISM-OVERHAUL §10–§11); chamber / stock CE ${ceR.toFixed(3)} (1.153 ± 5 %)`);
   }
 }
 

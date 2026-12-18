@@ -23,6 +23,9 @@ const E = 'estimated', C = 'community/dealer', F = 'oem-manual', D = 'derived';
 const vd = (b, s) => Math.PI / 4 * b * b * s / 1000; // cc
 
 // cylinder kits: { v, name, bore, cr, ex {dur, wRatio}, tr {dur, wRatio}, in {…}, limiter, redline, idle, ign, tags }
+// limiter: NOT an ignition cut (Tomos ignitions have none, REALISM-OVERHAUL A1): it sets ign.floatRpm = max(the bike's
+// float onset (7000 on the stock APN 6 / A35 magneto, realism-fix-1; 11 500 if none),
+// limiter − 500), the contact-breaker float onset of twostroke.js (a race kit that revs higher is set up for it)
 const KITS = {
   tomos_a35: {
     cyl: [
@@ -117,7 +120,7 @@ export function applyTwoStrokeKit(e, kit) {
   if (cyl === t.cyl[0] && rs.ports) {
     P.ex.dur = rs.ports.ex; P.tr.dur = rs.ports.tr;
     if (P.in) { P.in.dur = rs.ports.in; if (rs.ports.hole && P.in.window) { const a = Math.PI / 4 * rs.ports.hole * rs.ports.hole / 0.9; P.in.window = { n: 1, h: Math.sqrt(a), w: Math.sqrt(a) }; } }
-    if (rs.ignDeg != null) e.ign = { type: e.ign.type || 'magneto', deg: rs.ignDeg };
+    if (rs.ignDeg != null) e.ign = { type: e.ign.type || 'magneto', deg: rs.ignDeg, limiter: e.ign.limiter, system: e.ign.system };
     tags.restrict = rs.src;
   }
   // ── cylinder kit ──
@@ -135,10 +138,15 @@ export function applyTwoStrokeKit(e, kit) {
       // a bored barrel: same port windows, the chordal widths grow only with the larger circumference (≈ B/B0) [D]
       P.ex.width = +(P.ex.width * B / B0).toFixed(1); P.tr.width = +(P.tr.width * B / B0).toFixed(1);
     }
-    if (cyl.limiter) e.limiter = cyl.limiter;
+    if (cyl.limiter) { e.limiter = cyl.limiter; e.ign = Object.assign({}, e.ign, { floatRpm: Math.max(e.ign && e.ign.floatRpm > 0 ? e.ign.floatRpm : 11500, cyl.limiter - 500) }); }
     if (cyl.redline) e.redline = cyl.redline;
     if (cyl.idle) e.idle = cyl.idle;
     if (cyl.burn && e.cal) e.cal.burnDeg = cyl.burn;
+    // the idle screw is set again for the new cylinder (realism-review 2026-12-18): the shut-throttle air (cal.abyp) scales
+    // with the swept volume, so the idle charge per cc stays the same [D]. With the 49 cc screw the Airsal 74 / overbore 60 /
+    // Airsal 65 kits starved at idle and stalled after a kick start (APN 6 + Airsal 74: 13 of 16 runs; the trim of
+    // twostroke.js can only move the screw 0.6–1.6× and starts after 3 s shut)
+    if (Vd !== Vd0 && e.cal && e.cal.abyp > 0) e.cal = Object.assign({}, e.cal, { abyp: e.cal.abyp * Vd / Vd0 });
     e.mRec = +(e.mRec * (B / B0) ** 2).toFixed(4);
     if (e.torquePeak) e.torquePeak = +(e.torquePeak * Vd / Vd0).toFixed(2);
     if (cyl.specs) { if (cyl.specs.powerKw) e.powerHp = cyl.specs.powerKw / 0.7457; if (cyl.specs.powerRpm) e.powerRpm = cyl.specs.powerRpm; }

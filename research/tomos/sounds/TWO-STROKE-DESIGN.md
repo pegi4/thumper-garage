@@ -300,6 +300,27 @@ In addition:
 
 Expected signature: sub-harmonic ratio **SHR ≈ −10 … −5 dB** at light load against ≤ −18 dB at WOT. This is what `_scripts/analyse_2t.py` measures (RECORDINGS.md §2).
 
+**realism-fix-1: logistic dilution limit and mixing purity.** The linear ramp k_r·(x_r − x_r0) is either 0 or tens of
+percent: with x_r0 0.40 / k_r 3.0 the APN 6 4-stroked 36 % of the revolutions at 6950 rpm and 60 % at 3570 in neutral,
+where the Simson stand recording (fs-488695) has a half-order of only −18.9 / −11.5 dB. The charge AT THE PLUG scatters
+about the cycle-mean residual (stratification, the turbulent transfer streams), so the probability that it is past the
+dilution limit is a smooth S-curve:
+
+```
+dil = 1 / (1 + exp(−(x_r − x_r50)/w))        misfire.xr50 0.80, misfire.w 0.11 [CAL, APN 6 / A35]  (linear ramp if xr50 absent)
+```
+
+The other terms (rich, lean, low-rpm magneto) are unchanged. Measured (APN 6 stock, opstat): misfire 19–23 % at idle,
+8 % at 3570 neutral, 4 % at 6950 neutral, ≈ 0.6 % at T1 cruise, 0 at WOT; the audio half-order at 3570 / 6950 neutral
+−9.5…−10.1 / −13.8…−16.5 dB (recording −11.5 / −18.9; before −0.8…−1.8 / −2.9…−9.5), envelope jitter 14.5–15.7 / 4.3–5.2 %
+(recording 10.4 / 5.2; before 33–35 / 23–29 %).
+
+An unburned charge is also no longer scavenged as if it were a fresh delivery: by the time the exhaust opens it has been
+compressed and expanded together with the residual, so it is a HOMOGENEOUS mixture and leaves with the perfect-mixing
+purity, not the stratified π^n: `n_eff = 1 + (n − 1)·complete` for the next exhaust event (`scNe`, `misMix`). Without it a
+misfire string kept almost all of its fresh charge, the next cycle burned 1.5–2× the charge and the misfire strings
+locked in (the 36–60 % above).
+
 ### 7.4 Knock ("pingelen")
 
 Knock matters for CR 11–12 engines (15 SL/Sprint, BT 50, Senior), for lean tuning, and for over-advanced timing. Use a Livengood-Wu integral on the unburned-zone temperature T_u (isentropic from p):
@@ -318,8 +339,175 @@ The excitation drives a **cylinder cavity mode bank**: f_mn = α_mn·c_b/(π B),
 
 - Damping τ ≈ 0.5–1 ms [EST]. The modes radiate mainly through the head and fins (structure path into the mechanical bank) and through the exhaust port only if EO comes during the ringing.
 - The 44/45/46 mm rows are for kits and the CTX 80; they ring lower.
+- **Drive shape (artifact-fixes A8, `twostroke.js`).** The end-gas burn does not enter the mode bank as a one-sample delta (which
+  rang every mode at full strength and left a sample-rate click). It is a raised cosine of 0.1 ms (5 samples at 48 kHz),
+  random sign and amplitude, normalised by the pulse's response at the (1,0) frequency (×6.1 for the A35's 38.5 mm bore),
+  so the ping keeps the level the delta was calibrated to and only the ring-up changes. Test: `engine-lab-test` ART.6.
 
----
+### 7.5 Ignition limits: no electronic cut (artifact-fixes A1)
+
+A Tomos has no rev limiter. The magneto (APN 6, A35) and the D7's battery coil ignition have nothing that cuts the spark
+at a set rpm, so the old hard cut (`rpm > limiter` → no spark, 250 rpm hysteresis) produced a 15 Hz fire/no-fire bang
+and a 25–34 dB hot refire spark every few revolutions while revving (REALISM-OVERHAUL §1–2, A1). Now:
+
+```
+ign.limiter   'none' (default for magneto and battery) | 'soft' (a future CDI with a limiter) | 'hard' (the old cut; default
+              only for a non-battery CDI without a declared limiter)
+p_skip/rev =  0.6·x²                         x = (n − n_float)/Δn ∈ [0, 1]
+              0.6 + 0.35·min(1, (x − 1)/0.5)  x > 1 (numerical guard, ≤ 0.95)
+              + 0.3 if the host sets c.limiter (the sim's rev cap is heard as sign-off, not a cut)
+n_float       ign.floatRpm, else 11 500 (magneto contact-breaker float [EST, CAL]) / 12 300 (battery coil dwell [EST])
+Δn            ign.floatSpan, else 1000
+'soft'        + a random skip ramp over the last 300 rpm below engine.limiter and 5° retard, no hysteresis
+```
+
+A skipped revolution is a random no-spark drawn from the event noise stream (`stats.floatSkips`, flags bit 8); the charge
+stays in the cylinder exactly as after a misfire (§7.3). `engine.limiter` keeps its meaning for the host (gauges, sim) but
+is not an ignition event. A cylinder kit with its own `limiter` (`kits-2t.js`) sets `ign.floatRpm = max(11 500, limiter − 500)`.
+
+Why 11 500 and not the 8000 ± 700 first estimated: the rpm is already capped by what caps a real moped, inside the
+model: the pipe goes off resonance, x_r rises and the §7.3 rule makes the engine sign off with ragged misfires, port
+time-area runs out, friction rises (`fmepB·c_m²`). WOT brake torque of the stock APN 6 falls to 1.0 Nm at 9000, 0.5 Nm at
+10 000 and ≈ 0 at 11 500. With the onset at 7300–10 000 the engine was held at 40–80 % random skips instead, and every
+refire after a run of skips was a hot HF burst (D1 sparks on the APN 6 stock slow sweep 418 / 388 against 122 with no
+skips; `build/sound-realism/artifact-fixes/float-sweep-*.log`). A single-lobe points cam (one break per revolution) is not
+expected to float below 11–12k, so the float law is a guard above the natural cap for the magneto bikes. The D7 needs its
+dwell law: without it the race pipes rev to 18.6–19.6k in neutral.
+
+Measured (neutral WOT, free, `artifact-fixes/t9-v3.log`, ART.1): APN 6 10 970–11 480 rpm peak on all 7 exhausts, A35
+11 100–11 700 on all 11, D7 13 290–13 770 (dwell skips 38–70 % at the top); 0 cut events; fire/no-fire line 1.1–2.8 dB
+(D8; the cut gave 18–26 dB); APN 6 rolling road top speed 48.9 km/h through 4 gears (TN 48). This is above the "free-rev
+max 7500–9000" first set in REALISM-OVERHAUL A1, which assumed float would cap the engine; see there (results).
+
+**realism-fix-1: points bounce instead of skips (magneto).** evaluate-1 asked again for a free-rev ceiling of 7500–9000
+(T9). A skip law with its onset at 7200–8200 rpm reaches it, but every skipped spark leaves its charge in the cylinder and
+the next one refires a double charge: the survey's D1 sparks on the A35 rose 4–5× in `slowsweep` / `snapshut` / `rev`
+(183 → 775–901 on slowsweep), exactly the "little pops" the user hears. Real contact breakers do not simply stop at the
+float speed: the follower leaves the cam flank, the points open LATE and erratically, and the engine loses its work
+before it starts missing. For the magneto (not the battery coil, which keeps its dwell skip law):
+
+```
+x = (n − n_float)/Δn               n_float 7000; Δn 2000 (APN 6) / 2600 (A35) (bikes.js ign.floatRpm / floatSpan) [EST]
+spark late by δ = x·Δθ_b·u         u uniform (event stream), Δθ_b 80° (T2_FLOAT_RET) [EST, CAL on T9], added to the kernel delay
+p_skip = 0 (x ≤ 1)                 the old 0.6 + 0.35·min(1, (x − 1)/0.5) guard above x = 1
+```
+
+A late break burns the charge after TDC (little work, no retained charge), so the rpm signs off without refires. Even
+p_skip = 0.6·x⁴ left 3–7 refire sparks in a 2.5 s neutral WOT hold on the APN 6 nobaffle (0 without). The A35 (CR 9.1)
+has the torque to ride past x = 1 at Δn 2000 (8–10 sparks per hold), hence its wider span. Measured (`revdown.mjs`, seeds
+7 / 11): APN 6 free-rev max 8660–8880 rpm (stock / chamber), 0 skips; A35 9450–9680 (stock / chamber-open / straight),
+≤ 1 % skips; neutral WOT hold sparks 0 on both (`wothold.mjs`). The A35's ceiling is 0.5–0.7k above the T9 range: a
+lower onset or a stiffer retard puts it back into the skip guard. Survey D1 sparks `slowsweep / snapshut / rev`: APN 6
+144 / 23 / 16 (evaluate-1) → 5 / 0 / 1, A35 183 / 50 / 30 → 7 / 7 / 2. Kits keep `max(floatRpm, limiter − 500)`.
+
+
+### 7.6 Cycle-to-cycle variability (realism-core C1)
+
+Before this step every revolution of a given operating point was the same: COV(IMEP) 0.4–0.5 % at the T1 cruise point,
+harmonic COV 0.02–0.06 and phase wander 1–4° (REALISM-OVERHAUL §1). A real carburetted 50 cc two-stroke scatters from
+cycle to cycle: the transfer streams separate differently, part of the fresh charge short-circuits into the exhaust,
+fuel arrives as droplets and film, and the points scatter the spark. Each of these is now an **AR(1) sequence per
+revolution** (`_c1Draw`, drawn in `_spark`, own noise stream `T2_S_CYC`):
+
+```
+ξ_k = ρ·ξ_{k−1} + √(1 − ρ²)·σ·g_k          g_k ≈ N(0, 1) (4-sum of uniforms)
+σ   = σ_WOT + (σ_light − σ_WOT)·ℓ          ℓ = clamp((x̄_r − 0.2)/0.35, 0, 1), x̄_r the trapped residual smoothed 0.15/rev
+```
+
+| process | applied as | σ WOT | σ light | ρ |
+|---|---|---|---|---|
+| SC short circuit | σ_sc,k = σ̄_sc·exp(ξ − σ²/2), clamped 0…0.6 (purity law, §6) | 0.15 | 0.35 | 0.3 |
+| N displacement exponent | n_k = n̄·clamp(1 + ξ, 0.5, 1.6) | 0.05 | 0.12 | 0.3 |
+| TR transfer discharge | C_d,k = C_d·clamp(1 + ξ, 0.6, 1.4) (also in the transfer-duct velocity) | 0.04 | 0.10 | 0.3 |
+| LAM fuel transport | λ_k = clamp(1 + ξ, 0.7, 1.3) × the carb's AFR (§9, C6) | 0.03 | 0.08 | 0.7 |
+| IGN spark angle | ± ξ degrees; ×0.4 for CDI / battery coil (`batteryIgn`) | 0.6 | 1.2 | 0 |
+| TRB turbulence u′ | burn duration × e^ξ, kernel delay × e^{1.5ξ}; σ × (1 + 2·max(0, x_r − 0.3)) | 0.08 | 0.20 | 0.2 |
+
+[EST from Blair ch. 3–4: COV(IMEP) 3–8 % at WOT, 10–30 % at light load; CAL on the fs-699628 shimmer.] σ scales with
+`phys.ccv`; `cal.c1 = 0` switches C1 off. The misfire rule (§7.3) sees the drawn λ and residual, so 4-stroking keeps its
+memory (P(miss | miss) > P(miss | fire)).
+
+Measured (REALISM-OVERHAUL §10): COV(IMEP) of fired cycles at APN 6 stock 5300 rpm / 4th 0.5 % → 3.6 % (engine-lab-test
+RC.1; 0.77 % with `cal.c1 = 0`). C1 alone moved the 60–300 Hz shimmer of the T1 render only from ≈ 2 to 3 %: the
+outlet's LF radiation is set by the mass delivered per revolution, which the gas exchange and the pipe average. The
+shimmer and harmonic COV that now pass T1 (13 %, 0.30) come from C1 together with the bearing train (C5, §10) and the
+ground image (C7). Road-load period jitter stays 0.10 % (T10 asks 0.15–1.0 %): with the bike and rider reflected
+through 4th gear the crank cannot follow a 4 % per-revolution torque scatter.
+
+**realism-fix-1.** Two things changed the LF numbers above:
+- The bearing train no longer rings the block bank's discrete modes (§10): the T1 shimmer / harmonic COV / phase wander
+  measured after the core were partly that train leaking through the 32 two-pole resonators into 60–300 Hz (a two-pole
+  resonator passes its input below resonance at ≈ −15 dB). With the leak gone T1 is more periodic in the LF (shimmer
+  60–300 Hz 5–7 %, harmonic COV 0.19–0.23, phase wander 17–19°, HNR 60–300 +11…+12 dB) — the honest C1 value. Doubling or
+  tripling σ at WOT (`c1K` 2 / 3, a test knob, default 1) moved shimmer only 6.3 → 6.7 % and phase wander 18 → 22°.
+- **Compliant driveline + road wander (T10).** In 'free' mode with a road load, clutch in and gear > 0, and a reflected
+  vehicle inertia J_v > 4·J_c, the crank (J_c) and the vehicle (J_v) are joined by a torsional spring-damper (chain,
+  cush drive, tyre): f_t 8 Hz, ζ 0.25 [EST], k = (2πf_t)²·J_m, c = 2ζ·2πf_t·J_m, J_m = J_c J_v/(J_c + J_v). The road /
+  chain / rider speed wander ε (two one-poles at 2.5 Hz on a unit Gaussian, RMS 0.25 %, own stream `T2_S_DL`) scales the
+  follow-mode PLL target. Follow-mode rpm sd 0.09 → 0.34–0.38 %, c2c jitter 0.15–0.17 % (T10 0.15–1.0 %).
+- RC.1 now takes COV(IMEP) over revolutions away from a misfire (the logistic rule's rare cruise misfires and the 1.5×
+  recovery cycle otherwise set it): 3.6 % with C1 on, 1.4 % off (the driveline mode and wander move the operating point).
+
+### 7.7 Slow delivered-charge variation: the hand and the slide (realism-fix-2)
+
+Evaluate-2 asked for slow (0.5–5 Hz) physical variation of the delivered charge that the pipe cannot average out. Two
+sources are modelled; both act on the carburettor throat area, so the crankcase, the transfers and the pipe pass them on
+cycle by cycle:
+
+- **The hand on the grip.** Between the stops the twist grip wanders with the forearm / wrist hold error and the road
+  input through the bars: σ_h = 1.5 % of the twist travel, band-passed 0.5–5 Hz (two one-poles at 5 Hz minus their
+  one-pole at 0.5 Hz, the two-pole part normalised to unit RMS; own stream `T2_S_HAND`), weighted 4·t·(1 − t) so it is zero
+  at the idle screw and the full stop, and off with the ignition [EST: wrist-angle hold error 0.5–2° on a ≈ 90° grip;
+  isometric force-hold variability 1–3 %, Vaillancourt & Newell 2000]. `T2_HAND_SIG / F1 / F2`.
+- **Slide flutter.** The piston slide of a Dell'Orto SHA / Bing is a loose fit in its bore and is shaken by the intake pulse
+  and the engine: per revolution an AR(1) on the slide lift, σ_s 0.6 % (≈ 0.05 mm of 8 mm), ρ 0.85 (the slide stays cocked
+  against one side for a few revolutions), not at the stops, not on a CV carb (`T2_SLIDE_SIG / RHO`, stream `T2_S_SL`,
+  applied as `slK` on the throat area in `_control`).
+- `cal.c1 = 0` switches both off together with the C1 AR(1) (`c1On`), so the RC.1 test can still show that the
+  remaining cycle-to-cycle variation with C1 off stays under 1.5 % COV(IMEP).
+
+Both are honest but small: at T1 they move the LF harmonic COV and HNR by less than the facade images of §7.8 (the
+crankcase and the can integrate a 1.5 % area change into a ≈ 1 % IMEP change). They are kept because a held grip is never
+still and the model's grip was (the host's throttle is a constant during a test hold).
+
+### 7.8 The street: facade images that move while riding (realism-fix-2)
+
+The default listener environment 'street' was a hard ground image + a static 4-line FDN (−10 dB). A village street is a
+canyon: house fronts ≈ 5 m either side of the riding line [EST 8–12 m between facades], each a specular reflector
+(R ≈ 0.85, rendered brick / plaster / glass) with gaps (yards, side streets, doors) and a setback that changes from house to
+house. Two facade IMAGE SOURCES (at z = +5.0 and −5.5 m from the bike, mirror of the exhaust source position) are added per
+ear, fed with the mono emission (all four sources), with their own fractional delays and gains:
+
+- setback z_f(x) = z_f0 ± 0.8 m·n₁(x), n₁ an AR(1) in DISTANCE with correlation length 3 m followed by a one-pole of the
+  same length (σ ≈ 0.8 m after the ×1.4 scale);
+- strength R(x) = 0.85·clamp(0.6 + 0.5·1.4·n₂(x), 0, 1), n₂ the same process with 4 m (gaps and openings);
+- x advances by the distance ridden (`c.speed` while rolling in gear, the automatic's own road speed `adV`); on the stand
+  the facades are static (a fixed comb, the same as a real stand recording in a street).
+
+Per control block (32 samples) the new delay / gain targets become per-sample ramps (no zipper, no step). At the side
+listener the near facade's image is ≈ −10 dB re the direct sound with ±1–4 m/s of path rate (Doppler ≈ ±1 %): the moving
+comb and phase that a recording of a riding moped always carries and that no static image network can make. 'garage',
+'field', 'anechoic' and the rider / onboard listeners have no facade images. Constants `T2_FAC`, `T2_FAC_SZ / LZ / LR`,
+stream `T2_S_FAC`, `_facUpdate`.
+
+### 7.9 Bearing rattle: an impact-velocity law, tried and dropped (realism-fix-2)
+
+The C5 bearing train (realism-core, realism-fix-1) has an impact amplitude ∝ ω only. A load reversal of rate F′ crosses the
+radial clearance δ in t = (6·m·δ/F′)^⅓ and arrives at v = F′·t²/(2m) ∝ F′^⅓. Each revolution has two reversals:
+
+- the combustion force step: F′ ∝ F_gas·ω (rise over a fixed crank angle), v_g ∝ (F_gas·ω)^⅓;
+- the inertia reversal at TDC / BDC: F′ = m_rec·r·ω³, v_i ∝ ω (the existing law).
+
+With m 0.1 kg and δ 15 µm [EST big-end radial clearance] the T1 cruise point (5300 rpm, 18 bar, F_gas 1920 N) gives
+v_g 0.34 m/s and v_i 0.16 m/s; an amplitude ∝ √(v_g² + v_i²), normalised to the old law at T1, puts light-load high-speed
+rattle ≈ 3 dB under the ω-only law and low-speed high-load rattle 3–5 dB over it. It was implemented and measured, and
+**dropped**: the train is sparse at low speed (a few impacts per revolution), so 3–5 dB more per impact when pulling away
+turned single impacts into audible clicks. The spark survey's D1 count with mechanics on rose while the exhaust-only count
+stayed put (D7 roll 4 → 16, D7 Homoet 6P slowsweep 121 → 170; with the ω law in the same tree 3 and 86). A 3 dB lower
+train level (tried to bring T1's 1–3 kHz HNR −17…−20 dB toward the recording's −10 ± 4) was dropped for the same reason:
+the rattle is the HF floor the exhaust pulse fronts sit on (4-scenario survey subset, impact law, no rear shade: APN 6 / A35 / D7 14 / 22 / 406 sparks at level 1.0 →
+23 / 43 / 505 at 0.7). A
+load-dependent rattle needs a denser, smaller-impact train first (more contact events per revolution), not a louder one.
 
 ## 8. Exhaust: stock baffled silencers and tuned expansion chambers
 
@@ -453,6 +641,83 @@ All three emerge from the physics above. No extra effect is allowed.
 
 These are reused unchanged. For a 2T, the short-circuit HC (σ·ṁ_tr) feeds Fpipe continuously, so overrun pops are more frequent than on a 4T. Cap them with the existing popScale. Jet noise ∝ u⁴ at the stinger, whose velocity is higher than a 4T can's, gives the "hiss" of a race pipe.
 
+**Ignition source (realism-fix-2).** A pocket of unburned HC + O₂ in the header is lit by the burned gas of the next FIRED
+blow-down (1100–1400 K), not by the pipe wall. That gas loses its heat to the Ø20–24 mm header in τ_g = ρ·c_p·D/(4h) ≈
+0.05–0.1 s [D: h ≈ 40–80 W/m²K in pulsating pipe flow] and is pushed out by the next deliveries, so the temperature that
+lights a pocket relaxes from T_port toward the wall, T_w = T_amb + 0.55·(T_port − T_amb) [EST: header flange 350–450 °C at
+cruise; a moped header never glows], with the age of the last fired blow-down: T_ig = T_w + (T_port − T_w)·e^{−age/τ_g},
+τ_g 0.07 s (`T2_IGK_TAU`, `T2_IGK_WALL`; `igK` set to 1 at every fired exhaust opening). Before, the slow port-gas
+temperature T_port (τ 6 s) lit the pocket directly, so after the kill switch the engine — still turning and pumping
+fresh mixture — popped 2–5 times on every run-down (offline repro: 57 pops in 24 kill run-downs; live evaluate-2: 16 / 17
+kill-phase pops APN 6 / A35 over the exhaust set). A running engine keeps its overrun crackle: a misfire string is lit by
+the next fired cycle, which resets the kernel.
+
+### 8.8 Finite-amplitude read and segmentation (artifact-fixes A2)
+
+The shock option (`shock` per exhaust, `phys.shock`) shortens a sample's delay with its own amplitude,
+N = N₀/(1 + k_q·p'), so compressions overtake the wave ahead of them. The old read moved the read position by whatever the
+new delay said. Forward moves of 8–17 samples in one sample (long, lumped stock and nobaffle headers; A35 worst) dropped
+the skipped samples. Their mass flux vanished, the read left an unlimited step, and the dQ/dt radiation turned the step
+into a one-sample spike (59 080 forward jumps > 1 sample in the artifact-hunt survey). Now (`t2ShockRead` in
+`twostroke.js`, `Net.read` in `multicyl.js`, `Chain.read` in `model.js`; the 4T default `nl = 0` never runs it):
+
+- **Equal-area read.** The read position may move at most 2 samples per sample (delay ≥ previous − 1), symmetric with the
+  existing backward cap of +0.95. When it moves by a > 1 (w = a − 1 > 0.1 in `t2ShockRead`, > 1.1 in `Net`/`Chain`),
+  the output is the mean of the linear interpolant over [p − w, p] (`lineBoxMean`, exact). This is Whitham's equal-area
+  rule in discrete form: overtaken samples merge into the front instead of vanishing. The box width is a − 1, not a, so
+  it is continuous with the point read at a = 1: a full-width box switched on and off per sample made the idle noisier
+  (APN 6 homoet4p idle sparks 1 → 106).
+- **Segmentation.** Straight pipe parts longer than 0.10 m without a `lined` or `lossFilter` part are split into
+  ⌈L/0.10⌉ equal segments (`networks-2t.js` `SEG_MAX`), with the part's loss shared so the whole part keeps its total
+  (`segLoss`: g^(m/n), 1 − (1 − k)^(m/n)); the junction loss stays on the first segment. This replaces the old 0.35/0.65
+  split. N₀ per segment falls from 40–60 to about 9 samples, and the steepening per segment with it.
+
+Measured: max read advance 1.57–1.98 samples/sample (ART.2; was 8–17); forward jumps > 1 sample 59 080 → 0 in the
+survey; WOT torque of the stock APN 6 unchanged within 1 %. What remains: the front itself is still steep, so a refire
+after a misfire (a double charge) radiates a broadband edge. Those D1 hits vanish with a linear pipe on the same renders
+(APN 6 nobaffle 'rev' 92 → 6, D7 homoet6p-open 87 → 0; `artifact-fixes/scripts/linear-check.mjs`). Whether k_q is too
+strong for 50 cc pulse amplitudes is a calibration question for the shock onset (CALIBRATION §17), not a read defect.
+
+
+### 8.9 Flow-noise sources inside the waveguide (realism-core C2–C4)
+
+The broadband part of the sound used to be a set of filtered noises added after the pipe (port-jet K_VJ, a tail band-pass
+pair). They were nearly periodic (HNR 3–8 kHz +12 dB on the T1 render against −25 dB real) and did not care which pipe was
+fitted. Now every flow-noise source is a pressure injected **into the waveguide graph**, so the pipe filters it: a packed
+can absorbs it, a straight pipe lets it out, a chamber colours it, and an exhaust swap changes the hiss by construction.
+
+Common parts:
+- **Band noise.** Unit-RMS noise from the source's own xorshift stream through a TPT state-variable band-pass, Q 0.7,
+  centred on the Strouhal frequency f_c = St·U/D, St 0.2 [LIT Lighthill / Tam], normalised by k·v₁·√(3Q/(π f_c/fs)) so
+  its RMS stays 1 as f_c moves (`_svfBN`; 1.00 / 0.97 / 0.84 at 300 Hz / 1 kHz / 4 kHz, RC.2).
+- **Turbulence as a state.** Each source carries a 0-D turbulent kinetic energy (`_tke`):
+  `dk/dt = (C_p·u³ − k^{3/2})/L`, C_p = 10⁻³ (a steady jet settles at √k = 0.1·u), L = 2 × the hole / port hydraulic
+  diameter (≥ 10 mm). The source uses u_e² = k/0.01. A sustained flow makes full noise; a 1 ms refire spike through an
+  idling engine's tail orifice raises it only partly, and the eddies outlive the pulse (the real in-cycle 3–8 kHz energy
+  gap is only 4.7–6.6 dB). With the instantaneous flow, or with a fast-rise / exponential-decay smoother, every idle
+  refire was an HF burst (APN 6 idle at the exhaust: kurtosis > 2 kHz 26–34, 12–19 clicks/s).
+- **Level law: U², not U²·(U/c)^a.** All three are in-duct sources below the first cross-mode cut-on
+  (1.84c/πD ≥ 14 kHz for every Tomos pipe). There a compact flow dipole radiates plane waves with power ∝ U⁴, so the
+  pressure is ∝ ρU² (Nelson & Morfey, JSV 1981 [LIT]). The design's extra (U/c)^a (a = 1) turned every refire flow
+  peak into a burst (APN 6 3570 rpm kurtosis 3–10 kHz 6.5 → 45, 15 clicks/s).
+
+| source | where | pressure | f_c |
+|---|---|---|---|
+| C2 port blow-down jet | added to the exhaust-port incident wave (`X.fin0`), accumulated over the gas-exchange sub-steps | K_PJ·ρ_j·u_e²·√(A_ex/A_pipe)·[1 + K_SH·max(0, NPR − 1.89)], U_j = min(√(2Δp/ρ_j), c*) | St·U_j/D_h, D_h of the open port window |
+| C3 screen / orifice dipole | ±p/2 into the forward / backward delay lines either side of every `GJ_ORI` / `GJ_SCR` junction (≤ 3), after the scatter | ½·K_PD·ρ·u_e², u_h = \|q_j\|/A_open (orifice π/4·d²·C_d; screen 0.75·open·A) | St·u_h/d (orifice d, screen hole 7 mm [EST]) |
+| C4 outlet jet | at each outlet, after the radiation filter | K_OJ·u⁴·D_out (Lighthill), u = forward outlet velocity ≤ 320 m/s | St·max(u, 5)/D_out |
+
+Constants: K_PJ 0.0075, K_SH 0.5, K_PD 0.08, K_OJ 2.5·10⁻⁸ [CAL jointly on T1 fs-699628 and T2 fs-488695; per bike
+`cal.kPJ / kSH / kPD / kOJ`]. K_PJ was 0.03 until the spark survey: through a straight pipe nothing filters the HF, and
+a fired idle cycle's choked blow-down (U_j = c*) stood 12–26 dB over the 4-stroked ones (≈ 300 m/s), so D1 counted
+164 sparks in 10 s of APN 6 straight idle (68 before the core); at 0.0075 it is 52 and the T1 / T2 / T3 pass counts do
+not change, because the stock can's HF comes from C3 at its damper orifices (RC.3: +2.1 dB at 3–8 kHz at 5300 / 4th).
+C4 replaced the old tail band-pass pair; at these outlet velocities (stock 93 m/s, nobaffle 128 m/s p90 at WOT) it adds
+< 0.1 dB(A), so the outlet hiss of an open pipe is mostly C2 through the pipe.
+
+Measured (REALISM-OVERHAUL §10): T1 APN 6 4–8 / 8–16 kHz tilt −25 / −40 → −11 / −9 dB (real −4.5 / −9.3), HNR 3–8 kHz
+−1 → −26 dB (real −25); T2 6950 kurtosis 3–10 kHz 18 → 4.6, clicks 17 → 0 /s. §8.7's jet noise is superseded by C4.
+
 ---
 
 ## 9. Intake system
@@ -472,6 +737,68 @@ These are reused unchanged. For a 2T, the short-circuit HC (σ·ṁ_tr) feeds Fp
 - The intake chain runs from the carb mouth to the crankcase port (piston-port) or the reed. The **intake silencer / air box** is from the factory parts: A3 219.373 (OBN-A3MS-1985) [F]. 15 SL/Sprint has an intake silencer (t14_t15) [F].
 - The mixture wave speed is ~360 m/s (TF-EXP p.17 [C]). The intake runs cold (293–320 K).
 
+
+### 9.1 Carburettor circuits and wall film (realism-core C6)
+
+The AFR used to come from a fixed table (WOT 12.8, a fixed lean 15.5 at a shut throttle). A slide carb has two
+circuits and the fuel does not arrive with the air:
+
+```
+main  (needle + main jet, slide open):    AFR_main(t)  = afr0 + 0.9 − 0.9·min(1, 1.5 t)      (former table, CAL to WOT 12.8)
+pilot (outlet behind the slide):          AFR_pilot    = 12.2·√(Δp_idle / Δp̄)               Δp_idle 15 kPa [CAL, APN 6 probe]
+blend by slide lift                        w = clamp((t − 0.03)/0.12, 0, 1)
+wall film (runner + crankcase puddle):     dM_f/dt = X·ṁ_f − M_f/τ_f,   ṁ_f,case = (1 − X)·ṁ_f + M_f/τ_f
+                                           X 0.3, τ_f = 0.3 s·√(ṁ_ref/ṁ_a) clamped 0.1–3 s, ṁ_ref = 0.6·ρ·V_d·5000/60
+```
+
+The pilot's fuel grows with the runner depression (√Δp orifice law) while the air through the closed slide does not, so
+the overrun runs rich (Δp̄ 26–29 kPa) instead of lean. The film steals fuel on a tip-in (the first cycles run lean
+and the sound swells) and returns it on the overrun (irregular rich firing, the two-stroke burble). `_carb` runs at the
+start of each control block on the block means of the positive intake mass flow and the port depression; below 700 rpm
+(cranking) the AFR is 9.5 (choke / tickler). Aquino SAE 810494 [LIT] for the film; X, τ_f [EST, CAL on the D7 attack];
+per bike `cal.filmX`, `cal.filmTau`, `cal.pilotDp`. The AFR is multiplied by C1's λ_k (§7.6) and feeds the misfire rule.
+
+Measured (APN 6 stock, neutral, RC.5): idle AFR 12.0, tip-in lean peak 15.5, overrun minimum 7.5 (film flash-off).
+
+**realism-fix-1: pilot jet law, slow closed-throttle burn, idle trim, accessory drag.**
+- The pilot circuit's fuel follows the pressure drop across the pilot jet, which is the runner depression minus the
+  emulsion / air-bleed head Δp₀, and saturates once the jet chokes on fuel (Δp_ch); the air through the closed slide grows
+  with √Δp. `AFR_pilot = 12.2·√((Δp_pil − Δp₀)/Δp_pil · min(Δp, Δp_ch)/(Δp − Δp₀))`, Δp₀ 1.5 kPa, Δp_ch 20 kPa,
+  Δp ≥ Δp₀ + 0.5 kPa [EST]. The old `12.2·√(Δp_pil/Δp)` leaned the idle to AFR 17 at 600 rpm, so every rev-down that
+  undershot stalled (15/16 trials on the APN 6, evaluate-1).
+- Slow burn of a quiescent charge: Δθ_burn ×= 1 + k_lam·(n/6000)·(1 − ψ), ψ = clamp(DR·n/1500, 0, 1), k_lam 2.5
+  (`cal.burnLam`) [EST, CAL on T8]. With the slide shut the transfer jets are weak, the flame is closer to laminar and its
+  burn TIME is roughly fixed, so the overrun burn runs past EO: little work, a late-burn bark. The APN 6 rev-down 5500 →
+  3000 went from 1018–1214 to 1544–1950 rpm/s (blip 6000: 1581–1853; T8 1500–3500). Cruise and WOT are unchanged.
+- Idle trim (A5) integrates only on a settled idle: shut ≥ 3 s, |dω̄/dt| < 10.5 rad/s², idle within 0.6–1.4× the set
+  idle, rate ×0.35 in free mode; it used to wind in during a slow run-down and caused the undershoot that stalled.
+- Accessory drag ∝ N²: `fan.drag6k` (APN 6 radial blower 0.09 Nm at 6000) + `cal.accDrag6k` (primary gears / clutch
+  churning + lighting coil, 0.06 Nm) [EST]; also in the reported brake torque.
+- `cal.abyp` 1.2e-6 → 1.7e-6 (APN 6, A35): the idle-air gap, so a blip falls back to idle. D7: J 0.0025 → 0.0033,
+  fmep0 0.4 → 0.3, fmepA 0.03 → 0.02 (rev-down 10k → 6k 2783–2820 → 2107–2209 rpm/s, T4 1490–2480).
+- Stalls after a rev in neutral (stallq: APN 6 stock / nobaffle / 15 SLC / chamber, A35 stock × blip 3500 / 4500 / 6000 /
+  8000 / hold 0.3, and the D7 chamber, × 4 seeds): 0 / 120 (evaluate-1: 15 / 16 on the APN 6).
+
+**realism-review (2026-12-18): the idle screw is reset for a cylinder kit.** `cal.abyp` is the idle-air gap set for
+the stock 49–50 cc cylinder. A bigger kit kept the 49 cc gap, so it got about 49/V_d of the idle charge it needs. A
+mechanic who fits a kit turns the idle screw out, so `applyTwoStrokeKit` (`kits-2t.js`) now scales the gap with the swept
+volume: `abyp' = abyp·V_d'/V_d` [D]. With that, the idle charge per cc and the trapped-charge fraction stay as before.
+The A5 trim (0.6–1.6× the set gap, from 3 s after the throttle shuts) could not cure the old gap. The engine died after
+the kick start, before the trim began. Kick start, 3 s shut, a 2.5 s ramp to WOT in 50 ms slider steps, 4 blips, × 4
+seeds, cold and warm (`build/sound-realism/realism-review/scripts/kitstall.mjs`):
+
+| kit | before (stalls) | after |
+|---|---|---|
+| APN 6 + Airsal 74 (47 mm, ×1.53 air), Bing 12 / 14 / 15 / SHA 16, stock or chamber pipe | cold 25 / 32, warm 26 / 32 (pre-realism tree: 11 / 32, 17 / 32); minimum idle 570–900 rpm when it lived | 0 / 64; minimum 1020–1740 rpm |
+| APN 6 overbored 42 mm (×1.22) | cold 2 / 32, warm 0 / 24; minimum 1040–1480 | 0 / 64; minimum 1360–1830 |
+| A35 + Airsal 65 / Alukit 70 / Parmakit 70 (×1.34 / ×1.40 / ×1.40) | cold 2 / 1 / 1 of 32; minimum 540–1520 | 0 / 192 (cold + warm); minimum 1480–2200 |
+
+The same kick-start stall happened live in the Engine Lab (APN 6S + Bing 15, first job of the kit capture). The APN 6
+Airsal 74 runs died in the pre-realism tree too (`artifact-fixes/base`), so this is an old defect. The realism rounds made
+it more frequent, because they lowered the kit idles (overbore 42 minimum 1370–1830 → 1040–1270). The APN 6S cylinder
+keeps its swept volume and gap. It idles at 790–1300 rpm against the 1700 target, but it does not stall (64 runs), so it
+is left as it is. Stock engines (kit = stock) do not change.
+
 ---
 
 ## 10. Mechanical and other sources
@@ -480,6 +807,8 @@ These are reused unchanged. For a 2T, the short-circuit HC (σ·ṁ_tr) feeds Fp
 |---|---|---|
 | valve train | **none**: remove valve ticks and cam/timing-chain whine | — |
 | piston slap + ring over ports | tick when a ring passes a port edge (EO, EC, TO, TC) and slap at TDC/BDC side change; ported liners are noisier | gain [EST] |
+| contact pulses (artifact-fixes A3/A4) | slap, ring-over-port and reed seat/stop impacts are finite contacts, not one-sample deltas: half-sine force pulses of area A summed into short rings (512 samples) that feed the block / head banks. Slap: τ_c = τ₀·(δ/50 µm)^½·(1 m/s / v)^⅕, clamped to 0.5–2 τ₀; impact energy log-normal σ_ln 0.35 (mean kept), contact angle 6° ± 3° after the side-force reversal, 15 % chance of a second contact of 0.3–0.5 A 0.5–1.5 ms later (piston secondary motion). Ring/port ticks τ 0.1 ms, reed impacts τ 0.3 ms, amplitude σ_ln 0.3 | τ₀ 0.25 ms [CAL; design EST 0.3–1.2 ms: at 0.6 ms the 2–4 kHz band at 5300 WOT fell 10 dB, at 0.2 ms idle clicks came back, 6.5/s], tick τ 0.1 ms [CAL]; per bike `cal.slapTauMs`, `cal.tickTauMs` |
+| noise streams (artifact-fixes A6) | each noise use draws its own xorshift32 stream (port jet, tail jet, hiss, judder, mechanical roughness, wind L/R, events: slap jitter, skip draws, knock sign), seeded from the engine seed. They used to step one shared table index, so a change in one source's draw count shifted every other source's noise | 8 streams, `TwoStrokeEngine.t2s`; the 4T `nzI` table is untouched |
 | primary gears / gearbox whine | existing bank: APN 4 / 14 have primary gears; BT 50 primary 61:15 = 4.066 (WM) [F] | tooth counts [F] where known |
 | **fan whine** (APN 4/6, Colibri VS50, 14) | blade-pass f = Z·N/60 + harmonics, level ∝ N² | Z unknown → 8–12 blades [EST]; at 5000 rpm f = 667–1000 Hz [D]. Fan cooling [F]: APN 4 "opremljen s puhalom za hlajenje" (OM-APN4); 14 (t14_t15); VS50 "sa ventilatorom" (LF-VS50) |
 | centrifugal clutch (A3/A35/A55) | shoe chatter/judder at engagement, drum ring; slip whine | shoe-to-drum clearance ≈ 0.4 mm; 3 shoes per clutch (WM-A35 p.25) [F] |
@@ -487,6 +816,80 @@ These are reused unchanged. For a 2T, the short-circuit HC (σ·ṁ_tr) feeds Fp
 | chain | existing | — |
 | kick start / pedal start | low-rpm crank transients + magneto weak spark (§7.2) | pedal crank 135 mm (Colibri OM1965) [F] |
 | decompressor (Colibri VS50) | when open: bleed orifice from the cylinder to the atmosphere (Saint-Venant), loud hiss/puff | "dekompresorom" (LF-VS50) [F]; orifice Ø 2–3 mm [EST] |
+
+
+**Realism-core C5 (bearings, gear transmission error, fan broadband).**
+- **Needle and ball bearings:** a dense Poisson impact train with rate λ = λ₀·N/5000, λ₀ 2000/s [EST: two needle cages
+  and two ball races], each impact a 0.15 ms contact pulse into the crankcase (block) bank with amplitude
+  k_b·(ω/ω_ref)·log-normal(σ_ln 0.25), k_b 0.09·kSlap·mechK, own stream `T2_S_BRG`, per bike `cal.brgGain`. At 400/s with
+  σ_ln 0.5 (same energy) the largest single impacts stood out of an idle as ticks (D1 sparks 0 → 19 on the APN 6 15 SLC
+  idle). The design's load-reversal gate g(F_rev) = 1/(1 + (F_rod/F_b)²) was tried and dropped: on the APN 6 the gas
+  force dominates near TDC at every load, so g barely changes with load (mean 0.27 at T1, 0.27 at WOT, 0.29 at T2 6950,
+  0.08 at idle); it only bunched the impacts (idle kurtosis 18.5) and cut the T1 pass count from 17 to 11.
+- **Gear transmission error:** the primary whine's amplitude is modulated by a ≈ 5 Hz low-passed unit-RMS stream (±20 %)
+  plus a once-per-revolution runout sideband (15 %).
+- **Fan:** the blade-pass line keeps its rpm-locked phase with ±5 % AM; added broadband turbulence-ingestion noise with
+  amplitude ∝ N^2.75 on a band at 300 + 1500·N/5000 Hz (own stream). RC.4: ×6.79 from 2500 to 5000 rpm (2^2.75 = 6.73).
+- **Cost of the realism:** the bearing train carries much of the T1 low-frequency aperiodicity (halving it drops the
+  APN 6 T1 pass count 17 → 10: shimmer 60–300 Hz 13 → 7.8 %, HNR 60–300 +7.7 → +12.9 dB). It is also exhaust-independent
+  and ≈ 81 dB(A) at the rear listener at WOT, which together with the stock can's C3 orifice noise lifts the stock pipe by
+  ≈ 6 dB(A) and compresses the exhaust-swap loudness steps (REALISM-OVERHAUL §10, T11). Some of what it stands in for in
+  the riding recording (tyre, chain, wind, road) is not engine sound.
+
+**realism-fix-1: the bearing train's diffuse structure path, load-modulated rate.**
+- A crankcase with covers has ≈ 0.02 modes/Hz above 1 kHz. A DENSE impact train (2000/s) into the 32-mode block bank rang
+  its modes as a fixed chord: 1–8 kHz ripple about the ⅓-octave trend 3.5–4.9 dB against 1.1–1.4 dB in all three
+  recordings, with peaks at 1523 / 1711 / 1945 / 2203 / 2484 Hz on both bikes at every rpm. At that modal density the
+  response to a spatially distributed, dense excitation is the bank's ENERGY envelope (modal overlap), not its modes. The
+  train therefore drives 8 overlapping resonators (η 0.35, log bands over the bank's range) that carry the block bank's
+  energy per band (Σ g²τ of its modes, so band levels stay calibrated); the input is differenced (x[n] − x[n−2], gain
+  ÷ 2 sin ω) so the low-Q resonators do not pass the train into 60–300 Hz. Slap, ring and reed impacts keep the modal bank.
+- The rate follows the bearing LOAD changes: λ = λ̄·(0.35 + 0.65·min(6, |dF/dt| / ⟨|dF/dt|⟩)) (F the piston axial force,
+  ⟨⟩ a slow mean, so the mean rate is unchanged): the rattle comes at the gas-force rise and the inertia reversals
+  instead of as a steady hiss.
+- Measured (T1 side, with the ground image below): ripple 1–8 kHz about the ⅓-octave trend APN 6 3.5 → 2.3 dB, A35
+  5.0 → 2.5 (recordings 1.1–1.4); in-cycle energy gap 1–3 kHz 1.6–2 → 4.9–5.3 dB; HF puff modulation depth 1.5 → 3.6–3.8
+  dB (recording 4.1); HF envelope autocorrelation (indep.py envR) 0.064 / 0.110 → 0.086 / 0.133 (recordings 0.20 / 0.23).
+
+**realism-fix-1: C4 outlet jet on the turbulence state, K_OJ 2.5e-8 → 6e-7.** On the stock can C4 is < 0.1 dB of the
+mix, so the T1 / T2 fit never constrained it: an unbaffled pipe came out 18 dB darker at 8–16 kHz than the baffled can
+(T11: nobaffle +1.4 dB(A)). A free jet radiates (U/c)² less than a compact in-duct dipole of the same U (≈ −10 dB at
+160 m/s, hot gas) from ≈ 5× the area of the damper's two Ø7 holes (+7 dB), so an open outlet should make about the HF of
+the baffle's orifices. U is now the turbulence-state velocity u_e of the C2 / C3 jets (TKE slots 4–5, L = 2·D_out): with
+the instantaneous u⁴ every refire after a skipped spark was an HF burst through an open outlet. Every chamber / stinger,
+the 15 SLC and the stock can move ≤ 0.2 dB; the APN 6 nobaffle 4–8 kHz is +1.4 dB over stock.
+
+**realism-fix-1: C7 partially coherent ground image.** The image of an extended source (muffler shell + tailpipe, fins,
+crankcase spread over σ_h ≈ 0.15 m in height [EST], plus the scatter of wheels / frame / road texture near the specular
+point) interferes with the direct sound only where the path-difference scatter σ_φ = k·σ_h·∂(r_I − r_D)/∂h_s stays below
+≈ 1 rad (Salomons, partially coherent reflection). Per source / ear the image is split at f_c = c/(2π·σ_h·∂Δ/∂h_s)
+(≈ 600 Hz at the 3.5 m side listener): the part below f_c is added coherently (one-pole), the rest keeps its energy but
+passes a per-ear 3-stage Schroeder all-pass diffuser (1.7–4.3 ms, g 0.5; different delays per ear). The fully coherent
+point image dug its first notch into 0.5–1 kHz at every static listener (T1 tilt 0.5–1k −5.7 street vs +0.8 anechoic) and
+kept the two ears coherent. T1 side 0.5–1k −5.7 → −2.7, coherence 500–2k 0.87 → 0.70 (passes), 100–500 0.87 → 0.86.
+
+**realism-fix-2: listener fixes.**
+- *Phase of the coherent image.* The coherent part is now the image through TWO one-poles (−3 dB at f_c, each at
+  1.554·f_c) READ EARLIER by their low-frequency group delay 2/(2π·1.554·f_c) (+ the hard ground's loss one-pole's
+  1/(2π·f_R)). The single one-pole's phase lag (45° at f_c) had moved the first interference notch of the side listener from
+  ≈ 950 Hz to 560–710 Hz (1/6-octave −17 dB vs −6.6 anechoic; recording −9…+1). The notch is now where the geometry puts it
+  and only ≈ 4 dB deep (the coherent amplitude there is ≈ 0.4).
+- *Finite-impedance ground ('field').* Grass is not a mirror: Delany–Bazley Z(f) for σ = 200 kPa·s/m² [Embleton, Piercy &
+  Daigle 1983: grass 150–300] and the spherical-wave reflection coefficient Q = R_p + (1 − R_p)·F(w) (Chien–Soroka; the
+  boundary-loss factor F from the Faddeeva function, Weideman 1994, N = 24). At grazing incidence the image cancels the
+  direct sound from ≈ 200 Hz to 1–2 kHz (excess attenuation at 50 m, h_s 0.3 m, h_r 1.5 m: +5.8 dB at 63 Hz, −9.3 at 500,
+  −14.2 at 1 k, −6.4 at 2 k, +0.7 at 4 k). Realised as a 128-tap FIR per (source, ear) from Q(f)·e^{−iωτ} (256-point design,
+  half-Hann tail, bulk delay 12 samples), redesigned at each listener update (`_groundFir`, `t2GroundQ`, `t2Faddeeva`).
+- *Air absorption* as two one-poles per ear (one pole fitted at 8 kHz gave 8 dB at 16 kHz over 50 m against ISO 9613-1's
+  ≈ 12; two give 10).
+- *Crankcase seen from behind: tried, disabled (`T2_REAR_SHADE` 0).* For a listener > 1 m behind the engine and below
+  1.6 m the sight line from the case grazes the top of the 17" rear wheel and passes the mudguard, side covers and the
+  rider's legs, a thin-screen diffraction with Fresnel number ≈ 1 at 1 kHz (≈ 8–10 dB above 1–2 kHz, Maekawa), which argues
+  for a shade mix of 0.65 instead of model.js's 0.25. It took away the crankcase HF that masks the exhaust pulse fronts at
+  the rear listener and the survey's D1 sparks rose with it (4-scenario subset APN 6 / A35 / D7 23 / 43 / 505 → 35 / 67 /
+  567), so
+  the code path is kept but switched off until the pulse fronts themselves are softer. model.js is unchanged.
+- *Facade images* (§7.8).
 
 ---
 
@@ -692,6 +1095,30 @@ Reuse `research/sounds/scripts/analyse_recording.py` and the D distance. For the
 | SHR (part-load vs WOT) | ordering correct and ≥ 8 dB apart |
 | on-pipe rpm | within ±10 % of L_t |
 | CPU | inside the tier budget (§17) |
+
+### 16.3a Listening acceptance: the Sound Compare page
+
+`tools/sound-compare.html` (linked from the Engine Lab, also on GitHub Pages) puts the model next to the real recordings: fs-699628 old Tomos, the WWS D7, Colibri D-3 and D-9, the fs-787922 Automatic, and the Simson / Gilera 50 cc proxies. The model runs at the recording's own derived rpm trace and is loudness-matched (BS.1770). Excerpts, windows and the model mapping are listed in RECORDINGS.md §1.1. The blind A/B/X results that the user exports (JSON: real picked yes/no, realism 1–5 per clip, free-text "what gives it away", a render hash per model version) are the listening acceptance for §16.3. Read them per card. If the real one is identified about 50 % of the time and the model realism comes close to the recording's, that card is done. A card whose model renders through a different model version gets a different render hash, so before/after rounds stay separable. The page renders whatever is in `src/audio/physical` at load time, so the realism work shows up without any change to the page.
+
+First objective read, 2026-12-18. Octave-band power of model minus recording, each relative to its own total power. Script: build/sound-realism/compare-page/scripts/bands.py, over the same excerpts and the same model clips. The model is the working tree at 00:40; `src/audio/physical` was being changed at the same time by the realism work, so re-run node-render.mjs + bands.py before using these numbers.
+
+| card | 40 | 63 | 125 | 250 | 500 | 1k | 2k | 4k | 8k Hz |
+|---|---|---|---|---|---|---|---|---|---|
+| old-tomos (APN 6 stock) | −9.6 | +4.2 | +6.7 | +2.8 | −2.0 | −4.6 | −4.8 | −9.7 | −14.1 |
+| wws-d7 | +9.1 | +1.4 | −0.9 | −1.4 | +6.2 | −0.1 | −6.1 | −18.3 | −22.1 |
+| wws-d3 | +19.8 | +7.2 | −2.6 | +1.8 | +4.1 | −2.3 | −4.9 | −16.7 | −23.1 |
+| wws-d9 | +15.0 | +10.1 | +7.5 | +7.0 | +11.0 | −2.3 | −6.8 | −17.6 | −20.5 |
+| automatic (~50 m) | −19.7 | −8.0 | +5.5 | +14.3 | +10.9 | +8.1 | +4.7 | −0.3 | −0.9 |
+| simson-7000 | +7.4 | −5.9 | −3.6 | +1.5 | +5.7 | +3.5 | −6.4 | −15.7 | −18.9 |
+| simson-3600 | +10.2 | +4.2 | −3.0 | −1.3 | +3.3 | +0.9 | −1.0 | −14.3 | −21.1 |
+| gilera-12k (0.5 m) | −13.7 | −14.9 | −15.2 | 0.0 | +7.3 | +1.8 | +5.4 | +0.7 | −4.1 |
+
+What the table shows:
+
+- Six of the eight cards have 10–23 dB less energy at 4–8 kHz in the model than in the recording. The two exceptions are the 50 m Automatic, whose recording has lost its top end to distance, and the close-mic Gilera.
+- The old-Tomos card, the APN 6 target, has +4 to +7 dB at 63–250 Hz and −5 to −14 dB from 1 kHz up. The model is darker and boomier than the road recording.
+
+This is a measurement, not a verdict. The recordings also carry wind, road and room noise and lossy coding, which all add high-frequency energy, and the 40 Hz band holds rumble and handling noise.
 
 ### 16.4 Own recording protocol (strongly recommended; the user owns or can reach the bikes)
 

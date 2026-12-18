@@ -1371,3 +1371,377 @@ chamber:
 - **Steady idle.** Gen 1 is at 1679 rpm and Gen 2 at 1640 rpm (OEM 1600 ±50), averaged 3–9 s after start.
 - **Coverage.** `LAB_BIKES` in `engine-lab-render.mjs` does not list the Vitpilen, so the MC4 sweep does not cover it.
   The VP section covers it.
+
+## 17. Two-stroke artifact fixes (artifact-fixes, 2026-12-18)
+
+Model changes: `research/tomos/sounds/TWO-STROKE-DESIGN.md` §7.4, §7.5, §8.8, §10; results and open items:
+`research/tomos/sounds/REALISM-OVERHAUL.md` §9. Work files: `build/sound-realism/artifact-fixes/`. Only the three Tomos
+engines change; every 4T render is bit-identical (§17.5).
+
+### 17.1 Values set here (all tagged in `twostroke.js` / `networks-2t.js` / `bikes.js` / `kits-2t.js`)
+
+| Value | Set to | Why |
+|---|---|---|
+| ignition | `ign.limiter: 'none'` on A35, APN 6 (magneto) and D7 (battery CDI) | a contact-breaker magneto and the D7 battery ignition have nothing that cuts the spark at a set rpm (REALISM-OVERHAUL A1) |
+| magneto float onset `T2_NFLOAT_MAG` | 11 500 rpm, span 1000 [EST, CAL] | §17.2 |
+| battery coil dwell onset `T2_NDWELL_BAT` | 12 300 rpm, span 1000 [EST] | D7 free-rev 13.3–13.8k; without it 18.6–19.6k |
+| kit `limiter` | `ign.floatRpm = max(11 500, limiter − 500)` | a race kit that revs higher is set up for it |
+| slap contact τ₀ | 0.25 ms [CAL] (`cal.slapTauMs` per bike) | §17.3 |
+| ring/port tick τ | 0.1 ms [CAL] (`cal.tickTauMs`) | §17.3 |
+| reed impact τ | 0.3 ms [EST] | design value |
+| pipe segment | ≤ 0.10 m (`SEG_MAX`) | N₀ ≈ 9 samples per segment (§8.8) |
+
+### 17.2 Float onset sweep (APN 6 stock, slow WOT sweep, D1 sparks full mix / mechanical off)
+
+| onset | peak rpm | sparks | note |
+|---|---|---|---|
+| 7300 | 8985 | 418 / 519 | held at ≈ 80 % random skips; every refire hot |
+| 9000 | — | 550 / 648 | |
+| 10 000 | — | 388 / 581 | |
+| none (30 000) | 11 312 | 122 / 187 | sign-off on breathing + friction + misfire |
+
+Base tree (hard cut at 7500): 39 / 349. WOT brake torque, stock APN 6: 1.0 Nm @ 9000, 0.5 @ 10 000, ≈ 0 @ 11 500
+(`tqcurve.mjs`, unchanged by the fixes within 1 %). Onset 11 500 is a guard just above that cap. Neutral WOT hold
+(`t9-v3.log`): APN 6 peak 10 970–11 480 on all 7 exhausts, A35 11 100–11 700 on all 11, D7 13 290–13 770; 0 cut
+events; misfire at the top 0–17 %; APN 6 rolling road 48.9 km/h through 4 gears.
+
+### 17.3 Contact-pulse width sweep (`tau-sweep*.log`; side listener, isolation renders)
+
+| τ₀ slap / τ tick | APN 6 5300 WOT 2–4 kHz re 60–200 Hz | idle kurtosis > 2 kHz (APN 6 / A35) | idle clicks/s |
+|---|---|---|---|
+| delta (before) | −7.3 dB | 24.9 / 23.4 | 27 / 30 |
+| 0.6 / 0.15 (design) | −17.5 | 3.9 / 3.6 | 0 |
+| 0.3 / 0.15 | −15.9 | 6.2 | 0 |
+| 0.25 / 0.1 (**set**) | −14.5 | 8.9 / 10.4 | 0–0.2 |
+| 0.2 / 0.15 | −13.1 | 13.7 | 6.5 |
+
+Final code (`iso/clicks-final.txt`): idle side APN 6 kurtosis 9.3, 0 clicks/s, HF crest 9.9 dB; A35 10.0, 0, 10.9 dB;
+exhaust listener APN 6 13.6, 0, 10.5 dB; A35 10.7, 0.2, 10.8 dB. Tone at 5300 WOT, side listener, bands re 60–200 Hz
+(0.2–0.5 / 0.5–1 / 1–2 / 2–4 / 4–8 / 8–16 kHz):
+
+| case | before | after | recording fs-699628 (§13) |
+|---|---|---|---|
+| A35 stock | −2.3 / 2.7 / 1.4 / −5.5 / −10.0 / −23.0 | −2.3 / 4.1 / −1.9 / −9.6 / −19.7 / −39.9 | 0.2 / 5.4 / 3.0 / −3.8 / −6.1 / – |
+| APN 6 stock | −3.4 / −0.7 / −6.4 / −7.3 / −13.2 / −26.3 | −3.3 / −0.7 / −7.7 / −14.5 / −22.4 / −39.8 | – |
+
+The A35 moved away from the recording above 2 kHz (2–4 kHz −1.7 → −5.8 dB off, 4–8 kHz −3.9 → −13.6 dB off). The HF
+that was there came from the one-sample clicks. This is the price of removing them, recorded as an open item (§17.4).
+
+### 17.4 Open (not changed here)
+
+1. **Shock strength vs refire fronts.** With the cut and the click masking gone, refires after a misfire form shocks in
+   the header and dominate D1/D2 in transients (live D2 in ramps, blips and snap shut 436 → 1492; steady phases 99 → 10).
+   Per-exhaust `shock` 0.5 / 0.25 brings the worst cases from 26–48 to 4–7 / 0–2 D2 hits (`nl-check.log`); listening pairs
+   `artifact-fixes/examples/*_after-shock0.5.wav`. A change needs the shock-onset check of §16.3 and a tone check, so it
+   belongs to a calibration round.
+2. **HF at load** (§17.3): needs broadband combustion / flow sources (REALISM-OVERHAUL C2–C4), not click energy.
+3. **APN 6 idle after a closed-throttle run-down** stalls in neutral from ≥ 3500 rpm (pre-existing, independent of the
+   trim: REALISM-OVERHAUL §9.4). The 2T idle has no restoring torque below the set speed.
+4. Chamber pipes on the pipe at 10–11.7k are 13–17 dB louder post-chain than at the old 7500/8500 cut; level vs a
+   recording unknown.
+
+### 17.5 Regression
+
+- Fingerprints (float SHA-1, every exhaust × idle / rev / decel / start): 312 single-cylinder app renders and 232 Engine
+  Lab renders (F 900 XR, SX 125, SM 610, FZ6, Vitpilen Gen 1 / Gen 2) identical to the pre-fix tree.
+- `tools/engine-lab-test.mjs --only=T2,ART` (43 ok), `--only=B`, `tools/audio-test.mjs --no-wav`: all passed
+  (REALISM-OVERHAUL §9.5). Browser CPU +1.5–3 % of the block budget on the Tomos, max 18.9 % (D7 homoet6p 13 500).
+
+### 17.6 Outcome of the realism series (realism-review, 2026-12-18)
+
+This was the final adversarial review of §17–§20. Full results are in §21, and the listening guide is
+`build/sound-realism/LISTEN.md`. In short:
+
+- The pops are gone. Long idle: 27.6 → 0 HF clicks/s. The D1 survey counts 1960 / 4669 / 2670 → 14 / 35 / 294.
+- The 4T bikes are float-identical (984 renders).
+- The §4.1 realism targets are only partly met (86 → 294 of 570 median rows).
+- An idle-air defect in the cylinder kits was fixed. Two licence-attribution gaps were fixed.
+
+## 18. Two-stroke realism core C1–C8 (realism-core, 2026-12-18)
+
+The model changes are in `research/tomos/sounds/TWO-STROKE-DESIGN.md`:
+- §7.6 (C1);
+- §8.9 (C2–C4);
+- §9.1 (C6);
+- §10 (C5).
+
+C7 (the environment) is in `research/sounds/SYNTH-DESIGN.md` §9.5. Results and open items are in
+`research/tomos/sounds/REALISM-OVERHAUL.md` §10. Work files are in `build/sound-realism/core/`.
+
+Only `twostroke.js` changed. Every 4T render is bit-identical (544 fingerprints).
+
+### 18.1 Values set here (constants in `twostroke.js`, per-bike overrides in `cal`)
+
+| Value | Set to | Why / source |
+|---|---|---|
+| C1 σ (WOT / light) and ρ | SC 0.15 / 0.35 / 0.3; N 0.05 / 0.12 / 0.3; TR 0.04 / 0.10 / 0.3; LAM 0.03 / 0.08 / 0.7; IGN 0.6° / 1.2° / 0 (CDI / battery × 0.4); TRB 0.08 / 0.20 / 0.2 | [EST, Blair ch. 3–4] COV(IMEP) 3.6 % at the T1 point; `cal.c1 = 0` off |
+| Strouhal St, band-pass Q | 0.2, 0.7 | [LIT] Lighthill / Tam |
+| turbulence C_p, L | 10⁻³ (√k = 0.1·u steady), L = 2·D_h ≥ 10 mm | [EST]; idle bursts with the instantaneous law (TWO-STROKE-DESIGN §8.9) |
+| K_PJ port jet | 0.0075 (`cal.kPJ`) | [CAL] T1 / T2; 0.03 gave 164 D1 sparks / 10 s on the straight-pipe idle |
+| K_SH shock-associated factor | 0.5 (`cal.kSH`) | [EST] |
+| K_PD screen / orifice dipole | 0.08 (`cal.kPD`) | [CAL] T3 idle kurtosis (0.12 gave 26–34) and T1 HF |
+| K_OJ outlet jet | 2.5·10⁻⁸ (`cal.kOJ`) | [CAL]; negligible at Tomos outlet speeds |
+| screen hole d | 7 mm | [EST] |
+| bearing train | λ₀ 2000/s·N/5000, pulse 0.15 ms, k_b 0.09, σ_ln 0.25 (`cal.brgGain`) | [EST, CAL T1 shimmer / HNR]; 400/s σ 0.5 gave idle ticks |
+| gear TE | AM ±20 % (≈ 5 Hz LP), 1/rev runout 15 % | [EST] |
+| fan broadband | 0.8·fanK·(N/5000)^2.75 on a band at 300 + 1500·N/5000 Hz; tone AM ±5 % | [EST] |
+| carb pilot | AFR 12.2 at Δp_idle 15 kPa, ∝ √(Δp_idle/Δp) (`cal.pilotDp`) | [CAL] APN 6 depression probe |
+| wall film | X 0.3, τ 0.3 s·√(ṁ_ref/ṁ_a), 0.1–3 s (`cal.filmX`, `cal.filmTau`) | [EST, Aquino SAE 810494] |
+| environments | street R 0.95 / f_R 8 kHz / ER −10 dB / RT 0.3 s; garage 0.95 / 6 kHz / −8 / 0.6; field 0.6 / 500 Hz / none; anechoic | [EST] |
+| air absorption | 0.0757 dB/m at 8 kHz | [LIT] ISO 9613-1, 20 °C / 60 % RH |
+
+### 18.2 Results (seeds 11 / 23, `score.py`; details REALISM-OVERHAUL §10.2)
+
+| Target | Before → after |
+|---|---|
+| T1 APN 6 5300 / 4th, static side | 3 / 25 → 17 / 25 (pass-by 15 / 25) |
+| T1 A35 5300 (proxy) | 6 / 25 → 18 / 25 |
+| T2 Simson 6950 / 3570 | 3 / 13 → 10 / 13; 8 / 13 → 8 / 13 |
+| T3 idle at the exhaust, APN 6 / A35 | 3 / 5 → 5 / 5; 4–5 / 5 → 4 / 5 |
+| T6 race-kit proxy, Δ 1–2 / 2–4 / 4–8 kHz | +17.9 / +21.2 / +17.3 → +10.6 / +10.1 / +5.9 dB |
+| T11 exhaust swap | ranking among open pipes and CE ratio kept; the stock can +6 dB(A) (C3 orifices + bearings): not met |
+| D1 sparks, full survey | 7434 → 1693 |
+| CPU, browser | +1.3–3 % of the block budget, max 21.3 % (D7 13 500) |
+
+### 18.3 Open
+
+- **T11** vs T1: the stock-can loudness step, and where the riding recording's broadband really comes from (§10.3.1).
+- **Static-listener 0.5–2 kHz** (ground notch) vs the Simson 1 m stand.
+- **Rev-down rates** (APN 6 too slow, D7 too fast), the A35 governor at 5240 in 2nd, and road-load jitter (T10).
+- **Light-load misfire share** in neutral (model 36–60 %).
+
+## 19. Two-stroke realism fixes (realism-fix-1, 2026-12-18)
+
+The model changes are in `research/tomos/sounds/TWO-STROKE-DESIGN.md` §7.3 (logistic misfire, mixing purity), §7.5
+(points bounce), §7.6 (LF variability, compliant driveline), §9.1 (pilot law, slow closed-throttle burn, idle trim,
+accessory drag) and §10 (diffuse bearing path, C4 on the turbulence state, partially coherent ground image). Results:
+`research/tomos/sounds/REALISM-OVERHAUL.md` §11. Work files: `build/sound-realism/realism-fix-1/`. Only `twostroke.js`,
+`bikes.js` (Tomos entries) and `kits-2t.js` changed; the 544 4T fingerprints are bit-identical.
+
+### 19.1 Values set here
+
+| Value | Set to | Why / source |
+|---|---|---|
+| misfire dilution law | logistic, `misfire.xr50` 0.80, `w` 0.11 (APN 6, A35) | [CAL] Simson fs-488695 half-order −11.5 / −18.9 dB at 3570 / 6950 neutral |
+| unburned-charge purity | n_eff = 1 + (n − 1)·complete (`misMix`) | [D] homogeneous mixture after compression / expansion |
+| pilot circuit | Δp₀ 1.5 kPa, Δp_ch 20 kPa (`T2_PILOT_DP0 / DPCH`) | [EST] the old law leaned the idle to AFR 17 at 600 rpm |
+| slow closed-throttle burn | k_lam 2.5 (`cal.burnLam`), ψ = DR·n/1500 | [EST, CAL T8 rev-down] |
+| idle trim settle | shut ≥ 3 s, ω̇ < 10.5 rad/s², 0.6–1.4× idle, ×0.35 in free mode | [D] it wound in during run-downs (stalls) |
+| accessory drag | APN 6 `fan.drag6k` 0.09 + `cal.accDrag6k` 0.06 Nm at 6000 rpm, ∝ N² | [EST] radial blower 27–55 W + churning |
+| idle-air gap | `cal.abyp` 1.7e-6 (APN 6, A35; was 1.2e-6) | [CAL] blip → idle, 0 / 100 stalls |
+| D7 inertia / friction | J 0.0033, fmep0 0.3, fmepA 0.02 | [CAL] T4 rev-down 2107–2209 rpm/s (1490–2480) |
+| points bounce | onset 7000, span 2000 (APN 6, A35 `ign.floatRpm / floatSpan`), Δθ_b 80° (`T2_FLOAT_RET`), p_skip 0.6·x⁴ | [EST, CAL T9] free rev APN 6 8.67–8.87k, A35 9.04–9.25k |
+| bearing structure path | 8 diffuse resonators, η 0.35, energy per log band = block bank's; differenced input | [D] modal overlap at 0.02 modes/Hz |
+| bearing rate | λ̄·(0.35 + 0.65·min(6, |Ḟ|/⟨|Ḟ|⟩)) | [EST] rattle at the load changes |
+| driveline compliance | f_t 8 Hz, ζ 0.25; road wander 2.5 Hz, RMS 0.25 % (`T2_DL_*`) | [EST] T10 jitter |
+| K_OJ outlet jet | 2.5e-8 → 6e-7, on the TKE state u_e (L = 2·D_out) | [EST, CAL] open-pipe HF ≈ the baffle orifices' (T11) |
+| ground image coherence | σ_h 0.15 m (`T2_GND_SIGH`), 3 all-passes per ear 1.7–4.3 ms, g 0.5 | [EST, LIT Salomons partially coherent reflection] |
+
+### 19.2 Open
+
+- T1 low-frequency aperiodicity (shimmer 60–300 Hz, harmonic COV, phase wander, sub-firing share): the values that
+  passed after the core came from the bearing train leaking through the block bank into 60–300 Hz. The riding T1
+  recording's LF noise may be wind on the microphone; a stand recording would settle it.
+- Coherence 100–500 Hz 0.84–0.87 (≤ 0.6): two ears 0.18 m apart in a fully diffuse field already give sinc²(kd) ≈ 0.75
+  averaged over 100–500 Hz; ≤ 0.6 needs a wider microphone spacing than the model's head.
+- A35 free-rev top still skips 27–39 % and its slowsweep / snapshut / rev D1 sparks are 207 / 81 / 40 (evaluate-1 183 /
+  50 / 30). T3 idle period jitter 1.2–2.0 % on 2 of 3 seeds (4–12 %). D7 peak − idle 22.9–23.8 dB (19.6 ± 3).
+
+
+## 20. Two-stroke realism fixes 2 (realism-fix-2, 2026-12-18)
+
+The model changes are in `research/tomos/sounds/TWO-STROKE-DESIGN.md` §7.7 (hand on the grip, slide flutter), §7.8
+(street facade images), §7.9 (a bearing impact law, tried and dropped), §8.7 (afterfire ignition kernel) and the
+"realism-fix-2: listener fixes" paragraph of §10 (phase-aligned coherent ground image, finite-impedance grass ground,
+two-pole air absorption, rear crankcase shade coded but off). Results: `research/tomos/sounds/REALISM-OVERHAUL.md` §12.
+Work files: `build/sound-realism/realism-fix-2/`. Only `twostroke.js` and `bikes.js` (Tomos entries) changed in the model,
+plus two test bounds in `tools/engine-lab-test.mjs`; the 544 4T fingerprints are bit-identical.
+
+### 20.1 Values set here
+
+| Value | Set to | Why / source |
+|---|---|---|
+| afterfire ignition kernel | τ_g 0.07 s, wall fraction 0.55 (`T2_IGK_TAU / WALL`); reset to 1 at each FIRED blow-down | [D] a header pocket is lit by the last fired cycle's gas; with the ignition off it cools toward the wall. Offline kill repro 57 sparks / 70 afterfires → 0 / 0 |
+| hand on the grip | σ 1.5 % of travel, 0.5–5 Hz band, weight 4·t·(1 − t), off at the stops / with the ignition / with `cal.c1 = 0` (`T2_HAND_*`, stream 15) | [EST] wrist hold error 0.5–2° on a ≈ 90° grip; force-hold variability 1–3 % (Vaillancourt & Newell 2000) |
+| slide flutter | AR(1) per revolution, σ 0.6 %, ρ 0.85, not at the stops, not on a CV carb (`T2_SLIDE_*`, stream 16) | [EST] ≈ 0.05 mm of an 8 mm slide lift |
+| street facades | setbacks +5.0 / −5.5 m, R 0.85, setback σ 0.8 m over 3 m ridden, strength over 4 m (`T2_FAC`, `_FAC_SZ / LZ / LR`, stream 17) | [EST] a village street; image source per ear, per-sample delay / gain ramps; still when standing |
+| coherent ground image | two one-poles at 1.554·f_c (−3 dB at f_c), read ahead by their group delay | [D] the single one-pole's 45° lag moved the side listener's first notch 950 → 560–710 Hz |
+| grass ground ('field') | Delany–Bazley σ 200 kPa·s/m², spherical-wave Q via Faddeeva (Weideman N 24), 128-tap FIR per path (`T2_GND_SIGMA`, `T2_GF_*`) | [LIT] Embleton, Piercy & Daigle 1983 (grass 150–300 kPa·s/m²) |
+| air absorption | two one-poles per ear, q = 10^(A₈/20) − 1 | [LIT] ISO 9613-1: 50 m gives ≈ 10 dB at 16 kHz (one pole gave 8, ISO ≈ 12) |
+| rear crankcase shade | coded, `T2_REAR_SHADE` 0 (off) | [D] a 0.65 mix (Maekawa, wheel / mudguard screen) unmasked exhaust pulse-front sparks (D1 subset APN 6 / A35 / D7 23 / 43 / 505 → 35 / 67 / 567) |
+| bearing train | unchanged: amplitude ∝ ω, level 1.0 | an impact law ∝ (F_gas·ω)^⅓ and a 0.7 level were tried; both raised the D1 sparks (impact law: D7 roll 3 → 16 in the same tree; level 0.7: subset APN 6 / A35 / D7 14 / 22 / 406 → 23 / 43 / 505) |
+| A35 accessory drag | `cal.accDrag6k` 0.09 Nm at 6000 rpm (was 0) | [EST, CAL T9] stock free-rev 9.45–9.68k → 8.94–8.96k (7.5–9k) |
+
+### 20.2 Open
+
+- T1 low-frequency aperiodicity at the static side listener: harmonic COV 0.24 (0.3–0.7), phase wander 28.5° (≥ 45),
+  shimmer 7.5 % (10–28), HNR 60–300 +9.4 dB (−2…+8). The pass-by render (T1pb) passes COV, wander, HNR 60–300 and
+  coherence, and its residual 60–300 Hz spectrum (−4.5…−6.8 dB re the periodic part) matches the recording's
+  (−5.1…−11.5), against −13…−20 for the static listener. The T1 recording's LF aperiodicity is pass-by geometry; a static
+  stand recording of an APN 6 would settle the static targets.
+- T1 0.5–2 kHz (tilt 0.5–1k −2.1, 1–2k +0.05 against +3.6…+9.6 / +1.7…+7.7): with the ground notch where the geometry
+  puts it the deficit is the stock can's transmission loss in 0.5–2 kHz, not the listener.
+- Coherence 100–500 Hz 0.84–0.87 (≤ 0.6): 0.18 m ears in a diffuse field give ≈ 0.75 already.
+- HF envelope periodicity envR(T) 0.06 (recordings 0.20 / 0.23), ripple 2.1–2.4 dB (≤ 2), T2 3570 shimmer 28 % (≤ 25) and
+  HNR 1–3 kHz −19.4 (−16.8…−8.8).
+- T5 at 50 m: 2 / 8 (0.2–1 kHz now −7.7 / −5.7, still 6–10 dB over the recording; 8–16 kHz −7.9 against −29.9).
+- T6 race kit 1–2 kHz +21.8 (+5.3 ± 8). T11 exhaust steps stay compressed (APN 6 nobaffle +3.5, chamber +2.7, straight
+  +6.9; pre-core +7.7 / +10.3 / +18.1). T3 idle period jitter 2.0 / 1.25 % (4–12). D7 peak − idle 23.5–23.8 dB (19.6 ± 3).
+
+## 21. Final adversarial review of the realism series (realism-review, 2026-12-18)
+
+Scope: §17–§20 (artifact-fixes, realism-core, realism-fix-1, realism-fix-2). Nothing in the builder reports was taken on
+trust: every number below was re-measured. Work files are in `build/sound-realism/realism-review/` (scripts/, logs/,
+live/, fp/, sv/, stall/, model/{before,now,nowkit}, listen/, shots/).
+
+- **"Before"** is the task-start tree `artifact-fixes/base`, the tree the user heard when he reported the pops.
+- **Machine load:** load average 2.9–24 during the runs. Other workflows were running CAD, ride-sim and playtest.
+  Each run logged its load (`*.load`).
+
+### 21.1 Changes made in this review
+
+| Change | Where | Why |
+|---|---|---|
+| Cylinder kits reset the idle screw: `cal.abyp × V_d'/V_d` | `src/audio/physical/kits-2t.js`; TWO-STROKE-DESIGN §9.1 "realism-review" | APN 6 + Airsal 74 died after the kick in 25 / 32 cold and 26 / 32 warm runs (pre-realism tree 11 / 17 of 32). The overbore 42 / Airsal 65 / Alukit 70 / Parmakit 70 died 1–2 / 32 times. One Engine Lab kit capture stalled live. After: 0 / 320 offline (`stall/kitstall-fix.txt`), 0 stalls in 15 live kit captures. The T6 race-kit score moved by ≤ 0.4 dB (8 / 25 before and after). Stock engines do not change. |
+| fs-787922 (klankbeeld) conditions + credit line | `RECORDINGS.json`, `_scripts/build_recordings.py`, `public/sound-refs/refs.json`, `tools/sound-compare-refs.py`, RECORDINGS.md §1 | The Freesound page (checked 2026-12-18) asks for credit to klankbeeld + freesound.org, no stock use and no re-upload of the raw file, the same as dibko's fs-699628. `conditions` was null. |
+| Licence names link to the CC deeds | `tools/sound-compare.js` | CC BY asks for a link to the licence. |
+| Sound Compare test asserts the klankbeeld credit and the on-page attribution | `tools/sound-compare-test.mjs` | Guards both fixes. |
+
+The licences of all 7 shipped recordings were re-checked at the source pages: 4 CC BY 4.0 Freesound, 3 CC BY 4.0
+Wikimedia Commons (WWS / Technical Museum of Slovenia), 1 CC0 (fs-140384). Shipped excerpts: 8 cards, 9.5–15 s, about
+1 MB, no metadata tags. No other audio is in the production build.
+
+### 21.2 Proven
+
+- **Byte identity (float SHA-1 vs the task-start tree):**
+  - 312 single-cylinder + 232 Engine Lab renders (every exhaust × idle / rev / decel / start, high quality);
+  - 272 sweep / roll renders of all 11 four-stroke bikes;
+  - 168 low / verylow renders of the F 900 XR and FZ6.
+
+  That is 984 / 984 identical with 0 NaN. The `model.js` / `multicyl.js` A2 box-read change never triggers on a
+  four-stroke, so no exception list is needed.
+- **Determinism:**
+  - the 43 scoring jobs reproduce `realism-fix-2/data/score_fin2.json` (808 / 808 rows identical);
+  - the full offline survey (286 renders) reproduces `fin2` exactly: D1 sparks APN 6 14 (5 unattributed), A35 35 (9),
+    D7 294 (6); D3 steps 0; read jumps > 1 sample 0.
+- **Live AudioWorklet captures (Engine Lab page, real-time):** 64 captures, 1683 s in all. They cover every Tomos exhaust
+  (7 + 11 + 4), bike switching, 28 kit captures, 13 before and 15 after the kit fix (APN 6S, overbore 42, Airsal 74, A35 25 / 40 km/h, Airsal 65,
+  Alukit 70, Parmakit 70), and all 11 four-stroke bikes on the full program. Results: clip 0, NaN 0, digital silences 0.
+- **Live sparks on the Tomos (post-chain):**
+  - APN 6: 0 in all 7 exhausts;
+  - A35: 5 (chamber-open blips, no-baffle and straight ramp);
+  - D7: 10 (chamber, Homoet 6P-open).
+
+  Every one fell inside 0.55 s of an afterfire or misfire event (`scripts/attrib.mjs`, engine stats posted at 2 Hz), so
+  the attribution is loose. Shape: one 5 ms window at 4–7× its neighbours, about 5 kHz ringing over 0.3 ms
+  (`scripts/spk.py`). That is an isolated shock-fronted blow-down, not a one-sample click. Rate: 0.02 / s on the A35,
+  against 0.07 / s phase-free sparks in the old-Tomos recording.
+- **Kill switch:** the kill-switch pops of evaluate-2 are gone. All live kill phases had 0 sparks.
+- **Four-stroke live sparks:**
+  - 49 of 129 four-stroke sparks are not attributed. 48 of them are the SM 610's closed-throttle crackle trains (every
+    second cycle during the rev-down from 8400).
+  - That output is float-identical to the task start. It is the bike's designed overrun crackle, not a regression, and it
+    was left alone (byte-identity rule).
+  - A listener may still find it "gamey".
+- **Tests:**
+  - `engine-lab-test --only=T2,ART,RC`: 53 ok, 0 fail. The live WOT-hold spark that failed once in evaluate-2 was 0
+    this time; it is intermittent.
+  - `--only=B`: 47 ok.
+  - `audio-test --no-wav`: all passed.
+  - `sound-compare-test`: all ok, including the new attribution checks.
+  - `vite build`: OK (`realism-review/vite-dist`).
+- **CPU A/B:** offline AudioWorklet render time / audio time, one Chrome session, now vs the task-start tree interleaved,
+  minimum of 6 runs, load 2.9–3.4:
+
+  | Case | now (%) | start (%) |
+  |---|---|---|
+  | D7 Homoet 6P 13 500 | 22.1 | 16.5 |
+  | D7 chamber 12 000 | 22.0 | 15.7 |
+  | A35 chamber 7000 | 20.9 | 13.8 |
+  | APN 6 chamber 8500 | 20.8 | 14.0 |
+  | FZ6 control | 19.4 | 19.3 |
+
+  - The worst single run was 24.7 %.
+  - A 5-rep run at load 4.3–4.8 (`logs/cpuab.log`) gave APN 6 stock 15.9 vs 10.0, A35 stock 16.8 vs 10.9, and a D7
+    Homoet 6P worst run of 25.3 %.
+  - The cap is met, but the D7 has under 3 % headroom on a loaded machine. The realism series costs +5–8 % of the block
+    budget on every Tomos.
+- **Engine checks:** stalls 0 / 120 (`realism-fix-1` stallq set); kit stalls 0 / 320 after the fix.
+- **Sound Compare page:** boots with 8 cards. The A/B player and the live worklet (18.9 % mean at load 4.9) record 0 NaN,
+  0 clipping and 0 steps. Blind trial and export work. Screenshot: `realism-review/shots/compare-open.png`.
+
+### 21.3 Targets against the recordings (§4.1 / §4.3; medians of seeds 11 / 23 / 37; `logs/med_now.txt`)
+
+- **Overall:** before → now, 86 → 294 of 570 median rows pass.
+- **T1 APN 6 side, 5300 rpm, against the old Tomos: 15 / 25.**
+
+  | Metric | before | now | target | real |
+  |---|---|---|---|---|
+  | harmonic COV | 0.02 | 0.24 | 0.3–0.7 | 0.50–0.61 |
+  | phase wander | 1.4° | 28.5° | ≥ 45° | 79–109° |
+  | shimmer 60–300 Hz | 0.2 % | 7.5 % | 10–28 % | — |
+  | HNR 60–300 Hz | +36 dB | +9.4 dB | −2…+8 dB | — |
+  | sub-firing share | −57 dB | −34.5 dB | −32…−20 dB | — |
+  | tilt 0.5–1 kHz | — | −2.1 dB | +3.6…+9.6 dB | — |
+  | tilt 1–2 kHz | — | +0.05 dB | +1.7…+7.7 dB | — |
+
+  The same static render with the `anechoic` / `field` environment gives COV 0.20 / 0.15 and wander 16° / 12°. So
+  about half of the remaining irregularity at the side listener comes from the street facades (§7.8), not from the
+  engine. The pass-by render (T1pb) passes COV / wander / HNR.
+- **Independent HF statistics** (`logs/np.txt`, the evaluate-2 method):
+
+  | Render | HF kurtosis | HF crest | Comment |
+  |---|---|---|---|
+  | APN 6 static side, now | 3.4 | 5.6 dB | |
+  | old-Tomos recording | 7.5 | 12.2 dB | |
+  | Simson 6950 stand, now | 3.4 | 7.0 dB | real 3.4 / 6.9: a match |
+  | APN 6 30 s idle, before | 22 | 18.3 dB | 27.6 clicks/s |
+  | APN 6 30 s idle, now | 5.1 | 9.0 dB | 0 clicks/s |
+
+  Comment on the static render: the hiss is still steady Gaussian noise. It does not breathe with each firing.
+- **Other targets:**
+  - T2 (Simson stand): 6950 rpm 10 / 13, 3570 rpm 7 / 13.
+  - T3 idle: 3 / 5 on each bike (period jitter 2.0 / 1.25 %, target 4–12 %).
+  - T5 (A35 at 50 m): 2 / 8. It is 6–10 dB too bright in 0.2–1 kHz.
+  - T6 race kit: 8 / 25 (+22 dB at 1–2 kHz against the Derbi proxy).
+- **T11, exhaust swaps** (dB(A) re stock, follow 6250 WOT, rear):
+
+  | Pipe | dB(A) re stock |
+  |---|---|
+  | APN 6 no baffle | +3.5 |
+  | APN 6 15 SLC | −2.0 |
+  | APN 6 chamber | +2.7 |
+  | APN 6 straight | +6.9 |
+  | A35 no baffle | +0.7 |
+  | A35 SiTo | −2.5 |
+  | A35 straight | +6.4 |
+
+  The order is physical. The steps are too small: a real straight pipe is 15–20 dB over the stock can. With the
+  mechanical bank off (`scripts/t11mech.mjs`), the stock APN 6 drops 3.4 dB, and the straight pipe is still only
+  +9.4 dB over stock. Both causes add up:
+  - the mechanical and intake noise is too loud relative to a silenced exhaust (2.6–3.2 dB of the stock level);
+  - the stock can attenuates too little.
+
+### 21.4 Still synthetic, and what would fix it
+
+1. **Static listener.** The firing-to-firing variation and the HF "puff" texture are too weak at a static listener. The
+   APN 6 / A35 on the stand or at the side still sounds like a clean machine. The model needs physical slow variation,
+   and HF noise whose envelope follows each blow-down instead of a steady band. This must not come from listener
+   geometry.
+2. **Silencer and mechanical noise.** The stock silencer's transmission loss is too low, and the mechanical / intake
+   noise is too high, so the exhaust swaps are compressed.
+3. **Body.** The 0.5–2 kHz body at the side listener is 4–8 dB short of the old-Tomos recording.
+4. **Distance and race kit.** T5 at 50 m is too bright, and so is T6, the race kit.
+5. **APN 6S idle.** The APN 6S cylinder idles at 790–1300 rpm against the 1700 target. It stalled once live, on a cold
+   first kick.
+
+Every Tomos target is a proxy: an old Tomos of unknown model in a pass-by, a Simson, a Gilera, a Derbi, or the WWS
+racers. The best next step is **one phone recording of a real APN 6**:
+
+- 30 s warm idle at 1 m from the outlet;
+- three blips;
+- a steady ~5000 rpm on the stand;
+- a ride-by at 30–40 km/h at 3–5 m.
+
+Record WAV, with noise suppression off. That would turn T1–T3 from proxies into real targets.
+

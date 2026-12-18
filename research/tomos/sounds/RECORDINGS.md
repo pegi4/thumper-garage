@@ -11,6 +11,26 @@ Compiled 2026-12-17 by the task `tomos-2stroke-sound`. The machine-readable list
 - **Untrusted data:** all files live under `raw/` (and `../*/sounds/raw` or `raw/<family>/` for files fetched by the family tasks). Nothing in them is executed. They are only decoded by `ffmpeg` inside `_scripts/analyse_2t.py`, which runs with `python3 -I` from outside the download directory.
 - **What may ship in the app.** Shipping applies only to rows whose licence is CC0, CC BY or PD. CC BY needs an attribution line in the app credits, and `RECORDINGS.json → attribution` holds the exact string. The simulator is physical, so recordings are normally only *targets* (measured spectra and rpm traces), not shipped audio.
 - **Extra condition on fs-699628 ("Old Tomos", dibko).** The page asks for credit to dibko and freesound.org, and asks that the raw file not be redistributed as stock material. Use it inside the app only, or as a measurement target.
+- **The same extra condition on fs-787922 ("moped tomos automatic passing", klankbeeld).** Found by the realism-review on 2026-12-18: the Freesound page asks for credit to klankbeeld and freesound.org, no use in (royalty-free) stock material, and no re-upload of the raw file. It was missing from `RECORDINGS.json` (`conditions` was null). It now has the same treatment as fs-699628: the condition is in `RECORDINGS.json`, and the Sound Compare card and credits list show the credit line. The other klankbeeld uploads in the list (fs-660112, fs-705810, fs-622408, fs-867005 and others) probably carry the same text. Check their pages before shipping any of them.
+
+### 1.1 Excerpts shipped in the Sound Compare page (2026-12-18)
+
+`tools/sound-compare-refs.py` cuts these excerpts from the files above, re-encodes them as Opus-in-Ogg (96 kbit/s stereo, 64 kbit/s mono, 30 ms fades), and ships them as `public/sound-refs/<id>.ogg` (≈ 1 MB in total). Each card in `tools/sound-compare.html` shows the attribution line from `RECORDINGS.json`, and the page lists every credit with its source link. The rpm traces in `public/sound-refs/refs.json` are DERIVED: 60 × f0 × rpmScale, from a harmonic sieve plus Viterbi path at a 50 ms hop. They were not verified by listening or with a tachometer.
+
+| card | recording | licence | excerpt | rpm p10/p50/p90 (derived) | closest model |
+|---|---|---|---|---|---|
+| old-tomos | fs-699628 | CC BY 4.0 + extra condition | 4–17 s | 5240/5317/5433 | APN 6 stock, side 3.5 m |
+| wws-d7 | wws-tomos-d7 | CC BY 4.0 | 14–29 s | 5647/6962/9705 | D7 chamber |
+| wws-d3 | wws-tomos-colibri-special-d3 | CC BY 4.0 | 3.5–15.5 s | 4220/4875/5552 | APN 6 + APN 6S cylinder + SHA 16 + generated chamber (no D-3 engine) |
+| wws-d9 | wws-tomos-d9 | CC BY 4.0 | 27–40 s | 6368/8024/10481 | D7 chamber (no D-9 engine) |
+| automatic | fs-787922 | CC BY 4.0 + extra condition | 42–54 s | 5317/5394/5592 (×2: read as 4-stroking; Doppler −5 % ≈ 30 km/h) | A35 stock, light throttle |
+| simson-7000 | fs-488695 | CC BY 4.0 | 14–27 s | 6887/6987/7089 | APN 6 stock |
+| simson-3600 | fs-488695 | CC BY 4.0 | 37–51 s | 3472/3679/3898 | APN 6 stock |
+| gilera-12k | fs-140384 | CC0 | 43.5–53 s | 11429/12464/12737 | A35 + Parmakit 70 + PHBG 17.5 + Homoet P4, ISO 0.5 m listener |
+
+fs-787922 (klankbeeld) has the same treatment: "Recording by klankbeeld on freesound.org (freesound.org/s/787922/), CC BY 4.0. Excerpt for in-app comparison only; not for redistribution as stock audio." Every licence name on the page links to its Creative Commons deed, as CC BY asks.
+
+fs-699628 (dibko): the card and the credits list say "Recording by dibko on freesound.org (freesound.org/s/699628/), CC BY 4.0. Excerpt for in-app comparison only; not for redistribution as stock audio." Only a 13 s re-encoded excerpt ships, and only inside the page. The raw file is not redistributed.
 
 ## 2. How the numbers were derived (and how far to trust them)
 
