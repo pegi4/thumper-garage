@@ -1,0 +1,827 @@
+{
+ "item": "a_206a_transmission__r36",
+ "joint": "a_206a_transmission__r37",
+ "links": 110,
+ "pitchMm": 15.875,
+ "rollerDiaMm": 10.16,
+ "innerWidthMm": 7.94,
+ "chainLineZMm": -80.0,
+ "slackSpecMm": 37.5,
+ "frontSprocket": {
+  "node": "engine_sprocket_l",
+  "centreMm": [
+   637.4,
+   400.0,
+   -80.0
+  ],
+  "pitchRadiusMm": 38.177,
+  "teeth": 15
+ },
+ "rearSprocket": {
+  "node": "sprocket_rear",
+  "centreMm": [
+   0.0,
+   323.9,
+   -80.0
+  ],
+  "pitchRadiusMm": 106.215,
+  "followsNode": "rig_rear_wheel"
+ },
+ "guides": [
+  {
+   "node": "chain_rollers_1",
+   "c": [
+    579.0,
+    460.9
+   ],
+   "r": 17.5,
+   "run": "upper",
+   "pitchLineGapMm": 6.0,
+   "plateEdgeGapMm": -1.5
+  },
+  {
+   "node": "chain_rollers_2",
+   "c": [
+    579.0,
+    323.8
+   ],
+   "r": 17.5,
+   "run": "lower",
+   "pitchLineGapMm": 7.3,
+   "plateEdgeGapMm": -0.2
+  },
+  {
+   "node": "chain_buffer",
+   "kind": "buffer",
+   "on": "rig_swingarm"
+  },
+  {
+   "node": "chain_case",
+   "kind": "case",
+   "on": "rig_swingarm"
+  },
+  {
+   "node": "chain_guide",
+   "kind": "guide",
+   "on": "rig_swingarm"
+  }
+ ],
+ "rest": {
+  "tautLengthMm": 1744.72,
+  "chainLengthMm": 1746.25,
+  "lowerRunSagMm": 18.5,
+  "lowerRollerLifts": true,
+  "centreDistanceMm": 641.9,
+  "wrapFrontDeg": 169.3,
+  "wrapRearDeg": 192.4,
+  "upperRun": [
+   [
+    636.92,
+    438.17
+   ],
+   [
+    -1.34,
+    430.11
+   ]
+  ],
+  "lowerRun": [
+   [
+    24.05,
+    220.44
+   ],
+   [
+    573.34,
+    348.15
+   ],
+   [
+    574.07,
+    348.31
+   ],
+   [
+    644.93,
+    362.57
+   ]
+  ],
+  "pathLengthMm": 1746.23,
+  "pins": [
+   [
+    636.92,
+    438.17
+   ],
+   [
+    621.04,
+    437.97
+   ],
+   [
+    605.17,
+    437.77
+   ],
+   [
+    589.3,
+    437.57
+   ],
+   [
+    573.42,
+    437.37
+   ],
+   [
+    557.55,
+    437.17
+   ],
+   [
+    541.68,
+    436.97
+   ],
+   [
+    525.8,
+    436.77
+   ],
+   [
+    509.93,
+    436.57
+   ],
+   [
+    494.05,
+    436.37
+   ],
+   [
+    478.18,
+    436.17
+   ],
+   [
+    462.31,
+    435.97
+   ],
+   [
+    446.43,
+    435.77
+   ],
+   [
+    430.56,
+    435.57
+   ],
+   [
+    414.69,
+    435.37
+   ],
+   [
+    398.81,
+    435.16
+   ],
+   [
+    382.94,
+    434.96
+   ],
+   [
+    367.06,
+    434.76
+   ],
+   [
+    351.19,
+    434.56
+   ],
+   [
+    335.32,
+    434.36
+   ],
+   [
+    319.44,
+    434.16
+   ],
+   [
+    303.57,
+    433.96
+   ],
+   [
+    287.7,
+    433.76
+   ],
+   [
+    271.82,
+    433.56
+   ],
+   [
+    255.95,
+    433.36
+   ],
+   [
+    240.07,
+    433.16
+   ],
+   [
+    224.2,
+    432.96
+   ],
+   [
+    208.33,
+    432.76
+   ],
+   [
+    192.45,
+    432.56
+   ],
+   [
+    176.58,
+    432.36
+   ],
+   [
+    160.71,
+    432.15
+   ],
+   [
+    144.83,
+    431.95
+   ],
+   [
+    128.96,
+    431.75
+   ],
+   [
+    113.08,
+    431.55
+   ],
+   [
+    97.21,
+    431.35
+   ],
+   [
+    81.34,
+    431.15
+   ],
+   [
+    65.46,
+    430.95
+   ],
+   [
+    49.59,
+    430.75
+   ],
+   [
+    33.72,
+    430.55
+   ],
+   [
+    17.84,
+    430.35
+   ],
+   [
+    1.97,
+    430.15
+   ],
+   [
+    -13.87,
+    429.2
+   ],
+   [
+    -29.39,
+    425.96
+   ],
+   [
+    -44.26,
+    420.45
+   ],
+   [
+    -58.14,
+    412.78
+   ],
+   [
+    -70.73,
+    403.13
+   ],
+   [
+    -81.74,
+    391.72
+   ],
+   [
+    -90.93,
+    378.78
+   ],
+   [
+    -98.08,
+    364.63
+   ],
+   [
+    -103.06,
+    349.57
+   ],
+   [
+    -105.73,
+    333.94
+   ],
+   [
+    -106.05,
+    318.08
+   ],
+   [
+    -104.01,
+    302.36
+   ],
+   [
+    -99.63,
+    287.11
+   ],
+   [
+    -93.04,
+    272.68
+   ],
+   [
+    -84.38,
+    259.4
+   ],
+   [
+    -73.83,
+    247.56
+   ],
+   [
+    -61.64,
+    237.41
+   ],
+   [
+    -48.08,
+    229.19
+   ],
+   [
+    -33.44,
+    223.1
+   ],
+   [
+    -18.05,
+    219.24
+   ],
+   [
+    -2.27,
+    217.71
+   ],
+   [
+    13.57,
+    218.57
+   ],
+   [
+    29.25,
+    220.96
+   ],
+   [
+    45.04,
+    222.61
+   ],
+   [
+    60.81,
+    224.38
+   ],
+   [
+    76.58,
+    226.27
+   ],
+   [
+    92.32,
+    228.27
+   ],
+   [
+    108.05,
+    230.4
+   ],
+   [
+    123.77,
+    232.65
+   ],
+   [
+    139.47,
+    235.01
+   ],
+   [
+    155.15,
+    237.5
+   ],
+   [
+    170.81,
+    240.1
+   ],
+   [
+    186.45,
+    242.81
+   ],
+   [
+    202.07,
+    245.65
+   ],
+   [
+    217.67,
+    248.59
+   ],
+   [
+    233.24,
+    251.66
+   ],
+   [
+    248.8,
+    254.83
+   ],
+   [
+    264.33,
+    258.12
+   ],
+   [
+    279.83,
+    261.53
+   ],
+   [
+    295.32,
+    265.04
+   ],
+   [
+    310.77,
+    268.67
+   ],
+   [
+    326.2,
+    272.4
+   ],
+   [
+    341.6,
+    276.25
+   ],
+   [
+    356.98,
+    280.21
+   ],
+   [
+    372.32,
+    284.27
+   ],
+   [
+    387.64,
+    288.44
+   ],
+   [
+    402.93,
+    292.72
+   ],
+   [
+    418.18,
+    297.1
+   ],
+   [
+    433.41,
+    301.59
+   ],
+   [
+    448.61,
+    306.18
+   ],
+   [
+    463.77,
+    310.88
+   ],
+   [
+    478.91,
+    315.68
+   ],
+   [
+    494.01,
+    320.58
+   ],
+   [
+    509.07,
+    325.58
+   ],
+   [
+    524.11,
+    330.67
+   ],
+   [
+    539.11,
+    335.87
+   ],
+   [
+    554.07,
+    341.17
+   ],
+   [
+    569.0,
+    346.56
+   ],
+   [
+    584.37,
+    350.38
+   ],
+   [
+    599.93,
+    353.52
+   ],
+   [
+    615.5,
+    356.65
+   ],
+   [
+    631.06,
+    359.78
+   ],
+   [
+    646.61,
+    362.95
+   ],
+   [
+    660.79,
+    369.84
+   ],
+   [
+    670.98,
+    381.86
+   ],
+   [
+    675.45,
+    396.97
+   ],
+   [
+    673.43,
+    412.6
+   ],
+   [
+    665.27,
+    426.08
+   ],
+   [
+    652.35,
+    435.11
+   ]
+  ]
+ },
+ "note": "rest pose (swingarm at the export's static position); the runtime re-solves the loop for the current rear-axle position (taut upper run, sag on the lower run so the loop stays links x pitch)",
+ "bike": "dr650se",
+ "generatedBy": "tools/asset-pipeline/cad/dr650se/drivetrain.py",
+ "units": "mm, app frame",
+ "prov": {
+  "countershaft": {
+   "unit": "m",
+   "tag": "estimated",
+   "tol": 0.025,
+   "verified": false,
+   "formula": "x = sqrt(C^2 - (y - R_rear)^2)",
+   "v": [
+    0.6374,
+    0.4,
+    -0.08
+   ],
+   "src": {
+    "doc": "derived",
+    "ids": [
+     "dim:drivetrain.chain.links",
+     "dim:drivetrain.chain.pitch",
+     "dim:drivetrain.front_sprocket.teeth",
+     "dim:drivetrain.rear_sprocket.teeth",
+     "dim:drivetrain.chain.slack",
+     "dim:geometry.chain.centre_distance.derived",
+     "dim:geometry.swingarm.pivot_x.estimated"
+    ],
+    "note": "front-sprocket (Suzuki \"drive shaft\") centre. y estimated 0.400 (sheet E, typical ~0.04-0.05 below the pivot; with the 2026-12-16 pivot (0.541, 0.452) it sits ~0.10 ahead of / 0.05 below it); x from the derived centre distance; z = chain line (estimated). Not visible on the RH photos (chain on the left)"
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/chassis.json"
+  },
+  "teeth": {
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "verified": true,
+   "partNo": "27511-31D00",
+   "v": 15.0,
+   "src": {
+    "doc": "PC-M1",
+    "page": "409",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 parts catalogue FIG.206A ref 32 SPROCKET,ENGINE (NT:15), PDF p.409",
+    "ids": [
+     "dim:drivetrain.front_sprocket.teeth"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "pitch": {
+   "unit": "mm",
+   "tag": "derived",
+   "verified": true,
+   "formula": "525 = 5/8 in pitch",
+   "v": 15.875,
+   "src": {
+    "doc": "derived",
+    "note": "ISO/ANSI 525 standard pitch = 0.625 in",
+    "ids": [
+     "dim:drivetrain.chain.pitch"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "roller": {
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "verified": false,
+   "v": 10.16,
+   "src": {
+    "doc": "AFT-DID",
+    "url": "https://fortnine.ca/en/did-525-standard-roller-chain",
+    "note": "D.I.D 525 standard chain listing; V9/V11 O-ring chains share roller size (assumption)",
+    "ids": [
+     "dim:drivetrain.chain.roller_dia"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "thk": {
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "verified": true,
+   "v": 10.0,
+   "src": {
+    "doc": "AFT-JT",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1448",
+    "note": "JT diagram side view \"10.0 mm\"",
+    "ids": [
+     "dim:drivetrain.front_sprocket.thickness"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "spline_major": {
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "verified": true,
+   "v": 25.0,
+   "src": {
+    "doc": "AFT-JT",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1448",
+    "note": "JT diagram JTF1448.png (raw/jtsprockets/JTF1448_diagram.png); fits DR650SE 96-26",
+    "ids": [
+     "dim:drivetrain.front_sprocket.spline_major_dia"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "spline_minor": {
+   "unit": "mm",
+   "tag": "aftermarket-spec",
+   "verified": true,
+   "v": 21.0,
+   "src": {
+    "doc": "AFT-JT",
+    "url": "https://www.jtsprockets.com/catalogue/part/JTF1448",
+    "note": "JT diagram",
+    "ids": [
+     "dim:drivetrain.front_sprocket.spline_minor_dia"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "inner_width": {
+   "unit": "mm",
+   "tag": "derived",
+   "verified": true,
+   "formula": "525 = 5/16 in",
+   "v": 7.94,
+   "src": {
+    "doc": "derived",
+    "note": "ANSI 525 standard inner width 0.3125 in",
+    "ids": [
+     "dim:drivetrain.chain.inner_width"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "geom": {
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "verified": false,
+   "v": {
+    "plate": {
+     "od": 46.0,
+     "t": 3.0
+    },
+    "damper": {
+     "od": 66.0,
+     "id": 54.0,
+     "t": 7.0
+    },
+    "bolt_pcd": 38.0,
+    "bolts": 3,
+    "hub_od": 40.0
+   },
+   "src": {
+    "doc": "SUZ-PC-M1-E24 FIG.206A",
+    "note": "PLATE,ENGINE SPROCKET 27512-44B00 (ref 33) and DAMPER 27517-37400 (ref 34, rubber ring) on the outboard face of SPROCKET,ENGINE 15T (ref 32), 3 x BOLT 6x13 (ref 35, qty 3) through the plate into the sprocket (206A drawing: plate + ring drawn as one pulley-like disc with the bolt). Root dia of the 15T = 76.35 - 10.16 = 66.2 -> damper OD 66 (E). Damper ID 46 -> 54 (dr-m2-assemble 2026-12-17): on the outboard face the ring sits around the plate (OD 46) and the 3 bolt heads at PCD 38 (modelled flange head reaches r ~26 -> FR3 1.0 mm at ID 50); ID 54 (r 27) clears them by ~1 mm (E). The ring was built on the inboard face, where it collided with the drive-shaft oil-seal retainer bolt of the internals package (FR3 on the assembled bike)"
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/_geom_drive_intake_exhaust.json"
+  },
+  "chain_line": {
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "verified": false,
+   "v": -80.0,
+   "src": {
+    "doc": "derived",
+    "ids": []
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "links": {
+   "unit": "links",
+   "tag": "oem-manual",
+   "verified": true,
+   "partNo": "27600-32C90-110",
+   "v": 110.0,
+   "src": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31 / 11-6",
+    "ids": [
+     "dim:drivetrain.chain.links"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "chain_type": {
+   "unit": "text",
+   "tag": "oem-manual",
+   "verified": true,
+   "v": "DID 525V11 (2020 US); 525V9/V8 earlier (O-ring)",
+   "src": {
+    "doc": "SM",
+    "note": "Suzuki DR650S owner's manual (2020 US); local copy raw/manua-ls-dr650s-2020-owners (manua.ls manual archive); spec page: D.I.D.525V11, 110 links",
+    "ids": [
+     "dim:drivetrain.chain.type_2020"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "slack": {
+   "unit": "mm",
+   "tag": "oem-manual",
+   "verified": true,
+   "min": 30.0,
+   "max": 45.0,
+   "v": 37.5,
+   "src": {
+    "doc": "SM",
+    "page": "7-31",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "Suzuki DR650SE Service Manual (1996 base, with 97-00/01/02-08/09 supplements); local text copy raw/enduroteam-sm-96-09/SuzukiDr650se96-09ShopManual.pdf (forum/club upload), same content scanned in archive.org all-manuals PDF; page 7-31",
+    "ids": [
+     "dim:drivetrain.chain.slack"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "rear_teeth": {
+   "unit": "teeth",
+   "tag": "oem-manual",
+   "verified": true,
+   "partNo": "64511-32E00",
+   "appliesTo": "E-03/28/33 (USA, Canada, California); 41T other markets 1996-2008",
+   "v": 42.0,
+   "src": {
+    "doc": "PC-M1",
+    "page": "444",
+    "url": "https://archive.org/details/suzuki-dr-650-s-se-all-manuals",
+    "note": "DR650SEM1 parts catalogue FIG.550A ref 12 SPROCKET,REAR (NT:42), PDF p.444",
+    "ids": [
+     "dim:drivetrain.rear_sprocket.teeth"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "rear_pitch_dia": {
+   "unit": "mm",
+   "tag": "derived",
+   "verified": true,
+   "formula": "p / sin(180/42)",
+   "v": 212.43,
+   "src": {
+    "doc": "derived",
+    "note": "N=42, p=15.875 mm",
+    "ids": [
+     "dim:drivetrain.rear_sprocket.pitch_diameter"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  },
+  "cs_to_axle": {
+   "unit": "mm",
+   "tag": "derived",
+   "tol": 5.0,
+   "verified": true,
+   "note": "= chassis drive.countershaft_to_axle (mid slack)",
+   "v": 642.0,
+   "src": {
+    "doc": "derived",
+    "ids": [
+     "dim:drivetrain.chain.links",
+     "dim:drivetrain.chain.pitch",
+     "dim:drivetrain.front_sprocket.teeth",
+     "dim:drivetrain.rear_sprocket.teeth",
+     "dim:drivetrain.chain.slack",
+     "dim:geometry.chain.centre_distance.derived"
+    ]
+   },
+   "_file": "tools/asset-pipeline/params/dr650se/drivetrain.json"
+  }
+ }
+}
