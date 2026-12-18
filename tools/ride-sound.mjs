@@ -140,7 +140,7 @@ function recordRun(S, bike, kind) {
     else if (phase === 'wot') {
       keys.add('KeyW');
       const limiterHold = kind === 'run' && p.gear === 1;
-      if (engine.limiter || rpm > red + 50) log.limiterS += DT;
+      if ((engine.limiterActive ?? engine.limiter) || rpm > red + 50) log.limiterS += DT;
       const want = limiterHold ? log.limiterS > 0.5 : rpm > red - 250;
       const top = kind === 'run' ? 4 : 3;
       if (want && p.gear < top && t - lastShift > 0.3 && !(p._shiftT > 0)) { gearUp(); lastShift = t; }

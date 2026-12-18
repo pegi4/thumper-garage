@@ -76,6 +76,10 @@ const CSS = `
 .thg-hud .cp svg{width:30px;height:30px;transition:transform .08s linear}
 .thg-hud .cp .cd{font-variant-numeric:tabular-nums;color:#fff}
 .thg-hud .cp .cl{color:#9aa6b2;font-weight:600}
+.thg-hud .cp.wb{border-color:rgba(127,227,255,.55)}
+.thg-hud .cp.wb .cl{color:#7fe3ff}
+.thg-hud .cp.wb svg path{fill:#7fe3ff}
+.thg-hud .cp.wb svg circle{fill:rgba(127,227,255,.16);stroke:rgba(127,227,255,.75)}
 .thg-hud .count{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);font:900 150px/1 "Inter","Segoe UI",system-ui,sans-serif;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.6);opacity:0}
 .thg-hud .count.cpop{animation:thgCount .9s cubic-bezier(.15,1.4,.4,1) forwards}
 .thg-hud .count.go{color:#3dff7a}
@@ -527,6 +531,16 @@ export class RideHud {
       g.strokeStyle = G.next.finish ? '#ffffff' : '#ff8a3d'; g.lineWidth = 2;
       g.beginPath(); g.arc(x, y, pulse + 2, 0, Math.PI * 2); g.stroke();
     }
+    // way back to the trail (dashed)
+    if (s.wayBack) {
+      const [x0, y0] = m.toPx(phys.pos.x, phys.pos.z), [x1, y1] = m.toPx(s.wayBack.x, s.wayBack.z);
+      g.save();
+      g.setLineDash([3, 3]); g.lineDashOffset = -performance.now() / 60;
+      g.strokeStyle = '#7fe3ff'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+      g.restore();
+      g.fillStyle = '#7fe3ff'; g.beginPath(); g.arc(x1, y1, 3, 0, Math.PI * 2); g.fill();
+    }
     // ghost
     if (s.ghostPos) {
       const [x, y] = m.toPx(s.ghostPos.x, s.ghostPos.z);
@@ -676,11 +690,21 @@ export class RideHud {
         this.gDelta.className = `delta on ${d <= 0 ? 'good' : 'bad'}`;
       }
     } else this.gDelta.classList.remove('on');
-    // checkpoint arrow
+    // checkpoint arrow (off the trail for a while: points the way back to it instead)
     const nx = G.next;
-    const showCp = !!nx && G.phase !== 'countdown';
+    const wb = s.wayBack;
+    const showCp = (!!nx || !!wb) && G.phase !== 'countdown';
     this.cp.classList.toggle('off', !showCp);
-    if (showCp) {
+    this.cp.classList.toggle('wb', !!wb);
+    if (showCp && wb) {
+      const p = s.phys.pos;
+      const dx = wb.x - p.x, dz = wb.z - p.z;
+      const f = s.camFwd || { x: Math.cos(s.phys.yaw || 0), z: -Math.sin(s.phys.yaw || 0) };
+      const rel = Math.atan2(dx * -f.z + dz * f.x, dx * f.x + dz * f.z);
+      this.cpArrow.firstChild.style.transform = `rotate(${rel}rad)`;
+      this.cpLabel.textContent = 'BACK TO TRAIL';
+      this.cpDist.textContent = this.units === 'mph' ? `${Math.round(wb.dist * 1.09361)} yd` : `${Math.round(wb.dist)} m`;
+    } else if (showCp) {
       const p = s.phys.pos;
       // angle of the gate relative to where the camera looks (screen up), + = to the right
       const dx = nx.position.x - p.x, dz = nx.position.z - p.z;

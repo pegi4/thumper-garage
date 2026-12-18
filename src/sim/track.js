@@ -763,11 +763,13 @@ export class Track {
     // the loop
     const t = this.trail;
     const tq = t.nearest(x, z, this._q);
+    let wTrail = 0;
     if (tq) {
       const ad = Math.abs(tq.d), s = tq.s;
       const hw = t.at(this.hw, s);
       const sh = t.at(this.shoulder, s);
       const w = 1 - smoothstep(hw, hw + sh, ad);
+      wTrail = w;
       if (w > 0) {
         const hc = t.at(this.trailH, s);
         const feat = t.at(this.feat, s);
@@ -791,17 +793,29 @@ export class Track {
     if (cq && cq.s > 0.5 && cq.s < this.creek.length - 0.5) {
       const ad = Math.abs(cq.d);
       const bankW = this.creekHW + 4.5;
-      if (ad < bankW) {
-        const lvl = this.creek.at(this.creekLevel, cq.s);
-        const u = ad / bankW;
+      const lvl = this.creek.at(this.creekLevel, cq.s);
+      // where the valley side stands higher than the channel rim (lvl + 0.9 m), the bank is laid back
+      // out to 2.2 m per metre of excess (≤ 8 m more; ≤ ~30–40°) instead of ending in a vertical wall
+      // at bankW — a 2–5 m cliff the bike's wheels and belly hit like a spring (launched it 60 m up)
+      const ex = h - (lvl + 0.9);
+      const W = bankW + clamp(2.2 * ex, 0, 8);
+      if (ad < W) {
+        const u = Math.min(1, ad / bankW);
         const bed = lvl - this.creekDepth + (this.creekDepth + 0.9) * smoothstep(0.25, 1, u) ** 1.4;
         // smooth-min with the existing ground (k = 0.4 m)
         const k = 0.4;
         const hh = clamp(0.5 + 0.5 * (bed - h) / k, 0, 1);
         const sm = lerp(bed, h, hh) - k * hh * (1 - hh);
+        let c = Math.min(h, sm);
+        // the laid-back bank (not on the loop's own cut: the ford approaches stay as graded)
+        if (ex > 0 && W > bankW) {
+          const old = ad < bankW ? c : h;
+          const laid = lerp(c, h, smoothstep(bankW * 0.75, W, ad));
+          c = lerp(laid, old, wTrail);
+        } else if (ad >= bankW) c = h;
         // the creek ends in a pond: fade the channel at the ends
         const endW = smoothstep(0, 12, cq.s) * smoothstep(0, 6, this.creek.length - cq.s);
-        h = lerp(h, Math.min(h, sm), endW);
+        h = lerp(h, c, endW);
       }
     }
     return h;

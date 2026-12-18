@@ -2567,11 +2567,25 @@ export function valve(o = {}) {
  * coils = total turns incl. ¾ closed (dead) turn at each end.
  */
 export function springGeometry({ coils = 8, radius = 0.03, wire = 0.008, length = 0.15, closedEnds = true, segPerCoil = 24, radial = 8 } = {}) {
+  const C = springCentreline({ coils, radius, wire, closedEnds, segPerCoil }, springPitch({ coils, wire, closedEnds }, length));
+  const pts = [];
+  for (let i = 0; i < C.length; i += 3) pts.push(V3(C[i], C[i + 1], C[i + 2]));
+  return sweepGeometry(circlePoints(wire / 2, sg(radial, 5)), pts, { creaseAngle: 180, up: [0, 1, 0] });
+}
+
+/** Active-coil pitch of springGeometry for a given free length (coil-bound clamp included). */
+function springPitch({ coils = 8, wire = 0.008, closedEnds = true }, length) {
+  const e = closedEnds ? 0.75 : 0, pe = wire * 1.04;
+  const na = Math.max(0.5, coils - 2 * e);
+  return Math.max(wire * 1.02, (length - wire - 2 * e * pe) / na);
+}
+
+/** Helix centreline of springGeometry at active pitch pa → Float32Array [x,y,z, …] (steps + 1 points). */
+function springCentreline({ coils = 8, radius = 0.03, wire = 0.008, closedEnds = true, segPerCoil = 24 }, pa, out = null) {
   const n = coils, e = closedEnds ? 0.75 : 0, pe = wire * 1.04;
   const na = Math.max(0.5, n - 2 * e);
-  const pa = Math.max(wire * 1.02, (length - wire - 2 * e * pe) / na);
   const steps = Math.max(8, Math.round(n * sg(segPerCoil, 8)));
-  const pts = [];
+  const C = out || new Float64Array((steps + 1) * 3);
   for (let i = 0; i <= steps; i++) {
     const t = (i / steps) * n;
     let y;
@@ -2579,9 +2593,30 @@ export function springGeometry({ coils = 8, radius = 0.03, wire = 0.008, length 
     else if (t <= n - e) y = wire / 2 + e * pe + (t - e) * pa;
     else y = wire / 2 + e * pe + na * pa + (t - (n - e)) * pe;
     const a = t * TAU;
-    pts.push(V3(radius * Math.cos(a), y, -radius * Math.sin(a)));
+    C[i * 3] = radius * Math.cos(a); C[i * 3 + 1] = y; C[i * 3 + 2] = -radius * Math.sin(a);
   }
-  return sweepGeometry(circlePoints(wire / 2, sg(radial, 5)), pts, { creaseAngle: 180, up: [0, 1, 0] });
+  return C;
+}
+
+/**
+ * Per-row frame of a sampled helix (tangent from the neighbours, as pathFrames does; N = horizontal radial
+ * direction made orthogonal to T; B = T × N) → F[i*9 .. i*9+8] = T, N, B.
+ */
+function helixFrames(C, F) {
+  const n = C.length / 3;
+  for (let i = 0; i < n; i++) {
+    const a = Math.max(0, i - 1) * 3, b = Math.min(n - 1, i + 1) * 3, k = i * 3, f = i * 9;
+    let tx = C[b] - C[a], ty = C[b + 1] - C[a + 1], tz = C[b + 2] - C[a + 2];
+    let l = Math.hypot(tx, ty, tz) || 1; tx /= l; ty /= l; tz /= l;
+    let nx = C[k], nz = C[k + 2], ny = 0;
+    l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l;
+    const d = nx * tx + nz * tz;
+    nx -= d * tx; ny -= d * ty; nz -= d * tz;
+    l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+    F[f] = tx; F[f + 1] = ty; F[f + 2] = tz; F[f + 3] = nx; F[f + 4] = ny; F[f + 5] = nz;
+    F[f + 6] = ty * nz - tz * ny; F[f + 7] = tz * nx - tx * nz; F[f + 8] = tx * ny - ty * nx;
+  }
+  return F;
 }
 
 /**
@@ -2593,18 +2628,78 @@ export function spring(o = {}) {
   const params = { coils: 8, radius: 0.03, wire: 0.008, length: 0.15, ...p };
   const m = mesh(springGeometry(params), material, o.name ?? 'spring');
   m.userData.length = params.length;
-  m.setLength = (l) => {
-    const ng = springGeometry({ ...params, length: l });
-    const pa = m.geometry.attributes.position, na = m.geometry.attributes.normal;
-    if (pa.count === ng.attributes.position.count) {
-      pa.array.set(ng.attributes.position.array); na.array.set(ng.attributes.normal.array);
-      pa.needsUpdate = true; na.needsUpdate = true;
-      m.geometry.computeBoundingSphere();
-      ng.dispose();
-    } else { m.geometry.dispose(); m.geometry = ng; }
-    m.userData.length = l;
-    return m;
-  };
+  // setLength runs every frame for valve springs and shocks (ride, rev animation). Rebuilding the swept
+  // helix on every call cost ~0.3 ms per spring (2.7 ms per frame on the XR650R / XT600 / DR650SE). Instead
+  // each vertex is stored once in its row's helix frame (T, N, B) and re-placed on the new centreline:
+  // the same surface as a rebuild (the rebuild's rotation-minimising frames only slide the vertices
+  // round the circular wire section), no allocation, a few µs per call.
+  const geo = m.geometry, P = geo.attributes.position.array, Nn = geo.attributes.normal.array;
+  const pa0 = springPitch(params, params.length);
+  const C = springCentreline(params, pa0), rows = C.length / 3;
+  const nv = sg(params.radial ?? 8, 5), nVert = P.length / 3;
+  if (nVert === rows * nv + 2 * nv) {
+    const F = helixFrames(C, new Float64Array(rows * 9));
+    const kP = new Float32Array(nVert * 3), kN = new Float32Array(nVert * 3);
+    const rowOf = (v) => (v < rows * nv ? Math.floor(v / nv) : v < rows * nv + nv ? 0 : rows - 1);
+    for (let v = 0; v < nVert; v++) {
+      const r = rowOf(v), f = r * 9, k = v * 3, c = r * 3;
+      const dx = P[k] - C[c], dy = P[k + 1] - C[c + 1], dz = P[k + 2] - C[c + 2];
+      for (let j = 0; j < 3; j++) {
+        const fx = F[f + j * 3], fy = F[f + j * 3 + 1], fz = F[f + j * 3 + 2];
+        kP[k + j] = dx * fx + dy * fy + dz * fz;
+        kN[k + j] = Nn[k] * fx + Nn[k + 1] * fy + Nn[k + 2] * fz;
+      }
+    }
+    // per call only the centreline y changes (x, z and the horizontal radial direction are fixed per row)
+    const C1 = Float64Array.from(C), F1 = new Float64Array(F.length);
+    const sphere = geo.boundingSphere || (geo.computeBoundingSphere(), geo.boundingSphere);
+    const rOut = params.radius + params.wire / 2;
+    const e = params.closedEnds === false ? 0 : 0.75, pe = params.wire * 1.04, nC = params.coils;
+    const naC = Math.max(0.5, nC - 2 * e), y0 = params.wire / 2;
+    const rowV = (r, v0, v1) => {
+      const f = r * 9, c = r * 3;
+      const cx = C1[c], cy = C1[c + 1], cz = C1[c + 2];
+      const tx = F1[f], ty = F1[f + 1], tz = F1[f + 2], nx = F1[f + 3], ny = F1[f + 4], nz = F1[f + 5], bx = F1[f + 6], by = F1[f + 7], bz = F1[f + 8];
+      for (let k = v0 * 3; k < v1 * 3; k += 3) {
+        const a = kP[k], b = kP[k + 1], d = kP[k + 2], na = kN[k], nb = kN[k + 1], nd = kN[k + 2];
+        P[k] = cx + a * tx + b * nx + d * bx; P[k + 1] = cy + a * ty + b * ny + d * by; P[k + 2] = cz + a * tz + b * nz + d * bz;
+        Nn[k] = na * tx + nb * nx + nd * bx; Nn[k + 1] = na * ty + nb * ny + nd * by; Nn[k + 2] = na * tz + nb * nz + nd * bz;
+      }
+    };
+    let lastPa = pa0;
+    m.setLength = (l) => {
+      m.userData.length = l;
+      const pa = springPitch(params, l);
+      if (Math.abs(pa - lastPa) < 1e-7) return m;
+      lastPa = pa;
+      for (let i = 0; i < rows; i++) {
+        const t = (i / (rows - 1)) * nC;
+        C1[i * 3 + 1] = t < e ? y0 + t * pe : t <= nC - e ? y0 + e * pe + (t - e) * pa : y0 + e * pe + naC * pa + (t - (nC - e)) * pe;
+      }
+      helixFrames(C1, F1);
+      for (let r = 0; r < rows; r++) rowV(r, r * nv, r * nv + nv);
+      rowV(0, rows * nv, rows * nv + nv);
+      rowV(rows - 1, rows * nv + nv, nVert);
+      geo.attributes.position.needsUpdate = true; geo.attributes.normal.needsUpdate = true;
+      const top = C1[C1.length - 2] + params.wire / 2;
+      sphere.center.set(0, top / 2, 0); sphere.radius = Math.hypot(top / 2 + params.wire, rOut);
+      geo.boundingBox = null;
+      return m;
+    };
+  } else {
+    m.setLength = (l) => {
+      const ng = springGeometry({ ...params, length: l });
+      const pa = geo.attributes.position, nr = geo.attributes.normal;
+      if (m.geometry === geo && pa.count === ng.attributes.position.count) {
+        pa.array.set(ng.attributes.position.array); nr.array.set(ng.attributes.normal.array);
+        pa.needsUpdate = true; nr.needsUpdate = true;
+        geo.computeBoundingSphere();
+        ng.dispose();
+      } else { m.geometry.dispose(); m.geometry = ng; }
+      m.userData.length = l;
+      return m;
+    };
+  }
   return m;
 }
 

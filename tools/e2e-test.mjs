@@ -492,6 +492,25 @@ try {
       const y1 = await E(() => ({ ex: window.__app.sound.inner?.exhaustId, hud: document.querySelector('#ride-hud')?.innerText.match(/Exhaust\s*\n?\s*([^\n]+)/)?.[1] || '' }));
       await page.keyboard.press('KeyY'); await sleep(150);
       check(`${label}: Y swaps the exhaust while riding (HUD shows it)`, y1.ex && y1.ex !== y0 && y1.hud && y1.hud !== '—', `${y0} → ${y1.ex}; HUD "${y1.hud}"`);
+      // way-back cue: dropped 18 m off the trail, after ~2.5 s the checkpoint chip points back to it
+      const wb0 = await E(() => {
+        const r = window.__ride, T = r.world.getTrack(), p = r.phys, t = T.trail;
+        const q = t.nearest(p.pos.x, p.pos.z, {}) || { s: t.nearestGlobal(p.pos.x, p.pos.z).s };
+        const P = t.sample(q.s), x = P.x + Math.sin(P.heading) * 18, z = P.z + Math.cos(P.heading) * 18;
+        r._wbHome = { x: P.x, z: P.z, heading: P.heading };
+        p.respawn({ position: { x, y: r.world.height(x, z), z }, heading: P.heading }, { speed: 0 });
+        return { x, z };
+      });
+      await sleep(3600);
+      const wb = await E(() => {
+        const h = window.__ride.hud, cp = h?.cp;
+        return { on: !!cp && !cp.classList.contains('off') && cp.classList.contains('wb'), label: h?.cpLabel?.textContent || '', dist: h?.cpDist?.textContent || '', offT: +(window.__ride.trailAssist?.offT || 0).toFixed(1) };
+      });
+      check(`${label}: off the trail → HUD points the way back`, wb.on && /BACK TO TRAIL/.test(wb.label) && /\d+\s*(m|yd)/.test(wb.dist), `${JSON.stringify(wb)} at ${wb0.x.toFixed(0)},${wb0.z.toFixed(0)}`);
+      await E(() => { const r = window.__ride, h = r._wbHome; r.phys.respawn({ position: { x: h.x, y: r.world.height(h.x, h.z), z: h.z }, heading: h.heading }, { speed: 0 }); });
+      await sleep(1200);
+      const wb2 = await E(() => window.__ride.hud?.cp?.classList.contains('wb'));
+      check(`${label}: back on the trail → way-back cue gone`, !wb2, `wb ${wb2}`);
     }
     const hud = await E(() => document.querySelector('#ride-hud')?.innerText || '');
     const kmh = Math.round(await E(() => window.__ride.phys.speed * 3.6));

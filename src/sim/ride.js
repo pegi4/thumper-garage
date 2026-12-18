@@ -36,6 +36,7 @@ import { LapRecorder, GhostBike, loadGhost, saveGhost } from './replay.js';
 import { RideUI } from './ride-ui.js';
 import { Respawner } from './respawn.js';
 import { RideHaptics } from './feel-haptics.js';
+import { TrailAssist } from './trail-assist.js';
 
 const { RideCamera } = CAMERA;
 const CAM_LABELS = CAMERA.CAM_LABELS || {};
@@ -202,6 +203,9 @@ export class RideMode {
     // game + respawn
     this.game = new Game({ track: this.track, bikeId: model.id, specs: this.specs, storage: this.storage, onRespawn: (pose, reason) => this._placeBike(pose, reason) });
     this.game.settings = this.settings;
+    // Easy trail assist (helps a rider who steers INTO the bend / back toward the trail; trail-assist.js)
+    // + the off-trail clock and rejoin point for the HUD's way-back cue
+    this.trailAssist = new TrailAssist(this.world.getTrack?.() || null);
     this.respawner = new Respawner({
       phys: this.phys, world: this.world, track: this.track, bounds: this.game.bounds,
       poseProvider: (pos, reason, yaw) => this.game.respawnPose(pos, reason, yaw),
@@ -382,6 +386,7 @@ export class RideMode {
     try { p.takeEvents?.(); } catch (err) { /* */ }
     this._physQ.length = 0;
     this.respawner?.reset();
+    this.trailAssist?.reset();
     this.effects?.skids?.break?.(0); this.effects?.skids?.break?.(1);
     this._shake = 0;
     this.timeScale = 1;
@@ -669,10 +674,15 @@ export class RideMode {
       this._stallT = (this._stallT || 0) + dt;
       if (this._stallT > 0.9) { this._stalled = false; if (p.gear !== 0 && !p.autoClutch) p.setGear(0); this.engine.start(); }
     }
+    // trail guide for the arcade controller (Easy only; null in the air / reversing / far off / autopilot)
+    // no loop-bound assist on the Hill Climb side path (it leaves the loop at ~85°)
+    const climbSide = this.game?.mode === 'climb' && this.game.track?.climbInfo?.().side;
+    if (this._autopilot || g.holding || !this.trailAssist || climbSide) p.input.guide = null;
+    else this.trailAssist.update(dt, p, this.input?.device);
     // detect firing events across all physics sub-steps of this frame
-    const c0 = this.engine.crankAngle;
+    const f0 = this.engine.fires;
     p.step(dt);
-    this._fired = Math.floor(this.engine.crankAngle / (4 * Math.PI)) !== Math.floor(c0 / (4 * Math.PI)) && this.engine.running;
+    this._fired = this.engine.fires !== f0 && this.engine.running; // a combustion (not a limiter-cut cycle) this frame
     // respawn detection (active once the game hands it over: game.externalRespawn)
     const rs = this.respawner;
     if (rs) {
@@ -735,7 +745,7 @@ export class RideMode {
     if (!e.running || p.crashed || p.gear === 0 || (p._shiftT || 0) > 0 || p.reversing) { this._asLim = 0; this._asLug = 0; return; }
     const gears = p.tr?.gears || 5;
     const lug = LUG_RPM[this.model?.id] || 1800;
-    const onLim = (e.limiter || e.rpm > (e.redlineRpm || 7000) + 100) && p.input.throttle > 0.5 && p.grounded && p.gear < gears;
+    const onLim = (e.limiterActive || e.rpm > (e.redlineRpm || 7000) + 100) && p.input.throttle > 0.5 && p.grounded && p.gear < gears;
     this._asLim = onLim ? (this._asLim || 0) + dt : 0;
     // lugging = what the GEARBOX asks at this wheel speed (the auto clutch slipping can hold the engine
     // itself well above it — crawling up a slope in 5th must still be caught)
@@ -904,16 +914,30 @@ export class RideMode {
       this.ui.update(dt, {
         phys: p, speed: p.speed, rpm: e.rpm, gear: p.gear, trip: this.trip, time: this.time,
         surface: p.surface, throttle: p.input.throttle, frontBrake: p.input.frontBrake, rearBrake: p.input.rearBrake,
-        clutch: Math.max(p.input.clutch, 1 - (p.engagement ?? 1)), autoClutch: p.autoClutch, limiter: e.limiter,
+        clutch: Math.max(p.input.clutch, 1 - (p.engagement ?? 1)), autoClutch: p.autoClutch, limiter: e.limiterActive ?? e.limiter,
         headlight: this.effects.headlightOn, running: e.running, starting: e.starting, stalled: e.stalled,
         crashed: p.crashed, crashReason: p.crashReason, autopilot: this._autopilot, cam: this.cam.mode,
         lastAir: p.lastAirTime, lastJump: p.lastJumpDist, kick: e.startKind === 'kick',
-        game: G.hud(p.pos), ghostPos, camFwd: { x: _d.x / len, z: _d.z / len },
+        game: G.hud(p.pos), ghostPos, camFwd: { x: _d.x / len, z: _d.z / len }, wayBack: this._wayBack(p),
         gears: p.tr?.gears || 5, autoShift: this.gearbox === 'auto', gearbox: this.gearbox,
         exhaust: this._exhaustName(),
         device: this.input.device, assist: this.settings.assist, reversing: !!p.reversing, hints: null,
       });
     }
+  }
+
+  /**
+   * "Way back" cue (all assist levels): after 2.5 s off the ridden width the HUD points at the trail
+   * (arrow + distance in the checkpoint chip, dashed line on the minimap), gone the moment the bike is
+   * back on the ridden width; hidden in the stunt park, the hill climb's side line, while crashed / on
+   * autopilot, and in Free Ride after 60 s off (exploring the valley on purpose; timed modes keep it).
+   */
+  _wayBack(p) {
+    const ta = this.trailAssist, G = this.game;
+    if (!ta || p.crashed || this._autopilot || ta.onT > 0 || !(ta.offT > 2.5)) return null;
+    if (G?.mode === 'free' && ta.offT > 60) return null;
+    if (G?.mode === 'stunt' || (G?.mode === 'climb' && G.track?.climbInfo?.().side)) return null;
+    return ta.wayBack(p.pos);
   }
 
   /**
@@ -962,7 +986,7 @@ export class RideMode {
     try {
       const f = (this._hf ||= {});
       f.paused = paused || !!this.menu?.open; f.running = e.running; f.rpm = e.rpm; f.idleRpm = e.idleRpm; f.redline = e.redlineRpm;
-      f.throttle = p.input.throttle; f.limiter = e.limiter; f.fired = this._fired; f.wheelspin = p.wheelspin ?? 0;
+      f.throttle = p.input.throttle; f.limiter = e.limiterActive ?? e.limiter; f.fired = this._fired; f.wheelspin = p.wheelspin ?? 0;
       f.rough = this._rough || 0; f.airborne = !p.grounded;
       h.update(dt, f);
     } catch (err) { /* optional */ }

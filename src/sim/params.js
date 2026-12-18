@@ -13,6 +13,32 @@ const FALLBACK = {
 };
 const GENERIC = { cc: 644, hp: 44, hpRpm: 6000, nm: 54, nmRpm: 5000, idle: 1300, red: 7000, lim: 7500, starter: 'electric', mass: 160, flywheel: 0.046, ratios: [2.45, 1.67, 1.27, 1.0, 0.83], primary: 2.3, final: [15, 46], top: 155 };
 
+/**
+ * Rev limiter of each bike's ignition (EngineSim._limiterDecide). All five are carburetted singles whose
+ * only limiter is the CDI: it times the pickup pulses (one per crank revolution) and suppresses the
+ * spark when the last revolution was too short. Fuel keeps flowing, so a cut cycle is a motoring cycle
+ * (no blowdown) followed by a normal one: a steady, near-regular "buzz" whose fire:cut ratio is set by how
+ * much spare torque the engine has at the limit (in gear at the XR650R's top speed ≈ fire 4–5, cut 1; free
+ * revving in neutral ≈ fire 1, cut 2–3, the classic bounce). The decision is per pulse, deterministic —
+ * no random misfires.
+ *   margin  cut threshold = limiter − margin (the published "limiter" is where the rpm tops out; the
+ *           comparator trips a little lower because a fired cycle still adds rpm after its spark)
+ *   hyst    rpm below the threshold before sparks resume (analogue Honda / Yamaha units ≈ 0: a plain
+ *           period comparator; digital units add a small band)
+ *   soft    digital CDIs (DR650SE, NX650): from threshold − soft up to the threshold they already skip
+ *           1 spark in N, N tightening from nMax to 2 as the rpm climbs, then cut every spark at and
+ *           above the threshold — the limiter "comes on" over ~150 rpm instead of hitting a wall.
+ * Engineering estimates: the service manuals give the limiter rpm (specs.js), not the cut strategy.
+ */
+const CDI = {
+  xr650r: { kind: 'analog AC-CDI', margin: 200, hyst: 0, soft: 0, nMax: 0 },
+  xr650l: { kind: 'analog DC-CDI', margin: 160, hyst: 0, soft: 0, nMax: 0 },
+  xt600: { kind: 'analog CDI (magneto)', margin: 140, hyst: 0, soft: 0, nMax: 0 },
+  dr650se: { kind: 'digital CDI', margin: 120, hyst: 30, soft: 150, nMax: 5 },
+  nx650: { kind: 'digital CDI', margin: 110, hyst: 30, soft: 150, nMax: 5 },
+};
+const CDI_GENERIC = { kind: 'CDI', margin: 100, hyst: 0, soft: 0, nMax: 0 };
+
 const num = (v, d) => (typeof v === 'number' && isFinite(v) && v > 0 ? v : d);
 
 /** Build a smooth full-throttle torque curve from peak torque & peak power when none is given. */
@@ -67,6 +93,7 @@ export function engineParams(specs) {
     inertia,
     stallRpm: Math.min(800, idle * 0.6),
     bore: num(e.bore_mm, 100), stroke: num(e.stroke_mm, 82),
+    cdi: { ...(CDI[id] || CDI_GENERIC), ...(e.cdi && typeof e.cdi === 'object' ? e.cdi : {}) },
   };
 }
 

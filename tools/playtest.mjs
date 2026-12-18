@@ -152,9 +152,15 @@ function installPage() {
       keys.KeyW = v < vT ? 1 : 0; // keep the rear wheel turning for the landing; no brakes in the air
     }
     // steering: hold the key until the (ramped) input reaches what we want, then let it settle
+    // (a too-big input is let go — the filter returns toward 0 — never countered with the other key:
+    //  the keyboard filter's tap kick (±0.45 at once) made that an A/D chatter averaging ~0 steer,
+    //  which once rode the bike straight away from the trail for minutes)
     const err = want - inS.lean;
     const band = 0.07;
+    const same = Math.sign(want) === Math.sign(inS.lean) || Math.abs(inS.lean) < 0.05;
     if (Math.abs(want) < 0.04 && Math.abs(inS.lean) < 0.1) { /* straight: hands off */ }
+    else if (Math.abs(alpha) > 0.5 && v > 1.5) keys[alpha > 0 ? 'KeyA' : 'KeyD'] = 1; // far off the line: hold the turn
+    else if (same && Math.abs(inS.lean) > Math.abs(want) + band) { /* let go */ }
     else if (err > band) keys.KeyD = 1;
     else if (err < -band) keys.KeyA = 1;
     else if (Math.abs(want) > 0.9) keys[want > 0 ? 'KeyD' : 'KeyA'] = 1;
@@ -205,12 +211,19 @@ async function session(page) {
     await page.keyboard.press('F8'); // autopilot (P is pause since r3)
     const r = await E(async () => {
       const r = window.__pt.r, R = window.__app.viewer.renderer;
-      r.update = Object.getPrototypeOf(r).update;
-      let n = 0, worst = 0, last = performance.now(), calls = 0, tris = 0;
+      const pu = Object.getPrototypeOf(r).update, v = window.__app.viewer, vr = v.render;
+      // where the worst frame went: ride.update / render time and JS heap of each frame
+      let cu = 0, cr = 0;
+      r.update = function (dt) { const a = performance.now(); try { return pu.call(this, dt); } finally { cu = performance.now() - a; } };
+      v.render = function (...x) { const a = performance.now(); try { return vr.apply(this, x); } finally { cr = performance.now() - a; } };
+      const heap = () => performance.memory?.usedJSHeapSize || 0;
+      const progSet = () => new Set((R.info.programs || []).map((q) => q.cacheKey));
+      let n = 0, worst = 0, last = performance.now(), calls = 0, tris = 0, wInfo = null, h0 = heap(), progs = R.info.programs?.length || 0, pset = progSet();
       const t0 = last;
-      await new Promise((res) => { const f = () => { const now = performance.now(); worst = Math.max(worst, now - last); last = now; n++; calls = Math.max(calls, R.info.render.calls); tris = Math.max(tris, R.info.render.triangles); if (now - t0 < 3000) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+      await new Promise((res) => { const f = () => { const now = performance.now(); const h = heap(); if (now - last > worst) { worst = now - last; wInfo = { frame: n, atMs: Math.round(now - t0), updateMs: +cu.toFixed(1), renderMs: +cr.toFixed(1), heapDeltaMB: +((h - h0) / 1e6).toFixed(1), programs: (R.info.programs?.length || 0) - progs, newPrograms: (R.info.programs || []).filter((q) => !pset.has(q.cacheKey)).map((q) => `${q.name}:${String(q.cacheKey).slice(0, 160)}`) }; } h0 = h; if ((R.info.programs?.length || 0) !== progs) pset = progSet(); progs = R.info.programs?.length || 0; cu = 0; cr = 0; last = now; n++; calls = Math.max(calls, R.info.render.calls); tris = Math.max(tris, R.info.render.triangles); if (now - t0 < 3000) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
       r.update = () => {};
-      return { fps: +(n / ((performance.now() - t0) / 1000)).toFixed(1), worstMs: +worst.toFixed(1), calls, tris };
+      v.render = vr;
+      return { fps: +(n / ((performance.now() - t0) / 1000)).toFixed(1), worstMs: +worst.toFixed(1), worst: wInfo, calls, tris };
     });
     await page.keyboard.press('F8'); // autopilot (P is pause since r3)
     await fast(true);
@@ -259,10 +272,13 @@ async function rideBike(id, idx) {
     await page.goto(`${base}?bike=${id}`, { waitUntil: 'load', timeout: 60000 });
     await page.waitForFunction('window.__ready === true', { timeout: 90000 });
     if (idx === 0) await E(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('thg.ride')) localStorage.removeItem(k); localStorage.setItem('thg.ride.settings', JSON.stringify({})); });
-    await S.fast(true);
     await page.mouse.click(700, 120); // first gesture (audio unlock)
     await page.click('#modes button[data-mode=ride]');
     await page.waitForFunction('window.__app.rideActive === true && !!window.__ride', { timeout: 90000 });
+    // stub the renderer only AFTER the ride's warm-up frame really rendered: a stubbed warm-up leaves the shadow
+    // depth programs + buffer uploads to the first real frame (the 133–240 ms "worst frame" of the fps probe)
+    await page.waitForFunction('window.__ride.precompileMs != null', { timeout: 90000 }).catch(() => {});
+    await S.fast(true);
     await E(installPage);
     await sleep(300);
     // ── entry menu ──
@@ -466,7 +482,7 @@ try {
 console.log('\n── summary ──');
 console.log('bike      lap(s) s          crashes respawns R  vmax km/h  lean L/R   jumps  medal   ms/frame  real-time fps (GPU, autopilot 3 s)');
 for (const b of summary) {
-  console.log(`${b.id.padEnd(9)} ${(b.lap || []).map((x) => x.toFixed(2)).join(' / ').padEnd(18)} ${String(b.crashes ?? '?').padEnd(7)} ${String(b.respawns ?? '?').padEnd(8)} ${String(b.forced ?? '?').padEnd(2)} ${(b.vmax ?? 0).toFixed(0).padEnd(10)} ${(b.leanL ?? 0).toFixed(0)}/${(b.leanR ?? 0).toFixed(0)}`.padEnd(88) + ` ${String(b.air ?? '?').padEnd(6)} ${(b.medal || '').padEnd(7)} ${(b.msPerFrame ?? 0).toFixed(2).padEnd(9)} ${b.fps ? `${b.fps.fps} fps, worst frame ${b.fps.worstMs} ms, ${b.fps.calls} draw calls, ${(b.fps.tris / 1e6).toFixed(1)} M tris` : '-'}`);
+  console.log(`${b.id.padEnd(9)} ${(b.lap || []).map((x) => x.toFixed(2)).join(' / ').padEnd(18)} ${String(b.crashes ?? '?').padEnd(7)} ${String(b.respawns ?? '?').padEnd(8)} ${String(b.forced ?? '?').padEnd(2)} ${(b.vmax ?? 0).toFixed(0).padEnd(10)} ${(b.leanL ?? 0).toFixed(0)}/${(b.leanR ?? 0).toFixed(0)}`.padEnd(88) + ` ${String(b.air ?? '?').padEnd(6)} ${(b.medal || '').padEnd(7)} ${(b.msPerFrame ?? 0).toFixed(2).padEnd(9)} ${b.fps ? `${b.fps.fps} fps, worst frame ${b.fps.worstMs} ms${b.fps.worst ? ` (#${b.fps.worst.frame} @${b.fps.worst.atMs} ms: update ${b.fps.worst.updateMs}, render ${b.fps.worst.renderMs}, heap ${b.fps.worst.heapDeltaMB} MB, +${b.fps.worst.programs} programs)` : ''}, ${b.fps.calls} draw calls, ${(b.fps.tris / 1e6).toFixed(1)} M tris` : '-'}`);
 }
 fs.writeFileSync(path.join(opt.out, 'summary.json'), JSON.stringify(summary, null, 2));
 console.log(`\n${results.length - failed}/${results.length} checks passed`);

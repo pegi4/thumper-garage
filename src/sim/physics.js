@@ -115,6 +115,11 @@ export const ASSISTS = {
   arcade: {
     controller: 'arcade', tauR: 0.07, kA: 1.0, rCap: 1.05, slideMax: 22 * DEG, slideRecover: 2.5,
     compress: true, envelope: 1, stepPush: 1.2, stepRise: 0.25, crestStick: 0.8, slipAround: 1.6, sideBias: 0.6, squareSwipe: true, engineBrakeShare: 0.6, engineBrakeMax: 0.45, linked: true, reverse: true, reverseMax: 1.6,
+    // trail assist (trail-assist.js + bike/arcade.js): tops a turn the rider makes TOWARD the trail line
+    // up by ≤ taCap·rMax, holds ≤ taGrip more grip paid in speed (taScrub). Keys only: a stick already
+    // steers proportionally and pad riders were inside every target without it — with it (taPad 1 / 0.4)
+    // their off-track rejoin got 0.1–0.15 s slower in the browser harness, so taPad = 0
+    trailAssist: 1, taCap: 0.6, taGrip: 0.25, taScrub: 1, taPad: 0,
     propCrashVn: Infinity, bobbleVn: 7, softCrashVn: Infinity, washHold: Infinity,
     autoClutch: true, autoBalance: true,
     latGrip: 1.25,          // knobblies dig in: lateral μ multiplier
@@ -621,6 +626,7 @@ export class BikePhysics {
     // ── props: 2D shape solver (slide along, crash only on the normal speed) ──
     this._props(dt);
     this._slipAround(null, dt);
+    this._unpin(dt);
     if (this.crashed) return;
 
     // ── bookkeeping ──
@@ -791,6 +797,59 @@ export class BikePhysics {
     const k = Math.min(1, (into - 0.2) / 0.4) * this._slipSide;
     this.yaw += 2.0 * k * dt;
     this.pos.x += fz * 0.8 * k * dt; this.pos.z += -fx * 0.8 * k * dt;
+  }
+
+  /**
+   * Easy / Normal last resort against a pin (PLAN A-P5: never < 1 m/s for > 0.5 s with the throttle
+   * open next to a prop): wedged between two trunks, a trunk and a rock, or nose-first in a row of
+   * them, the slip-around turn alone can't get out (the other prop blocks it). After 0.05 s pinned the
+   * bike looks for the nearest free direction (the body capsule moved 0.6 m that way overlaps no hard
+   * prop; steer side first, then the side the nose already points to, the way back last) and paddles
+   * toward it (2.5 m/s) while the nose turns toward it (≤ 2.5 rad/s; backwards = no turn).
+   * Stress test (tools/ride-sim.mjs --scenarios wedge, 3 bikes × 60 gaps of 0.15–0.75 m between trunks /
+   * rocks, throttle held, keys and pad): pins > 0.5 s 16 → 0, longest 1.38 → 0.48 s.
+   */
+  _unpin(dt) {
+    const sa = this.P.slipAround || 0;
+    const c = this.contact;
+    const fx = Math.cos(this.yaw), fz = -Math.sin(this.yaw);
+    const fwd = fx * this.vel.x + fz * this.vel.z;
+    const pinned = sa > 0 && (this.P.unpin ?? 1) > 0 && !this.crashed && !this.reversing && c && !c.soft && this.time - c.t < 0.3 && (this.input.throttle || 0) > 0.3 && Math.abs(fwd) < 1.0;
+    this._pinT = pinned ? (this._pinT || 0) + dt : Math.max(0, (this._pinT || 0) - dt * 2);
+    if (this._pinT < (this.P.unpinAfter ?? 0.05)) { if (this._pinT === 0) this._unDir = null; return; }
+    this._unAge = (this._unAge || 0) + dt;
+    if (!this._unDir || this._unAge > 0.35) { this._unDir = this._freeDir(); this._unAge = 0; }
+    const e = this._unDir;
+    if (!e) return;
+    // a real velocity toward the gap (camera, sound and the speed readout see the bike move), held against
+    // the tyres' sideways grip while the pin lasts
+    const ve = e.x * this.vel.x + e.z * this.vel.z, vT = this.P.unpinV ?? 2.5;
+    if (ve < vT) { const k = (vT - ve) * Math.min(1, dt * 20); this.vel.x += e.x * k; this.vel.z += e.z * k; }
+    if (Math.abs(e.a) < 2.0) this.yaw += clamp(e.a, -1, 1) * 2.5 * dt * Math.min(1, Math.abs(e.a) / 0.3);
+    e.a -= clamp(e.a, -1, 1) * 2.5 * dt * Math.min(1, Math.abs(e.a) / 0.3);
+  }
+
+  /** Nearest free direction for the body capsule (0.6 m step) → {x, z, a: angle from the nose} or null. */
+  _freeDir() {
+    const col = this.collider, b = this.body;
+    if (!col || col.mode === 'none') return null;
+    const ln = this.input.lean || 0;
+    const pref = Math.abs(ln) > 0.15 ? -Math.sign(ln) : (this._slipSide || 1); // + = left
+    const offs = [-b.rear, 0, b.front];
+    for (const deg of [0, 25, 50, 75, 100, 130, 155, 180]) {
+      for (const sg of deg === 0 || deg === 180 ? [1] : [pref, -pref]) {
+        const a = (sg * deg * Math.PI) / 180, h = this.yaw + a;
+        const dx = Math.cos(h), dz = -Math.sin(h);
+        const cx = this.pos.x + dx * 0.6, cz = this.pos.z + dz * 0.6;
+        let blocked = false;
+        for (const o of offs) {
+          for (const q of col.query(cx + Math.cos(this.yaw) * o, cz - Math.sin(this.yaw) * o, b.r)) if (!q.soft && !q.breakable && q.depth > 0.01) { blocked = true; break; }
+          if (blocked) break;
+        }
+        if (!blocked) return { x: dx, z: dz, a };
+      }
+    }
+    return null;
   }
 
   _contactEvent(res, v0, v1) {

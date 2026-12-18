@@ -8,12 +8,18 @@
 //  • friction (FMEP-style, rises with rpm²) + pumping loss at closed throttle
 //    → realistic engine braking
 //  • idle screw + gentle idle governor, fast-idle flare after starting
-//  • rev limiter: soft cut (random misfires) 200 rpm below the hard cut
+//  • rev limiter = the CDI's spark cut (params.js CDI): the last crank revolution's period is
+//    compared with the threshold at every cycle; analogue units cut each spark above it (zero
+//    hysteresis → a regular fire-k / cut-1 buzz in gear, fire-1 / cut-2..3 bounce in neutral),
+//    digital units also skip 1 spark in N over a 150 rpm soft band below it. Deterministic.
+//    `limiter` is true exactly while the current cycle is a cut one (the sound follows it 1:1);
+//    `limiterActive` holds 0.25 s after the last cut (HUD lamp, haptics, gear assist).
 //  • stalls below ~stallRpm when running (e.g. clutch dumped in gear at a stop)
 //  • kick or electric start sequence with cranking rpm; kick stroke exposed
 //    as `kick` (0..1) for the kickstarter animation
 //  • crankAngle accumulates (rad, 0 = TDC compression); `fired` is true for a
-//    step in which a combustion event happened (one per 720°, not on cut cycles)
+//    step in which a combustion event happened (one per 720°, not on cut cycles);
+//    `fires` / `cuts` count fired / cut cycles (callers diff them across sub-steps)
 //
 // step(dt, { throttle, loadTorque, clutch, extraInertia }):
 //   loadTorque  Nm at the crank resisting rotation (drivetrain / clutch torque)
@@ -45,7 +51,11 @@ export class EngineSim {
     this.effThrottle = 0;     // throttle after idle screw/governor
     this.torque = 0;          // last net crank torque (Nm)
     this.load = 0;            // 0..1 indicated load (for sound)
-    this.limiter = false;     // true while the limiter is cutting
+    this.limiter = false;     // true while the current cycle is cut by the limiter
+    this.limiterActive = false; // limiter cut within the last 0.25 s
+    this.fires = 0;           // fired cycles so far
+    this.cuts = 0;            // limiter-cut cycles so far
+    this.revRpm = 0;          // rpm of the last full crank revolution (what the CDI measures)
     this.fired = false;
     this.kick = 0;            // kickstarter stroke 0..1 (animation)
     this.startKind = this.p.starter;
@@ -53,6 +63,11 @@ export class EngineSim {
     this.events = [];         // 'started' | 'stalled' | 'stopped' | 'kick' (drained by the caller)
     this._cycle = 0;
     this._cut = false;
+    this._cutHard = false;
+    this._fireRun = 0;
+    this._limHold = 0;
+    this._t = 0;
+    this._revAt = null;
     this._idleI = 0;
     this._flare = 0;
     this._startT = 0;
@@ -154,6 +169,7 @@ export class EngineSim {
     this.startKind = kind || this.p.starter;
     this.starting = true;
     this.stalled = false;
+    this._cut = false; this._cutHard = false; this._fireRun = 0; this._limHold = 0;
     this._startT = 0;
     this._kicks = 0;
     this._kickT0 = 0;
@@ -215,22 +231,26 @@ export class EngineSim {
     this.load = Math.min(1, Math.max(0, indicated / (p.peakTorque + this.friction(p.peakTorqueRpm))));
 
     // crank angle & combustion events
+    const th0 = this.crankAngle;
     this.crankAngle += 0.5 * (w0 + this.omega) * dt;
+    const t0 = this._t;
+    this._t += dt;
+    this._measureRev(th0, this.crankAngle, t0, dt);
     this.fired = false;
     const cyc = Math.floor(this.crankAngle / CYCLE);
     if (cyc !== this._cycle) {
       const forward = cyc > this._cycle;
       this._cycle = cyc;
       if (forward && this.running) {
-        // decide the NEXT cycle: hard cut at the limiter, random soft cut just below
-        const soft = p.limiter - 200;
-        if (this.rpm >= p.limiter) this._cut = true;
-        else if (this.rpm >= soft) this._cut = this.rng() < (this.rpm - soft) / 200;
-        else this._cut = false;
+        // the CDI decides this cycle's spark from the last revolution's period
+        this._cut = this._limiterDecide();
         this.fired = !this._cut;
-      } else this._cut = false;
+        if (this._cut) { this.cuts++; this._fireRun = 0; this._limHold = 0.25; } else { this.fires++; this._fireRun++; }
+      } else { this._cut = false; this._cutHard = false; }
     }
-    this.limiter = this.running && this.rpm > p.limiter - 260 && (this._cut || this.rpm >= p.limiter - 60);
+    this._limHold = Math.max(0, this._limHold - dt);
+    this.limiter = this.running && this._cut;
+    this.limiterActive = this.running && (this._cut || this._limHold > 0);
 
     // idle governor integrator + flare decay
     if (this.running) {
@@ -242,11 +262,44 @@ export class EngineSim {
         this.running = false;
         this.stalled = true;
         this._cut = false;
+        this._cutHard = false;
         this.limiter = false;
+        this.limiterActive = false;
         this.events.push('stalled');
       }
     }
     return { rpm: this.rpm, torque: T, fired: this.fired };
+  }
+
+  /**
+   * Revolution timing (the CDI's pickup, one pulse per crank revolution): crossing times are
+   * interpolated inside the step so the measurement doesn't depend on the step size.
+   */
+  _measureRev(th0, th1, t0, dt) {
+    if (!(th1 > th0)) { if (th1 < th0) this._revAt = null; return; }
+    const r0 = Math.floor(th0 / TAU), r1 = Math.floor(th1 / TAU);
+    for (let k = r0 + 1; k <= r1; k++) {
+      const tc = t0 + (dt * (k * TAU - th0)) / (th1 - th0);
+      if (this._revAt != null && tc > this._revAt) this.revRpm = 60 / (tc - this._revAt);
+      this._revAt = tc;
+    }
+  }
+
+  /** Cut this cycle's spark? (params.js CDI: threshold, hysteresis, digital soft band) */
+  _limiterDecide() {
+    const p = this.p, c = p.cdi || {};
+    // a stale measurement (first revolution after a start / reverse) falls back to the crank speed
+    const m = this._revAt != null && this._t - this._revAt < 0.2 && this.revRpm > 0 ? this.revRpm : this.rpm;
+    const thr = p.limiter - (c.margin ?? 100);
+    if (m >= thr || (this._cutHard && m >= thr - (c.hyst || 0))) { this._cutHard = true; return true; }
+    this._cutHard = false;
+    const soft = c.soft || 0;
+    if (soft > 0 && m >= thr - soft) {
+      const x = (m - (thr - soft)) / soft;
+      const n = Math.max(2, Math.round((c.nMax || 5) + (2 - (c.nMax || 5)) * x)); // skip 1 spark in n
+      return this._fireRun >= n - 1;
+    }
+    return false;
   }
 
   /** Drain pending events. */

@@ -64,6 +64,7 @@ class Arcade {
     const uIn = clamp(inp.lean || 0, -1, 1); // + = right
     let rStar;
     let deltaLow;
+    this._taW = 0; this._taAdd = 0; // reset every frame (also when the autopilot steers by curvature)
     if (inp.curvature != null) {
       rStar = inp.curvature * u;
       deltaLow = Math.atan(inp.curvature * c.wheelbase);
@@ -75,6 +76,22 @@ class Arcade {
       const kin = (u * Math.tan(deltaLow)) / c.wheelbase;
       const wv = smoothstep(1.5, 3.5, au);
       rStar = wv * sched + (1 - wv) * kin;
+      // Easy trail assist (trail-assist.js guide): only while the rider steers the SAME way the trail
+      // needs — tops the rider's turn up toward what follows the trail (never past it, never against
+      // the rider, nothing at all with the bars straight)
+      const g = inp.guide, TA = P.trailAssist;
+      if (g && TA > 0 && grounded && u > 3 && Math.abs(uIn) > (P.taIn0 ?? 0.3)) {
+        const w = TA * (g.w ?? 1) * smoothstep(P.taIn0 ?? 0.3, P.taIn1 ?? 0.9, Math.abs(uIn));
+        let add = 0;
+        // follow the bend: up to taCap·rMax more, never more than the line needs
+        if (rStar * g.rNeed > 0) add = Math.max(0, Math.min(Math.abs(g.rNeed) - Math.abs(rStar), (P.taCap ?? 0.6) * rMax));
+        if (add > 0) {
+          add *= w;
+          rStar += Math.sign(rStar) * add;
+          this._taW = w;
+          this._taAdd = Math.sign(rStar) * add;
+        }
+      }
     }
     deltaLow = clamp(deltaLow, -LOW_LOCK, LOW_LOCK);
     this._dLow += (deltaLow - this._dLow) * Math.min(1, dt * 14);
@@ -93,8 +110,19 @@ class Arcade {
       // higher (sustained low grip — grass, mud, a crest — still comes through within ~0.2 s)
       const aCapPath = Math.max(aCap, this._aCapF);
       this.overload = aReq / Math.max(0.3, aCapPath);
-      // grip limit: the path is what the tyres can hold, the rest is a slide (rear steps out)
-      if (this.overload > 1 && au > 1) r /= this.overload;
+      // grip limit: the path is what the tyres can hold, the rest is a slide (rear steps out).
+      // Easy trail assist (rider steering into the bend the trail makes): up to taGrip more is held
+      // and paid for in speed (tyre scrub) instead of running wide
+      const lim = 1 + (P.taGrip || 0) * (this._taW || 0);
+      if (this.overload > 1 && au > 1) {
+        r /= Math.max(1, this.overload / lim);
+        if (lim > 1 && u > 3) {
+          const aS = (Math.min(this.overload, lim) - 1) * aCapPath * (P.taScrub ?? 1);
+          const k = Math.max(0, 1 - (aS * dt) / Math.max(au, 1));
+          this.vel.x *= k; this.vel.z *= k;
+          this._taScrub = aS;
+        }
+      }
       // power slide: rear-wheel thrust along the stepped-out chassis bends the path
       r += (P.driftTurn * this.rear.Fx * Math.sin(this.drift)) / (c.mass * Math.max(au, 2.5));
       r += rC;
@@ -160,6 +188,7 @@ class Arcade {
     }
 
     // ── yaw / path ──
+    this.assistYaw = grounded ? this._taAdd || 0 : 0;
     const rTot = r + this._pivot;
     this.yawRate = rTot;
     this.yaw += rTot * dt;

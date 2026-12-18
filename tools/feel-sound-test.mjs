@@ -54,16 +54,17 @@ for (const bike of ['dr650se', 'xr650r']) {
     if (t > 2.6 && p.gear === 0 && engine.running) p.setGear(1);
     // hold 1st on the limiter for 0.8 s, then shift at the redline
     if (p.gear >= 1 && p.gear < 3 && engine.rpm > red - 200 && !(p._shiftT > 0) && (p.gear > 1 || limFrames > 48)) p.shiftUp();
-    const c0 = engine.crankAngle;
+    const f0 = engine.fires;
     p.step(DT);
-    const fire = Math.floor(engine.crankAngle / (4 * Math.PI)) !== Math.floor(c0 / (4 * Math.PI)) && engine.running;
-    if (engine.limiter) limFrames++;
+    const fire = engine.fires !== f0 && engine.running;
+    const onLim = engine.limiterActive ?? engine.limiter;
+    if (onLim) limFrames++;
     for (const ev of p.takeEvents()) { if (ev.type === 'shift' && ev.from > 0) shifts.push({ t: clock, ev }); h.event(ev); }
     if (t >= 11.5 && t < 11.5 + DT) h.event({ type: 'land', impact: 6 });
     const n0 = calls.length;
-    h.update(DT, { running: engine.running, rpm: engine.rpm, redline: red, throttle: pi.throttle, limiter: engine.limiter, fired: fire, wheelspin: p.wheelspin, rough: 0, airborne: false, paused: t > 13 });
+    h.update(DT, { running: engine.running, rpm: engine.rpm, redline: red, throttle: pi.throttle, limiter: onLim, fired: fire, wheelspin: p.wheelspin, rough: 0, airborne: false, paused: t > 13 });
     if (fire && t < 2.5 && engine.running) fired.push(clock);
-    if (engine.limiter) { limOn += calls.slice(n0).filter((c) => c.weakMagnitude >= 0.5).length; }
+    if (onLim) { limOn += calls.slice(n0).filter((c) => c.weakMagnitude >= 0.5).length; }
     for (const c of calls.slice(n0)) maxMag = Math.max(maxMag, c.strongMagnitude || 0, c.weakMagnitude || 0);
   }
   // idle heartbeat: sends during the 1.0–2.5 s idle ≈ one per power stroke
