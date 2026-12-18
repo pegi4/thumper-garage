@@ -300,14 +300,17 @@ export class Effects {
       }
       // dust: speed on dusty surfaces + slip, rising behind the tyre
       const dusty = S.dust || 0;
-      const dustRate = dusty * (Math.max(0, speed - 2.5) * 1.1 + slip * 70) * (S.wet ? 0 : 1);
+      // (wheelspin dust is capped: a tyre spinning against a van / in a rut at walking pace kept piling
+      //  dust on one spot until the screen went white — slip counts up to 0.35, at half rate when crawling)
+      const slipD = Math.min(slip, 0.35) * (0.5 + 0.5 * Math.min(1, speed / 4));
+      const dustRate = dusty * (Math.max(0, speed - 2.5) * 1.1 + slipD * 70) * (S.wet ? 0 : 1);
       this._acc.dust += dustRate * dt;
       while (this._acc.dust >= 1) {
         this._acc.dust -= 1;
         const c = S.color, l = 1.25 + rng() * 0.25;
         this.dust.emit(cp.x - fx * 0.35 + (rng() - 0.5) * 0.5, cp.y + 0.15, cp.z - fz * 0.35 + (rng() - 0.5) * 0.5,
           -fx * speed * 0.12 + (rng() - 0.5) * 1.3 + fz * (rng() - 0.5), 0.35 + rng() * 0.7, -fz * speed * 0.12 + (rng() - 0.5) * 1.3,
-          1.8 + rng() * 2.2, 0.45, 2.4 + rng() * 2.6, 0.26 + 0.1 * Math.min(1, slip * 3), Math.min(1, c[0] * l + 0.2), Math.min(1, c[1] * l + 0.18), Math.min(1, c[2] * l + 0.16));
+          1.8 + rng() * 2.2, 0.45, 2.4 + rng() * 2.6, 0.26 + 0.1 * Math.min(1, slipD * 3), Math.min(1, c[0] * l + 0.2), Math.min(1, c[1] * l + 0.18), Math.min(1, c[2] * l + 0.16));
       }
       // lingering dust trail on dry, fast ground
       if (dusty > 0.6 && !S.wet && speed > 9) {

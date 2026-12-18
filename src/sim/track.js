@@ -89,21 +89,23 @@ const RAW = [
 const CENTER = [190, 350]; // centroid of RAW (moved to the origin)
 const P = (x, z) => [(x - CENTER[0]) * SCALE, (z - CENTER[1]) * SCALE];
 
+// hw = ridable half-width (m). PLAN §5.1: ridable width ≥ 6 m everywhere, the forest ≥ 5 m, the start
+// ≥ 8 m (onboarding: the first berm and the fire road are 8 m wide too, GAME-DESIGN §4 / §7.1).
 const SECTION_INFO = {
-  start: { name: 'Start / Finish', kind: 'straight', hw: 3.6, speed: 16 },
-  berms: { name: 'Flow Berms', kind: 'berms', hw: 2.8, speed: 13 },
-  table: { name: 'Tabletop Straight', kind: 'jump', hw: 3.0, speed: 15 },
-  whoopsTurn: { name: 'Hairpin Berm', kind: 'berms', hw: 2.8, speed: 11 },
-  whoops: { name: 'Whoops', kind: 'whoops', hw: 2.8, speed: 11 },
-  fireroad: { name: 'Fire Road', kind: 'gravel', hw: 3.1, speed: 19 },
-  creek: { name: 'Creek Crossing', kind: 'water', hw: 3.0, speed: 9 },
-  doubles: { name: 'The Doubles', kind: 'jump', hw: 3.0, speed: 13 },
-  forest: { name: 'Forest Single-Track', kind: 'forest', hw: 2.0, speed: 9 },
-  rocks: { name: 'Rocky Climb', kind: 'rock', hw: 2.6, speed: 7 },
-  descent: { name: 'Ridge Descent', kind: 'berms', hw: 2.7, speed: 11 },
-  mud: { name: 'Mud Bog', kind: 'mud', hw: 2.8, speed: 9 },
-  jumps: { name: 'Step-Up & Big Table', kind: 'jump', hw: 3.0, speed: 13 },
-  final: { name: 'Last Berm', kind: 'berms', hw: 3.2, speed: 12 },
+  start: { name: 'Start / Finish', kind: 'straight', hw: 4.5, speed: 16 },
+  berms: { name: 'Flow Berms', kind: 'berms', hw: 4.0, speed: 13 },
+  table: { name: 'Tabletop Straight', kind: 'jump', hw: 3.5, speed: 15 },
+  whoopsTurn: { name: 'Hairpin Berm', kind: 'berms', hw: 3.4, speed: 11 },
+  whoops: { name: 'Whoops', kind: 'whoops', hw: 3.3, speed: 11 },
+  fireroad: { name: 'Fire Road', kind: 'gravel', hw: 4.0, speed: 19 },
+  creek: { name: 'Creek Crossing', kind: 'water', hw: 3.4, speed: 9 },
+  doubles: { name: 'The Doubles', kind: 'jump', hw: 3.5, speed: 13 },
+  forest: { name: 'Forest Single-Track', kind: 'forest', hw: 2.75, speed: 9 },
+  rocks: { name: 'Rocky Climb', kind: 'rock', hw: 3.3, speed: 7 },
+  descent: { name: 'Ridge Descent', kind: 'berms', hw: 3.4, speed: 11 },
+  mud: { name: 'Mud Bog', kind: 'mud', hw: 3.3, speed: 9 },
+  jumps: { name: 'Step-Up & Big Table', kind: 'jump', hw: 3.5, speed: 13 },
+  final: { name: 'Last Berm', kind: 'berms', hw: 3.8, speed: 12 },
 };
 
 /** Terrain shaping (added to the noise terrain by World.base): gaussian hills [x, z, height, sigma]. */
@@ -525,12 +527,13 @@ export class Track {
     for (let i = 0; i < N; i++) {
       const cut = Math.abs(raw[i] - this.trailH[i]);
       const R = 1 / Math.max(1e-4, Math.abs(t.kappa[i]));
-      this.shoulder[i] = clamp(4 + 2.2 * cut, 4, Math.min(22, 0.55 * R));
+      // cut & fill shoulder wide enough for ≤ ~25° (smoothstep max slope = 1.5·cut / width)
+      this.shoulder[i] = clamp(4 + 3.1 * cut, 4, Math.min(26, Math.max(9, 0.6 * R)));
       const sec = this.sections[this.secIdx[i]];
       const v = sec.speed;
       const k = t.kappa[i];
       const bank = Math.atan((k * v * v) / 9.81);
-      const bankMax = sec.kind === 'berms' ? 0.42 : sec.kind === 'forest' ? 0.18 : sec.kind === 'gravel' ? 0.12 : 0.3;
+      const bankMax = sec.kind === 'berms' ? 0.36 : sec.kind === 'forest' ? 0.16 : sec.kind === 'gravel' ? 0.12 : 0.26;
       this.bank[i] = clamp(bank, -bankMax, bankMax) * smoothstep(1 / 220, 1 / 60, Math.abs(k));
       if (sec.kind === 'gravel') this.flags[i] = F_GRAVEL;
     }
@@ -669,6 +672,13 @@ export class Track {
     }
     // transitions: smooth the feature heights slightly
     this.feat = t.smooth(this.feat, 2.2, 1);
+    // the shoulder is wide enough for the height it has to blend away: a jump's sides (see carve: fw)
+    // and a banked turn's raised outside / lowered inside edge (PLAN §5.2: ≤ 25° within 3 m of the edge)
+    for (let i = 0; i < t.N; i++) {
+      const b = Math.abs(this.bank[i]), bh = Math.tan(b) * (this.hw[i] + 1) + 1.6 * b;
+      this.shoulder[i] = Math.min(28, Math.max(this.shoulder[i], 4 + 3 * Math.abs(this.feat[i]), 4 + 3 * bh));
+    }
+    this.shoulder = t.smooth(this.shoulder, 10, 1);
   }
 
   _genSideProfiles() {
@@ -762,10 +772,12 @@ export class Track {
         const hc = t.at(this.trailH, s);
         const feat = t.at(this.feat, s);
         const bank = t.at(this.bank, s);
-        const fw = 1 - smoothstep(hw - 0.3, hw + 2.8, ad);
-        let ht = hc + feat * fw + Math.tan(bank) * clamp(tq.d, -hw - 2, hw + 2);
+        // jump sides fall off at ≤ ~26° (the fade widens with the feature height); no cliff off a table
+        const fw = 1 - smoothstep(hw - 0.3, hw + 0.6 + 2.6 * Math.abs(feat), ad);
+        let ht = hc + feat * fw + Math.tan(bank) * clamp(tq.d, -hw - 1, hw + 1);
         const out = tq.d * Math.sign(bank);
-        if (Math.abs(bank) > 0.05) ht += 2.4 * Math.abs(bank) * smoothstep(hw - 1.2, hw + 0.4, out) * (1 - smoothstep(hw + 0.6, hw + 3.4, out));
+        // berm face: a rideable ramp on the outside of the turn (continuous curvature, no lip)
+        if (Math.abs(bank) > 0.05) ht += 1.6 * Math.abs(bank) * smoothstep(hw - 1.6, hw + 1.6, out) * (1 - smoothstep(hw + 2.2, hw + 5.5, out));
         // dished surface with two worn tyre lines (ruts)
         if (ad < hw) {
           const rut = Math.exp(-(((ad - 0.42) / 0.16) ** 2));

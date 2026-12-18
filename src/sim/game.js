@@ -25,10 +25,13 @@ export const GAME_MODES = {
 };
 export const MODE_ORDER = ['free', 'trial', 'stunt', 'climb'];
 
+export const SETTINGS_VERSION = 2;
 export const DEFAULT_SETTINGS = {
-  assist: 'arcade',       // 'arcade' | 'sport' | 'sim'
+  v: SETTINGS_VERSION,
+  assist: 'arcade',       // 'arcade' (Easy) | 'sport' (Normal) | 'sim' — storage keys kept (PLAN §2.4)
   autoClutch: true,
-  gearbox: 'manual',      // 'manual' (E/Q) | 'auto' (shifts for you; you still hear every gear)
+  gearbox: 'assisted',    // 'assisted' (you shift; it saves you on the limiter / lugging) | 'manual' (E/Q) | 'auto'
+  hud: 'game',            // 'game' (compact) | 'sim' (full dashboard) | 'min' | 'off'
   camera: 'chase',        // chase | helmet | trackside | orbit
   units: 'kmh',           // 'kmh' | 'mph'
   volume: 0.8,
@@ -39,7 +42,9 @@ export const DEFAULT_SETTINGS = {
 };
 
 export const STUNT_SECONDS = 90;
-export const CRASH_RESPAWN_S = 1.5;      // auto respawn after a crash
+export const CRASH_RESPAWN_S = 1.5;      // auto respawn after a crash (game-driven detection)
+export const EXTERNAL_RESPAWN_S = 1.2;   // Respawner.crashDelay (ride.js detection, PLAN §4.4)
+export const ROAM_RADIUS = 900;          // beyond this from the valley centre: "return to the trail", rolling respawn after 5 s
 export const STUCK_RESPAWN_S = 3;        // stuck / upside down / lost for this long
 export const COMBO_WINDOW_S = 4;
 export const MAX_MULT = 8;
@@ -68,8 +73,21 @@ export function defaultStorage() {
 const readJSON = (st, k) => { try { const v = st.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } };
 const writeJSON = (st, k, v) => { try { st.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 
+/**
+ * Stored settings merged over the defaults. v1 → v2 (ride overhaul): Easy + assisted manual + game HUD
+ * become the defaults; a deliberate Sim choice is kept.
+ */
 export function loadSettings(storage = defaultStorage()) {
-  return { ...DEFAULT_SETTINGS, ...(readJSON(storage, 'thg.ride.settings') || {}) };
+  const raw = readJSON(storage, 'thg.ride.settings') || {};
+  const s = { ...DEFAULT_SETTINGS, ...raw };
+  if (!(raw.v >= 2)) {
+    s.v = SETTINGS_VERSION;
+    if (s.assist !== 'sim') s.assist = 'arcade';
+    if (s.gearbox === 'manual' && s.assist !== 'sim') s.gearbox = 'assisted';
+    s.hud = 'game';
+  }
+  if (!['game', 'sim', 'min', 'off'].includes(s.hud)) s.hud = 'game';
+  return s;
 }
 export function saveSettings(settings, storage = defaultStorage()) { writeJSON(storage, 'thg.ride.settings', settings); }
 
@@ -203,6 +221,7 @@ export function augmentTrack(src, world = null) {
     length: src.length || src.spline.getLength(),
     widthAt: (u) => (src.widthAt ? src.widthAt(u) : 7),
     surfaceAt: (x, z) => (src.surfaceAt ? src.surfaceAt(x, z) : 'dirt'),
+    world, // respawnPose / trackFrame / queryProps when the world has them (PLAN §4.2)
   };
   t.pointAt = (u) => { const p = src.spline.getPointAt(wrap01(u)); p.y = heightAt(p.x, p.z); return p; };
   t.forwardAt = (u) => { const v = src.spline.getTangentAt(wrap01(u)); v.y = 0; return v.normalize(); };
@@ -462,6 +481,10 @@ export class Game {
     this.bounds = bounds;
     this.settings = loadSettings(this.storage);
     this.usePark = true;        // the stunt challenge starts in the jump park when the track has one
+    // crash / stuck / flipped / off-map detection lives in ride.js's Respawner (PLAN §4.4); the game keeps the
+    // crash bookkeeping (combo lost, counts, fade) and decides WHERE a respawn goes (respawnPose)
+    this.externalRespawn = true;
+    this.respawnDelay = EXTERNAL_RESPAWN_S;
     this.events = [];
     this.tricks = new TrickDetector();
     this.mode = null;
@@ -478,7 +501,7 @@ export class Game {
     this.splitDelta = null; this.splitShowT = 0;
     this.score = 0; this.mult = 1; this.comboN = 0; this.comboT = 0; this.trickCount = 0;
     this.crashT = 0; this.crashes = 0; this.respawns = 0;
-    this.stuckT = 0; this.flipT = 0; this.lostT = 0; this.wrongT = 0; this.wrongWay = false;
+    this.stuckT = 0; this.flipT = 0; this.lostT = 0; this.wrongT = 0; this.wrongWay = false; this.roamT = 0;
     this.fade = 0; this._fadeDir = 0;
     this.prevPos = null;
     this.result = null;
@@ -523,28 +546,57 @@ export class Game {
   /** Timed run in progress */
   get timing() { return this.phase === 'running' && this.mode !== 'free'; }
 
-  /** Place the rider: last checkpoint (timed modes) or the nearest track point. */
+  /**
+   * Where a respawn puts the rider (mode-aware, PLAN §4.4 / GAME-DESIGN §9.2):
+   *  · on the trail: the centre line a few metres BEHIND, facing the direction of travel, clear of props
+   *    (world.respawnPose) — also in a time trial (never past the next gate: you can't skip one)
+   *  · hill climb: the last gate · jump park: right there (crash) or the park spawn
+   *  · exploring off the trail: picked up where it fell (3 m back), else the nearest trail point
+   */
   respawnPose(pos, reason = 'manual', yaw = null) {
-    if ((this.mode === 'trial' || this.mode === 'climb') && this.phase !== 'idle') {
+    const T = this.track, W = T.world;
+    const timed = this.phase !== 'idle' && (this.mode === 'trial' || this.mode === 'climb');
+    if (timed && this.mode === 'climb') {
       if (this.lastGate) return { position: this.lastGate.position.clone(), heading: Math.atan2(-this.lastGate.forward.z, this.lastGate.forward.x) };
       return this.startPose();
     }
-    if (!pos) return this.startPose();
-    const T = this.track;
+    if (!pos) return timed && this.lastGate ? { position: this.lastGate.position.clone(), heading: Math.atan2(-this.lastGate.forward.z, this.lastGate.forward.x) } : this.startPose();
     // "where it fell", backed up a few metres (so a tree you hit is not still in the way)
     const here = () => ({ position: yaw == null ? pos.clone() : pos.clone().add(new THREE.Vector3(-Math.cos(yaw) * 3, 0, Math.sin(yaw) * 3)), heading: yaw ?? 0 });
     // in the jump park: crash → back up right there; stuck / lost → park spawn
-    if (T.inPark?.(pos)) {
+    if (!timed && T.inPark?.(pos)) {
       if ((reason === 'crash' || reason === 'flipped') && yaw != null) return here();
       return { position: T.park.spawn.position.clone(), heading: T.park.spawn.heading };
     }
     const u = T.uOf(pos);
     const onTrack = T.pointAt(u).setY(pos.y).distanceTo(pos) < 30;
     // exploring off the trail: pick the bike up where it fell
-    if (!onTrack && (reason === 'crash' || reason === 'flipped') && yaw != null) return here();
+    if (!timed && !onTrack && (reason === 'crash' || reason === 'flipped') && yaw != null) return here();
+    if (typeof W?.respawnPose === 'function') {
+      // timed: always the loop direction; free ride: the way you were riding
+      const r = W.respawnPose(pos.x, pos.z, { heading: timed ? null : yaw, back: 5, minClear: 1.5 });
+      if (r && Number.isFinite(r.x)) {
+        const pose = { position: new THREE.Vector3(r.x, r.y, r.z), heading: r.heading };
+        return timed && r.path !== 'hill' ? this._beforeNextGate(pose) : pose;
+      }
+    }
     const back = 4 / this.track.length; // a few metres behind where you went off
     const uu = wrap01(u - back);
-    return { position: this.track.pointAt(uu), heading: this.track.headingAt(uu) };
+    const pose = { position: this.track.pointAt(uu), heading: this.track.headingAt(uu) };
+    return timed ? this._beforeNextGate(pose) : pose;
+  }
+
+  /** Timed run: a respawn never lands past the next gate (it would skip it). */
+  _beforeNextGate(pose) {
+    const T = this.track, g = this.gates[this.gateIdx];
+    if (!g) return pose;
+    const from = this.lastGate ? this.lastGate.u : T.startU;
+    const uu = T.uOf(pose.position);
+    if (du(from, uu) > du(from, g.u) - 4 / T.length) {
+      const ub = wrap01(g.u - 6 / T.length);
+      return { position: T.pointAt(ub), heading: T.headingAt(ub) };
+    }
+    return pose;
   }
 
   respawn(pose, reason = 'manual') {
@@ -601,6 +653,7 @@ export class Game {
 
   // ── crash / stuck / lost → respawn ──
   _watchRespawn(dt, s) {
+    const ext = this.externalRespawn === true;
     if (s.crashed) {
       if (!this._wasCrashed) {
         this._wasCrashed = true; this.crashes++;
@@ -609,11 +662,25 @@ export class Game {
         this.emit('crash', { reason: s.crashReason || '' });
       }
       this.crashT += dt;
-      if (this.crashT > CRASH_RESPAWN_S - FADE_S && this._fadeDir === 0) this._fadeDir = 1;
-      if (this.crashT >= CRASH_RESPAWN_S) this.respawn(this.respawnPose(s.pos, 'crash', s.yaw), 'crash');
+      const delay = ext ? this.respawnDelay : CRASH_RESPAWN_S;
+      if (this.crashT > delay - FADE_S && this._fadeDir === 0) this._fadeDir = 1;
+      if (!ext && this.crashT >= CRASH_RESPAWN_S) this.respawn(this.respawnPose(s.pos, 'crash', s.yaw), 'crash');
       return;
     }
     this._wasCrashed = false;
+    // a fade started for a crash the rider recovered from (Easy bobble): clear it
+    if (this._fadeDir > 0 && this.crashT > 0) { this._fadeDir = -1; }
+    this.crashT = 0;
+    // roaming far from the valley: a nudge, then a rolling respawn to the nearest trail point
+    if (this.phase === 'running' && Number.isFinite(s.pos.x)) {
+      const far = Math.hypot(s.pos.x, s.pos.z) > ROAM_RADIUS;
+      if (far) {
+        if (this.roamT === 0) this.emit('popup', { text: 'RETURN TO THE TRAIL', kind: 'bad' });
+        this.roamT += dt;
+        if (this.roamT > 5) { this.roamT = 0; this.respawn(this.respawnPose(s.pos, 'lost', s.yaw), 'lost'); return; }
+      } else this.roamT = 0;
+    }
+    if (ext) return; // stuck / flipped / off-map: ride.js's Respawner
     // off the map / fell through the ground
     const gy = this.track.heightAt(s.pos.x, s.pos.z);
     if (Math.abs(s.pos.x) > this.bounds || Math.abs(s.pos.z) > this.bounds || !Number.isFinite(s.pos.y) || s.pos.y < gy - 6) {

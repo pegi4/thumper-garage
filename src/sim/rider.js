@@ -326,8 +326,8 @@ export class Rider {
     if (!(dt > 0)) dt = 1 / 60;
     this.t += dt;
     const root = this.model.root;
-    // bike velocity (for the crash throw)
-    root.updateMatrixWorld(true);
+    // bike velocity (for the crash throw); root only — ride.js already placed it, the renderer updates the tree
+    root.updateWorldMatrix(true, false);
     const rp = _b.setFromMatrixPosition(root.matrixWorld);
     if (this._rootPrev) {
       const v = _c.copy(rp).sub(this._rootPrev).multiplyScalar(1 / dt);
@@ -623,7 +623,7 @@ export class Rider {
     ));
     this._pose({ hip, neck, tau, counter: 0, hands, feet, look: { yaw: 0, roll: 0, pitch: lerp(0.3, 0.0, stand) }, headFollow: 1, stand: 0, kneeOut: 0.25, elbowOut: 0.8 });
     // body frame → bike-root local
-    root.updateMatrixWorld(true);
+    root.updateWorldMatrix(true, false);
     _m.compose(tb.p, tb.q, _a.set(1, 1, 1));
     _m2.copy(root.matrixWorld).invert().multiply(_m);
     _m2.decompose(this.group.position, this.group.quaternion, _a);

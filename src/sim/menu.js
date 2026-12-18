@@ -1,9 +1,14 @@
-// Ride menus (DOM): mode select on entering ride, pause (Esc), settings, results.
+// Ride menus (DOM): mode board on entering ride, pause (Esc / pad Start), settings, results.
 // Keyboard: ↑ ↓ choose · ← → change a setting · Enter select · Esc back / resume.
-// On the entry menu, simply starting to ride (W, E, A, D) picks Free Ride.
+// Gamepad (via RideUI 'ui' events): D-pad / stick move · A select · B back.
+// The entry board never blocks riding: W / RT (or E, A, D) just rides off in Free Ride.
+// Pause menu (GAME-DESIGN §8.6): Resume · Restart · modes · Bike (← → pick, Enter switch) · Exhaust A/B ·
+// Settings (assists Easy/Normal/Sim, gearbox, camera, HUD, units, volume…) · Garage.
 // Also a tiny WebAudio UI synth (countdown beeps, checkpoint chime, best-lap
 // fanfare) that is independent of src/audio.
 import { GAME_MODES, MODE_ORDER, fmtTime } from './game.js';
+import { BIKES } from '../bikes/registry.js';
+import { isTextTarget } from './input.js';
 
 const CSS = `
 .thg-menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:auto;z-index:15;
@@ -11,7 +16,17 @@ const CSS = `
   opacity:0;transition:opacity .22s;user-select:none;-webkit-user-select:none}
 .thg-menu.on{opacity:1}
 .thg-menu.entry{background:linear-gradient(90deg,rgba(4,5,7,.82) 0%,rgba(4,5,7,.55) 46%,rgba(4,5,7,0) 75%)}
-.thg-menu.entry{justify-content:flex-start;padding-left:6vw}
+.thg-menu.entry{justify-content:flex-start;padding-left:4vw;background:linear-gradient(90deg,rgba(4,5,7,.7) 0%,rgba(4,5,7,.35) 34%,rgba(4,5,7,0) 55%)}
+.thg-menu.entry .card{width:min(400px,90vw);padding:16px 18px 14px}
+.thg-menu.entry h2{font-size:24px}
+.thg-menu.entry .mi{padding:8px 12px}
+.thg-menu.entry .mi .ic{width:30px;height:30px;font-size:16px}
+.thg-menu .go{display:flex;align-items:center;gap:10px;margin:2px 0 12px;padding:10px 12px;border-radius:11px;background:rgba(61,255,122,.1);border:1px solid rgba(61,255,122,.45);font-weight:800;font-size:15px;letter-spacing:.02em;animation:thgGo 1.1s ease-in-out infinite alternate}
+.thg-menu .go kbd{font-size:13px;padding:2px 8px}
+.thg-menu .go span{white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.thg-menu .go .dot{opacity:.45}
+@keyframes thgGo{from{box-shadow:0 0 0 rgba(61,255,122,0)}to{box-shadow:0 0 22px rgba(61,255,122,.28)}}
+.thg-menu .mi .val{font-size:12.5px;color:#ffb21f;font-weight:700;white-space:nowrap}
 .thg-menu .card{width:min(560px,92vw);max-height:calc(100% - 76px);overflow:auto;margin-top:30px;padding:22px 24px 18px;border-radius:16px;background:linear-gradient(180deg,rgba(18,21,26,.9),rgba(11,13,16,.88));
   border:1px solid rgba(255,255,255,.09);box-shadow:0 24px 70px rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transform:translateY(8px);transition:transform .25s}
 .thg-menu.on .card{transform:none}
@@ -21,7 +36,8 @@ const CSS = `
 .thg-menu .list{display:flex;flex-direction:column;gap:7px}
 .thg-menu .mi{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:11px 14px;border-radius:11px;border:1px solid rgba(255,255,255,.07);
   background:rgba(255,255,255,.035);color:inherit;font:inherit;cursor:pointer;transition:background .12s,border-color .12s,transform .12s}
-.thg-menu .mi:hover,.thg-menu .mi.sel{background:rgba(255,138,61,.14);border-color:rgba(255,138,61,.65);transform:translateX(3px)}
+.thg-menu .mi.sel{background:rgba(255,138,61,.14);border-color:rgba(255,138,61,.65);transform:translateX(3px)}
+.thg-menu .mi:hover:not(.sel){background:rgba(255,255,255,.07)}
 .thg-menu .mi .ic{width:38px;height:38px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.06);font-size:19px}
 .thg-menu .mi.sel .ic{background:#ff8a3d;color:#111}
 .thg-menu .mi .tx{flex:1;min-width:0}
@@ -78,7 +94,12 @@ const el = (tag, cls, parent, text) => {
 };
 
 const ICONS = { free: '⛰', trial: '⏱', stunt: '★', climb: '⚑' };
-const RIDE_KEYS = new Set(['KeyW', 'KeyE', 'KeyA', 'KeyD', 'ShiftLeft', 'ShiftRight']);
+// Entry board: every riding key rides off (Free Ride) and still reaches the bike — the arrows, Space and
+// S are riding keys too (↑ throttle, ← → steer, Space rear brake), so the board never steals them.
+// Keyboard navigation of the board needs focus first: Tab (then ↑ ↓ Tab Enter), the mouse, or the pad D-pad.
+const RIDE_KEYS = new Set(['KeyW', 'KeyE', 'KeyA', 'KeyD', 'KeyS', 'KeyQ', 'ShiftLeft', 'ShiftRight',
+  'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space']);
+const NAV_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space']);
 
 // ───────────────────────────── UI sound ─────────────────────────────
 export class UiSfx {
@@ -157,8 +178,12 @@ export class RideMenu {
   get paused() { return this.open && this.kind !== 'entry'; }
 
   _show(kind) {
+    // moving between the entry board's own cards (board ⇄ settings) keeps the keyboard focus a Tab gave it:
+    // otherwise ↓ on the settings card just opened from the board rode off into Free Ride
+    const keepNav = this.open && this.kind === 'entry' && kind === 'entry' && !!this._kbNav;
     this.kind = kind;
     this.open = true;
+    this._kbNav = keepNav; // entry board: keyboard navigation only after Tab (arrows are riding keys)
     this.el.className = `thg-menu ${kind === 'entry' ? 'entry' : ''}`;
     this.el.style.display = 'flex';
     // next frame → fade in
@@ -192,7 +217,7 @@ export class RideMenu {
       if (medal) el('i', `medal ${medal}`, v);
     }
     const idx = this._items.length;
-    b.addEventListener('mouseenter', () => this._select(idx, false));
+    b.addEventListener('mousemove', (e) => { if ((e.movementX || e.movementY) && this._sel !== idx) this._select(idx, false); }); // real pointer motion only: a menu opening under a resting cursor keeps its keyboard selection
     b.addEventListener('click', () => { this.sfx?.play('select'); onClick(); });
     this._items.push({ el: b, onClick });
     return b;
@@ -206,34 +231,81 @@ export class RideMenu {
     this._items.forEach((it, k) => it.el.classList.toggle('sel', k === i));
   }
 
-  /** Mode select (entry: shown on entering ride; pause: Esc while riding). */
+  /** Mode board (entry: on entering ride, never blocks riding) or the pause menu (Esc / Start). */
   showMain({ pause = false, current = null, last = 'free' } = {}) {
     this._back = null;
     const c = this._show(pause ? 'pause' : 'entry');
     el('div', 'kick', c, pause ? 'Paused' : 'Ride');
     el('h2', null, c, this.o.bikeName || 'Ride');
-    el('div', 'sub', c, pause ? `${GAME_MODES[current]?.name || 'Free Ride'} · the clock is stopped` : 'Choose how you want to ride. Esc pauses at any time.');
+    const pad = this.o.device?.() === 'pad';
+    if (!pause) {
+      const go = el('div', 'go', c);
+      go.innerHTML = pad ? '<span><kbd>RT</kbd> ride now</span><span class="dot">·</span><span><kbd>D-pad</kbd><kbd>A</kbd> pick a mode</span>' : '<span><kbd>W</kbd><kbd>↑</kbd> ride now</span><span class="dot">·</span><span><kbd>Tab</kbd> pick a mode</span>';
+    } else el('div', 'sub', c, `${GAME_MODES[current]?.name || 'Free Ride'} · the world is paused, the engine idles`);
     const list = el('div', 'list', c);
     let sel = 0;
     if (pause) {
-      this._item(list, { icon: '▶', name: 'Resume', desc: 'Back to the ride', onClick: () => this.o.onResume(), cls: 'small' });
-      if (current && current !== 'free') this._item(list, { icon: '↻', name: `Restart ${GAME_MODES[current].name}`, desc: 'From the start line, new countdown', onClick: () => this.o.onRestart(), cls: 'small' });
+      this._item(list, { icon: '▶', name: 'Resume', desc: null, onClick: () => this.o.onResume(), cls: 'small' });
+      if (current && current !== 'free') this._item(list, { icon: '↻', name: `Restart ${GAME_MODES[current].name}`, desc: null, onClick: () => this.o.onRestart(), cls: 'small' });
+      else this._item(list, { icon: '↻', name: 'Back to the start line', desc: null, onClick: () => this.o.onRestart(), cls: 'small' });
     }
     for (const id of MODE_ORDER) {
       const m = GAME_MODES[id];
       const b = this.o.bestFor?.(id);
-      const it = this._item(list, { icon: ICONS[id], name: m.name, desc: pause ? null : m.desc, best: id === 'free' ? null : (b?.text ?? '—'), medal: b?.medal, onClick: () => this.o.onStart(id), cls: pause ? 'small' : '' });
+      const it = this._item(list, { icon: ICONS[id], name: m.name, desc: pause ? null : m.short === 'FREE RIDE' ? 'The whole valley, no clock' : null, best: id === 'free' ? null : (b?.text ?? '—'), medal: b?.medal, onClick: () => this.o.onStart(id), cls: 'small' });
       if (!pause && id === last) sel = this._items.length - 1;
       void it;
+    }
+    if (pause) {
+      this._bikeRow(list);
+      if (this.o.exhaust) this._exhaustRow(list);
     }
     const row = el('div', 'row2', c);
     this._item(row, { icon: '⚙', name: 'Settings', onClick: () => this.showSettings(() => this.showMain({ pause, current, last })), cls: 'small' });
     this._item(row, { icon: '⌂', name: 'Garage', onClick: () => this.o.onGarage(), cls: 'small' });
     const f = el('div', 'foot', c);
     f.innerHTML = pause
-      ? '<span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> resume</span><span><kbd>R</kbd> respawn</span>'
-      : '<span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>Enter</kbd> select</span><span><kbd>W</kbd> just ride</span><span><kbd>1</kbd>–<kbd>5</kbd> switch bike</span>';
+      ? (pad ? '<span><kbd>D-pad</kbd> choose</span><span><kbd>A</kbd> select</span><span><kbd>B</kbd> / <kbd>Start</kbd> resume</span>'
+        : '<span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>←</kbd><kbd>→</kbd> bike</span><span><kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> resume</span>')
+      : '<span><kbd>1</kbd>–<kbd>5</kbd> switch bike</span><span><kbd>Esc</kbd> pause any time</span><span><kbd>F1</kbd> controls</span>';
     this._select(sel, false);
+  }
+
+  /** Pause menu: bike quick switch (← → choose, Enter rides it). */
+  _bikeRow(list) {
+    const cur = this.o.bikeId?.() || null;
+    let i = Math.max(0, BIKES.findIndex((b) => b.id === cur));
+    const b = el('button', 'mi small set', list);
+    b.type = 'button';
+    el('div', 'ic', b, '🏍');
+    const tx = el('div', 'tx', b);
+    el('div', 'nm', tx, 'Bike');
+    const v = el('div', 'val', b, '');
+    const paint = () => { v.textContent = `◀ ${BIKES[i].name} ▶`; };
+    paint();
+    const idx = this._items.length;
+    const step = (d) => { i = (i + d + BIKES.length) % BIKES.length; this.sfx?.play('move'); paint(); };
+    const go = () => { if (BIKES[i].id !== cur) this.o.onBike?.(BIKES[i].id); else this.o.onResume(); };
+    b.addEventListener('mousemove', (e) => { if ((e.movementX || e.movementY) && this._sel !== idx) this._select(idx, false); }); // real pointer motion only: a menu opening under a resting cursor keeps its keyboard selection
+    b.addEventListener('click', go);
+    this._items.push({ el: b, onClick: go, step });
+  }
+
+  /** Pause menu: exhaust A ⇄ B (the configurator pair, SoundHub) without leaving the ride. */
+  _exhaustRow(list) {
+    const b = el('button', 'mi small set', list);
+    b.type = 'button';
+    el('div', 'ic', b, '♫');
+    const tx = el('div', 'tx', b);
+    el('div', 'nm', tx, 'Exhaust A ⇄ B');
+    const v = el('div', 'val', b, '');
+    const paint = () => { v.textContent = this.o.exhaustLabel?.() || '—'; };
+    paint();
+    const idx = this._items.length;
+    const go = () => { this.o.exhaust(); paint(); };
+    b.addEventListener('mousemove', (e) => { if ((e.movementX || e.movementY) && this._sel !== idx) this._select(idx, false); }); // real pointer motion only: a menu opening under a resting cursor keeps its keyboard selection
+    b.addEventListener('click', go);
+    this._items.push({ el: b, onClick: go, step: () => go() });
   }
 
   showSettings(back) {
@@ -246,15 +318,16 @@ export class RideMenu {
     const s = this.o.settings;
     const camOpts = (this.o.cameraModes || ['chase', 'helmet', 'trackside', 'orbit']).map((m) => [m, (this.o.cameraLabels?.[m] || m).replace(/ cam$/i, '')]);
     const rows = [
-      ['assist', 'Riding assists', [['arcade', 'Arcade'], ['sport', 'Sport'], ['sim', 'Sim']]],
+      ['assist', 'Riding assists', [['arcade', 'Easy'], ['sport', 'Normal'], ['sim', 'Sim']]],
+      ['gearbox', 'Gearbox', [['auto', 'Automatic'], ['assisted', 'Assisted'], ['manual', 'Manual']]],
       ['autoClutch', 'Auto-clutch', [[true, 'On'], [false, 'Off']]],
-      ['gearbox', 'Gear shifting', [['manual', 'Manual'], ['auto', 'Automatic']]],
       ['camera', 'Camera', camOpts],
+      ['hud', 'HUD', [['game', 'Game'], ['sim', 'Dashboard'], ['min', 'Minimal'], ['off', 'Off']]],
       ['units', 'Units', [['kmh', 'km/h'], ['mph', 'mph']]],
       ['volume', 'Sound volume', [[0, 'Off'], [0.4, '40%'], [0.7, '70%'], [1, '100%']]],
       ['laps', 'Time-trial laps', [[1, '1'], [2, '2'], [3, '3'], [5, '5']]],
       ['ghost', 'Ghost of best lap', [[true, 'On'], [false, 'Off']]],
-      ['showControls', 'Show controls', [[true, 'On'], [false, 'Off']]],
+      ['showControls', 'Control hints', [[true, 'On'], [false, 'Off']]],
     ];
     for (const [key, label, opts] of rows) {
       const b = el('button', 'mi small set', list);
@@ -276,7 +349,7 @@ export class RideMenu {
       const step = (d) => { const ci = paint(); const ni = Math.min(opts.length - 1, Math.max(0, (ci < 0 ? 0 : ci) + d)); if (ni !== ci) set(opts[ni][0]); };
       paint();
       const idx = this._items.length;
-      b.addEventListener('mouseenter', () => this._select(idx, false));
+      b.addEventListener('mousemove', (e) => { if ((e.movementX || e.movementY) && this._sel !== idx) this._select(idx, false); }); // real pointer motion only: a menu opening under a resting cursor keeps its keyboard selection
       b.addEventListener('click', () => step(1 - (paint() === opts.length - 1 ? opts.length : 0)));
       this._items.push({ el: b, onClick: () => step(1), step });
     }
@@ -327,14 +400,24 @@ export class RideMenu {
   _key(e) {
     if (!this.open) return;
     const code = e.code;
-    const tag = e.target?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    // entry menu: just start riding → Free Ride (the key still reaches the ride input)
-    if (this.kind === 'entry' && RIDE_KEYS.has(code)) { this.o.onStart('free', { fromKey: true }); return; }
+    if (isTextTarget(e.target)) return;
+    if (this.kind === 'entry') {
+      // Tab gives the board the keyboard (first press only shows the focus); pad 'ui' events are always navigation
+      if (code === 'Tab') {
+        if (!this._kbNav) { this._kbNav = true; this.sfx?.play('move'); } else this._select(this._sel + (e.shiftKey ? -1 : 1));
+        e.preventDefault(); e.stopImmediatePropagation();
+        return;
+      }
+      const nav = !!e.pad || this._kbNav;
+      // just start riding → Free Ride (the key still reaches the ride input): WASD / arrows / Space / E / Q / Shift,
+      // except the arrows / Space once the board has the keyboard (Tab) or come from the pad D-pad
+      if (RIDE_KEYS.has(code) && !(nav && NAV_KEYS.has(code))) { this.o.onStart('free', { fromKey: true }); return; }
+    }
     let handled = true;
     switch (code) {
       case 'ArrowUp': this._select(this._sel - 1); break;
-      case 'ArrowDown': case 'Tab': this._select(this._sel + 1); break;
+      case 'ArrowDown': this._select(this._sel + 1); break;
+      case 'Tab': this._select(this._sel + (e.shiftKey ? -1 : 1)); break;
       case 'ArrowLeft': this._items[this._sel]?.step?.(-1); break;
       case 'ArrowRight': this._items[this._sel]?.step?.(1); break;
       case 'Enter': case 'NumpadEnter': case 'Space': if (!e.repeat) { this.sfx?.play('select'); this._items[this._sel]?.onClick(); } break;
@@ -342,7 +425,11 @@ export class RideMenu {
         if (this._back) this._goBack();
         else if (this.kind === 'pause') { this.sfx?.play('back'); this.o.onResume(); }
         else if (this.kind === 'results') { this.sfx?.play('back'); this._resultsCb?.onMenu(); }
-        else if (this.kind === 'entry') { this.o.onStart('free'); }
+        else if (this.kind === 'entry') { this.o.onStart('free', { fromKey: true }); }
+        break;
+      case 'KeyP': // P paused → P resumes (same key both ways, like Esc / pad Start)
+        if ((this.kind === 'pause' || this.kind === 'settings') && !e.repeat) { this.sfx?.play('back'); this.o.onResume(); }
+        else handled = this.kind !== 'entry';
         break;
       default: handled = false;
     }

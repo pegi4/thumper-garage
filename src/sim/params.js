@@ -147,3 +147,25 @@ export function interpTable(tab, x) {
   const a = tab[lo], b = tab[hi];
   return a[1] + ((x - a[0]) / (b[0] - a[0])) * (b[1] - a[1]);
 }
+
+/**
+ * Per-bike riding character for the arcade controller (Easy/Normal), derived from the specs and
+ * hand-tuned by at most ±15 % (GAME-DESIGN §10). steer = yaw-rate factor at full input,
+ * tau = steering response time scale (< 1 = quicker).
+ *   XR650R  light & wild   — quickest, most agile
+ *   XR650L  trail all-rounder — the reference (1.0)
+ *   NX650   road-ish, long trail — calm and stable
+ *   XT600   old-school     — neutral
+ *   DR650SE plush & torquey — neutral, forgiving
+ */
+const CHARACTER = {
+  xr650r: { steer: 1.05, tau: 0.9 },  // r3 N1: 1.1 / 0.85 left hold-to-steer keyboard novices weaving at 66°/s
+  xr650l: { steer: 1.0, tau: 1.0 },
+  nx650: { steer: 0.93, tau: 1.12 },
+  xt600: { steer: 1.0, tau: 1.0 },
+  dr650se: { steer: 1.0, tau: 0.95 },
+};
+export function characterParams(specs) {
+  const base = CHARACTER[specs?.id] || { steer: 1.0, tau: 1.0 };
+  return { ...base };
+}

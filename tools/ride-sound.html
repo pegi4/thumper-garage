@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Ride sound — offline render through the app's SoundHub</title></head>
+<body style="background:#111;color:#ccc;font:13px system-ui">
+<p>Used by <code>node tools/ride-sound.mjs</code>: renders a recorded ride SoundFrame stream through the real
+<code>SoundHub</code> of the chosen source tree (<code>src/</code> or the pre-overhaul <code>build/oldsrc/src/</code>) into an
+OfflineAudioContext, calling <code>update()</code> every 1/60 s via <code>suspend()</code>, exactly like the ride does.</p>
+<script type="module">
+const mods = {};
+async function load(root) {
+  if (mods[root]) return mods[root];
+  const b = `/${root}/`;
+  const [hub, phys, legacy, exhausts, specs] = await Promise.all([
+    import(/* @vite-ignore */ `${b}ui/sound-hub.js`), import(/* @vite-ignore */ `${b}audio/physical/index.js`),
+    import(/* @vite-ignore */ `${b}audio/engine-sound.js`), import(/* @vite-ignore */ `${b}audio/exhausts.js`), import(/* @vite-ignore */ `${b}data/specs.js`),
+  ]);
+  return (mods[root] = { SoundHub: hub.SoundHub, Physical: phys.PhysicalEngineSound, Legacy: legacy.EngineSound, exhausts, SPECS: specs.SPECS });
+}
+// preload the current tree so the first render is not late
+await load('src');
+
+/** run = { frames:[SoundFrame + t], events:[{t,type:'sfx'|'start'|'stop',name,strength,kind}], dur } */
+window.renderRide = async (run, { root = 'src', bike = 'dr650se', exhaust = null, listener = 'rear', sr = 48000, layersOnly = false } = {}) => {
+  try {
+    try { localStorage.clear(); } catch { /* */ }
+    const M = await load(root);
+    const len = Math.round(run.dur * sr);
+    const ctx = new OfflineAudioContext(2, len, sr);
+    const hub = new M.SoundHub({ Physical: M.Physical, Legacy: M.Legacy, exhausts: M.exhausts, prefer: 'physical' });
+    hub.setVolume(0.8);
+    hub.setBike(bike, M.SPECS[bike]);
+    if (exhaust) hub.setExhaust(exhaust, { instant: true });
+    hub.setListener(listener);
+    const ok = await hub.unlock(ctx);
+    if (!ok) return { error: 'unlock failed' };
+    hub.setEnvironment('outdoor');
+    // layersOnly: silence the engine model (its trim gain) — only the hub's ride layers / clunks remain (calibration)
+    if (layersOnly && hub.inner?._trim) hub.inner._trim.gain.value = 0;
+    const q = 128 / sr;
+    let ei = 0;
+    for (let f = 0; f < run.frames.length; f++) {
+      const fr = run.frames[f], t = Math.round(fr.t / q) * q;
+      if (t >= run.dur - q) break;
+      ctx.suspend(t).then(() => {
+        while (ei < run.events.length && run.events[ei].t <= fr.t + 1e-9) {
+          const e = run.events[ei++];
+          if (e.type === 'sfx') hub.sfx(e.name, e.strength ?? 1);
+          else if (e.type === 'start') hub.playStart(e.kind);
+          else if (e.type === 'stop') hub.playStop();
+          else if (e.type === 'listener') hub.setListener(e.name);
+          else if (e.type === 'spatial') hub.setSpatial(e.sp);
+        }
+        hub.update(fr);
+        ctx.resume();
+      });
+    }
+    const buf = await ctx.startRendering();
+    await new Promise((r) => setTimeout(r, 50)); // let the last worklet stats message arrive
+    const enc = (a) => { const b = new Uint8Array(a.buffer); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+    const st = hub.inner?.stats || {};
+    const res = { engine: hub.engine, mode: hub.mode, layered: hub.stats.layered, landLayered: hub.stats.landLayered ?? null, exhaust: hub.inner?.exhaustId || hub.exhaustId, afterfires: st.afterfires ?? null, misfires: st.misfire ?? null,
+      L: enc(buf.getChannelData(0)), R: enc(buf.getChannelData(1)) };
+    hub.dispose();
+    return res;
+  } catch (e) { return { error: String(e?.stack || e) }; }
+};
+window.__rsReady = true;
+</script>
+</body>
+</html>

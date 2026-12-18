@@ -95,15 +95,16 @@ as browser autoplay rules require.
 - **Chassis:**
   - Suspension with real travel and progressive springs, tyre slip with a friction circle, countersteer leaning.
   - Wheelies, stoppies, rear-wheel lock and skids, jumps with in-air body pitch.
-  - Crashes; press R to reset onto the trail.
+  - Crashes and automatic respawn; press `R` to respawn onto the trail.
 - The model's own rig animates while riding: steering, fork travel, swingarm and shock/linkage, wheels, chain, the engine
   internals and the levers.
 - **Cameras:** chase, helmet (first person), trackside, free orbit.
 - **HUD:** tachometer, speedometer or enduro computer, gear, surface, trip, mini-map, control lamps.
 - **Sound:** the physical engine model with your chosen exhaust (`Y` flips the garage A/B pair while riding); the
   listener follows the camera (chase = behind, helmet = rider, trackside / orbit = side, with distance and doppler
-  on trackside); tyre and surface noise per surface, helmet wind, crisp shift clunks, landing thuds, skids.
-- **Autopilot** (P) that rides the loop by itself.
+  on trackside); tyre and surface noise per surface, helmet wind, landing thuds and skids. Gear changes are heard
+  through the engine itself (the ignition cut and the rev drop), with no added click.
+- **Autopilot** (`F8`) that rides the loop by itself.
 
 **Sound** (synthesized in an AudioWorklet, not recorded)
 - **Engine firing:** one firing every two crank revolutions, with cycle-to-cycle variation, so idle has the typical big-single
@@ -147,27 +148,73 @@ as browser autoplay rules require.
 | `Tab` | hide / show the side panels |
 | `?` | help |
 
-### Ride mode
+### Ride mode — how to play
+
+**Getting going.** Press `R` in the garage (or click *Ride*). The mode board comes up over the running world, but it
+never blocks you: hold `W` (or RT on a pad) and you ride off straight away in Free Ride. The engine starts by
+itself (on Sim you start it with `Enter`). To pick a mode instead, press `Tab` (or use the pad D-pad) and choose with the
+arrows and `Enter`. `Esc` (pad Start) pauses at any time; the pause menu has Resume, Restart, the modes, the bike
+picker, exhaust A/B, Settings and Garage.
+
+**Modes**
+- **Free Ride:** the whole valley at your own pace (trail loop, hill climb, jump park). Nothing is timed.
+- **Time Trial:** laps of the trail through every checkpoint in order. You race the ghost of your best lap and get
+  medal times.
+- **Stunt Challenge:** 90 s in the jump park. Wheelies, stoppies, big air and clean landings score points, and
+  chained tricks build a combo multiplier.
+- **Hill Climb:** a sprint up the climb section to the summit flag, against the clock.
+
+**Riding tips**
+- Steering is "point and go": hold `A` / `D` and the bike leans and turns at once; let go and it stands up again.
+  Short taps make small line corrections. The bike leans by itself, so countersteering is handled for you.
+- Shift with `E` / `Q` (Shift also shifts up). The flashing gear indicator and the engine note tell you when:
+  shift up as the revs flatten, shift down before a tight bend. `Q` never goes below 1st; `N` selects neutral.
+- `S` brakes hard (front plus linked rear on Easy) and `Space` is the rear brake. To back away from a tree or a
+  wall, stop and hold `S`; the bike paddles backwards.
+- Off the trail, through grass or into a tree, just keep riding: on Easy, obstacles knock you sideways instead of
+  crashing you. If you are stuck or upside down, tap `R` (at speed on the trail, hold it for a moment) to respawn
+  on the trail. Hold `R` for 0.8 s to restart the run.
+- Over logs and jumps, lean back with `I` (in the air, `↑` / `↓` pitch the bike). `I` plus throttle in 1st makes
+  a wheelie.
+
+**Settings** (pause → Settings, saved in the browser)
+- **Riding assists:**
+  - *Easy* (default): instant yaw-first steering, generous grip, linked brakes with ABS, no falls from steering
+    or braking, props bump you aside, and the gearbox steps in if you sit on the limiter or lug the engine.
+  - *Normal:* the real grip table, a head-on tree hit at speed crashes you, and more slide.
+  - *Sim:* the physical rider and roll controller, raw contact, no auto-clutch, and you can fall if you
+    overdo it.
+- **Gearbox:** Assisted (you shift; it steps in only when you are clearly stuck) · Manual · Automatic.
+- **Also:** auto-clutch · camera · HUD (Game, Dashboard, Minimal, Off) · km/h or mph · volume · time-trial laps ·
+  ghost · control hints.
+
+**Sound.** Ride mode uses the same physical engine model as the garage, synced to the crank and the gearbox. The
+exhaust you picked in the configurator (or the garage A/B pair) carries into the ride, and `Y` (pad D-pad ↑)
+flips A/B while you ride. The listener follows the camera.
 
 | Keyboard | Gamepad (standard mapping) | Action |
 |---|---|---|
-| `W` / `↑` | RT | throttle |
-| `S` / `↓` | LT | front brake |
-| `Space` | A | rear brake |
-| `A` `D` / `←` `→` | left stick X | lean and steer (countersteering is simulated) |
-| `E` / `Shift` · `Q` / `Ctrl` | RB · LB | gear up · gear down |
+| `W` / `↑` | RT (analog) | throttle |
+| `S` / `↓` | LT (analog) | brake (hold at a standstill: back up) |
+| `Space` | B | rear brake |
+| `A` `D` / `←` `→` | left stick | steer and lean |
+| `E` (or `Shift`) · `Q` | RB · LB | gear up · gear down |
 | `N` | — | neutral (from 1st or 2nd) |
-| `X` / `Alt` | X | clutch lever (with auto-clutch off) |
-| `I` / `K` (`↑`/`↓` in the air) | right stick Y | body back / forward |
-| `Enter` | Start | start / stop the engine |
-| `T` | D-pad ↑ | auto-clutch on / off |
+| `X` | X | clutch lever (with auto-clutch off) |
+| `I` / `K` (`↑` / `↓` in the air) | right stick Y | body back / forward |
+| `B` (hold) | R3 | look back |
 | `C` | Y | camera: chase → helmet → trackside → orbit |
-| `Y` | | exhaust A/B (pair set in the garage engine panel) |
-| `R` | Back | reset onto the trail |
-| `H` · `V` · `P` | — | headlight · rider on/off · autopilot |
-| `F1` / `?` | — | show or hide the controls |
-| `G` / `Esc` | — | back to the garage |
-| `M` · `B` · `1`–`5` | — | mute · bike picker · switch bike (ride restarts on the new bike) |
+| `Y` | D-pad ↑ | exhaust A/B |
+| — | D-pad ← → | sound listener position |
+| `R` (at speed: hold) · hold `R` 0.8 s | hold D-pad ↓ · hold View | respawn on the trail · restart the run |
+| `Enter` | hold A | start the engine; stop it (hold `Enter` while moving; A works only near a standstill) |
+| `Esc` / `P` | Start | pause menu |
+| `T` | — | auto-clutch on / off |
+| `L` · `H` · `V` | — | headlight · HUD on / off · rider on / off |
+| `F1` / `?` | — | show / hide the controls |
+| `G` | — | back to the garage |
+| `M` · `1`–`5` | — | mute · switch bike (the ride restarts on the new bike) |
+| `F8` | — | autopilot (demo / dev: rides the loop by itself) |
 
 ### URL parameters
 

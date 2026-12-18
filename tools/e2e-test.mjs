@@ -7,7 +7,7 @@
 // sound · engine start/rev/stop driving rpm + sound · crank animation locked to the audio crank ·
 // exhaust selector / A-B toggle / listener / live view / Engine Lab link · mute · exploded mode
 // (engine keeps running, crank still synced) · part picking · ride enter → ride (throttle, gears,
-// shift clunk layered, listener follows the camera, trackside distance/doppler, tyre/surface
+// no added shift click, listener follows the camera, trackside distance/doppler, tyre/surface
 // ambience, lean, suspension, wheels on ground, HUD) → garage → ride again · bike switching through
 // the picker (incl. while riding) with GPU/JS memory tracked for leaks · classic-synth fallback
 // without AudioWorklet · shot=1 creates no AudioContext · DR650SE "OEM build (beta)" (?oem=1: GLB parts + rig +
@@ -471,7 +471,8 @@ try {
     check(`${label}: leans into a turn (A)`, Math.abs(lean) > 0.08, `lean ${(lean * 57.3).toFixed(1)}°`);
     const sndOk = samples.filter((s) => s.snd != null && Math.abs(s.snd - s.rpm) < 400).length;
     check(`${label}: sound follows ride rpm`, sndOk >= samples.length - 1, `${sndOk}/${samples.length}`);
-    check(`${label}: gear shifts play the layered clunk`, layered >= 2, `${layered} layered shift/neutral clunks`);
+    // the user asked for gear changes WITHOUT an added click (2026-12-17): no layered shift/neutral one-shots at all
+    check(`${label}: gear shifts add no artificial click`, layered === 0, `${layered} layered shift/neutral clunks`);
     check(`${label}: chase cam → listener 'rear', crank synced, tyre/surface ambience on`, samples.slice(4).every((s) => s.listener === 'rear') && samples.filter((s) => s.synced).length >= samples.length - 3 && samples.slice(6).some((s) => s.amb), `listener ${samples[samples.length - 1].listener}, synced ${samples.filter((s) => s.synced).length}/${samples.length}, amb ${samples.filter((s) => s.amb).length}`);
     if (label === 'ride #1') {
       // cameras: chase → helmet → trackside → orbit (C) — listener and spatial stage follow
@@ -494,7 +495,15 @@ try {
     }
     const hud = await E(() => document.querySelector('#ride-hud')?.innerText || '');
     const kmh = Math.round(await E(() => window.__ride.phys.speed * 3.6));
-    check(`${label}: HUD shows speed/gear/surface`, /km\/h/i.test(hud) && /Surface/i.test(hud), hud.replace(/\s+/g, ' ').slice(0, 120) + ` (speed now ${kmh})`);
+    // 'sim' HUD = text rows (km/h + Surface); 'game' HUD = the canvas cluster (rpm arc, gear digit, speed, surface chip)
+    const cluster = await E(() => {
+      const c = window.__ride?.hud?.gclC; if (!c || !c.width || !c.height) return null;
+      const r = c.getBoundingClientRect(), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      let lit = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) lit++;
+      return { visible: r.width > 50 && r.height > 50 && getComputedStyle(c).visibility !== 'hidden', lit: lit / (d.length / 4) };
+    });
+    const textOk = /km\/h/i.test(hud) && /Surface/i.test(hud), clusterOk = !!(cluster && cluster.visible && cluster.lit > 0.05);
+    check(`${label}: HUD shows speed/gear/surface`, textOk || clusterOk, hud.replace(/\s+/g, ' ').slice(0, 100) + ` · cluster ${JSON.stringify(cluster)} (speed now ${kmh})`);
     // back to garage
     await page.keyboard.press('g');
     await waitFor('window.__app.rideActive === false && window.__app.state.mode === "garage"', 10000).catch(() => {});

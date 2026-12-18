@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// RideMode — the riding simulator + game (contract: ARCHITECTURE.md).
+// RideMode — the riding simulator + game (contract: ARCHITECTURE.md, PLAN §4.4).
 //
 //   const ride = new RideMode({ viewer, sound, hudRoot });
 //   ride.autopilot = true;              // optional (shot mode / demo)
@@ -9,13 +9,18 @@
 //   ride.exit();
 //
 // Wires: World (terrain + track) ↔ BikePhysics (+ EngineSim) → BikeModel root
-// transform & pose() → Rider → Effects → RideCamera → RideHud → EngineSound.
-// Game layer: Game (modes, checkpoints, timing, stunts, respawn) + RideMenu
-// (mode select / pause / settings / results) + LapRecorder/GhostBike (best-lap
-// ghost). Uses only the BikeModel contract, so any bike works.
+// transform & pose() → Rider → Effects → RideCamera → RideUI (menus + HUD) → SoundHub.
+// Game layer: Game (modes, checkpoints, timing, stunts) + Respawner (rolling respawn) +
+// LapRecorder/GhostBike (best-lap ghost). Uses only the BikeModel contract, so any bike works.
+//
+// Frame order (PLAN §4.4): input.update → input events to RideUI.handleEvent first, then the
+// controller events → phys.step (480 Hz accumulator) → respawner.update → game.update →
+// _apply(alpha: interpolated pose) → camera (interpolated pose) → sound.update(SoundFrame:
+// rpm/gear/clutch from the LATEST substep, never interpolated) → RideUI.update.
 //
 // URL extras (ride): game=free|trial|stunt|climb (start that mode directly),
-// menu=1 (show the mode menu, e.g. for screenshots).
+// menu=1 (show the mode menu, e.g. for screenshots), cam=chase|helmet|trackside|orbit,
+// assist=easy|normal|sim (one session), ui=0 (no HUD).
 // ─────────────────────────────────────────────────────────────────────────────
 import * as THREE from 'three';
 import { EngineSim } from './engine-sim.js';
@@ -23,31 +28,31 @@ import { BikePhysics } from './physics.js';
 import { World } from './world.js';
 import * as CAMERA from './camera.js';
 import { RideInput } from './input.js';
-import { RideHud } from './hud.js';
 import { Rider } from './rider.js';
 import { Effects } from './effects.js';
 import { Autopilot } from './autopilot.js';
 import { Game, GAME_MODES, resolveTrack, loadSettings, saveSettings, defaultStorage, fmtTime, TrackPilot, loadBest } from './game.js';
-import { RideMenu, UiSfx } from './menu.js';
 import { LapRecorder, GhostBike, loadGhost, saveGhost } from './replay.js';
+import { RideUI } from './ride-ui.js';
+import { Respawner } from './respawn.js';
+import { RideHaptics } from './feel-haptics.js';
 
 const { RideCamera } = CAMERA;
 const CAM_LABELS = CAMERA.CAM_LABELS || {};
 const CAM_MODES = CAMERA.CAM_MODES || ['chase', 'helmet', 'trackside', 'orbit'];
 // where the physical engine sound is heard from, per ride camera (SoundHub / PhysicalEngineSound listener presets)
 const CAM_LISTENER = { chase: 'rear', helmet: 'rider', trackside: 'side', orbit: 'side' };
+// D-pad ← → cycles a listener override (null = follow the camera)
+const LISTENERS = [null, 'rear', 'rider', 'side'];
+const LISTENER_LABELS = { rear: 'behind the bike', rider: 'rider (helmet)', side: 'trackside' };
+const ASSIST_ALIAS = { easy: 'arcade', normal: 'sport', arcade: 'arcade', sport: 'sport', sim: 'sim' };
+// assisted manual gearbox: lugging threshold (rpm) per bike (the DR pulls cleanly from lower down)
+const LUG_RPM = { dr650se: 1500 };
 
 // survives RideMode instances: switching bikes while riding keeps your mode
 let lastSession = null;
 
 const _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _d = new THREE.Vector3(), _ex = new THREE.Vector3();
-
-/** Place the physics bike (new contract reset({position, heading, speed}) or the legacy reset(pos, heading, {speed})). */
-function physReset(phys, position, heading, speed = 0) {
-  const arg = new THREE.Vector3().copy(position);
-  arg.position = position.clone(); arg.heading = heading; arg.speed = speed;
-  phys.reset(arg, heading, { speed });
-}
 
 /** Short exhaust name for the HUD / toasts (catalogue names carry part numbers and caveats). */
 function exhaustLabel(o, id = '') {
@@ -68,6 +73,7 @@ function normEvent(type, a) {
     default: return { type, value: a };
   }
 }
+const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
 
 export class RideMode {
   /** @param {{viewer:any, sound?:any, hudRoot?:HTMLElement, seed?:number}} o */
@@ -81,10 +87,14 @@ export class RideMode {
     this.time = 0;
     this.trip = 0;
     this._pose = {};
-    this._physQ = [];
     this._shake = 0;
     this.timeScale = 1;
     this._snapObj = { onGround: { front: true, rear: true } };
+    this._dtRing = new Float32Array(15); this._dtN = 0; this._dtEma = 1 / 60;
+    this._riderAcc = 0;
+    this._listenerIdx = 0;
+    this.firstThrottleS = null;
+    this.shiftLog = [];
   }
 
   get autopilot() { return this._autopilot; }
@@ -116,6 +126,12 @@ export class RideMode {
     this.ap._pi = -1;
   }
 
+  // menus / HUD live in RideUI; these keep the old handles working (tools, app)
+  get menu() { return this.ui?.menu || null; }
+  get hud() { return this._hudOff ? null : this.ui?.hud || null; }
+  set hud(v) { this._hudOff = v == null; }
+  get uiSfx() { return this.ui?.sfx || null; }
+
   /**
    * @param {import('../core/bike-model.js').BikeModel} model
    * @param {object} specs
@@ -130,6 +146,8 @@ export class RideMode {
     if (opts.autopilot != null) this._autopilot = !!opts.autopilot;
     const shot = !!v?.shot;
     this.shot = shot;
+    this._enterT = now();             // re-stamped when the ride becomes interactive (end of enter)
+    this.firstThrottleS = null;
     let Q = null;
     try { Q = new URLSearchParams(location.search); } catch (e) { Q = new URLSearchParams(''); }
 
@@ -164,20 +182,30 @@ export class RideMode {
     v.camera.near = 0.05; v.camera.far = 12000; v.camera.updateProjectionMatrix();
     if (v.controls) { v.controls.minDistance = 1.2; v.controls.maxDistance = 40; v.controls.maxPolarAngle = Math.PI * 0.495; v.controls.autoRotate = false; }
 
+    // settings first: the physics is built with the chosen assist level
+    this.storage = defaultStorage();
+    this.settings = loadSettings(this.storage);
+    const qa = ASSIST_ALIAS[Q.get('assist')];
+    if (qa) this.settings.assist = qa;
+    else if (ASSIST_ALIAS[this.settings.assist]) this.settings.assist = ASSIST_ALIAS[this.settings.assist];
+
     // physics
-    this.phys = new BikePhysics({ geometry: model.geometry, specs: this.specs, engine: this.engine, ground: this.world });
+    this.phys = new BikePhysics({ geometry: model.geometry, specs: this.specs, engine: this.engine, ground: this.world, assist: this.settings.assist });
     this.phys.autoClutch = true;
+    this._physQ = [];
     if (typeof this.phys.takeEvents !== 'function' && typeof this.phys.on === 'function') {
-      for (const name of ['shift', 'neutral', 'land', 'airborne', 'crash', 'wheelie', 'stoppie', 'skid', 'scrape']) {
+      for (const name of ['shift', 'neutral', 'land', 'airborne', 'crash', 'wheelie', 'stoppie', 'skid', 'contact']) {
         this.phys.on(name, (a) => this._physQ.push(normEvent(name, a)));
       }
     }
 
-    // settings + game
-    this.storage = defaultStorage();
-    this.settings = loadSettings(this.storage);
+    // game + respawn
     this.game = new Game({ track: this.track, bikeId: model.id, specs: this.specs, storage: this.storage, onRespawn: (pose, reason) => this._placeBike(pose, reason) });
     this.game.settings = this.settings;
+    this.respawner = new Respawner({
+      phys: this.phys, world: this.world, track: this.track, bounds: this.game.bounds,
+      poseProvider: (pos, reason, yaw) => this.game.respawnPose(pos, reason, yaw),
+    });
 
     // rider, effects, camera
     this.rider = new Rider(model, this.specs);
@@ -194,54 +222,19 @@ export class RideMode {
     this.ghostData = loadGhost(this.storage, model.id);
     this.recorder = new LapRecorder(15);
 
-    // UI: the menu must register its key handler before the ride input (it swallows menu keys)
-    const hasDom = typeof document !== 'undefined';
-    if (hasDom) {
-      this.uiSfx = new UiSfx();
-      this.uiSfx.enabled = !shot;
-      this.uiSfx.volume = this.settings.volume;
-      this.menu = new RideMenu(this.hudRoot || document.body, {
-        bikeName: this.specs.name || model.name || model.id,
-        settings: this.settings,
-        cameraModes: CAM_MODES, cameraLabels: CAM_LABELS,
-        sfx: this.uiSfx,
-        bestFor: (mode) => this._bestText(mode),
-        onStart: (mode) => this.startMode(mode),
-        onResume: () => this.resume(),
-        onRestart: () => this.startMode(this.game.mode),
-        onGarage: () => { this.menu.hide(); try { window.__app?.setMode?.('garage'); } catch (e) { /* */ } },
-        onSettings: (s, key) => this._applySettings(key),
-      });
-      this._onEsc = (e) => {
-        if (e.code !== 'Escape' || !this.active || this.menu.open) return;
-        const tag = e.target?.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-        e.preventDefault(); e.stopImmediatePropagation();
-        this.pause();
-      };
-      window.addEventListener('keydown', this._onEsc, { capture: true });
-      // Y: exhaust A/B while riding (SoundHub slots, set up in the garage engine panel)
-      this._onSoundKey = (e) => {
-        if (e.code !== 'KeyY' || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !this.active || this.menu?.open) return;
-        const snd = this.sound;
-        if (!snd?.toggleAB) return;
-        const id = snd.toggleAB(), ab = snd.abState?.(), o = snd.describeExhaust?.(id);
-        this.hud?.toast(`Exhaust ${ab?.active || ''}: ${exhaustLabel(o, id)}${snd.engine === 'legacy' ? ' (classic sound ignores it)' : ''}`, 2.2);
-      };
-      window.addEventListener('keydown', this._onSoundKey);
-    }
+    // UI (menus + HUD): built before the ride input — the menu's key handler must come first
+    this.ui = new RideUI({
+      root: this.hudRoot, ride: this, game: this.game, specs: this.specs, model, settings: this.settings, shot,
+      camModes: CAM_MODES, camLabels: CAM_LABELS, hideHud: Q.get('ui') === '0',
+    });
     this.input = new RideInput();
     this.input.attach();
-    // ui=0 (clean screenshots): hide the ride HUD + menus as well as the app chrome
-    this._hudDisplay = null;
-    if (hasDom && Q.get('ui') === '0' && this.hudRoot) { this._hudDisplay = this.hudRoot.style.display; this.hudRoot.style.display = 'none'; }
-    if (hasDom) {
-      this.hud = new RideHud(this.hudRoot || document.body, { specs: this.specs, model, world: this.world, engine: this.engine, track: this.track, units: this.settings.units });
-      if (shot || !this.settings.showControls) this.hud.toggleHelp(false);
-    }
+    this.ui.input = this.input;
+    this.haptics = new RideHaptics(this.input); // pad rumble: engine heartbeat, shifts, landings, hits (feel-haptics.js)
+    if (this.settings.rumble != null) this.haptics.intensity = +this.settings.rumble;
     try { this.sound?.setBike?.(model.id, this.specs); } catch (e) { /* optional */ }
     // the app's own volume slider is the source of truth for loudness
-    const volEl = hasDom ? document.querySelector('#vol') : null;
+    const volEl = typeof document !== 'undefined' ? document.querySelector('#vol') : null;
     if (volEl && Number.isFinite(+volEl.value)) { this.settings.volume = +volEl.value; if (this.uiSfx) this.uiSfx.volume = this.settings.volume; }
     this._makePilot();
     if (this._autopilot) this.setAutopilot(true);
@@ -251,8 +244,8 @@ export class RideMode {
 
     // which mode to start in
     const urlMode = GAME_MODES[Q.get('game')] ? Q.get('game') : null;
-    const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
-    const resume = lastSession && !lastSession.toGarage && now - lastSession.at < 120000 ? lastSession.mode : null;
+    const t = now();
+    const resume = lastSession && !lastSession.toGarage && t - lastSession.at < 120000 ? lastSession.mode : null;
     const mode = urlMode || opts.mode || resume || 'free';
     this.game.start(mode);
     this._lastMode = mode;
@@ -268,6 +261,7 @@ export class RideMode {
     this.cam.update(0, this._camCtx());
     if (v.renderer) this.world.update(0, this.model.root.position);
     await this._warmUp();
+    this._enterT = now(); // firstThrottleS counts from here: the ride is on screen and takes input
     if (typeof window !== 'undefined') window.__ride = this; // debugging handle
     return this;
   }
@@ -281,7 +275,6 @@ export class RideMode {
   async _warmUp() {
     const v = this.viewer, r = v?.renderer;
     if (!r || typeof r.compile !== 'function') return;
-    const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
     const t0 = now();
     const scene = v.scene, cam = v.camera;
     // compile() walks hidden objects too (the ghost bike appears mid-session)
@@ -328,27 +321,27 @@ export class RideMode {
     if (mode !== 'free' && this.hud) this.hud.toast(GAME_MODES[mode].name, 1.4);
   }
 
-  pause() {
-    if (!this.menu || !this.active) return;
-    this.uiSfx?.play('back');
-    this.menu.showMain({ pause: true, current: this.game.mode });
+  pause() { this.ui?.pause(); }
+  resume() { this.ui?.resume(); }
+  get paused() { return !!this.ui?.blocking; }
+
+  /** Gearbox in effect: 'auto' | 'assisted' (manual + steps in when stuck on the limiter / lugging) | 'manual'. */
+  get gearbox() {
+    const g = this.settings?.gearbox;
+    if (g === 'auto' || g === 'assisted') return g;
+    // Easy: a manual gearbox is always assisted (the player shifts; the box only steps in when clearly stuck)
+    return this.settings?.assist === 'arcade' ? 'assisted' : 'manual';
   }
-
-  resume() { this.menu?.hide(); }
-
-  get paused() { return !!this.menu?.open && (this.menu.kind === 'pause' || this.menu.kind === 'settings'); }
 
   _applySettings(key) {
     const s = this.settings, p = this.phys;
+    if (ASSIST_ALIAS[s.assist]) s.assist = ASSIST_ALIAS[s.assist];
     const cfg = { assist: s.assist, autoClutch: !!s.autoClutch, autoBalance: s.assist !== 'sim' };
     try {
-      if (typeof p.setConfig === 'function') p.setConfig(cfg);
-      else {
-        // setAssist() swaps the whole preset table (grip, lean, crash limits); it resets
-        // autoClutch/autoBalance to the preset defaults, so apply ours afterwards
-        if (typeof p.setAssist === 'function' && p.assist !== s.assist) p.setAssist(s.assist);
-        if (p.config && typeof p.config === 'object') Object.assign(p.config, cfg);
-      }
+      // setAssist() swaps the whole preset table (grip, lean, crash limits); it resets
+      // autoClutch/autoBalance to the preset defaults, so apply ours afterwards
+      if (typeof p.setAssist === 'function' && p.assist !== s.assist) p.setAssist(s.assist);
+      if (p.config && typeof p.config === 'object') Object.assign(p.config, cfg);
     } catch (e) { /* optional */ }
     p.autoClutch = this._autopilot ? true : !!s.autoClutch;
     if (p.assists) { p.assists.wheelie = s.assist !== 'sim'; p.assists.stoppie = s.assist !== 'sim'; }
@@ -367,21 +360,39 @@ export class RideMode {
     if (key) saveSettings(s, this.storage);
   }
 
-  /** Game → physics: put the bike at pose (start line, checkpoint, nearest track point). */
+  /**
+   * Game → physics: put the bike at pose (start line, checkpoint, nearest track point).
+   * Crash / stuck / manual respawns ROLL (PLAN §6 A-R1): on the trail the bike comes back at
+   * 15–25 km/h in 2nd with the engine running (Respawner.rolling), else standing in neutral.
+   */
   _placeBike(pose, reason) {
     const p = this.phys;
     if (!p) return;
-    physReset(p, pose.position, pose.heading, pose.speed || 0);
+    let speed = pose.speed || 0, gear = pose.gear ?? null;
+    if (!speed && !this._autopilot && (reason === 'crash' || reason === 'stuck' || reason === 'flipped' || reason === 'manual') && this.respawner) {
+      const r = this.respawner.rolling(pose, reason);
+      speed = r.speed; gear = r.gear;
+    }
+    if (reason === 'start' || reason === 'scenario' || speed < 4) gear = 0;
+    const pos = pose.position || pose;
+    p.respawn({ position: pos, heading: pose.heading ?? 0 }, { speed, gear });
+    if (!(gear > 0)) p.setGear(0);
     const e = this.engine;
-    p.setGear(0);
-    this._autoFirst = reason !== 'start' || this.game?.mode === 'free' || this.game?.mode === 'stunt';
+    this._autoFirst = !(gear > 0) && (reason !== 'start' || this.game?.mode === 'free' || this.game?.mode === 'stunt');
     try { p.takeEvents?.(); } catch (err) { /* */ }
     this._physQ.length = 0;
+    this.respawner?.reset();
     this.effects?.skids?.break?.(0); this.effects?.skids?.break?.(1);
     this._shake = 0;
     this.timeScale = 1;
     this._airT = 0;
-    if (this.cam) { this.cam.snap(); }
+    this._asLim = 0; this._asLug = 0;
+    this.lastRespawn = { reason, speed, gear, t: this.time, onTrail: this.respawner?.onTrail(pose) ?? null, running: !!this.engine?.running };
+    if (this.cam) {
+      this.cam.snap();
+      // a real respawn eases in (0.4 s); placing the bike for a start / test cuts
+      if (reason === 'crash' || reason === 'stuck' || reason === 'flipped' || reason === 'manual') this.cam.respawned?.(pos);
+    }
     if (reason !== 'start') {
       if (e && !e.running && !e.starting && (this.settings?.assist !== 'sim' || this._autopilot)) { try { e.start(); } catch (err) { /* */ } }
       this._cue('respawn');
@@ -397,16 +408,13 @@ export class RideMode {
     this.active = false;
     const v = this.viewer, s = this._saved, scene = v.scene;
     // remember the mode for an immediate re-entry (bike switch); G/garage clears it
-    const sess = { mode: this.game?.mode || 'free', at: typeof performance !== 'undefined' ? performance.now() : Date.now(), toGarage: false };
+    const sess = { mode: this.game?.mode || 'free', at: now(), toGarage: false };
     lastSession = sess;
     setTimeout(() => { try { if (window.__app?.state?.mode !== 'ride') sess.toGarage = true; } catch (e) { /* */ } }, 0);
-    if (this._onEsc) window.removeEventListener('keydown', this._onEsc, { capture: true });
-    if (this._onSoundKey) window.removeEventListener('keydown', this._onSoundKey);
+    this.haptics?.stop();
     this.input?.detach();
     this.cam?.dispose?.(); // un-park the viewer's studio pan box (free orbit)
-    this.menu?.dispose();
-    this.hud?.dispose();
-    if (this._hudDisplay != null && this.hudRoot) { this.hudRoot.style.display = this._hudDisplay; this._hudDisplay = null; }
+    this.ui?.dispose();
     this.rider?.dispose();
     this.effects?.dispose();
     this.ghost?.dispose();
@@ -429,7 +437,6 @@ export class RideMode {
     try { this.sound?.setSpatial?.(null); } catch (e) { /* optional */ }
     this._spatialOn = false; this._crankDisp = null;
     if (this._ownEngine && this.engine.running) { try { this.sound?.playStop?.(); } catch (e) { /* */ } }
-    try { this.uiSfx?.ctx?.close?.(); } catch (e) { /* */ }
     if (typeof window !== 'undefined' && window.__ride === this) window.__ride = null;
   }
 
@@ -440,34 +447,67 @@ export class RideMode {
     return this._exName;
   }
 
-  _camCtx() { return { root: this.model.root, phys: this.phys, world: this.world, rider: this.riderVisible ? this.rider : null, model: this.model }; }
+  _camCtx() {
+    const c = (this._camCtxObj ||= { root: null, phys: null, world: null, rider: null, model: null, pose: { pos: null, yaw: 0 }, collider: null, lookBack: false });
+    c.root = this.model.root; c.phys = this.phys; c.world = this.world; c.rider = this.riderVisible ? this.rider : null; c.model = this.model;
+    c.pose.pos = this.phys.rpos || this.phys.pos; c.pose.yaw = this.phys.ryaw ?? this.phys.yaw;
+    c.collider = this.phys.collider || null;
+    c.lookBack = !!this.input?.state?.lookBack;
+    return c;
+  }
 
   _fx(name, strength) { try { this.sound?.sfx?.(name, strength); } catch (e) { /* optional */ } }
 
-  /**
-   * Game cue (countdown beep, checkpoint chime, lap, finish, crash…): the engine-sound
-   * module plays it if it says it can (sound.hasSfx(name)), otherwise the small UI synth.
-   */
-  _cue(name) {
-    try { if (this.sound?.hasSfx?.(name)) { this.sound.sfx(name, 1); return; } } catch (e) { /* optional */ }
-    this.uiSfx?.play(name);
-  }
+  /** Game cue (countdown beep, checkpoint chime, lap, finish, crash…) — RideUI picks the synth. */
+  _cue(name) { this.ui?.cue(name); }
 
-  /** Handle discrete control events. */
+  /** Handle discrete control events ({type, device}; legacy strings accepted). */
   _onEvent(ev) {
+    if (typeof ev === 'string') ev = { type: ev, device: 'kb' };
     const p = this.phys, e = this.engine;
-    switch (ev) {
-      case 'gearUp': this._autoFirst = false; if (p.gear === 0) p.setGear(1); else p.shiftUp(); break;
-      case 'gearDown': p.shiftDown(); break;
-      case 'neutral': if (p.gear <= 2) p.setGear(0); break;
+    switch (ev.type) {
+      case 'gearUp': this._autoFirst = false; this._asLim = 0; if (p.gear === 0) p.setGear(1); else p.shiftUp(); break;
+      case 'gearDown': this._asLug = 0; this._autoFirst = false; if (p.gear === 1) this.hud?.toast('1st — N for neutral', 0.9); else p.shiftDown(); break;
+      case 'neutral': if (p.gear <= 2 && p.setGear(0) && p.speed > 3) this.hud?.toast('Neutral — throttle or E to engage', 1.4); break;
       case 'reset': this.reset(); break;
+      case 'respawn':
+        // keyboard R at speed on the trail: a tap only arms it ("Hold R"), the 0.35 s hold respawns — a
+        // fat-fingered R next to E (shift up) no longer throws away 40 km/h and the line (r3 N5).
+        // Slow (< 22 km/h), stuck, crashed or off the trail: a tap respawns at once, as before.
+        if (ev.device === 'kb' && !this._autopilot) {
+          const moving = Math.abs(p.speed || 0) > 6 && !p.crashed && !!this.respawner?.onTrail?.(p.pos);
+          if (!ev.hold) {
+            if (moving) { this._rArmT = this.time; this.hud?.toast('Hold R to respawn', 1.2); break; }
+            this._rArmT = -1;
+          } else {
+            if (!(this._rArmT >= 0 && this.time - this._rArmT < 3)) break; // the tap already did it
+            this._rArmT = -1;
+          }
+        }
+        this.reset();
+        break;
+      case 'restart': this.startMode(this.game.mode); break;
       case 'camera': this.cam.next(); this.rider.setFirstPerson?.(this.cam.mode === 'helmet'); this.hud?.toast(CAM_LABELS[this.cam.mode] || this.cam.mode); this.settings.camera = this.cam.mode; saveSettings(this.settings, this.storage); break;
       case 'autoClutch': p.autoClutch = !p.autoClutch; this.settings.autoClutch = p.autoClutch; this._applySettings('autoClutch'); this.hud?.toast(`Auto-clutch ${p.autoClutch ? 'ON' : 'OFF'}`); break;
-      case 'headlight': this.effects.setHeadlight(!this.effects.headlightOn); this.hud?.toast(`Headlight ${this.effects.headlightOn ? 'on' : 'off'}`); break;
+      case 'lights': case 'headlight': this.effects.setHeadlight(!this.effects.headlightOn); this.hud?.toast(`Headlight ${this.effects.headlightOn ? 'on' : 'off'}`); break;
       case 'rider': this.riderVisible = !this.riderVisible; this.rider.group.visible = this.riderVisible; break;
       case 'help': if (this.hud) { this.hud._helpPinned = true; this.hud.toggleHelp(); } break;
       case 'autopilot': this.setAutopilot(!this._autopilot); this.hud?.toast(`Autopilot ${this._autopilot ? 'ON' : 'OFF'}`); break;
+      case 'exhaustAB': this._toggleExhaust(); break;
+      case 'listener': {
+        const n = LISTENERS.length;
+        this._listenerIdx = (this._listenerIdx + (ev.dir || 1) + n) % n;
+        const L = LISTENERS[this._listenerIdx];
+        this.hud?.toast(`Listen: ${L ? LISTENER_LABELS[L] : 'follow camera'}`);
+        break;
+      }
       case 'engine':
+        // pad hold-A: never stops a running engine on the move (thumb resting on A)
+        if (ev.hold && e.running && Math.abs(p.speed || 0) > 0.85 && ev.device !== 'kb') break;
+        // keyboard Enter: a tap on the move no longer kills the engine (r3 N6: Enter pressed to "confirm"
+        // something mid-ride left it off) — hold it 0.7 s to stop it while rolling; standing, a tap works
+        if (ev.device === 'kb' && ev.hold && !(e.running && Math.abs(p.speed || 0) > 0.85)) break; // the tap did it
+        if (ev.device === 'kb' && !ev.hold && e.running && Math.abs(p.speed || 0) > 0.85) { this.hud?.toast('Hold Enter to switch the engine off', 1.4); break; }
         if (e.running) { e.stop(); }
         else if (!e.starting && !p.crashed) { // never abort a start that is already cranking
           if (p.gear !== 0 && !p.autoClutch && this.input.state.clutch < 0.5) { this.hud?.toast('Select neutral (N) or pull the clutch (X) to start'); break; }
@@ -478,12 +518,20 @@ export class RideMode {
     }
   }
 
+  /** Y / D-pad ↑: exhaust A/B (SoundHub slots set up in the configurator) carries into the ride. */
+  _toggleExhaust() {
+    const snd = this.sound;
+    if (!snd?.toggleAB) { this.hud?.toast('Exhaust A/B: set up two exhausts in the garage engine panel'); return; }
+    const id = snd.toggleAB(), ab = snd.abState?.(), o = snd.describeExhaust?.(id);
+    this.hud?.toast(`Exhaust ${ab?.active || ''}: ${exhaustLabel(o, id)}${snd.engine === 'legacy' ? ' (classic sound ignores it)' : ''}`, 2.2);
+  }
+
   _handleEngineEvents() {
     for (const ev of this.engine.takeEvents?.() || []) {
       try {
         if (ev === 'crank' || ev === 'kick') { if (ev === 'crank' || !this._kicked) this.sound?.playStart?.(this.engine.startKind); this._kicked = ev === 'kick'; }
         else if (ev === 'started') { this._kicked = false; this._stalled = false; }
-        else if (ev === 'stalled') { this.sound?.playStop?.(); this.hud?.toast('Stalled!'); this._stalled = true; this._stallT = 0; }
+        else if (ev === 'stalled') { this.sound?.playStop?.(); this.hud?.toast('Stalled!'); this._stalled = true; this._stallT = 0; this.stalls = (this.stalls || 0) + 1; }
         else if (ev === 'stopped') { this.sound?.playStop?.(); }
       } catch (e) { /* optional sound */ }
     }
@@ -495,24 +543,42 @@ export class RideMode {
     return this._physQ.splice(0);
   }
 
+  /** Physics events → sound (same frame), effects, rumble, camera kick, RideUI. */
   _handlePhysEvents() {
     for (const ev of this._takePhysEvents()) {
-      if (ev.type === 'shift') this._fx('shift');
-      else if (ev.type === 'neutral') this._fx('neutral');
-      else if (ev.type === 'skid') this._fx('skid');
-      else if (ev.type === 'land') {
-        const impact = ev.impact ?? 0;
-        this._fx('land', Math.min(1.5, impact / 5));
-        const at = this.phys.rear?.contact ? this.phys.rear.contactPoint : this.phys.front?.contactPoint || this.phys.pos;
-        this.effects.burst(at, Math.min(1.5, impact / 4), this.phys.surface);
-        this._shake = Math.max(this._shake, Math.min(1, impact / 7));
-      } else if (ev.type === 'crash') {
-        // thud + scrape; the engine keeps running in arcade/sport (its 'stopped' event plays the run-down otherwise)
-        this._fx('land', 1.4); this._fx('skid');
-        this._cue('crash');
-        this._shake = Math.max(this._shake, 0.8);
-        this.effects.burst(this.phys.pos, 1.3, this.phys.surface);
+      switch (ev.type) {
+        case 'shift':
+          this._fx('shift');
+          if (ev.from != null && ev.gear > ev.from && ev.from > 0) this.cam?.kick?.(2);
+          if (this.shiftLog.length < 400) this.shiftLog.push({ t: this.time, gear: ev.gear, from: ev.from, cutMs: ev.cutMs, physGear: this.phys.gear });
+          break;
+        case 'neutral': this._fx('neutral'); break;
+        case 'skid': this._fx('skid', ev.strength ?? 1); break;
+        case 'land': {
+          const impact = ev.impact ?? 0;
+          this._landing = Math.max(this._landing || 0, impact);
+          this._fx('land', Math.min(1.5, impact / 5));
+          const at = this.phys.rear?.contact ? this.phys.rear.contactPoint : this.phys.front?.contactPoint || this.phys.pos;
+          this.effects.burst(at, Math.min(1.5, impact / 4), this.phys.surface);
+          this._shake = Math.max(this._shake, Math.min(1, impact / 7));
+          break;
+        }
+        case 'contact': {
+          const vn = ev.vn || 0;
+          if (vn > 1.2) { this._fx('land', Math.min(1.2, vn / 6)); this._shake = Math.max(this._shake, Math.min(0.6, vn / 10)); }
+          else if ((ev.vt || 0) > 3) this._fx('skid', 0.5);
+          break;
+        }
+        case 'crash':
+          // thud + scrape; the engine keeps running in arcade/sport (its 'stopped' event plays the run-down otherwise)
+          this._fx('land', 1.4); this._fx('skid');
+          this._shake = Math.max(this._shake, 0.8);
+          this.effects.burst(this.phys.pos, 1.3, this.phys.surface);
+          break;
+        default: break;
       }
+      this.haptics?.event(ev);
+      this.ui?.onPhysEvent(ev);
     }
   }
 
@@ -531,21 +597,32 @@ export class RideMode {
     o.crashReason = p.crashReason || '';
     o.drift = p.drift ?? st.slip?.rear ?? 0;
     o.throttle = p.input?.throttle ?? 0;
-    o.braking = Math.max(p.input?.frontBrake ?? 0, p.input?.rearBrake ?? 0) > 0.3 || (p.input?.clutch ?? 0) > 0.5;
+    // reversing (S held at a standstill) is not "stuck"
+    o.braking = Math.max(p.input?.frontBrake ?? 0, p.input?.rearBrake ?? 0) > 0.3 || (p.input?.clutch ?? 0) > 0.5 || !!p.reversing;
     o.frontBrake = p.input?.frontBrake ?? 0;
     o.gear = p.gear ?? st.gear ?? 0;
     o.engineRunning = !!this.engine.running;
+    o.reversing = !!p.reversing;
+    o.contact = st.contact || null;
     return o;
+  }
+
+  /** Input events: RideUI first (menus, pause, help, HUD), then the controller. */
+  _dispatchInput() {
+    const g = this.game;
+    for (const ev of this.input.takeEvents()) {
+      if (this.ui?.handleEvent(ev)) continue;
+      if (ev.type === 'ui') continue;
+      if (g.holding && (ev.type === 'gearUp' || ev.type === 'gearDown' || ev.type === 'neutral' || ev.type === 'autopilot')) continue; // on the line: GO selects 1st
+      this._onEvent(ev);
+    }
   }
 
   /** Physics/inputs only (no rendering-side work) — used by update() and simulate(). */
   _step(dt) {
     const p = this.phys, g = this.game;
-    const ins = this.input.update(dt, { airborne: !p.grounded });
-    for (const ev of this.input.takeEvents()) {
-      if (g.holding && (ev === 'gearUp' || ev === 'gearDown' || ev === 'neutral' || ev === 'autopilot')) continue; // on the line: GO selects 1st
-      this._onEvent(ev);
-    }
+    const ins = this.input.update(dt, { airborne: !p.grounded, speed: p.speed || 0 });
+    this._dispatchInput();
     const results = this.menu?.open && this.menu.kind === 'results';
     if (g.holding) {
       // on the line: hold both brakes, neutral, let the rider rev
@@ -563,14 +640,30 @@ export class RideMode {
     } else {
       const pi = p.input;
       pi.throttle = ins.throttle; pi.frontBrake = ins.frontBrake; pi.rearBrake = ins.rearBrake;
-      pi.lean = ins.lean; pi.pitch = ins.pitch; pi.clutch = ins.clutch; pi.curvature = null;
+      pi.lean = ins.steer ?? ins.lean; pi.pitch = ins.pitch; pi.clutch = ins.clutch; pi.curvature = null;
     }
+    if (this.firstThrottleS == null && !this._autopilot && !g.holding && !this.menu?.open && p.input.throttle > 0.15) this.firstThrottleS = +((now() - this._enterT) / 1000).toFixed(2);
     // after a respawn (bike in neutral): twisting the throttle selects 1st, like GO does
     if (this._autoFirst && !g.holding && !this._autopilot) {
       if (p.gear !== 0 || p.speed > 2) this._autoFirst = false;
       else if (p.input.throttle > 0.15 && this.engine.running && p.autoClutch) { p.setGear(1); this._autoFirst = false; }
     }
-    if (this.settings.gearbox === 'auto' && !g.holding && !this._autopilot) this._autoShift(dt);
+    // never trapped in neutral while rolling: in N (picked with N, or by a respawn) with the throttle
+    // held 0.35 s, an auto-clutch box clicks into the gear that fits the road speed (1st when slow)
+    this._nT = p.gear === 0 && !g.holding && !this._autopilot && this.engine.running && p.autoClutch && !p.crashed && !p.reversing && p.input.throttle > 0.4 ? (this._nT || 0) + dt : 0;
+    if (this._nT > 0.35) {
+      const red = this.engine.redlineRpm || this.engine.p?.redline || 7000;
+      const gears = p.tr?.gears || 5;
+      let gi = 1;
+      while (gi < gears && (p.rpmInGear?.(gi) ?? 0) > red * 0.8) gi++;
+      p.setGear(gi); this._nT = 0; this._autoFirst = false;
+      if (gi > 1) this.hud?.toast(`Gear ${gi}`, 0.8);
+    }
+    if (!g.holding && !this._autopilot) {
+      const box = this.gearbox;
+      if (box === 'auto') this._autoShift(dt);
+      else if (box === 'assisted') this._assistShift(dt);
+    }
     // arcade: a stall restarts itself after a moment
     if (this._stalled && !this.engine.running && !this.engine.starting && !p.crashed && this.settings.assist === 'arcade') {
       this._stallT = (this._stallT || 0) + dt;
@@ -580,6 +673,13 @@ export class RideMode {
     const c0 = this.engine.crankAngle;
     p.step(dt);
     this._fired = Math.floor(this.engine.crankAngle / (4 * Math.PI)) !== Math.floor(c0 / (4 * Math.PI)) && this.engine.running;
+    // respawn detection (active once the game hands it over: game.externalRespawn)
+    const rs = this.respawner;
+    if (rs) {
+      rs.enabled = g.externalRespawn === true && !this._autopilot;
+      const r = rs.update(dt, p.state, ins);
+      if (r) g.respawn(r.pose, r.reason);
+    }
     this._handleEngineEvents();
     this._handlePhysEvents();
     g.update(dt, this._snap());
@@ -593,6 +693,21 @@ export class RideMode {
     this.trip += (p.speed || 0) * dt;
   }
 
+  /**
+   * Trees between the lens and the rider dissolve (world.setViewCut): chase / trackside only — the
+   * helmet view rides through the forest as it is. Target: the bike CoM raised to the rider's hips.
+   */
+  _viewCut() {
+    const w = this.world;
+    if (!w?.setViewCut) return;
+    const m = this.cam?.mode;
+    if (m !== 'chase' && m !== 'trackside') { w.setViewCut(null); return; }
+    const c = this.phys.crashed ? this.model.root.position : this.phys.pos;
+    if (!c) { w.setViewCut(null); return; }
+    (this._vcT ||= new THREE.Vector3()).set(c.x, c.y + 0.45, c.z);
+    w.setViewCut(this._vcT, m === 'trackside' ? { r0: 1.0, r1: 1.8, margin: 1.0 } : undefined);
+  }
+
   /** Automatic gearbox (setting): up at the redline, down when the revs fall away. */
   _autoShift(dt) {
     const p = this.phys, e = this.engine;
@@ -601,74 +716,77 @@ export class RideMode {
     const red = e.redlineRpm || e.p?.redline || 7000;
     const gears = p.tr?.gears || 5;
     const thr = p.input.throttle;
+    // down-shifts look at the gearbox side too (a slipping auto clutch holds the engine up)
+    const rpm = Math.min(e.rpm, typeof p.rpmInGear === 'function' ? p.rpmInGear(p.gear) : e.rpm);
     if (e.rpm > red - 250 && thr > 0.3 && p.gear < gears) { p.shiftUp(); this._asT = 0.6; }
-    else if (p.gear > 1 && (e.rpm < red * (thr > 0.5 ? 0.5 : 0.36) || (p.input.frontBrake > 0.4 && e.rpm < red * 0.55))) { p.shiftDown(); this._asT = 0.45; }
+    else if (p.gear > 1 && (rpm < red * (thr > 0.5 ? 0.5 : 0.36) || (p.input.frontBrake > 0.4 && rpm < red * 0.55))) { p.shiftDown(); this._asT = 0.45; }
+  }
+
+  /**
+   * Assisted manual (Easy default): the player shifts with E/Q (every 1→2→3 is theirs); the box only
+   * steps in after 1.5 s banging the limiter with the throttle open, or 1.5 s lugging below
+   * 1800 rpm (DR650SE 1500) in 2nd or higher — measured on the gearbox side (wheel speed × ratio),
+   * so a slipping auto clutch can't hide it; crawling (< half that) drops straight to a gear that
+   * pulls (1st from a near-stop) after 0.6 s.
+   */
+  _assistShift(dt) {
+    const p = this.phys, e = this.engine;
+    this._asT = Math.max(0, (this._asT || 0) - dt);
+    if (!e.running || p.crashed || p.gear === 0 || (p._shiftT || 0) > 0 || p.reversing) { this._asLim = 0; this._asLug = 0; return; }
+    const gears = p.tr?.gears || 5;
+    const lug = LUG_RPM[this.model?.id] || 1800;
+    const onLim = (e.limiter || e.rpm > (e.redlineRpm || 7000) + 100) && p.input.throttle > 0.5 && p.grounded && p.gear < gears;
+    this._asLim = onLim ? (this._asLim || 0) + dt : 0;
+    // lugging = what the GEARBOX asks at this wheel speed (the auto clutch slipping can hold the engine
+    // itself well above it — crawling up a slope in 5th must still be caught)
+    const boxRpm = typeof p.rpmInGear === 'function' ? p.rpmInGear(p.gear) : e.rpm;
+    const lugging = p.gear > 1 && p.grounded && boxRpm < lug && p.input.clutch < 0.5;
+    this._asLug = lugging ? (this._asLug || 0) + dt : 0;
+    if (this._asT > 0) return;
+    if (this._asLim >= 1.5) { p.shiftUp(); this._asLim = 0; this._asT = 1; this.hud?.toast('Shift up: E', 1.2); }
+    else if (this._asLug >= (boxRpm < lug * 0.5 ? 0.6 : 1.5)) {
+      // drop to the gear that puts the engine back above the lug speed (straight to 1st when crawling)
+      let g = p.gear - 1;
+      while (g > 1 && p.rpmInGear?.(g) < lug * 1.1) g--;
+      if (g === p.gear - 1) p.shiftDown(); else p.setGear(g);
+      this._asLug = 0; this._asT = 0.6;
+    }
   }
 
   _rootPose() {
     const r = this.model.root;
-    r.updateMatrixWorld(true);
+    r.updateWorldMatrix(true, false);
     r.matrixWorld.decompose(_p, _q, _s);
   }
 
+  /** Game events: recorder / ghost / gear on GO here, presentation in RideUI.onGameEvent. */
   _handleGameEvents() {
-    const g = this.game, hud = this.hud;
+    const g = this.game;
     for (const ev of g.takeEvents()) {
       switch (ev.type) {
-        case 'countdown': hud?.countdown(ev.n); this._cue('count'); break;
         case 'go':
-          hud?.countdown('GO'); this._cue('go');
           if (this.phys.gear === 0 && this.engine.running && this.phys.autoClutch) this.phys.setGear(1);
           break;
         case 'lapStart': this.recorder.start(); break;
-        case 'checkpoint':
-          this._cue('checkpoint');
-          hud?.popup(`CHECKPOINT ${ev.index + 1}/${ev.total - 1}`, fmtTime(ev.split), 'info');
-          break;
-        case 'lap': {
+        case 'lap':
           if (ev.newBest) {
             this._rootPose();
             const data = this.recorder.finish(ev.time, { position: _p, quaternion: _q });
             if (data.t.length > 4) { this.ghostData = data; saveGhost(this.storage, this.model.id, data); }
-            hud?.flash('#ffd23d'); this._cue('best'); this._lapCueT = this.time;
-            hud?.popup('NEW BEST LAP', fmtTime(ev.time) + (ev.delta != null ? `  ${fmtTime(ev.delta, { plus: true })}` : ''), 'good');
-          } else {
-            this.recorder.stop();
-            this._cue('lap'); this._lapCueT = this.time;
-            hud?.popup(`LAP ${ev.lap}  ${fmtTime(ev.time)}`, ev.delta != null ? fmtTime(ev.delta, { plus: true }) : '', ev.delta != null && ev.delta <= 0 ? 'good' : 'info');
-          }
+          } else this.recorder.stop();
           break;
-        }
-        case 'finish': {
-          this.recorder.stop();
-          const r = ev.result;
-          if (r.newBest) hud?.flash('#ffd23d');
-          // let the lap / best-lap jingle of the same frame finish first
-          if (this._lapCueT === this.time) setTimeout(() => { if (this.active) this._cue('finish'); }, 650);
-          else this._cue('finish');
-          if (this.menu && !this._autopilot) {
-            this.menu.showResults(r, {
-              onRetry: () => this.startMode(r.mode),
-              onMenu: () => this.menu.showMain({ last: r.mode }),
-              onFree: () => this.startMode('free'),
-            });
-          } else if (this._autopilot) {
-            this.startMode(r.mode); // demo: loop
-          }
-          break;
-        }
-        case 'respawn': if (ev.reason !== 'start') hud?.popup(ev.reason === 'manual' ? 'RESPAWN' : ev.reason === 'crash' ? 'BACK ON TRACK' : 'RESCUED', '', 'info'); break;
-        case 'trick': hud?.popup(ev.text, ev.sub, ''); this._cue('trick'); break;
-        case 'popup': hud?.popup(ev.text, '', ev.kind || ''); if (ev.kind === 'combo') this._cue('combo'); break;
-        case 'wrongWay': this._cue('wrong'); break;
+        case 'finish': this.recorder.stop(); break;
         default: break;
       }
+      this.ui?.onGameEvent(ev);
     }
   }
 
   _apply(dt) {
     const p = this.phys, m = this.model;
-    p.applyToRoot(m.root);
+    // interpolated pose between the last two 480 Hz substeps (no frame-to-substep jitter);
+    // matrices: root + steering chain only — the renderer updates the whole tree once anyway
+    p.applyToRoot(m.root, p.alpha, false);
     const ps = p.poseState(this._pose);
     // engine internals locked to the crank angle being heard (physical sound, real time only)
     if (this.timeScale === 1 && !this.paused && this.sound?.crankAngle) {
@@ -677,14 +795,22 @@ export class RideMode {
     }
     this._crankDisp = ps.crankAngle;
     m.pose(ps);
+    m.root.updateWorldMatrix(true, false);
+    m.rig?.steer?.updateWorldMatrix?.(true, false);
     this._rough = (this._rough || 0) * Math.exp(-dt * 2) + Math.min(1, Math.abs(p.front?.sv || 0) * 0.25 + Math.abs(p.rear?.sv || 0) * 0.2) * Math.min(1, dt * 6);
     const accel = this._lastV != null && dt > 0 ? (p.forwardSpeed - this._lastV) / dt : 0;
     this._lastV = p.forwardSpeed;
-    this.rider.update(dt, {
-      speed: p.speed, pitchInput: p.input.pitch, airborne: !p.grounded, crashed: p.crashed,
-      accel, lean: p.lean, rough: this._rough, wheelie: p.wheelieAngle,
-    });
-    m.root.updateMatrixWorld(true);
+    // rider IK at 30 Hz when the camera is far (trackside / orbit) — nobody sees the difference
+    this._riderAcc += dt;
+    const far = (this.cam?.mode === 'trackside' || this.cam?.mode === 'orbit') && this.viewer?.camera && this.viewer.camera.position.distanceToSquared(m.root.position) > 30 * 30;
+    if (!far || this._riderAcc >= 1 / 31 || p.crashed) {
+      const rdt = this._riderAcc;
+      this._riderAcc = 0;
+      this.rider.update(rdt, {
+        speed: p.speed, pitchInput: p.input.pitch, airborne: !p.grounded, crashed: p.crashed,
+        accel, lean: p.lean, rough: this._rough, wheelie: p.wheelieAngle,
+      });
+    }
   }
 
   /** Short slow-motion on big jumps (free ride / stunts). */
@@ -704,17 +830,37 @@ export class RideMode {
   }
 
   /**
-   * Per-frame update: physics + pose + camera + HUD + sound.
+   * Frame dt smoothing: EMA over ~8 frames of the raw dt, each raw dt clamped to ±25 % of the
+   * median of the last 15 (a single long frame doesn't jerk the camera / bike; a real change of
+   * refresh rate is followed within a few frames).
+   */
+  _smoothDt(dt) {
+    const R = this._dtRing, n = R.length;
+    R[this._dtN % n] = dt; this._dtN++;
+    const k = Math.min(this._dtN, n);
+    if (k < 4) { this._dtEma = dt; return dt; }
+    const arr = Array.from(R.subarray(0, k)).sort((a, b) => a - b);
+    const med = arr[k >> 1];
+    const c = Math.min(med * 1.25, Math.max(med * 0.75, dt));
+    this._dtEma += (c - this._dtEma) * (2 / 9);
+    return this._dtEma;
+  }
+
+  /**
+   * Per-frame update: physics + pose + camera + sound + HUD (PLAN §4.4 frame order).
    * @param {number} dt seconds
    */
   update(dt) {
     if (!this.active) return;
     dt = Math.min(Math.max(dt || 0, 0), 0.1);
+    if (!this.shot && dt > 0) dt = this._smoothDt(dt);
     const p = this.phys, e = this.engine, v = this.viewer;
+    this._landing = 0;
     const paused = this.paused;
     if (paused) {
-      // frozen world; the engine keeps idling under the menu
-      this.input.takeEvents();
+      // frozen world; the engine keeps idling under the menu; pad menu navigation still flows
+      this.input.update(dt, { airborne: false, speed: 0 });
+      for (const ev of this.input.takeEvents()) this.ui?.handleEvent(ev);
       for (let i = 0; i < 8; i++) e.step(dt / 8, { throttle: 0, loadTorque: 0, clutch: 0 });
       this._handleEngineEvents();
     } else {
@@ -733,7 +879,8 @@ export class RideMode {
     for (const ps of [this.effects.clods, this.effects.dust, this.effects.splash, this.effects.smoke]) if (ps?.points?.material?.uniforms?.uScale) ps.points.material.uniforms.uScale.value = scale;
     this.world.update(dt, this.model.root.position);
     if (!paused) this.cam.update(dt, this._camCtx());
-    // camera shake (landings / crashes) on top of the rig camera
+    this._viewCut();
+    // camera shake (landings / crashes / hits) on top of the rig camera
     if (this._shake > 0.01 && this.cam.mode !== 'orbit' && !paused) {
       const k = this._shake * this._shake * (this.cam.mode === 'helmet' ? 0.05 : 0.11);
       const t = this.time * 47;
@@ -748,31 +895,13 @@ export class RideMode {
     if (G.mode === 'trial' && G.phase === 'running' && this.settings.ghost && this.ghostData) {
       if (this.ghost.show(this.ghostData, G.time - G.lapStart, this.model.root.position)) ghostPos = this.ghost.group.position;
     } else this.ghost.hide();
-    // sound: throttleEff = what the cylinder gets (shift cut, traction control) — the physical model uses it,
-    // the classic synth keeps the rider's twist; listener follows the camera; trackside/orbit get distance + doppler
-    try {
-      const snd = this.sound;
-      snd?.update?.({
-        rpm: e.rpm, throttle: e.running ? Math.max(paused ? 0 : p.input.throttle, 0) : 0, load: e.load, gear: paused ? 0 : p.gear,
-        clutch: paused ? 1 : 1 - (p.engagement ?? 1), speed: paused ? 0 : p.speed, running: e.running, limiter: e.limiter,
-        throttleEff: e.running && !paused ? (e.throttle ?? p.input.throttle) : 0,
-        fired: this._fired, surface: p.surface, airborne: !p.grounded, skid: p._skidding, timeScale: this.timeScale,
-      });
-      if (snd?.setListener) {
-        const mode = this.cam.mode;
-        snd.setListener(CAM_LISTENER[mode] || 'rear');
-        if (mode === 'trackside' || mode === 'orbit') {
-          const ex = g.exhaustOutlet ? _ex.copy(g.exhaustOutlet).applyMatrix4(this.model.root.matrixWorld) : _ex.copy(this.model.root.position);
-          snd.setSpatial?.({ distance: v.camera.position.distanceTo(ex), doppler: mode === 'trackside' });
-          this._spatialOn = true;
-        } else if (this._spatialOn) { snd.setSpatial?.(null); this._spatialOn = false; }
-      }
-    } catch (err) { /* optional */ }
+    this._sound(paused);
+    this._haptics(dt, paused);
     // hud
-    if (this.hud) {
+    if (this.ui && !this._hudOff) {
       v.camera.getWorldDirection(_d);
       const len = Math.hypot(_d.x, _d.z) || 1;
-      this.hud.update(dt, {
+      this.ui.update(dt, {
         phys: p, speed: p.speed, rpm: e.rpm, gear: p.gear, trip: this.trip, time: this.time,
         surface: p.surface, throttle: p.input.throttle, frontBrake: p.input.frontBrake, rearBrake: p.input.rearBrake,
         clutch: Math.max(p.input.clutch, 1 - (p.engagement ?? 1)), autoClutch: p.autoClutch, limiter: e.limiter,
@@ -780,10 +909,63 @@ export class RideMode {
         crashed: p.crashed, crashReason: p.crashReason, autopilot: this._autopilot, cam: this.cam.mode,
         lastAir: p.lastAirTime, lastJump: p.lastJumpDist, kick: e.startKind === 'kick',
         game: G.hud(p.pos), ghostPos, camFwd: { x: _d.x / len, z: _d.z / len },
-        gears: p.tr?.gears || 5, autoShift: this.settings.gearbox === 'auto',
+        gears: p.tr?.gears || 5, autoShift: this.gearbox === 'auto', gearbox: this.gearbox,
         exhaust: this._exhaustName(),
+        device: this.input.device, assist: this.settings.assist, reversing: !!p.reversing, hints: null,
       });
     }
+  }
+
+  /**
+   * SoundFrame (PLAN §4.5): rpm / gear / clutch from the drivetrain at the LATEST substep (never
+   * interpolated); throttleEff = what the cylinder gets (shift cut, traction control) — the physical
+   * model uses it, the classic synth keeps the rider's twist; listener follows the camera (or the
+   * D-pad override); trackside/orbit get distance + doppler.
+   */
+  _sound(paused) {
+    const snd = this.sound;
+    if (!snd?.update) return;
+    const p = this.phys, e = this.engine, v = this.viewer, g = this.model.geometry;
+    try {
+      const f = (this._sf ||= {});
+      f.rpm = e.rpm; f.gear = paused ? 0 : p.gear;
+      f.clutch = paused ? 1 : 1 - (p.engagement ?? 1);
+      f.throttle = e.running ? Math.max(paused ? 0 : p.input.throttle, 0) : 0;
+      f.throttleEff = e.running && !paused ? (e.throttle ?? p.input.throttle) : 0;
+      f.load = e.load; f.speed = paused ? 0 : p.speed; f.running = e.running; f.limiter = e.limiter;
+      f.fired = this._fired; f.timeScale = this.timeScale;
+      f.surface = p.surface; f.airborne = !p.grounded; f.skid = !!p._skidding;
+      f.wheelspin = paused ? 0 : p.wheelspin ?? 0;
+      f.lean = paused ? 0 : p.lean || 0;
+      f.tyreSlip = paused ? 0 : Math.max(0, -(p.rear?.contact ? p.rear.kappa || 0 : 0), -(p.front?.contact ? p.front.kappa || 0 : 0)); // braking slip
+      f.scrape = paused ? 0 : p.scrape ?? 0;
+      f.landing = paused ? 0 : this._landing || 0;
+      f.waterDepth = typeof this.world.waterDepth === 'function' ? this.world.waterDepth(p.pos.x, p.pos.z) || 0 : 0;
+      snd.update(f);
+      if (snd.setListener) {
+        const mode = this.cam.mode;
+        snd.setListener(LISTENERS[this._listenerIdx] || CAM_LISTENER[mode] || 'rear');
+        if (mode === 'trackside' || mode === 'orbit') {
+          const ex = g.exhaustOutlet ? _ex.copy(g.exhaustOutlet).applyMatrix4(this.model.root.matrixWorld) : _ex.copy(this.model.root.position);
+          snd.setSpatial?.({ distance: v.camera.position.distanceTo(ex), doppler: mode === 'trackside' });
+          this._spatialOn = true;
+        } else if (this._spatialOn) { snd.setSpatial?.(null); this._spatialOn = false; }
+      }
+    } catch (err) { /* optional */ }
+  }
+
+  /** Pad rumble bed (engine heartbeat / buzz, limiter, rough ground, wheelspin) + the one-shots queued by events. */
+  _haptics(dt, paused) {
+    const h = this.haptics;
+    if (!h) return;
+    const p = this.phys, e = this.engine;
+    try {
+      const f = (this._hf ||= {});
+      f.paused = paused || !!this.menu?.open; f.running = e.running; f.rpm = e.rpm; f.idleRpm = e.idleRpm; f.redline = e.redlineRpm;
+      f.throttle = p.input.throttle; f.limiter = e.limiter; f.fired = this._fired; f.wheelspin = p.wheelspin ?? 0;
+      f.rough = this._rough || 0; f.airborne = !p.grounded;
+      h.update(dt, f);
+    } catch (err) { /* optional */ }
   }
 
   /**
@@ -794,7 +976,7 @@ export class RideMode {
     if (!this.active) return;
     if (autopilot && !this._autopilot) this.setAutopilot(true);
     const n = Math.round(seconds / dt);
-    const hud = this.hud; this.hud = null;
+    this._hudOff = true;
     for (let i = 0; i < n; i++) {
       this._step(dt);
       if (i % 4 === 0 || i > n - 90) {
@@ -803,7 +985,8 @@ export class RideMode {
         this.cam.update(dt, this._camCtx());
       }
     }
-    this.hud = hud;
+    this._viewCut();
+    this._hudOff = false;
     this.update(dt);
   }
 }

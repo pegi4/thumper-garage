@@ -18,6 +18,14 @@
 //
 // Queries (cheap, no allocation): height/heightAt(x,z), heightNoBumps(x,z),
 // normal/normalAt(x,z), surface/surfaceAt(x,z), collide(x,z,r), getTrack().
+// Prop / trail API for the bike controller and the game (PLAN §4.2):
+//   queryProps(x,z,r,out) → PropHit[]   every overlap (circle / capsule / box props, soft flags) — props.js
+//   props()                → prop records · breakProp(id) · collide(x,z,r) (legacy: first kind | false)
+//   sphereCast(from,to,radius) → free fraction 0..1 (terrain + props + tree crowns unless the view cut is on; chase-camera pull-in)
+//   setViewCut(target|null, {r0,r1,margin}) / viewCut → trees between the lens and target dissolve (dithered, shadows kept)
+//   trackFrame(x,z,out)    → {s, d (+right), halfWidth, heading, section, onTrack}
+//   respawnPose(x,z,{heading, back, minClear}) → {x,y,z,heading,s}: on the line, behind, clear of props
+//   waterDepth(x,z) → m · acousticZone(x,z) → {zone, wet} (Phase 4 stub: 'open')
 // Hooks for the game: setTimingText(text), setCheckpointState(index, 'next'|'done'|'idle').
 // All generation is seeded (deterministic). No external assets.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -26,6 +34,7 @@ import { Sky } from 'three/addons/objects/Sky.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mulberry32, makeNoise2D, fbm, ridged, clamp, lerp, smoothstep } from './noise.js';
 import { createTrack, segDist, SURFACE_GRIP, TERRAIN_SHAPES, F_ROCK, F_MUD, F_GRAVEL, F_WATER } from './track.js';
+import { PropRegistry } from './props.js';
 
 const TRAIL_W = 2.8;        // nominal half-width of the ridden trail (legacy export)
 const RIBBON_HALF = 10;     // trail ribbon mesh half-width (m)
@@ -308,8 +317,53 @@ function makeFoliageAtlas(seed) {
 }
 
 /** Alpha-tested foliage: boost alpha with the mip level so thin cards don't vanish at distance. */
-function foliageAlphaFix(mat, texSize, key) {
+/**
+ * View cut (trees only): foliage / bark between the chase camera and the rider dissolves with a
+ * screen-door dither — a cone around the camera → bike line, R0 at the lens widening to R1 at the
+ * bike, ending `M` metres in front of the bike (trees beside the bike stay), plus everything within
+ * R0 of the lens. Shadow maps use the plain depth material, so the trees' shadows never change.
+ * Uniforms: uCutA (lens), uCutB (bike focus), uCutP = (R0, R1, M, on).
+ */
+const VIEW_CUT_GLSL = `
+  #ifdef THG_VIEWCUT
+  if (uCutP.w > 0.5) {
+    vec3 ab = uCutB - uCutA;
+    float L2 = max(dot(ab, ab), 1e-4), L = sqrt(L2);
+    float tp = dot(vThgW - uCutA, ab) / L2;
+    float tEnd = 1.0 - uCutP.z / L;
+    if (tp < tEnd) {
+      float tc = clamp(tp, 0.0, 1.0);
+      float r = mix(uCutP.x, uCutP.y, tc);
+      float d = length(vThgW - (uCutA + ab * tc));
+      if (d < r) {
+        float keep = max(smoothstep(0.7 * r, r, d), smoothstep(tEnd - 0.6 / L, tEnd, tp));
+        float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+        if (ign >= keep) discard;
+      }
+    }
+  }
+  #endif
+`;
+
+function foliageAlphaFix(mat, texSize, key, cut = null) {
   mat.onBeforeCompile = (sh) => {
+    if (cut) {
+      Object.assign(sh.uniforms, cut);
+      sh.defines = { ...(sh.defines || {}), THG_VIEWCUT: '' };
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vThgW;')
+        .replace('#include <project_vertex>', `#include <project_vertex>
+          {
+            vec4 thgP = vec4(transformed, 1.0);
+            #ifdef USE_INSTANCING
+            thgP = instanceMatrix * thgP;
+            #endif
+            vThgW = (modelMatrix * thgP).xyz;
+          }`);
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying vec3 vThgW; uniform vec3 uCutA, uCutB; uniform vec4 uCutP;')
+        .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n' + VIEW_CUT_GLSL);
+    }
     // double-sided cards: keep the authored (outward) foliage normal on back faces too
     sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', `#include <normal_fragment_begin>
       #ifdef DOUBLE_SIDED
@@ -329,7 +383,7 @@ function foliageAlphaFix(mat, texSize, key) {
       #endif
       #include <alphatest_fragment>`);
   };
-  mat.customProgramCacheKey = () => key;
+  mat.customProgramCacheKey = () => key + (cut ? '-cut' : '');
 }
 
 function makeMiscTextures(seed) {
@@ -476,6 +530,8 @@ function foliageNormals(geo, cx, cy, cz, up = 0.45) {
 }
 
 // ───────────────────────────── World ─────────────────────────────
+const ACOUSTIC_OPEN = Object.freeze({ zone: 'open', wet: 0 });
+
 export class World {
   /** @param {{seed?:number, quality?:'low'|'high', preset?:'golden'|'day'}} [o] */
   constructor({ seed = 7, quality = 'high', preset = null } = {}) {
@@ -492,8 +548,10 @@ export class World {
     this.group.name = 'ride-world';
     this.surfaceTable = SURFACE_GRIP;
     this.bumps = [];
-    this.obstacles = [];
-    this._obsGrid = new Map();
+    this.obstacles = [];            // legacy view of the props: {x, z, r, kind, id, shape, soft} (tools read it)
+    this.propReg = new PropRegistry();
+    this.propReg.onBreak = (p, info) => { this.brokenProps = (this.brokenProps || 0) + 1; if (p.kind === 'bale') this._knockBale(p, info); };
+    this._tf = {}; this._tfh = {};
     this._shapes = TERRAIN_SHAPES.map(([x, z, H, sig]) => ({ x, z, H, k: 1 / (2 * sig * sig), r2: (4 * sig) ** 2 }));
     // the designed track (layout, profiles, features, checkpoints)
     this.track = createTrack(this);
@@ -532,17 +590,22 @@ export class World {
 
   /** Exact surface height at (x,z) — the meshes are built from this. */
   height(x, z) {
-    let h = this.heightNoBumps(x, z);
+    const h0 = this.heightNoBumps(x, z);
+    let h = h0;
     const cs = 4;
     const list = this._bumpGrid.get(Math.floor(x / cs) * 73856093 ^ Math.floor(z / cs) * 19349663);
     if (list) {
       for (const b of list) {
         if (b.type === 'rock') {
           const d2 = (x - b.x) ** 2 + (z - b.z) ** 2;
-          if (d2 < b.R * b.R) h = Math.max(h, b.base + b.H * Math.sqrt(1 - d2 / (b.R * b.R)));
+          // rocks on the riding line have rounded (parabolic) flanks, the others are domes
+          if (d2 < b.R * b.R) h = Math.max(h, b.base + b.H * (b.round ? 1 - d2 / (b.R * b.R) : Math.sqrt(1 - d2 / (b.R * b.R))));
         } else {
           const dd = segDist(x, z, b.x0, b.z0, b.x1, b.z1);
           if (dd < b.rad) h = Math.max(h, b.base + b.rad + Math.sqrt(b.rad * b.rad - dd * dd));
+          // logs across the trail: packed-dirt ramps both sides (PLAN §5.3, ≤ ~27° faces) — a wheel
+          // rolls up the log instead of being stopped by a near-vertical cylinder flank
+          if (b.ramp && dd < b.ramp) { const u = dd / b.ramp; h = Math.max(h, h0 + b.top * (1 - u * u * (3 - 2 * u))); }
         }
       }
     }
@@ -579,29 +642,143 @@ export class World {
   /** bare-dirt patch weight in meadows */
   _patch(x, z) { return smoothstep(0.34, 0.56, fbm(this.noise2, x / 38, z / 38, 2)); }
 
-  /** Tree trunk / boulder / bale collision. Returns false or a name. */
-  collide(x, z, r = 0.4) {
-    const cs = 8;
-    const cx = Math.floor(x / cs), cz = Math.floor(z / cs);
-    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
-      const list = this._obsGrid.get((cx + i) * 73856093 ^ (cz + j) * 19349663);
-      if (!list) continue;
-      for (const o of list) {
-        const d = Math.hypot(x - o.x, z - o.z);
-        if (d < o.r + r) return o.kind;
-      }
-    }
-    return false;
+  /** Tree trunk / boulder / bale collision (legacy boolean query). Returns false or the kind. */
+  collide(x, z, r = 0.4) { return this.propReg.first(x, z, r); }
+
+  /** Every prop overlapping the circle (x, z, r): PropHit[] (props.js). `out` is reused. */
+  queryProps(x, z, r, out = []) { return this.propReg.query(x, z, r, out); }
+
+  /** All prop records (read-only). */
+  props() { return this.propReg.list; }
+
+  /** A breakable prop (tape, cones, bales) was hit: it stops colliding (a bale tumbles away, put back later). */
+  breakProp(id, info = null) { return this.propReg.break(id, info); }
+
+  /**
+   * Register a collidable prop. `o` overrides shape/size/flags (props.js KIND_DEFAULTS):
+   * capsule {ax, az, bx, bz, r}, box {hx, hz, yaw}, height, soft, restitution…
+   */
+  _addObstacle(x, z, r, kind, o = {}) {
+    const base = o.base ?? this.heightNoBumps(o.ax != null ? (o.ax + o.bx) / 2 : x, o.az != null ? (o.az + o.bz) / 2 : z);
+    const id = this.propReg.add({ kind, x, z, r, base, ...o });
+    const p = this.propReg.list[id];
+    const ob = { x: p.x, z: p.z, r: p.shape === 'box' ? Math.max(p.hx, p.hz) : p.shape === 'capsule' ? p.bound : p.r, kind: p.kind, id, shape: p.shape, soft: p.soft };
+    this.obstacles.push(ob);
+    return id;
   }
 
-  _addObstacle(x, z, r, kind) {
-    const cs = 8;
-    const k = Math.floor(x / cs) * 73856093 ^ Math.floor(z / cs) * 19349663;
-    if (!this._obsGrid.has(k)) this._obsGrid.set(k, []);
-    const o = { x, z, r, kind };
-    this._obsGrid.get(k).push(o);
-    this.obstacles.push(o);
+  /**
+   * Swept sphere from → to: free fraction 0..1 against the terrain (more than 0.15 m under the
+   * ground), the props (trunks, rocks, posts… with their height) and the tree crowns.
+   */
+  sphereCast(from, to, radius = 0.3) {
+    let f = this.propReg.segment(from, to, radius);
+    const dx = to.x - from.x, dy = to.y - from.y, dz = to.z - from.z;
+    const L = Math.hypot(dx, dz);
+    if (L < 1e-5) return f;
+    // tree crowns: vertical cylinders (0.55 × crown radius) from 2 m above the ground — skipped while the
+    // camera view cut is on (the foliage between lens and rider dissolves instead: no in/out pumping)
+    const g = this.viewCut ? null : this._treeGrid;
+    if (g) {
+      const ux = dx / L, uz = dz / L, cs = 12;
+      const x0 = Math.floor(Math.min(from.x, to.x) / cs) - 1, x1 = Math.floor(Math.max(from.x, to.x) / cs) + 1;
+      const z0 = Math.floor(Math.min(from.z, to.z) / cs) - 1, z1 = Math.floor(Math.max(from.z, to.z) / cs) + 1;
+      for (let i = x0; i <= x1; i++) for (let j = z0; j <= z1; j++) {
+        const list = g.get(i * 73856093 ^ j * 19349663);
+        if (!list) continue;
+        for (const tr of list) {
+          const R = tr.r * 0.55 + radius;
+          const ox = tr.x - from.x, oz = tr.z - from.z;
+          const b = ox * ux + oz * uz;
+          if (b < -R || b > L + R) continue;
+          const c2 = ox * ox + oz * oz - b * b;
+          if (c2 > R * R) continue;
+          const t = Math.max(0, (b - Math.sqrt(R * R - c2)) / L);
+          if (t >= f) continue;
+          const y = from.y + dy * t, gy = this.heightNoBumps(from.x + dx * t, from.z + dz * t);
+          if (y + radius < gy + 2) continue; // under the crown
+          f = t;
+        }
+      }
+    }
+    // terrain
+    const n = Math.max(2, Math.ceil(L / 0.5));
+    for (let k = 1; k <= n; k++) {
+      const t = k / n;
+      if (t >= f) break;
+      if (from.y + dy * t < this.heightNoBumps(from.x + dx * t, from.z + dz * t) - 0.15) { f = (k - 1) / n; break; }
+    }
+    return Math.max(0, Math.min(1, f));
   }
+
+  /**
+   * Where (x, z) is relative to the trail: public arc length s (0 at the gate), signed lateral offset d
+   * (+ = right of the direction of travel), local half-width, centre-line heading, section id and
+   * onTrack (|d| < half-width + 0.5 m on the loop or on the hill-climb path).
+   */
+  trackFrame(x, z, out = {}) {
+    const T = this.track, t = this.trail;
+    let q = t.nearest(x, z, this._tf);
+    const s = q ? q.s : t.nearestGlobal(x, z).s;
+    const p = t.sample(s, this._tfs || (this._tfs = {}));
+    const d = (x - p.x) * Math.sin(p.heading) + (z - p.z) * Math.cos(p.heading);
+    const hw = t.at(T.hw, s);
+    out.s = T.pubS(s); out.d = d; out.halfWidth = hw; out.heading = p.heading;
+    out.section = T.sections[T.secIdx[t._idx(Math.round(s / t.step))]]?.id || null;
+    out.onTrack = Math.abs(d) < hw + 0.5;
+    out.path = 'loop';
+    if (!out.onTrack) {
+      const hq = T.hill.nearest(x, z, this._tfh);
+      if (hq && Math.abs(hq.d) < T.hillHW + 0.5 && hq.s > 1) {
+        const hp = T.hill.sample(hq.s);
+        out.s = hq.s; out.d = hq.d; out.halfWidth = T.hillHW; out.heading = hp.heading; out.section = 'hill'; out.onTrack = true; out.path = 'hill';
+      }
+    }
+    return out;
+  }
+
+  /**
+   * Respawn pose near (x, z): on the trail centre line `back` metres behind (against the direction
+   * of travel: the loop direction, or the reverse when `heading` points the other way), facing the
+   * direction of travel, moved further back until no hard prop is within `minClear` metres.
+   * Uses the hill-climb path when that is the closer one.
+   */
+  respawnPose(x, z, { heading = null, back = 8, minClear = 1.5 } = {}) {
+    const T = this.track;
+    let path = this.trail, s, hillHit = false;
+    const q = this.trail.nearest(x, z, {});
+    const g = q ? null : this.trail.nearestGlobal(x, z);
+    const loopDist = q ? q.dist : g.dist;
+    s = q ? q.s : g.s;
+    const hq = T.hill.nearest(x, z, {});
+    if (hq && hq.dist < loopDist && hq.s > 6) { path = T.hill; s = hq.s; hillHit = true; }
+    let dir = 1;
+    if (heading != null) {
+      const ph = path.sample(s).heading;
+      if (Math.cos(heading - ph) < -0.2) dir = -1;
+    }
+    const hits = [];
+    let p = null;
+    let ss = path.wrapS(s - dir * back);
+    for (let k = 0; k < 12; k++) {
+      p = path.sample(ss);
+      const clear = !this.propReg.query(p.x, p.z, minClear, hits).some((h) => !h.soft);
+      if (clear) break;
+      ss = path.wrapS(ss - dir * 2);
+    }
+    const hd = p.heading + (dir < 0 ? Math.PI : 0);
+    return { x: p.x, y: this.height(p.x, p.z), z: p.z, heading: Math.atan2(Math.sin(hd), Math.cos(hd)), s: hillHit ? ss : T.pubS(ss), path: hillHit ? 'hill' : 'loop' };
+  }
+
+  /** Water depth at (x, z) (m, 0 when dry). */
+  waterDepth(x, z) {
+    const lvl = this.track.waterLevelAt(x, z);
+    if (lvl == null) return 0;
+    return Math.max(0, lvl - this.heightNoBumps(x, z));
+  }
+
+  /** Acoustic zone for the engine sound (Phase 4: cutting / culvert on Valley Road). */
+  acousticZone(x, z) { void x; void z; return ACOUSTIC_OPEN; }
 
   /** Spawn pose on the loop at internal arc length s (legacy; game code uses track.start). */
   spawn(s = null) {
@@ -624,8 +801,11 @@ export class World {
         const d = edge ? (rng() < 0.5 ? -1 : 1) * (hw - 0.5 + rng() * 1.4) : (rng() * 2 - 1) * (hw - 0.3);
         const [x, z] = sideOf(s, d);
         const R = edge ? 0.25 + rng() * 0.45 : 0.14 + rng() * 0.26;
-        const H = R * (edge ? 0.45 + rng() * 0.3 : 0.3 + rng() * 0.25);
-        this.bumps.push({ type: 'rock', x, z, R, H, base: 0 });
+        let H = R * (edge ? 0.45 + rng() * 0.3 : 0.3 + rng() * 0.25);
+        // on the ridable width: ≤ 0.2 m above the dirt with rounded flanks (PLAN §5.3)
+        const onLine = Math.abs(d) - R * 0.5 < hw;
+        if (onLine) H = Math.min(H, 0.26);
+        this.bumps.push({ type: 'rock', x, z, R, H, base: 0, round: onLine });
       }
     }
     // hill climb: rocks in the upper half
@@ -665,12 +845,15 @@ export class World {
     // bases (terrain height at centre)
     for (const b of this.bumps) {
       if (b.type === 'rock') b.base = this.heightNoBumps(b.x, b.z) - b.H * 0.25;
-      else b.base = this.heightNoBumps(b.cx, b.cz) - b.rad * (b.kind === 'root' ? 1.1 : 0.35);
+      else {
+        b.base = this.heightNoBumps(b.cx, b.cz) - b.rad * (b.kind === 'root' ? 1.1 : 0.35);
+        if (b.kind === 'log') { b.top = b.base + 2 * b.rad - this.heightNoBumps(b.cx, b.cz); b.ramp = b.rad + 0.5; }
+      }
     }
     const cs = 4;
     this._bumpGrid = new Map();
     for (const b of this.bumps) {
-      const r = b.type === 'rock' ? b.R : b.rad;
+      const r = b.type === 'rock' ? b.R : b.ramp || b.rad;
       const xs = b.type === 'rock' ? [b.x - r, b.x + r] : [Math.min(b.x0, b.x1) - r, Math.max(b.x0, b.x1) + r];
       const zs = b.type === 'rock' ? [b.z - r, b.z + r] : [Math.min(b.z0, b.z1) - r, Math.max(b.z0, b.z1) + r];
       for (let cz = Math.floor(zs[0] / cs); cz <= Math.floor(zs[1] / cs); cz++)
@@ -763,6 +946,10 @@ export class World {
         const edge = smoothstep(hw - 1.2, hw + 0.6, ad);
         const k = 1 - (0.2 * rut + 0.1 * edge) * w + 0.06 * (1 - ad / hw) * w;
         r *= k; g *= k; b *= k * 0.98;
+        // readability (GAME-DESIGN §7.2): jump lips packed lighter, landings marked darker
+        const fs = (t.at(T.feat, tq.s + 0.6) - t.at(T.feat, tq.s - 0.6)) / 1.2;
+        if (fs > 0.08) { const L = 1 + 0.2 * smoothstep(0.08, 0.45, fs) * w; r *= L; g *= L; b *= L * 0.97; }
+        else if (fs < -0.08) { const D = 1 - 0.2 * smoothstep(0.08, 0.4, -fs) * w; r *= D; g *= D; b *= D; }
         // braking bumps / roost darkening before corners
         const kap = Math.abs(t.at(t.kappa, tq.s + 12));
         const brk = smoothstep(1 / 60, 1 / 25, kap) * w * 0.1 * (0.5 + 0.5 * Math.sin(tq.s * 2.2));
@@ -1350,7 +1537,7 @@ export class World {
       sc.set(R, R * (0.6 + rng() * 0.5), R * (0.8 + rng() * 0.4));
       ps.set(x, y - R * 0.2, z);
       placements[big ? 3 : k % 3].push({ m: m4.compose(ps, q, sc).clone(), c: tint(rng()) });
-      if (R > 0.55) this._addObstacle(x, z, R * 0.85, 'rock');
+      if (R > 0.55) this._addObstacle(x, z, R * 0.85, 'rock', { height: R * 0.9 });
     }
     // rock outcrops along the rocky climb and the hill climb edges, berm-side rocks
     const edgeRocks = (path, hwFn, s0, s1, every, chance, Rmin, Rmax) => {
@@ -1365,7 +1552,7 @@ export class World {
         sc.set(R, R * (0.55 + rng() * 0.35), R * (0.8 + rng() * 0.3));
         ps.set(x, this.heightNoBumps(x, z) - R * 0.2, z);
         placements[Math.floor(rng() * 3)].push({ m: m4.compose(ps, q, sc).clone(), c: tint(rng()) });
-        if (R > 0.55) this._addObstacle(x, z, R * 0.8, 'rock');
+        if (R > 0.55) this._addObstacle(x, z, R * 0.8, 'rock', { height: R * 0.75 });
       }
     };
     const rs = T.sections.find((S) => S.id === 'rocks');
@@ -1427,7 +1614,9 @@ export class World {
       g.rotateZ(Math.PI / 2); g.rotateY(ang);
       g.translate(x, this.heightNoBumps(x, z) + rad * 0.7, z);
       logGeos.push(prep(g, 0xc2aa8a, bark));
-      this._addObstacle(x, z, Math.min(1.2, len * 0.3), 'log');
+      // capsule along the log (the cylinder's axis is rotated from +X by ang about +Y)
+      const hx = Math.cos(ang) * (len / 2 - rad), hz = -Math.sin(ang) * (len / 2 - rad);
+      this._addObstacle(x, z, rad * 1.1, 'log', { shape: 'capsule', ax: x - hx, az: z - hz, bx: x + hx, bz: z + hz, height: rad * 1.9 });
     }
     const lm = new THREE.Mesh(merge([...logGeos, ...rootGeos]), barkMat);
     lm.castShadow = true; lm.receiveShadow = true; lm.name = 'logs';
@@ -1580,7 +1769,18 @@ export class World {
     const grid = new Map();
     const fsec = T.sections.find((S) => S.id === 'forest');
     const ok = (x, z, minTrail) => {
-      const tq = t.nearest(x, z); if (tq && Math.abs(tq.d) < t.at(T.hw, tq.s) + minTrail) return false;
+      const tq = t.nearest(x, z);
+      if (tq) {
+        const hw = t.at(T.hw, tq.s), ad = Math.abs(tq.d);
+        if (ad < hw + minTrail) return false;
+        // PLAN §5.1: the inside of every corner tighter than R 40 m stays clear for 3 m (+ trunk)
+        const k = t.at(t.kappa, tq.s);
+        if (Math.abs(k) > 1 / 40 && Math.sign(tq.d) === -Math.sign(k) && ad < hw + 3.6) return false;
+        // …and hairpins (R < 28 m) keep a run-off on the outside too: a rider who runs wide brushes
+        // grass, not a trunk, and the chase camera does not end up inside a crown
+        const kw = Math.max(Math.abs(k), Math.abs(t.at(t.kappa, tq.s - 8))), sk = Math.abs(k) >= Math.abs(t.at(t.kappa, tq.s - 8)) ? k : t.at(t.kappa, tq.s - 8);
+        if (kw > 1 / 28 && Math.sign(tq.d) === Math.sign(sk) && ad < hw + 4.8) return false;
+      }
       const hq = T.hill.nearest(x, z); if (hq && Math.abs(hq.d) < T.hillHW + 4) return false;
       const cq = T.creek.nearest(x, z); if (cq && Math.abs(cq.d) < T.creekHW + 2.5 && cq.s > 4) return false;
       const R = T.parkRect; if (x > R.x0 - 14 && x < R.x1 + 14 && z > R.z0 - 14 && z < R.z1 + 14) return false;
@@ -1600,7 +1800,7 @@ export class World {
       const k = Math.floor(x / 12) * 73856093 ^ Math.floor(z / 12) * 19349663;
       if (!grid.has(k)) grid.set(k, []);
       grid.get(k).push({ x, z, r });
-      if (near) this._addObstacle(x, z, (species === 'oak' ? 0.36 : species === 'pine' ? 0.26 : 0.17) * s, 'tree');
+      if (near) this._addObstacle(x, z, (species === 'oak' ? 0.36 : species === 'pine' ? 0.26 : 0.17) * s, 'tree', { height: (species === 'oak' ? 9 : species === 'pine' ? 13 : 10) * s });
     };
     // forest single-track: dense trees close to the trail
     if (fsec) {
@@ -1611,7 +1811,7 @@ export class World {
           const hw = t.at(T.hw, s);
           const d = side * (hw + 1.5 + Math.pow(rng(), 1.4) * 22);
           const x = p.x + Math.sin(p.heading) * d + (rng() - 0.5) * 2, z = p.z + Math.cos(p.heading) * d + (rng() - 0.5) * 2;
-          if (!ok(x, z, 1.4)) continue;
+          if (!ok(x, z, 2.05)) continue; // trunk surface ≥ half-width + 1.5 m (PLAN §5.1)
           const r = rng();
           add(x, z, r < 0.6 ? 'pine' : r < 0.82 ? 'oak' : 'birch', 0.75 + rng() * 0.55, true);
         }
@@ -1650,7 +1850,9 @@ export class World {
   _buildTrees() {
     const geos = this._treeGeometries();
     const mat = new THREE.MeshStandardMaterial({ vertexColors: true, map: this.foliageTex, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.86, metalness: 0, envMapIntensity: 0.5 });
-    foliageAlphaFix(mat, 1024, 'thg-foliage-v4');
+    // camera → rider view cut (VIEW_CUT_GLSL): off until the ride sets a target (setViewCut)
+    this._cutU = { uCutA: { value: new THREE.Vector3() }, uCutB: { value: new THREE.Vector3() }, uCutP: { value: new THREE.Vector4(1.4, 1.8, 0.4, 0) } };
+    foliageAlphaFix(mat, 1024, 'thg-foliage-v4', this._cutU);
     this.treeMat = mat;
     this._trees = [];
     for (const key of ['pine', 'oak', 'birch']) {
@@ -1667,6 +1869,8 @@ export class World {
         im.count = 0;
       }
       near.castShadow = true; far.castShadow = false;
+      // the lens end of the view cut follows the camera actually rendering (after shake), every frame
+      near.onBeforeRender = far.onBeforeRender = (r, sc, cam) => { if (cam && !cam.isOrthographicCamera) this._cutU.uCutA.value.setFromMatrixPosition(cam.matrixWorld); };
       near.name = `trees-${key}-near`; far.name = `trees-${key}-far`;
       this.group.add(near, far);
       this._trees.push({ key, n: list.length, mats, cols, xz, near, far });
@@ -1894,7 +2098,7 @@ export class World {
       const cp = T.checkpoints[0];
       const s = T.intS(0), p = t.sample(s), hw = t.at(T.hw, s) + 1.6;
       const y0 = this.heightNoBumps(p.x, p.z);
-      const H = 4.8;
+      const H = 6.4; // tall enough that the banner stays above the chase camera's view on the grid
       const parts = [];
       for (const side of [-1, 1]) {
         const lz = side * hw;
@@ -2085,9 +2289,13 @@ export class World {
     // ── hay bales on dangerous edges ──
     {
       const bales = [];
+      const baleItems = new Map(); // prop id → {first instance, stack, pose} (knock-over animation)
       const bale = (x, z, heading, stack = 1) => {
-        for (let k = 0; k < stack; k++) bales.push({ x, z, y: this.heightNoBumps(x, z) + 0.25 + k * 0.48, heading: heading + (rng() - 0.5) * 0.15 });
-        this._addObstacle(x, z, 0.55, 'hay bale');
+        const yaw = heading + (rng() - 0.5) * 0.15;
+        const first = bales.length, y0 = this.heightNoBumps(x, z);
+        for (let k = 0; k < stack; k++) bales.push({ x, z, y: y0 + 0.25 + k * 0.48, heading: yaw });
+        const id = this._addObstacle(x, z, 0.26, 'bale', { shape: 'box', hx: 0.53, hz: 0.27, yaw, height: 0.48 * stack, knock: stack > 1 ? 0.4 : 0.3 });
+        baleItems.set(id, { id, first, stack, x, z, y0, yaw });
       };
       // outside of fast corners and where trees/rocks are close to the trail
       for (let sp = 10; sp < T.length; sp += 4) {
@@ -2149,7 +2357,9 @@ export class World {
         const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1), ps = new THREE.Vector3();
         bales.forEach((b, i) => { q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), b.heading); im.setMatrixAt(i, m4.compose(ps.set(b.x, b.y, b.z), q, sc)); });
         im.castShadow = true; im.receiveShadow = true; im.name = 'hay-bales';
+        im.frustumCulled = false; // knocked bales move: the whole-track instance bound is not recomputed
         this.group.add(im);
+        this._baleFx = { im, items: baleItems, active: [] };
       }
       this.baleCount = bales.length;
     }
@@ -2224,7 +2434,7 @@ export class World {
       for (const sd of [-1, 1]) parts.push(boxAt(L - 1.2, 0.22, 0.01, -0.4, 1.2, sd * (W / 2 + 0.008), 0xd22020));
       plain.push(at(merge(parts), x, z, yaw));
       glass.push(at(merge(gl), x, z, yaw));
-      this._addObstacle(x, z, 2.2, 'van');
+      this._addObstacle(x - Math.cos(yaw) * 0.2, z + Math.sin(yaw) * 0.2, 1, 'van', { shape: 'box', hx: 2.75, hz: 1.05, yaw, height: 2.5 });
     };
     van(Pd.x0 + 12, Pd.z0 + 4, 0, 0xf2f2f2);
     van(Pd.x0 + 30, Pd.z0 + 4, 0, 0x2a4f9c);
@@ -2237,7 +2447,11 @@ export class World {
       parts.push(prep(roof, color));
       for (const [a, b, w, d] of [[0, -s, size, 0.02], [0, s, size, 0.02], [-s, 0, 0.02, size], [s, 0, 0.02, size]]) parts.push(boxAt(w || 0.02, 0.32, d || 0.02, a, h - 0.12, b, color));
       plain.push(at(merge(parts), x, z, yaw));
-      this._addObstacle(x, z, s * 0.6, 'tent');
+      // the gazebo stands on four thin legs: ride under it (2.3 m), bump a leg
+      for (const [a, b] of [[-s, -s], [s, -s], [-s, s], [s, s]]) {
+        const c = Math.cos(yaw), sn = Math.sin(yaw);
+        this._addObstacle(x + a * c + b * sn, z - a * sn + b * c, 0.06, 'tent', { height: h });
+      }
     };
     tent(Pd.x0 + 12, cz + 6, 3, 0xd22020);
     tent(Pd.x0 + 30, cz + 6, 3, 0x2a4f9c);
@@ -2493,11 +2707,70 @@ export class World {
     for (const F of this.features) if (['tabletop', 'stepup', 'whoops', 'puddle'].includes(F.type)) spot(F.s0 + F.len * 0.5, rng() < 0.5 ? -1 : 1, 9, 1.4);
   }
 
+  /** A bale was hit (props.js break → onBreak): it tumbles away in the bike's direction of travel. */
+  _knockBale(p, info) {
+    const F = this._baleFx, it = F?.items.get(p.id);
+    if (!it) return;
+    // shoved along the contact normal at the approach speed (a 20 kg bale vs 190 kg of bike + rider),
+    // plus a little of the bike's sliding speed along its face
+    const vx = info?.vx || 0, vz = info?.vz || 0, nx = info?.nx || 0, nz = info?.nz || 0, vn = Math.max(0, info?.vn || 0);
+    const vt = vx * nx + vz * nz;
+    let bx = -nx * vn * 1.05 + (vx - vt * nx) * 0.3, bz = -nz * vn * 1.05 + (vz - vt * nz) * 0.3;
+    let v = Math.hypot(bx, bz);
+    if (v < 0.3) { bx = Math.cos(it.yaw) * 0.3; bz = -Math.sin(it.yaw) * 0.3; v = 0.3; }
+    Object.assign(it, {
+      t: 0, rest: 0, px: it.x, pz: it.z, py: 0, ax: bz / v, az: -bx / v, ang: 0,
+      vx: bx, vz: bz, vy: 0.8 + 0.12 * v, w: Math.min(9, v * 0.9),
+    });
+    if (!F.active.includes(it)) F.active.push(it);
+  }
+
+  /** Per-frame bale tumble + quiet put-back (6 s after it stops, once the bike is 45 m away). */
+  _updateBales(dt, focus) {
+    const F = this._baleFx;
+    if (!F || !F.active.length || !(dt > 0)) return;
+    const m4 = (F._m4 ||= new THREE.Matrix4()), qy = (F._qy ||= new THREE.Quaternion()), qt = (F._qt ||= new THREE.Quaternion());
+    const ax = (F._ax ||= new THREE.Vector3()), ps = (F._ps ||= new THREE.Vector3()), up = (F._up ||= new THREE.Vector3()), one = (F._one ||= new THREE.Vector3(1, 1, 1));
+    const Y = (F._Y ||= new THREE.Vector3(0, 1, 0));
+    for (let i = F.active.length - 1; i >= 0; i--) {
+      const it = F.active[i];
+      it.t += dt;
+      let back = false;
+      if (it.rest > 6 && focus && Math.hypot(focus.x - it.x, focus.z - it.z) > 45) {
+        back = true; it.px = it.x; it.pz = it.z; it.py = 0; it.ang = 0;
+        this.propReg.restore(it.id);
+        F.active.splice(i, 1);
+      } else {
+        // ballistic hop, then a sliding / rolling stop on the ground, settling flat on a face
+        const ground = it.py <= 0 && it.vy <= 0;
+        if (!ground) { it.vy -= 9.81 * dt; it.py += it.vy * dt; if (it.py < 0) { it.py = 0; it.vy = Math.abs(it.vy) > 1.2 ? -it.vy * 0.25 : 0; } }
+        const hv = Math.hypot(it.vx, it.vz);
+        if (ground && hv > 0) { const k = Math.max(0, hv - 6 * dt) / hv; it.vx *= k; it.vz *= k; }
+        it.px += it.vx * dt; it.pz += it.vz * dt;
+        it.w *= Math.exp(-dt * (ground ? 4 : 0.3));
+        it.ang += it.w * dt;
+        if (ground && it.w < 1.5) { const tgt = Math.round(it.ang / (Math.PI / 2)) * (Math.PI / 2); it.ang += (tgt - it.ang) * Math.min(1, dt * 6); }
+        it.rest = hv < 0.05 && ground ? it.rest + dt : 0;
+      }
+      const gy = this.heightNoBumps(it.px, it.pz);
+      qt.setFromAxisAngle(ax.set(it.ax || 0, 0, it.az || 0).normalize().lengthSq() > 0 ? ax : Y, back ? 0 : it.ang);
+      for (let k = 0; k < it.stack; k++) {
+        qy.setFromAxisAngle(Y, it.yaw);
+        qy.premultiply(qt);
+        up.set(0, 0.25 + k * 0.48, 0).applyQuaternion(qt);
+        ps.set(it.px, (back ? it.y0 : gy) + it.py, it.pz).add(up);
+        F.im.setMatrixAt(it.first + k, m4.compose(ps, qy, one));
+      }
+    }
+    F.im.instanceMatrix.needsUpdate = true;
+  }
+
   // ───────────────────────── per-frame ─────────────────────────
   /** Per-frame: shadow camera on the bike, grass bending, clouds, water, tree LOD. */
   update(dt, focus) {
     this._time = (this._time || 0) + (dt || 0);
     if (!focus) return;
+    this._updateBales(dt, focus);
     if (this.sun) {
       const t = this._shadowTexel;
       const fx = Math.round(focus.x / t) * t, fz = Math.round(focus.z / t) * t;
@@ -2514,6 +2787,22 @@ export class World {
       if (dx * dx + dz * dz > 64) this._rebucketTrees(lf);
     }
   }
+
+  /**
+   * Camera view cut through the trees (VIEW_CUT_GLSL): `target` = the point to keep visible (bike /
+   * rider centre), null switches it off. R0 lens radius, R1 radius at the bike, margin = where the
+   * cut ends in front of the bike (m).
+   */
+  setViewCut(target, { r0 = 1.4, r1 = 1.8, margin = 0.4 } = {}) {
+    const U = this._cutU;
+    if (!U) return;
+    if (!target) { U.uCutP.value.w = 0; return; }
+    U.uCutB.value.copy(target);
+    U.uCutP.value.set(r0, r1, margin, 1);
+  }
+
+  /** True while the camera view cut is active (foliage between lens and rider is dissolved). */
+  get viewCut() { return !!(this._cutU && this._cutU.uCutP.value.w > 0.5); }
 
   /** Minimap outline data (x,z pairs) + extras. */
   mapData(step = 6) { return this.track.mapData(step); }

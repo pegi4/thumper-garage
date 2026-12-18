@@ -17,7 +17,7 @@
 // calls it itself at a fixed 1/60 s (the same code path as a real frame: input → physics → game
 // → HUD → camera → sound). Viewer.render() is stubbed except for screenshots (--shots).
 // Frame rate: at checkpoint 3 the app's own rAF loop renders on the GPU for 3 s of wall time while
-// the autopilot (P) rides (--fps 0 skips it); those 3 s are the only part of the lap not keyboard-driven.
+// the autopilot (F8) rides (--fps 0 skips it); those 3 s are the only part of the lap not keyboard-driven.
 // Exit code 1 if any check fails.
 import { createServer } from 'vite';
 import puppeteer from 'puppeteer-core';
@@ -199,10 +199,10 @@ async function session(page) {
     await fast(true);
   };
   const takeEv = () => E(() => window.__pt.ev.splice(0));
-  /** Real-time frame rate: the app's own loop drives the ride (autopilot, P) and renders on the GPU for 3 s. */
+  /** Real-time frame rate: the app's own loop drives the ride (autopilot, F8) and renders on the GPU for 3 s. */
   const fps = async () => {
     await fast(false);
-    await page.keyboard.press('KeyP');
+    await page.keyboard.press('F8'); // autopilot (P is pause since r3)
     const r = await E(async () => {
       const r = window.__pt.r, R = window.__app.viewer.renderer;
       r.update = Object.getPrototypeOf(r).update;
@@ -212,7 +212,7 @@ async function session(page) {
       r.update = () => {};
       return { fps: +(n / ((performance.now() - t0) / 1000)).toFixed(1), worstMs: +worst.toFixed(1), calls, tris };
     });
-    await page.keyboard.press('KeyP');
+    await page.keyboard.press('F8'); // autopilot (P is pause since r3)
     await fast(true);
     return r;
   };
@@ -272,14 +272,18 @@ async function rideBike(id, idx) {
     // laps setting through the Settings screen (keys only)
     const wantLaps = +opt.laps;
     const laps = await E(() => window.__pt.r.settings.laps);
+    // the entry board leaves the arrows / Space / Enter to the bike until Tab gives it the keyboard (r2 B1)
+    if (!(await E(() => window.__pt.r.menu?._kbNav))) { await page.keyboard.press('Tab'); await sleep(30); }
     if (laps !== wantLaps) {
       await selectMenu(page, 'Settings');
+      if (!(await E(() => window.__pt.r.menu?._kbNav))) { await page.keyboard.press('Tab'); await sleep(30); } // (kept since final: menu._show keepNav)
       for (let i = 0; i < 12; i++) { if ((await E(() => document.querySelector('.thg-menu .mi.sel .nm')?.textContent)) === 'Time-trial laps') break; await page.keyboard.press('ArrowDown'); }
       for (let i = 0; i < 6 && (await E(() => window.__pt.r.settings.laps)) !== wantLaps; i++) await page.keyboard.press((await E(() => window.__pt.r.settings.laps)) > wantLaps ? 'ArrowLeft' : 'ArrowRight');
       await page.keyboard.press('Escape');
     }
     check(`${id}: Settings → time-trial laps = ${wantLaps}`, (await E(() => window.__pt.r.settings.laps)) === wantLaps);
     // ── Time Trial ──
+    if ((await E(() => window.__pt.r.menu?.kind === 'entry' && !window.__pt.r.menu._kbNav))) { await page.keyboard.press('Tab'); await sleep(30); }
     await selectMenu(page, 'Time Trial');
     let st = await S.step(1);
     check(`${id}: Time Trial starts with a countdown`, st.mode === 'trial' && st.phase === 'countdown' && !st.menu, JSON.stringify({ mode: st.mode, phase: st.phase, menu: st.menu }));
@@ -379,8 +383,8 @@ async function extras(page, S, id) {
   check(`${id}: rides away after the respawn`, st.v > 5 && !st.crashed, `${(st.v * 3.6).toFixed(0)} km/h, gear ${st.gear}`);
   // R respawn
   await S.takeEv();
-  await page.keyboard.press('KeyR');
-  st = await S.step(30);
+  // at speed on the trail a tap only arms R; the 0.35 s hold respawns (r3 N5)
+  await page.keyboard.down('KeyR'); st = await S.step(30); await page.keyboard.up('KeyR');
   ev = await S.takeEv();
   check(`${id}: R respawns`, ev.some((e) => e.type === 'respawn' && e.reason === 'manual'), ev.map((e) => e.type + ':' + (e.reason || '')).join(','));
 
@@ -438,9 +442,9 @@ async function extras(page, S, id) {
   const tricks = ev2.filter((e) => e.type === 'trick');
   check(`${id}: wheelie (W + I) scores in Stunt Challenge`, tricks.length > 0 && st.score >= 0 && (await E(() => window.__pt.r.game.score)) > 0, `max wheelie ${(maxWh * 57.3).toFixed(0)}°, tricks ${tricks.map((t) => t.text + ' ' + t.sub).join('; ') || 'none'}, crashes ${ev2.filter((e) => e.type === 'crash').map((e) => e.reason).join(',') || 0}`);
   // the park lines: let the autopilot (P) ride them for 40 s, then take over again
-  await page.keyboard.press('KeyP');
+  await page.keyboard.press('F8'); // autopilot (P is pause since r3)
   for (let i = 0; i < 24; i++) { st = await S.step(100); if (i === 8) await S.shot(`${id}_07_stunt_air`); }
-  await page.keyboard.press('KeyP');
+  await page.keyboard.press('F8'); // autopilot (P is pause since r3)
   ev2 = await S.takeEv();
   const score = await E(() => window.__pt.r.game.score);
   check(`${id}: jump park run scores airtime + combos`, score > 300 && ev2.some((e) => e.type === 'trick'), `score ${score}, tricks ${ev2.filter((e) => e.type === 'trick').length}, respawns ${ev2.filter((e) => e.type === 'respawn').map((e) => e.reason).join(',') || 0}, crashes ${ev2.filter((e) => e.type === 'crash').map((e) => e.reason).join(',') || 0}`);

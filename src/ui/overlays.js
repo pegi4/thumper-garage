@@ -83,6 +83,8 @@ export class HelpOverlay {
       ['Camera', [['Drag', 'orbit'], ['Right-drag / Shift-drag', 'pan'], ['Wheel', 'zoom'], ['V / Shift-V', 'next / prev view'], ['T', 'turntable'], ['F', 'frame selected part / bike']]],
       ['Parts', [['Click', 'select'], ['Double-click', 'fly to part'], ['I', 'isolate selection'], ['Shift-I', 'isolate its group'], ['X', 'x-ray'], ['H', 'ghost / hide others'], ['Esc', 'clear selection & isolation'], ['/', 'search parts'], ['L', 'callout labels']]],
       ['Engine', [['S', 'start / stop'], ['Space (hold)', 'rev'], ['Q', 'blip'], ['A', 'exhaust A ⇄ B'], [', / .', 'slow-motion −/+'], ['[ / ]', 'explode −/+'], ['M', 'mute']]],
+      ['Ride', [['W / S', 'throttle / brake (hold S stopped: back up)'], ['A D', 'steer (tap = correct, hold = turn)'], ['Space', 'rear brake · pivot turn'], ['E / Q', 'gear up / down'], ['I / K', 'body back / forward'], ['Y', 'exhaust A ⇄ B'], ['C · B (hold)', 'camera · look back'], ['R (hold: restart)', 'rolling respawn'], ['H', 'HUD game → minimal → off'], ['Esc / P', 'pause · modes · bike · settings'], ['F1', 'ride controls']]],
+      ['Gamepad (ride)', [['RT / LT', 'throttle / brake'], ['Left stick', 'steer'], ['RB / LB', 'gear up / down'], ['B · X', 'rear brake · clutch'], ['Y', 'camera'], ['D-pad ↑', 'exhaust A ⇄ B'], ['D-pad ↓ (hold)', 'respawn'], ['Start', 'pause (menus: D-pad + A / B)']]],
       ['Interface', [['Tab', 'toggle side panels'], ['?', 'this help'], ['G (in ride)', 'back to the garage'], ['Esc (in ride)', 'pause · modes · settings']]],
     ];
     root.append(h('div.help-card',

@@ -19,8 +19,21 @@
 //    rear out (drift angle β, the thrust then bends the path: power slides);
 //    a locked rear lets you back it in.
 //  • Suspension = spring-damper (progressive, hard bump stop) between chassis
-//    and massless wheels. Wheel contact = circle vs. heightfield: 7 samples under
-//    each tyre so wheels roll up logs/steps; contact normal from the gradient.
+//    and massless wheels. Wheel contact (bike/contact.js) = ball vs. the analytic
+//    height function: the suspension sees the raw profile, the force direction
+//    comes from a tyre-footprint envelope with a clamped step tilt (Easy/Normal),
+//    so wheels roll UP logs/steps instead of being shoved back.
+//  • Steering (Easy/Normal, bike/arcade.js): YAW-FIRST arcade controller — the
+//    input asks for a yaw rate (speed-scheduled, grip-limited), the lean follows
+//    the path; slides are progressive, low speed is kinematic with a pivot and a
+//    paddle-back reverse. Sim keeps the physical rider controller (_lateral).
+//  • Props (bike/collide.js, PropCollider): 2D shape solver — depenetrate along
+//    the contact normal, keep the tangential speed, crash only on the NORMAL speed
+//    (Easy never: a bobble), so glancing contact slides you off instead of snagging.
+//  • Fixed 480 Hz step with render interpolation: applyToRoot(obj, alpha) and
+//    rpos/ryaw are the pose at (now − 1 substep), so the rendered bike and the
+//    chase camera never jitter with the frame-to-substep remainder. The drivetrain
+//    and engine (the crank the sound is made from) are never interpolated.
 //  • Tyres: longitudinal force from slip ratio (peak μ at κ≈kp, sliding
 //    ≈slide·μ), μ & rolling resistance from the surface under each wheel.
 //  • Drivetrain: EngineSim ↔ clutch (capacity ∝ engagement, stick/slip with
@@ -38,20 +51,21 @@
 //    on the assist preset.
 //
 // Public interface (ride/game code):
-//   new BikePhysics({ geometry, specs, engine, ground })
-//   ground: { height(x,z) | heightAt(x,z), surface?(x,z), collide?(x,z,r) }
+//   new BikePhysics({ geometry, specs, engine, ground, assist = 'arcade' })
+//   ground: { height(x,z) | heightAt(x,z), surface?(x,z), queryProps?|props?|obstacles|collide?(x,z,r) }
 //   reset({ position, heading, speed = 0 })   (legacy: reset(vec3, heading, {speed}))
+//   respawn({x,y,z,heading}, { speed, gear })  rolling respawn (engine side untouched)
 //   recover()                                  pick the bike up where it lies
-//   step(dt)  setGear(g)  shiftUp()  shiftDown()
-//   input { throttle, frontBrake, rearBrake, lean, pitch, clutch, curvature }
-//   config { assist: 'arcade'|'sport'|'sim', autoClutch, autoBalance }; setAssist(name)
+//   step(dt)  alpha  applyToRoot(obj, alpha)  setGear(g)  shiftUp()  shiftDown()
+//   input { throttle, frontBrake, rearBrake, lean (= steer, + right), pitch, clutch, curvature }
+//   config { assist: 'arcade'|'sport'|'sim' (aliases easy|normal), autoClutch, autoBalance }; setAssist(name)
 //   state → { pos, vel, yaw, lean, pitch, speed, gear, rpm, airborne, wheelieAngle,
 //             crashed, onGround:{front,rear}, slip:{front,rear}, surface, drift, … }
 //   on(name, fn) / off(name, fn) events (emitted after each step()):
 //     'shift'(gear, from) 'neutral'() 'shiftDenied'(gear) 'land'(impactSpeed, info)
 //     'airborne'() 'crash'(reason, info) 'wheelie'('start'|'end', info)
 //     'stoppie'('start'|'end', info) 'drift'('start'|'end', info) 'skid'() 'scrape'()
-//     'bump'(kind)
+//     'contact'({kind, id, vn, vt, soft, speedKept}) (prop contact; replaces the old 'bump')
 //   takeEvents() → [{type, …}] (same events as objects, for polling code)
 //
 // Coordinates: ARCHITECTURE.md (+X forward, +Y up, +Z right). Root origin of the
@@ -59,8 +73,14 @@
 // lean + = right, pitch + = nose up.
 // ─────────────────────────────────────────────────────────────────────────────
 import * as THREE from 'three';
-import { chassisParams, transmissionParams } from './params.js';
+import { chassisParams, transmissionParams, characterParams } from './params.js';
 import { clamp, smoothstep } from './noise.js';
+import { installDrivetrain, tyreCurve } from './bike/drivetrain.js';
+import { installContact } from './bike/contact.js';
+import { installArcade } from './bike/arcade.js';
+import { PropCollider } from './bike/collide.js';
+
+export { tyreCurve };
 
 const G = 9.81;
 const H = 1 / 480; // internal step
@@ -79,19 +99,32 @@ export const SURFACES = {
 };
 
 /**
- * Assist presets. arcade = very forgiving (default), sport = realistic limits with a
- * safety net, sim = raw (you can overcook it, wash the front, loop wheelies).
+ * Assist presets (settings keys kept for storage compatibility):
+ *   arcade = EASY (default): yaw-first steering τr 0.07 s, can't fall from steering/braking, prop hits
+ *            bobble instead of crashing, tyre envelope on, compressed surface grip, linked brakes + ABS,
+ *            reverse/pivot, 60 % of the engine braking reaches the chassis (the engine sound is unchanged).
+ *            stepRise/crestStick: trail-edge lips don't launch the bike; slipAround: throttle held nose-
+ *            first into a trunk/rock slides the bike round it (never pinned); sideBias: off-centre hits
+ *            on round props push the bike sideways past them (side-swipe); minShare 0.85: braking
+ *            while turned widens the line but steering keeps most of the grip.
+ *   sport  = NORMAL: yaw-first τr 0.10 s, real grip table, ABS, half envelope, crash on a head-on
+ *            prop hit > 7 m/s or a huge overload held > 0.5 s; slipAround 1.2 m/s, sideBias 0.35.
+ *   sim    = SIM: today's physical rider controller (roll loop), raw contact, crash > 4 m/s.
  */
 export const ASSISTS = {
   arcade: {
+    controller: 'arcade', tauR: 0.07, kA: 1.0, rCap: 1.05, slideMax: 22 * DEG, slideRecover: 2.5,
+    compress: true, envelope: 1, stepPush: 1.2, stepRise: 0.25, crestStick: 0.8, slipAround: 1.6, sideBias: 0.6, squareSwipe: true, engineBrakeShare: 0.6, engineBrakeMax: 0.45, linked: true, reverse: true, reverseMax: 1.6,
+    propCrashVn: Infinity, bobbleVn: 7, softCrashVn: Infinity, washHold: Infinity,
     autoClutch: true, autoBalance: true,
     latGrip: 1.25,          // knobblies dig in: lateral μ multiplier
     leanMax: 45 * DEG,      // most the rider controller will ever lean
-    margin: 0.92,           // fraction of the static grip the controller asks for
+    margin: 0.92,           // (physical controller) fraction of the static grip the controller asks for
     protect: true,          // stand the bike up to what the grip supports (no lowsides)
-    minShare: 0.5,          // lateral grip left at full braking/drive (friction circle floor)
-    leanWn: 6.5,            // roll loop natural frequency (rad/s)
-    maxYawRate: 1.35,       // full input never asks for more than this (rad/s) — keeps 20 km/h turns sane
+    minShare: 0.85,         // lateral grip left at full braking/drive (friction circle floor; Easy: steering keeps priority —
+                            // r2: 0.7 made a full-throttle turn 50 % wider than a coasting one, "it won't turn")
+    leanWn: 6.5,            // (physical controller) roll loop natural frequency (rad/s)
+    maxYawRate: 1.35,       // (physical controller) full input never asks for more than this (rad/s)
     abs: true, autoFirst: true, shiftProtect: true, blip: true, keepEngine: true,
     tcSlip: 0.7,            // traction control: lets the rear step out, stops endless burnouts
     riderPitch: 780,        // body-English torque on the ground (Nm)
@@ -100,31 +133,41 @@ export const ASSISTS = {
     // takeoffRate = pitch rate the legs let through off a lip (the rest is soaked up in ~0.15 s);
     // airLimit = how hard the assist stops the bike rotating past the limits
     airPitch: 320, airRate: 1.3, airMaxUp: 0.6, airMaxDn: 0.5, takeoffRate: 0.6, airLimit: 1, airAssist: 0.8, airYaw: 0.45,
-    loopHold: 0.45,         // a wheelie past the loop-out angle must be held this long (s) to go over
+    loopHold: Infinity,     // a wheelie past the loop-out angle must be held this long (s) to go over (Easy: never)
     wheelieHold: 1.0,       // balance-point wheelie assist strength
     endoHold: 1.0,          // rider throws his weight back when the rear kicks up (logs, steps)
-    driftMax: 0.6, driftTurn: 2.4, driftRecover: 3.2,
-    crashImpact: 13.5, noseCrash: -0.95, overBars: -1.15, loopLand: 1.05, landLean: Infinity, collideSpeed: 7.5, washout: Infinity,
+    driftMax: 0.38, driftTurn: 2.4, driftRecover: 3.2,
+    // landings: only a nose-first hit above noseImpact crashes in Easy
+    crashImpact: Infinity, noseImpact: 13, noseCrash: -0.95, overBars: -1.15, loopLand: Infinity, landLean: Infinity, washout: Infinity,
   },
   sport: {
+    controller: 'arcade', tauR: 0.10, kA: 0.95, rCap: 1.05, slideMax: 30 * DEG, slideRecover: 2.5,
+    compress: false, envelope: 0.5, stepPush: 2.0, stepRise: 0, slipAround: 1.2, sideBias: 0.35, engineBrakeShare: 1, linked: false, reverse: true, reverseMax: 1.6,
+    propCrashVn: 7, bobbleVn: Infinity, softCrashVn: Infinity, washHold: 0.5,
     autoClutch: true, autoBalance: true,
     latGrip: 1.1, leanMax: 45 * DEG, margin: 0.96, protect: true, minShare: 0.35, leanWn: 6.0, maxYawRate: 1.45,
     abs: true, autoFirst: false, shiftProtect: false, blip: true, keepEngine: true, tcSlip: 1.2,
     riderPitch: 700, airPitch: 340, airRate: 1.5, airMaxUp: 0.75, airMaxDn: 0.6, takeoffRate: 0.9, airLimit: 1, airAssist: 0.3, airYaw: 0.35,
     wheelieHold: 0.45, endoHold: 0.85, loopHold: 0.3,
-    driftMax: 0.75, driftTurn: 2.0, driftRecover: 2.6,
-    crashImpact: 11.5, noseCrash: -0.8, overBars: -0.95, loopLand: 0.95, landLean: 0.95, collideSpeed: 5.5, washout: 2.2,
+    driftMax: 0.52, driftTurn: 2.0, driftRecover: 2.6,
+    crashImpact: 11.5, noseImpact: 3, noseCrash: -0.8, overBars: -0.95, loopLand: 0.95, landLean: 0.95, washout: 2.2,
   },
   sim: {
+    controller: 'physical', envelope: 0, stepPush: Infinity, stepRise: 0, engineBrakeShare: 1, linked: false, reverse: false, compress: false,
+    propCrashVn: 4, bobbleVn: Infinity, softCrashVn: 8, washHold: Infinity, slideMax: 60 * DEG,
     autoClutch: false, autoBalance: false,
     latGrip: 1.0, leanMax: 52 * DEG, margin: 1.0, protect: false, minShare: 0.15, leanWn: 5.0, maxYawRate: 1.6,
     abs: false, autoFirst: false, shiftProtect: false, blip: false, keepEngine: false, tcSlip: Infinity,
     riderPitch: 330, airPitch: 300, airRate: 1.7, airMaxUp: 1.0, airMaxDn: 0.8, takeoffRate: 1.4, airLimit: 0, airAssist: 0, airYaw: 0.25,
     wheelieHold: 0, endoHold: 0, loopHold: 0.15,
     driftMax: 0.95, driftTurn: 1.6, driftRecover: 2.0,
-    crashImpact: 9.5, noseCrash: -0.65, overBars: -0.85, loopLand: 0.8, landLean: 0.7, collideSpeed: 3.5, washout: 1.4,
+    crashImpact: 9.5, noseImpact: 3, noseCrash: -0.65, overBars: -0.85, loopLand: 0.8, landLean: 0.7, washout: 1.4,
   },
 };
+/** Assist names the UI / PLAN use → preset keys. */
+export const ASSIST_ALIASES = { easy: 'arcade', normal: 'sport', arcade: 'arcade', sport: 'sport', sim: 'sim' };
+/** Easy: surface differences readable but moderate (μ_eff = 0.6 + 0.4·μ), gentler rolling resistance. */
+const EASY_CRR = { grass: 0.035, mud: 0.07 };
 
 /** Flat test ground (optionally a constant slope along +X: grade = rise/run). */
 export class TestGround {
@@ -137,28 +180,25 @@ const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vect
 const _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
 const _m1 = new THREE.Matrix4();
 const Y_UP = new THREE.Vector3(0, 1, 0);
-const SAMPLE_DX = [-0.8, -0.58, -0.32, 0, 0.32, 0.58, 0.8];
 
-/** Tyre longitudinal friction curve: normalised force vs slip ratio. */
-function tyreCurve(k, kp = 0.12, slide = 0.8) {
-  const a = Math.abs(k);
-  let f;
-  if (a <= kp) f = (a / kp) * (2 - a / kp); // smooth rise to the peak
-  else f = 1 - (1 - slide) * smoothstep(kp, kp + 0.8, a);
-  return Math.sign(k) * f;
-}
+/** Pose snapshot used for render interpolation (prev / cur substep). */
+function makeSnap() { return { pos: new THREE.Vector3(), yaw: 0, pitch: 0, lean: 0, drift: 0, sR: 0, sF: 0, aR: 0, aF: 0, steer: 0 }; }
+const lerpA = (a, b, t) => a + (b - a) * t;
+const wrapPi = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class BikePhysics {
   /**
    * @param {{geometry:object, specs:object, engine:import('./engine-sim.js').EngineSim, ground:{height?:Function, heightAt?:Function, surface?:Function, collide?:Function}}} o
    */
-  constructor({ geometry, specs, engine, ground }) {
+  constructor({ geometry, specs, engine, ground, assist = 'arcade' }) {
     this.geo = geometry;
     this.specs = specs;
     this.engine = engine;
     this.ground = ground;
     const c = (this.c = chassisParams(specs, geometry));
     this.tr = transmissionParams(specs);
+    this.character = characterParams(specs);
+    this.collider = new PropCollider().build(ground);
 
     // wheel definitions in body (root-local) coordinates
     const rx = geometry?.rearAxle?.x ?? 0;
@@ -171,7 +211,7 @@ export class BikePhysics {
       const k = N / sag;
       const mc = N / G;
       return {
-        name, x, r, travel, rest, k,
+        name, x, r, travel, rest, k, Nstatic: N, Nq: N,
         cComp: 2 * 0.5 * Math.sqrt(k * mc), cReb: 2 * 1.4 * Math.sqrt(k * mc),
         inertia, profile,
         s: rest, sPrev: rest, sv: 0, approach: 0,
@@ -188,9 +228,16 @@ export class BikePhysics {
     // wheelie balance point: CoG straight above the rear contact
     this.balanceAngle = Math.atan2(c.cgX - rx, c.cgY);
 
-    this.input = { throttle: 0, frontBrake: 0, rearBrake: 0, lean: 0, pitch: 0, clutch: 0, curvature: null };
+    // collision body (capsule along the heading through the CoM): rear axle … front tyre
+    this.body = { r: 0.32, rear: Math.max(0.3, c.cgX - rx), front: Math.max(0.3, fx - c.cgX + 0.12) };
+    // input (lean = steer, + = right; `steer` is an alias)
+    this.input = {
+      throttle: 0, frontBrake: 0, rearBrake: 0, lean: 0, pitch: 0, clutch: 0, curvature: null,
+      get steer() { return this.lean; }, set steer(v) { this.lean = v; },
+    };
     this.config = { assist: 'arcade', autoClutch: true, autoBalance: true };
-    this.setAssist('arcade');
+    this._surfCache = new Map();
+    this.setAssist(assist);
     this.tuck = 0;
     this.gear = 0;
     this.events = [];
@@ -229,15 +276,28 @@ export class BikePhysics {
     this._aCapF = 9;
     this._dLow = 0;
     this._wh = null; this._st = null; this._dr = null; // wheelie / stoppie / drift trackers
-    this._state = { onGround: { front: false, rear: false }, slip: { front: 0, rear: 0 } };
+    // arcade controller state
+    this._rF = 0; this._pivot = 0; this._uSlow = 0; this._cYaw = 0; this._bobT = 0; this._jumpZone = true; this._slipHold = 0;
+    this.reversing = false; this._revT = 0;
+    this.contact = null;              // last prop contact {kind, id, vn, vt, soft, t}
+    this._contactEvT = new Map();
+    this._scrape = 0;                 // prop contact intensity (decays), for sound/rumble
+    this._lAxis = new THREE.Vector3(0, 0, 1);
+    // render interpolation
+    this._prev = makeSnap(); this._cur = makeSnap();
+    this.alpha = 1;
+    this.rpos = new THREE.Vector3(); this.ryaw = 0;
+    this._state = { onGround: { front: false, rear: false }, slip: { front: 0, rear: 0 }, contact: null, track: null, front: null, rear: null, tr: null };
     this.reset(new THREE.Vector3(0, 0, 0), 0);
   }
 
   // ───────────────────────────── config ─────────────────────────────
   /** Apply an assist preset ('arcade' | 'sport' | 'sim'); also sets autoClutch/autoBalance to its defaults. */
   setAssist(name) {
+    name = ASSIST_ALIASES[name] || name;
     if (!ASSISTS[name]) name = 'arcade';
     this.P = ASSISTS[name];
+    this._surfCache?.clear();
     this._assistName = name;
     this.config.assist = name;
     this.config.autoClutch = this.P.autoClutch;
@@ -272,38 +332,6 @@ export class BikePhysics {
   }
   takeEvents() { const e = this.events; this.events = []; return e; }
 
-  // ───────────────────────────── gearbox ─────────────────────────────
-  get G() { // total reduction crank → rear wheel for the current gear (0 = neutral)
-    if (this.gear <= 0 || this._shiftT > 0) return 0;
-    return this.tr.primary * this.tr.ratios[this.gear - 1] * this.tr.final;
-  }
-  ratioFor(g) { return g > 0 ? this.tr.primary * this.tr.ratios[g - 1] * this.tr.final : 0; }
-
-  /** Engine rpm the box would ask for in gear g at the current rear-wheel speed. */
-  rpmInGear(g) { return (this.ratioFor(g) * this.rear.omega * 30) / Math.PI; }
-
-  setGear(g) {
-    g = clamp(Math.round(g), 0, this.tr.gears);
-    if (g === this.gear) return false;
-    const prev = this.gear;
-    // over-rev protection (arcade): refuse a downshift that would blow past the limiter
-    if (this.P.shiftProtect && g > 0 && g < prev && !this.crashed && this.rpmInGear(g) > this.engine.limiterRpm + 250) {
-      this._event({ type: 'shiftDenied', gear: g, from: prev }, [g, prev]);
-      return false;
-    }
-    this.gear = g;
-    this.locked = false;
-    // dogs disengaged briefly: torque cut (crisp up-shift), a little longer on a down-shift
-    this._shiftT = prev !== 0 && g !== 0 ? (g > prev ? 0.05 : 0.07) : 0.0;
-    this._syncT = prev !== 0 && g !== 0 ? 0.2 : 0; // dogs + clutch bite hard: crisp rpm drop / kick
-    this._blipT = g > 0 && g < prev && this.P.blip && this.config.autoClutch ? 0.16 : 0;
-    if (g === 0) this._event({ type: 'neutral', gear: 0, from: prev }, []);
-    else this._event({ type: 'shift', gear: g, from: prev }, [g, prev]);
-    return true;
-  }
-  shiftUp() { return this.gear < this.tr.gears ? this.setGear(this.gear + 1) : false; }
-  shiftDown() { return this.gear > 0 ? this.setGear(this.gear - 1) : false; }
-
   // ───────────────────────────── geometry ─────────────────────────────
   _h(x, z) { const g = this.ground; return g.height ? g.height(x, z) : g.heightAt ? g.heightAt(x, z) : 0; }
   _surf(x, z) {
@@ -311,6 +339,16 @@ export class BikePhysics {
     if (g.surface) return g.surface(x, z);
     const t = g.getTrack?.();
     return t?.surfaceAt ? t.surfaceAt(x, z) : 'dirt';
+  }
+  /** Surface table entry for the current assist (Easy compresses the grip spread). */
+  _surfaceProps(name) {
+    let S = this._surfCache.get(name);
+    if (S) return S;
+    const B = SURFACES[name] || SURFACES.dirt;
+    S = B;
+    if (this.P.compress) S = { ...B, mu: 0.6 + 0.4 * B.mu, crr: EASY_CRR[name] ?? B.crr };
+    this._surfCache.set(name, S);
+    return S;
   }
 
   /** Body axes for the physics frame (no drift, no lean). */
@@ -343,6 +381,8 @@ export class BikePhysics {
     this.airTime = 0; this._airStart = null; this._loopT = 0; this._wheelieOff = 0;
     this._wh = this._st = this._dr = null;
     this._aCapF = 9;
+    this._rF = 0; this._pivot = 0; this._uSlow = 0; this._cYaw = 0; this._bobT = 0; this._jumpZone = true; this._slipHold = 0;
+    this.reversing = false; this._revT = 0; this._scrape = 0; this.contact = null;
     const fh = _v1.set(Math.cos(heading), 0, -Math.sin(heading));
     const hr = this._h(px, pz);
     const hf = this._h(px + fh.x * this.c.wheelbase, pz + fh.z * this.c.wheelbase);
@@ -359,12 +399,37 @@ export class BikePhysics {
     this.speed = Math.abs(speed); this.forwardSpeed = speed;
     for (const w of this.wheels) {
       w.s = w.sPrev = w.rest + 0.2 * w.travel; w.sv = 0;
-      w.omega = speed / w.r; w.domega = 0; w.kappa = 0; w.Fx = 0; w.locked = false;
+      w.omega = speed / w.r; w.domega = 0; w.kappa = 0; w.Fx = 0; w.locked = false; w._gYok = false;
     }
     this.locked = false;
     this._acEngaged = false;
     this._shiftT = 0; this._blipT = 0; this._syncT = 0;
     this._emitQ = [];
+    this.groundPitch = this.pitch; this._gpS = this.pitch;
+    this._acc = 0;
+    this._snap(this._cur); this._snap(this._prev);
+    this.alpha = 1; this.rpos.copy(this.pos); this.ryaw = this.yaw;
+  }
+
+  /**
+   * Rolling respawn: put the bike at `pose` ({x,y,z,heading} or {position, heading}) moving at
+   * `speed` m/s in `gear` (default: 2nd when rolling ≥ 4 m/s, else neutral). The engine keeps
+   * running; its revs are matched to the gear so the sound picks up without a jump.
+   */
+  respawn(pose, { speed = 0, gear = null } = {}) {
+    const p = pose?.position || pose || {};
+    const heading = pose?.heading ?? 0;
+    this.reset(new THREE.Vector3(p.x || 0, p.y || 0, p.z || 0), heading, { speed });
+    const g = gear ?? (speed >= 4 ? Math.min(2, this.tr.gears) : 0);
+    this.gear = 0;
+    if (g > 0) {
+      this.gear = g; this._shiftT = 0; this._syncT = 0; this._blipT = 0;
+      const eng = this.engine;
+      const om = this.ratioFor(g) * (speed / this.rear.r);
+      if (eng && Number.isFinite(om) && eng.running) { eng.omega = Math.max(om, eng.omega || 0); eng.rpm = (eng.omega * 30) / Math.PI; }
+      this.locked = true; this._acEngaged = true;
+    }
+    return this;
   }
 
   /** Pick the bike up where it lies (upright, stopped, facing the way it was going). */
@@ -380,9 +445,27 @@ export class BikePhysics {
     if (this.config.assist !== this._assistName) this.setAssist(this.config.assist); // preset defaults
     this._acc += Math.min(dt, 0.1);
     let n = 0;
-    while (this._acc >= H && n < 60) { this._substep(H); this._acc -= H; n++; }
+    while (this._acc >= H && n < 60) {
+      this._snap(this._prev);
+      this._substep(H);
+      this._acc -= H; n++;
+    }
     if (n >= 60) this._acc = 0;
+    if (n > 0) this._snap(this._cur);
+    // render pose = lerp(prev, cur, acc/H): the state one substep ago, sampled at the exact
+    // frame time — no jitter from the frame-to-substep remainder
+    this.alpha = clamp(this._acc / H, 0, 1);
+    const a = this.alpha, P0 = this._prev, P1 = this._cur;
+    this.rpos.lerpVectors(P0.pos, P1.pos, a);
+    this.ryaw = P0.yaw + wrapPi(P1.yaw - P0.yaw) * a;
+    this._scrape *= Math.exp(-Math.min(dt, 0.1) * 6);
     this._flush();
+  }
+
+  /** Copy the render-relevant pose into a snapshot. */
+  _snap(o) {
+    o.pos.copy(this.pos); o.yaw = this.yaw; o.pitch = this.pitch; o.lean = this.lean; o.drift = this.drift;
+    o.sR = this.rear.s; o.sF = this.front.s; o.aR = this.rear.angle; o.aF = this.front.angle; o.steer = this.steer;
   }
 
   // ───────────────────────────── core step ─────────────────────────────
@@ -395,6 +478,8 @@ export class BikePhysics {
     this._axes(f, u, l);
     const fh = _a.fh.set(Math.cos(this.yaw), 0, -Math.sin(this.yaw));
     const root = this._root(_a.root, f, u);
+    this._lAxis = l;
+    const arcade = P.controller === 'arcade';
 
     // ── suspension & contacts ──
     const force = _a.force.set(0, 0, 0);
@@ -412,6 +497,10 @@ export class BikePhysics {
       if (!w.contact) continue;
       // normal + traction at the contact point
       const nForce = _v1.copy(w.normal).multiplyScalar(w.N);
+      // Easy/Normal: the horizontal share of the normal force from the quasi-static load (bump energy
+      // goes into the suspension, not out of the forward speed)
+      const env = P.envelope || 0;
+      if (env > 0) { const k = env * (w.Nq - w.N); nForce.x += w.normal.x * k; nForce.z += w.normal.z * k; }
       const t = _v2.copy(fh).addScaledVector(w.normal, -fh.dot(w.normal)).normalize();
       nForce.addScaledVector(t, w.Fx);
       force.add(nForce);
@@ -429,7 +518,9 @@ export class BikePhysics {
         const vb = _v1.copy(this.vel).addScaledVector(_cross(_v2.copy(l).multiplyScalar(this.pitchRate), _v3.copy(bp).sub(this.pos)), 1);
         let Fn = 120000 * pen - 6000 * Math.min(0, vb.y);
         Fn = Math.max(0, Fn);
-        const fr = -Math.sign(vb.dot(fh)) * Math.min(Fn * 0.3, Math.abs(vb.dot(fh)) * 3000);
+        // skid plate sliding over a crest / log: steel on dirt or wood (Easy/Normal: a smooth bash plate)
+        const muB = P.envelope ? 0.1 : 0.3;
+        const fr = -Math.sign(vb.dot(fh)) * Math.min(Fn * muB, Math.abs(vb.dot(fh)) * 3000);
         const bf = _v2.set(0, Fn, 0).addScaledVector(fh, fr);
         force.add(bf);
         torqueP += _cross(_v3.copy(bp).sub(this.pos), bf).dot(l);
@@ -439,6 +530,19 @@ export class BikePhysics {
 
     // ── gravity (in-plane load grows in a leaned turn), aero, rider ──
     force.y -= c.mass * G * leanLoad;
+    // Easy: crest stick — an UNINTENDED take-off (a crest or trail-edge lip, not a jump line or the
+    // park) gets extra gravity for its first 0.7 s while the bike is still close to the ground, so it
+    // follows the terrain instead of flying 20 m with the bars dead
+    if (!anyContact && (P.crestStick || 0) > 0) {
+      if (!wasAir) this._jumpZone = this._inJumpZone(this.pos.x, this.pos.z);
+      const at = this._airStart ? this.time - this._airStart.t : 0;
+      if (!this._jumpZone && at < 0.7 && this.vel.y < 6) {
+        const clr = this.pos.y - this._h(this.pos.x, this.pos.z);
+        if (clr < 2.2) force.y -= c.mass * G * P.crestStick * (1 - smoothstep(1.4, 2.2, clr));
+      }
+    }
+    // arcade: paddling backwards (reverse)
+    if (arcade) { const Fp = this._arcadeForce(dt, fh, anyContact); if (Fp) force.addScaledVector(fh, Fp); }
     const sp = this.vel.length();
     if (sp > 0.01) {
       const tuck = smoothstep(22, 30, sp) * (inp.throttle > 0.8 ? 1 : 0);
@@ -510,7 +614,13 @@ export class BikePhysics {
     this.pitch += this.pitchRate * dt;
 
     // ── lean / yaw / lateral grip ──
-    this._lateral(dt, fh, Nsum, muN, anyContact);
+    if (arcade) this._lateralArcade(dt, fh, Nsum, muN, anyContact);
+    else this._lateral(dt, fh, Nsum, muN, anyContact);
+    if (this.crashed) return;
+
+    // ── props: 2D shape solver (slide along, crash only on the normal speed) ──
+    this._props(dt);
+    this._slipAround(null, dt);
     if (this.crashed) return;
 
     // ── bookkeeping ──
@@ -523,6 +633,9 @@ export class BikePhysics {
     const hr = this._h(root.x, root.z);
     const hf = this._h(root.x + fh.x * c.wheelbase, root.z + fh.z * c.wheelbase);
     this.groundPitch = Math.atan2(hf - hr, c.wheelbase);
+    // smoothed slope (τ 0.3 s): the step absorb's "terrain rises with the hill" allowance — a lip
+    // between the two height samples must not count as hill
+    this._gpS = this._gpS == null ? this.groundPitch : this._gpS + (this.groundPitch - this._gpS) * Math.min(1, dt / 0.3);
     this.wheelieAngle = this.pitch - this.groundPitch;
     if (anyContact) this._wheelieOff = this.rear.contact && !this.front.contact ? this.wheelieAngle : 0;
     this.slipRear = Math.max(Math.abs(this.rear.kappa) / Math.max(0.05, this.rear.kp) - 1, Math.abs(this.drift) / 0.35, 0);
@@ -544,7 +657,7 @@ export class BikePhysics {
         const rel = this.pitch - this.groundPitch;
         if (impact > P.crashImpact) this._crash('Cased it — hard landing');
         else if (Math.abs(this.lean) > P.landLean) this._crash('Landed leaned over');
-        else if (rel < P.noseCrash && !this.rear.contact && impact > 3) this._crash('Nose-dived the landing');
+        else if (rel < P.noseCrash && !this.rear.contact && impact > (P.noseImpact ?? 3)) this._crash('Nose-dived the landing');
         else if (rel > P.loopLand && this.rear.contact && !this.front.contact) this._crash('Looped out on landing');
       }
       this._airStart = null; this.airTime = 0;
@@ -564,21 +677,135 @@ export class BikePhysics {
     else if (this._loopT > P.loopHold) this._crash('Looped the wheelie');
     else if (rel < P.overBars && this.front.contact && !this.rear.contact) this._crash('Over the bars');
     else if (Math.abs(this.lean) > 1.12) this._crash('Lowsided');
-    if (!this.crashed && this.ground.collide) {
-      const hit = this.ground.collide(this.pos.x, this.pos.z, 0.45);
-      if (hit) {
-        const kind = hit === true ? 'obstacle' : hit;
-        if (this.speed > P.collideSpeed) this._crash(hit === true ? 'Hit an obstacle' : `Hit a ${hit}`);
-        else {
-          // low-speed bump: stop against it (no crash)
-          this.pos.x = this._prevPos.x; this.pos.z = this._prevPos.z;
-          const back = Math.min(0.6, this.speed * 0.25);
-          this.vel.x = -fh.x * back; this.vel.z = -fh.z * back;
-          for (const w of this.wheels) w.omega = -back / w.r;
-          if (!this._bumpT || this.time - this._bumpT > 0.5) this._event({ type: 'bump', kind, speed: this.speed }, [kind]);
-          this._bumpT = this.time;
-        }
+  }
+
+  /**
+   * Is (x, z) on a designed jump (tabletop / double / step-up / kicker + its landing) or in the
+   * jump park? Uses the world's track description when there is one (else: everywhere is a jump).
+   */
+  _inJumpZone(x, z) {
+    const W = this.ground;
+    let RT = this._rt;
+    if (RT === undefined) { try { RT = this._rt = typeof W?.getTrack === 'function' ? W.getTrack() : null; } catch (e) { RT = this._rt = null; } }
+    if (!RT?.trail?.nearest) return true;
+    const R = RT.parkRect;
+    if (R && x > R.x0 - 6 && x < R.x1 + 6 && z > R.z0 - 6 && z < R.z1 + 6) return true;
+    const q = RT.trail.nearest(x, z, this._jq || (this._jq = {}));
+    if (!q) return false;
+    if (Math.abs(q.d) > RT.trail.at(RT.hw, q.s) + 3) return false;
+    for (const F of RT.features || []) {
+      const k = F.kind || F.type;
+      if (k !== 'tabletop' && k !== 'double' && k !== 'stepup' && k !== 'kicker' && k !== 'jump' && k !== 'gap') continue;
+      const ds = RT.trail.wrapS ? RT.trail.wrapS(q.s - F.s0 + 8) : q.s - F.s0 + 8;
+      if (ds >= 0 && ds < (F.len || 20) + 40) return true;
+    }
+    return false;
+  }
+
+  /** Prop contact: depenetrate + reflect (PropCollider), events, crash/bobble by the normal speed. */
+  _props(dt) {
+    const col = this.collider;
+    if (!col || col.mode === 'none') return;
+    const sp0 = Math.hypot(this.vel.x, this.vel.z);
+    const vx0 = this.vel.x, vz0 = this.vel.z;
+    this.body.sideBias = this.P.sideBias || 0;
+    this.body.squareSwipe = !!this.P.squareSwipe;
+    { const ln = this.input.lean || 0; this.body.steerSide = Math.abs(ln) > 0.15 ? -Math.sign(ln) : 0; } // + = left
+    const res = col.resolveBody(this.pos, this.vel, this.yaw, this.body);
+    if (!res.hit || res.breakable && !res.vn) { if (res.hit && res.breakable) this._contactEvent(res, sp0, sp0); return; }
+    const vn = -res.vn; // approach speed into the prop (≥ 0)
+    const P = this.P;
+    const crashVn = res.soft ? P.softCrashVn : P.propCrashVn;
+    if (vn > crashVn) {
+      this.vel.x = vx0 * 0.3; this.vel.z = vz0 * 0.3;
+      this._contactEvent(res, sp0, sp0 * 0.3);
+      this._crash(`Hit ${/^[aeiou]/i.test(res.kind || 'x') ? 'an' : 'a'} ${res.kind || 'obstacle'}`, { kind: res.kind, vn });
+      return;
+    }
+    // head-on severity: the approach speed along the TRUE contact normal (Easy's side-swipe bends the
+    // normal, so `vn` of a square-on trunk is small although the bike hit it full on)
+    const vnHead = Math.max(vn, -(res.vn0 || 0));
+    if (Number.isFinite(P.bobbleVn) && !res.soft && vnHead > 3) {
+      // Easy: a hit is a bobble — the bike comes out of it along the deflected path at up to −40 % of the
+      // speed it went in with (PLAN: −40 % from bobbleVn + 2 m/s; less for a softer knock), a short wobble,
+      // no crash. The old ×0.6 on top of the reflection left a head-on tree at 15 % (r3 N3: a dead stop);
+      // a bounce straight back stays a bounce.
+      const sp1 = Math.hypot(this.vel.x, this.vel.z), tgt = (1 - 0.4 * smoothstep(3, P.bobbleVn + 2, vnHead)) * sp0;
+      const fwd1 = sp1 > 1e-3 ? (Math.cos(this.yaw) * this.vel.x - Math.sin(this.yaw) * this.vel.z) / sp1 : -1;
+      const k = sp1 > tgt ? tgt / sp1 : fwd1 > 0.3 ? tgt / Math.max(sp1, 1e-3) : 1;
+      this.vel.x *= k; this.vel.z *= k;
+      if (vnHead > P.bobbleVn) this._bobT = 0.5;
+    }
+    // the path follows the deflected velocity: turn the heading toward it (the chassis keeps its
+    // visual angle through `drift`, so the model doesn't snap), the wheels roll on at the new speed
+    const sp = Math.hypot(this.vel.x, this.vel.z);
+    if (sp > 0.8) {
+      const fwd = Math.cos(this.yaw) * this.vel.x - Math.sin(this.yaw) * this.vel.z;
+      const hv = Math.atan2(-this.vel.z, this.vel.x);
+      let d = wrapPi(hv - this.yaw);
+      if (fwd < 0) d = wrapPi(d + Math.PI); // rolling backwards off a head-on hit: keep facing it
+      if (Math.abs(d) < 1.3) {
+        this.yaw += d;
+        this.drift = clamp(this.drift - d, -0.6, 0.6);
+        this._rF *= 0.5;
       }
+    }
+    // Easy / Normal: never pinned nose-first against a trunk / rock with the throttle open — the bike
+    // slides round it (side: steer input, else the side of the prop the bike is on, else the last side)
+    this._slipAround(res, dt);
+    const fh = Math.cos(this.yaw) * this.vel.x - Math.sin(this.yaw) * this.vel.z;
+    for (const w of this.wheels) if (Math.abs(w.omega * w.r - fh) > 1) w.omega = fh / w.r;
+    this._contactEvent(res, sp0, sp);
+  }
+
+  /**
+   * Easy / Normal "never pinned": the throttle held nose-first into a trunk / rock / bale turns the
+   * bike away from it and shuffles it sideways (the yaw-first controller can't turn at walking pace,
+   * and the tyres won't slide sideways), so the drive carries it round the prop. Side: steer input, else the side of the prop
+   * the bike is on, else the last side. on contact → arm (0.25 s); every substep → turn while pinned.
+   */
+  _slipAround(res, dt) {
+    if (res) {
+      const sa = this.P.slipAround || 0;
+      if (!(sa > 0)) return;
+      const fx = Math.cos(this.yaw), fz = -Math.sin(this.yaw);
+      const nx = res.nx || 0, nz = res.nz || 0;
+      if (-(fx * nx + fz * nz) < 0.3) return; // not facing into it
+      const lean = this.input.lean || 0; // + = right
+      let side;
+      if (Math.abs(lean) > 0.15) side = lean > 0 ? -1 : 1;
+      else if (this._slipHold > 0 && this._slipSide) side = this._slipSide;
+      else { const nl = nx * fz - nz * fx; side = Math.abs(nl) > 0.03 ? Math.sign(nl) : (this._slipSide || 1); } // n · left
+      this._slipSide = side; this._slipNx = nx; this._slipNz = nz; this._slipHold = 0.25;
+      return;
+    }
+    if (!(this._slipHold > 0)) return;
+    this._slipHold -= dt;
+    const sa = this.P.slipAround || 0;
+    if (this.reversing || this.crashed || !((this.input.throttle || 0) > 0.3)) return;
+    const fx = Math.cos(this.yaw), fz = -Math.sin(this.yaw);
+    const into = -(fx * this._slipNx + fz * this._slipNz);
+    if (into < 0.2 || fx * this.vel.x + fz * this.vel.z > sa) return;
+    // turn away (up to 2 rad/s when square on, easing out as the nose comes free) and shuffle
+    // sideways along it (feet paddling) — the tyres alone won't slide the bike sideways
+    const k = Math.min(1, (into - 0.2) / 0.4) * this._slipSide;
+    this.yaw += 2.0 * k * dt;
+    this.pos.x += fz * 0.8 * k * dt; this.pos.z += -fx * 0.8 * k * dt;
+  }
+
+  _contactEvent(res, v0, v1) {
+    const vn = Math.max(0, -res.vn);
+    const intensity = clamp(vn / 6 + (res.vt || 0) / 25, 0, 1);
+    this._scrape = Math.max(this._scrape, intensity);
+    const t = this.time;
+    const c = (this.contact ||= { kind: '', id: -1, vn: 0, vt: 0, soft: false, t: 0 });
+    c.kind = res.kind; c.id = res.id; c.vn = vn; c.vt = res.vt || 0; c.soft = !!res.soft; c.t = t;
+    c.nx = res.nx || 0; c.nz = res.nz || 0; // contact normal (out of the prop) — respawn nudge
+    const last = this._contactEvT.get(res.id) ?? -1;
+    if (t - last > 0.35 || vn > 2) {
+      this._contactEvT.set(res.id, t);
+      const ev = { type: 'contact', kind: res.kind, id: res.id, vn: +vn.toFixed(2), vt: +(res.vt || 0).toFixed(2), soft: !!res.soft, speedKept: v0 > 0.1 ? +(v1 / v0).toFixed(3) : 1, speed: v0 };
+      this._event(ev, [ev]);
     }
   }
 
@@ -610,226 +837,10 @@ export class BikePhysics {
     track('_dr', drifting, 'drift', 0.3, 0.15, Math.abs(this.drift));
   }
 
-  _contact(w, root, f, u, fh, dt) {
-    // axle at full extension
-    const E = _a.E.copy(root).addScaledVector(f, w.x).addScaledVector(u, w.r - w.rest);
-    const r = w.r;
-    // circle vs heightfield along the heading
-    let yReq = -Infinity, best = 0;
-    for (let i = 0; i < SAMPLE_DX.length; i++) {
-      const dx = SAMPLE_DX[i] * r;
-      const h = this._h(E.x + fh.x * dx, E.z + fh.z * dx) + Math.sqrt(r * r - dx * dx);
-      if (h > yReq) { yReq = h; best = dx; }
-    }
-    const s = (yReq - E.y) / Math.max(0.3, u.y);
-    w.sPrev = w.s;
-    if (s <= 0) {
-      // in the air — wheel hangs at top-out
-      w.contact = false;
-      w.s = 0; w.sv = 0; w.N = 0; w.Fs = 0; w.approach = 0;
-      w.axle.copy(E);
-      w.contactPoint.copy(E).addScaledVector(u, -r);
-      w.normal.set(0, 1, 0);
-      return;
-    }
-    const wasContact = w.contact;
-    w.contact = true;
-    w.s = s;
-    // compression speed: a sudden step in the ground (a wall / an edge the circle test jumps onto
-    // between two sub-steps) must not read as a 400 m/s hit — the damper force would launch the bike
-    const sv = clamp(wasContact ? (s - w.sPrev) / dt : Math.max(0, (s - w.sPrev) / dt), -20, 20);
-    w.sv = sv;
-    // spring: linear + progressive last 25 % + hard bump stop beyond full travel
-    const T = w.travel;
-    let Fs = w.k * s;
-    const prog = s - 0.75 * T;
-    if (prog > 0) Fs += w.k * 2.5 * (prog * prog) / (0.25 * T);
-    if (s > T) Fs += w.k * 40 * (s - T); // bump stop / tyre squash
-    // damper: compression digressive (sharp hits are absorbed, not "braked"), rebound linear
-    const asv = Math.abs(sv);
-    let fd = sv >= 0 ? w.cComp * (asv < 0.7 ? asv : 0.7 + 0.12 * (asv - 0.7)) : w.cReb * sv;
-    if (s > T) fd += sv * 2 * Math.sqrt(w.k * 40 * (w.k * T * 0.3) / G); // bump stop: critically damped, no bounce
-    Fs = clamp(Fs + fd, 0, this.c.mass * G * 40); // ≤ 40 g: beyond that it's a crash, not a launch
-    w.Fs = Fs;
-    // contact normal: terrain gradient at the dominating sample, unless that disagrees with the
-    // circle-vs-point geometry (edges, logs, steps) — then use the geometric normal
-    const px = E.x + fh.x * best, pz = E.z + fh.z * best;
-    const e = 0.1;
-    const hx1 = this._h(px + e, pz), hx0 = this._h(px - e, pz);
-    const hz1 = this._h(px, pz + e), hz0 = this._h(px, pz - e);
-    const n = w.normal.set(-(hx1 - hx0) / (2 * e), 1, -(hz1 - hz0) / (2 * e)).normalize();
-    const dy = Math.sqrt(r * r - best * best);
-    const ng = _a.ng.set(-fh.x * best, dy, -fh.z * best).multiplyScalar(1 / r);
-    if (n.dot(ng) < 0.94) n.copy(ng);
-    w.N = Fs / Math.max(0.45, n.dot(u));
-    w.axle.copy(E).addScaledVector(u, s);
-    w.contactPoint.copy(w.axle).addScaledVector(n, -r);
-    // approach speed of the contact patch into the ground (landing severity)
-    const rc = _v3.copy(w.contactPoint).sub(this.pos);
-    const vc = _cross(_v1.copy(_a.l).multiplyScalar(this.pitchRate), rc).add(this.vel);
-    w.approach = Math.max(0, -vc.dot(n));
-    w.surface = this._surf(px, pz) || 'dirt';
-    const S = SURFACES[w.surface] || SURFACES.dirt;
-    // friction circle: cornering uses part of the grip, less is left for drive/braking
-    // (this is what steps the rear out when you gas it leaned over on a loose surface)
-    const latUse = Math.min(1, Math.abs(Math.tan(this.lean)) / (S.mu * this.P.latGrip));
-    w.muS = S.mu;
-    w.mu = S.mu * Math.max(0.45, Math.sqrt(Math.max(0, 1 - 0.7 * latUse * latUse)));
-    w.crr = S.crr; w.kp = S.kp; w.slide = S.slide;
-  }
+  // _contact → bike/contact.js · _contactSpeed/_wheel/_drivetrain/gearbox → bike/drivetrain.js
+  // _lateralArcade/_arcadeForce → bike/arcade.js
 
-  /** Contact-patch velocity along the ground tangent. */
-  _contactSpeed(w, fh, l) {
-    if (!w.contact) return this.vel.dot(fh);
-    const t = _v2.copy(fh).addScaledVector(w.normal, -fh.dot(w.normal)).normalize();
-    const r = _v3.copy(w.contactPoint).sub(this.pos);
-    const vc = _cross(_v1.copy(l).multiplyScalar(this.pitchRate), r).add(this.vel);
-    return vc.dot(t);
-  }
-
-  /**
-   * Semi-implicit wheel solve. Returns new omega and sets w.Fx (tyre force along the ground).
-   * T = driving torque on the wheel, I = effective inertia, Tf = friction torque magnitude (brake + rolling).
-   */
-  _wheel(w, v, T, I, Tf, dt) {
-    const omega0 = w.omega;
-    let omega;
-    if (w.contact && w.N > 1) {
-      const Fpk = w.mu * w.N;
-      const vden = Math.max(Math.abs(v), 2.5);
-      const kp = w.kp;
-      const a = (2 * Fpk) / (kp * vden); // initial slope of the curve
-      const r = w.r;
-      omega = (I * omega0 + dt * (T + r * a * v)) / (I + dt * r * r * a);
-      const k1 = (omega * r - v) / vden;
-      if (Math.abs(k1) > kp) {
-        // saturated: explicit with the sliding force at the current slip
-        const k0 = (omega0 * r - v) / vden;
-        const F = Fpk * tyreCurve(Math.abs(k0) > kp ? k0 : Math.sign(k1) * kp * 1.0001, kp, w.slide);
-        omega = omega0 + (dt * (T - r * F)) / I;
-      }
-    } else {
-      omega = omega0 + (dt * T) / I;
-    }
-    // brakes / rolling resistance (friction: can hold the wheel at zero)
-    const dw = (dt * Tf) / I;
-    w.locked = false;
-    if (Math.abs(omega) <= dw) { omega = 0; w.locked = Tf > 30; }
-    else omega -= Math.sign(omega) * dw;
-    // final tyre force for the chassis
-    if (w.contact && w.N > 1) {
-      const vden = Math.max(Math.abs(v), 2.5);
-      w.kappa = (omega * w.r - v) / vden;
-      w.Fx = w.mu * w.N * tyreCurve(w.kappa, w.kp, w.slide);
-    } else { w.kappa = 0; w.Fx = 0; }
-    w.domega = (omega - omega0) / dt;
-    w.omega = omega;
-    w.angle -= omega * dt;
-    return omega;
-  }
-
-  _drivetrain(dt, f, u, l, fh) {
-    const inp = this.input, eng = this.engine, c = this.c, P = this.P;
-    const rear = this.rear, front = this.front;
-    if (this._shiftT > 0) this._shiftT = Math.max(0, this._shiftT - dt);
-    if (this._blipT > 0) this._blipT = Math.max(0, this._blipT - dt);
-    if (this._syncT > 0 && this._shiftT <= 0) this._syncT = Math.max(0, this._syncT - dt);
-    // arcade: twist the throttle in neutral at a standstill → it clicks into 1st
-    if (P.autoFirst && this.gear === 0 && eng.running && inp.throttle > 0.25 && this.speed < 2.5 && this.config.autoClutch) this.setGear(1);
-    const Gr = this.G;
-    const eff = this.tr.efficiency;
-
-    // clutch engagement: lever (friction zone 0.22..0.82) and auto-clutch
-    const lever = clamp(inp.clutch, 0, 1);
-    let e = 1 - smoothstep(0.22, 0.82, lever);
-    const idle = eng.idleRpm;
-    if (this.config.autoClutch && Gr > 0) {
-      if (this._acEngaged && (eng.rpm < idle + 80 || !eng.running)) this._acEngaged = false;
-      let ea = this._acEngaged ? 1 : smoothstep(idle + 300, idle + 2600, eng.rpm) * (eng.running ? 1 : 0);
-      // rolling in gear: engage from the wheel side too (engine braking, no free-wheeling)
-      const wheelRpm = (Gr * rear.omega * 30) / Math.PI;
-      if (eng.running) ea = Math.max(ea, smoothstep(idle + 450, idle + 1500, wheelRpm));
-      if (!this._acEngaged && this.locked && eng.rpm > idle + 400) this._acEngaged = true;
-      // never let it stall: slip the clutch when the engine is dragged under idle
-      if (eng.running) ea *= smoothstep(eng.p.stallRpm + 60, idle - 50, eng.rpm) * 0.85 + 0.15 * (eng.rpm > idle ? 1 : 0);
-      e = Math.min(e, ea);
-    }
-    this.engagement = e;
-    let thr = this._shiftT > 0 && !(this._blipT > 0) ? 0 : inp.throttle;
-    // auto-blip on a down-shift: lift the revs to the new gear's speed
-    if (this._blipT > 0 && eng.running && eng.rpm < this.rpmInGear(this.gear) - 150) thr = Math.max(thr, 0.7);
-    const wheelieA = this.config.autoBalance && P.wheelieHold > 0;
-    const bal = this.balanceAngle;
-    if (wheelieA && rear.contact && !front.contact) thr *= 1 - smoothstep(bal - 0.3 * P.wheelieHold, bal - 0.02, this.wheelieAngle);
-    if (rear.contact && rear.kappa > P.tcSlip) thr *= Math.max(0.1, 1 - (rear.kappa - P.tcSlip) * 3);
-    const Tcap = e * 1.7 * eng.p.peakTorque * (this._syncT > 0 ? 3.0 : 1);
-
-    const vR = this._contactSpeed(rear, fh, l);
-    const vF = this._contactSpeed(front, fh, l);
-    let fb = clamp(inp.frontBrake, 0, 1);
-    let rb = clamp(inp.rearBrake, 0, 1);
-    // wheelie assist: dab the rear brake near the balance point (as a rider would)
-    if (wheelieA && rear.contact && !front.contact) rb = Math.max(rb, smoothstep(bal - 0.18, bal + 0.06, this.wheelieAngle));
-    // rider assists: ease the front brake in a big stoppie
-    if (P.abs && rear.contact === false && front.contact) fb *= 1 - smoothstep(0.1, 0.3, -this.wheelieAngle);
-    let TbF = fb * c.frontBrakeMax;
-    // cornering ABS: never more brake torque than the (lean-reduced) tyre grip can take
-    if (P.abs && front.contact) TbF = Math.min(TbF, 0.97 * front.mu * front.N * front.r + 20);
-    const TfR = rb * c.rearBrakeMax + (rear.contact ? rear.crr * rear.N * rear.r : 2);
-    const TfF = TbF + (front.contact ? front.crr * front.N * front.r : 2);
-
-    // front wheel: free
-    this._wheel(front, vF, 0, front.inertia, TfF, dt);
-
-    const wE0 = eng.omega;
-    if (Gr <= 0 || e < 0.005 || Tcap < 0.5) {
-      this.locked = false;
-      eng.step(dt, { throttle: thr, loadTorque: 0 });
-      this._wheel(rear, vR, 0, rear.inertia, TfR, dt);
-    } else {
-      const Te = eng.netTorque(thr);
-      const slip0 = eng.omega - Gr * rear.omega;
-      let done = false;
-      if (this.locked || Math.abs(slip0) < 6) {
-        // try locked: engine + wheel as one inertia
-        const Ieff = rear.inertia + Gr * Gr * eng.inertia;
-        const save = { omega: rear.omega, angle: rear.angle, Fx: rear.Fx, kappa: rear.kappa, domega: rear.domega, locked: rear.locked };
-        // keep the engine on the wheel speed exactly (absorb any residual slip)
-        rear.omega = eng.omega / Gr;
-        const w1 = this._wheel(rear, vR, Gr * Te * eff, Ieff, TfR, dt);
-        const wE1 = Gr * w1;
-        const Tc = Te - (eng.inertia * (wE1 - eng.omega)) / dt;
-        if (Math.abs(Tc) <= Tcap) {
-          eng.step(dt, { throttle: thr, loadTorque: Tc });
-          this.locked = true;
-          done = true;
-        } else {
-          Object.assign(rear, save);
-          this.locked = false;
-        }
-      }
-      if (!done) {
-        const Tc = Tcap * Math.sign(slip0 || 1) * (Math.abs(slip0) < 1 ? Math.abs(slip0) : 1);
-        eng.step(dt, { throttle: thr, loadTorque: Tc });
-        let Tw = Gr * Tc * (Tc > 0 ? eff : 1 / eff);
-        // shift shock: the dogs slam the flywheel onto the new ratio; what the tyre can't take
-        // is lost in the chain/cush drive (crisp rpm drop without a silly wheelspin)
-        if (this._syncT > 0 && rear.contact) { const lim = rear.mu * rear.N * rear.r * 1.1 + 30; Tw = clamp(Tw, -lim, lim); }
-        this._wheel(rear, vR, Tw, rear.inertia, TfR, dt);
-        const slip1 = eng.omega - Gr * rear.omega;
-        if (Math.sign(slip1) !== Math.sign(slip0) || Math.abs(slip1) < 2) this.locked = true;
-      }
-    }
-    this._dOmegaE = (eng.omega - wE0) / dt;
-    this.clutchSlipRpm = Gr > 0 ? Math.abs(eng.omega - Gr * rear.omega) * 30 / Math.PI : 0;
-    this.limiter = eng.limiter;
-
-    // skid detection for sound/effects
-    const skid = (rear.contact && (rear.locked || rear.kappa < -0.35) && Math.abs(vR) > 2) || (front.contact && front.locked && Math.abs(vF) > 2) || (rear.contact && Math.abs(this.drift) > 0.25 && this.speed > 3);
-    if (skid && !this._skidding) this._event({ type: 'skid' }, []);
-    this._skidding = skid;
-  }
-
+  /** Sim: the physical rider controller (input → lateral accel → balance lean → yaw from lean). */
   _lateral(dt, fh, Nsum, muN, grounded) {
     const c = this.c, inp = this.input, P = this.P;
     const u = this.vel.dot(fh);
@@ -946,14 +957,15 @@ export class BikePhysics {
     if (!P.protect && Math.abs(this.drift) > 1.05) this._crash('Spun out');
   }
 
-  _crash(reason) {
+  _crash(reason, extra = null) {
     if (this.crashed) return;
     this.crashed = true;
     this.crashReason = reason;
     this.crashT = 0;
     this._crashSide = this.lean !== 0 ? Math.sign(this.lean) : 1;
     this._crashLean0 = this.lean;
-    const info = { reason, speed: this.speed, assist: this._assistName };
+    this.reversing = false; this._pivot = 0;
+    const info = { reason, speed: this.speed, assist: this._assistName, ...(extra || {}) };
     this._event({ type: 'crash', ...info }, [reason, info]);
     if (this.engine.running && !this.P.keepEngine) this.engine.stop();
     this.gear = 0; this._shiftT = 0; this._blipT = 0;
@@ -1007,25 +1019,37 @@ export class BikePhysics {
     s.lean = this.lean; s.pitch = this.pitch;
     s.speed = this.speed; s.forwardSpeed = this.forwardSpeed;
     s.gear = this.gear; s.rpm = this.engine.rpm; s.limiter = this.limiter;
-    s.airborne = !this.grounded && !this.crashed; s.airTime = this.airTime;
-    s.wheelieAngle = this.wheelieAngle; s.drift = this.drift;
+    s.airborne = !this.grounded && !this.crashed; s.airTime = this.airTime; s.grounded = this.grounded;
+    s.wheelieAngle = this.wheelieAngle; s.drift = this.drift; s.lateralSlip = this.lateralSlip;
+    s.steer = this.steer; s.overload = this.overload;
     s.crashed = this.crashed; s.crashReason = this.crashReason; s.canRecover = this.canRecover;
     s.onGround.front = this.front.contact; s.onGround.rear = this.rear.contact;
     s.slip.front = this.slipFront; s.slip.rear = this.slipRear;
+    s.front = this.front; s.rear = this.rear; s.tr = this.tr;
     s.surface = this.surface; s.assist = this._assistName;
     s.wheelie = !!this._wh?.on; s.stoppie = !!this._st?.on; s.drifting = !!this._dr?.on;
     s.shiftLight = this.engine.running && this.gear > 0 && this.gear < this.tr.gears && this.engine.rpm > this.engine.redlineRpm - 350;
+    s.reversing = this.reversing;
+    s.contact = this.contact && this.time - this.contact.t < 0.5 ? this.contact : null;
+    const tf = this.ground?.trackFrame;
+    if (typeof tf === 'function') { try { s.track = tf.call(this.ground, this.pos.x, this.pos.z, s.track || {}); } catch (e) { s.track = null; } }
     return s;
   }
 
-  /** State object for BikeModel.pose(). */
+  /** Rear-wheel slip ratio 0..1 (sound: wheelspin layer). */
+  get wheelspin() { return this.rear.contact ? clamp((this.rear.kappa - this.rear.kp) / 0.5, 0, 1) : 0; }
+  /** Prop scrape intensity 0..1 (decays; sound / rumble). */
+  get scrape() { return this._scrape; }
+
+  /** State object for BikeModel.pose() (wheel spin + suspension interpolated for render). */
   poseState(out = {}) {
     const c = this.c, eng = this.engine;
-    out.steer = this.steer;
-    out.frontTravel = (this.front.s - this.front.rest) / Math.cos(c.rake);
-    out.rearTravel = this.rear.s - this.rear.rest;
-    out.frontWheelAngle = this.front.angle;
-    out.rearWheelAngle = this.rear.angle;
+    const a = this.alpha, P0 = this._prev, P1 = this._cur;
+    out.steer = lerpA(P0.steer, P1.steer, a);
+    out.frontTravel = (lerpA(P0.sF, P1.sF, a) - this.front.rest) / Math.cos(c.rake);
+    out.rearTravel = lerpA(P0.sR, P1.sR, a) - this.rear.rest;
+    out.frontWheelAngle = lerpA(P0.aF, P1.aF, a);
+    out.rearWheelAngle = lerpA(P0.aR, P1.aR, a);
     out.crankAngle = eng.crankAngle;
     out.rpm = eng.rpm;
     out.throttle = this.input.throttle;
@@ -1040,33 +1064,45 @@ export class BikePhysics {
   }
 
   /**
-   * World transform of the BikeModel root (includes lean about the tyre contact
-   * line and the visual drift angle).
+   * World transform of the BikeModel root (includes lean about the tyre contact line and the
+   * visual drift angle), INTERPOLATED between the last two substeps (alpha, default this.alpha).
    * @param {THREE.Object3D} obj
+   * @param {number} [alpha]
+   * @param {boolean} [updateMatrix=true] false: the caller updates the matrix (one pass per frame)
    */
-  applyToRoot(obj) {
-    const f = _a.f, u = _a.u, l = _a.l;
-    this._axes(f, u, l);
-    const root = this._root(_a.root, f, u);
+  applyToRoot(obj, alpha = this.alpha, updateMatrix = true) {
+    const P0 = this._prev, P1 = this._cur;
+    const a = clamp(alpha, 0, 1);
+    const pos = _a.ipos.lerpVectors(P0.pos, P1.pos, a);
+    const yaw = P0.yaw + wrapPi(P1.yaw - P0.yaw) * a;
+    const pitch = lerpA(P0.pitch, P1.pitch, a);
+    const lean = lerpA(P0.lean, P1.lean, a);
+    const drift = lerpA(P0.drift, P1.drift, a);
+    const sR = lerpA(P0.sR, P1.sR, a), sF = lerpA(P0.sF, P1.sF, a);
+    const f = _a.f2, u = _a.u2;
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    f.set(cy * cp, sp, -sy * cp);
+    u.set(-cy * sp, cp, sy * sp);
+    const root = _a.root2.copy(pos).addScaledVector(f, -this.c.cgX).addScaledVector(u, -this.c.cgY);
     // physics orientation (yaw · pitch)
     const qUp = _q1.setFromRotationMatrix(_m1.makeBasis(f, u, _v1.crossVectors(f, u)));
     // drift: rotate about the vertical through the CoM
-    const qD = _q2.setFromAxisAngle(Y_UP, this.drift);
-    const R = _a.R.copy(root).sub(this.pos).applyQuaternion(qD).add(this.pos);
+    const qD = _q2.setFromAxisAngle(Y_UP, drift);
+    const R = _a.R.copy(root).sub(pos).applyQuaternion(qD).add(pos);
     const Q = _a.Q.copy(qD).multiply(qUp);
     // lean about the line through the tyre-profile centres
     const pr = _a.pr.set(this.rear.x, this.rear.profile, 0);
     const pf = _a.pf.set(this.front.x, this.front.profile, 0);
     // (in root-local coords the contact line at rest is y = 0; use the current wheel bottoms)
-    pr.y += this.rear.s - this.rear.rest; pf.y += this.front.s - this.front.rest;
+    pr.y += sR - this.rear.rest; pf.y += sF - this.front.rest;
     pr.applyQuaternion(Q).add(R); pf.applyQuaternion(Q).add(R);
     const axis = _v2.copy(pf).sub(pr).normalize();
-    const qL = _q2.setFromAxisAngle(axis, this.lean);
+    const qL = _q2.setFromAxisAngle(axis, lean);
     R.sub(pr).applyQuaternion(qL).add(pr);
     Q.premultiply(qL);
     obj.position.copy(R);
     obj.quaternion.copy(Q);
-    obj.updateMatrixWorld(true);
+    if (updateMatrix) obj.updateMatrixWorld(true);
   }
 
   /** Heading of the visual bike (yaw + drift). */
@@ -1078,5 +1114,9 @@ const _a = {
   f: new THREE.Vector3(), u: new THREE.Vector3(), l: new THREE.Vector3(), fh: new THREE.Vector3(), lh: new THREE.Vector3(),
   root: new THREE.Vector3(), force: new THREE.Vector3(), E: new THREE.Vector3(), bp: new THREE.Vector3(),
   R: new THREE.Vector3(), Q: new THREE.Quaternion(), ng: new THREE.Vector3(), pr: new THREE.Vector3(), pf: new THREE.Vector3(),
+  ipos: new THREE.Vector3(), f2: new THREE.Vector3(), u2: new THREE.Vector3(), root2: new THREE.Vector3(),
 };
+installDrivetrain(BikePhysics);
+installContact(BikePhysics);
+installArcade(BikePhysics);
 function _cross(a, b) { return a.cross(b); }

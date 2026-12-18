@@ -9,9 +9,11 @@
 // release input mid-corner · standstill (feet down) · grass/mud/gravel corners · hilly
 // terrain corners · gear-shift checks (rpm drop matches ratio, no stall in arcade).
 //
-// Pass criteria (arcade + sport): zero crashes for all normal-input scripts; steady-state
-// turning at 20–60 km/h gives a sensible radius and lean ≤ 45°; U-turn at walking pace
-// without falling; release input → upright (|lean| < 3°) within ~1.5 s.
+// Pass criteria (arcade = Easy + sport = Normal, both the yaw-first arcade controller): zero crashes
+// for all normal-input scripts; steady-state turning at 20–60 km/h gives a sensible radius and
+// lean ≤ 45°; U-turn at walking pace without falling; release input → upright (|lean| < 3°) within
+// ~1.5 s; a 50 km/h tree hit crashes in Normal/Sim and bobbles in Easy. Sim (the physical rider
+// controller) rows are the unchanged regression of the pre-overhaul model (informational).
 // Exit code 1 if a criterion fails.
 import * as THREE from 'three';
 import { EngineSim } from '../src/sim/engine-sim.js';
@@ -300,13 +302,16 @@ for (const id of BIKES) for (const assist of ASSISTS) {
     report(id, assist, 'hilly mixed-surface S-turns 45 km/h', rec, `| v end ${kmh(rec.v1).toFixed(0)} km/h`);
   }
 
-  // 9. hard impact: tree at 50 km/h → crash expected (all assists)
+  // 9. hard impact: tree at 50 km/h → Normal/Sim crash (normal speed > 7 / 4 m/s); Easy bobbles (−40 %, no crash)
   {
     const b = makeBike(id, new ObstacleGround('dirt'), assist);
     rolling(b, 50);
     const rec = run(b, 3, (t, c) => { c.holdSpeed(50); });
     const crashEv = rec.events.find((e) => e.type === 'crash');
-    report(id, assist, 'tree hit at 50 km/h (crash expected)', rec, `| crash event ${crashEv ? 'yes' : 'NO'}`, { mustNotCrash: false, ok: !!rec.crash });
+    const contact = rec.events.find((e) => e.type === 'contact');
+    // r3 N3: the bobble keeps ~60 % (it kept 15 % head-on: a dead stop)
+    if (assist === 'arcade') report(id, assist, 'tree hit at 50 km/h (Easy: bobble)', rec, `| contact ${contact ? `vn ${contact.vn} m/s · kept ${Math.round((contact.speedKept ?? 0) * 100)} %` : 'NO'} · crash ${crashEv ? 'yes' : 'no'}`, { ok: !!contact && !rec.crash && (contact.speedKept ?? 0) >= 0.5 });
+    else report(id, assist, 'tree hit at 50 km/h (crash expected)', rec, `| crash event ${crashEv ? 'yes' : 'NO'}`, { mustNotCrash: false, ok: !!rec.crash });
     // auto-recover: reset() right after and ride on
     if (rec.crash && b.phys.reset) {
       const p = b.phys;

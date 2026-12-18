@@ -4,6 +4,11 @@
 // game bar (mode, timer, lap, sector split green/red vs best, stunt score and
 // combo), checkpoint arrow + distance, stunt popups, 3-2-1-GO countdown, screen
 // flash / respawn fade, wrong-way warning and a controls panel that fades.
+// HUD levels (setLevel, settings.hud, H cycles): 'game' (default, GAME-DESIGN §9.4: one compact
+// cluster bottom-right — rpm arc with the per-bike redline and a shift-light segment around a big
+// gear digit, speed digits, surface chip — a small minimap, the game bar in timed modes and ONE
+// contextual key hint at a time), 'sim' (the full bike-style dashboard: gauges, lever bars, lamps,
+// info panel), 'min' (compact cluster + game bar only), 'off' (nothing but fades / countdown).
 // Pure DOM, CSS injected once.
 import * as INPUT from './input.js';
 import * as CAMERA from './camera.js';
@@ -103,6 +108,29 @@ const CSS = `
 .thg-hud .help span{color:#aeb8c3;white-space:nowrap}
 .thg-hud .hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:11px;color:#9aa6b2;padding:4px 10px;opacity:0;transition:opacity .6s}
 .thg-hud .hint.on{opacity:.85}
+.thg-hud .gcl{position:absolute;right:18px;bottom:14px;width:214px;height:158px;display:none}
+.thg-hud .gcl canvas{display:block;width:214px;height:158px}
+.thg-hud .khint{position:absolute;left:50%;bottom:9%;transform:translate(-50%,8px);display:flex;align-items:center;gap:12px;padding:10px 18px;border-radius:14px;
+  background:rgba(10,12,16,.62);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:opacity .35s,transform .35s;font-size:16px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.thg-hud .khint.on{opacity:1;transform:translate(-50%,0)}
+.thg-hud .khint kbd{display:inline-grid;place-items:center;min-width:34px;height:32px;padding:0 9px;border-radius:7px;background:linear-gradient(180deg,#f4f6f8,#c9d0d6);color:#15181c;font:800 15px/1 "Inter",system-ui,sans-serif;box-shadow:0 3px 0 #7d868f,0 5px 12px rgba(0,0,0,.4)}
+.thg-hud .khint kbd.pad{border-radius:16px;background:linear-gradient(180deg,#3a3f46,#22262b);color:#fff;box-shadow:0 3px 0 #0d0f11,0 5px 12px rgba(0,0,0,.4)}
+.thg-hud .khint .kp{animation:thgKey .9s ease-in-out infinite alternate}
+@keyframes thgKey{from{transform:translateY(0)}to{transform:translateY(2px)}}
+.thg-hud .khint small{display:block;font-size:11px;color:#aeb8c3;font-weight:600;margin-top:1px}
+.thg-hud .edge{position:absolute;inset:0;opacity:0;pointer-events:none;box-shadow:inset 0 0 120px rgba(255,120,60,.55)}
+.thg-hud .edge.go{animation:thgFlash .45s ease-out}
+/* HUD levels */
+.thg-hud.lv-game .info,.thg-hud.lv-game .bars,.thg-hud.lv-game .gearbox,.thg-hud.lv-game .cluster{display:none}
+.thg-hud.lv-game .gcl,.thg-hud.lv-min .gcl{display:block}
+.thg-hud.lv-game .map{top:auto;bottom:182px;right:18px;padding:4px}
+.thg-hud.lv-game .map canvas{width:150px!important;height:150px!important}
+.thg-hud.lv-min .info,.thg-hud.lv-min .bars,.thg-hud.lv-min .gearbox,.thg-hud.lv-min .cluster,.thg-hud.lv-min .map,.thg-hud.lv-min .hint{display:none}
+.thg-hud.lv-off>*:not(.fade):not(.count):not(.flash){display:none!important}
+.thg-hud.lv-game .help,.thg-hud.lv-min .help{bottom:auto;top:76px}
+/* app chrome auto-hides while riding (mouse move / pause brings it back) */
+#app[data-mode="ride"].thg-chrome-off #topbar{opacity:0;transform:translateY(-70%);pointer-events:none}
+#app[data-mode="ride"] #topbar{transition:opacity .35s,transform .35s}
 @media (max-width:1250px){.thg-hud .help{grid-template-columns:repeat(2,auto)}}
 @media (max-height:760px){.thg-hud .help{bottom:auto;top:64px;font-size:10.5px;padding:7px 12px;gap:1px 14px}.thg-hud .topc{top:56px}}
 @media (max-width:1100px){.thg-hud .info{display:none}}
@@ -151,6 +179,9 @@ function gaugeStyle(specs) {
   if (id === 'nx650') return { ...base, needle: '#ff4a1a', bezel: '#8a8f95', font: '600 15px "Helvetica Neue",Arial,sans-serif' };
   return base; // Honda XR650L etc.
 }
+
+/** HUD surface chip colours (GAME-DESIGN §7.2 colour language). */
+const SURFACE_COL = { dirt: '#a8784a', grass: '#6fa046', gravel: '#c9c3b5', rock: '#9fb0c4', mud: '#5b4330', water: '#6fb0ff', sand: '#d9c08a', asphalt: '#4a4f57' };
 
 const ARROW_SVG = '<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="rgba(255,138,61,.16)" stroke="rgba(255,138,61,.75)" stroke-width="1.5"/><path d="M15 4 L23 19 L15 15.5 L7 19 Z" fill="#ff8a3d" stroke="#1a0f08" stroke-width="1"/></svg>';
 
@@ -256,10 +287,107 @@ export class RideHud {
     this.help = el('div', 'help panel', hud);
     for (const [k, v] of helpRows()) { const d = el('div', null, this.help); el('kbd', null, d, k); el('span', null, d, v); }
     this.hint = el('div', 'hint panel', hud, 'F1 / ? controls · Esc menu · R respawn');
+    // game HUD: compact cluster + contextual key hint + contact edge pulse
+    this.gcl = el('div', 'gcl', hud);
+    this.gclC = el('canvas', null, this.gcl);
+    this.gclC.width = 214 * dpr; this.gclC.height = 158 * dpr;
+    this.khint = el('div', 'khint', hud);
+    this.edgeEl = el('div', 'edge', hud);
+    this._hintKey = null;
+    this.setLevel('game');
     // text readout of the canvas gauges (screen readers on demand, tests); not a live region
     this.sr = el('div', 'sr', hud, '');
     this.helpVisible = true;
     this._helpT = 0;
+  }
+
+  /** HUD level: 'game' | 'sim' | 'min' | 'off'. */
+  setLevel(lv) {
+    if (!['game', 'sim', 'min', 'off'].includes(lv)) lv = 'game';
+    this.level = lv;
+    this.el.className = `thg-hud lv-${lv}`;
+    if (lv !== 'sim' && this.helpVisible && !this._helpPinned) this.toggleHelp(false);
+  }
+
+  /**
+   * One contextual key hint at a time (onboarding.js decides): {id, keys:[{k, pad?}], text, sub?} | null.
+   */
+  showHint(h) {
+    const id = h ? `${h.id}|${h.device}` : null;
+    if (id === this._hintKey) return;
+    this._hintKey = id;
+    if (!h) { this.khint.classList.remove('on'); return; }
+    this.khint.replaceChildren();
+    for (const k of h.keys) { const e = el('kbd', `kp${h.device === 'pad' ? ' pad' : ''}`, this.khint, k); void e; }
+    const t = el('div', null, this.khint, h.text);
+    if (h.sub) el('small', null, t, h.sub);
+    this.khint.classList.add('on');
+  }
+
+  /** Short orange edge pulse (a prop brush / hit). */
+  edge(strength = 0.6) {
+    const f = this.edgeEl;
+    f.style.setProperty('opacity', '0');
+    f.style.boxShadow = `inset 0 0 ${Math.round(70 + 90 * strength)}px rgba(255,120,60,${(0.25 + 0.45 * Math.min(1, strength)).toFixed(2)})`;
+    f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+  }
+
+  /** Game HUD cluster: rpm arc (redline, shift light) around the gear digit, speed, surface chip. */
+  _drawCompact(s, gear, spd) {
+    const c = this.gclC, g = c.getContext('2d'), dpr = this.dpr, W = 214, H = 158;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const cx = 107, cy = 86, R = 66;
+    const a0 = Math.PI * 0.8, a1 = Math.PI * 2.2;
+    const max = this.tachMax, ang = (v) => a0 + (a1 - a0) * Math.min(1, Math.max(0, v / max));
+    // backdrop disc
+    g.fillStyle = 'rgba(10,12,16,.58)';
+    g.beginPath(); g.arc(cx, cy, R + 13, 0, Math.PI * 2); g.fill();
+    // track + redline
+    g.lineCap = 'round';
+    g.lineWidth = 9; g.strokeStyle = 'rgba(255,255,255,.1)';
+    g.beginPath(); g.arc(cx, cy, R, a0, a1); g.stroke();
+    g.lineWidth = 9; g.strokeStyle = 'rgba(216,30,30,.55)';
+    g.beginPath(); g.arc(cx, cy, R, ang(this.redline), a1); g.stroke();
+    // sweet band (torque → power peak) in timed / climb modes
+    const band = s.band;
+    if (band) { g.lineWidth = 3; g.strokeStyle = 'rgba(61,255,122,.75)'; g.beginPath(); g.arc(cx, cy, R + 8, ang(band[0]), ang(band[1])); g.stroke(); }
+    // rpm fill
+    const rpm = Math.max(0, s.rpm || 0);
+    const shift = rpm > this.redline - 150 && s.gear > 0 && s.gear < (s.gears || 5) && s.running && !s.autoShift;
+    const f = rpm / max;
+    const col = shift ? (Math.floor(this._blink = (this._blink || 0) + 1) % 4 < 2 ? '#ff3b1f' : '#ffd23d') : f > this.redline / max * 0.85 ? '#ffb21f' : '#3dd68c';
+    g.lineWidth = 9; g.strokeStyle = col;
+    if (rpm > 50) { g.beginPath(); g.arc(cx, cy, R, a0, ang(rpm)); g.stroke(); }
+    // ticks every 1000
+    g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineCap = 'butt';
+    for (let v = 0; v <= max; v += 1000) { const a = ang(v); g.beginPath(); g.moveTo(cx + Math.cos(a) * (R - 8), cy + Math.sin(a) * (R - 8)); g.lineTo(cx + Math.cos(a) * (R - 3), cy + Math.sin(a) * (R - 3)); g.stroke(); }
+    // gear digit
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '900 58px "Inter","Segoe UI",system-ui,sans-serif';
+    g.fillStyle = gear === 'N' ? '#3dff7a' : shift ? '#ff6a3d' : '#ffffff';
+    const pop = this._gearPop > 0 ? 1 + 0.25 * this._gearPop : 1;
+    g.save(); g.translate(cx, cy - 6); g.scale(pop, pop); g.fillText(s.reversing ? 'R' : gear, 0, 0); g.restore();
+    // speed
+    g.font = '800 22px "Inter","Segoe UI",system-ui,sans-serif';
+    g.fillStyle = '#e9eef3';
+    g.fillText(String(Math.round(spd)), cx, cy + 36);
+    g.font = '700 9px "Inter",system-ui,sans-serif'; g.fillStyle = '#9aa6b2';
+    g.fillText(this.unitLabel.toUpperCase(), cx, cy + 52);
+    // shift cue text
+    if (shift) { g.font = '800 10px "Inter",system-ui,sans-serif'; g.fillStyle = '#ffd23d'; g.fillText(s.device === 'pad' ? 'SHIFT ▲ RB' : 'SHIFT ▲ E', cx, cy - 44); }
+    else if (s.gearbox === 'auto') { g.font = '700 9px "Inter",system-ui,sans-serif'; g.fillStyle = '#9aa6b2'; g.fillText('AUTO', cx, cy - 44); }
+    // surface chip (same colour language as the world)
+    const sc = SURFACE_COL[s.surface] || '#888';
+    const lab = (PHYS.SURFACES?.[s.surface]?.label || s.surface || '').toUpperCase();
+    g.font = '700 9px "Inter",system-ui,sans-serif';
+    const tw = g.measureText(lab).width + 18;
+    g.fillStyle = 'rgba(10,12,16,.7)'; roundRect(g, cx - tw / 2, H - 15, tw, 14, 7); g.fill();
+    g.fillStyle = sc; g.beginPath(); g.arc(cx - tw / 2 + 8, H - 8, 3.5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#dfe6ec'; g.textAlign = 'left'; g.fillText(lab, cx - tw / 2 + 14, H - 7.5);
+    // warnings (engine off / limiter)
+    g.textAlign = 'center';
+    if (!s.running && !s.autopilot) { g.font = '800 10px "Inter",system-ui,sans-serif'; g.fillStyle = '#ff6a4d'; g.fillText(s.starting ? 'STARTING…' : 'ENGINE OFF', cx, 10); }
   }
 
   setUnits(units) {
@@ -580,6 +708,16 @@ export class RideHud {
     this._t = 0;
     const spd = s.speed * this.k;
     const gear = s.gear === 0 ? 'N' : String(s.gear);
+    if (this._gearPop > 0) this._gearPop = Math.max(0, this._gearPop - 0.12);
+    if (this.level === 'game' || this.level === 'min') {
+      this._drawCompact(s, gear, spd);
+      if (gear !== this._gear) { if (this._gear != null) this._gearPop = 1; this._gear = gear; this.gearD.textContent = gear; }
+      if (this.level === 'game') this._drawMap(s);
+      this._game(s);
+      this._centre(s);
+      return;
+    }
+    if (this.level === 'off') { this._game(s); return; }
     if (this.st.style === 'lcd') {
       this._lcd(this.speedC, { speed: spd, rpm: s.rpm, gear, trip: s.trip });
       this._dial(this.tachC, { value: s.rpm, max: this.tachMax, majors: 1000, minorPer: 5, redFrom: this.redline, label: 'tach', unit: '×1000 r/min', gear });
@@ -624,16 +762,25 @@ export class RideHud {
     this.lEng.textContent = s.starting ? 'STARTING…' : s.running ? 'ENGINE' : 'ENGINE OFF';
     this.lAp.classList.toggle('on', s.autopilot);
     this._game(s);
-    // centre message
+    this._centre(s);
+  }
+
+  /** Centre message: crash, countdown tip, engine off. */
+  _centre(s) {
+    // footer hint in the glyphs of the device last used
+    const dev = s.device === 'pad' ? 'pad' : 'kb';
+    if (dev !== this._hintDev && this.hint) { this._hintDev = dev; this.hint.textContent = dev === 'pad' ? 'Start menu · hold D-pad ↓ respawn · hold View restart' : 'F1 / ? controls · Esc menu · R respawn'; }
     let big = '', small = '', crash = false;
     const G = s.game;
     if (s.crashed) { big = 'CRASHED'; small = `${s.crashReason || ''}${s.crashReason ? ' · ' : ''}respawning…`; crash = true; }
     else if (G?.phase === 'countdown') { big = ''; small = 'Hold W to rev · the bike launches in 1st on GO'; }
     else if (!s.running && !s.starting && !s.autopilot) {
       big = s.stalled ? 'Stalled!' : 'Engine off';
-      small = `Press Enter to ${s.kick ? 'kick-start' : 'start'} · ${s.autoClutch ? 'auto-clutch on' : 'pull the clutch (X) or select N'}`;
-    } else if (s.running && s.gear === 0 && s.speed < 0.5 && !s.autopilot && s.time < 25) {
-      small = 'Hold W to ride · E / Q shift up / down · Esc for modes';
+      small = s.device === 'pad'
+        ? `Hold A to ${s.kick ? 'kick-start' : 'start'} · ${s.autoClutch ? 'auto-clutch on' : 'pull the clutch (X)'}`
+        : `Press Enter to ${s.kick ? 'kick-start' : 'start'} · ${s.autoClutch ? 'auto-clutch on' : 'pull the clutch (X) or select N'}`;
+    } else if (s.running && s.gear === 0 && s.speed < 0.5 && !s.autopilot && s.time < 25 && this.level === 'sim') {
+      small = s.device === 'pad' ? 'Pull RT to ride · RB / LB shift up / down · Start for modes' : 'Hold W to ride · E / Q shift up / down · Esc for modes';
     }
     this.center.classList.toggle('crash', crash);
     this.cBig.textContent = big;
