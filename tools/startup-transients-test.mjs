@@ -262,6 +262,106 @@ try {
     assert.match(formatSummary(report), /FAIL/);
   });
 
+  // A transient build with constant rpm and explicit combustion metadata, so the
+  // estimated firing period can be asserted directly.
+  function periodBuild({ cycleRevolutions, firing, cylinders = 1, rpm = 1500, rate = 48000 }) {
+    const n = Math.round(0.5 * rate);
+    const starts0 = 4096, markAbs = 8192;
+    const impulseFile = 4096 + Math.round(0.18 * rate);
+    const left = noise(n, 7), right = noise(n, 8);
+    left[impulseFile] += 0.9;
+    right[impulseFile + 5] += 0.7;
+    const frames = [];
+    for (let i = markAbs - 2400; i <= markAbs + Math.round(0.3 * rate); i += 240) {
+      frames.push({
+        i, rpm, starter: 0, throttle: 0, decomp: 0, afterfires: 0, cut: 0,
+        spark: 0, cylinders, tier: 0, duty: 0,
+      });
+    }
+    const telemetry = {
+      rate, starts: [starts0], gaps: 0, firing,
+      marks: [{ label: 'start', i: markAbs }, { label: 'idle', i: markAbs + Math.round(0.3 * rate) }],
+      frames,
+    };
+    if (cycleRevolutions != null) telemetry.cycleRevolutions = cycleRevolutions;
+    return { telemetry, left, right };
+  }
+  const periodOf = (name, build) => {
+    const r = analyseCapture(writeCase(name, build));
+    assert.equal(r.ok, true, name + ' ok');
+    assert.equal(r.transients.length, 1, name + ' one transient');
+    return { t: r.transients[0], r };
+  };
+
+  test('firing cadence: 2-stroke single ~40ms vs 4-stroke single ~80ms at 1500 rpm', () => {
+    const twoT = periodOf('cadence-2t', periodBuild({ cycleRevolutions: 1, firing: [0] }));
+    const fourT = periodOf('cadence-4t', periodBuild({ cycleRevolutions: 2, firing: [0] }));
+    assert.ok(Math.abs(twoT.t.hfVsPackets.estimatedPeriodMs - 40) < 2,
+      `2T period ${twoT.t.hfVsPackets.estimatedPeriodMs} ms ~ 40`);
+    assert.ok(Math.abs(fourT.t.hfVsPackets.estimatedPeriodMs - 80) < 2,
+      `4T period ${fourT.t.hfVsPackets.estimatedPeriodMs} ms ~ 80`);
+    assert.ok(fourT.t.hfVsPackets.estimatedPeriodMs > twoT.t.hfVsPackets.estimatedPeriodMs * 1.9,
+      '4T period should be ~2x the 2T period');
+    assert.equal(twoT.t.hfVsPackets.firingInfo.firingsPerCycle, 1);
+    assert.equal(twoT.t.hfVsPackets.firingInfo.cycleRevolutions, 1);
+    assert.equal(fourT.t.hfVsPackets.firingInfo.cycleRevolutions, 2);
+    assert.equal(twoT.t.hfVsPackets.firingInfo.spacing, 'single');
+    assert.equal(fourT.r.warnings.length, 0);
+  });
+
+  test('legacy capture without cycleRevolutions keeps the old four-stroke default (not 40ms)', () => {
+    const legacy = periodOf('cadence-legacy', periodBuild({ firing: [0] }));
+    assert.ok(Math.abs(legacy.t.hfVsPackets.estimatedPeriodMs - 80) < 2,
+      `legacy default period ${legacy.t.hfVsPackets.estimatedPeriodMs} ms ~ 80 (four-stroke)`);
+    assert.equal(legacy.t.hfVsPackets.firingInfo.cycleRevolutionsSource, 'default-2');
+  });
+
+  test('multicylinder cadence at both cycle rates: evenly spaced, shorter firing period', () => {
+    const four = periodOf('cadence-mc4t', periodBuild({ cycleRevolutions: 2, firing: [0, 180, 360, 540], cylinders: 4 }));
+    assert.ok(Math.abs(four.t.hfVsPackets.estimatedPeriodMs - 20) < 2,
+      `4-cyl 4T period ${four.t.hfVsPackets.estimatedPeriodMs} ms ~ 20`);
+    assert.equal(four.t.hfVsPackets.firingInfo.firingsPerCycle, 4);
+    assert.equal(four.t.hfVsPackets.firingInfo.spacing, 'even');
+    assert.equal(four.t.hfVsPackets.firingInfo.uniformGapDegrees, 180);
+
+    const two = periodOf('cadence-mc2t', periodBuild({ cycleRevolutions: 1, firing: [0, 180], cylinders: 2 }));
+    assert.ok(Math.abs(two.t.hfVsPackets.estimatedPeriodMs - 20) < 2,
+      `2-cyl 2T period ${two.t.hfVsPackets.estimatedPeriodMs} ms ~ 20`);
+    assert.equal(two.t.hfVsPackets.firingInfo.firingsPerCycle, 2);
+    assert.equal(two.t.hfVsPackets.firingInfo.cycleRevolutions, 1);
+  });
+
+  test('unevenly spaced firing is reported with a representative (mean) period', () => {
+    const unc = periodOf('cadence-uneven', periodBuild({ cycleRevolutions: 2, firing: [0, 90, 360, 450], cylinders: 4 }));
+    assert.equal(unc.t.hfVsPackets.firingInfo.spacing, 'uneven');
+    assert.match(unc.t.hfVsPackets.method, /unevenly spaced/);
+    assert.match(unc.t.hfVsPackets.method, /representative period/);
+    // Representative period is still the mean firing gap ~ cycle revs / firings.
+    assert.ok(Math.abs(unc.t.hfVsPackets.firingInfo.representativeFiringPeriodMs - 20) < 2);
+  });
+
+  test('reject invalid combustion metadata without throwing, and keep legacy period', () => {
+    for (const badCycle of [0, -1, 1.5, 3, true, '1', 'x']) {
+      const r = analyseCapture(writeCase('bad-cycle-' + String(badCycle), periodBuild({ cycleRevolutions: badCycle, firing: [0] })));
+      assert.equal(r.ok, true);
+      assert.ok(r.warnings.includes('invalid-cycle-revolutions'), 'bad cycle ' + badCycle + ' flagged');
+      assert.ok(Math.abs(r.transients[0].hfVsPackets.estimatedPeriodMs - 80) < 2,
+        'fallback to default four-stroke period');
+    }
+    for (const badFiring of [[], ['a'], [-20], [361], [null], 'not-an-array']) {
+      const r = analyseCapture(writeCase('bad-firing-' + badFiring.length, periodBuild({ cycleRevolutions: 1, firing: badFiring, cylinders: 1 })));
+      assert.equal(r.ok, true);
+      assert.ok(r.warnings.includes('invalid-firing-metadata'), 'bad firing flagged');
+    }
+  });
+
+  test('two-stroke and four-stroke periods survive both capture rates without a firing list', () => {
+    for (const rate of [44100, 48000]) for (const revs of [1, 2]) {
+      const row = periodOf('cadence-' + rate + '-' + revs, periodBuild({ cycleRevolutions: revs, rate }));
+      assert.equal(row.t.hfVsPackets.estimatedPeriodMs, 40 * revs);
+    }
+  });
+
   test('deterministic repeatability', () => {
     const dir = writeCase('repeat', baseCase());
     const a = analyseCapture(dir);

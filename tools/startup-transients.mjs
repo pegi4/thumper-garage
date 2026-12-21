@@ -37,6 +37,7 @@ export const UNITS = {
   delay: 'samples; positive means the right channel lags the left channel',
   telemetry: 'linearly interpolated (continuous fields) or nearest-frame (discrete fields) at the transient absolute frame',
   rpm: 'rev/min',
+  combustionCadence: 'cycleRevolutions * 360 degrees per full cycle / firings per cycle; the mean crank angle (and mean time at rpm) between consecutive firings. Representative period when the firing angles are unevenly spaced.',
 };
 
 const median = values => {
@@ -131,16 +132,27 @@ function packetEnergies(hp, P) {
   return e;
 }
 
-function estimatePeriodS(telemetry, absFrame, rate) {
-  const tr = telemetry.at(absFrame);
-  const rpm = tr?.rpm;
-  const firing = Array.isArray(telemetry.firing) && telemetry.firing.length ? telemetry.firing : null;
-  const cylinders = tr?.cylinders;
-  let revsPerCombustion = 2;
-  if (firing) revsPerCombustion = 2 / firing.length;
-  else if (cylinders > 1) revsPerCombustion = 2 / cylinders;
-  const useRpm = finite(rpm) && rpm > 50 ? rpm : 1000;
-  return Math.max(0.02, Math.min(0.12, 60 / useRpm * revsPerCombustion));
+// A cycle spans one revolution on Tomos two-strokes and two on the
+// four-strokes that predate this metadata. Use the mean gap on uneven twins.
+function resolveCombustionMetadata(telemetry, warnings) {
+  const raw = telemetry?.cycleRevolutions;
+  const explicit = raw === 1 || raw === 2;
+  if (raw != null && !explicit) warnings.push('invalid-cycle-revolutions');
+  const cycleRevs = explicit ? raw : 2;
+  const firing = telemetry?.firing ?? telemetry?.simFiring;
+  const valid = Array.isArray(firing) && firing.length > 0 && firing.length <= 16 &&
+    firing.every(x => finite(x) && x >= 0 && x < 360 * cycleRevs);
+  if (firing != null && !valid) warnings.push('invalid-firing-metadata');
+  return { cycleRevs, cycleRevsSource: explicit ? 'cycleRevolutions' : 'default-2',
+    firingAngles: valid ? firing : null };
+}
+
+function estimatePeriodS(telemetry, absFrame) {
+  const { rpm, cylinders } = telemetry.at(absFrame) || {};
+  const speed = finite(rpm) && rpm > 50 ? rpm : 1000;
+  const { cycleRevs, firingAngles } = telemetry.combustion;
+  const firings = firingAngles?.length || (Number.isInteger(cylinders) && cylinders > 0 ? cylinders : 1);
+  return Math.max(0.02, Math.min(0.12, 60 / speed * cycleRevs / firings));
 }
 
 function localStepRatio(raw, center, fs, stepWindowMs) {
@@ -184,7 +196,7 @@ function analyseTransient({ k, eMax, hpL, hpR, rawL, rawR, P, fs, starts, origin
   const secondsFromOrigin = (absPeakFrame - originAbs) / fs;
 
   const nPackets = eMax.length;
-  const periodS = estimatePeriodS(telemetry, absPeakFrame, fs);
+  const periodS = estimatePeriodS(telemetry, absPeakFrame);
   const periodPackets = Math.max(2, Math.round(periodS / (P / fs)));
   const eventHfDb = eMax[k];
 
@@ -201,10 +213,39 @@ function analyseTransient({ k, eMax, hpL, hpR, rawL, rawR, P, fs, starts, origin
   if (preK < 0 && k > 0) { preK = k - 1; preDb = eMax[k - 1]; }
   if (postK < 0 && k + 1 < nPackets) { postK = k + 1; postDb = eMax[k + 1]; }
 
+  const cMeta = telemetry.combustion;
+  let firingInfo = null;
+  if (cMeta?.firingAngles?.length) {
+    const n = cMeta.firingAngles.length;
+    const totalDeg = cMeta.cycleRevs * 360;
+    const uniformGap = totalDeg / n;
+    let spacing = 'single';
+    if (n >= 2) {
+      const sorted = cMeta.firingAngles.map(Number).sort((a, b) => a - b);
+      const gaps = [];
+      for (let i = 0; i < n; i++) {
+        gaps.push((i === n - 1 ? totalDeg : 0) + sorted[(i + 1) % n] - sorted[i]);
+      }
+      const maxGap = Math.max(...gaps), minGap = Math.min(...gaps);
+      spacing = (maxGap - minGap) / uniformGap > 0.05 ? 'uneven' : 'even';
+    }
+    firingInfo = {
+      firingsPerCycle: n,
+      cycleRevolutions: cMeta.cycleRevs,
+      cycleRevolutionsSource: cMeta.cycleRevsSource,
+      firingCrankDegrees: cMeta.firingAngles.map(v => round(v, 1)),
+      spacing,
+      uniformGapDegrees: round(uniformGap, 2),
+      representativeFiringPeriodMs: round(periodS * 1000, 3),
+    };
+  }
   const hfVsPackets = {
-    method: 'event 3 ms HF packet vs strongest 3 ms HF packet in the preceding / following one firing period',
+    method: firingInfo?.spacing === 'uneven'
+      ? 'event 3 ms HF packet vs strongest 3 ms HF packet in the preceding / following one firing period (unevenly spaced firing; representative period = mean firing gap)'
+      : 'event 3 ms HF packet vs strongest 3 ms HF packet in the preceding / following one firing period',
     estimatedPeriodMs: round(periodS * 1000, 3),
     periodSource: finite(telemetry.at(absPeakFrame)?.rpm) && telemetry.at(absPeakFrame).rpm > 50 ? 'telemetry-rpm-and-firing' : 'fallback-rpm-1000',
+    firingInfo,
     precedingDbFS: preK >= 0 ? round(preDb, 2) : null,
     precedingOffsetMs: preK >= 0 ? round(((preK + 0.5) - (k + 0.5)) * P / fs * 1000, 3) : null,
     followingDbFS: postK >= 0 ? round(postDb, 2) : null,
@@ -427,7 +468,7 @@ export function analyseCapture(dir, options = {}) {
 
   const telemetryTools = buildTelemetry(telemetry ?? {}, rate);
   warnings.push(...telemetryTools.warnings);
-  telemetryTools.firing = telemetry?.firing ?? telemetry?.simFiring ?? null;
+  telemetryTools.combustion = resolveCombustionMetadata(telemetry ?? {}, warnings);
 
   const win = normaliseWindow(telemetry ?? {}, starts, rate, nSamples, opts, warnings);
   result.timeOrigin = {

@@ -26,6 +26,8 @@ Use `npm run publish:check` to test filtering and the built Pages files offline.
 
 ## Checkpoint procedure
 
+The [Tomos speaker and clock checks](sounds/TOMOS-SPEAKERS.md) cover a kick start, loaded shifts, terminal speed and throttle release. Use the independent sample counter to investigate a discontinuous browser timestamp. Retain the failing capture as well as a passing control.
+
 Use a small commit for each tested milestone. This working repository has a local post-commit hook which can publish to GitHub and Pages. The checkpoint command sets NO_PUBLISH=1 when it invokes Git. It leaves the existing publication workflow intact.
 
 1. Inspect `git status --short` and the diff. Stage related paths explicitly, including any new source files.

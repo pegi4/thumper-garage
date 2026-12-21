@@ -6,6 +6,7 @@ Earlier credits come from explicit co-author footers, recorded checkpoint sessio
 
 | Date | Milestone | Contributions |
 |---|---|---|
+| 2026-12-21 | Trace Tomos cold starts through every gear and check audio samples against a separate clock | **gpt-6.3-astra** (codex, persistent) · coordination, implementation, integration, verification, tests, documentation<br>**deepseek/deepseek-v4-flash-0731** (pi, low) · implementation, tests, research |
 | 2026-12-21 | Separate crankcase force from gain in APN 6 sound tests and verify the length reference | **gpt-6.3-astra** (codex, persistent) · coordination, integration, verification, implementation, research, documentation<br>**deepseek/deepseek-v4-flash-0731** (pi, low) · research, implementation, tests |
 | 2026-12-21 | Track model contributions and publish verified garage milestones with a searchable history | **gpt-6.3-astra** (codex, persistent) · coordination, implementation, integration, verification, documentation<br>**deepseek/deepseek-v4-flash-0731** (pi, low) · implementation, tests |
 | 2026-12-21 | Speed up garage decal projection while preserving the original triangle hits | **gpt-6.3-astra** (codex, persistent) · coordination, integration, verification<br>**deepseek/deepseek-v4-flash-0731** (pi, low) · implementation, tests |
