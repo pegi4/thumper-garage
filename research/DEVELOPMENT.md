@@ -24,6 +24,19 @@ Earlier records use explicit Claude Opus 5.5 co-author footers, recorded Codex c
 
 Use `npm run publish:check` to test filtering and the built Pages files offline. After checking a milestone and obtaining publication authorization, pin the approved revision with `VERIFIED_COMMIT="$(git rev-parse HEAD)" npm run publish:verified`. This builds from committed files and checks the exported tree, the attribution, and the built site before pushing. Both public branches advance together. The working repository and its reference archives stay local. The full checkpoint suite needs local research fixtures. A filtered copy can run the web app, production build and attribution tests without those fixtures.
 
+## Memory limits for worker tests
+
+On the Linux development host, run a focused Node check in its own systemd scope. For example, use
+
+```sh
+npm run worker:test -- tools/tomos-combustion-test.mjs
+npm run worker:test -- --test tools/workflows/bike-review-test.mjs
+```
+
+The test and its children share 1 GiB of RAM, zero swap, one CPU and 64 tasks. The timeout is three minutes. The command needs a user systemd manager with resource controls. It exits on a launch error and never retries a failed test without limits. These limits apply only to that invocation. Keep browser benchmarks serial and use `tools/heavy.sh` for CAD and other large checks.
+
+A failed equality assertion on a Three.js texture can cause Node to serialize the entire object graph for its test report. Check a scalar such as the texture width, or use `assert.ok(actual === expected, 'expected the cached atlas')` for identity. Keep the error useful even if the object is huge. If a worker hits the cap, isolate the failing case and inspect its assertion before retrying.
+
 ## Checkpoint procedure
 
 The [Tomos speaker and clock checks](sounds/TOMOS-SPEAKERS.md) cover a kick start, loaded shifts, terminal speed and throttle release. Use the independent sample counter to investigate a discontinuous browser timestamp. Retain the failing capture as well as a passing control.

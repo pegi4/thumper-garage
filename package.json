@@ -10,6 +10,7 @@
     "preview": "vite preview --port 4173 --host 127.0.0.1",
     "shot": "node tools/shot.mjs",
     "check": "node tools/checkpoint.mjs --check",
+    "worker:test": "bash tools/worker-node.sh",
     "checkpoint": "node tools/checkpoint.mjs",
     "models": "node tools/model-history.mjs",
     "publish:check": "bash tools/publish-public.sh --dry-run",

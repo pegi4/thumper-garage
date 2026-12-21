@@ -18,6 +18,7 @@ function harness(results) {
     phases, calls, pipeline, phase: name => phases.push(name),
     agent: async (prompt, {label,schema}) => {
       assert.match(prompt,/sm610/);
+      assert.match(prompt,/npm run worker:test --/);
       assert.ok(JSON.stringify(schema).length < 4096);
       calls.push(label);
       return Object.hasOwn(results,label) ? results[label] : ok;
