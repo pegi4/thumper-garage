@@ -4,8 +4,10 @@ import { hfStats, steps } from '../../../tools/artifact-detect.mjs';
 import assert from 'node:assert/strict';
 
 const dir = process.argv[2];
+const variants = process.argv.length > 3 ? process.argv.slice(3) : ['cover'];
+assert(variants.every(label => /^[a-zA-Z0-9_-]+$/.test(label) && label !== 'stock'));
 const summary = {};
-for (const label of ['stock', 'cover']) {
+for (const label of ['stock', ...variants]) {
   summary[label] = {};
   for (const { name } of JSON.parse(fs.readFileSync(dir + '/jobs.json'))) {
     const b = fs.readFileSync(dir + '/' + label + '/' + name + '.wav');
@@ -27,10 +29,10 @@ for (const label of ['stock', 'cover']) {
   }
 }
 fs.writeFileSync(dir + '/scan.json', JSON.stringify(summary, null, 2));
-for (const [name, channels] of Object.entries(summary.cover)) {
+for (const label of variants) for (const [name, channels] of Object.entries(summary[label])) {
   channels.forEach(({ steps, clicks }, i) => {
     const base = summary.stock[name][i];
-    if (clicks || base.clicks) console.log(name, i, base.clicks, clicks);
+    if (clicks || base.clicks) console.log(label, name, i, base.clicks, clicks);
     assert.equal(steps + base.steps, 0);
     assert(clicks <= base.clicks);
   });

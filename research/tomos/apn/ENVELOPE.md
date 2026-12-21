@@ -11,6 +11,8 @@ The 1,820 mm specification and 1,180 mm wheelbase imply **640 mm of combined ove
 
 ## What the sources establish
 
+The [1986 APN 6 entry in Jomologia](https://jomologia.hr/Detalji?id=42436&redniBroj=0) lists 1,820 mm overall and 2.5 × 18 tyres at both ends. The wheelbase field is blank, and the entry gives no distances from the axles to the ends. It corroborates the length for the 18-inch type without resolving the 53 mm discrepancy.
+
 The [technical instructions](SOURCES.md) show the rear mudguard behind the tyre and the front tyre ahead of the front mudguard. In Sl. 2 on printed page 4, approximate horizontal coordinates in the 1920 × 988 scan are rear axle 187, front axle 757, rear guard 50 and front tyre 898 pixels. Scaling by wheelbase suggests about 284 mm behind and 292 mm ahead. That gives 1,756 mm overall. The model's silhouette already uses this drawing, so the estimate provides no independent cross-check.
 
 The 1986 factory leaflet shows the appropriate 18-inch type from the right. The rear carrier appears to extend slightly behind the tyre. The axle centres lie at different heights in the image and the carrier, lamp and tread sit at different depths. Perspective prevents a reliable estimate in millimetres. Neither source supports adding 53 mm to a particular part.

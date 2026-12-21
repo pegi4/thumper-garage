@@ -34,6 +34,25 @@ At bt81 seed 11 the bearing change alone drops body from +1.47 to −0.10 dB and
 
 Warm free-crank idle at closed slide changed by at most 0.29 dB across the tabulated bands and overall mono RMS, including rider and helmet idle. WOT mono RMS changed by +0.53 to +0.80 dB for the three camera pulls, −0.34 dB at the dyno and +1.08 dB under the helmet. Crank and control logs and event counts match exactly on all 24 jobs. Each version repeats bt104 seed 11 byte for byte.
 
+## Separating the force source from the gain
+
+The second experiment changed two things. The drive force included the reciprocating inertia of the piston as well as gas pressure. The gain magnitude also doubled, from 0.004 to 0.008 Pa/N. Crossing these choices while holding the 780 Hz mode, Q of 3, negative polarity and bearing transfer constant showed that **almost all of the extra 500–1000 Hz energy came from the gain**.
+
+The table gives the difference in level between 500–1000 Hz and 60–200 Hz, in dB. The load columns include the piston inertia term. The pressure columns use only gas pressure. Each simulated point averages seeds 11 and 23. The first third-gear point was used for initial exploration. The other three pulls were reserved for comparison.
+
+| Operating point | Recording | Stock | Pressure | Load | Pressure ×2 | Load ×2 |
+|---|---:|---:|---:|---:|---:|---:|
+| Third gear bt81 | 7.72 | 1.43 | 4.81 | 4.08 | 9.32 | 7.82 |
+| Third gear bt161 | 6.55 | −0.16 | 3.30 | 2.98 | 7.52 | 6.89 |
+| Fourth gear bt104 | 2.80 | 2.17 | 5.63 | 4.87 | 9.74 | 8.18 |
+| Stationary dyno rk2 | 6.17 | −0.93 | 1.02 | −0.33 | 4.95 | 2.25 |
+
+The ratio alone disguises which band changed. At fixed gain, adding piston inertia moved the absolute 500–1000 Hz level by less than 0.01 dB across all four pulls. At double gain it raised 60–200 Hz by 0.63 dB in bt161, 1.56 dB in bt104 and 2.71 dB on the dyno. Doubling the pressure gain alone raised the absolute 500–1000 Hz level by 3.96, 3.46 and 3.22 dB respectively. The improved third-gear ratio came with a 5.38 dB overshoot in fourth gear and a 3.92 dB shortfall on the dyno. Keep stock while the microphone positions, engine load and structural response remain uncertain.
+
+The absolute levels use 8,000-sample Hann windows at 48 kHz, half overlap and 250 ms of settling, with squared window energy normalization. They measure digital samples, without an acoustic pressure calibration. In each of seven variants, all 24 cases reproduced the stock controls and mechanical logs, and the repeated fourth-gear trace was byte-identical. All 24 stock and all 24 pressure renders also matched the earlier files. Each variant had zero D3 steps and the same single D9 flag in the helmet idle mono mix. The two additional variants remove the bearing taper for comparison.
+
+Run `python3 research/sounds/scripts/apn_load_path.py` with the local calibration inputs. The script reuses the recorded metrics in the earlier report when present. It keeps generated sound and traces under `build/iteration-05/load-path/`. Use `--score-only` to check a completed run again.
+
 ## Reproduction and listening
 
 From the repository root run `nice -n 15 python3 research/sounds/scripts/apn_radiation.py` with NumPy, Node, FFmpeg and the local [§23 archive](CALIBRATION.md) under `build/sound-allbikes/tomos-round2`. Runs are sequential with one numerical thread. The script patches temporary source copies. Measurements use archived recordings only as references. All outputs live under `build/iteration-04/apn-radiation`. See `baseline.json`, `train.json`, `scores.json` and `scan.json`.
