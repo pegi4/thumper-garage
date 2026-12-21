@@ -6,6 +6,7 @@ Earlier credits come from explicit co-author footers, recorded checkpoint sessio
 
 | Date | Milestone | Contributions |
 |---|---|---|
+| 2026-12-21 | Reuse exact segment vectors for trail and wheel height queries | **gpt-6.3-astra** (codex, high) · coordination, implementation, tests, integration, verification, documentation<br>**deepseek/deepseek-v4-flash-0731** (pi, low) · implementation, tests |
 | 2026-12-21 | Limit focused worker tests to one GiB and keep failures isolated from other agents | **gpt-6.3-astra** (codex, high) · coordination, implementation, tests, verification, documentation |
 | 2026-12-21 | Keep two-stroke knock heat and burned fuel in step to prevent startup clicks | **gpt-6.3-astra** (codex, persistent) · coordination, implementation, tests, research, integration, verification, documentation<br>**gpt-6.3-astra** (codex, high) · review, verification, documentation<br>**deepseek/deepseek-v4-flash-0731** (pi, low) · tests |
 | 2026-12-21 | Reuse rounded corner calculations across the garage without sharing part geometry | **gpt-6.3-astra** (codex, persistent) · coordination, implementation, tests, integration, verification, documentation<br>**deepseek/deepseek-v4-flash-0731** (pi, low) · implementation, tests |

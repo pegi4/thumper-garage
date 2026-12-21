@@ -1,5 +1,13 @@
 # Garage and ride startup
 
+## Track queries · 21 December 2026
+
+Ride now stores each segment's horizontal vector and squared length when it builds the track grid. The three arrays per path add 69,240 bytes of data across the trail, hill and creek in the default world. Query-time division and tie order are unchanged. The [terrain tests](../tools/terrain-test.mjs) compare against direct projection using the original endpoints, including a grid rebuild with a zero-length segment.
+
+In desktop Chrome, 36,000 points along the trail with lateral offsets produced identical nearest positions, distances and heights. Alternating the two builds over 20 pairs, the median time per batch with 6× CPU slowdown fell from 42.1 to 36.4 ms for nearest queries and from 147.8 to 142.5 ms for complete height queries. Both were faster in all 20 pairs at normal speed too. A separate 201 × 201 terrain grid showed little change. Bundled ground workers from both versions matched direct terrain and scenery generation at low and high detail.
+
+The [Ride entry test](../tools/perf/ride-entry.mjs) used four rounds on the APN 6 and 399 cc Vitpilen with 4× CPU slowdown. All 32 entries produced movement and running audio. First-frame timing was mixed. The new build won four of eight first entries and three of eight repeat entries. The measured benefit is in repeated path queries. These checks do not establish faster startup or higher phone frame rates.
+
 ## New road bikes · 21 December 2026
 
 Each bike completed five garage-to-Ride transitions. On the fifth entry the demo rider continued for ten minutes. The test used desktop Chrome, the development build, an RTX 2080 SUPER, 4× CPU slowdown, a touch viewport of 844 × 390 at device pixel ratio 3, low graphics with adaptive resolution and the physical engine. First entry measures a tap in the ready garage until Ride becomes active. Subsequent entries use the mode API. A page load, download and cold browser startup would add time.

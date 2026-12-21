@@ -31,7 +31,26 @@ test('packed grid normals match indexed Three.js, including rectangles and zero-
   }
 });
 
-test('nearest segment pruning preserves each cell’s original winner through bends, endpoints and seams', () => {
+// Original projection from endpoint coordinates, independent of both grid
+// pruning and the segment cache. Keep the first winner for exact ties.
+function originalNearest(p, x, z, list) {
+  let best = Infinity, hit = null;
+  for (const i of list) {
+    const j = (i + 1) % p.N;
+    const ax = p.x[i], az = p.z[i], dx = p.x[j] - ax, dz = p.z[j] - az;
+    const l2 = dx * dx + dz * dz || 1;
+    let t = ((x - ax) * dx + (z - az) * dz) / l2;
+    t = t < 0 ? 0 : t > 1 ? 1 : t;
+    const qx = ax + dx * t - x, qz = az + dz * t - z;
+    const d2 = qx * qx + qz * qz;
+    if (d2 >= best) continue;
+    best = d2;
+    hit = { s: (i + t) * p.step, d: ((x - ax) * -dz + (z - az) * dx) / Math.sqrt(l2), dist: Math.sqrt(d2) };
+  }
+  return hit;
+}
+
+test('cached and pruned segments preserve the original winner through bends, endpoints and seams', () => {
   const points=[[-40,-20],[0,-30],[20,-2],[10,8],[-15,-4],[-28,8],[6,20],[40,20]];
   const rand=mulberry32(901);
   for(const closed of [true,false]){
@@ -53,15 +72,26 @@ test('nearest segment pruning preserves each cell’s original winner through be
       if(!kept)continue;
       for(const [fx,fz] of [[0,0],[1,1],[0,1],[1,0],[.5,.5],[rand(),rand()]]){
         const x=x0+p.cell*fx+(fx===1?-1:1)*1e-8, z=z0+p.cell*fz+(fz===1?-1:1)*1e-8;
-        const actual=p.nearest(x,z);
-        p.grid[k]=list;
-        const expected=p.nearest(x,z);
-        p.grid[k]=kept;
-        assert.deepEqual(actual,expected);
+        assert.deepEqual(p.nearest(x,z),originalNearest(p,x,z,list));
       }
     }
     assert.ok(removed>0);
   }
+});
+
+test('rebuilding an open path refreshes cached lengths even for a collapsed segment', () => {
+  const p = new Path([[0,0],[10,0],[20,0]], {closed:false, step:1});
+  p.buildGrid(8);
+  p.x[1] = p.x[0];
+  p.z[1] = p.z[0];
+  p.buildGrid(8);
+  const out = {};
+  const all = Array.from({length:p.N-1}, (_,i) => i);
+  for (const x of [0, 0.25, 2, 20]) {
+    assert.equal(p.nearest(x, 0.125, out), out);
+    assert.deepEqual(out, originalNearest(p, x, 0.125, all));
+  }
+  assert.equal(p.nearest(1000, 1000, out), null);
 });
 
 test('texture job settles and terminates on cancellation, error and late delivery', async () => {

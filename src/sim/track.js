@@ -215,9 +215,18 @@ export class Path {
     const lists = new Array(this.gw * this.gh);
     const closest = new Float64Array(lists.length).fill(Infinity);
     const segs = this.closed ? this.N : this.N - 1;
+    // The path is fixed between grid builds. Keep the original precision and
+    // divide by length squared at query time so ties at junctions are unchanged.
+    this.segDx = new Float64Array(segs);
+    this.segDz = new Float64Array(segs);
+    this.segL2 = new Float64Array(segs);
     const r = radius + cell * 0.75;
     for (let i = 0; i < segs; i++) {
       const j = this._idx(i + 1);
+      const dx = this.x[j] - this.x[i], dz = this.z[j] - this.z[i];
+      this.segDx[i] = dx;
+      this.segDz[i] = dz;
+      this.segL2[i] = dx * dx + dz * dz || 1;
       const x0 = Math.min(this.x[i], this.x[j]) - r, x1 = Math.max(this.x[i], this.x[j]) + r;
       const z0 = Math.min(this.z[i], this.z[j]) - r, z1 = Math.max(this.z[i], this.z[j]) + r;
       const cx0 = Math.floor((x0 - this.gx0) / cell), cx1 = Math.floor((x1 - this.gx0) / cell);
@@ -258,10 +267,9 @@ export class Path {
     if (!list) return null;
     let best = Infinity, bi = -1, bt = 0, side = 0, length2 = 1;
     for (let k = 0; k < list.length; k++) {
-      const i = list[k], j = i + 1 === this.N ? 0 : i + 1;
+      const i = list[k];
       const ax = this.x[i], az = this.z[i];
-      const dx = this.x[j] - ax, dz = this.z[j] - az;
-      const L2 = dx * dx + dz * dz || 1;
+      const dx = this.segDx[i], dz = this.segDz[i], L2 = this.segL2[i];
       let t = ((x - ax) * dx + (z - az) * dz) / L2;
       t = t < 0 ? 0 : t > 1 ? 1 : t;
       const qx = ax + dx * t - x, qz = az + dz * t - z;
