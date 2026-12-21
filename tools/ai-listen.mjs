@@ -4,6 +4,8 @@
 //   node tools/ai-listen.mjs --idx 21,13                      # listen to two matched operating points (idx_spec.json)
 //   node tools/ai-listen.mjs --idx 21,13 --dry-run            # print the planned calls and cost, send nothing
 //   node tools/ai-listen.mjs --select-model                   # known-answer controls on 3 models, pick by J per $
+//   node tools/ai-listen.mjs --detect --control-src 05 --dry-run  # identify which copy has an added defect
+//   node tools/ai-listen.mjs --identify --idx 04,05 --repeats 1 --dry-run  # choose the actual recording in each order
 //   node tools/ai-listen.mjs --idx 21,13 --spectrogram        # side-by-side spectrogram PNGs only (no API calls)
 //   node tools/ai-listen.mjs --list                           # list the matched operating points
 //
@@ -102,6 +104,9 @@ function parseArgs(argv) {
       case '--list': a.list = true; break;
       case '--partial': a.partial = true; break;
       case '--no-schema': a.noSchema = true; break;
+      case '--detect': a.detect = true; break;
+      case '--identify': a.identify = true; break;
+      case '--retry-from': a.retryFrom = v(); break;
       case '--select-model': a.selectModel = (argv[i + 1] && !argv[i + 1].startsWith('--')) ? argv[++i].split(',') : SELECT_MODELS; break;
       case '-h': case '--help': console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).slice(0, 32).join('\n')); process.exit(0);
       default: die(`unknown option ${k} (see research/sounds/AI-LISTENER.md §usage)`);
@@ -109,6 +114,18 @@ function parseArgs(argv) {
   }
   if (!(a.budget > 0)) die('--budget must be > 0');
   if (!(a.clip >= 2)) die('--clip must be 2..8 s');
+  if (a.retryFrom && (!a.identify || !/^[\w-]+$/.test(a.retryFrom) || a.retryFrom === a.run))
+    die('--retry-from needs --identify and a different source run name');
+  if (a.identify) {
+    if (a.layout !== 'concat' || !(a.idx || a.pairs) || a.detect || a.controls || a.selectModel || a.spectrogram || a.pool || a.reanalyse)
+      die('--identify requires --idx or --pairs and uses only real vs simulated pairs in concat layout');
+    a.controls = 'none';
+  }
+  if (a.detect) {
+    if (a.layout !== 'concat' || a.idx || a.pairs || a.controls || a.spectrogram || a.pool || a.reanalyse)
+      die('--detect uses only the built-in self, clicks and resonance controls in a concatenated file');
+    a.controls = 'self,clicks,resonance';
+  }
   return a;
 }
 function die(msg, code = 2) { console.error('ai-listen: ' + msg); process.exit(code); }
@@ -166,14 +183,17 @@ function matchSet(clips, target) {
   const g = pk > lim ? 20 * Math.log10(lim / pk) : 0;
   return { clips: n.map((c) => fades(g ? gainDb(c, g) : c)), lufs: r2(target + g) };
 }
-function writeWav16(file, x) {
+function encodeWav16(x) {
   const N = x.length, b = Buffer.alloc(44 + N * 2);
   b.write('RIFF', 0); b.writeUInt32LE(36 + N * 2, 4); b.write('WAVE', 8); b.write('fmt ', 12); b.writeUInt32LE(16, 16);
   b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(SR, 24); b.writeUInt32LE(SR * 2, 28); b.writeUInt16LE(2, 32); b.writeUInt16LE(16, 34);
   b.write('data', 36); b.writeUInt32LE(N * 2, 40);
   for (let i = 0; i < N; i++) b.writeInt16LE(Math.max(-32768, Math.min(32767, Math.round(x[i] * 32767))), 44 + i * 2);
+  return b;
+}
+function writeWav16(file, x) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, b);
+  fs.writeFileSync(file, encodeWav16(x));
 }
 function mulberry32(a) { return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 // RBJ biquads.
@@ -392,16 +412,51 @@ const SCHEMA_SINGLE = {
     tells: { type: 'array', items: { type: 'object', additionalProperties: false, required: ['t_s', 'kind', 'note'],
       properties: { t_s: { type: 'number' }, kind: { type: 'string', enum: TELL_KINDS }, note: { type: 'string' } } } } },
 };
+const IDENTIFY_PROMPT = `You will hear two short clips of the same kind of motorcycle at similar engine speeds. Exactly one is a real microphone recording and one is a computer simulation. Choose the real recording, A or B, even if unsure. Focus on the engine and exhaust, ignoring the separator beeps and any speech, wind or background sounds. Return only JSON with "recording" ("A" or "B") and "cue" (one short observation about the engine, or "guess" if unsure).`;
+const IDENTIFY_SCHEMA = {
+  type: 'object', additionalProperties: false, required: ['recording', 'cue'],
+  properties: { recording: { type: 'string', enum: ['A', 'B'] }, cue: { type: 'string' } },
+};
+function parseIdentification(text) {
+  try {
+    const obj = JSON.parse(String(text).trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, ''));
+    if (!['A', 'B'].includes(obj.recording) || typeof obj.cue !== 'string') return null;
+    return { recording: obj.recording, which_more_real: obj.recording, cue: obj.cue.slice(0, 250), tells: [] };
+  } catch { return null; }
+}
+const DIFFERENCES = ['unchanged', 'A_clicks', 'B_clicks', 'A_ringing', 'B_ringing'];
+const DETECT_SCHEMA = {
+  type: 'object', additionalProperties: false, required: ['difference'],
+  properties: { difference: { type: 'string', enum: DIFFERENCES } },
+};
+const DETECT_PROMPT = `Compare two copies of the same engine sound. They may be identical. Otherwise exactly one copy has either brief sharp clicks or a narrow ringing tone added. Ignore the two beeps in the gap between copies. Listen for differences only, ignoring features common to both copies. Identify the changed copy and the added defect, or answer unchanged if you hear no difference. Return only {"difference":"..."} using one of ${DIFFERENCES.join(', ')}.`;
+function parseDetection(text) {
+  let value;
+  try { value = JSON.parse(String(text).trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '')).difference; }
+  catch { return null; }
+  if (!DIFFERENCES.includes(value)) return null;
+  // The shared scorer represents a vote for the unmodified copy.
+  const [clip, kind] = value.split('_');
+  return { difference: value, which_more_real: !kind ? 'same' : clip === 'A' ? 'B' : 'A',
+    tells: kind ? [{ clip, kind, t_s: null }] : [] };
+}
 const PROMPT_TOKENS_EST = 1300; // measured: 1222 non-audio prompt tokens (prompt + schema + framing) on gemini-4-hydrogen
 
 // ---------------------------------------------------------------- money: prices, ledger, cap
 async function loadPrices() {
-  const cache = path.join(OUT_BASE, 'models-cache.json');
+  // The legacy cache contains only Google prices, even when it is fresh.
+  const cache = path.join(OUT_BASE, 'audio-models-cache.json');
   try {
     const st = fs.existsSync(cache) ? fs.statSync(cache) : null;
     if (!st || Date.now() - st.mtimeMs > 24 * 3600e3) {
       const r = await fetch(MODELS_URL, { signal: AbortSignal.timeout(20000) });
-      if (r.ok) { const j = await r.json(); fs.mkdirSync(OUT_BASE, { recursive: true }); fs.writeFileSync(cache, JSON.stringify(j.data.filter((m) => m.id.startsWith('google/')).map((m) => ({ id: m.id, pricing: m.pricing, input: m.architecture?.input_modalities })))); }
+      if (r.ok) {
+        const j = await r.json();
+        const models = j.data.filter(m => m.architecture?.input_modalities?.includes('audio'))
+          .map(m => ({ id: m.id, pricing: m.pricing, input: m.architecture.input_modalities }));
+        fs.mkdirSync(OUT_BASE, { recursive: true });
+        fs.writeFileSync(cache, JSON.stringify(models));
+      }
     }
     const list = JSON.parse(fs.readFileSync(cache, 'utf8'));
     const P = {};
@@ -411,7 +466,8 @@ async function loadPrices() {
 }
 function priceOf(P, model) {
   const p = P[model] || PRICE_FALLBACK[model];
-  if (!p) die(`no price known for ${model}; refusing (cost could not be bounded)`);
+  if (!p || ![p.prompt, p.completion, p.audio].every(v => Number.isFinite(v) && v >= 0))
+    die(`no valid price known for ${model}; refusing (cost could not be bounded)`);
   if (p.audioIn === false) die(`${model} does not take audio input`);
   return p;
 }
@@ -485,8 +541,7 @@ function concatWav(fa, fb) {
   for (let i = 0; i < a.length; i++) y[i] = a[i] / 32767;
   for (const t0 of [0.3, 0.55]) { const i0 = a.length + Math.round(t0 * SR), n = Math.round(0.08 * SR); for (let i = 0; i < n; i++) y[i0 + i] = 0.1 * Math.sin(2 * Math.PI * 1000 * i / SR) * Math.sin(Math.PI * i / n); }
   for (let i = 0; i < b.length; i++) y[a.length + g + i] = b[i] / 32767;
-  const tmp = path.join(os.tmpdir(), `ai-listen-${process.pid}-${Math.random().toString(36).slice(2)}.wav`);
-  writeWav16(tmp, y); const data = fs.readFileSync(tmp); fs.rmSync(tmp, { force: true });
+  const data = encodeWav16(y);
   return { data, aEnd: r2(a.length / SR), bStart: r2((a.length + g) / SR), bEnd: r2(y.length / SR) };
 }
 async function callModel(model, call, A) {
@@ -498,7 +553,7 @@ async function callModel(model, call, A) {
   } else if (A.layout === 'concat') {
     cat = concatWav(call.fileA, call.fileB);
     content = [
-      { type: 'text', text: promptText('concat') },
+      { type: 'text', text: A.identify ? IDENTIFY_PROMPT : A.detect ? DETECT_PROMPT : promptText('concat') },
       { type: 'input_audio', input_audio: { data: cat.data.toString('base64'), format: 'wav' } },
       { type: 'text', text: `Clip A is 0.00-${cat.aEnd.toFixed(2)} s of the audio file; the beeps are in ${cat.aEnd.toFixed(2)}-${cat.bStart.toFixed(2)} s; Clip B is ${cat.bStart.toFixed(2)}-${cat.bEnd.toFixed(2)} s. Now answer with the JSON object.` },
     ];
@@ -511,7 +566,10 @@ async function callModel(model, call, A) {
     ];
   }
   const body = { model, messages: [{ role: 'user', content }], max_tokens: A.maxTokens, usage: { include: true } };
-  if (!A.noSchema) body.response_format = { type: 'json_schema', json_schema: { name: call.single ? 'single_clip_verdict' : 'ab_listening_verdict', strict: true, schema: call.single ? SCHEMA_SINGLE : SCHEMA } };
+  if (A.identify) body.provider = { data_collection: 'deny' };
+  if (!A.noSchema) body.response_format = { type: 'json_schema', json_schema: {
+    name: A.identify ? 'identify_recording' : A.detect ? 'audio_difference' : call.single ? 'single_clip_verdict' : 'ab_listening_verdict',
+    strict: true, schema: A.identify ? IDENTIFY_SCHEMA : A.detect ? DETECT_SCHEMA : call.single ? SCHEMA_SINGLE : SCHEMA } };
   const t0 = Date.now();
   let res, j, txt;
   try {
@@ -522,13 +580,13 @@ async function callModel(model, call, A) {
   } catch (e) { return { ok: false, error: 'network: ' + String(e.message || e).slice(0, 200), ms: Date.now() - t0, costKnown: false }; }
   const ms = Date.now() - t0;
   const usage = j?.usage || null;
-  const costKnown = usage && Number.isFinite(+usage.cost);
+  const costKnown = usage?.cost != null && Number.isFinite(+usage.cost);
   if (!res.ok || !j || j.error) {
     return { ok: false, http: res.status, error: String(j?.error?.message || txt || '').slice(0, 300), usage, ms, costKnown: costKnown || res.status < 500 };
   }
   const ch = j.choices?.[0] || {};
   const text = typeof ch.message?.content === 'string' ? ch.message.content : (ch.message?.content || []).map((c) => c.text || '').join('');
-  const answer = parseAnswer(text, !!call.single);
+  const answer = A.identify ? parseIdentification(text) : A.detect ? parseDetection(text) : parseAnswer(text, !!call.single);
   if (answer && cat) for (const tl of answer.tells) { // file time -> clip + clip-relative time; the time wins over the label when unambiguous
     if (tl.t_s == null) continue;
     if (tl.t_s >= cat.bStart - 0.05) { tl.clip = 'B'; tl.t_s = r2(Math.max(0, tl.t_s - cat.bStart)); }
@@ -579,25 +637,37 @@ async function execute(calls, model, A, runName, runDir, P) {
   let ledger = readLedger();
   const results = [];
   let runSpent = 0, reserved = 0, stopped = null, next = 0, done = 0, seq = 0;
+  const starts = [];
   fs.mkdirSync(path.join(runDir, 'calls'), { recursive: true });
   const worker = async () => {
     while (next < calls.length && !stopped) {
-      const c = calls[next++];
+      const c = calls[next];
       const { ub } = callBounds(P, model, c.durS * (c.single ? 1 : 2) + (A.layout === 'concat' ? GAP_S : 0), A.maxTokens, ledger);
+      // Some new accounts allow just 20 starts per model per minute.
+      // Recheck the queue after any wait, before claiming the next call.
+      if (A.identify && starts.length >= 20) {
+        const delay = starts[0] + 61000 - Date.now();
+        if (delay > 0) { await new Promise(resolve => setTimeout(resolve, delay)); continue; }
+        starts.shift();
+      }
       ledger = readLedger();
-      // If only the in-flight reservations block this call, wait for them to settle (actual costs are far below worst case).
-      while (reserved > 0 && (runSpent + reserved + ub > A.budget || readLedger().total + reserved + ub > cap)) await new Promise((r) => setTimeout(r, 300));
-      ledger = readLedger();
+      // Pending reservations are already in the global ledger.
+      if (next > done && (runSpent + reserved + ub > A.budget || ledger.total + ub > cap)) {
+        await new Promise(resolve => setTimeout(resolve, 300));
+        continue;
+      }
       if (runSpent + reserved + ub > A.budget) { stopped = `run budget ${usd(A.budget)} would be exceeded (spent ${usd(runSpent)} + in flight ${usd(reserved)} + worst case ${usd(ub)})`; break; }
-      if (ledger.total + reserved + ub > cap) { stopped = `global cap ${usd(cap)} (${rel(CAP_FILE).startsWith('..') ? CAP_FILE : rel(CAP_FILE)}) would be exceeded (ledger ${usd(ledger.total)} + worst case ${usd(ub)})`; break; }
+      if (ledger.total + ub > cap) { stopped = `global cap ${usd(cap)} (${rel(CAP_FILE).startsWith('..') ? CAP_FILE : rel(CAP_FILE)}) would be exceeded (ledger ${usd(ledger.total)} + worst case ${usd(ub)})`; break; }
+      next++;
       const callId = `${runName}/${c.itemId}/r${c.rep}${c.order}/${model}#${Date.now().toString(36)}${(seq++).toString(36)}`;
       reserved += ub;
-      ledgerAppend({ ts: new Date().toISOString(), run: runName, callId, model, status: 'pending', cost: r4(ub), costSource: 'reserved-upper-bound' });
+      ledgerAppend({ ts: new Date().toISOString(), run: runName, callId, model, status: 'pending', cost: ub, costSource: 'reserved-upper-bound' });
+      if (A.identify) starts.push(Date.now());
       const r = await callModel(model, c, A);
       reserved -= ub;
       const cost = r.costKnown ? +(r.usage?.cost || 0) : ub; // unknown cost (network error mid-call) stays at worst case
       runSpent += cost;
-      ledgerAppend({ ts: new Date().toISOString(), run: runName, callId, model, status: r.ok ? 'done' : 'error', cost: r4(cost), costSource: r.costKnown ? 'usage' : 'upper-bound',
+      ledgerAppend({ ts: new Date().toISOString(), run: runName, callId, model, status: r.ok ? 'done' : 'error', cost, costSource: r.costKnown ? 'usage' : 'upper-bound',
         promptTokens: r.usage?.prompt_tokens, completionTokens: r.usage?.completion_tokens, reasoningTokens: r.usage?.completion_tokens_details?.reasoning_tokens,
         genId: r.id, http: r.http, ms: r.ms });
       const tr = { ...c, model, callId, ok: r.ok && !!r.answer, cost: r4(cost), ms: r.ms, finish: r.finish, error: r.error || (r.ok && !r.answer ? 'unparseable or empty answer' : undefined), answer: r.answer, raw: r.text, usage: r.usage, modelServed: r.modelServed, provider: r.provider };
@@ -606,7 +676,9 @@ async function execute(calls, model, A, runName, runDir, P) {
       results.push(tr);
       done++;
       const a = tr.answer;
-      console.log(`  [${done}/${calls.length}] ${c.itemId} r${c.rep} ${c.order} (${c.single ? c.role : 'A=' + c.roleA}) -> ${a ? `${a.which_more_real ?? 'realism ' + a.realism} c${a.confidence}${c.single ? '' : ` rA${a.realism_A} rB${a.realism_B}`} tells ${a.tells.map((t) => `${t.clip}:${t.kind}@${t.t_s}`).join(' ') || '-'}` : 'ERR ' + (tr.error || '').slice(0, 120)}  ${usd(cost)} ${(r.ms / 1000).toFixed(1)}s`);
+      const label = !a ? 'ERR ' + (tr.error || '').slice(0, 120)
+        : a.recording ?? a.difference ?? `${a.which_more_real ?? 'realism ' + a.realism} c${a.confidence}${c.single ? '' : ` rA${a.realism_A} rB${a.realism_B}`} tells ${a.tells.map(t => `${t.clip}:${t.kind}@${t.t_s}`).join(' ') || '-'}`;
+      console.log(`  [${done}/${calls.length}] ${c.itemId} r${c.rep} ${c.order} (${c.single ? c.role : 'A=' + c.roleA}) -> ${label}  ${usd(cost)} ${(r.ms / 1000).toFixed(1)}s`);
       if (!r.ok && r.http === 401) { stopped = 'HTTP 401 (key rejected)'; break; }
       if (!r.ok && r.http === 402) { stopped = 'HTTP 402 (insufficient credit)'; break; }
     }
@@ -675,7 +747,13 @@ function analyse(items, results, layout = 'separate') {
       if (pSame != null && pSame >= 0.5) verdict = 'same';
       else if (lead && cons / np >= 0.5) verdict = lead;
     }
-    perItem[it.id] = { id: it.id, kind: it.kind, control: it.control, roles: it.roles, trials: T.length, valid: V.length,
+    const identification = V.some(t => t.answer.recording) ? {
+      correct: V.filter(t => pickRole(t) === 'real').length,
+      both: reps.filter(r => ['AB','BA'].every(order => V.some(t =>
+        t.rep === r && t.order === order && pickRole(t) === 'real'))).length,
+      complete: np, slotLocked: lock,
+    } : undefined;
+    perItem[it.id] = { id: it.id, kind: it.kind, control: it.control, roles: it.roles, trials: T.length, valid: V.length, identification,
       cost: r4(T.reduce((s, t) => s + (t.cost || 0), 0)), pref: { [x]: pX == null ? null : r2(pX), [y]: pY == null ? null : r2(pY), same: pSame == null ? null : r2(pSame) },
       orderConsistency: np ? r2(cons / np) : null, slotLocked: np ? r2(lock / np) : null, meanConfidence: conf, realism, realismRaw, verdict, tells };
   }
@@ -707,7 +785,7 @@ function analyse(items, results, layout = 'separate') {
       const wrongClip = V.filter((t) => t.answer.tells.some((tl) => roleOf(t, tl.clip) !== 'mod' && kinds.includes(tl.kind))).length;
       row.tellKinds = kinds; row.tellHits = tellHit; row.tellRate = V.length ? r2(tellHit / V.length) : null; row.tellOnWrongClip = wrongClip;
       const tp = paired((t) => t.answer.tells.some((tl) => roleOf(t, tl.clip) === 'mod' && kinds.includes(tl.kind))); row.tellPaired = tp == null ? null : r2(tp);
-      if (base === 'clicks') {
+      if (base === 'clicks' && V.some(t => !t.answer.difference)) {
         const times = it.info.clickTimes; let th = 0;
         const perClick = times.map(() => 0);
         for (const t of V) {
@@ -764,17 +842,31 @@ function mdReport(rep) {
   L.push(`- Cost this run: **${usd(rep.cost.run)}** (budget ${usd(rep.cost.budget)}). Ledger total ${usd(rep.cost.ledgerTotal)} of the global cap ${usd(rep.cost.cap)}.`);
   L.push(`- Layout: ${rep.settings.layout}${rep.settings.ctlStrength && rep.settings.ctlStrength !== 1 ? `, control strength x${rep.settings.ctlStrength}` : ''}.`);
   L.push(`- Clips: mono, high-pass ${rep.settings.hp} Hz, 16 kHz, loudness-matched to ${rep.settings.lufs} LUFS (EBU R128 integrated; common peak guard -1 dBFS), 20 ms fades, <= ${rep.settings.clip} s. Repeats ${rep.settings.repeats} (controls ${rep.settings.controlRepeats}) x both orders.`);
+  if (rep.settings.identify) {
+    const rows = Object.values(A.perItem).filter(a => a.identification);
+    const sum = key => rows.reduce((n,a) => n + a.identification[key], 0);
+    L.push('', 'The model chose A or B as the recording. Every pair was presented in both orders. A fixed slot preference scores 50% on complete pairs.',
+      '', `Correct on ${sum('correct')}/${A.position.trials} valid calls. Both orders correct on ${sum('both')}/${sum('complete')} complete pairs. Same slot picked on ${sum('slotLocked')} pairs.`,
+      '', '| Pair | Real / sim RPM | Correct / valid | Both orders / complete | Same slot |',
+      '|---|---|---|---|---|');
+    for (const it of rep.items) {
+      const a = A.perItem[it.id], r = a.identification;
+      L.push(`| ${it.id} | ${it.meta?.rpmReal ?? '-'} / ${it.meta?.rpmModel ?? '-'} | ${r?.correct ?? 0}/${a.valid} | ${r?.both ?? 0}/${r?.complete ?? 0} | ${r?.slotLocked ?? 0} |`);
+    }
+    return L.join('\n') + '\n';
+  }
   L.push(`- Position bias: picks A ${A.position.pickA} / B ${A.position.pickB} / same ${A.position.pickSame} of ${A.position.trials} (slot-bias index ${A.position.slotBiasIndex}, +1 = always A). Realism slot offset A-B ${A.position.realismSlotOffset} (from ${A.position.offsetFrom}); realism below is corrected by it; preferences are order-balanced.`);
   L.push(`- Control accuracy (paired verdicts + expected tells, pitch excluded): **${A.accuracy ?? 'n/a'}**. Discrimination: ${A.discrimination ? `sensitivity ${A.discrimination.sensitivity}, specificity ${A.discrimination.specificity}, **J ${A.discrimination.J}** (1 = perfect; 0 = constant "same"; -1 = locked on one slot; about -0.8 = random)` : 'n/a (needs null and defect controls)'}.`, '');
   const Jv = A.discrimination?.J;
-  if (Jv == null || Jv < 0.3) L.push(`> **Warning: the listener failed this run's known-answer controls (J ${Jv ?? 'n/a'}).** It ${A.controls.self && !A.controls.self.verdictHits ? 'never answered "same" for two identical clips' : 'did not pass the null controls'}${A.controls.clicks && !A.controls.clicks.tellHits ? ', did not hear the injected clicks' : ''}. Pair verdicts and tells below are unverified hints: check them against the spectrograms (\`--spectrogram\`) and our own metrics before acting.`, '');
+  if (Jv == null || Jv < 0.3) L.push(`> **Insufficient evidence for reliable detection (J ${Jv ?? 'n/a'}).** Check the results against the spectrograms and audio measurements.`, '');
+  if (rep.settings.detect) L.push('The task asks which copy changed and how. A vote goes to the unmodified copy. No timestamps or realism scores were requested.', '');
   L.push('How to read: a verdict is a hint, not a measurement. Act on a tell only if its kind is "reliable" below, it is a consensus tell (reported in at least half of the trials), and our own click score / spectrogram agree (AI-LISTENER.md §6.3).', '');
   if (Object.keys(A.controls).length) {
     L.push('## Known-answer controls', '', 'Hit rates are per trial and, in brackets, paired (both orders of a repeat must hit; a slot-locked listener scores 0 paired). Accuracy uses the paired rates.', '',
       '| control | trials | expected | picks | verdict hit (paired) | expected tell | tell hit (paired) | notes |', '|---|---|---|---|---|---|---|---|');
     for (const r of Object.values(A.controls)) {
       const notes = [];
-      if (r.clickTimeRate != null) notes.push(`click times within 0.6 s: ${r.clickTimeRate} (per size ${Object.entries(r.perClickSizeHits).map(([k, v]) => `${k}: ${v}`).join(', ')})`);
+      if (!rep.settings.detect && r.clickTimeRate != null) notes.push(`click times within 0.6 s: ${r.clickTimeRate} (per size ${Object.entries(r.perClickSizeHits).map(([k, v]) => `${k}: ${v}`).join(', ')})`);
       if (r.tellOnWrongClip) notes.push(`expected tell on the wrong clip in ${r.tellOnWrongClip}`);
       if (r.info.note) notes.push(r.info.note);
       if (NULL_CONTROLS.includes(r.control)) notes.push(`${r.tellsReported} tells reported (false alarms)`);
@@ -844,6 +936,8 @@ function poolRuns(dirs, runName, inPlace = false) {
     for (const f of fs.readdirSync(dir).filter((f) => /^report.*\.json$/.test(f))) {
       const r = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
       const e = byModel.get(r.model) || { model: r.model, items: r.items, settings: [], layout: r.settings.layout || 'separate', raw: [], planned: 0, cost: 0, runs: [] };
+      if (e.settings.length && ['detect','identify'].some(k => !!r.settings[k] !== !!e.settings[0][k]))
+        die('cannot pool different listening tasks for the same model');
       e.settings.push({ run: r.run, ...r.settings }); e.planned += r.calls.planned; e.cost += r.cost.run; e.runs.push(r.run);
       byModel.set(r.model, e);
     }
@@ -933,9 +1027,17 @@ async function main() {
   const ctlRep = A.controlRepeats ?? (sel === 'select' ? 1 : A.repeats);
   const ledger0 = readLedger(), cap = readCap();
   const plan = models.map((m) => {
-    const calls = planCalls(items, A.repeats, ctlRep, A.layout).slice(0, A.maxCalls);
+    let calls = planCalls(items, A.repeats, ctlRep, A.layout);
+    if (A.retryFrom) {
+      const prev = JSON.parse(fs.readFileSync(path.join(OUT_BASE, A.retryFrom, 'report.json'), 'utf8'));
+      if (!prev.settings.identify || prev.model !== m) die('retry source must be an identification run for the same model');
+      const failed = new Set(prev.calls.errors.map(e => e.callId.split('/').slice(1, 3).join('/')));
+      calls = calls.filter(c => failed.has(`${c.itemId}/r${c.rep}${c.order}`));
+      if (!calls.length) die('no failed orders match this selection');
+    }
+    calls = calls.slice(0, A.maxCalls);
     let est = 0, ub = 0;
-    for (const c of calls) { const b = callBounds(P, m, c.durS * (c.single ? 1 : 2), A.maxTokens, ledger0); est += b.est; ub += b.ub; }
+    for (const c of calls) { const b = callBounds(P, m, c.durS * (c.single ? 1 : 2) + (A.layout === 'concat' ? GAP_S : 0), A.maxTokens, ledger0); est += b.est; ub += b.ub; }
     return { model: m, calls, est, ub };
   });
   const estAll = plan.reduce((s, p) => s + p.est, 0), ubAll = plan.reduce((s, p) => s + p.ub, 0);
@@ -957,15 +1059,16 @@ async function main() {
     const an = analyse(items, ex.results, A.layout);
     const okN = ex.raw.filter((t) => t.ok).length;
     const rep = { run: runName, date: new Date().toISOString(), model: p.model, mode: sel,
-      settings: { layout: A.layout, ctlStrength: A.ctlStrength, hp: A.hp, lufs: A.lufs, clip: A.clip, repeats: A.repeats, controlRepeats: ctlRep, maxTokens: A.maxTokens, schema: !A.noSchema },
+      settings: { layout: A.layout, detect: !!A.detect, identify: !!A.identify, ctlStrength: A.ctlStrength, hp: A.hp, lufs: A.lufs, clip: A.clip, repeats: A.repeats, controlRepeats: ctlRep, maxTokens: A.maxTokens, schema: !A.noSchema },
       calls: { planned: p.calls.length, sent: ex.raw.length, done: okN, errors: ex.results.filter((t) => !t.ok).map((t) => ({ callId: t.callId, error: t.error, finish: t.finish })) },
       stopped: ex.stopped, cost: { run: r4(ex.runSpent), perCall: ex.raw.length ? r4(ex.runSpent / ex.raw.length) : null, budget: A.budget, ledgerTotal: r4(readLedger().total), cap: ex.cap },
       items: items.map((i) => ({ kind: i.kind, id: i.id, control: i.control, roles: i.roles, durS: i.durS, lufs: i.lufs, meta: i.meta, info: i.info, src: i.src, files: Object.fromEntries(Object.entries(i.files).map(([k, v]) => [k, rel(v)])) })),
-      analysis: an, prompt: promptText(A.layout) };
+      analysis: an, prompt: A.identify ? IDENTIFY_PROMPT : A.detect ? DETECT_PROMPT : promptText(A.layout) };
     const suffix = sel === 'select' ? `_${p.model.replace(/[^\w.-]/g, '_')}` : '';
     fs.writeFileSync(path.join(runDir, `report${suffix}.json`), JSON.stringify(rep, null, 1));
     fs.writeFileSync(path.join(runDir, `report${suffix}.md`), mdReport(rep));
-    console.log(`-> ${rel(path.join(runDir, `report${suffix}.md`))}: accuracy ${an.accuracy}, cost ${usd(ex.runSpent)}${ex.stopped ? `, STOPPED: ${ex.stopped}` : ''}`);
+    const outcome = A.identify ? `${ex.raw.filter(t => t.ok && pickRole(t) === 'real').length}/${okN} correct` : `accuracy ${an.accuracy}`;
+    console.log(`-> ${rel(path.join(runDir, `report${suffix}.md`))}: ${outcome}, cost ${usd(ex.runSpent)}${ex.stopped ? `, STOPPED: ${ex.stopped}` : ''}`);
     reports.push(rep);
     if (ex.stopped) break;
   }

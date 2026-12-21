@@ -8,7 +8,7 @@ import { applyTwoStrokeKit } from './kits-2t.js';
 // intake networks are built (a kit cylinder changes the bore / ports; a restricted version adds restrictors). Absent → stock.
 export function compileConfig(bikeId, specs, { exhaust, intake, knobs, listener, kit } = {}) {
   const engine = kit ? applyTwoStrokeKit(engineFor(bikeId, specs), kit) : engineFor(bikeId, specs);
-  const exId = exhaust || `${engine.id}-stock`;
+  const exId = exhaust || specs?.sound?.stockExhaustId || `${engine.id}-stock`;
   const ex = buildExhaust(engine, exId, knobs || {});
   const ins = intakeOptions(engine.id);
   const inId = intake && ins.some((i) => i.id === intake) ? intake : ins[0] && ins[0].id;

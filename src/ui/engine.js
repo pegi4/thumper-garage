@@ -1,18 +1,20 @@
 // Engine control for Garage / Exploded modes: start/stop, throttle, blip, slow-motion,
-// manual crank, tachometer & 4-stroke cycle indicator, and the Sound section (exhaust / intake /
+// manual crank, tachometer & cycle indicator, and the Sound section (exhaust / intake /
 // listener / A-B / live view — src/ui/sound-panel.js). Drives model.pose() each frame.
 // Uses EngineSim (src/sim/engine-sim.js) when available; otherwise FallbackEngine.
 // Crank sync: while the physical engine sound runs, the displayed crank angle (crank, piston, rod,
 // cams, valves) is locked to the crank angle being HEARD (SoundHub.crankAngle → audio clock); in slow
 // motion, with the classic synth or muted, it integrates the EngineSim rpm as before.
-// Rolling road ("In gear", src/ui/dyno.js): gear selector N/1–5 (↑ ↓ N), clutch (hold Z / button / slider),
+// Rolling road ("In gear", src/ui/dyno.js): gear selector N/1–N (↑ ↓ N), clutch (hold Z / button / slider),
 // rider load and drum brake. The bike's rear wheel sits on a chassis-dyno drum: road load + bike/rider inertia
 // go into EngineSim.step through the clutch, the wheels (and chain/sprockets) spin at road speed, the speedo
 // shows km/h, the shift clunk plays on every shift and the engaged gear pair glows in x-ray. Default: neutral.
 import { h, icon, fmtNum } from './dom.js';
+import { createClipRecorder } from '../audio/clip.js';
 import { SoundPanel } from './sound-panel.js';
 import { RollingRoad, DYNO_LOADS, gearLabel, ordinal } from './dyno.js';
 import { GearHighlight } from './dyno-highlight.js';
+import { engineDef } from '../audio/physical/bikes.js';
 import './dyno.css';
 
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -25,6 +27,8 @@ export class FallbackEngine {
     this.idle = e.idle_rpm || 1300;
     this.redline = e.redline_rpm || 7000;
     this.limiter = e.limiter_rpm || this.redline + 300;
+    this.sparkCut = e.spark_cut !== false;
+    this.cycleAngle = e.cycle === 2 ? Math.PI * 2 : Math.PI * 4;
     this.curve = Array.isArray(e.torque_curve) && e.torque_curve.length > 1 ? e.torque_curve : null;
     this.peakTq = e.torque_nm || 50;
     this.running = false; this.starting = false;
@@ -59,13 +63,13 @@ export class FallbackEngine {
       const target = this.idle + Math.pow(throttle, 1.15) * (this.limiter + 200 - this.idle);
       const k = target > this.rpm ? 3.2 + 4 * throttle : 1.8;
       this.rpm += (target - this.rpm) * (1 - Math.exp(-k * dt));
-      if (this.rpm > this.limiter) { this.rpm = this.limiter - 250; this._cut = 0.05; }
+      if (this.sparkCut && this.rpm > this.limiter) { this.rpm = this.limiter - 250; this._cut = 0.05; }
     } else {
       this.rpm = Math.max(0, this.rpm - dt * (this.rpm * 2.5 + 200));
     }
     const prev = this.crankAngle;
     this.crankAngle += (this.rpm / 60) * Math.PI * 2 * dt;
-    if (Math.floor(prev / (4 * Math.PI)) !== Math.floor(this.crankAngle / (4 * Math.PI))) fired = this.running;
+    if (Math.floor(prev / this.cycleAngle) !== Math.floor(this.crankAngle / this.cycleAngle)) fired = this.running;
     return { rpm: this.rpm, torque: this.running ? this.torqueAt(this.rpm, throttle) : 0, fired };
   }
 }
@@ -74,6 +78,7 @@ const SLOWMO = [[1, '1×'], [0.25, '¼'], [0.1, '1/10'], [0.02, '1/50']];
 // stroke order from the gas-exchange TDC (BikeModel crankAngle 0 — the valve timing in engineParams
 // opens the intake at −10° and closes the exhaust at 730°, i.e. 0° is the overlap TDC)
 const PHASES = [['INT', 'Intake'], ['CMP', 'Compression'], ['PWR', 'Power'], ['EXH', 'Exhaust']];
+const PHASES_2T = [['PWR', 'Power'], ['EX', 'Exhaust open'], ['TR', 'Transfer open'], ['CMP', 'Compression']];
 
 export class EngineController {
   /**
@@ -129,8 +134,9 @@ export class EngineController {
 
   /** BikeModel.engineParams → which crank degree starts the intake stroke (for the cycle indicator). */
   setEngineParams(ep) {
-    const ivo = Number.isFinite(ep?.ivo) ? ep.ivo : -10;
-    this._phase0 = (Math.round((((ivo % 720) + 720) % 720) / 360) * 360) % 720;
+    const ivo = Number.isFinite(ep?.ivo) ? ep.ivo : this._twoStroke ? 0 : -10;
+    const cyc = this._cycleDeg || 720;
+    this._phase0 = (Math.round((((ivo % cyc) + cyc) % cyc) / (cyc / 2)) * (cyc / 2)) % cyc;
     this._degShown = null;
   }
 
@@ -143,6 +149,16 @@ export class EngineController {
     }
     this.sim = sim || new FallbackEngine(specs);
     this.throttle = 0; this.slider = 0; this.kick = 0;
+    this._sparkCut = specs?.engine?.spark_cut !== false;
+    this._twoStroke = specs?.engine?.cycle === 2;
+    this._cycleDeg = this._twoStroke ? 360 : 720;
+    this._portWindows = null;
+    if (this._twoStroke) {
+      const p = engineDef(specs?.id)?.ports || {};
+      const exDur = p.ex?.dur || 135, trDur = p.tr?.dur || 94;
+      const exOpen = 180 - exDur / 2, trOpen = 180 - trDur / 2;
+      this._portWindows = { exOpen, exClose: 360 - exOpen, trOpen, trClose: 360 - trOpen };
+    }
     this._limiterRpm = specs?.engine?.limiter_rpm || (specs?.engine?.redline_rpm || 7000) + 300;
     this._redline = specs?.engine?.redline_rpm || 7000;
     this._idle = specs?.engine?.idle_rpm || 1300;
@@ -161,6 +177,7 @@ export class EngineController {
   }
 
   // ───────────────────────────── rolling road / gearbox ─────────────────────────────
+  _isAuto() { return this.specs?.transmission?.type === 'auto2' || this.dyno?.p?.auto2 === true; }
   get gear() { return this.dyno?.gear || 0; }
   get speedKmh() { return this.dyno?.kmh || 0; }
 
@@ -177,9 +194,18 @@ export class EngineController {
     this._updatePanel(true);
     return d.gear;
   }
-  shiftUp() { return this._gearReq((d) => d.shiftUp(this._shiftCtx())); }
-  shiftDown() { return this._gearReq((d) => d.shiftDown(this._shiftCtx())); }
-  shiftNeutral() { return this._gearReq((d) => d.neutral(this._shiftCtx())); }
+  shiftUp() {
+    if (this._isAuto()) return this.gear === 0 ? this._gearReq((d) => d.select(1, this._shiftCtx(true))) : this.gear;
+    return this._gearReq((d) => d.shiftUp(this._shiftCtx()));
+  }
+  shiftDown() {
+    if (this._isAuto()) return this.gear > 0 ? this._gearReq((d) => d.select(0, this._shiftCtx(true))) : 0;
+    return this._gearReq((d) => d.shiftDown(this._shiftCtx()));
+  }
+  shiftNeutral() {
+    if (this._isAuto()) return this.gear > 0 ? this._gearReq((d) => d.select(0, this._shiftCtx(true))) : 0;
+    return this._gearReq((d) => d.neutral(this._shiftCtx()));
+  }
   /**
    * Gear button (mouse). A rider clicks into gear from neutral at a standstill with the clutch pulled — a mouse user
    * can't hold the clutch and click at the same time, so the panel pulls it for them (the Clutch slider latches in)
@@ -187,6 +213,7 @@ export class EngineController {
    */
   selectGear(g) {
     const d = this.dyno;
+    if (d && this._isAuto()) return this._gearReq((dd) => dd.select(g ? 1 : 0, this._shiftCtx(true)));
     if (d && g > 0 && d.gear === 0 && d.v < 0.5 && this.sim?.running && this.forcedRpm == null && this.lever < 0.5 && !this.clutchKey && !this.clutchBtn) {
       this.clutchSlider = 1; this.lever = 1; this._clutchLatched = true;
       this._hint(`Clutch pulled in for you. Give it some throttle (hold Space) and let the clutch out: drag the Clutch slider left, or tap Z.`);
@@ -196,8 +223,10 @@ export class EngineController {
 
   _dynoEvents(evs) {
     const s = this.getSound?.();
+    const auto = this._isAuto();
     for (const ev of evs) {
       if (ev.type === 'shift' || ev.type === 'neutral') {
+        if (auto) continue; // automatic gearbox: no shift clunk/sfx
         this.dynoStats[ev.type]++;
         try { if (s?.sfx) { s.sfx(ev.type, ev.strength ?? 1); this.dynoStats.sfx++; } } catch (e) { /* sound must not break shifting */ }
         this.onEvent?.('shift', ev);
@@ -216,9 +245,18 @@ export class EngineController {
   }
 
   // a latched clutch (gear button at a standstill) is handed over to Z / the Pull button: releasing them eases it out
-  setClutchKey(b) { this.clutchKey = !!b; if (b && this._clutchLatched) { this._clutchLatched = false; this.clutchSlider = 0; } }
-  setClutchButton(b) { this.clutchBtn = !!b; if (b && this._clutchLatched) { this._clutchLatched = false; this.clutchSlider = 0; } }
-  setClutchSlider(v) { this.clutchSlider = Math.min(1, Math.max(0, +v || 0)); this._clutchLatched = false; }
+  setClutchKey(b) {
+    if (this._isAuto()) { this.clutchKey = false; this.lever = 0; return; }
+    this.clutchKey = !!b; if (b && this._clutchLatched) { this._clutchLatched = false; this.clutchSlider = 0; }
+  }
+  setClutchButton(b) {
+    if (this._isAuto()) { this.clutchBtn = false; this.lever = 0; return; }
+    this.clutchBtn = !!b; if (b && this._clutchLatched) { this._clutchLatched = false; this.clutchSlider = 0; }
+  }
+  setClutchSlider(v) {
+    if (this._isAuto()) { this.clutchSlider = 0; this.lever = 0; this._clutchLatched = false; return; }
+    this.clutchSlider = Math.min(1, Math.max(0, +v || 0)); this._clutchLatched = false;
+  }
   setBrake(b) { this.brakeBtn = !!b; }
   setDynoLoad(id) {
     if (!this.dyno) return;
@@ -229,6 +267,10 @@ export class EngineController {
 
   /** Clutch lever follows key / button / slider like a hand would: quick pull, slow through the friction zone. */
   _updateLever(dt) {
+    if (this._isAuto()) {
+      this.lever = 0; this.clutchKey = false; this.clutchBtn = false; this.clutchSlider = 0; this._clutchLatched = false;
+      return 0;
+    }
     const held = this.clutchKey || this.clutchBtn;
     const target = held ? 1 : this.clutchSlider;
     let l = this.lever;
@@ -244,6 +286,7 @@ export class EngineController {
   }
 
   _stallHint() {
+    if (this._isAuto()) return null;
     const d = this.dyno, c = this._stallCtx;
     if (!d || !c || c.gear === 0) return null;
     const g = c.gear;
@@ -262,8 +305,9 @@ export class EngineController {
     this.forcedRpm = null;
     if (!this.sim || this.sim.running || this.sim.starting) return;
     // starter interlock: in gear the clutch must be pulled (or the drum is turning the engine: bump start)
+    // the automatic is disengaged at a standstill, so it can be started in Drive
     const d = this.dyno;
-    if (d && d.gear > 0 && this.lever < 0.5 && !this.clutchKey && !this.clutchBtn && d.v < 1.5) {
+    if (d && !this._isAuto() && d.gear > 0 && this.lever < 0.5 && !this.clutchKey && !this.clutchBtn && d.v < 1.5) {
       const now = performance.now();
       if (!(now - (this._interlockT || 0) < 1500)) this._hint(`In ${ordinal(d.gear)} — hold the clutch (Z) or select neutral (N) to start.`);
       this._interlockT = now;
@@ -373,8 +417,8 @@ export class EngineController {
     if (s && !this.paused) {
       try {
         const load = typeof this.sim?.load === 'number' ? this.sim.load : this.throttle * 0.3;
-        const limiter = typeof this.sim?.limiter === 'boolean' ? this.sim.limiter : rpm >= this._limiterRpm - 60;
-        const st = { rpm, throttle: this.throttle, load, gear, clutch: d ? d.engagement : 1, speed: v, running, limiter };
+        const limiter = this._sparkCut && (typeof this.sim?.limiter === 'boolean' ? this.sim.limiter : rpm >= this._limiterRpm - 60);
+        const st = { rpm, throttle: this.throttle, load, gear, clutch: d ? d.engagement : 1, speed: v, running, limiter, limiterDuty: this.forcedRpm == null ? this.sim?.limiterDuty : undefined };
         // tyre on the steel drum; the bike stands still in the room — no air past the listener, no wind
         if (d && v > 0.05) { st.surface = 'asphalt'; st.airSpeed = 0; }
         if (d && d._cutT > 0) st.throttleEff = d.thrEff; // shift cut: what the cylinder gets
@@ -400,9 +444,11 @@ export class EngineController {
     } catch (e) { /* cosmetic */ }
     this._updatePanel();
     try { this.soundPanel.update(); } catch (e) { /* live view must not break the frame */ }
+    const auto = this._isAuto();
     return {
       crankAngle: this.displayCrank, rpm, throttle: this.throttle, kick: this.kick,
-      gear, clutch: this.lever, rearWheelAngle: this.wheelR, frontWheelAngle: this.wheelF, speed: v,
+      shiftPedal: this.forcedRpm == null ? d?.shiftPedal ?? 0 : 0,
+      gear, clutch: auto && d ? 1 - d.engagement : this.lever, rearWheelAngle: this.wheelR, frontWheelAngle: this.wheelF, speed: v,
     };
   }
 
@@ -426,10 +472,10 @@ export class EngineController {
     this.blipBtn = h('button.btn.blip-btn', { onpointerdown: (e) => { e.preventDefault(); this.blip(); }, title: 'Blip the throttle (or hold Space)', html: `${icon('bolt')}<span>Blip</span>` });
     this.thrSlider = h('input.thr-slider', { type: 'range', min: 0, max: 1, step: 0.01, value: 0, oninput: (e) => { this.slider = +e.target.value; if (this.slider > 0.02 && !this.sim?.running && !this.sim?.starting) this.start(); } });
     this.slowBtns = SLOWMO.map(([v, l]) => h('button.seg', { onclick: () => this.setTimeScale(v), dataset: { v } }, l));
-    this.phaseEls = PHASES.map(([s, l]) => h('span.ph', { title: l }, s));
+    this.phaseEls = (this._twoStroke ? PHASES_2T : PHASES).map(([s, l]) => h('span.ph', { title: l }, s));
     this.crankEl = h('span.crank-deg', '0°');
     this.crankSlider = h('input.crank-slider', {
-      type: 'range', min: 0, max: 720, step: 1, value: 0, title: 'Turn the crank by hand (engine off)',
+      type: 'range', min: 0, max: this._cycleDeg, step: 1, value: 0, title: 'Turn the crank by hand (engine off)',
       oninput: (e) => { if (!this.running) this.setManualCrankDeg(+e.target.value); },
     });
     root.append(
@@ -441,9 +487,17 @@ export class EngineController {
       h('div.eng-row', h('span.lab', 'Speed'), h('div.segs', this.slowBtns), h('kbd', ', .')),
       h('div.eng-row.phase-row', h('span.lab', 'Cycle'), h('div.phases', this.phaseEls), this.crankEl),
       h('label.eng-row.crank-row', h('span.lab', 'Crank'), this.crankSlider),
-      h('div.eng-note', kickOnly ? 'Kick-start only — like the real thing.' : both ? 'Electric start, kick-start backup.' : 'Electric start.'),
+      h('div.eng-note', [
+        kickOnly ? 'Kick-start only — like the real thing.' : both ? 'Electric start, kick-start backup.' : 'Electric start.',
+        this._sparkCut ? null : `Estimated shift guide (${fmtNum(this._limiterRpm)} rpm) — magneto ignition, no rev limiter.`,
+      ].filter(Boolean).join(' ')),
     );
     this.soundPanel.mount(root);
+    if (!this.soundPanel.shot) {
+      this.clips?.stop();
+      this.clips ??= createClipRecorder(this.unlockSound);
+      this.soundPanel.el.append(this.clips.el);
+    }
     this._lastTach = -1;
     this._lastSpeedo = -1; this._gearShown = this._kmhShown = this._dynoSt = this._leverShown = null;
     this._st = this._rpmShown = this._thrShown = this._degShown = null;
@@ -455,13 +509,16 @@ export class EngineController {
   _buildDyno() {
     const d = this.dyno;
     if (!d) { this.gearBtns = null; return null; }
+    const auto = this._isAuto();
     const n = d.maxGear;
-    // the real shift pattern, left to right: 1 · N · 2 · 3 · 4 · 5
-    const order = [1, 0, ...Array.from({ length: n - 1 }, (_, i) => i + 2)];
+    // manual: the real shift pattern left to right 1 · N · 2 · 3 · 4 · 5; automatic: selectable N / D only
+    const order = auto ? [0, 1] : [1, 0, ...Array.from({ length: n - 1 }, (_, i) => i + 2)];
     this.gearBtns = order.map((g) => h('button.seg.gear-seg', {
-      dataset: { g }, title: g === 0 ? 'Neutral (N) — between 1st and 2nd' : `${ordinal(g)} gear — ${d.p.ratios[g - 1].toFixed(3)} : 1, ${(d.ratioFor(g)).toFixed(2)} overall`,
+      dataset: { g },
+      title: auto ? (g === 0 ? 'Neutral (N)' : 'Drive (D) — automatic gearbox')
+        : g === 0 ? 'Neutral (N) — between 1st and 2nd' : `${ordinal(g)} gear — ${d.p.ratios[g - 1].toFixed(3)} : 1, ${(d.ratioFor(g)).toFixed(2)} overall`,
       onclick: (e) => { e.preventDefault(); this.selectGear(g); e.currentTarget.blur(); },
-    }, gearLabel(g)));
+    }, auto ? (g === 0 ? 'N' : 'D') : gearLabel(g)));
     this.speedo = h('canvas.speedo', { width: 220, height: 132 });
     this.gearBig = h('span.gear-big', 'N');
     this.kmhEl = h('span.kmh-num', '0');
@@ -475,18 +532,20 @@ export class EngineController {
       type: 'range', min: 0, max: 1, step: 0.01, value: 0, title: 'Clutch lever: 0 = out (engaged) … 1 = pulled in. The friction zone is in the middle.',
       oninput: (e) => this.setClutchSlider(e.target.value),
     });
+    if (auto) { this.clutchBtnEl.disabled = true; this.clutchSliderEl.disabled = true; }
     this.loadBtns = DYNO_LOADS.map((l) => h('button.seg', { dataset: { load: l.id }, title: l.title, onclick: () => this.setDynoLoad(l.id) }, l.label));
     this.brakeBtnEl = h('button.btn.tiny.brake-btn', { title: 'Hold: drum brake (stops the rollers)', ...hold((b) => this.setBrake(b)) }, 'Brake');
     const p = d.p;
     this._dynoCompact = null; this._dynoShown = false; this._dynoIdleT = 0;
-    return this.dynoEl = h('div.dyno', { title: `Rolling road: ${p.sprockets[0]}/${p.sprockets[1]} sprockets, primary ${p.primary.toFixed(3)}, rear tyre ${(p.rR * 2000).toFixed(0)} mm rolling Ø` },
+    this.dynoEl = h('div.dyno' + (auto ? '.auto' : ''), { title: `Rolling road: ${p.sprockets[0]}/${p.sprockets[1]} sprockets, primary ${p.primary.toFixed(3)}, rear tyre ${(p.rR * 2000).toFixed(0)} mm rolling Ø` },
       h('div.eng-gauge.dyno-gauge', this.speedo, h('div.eng-readout.dyno-readout',
         h('div.dyno-gear-line', this.gearBig, h('div.dyno-kmh', this.kmhEl, h('span.rpm-u', 'km/h'))),
         this.dynoStEl)),
-      h('div.eng-row', h('span.lab', 'Gear'), h('div.segs.gear-segs', this.gearBtns), h('kbd', { title: 'Shift up / down, N = neutral' }, '↑ ↓ N')),
-      h('div.eng-row', h('span.lab', 'Clutch'), this.clutchSliderEl, this.clutchBtnEl),
+      h('div.eng-row', h('span.lab', auto ? 'Drive' : 'Gear'), h('div.segs.gear-segs', this.gearBtns), h('kbd', { title: auto ? '↑ Drive, ↓ / N Neutral' : 'Shift up / down, N = neutral' }, auto ? '↑ ↓ N' : '↑ ↓ N')),
+      auto ? null : h('div.eng-row.clutch-row', h('span.lab', 'Clutch'), this.clutchSliderEl, this.clutchBtnEl),
       h('div.eng-row.dyno-load-row', h('span.lab', 'Rollers'), h('div.segs', this.loadBtns), this.brakeBtnEl),
     );
+    return this.dynoEl;
   }
 
   _syncPanel() {
@@ -498,12 +557,14 @@ export class EngineController {
   _updateDynoPanel(force) {
     const d = this.dyno;
     if (!d || !this.gearBtns) return;
+    const auto = this._isAuto();
     const g = this.forcedRpm != null ? 0 : d.gear;
     if (g !== this._gearShown || force) {
       this._gearShown = g;
       this.gearBig.textContent = gearLabel(g);
       this.gearBig.classList.toggle('neutral', g === 0);
-      for (const b of this.gearBtns) b.classList.toggle('on', +b.dataset.g === g);
+      const sel = auto ? (g > 0 ? 1 : 0) : g;
+      for (const b of this.gearBtns) b.classList.toggle('on', +b.dataset.g === sel);
       this.el.classList.toggle('in-gear', g > 0);
       this._lastSpeedo = -1;
     }
@@ -516,13 +577,19 @@ export class EngineController {
     const k = Math.round(kmh);
     if (k !== this._kmhShown) { this._kmhShown = k; this.kmhEl.textContent = String(k); }
     const slip = d.slipRpm;
-    const st = g === 0 ? (this.lever > 0.6 ? 'neutral · clutch in' : kmh > 0.5 ? 'neutral · coasting' : 'neutral')
+    const engPct = Math.round((d.engagement || 0) * 100);
+    const slipTxt = `${slip > 0 ? '+' : '−'}${fmtNum(Math.abs(Math.round(slip / 10) * 10))} rpm`;
+    const st = g === 0 ? (auto ? (kmh > 0.5 ? 'neutral · coasting' : 'neutral') : this.lever > 0.6 ? 'neutral · clutch in' : kmh > 0.5 ? 'neutral · coasting' : 'neutral')
+      : auto ? (d.engagement < 0.02 ? 'auto clutch released'
+        : !d.locked && Math.abs(slip) > 60 ? `clutch ${engPct}% · slip ${slipTxt}`
+        : this.sim?.stalled && !this.sim?.running ? 'stalled in gear'
+        : this.throttle < 0.04 && this._running && kmh > 3 ? `clutch ${engPct}% · engine braking` : `clutch ${engPct}% · driving`)
       : d.shifting ? 'shifting…'
       : d.engagement < 0.02 ? 'clutch pulled in'
-      : !d.locked && Math.abs(slip) > 60 ? `clutch slipping ${slip > 0 ? '+' : '−'}${fmtNum(Math.abs(Math.round(slip / 10) * 10))} rpm`
+      : !d.locked && Math.abs(slip) > 60 ? `clutch slipping ${slipTxt}`
       : this.sim?.stalled && !this.sim?.running ? 'stalled in gear'
       : this.throttle < 0.04 && this._running && kmh > 3 ? 'engine braking' : 'clutch out · driving';
-    if (st !== this._dynoSt) { this._dynoSt = st; this.dynoStEl.textContent = st; this.dynoStEl.classList.toggle('slip', /slipping/.test(st)); }
+    if (st !== this._dynoSt) { this._dynoSt = st; this.dynoStEl.textContent = st; this.dynoStEl.classList.toggle('slip', /slip/.test(st)); }
     const lv = Math.round(this.lever * 100);
     if (lv !== this._leverShown && document.activeElement !== this.clutchSliderEl) { this._leverShown = lv; this.clutchSliderEl.value = this.lever; }
     this.clutchBtnEl.classList.toggle('on', this.clutchKey || this.clutchBtn);
@@ -549,7 +616,7 @@ export class EngineController {
       const lo = d.kmhAt(this._idle, g), hi = d.kmhAt(this._redline, g), lim = d.kmhAt(this._limiterRpm, g);
       ctx.strokeStyle = 'rgba(126,200,255,0.22)';
       ctx.beginPath(); ctx.arc(cx, cy, R, ang(lo), ang(hi)); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,60,60,0.55)';
+      ctx.strokeStyle = this._sparkCut ? 'rgba(255,60,60,0.55)' : 'rgba(255,170,40,0.6)';
       ctx.beginPath(); ctx.arc(cx, cy, R, ang(hi), ang(lim)); ctx.stroke();
     }
     ctx.strokeStyle = '#7ec8ff';
@@ -578,7 +645,7 @@ export class EngineController {
     if (!this.el || (!force && this.el.offsetParent === null)) return;
     const rpm = Math.max(0, this._rpm || 0); // the crank rocks back briefly at shutdown (negative rpm) — never show “-0”
     const on = this._running || this._starting;
-    const st = this.forcedRpm != null ? 'DEMO' : this.sim?.stalled && !on ? 'STALLED' : this._starting ? (this._startKind === 'kick' ? 'KICKING' : 'CRANKING') : this._running ? (rpm >= this._limiterRpm - 80 ? 'LIMITER' : this.throttle > 0.05 ? 'REVVING' : rpm > this._idle + 900 ? 'RUNNING' : 'IDLE') : 'OFF';
+    const st = this.forcedRpm != null ? 'DEMO' : this.sim?.stalled && !on ? 'STALLED' : this._starting ? (this._startKind === 'kick' ? 'KICKING' : 'CRANKING') : this._running ? (rpm >= this._limiterRpm - 80 ? (this._sparkCut ? 'LIMITER' : 'OVERREV') : this.throttle > 0.05 ? 'REVVING' : rpm > this._idle + 900 ? 'RUNNING' : 'IDLE') : 'OFF';
     if (st !== this._st) {
       this._st = st;
       this.stateEl.textContent = st;
@@ -593,14 +660,26 @@ export class EngineController {
     if (r !== this._rpmShown) { this._rpmShown = r; this.rpmEl.textContent = fmtNum(r); }
     const tp = Math.round(this.throttle * 100);
     if (tp !== this._thrShown) { this._thrShown = tp; this.thrEl.textContent = `${tp}%`; if (document.activeElement !== this.thrSlider && !this.slider) this.thrSlider.value = 0; }
-    const deg = ((this.displayCrank * 180 / Math.PI) % 720 + 720) % 720;
+    const cycleDeg = this._cycleDeg || 720;
+    const deg = ((this.displayCrank * 180 / Math.PI) % cycleDeg + cycleDeg) % cycleDeg;
     const di = Math.floor(deg);
     if (di !== this._degShown) {
       this._degShown = di;
       this.crankEl.textContent = `${di}°`;
       this.crankEl.title = this.crankSynced ? 'Crank locked to the engine sound (audio clock)' : '';
-      const ph = Math.min(3, Math.floor((((deg - this._phase0) % 720) + 720) % 720 / 180));
-      this.phaseEls.forEach((e, i) => e.classList.toggle('on', i === ph));
+      if (this._twoStroke) {
+        const w = this._portWindows;
+        const states = w ? [
+          deg < w.exOpen,
+          deg >= w.exOpen && deg < w.exClose,
+          deg >= w.trOpen && deg < w.trClose,
+          deg >= w.exClose,
+        ] : [deg < 90, deg >= 90 && deg < 180, deg >= 90 && deg < 180, deg >= 180];
+        this.phaseEls.forEach((e, i) => e.classList.toggle('on', states[i]));
+      } else {
+        const ph = Math.min(3, Math.floor(((((deg - this._phase0) % cycleDeg) + cycleDeg) % cycleDeg) / (cycleDeg / 4)));
+        this.phaseEls.forEach((e, i) => e.classList.toggle('on', i === ph));
+      }
       if (!on && document.activeElement !== this.crankSlider) this.crankSlider.value = di;
     }
     if (Math.abs(rpm - this._lastTach) > 8 || force) { this._lastTach = rpm; this._drawTach(rpm); }

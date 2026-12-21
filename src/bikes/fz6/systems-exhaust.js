@@ -1,0 +1,136 @@
+import { Color, MeshStandardMaterial } from 'three';
+import * as P from '../../core/primitives.js';
+import { M, withFinish } from '../../core/materials.js';
+import { V, batch } from './layout.js';
+import { X, Y, Z, axis, bolt, pipe, radial } from './systems-mesh.js';
+import { endDir, fz6Exhaust as routes, fz6Slots } from './workshop.js';
+
+const metal = (color, roughness, finish) =>
+  withFinish(new MeshStandardMaterial({ color, metalness: .88, roughness }), finish);
+const brushed = metal(0xb7b9b9, .34, 'brushed');
+const warm = metal(0x9b8270, .42, 'heatLight');
+const satin = metal(0x616365, .55, 'brushed');
+const soot = metal(0x242223, .74, 'sooty');
+const headerMat = new MeshStandardMaterial({ vertexColors: true, metalness: .84, roughness: .36 });
+const heatColors = [new Color(0x8e7765), new Color(0x8b674b), new Color(0xb09374)];
+
+function headerPipe(path, radius) {
+  const colors = path.map((p, i) => {
+    const t = 2 * i / (path.length - 1), j = Math.min(1, Math.floor(t));
+    return heatColors[j].clone().lerp(heatColors[j + 1], t - j);
+  });
+  return pipe(path, radius, headerMat, { colors });
+}
+
+function weld(pos, dir, r, material = warm) {
+  return axis(radial([[r - .001, -.003], [r + .0007, -.0016],
+    [r + .0007, .0016], [r - .001, .003]], material), pos, dir);
+}
+
+function clamp(pos, dir, d) {
+  return axis(P.exhaustClamp({ dia: d, width: .014, material: brushed }), pos, dir, 'z');
+}
+
+function buildHeader(part) {
+  const { primary, secondary, balance, collector, catalyst, link } = routes;
+  const header = [
+    ...primary.map(path => headerPipe(path, .0165)),
+    ...secondary.map(path => pipe(path, .021, warm)),
+    pipe(balance, .009, satin),
+    pipe(collector, .025, warm),
+  ];
+  const seals = [];
+  for (const [i, { pos, dir }] of fz6Slots.exhaust.ports.entries()) {
+    const leftStud = i === 3 ? -.016 : -.022;
+    const flange = P.plate(P.roundedHull([[.022, 0, .006], [leftStud, 0, .006], [0, 0, .018]]),
+      .005, { material: warm, holes: [{ x: 0, y: 0, r: .0168 }] });
+    flange.position.z = .006;
+    const clampFace = batch(flange, bolt(V(.022, 0, .009), Z, .005), bolt(V(leftStud, 0, .009), Z, .005));
+    // Two fixing studs flank each port.
+    P.placeOnAxis(clampFace, pos, pos.clone().add(dir), { axis: 'z', up: Y });
+    header.push(clampFace);
+    seals.push(axis(radial([[.014, 0], [.018, 0], [.018, .003], [.014, .003]], M.copper), pos, dir));
+  }
+  for (const path of secondary) header.push(weld(path[0], path[1].clone().sub(path[0]).normalize(), .022));
+  header.push(weld(collector[0], collector[1].clone().sub(collector[0]).normalize(), .026));
+  const stockHeader = batch(...header);
+  stockHeader.userData.paths = [...primary, ...secondary, balance, collector];
+  part('header', '4–2–1 exhaust headers', 'exhaust', stockHeader, [.35, -.24, .24],
+    'Four stainless primaries, a balance tube between cylinders 2 and 3, and two secondaries merging into one collector.',
+    'Heat-tinted stainless steel', 3.35);
+  part('exhaust_gasket', 'Exhaust port gaskets', 'exhaust', batch(...seals), [.29, .05, -.27],
+    'Four crush seals between the cylinder head and header flanges.', 'Copper and graphite', .07);
+
+  const [base, end] = catalyst;
+  const len = base.distanceTo(end);
+  const dir = end.clone().sub(base).normalize();
+  const cat = axis(radial([[.022, 0], [.025, 0], [.025, .014], [.035, .031],
+    [.035, len - .028], [.025, len - .013], [.025, len], [.022, len]], warm, 28), base, dir);
+  // A pair of rolled beads stiffen the sleeve and frame the catalyst cartridge.
+  const catalystPart = batch(cat, ...[.035, len - .031].map(t =>
+    weld(base.clone().addScaledVector(dir, t), dir, .036, brushed)));
+  catalystPart.userData.path = catalyst;
+  part('exhaust_catalyst', 'Rising catalyst cartridge', 'exhaust', catalystPart, [-.15, -.17, .39],
+    'Tapered catalytic converter behind the engine on the right, with a removable sleeve joint.',
+    'Stainless steel and ceramic', 1.15);
+  const linkPart = batch(pipe(link, .024, brushed),
+    weld(link.at(-1).clone().addScaledVector(endDir(link), -.016), endDir(link), .025, satin));
+  linkPart.userData.path = link;
+  part('exhaust_link', 'Silencer inlet pipe', 'exhaust', linkPart, [-.19, -.10, .45],
+    'Curved feed pipe rising from the catalyst to the underseat silencer.', 'Stainless steel', .42);
+  part('exhaust_clamp', 'Exhaust slip-joint bands', 'exhaust', batch(
+    clamp(base, dir, .050), clamp(end, dir, .050)), [.07, -.15, .41],
+  'Steel bands securing the detachable catalyst assembly.', 'Stainless steel', .13);
+}
+
+function buildSilencer(part, L) {
+  const sections = [
+    [.078, .145, .004, .025, .829], [.048, .196, .009, .033, .840], [-.043, .225, .037, .050],
+    [-.137, .224, .076, .070], [-.200, .223, .091, .065], [-.231, .197, .085, .046],
+  ];
+  const caseBody = P.loft(sections.map(([x, w, top, bottom, centre = .851]) =>
+    ({ pos: [x, centre, 0], w, top, bottom, nTop: 2.8, nBottom: 2.3 })),
+  { samples: 23, ring: 30, material: satin, caps: 'flat' });
+  const shellSeam = [-1, 1].map(s => P.tube(sections.map(([x, w, top, bottom, centre = .851]) =>
+    [x, centre, s * w * .496]), .002, { segments: 20, radial: 8, material: warm }));
+  const neck = axis(radial([[.023, -.013], [.028, -.013], [.030, .006],
+    [.030, .027], [.023, .027]], brushed), L.mufflerIn, endDir(routes.link));
+  const caseParts = [caseBody, neck, ...shellSeam];
+  const protectors = [];
+  for (const tip of L.outlets) {
+    const s = Math.sign(tip.z);
+    const rear = X.clone().negate();
+    // Two actual outlet stubs lead out of one transverse silencer shell.
+    caseParts.push(axis(radial([[.018, -.039], [.026, -.039], [.026, -.007],
+      [.022, .000], [.019, .000], [.017, -.005], [.017, -.039]], soot, 30), tip, rear));
+    const bezel = axis(radial([[.025, -.023], [.054, -.034], [.057, -.026], [.054, -.016],
+      [.047, -.008], [.033, -.003], [.025, -.004]], brushed, 36), tip, rear);
+    protectors.push(bezel, P.shell([
+      V(-.229, .870, s * .104), V(-.200, .865, s * .106), V(-.143, .851, s * .105),
+      V(-.083, .835, s * .104), V(-.036, .827, s * .094),
+    ], { material: brushed, width: [.091, .104, .093, .064, .040],
+      up: [0, 0, s], crown: [.008, .016, .017, .011, .006], thickness: .0018,
+      lip: .003, lipWidth: .08, samples: 15, across: 10 }));
+    for (const x of [-.201, -.070]) protectors.push(bolt(V(x, x < -.1 ? .874 : .842, s * (x < -.1 ? .123 : .113)), V(0, 0, s), .005));
+  }
+  const silencer = batch(...caseParts);
+  silencer.userData.inlet = L.mufflerIn;
+  silencer.userData.outlets = L.outlets;
+  part('muffler', 'Twin-outlet underseat silencer', 'exhaust', silencer, [-.39, .03, -.29],
+    'Single formed shell fed from the right, with two recessed outlet tubes.', 'Stainless steel', 5.25);
+  part('silencer_protection', 'Twin-tip silencer protector', 'exhaust', batch(...protectors), [-.47, -.11, .26],
+    'Pressed silver side shields and two rolled outlet surrounds.', 'Brushed stainless steel', .48);
+  const mounts = [-1, 1].flatMap(s => [
+    P.rectTube([[-.073, .882, s * .091], [-.070, .921, s * .116], [-.051, .912, s * .127]],
+      .023, .004, { bendRadius: .011, material: satin }),
+    axis(radial([[.004, -.006], [.010, -.006], [.010, .006], [.004, .006]], M.rubber), V(-.061, .917, s * .121), Z),
+    bolt(V(-.061, .917, s * .127), V(0, 0, s), .007),
+  ]);
+  part('silencer_hanger', 'Silencer stays and isolators', 'exhaust', batch(...mounts), [-.27, .16, -.41],
+    'Rubber-isolated supports that carry the silencer beneath the seat rails.', 'Steel and rubber', .19);
+}
+
+export function buildExhaust({ part, L }) {
+  buildHeader(part);
+  buildSilencer(part, L);
+}

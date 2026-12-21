@@ -55,7 +55,16 @@ export function createConfigurator(app, opts = {}) {
 
   function ensureBike() {
     const bike = bikeOf();
-    if (!bike || !CONFIG_BIKES.includes(bike)) return false;
+    if (!app.model || !CONFIG_BIKES.includes(bike) || (app.model?.id && app.model.id !== bike)) {
+      if (ctl.config) {
+        ctl.config = ctl.model = ctl.options = ctl.slots = ctl.sound = sent = null;
+        ctl.notes = [];
+        ctl.soundStatus = { ok: false, reason: 'No configurable bike' };
+        localAB = { A: null, B: null, active: null };
+        emit('change', null);
+      }
+      return false;
+    }
     if (!ctl.config || ctl.config.bike !== bike) {
       const colorIndex = app.state?.colorIndex ?? 0;
       const last = opts.persist && !(pendingUrl && pendingUrl.bike === bike) ? loadLast(bike) : null;
@@ -183,8 +192,8 @@ export function createConfigurator(app, opts = {}) {
     localAB.active = nextSlot;
     return ctl.setConfig({ exhaust: id }, { instantSound: true });
   };
-  ctl.encode = () => encodeConfig(ctl.config);
-  ctl.shareUrl = () => shareUrl(ctl.config);
+  ctl.encode = () => ctl.config && encodeConfig(ctl.config);
+  ctl.shareUrl = () => ctl.config && shareUrl(ctl.config);
   ctl.loadCode = (code) => {
     const c = decodeConfig(code);
     if (!c) return false;
@@ -192,13 +201,14 @@ export function createConfigurator(app, opts = {}) {
     ctl.setConfig(c);
     return true;
   };
-  ctl.refresh = () => { ctl.model = null; applyVisual(); applySound(true); };
+  ctl.refresh = () => { if (!ensureBike()) return; ctl.model = null; applyVisual(); applySound(true); };
 
   // ── follow the app (bike switches, paint rebuilds, sound unlock) ──
-  let lastModel = null, lastSound = null;
+  let lastModel = null, lastSound = null, lastBike = null;
   const tick = () => {
     const m = app.model, s = app.sound;
-    if (m && m !== lastModel) {
+    if (m !== lastModel || lastBike !== bikeOf()) {
+      lastBike = bikeOf();
       lastModel = m;
       if (ensureBike()) {
         // a rebuild for paint keeps the rest of the build
@@ -233,20 +243,22 @@ export function createConfigurator(app, opts = {}) {
   return ctl;
 }
 
+export const loadConfiguratorPanel = () => import('../ui/configurator.js');
+
 /**
  * Create the configurator and its UI panel. The UI module is loaded lazily (keeps CSS out of Node tests).
  * @param {object} app see createConfigurator
  * @param {{mount?:HTMLElement, open?:boolean, button?:string|HTMLElement|false, dock?:'right'|'left', onToggle?:(open)=>void,
- *          url?:boolean, persist?:boolean, pollMs?:number}} [opts]
+ *          url?:boolean, persist?:boolean, pollMs?:number, panelModule?:Promise<object>}} [opts]
  * @returns {Promise<object>} controller with `.panel`
  */
 export async function initConfigurator(app, opts = {}) {
   const ctl = createConfigurator(app, opts);
   if (typeof document === 'undefined') return ctl;
-  const { ConfiguratorPanel } = await import('../ui/configurator.js');
+  const { ConfiguratorPanel } = await (opts.panelModule ?? loadConfiguratorPanel());
   ctl.panel = new ConfiguratorPanel(ctl, { mount: opts.mount || document.body, button: opts.button, app, dock: opts.dock });
   ctl.panel.onToggle = (on) => { try { opts.onToggle?.(on); } catch (e) { console.warn(e); } ctl._emit?.('panel', on); };
-  ctl.open = () => ctl.panel.open();
+  ctl.open = (tab) => ctl.panel.open(tab);
   ctl.close = () => ctl.panel.close();
   ctl.toggle = () => ctl.panel.toggle();
   const q = new URLSearchParams(globalThis.location?.search || '');

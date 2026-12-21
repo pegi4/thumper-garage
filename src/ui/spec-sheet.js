@@ -1,7 +1,8 @@
 // Spec sheet panel: every field of SPECS[id], grouped and formatted, plus a torque/power chart.
-import { h, clear, escapeHtml, fmtNum } from './dom.js';
+import { h, clear, escapeHtml, fmtNum, iconEl } from './dom.js';
 
 const UNITS = [
+  [/_n_per_mm$/, 'N/mm'], [/_kgm2$/, 'kg·m²'], [/_pct$/, '%'], [/_kw$/, 'kW'], [/_ml$/, 'ml'], [/_m$/, 'm'],
   [/_cc$/, 'cc'], [/_mm$/, 'mm'], [/_hp$/, 'hp'], [/_rpm$/, 'rpm'], [/_nm$/, 'N·m'], [/_kg$/, 'kg'],
   [/_kmh$/, 'km/h'], [/_deg$/, '°'], [/_w$/, 'W'], [/_l$/, 'L'], [/_in_mm$/, 'mm'], [/_ex_mm$/, 'mm'],
 ];
@@ -19,6 +20,13 @@ const LABELS = {
   headlight: 'Headlight', battery: 'Battery', generator_w: 'Generator', type: 'Type', dia_mm: 'Diameter', travel_mm: 'Travel',
   adjust: 'Adjustment', linkage: 'Linkage', disc_mm: 'Disc', drum_mm: 'Drum', pistons: 'Pistons',
   notes: 'Character', exhaust: 'Exhaust', muffler: 'Muffler', intake_notes: 'Intake',
+  crank_center_m: 'Crank centre', inertia_kgm2: 'Crank inertia',
+  primary_teeth: 'Primary gears', firing: 'Firing angles', firing_interval_deg: 'Firing intervals',
+  final_drive_ratio: 'Final drive ratio', kerb_weight_kg: 'Kerb weight',
+  spring_rate_n_per_mm: 'Spring rate', disc_thickness_mm: 'Disc thickness', eye_to_eye_mm: 'Eye to eye',
+  weight_distribution_front_pct: 'Front load', front_radius_m: 'Front radius', rear_radius_m: 'Rear radius',
+  rolling_radius_m: 'Rolling radius', footpeg_height_mm: 'Footpeg height', oil_ml: 'Oil volume',
+  outlet_m: 'Outlet position', outlet_b_m: 'Second outlet', stock_exhaust_weight_kg: 'Exhaust weight',
 };
 const SECTIONS = [
   ['engine', 'Engine'], ['transmission', 'Transmission'], ['chassis', 'Chassis & dimensions'], ['suspension', 'Suspension'],
@@ -33,12 +41,15 @@ function fmtValue(key, v) {
   if (typeof v === 'boolean') return v ? 'Yes' : 'No';
   if (typeof v === 'number') {
     const u = unitFor(key);
-    const d = Math.abs(v) < 10 && !Number.isInteger(v) ? 3 : 1;
+    const d = key.endsWith('_kgm2') ? 5 : Math.abs(v) < 10 && !Number.isInteger(v) ? 3 : 1;
     if (key === 'compression') return `${fmtNum(v, 1)} : 1`;
     return `${fmtNum(v, d)}${u ? (u === '°' ? '°' : ` ${u}`) : ''}`;
   }
   if (Array.isArray(v)) {
     if (key === 'ratios') return v.map((r, i) => `${i + 1}: ${fmtNum(r, 3)}`).join(' · ');
+    if (key === 'primary_teeth') return v.join(' / ') + ' T';
+    if (key === 'firing' || key === 'firing_interval_deg') return v.map(n => n + '°').join(' · ');
+    if (key.endsWith('_m') && v.every(Number.isFinite)) return v.map(n => fmtNum(n, 3)).join(', ') + ' m';
     if (v.every((x) => typeof x !== 'object')) return v.join(', ');
     return null;
   }
@@ -50,10 +61,42 @@ function fmtValue(key, v) {
 }
 
 export class SpecSheet {
-  constructor(root) { this.root = root; }
+  constructor(root, onDrawing) {
+    this.root = root;
+    this.onDrawing = onDrawing;
+    this.showSources = false;
+  }
+
+  async toggleSources(button, specs) {
+    if (button.hasAttribute('aria-busy')) return;
+    const show = button.getAttribute('aria-pressed') !== 'true';
+    const root = this.root;
+    if (show && !root.querySelector('.spec-source')) {
+      button.setAttribute('aria-busy', 'true');
+      try {
+        const { measurementSource } = await import('../data/measurement-sources.js');
+        if (!root.contains(button)) return;
+        for (const cell of root.querySelectorAll('td[data-measure]')) {
+          const { kind, label, detail } = measurementSource(specs, cell.dataset.measure);
+          cell.append(h('details.spec-source', { dataset: { kind } },
+            h('summary', label), h('div', detail)));
+        }
+      } catch {
+        button.textContent = 'Retry sources';
+        return;
+      } finally {
+        button.removeAttribute('aria-busy');
+      }
+    }
+    this.showSources = show;
+    button.textContent = 'Sources';
+    button.setAttribute('aria-pressed', String(show));
+    root.classList.toggle('show-sources', show);
+  }
 
   render(specs, bikeName) {
     clear(this.root);
+    this.root.classList.remove('show-sources');
     if (!specs) {
       this.root.append(h('div.insp-empty', h('div.insp-empty-title', 'Spec data not available'), h('div.insp-empty-text', `No technical data loaded for ${bikeName || 'this bike'} yet.`)));
       return;
@@ -66,11 +109,20 @@ export class SpecSheet {
       specs.variant ? h('div.spec-variant', { title: 'Click to expand', onclick: (e) => e.currentTarget.classList.toggle('open') }, specs.variant) : null,
     );
     this.root.append(head);
+    const sources = h('button.btn', { id: 'spec-sources', type: 'button', 'aria-pressed': 'false',
+      onclick: () => this.toggleSources(sources, specs) }, 'Sources');
+    this.root.append(h('div.spec-tools',
+      this.onDrawing && h('button.btn', { id: 'spec-drawing', type: 'button', 'aria-haspopup': 'dialog',
+        onclick: event => this.onDrawing(event.currentTarget) }, iconEl('layers'), 'Drawing sheet'),
+      sources));
     const e = specs.engine || {};
+    const is2T = e.cycle === 2;
+    const limiterLabel = e.spark_cut === false ? 'Estimated shift guide' : 'Rev limiter';
     // headline figures
     const big = (v, u, l) => h('div.big', h('b', v ?? '—'), h('span.u', u), h('span.l', l));
     this.root.append(h('div.spec-bigs',
-      big(e.displacement_cc != null ? fmtNum(e.displacement_cc) : null, 'cc', e.valves ? `${e.valves}-valve single` : 'single'),
+      big(e.displacement_cc != null ? fmtNum(e.displacement_cc, 1) : null, 'cc',
+        e.cylinders === 4 ? 'Inline four' : e.cylinders === 2 ? 'Parallel twin' : is2T ? '2-stroke' : 'Single'),
       big(e.power_hp != null ? fmtNum(e.power_hp, 1) : null, 'hp', e.power_rpm ? `@ ${fmtNum(e.power_rpm)} rpm` : 'power'),
       big(e.torque_nm != null ? fmtNum(e.torque_nm, 1) : null, 'N·m', e.torque_rpm ? `@ ${fmtNum(e.torque_rpm)} rpm` : 'torque'),
       big(specs.chassis?.wet_weight_kg ?? specs.chassis?.dry_weight_kg, 'kg', specs.chassis?.wet_weight_kg ? 'wet' : 'dry'),
@@ -83,16 +135,22 @@ export class SpecSheet {
       const walk = (obj, prefix, path) => {
         for (const [k, v] of Object.entries(obj)) {
           if (k === 'torque_curve') continue;
+          if (is2T && ['valves', 'valve_lift_in_mm', 'valve_lift_ex_mm'].includes(k)) continue;
           const p = `${path}.${k}`;
           const f = fmtValue(k, v);
+          const keyLabel = (kk) => kk === 'limiter_rpm' ? limiterLabel : (is2T && kk === 'valvetrain') ? 'Port control' : label(kk);
           if (f == null && v && typeof v === 'object' && !Array.isArray(v)) {
-            rows.push(h('tr.sub', h('th', { colspan: 2 }, prefix + label(k))));
+            rows.push(h('tr.sub', h('th', { colspan: 2 }, prefix + keyLabel(k))));
             walk(v, '', p);
             continue;
           }
           if (f == null) continue;
-          const lab = (LABELS[k] || '').startsWith('  ') ? h('th.cont', '') : h('th', prefix + label(k));
-          rows.push(h('tr', { class: `${est.has(p.slice(1)) ? 'est' : ''}${String(f).length > 26 ? ' long' : ''}` }, lab, h('td', f, est.has(p.slice(1)) ? h('span.est-mark', { title: 'Estimated value' }, '≈') : null)));
+          const lab = (LABELS[k] || '').startsWith('  ') ? h('th.cont', '') : h('th', prefix + keyLabel(k));
+          const measurement = typeof v === 'number' || (Array.isArray(v) && v.every(Number.isFinite)) ||
+            (v && typeof v === 'object' && Number.isFinite(v.front) && Number.isFinite(v.rear));
+          const attr = measurement ? { dataset: { measure: p.slice(1) } } : {};
+          rows.push(h('tr', { class: `${est.has(p.slice(1)) ? 'est' : ''}${String(f).length > 26 ? ' long' : ''}` }, lab,
+            h('td', attr, f, est.has(p.slice(1)) ? h('span.est-mark', { title: 'Estimated value' }, '≈') : null)));
         }
       };
       walk(sec, '', `.${key}`);
@@ -107,6 +165,7 @@ export class SpecSheet {
     }
     if (specs.modelNotes) this.root.append(h('section.spec-sec', h('h4', 'Identification notes'), h('p.spec-notes', specs.modelNotes)));
     if (est.size) this.root.append(h('p.spec-foot', h('span.est-mark', '≈'), ' marks estimated values.'));
+    if (this.showSources) this.toggleSources(sources, specs);
     if (Array.isArray(specs.sources) && specs.sources.length) {
       this.root.append(h('section.spec-sec', h('h4', 'Sources'),
         h('ul.spec-src', specs.sources.map((s) => h('li', /^https?:/.test(s) ? h('a', { href: s, target: '_blank', rel: 'noopener' }, s.replace(/^https?:\/\/(www\.)?/, '').slice(0, 64)) : s)))));

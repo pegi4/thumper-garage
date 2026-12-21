@@ -19,7 +19,9 @@
   "outer_tube_l_body",
   "outer_tube_l_foot",
   "brake_hose_clamp_front",
-  "brake_hose_clamp_screw_front"
+  "brake_hose_clamp_screw_front",
+  "speedo_cable_guide",
+  "speedo_cable_guide_bolt"
  ],
  "dims": [
   {
@@ -892,5 +894,21 @@
    "measure": "count",
    "catalogQty": "a_355a_handle_switch__r4"
   }
- ]
+ ],
+ "externalNodes": {
+  "clutch_cable": "build/dr650se_cables.raw.glb",
+  "clutch_cable_boot": "build/dr650se_cables.raw.glb",
+  "clutch_cable_stopper": "build/dr650se.raw.glb",
+  "clutch_cable_stopper_bolt_1": "build/dr650se.raw.glb",
+  "handlebar_cable_clamp": "build/dr650se_cables.raw.glb",
+  "handlebar_cable_clip": "build/dr650se_cables.raw.glb",
+  "handlebar_cable_tie": "build/dr650se_cables.raw.glb",
+  "starter_cable": "build/dr650se_cables.raw.glb",
+  "throttle_cable_pull": "build/dr650se_cables.raw.glb",
+  "throttle_cable_return": "build/dr650se_cables.raw.glb"
+ },
+ "allowlistWhy": {
+  "speedo_cable_guide": "built here (right fork slider), bound to 330A-14 / 15 (speedometer assembly, not in this file's assemblies)",
+  "speedo_cable_guide_bolt": "built here (right fork slider), bound to 330A-14 / 15 (speedometer assembly, not in this file's assemblies)"
+ }
 }

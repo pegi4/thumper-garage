@@ -41,6 +41,7 @@ KEYS = {
     "deck_t": "geom.engine.cyl.deck_flange_t", "tip_front": "geom.engine.fin.tip_front",
     "tip_rear": "geom.engine.fin.tip_rear", "fin_half_width": "geom.engine.fin.half_width",
     "core_half": "geom.engine.cyl.core_half", "head_bolt_pos": "geom.engine.head_bolt.pos",
+    "head_bolt_pos_z": "geom.engine.head_bolt.pos_z",
     "cam_tunnel": "geom.engine.cam_tunnel", "case_wall": "geom.engine.case.wall",
     "head_fin_s": "geom.engine.head.fin_s", "head_top_s": "geom.engine.head.top_s", "head_body": "geom.engine.head.body",
     "spark_plug_well": "geom.engine.spark_plug.well", "ports": "geom.engine.ports", "chamber_depth": "geom.engine.head.chamber_depth", "carb_position": "carb.position",

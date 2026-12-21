@@ -76,8 +76,8 @@ export class Viewer {
     const Q = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
     const qParam = quality || Q.get('quality');
     this._qualityPinned = shot || QUALITY_LEVELS.includes(qParam);
-    // explicit ?quality= wins; screenshots (shot=1) default to high; mobile defaults to medium
-    this.quality = QUALITY_LEVELS.includes(qParam) ? qParam : shot ? 'high' : (this._lowEnd() ? 'medium' : 'high');
+    // explicit ?quality= wins; screenshots (shot=1) default to high; small devices start on the direct render path
+    this.quality = QUALITY_LEVELS.includes(qParam) ? qParam : shot ? 'high' : (this._lowEnd() ? 'low' : 'high');
     this._qualityDefault = this.quality; // auto-quality may step down under load and back up to this
     this._perfWarmUntil = performance.now() + 4000;
     this.photoMode = Q.get('photo') === '1';
@@ -86,7 +86,7 @@ export class Viewer {
     const ex = parseFloat(Q.get('exposure'));
     this.studioExposure = Number.isFinite(ex) && ex > 0 ? ex : 1.12; // (with tm=neutral use ~1.4)
     this.rideToneMapping = THREE.ACESFilmicToneMapping;
-    this.maxPixelRatio = shot ? 1 : Math.min(window.devicePixelRatio || 1, maxPixelRatio);
+    this.maxPixelRatio = shot ? 1 : Math.min(window.devicePixelRatio || 1, maxPixelRatio, this.quality === 'low' ? 1.25 : Infinity);
     this.pixelRatio = this.maxPixelRatio;
     this.minPixelRatio = Math.min(this.maxPixelRatio, 0.75);
     this._frameCbs = new Set();
@@ -260,7 +260,7 @@ export class Viewer {
     this.shadowCatcher = shadowCatcher;
 
     // Subtle planar reflection layered on top of the floor (radially faded, slightly blurred).
-    if (!this._lowEnd()) {
+    if (this._qualityPinned ? this.quality !== 'low' : !this._lowEnd()) {
       const refl = new Reflector(new THREE.CircleGeometry(7, 64), {
         textureWidth: 1024, textureHeight: 1024, multisample: 0, clipBias: 0.002, shader: FadedReflectorShader,
       });
@@ -462,7 +462,8 @@ export class Viewer {
 
   _lowEnd() {
     // skip the mirror pass on very small / mobile devices
-    return /Mobi|Android/i.test(navigator.userAgent);
+    return /Mobi|Android/i.test(navigator.userAgent) || window.matchMedia('(pointer: coarse)').matches ||
+      navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4;
   }
 
   _updateStudioForBike() {
@@ -1029,7 +1030,7 @@ export class Viewer {
         this.quality = next; this._applyQuality(); this.stats.autoQuality = next; p.lastAdjust = now; p.fast = 0; this._perfWarmUntil = now + 2500; return;
       }
     }
-    if (avg > 1 / 40 && this.reflector?.visible && this.pixelRatio <= 1) { this.reflector.visible = false; this.stats.reflection = false; p.lastAdjust = now; }
+    if (avg > 1 / 40 && this._studioOn && this.reflector?.visible && this.pixelRatio <= 1) { this.reflector.visible = false; this.stats.reflection = false; p.lastAdjust = now; }
     else if (avg > 1 / 40 && this.pixelRatio > this.minPixelRatio) { this._setPixelRatio(this.pixelRatio - 0.25); p.lastAdjust = now; }
     else if (avg < 1 / 57 && this.pixelRatio < this.maxPixelRatio) { this._setPixelRatio(this.pixelRatio + 0.25); p.lastAdjust = now + 3000; }
   }
@@ -1338,9 +1339,13 @@ function makeFloorTexture() {
   const img = ctx.getImageData(0, 0, S, S);
   const d = img.data;
   let seed = 1337;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   for (let i = 0; i < d.length; i += 4) {
-    const n = (rnd() - 0.5) * 7;
+    // Same sequence as (seed * 16807) % (2^31 - 1). Fold the high
+    // bits into the low 31 to avoid a floating remainder for 4M pixels.
+    const product = seed * 16807;
+    seed = (product & 0x7fffffff) + Math.floor(product / 2147483648);
+    if (seed >= 2147483647) seed -= 2147483647;
+    const n = (seed / 2147483647 - 0.5) * 7;
     d[i] += n; d[i + 1] += n; d[i + 2] += n;
   }
   ctx.putImageData(img, 0, 0);

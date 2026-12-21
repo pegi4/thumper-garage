@@ -16,6 +16,7 @@
 //     gear, engineRunning, jumpDist, braking, frontBrake }
 // ─────────────────────────────────────────────────────────────────────────────
 import * as THREE from 'three';
+import { pilotAutoshift } from './autoshift.js';
 
 export const GAME_MODES = {
   free: { id: 'free', name: 'Free Ride', short: 'FREE RIDE', desc: 'Ride the valley at your own pace: the trail loop, the hill climb, the jump park next to the start. Nothing is timed.' },
@@ -429,7 +430,10 @@ export class TrickDetector {
       const dist = s.jumpDist ?? (this.air.start && s.pos ? Math.hypot(s.pos.x - this.air.start.x, s.pos.z - this.air.start.z) : 0);
       if (t >= 0.4) { // rollers / whoops give a lot of tiny hops: not a trick
         // confirm after a short delay: crashing on landing scores nothing
-        this.pendingLanding = { t, dist, wait: 0.5, lean: Math.abs(s.lean || 0) };
+        // Compare with the landing slope, so a downhill touchdown can be clean.
+        // Capture at first contact, before the suspension brings the bike level.
+        const angle = (s.pitch ?? 0) - (s.groundPitch ?? 0);
+        this.pendingLanding = { t, dist, wait: 0.5, angle, lean: Math.abs(s.lean || 0) };
       }
     }
     if (this.pendingLanding) {
@@ -443,8 +447,11 @@ export class TrickDetector {
         let points = Math.round(100 * Math.pow(L.t, 1.6) + L.dist * 4);
         const bigJump = L.dist >= 18;
         if (bigJump) { label += ` · ${L.dist.toFixed(0)} m`; points += Math.round((L.dist - 15) * 10); }
+        const level = Math.abs(L.angle) <= Math.PI / 10;
+        if (!level && L.t >= 0.5) label += L.angle > 0 ? ' · NOSE HIGH' : ' · NOSE LOW';
         out.push({ kind: 'air', time: L.t, dist: L.dist, points, big: big || bigJump, label });
-        if (L.t >= 0.5 && L.lean < 0.35) out.push({ kind: 'clean', points: 50, label: 'CLEAN LANDING' });
+        if (L.t >= 0.5 && level && L.lean < 0.35 && on.front && on.rear && !airborne)
+          out.push({ kind: 'clean', points: 50, label: 'CLEAN LANDING' });
       }
     }
     this.inTrick = this.wh.on || this.st.on || this.sl.on || this.air.on || !!this.pendingLanding;
@@ -960,7 +967,7 @@ export class TrackPilot {
     inp.curvature = (2 * Math.sin(alpha)) / Math.max(4, Math.hypot(dx, dz));
     let vT = Math.min(15, tgt.targetSpeed ?? (Math.abs(alpha) > 0.5 ? 7 : 12));
     if (Math.abs(alpha) > 0.6) vT = Math.min(vT, 6);
-    if (this._avoid) vT = Math.min(vT, 6);
+    if (inPark && this._avoid) vT = Math.min(vT, 6);
     const err = vT - v;
     this.integ = Math.min(0.25, Math.max(-0.15, this.integ + err * dt * 0.05));
     let thr = Math.min(1, Math.max(0, 0.22 + 0.2 * err + this.integ));
@@ -974,17 +981,23 @@ export class TrackPilot {
       inp.pitch = Math.max(-1, Math.min(1, ((p.groundPitch ?? 0) * 0.6 - (p.pitch ?? 0)) * 3));
       thr = 0.35;
     }
-    // stalled against a slope (throttle on, not moving): roll back off it, then try again
-    if (grounded && thr > 0.3 && v < 0.8) this._stuckT += dt; else this._stuckT = Math.max(0, this._stuckT - dt);
-    if (this._stuckT > 1.2) { this._stuckT = 0; this._backT = 1.6; this._avoid = this._avoid || 0.8; this._avoidT = 1.6; }
-    if (this._backT > 0) { this._backT -= dt; thr = 0; fb = 0; inp.curvature = Math.sign(this._avoid || 1) * 0.15; }
-    inp.throttle = thr; inp.frontBrake = fb; inp.rearBrake = 0;
-    if ((p.grounded ?? true) && !(p._shiftT > 0)) {
-      if (p.gear === 1 && v > 4.5) p.shiftUp();
-      else if (p.gear === 2 && e.rpm > 5600 && v > 9) p.shiftUp();
-      else if (p.gear === 3 && e.rpm < 2600) p.shiftDown();
-      else if (p.gear === 2 && v < 2.2) p.shiftDown(); // crawling (a steep face, a tight turn): 1st
-      else if (p.gear > 3) p.shiftDown();
+    // Measure a failed drive attempt only while actually asking the bike to drive.
+    // Measuring it during the planned coast re-arms the coast before it ends.
+    if (this._backT <= 0) {
+      if (grounded && thr > 0.3 && v < 0.8) this._stuckT += dt;
+      else this._stuckT = Math.max(0, this._stuckT - dt);
+      if (this._stuckT > 1.2) {
+        this._stuckT = 0;
+        this._backT = 1.6;
+      }
     }
+    if (this._backT > 0) {
+      this._backT = Math.max(0, this._backT - dt);
+      thr = 0;
+      fb = 0;
+      inp.curvature = inPark && this._avoid < 0 ? -0.15 : 0.15;
+    }
+    inp.throttle = thr; inp.frontBrake = fb; inp.rearBrake = 0;
+    if ((p.grounded ?? true) && !(p._shiftT > 0)) pilotAutoshift(p, v, vT);
   }
 }

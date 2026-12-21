@@ -40,12 +40,25 @@ PACKAGES = {
     "drivetrain": "build/dr650se_drivetrain.raw.glb",
     "intake": "build/dr650se_intake.raw.glb",
     "exhaust": "build/dr650se_exhaust.raw.glb",
+    # step 15 fasteners (merged by blender/dr650se.py since the cables task) + Milestone M3 (steps 12-14)
+    "fasteners": "build/dr650se_fasteners.raw.glb",
+    "bodywork": "build/dr650se_bodywork.raw.glb",
+    "electrical": "build/dr650se_electrical.raw.glb",
+    "cables": "build/dr650se_cables.raw.glb",
 }
 M2 = ("engine_exterior", "engine_internals", "drivetrain", "intake", "exhaust")
+M3 = ("bodywork", "electrical")       # their package FR3 allow dicts join the bike allow rows (cables: own pipeline)
+# the cables / hoses / harness are checked by pilot/dr650se_cables_check.py (centreline vs radius, mount windows at the
+# fittings, poses) -> left out of the mesh-pair interference / float / sweep tests (kept in "preserve")
+INTERFERENCE_EXCLUDE = ["cables"]
 CHASSIS_REPORT = f"build/reports/{BIKE}_chassis.json"
 OVERLAY_REPORT = f"build/review/{BIKE}/overlay/{BIKE}_overlay.json"
 ASSEMBLY_REPORT = f"build/{BIKE}.assembly.json"
 COMPRESSION_REPORT = f"build/reports/{BIKE}_engine_compression.json"   # engine_compression.py
+COVERAGE_REPORT = f"build/reports/{BIKE}_coverage.json"                  # pilot/dr650se_coverage.py
+BODY_PANELS = ["frame_cover_l_445a", "frame_cover_r_445a", "frame_cover_no_1_shield_r", "frame_cover_no_2_shield_r",
+               "rear_fender_body_474a", "rear_fender_front_body", "rear_fender_extension", "rear_fender_mud_guard",
+               "seat_base", "seat", "fuel_tank_420a"]
 # G9 coverage of the engine plates whose rows are split between the engine-exterior and engine-internals packages
 # (each package check limits G9 to its own plates; on the bike every node is there; review dr-m2-review)
 M2_SPLIT_PLATES = ["a_101a_gasket_set", "a_103a_cylinder_head", "a_107a_cylinder", "a_108a_crankcase",
@@ -60,6 +73,12 @@ ALLOW = [
      "why": "caliper-bracket stopper bolt threaded into the swingarm lug: tapped hole not modelled in swingarm_arm"},
     {"a": "caliper_bolts_front", "b": "outer_tube_l_foot", "mm": 3.0,
      "why": "front caliper-bracket bolts threaded into the LH slider lugs: tapped holes not modelled in the fork_steering slider foot"},
+    {"a": "bolt_416a", "b": "frame", "mm": 9.5,
+     "why": "rear-grip front bolts (416A ref 3, M8 x 25, both sides: one instanced mesh node) threaded into the seat "
+            "rail: the frame package models no weld nut / tapped hole there (25 - 16 boss = 9 mm engagement + chord)"},
+    {"a": "bolt_416a_r4", "b": "frame", "mm": 12.5,
+     "why": "rear-grip plate bolts (416A ref 4, M8 x 16, both sides: one instanced mesh node) threaded into the seat "
+            "rail (16 - 4 plate = 12 mm, no weld nut modelled)"},
     {"a": "brake_lever_pivot_bolt", "b": "mc_body_front", "mm": 6.0,
      "why": "brake-lever pivot bolt (468A) through the master-cylinder lever lugs (537A): lug bores not modelled in mc_body_front"},
     # designed telescoping / compliant overlaps that only appear in the kinematic sweeps
@@ -83,7 +102,10 @@ def package_mesh_nodes(pkg):
 
 
 def load(p):
-    return json.load(open(os.path.join(PIPE, "checks", f"{BIKE}_{p}.json")))
+    f = os.path.join(PIPE, "checks", f"{BIKE}_{p}.json")
+    if not os.path.isfile(f):            # fasteners: no package checks file (its H1 rows live in the cables checks)
+        return {"dims": [], "assemblies": [], "allowlist": []}
+    return json.load(open(f))
 
 
 def inline(v, src, unit="mm", tag="derived", **kw):
@@ -103,33 +125,38 @@ ALLOW_M2 = [
             "not modelled in the frame export (12 mm bolt - 2.5 box wall - washer = ~6 mm engagement; measured 6.0)"},
 ]
 # float exceptions: parts whose mount partner is outside the modelled scope (each row names the missing part)
-FLOAT_ALLOW = [
-    {"nodes": ["fuel_cock", "bolt_hex_m6x20_421a"],
-     "why": "COCK ASSY,FUEL (421A) bolts up into the FUEL TANK (420A) by 2 x 6x20; the tank is bodywork (M3), not "
-            "modelled yet - the cock floats 46 mm below the frame by design until M3"},
-]
+FLOAT_ALLOW = []   # M3: the fuel cock (421A) now hangs on the modelled tank, the tail / turn / licence lamps and the CDI /
+#                    relays on the modelled rear fender (the M2 / electrical package exceptions are gone)
+
+
+def electrical_allow_rows():
+    """Pair-specific declared contacts of the electrical package vs the bike (pilot/dr650se_electrical_check.py ALLOW)."""
+    sys.path.insert(0, HERE)
+    import dr650se_electrical_check as EC
+    return [dict(r, why=f"electrical package (pilot/dr650se_electrical_check.py ALLOW): {r['why']}") for r in EC.ALLOW]
 
 
 def package_allow_rows():
-    """M2 package FR3 allow dicts {node: mm} (fastener / screw-in plug thread engagement) -> rows against any node."""
-    rows, seen = [], set()
-    for pkg in M2:
+    """M2 / M3 package FR3 allow dicts {node: mm} (fastener / screw-in thread engagement; bodywork bolts into frame tabs /
+    weld nuts the frame package does not model) -> rows against any node; a node listed by several FR3 rows of its
+    package keeps the largest allowance (each row of the package names its reason in its param src)."""
+    best = {}
+    for pkg in M2 + M3:
         for d in load(pkg)["dims"]:
             if d.get("measure") != "penetration":
                 continue
             for n, mm in (d.get("allow") or {}).items():
-                if n in seen:
-                    continue
-                seen.add(n)
-                rows.append({"a": n, "b": "*", "mm": float(mm),
-                             "why": f"{pkg} package FR3 allow (checks/{BIKE}_{pkg}.json {d['id']}): thread engagement "
-                                    f"of a fastener / screw-in part, (d - d1)/2 = 0.54 p + chord"})
-    return rows
+                if n not in best or float(mm) > best[n][0]:
+                    best[n] = (float(mm), pkg, d["id"])
+    return [{"a": n, "b": "*", "mm": mm,
+             "why": f"{pkg} package FR3 allow (checks/{BIKE}_{pkg}.json {cid}): declared thread engagement / un-tapped "
+                    f"hole of a fastener or screw-in part (see that row's src)"} for n, (mm, pkg, cid) in sorted(best.items())]
 
 
 def main():
     cat = json.load(open(os.path.join(REPO, "src", "data", "catalog", f"{BIKE}.catalog.json")))
     dims, assemblies, allowlist = [], [], []
+    external = {}
     dropped = []
     for pkg in PACKAGES:
         c = load(pkg)
@@ -139,8 +166,11 @@ def main():
         for n in c.get("allowlist", []):
             if n not in allowlist:
                 allowlist.append(n)
-        for n in (c.get("externalNodes") or {}):          # nodes of another package: in the bike GLB they are bound
-            pass
+        for n, g in (c.get("externalNodes") or {}).items():
+            # nodes of another merged package are in the bike GLB; nodes of a separate GLB (cables, electrical,
+            # bodywork) stay external for the bike-level G8 as well
+            if g not in PACKAGES.values() and g != f"build/{BIKE}.raw.glb":
+                external[n] = g
         for d in c["dims"]:
             if d.get("measure") == "penetration" and d.get("otherGlb"):
                 dropped.append(f"{pkg}.{d['id']}")
@@ -154,6 +184,9 @@ def main():
                 d["scope"] = f"mesh nodes of the {pkg} package ({PACKAGES[pkg]}); was '*'"
             dims.append(d)
     assemblies += [a for a in M2_SPLIT_PLATES if a not in assemblies]
+    # 416A rear grips are placed by the fasteners package (cad/dr650se/fasteners.py rear_grips), whose checks file
+    # lists no assemblies: add it here so G8.node_set knows its nodes
+    assemblies += [a for a in ["a_416a_rear_grip"] if a not in assemblies]
     allowlist += [n for n in ["hp_steer_top", "hp_steer_ground", "hp_front_contact", "hp_rear_contact", "hp_shock_lower"]
                   if n not in allowlist]
 
@@ -252,8 +285,37 @@ def main():
          "param": inline(3.0, "intake boot / air box to the shock body / reservoir at rear bottom-out (moving part): > 3 mm "
                               "(the 4.1 mm package result, clearance_report.py X1.intake_vs_shock_bottom)")},
     ]
+    # ---- M3 (MODELING-PLAN 5.2 steps 12-16): X1 vs the bodywork, colour variants V1 / V2, catalogue coverage
+    bike += [
+        {"id": "X1.bike_exhaust_vs_bodywork", "measure": "json_value", "file": CHASSIS_REPORT,
+         "path": ["clearance", "exhaust_to_bodywork_rest"], "minMm": 15.0,
+         "param": inline(15.0, "MODELING-PLAN 6.3 X1: exhaust clearance >= 15 mm to the bodywork (frame-mounted panels: "
+                               "the rest pose is their only pose)")},
+        {"id": "X1.bike_front_fender_vs_tyre_bottomed", "measure": "json_value", "file": CHASSIS_REPORT,
+         "path": ["clearance", "tyre_front_to_fender_bottomed"], "minMm": 5.0,
+         "param": inline(5.0, "front fender to front tyre at fork bottom-out (260 - 25 sag, SM 1-8): >= 5 mm "
+                              "(bodywork package X1.front_fender_bottom_out threshold)")},
+        {"id": "X1.bike_rear_bodywork_vs_tyre_bottomed", "measure": "json_value", "file": CHASSIS_REPORT,
+         "path": ["clearance", "tyre_rear_to_bodywork_bottomed"], "minMm": 5.0,
+         "param": inline(5.0, "rear fender / mud guard / seat base to the rear tyre at rear bottom-out: >= 5 mm "
+                              "(bodywork package X1 rows' threshold)")},
+        jv("V1.missing_variants", ASSEMBLY_REPORT, ["variants", "truth", "missingVariantCount"],
+           inline(0, "MODELING-PLAN 6.3 V1: every catalogue scheme is a KHR_materials_variants entry", unit="count",
+                  tag="oem-manual"), 0),
+        jv("V1.undeclared_variant_nodes", ASSEMBLY_REPORT, ["variants", "truth", "undeclaredNodeCount"],
+           inline(0, "V1: a variant changes only nodes declared for colour (bodywork alternative-group nodes, paint_frame "
+                     "slot, knuckle covers, rear shock spring, wheels)", unit="count", tag="oem-manual"), 0),
+        jv("V2.colour_truth", ASSEMBLY_REPORT, ["variants", "truth", "v2Mismatches"],
+           inline(0, "MODELING-PLAN 6.3 V2: every mapped material's colourCode = the picked item's colour suffix (2021) or "
+                     "the scheme's allocation row (period catalogue / brochure / CGI, slot paint_body)", unit="count",
+                  tag="oem-manual"), 0),
+        {"id": "COV.m3_non_hardware_bound", "measure": "json_value", "file": COVERAGE_REPORT,
+         "path": ["nonHardware", "boundPct"], "minMm": 90.0,
+         "param": inline(90.0, "MODELING-PLAN 5.3 item 9 (M3): >= 90 % of the applicable non-hardware catalogue items bound "
+                               "(pilot/dr650se_coverage.py; % in the mm field)", unit="pct", tag="oem-manual")},
+    ]
     out = {
-        "about": "Milestones M1 + M2 (DR650SE rolling chassis + engine, intake, exhaust, drivetrain) acceptance checks for "
+        "about": "Milestones M1 + M2 + M3 (DR650SE rolling chassis + engine, intake, exhaust, drivetrain) acceptance checks for "
                  "public/models/dr650se.glb, generated by tools/asset-pipeline/pilot/dr650se_checks.py from the ten package "
                  "checks files + the bike-level checks "
                  "(see the generator's docstring).  Package checks run unchanged on the assembled raw GLB "
@@ -261,12 +323,14 @@ def main():
                  f"({', '.join(dropped)}) are replaced by FR3.cross_package_rest.",
         "assemblies": assemblies,
         "allowlist": allowlist,
+        "externalNodes": dict(sorted(external.items())),
         "chassisCheck": {
             "packages": PACKAGES,
             "manifests": {p: f"build/cad/{BIKE}/{p}/manifest.json" for p in PACKAGES},
             "spacingMm": 1.0, "epsMm": 0.2,
             "steerDeg": [-43.0, -35.0, 35.0, 43.0], "steerBottomedDeg": [-35.0, 35.0],
-            "allow": ALLOW + ALLOW_M2 + package_allow_rows(),
+            "interferenceExclude": INTERFERENCE_EXCLUDE,
+            "allow": ALLOW + ALLOW_M2 + electrical_allow_rows() + package_allow_rows(),
             "floatGapMm": 1.0, "floatAllow": FLOAT_ALLOW,
             "clearance": [
                 {"id": "tyre_front_to_lower_bracket_bottomed", "a": ["tyre_front"], "b": ["under_bracket"],
@@ -285,6 +349,15 @@ def main():
                  "state": {"rearTravel": "bottom"}, "what": "intake (boot, air box) to the shock / swingarm at rear bottom-out"},
                 {"id": "fork_to_frame_lock", "a": ["outer_tube_l_body", "outer_tube_r_body", "inner_tube_l", "inner_tube_r", "fork_boot_l", "fork_boot_r"], "b": ["frame"],
                  "state": {"steerDeg": 43.0}, "what": "fork legs to the frame at the SM steering lock (no stops modelled)"},
+                # M3: X1 against the bodywork (MODELING-PLAN 6.3 X1: >= 15 mm to bodywork at full compression; the
+                # bodywork is frame-mounted, so the rear bottom-out pose only moves the swingarm side)
+                {"id": "exhaust_to_bodywork_rest", "a": package_mesh_nodes("exhaust"), "b": BODY_PANELS,
+                 "state": {}, "what": "X1: exhaust to the bodywork panels (side covers, rear fender, seat base) at rest"},
+                {"id": "tyre_front_to_fender_bottomed", "a": ["tyre_front"], "b": ["front_fender_451a"],
+                 "state": {"frontTravel": "bottom"}, "what": "front tyre to the front fender at fork bottom-out (BW / X1)"},
+                {"id": "tyre_rear_to_bodywork_bottomed", "a": ["tyre_rear"],
+                 "b": ["rear_fender_body_474a", "rear_fender_front_body", "rear_fender_mud_guard", "rear_fender_extension", "seat_base"],
+                 "state": {"rearTravel": "bottom"}, "what": "rear tyre to the rear fender / mud guard / seat base at rear bottom-out"},
             ],
         },
         "dims": bike + dims,

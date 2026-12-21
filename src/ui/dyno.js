@@ -2,7 +2,7 @@
 // chassis-dyno drum, so the gearbox, clutch and road load can be felt without going for a ride.
 //
 //   • drivetrain from SPECS: real gear ratios, primary + final drive (sprockets), rear tyre rolling
-//     radius parsed from the tyre size ("120/90-17", "4.60-18"), 1-N-2-3-4-5 pattern
+//     radius parsed from the tyre size ("120/90-17", "4.60-18") or shared with the ride simulation
 //   • road load the drum simulates: rolling resistance + aero drag + the bike/rider mass (inertia
 //     reflected through the gearing), selectable rider load
 //   • clutch: lever 0..1 → engagement (friction zone like a real cable clutch), capacity ∝
@@ -14,6 +14,10 @@
 //     engine braking when the throttle closes in gear, speed decays in neutral
 // Uses only EngineSim's public surface: step(), netTorque(), omega, rpm, running, inertia, p.peakTorque,
 // limiterRpm. Works (kinematically) with the panel's FallbackEngine too. No DOM / three.js (node-testable).
+
+import { ShiftPedal } from '../core/shift-pedal.js';
+import { autoDrive, autoGear } from '../sim/auto-drive.js';
+import { chassisParams, engineParams, transmissionParams } from '../sim/params.js';
 
 export const RPM2W = Math.PI / 30;
 const G0 = 9.81;
@@ -45,6 +49,23 @@ export function tyreRadius(str) {
 
 /** Drivetrain + road-load parameters for a bike (SPECS[id], optional BikeModel.geometry). */
 export function dynoParams(specs, geo = null) {
+  const sm610 = specs?.id === 'sm610';
+  const sx125 = specs?.id === 'sx125';
+  const vit = specs?.id === 'vit401g1' || specs?.id === 'vit401g2';
+  const xr = specs?.id === 'f900xr';
+  const touring = xr || specs?.id === 'fz6';
+  const streetBike = sm610 || sx125 || vit || touring;
+  if (streetBike || specs?.id === 'tomos_apn6' || specs?.transmission?.type === 'auto2') {
+    const c = chassisParams(specs, geo);
+    return {
+      ...transmissionParams(specs), bikeKg: c.bikeMass, rF: c.rF, rR: c.rR,
+      wheelInertiaF: c.wheelInertiaF, wheelInertiaR: c.wheelInertiaR,
+      crr: streetBike ? 0.017 : 0.018, rhoAir: c.rhoAir, cdASolo: xr ? 0.42 : vit ? 0.37 : sm610 ? 0.42 : sx125 ? 0.36 : 0.32, cdARider: c.cdA * (touring ? 0.87 : 1), // Touring rider tucked for WOT pulls, as in BikePhysics.
+      topSpeedKmh: c.topSpeedKmh,
+      shiftPattern: specs.transmission?.shift_pattern ?? (sm610 ? '1-N-2-3-4-5-6' : undefined),
+      ...(streetBike ? { crankHz: 480, limiterRpm: engineParams(specs).limiter } : {}),
+    };
+  }
   const t = specs?.transmission || {};
   const ratios = Array.isArray(t.ratios) && t.ratios.length >= 3 && t.ratios.every((r) => r > 0) ? t.ratios.slice() : [2.45, 1.67, 1.27, 1.0, 0.83];
   const primary = +t.primary_ratio > 0 ? +t.primary_ratio : 2.2;
@@ -72,14 +93,16 @@ export class RollingRoad {
   constructor(specs, geo = null, opts = {}) {
     this.specs = specs;
     this.p = dynoParams(specs, geo);
+    this._shiftPedal = ShiftPedal.forBike(specs?.id);
     this.setLoad(opts.load || 'rider');
     this.reset();
   }
 
   reset() {
     this.gear = 0;
+    this._shiftPedal?.reset();
     this.v = 0;                 // road (drum) speed, m/s
-    this.engagement = 1;        // clutch engagement 0..1 (1 = fully in)
+    this.engagement = this.p.auto2 ? 0 : 1;        // clutch engagement 0..1 (1 = fully in)
     this.locked = false;        // clutch not slipping
     this.slipRpm = 0;
     this.loadTorque = 0;        // Nm at the crank last step (road load or clutch torque)
@@ -114,6 +137,7 @@ export class RollingRoad {
   /** Total reduction right now (0 in neutral and while the dogs are swapping). */
   get G() { return this.gear > 0 && this._shiftT <= 0 ? this.ratioFor(this.gear) : 0; }
   get shifting() { return this._shiftT > 0; }
+  get shiftPedal() { return this._shiftPedal?.value ?? 0; }
 
   /** Road-load force (N) at speed v: rolling resistance (fades in from standstill) + aero drag. */
   roadForce(v = this.v) {
@@ -122,7 +146,7 @@ export class RollingRoad {
   }
 
   // ───────────────────────────── shifting ─────────────────────────────
-  /** Next gear up in the 1-N-2-3-4-5 pattern (N → 2nd, 1st → 2nd: a full click goes past neutral). */
+  /** Next gear up (N → 2nd, 1st → 2nd: a full click goes past neutral). */
   upTarget(g = this.gear) { return g === 0 ? 2 : g < this.p.gears ? g + 1 : null; }
   downTarget(g = this.gear) { return g === 0 ? 1 : g === 2 ? 1 : g > 2 ? g - 1 : null; }
 
@@ -134,6 +158,13 @@ export class RollingRoad {
     const from = this.gear;
     to = Math.round(to);
     if (!(to >= 0 && to <= this.p.gears) || to === from) return null;
+    if (this.p.auto2) {
+      if (!!from === !!to) return null;
+      this.gear = to ? autoGear(1, this.kmh) : 0;
+      this.locked = false;
+      this.engagement = this.slipRpm = this.loadTorque = 0;
+      return { type: 'drive', from, to: this.gear };
+    }
     const lever = ctx.lever || 0, thr = ctx.throttle || 0, rpm = ctx.rpm || 0;
     // half-click to neutral only from 1st or 2nd (it sits between them)
     if (to === 0 && from > 2 && !ctx.direct) return this._ev({ type: 'denied', from, to, reason: 'neutral', msg: 'Neutral sits between 1st and 2nd — shift down to 2nd first.' });
@@ -142,13 +173,14 @@ export class RollingRoad {
     if (!ctx.direct && this._shiftT > 0) return null;
     // the box (and the engine) won't take a gear that would blow far past the limiter: a down-shift, or any gear
     // selected from neutral while the rollers are turning fast (N → 1st / 2nd at 120 km/h)
-    const lim = ctx.limiterRpm || 7500;
+    const lim = ctx.limiterRpm || this.p.limiterRpm || 7500;
     if (to > 0 && (to < from || from === 0) && this.rpmInGear(to) > lim + 300) {
       return this._ev({ type: 'denied', from, to, reason: 'overrev', msg: `Too fast for ${ordinal(to)} — ${Math.round(this.rpmInGear(to))} rpm would over-rev it. Slow down first.` });
     }
     const clutch = lever > 0.5;
     const kind = from === 0 || to === 0 ? (clutch ? 'clutch' : 'clean') : clutch ? 'clutch' : thr > 0.15 ? 'cut' : 'clutchless';
     this.gear = to;
+    this._shiftPedal?.shift(from, to);
     this.locked = false;
     // dogs out → (gap) → dogs in: a short torque gap on an up-shift, a little longer down
     this._shiftT = from !== 0 && to !== 0 ? (to > from ? 0.05 : 0.07) : 0.02;
@@ -179,6 +211,27 @@ export class RollingRoad {
    */
   step(dt, sim, { throttle = 0, lever = 0, brake = 0 } = {}) {
     if (!(dt > 0) || !sim) return;
+    this._shiftPedal?.advance(dt);
+    const p = this.p;
+    if (p.auto2 && typeof sim.netTorque === 'function') {
+      this.thrEff = clamp(throttle, 0, 1);
+      this.brake = clamp(brake, 0, 1);
+      // Resolve the small crank inertia at ride cadence, even on a slow phone.
+      const steps = Math.ceil(480 * dt), h = dt / steps;
+      for (let i = 0; i < steps; i++) {
+        const axle = autoDrive(this, sim, h, this.thrEff, this.v / p.rR, p.rR, this.mEff * p.rR ** 2, p.efficiency);
+        const load = this.roadForce() + this.brake * 0.6 * this.mass * G0;
+        this.v = Math.max(0, this.v + h * (axle / p.rR - load) / this.mEff);
+      }
+      return;
+    }
+    // The street bikes use the ride simulator's cadence for the ECU
+    // cut and shutdown, even when the workshop renders at 30 Hz.
+    const steps = p.crankHz ? Math.ceil(p.crankHz * dt) : 1;
+    for (let i = 0; i < steps; i++) this._stepManual(dt / steps, sim, throttle, lever, brake);
+  }
+
+  _stepManual(dt, sim, throttle, lever, brake) {
     const p = this.p;
     if (this._shiftT > 0) this._shiftT = Math.max(0, this._shiftT - dt);
     if (this._syncT > 0 && this._shiftT <= 0) this._syncT = Math.max(0, this._syncT - dt);
@@ -208,7 +261,7 @@ export class RollingRoad {
     } else {
       const Ie = +sim.inertia > 0 ? +sim.inertia : +sim.p?.inertia > 0 ? +sim.p.inertia : 0.045;
       const peak = +sim.p?.peakTorque > 0 ? +sim.p.peakTorque : 55;
-      const Tcap = e * 1.7 * peak * (this._syncT > 0 ? 3.0 : 1);
+      const Tcap = e * 1.7 * peak * (this._syncT > 0 ? (p.syncBoost ?? 3) : 1);
       const Te = sim.netTorque(thr);
       const slip0 = sim.omega - G * (this.v / r);
       let done = false;

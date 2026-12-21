@@ -1745,3 +1745,413 @@ racers. The best next step is **one phone recording of a real APN 6**:
 
 Record WAV, with noise suppression off. That would turn T1–T3 from proxies into real targets.
 
+
+## 22. Four-stroke realism core (realism-core-4t, 2026-12-18)
+
+Scope: the shared four-stroke layer in `model.js` (PhysicalEngine: XR650R, XR650L, NX650, XT600, DR650SE) and `multicyl.js` (MultiEngine: F 900 XR, FZ6, SX125, SM 610, Vitpilen 401 G1/G2). The design is in SYNTH-DESIGN.md §23 and MULTI-CYLINDER-DESIGN.md §15.
+
+Work files: `build/sound-allbikes/realism-core-4t/` (scripts/, eval_*.json, compare_final.md, artifacts_std.txt, cpu_ab.*, node_cpu_ab.*, sweeps sw*/, it*/).
+- **Before set:** `build/sound-allbikes/before/` (std + the matched YouTube points), rendered from the task-start tree. A copy of that tree is in `realism-core-4t/src-before/`.
+- **After set:** `build/sound-allbikes/after-core/` (std 55 files + yt 30 points), the numbers the calibration agents start from.
+
+**Method.** Metrics are scored against the real-vs-real spread per bike × kind (`research/sounds/yt/analysis/psy-gap.json` 'spread', min..max of the real recordings). A metric counts as matching when the model value is inside that spread.
+- The AI listener was not used. This is a builder task; the listener is reserved for the evaluation agents.
+- Machine load during the runs was 12–35 on 16 threads (ride-sim / ride-human / Tomos survey / DR650SE CAD jobs from other workflows). Every timing below states its load.
+
+### 22.1 API: `cal.rc` (per engine, defaults `RC_DEFAULTS` in model.js)
+
+Each field is documented in the code with its tag ([LIT] / [EST] / [CAL]). The full table is in SYNTH-DESIGN §23.8.
+
+| problem | fields (default) |
+|---|---|
+| (1) per-cycle combustion | kerSig 0.06, kerLoad 0.8, kerDil 0.15, burnSig 0.55, burnCorr 0.6, cycRho 0.15, lamSig 0.025, lamSigEfi 0.012, lamRho 0.3, ignSig 0.3 °; valve-curtain jet vjSt 0.2, vjQ 0.6, vjK 1; driveline dlHz 7, dlZeta 0.3, dlJg 0.35 |
+| (2) structure | coverT 3.0, headT 6.5, finT 2.2 mm, finL 0, etaCover 0.05, etaHead 0.025, etaFin 0.02, basketR 0, etaClutch 0.04, headE 1, clutchE 1 |
+| (3)+(4) contacts | seatTau 0.15 ms, lashTau 0.22 ms, slapTau 0.6 ms, mechSig 0.2, slapDeg 2 °, slap2 0.15, bounce 0.25, chainMod 0.8, chainSig 0.35, gearRattle 0.5, rattleTau 0.3 ms |
+| (5) tail-pipe jet | jetSt 0.2, jetQ 0.5, jetMem 8 ms, jetAtk 0.6 ms, jetOrd 2, jetK 0.4 |
+| (6) idle | idleRpm 0 (= specs), idleTrim 0.12 /s; `cal.isc.kignD` (default 0.05·kign, unchanged behaviour) |
+| (7)+(8) cut / afterfire | portRho 1, portTau 2 s, limCut '' (ign for carb, fuel for EFI), oxMs 50 ms, popConc 0.05, popMs 2 ms, popSig 0.5 |
+
+Per-bike values in bikes.js:
+- DR650SE `rc: { idleRpm: 1300 }`.
+- F 900 XR `rc: { kerSig: 0.09, kerDil: 0.8 }`.
+- SX125 `rc: { kerSig: 0.09, kerDil: 0.6 }`.
+- `abyp` re-fitted on every carb / non-ISC engine (bisection over 2 seeds with the trim off, `scripts/abypfit.mjs`):
+
+| bike | abyp | idle |
+|---|---|---|
+| XR650R | 6.25e-6 | 1400 |
+| XR650L | 5.75e-6 | |
+| NX650 | 5.9e-6 | |
+| XT600 | 5.38e-6 | |
+| DR650SE | 5.64e-6 | 1300 |
+| SX125 | 2.02e-6 | 1900 |
+| SM 610 | 6.14e-6 | 1600 |
+| Vitpilen G1 | 3.55e-6 | 1680 |
+| Vitpilen G2 | 3.38e-6 | 1600 |
+
+The two-stroke entries were not touched.
+
+### 22.2 Score against the real spread (30 YouTube points, 9 metrics)
+
+`compare_final.md`: **inside the real spread, before 84 / 189 → after 97 / 189.** There are 21 fixes and 8 regressions. Per metric, points closer / farther to the real value: eJit 24 / 6, jitDet 15 / 15, crest 14 / 12, Rdw 15 / 15, TNR 6 / 1, Ndyn 18 / 11 (S 12 / 18 and z50 8 / 21 are the price of the band-limited contacts and the weaker jet; see the table).
+
+Fixes (outside → inside):
+- XR650R 09 crest and wobble.
+- XR650L 11 / 12 eJit; XR650L 13 TNR 13.6 → 0.
+- NX650 14 eJit, crest and z50.
+- XT600 17 Ndyn; XT600 18 TNR 9.4 → 0.
+- DR650SE 20 / 21 jitDet (2.29 / 2.38 → 3.81 / 3.37, spread 2.73–5.33) and z50.
+- FZ6 23 / 24 jitDet (18 → 12.3 / 11.9, spread 10.1–13.5).
+- F 900 XR 26 eJit and wobble; F 900 XR 27 z50.
+- SX125 29 eJit; SX125 30 jitDet.
+
+Regressions (inside → outside), each checked:
+
+| point | metric | before → after (spread) | why accepted |
+|---|---|---|---|
+| XR650R 09 | Ndyn | 1.077 → 1.057 (1.068–1.144) | marginal (0.011 below; Ndyn moved toward the real value on 18 of 30 points) |
+| NX650 14 | Ndyn | 1.079 → 1.059 (1.072–1.256) | marginal. The same point gained eJit, crest and z50. |
+| XT600 19 (fast idle) | eJit | 11.6 → 4.7 (9.3–12.0) | The old value came from irregular single-sample events, not from combustion: hfLock was 0.45 (real 0.90) and is now 0.87, and Rdw is closer. Raising kerSig for the XT600 alone brought eJit back only with jitDet / wobble far outside. |
+| XT600 19 | z50 | 7.28 → 5.33 (5.78–9.16) | Loudness median lower, because the jet (problem 5) is no longer the loudest broadband source. Same cause as the cruise b24 / b48 fixes. |
+| DR650SE 20 | wobble | 2.26 → 2.63 (1.40–2.59) | Seed noise: 1.7–3.2 over seeds at the same parameters (2.88 in the first after-core render). The other DR idle (21) is inside. |
+| SX125 29 | wobble | 1.32 → 1.67 (0.83–1.54) | The cost of eJit 3.3 → 7.3 and jitDet 1.88 (inside); the real recording 30 itself has wobble 1.70. |
+| SX125 29 | S | 1.278 → 1.215 (1.236–1.518) | Sharpness: the contact pulses are now band-limited (problems 3 / 4), so the 6–10 kHz edges are gone. |
+| SX125 30 | z50 | 7.68 → 6.65 (7.06–8.92) | Same as XT600 19 z50 |
+
+### 22.3 Evidence per problem
+
+**(1) Per-cycle combustion.** The scatter acts on the burn rate, the ignition delay and λ. It reaches the exhaust through the EVO pressure (`scripts/probe.mjs --trace`).
+- Idle eJit rose on 16 of 17 idle points (XT600 19 is the exception; e.g. DR 3.5 → 4.6, SX125 3.3 → 7.3, F 900 XR 8.9 → 10.6). It stays below the real value on most points (real 7–33), which is what remains for the calibration agents.
+- jitDet moved into the spread on DR650SE, FZ6 and SX125 30.
+- Aperiodic flow noise: the valve-curtain jet is an independent band-limited stream per port (SVF at St·U/D_h). It is modulated by each blowdown's own valve velocity.
+
+**(2) Geometry-derived modes.** Wide fixed lines (`wideLines`) in the free idles went from 5–10 to 0 on every bike (DR 9 / 6 → 0, FZ6 10 → 0). Remaining lines: XT600 19 has 1 and F 900 XR cruise has 3 (both before 8 / 5).
+
+**(3)+(4) Per-firing mechanics.** Every contact is a half-sine of the original area (no single-sample kicks). The first values seatTau 0.08 / lashTau 0.12 ms raised the DR idle HF kurtosis to 27 (7.5 clicks/s). Final 0.15 / 0.22 ms: DR idle kurtosis 9.7 / 0.8 clicks/s in the probe, 14.7 / 2.2 in the std 'rear' render (before 9.6 / 3.0).
+- XT600 19 hfLock 0.45 → 0.87 (real 0.90): the HF is now phase-locked to the firing like the recording.
+- Valve bounce, a second slap and cam-chain tension modulation all vary per event.
+
+**(5) Tail-pipe jet.** Before, the DR cruise had its 2–4 / 4–8 kHz bands above 0.2–2 kHz. After, every cruise point has its HF bands lower:
+
+| point | b24 / b48 re 0.2–2 kHz, before → after | real |
+|---|---|---|
+| DR 22 | −23.8 / −17.4 → −29.1 / −31.1 | −43.5 / −54.5 |
+| XR650R 10 | −18.1 / −10.7 → −23.5 / −20.4 | −32.7 / −38.8 |
+| XT600 17 | −11.3 / −6.2 → −15.8 / −13.8 | −6.3 / −22.5 |
+| SM 610 33 | −17.7 / −33.4 → −20.9 / −40.8 | −21.6 / −31.0 |
+
+Roughness Rdw on cruise:
+
+| point | before → after | real |
+|---|---|---|
+| DR 22 | 2.08 → 0.94 | 0.88 |
+| XT600 17 | 1.77 → 1.10 | 0.92 |
+| XR650R 10 | 2.94 → 1.57 | 0.36 |
+| SM 610 33 | 2.05 → 0.99 | 0.25 |
+| Vitpilen G1 36 | 1.70 → 1.11 | |
+| Vitpilen G2 37 | 1.62 → 1.22 | |
+
+Tonal-to-noise TNR: XR650L 13 13.6 → 0, XT600 18 9.4 → 0, NX650 16 23.2 → 0, Vitpilen G1 36 11.2 → 0 (all real 0). FZ6 WOT 25 and SX125 cruise 31 stay tonal (≈ 30, real 0): their pipe resonances, not the jet.
+
+**(6) Idle.**
+- DR650SE idle 1513 → 1298–1301 rpm (OEM 1300 ±100; recordings 1303 / 1307).
+- XR650L / NX650 1298–1299, XR650R 1391–1457, SX125 1896–1900, SM 610 1648, Vitpilen G1 1668.
+- Idle wander, σ of 0.25 s rpm means (`scripts/idletrace.mjs`), before → after: FZ6 5.33 → 3.72 %, F 900 XR 3.31 → 2.81 %, NX650 2.12 → 1.89 %.
+- The idle-trim governor (1.5/s) hunted with ≈ 1.3 s swells. Now it is a slow screw (0.12/s) and the wander comes from the combustion draws.
+
+**(7) Cut cycles.**
+- A held spark cut (`scripts/cutlevel.mjs`, exhaust level of the cut cycles vs the fired ones) changed from +2.4 dB (cut louder than fired) to −2.0 dB at the XR650R, −2.3 at the XT600, and +1.5…2.4 → +0.3 at the DR650SE.
+- Per-cycle (`cutcyc.mjs`, every 4th cycle cut): −1.3…−2.9 dB.
+- EFI engines cut the fuel, so their cut cycles only pump.
+- Post-oxidation removes afterfire that is not physically warranted:
+  - DR 22 cruise pops per 5 s 25 → 3, F 900 XR 28 25 → 1;
+  - std decel afterfires NX650 16 → 1, XR650L 19 → 2;
+  - overrun keeps 5–9 irregular pops per run.
+
+**(8) Overrun crackle.** Pops are a Wiebe pocket burn over a log-normal duration, so every pop is band-limited. The edge sharpness max|Δx| / rms of the pops fell: SM 610 1.1 → 0.3, NX650 2.1 → 0.6, XR650L 1.7 → 0.7. Their intervals are irregular (CV 0.3–1.0), as in the recordings.
+- The SM 610 gave no pops in the `overrun.mjs` test, before or after: its carb overrun stays below popConc. Pops are a calibration item there (popConc / fuel cut-off), not a model gap.
+
+### 22.4 Per-bike `cal.rc` choices
+
+Sweeps sw4–sw7 (`build/.../realism-core-4t/sw*/`). For the F 900 XR, `{ kerSig 0.09, kerDil 0.8 }` moved 26 / 27 eJit, wobble, crest and z50 inside with no regression. For the SX125, `{ kerSig 0.09, kerDil 0.6 }` fixes eJit 29 and jitDet 30, at the cost of wobble 29 (see 22.2). The jet level (jetK 0.7–1.0) does not change the SX125 idle metrics (its idle jet is negligible). Higher kerSig on the singles pushed wobble out of the spread.
+
+### 22.5 Artifacts (offline, tools/artifact-detect.mjs D2 / D3 / D9 on the std set, `artifacts_std.txt`)
+
+- Totals over 55 renders: phase-free sparks 35 → 17, steps 0 → 0, HF clicks 4068 → 1184.
+- NaN 0, clipped 0, limiter gain reduction 0. Levels −1.4…+1.0 dB vs before.
+- Largest gains: sweeps (NX650 41.6 → 8.8 clicks/s, SM 610 49.7 → 5.4, Vitpilen G2 40.6 → 0.4) and decels (SM 610 26.6 → 4.8, NX650 20.0 → 6.0).
+- Higher than before:
+  - XR650R rev 1.2 → 10.9 and decel 0.9 → 9.8 clicks/s; F 900 XR decel 0 → 7.4 and rev 0 → 3.2; DR rev 4.6 → 6.6.
+  - `clickdiag.mjs` puts these clicks on the limiter re-fires after the now quieter cut cycles, and on each WOT firing at 3000–3600 rpm. That is the crisp per-firing detail the real recordings have (real hfLock 0.6–0.9), not discontinuities. D3 steps stay 0.
+  - SM 610 rev sparks 5 → 9: all at the 8500 rpm limiter (fired cycle 15–18 dB over its cut neighbours).
+- Start scenarios have high kurtosis (57–103), before 28–121: the cranking catch is a single event by nature.
+
+### 22.6 FZ6 idle (pre-existing, not fixed)
+
+With the ISC off and every random draw off, the FZ6 idle still swings ±11 % with a 2 s period (x_r 0.73–0.78, VE 0.10 at closed throttle). This is an open-loop limit cycle of the residual-gas feedback. P / I / D / spark-gain grids gave 3.7–7.7 % at best (real 1.0–1.35 %). It is a gas-exchange calibration item for the FZ6 (MULTI-CYLINDER-DESIGN §15).
+
+### 22.7 Two-stroke identity
+
+TwoStrokeEngine never enables the core (`r4On` false). sha-256 of the float output (free idle + blip + follow cruise, `scripts/hash2t.mjs`) is identical for the old vs new model.js + multicyl.js on today's twostroke.js:
+- A35 089fbb67407db927
+- APN 6 7093d66194c4d603 (twostroke.js changed in the parallel tomos-round2 work during this task; old and new core still identical, as was 273f8954cdf0f9cb before that change)
+- D7 82d5dabe2bb20a01
+
+### 22.8 CPU (AudioWorklet, headless Chrome, A/B in one session)
+
+`scripts/cpu_ab.mjs`: one Chrome session per run, a fresh page per bike. Every 4T bike × every exhaust option (136) is rendered as an offline AudioWorklet render of the engine-lab-test B1 shape: 8 s, 3000 rpm part load, then a WOT ramp to 6000 from 1 to 4 s. The old (task-start) and new trees are interleaved old / new / old / new, and the min of 2 is taken. cpu = render time / audio time = the share of the per-block budget.
+
+Max new per bike, % (old max in brackets):
+
+| bike | new (old) | bike | new (old) |
+|---|---|---|---|
+| XR650R | 16.4 (14.3) | F 900 XR | 17.0 (17.0) |
+| XR650L | 19.8 (16.3) | FZ6 | 23.3 (21.7) |
+| NX650 | 13.1 (12.3) | SX125 | 12.2 (11.6) |
+| XT600 | 13.3 (11.1) | SM 610 | 12.7 (12.0) |
+| DR650SE | 11.3 (10.1) | Vitpilen G1 | 13.9 (12.8) |
+| | | Vitpilen G2 | 13.7 (12.2) |
+
+- Median new / old: 1.11. Every bike × exhaust is ≤ 25 %. The worst is FZ6 LeoVince LV One at 23.3 %; FZ6 stock is 20.6 → 22.6 %.
+- Mode 'worklet' throughout, NaN 0.
+- Machine load:
+  - the multi-cylinder run (`cpu_ab3.json`) ran at load average 4.4–4.8;
+  - the singles (`cpu_ab_part1.log`, `cpu_ab2.json`) ran at 7–19, during the ride-polish Chrome jobs and before the last model.js CPU saving (the valve-jet band now idles while the valve is shut).
+- Node profile of the FZ6 (`scripts/cpu_feat.mjs`, load ≈ 4): 17.0 → 19.4 % of real time. No single term costs more than 0.6 pp; the cost is spread over the port loop (kr, valve-jet band) and the per-sample outlet and mechanics terms.
+- Note: the engine-lab-test B check gives the FZ6 a stricter internal margin (< 22 % in its 16 s 3000 → 9800 render). Before this work that check read 20.0 % at light load and 29–31 % under load (build/fz6-tone, build/topspeed-sound logs), so it is load-bound. The automatic quality fallback (MULTI-CYLINDER-DESIGN §9.3) still covers the four.
+
+### 22.9 Test suite (tools/engine-lab-test.mjs --no-browser, 4T groups A1–A3, MC0–MC6, V1–V5, VP)
+
+`engine-lab-test-4t.log`: 159 ok, 4 FAIL. The CAL targets keep their status from before. F 900 XR idle odd/even is 1.4 dB (−2.6 before; recordings −9…+5). FZ6 cruise non-firing / firing went −7.8 → −9.0 dB, closer to the R6 range of −10.7…−12.3. The run first exposed three problems, now fixed:
+
+- **MC0 (MultiEngine N = 1 ≡ PhysicalEngine) failed at −0.1…−23 dB.** The valve-jet band and the tail-jet band consumed their noise streams differently in the two classes. Both now run only while their source is non-zero. MC0 is back to −180…−213 dB.
+- **A3 / MC4 exhaust A/B swaps: 5–10× the steady p99.9** (DR650SE, XR650L, NX650; F 900 XR 3.02).
+  - Two pre-existing transients were exposed by the 3× smoother steady signal: the forced-flow ghost pipe and the muffler-shell input step at the promotion (SYNTH-DESIGN §23.9).
+  - With the swap moved by 5–30 ms they were 1.3–1.9× in the old tree too.
+  - Now 1.0–1.8× (DR650SE 0.98 / 1.68 / 1.05 / 1.17 / 1.24, F 900 XR max 1.45).
+
+Remaining FAILs, all F 900 XR firing-comb checks measured in gear 3 at 1250 rpm:
+- "k4 a local minimum": −16.5 / −15.4 / −11.4 dB; before −11.1 / −31.6 / −7.4.
+- "360° crank odd/even": −18.6 dB vs ≤ −20; before −20.3.
+- The 'low' / 'verylow' tier "comb zero kept".
+
+The cause is the two-mass driveline (problem 1). With `dlHz 0`, k4 is back to −30.9 and odd/even to −19.9, with portRho contributing the last 0.4 dB.
+- The deep k4 zero needs the crank rigidly coupled to the vehicle inertia. In neutral (crank inertia only), the old model had no k4 zero either: −6.6 / −5.2 / −4.6 dB. The new model has none in neutral: −10.4 / −6.0 / −4.3.
+- The 360° odd/even in neutral, where the F 800 GS recordings (−24…−26) were made, is −22.0 now vs −20.3 before. That is closer to the recordings.
+- So these checks encode the rigid-crank assumption. They are left failing, not re-tuned, and are reported to the calibration agents. Two levers exist: `cal.rc.dlHz` / `dlZeta` per bike (dlZeta 0.7 restores k4 to −21.4, odd/even stays −18.5), or measuring the idle fingerprints in neutral.
+
+
+### 22.10 Live artifacts (real-time AudioWorklet, Engine Lab page, `scripts/live_art.mjs`, `live_art.json`)
+
+Method: the ART.8 recorder tap of engine-lab-test, on the 4T bikes. Each run is 15.7 s: electric start → idle → throttle ramp → WOT 2.5 s → snap shut (overrun) 2.5 s → 3 blips. Load average 2.5–5.0.
+
+| bike | idle rpm | D2 sparks (idle / WOT / overrun) | D3 steps | NaN | clipped | D9 kurt / clicks/s (idle, WOT, overrun) | worklet CPU mean |
+|---|---|---|---|---|---|---|---|
+| DR650SE | 1321 | 0 (0 / 0 / 0) | 0 | 0 | 0 | 9.9 / 1.5, 7.6 / 0.4, 39 / 2.4 | 10.2 % |
+| XR650R | 1410 | 0 | 0 | 0 | 0 | 9.1 / 0.5, 8.7 / 7.2, 40 / 5.2 | 9.0 % |
+| F 900 XR | 1225 | 0 | 0 | 0 | 0 | 5.2 / 0, 5.6 / 0, 25 / 1.6 | 15.8 % |
+| FZ6 | 1260 | 3 (0 / 0 / 2) | 0 | 0 | 0 | 163 / 0.5, 4.1 / 0, 16 / 1.6 | 22.8 % |
+| SM 610 | 1603 | 6 (0 / 2 / 0) | 0 | 0 | 0 | 3.5 / 0, 7.6 / 9.2, 17 / 1.6 | 12.7 % |
+
+- No steps, NaN or clipping anywhere.
+- The overrun kurtosis is the afterfire pops (band-limited, irregular, 1.6–5 clicks/s). The SM 610 WOT clicks and sparks are its rev limiter. The FZ6 idle kurtosis comes from a single event in the 2 s idle window, with 0 sparks and 0.5 clicks/s.
+- The two recorder gaps on the singles are main-thread message gaps of the recorder, not engine dropouts.
+- Peak worklet CPU readings (0.3–0.58) are single-block maxima at Date.now() resolution. The means are the budget figure.
+
+
+## 23. Tomos round 2: the APN 6 against its own YouTube recordings (tomos-round2, 2026-12-18)
+
+Before this round every Tomos target was a proxy: an old Tomos of unknown model, a Simson, the WWS racers (§21.4). This
+round matches the **APN 6 against its own YouTube recordings** (research/sounds/yt/tomos-apn6.json, tomos-apn4.json),
+with the A35 and the D7 alongside.
+
+### 23.1 The matched points
+
+There are 13 points. Each one is rendered on the matching rpm trace and listener, 2 seeds. Both the model and the
+recording are measured through the same Opus 128k chain and the same code (realism-core cycana / idx_measure, and the
+self-tested apn_analyse cycle tracker).
+
+APN 6 (9 points):
+
+| clip | what | listener |
+|---|---|---|
+| Bt_Sy7ssfyk | 1984 APN 6, stock, Bing 12: WOT 80.5–89.6 s (3rd), 99–121.5 s (4th, steady 104–118 s), 161 s | rider camera `lpos` [0.35, 1.45, 0] |
+| rKGcTWPoIcY | dyno, SL / SLC pipe vs stock | fixed mic, garage |
+| hV2FabhQuY8 | warm idle 88.5–99.5 s | handheld 1 m |
+| iUGm-vXl2qs | idle, MF Power vs original exhaust, back to back | handheld 1 m |
+| JH3B3QIavpo | 1982 original, idle | handheld 1 m |
+
+A35 (2 points): E8IJI4zEjWg cruise (rider camera) and an idle. D7 (2 points): BT 50 held revs, GP 50 pass.
+
+The real excerpts stay in build/sound-allbikes/tomos-round2/yt (local, never shipped). Scripts: tomos-round2/scripts
+(yt_spec.json, yt_prep.py, yt_jobs.py, render.mjs, yt_score.py, yt_table.py).
+
+**Re-grade.** E8IJI4zEjWg 103.5–111.4 s (A35) is **music, not engine**. Octave-related tonal lines
+(402 / 804 / 1608, 544 / 1088 / 2184, 646 / 1294 / 2588 Hz) stand 22–38 dB over the local spectrum and change together
+in chord steps. The 103.5 and 107.0 segments are now grade C (were B / A); 98.7–103.5 is B, with an upper-bound note.
+The data are in research/sounds/yt/tomos-a35.json, with `gradeBefore` and a note on each.
+
+### 23.2 What the recordings say (BEFORE, the task-start model)
+
+| point | metric | recording | model | verdict |
+|---|---|---|---|---|
+| dyno, stock (fixed mic) | harmonic COV 1–4 | 0.49 | 0.46 | close |
+| | phase wander | 89° | 68° | low |
+| | 0.5–8 kHz tilt | | | 2–4 dB bright at 2–8 kHz re 200–8 kHz |
+| rider camera, WOT | 1–2 kHz re 60–200 Hz | −4.9 / −0.2 / −2.4 dB | +2.5 / +2.2 / −0.1 dB | too bright |
+| | 2–4 kHz re 60–200 Hz | −11.7 / −6.4 / −6.5 dB | +1.7 / +1.4 / −0.6 dB | too bright |
+
+At the rider camera, an ablation shows the bearing train and case 8 dB(A) over the exhaust at the rider's head. The
+camera housing's HF loss is unknown, so 4–16 kHz there is not a target.
+
+Idle: the three stock handheld idles have their tilts inside their own spread, but they idle too slowly:
+
+| metric | recordings | model |
+|---|---|---|
+| idle speed (cycle tracker) | 1592–1777 rpm | 1468–1578 rpm (settled at ≈ 1570 against its set 1700) |
+| 2 kHz kurtosis | 8–12.5 (jh 3.4) | 4.8 |
+| HF clicks | 0.3–0.65 /s | 0 /s |
+| apn period jitter | 6–24 % | 2.6–6 % |
+
+**Bearing-train ablation.** At the idle and rider-camera points the bearing train alone made 0.5–8 kHz, 10–18 dB over the
+exhaust. The MF Power swap moved the model 0.8 dB(A); the real swap moved it 3.6 dB(A), every band by 2–7 dB.
+
+### 23.3 What changed (TWO-STROKE-DESIGN §7.10–§7.12)
+
+1. **Rider zone** (`T2_RZ_SHADE` 0.85, twostroke.js). An ear above the seat within the rider's footprint over the case
+   hears the engine path through the rider's body: a Maekawa screen, the same `lShade` low-pass mix as the rear shade.
+   Exhaust and intake are untouched. Only the helmet / rider-camera listeners are affected: 0 of the 43 scoring jobs,
+   the survey and the RC tests.
+2. **Pilot-circuit λ scatter** (`T2_PILOT_LAM` 2.2). With the slide shut, C1's per-revolution λ σ is 0.08 → 0.18 (idle
+   and closed-throttle overrun only).
+3. **Idle screw** (bikes.js `tomos_apn6.cal.abyp`): 1.7e-6 → 1.9e-6, so the free idle reaches its set 1700 rpm.
+   **APN 6S kit** idle screw × 1.28 (`abypK`, kits-2t.js): it idled at 790–1300 rpm and stalled (§21.4 gap 5); now
+   1687–1691 rpm, no stall.
+4. **Tried and dropped:**
+   - squeeze-film bearing cushioning: N_f 3200 took 2–8 kHz 7–10 dB under the idles; N_f 1200 cost the idle harmonic COV
+     0.04;
+   - a harder load-event bearing rate: kurtosis 4.5 → 4.6 only;
+   - an engine ground-image cut at the rider: 0.5–1 kHz 1.2 dB further off.
+
+### 23.4 Before → after against the APN 6 YouTube points
+
+Model values are the median of 2 seeds, Opus chain. Format: before → after (recording).
+
+**Idle, handheld 1 m** (hv / iuorig / jh, stock; iumf, chamber vs MF Power):
+
+| metric | hv | iuorig | jh | iumf |
+|---|---|---|---|---|
+| idle rpm (cycle tracker) | 1516 → 1636 (1665) | 1578 → 1680 (1592) | 1468 → 1666 (1777) | 1654 → 1606 (1669) |
+| harmonic COV 1–4 | 0.53 → 0.50 (0.58) | 0.51 → 0.50 (0.60) | 0.52 → 0.50 (0.57) | 0.49 → 0.49 (0.49) |
+| phase wander 2–4 | 71 → 72° (146) | 67 → 74° (108) | 70 → 71° (128) | 58 → 66° (113) |
+| apn period jitter | 4.4 → 6.7 % (24.2) | 6.1 → 2.2 % (5.9) | 5.6 → 5.5 % (15.1) | 2.6 → 3.1 % (12.7) |
+| 1–2 kHz re 60–200 Hz | −4.4 → −3.8 (−11.6) | −4.3 → −4.0 (−9.4) | −4.4 → −3.8 (−0.6) | |
+| 2–4 kHz re 60–200 Hz | −6.9 → −6.1 (−5.4) | −6.7 → −6.3 (−9.3) | −6.9 → −6.2 (−7.1) | |
+| 4–8 kHz re 60–200 Hz | −12.4 → −11.6 (−13.8) | −12.3 → −11.8 (−12.5) | −12.5 → −11.8 (−17.6) | |
+
+The 4–8 kHz rise of 0.7–0.8 dB comes from the bearing train at the higher (correct) idle speed: power ∝ N³.
+
+**WOT at the rider camera** (bt104 / bt81 / bt161):
+
+| re 60–200 Hz | bt104 | bt81 | bt161 |
+|---|---|---|---|
+| 1–2 kHz | +2.5 → +0.4 (−4.9) | +2.2 → +0.1 (−0.2) | −0.1 → −2.2 (−2.4) |
+| 2–4 kHz | +1.7 → −1.2 (−11.7) | +1.4 → −1.6 (−6.4) | −0.6 → −3.0 (−6.5) |
+| 4–8 kHz | −3.0 → −5.4 (−13.3) | −3.3 → −5.7 (−9.4) | −4.7 → −6.5 (−10.4) |
+
+| metric | before | after | recording |
+|---|---|---|---|
+| spectral centroid re 200 Hz | 1670–1818 Hz | 1460–1653 Hz | 617–733 Hz |
+| 0.5–1 kHz re 60–200 Hz | +3.2 / +2.2 / +0.5 | +2.1 / +1.4 / −0.3 | +2.5 / +7.5 / +6.4 |
+
+**Dyno** (fixed mic, rKGcTWPoIcY): unchanged within 0.1 dB in every band. Harmonic COV 0.46 / 0.47 (0.49 / 0.50),
+phase wander 67–69° (85–89°).
+
+**D7.** Unchanged at its matched points.
+
+**A35.** The non-rider points move only through the pilot scatter at idle:
+
+- A35 idle harmonic COV: 0.44 → 0.47 (0.83).
+- Its 1.3 s idle window, which starts at 2150 rpm and settles, reads 2146 → 1986 rpm (2142). The free idle itself is
+  1866–1882 → 1850–1856 rpm (2 seeds), so the pilot scatter makes it settle faster without changing where it settles.
+
+The A35 rider-camera cruise (E8IJI4zEjWg) gets the rider zone:
+
+| | before | after | recording |
+|---|---|---|---|
+| spectral centroid re 200 Hz | 1756 Hz | 1530 Hz | 1304 Hz |
+| 2–4 kHz re 60–200 Hz | +4.0 dB | +1.5 dB | +5.5 dB |
+| 4–8 kHz re 60–200 Hz | −2.7 dB | −6.5 dB | −3.3 dB |
+
+The centroid moves toward the recording, but the levels re 60–200 Hz move away.
+
+**Rider-camera caveat.** The two cameras disagree on the 60–200 Hz reference. The A35 camera has 1–2 kHz +18.9 dB over
+60–200 Hz; the APN 6 camera has −0.2…−4.9 dB. So those tilts carry each camera's LF response and wind filtering. The
+camera-independent shape is the centroid above 200 Hz and the band-to-band slopes:
+
+| slope | APN 6: recording / before / after | A35: recording / before / after |
+|---|---|---|
+| 2–4 kHz − 1–2 kHz | −6.8 / −0.9 / −1.6 dB | −13.4 / −0.5 / −0.9 dB |
+
+Both bikes move toward their recordings on this shape.
+
+### 23.5 Guards and regressions
+
+**Realism-core score** (43 jobs, build/sound-realism/realism-fix-1/data/jobs_all.json, core score.py): rows in range
+425 → 421 of 808.
+
+- The A35 rows keep every pass count. Only its idle renders move (pilot scatter); the idle-at-exhaust jobs stay at 3 / 4 / 3. The 43 jobs have no D7 point.
+- The APN 6 flips are borderline. Pooled by seed group (median): 294 → 292 of 570 inside. Five rows leave their range:
+  - 3 are single-run metric noise at unchanged band levels (≤ 0.4 dB in every band): 15 SLC HNR 8–14 kHz, HNR 0.3–1 kHz,
+    t1f FWHM;
+  - T2 6950 HNR 60–300 Hz: 9.96 → 10.33 (bound 10);
+  - **T2 3570 (Simson proxy, throttle 0.15): HNR 60–300 Hz 0.7 → −2.6 dB (bound ≥ 0).** This is a real effect of the
+    larger shut-throttle air at part throttle: the model's idle screw is a constant bypass, so it still adds air at a
+    0.15 throttle. The Simson is a proxy, and the APN 6's own idle speed takes priority. Open.
+
+**Engine-lab tests:**
+
+- `--only=T2,ART,RC`: all passed.
+  - T3 idle: kurtosis 4.5 / 4.6, 0 clicks/s.
+  - T1: 1–2 kHz 0.1 / 4–8 kHz −4.5 / 8–16 kHz −8.6 dB.
+  - T11: nobaffle +3.9, Homoet 4P +1.8, chamber +2.8, straight +9.9 dB(A).
+  - New RC.10: APN 6 free idle 1722 / 1613 rpm, APN 6S 1774 / 1715, no stall.
+  - Live worklet: D3 0, NaN 0, clip 0.
+- `--only=B` was run once at machine load average ≈ 10 (logs/elt_b.log). Its 25 % offline per-block budget failed for
+  Tomos and for the unchanged FZ6 alike (26.6–34.2 %): a load effect. Live ART.8, in the final T2 / ART / RC run, is inside
+  budget: worklet mean 23.6 % ≤ 25 %. A rerun at low load could not get a Chrome slot (both held by the ride-polish playtests for > 20 min). The
+  interleaved A/B below is the evidence for the change.
+
+**Offline D1 / D3 survey** (realism-fix-2 survey.mjs, every Tomos exhaust × 13 scenarios). Before reproduces §21 exactly:
+
+| bike | before: sparks (unattributed) | after: sparks (unattributed) |
+|---|---|---|
+| APN 6 | 14 (5) | 18 (1) |
+| A35 | 35 (9) | 37 (5) |
+| D7 | 294 (6) | 289 (8) |
+
+D3 steps 0 and read jumps > 1 sample 0 everywhere.
+
+**Standard samples:**
+
+| set | files | seconds | D3 steps | NaN | clip | D9 clicks |
+|---|---|---|---|---|---|---|
+| BEFORE | 94 | 696 | 0 | 0 | 0 | 0.062 /s |
+| AFTER | 94 | 696 | 0 | 0 | 0 | 0.059 /s |
+
+**AudioWorklet CPU.** Interleaved A/B in one headless Chrome (GPU), every Tomos exhaust at 6000 / 6500 / 12000 rpm,
+2 reps; machine load average 4–9. Mean of minima: 21.2 % now vs 21.4 % task start (ratio 0.99). APN 6 and A35 are at most
+24.1 %. The D7 at 12,000 rpm is 25.4–26.4 % in both trees: a known, unchanged overshoot.
+
+### 23.6 Still open (ranked)
+
+1. **Idle HF puffs.** The recordings' idle HF comes per firing: kurtosis 8–12.5, 0.3–0.65 clicks/s. The model's is the
+   steady bearing train: 4.7, 0. The MF Power swap moves the real 4–8 kHz by +6 dB and the model's by < 1 dB. The next
+   step is an exhaust-side port-jet level per fired cycle, bounded by the D1 rate of these recordings (TWO-STROKE-DESIGN
+   §19).
+2. **Cycle-to-cycle variation at idle** is still low: phase wander 66–74° (108–146°), period jitter 2–7 % (6–24 %).
+3. **0.5–2 kHz body.** The rider camera's 0.5–1 kHz is 1–8 dB short. The dyno's 0.5–2 kHz is 6–7 dB short re
+   60–200 Hz.
+4. **Straight pipe vs stock:** +9.9 dB(A) at WOT against the 15–20 dB expected.
+5. A35 at 50 m and the Parmakit race kit (§21.4 gap 4): not addressed in this round.
+6. The idle screw as a constant bypass (gap above).

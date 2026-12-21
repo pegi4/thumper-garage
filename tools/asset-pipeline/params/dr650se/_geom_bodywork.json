@@ -1,0 +1,2017 @@
+{
+ "meta": {
+  "generated": "geom_bodywork.py",
+  "task": "dr-bodywork",
+  "date": "2026-12-17",
+  "frames": "app mm (+X fwd, +Y up, +Z right; rear axle x 0, ground y 0)",
+  "flags": [
+   "seat height: SM 885 vs CGI 903 at the low point; the seat top is lowered 9 mm (geom.body.seat.top_shift) so BW3 holds against both within +-10 mm",
+   "filler cap x: CGI 0.881 vs bodywork.tank_cap_top 0.826 (brochure photo, +-0.015): CGI used",
+   "tank / seat / cover widths are not in any OEM source: BP third-party top view (+-15-20 mm) and the 13.0 L capacity (tank width trimmed to the capacity) are the only constraints",
+   "frame tabs for the tank rear bolts, seat brackets, frame-cover grommets and the tank front-cover brackets are not modelled by the frame package: these fasteners seat on / thread into the bare tube surface"
+  ]
+ },
+ "params": {
+  "geom.body.tank.top": {
+   "value": [
+    [
+     807.3,
+     1047.3
+    ],
+    [
+     829.2,
+     1057.1
+    ],
+    [
+     851.1,
+     1060.4
+    ],
+    [
+     905.9,
+     1060.4
+    ],
+    [
+     927.8,
+     1052.7
+    ],
+    [
+     949.7,
+     1031.9
+    ],
+    [
+     960.7,
+     1018.8
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "TANK ASSY,FUEL 49100-32E60 (420A ref 1), visible top line (centre plane silhouette) between the seat nose and the front-top corner: yellow-mask top boundary, x 0.807-0.961 (the filler cap stands above it, read separately)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1240,
+      428
+     ],
+     [
+      1260,
+      419
+     ],
+     [
+      1280,
+      416
+     ],
+     [
+      1330,
+      416
+     ],
+     [
+      1350,
+      423
+     ],
+     [
+      1370,
+      442
+     ],
+     [
+      1380,
+      454
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.tank.top_hidden": {
+   "value": [
+    [
+     640.0,
+     886.0
+    ],
+    [
+     700.0,
+     906.0
+    ],
+    [
+     760.0,
+     975.0
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 20.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "tank top centre line under the seat nose (hidden): must stay below the seat base and above the visible yellow wedge under the seat edge (CGI x 0.643-0.785: 810 -> 985 at the seat side edge); smooth continuation of the visible top line to the rear end, raised at the rear so the rear mounting tab clears the rear mount stack (frame top 865 + grommet 18 + tab) under it (ENV)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.body.tank.wing_front_top": {
+   "value": [
+    [
+     971.6,
+     984.8
+    ],
+    [
+     982.6,
+     977.1
+    ],
+    [
+     1004.5,
+     962.9
+    ],
+    [
+     1026.4,
+     945.4
+    ],
+    [
+     1048.3,
+     928.9
+    ],
+    [
+     1070.2,
+     910.3
+    ],
+    [
+     1080.1,
+     896.1
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "front 'wings' of the tank either side of the head tube (the backbone top at x 0.95 is 1016, 16 mm under the tank top: the tank splits into two lobes there): upper front edge = yellow boundary along the black MOLDING (ref 4)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1390,
+      485
+     ],
+     [
+      1400,
+      492
+     ],
+     [
+      1420,
+      505
+     ],
+     [
+      1440,
+      521
+     ],
+     [
+      1460,
+      536
+     ],
+     [
+      1480,
+      553
+     ],
+     [
+      1489,
+      566
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.tank.bottom": {
+   "value": [
+    [
+     654.0,
+     787.6
+    ],
+    [
+     697.8,
+     782.2
+    ],
+    [
+     741.6,
+     777.8
+    ],
+    [
+     785.4,
+     774.5
+    ],
+    [
+     829.2,
+     770.1
+    ],
+    [
+     873.0,
+     764.6
+    ],
+    [
+     916.8,
+     759.2
+    ],
+    [
+     949.7,
+     755.9
+    ],
+    [
+     971.6,
+     757.0
+    ],
+    [
+     993.5,
+     770.1
+    ],
+    [
+     1015.4,
+     790.9
+    ],
+    [
+     1037.3,
+     817.2
+    ],
+    [
+     1059.3,
+     845.7
+    ],
+    [
+     1070.2,
+     861.0
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "lower outer edge of the tank side (wing) = yellow-mask bottom boundary (the rubber MOLDING ref 4 runs below / in front of it, modelled separately)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1100,
+      665
+     ],
+     [
+      1140,
+      670
+     ],
+     [
+      1180,
+      674
+     ],
+     [
+      1220,
+      677
+     ],
+     [
+      1260,
+      681
+     ],
+     [
+      1300,
+      686
+     ],
+     [
+      1340,
+      691
+     ],
+     [
+      1370,
+      694
+     ],
+     [
+      1390,
+      693
+     ],
+     [
+      1410,
+      681
+     ],
+     [
+      1430,
+      662
+     ],
+     [
+      1450,
+      638
+     ],
+     [
+      1470,
+      612
+     ],
+     [
+      1480,
+      598
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.tank.x_span": {
+   "value": [
+    640.0,
+    1086.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "tank rear end (yellow wedge under the seat nose ends at u 1090) and front tip of the wings (yellow ends at u 1484-1490)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1090,
+      655
+     ],
+     [
+      1488,
+      575
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.tank.half_width": {
+   "value": [
+    [
+     640.0,
+     118.0
+    ],
+    [
+     700.0,
+     140.0
+    ],
+    [
+     760.0,
+     148.0
+    ],
+    [
+     820.0,
+     158.0
+    ],
+    [
+     880.0,
+     160.0
+    ],
+    [
+     940.0,
+     158.0
+    ],
+    [
+     1000.0,
+     150.0
+    ],
+    [
+     1050.0,
+     136.0
+    ],
+    [
+     1086.0,
+     112.0
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 20.0,
+   "source": {
+    "doc": "the-blueprints DR650S 2022 4-view (top view)",
+    "note": "outer half width (max over the section) along x: BP top view tank outline (right half 57.5 px = 160 mm at x 0.82-0.87, 51.5 px = 143 mm at x 0.65 under the seat front: the rear lobes wrap the frame rail / spar junction, (BP seat nose 164 mm wide at x 0.76) and to the wing tips; the global scale is then trimmed in the CAD step so the enclosed fuel volume meets fuel.tank_capacity (BW2), the trim factor is reported",
+    "url": "research/_3d-references/ortho/dr650s_2022_theblueprints_vector_4view_preview_wm.jpg"
+   },
+   "verified": false
+  },
+  "geom.body.tank.wall": {
+   "value": 0.8,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.2,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "pressed-steel tank wall (typical 0.8 mm deep-drawn steel)"
+   },
+   "verified": false
+  },
+  "geom.body.tank.tunnel": {
+   "value": {
+    "half_width_top": 34.0,
+    "half_width_bottom": 98.0,
+    "roof_clear": 9.0,
+    "wing_inner_clear": 8.0,
+    "underside_rise": 30.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "tunnel under the tank: roof = backbone top + upper cushion (ref 13, 6 mm) + 3 mm; walls open outward to clear the cylinder-head cover (z +-81 at y 0.69-0.77, x 0.79-0.93) and the fuel cock flange (intake package, (735, 800, -95)) which bolts into the left wing underside; wing underside rises 30 mm from the outer edge to the tunnel wall (420A drawing: wing bottom flanges), ENV"
+   },
+   "verified": false
+  },
+  "geom.body.tank.cap": {
+   "value": {
+    "centre_x": 880.2,
+    "od": 84.0,
+    "h": 21.0,
+    "neck_od": 60.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "CAP SET,FUEL TANK FILLER 44200-13831 (ref 3): CGI cap silhouette u 1268-1345 (84 mm), top v 397 (21 mm above the tank top). NOTE: bodywork.tank_cap_top (0.826, brochure photo, +-0.015) disagrees by 55 mm in x; the calibrated CGI is used",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1268,
+      416
+     ],
+     [
+      1345,
+      397
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.tank.mounts": {
+   "value": {
+    "front_cushion": {
+     "x": 1012.0,
+     "y": 960.0,
+     "od": 22.0,
+     "len": 16.0
+    },
+    "upper_cushion": {
+     "x": 860.0,
+     "t": 6.0,
+     "w": 40.0,
+     "arc_deg": 150.0
+    },
+    "rear_bolt": {
+     "x": 648.0,
+     "z": 70.0
+    }
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 25.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.420A",
+    "note": "tank mounting (420A drawing): two CUSHION,FUEL TANK,FRONT (ref 12) in the wing inner walls, sitting on the head-tube gusset sides; CUSHION,FUEL TANK,UPPER (ref 13) saddle on the backbone under the tunnel roof; rear: 2 x BOLT 6x30 (ref 15) with CUSHION 14.5x24x8 (ref 16) over the tank rear tab, SPACER 6.5x9x18 (ref 17) inside the grommet CUSHION 9x24x18 (ref 18) standing on the frame cross plate at the rail / spar junction (top y 853, x 0.64-0.65, z +-70) (frame tab not modelled by the frame package). Positions ENV (no direct view, under the seat / tank), tol 25"
+   },
+   "verified": false
+  },
+  "geom.body.tank.molding": {
+   "value": {
+    "od": 7.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "MOLDING,FUEL TANK 68241-32E00 (ref 4): rubber edge trim along the wing front edge and the lower edge of the tank side (CGI black band 6-7 px along the yellow boundary)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.body.tank_front_cover.outline": {
+   "value": [
+    [
+     1074.6,
+     620.0
+    ],
+    [
+     1083.4,
+     703.3
+    ],
+    [
+     1092.1,
+     781.1
+    ],
+    [
+     1108.5,
+     808.5
+    ],
+    [
+     1125.0,
+     827.1
+    ],
+    [
+     1141.4,
+     815.0
+    ],
+    [
+     1157.8,
+     760.3
+    ],
+    [
+     1160.0,
+     691.2
+    ],
+    [
+     1135.9,
+     725.2
+    ],
+    [
+     1114.0,
+     690.2
+    ],
+    [
+     1092.1,
+     650.7
+    ],
+    [
+     1079.0,
+     626.6
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "COVER,FUEL TANK,FRONT 44271-32E00 (ref 7): side flank seen in the CGI as the yellow wedge ahead of the oil cooler (u 1484-1562, v 629-818; its upper front is hidden by the front fender / fork boot); the 420A drawing shows the two flanks joined at the front with slots (vents) low on the flank; left flank mirrored (019 diagonal CGI shows the left flank with vents)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1484,
+      818
+     ],
+     [
+      1492,
+      742
+     ],
+     [
+      1500,
+      671
+     ],
+     [
+      1515,
+      646
+     ],
+     [
+      1530,
+      629
+     ],
+     [
+      1545,
+      640
+     ],
+     [
+      1560,
+      690
+     ],
+     [
+      1562,
+      753
+     ],
+     [
+      1540,
+      722
+     ],
+     [
+      1520,
+      754
+     ],
+     [
+      1500,
+      790
+     ],
+     [
+      1488,
+      812
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.tank_front_cover.z": {
+   "value": 146.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 12.0,
+   "source": {
+    "doc": "the-blueprints DR650S 2022 4-view (top view)",
+    "note": "flank outer face |z|: outboard of the oil-cooler keep-out (geom.exhaust.oil_cooler_keepout z 0.09-0.14 + 2 mm wall), BP top view shroud width 290 mm at x 1.08-1.12",
+    "url": "research/_3d-references/ortho/dr650s_2022_theblueprints_vector_4view_preview_wm.jpg"
+   },
+   "verified": false
+  },
+  "geom.body.seat.top_cgi": {
+   "value": [
+    [
+     40.5,
+     960.7
+    ],
+    [
+     62.4,
+     964.0
+    ],
+    [
+     106.3,
+     955.2
+    ],
+    [
+     150.1,
+     948.7
+    ],
+    [
+     215.8,
+     938.8
+    ],
+    [
+     281.5,
+     928.9
+    ],
+    [
+     347.2,
+     919.1
+    ],
+    [
+     413.0,
+     911.4
+    ],
+    [
+     478.7,
+     904.9
+    ],
+    [
+     522.5,
+     902.7
+    ],
+    [
+     566.3,
+     907.0
+    ],
+    [
+     610.1,
+     920.2
+    ],
+    [
+     654.0,
+     943.2
+    ],
+    [
+     697.8,
+     975.0
+    ],
+    [
+     741.6,
+     1011.1
+    ],
+    [
+     774.4,
+     1038.5
+    ],
+    [
+     796.4,
+     1047.3
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "SEAT ASSY 45100-32E40 (505A ref 1) top line = alpha-mask top boundary of the CGI (u 540-1230); lowest point u 980 -> (523, 903)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      540,
+      507
+     ],
+     [
+      560,
+      504
+     ],
+     [
+      600,
+      512
+     ],
+     [
+      640,
+      518
+     ],
+     [
+      700,
+      527
+     ],
+     [
+      760,
+      536
+     ],
+     [
+      820,
+      545
+     ],
+     [
+      880,
+      552
+     ],
+     [
+      940,
+      558
+     ],
+     [
+      980,
+      560
+     ],
+     [
+      1020,
+      556
+     ],
+     [
+      1060,
+      544
+     ],
+     [
+      1100,
+      523
+     ],
+     [
+      1140,
+      494
+     ],
+     [
+      1180,
+      461
+     ],
+     [
+      1210,
+      436
+     ],
+     [
+      1230,
+      428
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.seat.top_shift": {
+   "value": {
+    "dy": -9.0,
+    "fade_x": [
+     600.0,
+     790.0
+    ]
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 9.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "conflict resolution (flagged): SM seat height 885 vs CGI seat low point 903 (VERIFICATION.md: the photo/CGI bike reads 15-20 mm high). The chassis and frame are fitted to the CGI, so the seat sits on CGI-height rails; the seat top is lowered 9 mm (low point 894) so both BW3 references hold within +-10 mm (SM: +9, CGI: -9); the shift fades to 0 at the nose where the seat lies on the CGI-fitted tank top",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.body.seat.side_bottom": {
+   "value": [
+    [
+     46.0,
+     861.0
+    ],
+    [
+     84.3,
+     862.1
+    ],
+    [
+     150.1,
+     845.7
+    ],
+    [
+     215.8,
+     833.6
+    ],
+    [
+     317.7,
+     807.4
+    ],
+    [
+     413.0,
+     782.2
+    ],
+    [
+     544.4,
+     746.0
+    ],
+    [
+     599.2,
+     746.0
+    ],
+    [
+     643.0,
+     784.4
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "lower edge of the seat side (cover/skirt) = boundary textured seat cover / smooth frame cover on the brightened CGI crop; at the front the skirt wraps over the tank rear corners and ends on the tank at u ~1090",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      545,
+      598
+     ],
+     [
+      580,
+      597
+     ],
+     [
+      640,
+      612
+     ],
+     [
+      700,
+      623
+     ],
+     [
+      793,
+      647
+     ],
+     [
+      880,
+      670
+     ],
+     [
+      1000,
+      703
+     ],
+     [
+      1050,
+      703
+     ],
+     [
+      1090,
+      668
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.seat.x_span": {
+   "value": [
+    40.0,
+    805.0
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "seat rear end (alpha: rear face at u 545) and nose tip on the tank (seat top meets the tank top at u 1240 = x 807; the nose ends 2 mm short of it so the 4 mm nose tip section on the tank crown stays under the CGI top line)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      545,
+      505
+     ],
+     [
+      1240,
+      428
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.seat.half_width": {
+   "value": [
+    [
+     40.0,
+     98.0
+    ],
+    [
+     120.0,
+     104.0
+    ],
+    [
+     300.0,
+     105.0
+    ],
+    [
+     480.0,
+     106.0
+    ],
+    [
+     560.0,
+     104.0
+    ],
+    [
+     660.0,
+     92.0
+    ],
+    [
+     760.0,
+     80.0
+    ],
+    [
+     805.0,
+     53.0
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "the-blueprints DR650S 2022 4-view (top view)",
+    "note": "seat top half width: BP top view black seat cover 208-211 mm at x 0.09-0.54, 203 at x 0.54, 164 at x 0.76 (nose); bodywork.seat.width 0.24 +-0.04 (MODELING-SHEET, undocumented) agrees within its tol",
+    "url": "research/_3d-references/ortho/dr650s_2022_theblueprints_vector_4view_preview_wm.jpg"
+   },
+   "verified": false
+  },
+  "geom.body.seat.base": {
+   "value": {
+    "pan_t": 3.0,
+    "cushion_h": 15.0,
+    "skirt_clear": 6.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "seat base (pan) 3 mm moulded plastic; the 6 CUSHION,SEAT 40x20x15 (ref 2, 15 mm tall) between pan and seat rails (3 per rail); skirt clears the frame / side covers by 6 mm (E)"
+   },
+   "verified": false
+  },
+  "geom.body.seat.mounts": {
+   "value": {
+    "cushion_x": [
+     110.0,
+     330.0,
+     540.0
+    ],
+    "bracket_x": 52.0,
+    "bracket_half_len": 11.0,
+    "bolt": [
+     8.0,
+     12.0
+    ]
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 30.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.505A",
+    "note": "505A: 6 cushions on the two seat rails (3 each, x E), 2 BRACKET (ref 3) on the pan rear corners held by 4 NUT (ref 4) on pan studs, 2 BOLT 8x12 (ref 5) through the brackets into the seat-rail side tabs (frame tab not modelled by the frame package); nose tongue under the tank rear (no part).  bracket_x was 72 (E): moved to 52 (M3 integration 2026-12-18) - x 72 is the 416A front grip bolt witness (KP grab_bolt_front x 73.4, the grip boss OD 20 sits on the rail face there); bracket 22 mm long (bracket_half_len 11, E; was 30) so it fits between the boss (x >= 63.4) and the rear fender body / its bolt_474a (x <= 34.3) at the pan's rear corner"
+   },
+   "verified": false
+  },
+  "geom.body.frame_cover.outline": {
+   "value": [
+    [
+     547.7,
+     738.3
+    ],
+    [
+     530.2,
+     719.7
+    ],
+    [
+     456.8,
+     683.6
+    ],
+    [
+     383.4,
+     661.7
+    ],
+    [
+     317.7,
+     639.8
+    ],
+    [
+     267.3,
+     632.1
+    ],
+    [
+     157.7,
+     647.4
+    ],
+    [
+     48.2,
+     691.2
+    ],
+    [
+     4.4,
+     741.6
+    ],
+    [
+     0.0,
+     782.2
+    ],
+    [
+     32.9,
+     822.7
+    ],
+    [
+     84.3,
+     862.1
+    ],
+    [
+     150.1,
+     845.7
+    ],
+    [
+     215.8,
+     833.6
+    ],
+    [
+     317.7,
+     807.4
+    ],
+    [
+     413.0,
+     782.2
+    ],
+    [
+     544.4,
+     746.0
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "COVER,FRAME RH 47111-32E10 (445A ref 1) side outline on the brightened CGI crop: front tip under the seat edge (u 1003), lower edge, rounded rear over the muffler front, top edge tucked under the seat skirt. LH cover 47211-32E10 (ref 4) mirrored (019 diagonal CGI: same outline with the '650' emblem)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1003,
+      710
+     ],
+     [
+      987,
+      727
+     ],
+     [
+      920,
+      760
+     ],
+     [
+      853,
+      780
+     ],
+     [
+      793,
+      800
+     ],
+     [
+      747,
+      807
+     ],
+     [
+      647,
+      793
+     ],
+     [
+      547,
+      753
+     ],
+     [
+      507,
+      707
+     ],
+     [
+      503,
+      670
+     ],
+     [
+      533,
+      633
+     ],
+     [
+      580,
+      597
+     ],
+     [
+      640,
+      612
+     ],
+     [
+      700,
+      623
+     ],
+     [
+      793,
+      647
+     ],
+     [
+      880,
+      670
+     ],
+     [
+      1000,
+      703
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.frame_cover.z_outer": {
+   "value": {
+    "front": 128.0,
+    "rear": 206.0,
+    "top": 116.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 20.0,
+   "source": {
+    "doc": "the-blueprints DR650S 2022 4-view (top view)",
+    "note": "outer surface |z|: BP top view RH cover 81 px = 207 mm from the centre line over the muffler (rear), LH 75 px = 192 mm; front / top from the seat width; the inner face keeps >= 4 mm from every chassis / exhaust / intake part inside the outline (ENV fit in the CAD step)",
+    "url": "research/_3d-references/ortho/dr650s_2022_theblueprints_vector_4view_preview_wm.jpg"
+   },
+   "verified": false
+  },
+  "geom.body.frame_cover.t": {
+   "value": 2.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 0.5,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "moulded ABS/PP panel wall"
+   },
+   "verified": false
+  },
+  "geom.body.frame_cover.fixings": {
+   "value": {
+    "screw": [
+     76.7,
+     711.0
+    ],
+    "peg": [
+     303.4,
+     650.7
+    ]
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 8.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "445A: one SCREW (ref 7) + WASHER (ref 8) per cover at the rear (CGI screw head u 573, v 735) into a PLATE,FRAME COVER (474A ref 3) speed nut on the rear fender front; one peg into a CUSHION (ref 9) grommet at the lower front (CGI round boss u 780, v 790) seated on the seat stay",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      573,
+      735
+     ],
+     [
+      780,
+      790
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.frame_cover.emblem": {
+   "value": {
+    "centre": [
+     150.1,
+     847.9
+    ],
+    "len": 90.0,
+    "h": 18.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "EMBLEM \"650\" (ref 5) region on the cover top tongue (CGI decal u 600-690, v 600-625); rendered as a plain colour block (decal artwork not in the fiche)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      600,
+      600
+     ],
+     [
+      690,
+      625
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.headlamp_cover.outline": {
+   "value": [
+    [
+     1070.2,
+     1198.4
+    ],
+    [
+     1092.1,
+     1201.7
+    ],
+    [
+     1125.0,
+     1201.7
+    ],
+    [
+     1157.8,
+     1177.6
+    ],
+    [
+     1201.7,
+     1143.6
+    ],
+    [
+     1245.5,
+     1107.5
+    ],
+    [
+     1270.7,
+     1086.7
+    ],
+    [
+     1267.4,
+     1056.0
+    ],
+    [
+     1256.4,
+     1001.2
+    ],
+    [
+     1245.5,
+     946.5
+    ],
+    [
+     1223.6,
+     905.9
+    ],
+    [
+     1201.7,
+     913.6
+    ],
+    [
+     1179.7,
+     938.8
+    ],
+    [
+     1157.8,
+     1010.0
+    ],
+    [
+     1135.9,
+     1030.8
+    ],
+    [
+     1114.0,
+     1077.9
+    ],
+    [
+     1092.1,
+     1169.9
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "COVER,HEADLAMP 51811-29F50 (451A ref 1): yellow-mask side silhouette (visor top u 1480-1530, sloping front visor, lens face, bottom v 557, rear wing edge)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1480,
+      290
+     ],
+     [
+      1500,
+      287
+     ],
+     [
+      1530,
+      287
+     ],
+     [
+      1560,
+      309
+     ],
+     [
+      1600,
+      340
+     ],
+     [
+      1640,
+      373
+     ],
+     [
+      1663,
+      392
+     ],
+     [
+      1660,
+      420
+     ],
+     [
+      1650,
+      470
+     ],
+     [
+      1640,
+      520
+     ],
+     [
+      1620,
+      557
+     ],
+     [
+      1600,
+      550
+     ],
+     [
+      1580,
+      527
+     ],
+     [
+      1560,
+      462
+     ],
+     [
+      1540,
+      443
+     ],
+     [
+      1520,
+      400
+     ],
+     [
+      1500,
+      316
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.headlamp_cover.front_profile": {
+   "value": [
+    [
+     1270.7,
+     1086.7
+    ],
+    [
+     1258.6,
+     1001.2
+    ],
+    [
+     1245.5,
+     946.5
+    ],
+    [
+     1223.6,
+     905.9
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 6.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "front face line below the visor (lens face) in the side view",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.body.headlamp_cover.width": {
+   "value": {
+    "front": 196.0,
+    "depth": 70.0,
+    "corner_r": 24.0,
+    "t": 3.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 20.0,
+   "source": {
+    "doc": "the-blueprints DR650S 2022 4-view (top view)",
+    "note": "BP front view: cowl 70 px wide (2.8 mm/px) = 196 mm; wings wrap back 60-80 mm to the side silhouette's rear edge (E); 3 mm wall",
+    "url": "research/_3d-references/ortho/dr650s_2022_theblueprints_vector_4view_preview_wm.jpg"
+   },
+   "verified": false
+  },
+  "geom.body.headlamp_cover.lens_window": {
+   "value": {
+    "w": 150.0,
+    "h": 112.0,
+    "centre_from_bottom": 120.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "the-blueprints DR650S 2022 4-view (top view)",
+    "note": "headlamp opening (CGI lens u 1640-1660, v 400-505 on the face; BP front view lens 54 x 40 px)",
+    "url": "research/_3d-references/ortho/dr650s_2022_theblueprints_vector_4view_preview_wm.jpg"
+   },
+   "verified": false
+  },
+  "geom.body.front_fender.top": {
+   "value": [
+    [
+     1245.5,
+     890.6
+    ],
+    [
+     1267.4,
+     895.0
+    ],
+    [
+     1311.2,
+     901.6
+    ],
+    [
+     1355.0,
+     905.9
+    ],
+    [
+     1398.8,
+     907.0
+    ],
+    [
+     1442.6,
+     902.7
+    ],
+    [
+     1486.5,
+     895.0
+    ],
+    [
+     1530.3,
+     880.8
+    ],
+    [
+     1574.1,
+     861.0
+    ],
+    [
+     1617.9,
+     834.7
+    ],
+    [
+     1661.7,
+     800.8
+    ],
+    [
+     1683.6,
+     780.0
+    ],
+    [
+     1692.4,
+     771.2
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 4.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "FENDER,FRONT 53111-13E00 (451A ref 5) top line ahead of the fork (yellow-mask top), tip u 2048",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1640,
+      571
+     ],
+     [
+      1660,
+      567
+     ],
+     [
+      1700,
+      561
+     ],
+     [
+      1740,
+      557
+     ],
+     [
+      1780,
+      556
+     ],
+     [
+      1820,
+      560
+     ],
+     [
+      1860,
+      567
+     ],
+     [
+      1900,
+      580
+     ],
+     [
+      1940,
+      598
+     ],
+     [
+      1980,
+      622
+     ],
+     [
+      2020,
+      653
+     ],
+     [
+      2040,
+      672
+     ],
+     [
+      2048,
+      680
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.front_fender.skirt": {
+   "value": [
+    [
+     1245.5,
+     864.3
+    ],
+    [
+     1267.4,
+     852.3
+    ],
+    [
+     1289.3,
+     843.5
+    ],
+    [
+     1333.1,
+     834.7
+    ],
+    [
+     1376.9,
+     843.5
+    ],
+    [
+     1420.7,
+     846.8
+    ],
+    [
+     1464.5,
+     845.7
+    ],
+    [
+     1508.4,
+     840.2
+    ],
+    [
+     1552.2,
+     824.9
+    ],
+    [
+     1596.0,
+     803.0
+    ],
+    [
+     1639.8,
+     786.5
+    ],
+    [
+     1683.6,
+     773.4
+    ],
+    [
+     1692.4,
+     771.2
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "lower edge of the fender side skirt (yellow-mask bottom)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1640,
+      595
+     ],
+     [
+      1660,
+      606
+     ],
+     [
+      1680,
+      614
+     ],
+     [
+      1720,
+      622
+     ],
+     [
+      1760,
+      614
+     ],
+     [
+      1800,
+      611
+     ],
+     [
+      1840,
+      612
+     ],
+     [
+      1880,
+      617
+     ],
+     [
+      1920,
+      631
+     ],
+     [
+      1960,
+      651
+     ],
+     [
+      2000,
+      666
+     ],
+     [
+      2040,
+      678
+     ],
+     [
+      2048,
+      680
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.front_fender.rear": {
+   "value": {
+    "rear_n": -60.0,
+    "rear_drop": 40.0,
+    "half_width": [
+     [
+      -60.0,
+      50.0
+     ],
+     [
+      60.0,
+      52.0
+     ],
+     [
+      170.0,
+      78.0
+     ],
+     [
+      330.0,
+      82.0
+     ],
+     [
+      520.0,
+      58.0
+     ]
+    ],
+    "t": 3.0,
+    "mount_s": -84.2
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "derived (fit vs build/dr650se_chassis.raw.glb + engine / intake / exhaust exports)",
+    "note": "fender behind / between the fork legs (hidden by the boots): top bolted flat under the BRACKET,UNDER (4 x BOLT 6x16 ref 6 + WASHER 6.1x17x4.8 ref 7 from below; under-bracket bottom face at s = -84.2 on the steering axis, fork-steering export), half width <= 55 between the fork boots (inner faces at z +-60.4), rear end 60 mm behind the steering axis (451A drawing: rear section with louvres); widths along n (forward of the axis, mm) from BP top view (front fender 52-60 px wide)"
+   },
+   "verified": false
+  },
+  "geom.body.rear_fender.top": {
+   "value": [
+    [
+     -361.5,
+     892.8
+    ],
+    [
+     -287.0,
+     909.2
+    ],
+    [
+     -212.5,
+     926.8
+    ],
+    [
+     -147.9,
+     942.1
+    ],
+    [
+     -77.8,
+     952.0
+    ],
+    [
+     -8.8,
+     959.6
+    ],
+    [
+     40.5,
+     960.7
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "BODY,REAR FENDER REAR 63113-32E20 (474A ref 2) top edge (brightened CGI crop): tip u 173 rising to meet the seat rear end top (u 540)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      173,
+      569
+     ],
+     [
+      241,
+      554
+     ],
+     [
+      309,
+      538
+     ],
+     [
+      368,
+      524
+     ],
+     [
+      432,
+      515
+     ],
+     [
+      495,
+      508
+     ],
+     [
+      540,
+      507
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.rear_fender.skirt": {
+   "value": {
+    "depth": [
+     [
+      -361.0,
+      12.0
+     ],
+     [
+      -212.0,
+      26.0
+     ],
+     [
+      -78.0,
+      40.0
+     ],
+     [
+      40.0,
+      48.0
+     ]
+    ],
+    "half_width": [
+     [
+      -361.0,
+      58.0
+     ],
+     [
+      -200.0,
+      74.0
+     ],
+     [
+      -60.0,
+      86.0
+     ],
+     [
+      40.0,
+      98.0
+     ]
+    ],
+    "t": 3.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 12.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "rear body side skirt depth below the top edge (CGI fender band 12-48 mm; lower edge partly hidden by the muffler / grab rail) and half width (BP top view: 116-150 mm wide tail, wider at the seat end)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.body.rear_fender.tail_stalk": {
+   "value": {
+    "pts": [
+     [
+      -277.1,
+      1012.2
+     ],
+     [
+      -142.4,
+      968.4
+     ],
+     [
+      -142.4,
+      952.0
+     ],
+     [
+      -277.1,
+      935.5
+     ]
+    ],
+    "w": 52.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "raised tail-lamp stalk of the rear body (CGI black stalk u 250-373 carrying the tail lamp, 339A not modelled here), 474A drawing: raised flat lamp seat at the rear of ref 2",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.body.rear_fender.extension": {
+   "value": {
+    "path": [
+     [
+      -288.1,
+      877.5
+     ],
+     [
+      -359.3,
+      869.8
+     ],
+     [
+      -408.6,
+      858.8
+     ],
+     [
+      -410.8,
+      831.5
+     ],
+     [
+      -375.7,
+      804.1
+     ],
+     [
+      -326.4,
+      749.3
+     ],
+     [
+      -364.8,
+      672.6
+     ],
+     [
+      -414.1,
+      652.9
+     ]
+    ],
+    "w": 120.0,
+    "t": 4.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "EXTENSION,REAR FENDER 63311-32E00 (474A ref 4): licence-plate holder hanging from the tail (CGI black bracket u 115-245, v 580-790)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      240,
+      583
+     ],
+     [
+      175,
+      590
+     ],
+     [
+      130,
+      600
+     ],
+     [
+      128,
+      625
+     ],
+     [
+      160,
+      650
+     ],
+     [
+      205,
+      700
+     ],
+     [
+      170,
+      770
+     ],
+     [
+      125,
+      788
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.body.rear_fender.front_body": {
+   "value": {
+    "r_clear": 18.5,
+    "ang": [
+     40.0,
+     84.0
+    ],
+    "half_width": 56.0,
+    "flange": 10.0,
+    "t": 2.5
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 30.0,
+   "source": {
+    "doc": "derived (fit vs build/dr650se_chassis.raw.glb + engine / intake / exhaust exports)",
+    "note": "BODY,REAR FENDER FRONT 63112-32E00 (474A ref 1): inner fender under the seat, an arc concentric with the rear tyre at full rear bottom-out (kinematics table) + 18.5 mm to its inner face (X1 >= 15 mm + tread-block allowance), the wall 2.5 mm outward from it, the edge lips (flange 10) turned IN towards the tyre shoulder (an outward lip runs into the seat base / rails), from 40 to 84 deg above the axle line (front-top quadrant, ending ahead of the tool holder), between the seat rails (rail inner faces z +-64: half width 56), lugs on the rail tops at its upper end (2 x BOLT ref 10); hidden behind the frame covers / seat in every view. The frame-cover screw speed nuts (PLATE ref 3) sit on ears of the rear body's front corners (the RH muffler leaves no path from the inner fender to the RH cover) (ENV)"
+   },
+   "verified": false
+  },
+  "geom.body.rear_fender.mud_guard": {
+   "value": {
+    "w": 110.0,
+    "h": 70.0,
+    "t": 2.5
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 20.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.474A",
+    "note": "MUD GUARD,REAR FENDER 63411-32E00 (474A ref 5): flap screwed (ref 9 + washer ref 8) to the lower front end of the front body (474A drawing); modelled as the arc continuation of the front body on its outer face (h = arc length below the body end), so it keeps the front body's tyre clearance at bottom-out"
+   },
+   "verified": false
+  },
+  "geom.body.rear_fender.emblem": {
+   "value": {
+    "centre_x": -105.0,
+    "len": 90.0,
+    "h": 22.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 25.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.474A",
+    "note": "EMBLEM \"SUZUKI\" (474A ref 12) region on the rear-body skirt (rendered as a plain colour block: no logo is traced); placed between the two rear-body bolts (x -170 / -20) so the bolt heads do not sit on it"
+   },
+   "verified": false
+  },
+  "geom.body.decals": {
+   "value": {
+    "tank": {
+     "x": [
+      880.0,
+      1060.0
+     ],
+     "y": [
+      800.0,
+      990.0
+     ]
+    },
+    "headlamp": {
+     "h": 46.0
+    }
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "TAPE SET,FUEL TANK (420A ref 2) region on the tank side (CGI 2027 'DR' graphic u 1150-1440, v 495-665; the M1 2021 tape set artwork is not in the fiche beyond its outline -> plain colour block, no lettering); TAPE,HEADLAMP COVER (451A ref 2) band across the cowl visor",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      1150,
+      495
+     ],
+     [
+      1440,
+      665
+     ]
+    ]
+   },
+   "verified": false
+  }
+ }
+}

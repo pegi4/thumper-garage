@@ -10,8 +10,14 @@ import { PhysicalEngineSound } from '../src/audio/physical/index.js';
 import { BIKE_ENGINES, LAB_ENGINES } from '../src/audio/physical/bikes.js';
 import { LISTENER_PRESETS, VIZ } from '../src/audio/physical/model.js';
 import { SPECS } from '../src/data/specs.js';
+import { isAutoEngine, gearRange, clampGear, computeRoadLoad } from './engine-lab-gearing.mjs';
+import { BIKES } from '../src/bikes/registry.js';
 
 const Q = new URLSearchParams(location.search);
+// The standalone lab's historical SX reference is Euro 4. A garage link
+// keeps the Euro 5 powertrain fixed while comparing different exhausts.
+const sxE5 = Q.get('bike') === 'sx125' && (Q.get('variant') === 'e5' || Q.get('exhaust') === 'sx125-stock-e5');
+const labSpecs = id => id === 'sx125' && !sxE5 ? null : SPECS[id];
 const SHOT = Q.get('shot') === '1';
 const $ = (id) => document.getElementById(id);
 const TAU = Math.PI * 2, P4 = 4 * Math.PI, R2D = 180 / Math.PI;
@@ -23,7 +29,7 @@ window.__lab = { snd };
 
 // ── UI state ────────────────────────────────────────────────────────────────
 const ui = { bike: BIKE_ENGINES[Q.get('bike')] || LAB_ENGINES[Q.get('bike')] ? Q.get('bike') : 'xr650l', exA: Q.get('exhaust'), exB: Q.get('b'), ab: 'A',
-  thr: 0, hold: false, snap: 1, gear: 0, extra: 0, slow: Q.get('slow') === '1', slowF: 0.02, clutch: 1, running: false };
+  thr: 0, hold: false, snap: 1, gear: 0, extra: 0, slow: Q.get('slow') === '1', slowF: 0.02, clutch: 1, running: false, speedKmh: 0 };
 const ctl = { rpm: 0, throttle: 0, load: 0, gear: 0, clutch: 1, speed: 0, running: true, limiter: false, loadTorque: 0, extraInertia: 0 };
 
 function fillSelect(sel, items, value) {
@@ -33,14 +39,19 @@ function fillSelect(sel, items, value) {
 }
 
 // app bikes, then the sound-only Engine Lab bikes (multi-cylinder / graph exhaust networks, multicyl.js)
-for (const [label, set] of [['Game bikes', BIKE_ENGINES], ['Sound only (Engine Lab)', LAB_ENGINES]]) {
+const playable = Object.entries(BIKE_ENGINES);
+const registered = new Set(BIKES.map((b) => b.id));
+for (const { id } of BIKES) if (!BIKE_ENGINES[id] && LAB_ENGINES[id]) playable.push([id, LAB_ENGINES[id]]);
+const soundOnly = Object.entries(LAB_ENGINES).filter(([id]) => !registered.has(id) || BIKE_ENGINES[id]);
+for (const [label, list] of [['Game bikes', playable], ['Sound only (Engine Lab)', soundOnly]]) {
   const g = document.createElement('optgroup'); g.label = label;
-  for (const id of Object.keys(set)) {
+  for (const [id, def] of list) {
     const o = document.createElement('option'); o.value = id;
-    const n = set[id].cylinders > 1 ? ` (${set[id].cylinders} cyl)` : '';
+    const n = def.cylinders > 1 ? ` (${def.cylinders} cyl)` : '';
     // sound-only singles carry the model year / homologation variant they default to (e.g. SX 125 "E4 (2018–20, KX1)")
-    const vr = set[id].variant ? ` — ${set[id].variant}` : '';
-    o.textContent = ((SPECS[id] && SPECS[id].name) || set[id].name || id) + vr + n; g.appendChild(o);
+    const variant = labSpecs(id)?.sound?.variant || def.variant;
+    const vr = variant ? ` — ${variant}` : '';
+    o.textContent = ((SPECS[id] && SPECS[id].name) || def.name || id) + vr + n; g.appendChild(o);
   }
   $('bike').appendChild(g);
 }
@@ -63,18 +74,42 @@ function fillKits(id) {
 }
 function setKit() {
   snd.setKit({ cyl: $('kitCyl').value, carb: $('kitCarb').value, restrict: $('kitRestrict').value });
+  syncGear();
   applyExhaust(true);
   if (ui.running) restartAfterChange();
 }
-function isAuto() { const e = snd.engine; return !!(e && e.drive && e.drive.type === 'auto2'); }
+function isAuto() { return isAutoEngine(snd.engine); }
+function syncGear() {
+  const e = snd.engine, range = gearRange(e);
+  ui.gear = clampGear(e, ui.gear);
+  const el = $('gear'), out = $('o-gear'), hint = $('gear-keys'), speed = $('k-speed');
+  el.max = String(range.max);
+  el.value = String(ui.gear);
+  el.title = range.auto ? 'N / D (two-speed automatic)' : `N / 1–${range.max}`;
+  out.textContent = range.label(ui.gear);
+  if (hint) hint.textContent = range.auto ? 'D' : `1–${range.max}`;
+  if (speed) speed.classList.toggle('show', !range.auto);
+  const sp = $('o-speed');
+  if (sp) sp.title = 'Geared speed: current rpm in the selected gear with the clutch locked (not actual road speed while slipping)';
+  if (!ui.gear) ui.speedKmh = 0;
+}
+function setGear(v) {
+  const e = snd.engine, range = gearRange(e), g = clampGear(e, v);
+  if (Math.round(Number(v) || 0) !== g) return; // invalid numeric key: leave the current gear (including N) alone
+  ui.gear = g;
+  $('gear').value = String(g);
+  $('o-gear').textContent = range.label(g);
+  if (!g) ui.speedKmh = 0;
+}
 
 function setBike(id) {
   ui.bike = id; $('bike').value = id;
   fillKits(id);
-  snd.setBike(id, SPECS[id]);
+  snd.setBike(id, labSpecs(id));
+  syncGear();
   const opts = snd.exhaustOptions(id);
   const list = opts.map((o) => ({ id: o.id, name: (o.virtual && !o.id.endsWith('-straight') ? '[VIRTUAL] ' : '') + o.name }));
-  const a = ui.exA && opts.some((o) => o.id === ui.exA) ? ui.exA : `${id}-stock`;
+  const a = ui.exA && opts.some((o) => o.id === ui.exA) ? ui.exA : labSpecs(id)?.sound?.stockExhaustId || `${id}-stock`;
   const pref = opts.find((o) => /akrapovic/.test(o.id)) || opts.find((o) => o.core === 'straight-through' && !o.id.endsWith('-straight')) || opts[1];
   const b = ui.exB && opts.some((o) => o.id === ui.exB) ? ui.exB : (pref ? pref.id : a);
   fillSelect($('exA'), list, a); fillSelect($('exB'), list, b);
@@ -141,7 +176,7 @@ $('listener').onchange = () => snd.setListener($('listener').value);
 $('quality').onchange = () => snd.setQuality($('quality').value);
 $('thr').oninput = () => { ui.thr = +$('thr').value; $('o-thr').textContent = Math.round(ui.thr * 100) + '%'; };
 $('snap').oninput = () => { ui.snap = +$('snap').value; $('o-snap').textContent = Math.round(ui.snap * 100) + '%'; };
-$('gear').oninput = () => { ui.gear = +$('gear').value; $('o-gear').textContent = ui.gear ? String(ui.gear) : 'N'; if (snd.ready) snd.sfx(ui.gear ? 'shift' : 'neutral', 0.7); };
+$('gear').oninput = () => setGear(+$('gear').value);
 $('load').oninput = () => { ui.extra = +$('load').value; $('o-load').textContent = Math.round(ui.extra * 100) + '%'; if (isAuto()) snd.event({ type: 'road', grade: ui.extra * 0.18 }); };
 $('elec').onclick = () => start('electric');
 $('kick').onclick = () => start('kick');
@@ -159,7 +194,7 @@ $('audio').onclick = async () => {
   const ok = await snd.unlock();
   $('audio').textContent = ok ? 'Audio on' : 'Audio failed';
   if (ok) {
-    snd.setBike(ui.bike, SPECS[ui.bike]); applyExhaust(true);
+    snd.setBike(ui.bike, labSpecs(ui.bike)); applyExhaust(true);
     snd.setIntake($('intake').value); snd.setListener($('listener').value);
     if (wasRunning) { snd.setState({ w: Math.max(80, lastRpm * Math.PI / 30) }); snd.event({ type: 'warm', value: 1 }); snd.playStart('electric'); }
   }
@@ -171,7 +206,14 @@ window.addEventListener('keydown', (e) => {
   else if (e.code === 'KeyM' && !e.repeat) setSlow(!ui.slow);
   else if (e.code === 'KeyE' && !e.repeat) start();
   else if (e.code === 'KeyK' && !e.repeat) $('kill').click();
-  else if (/^Digit[0-5]$/.test(e.code) || e.code === 'KeyN') { $('gear').value = e.code === 'KeyN' ? 0 : +e.code.slice(5); $('gear').oninput(); }
+  else if (/^Digit[0-7]$/.test(e.code) || e.code === 'KeyN' || e.code === 'KeyD') {
+    const range = gearRange(snd.engine);
+    let g;
+    if (e.code === 'KeyN' || e.code === 'Digit0') g = 0;
+    else if (e.code === 'KeyD') g = range.auto ? 1 : -1;
+    else g = +e.code.slice(5);
+    if (g >= 0 && g <= range.max) setGear(g);
+  }
 });
 window.addEventListener('keyup', (e) => { if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') setHold(false); });
 
@@ -181,16 +223,12 @@ function start(kind) {
 }
 function restartAfterChange() { snd.setState({ w: 0 }); ui.running = false; }
 
-// road load: bike + rider 200 kg, rear wheel r 0.33 m; gear → reflected inertia and load torque at the crank
+// road load: manual bikes with a drive block use its mass/rollout/CdA/Crr/eta; older big singles keep the fallback.
+// two-speed centrifugal automatics drive their own rolling road through both clutches (twostroke.js).
 function roadLoad(w) {
-  const e = snd.engine; if (!e || ui.gear === 0) return { T: 0, J: 0, clutch: 1, v: 0 };
-  // two-speed centrifugal automatic: the engine model drives its own rolling road through both clutches (twostroke.js)
-  if (isAuto()) return { T: 0, J: 0, clutch: 1, v: (snd.vis.frame[56] || 0) / 3.6 };
-  const fd = e.finalDrive, prim = +e.primaryRatio || 2.2, fin = (typeof fd === 'number' ? fd : fd && fd.front ? fd.rear / fd.front : 0) || 3.0, gr = (e.ratios && e.ratios[ui.gear - 1]) || 1;
-  const R = prim * gr * fin, rw = 0.33, m = 200;
-  const v = Math.max(0, w) * rw / R;
-  const F = 0.015 * m * 9.81 + 0.5 * 1.2 * 0.62 * v * v + ui.extra * m * 9.81 * 0.18;
-  return { T: F * rw / R, J: (m * rw * rw + 1.2) / (R * R), v };
+  const frame = snd.vis && snd.vis.frame;
+  const autoSpeedKmh = isAuto() && frame ? (frame[56] || 0) : 0;
+  return computeRoadLoad(snd.engine, { gear: ui.gear, extra: ui.extra, w, autoSpeedKmh });
 }
 
 // ── visual state helpers ────────────────────────────────────────────────────
@@ -204,7 +242,7 @@ function setSlow(b) {
 function requestStrobe() { slow.gotN = snd.vis.strobeN; slow.waiting = true; snd.captureStrobe(); }
 
 /** instantaneous state used by all visualisers: { deg, p, T, V, Lin, Lex, xb, spark, pipes(k), stroke } */
-const S = { deg: 0, p: PATM, T: 300, V: 0, Lin: 0, Lex: 0, xb: 0, spark: 0, pipeA: new Float32Array(NPTS), pipeB: new Float32Array(NPTS), pipeI: new Float32Array(NIPTS), rpm: 0 };
+const S = { deg: 0, p: PATM, T: 300, V: 0, Lin: 0, Lex: 0, Ltr: 0, xb: 0, spark: 0, pipeA: new Float32Array(NPTS), pipeB: new Float32Array(NPTS), pipeI: new Float32Array(NIPTS), rpm: 0 };
 function sampleState(dtWall) {
   const vs = snd.getVisualState(), g = vs.geometry, f = vs.frame, cyc = vs.cycle;
   if (!g) return vs;
@@ -222,7 +260,7 @@ function sampleState(dtWall) {
       const i = Math.floor(slow.pos), fr = slow.pos - i, b = slow.buf, a0 = 8 + i * STRIDE, a1 = 8 + Math.min(slow.n - 1, i + 1) * STRIDE;
       const L = (k) => b[a0 + k] + (b[a1 + k] - b[a0 + k]) * fr;
       let d0 = b[a0], d1 = b[a1]; if (d1 < d0) d1 += 720;
-      S.deg = (d0 + (d1 - d0) * fr) % 720; S.p = L(1); S.Lin = L(2); S.Lex = L(3); S.xb = L(4); S.T = L(5); S.V = L(6) * 1e-6; S.spark = b[a0 + 7];
+      S.deg = (d0 + (d1 - d0) * fr) % 720; S.p = L(1); S.Lin = L(2); S.Lex = L(3); S.Ltr = g.liftTr ? g.liftTr[Math.min(719, Math.max(0, S.deg | 0))] : 0; S.xb = L(4); S.T = L(5); S.V = L(6) * 1e-6; S.spark = b[a0 + 7];
       for (let k = 0; k < NPTS; k++) { S.pipeA[k] = L(8 + k); S.pipeB[k] = L(8 + NPTS + k); }
       for (let k = 0; k < NIPTS; k++) S.pipeI[k] = L(8 + 2 * NPTS + k);
       S.rpm = slow.rpm;
@@ -235,10 +273,16 @@ function sampleState(dtWall) {
   const havePCycle = vs.cycleN > 0 && cyc[16 + bin] > 0;
   S.p = havePCycle ? cyc[16 + bin] : f[5] || PATM;
   S.T = havePCycle ? cyc[16 + 3600 + bin] : f[6] || 300;
-  S.V = g.V[bin]; S.Lin = g.liftIn[bin]; S.Lex = g.liftEx[bin]; // mm
+  S.V = g.V[bin]; S.Lin = g.liftIn[bin]; S.Lex = g.liftEx[bin]; S.Ltr = g.liftTr ? g.liftTr[bin] : 0; // mm
   // burn fraction from the stroke position (frame xb is a 60 Hz snapshot)
-  S.xb = deg < 150 && S.T > 900 ? Math.min(1, deg / 50) : deg >= 690 && S.T > 900 ? 0.05 : 0;
-  S.spark = deg > 700 || deg < 6 ? (f[34] ? 1 : 0) : 0;
+  if (g.twoStroke) {
+    const p3 = deg % 360;
+    S.xb = S.T > 900 ? clamp((p3 < 120 ? p3 : p3 > 340 ? (p3 - 340) / 20 : 0) / 45, 0, 1) : 0;
+    S.spark = f[34] ? 1 : 0; // held fired indicator; drawXS2T gates it on angle/advance
+  } else {
+    S.xb = deg < 150 && S.T > 900 ? Math.min(1, deg / 50) : deg >= 690 && S.T > 900 ? 0.05 : 0;
+    S.spark = deg > 700 || deg < 6 ? (f[34] ? 1 : 0) : 0;
+  }
   for (let k = 0; k < NPTS; k++) { S.pipeA[k] = f[64 + k]; S.pipeB[k] = f[64 + NPTS + k]; }
   for (let k = 0; k < NIPTS; k++) S.pipeI[k] = f[64 + 2 * NPTS + k];
   return vs;
@@ -263,11 +307,26 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 function mix(c1, c2, t) { return [lerp(c1[0], c2[0], t), lerp(c1[1], c2[1], t), lerp(c1[2], c2[2], t)]; }
 const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
-function strokeOf(deg) { return deg < 180 ? 'POWER' : deg < 360 ? 'EXHAUST' : deg < 540 ? 'INTAKE' : 'COMPRESSION'; }
+function strokeOf(deg, g) {
+  if (g && g.twoStroke) {
+    const p = deg % 360, P = g.ports || {};
+    return p < P.exOpen ? 'EXPANSION' : p < P.trOpen ? 'BLOWDOWN' : p < P.trClose ? 'SCAVENGING' : 'COMPRESSION';
+  }
+  return deg < 180 ? 'POWER' : deg < 360 ? 'EXHAUST' : deg < 540 ? 'INTAKE' : 'COMPRESSION';
+}
 
 // gas colour: fresh charge blue → compressed violet → flame orange/yellow (by T) → burnt brown-grey
-function gasColour(deg, T, p, xb) {
+function gasColour(deg, T, p, xb, twoStroke, ports) {
   const fresh = [70, 140, 255], burnt = [120, 100, 90], flame = [255, 150, 40], hot = [255, 235, 160];
+  if (twoStroke) {
+    const q = deg % 360, P = ports || {};
+    if (T > 1500) return mix(flame, hot, clamp((T - 1500) / 1000, 0, 1));
+    if (T > 800) return mix(burnt, flame, clamp((T - 800) / 700, 0, 1));
+    const scav = q >= (P.exOpen || 112) - 3 && q < (P.trClose || 227) + 4;
+    if (scav) return mix(fresh, burnt, 0.18);
+    if (q >= (P.exOpen || 112)) return mix(fresh, [170, 110, 255], clamp((p / PATM - 1) / 16, 0, 1));
+    return mix(burnt, [90, 90, 95], 0.25);
+  }
   if (deg >= 360 && deg < 540) return mix(fresh, burnt, 0.12);
   if (deg >= 540 && xb < 0.02) return mix(fresh, [170, 110, 255], clamp((p / PATM - 1) / 20, 0, 1));
   if (T > 1500) return mix(flame, hot, clamp((T - 1500) / 1000, 0, 1));
@@ -278,8 +337,9 @@ function gasColour(deg, T, p, xb) {
 // ── cross-section ───────────────────────────────────────────────────────────
 function drawXS(g) {
   const c = cards['c-xs'], x = fit(c), W = c.w, H = c.h;
+  if (g.twoStroke) { drawXS2T(g, x, c); return; }
   const B = g.bore, Sk = g.stroke, r = Sk / 2, l = g.rod;
-  const scale = Math.min((W - 40) / (B * 1.9), (H - 70) / (Sk + l + r + B * 0.75));
+  const scale = Math.max(0.05, Math.min(Math.max(20, W - 40) / (B * 1.9), Math.max(20, H - 70) / (Sk + l + r + B * 0.75)));
   const cx = W / 2, deckY = 54 + B * 0.32 * scale;
   const th = S.deg / R2D; // 0 = firing TDC
   const sx = r * Math.sin(th), pinDrop = r * (1 - Math.cos(th)) + l - Math.sqrt(l * l - sx * sx);
@@ -291,7 +351,7 @@ function drawXS(g) {
   x.fillStyle = '#1b1f26'; x.fillRect(cx - bw / 2 - 14, deckY - 6, bw + 28, crankY - deckY + 6);
   x.fillStyle = '#20252d'; x.beginPath(); x.arc(cx, crankY, (r + 0.02) * scale, 0, TAU); x.fill();
   // gas
-  const col = gasColour(S.deg, S.T, S.p, S.xb);
+  const col = gasColour(S.deg, S.T, S.p, S.xb, g.twoStroke, g.ports);
   x.fillStyle = rgb(col, 0.9); x.fillRect(cx - bw / 2, deckY - 4, bw, pistonTop - deckY + 4);
   // head (pent-roof)
   const roofH = B * 0.3 * scale;
@@ -343,61 +403,246 @@ function drawXS(g) {
   x.fillStyle = '#5d646f'; x.beginPath(); x.arc(cx, crankY, 4, 0, TAU); x.fill();
   // labels
   x.font = '600 12px system-ui'; x.fillStyle = COL.txt; x.textAlign = 'center';
-  x.fillText(strokeOf(S.deg), cx, H - 30);
+  x.fillText(strokeOf(S.deg, g), cx, H - 30);
   x.font = '11px system-ui'; x.fillStyle = COL.dim;
   x.fillText(`${S.deg.toFixed(0)}° · ${(S.p / 1e5).toFixed(1)} bar · ${S.T.toFixed(0)} K`, cx, H - 14);
   x.textAlign = 'left'; x.fillStyle = COL.in; x.fillText('IN', 8, 46); x.textAlign = 'right'; x.fillStyle = COL.ex; x.fillText('EX', W - 8, 46);
   x.textAlign = 'left';
 }
 
+
+// two-stroke schematic: no head valves; piston-ported exhaust/transfer windows, transfer duct from
+// the crankcase, and intake feeding the crankcase (piston-port, reed or disc as fitted)
+function drawXS2T(g, x, c) {
+  const W = c.w, H = c.h, B = g.bore * 1000, Sk = g.stroke * 1000, r = Sk / 2, l = g.rod * 1000, P = g.ports || {};
+  const clr = g.Vc / (Math.PI / 4 * g.bore * g.bore) * 1000; // mm
+  const roofMm = Math.max(3, B * 0.13);
+  const vertMm = clr + r + l + 10 + r * 1.55 + roofMm;
+  const availW = Math.max(24, W - 52), availH = Math.max(20, H - 76);
+  const scale = Math.max(0.05, Math.min(availW / (B + 34), availH / vertMm));
+  const cx = W / 2, bw = B * scale;
+  const roofH = roofMm * scale, deckY = 30 + roofH;
+  const crankY = deckY + (clr + r + l + 10) * scale;
+  const rc = Math.max(2, r * 1.55 * scale);
+  const th = S.deg / R2D, sx = r * Math.sin(th);
+  const pinDrop = r * (1 - Math.cos(th)) + l - Math.sqrt(l * l - sx * sx);
+  const pistonTop = deckY + (clr + pinDrop) * scale;
+  const col = gasColour(S.deg, S.T, S.p, S.xb, true, P);
+  const openEx = S.Lex > 0.2, openTr = S.Ltr > 0.2, openIn = S.Lin > 0.2;
+
+  // block + crankcase
+  x.fillStyle = '#1b1f26'; x.fillRect(cx - bw / 2 - 9, deckY - 2, bw + 18, crankY - deckY + 2);
+  x.fillStyle = '#1b1f26'; x.beginPath(); x.arc(cx, crankY, rc, 0, TAU); x.fill();
+  // crankcase fresh-charge volume
+  const gasR = Math.max(0.5, rc - 2);
+  if (rc > 4) {
+    const grd = x.createRadialGradient(cx, crankY, Math.min(2, gasR * 0.5), cx, crankY, gasR);
+    grd.addColorStop(0, 'rgba(70,140,255,0.28)'); grd.addColorStop(1, 'rgba(70,140,255,0.10)');
+    x.fillStyle = grd;
+  } else x.fillStyle = 'rgba(70,140,255,0.16)';
+  x.beginPath(); x.arc(cx, crankY, gasR, 0, TAU); x.fill();
+
+  // cylinder gas above the piston
+  x.fillStyle = rgb(col, 0.92); x.fillRect(cx - bw / 2, deckY - 1, bw, Math.max(0, pistonTop - deckY + 1));
+  // head cap + central spark plug (no valves)
+  x.fillStyle = '#2a3039';
+  x.beginPath(); x.moveTo(cx - bw / 2 - 10, deckY + 1); x.lineTo(cx - bw / 2 - 10, deckY - roofH * 0.45);
+  x.quadraticCurveTo(cx, deckY - roofH * 1.35, cx + bw / 2 + 10, deckY - roofH * 0.45);
+  x.lineTo(cx + bw / 2 + 10, deckY + 1); x.closePath(); x.fill();
+  x.fillStyle = '#d8d8d8'; x.fillRect(cx - 3, 15, 6, deckY - roofH * 0.5 - 14);
+
+  // port windows (roof height above BDC = hEx / hTr from the simulator geometry)
+  let maxEx = 1e-6, maxTr = 1e-6, maxIn = 1e-6;
+  for (let d = 0; d < 360; d++) { maxEx = Math.max(maxEx, g.liftEx[d]); maxTr = Math.max(maxTr, g.liftTr[d]); maxIn = Math.max(maxIn, g.liftIn[d]); }
+  const exOpenH = (P.hEx != null ? P.hEx : 0.011) * 1000, trOpenH = (P.hTr != null ? P.hTr : 0.006) * 1000;
+  const exTop = deckY + (clr + Sk - exOpenH) * scale, exH = Math.max(4, maxEx * scale), exBot = exTop + exH;
+  const trTop = deckY + (clr + Sk - trOpenH) * scale, trH = Math.max(3, maxTr * scale), trBot = trTop + trH;
+  const wallL = cx - bw / 2, wallR = cx + bw / 2;
+
+  // transfer duct: crankcase → left window
+  const trOut = wallL - 13, trJoinY = crankY - r * 0.45 * scale;
+  x.fillStyle = '#0f1216';
+  x.beginPath(); x.moveTo(wallL + 1, trTop); x.lineTo(trOut, trTop - 2); x.lineTo(trOut, trJoinY + 3);
+  x.lineTo(wallL - 2, trJoinY + 3); x.closePath(); x.fill();
+  if (openTr) { x.fillStyle = 'rgba(79,163,255,0.42)'; x.beginPath(); x.moveTo(wallL, trTop); x.lineTo(trOut, trTop - 2); x.lineTo(trOut, trJoinY + 3); x.lineTo(wallL - 2, trJoinY + 3); x.closePath(); x.fill(); }
+  // transfer window
+  x.fillStyle = '#0b0e12'; x.fillRect(wallL - 1, trTop, 4, trH);
+  if (openTr) { x.fillStyle = 'rgba(79,163,255,0.65)'; x.fillRect(wallL - 1, trTop, 4, Math.min(trH, Math.max(1, S.Ltr * scale))); }
+
+  // exhaust duct: right window → out
+  const exOut = wallR + 22, exMid = (exTop + exBot) / 2, exDuctH = Math.max(6, exH * 0.8);
+  x.fillStyle = '#0f1216'; x.fillRect(wallR - 1, exMid - exDuctH / 2, exOut - wallR + 1, exDuctH);
+  x.fillStyle = '#0b0e12'; x.fillRect(wallR - 1, exTop, 4, exH);
+  if (openEx) {
+    x.fillStyle = rgb(col, 0.62);
+    x.fillRect(wallR - 1, exTop, 4, Math.min(exH, Math.max(1, S.Lex * scale)));
+    x.fillRect(wallR, exMid - exDuctH / 2, exOut - wallR, exDuctH);
+  }
+
+  // intake duct into the crankcase (left, below the transfer entry)
+  const inY = crankY + r * 0.62 * scale, inX1 = cx - rc * 0.72, inX0 = Math.max(8, inX1 - 18);
+  x.fillStyle = '#0f1216'; x.fillRect(inX0, inY - 4, inX1 - inX0 + 2, 8);
+  if (openIn) { x.fillStyle = 'rgba(79,163,255,0.55)'; x.fillRect(inX0, inY - 4, inX1 - inX0 + 2, 8); }
+
+  // piston
+  const ph = Math.max(18, B * 0.52 * scale);
+  x.fillStyle = '#b8bec6'; x.fillRect(cx - bw / 2 + 1, pistonTop, bw - 2, ph);
+  x.fillStyle = '#7f8792'; for (let i = 0; i < 3; i++) x.fillRect(cx - bw / 2 + 1, pistonTop + 4 + i * 5, bw - 2, 1.5);
+  const pinY = pistonTop + ph * 0.45;
+  // crank + rod
+  const cpx = cx + sx * scale, cpy = crankY - r * Math.cos(th) * scale;
+  x.fillStyle = '#3a414c'; x.beginPath(); x.arc(cx, crankY, Math.max(1, r * scale * 1.25), 0, TAU); x.fill();
+  x.fillStyle = '#4b535f'; x.beginPath(); x.arc(cx - sx * scale * 0.9, crankY + r * Math.cos(th) * scale * 0.9, Math.max(1, r * scale * 0.72), 0, TAU); x.fill();
+  x.strokeStyle = '#9aa3ae'; x.lineWidth = Math.max(4, B * 0.12 * scale); x.lineCap = 'round';
+  x.beginPath(); x.moveTo(cx, pinY); x.lineTo(cpx, cpy); x.stroke();
+  x.fillStyle = '#d0d5db'; x.beginPath(); x.arc(cpx, cpy, 4, 0, TAU); x.fill(); x.beginPath(); x.arc(cx, pinY, 3.5, 0, TAU); x.fill();
+  x.fillStyle = '#5d646f'; x.beginPath(); x.arc(cx, crankY, 3.5, 0, TAU); x.fill();
+
+  // spark glow: fired indicator AND crank near firing TDC (mod 360, advance window), engine running
+  const adv2 = P.advance != null ? P.advance : 18;
+  const p3 = ((S.deg % 360) + 360) % 360;
+  const nearFireTDC = p3 >= 360 - adv2 - 3 || p3 <= 4;
+  const sparkOn = !!S.spark && S.rpm > 1 && nearFireTDC;
+  if (sparkOn) {
+    const gy = deckY + 2;
+    const sg = x.createRadialGradient(cx, gy, 0, cx, gy, 22);
+    sg.addColorStop(0, 'rgba(255,250,200,1)'); sg.addColorStop(1, 'rgba(255,220,120,0)');
+    x.fillStyle = sg; x.beginPath(); x.arc(cx, gy, 22, 0, TAU); x.fill();
+  }
+
+  // compact labels (measured, inside the canvas)
+  x.font = '600 10px system-ui'; x.textBaseline = 'middle';
+  x.textAlign = 'left'; x.fillStyle = COL.in;
+  const inLabel = W < 320 ? 'IN' : 'IN → crankcase';
+  x.fillText(inLabel, 8, inY - 10);
+  x.fillStyle = COL.ok; x.fillText('TR', 8, (trTop + trJoinY) / 2);
+  x.textAlign = 'right'; x.fillStyle = COL.ex; x.fillText('EX', W - 8, exMid);
+  x.textBaseline = 'alphabetic';
+
+  x.textAlign = 'center'; x.font = '600 11.5px system-ui'; x.fillStyle = COL.txt;
+  x.fillText(strokeOf(S.deg, g), cx, H - 30);
+  x.font = '10.5px system-ui'; x.fillStyle = COL.dim;
+  x.fillText(`${S.deg.toFixed(0)}° · ${(S.p / 1e5).toFixed(1)} bar · ${S.T.toFixed(0)} K`, cx, H - 14);
+  x.textAlign = 'left';
+}
+
 // ── 720° crank chart ────────────────────────────────────────────────────────
+function fitCenterText(x, text, cx, y, maxW, size, alt) {
+  let t = text, fs = size;
+  x.font = `600 ${fs}px system-ui`;
+  if (x.measureText(t).width > maxW && alt) t = alt;
+  let w = x.measureText(t).width;
+  while (w > maxW && fs > 7) { fs -= 0.5; x.font = `600 ${fs}px system-ui`; w = x.measureText(t).width; }
+  x.fillText(t, cx, y);
+}
 function drawCrank(g, vs) {
   const c = cards['c-crank'], x = fit(c), W = c.w, H = c.h;
-  const L = 44, R = W - 50, T = 30, Bm = H - 22;
+  const L = 44, R = W - 50, T = 52, Bm = H - 34;
   const lift0 = Bm - 6, liftH = (Bm - T) * 0.26, portT = T + (Bm - T) * 0.52, portB = Bm - (Bm - T) * 0.3;
   const X = (d) => L + (d / 720) * (R - L);
-  const cyc = vs.cycle, have = vs.cycleN > 0;
-  // strokes
-  const names = g.twoStroke ? ['expansion · blowdown', 'scavenge · compression', 'expansion · blowdown', 'scavenge · compression'] : ['power', 'exhaust', 'intake', 'compression'];
+  const cyc = vs.cycle, have = vs.cycleN > 0, two = !!g.twoStroke, P = g.ports || {};
+  // stroke / phase bands
   for (let i = 0; i < 4; i++) {
     x.fillStyle = i % 2 ? '#14181e' : '#171b22'; x.fillRect(X(i * 180), T, X(180) - X(0), Bm - T);
-    x.fillStyle = '#a3aab4'; x.font = '600 10px system-ui'; x.textAlign = 'center'; x.fillText(names[i].toUpperCase(), X(i * 180 + 90), Bm + 14); x.font = '10px system-ui';
   }
-  x.textAlign = 'center';
-  for (const d of [0, 180, 360, 540, 720]) { x.fillStyle = '#2b313a'; x.fillRect(X(d), T, 1, Bm - T); x.fillStyle = '#6b727d'; x.fillText(d === 0 || d === 720 || (d === 360 && g.twoStroke) ? 'TDC firing' : d === 360 ? 'TDC overlap' : 'BDC', clamp(X(d), L + 24, R - 20), Bm + 14); }
-  // valve lift curves
-  let maxL = 1e-9; for (let d = 0; d < 720; d++) maxL = Math.max(maxL, g.liftIn[d], g.liftEx[d]);
+  x.textAlign = 'center'; x.fillStyle = '#a3aab4'; x.font = '600 10px system-ui';
+  if (two) {
+    const phases = [[0, P.exOpen, 'expansion', 'exp'], [P.exOpen, P.trClose, 'scavenge', 'scav'], [P.trClose, 360, 'compression', 'comp']];
+    for (let rev = 0; rev < 720; rev += 360) for (const [a, b, n, alt] of phases) {
+      const maxW = Math.max(12, (b - a) * (R - L) / 720 - 3);
+      fitCenterText(x, n.toUpperCase(), X((a + b) / 2 + rev), Bm + 24, maxW, 9.5, alt.toUpperCase());
+    }
+  } else {
+    const names = ['power', 'exhaust', 'intake', 'compression'];
+    for (let i = 0; i < 4; i++) fitCenterText(x, names[i].toUpperCase(), X(i * 180 + 90), Bm + 24, (R - L) / 4 - 3, 9.5, names[i].slice(0, 4).toUpperCase());
+  }
+  x.font = '9px system-ui'; x.textAlign = 'center';
+  for (const d of [0, 180, 360, 540, 720]) {
+    x.fillStyle = '#2b313a'; x.fillRect(X(d), T, 1, Bm - T);
+    const lab = two ? (d === 180 || d === 540 ? 'BDC' : 'TDC') : (d === 0 || d === 720 ? 'TDC firing' : d === 360 ? 'TDC overlap' : 'BDC');
+    x.fillStyle = '#6b727d'; x.fillText(lab, X(d), Bm + 12);
+  }
+  // port / valve lift curves
+  let maxL = 1e-9;
+  for (let d = 0; d < 720; d++) { maxL = Math.max(maxL, g.liftIn[d], g.liftEx[d]); if (two) maxL = Math.max(maxL, g.liftTr[d]); }
   const lift = (arr, colr) => {
     x.beginPath(); x.moveTo(X(0), lift0);
     for (let d = 0; d < 720; d++) x.lineTo(X(d), lift0 - arr[d] / maxL * liftH);
     x.lineTo(X(720), lift0); x.closePath(); x.fillStyle = colr + '33'; x.fill(); x.strokeStyle = colr; x.lineWidth = 1.2; x.stroke();
   };
-  lift(g.liftEx, COL.ex); lift(g.liftIn, COL.in);
-  // valve events
-  x.font = '9.5px system-ui'; x.textAlign = 'center';
-  const ev = g.exEvents, evs = [['EVO', ev.evo, COL.ex], ['EVC', ev.evc, COL.ex], ['IVO', ev.ivo, COL.in], ['IVC', ev.ivc, COL.in]];
-  for (const [n, d, colr] of evs) { x.fillStyle = colr; x.fillRect(X(d) - 0.5, lift0 - liftH - 8, 1, liftH + 8); x.fillText(n, X(d), lift0 - liftH - 11); }
-  // spark advance marker
-  const adv = vs.frame[21] ? advanceAt(vs.frame[21]) : 12;
-  x.fillStyle = COL.spark; x.fillRect(X(720 - adv) - 0.5, T, 1, (Bm - T) * 0.45); x.fillText('spark', X(720 - adv) - 14, T + 10);
+  lift(g.liftEx, COL.ex);
+  if (two) lift(g.liftTr, COL.ok);
+  lift(g.liftIn, COL.in);
+  // opening / closing markers, compact and collision-aware (two label rows)
+  let evs = [];
+  if (two) {
+    const raw = [['EO', P.exOpen, COL.ex], ['EC', P.exClose, COL.ex], ['TO', P.trOpen, COL.ok], ['TC', P.trClose, COL.ok], ['IO', P.inOpen, COL.in], ['IC', P.inClose, COL.in]];
+    for (const [n, d0, colr] of raw) for (let rep = 0; rep < 720; rep += 360) {
+      const d = d0 + rep; if (d < 0 || d > 720) continue; evs.push([n, d, colr]);
+    }
+  } else {
+    const ev = g.exEvents;
+    evs = [['EVO', ev.evo, COL.ex], ['EVC', ev.evc, COL.ex], ['IVO', ev.ivo, COL.in], ['IVC', ev.ivc, COL.in]];
+  }
+  evs.sort((a, b) => a[1] - b[1]);
+  const rowR = [-1e9, -1e9], yEv0 = lift0 - liftH - 11, yEv1 = yEv0 - 10;
+  for (const [n, d, colr] of evs) {
+    const px = X(d);
+    x.fillStyle = colr; x.fillRect(px - 0.5, lift0 - liftH - 8, 1, liftH + 8);
+    x.font = '600 8.5px system-ui'; x.textAlign = 'center';
+    const w = x.measureText(n).width + 4;
+    let row = -1;
+    if (px - w / 2 >= rowR[0] + 2) row = 0;
+    else if (px - w / 2 >= rowR[1] + 2) row = 1;
+    if (row < 0) continue; // keep the marker, omit the label if the row is full
+    rowR[row] = px + w / 2;
+    x.fillStyle = colr;
+    x.fillText(n, clamp(px, w / 2 + 2, W - w / 2 - 2), row ? yEv1 : yEv0);
+  }
+  // spark markers (two per 720° on a two-stroke)
+  const rpm = vs.frame && vs.frame[21] ? vs.frame[21] : (S.rpm || 0);
+  const adv = advanceAt(rpm) || P.advance || 12;
+  const sparks = two ? [360 - adv, 720 - adv] : [720 - adv];
+  x.font = '8.5px system-ui'; x.textAlign = 'right';
+  for (const sd of sparks) {
+    const sx = X(clamp(sd, 0, 720));
+    x.fillStyle = COL.spark; x.fillRect(sx - 0.5, T, 1, (Bm - T) * 0.45);
+    x.fillText('spark', clamp(sx - 3, 24, W - 4), T + 11);
+  }
   if (have) {
     // port pressures (band)
     const mid = (portT + portB) / 2, sc = (portB - portT) / 2 / 0.6e5;
     x.strokeStyle = '#2b313a'; x.beginPath(); x.moveTo(L, mid); x.lineTo(R, mid); x.stroke();
-    const port = (off, colr) => { x.beginPath(); for (let d = 0; d < 720; d++) { const y = clamp(mid - cyc[16 + off + d] * sc, portT, portB); d ? x.lineTo(X(d), y) : x.moveTo(X(d), y); } x.strokeStyle = colr; x.lineWidth = 1.1; x.stroke(); };
+    const port = (off, colr) => {
+      x.beginPath();
+      for (let d = 0; d < 720; d++) { const y = clamp(mid - cyc[16 + off + d] * sc, portT, portB); d ? x.lineTo(X(d), y) : x.moveTo(X(d), y); }
+      x.strokeStyle = colr; x.lineWidth = 1.1; x.stroke();
+    };
     port(2160, COL.ex + 'cc'); port(2880, COL.in + 'cc');
-    x.fillStyle = COL.dim; x.textAlign = 'right'; x.font = '9.5px system-ui';
-    x.fillText('port ±0.6 bar', R + 46, mid + 3);
+    x.fillStyle = COL.dim; x.textAlign = 'right'; x.font = '8.5px system-ui';
+    x.fillText('port ±0.6 bar', W - 4, mid + 3);
     // cylinder pressure (log axis 0.2 … pmax)
     let pm = PATM * 2; for (let d = 0; d < 720; d++) pm = Math.max(pm, cyc[16 + d]);
     const lo = Math.log(0.2e5), hi = Math.log(pm * 1.15);
     const Y = (p) => portT - 4 - (Math.log(Math.max(0.2e5, p)) - lo) / (hi - lo) * (portT - 4 - T - 6);
     x.beginPath(); for (let d = 0; d < 720; d++) { const y = Y(cyc[16 + d]); d ? x.lineTo(X(d), y) : x.moveTo(X(d), y); }
     x.strokeStyle = COL.p; x.lineWidth = 1.8; x.stroke();
-    x.fillStyle = COL.dim; x.textAlign = 'right';
-    for (const pb of [1, 5, 20, 50]) { if (pb * 1e5 > pm * 1.15) continue; const y = Y(pb * 1e5); x.fillText(pb + ' bar', L - 4, y + 3); x.fillStyle = '#262c35'; x.fillRect(L, y, R - L, 1); x.fillStyle = COL.dim; }
-    x.textAlign = 'left'; x.fillStyle = COL.p; x.font = '600 11px system-ui';
-    x.fillText(`cylinder pressure (log)   pmax ${(cyc[3] / 1e5).toFixed(1)} bar @ ${cyc[4].toFixed(0)}° ATDC   IMEP ${(cyc[2] / 1e5).toFixed(2)} bar`, L + 56, T + 12);
+    x.fillStyle = COL.dim; x.textAlign = 'right'; x.font = '9px system-ui';
+    for (const pb of [1, 5, 20, 50]) {
+      if (pb * 1e5 > pm * 1.15) continue;
+      const y = Y(pb * 1e5); x.fillStyle = COL.dim; x.fillText(pb + ' bar', L - 4, y + 3);
+      x.fillStyle = '#262c35'; x.fillRect(L, y, R - L, 1);
+    }
+    // chart header: two concise lines above the plot, measured to the plot width
+    x.textAlign = 'left'; x.fillStyle = COL.p;
+    const maxW = R - L;
+    const h1 = 'cylinder pressure (log)';
+    let h2 = `pmax ${(cyc[3] / 1e5).toFixed(1)} bar @ ${cyc[4].toFixed(0)}° ATDC · IMEP ${(cyc[2] / 1e5).toFixed(2)} bar`;
+    x.font = '9.5px system-ui';
+    if (x.measureText(h2).width > maxW) h2 = `pk ${(cyc[3] / 1e5).toFixed(1)} bar @${cyc[4].toFixed(0)}° · IMEP ${(cyc[2] / 1e5).toFixed(2)} bar`;
+    if (x.measureText(h2).width > maxW) x.font = '8px system-ui';
+    x.fillText(h1, L, T - 21);
+    x.fillText(h2, L, T - 9);
   }
   // cursor
   x.fillStyle = '#ffffff'; x.globalAlpha = 0.85; x.fillRect(X(S.deg) - 0.75, T, 1.5, Bm - T); x.globalAlpha = 1;
@@ -429,16 +674,27 @@ function drawPV(g, vs) {
   // atmosphere
   x.strokeStyle = '#2f3640'; x.setLineDash([3, 3]); x.beginPath(); x.moveTo(L, Y(PATM)); x.lineTo(R, Y(PATM)); x.stroke(); x.setLineDash([]);
   if (vs.cycleN) {
-    // loop coloured by stroke
-    const segCol = [COL.p, '#c98b5a', COL.in, '#a88bff'];
-    for (let s = 0; s < 4; s++) {
-      x.beginPath();
-      for (let d = s * 180; d <= s * 180 + 180; d++) { const dd = d % 720; const px = X(g.V[dd]), py = Y(cyc[16 + dd]); d === s * 180 ? x.moveTo(px, py) : x.lineTo(px, py); }
-      x.strokeStyle = segCol[s]; x.lineWidth = 1.6; x.stroke();
-    }
+    // loop coloured by phase (two-stroke: three phases per 360°, repeated twice over 720°)
     x.textAlign = 'left'; x.font = '10px system-ui';
-    const lab = [['power', COL.p], ['exhaust', '#c98b5a'], ['intake', COL.in], ['compression', '#a88bff']];
-    lab.forEach(([n, colr], i) => { x.fillStyle = colr; x.fillText(n, R - 72, T + 12 + i * 12); });
+    if (g.twoStroke) {
+      const P = g.ports || {};
+      const segs = [[0, P.exOpen, COL.p, 'power'], [P.exOpen, P.trClose, '#c98b5a', 'scavenge'], [P.trClose, 360, '#a88bff', 'compress']];
+      for (let rep = 0; rep < 720; rep += 360) for (const [a, b, colr] of segs) {
+        x.beginPath();
+        for (let d = a; d <= b; d++) { const dd = (d + rep) % 720; const px = X(g.V[dd]), py = Y(cyc[16 + dd]); d === a ? x.moveTo(px, py) : x.lineTo(px, py); }
+        x.strokeStyle = colr; x.lineWidth = 1.6; x.stroke();
+      }
+      segs.forEach(([, , colr, n], i) => { x.fillStyle = colr; x.fillText(n, R - 64, T + 12 + i * 12); });
+    } else {
+      const segCol = [COL.p, '#c98b5a', COL.in, '#a88bff'];
+      for (let s = 0; s < 4; s++) {
+        x.beginPath();
+        for (let d = s * 180; d <= s * 180 + 180; d++) { const dd = d % 720; const px = X(g.V[dd]), py = Y(cyc[16 + dd]); d === s * 180 ? x.moveTo(px, py) : x.lineTo(px, py); }
+        x.strokeStyle = segCol[s]; x.lineWidth = 1.6; x.stroke();
+      }
+      const lab = [['power', COL.p], ['exhaust', '#c98b5a'], ['intake', COL.in], ['compression', '#a88bff']];
+      lab.forEach(([n, colr], i) => { x.fillStyle = colr; x.fillText(n, R - 72, T + 12 + i * 12); });
+    }
   }
   // current point
   const px = X(Math.max(vMin, S.V)), py = Y(S.p);
@@ -491,7 +747,13 @@ function drawSpec() {
       x.fillStyle = k % nC ? 'rgba(255,106,43,0.10)' : 'rgba(255,106,43,0.25)'; x.fillRect(X(f) - 0.5, T, 1, Bm - T);
     }
     x.fillStyle = COL.acc; x.textAlign = 'left';
-    x.fillText(snd.geometry && snd.geometry.twoStroke ? `two-stroke: firing ${(ff * 2).toFixed(1)} Hz (cycle order k = 2m; odd k = 4-stroking)` : nC > 1 ? `cycle ${ff.toFixed(1)} Hz × k (firing order k = ${nC}m)` : `firing ${ff.toFixed(1)} Hz × k`, L + 6, Bm - 6);
+    let msg = snd.geometry && snd.geometry.twoStroke ? `two-stroke: firing ${(ff * 2).toFixed(1)} Hz (cycle order k = 2m; odd k = 4-stroking)` : nC > 1 ? `cycle ${ff.toFixed(1)} Hz × k (firing order k = ${nC}m)` : `firing ${ff.toFixed(1)} Hz × k`;
+    const maxMsgW = R - L - 12;
+    if (x.measureText(msg).width > maxMsgW && snd.geometry && snd.geometry.twoStroke) msg = `2T: firing ${(ff * 2).toFixed(1)} Hz (k=2m; odd=4-stroke)`;
+    let mfs = 9.5;
+    x.font = `${mfs}px system-ui`;
+    while (x.measureText(msg).width > maxMsgW && mfs > 7) { mfs -= 0.5; x.font = `${mfs}px system-ui`; }
+    x.fillText(msg, L + 6, Bm - 6);
   }
   // curve (max-hold per pixel column)
   const df = fs / NFFT;
@@ -519,7 +781,7 @@ function pColour(dp) {
 }
 function drawPipe(g) {
   const c = cards['c-pipe'], x = fit(c), W = c.w, H = c.h;
-  const top = 26, bot = H - 18;
+  const top = 46, bot = H - 28;
   const exA = g.exhaust[0], exB = g.exhaust[1], inn = g.intake;
   const exLen = Math.max(exA.length, exB ? exB.length : 0), inLen = inn.length;
   const engW = 70, L = 14, R = W - 14;
@@ -532,7 +794,7 @@ function drawPipe(g) {
   const halfH = (d) => Math.max(2.5, Math.pow(d, 0.8) * dScale);
   // engine block
   x.fillStyle = '#20252d'; x.fillRect(engX0, top + 6, engW, bot - top - 12);
-  x.fillStyle = rgb(gasColour(S.deg, S.T, S.p, S.xb), 0.85); x.fillRect(engX0 + 14, top + 18, engW - 28, (bot - top) * 0.45);
+  x.fillStyle = rgb(gasColour(S.deg, S.T, S.p, S.xb, g.twoStroke, g.ports), 0.85); x.fillRect(engX0 + 14, top + 18, engW - 28, (bot - top) * 0.45);
   x.fillStyle = COL.dim; x.font = '10px system-ui'; x.textAlign = 'center'; x.fillText(`${(S.p / 1e5).toFixed(1)} bar`, (engX0 + engX1) / 2, bot - 14);
   const drawChain = (ch, dir, x0, yMid, arr, nPts) => {
     // segments
@@ -555,13 +817,30 @@ function drawPipe(g) {
     x.beginPath();
     for (let k = 0; k < nPts; k++) { const px = x0 + dir * pts[k] / mPerPx, py = yMid - Math.tanh(arr[k] / 0.45e5) * (laneH * 0.42); k ? x.lineTo(px, py) : x.moveTo(px, py); }
     x.strokeStyle = 'rgba(255,255,255,0.75)'; x.lineWidth = 1.2; x.stroke();
-    // labels at segment roles
-    x.font = '9.5px system-ui'; x.fillStyle = COL.dim; x.textAlign = 'center';
+    // labels at segment roles: concise on narrow canvases, measured and staggered to avoid collisions
+    const shortRole = { diffuser: 'diff', reflector: 'refl', silencer: 'sil', collector: 'coll', chamber: 'chamb', snorkel: 'snork', stinger: 'sting', header: 'head' };
+    const spots = [];
     let lastRole = '';
     for (const s of ch.segs) {
-      const role = s.role || '';
-      if (role && role !== lastRole) { const px = x0 + dir * (s.x0 + s.L / 2) / mPerPx; x.fillText(role, px, yMid + halfH(s.d) + 12); }
-      lastRole = role;
+      const role0 = s.role || '';
+      if (role0 && role0 !== lastRole) {
+        const role = W < 420 ? (shortRole[role0] || role0) : role0;
+        spots.push({ role, px: x0 + dir * (s.x0 + s.L / 2) / mPerPx, y: yMid + halfH(s.d) + 11 });
+      }
+      lastRole = role0;
+    }
+    spots.sort((a, b) => a.px - b.px);
+    const rowR = [-1e9, -1e9];
+    x.font = '9px system-ui'; x.textAlign = 'center';
+    for (const sp of spots) {
+      const w = x.measureText(sp.role).width + 4;
+      let row = -1;
+      if (sp.px - w / 2 >= rowR[0] + 2) row = 0;
+      else if (sp.px - w / 2 >= rowR[1] + 2) row = 1;
+      if (row < 0) continue;
+      rowR[row] = sp.px + w / 2;
+      x.fillStyle = COL.dim;
+      x.fillText(sp.role, clamp(sp.px, w / 2 + 2, W - w / 2 - 2), Math.min(H - 4, sp.y + row * 10));
     }
   };
   for (let li = 0; li < lanes; li++) {
@@ -571,14 +850,18 @@ function drawPipe(g) {
     if (lanes === 2) { x.fillStyle = COL.dim; x.textAlign = 'right'; x.fillText(li ? 'pipe B' : 'pipe A', R, yMid - laneH * 0.36); }
   }
   drawChain(withRoles(inn, 1, 0), -1, engX0, top + (bot - top) / 2, S.pipeI, g.nIPts);
-  // legend
-  x.textAlign = 'left'; x.font = '10px system-ui';
-  const lg = R - 200;
-  x.fillStyle = COL.dim; x.fillText('suction', lg, top - 8);
-  const grd = x.createLinearGradient(lg + 42, 0, lg + 140, 0);
+  // legend (below the card heading, measured to fit the canvas width)
+  x.textAlign = 'left'; x.font = '9.5px system-ui';
+  const lgY = 34, sw = x.measureText('suction').width, pw = x.measureText('pressure').width;
+  let gw = 90;
+  const need = sw + 4 + gw + 4 + pw;
+  if (need > R - 8) gw = Math.max(36, R - 8 - sw - pw - 8);
+  const lg = Math.max(8, R - (sw + 4 + gw + 4 + pw));
+  x.fillStyle = COL.dim; x.fillText('suction', lg, lgY);
+  const grd = x.createLinearGradient(lg + sw + 4, 0, lg + sw + 4 + gw, 0);
   grd.addColorStop(0, rgb([60, 140, 255])); grd.addColorStop(0.5, rgb([46, 52, 62])); grd.addColorStop(1, rgb([255, 80, 50]));
-  x.fillStyle = grd; x.fillRect(lg + 42, top - 16, 98, 9);
-  x.fillStyle = COL.dim; x.fillText('pressure', lg + 146, top - 8);
+  x.fillStyle = grd; x.fillRect(lg + sw + 4, lgY - 8, gw, 9);
+  x.fillStyle = COL.dim; x.fillText('pressure', lg + sw + 4 + gw + 4, lgY);
 }
 // segment roles come from the exhaust/intake build (not in describe()): fetch once per layout
 function withRoles(ch, isIntake, lane) {
@@ -615,6 +898,9 @@ function readouts(vs) {
   if (isAuto()) {
     const st = (T, s, cap) => (cap < 0.05 ? '·' : Math.abs(s) < 60 ? '■' : '~') + ' ' + T.toFixed(1) + ' Nm';
     $('o-auto').textContent = ui.gear ? `D: ${(f[56] || 0).toFixed(1)} km/h · clutch 1 ${st(f[57] || 0, f[59] || 0, f[61] || 0)} · clutch 2 ${st(f[58] || 0, f[60] || 0, f[62] || 0)}` : 'on the stand (gear ≥ 1 = D, rolling road)';
+  } else {
+    const sp = $('o-speed');
+    if (sp) sp.textContent = ui.gear ? `geared ${(ui.speedKmh || 0).toFixed(0)} km/h` : 'geared —';
   }
   const cpu = vs.cpu && vs.cpu.mean ? vs.cpu.mean : null;
   $('p-cpu').textContent = cpu != null ? `CPU ${(cpu * 100).toFixed(1)} % of block` : 'CPU —';
@@ -626,14 +912,20 @@ function readouts(vs) {
 let lastT = performance.now(), frameN = 0;
 function pushControls() {
   const thr = ui.hold ? Math.max(ui.thr, ui.snap) : ui.thr;
-  const w = lastRpm * Math.PI / 30;
+  // current model rpm from the latest published frame, not the readout's every-eighth-frame sample
+  const frame = snd.vis && snd.vis.frame;
+  const rawRpm = frame ? frame[21] : NaN;
+  const rpm = Number.isFinite(rawRpm) ? Math.max(0, rawRpm) : lastRpm;
+  lastRpm = rpm;
+  const w = rpm * Math.PI / 30;
   const rl = roadLoad(w);
+  ui.speedKmh = ui.gear ? rl.v * 3.6 : 0;
   // auto-clutch: slip below 1.25 × idle with the throttle closed so the engine does not stall in gear
   const idle = snd.engine ? snd.engine.idle : 1300;
-  const want = ui.gear === 0 || isAuto() ? 1 : thr > 0.08 || lastRpm > idle * 1.25 ? 1 : 0;
+  const want = ui.gear === 0 || isAuto() ? 1 : thr > 0.08 || rpm > idle * 1.25 ? 1 : 0;
   ui.clutch += (want - ui.clutch) * 0.15;
   ctl.throttle = thr; ctl.gear = ui.gear; ctl.clutch = ui.gear ? ui.clutch : 1; ctl.loadTorque = rl.T; ctl.extraInertia = rl.J; ctl.speed = rl.v;
-  ctl.rpm = lastRpm; ctl.running = true;
+  ctl.rpm = rpm; ctl.running = true;
   snd.update(ctl);
 }
 function draw(dtWall) {
@@ -673,6 +965,7 @@ if (SHOT) {
   S.deg = snd.vis.frame[2] * R2D; S.p = snd.vis.frame[5]; S.T = snd.vis.frame[6]; S.xb = snd.vis.frame[8]; S.spark = snd.vis.frame[34];
   S.Lin = snd.vis.frame[9]; S.Lex = snd.vis.frame[10]; S.V = snd.vis.frame[7];
   const g = vs.geometry;
+  S.Ltr = g && g.liftTr ? g.liftTr[Math.min(719, Math.max(0, S.deg | 0))] : 0;
   drawXS(g); drawCrank(g, vs); drawPV(g, vs); drawSpec(); drawPipe(g); readouts(vs);
   window.__report = { bike: ui.bike, exhaust: currentEx(), rpm: Math.round(vs.frame[21]), imep: +(vs.cycle[2] / 1e5).toFixed(2), pmax: +(vs.cycle[3] / 1e5).toFixed(1), deg: +S.deg.toFixed(1), nan: snd.stats ? snd.stats.nan : -1, warnings: [] };
   requestAnimationFrame(() => { window.__ready = true; });

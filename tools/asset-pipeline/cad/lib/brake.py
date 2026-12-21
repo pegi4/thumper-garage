@@ -212,7 +212,9 @@ def master_cylinder(*, bar_d, bore, body_len, body_w, body_h, bore_x, bore_y, re
     parts["plate"] = bd.Pos(res_x, top_y - 1.0, zc) * bd.Box(res_w - 4.0, 1.0, res_len - 4.0)
     parts["diaphragm"] = bd.Pos(res_x, top_y - 3.5, zc) * bd.Box(res_w - 6.0, 3.0, res_len - 6.0)
     parts["separator"] = bd.Pos(res_x, top_y - 6.0, zc) * bd.Box(res_w - 8.0, 1.2, res_len - 8.0)
-    parts["plate_inner"] = bd.Pos(res_x, body_h / 2.0, zc) * bd.Box(res_w - 10.0, 1.0, res_len * 0.5)
+    # inner plate right under the separator (top_y - 6.6), so the reservoir stack plate / diaphragm / separator /
+    # inner plate rests on itself (it hung 1.5 mm from every surface at body_h / 2: FLOAT, dr-m2-fixes)
+    parts["plate_inner"] = bd.Pos(res_x, top_y - 6.6 - 0.5, zc) * bd.Box(res_w - 10.0, 1.0, res_len * 0.5)
     sc = []
     for sz in (-1, 1):
         sc.append(bd.Pos(res_x + (res_w / 2.0 - 5.0), top_y + cap_t, zc + sz * (res_len / 2.0 - 5.0)) *

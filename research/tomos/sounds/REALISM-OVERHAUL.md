@@ -1139,3 +1139,24 @@ window (`scripts/resspec.py`, `scripts/hfx.py`, `logs/resspec_fin2.txt`, `logs/h
 
   +0.2–2.9 % of the block budget (the 4 facade delay reads and the extra ground one-pole); every case ≤ 25 %. Engine Lab
   per-block test B: Tomos 14.7–19.7 % (A35 + Parmakit 19.7 %); live worklet ART.8 mean 20.1 %.
+
+## 13. Results: the APN 6 against its own YouTube recordings (task `tomos-round2`, 2026-12-18)
+
+Full write-up: CALIBRATION.md §23. Model changes: TWO-STROKE-DESIGN §7.10–§7.12.
+
+- **Targets.** 13 matched YouTube points, measured with one chain for model and recording:
+  - APN 6: rider camera WOT ×3, dyno ×2, handheld idle ×4 (incl. the MF Power vs original A/B);
+  - A35 ×2; D7 ×2.
+- **Re-grade.** The A35 E8IJI4zEjWg 103.5–111.4 s "idle" is music (octave tonal lines). It is now grade C.
+- **Model changes:**
+  - **rider zone:** the rider's body screens the crankcase from an ear above the seat (helmet / rider camera only);
+  - **pilot-circuit λ scatter:** σ 0.08 → 0.18 with the slide shut (idle and overrun only);
+  - **APN 6 idle screw:** abyp 1.7e-6 → 1.9e-6, so the free idle reaches the set 1700 (it was ≈ 1570);
+  - **APN 6S idle screw:** × 1.28; it idled at 790–1300 and stalled.
+- **Results.** APN 6 idle speed reads 1606–1680 rpm against 1592–1777 real. The idle harmonic COV is 0.49–0.50, still
+  inside 0.49–0.60, and the phase wander is 66–74° (was 58–71°). At the rider camera the centroid re 200 Hz is
+  1460–1653 Hz against 617–733 real (was 1670–1818).
+- **Guards.** `--only=T2,ART,RC` all pass (new RC.10 idle-speed test). D1 survey APN 6 / A35 / D7: 14 / 35 / 294 → 18 /
+  37 / 289. D3 steps 0. CPU A/B ratio 0.99.
+- **Open.** Idle HF still comes from the steady bearing train, not per-firing exhaust puffs: kurtosis 4.7 vs 8–12.5. Idle
+  cycle variation is still low. The 0.5–2 kHz body is short. The straight pipe is +9.9 dB(A), against 15–20.

@@ -58,7 +58,13 @@ export const FINISHES = {
 
 // Global switch (quality 'low' turns the whole micro-detail path off — uniform branch).
 const TD_ON = { value: 1 };
-export function setDetailQuality(level) { TD_ON.value = level === 'low' ? 0 : 1; }
+const TD_MAP = { value: null };
+export function setDetailQuality(level) {
+  TD_ON.value = level === 'low' ? 0 : 1;
+  // Low skips this shader branch entirely. Share the uniform so changing
+  // quality later also supplies the map to previously compiled materials.
+  if (TD_ON.value) TD_MAP.value ??= detailTexture();
+}
 
 const TD_VERT_PARS = /* glsl */`
 varying vec3 vTdPos;
@@ -189,8 +195,9 @@ const TD_DONE = new WeakSet();
 export const finishUniforms = (mat) => TD.get(mat);
 
 function makeTdUniforms(f) {
+  if (TD_ON.value) TD_MAP.value ??= detailTexture();
   return {
-    tdMap: { value: detailTexture() },
+    tdMap: TD_MAP,
     tdOn: TD_ON,
     tdScale: { value: f.scale },
     tdHeightW: { value: new THREE.Vector4(...f.hw) },

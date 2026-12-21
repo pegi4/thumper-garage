@@ -246,8 +246,10 @@ export class SoundHub {
   get ready() { return !!this.inner?.ready; }
   get context() { return this.inner?.context || null; }
   get mode() { return this.inner?.mode || 'none'; }
-  /** final output node (after the spatial stage) — tap it for meters */
+  /** Mixed bus after the spatial stage, before the safety limiter — tap it for meters. */
   get output() { return this._bus || this.inner?.output || null; }
+  /** Speaker feed after the safety limiter and soft clipper. */
+  get recordingOutput() { return this._clip || this.output; }
   get isPhysical() { return this.kind === 'physical'; }
 
   _physicalOk() {
@@ -363,7 +365,7 @@ export class SoundHub {
   // ── configuration (EngineSound contract + physical extras) ─────────────────
   setBike(id, specs) {
     const same = id === this.bikeId && this.inner;
-    this.bikeId = id; this.specs = specs || this.specs;
+    this.bikeId = id; this.specs = specs || null;
     if (same) return;
     this._sfxBuf = {};
     if (!this.inner) return;
@@ -384,7 +386,9 @@ export class SoundHub {
   describeExhaust(id, bike = this.bikeId) { try { return this.exhausts?.findExhaust?.(bike, id) || this.exhaustOptions(bike).find((o) => o.id === id) || null; } catch { return null; } }
   exhaustFor(bike = this.bikeId) {
     const opts = this.exhaustOptions(bike), want = this.exhaustByBike[bike];
-    return opts.some((o) => o.id === want) ? want : opts[0]?.id || `${bike}-stock`;
+    if (opts.some((o) => o.id === want)) return want;
+    const stock = bike === this.bikeId && this.specs?.sound?.stockExhaustId;
+    return stock || opts[0]?.id || `${bike}-stock`;
   }
   intakeFor(bike = this.bikeId) {
     const opts = this.intakeOptions(bike), want = this.intakeByBike[bike];
@@ -478,6 +482,7 @@ export class SoundHub {
     const inner = this.inner;
     if (!inner?.ready) return;
     if (this.kind === 'physical') {
+      c.limiterDuty = s.limiterDuty;
       const te = s.throttleEff;
       if (te != null && te === te) { const raw = c.throttle; c.throttle = Math.max(0, Math.min(1, +te)); inner.update(c); c.throttle = raw; }
       else inner.update(c);

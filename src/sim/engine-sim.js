@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// EngineSim — single-cylinder four-stroke engine model shared by the garage
+// EngineSim — mean-torque engine model shared by the garage
 // "rev" feature and the ride simulator (contract: ARCHITECTURE.md).
 //
 //  • crank + flywheel inertia (heavy-flywheel 650 single, crank-referred)
@@ -18,7 +18,7 @@
 //  • kick or electric start sequence with cranking rpm; kick stroke exposed
 //    as `kick` (0..1) for the kickstarter animation
 //  • crankAngle accumulates (rad, 0 = TDC compression); `fired` is true for a
-//    step in which a combustion event happened (one per 720°, not on cut cycles);
+//    step in which a combustion event happened (one per cylinder per cycle unless cut);
 //    `fires` / `cuts` count fired / cut cycles (callers diff them across sub-steps)
 //
 // step(dt, { throttle, loadTorque, clutch, extraInertia }):
@@ -31,15 +31,19 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { engineParams, interpTable } from './params.js';
 import { mulberry32 } from './noise.js';
+import { ignitionOrdinal, unevenFiringPhases } from './ignition-schedule.js';
 
 const TAU = Math.PI * 2;
-const CYCLE = 4 * Math.PI; // 720° per four-stroke cycle
 const RPM2W = Math.PI / 30;
 
 export class EngineSim {
   /** @param {object} specs SPECS[id] @param {{rng?:Function, seed?:number}} [opts] */
   constructor(specs, opts = {}) {
     this.specs = specs;
+    // At redline the Fazer has ~471 ignition decisions/s. Track the last 16
+    // (~34 ms) independent of video frames, including frames with no spark.
+    this._cutHistory = 0;
+    this._recentCuts = 0;
     this.p = engineParams(specs);
     this.rng = opts.rng || mulberry32(opts.seed ?? 1234);
     this.running = false;
@@ -75,10 +79,27 @@ export class EngineSim {
     this._catchAt = 0;
     this._kickT0 = 0;
     // Swept volume → friction scale (Nm per bar of mean effective pressure)
-    this._nmPerBar = (this.p.cc * 1e-6 * 1e5) / (4 * Math.PI);
+    this._auto2 = specs?.transmission?.type === 'auto2';
+    this.cycleAngle = this.p.cycle * Math.PI;
+    // Firing TDCs are indexed by cylinder number. Keep the engine cycle
+    // and total displacement for friction and mean torque.
+    const phases = specs?.engine?.firing;
+    this.firingOrder = Array.isArray(phases) && phases.length > 1
+      ? phases.map((_, i) => i + 1).sort((a, b) => phases[a - 1] - phases[b - 1])
+      : [1];
+    this.sparkAngle = this.cycleAngle / this.firingOrder.length;
+    this._ignitionPhases = unevenFiringPhases(phases, this.firingOrder, this.p.cycle * 180);
+    this._trackLimiterDuty = specs?.id === 'fz6' || this._ignitionPhases !== null;
+    this.lastCylinder = null;
+    this._nmPerBar = (this.p.cc * 1e-6 * 1e5) / this.cycleAngle;
+    this._compression = this.p.cycle === 2 ? 0.45 : 6;
     this.idleThrottle = this._solveIdleThrottle();
   }
 
+  get limiterDuty() {
+    if (!this._trackLimiterDuty) return undefined;
+    return this.running ? this._recentCuts / 16 : 0;
+  }
   get idleRpm() { return this.p.idle; }
   get redlineRpm() { return this.p.redline; }
   get limiterRpm() { return this.p.limiter; }
@@ -93,13 +114,21 @@ export class EngineSim {
 
   /** Friction torque (Nm, ≥0) – rings, bearings, valvetrain, oil pump, primary. */
   friction(rpm) {
-    const n = Math.max(0, rpm) / 1000;
+    if (this.p.cycle === 2) {
+      // Match twostroke.js: FMEP uses mean piston speed (m/s). Fan and
+      // accessory torque at 6000 rpm: APN fan + drive 0.15 Nm, A35 drive 0.09 Nm.
+      const speed = 2 * (this.p.stroke / 1000) * Math.abs(rpm) / 60;
+      return (0.3 + 0.02 * speed + 0.0035 * speed * speed) * this._nmPerBar + (this._auto2 ? 0.09 : 0.15) * (rpm / 6000) ** 2;
+    }
+    // Scale the big single's speed term by mean piston speed for the short-stroke four.
+    const n = Math.max(0, rpm) / 1000 * (this.firingOrder.length > 1 ? this.p.stroke / 82 : 1);
     return (0.72 + 0.12 * n + 0.04 * n * n) * this._nmPerBar;
   }
 
   /** Pumping loss at fully closed throttle (Nm), scaled by (1 - fill). */
   pumping(rpm) {
     const n = Math.max(0, rpm) / 1000;
+    if (this.p.cycle === 2) return (0.1 + 0.015 * n) * this._nmPerBar;
     return (0.55 + 0.06 * n) * this._nmPerBar;
   }
 
@@ -147,7 +176,7 @@ export class EngineSim {
       return this.torqueAt(rpm, thr);
     }
     // not running: friction + compression (throttle closed) + starter/kick
-    let t = -(this.friction(rpm) + this.pumping(rpm) * 0.8 + 6) * sgn;
+    let t = -(this.friction(rpm) + this.pumping(rpm) * 0.8 + this._compression) * sgn;
     if (this.starting) t += this._starterTorque();
     return t;
   }
@@ -159,7 +188,7 @@ export class EngineSim {
     const ph = this._startT - this._kickT0;
     if (ph >= 0 && ph < 0.22) {
       const wT = 540 * RPM2W;
-      return Math.max(0, this.friction(this.rpm) + this.pumping(this.rpm) + 6 + (p.inertia * (wT - this.omega)) / 0.05);
+      return Math.max(0, this.friction(this.rpm) + this.pumping(this.rpm) + this._compression + (p.inertia * (wT - this.omega)) / 0.05);
     }
     return 0;
   }
@@ -167,6 +196,7 @@ export class EngineSim {
   start(kind) {
     if (this.running || this.starting) return false;
     this.startKind = kind || this.p.starter;
+    this._cutHistory = this._recentCuts = 0;
     this.starting = true;
     this.stalled = false;
     this._cut = false; this._cutHard = false; this._fireRun = 0; this._limHold = 0;
@@ -193,6 +223,14 @@ export class EngineSim {
    */
   step(dt, { throttle = 0, loadTorque = 0, clutch = 1, extraInertia = 0 } = {}) {
     if (!(dt > 0)) return { rpm: this.rpm, torque: this.torque, fired: false };
+    // The free-rev panel can send a whole display frame. Run the same
+    // feedback loop as the 480 Hz driveline and retain any fire in the frame.
+    if (this.firingOrder.length > 1 && dt > 1 / 480) {
+      const steps = Math.ceil(dt * 480), before = this.fires;
+      for (let i = 0; i < steps; i++) this.step(dt / steps, { throttle, loadTorque, clutch, extraInertia });
+      this.fired = this.fires > before;
+      return { rpm: this.rpm, torque: this.torque, fired: this.fired };
+    }
     const thr = Math.min(1, Math.max(0, throttle));
     this.throttle = thr;
     const p = this.p;
@@ -208,7 +246,7 @@ export class EngineSim {
       if (this._startT >= this._catchAt && this.rpm > 160) {
         this.starting = false;
         this.running = true;
-        this._flare = 650;
+        this._flare = this._auto2 ? 0 : 650; // avoid driving the centrifugal clutch on startup
         this._idleI = 0;
         this._caught = false;
         this.events.push('started');
@@ -222,6 +260,8 @@ export class EngineSim {
     const I = p.inertia + extraInertia * k;
     const w0 = this.omega;
     this.omega += (dt * (T - loadTorque * k)) / I;
+    // A long frame can carry the light crank through zero on shutdown.
+    if (p.cycle === 2 && !this.running && !this.starting && !loadTorque && w0 * this.omega < 0) this.omega = 0;
     if (!this.running && !this.starting && Math.abs(this.omega) < 3 && Math.abs(loadTorque * k) < 8) this.omega *= Math.max(0, 1 - dt * 20);
     if (this.omega < -30) this.omega = -30;
     this.rpm = this.omega / RPM2W;
@@ -237,15 +277,33 @@ export class EngineSim {
     this._t += dt;
     this._measureRev(th0, this.crankAngle, t0, dt);
     this.fired = false;
-    const cyc = Math.floor(this.crankAngle / CYCLE);
-    if (cyc !== this._cycle) {
-      const forward = cyc > this._cycle;
+    const phases = this._ignitionPhases;
+    const cyc = phases
+      ? ignitionOrdinal(this.crankAngle, this.cycleAngle, phases)
+      : Math.floor(this.crankAngle / this.sparkAngle);
+    const previous = phases
+      ? ignitionOrdinal(th0, this.cycleAngle, phases)
+      : this.firingOrder.length > 1 ? Math.floor(th0 / this.sparkAngle) : this._cycle;
+    if (cyc !== previous) {
+      const crossed = cyc - previous;
       this._cycle = cyc;
-      if (forward && this.running) {
-        // the CDI decides this cycle's spark from the last revolution's period
-        this._cut = this._limiterDecide();
-        this.fired = !this._cut;
-        if (this._cut) { this.cuts++; this._fireRun = 0; this._limHold = 0.25; } else { this.fires++; this._fireRun++; }
+      if (crossed > 0 && this.running) {
+        // Preserve the single-cylinder CDI's one decision per step.
+        const count = this.firingOrder.length > 1 ? crossed : 1;
+        for (let i = cyc - count + 1; i <= cyc; i++) {
+          this.lastCylinder = this.firingOrder[((i % this.firingOrder.length) + this.firingOrder.length) % this.firingOrder.length];
+          this._cut = p.sparkCut && this._limiterDecide();
+          if (this._trackLimiterDuty) {
+            this._recentCuts += Number(this._cut) - (this._cutHistory >>> 15);
+            this._cutHistory = ((this._cutHistory << 1) | Number(this._cut)) & 0xffff;
+          }
+          if (this._cut) { this.cuts++; this._fireRun = 0; this._limHold = 0.25; }
+          else {
+            this.fired = true;
+            this.fires += !p.sparkCut && this.firingOrder.length === 1 ? crossed : 1;
+            this._fireRun++;
+          }
+        }
       } else { this._cut = false; this._cutHard = false; }
     }
     this._limHold = Math.max(0, this._limHold - dt);
@@ -255,7 +313,10 @@ export class EngineSim {
     // idle governor integrator + flare decay
     if (this.running) {
       const target = p.idle + this._flare;
-      if (thr < this.idleThrottle + 0.02) this._idleI = Math.min(0.03, Math.max(-0.03, this._idleI + dt * 0.02 * (target - this.rpm) / 1000));
+      // Avoid winding the idle trim down during a long two-stroke coast.
+      if (thr < this.idleThrottle + 0.02 && (p.cycle !== 2 || Math.abs(target - this.rpm) < 400)) {
+        this._idleI = Math.min(0.03, Math.max(-0.03, this._idleI + dt * 0.02 * (target - this.rpm) / 1000));
+      }
       this._flare *= Math.exp(-dt / 1.4);
       if (!this._caught && this.rpm > p.stallRpm + 150) this._caught = true;
       if (this._caught && this.rpm < p.stallRpm) {

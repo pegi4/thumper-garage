@@ -8,6 +8,7 @@ interference between packages, kinematic sweeps (steering, fork, rear linkage), 
 
 Configuration: the "chassisCheck" block of the bike's checks file:
   packages     {name: raw GLB} the packages the bike GLB was assembled from (blender/<bike>.py)
+  interferenceExclude  [package] packages left out of rest / float / sweeps (checked by their own pipeline: cables)
   allow        [{"a": node, "b": node, "mm": depth, "why": text}] declared contacts (mount joints, threads);
                "b": "*" = the node against any partner (fastener thread engagement, M2 package allow dicts)
   steerDeg     steering angles to sweep (deg; the task asks +-35, the SM lock is chassis.steering_lock_deg)
@@ -166,15 +167,63 @@ def depth_pair(S, a, b, eps):
     return {"depth": d, "n": n1 + n2, "at": p1 if d1 >= d2 else p2}
 
 
+def _min_distance_arrays(PA, PB):
+    """Exact (distance, PA index, PB index): seed an upper bound from a small PA subset, filter PA by its
+    float64 distance to the PB AABB, then KD-query only eligible points with distance_upper_bound.  Falls back
+    to the full query if no finite bounded answer is available; PA/PB tie order matches the original query."""
+    from scipy.spatial import cKDTree
+    PA = np.asarray(PA, dtype=np.float64)
+    PB = np.asarray(PB, dtype=np.float64)
+    if len(PA) == 0 or len(PB) == 0:
+        return float("inf"), -1, -1
+    tree = cKDTree(PB)
+
+    def full():
+        d, j = tree.query(PA, k=1)
+        k = int(np.argmin(d))
+        return float(d[k]), k, int(j[k])
+
+    lo, hi = PB.min(axis=0), PB.max(axis=0)
+    delta = np.maximum(np.maximum(lo - PA, 0.0), PA - hi)
+    lb = np.sqrt(np.einsum("ij,ij->i", delta, delta))
+    n = len(PA)
+    if n <= 64:
+        seed = np.arange(n, dtype=np.int64)
+    else:
+        near = np.argpartition(lb, 31)[:32]
+        spread = np.linspace(0, n - 1, 32).astype(np.int64)
+        seed = np.unique(np.concatenate([near, spread]))
+    ds, _ = tree.query(PA[seed], k=1)
+    ub = float(np.min(ds))
+    if not math.isfinite(ub):
+        return full()
+    pad = max(4.0 * np.spacing(max(abs(ub), 1.0)), 1e-12 * max(1.0, abs(ub)))
+    idx = np.union1d(np.flatnonzero(lb <= ub + pad), seed).astype(np.int64, copy=False)
+    # scipy rejects exact/subnormal upper bounds (including 0 at zero distance); omit the bound there.
+    if ub > np.finfo(np.float64).tiny:
+        d, j = tree.query(PA[idx], k=1, distance_upper_bound=np.nextafter(ub, np.inf))
+    else:
+        d, j = tree.query(PA[idx], k=1)
+    good = np.isfinite(d)
+    if not good.any():
+        return full()
+    k = int(np.argmin(np.where(good, d, np.inf)))
+    # Re-query the winning point unbounded for scipy's canonical PB tie choice; guard against inconsistency.
+    bd, bj = tree.query(PA[idx[k]], k=1)
+    bd = float(bd)
+    if not math.isfinite(bd) or bd > ub + pad or int(bj) >= len(PB):
+        return full()
+    return bd, int(idx[k]), int(bj)
+
+
 def min_distance(S, A, B):
     """Smallest distance (mm) between the sample clouds of node sets A and B (+- sample spacing)."""
-    from scipy.spatial import cKDTree
     PA = np.concatenate([np.concatenate([S.prep(a).V, S.prep(a).tree() and S.prep(a).S]) for a in A])
     PB = np.concatenate([np.concatenate([S.prep(b).V, S.prep(b).tree() and S.prep(b).S]) for b in B])
-    t = cKDTree(PB)
-    d, j = t.query(PA, k=1)
-    k = int(np.argmin(d))
-    return float(d[k]), [round(float(x), 1) for x in PA[k]], [round(float(x), 1) for x in PB[j[k]]]
+    d, i, j = _min_distance_arrays(PA, PB)
+    if i < 0 or j < 0:
+        return d, [], []
+    return d, [round(float(x), 1) for x in PA[i]], [round(float(x), 1) for x in PB[j]]
 
 
 def allowed(allow, a, b):
@@ -385,7 +434,11 @@ def main(argv=None):
         for n in g["nodes"]:
             if n.get("mesh") is not None:
                 pkg_of[n["name"]] = pkg
-    meshes = [n for n in S.mesh_nodes if n in pkg_of]
+    # packages checked by their own pipeline instead of the mesh-pair test (the cables / hoses / harness: centreline
+    # vs radius with mount windows at their fittings, pilot/dr650se_cables_check.py): kept in "preserve" only
+    excl = set(cfg.get("interferenceExclude", []))
+    meshes = [n for n in S.mesh_nodes if n in pkg_of and pkg_of[n] not in excl]
+    rep["interferenceExclude"] = sorted(excl)
     t0 = time.time()
 
     if "preserve" in only:

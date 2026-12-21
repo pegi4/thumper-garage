@@ -104,6 +104,8 @@ export class RideInput {
   constructor(target = typeof window !== 'undefined' ? window : null) {
     this.target = target;
     this.down = new Set();
+    this.touch = new Set();
+    this.touchPitch = 0;
     this.events = [];
     this.state = { throttle: 0, frontBrake: 0, rearBrake: 0, steer: 0, lean: 0, pitch: 0, clutch: 0, lookBack: false };
     this.usingGamepad = false;
@@ -187,17 +189,18 @@ export class RideInput {
     this._speed = Math.abs(speed) || 0;
     const s = this.state, kb = this._kb, src = this._src;
     // ── keyboard targets ──
-    const thr = this._any(KEYS.throttle) ? 1 : 0;
-    const fb = this._any(KEYS.front) ? 0.85 : 0;   // keyboard S: strong-but-not-panic brake
+    const thr = (this.touch.has('throttle') || this._any(KEYS.throttle)) ? 1 : 0;
+    const fb = (this.touch.has('front') || this._any(KEYS.front)) ? 0.85 : 0;   // keyboard S: strong-but-not-panic brake
     const rb = this._any(KEYS.rear) ? 1 : 0;
-    const dir = (this._any(KEYS.right) ? 1 : 0) - (this._any(KEYS.left) ? 1 : 0);
+    const dir = ((this.touch.has('right') || this._any(KEYS.right)) ? 1 : 0) - ((this.touch.has('left') || this._any(KEYS.left)) ? 1 : 0);
     let pitch = (this._any(KEYS.back) ? 1 : 0) - (this._any(KEYS.fwd) ? 1 : 0);
+    if (!pitch && this.touch.has('throttle')) pitch = this.touchPitch;
     if (airborne) {
       // arrows double as body English in the air
       if (this.down.has('ArrowUp')) pitch = 1;
       if (this.down.has('ArrowDown')) pitch = -1;
     }
-    const clutch = this._any(KEYS.clutch) ? 1 : 0;
+    const clutch = (this.touch.has('clutch') || this._any(KEYS.clutch)) ? 1 : 0;
     // steer: hold time of the current direction (tap kick), high-speed scale
     if (dir !== this._steerDir) { this._steerDir = dir; this._steerHeld = 0; } else this._steerHeld += dt;
     const hs = 1 - 0.12 * clamp((Math.abs(speed) * 3.6 - 70) / 20, 0, 1);

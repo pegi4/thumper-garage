@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src data: blob:; base-uri 'none'; form-action 'none'">
+  <title>@@NAME@@ · Thumper Garage</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+  <main class="inspector">
+    <header class="masthead">
+      <div>
+        <div class="brand"><i aria-hidden="true"></i>Thumper Garage</div>
+        <h1>@@NAME@@</h1>
+      </div>
+      <button id="reset" type="button" class="button reset" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.5 7m-2-13v6h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Reset view</span>
+      </button>
+    </header>
+
+    <section class="stage" id="stage" aria-label="Interactive motorcycle model">
+      <span class="frame-corner top-left" aria-hidden="true"></span>
+      <span class="frame-corner bottom-right" aria-hidden="true"></span>
+      <p class="loading" id="model-status" role="status">Loading 3D model…</p>
+    </section>
+
+    <div class="controls">
+      <div class="control explode">
+        <div class="control-heading">
+          <label for="explode">Explode view</label>
+          <output id="explode-value" for="explode" aria-hidden="true">0%</output>
+        </div>
+        <input id="explode" type="range" min="0" max="100" value="0" aria-valuetext="Assembled" disabled>
+        <div class="range-ends" aria-hidden="true"><span>Assembled</span><span>Exploded</span></div>
+      </div>
+
+      <div class="control part">
+        <label for="part" id="part-heading">Part</label>
+        <div class="part-actions">
+          <div class="part-picker">
+            <select id="part" aria-label="Choose a part" disabled><option value="">Choose</option></select>
+            <span class="part-action" aria-hidden="true">Change</span>
+          </div>
+          <button class="button" id="part-details" type="button" aria-haspopup="dialog" hidden>Details</button>
+        </div>
+        <span class="visually-hidden" id="part-status" role="status"></span>
+      </div>
+
+      <div class="control sound">
+        <span class="control-label">Engine sound</span>
+        <button class="button sound-button" id="sound" type="button" aria-label="Play engine recording">
+          <svg class="sound-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5a.7.7 0 0 1 1.1-.6l11 7a.7.7 0 0 1 0 1.2l-11 7A.7.7 0 0 1 8 19z"/></svg>
+          <svg class="sound-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          <span id="sound-action">Play</span>
+        </button>
+        <span class="sound-error" id="sound-error" role="status" hidden></span>
+        <audio id="recording" preload="none"></audio>
+      </div>
+    </div>
+
+    <p class="hint" id="orbit-hint"><span class="desktop-hint">Drag to orbit · Scroll to zoom · Click a part to highlight</span><span class="touch-hint">Drag to orbit · Pinch to zoom · Tap a part</span></p>
+    <dialog id="part-dialog" aria-labelledby="part-dialog-title">
+      <div class="part-dialog-heading">
+        <h2 id="part-dialog-title"></h2>
+        <button class="button" id="part-dialog-close" type="button" autofocus>Close</button>
+      </div>
+      <dl id="part-metadata"></dl>
+    </dialog>
+  </main>
+
+  <script type="application/octet-stream" id="model-bytes">@@MODEL@@</script>
+  <script type="application/octet-stream" id="audio-bytes">@@AUDIO@@</script>
+  <script>@@SCRIPT@@</script>
+</body>
+</html>

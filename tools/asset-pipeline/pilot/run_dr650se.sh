@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# DR650SE rolling chassis + engine (MODELING-PLAN 5.2, Milestones M1 + M2), from the package GLBs to public/models/dr650se.glb:
+# DR650SE complete bike (MODELING-PLAN 5.2, Milestones M1 + M2 + M3), from the package GLBs to public/models/dr650se.glb:
 #   Blender assembly (hard-point skeleton + front_wheel / rear_wheel / fork_steering / swingarm_shock / frame packages,
-#   M2: engine_exterior / engine_internals / drivetrain / intake / exhaust; colour variants, review / pose / CGI-overlay
-#   renders) -> overlay residuals (G7) -> bake (+ runtime LOD rules lod/dr650se.json; the raw GLB stays exact for the
-#   checks) -> three.js load check
+#   M2: engine_exterior / engine_internals / drivetrain / intake / exhaust / fasteners, M3: bodywork / electrical /
+#   cables; colour-scheme variants, review / pose / CGI-overlay renders; also build/dr650se_base.raw.glb = the bike
+#   without the M3 packages for their package pipelines) -> overlay residuals (G7) -> bake (+ runtime LOD rules
+#   lod/dr650se.json; the raw GLB stays exact for the checks) -> three.js load check -> catalogue coverage
 #   -> checks/dr650se.json -> chassis_check (rest interference, steering / front / rear sweeps, ground) -> validate.py
 #   tools/asset-pipeline/pilot/run_dr650se.sh [render_dir]
 # The package pipelines (run_front_wheel.sh, run_rear_wheel.sh, run_frame.sh, ...) must have run first.
@@ -29,9 +30,10 @@ step bake     node tools/asset-pipeline/bake.mjs "$RAW" "$OUT" --report "build/r
 step three    node tools/asset-pipeline/three_check.mjs "$OUT" --against "$RAW" --json "build/reports/$BIKE.three.json" --quiet
 step compress "$PY" -I tools/asset-pipeline/engine_compression.py --bike "$BIKE" --glb "$RAW" \
                  --report "build/reports/${BIKE}_engine_compression.json"
+step coverage "$PY" -I tools/asset-pipeline/pilot/${BIKE}_coverage.py --glb "$RAW"
 step checks   "$PY" -I tools/asset-pipeline/pilot/${BIKE}_checks.py
 step chassis  "$PY" -I tools/asset-pipeline/chassis_check.py --bike "$BIKE" --raw "$RAW" \
                  --checks "tools/asset-pipeline/checks/$BIKE.json" --out "build/reports/${BIKE}_chassis.json"
 step validate "$PY" -I tools/asset-pipeline/validate.py --bike "$BIKE" --glb "$OUT" --raw "$RAW" \
                  --checks "tools/asset-pipeline/checks/$BIKE.json" --report "build/reports/$BIKE.json" || true
-printf '[%s] wall-clock seconds:' "$BIKE"; for k in blender overlay bake three compress checks chassis validate; do printf ' %s=%.2f' "$k" "${T[$k]}"; done; echo
+printf '[%s] wall-clock seconds:' "$BIKE"; for k in blender overlay bake three compress coverage checks chassis validate; do printf ' %s=%.2f' "$k" "${T[$k]}"; done; echo

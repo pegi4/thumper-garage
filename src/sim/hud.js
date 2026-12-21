@@ -21,6 +21,31 @@ const CSS = `
 .thg-hud .panel{position:absolute;background:linear-gradient(180deg,rgba(14,17,22,.72),rgba(10,12,16,.62));border:1px solid rgba(255,255,255,.08);border-radius:12px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 28px rgba(0,0,0,.35)}
 .thg-hud .cluster{position:absolute;right:18px;bottom:16px;padding:8px 10px 6px;display:flex;align-items:flex-end;gap:4px}
 .thg-hud .cluster canvas{display:block}
+#ride-hud:has(.ride-touch) .thg-hud .cluster.sm610-cluster{transform:scale(.62)}
+@media (orientation:portrait){#ride-hud:has(.ride-touch) .thg-hud .cluster.sm610-cluster{top:64px}}
+.thg-hud .cluster.sx125-cluster{padding:7px;background:#1a1715;border:1px solid #625043;border-radius:12px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.thg-hud .sx125-cluster canvas{width:264px;height:auto;border-radius:5px}
+.thg-hud.lv-sim.sx125-hud .gearbox{display:none}
+#ride-hud:has(.ride-touch) .thg-hud .cluster.sx125-cluster{top:max(8px, env(safe-area-inset-top));right:max(12px, env(safe-area-inset-right));bottom:auto;transform:none;padding:5px}
+#ride-hud:has(.ride-touch) .thg-hud .sx125-cluster canvas{width:192px}
+@media (orientation:portrait){#ride-hud:has(.ride-touch) .thg-hud .cluster.sx125-cluster{top:calc(max(10px, env(safe-area-inset-top)) + 54px)}}
+#ride-hud .thg-hud .cluster.vit-cluster,#ride-hud .thg-hud .cluster.fz6-cluster{padding:0;background:transparent;border:0;border-radius:50%;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;align-items:center;justify-content:center;filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}
+.thg-hud .vit-cluster canvas,.thg-hud .fz6-cluster canvas{display:block;width:248px;height:248px;border-radius:50%}
+.thg-hud.lv-sim.vit-hud .gearbox,.thg-hud.lv-sim.fz6-hud .gearbox{display:none}
+#ride-hud:has(.ride-touch) .thg-hud .cluster.vit-cluster,#ride-hud:has(.ride-touch) .thg-hud .cluster.fz6-cluster{top:max(8px, env(safe-area-inset-top));right:max(12px, env(safe-area-inset-right));bottom:auto;transform:none;padding:0}
+#ride-hud:has(.ride-touch) .thg-hud .vit-cluster canvas,#ride-hud:has(.ride-touch) .thg-hud .fz6-cluster canvas{width:148px;height:148px}
+@media (orientation:portrait){#ride-hud:has(.ride-touch) .thg-hud .cluster.vit-cluster,#ride-hud:has(.ride-touch) .thg-hud .cluster.fz6-cluster{top:calc(max(10px, env(safe-area-inset-top)) + 54px)}}
+@media (max-width:650px) and (orientation:portrait){#ride-hud:has(.ride-touch) .thg-hud.vit-hud .topc,#ride-hud:has(.ride-touch) .thg-hud.fz6-hud .topc{top:calc(max(10px, env(safe-area-inset-top)) + 210px)}}
+.thg-hud.tft-hud{--tft-width:min(320px,44vw)}
+#ride-hud .thg-hud .cluster.tft-cluster{padding:0;background:transparent;border:0;border-radius:8px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.thg-hud .tft-cluster canvas{width:var(--tft-width);height:auto;aspect-ratio:var(--tft-aspect);border-radius:8px}
+.thg-hud.lv-sim.tft-hud .gearbox{display:none}
+#ride-hud:has(.ride-touch) .thg-hud.tft-hud{--tft-width:clamp(144px,42vw,208px)}
+#ride-hud:has(.ride-touch) .thg-hud .cluster.tft-cluster{top:max(8px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));bottom:auto;transform:none}
+@media (orientation:portrait){
+  #ride-hud:has(.ride-touch) .thg-hud .cluster.tft-cluster{top:calc(max(10px,env(safe-area-inset-top)) + 54px)}
+  #ride-hud:has(.ride-touch) .thg-hud.lv-sim.tft-hud .topc{top:calc(max(10px,env(safe-area-inset-top)) + 62px + var(--tft-width) / var(--tft-aspect))}
+}
 .thg-hud .gearbox{position:absolute;right:452px;bottom:22px;width:86px;height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
 .thg-hud .gearbox .gl{font-size:9.5px;letter-spacing:.18em;color:#8c97a2;font-weight:700}
 .thg-hud .gearbox .gd{font:900 64px/1 ui-monospace,Menlo,monospace;color:#ffb21f;text-shadow:0 0 18px rgba(255,170,30,.35);transition:color .15s}
@@ -158,14 +183,18 @@ const el = (tag, cls, parent, text) => {
   return e;
 };
 
+// Replacing the same text every frame discards the existing text node.
+const setText = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+
 const FALLBACK_HELP = [
   ['W / ↑', 'Throttle'], ['S / ↓', 'Front brake'], ['Space', 'Rear brake'], ['A D / ← →', 'Lean & steer'],
   ['E / Q', 'Gear up / down'], ['I / K', 'Body back / forward'], ['Enter', 'Start / stop engine'], ['C', 'Camera'],
 ];
 
 /** Controls list from input.js, adapted to the game (R respawns, Esc pauses). */
-function helpRows() {
-  const rows = (INPUT.CONTROLS_HELP || FALLBACK_HELP).map(([k, v]) => [k, /reset/i.test(v) ? 'Respawn at last checkpoint' : v]);
+function helpRows(auto2 = false) {
+  let rows = (INPUT.CONTROLS_HELP || FALLBACK_HELP).map(([k, v]) => [k, /reset/i.test(v) ? 'Respawn at last checkpoint' : v]);
+  if (auto2) rows = rows.filter(([k, v]) => !/^(E \/ Q|N|X|T)$/.test(k) && !/gear up \/ down|clutch/i.test(v));
   if (!rows.some(([k]) => /^R$/.test(k))) rows.push(['R', 'Respawn at last checkpoint']);
   rows.push(['Esc', 'Pause · modes · settings']);
   rows.push(['Y', 'Exhaust A / B (set in the garage)']);
@@ -173,10 +202,15 @@ function helpRows() {
 }
 
 /** Gauge styling per bike (faces of the real instruments). */
-function gaugeStyle(specs) {
+function gaugeStyle(specs, model) {
   const id = specs?.id || '';
   const maker = (specs?.maker || '').toLowerCase();
   const base = { face: '#0b0c0e', ring: '#2a2d31', bezel: '#6b7077', num: '#f3f3f0', tick: '#e8e8e4', needle: '#ff5a1f', red: '#d81e1e', font: '600 15px "Helvetica Neue",Arial,sans-serif', label: '#c9ccd0', lcd: '#9fb48f', lcdText: '#1d2618', style: 'analog' };
+  if (id === 'sm610') return { ...base, style: 'sm610' };
+  if (id === 'sx125') return { ...base, style: 'sx125' };
+  if (id === 'vit401g1') return { ...base, style: 'vit401' };
+  if (id === 'fz6') return { ...base, style: 'fz6' };
+  if (Number.isFinite(model?.instrumentAspect) && model.instrumentAspect > 0 && typeof model.createInstrumentDisplay === 'function') return { ...base, style: 'tft' };
   if (id === 'xr650r') return { ...base, style: 'lcd', lcd: '#a9b99a' }; // race bike: aftermarket enduro computer
   if (maker.includes('yamaha') || id === 'xt600') return { ...base, face: '#101214', num: '#e9f3f7', tick: '#d9e6ea', needle: '#ff8a1a', red: '#e0301e', ring: '#2c3036', bezel: '#4f565e', font: '500 15px "Futura","Century Gothic",Arial,sans-serif' };
   if (maker.includes('suzuki') || id === 'dr650se') return { ...base, needle: '#ff3b1f', num: '#ffffff', ring: '#25282c', bezel: '#3c4045', font: '700 14px Arial,sans-serif', lcd: '#9db08d' };
@@ -189,6 +223,15 @@ const SURFACE_COL = { dirt: '#a8784a', grass: '#6fa046', gravel: '#c9c3b5', rock
 
 const ARROW_SVG = '<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="rgba(255,138,61,.16)" stroke="rgba(255,138,61,.75)" stroke-width="1.5"/><path d="M15 4 L23 19 L15 15.5 L7 19 Z" fill="#ff8a3d" stroke="#1a0f08" stroke-width="1"/></svg>';
 
+/** Shared round full-dashboard housing: Vitpilen 401 MY22 and Yamaha FZ6-S S1. */
+function setupRoundInstrument(hud, cluster, model, prefix) {
+  cluster.classList.add(`${prefix}-cluster`);
+  hud.tachC.style.display = 'none';
+  hud.speedC.removeAttribute('style');
+  hud.speedC.width = hud.speedC.height = 256 * hud.dpr;
+  return model.createInstrumentDisplay(hud.speedC, hud.redline, hud.limiter);
+}
+
 export class RideHud {
   /**
    * @param {HTMLElement} root
@@ -198,10 +241,14 @@ export class RideHud {
     injectCss();
     this.root = root || document.body;
     this.specs = specs;
+    this.auto2 = specs?.transmission?.type === 'auto2';
     this.world = world;
     this.track = track;
     this.engine = engine;
-    this.st = gaugeStyle(specs);
+    this.st = gaugeStyle(specs, model);
+    this.instrument = ['sx125', 'vit401', 'fz6', 'tft'].includes(this.st.style) ? model : null;
+    this._tftStartupCheck = this.st.style === 'tft' && model.id === 'vit401g2';
+    this._absReady = false;
     const e = engine?.p || {};
     this.redline = e.redline || engine?.redlineRpm || 7000;
     this.limiter = e.limiter || engine?.limiterRpm || 7500;
@@ -224,6 +271,7 @@ export class RideHud {
     // minimap
     const map = el('div', 'map panel', hud);
     this.mapC = el('canvas', null, map);
+    this._mapHidden = window.matchMedia('(max-width: 900px)');
     try { this._initMap(); } catch (err) { console.warn('[hud] minimap', err); this._map = null; }
     // cluster
     const cl = el('div', 'cluster panel', hud);
@@ -232,6 +280,32 @@ export class RideHud {
     this.tachC = el('canvas', null, cl);
     this.speedC = el('canvas', null, cl);
     for (const c of [this.tachC, this.speedC]) { c.width = 190 * dpr; c.height = 190 * dpr; c.style.width = '190px'; c.style.height = '190px'; }
+    if (this.st.style === 'sm610') {
+      cl.classList.add('sm610-cluster');
+      this.tachC.style.display = 'none';
+      this.speedC.width = 380 * dpr; this.speedC.style.width = '380px';
+      this.sm610Touch = window.matchMedia('(pointer: coarse)').matches;
+      if (this.sm610Touch) { this.speedC.height = 130 * dpr; this.speedC.style.height = '130px'; }
+    } else if (this.st.style === 'sx125') {
+      cl.classList.add('sx125-cluster');
+      this.tachC.style.display = 'none';
+      this.speedC.removeAttribute('style');
+      this.speedC.width = 264 * dpr;
+      this.speedC.height = Math.round(264 * 112 / 240 * dpr);
+      this.drawSX125 = model.createInstrumentDisplay(this.speedC, this.redline, this.limiter);
+    } else if (this.st.style === 'vit401' || this.st.style === 'fz6') {
+      this.drawRound = setupRoundInstrument(this, cl, model, this.st.style === 'vit401' ? 'vit' : 'fz6');
+      if (this.st.style === 'vit401') this.drawVit = this.drawRound;
+      else this.drawFz6 = this.drawRound;
+    } else if (this.st.style === 'tft') {
+      cl.classList.add('tft-cluster');
+      hud.style.setProperty('--tft-aspect', model.instrumentAspect);
+      this.tachC.style.display = 'none';
+      this.speedC.removeAttribute('style');
+      this.speedC.width = Math.round(400 * dpr);
+      this.speedC.height = Math.round(this.speedC.width / model.instrumentAspect);
+      this.drawTft = model.createInstrumentDisplay(this.speedC, this.redline, this.limiter);
+    }
     // gear indicator
     this.gearEl = el('div', 'gearbox panel', hud);
     el('div', 'gl', this.gearEl, 'GEAR');
@@ -253,6 +327,8 @@ export class RideHud {
     this.bFb = mkBar('F.BRK', 'linear-gradient(0deg,#d23a2a,#ff8f6e)');
     this.bRb = mkBar('R.BRK', 'linear-gradient(0deg,#b8402a,#ffa06e)');
     this.bCl = mkBar('CLUTCH', 'linear-gradient(0deg,#2a6ad2,#80b4ff)');
+    this.bClWrap = this.bCl.parentElement?.parentElement || null;
+    if (this.auto2 && this.bClWrap) this.bClWrap.hidden = true;
     const lights = el('div', 'lights', bars);
     this.lN = el('div', 'lamp green', lights, 'N');
     this.lAuto = el('div', 'lamp amber', lights, 'AUTO CLUTCH');
@@ -289,7 +365,7 @@ export class RideHud {
     this.fadeEl = el('div', 'fade', hud);
     this.toastEl = el('div', 'htoast panel', hud, '');
     this.help = el('div', 'help panel', hud);
-    for (const [k, v] of helpRows()) { const d = el('div', null, this.help); el('kbd', null, d, k); el('span', null, d, v); }
+    for (const [k, v] of helpRows(this.auto2)) { const d = el('div', null, this.help); el('kbd', null, d, k); el('span', null, d, v); }
     this.hint = el('div', 'hint panel', hud, 'F1 / ? controls · Esc menu · R respawn');
     // game HUD: compact cluster + contextual key hint + contact edge pulse
     this.gcl = el('div', 'gcl', hud);
@@ -309,7 +385,8 @@ export class RideHud {
   setLevel(lv) {
     if (!['game', 'sim', 'min', 'off'].includes(lv)) lv = 'game';
     this.level = lv;
-    this.el.className = `thg-hud lv-${lv}`;
+    const style = { sx125: ' sx125-hud', vit401: ' vit-hud', fz6: ' fz6-hud', tft: ' tft-hud' }[this.st.style] || '';
+    this.el.className = `thg-hud lv-${lv}${style}`;
     if (lv !== 'sim' && this.helpVisible && !this._helpPinned) this.toggleHelp(false);
   }
 
@@ -336,6 +413,28 @@ export class RideHud {
     f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
   }
 
+  _updateStartupCheck(s) {
+    if (s.ignition === false) this._absReady = false;
+    else if (s.speed * 3.6 >= 6) this._absReady = true;
+  }
+
+  /** Forward readings supplied by Ride. The Vitpilen also models its startup self-check. */
+  _instrumentFlags(s, withStartupCheck = false) {
+    const flags = { running: s.running ?? (s.rpm > 0) };
+    for (const key of ['fuel', 'coolant', 'coolantWarning', 'coolantC', 'blink', 'meterMode', 'clock',
+      'turnLeft', 'turnRight', 'highBeam', 'checkEngine', 'oil', 'immobilizer', 'abs', 'traction', 'dtc',
+      'rearABSOff', 'hazard', 'daytimeLight', 'warning', 'shift', 'ambientC', 'rideMode']) {
+      if (s[key] != null) flags[key] = s[key];
+    }
+    if (withStartupCheck) flags.abs ??= !this._absReady;
+    if (this._tftStartupCheck && flags.dtc == null) flags.traction ??= !this._absReady;
+    if (this.instrument?.id === 'f900xr' && s.headlight != null) flags.daytimeLight ??= s.headlight;
+    if (Number.isFinite(s.odometer)) flags.odometer = s.odometer;
+    if (Number.isFinite(s.trip)) flags.trip = s.trip;
+    if (s.ignition === false) flags.ignition = false;
+    return flags;
+  }
+
   /** Game HUD cluster: rpm arc (redline, shift light) around the gear digit, speed, surface chip. */
   _drawCompact(s, gear, spd) {
     const c = this.gclC, g = c.getContext('2d'), dpr = this.dpr, W = 214, H = 158;
@@ -358,7 +457,7 @@ export class RideHud {
     if (band) { g.lineWidth = 3; g.strokeStyle = 'rgba(61,255,122,.75)'; g.beginPath(); g.arc(cx, cy, R + 8, ang(band[0]), ang(band[1])); g.stroke(); }
     // rpm fill
     const rpm = Math.max(0, s.rpm || 0);
-    const shift = rpm > this.redline - 150 && s.gear > 0 && s.gear < (s.gears || 5) && s.running && !s.autoShift;
+    const shift = rpm > this.redline - 150 && s.gear > 0 && s.gear < (s.gears || 5) && s.running && !s.autoShift && !s.auto2 && s.gearbox !== 'auto';
     const f = rpm / max;
     const col = shift ? (Math.floor(this._blink = (this._blink || 0) + 1) % 4 < 2 ? '#ff3b1f' : '#ffd23d') : f > this.redline / max * 0.85 ? '#ffb21f' : '#3dd68c';
     g.lineWidth = 9; g.strokeStyle = col;
@@ -378,9 +477,9 @@ export class RideHud {
     g.fillText(String(Math.round(spd)), cx, cy + 36);
     g.font = '700 9px "Inter",system-ui,sans-serif'; g.fillStyle = '#9aa6b2';
     g.fillText(this.unitLabel.toUpperCase(), cx, cy + 52);
-    // shift cue text
-    if (shift) { g.font = '800 10px "Inter",system-ui,sans-serif'; g.fillStyle = '#ffd23d'; g.fillText(s.device === 'pad' ? 'SHIFT ▲ RB' : 'SHIFT ▲ E', cx, cy - 44); }
-    else if (s.gearbox === 'auto') { g.font = '700 9px "Inter",system-ui,sans-serif'; g.fillStyle = '#9aa6b2'; g.fillText('AUTO', cx, cy - 44); }
+    // shift cue text (none on an automatic): small AUTO indicator instead
+    if (shift) { g.font = '800 10px "Inter",system-ui,sans-serif'; g.fillStyle = '#ffd23d'; g.fillText(s.device === 'touch' ? 'SHIFT +' : s.device === 'pad' ? 'SHIFT ▲ RB' : 'SHIFT ▲ E', cx, cy - 44); }
+    else if (s.auto2 || s.gearbox === 'auto') { g.font = '700 9px "Inter",system-ui,sans-serif'; g.fillStyle = '#9aa6b2'; g.fillText('AUTO', cx, cy - 44); }
     // surface chip (same colour language as the world)
     const sc = SURFACE_COL[s.surface] || '#888';
     const lab = (PHYS.SURFACES?.[s.surface]?.label || s.surface || '').toUpperCase();
@@ -398,6 +497,7 @@ export class RideHud {
     this.units = units === 'mph' ? 'mph' : 'kmh';
     this.k = this.units === 'mph' ? 2.236936 : 3.6;
     this.unitLabel = this.units === 'mph' ? 'mph' : 'km/h';
+    this.instrument?.setInstrumentUnits?.(this.k, this.unitLabel);
     const top = this.topKmh * (this.units === 'mph' ? 0.621371 : 1);
     this.speedMajors = this.units === 'mph' ? 10 : 20;
     this.speedMax = Math.max(this.units === 'mph' ? 90 : 140, Math.ceil((top + 12) / this.speedMajors) * this.speedMajors);
@@ -508,7 +608,7 @@ export class RideHud {
   }
 
   _drawMap(s) {
-    if (!this._map) return;
+    if (!this._map || this._mapHidden?.matches) return;
     const phys = s.phys;
     const c = this.mapC, g = c.getContext('2d'), m = this._map;
     g.setTransform(1, 0, 0, 1, 0, 0);
@@ -622,6 +722,53 @@ export class RideHud {
     g.fillStyle = grd; g.beginPath(); g.ellipse(cx, cy - R * 0.45, R * 0.8, R * 0.5, 0, Math.PI, 0); g.fill();
   }
 
+  _sm610(c, { speed, rpm, gear, trip }) {
+    const g = c.getContext('2d'), d = this.dpr;
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, 380, 190);
+    if (this.sm610Touch) {
+      g.fillStyle = '#171a1b'; roundRect(g, 2, 2, 376, 126, 10); g.fill();
+      for (let i = 0; i < 18; i++) {
+        const threshold = (i + 1) * this.tachMax / 18;
+        g.fillStyle = rpm >= threshold ? (threshold > this.redline ? '#f34a35' : '#a9e58b') : '#39443b';
+        roundRect(g, 12 + i * 20, 10, 16, 10, 2); g.fill();
+      }
+      g.fillStyle = '#a8b99a'; roundRect(g, 10, 27, 360, 92, 4); g.fill();
+      g.fillStyle = '#243124'; g.textAlign = 'left'; g.font = 'bold 15px Arial';
+      g.fillText('SPEED', 20, 46); g.fillText('GEAR', 210, 46); g.fillText('TRIP', 275, 46);
+      g.font = 'bold 48px ui-monospace, monospace'; g.fillText(String(Math.round(speed)), 18, 99);
+      g.font = 'bold 15px Arial'; g.fillText(this.unitLabel.toUpperCase(), 119, 100);
+      g.font = 'bold 39px ui-monospace, monospace'; g.fillText(gear, 217, 96);
+      g.font = 'bold 18px ui-monospace, monospace';
+      g.fillText(this.units === 'mph' ? (trip / 1609.34).toFixed(2) : (trip / 1000).toFixed(2), 275, 75);
+      g.font = 'bold 15px Arial'; g.fillText(this.units === 'mph' ? 'MI' : 'KM', 275, 100);
+      g.fillStyle = gear === 'N' ? '#47ee78' : '#63795e'; g.beginPath(); g.arc(349, 99, 10, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#162a18'; g.textAlign = 'center'; g.font = 'bold 14px Arial'; g.fillText('N', 349, 104);
+      return;
+    }
+    g.fillStyle = '#171a1b'; roundRect(g, 3, 18, 374, 155, 18); g.fill();
+    g.strokeStyle = '#555c5b'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = '#262d2c'; roundRect(g, 13, 28, 354, 136, 10); g.fill();
+    g.textAlign = 'left'; g.fillStyle = '#bec5bd'; g.font = 'bold 9px Arial';
+
+    for (let i = 0; i < 18; i++) {
+      const threshold = (i + 1) * this.tachMax / 18;
+      g.fillStyle = rpm >= threshold ? (threshold > this.redline ? '#f34a35' : '#a9e58b') : '#39443b';
+      roundRect(g, 27 + i * 18, 50, 14, 9, 2); g.fill();
+    }
+    g.fillStyle = '#a8b99a'; roundRect(g, 24, 67, 332, 84, 5); g.fill();
+    g.fillStyle = '#243124'; g.textAlign = 'left'; g.font = 'bold 10px Arial';
+    g.fillText('SPEED', 38, 84);
+    g.font = 'bold 49px ui-monospace, monospace'; g.fillText(String(Math.round(speed)), 36, 132);
+    g.font = 'bold 11px Arial'; g.fillText(this.unitLabel.toUpperCase(), 158, 132);
+    g.fillText('GEAR', 211, 84); g.font = 'bold 34px ui-monospace, monospace'; g.fillText(gear, 217, 119);
+    g.font = 'bold 10px Arial'; g.fillText('TRIP', 276, 84);
+    g.font = 'bold 14px ui-monospace, monospace';
+    g.fillText(this.units === 'mph' ? (trip / 1609.34).toFixed(2) : (trip / 1000).toFixed(2), 276, 108);
+    g.font = 'bold 9px Arial'; g.fillText(this.units === 'mph' ? 'MI' : 'KM', 276, 122);
+    g.fillStyle = gear === 'N' ? '#47ee78' : '#3f5142'; g.beginPath(); g.arc(337, 138, 7, 0, Math.PI * 2); g.fill();
+    g.fillStyle = gear === 'N' ? '#162a18' : '#a8b99a'; g.textAlign = 'center'; g.font = 'bold 9px Arial'; g.fillText('N', 337, 141);
+  }
+
   _lcd(c, { speed, rpm, gear, trip }) {
     // XR650R-style enduro computer (it has no stock instruments)
     const st = this.st, dpr = this.dpr, g = c.getContext('2d'), W = 190;
@@ -653,7 +800,7 @@ export class RideHud {
     const on = !!G && G.mode && G.mode !== 'free';
     this.gbar.classList.toggle('off', !on && !(G && G.mode === 'free' && G.mult > 1));
     if (!G) { this.cp.classList.add('off'); return; }
-    this.gMode.textContent = G.name || '';
+    setText(this.gMode, G.name || '');
     let time = '', sub = '';
     if (G.mode === 'trial') {
       time = fmtTime(G.phase === 'finished' && G.lastLap != null ? G.lastLap : G.lapTime ?? 0);
@@ -671,13 +818,13 @@ export class RideHud {
       time = '';
     }
     if (G.mode !== 'stunt') this.gTime.classList.remove('low');
-    this.gTime.textContent = time;
+    setText(this.gTime, time);
     this.gTime.style.display = time ? '' : 'none';
     if (this._sub !== sub) { this.gSub.innerHTML = sub; this._sub = sub; }
     // combo meter
     const showCombo = G.mult > 1;
     this.gCombo.style.display = showCombo ? 'flex' : 'none';
-    this.gMult.textContent = showCombo ? `x${G.mult}` : '';
+    setText(this.gMult, showCombo ? `x${G.mult}` : '');
     this.gComboBar.style.width = showCombo ? `${Math.max(0, Math.min(1, G.comboT / 4)) * 100}%` : '0%';
     this.gComboBar.parentElement.style.visibility = showCombo ? 'visible' : 'hidden';
     // split delta
@@ -686,7 +833,7 @@ export class RideHud {
       // no reference lap yet (first run) → nothing to compare, no empty chip
       if (d == null) this.gDelta.classList.remove('on');
       else {
-        this.gDelta.textContent = fmtTime(d, { plus: true });
+        setText(this.gDelta, fmtTime(d, { plus: true }));
         this.gDelta.className = `delta on ${d <= 0 ? 'good' : 'bad'}`;
       }
     } else this.gDelta.classList.remove('on');
@@ -702,8 +849,8 @@ export class RideHud {
       const f = s.camFwd || { x: Math.cos(s.phys.yaw || 0), z: -Math.sin(s.phys.yaw || 0) };
       const rel = Math.atan2(dx * -f.z + dz * f.x, dx * f.x + dz * f.z);
       this.cpArrow.firstChild.style.transform = `rotate(${rel}rad)`;
-      this.cpLabel.textContent = 'BACK TO TRAIL';
-      this.cpDist.textContent = this.units === 'mph' ? `${Math.round(wb.dist * 1.09361)} yd` : `${Math.round(wb.dist)} m`;
+      setText(this.cpLabel, 'BACK TO TRAIL');
+      setText(this.cpDist, this.units === 'mph' ? `${Math.round(wb.dist * 1.09361)} yd` : `${Math.round(wb.dist)} m`);
     } else if (showCp) {
       const p = s.phys.pos;
       // angle of the gate relative to where the camera looks (screen up), + = to the right
@@ -711,8 +858,8 @@ export class RideHud {
       const f = s.camFwd || { x: Math.cos(s.phys.yaw || 0), z: -Math.sin(s.phys.yaw || 0) };
       const rel = Math.atan2(dx * -f.z + dz * f.x, dx * f.x + dz * f.z);
       this.cpArrow.firstChild.style.transform = `rotate(${rel}rad)`;
-      this.cpLabel.textContent = nx.finish ? (G.mode === 'climb' ? 'SUMMIT' : 'FINISH') : `CHECKPOINT ${nx.index + 1}/${nx.total - 1}`;
-      this.cpDist.textContent = this.units === 'mph' ? `${Math.round(nx.dist * 1.09361)} yd` : `${Math.round(nx.dist)} m`;
+      setText(this.cpLabel, nx.finish ? (G.mode === 'climb' ? 'SUMMIT' : 'FINISH') : `CHECKPOINT ${nx.index + 1}/${nx.total - 1}`);
+      setText(this.cpDist, this.units === 'mph' ? `${Math.round(nx.dist * 1.09361)} yd` : `${Math.round(nx.dist)} m`);
     }
     this.wrong.classList.toggle('on', !!G.wrongWay);
     this.fadeEl.style.opacity = String(G.fade || 0);
@@ -723,6 +870,7 @@ export class RideHud {
    * @param {object} s  snapshot from RideMode
    */
   update(dt, s) {
+    if (this._tftStartupCheck) this._updateStartupCheck(s);
     this._t += dt;
     this._helpT += dt;
     if (this.helpVisible && !this._helpPinned && (this._helpT > 12 || (s.game?.phase === 'countdown' && this._helpT > 2))) this.toggleHelp(false);
@@ -742,7 +890,19 @@ export class RideHud {
       return;
     }
     if (this.level === 'off') { this._game(s); return; }
-    if (this.st.style === 'lcd') {
+    if (this.st.style === 'sm610') {
+      this._sm610(this.speedC, { speed: spd, rpm: s.rpm, gear, trip: s.trip });
+    } else if (this.st.style === 'sx125') {
+      this.drawSX125(spd, s.rpm, s.gear, this.unitLabel);
+    } else if (this.st.style === 'vit401') {
+      this._updateStartupCheck(s);
+      this.drawVit?.(spd, s.rpm, s.gear, this.unitLabel, this._instrumentFlags(s, true));
+    } else if (this.st.style === 'fz6') {
+      // 2005 FZ6-S S1: neutral only, no gear-count display and no ABS telltale.
+      this.drawFz6?.(spd, s.rpm, s.gear, this.unitLabel, this._instrumentFlags(s));
+    } else if (this.drawTft) {
+      this.drawTft(spd, s.rpm, s.gear, this.unitLabel, this._instrumentFlags(s, this._tftStartupCheck));
+    } else if (this.st.style === 'lcd') {
       this._lcd(this.speedC, { speed: spd, rpm: s.rpm, gear, trip: s.trip });
       this._dial(this.tachC, { value: s.rpm, max: this.tachMax, majors: 1000, minorPer: 5, redFrom: this.redline, label: 'tach', unit: '×1000 r/min', gear });
     } else {
@@ -756,34 +916,34 @@ export class RideHud {
       this._gear = gear;
       this.gearD.textContent = gear;
       this.gearD.classList.toggle('n', gear === 'N');
-      if (prev != null) this.shift(s.gear, (s.gear || 0) > (prev === 'N' ? 0 : +prev) ? 1 : -1);
+      if (prev != null && !s.auto2) this.shift(s.gear, (s.gear || 0) > (prev === 'N' ? 0 : +prev) ? 1 : -1);
     }
     const srText = `${Math.round(spd)} ${this.unitLabel} · gear ${gear} · ${Math.round(s.rpm / 100) * 100} rpm`;
     if (srText !== this._sr) { this.sr.textContent = srText; this._sr = srText; }
     const rf = Math.min(1, s.rpm / this.limiter);
     this.gearRpm.style.width = `${rf * 100}%`;
-    const shiftNow = s.rpm > this.redline - 150 && s.gear > 0 && s.gear < (s.gears || 5) && s.running && !s.autoShift;
+    const shiftNow = s.rpm > this.redline - 150 && s.gear > 0 && s.gear < (s.gears || 5) && s.running && !s.autoShift && !s.auto2 && s.gearbox !== 'auto';
     this.gearEl.classList.toggle('shiftnow', shiftNow);
-    const gl = shiftNow ? 'SHIFT ▲ E' : s.autoShift ? 'GEAR · AUTO' : 'GEAR';
+    const gl = shiftNow ? 'SHIFT ▲ E' : (s.auto2 || s.autoShift) ? 'GEAR · AUTO' : 'GEAR';
     if (this._gl !== gl) { this.gearEl.firstChild.textContent = gl; this._gl = gl; }
     this._drawMap(s);
-    this.iSurface.textContent = PHYS.SURFACES?.[s.surface]?.label || s.surface || '—';
-    this.iTrip.textContent = this.units === 'mph' ? `${(s.trip / 1609.34).toFixed(2)} mi` : `${(s.trip / 1000).toFixed(2)} km`;
-    this.iJump.textContent = s.lastAir > 0 ? `${s.lastAir.toFixed(2)} s · ${(s.lastJump || 0).toFixed(1)} m` : '—';
-    this.iCam.textContent = CAMERA.CAM_LABELS?.[s.cam] || s.cam;
-    const ex = s.exhaust || '—';
-    if (ex !== this._ex) { this._ex = ex; this.iEx.textContent = ex; }
+    setText(this.iSurface, PHYS.SURFACES?.[s.surface]?.label || s.surface || '—');
+    setText(this.iTrip, this.units === 'mph' ? `${(s.trip / 1609.34).toFixed(2)} mi` : `${(s.trip / 1000).toFixed(2)} km`);
+    setText(this.iJump, s.lastAir > 0 ? `${s.lastAir.toFixed(2)} s · ${(s.lastJump || 0).toFixed(1)} m` : '—');
+    setText(this.iCam, CAMERA.CAM_LABELS?.[s.cam] || s.cam);
+    setText(this.iEx, s.exhaust || '—');
     const pct = (v) => `${Math.round(Math.min(1, Math.max(0, v)) * 100)}%`;
     this.bThr.style.height = pct(s.throttle);
     this.bFb.style.height = pct(s.frontBrake);
     this.bRb.style.height = pct(s.rearBrake);
     this.bCl.style.height = pct(s.clutch);
+    if (this.bClWrap) this.bClWrap.hidden = !!s.auto2;
     this.lN.classList.toggle('on', s.gear === 0);
     this.lAuto.classList.toggle('on', s.autoClutch);
     this.lLim.classList.toggle('on', s.limiter);
     this.lHead.classList.toggle('on', s.headlight);
     this.lEng.classList.toggle('on', !s.running);
-    this.lEng.textContent = s.starting ? 'STARTING…' : s.running ? 'ENGINE' : 'ENGINE OFF';
+    setText(this.lEng, s.starting ? 'STARTING…' : s.running ? 'ENGINE' : 'ENGINE OFF');
     this.lAp.classList.toggle('on', s.autopilot);
     this._game(s);
     this._centre(s);
@@ -797,18 +957,22 @@ export class RideHud {
     let big = '', small = '', crash = false;
     const G = s.game;
     if (s.crashed) { big = 'CRASHED'; small = `${s.crashReason || ''}${s.crashReason ? ' · ' : ''}respawning…`; crash = true; }
-    else if (G?.phase === 'countdown') { big = ''; small = 'Hold W to rev · the bike launches in 1st on GO'; }
+    else if (G?.phase === 'countdown') { big = ''; small = s.device === 'touch' || s.auto2 ? 'Hold Gas to launch on GO' : 'Hold W to rev · the bike launches in 1st on GO'; }
     else if (!s.running && !s.starting && !s.autopilot) {
       big = s.stalled ? 'Stalled!' : 'Engine off';
-      small = s.device === 'pad'
-        ? `Hold A to ${s.kick ? 'kick-start' : 'start'} · ${s.autoClutch ? 'auto-clutch on' : 'pull the clutch (X)'}`
-        : `Press Enter to ${s.kick ? 'kick-start' : 'start'} · ${s.autoClutch ? 'auto-clutch on' : 'pull the clutch (X) or select N'}`;
+      small = s.device === 'touch' ? 'Tap Start' : s.auto2
+        ? (s.device === 'pad' ? `Hold A to ${s.kick ? 'kick-start' : 'start'}` : `Press Enter to ${s.kick ? 'kick-start' : 'start'}`)
+        : s.device === 'pad'
+          ? `Hold A to ${s.kick ? 'kick-start' : 'start'} · ${s.autoClutch ? 'auto-clutch on' : 'pull the clutch (X)'}`
+          : `Press Enter to ${s.kick ? 'kick-start' : 'start'} · ${s.autoClutch ? 'auto-clutch on' : 'pull the clutch (X) or select N'}`;
     } else if (s.running && s.gear === 0 && s.speed < 0.5 && !s.autopilot && s.time < 25 && this.level === 'sim') {
-      small = s.device === 'pad' ? 'Pull RT to ride · RB / LB shift up / down · Start for modes' : 'Hold W to ride · E / Q shift up / down · Esc for modes';
+      small = s.device === 'touch' ? 'Hold Gas to ride' : s.auto2
+        ? (s.device === 'pad' ? 'Pull RT to ride · automatic · Start for modes' : 'Hold W to ride · automatic · Esc for modes')
+        : s.device === 'pad' ? 'Pull RT to ride · RB / LB shift up / down · Start for modes' : 'Hold W to ride · E / Q shift up / down · Esc for modes';
     }
     this.center.classList.toggle('crash', crash);
-    this.cBig.textContent = big;
-    this.cSmall.textContent = small;
+    setText(this.cBig, big);
+    setText(this.cSmall, small);
     this.center.style.opacity = big || small ? 1 : 0;
   }
 

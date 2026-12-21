@@ -3,6 +3,7 @@
 // gears are children named `gear<i>` (primitives.gearShaft(), i = 0 → 1st: `gearbox_mainshaft` /
 // `gearbox_countershaft` or `mainshaft` / `countershaft`). The glow is an additive overlay mesh that shares the
 // gear's geometry, parented to it (turns with the shaft, follows the explode), never pickable, never shadowed.
+// The SM 610 names its gearbox parts `gear_<n>_input` / `gear_<n>_output` (n = 1..6).
 import * as THREE from 'three';
 
 const SHAFT_IDS = [['gearbox_mainshaft', 'gearbox_countershaft'], ['mainshaft', 'countershaft']];
@@ -24,13 +25,14 @@ export class GearHighlight {
     if (!model || !(g > 0)) return [];
     const byId = model.partById;
     const out = [];
-    for (const id of [`main_gear_${g}`, `counter_gear_${g}`]) { const r = byId?.get(id); if (r?.object) out.push(r.object); }
+    const seen = new Set();
+    const add = (o) => { if (o && !seen.has(o)) { seen.add(o); out.push(o); } };
+    for (const id of [`main_gear_${g}`, `counter_gear_${g}`]) add(byId?.get(id)?.object);
+    if (out.length) return out;
+    for (const suffix of ['input', 'output']) add(byId?.get(`gear_${g}_${suffix}`)?.object);
     if (out.length) return out;
     for (const ids of SHAFT_IDS) {
-      for (const id of ids) {
-        const o = byId?.get(id)?.object?.getObjectByName?.(`gear${g - 1}`);
-        if (o) out.push(o);
-      }
+      for (const id of ids) add(byId?.get(id)?.object?.getObjectByName?.(`gear${g - 1}`));
       if (out.length) break;
     }
     return out;
@@ -42,19 +44,19 @@ export class GearHighlight {
     if (model === this.model && g === this.gear) return this.overlays.length;
     this.clear();
     this.model = model; this.gear = g;
+    const meshes = new Set();
     for (const obj of GearHighlight.gearObjects(model, g)) {
-      const meshes = [];
-      obj.traverse((o) => { if (o.isMesh && !o.userData.dynoGlow) meshes.push(o); });
-      for (const m of meshes) {
-        const ov = new THREE.Mesh(m.geometry, this.mat);
-        ov.name = 'dynoGearGlow';
-        ov.userData.dynoGlow = true;
-        ov.raycast = () => {};
-        ov.castShadow = false; ov.receiveShadow = false;
-        ov.renderOrder = 20;
-        m.add(ov);
-        this.overlays.push(ov);
-      }
+      obj.traverse((o) => { if (o.isMesh && !o.userData.dynoGlow) meshes.add(o); });
+    }
+    for (const m of meshes) {
+      const ov = new THREE.Mesh(m.geometry, this.mat);
+      ov.name = 'dynoGearGlow';
+      ov.userData.dynoGlow = true;
+      ov.raycast = () => {};
+      ov.castShadow = false; ov.receiveShadow = false;
+      ov.renderOrder = 20;
+      m.add(ov);
+      this.overlays.push(ov);
     }
     return this.overlays.length;
   }

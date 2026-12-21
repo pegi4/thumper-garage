@@ -811,8 +811,9 @@ def build(cfg, out_dir):
     # notches round the M10 head-bolt flange heads (exterior: square +-head_bolt_pos in the bore frame, heads in a
     # counterbore of the head top): the blade tops reached 0.5 mm into them (kinematics check 2026-12-17)
     hb_pos = float(pv.raw(K["head_bolt_pos"]))
+    hb_pos_z = float(pv.raw(K["head_bolt_pos_z"])) if K.get("head_bolt_pos_z") else hb_pos
     hb_r = float(SP.resolve({"kind": "bolt-flange", "d": 10.0, "L": 180.0, "pitch": 1.25})["dims"]["dc"]) / 2.0 + 1.5
-    hb_notch = [cyl((*c2l(sw * hb_pos, 0.0), sz * hb_pos), (*c2l(sw * hb_pos, 400.0), sz * hb_pos), 2.0 * hb_r)
+    hb_notch = [cyl((*c2l(sw * hb_pos, 0.0), sz * hb_pos_z), (*c2l(sw * hb_pos, 400.0), sz * hb_pos_z), 2.0 * hb_r)
                 for sw in (-1.0, 1.0) for sz in (-1.0, 1.0)]
     g_pts = blade(fr_a, fr_b, +1, chain["guide_t"], -8.0, -10.0)
     add("cam_chain_guide", cut_all(poly([c2l(*p) for p in g_pts], gz[0], gz[1]), hb_notch), "rig_engine", mat="blackPlastic", side="R",
@@ -836,8 +837,10 @@ def build(cfg, out_dir):
     s_ad = chain["adjuster_s"]
 
     w_blade = min(strand_w(t_pts[0], t_pts[1], s_ad), strand_w(t_pts[3], t_pts[2], s_ad))
-    ad_body_w = (-63.0 - 22.0, -63.0 + 6.0)
-    plunger = cyl((*c2l(w_blade + 0.2, s_ad), zc0), (*c2l(ad_body_w[1], s_ad), zc0), 8.0)
+    # body outside the cylinder rear wall (w <= -63): only the plunger (d 8) runs through the wall to the blade. The
+    # body used to start 6 mm inside the wall, where it reached the rear-right head bolt (task dr-m2-fixes)
+    ad_body_w = (-63.0 - 22.0, -63.0)
+    plunger = cyl((*c2l(w_blade + 0.2, s_ad), zc0), (*c2l(ad_body_w[1] + 0.5, s_ad), zc0), 8.0)
     body = cyl((*c2l(ad_body_w[0], s_ad), zc0), (*c2l(ad_body_w[1], s_ad), zc0), 20.0)
     flange = bd.Rot(0, 0, -tilt) * box(-63.0 - 4.0, -63.0 + 0.0, s_ad - 16.0, s_ad + 16.0, zc0 - 9.0, zc0 + 9.0)
     add("tensioner_adjuster", union_all([plunger, body, flange]), "rig_engine", mat="castAlu", side="R",

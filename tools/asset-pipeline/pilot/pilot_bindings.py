@@ -118,10 +118,12 @@ def main(argv):
         f.write("\n")
     print(f"[bindings] {bike}: {len(out)} locked entries for {sorted(asms)} -> {os.path.relpath(bpath, REPO)}")
     if "--no-catalog" not in argv:
-        r = subprocess.run([sys.executable, "-I", os.path.join(PIPE, "build_catalog.py"), "--bike", bike, "--validate",
-                            "--quiet"], capture_output=True, text=True)
+        # sync the bindings into the app catalogue WITHOUT build_catalog.py: its skeleton pass resets every unlocked
+        # binding (other packages' entries) to the heuristic defaults (it reset 7 of them on 2026-12-18)
+        r = subprocess.run([sys.executable, "-I", os.path.join(HERE, "sync_catalog_bindings.py"), "--bike", bike],
+                           capture_output=True, text=True)
         tail = (r.stdout + r.stderr).strip().splitlines()[-3:]
-        print("[bindings] build_catalog:", r.returncode, " | ".join(tail))
+        print("[bindings] sync_catalog_bindings:", r.returncode, " | ".join(tail))
         return r.returncode
     return 0
 

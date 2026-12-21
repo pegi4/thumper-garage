@@ -119,14 +119,16 @@ def fins(fin_s, t, tip_front, tip_rear, half_width, r, t_override=None):
 # ------------------------------------------------------------------ cylinder
 def cylinder(*, bore, base_s, joint_s, core_half, core_left, fin_s, fin_t, deck_t, tip_front, tip_rear,
              fin_half_width, fin_r, bolt_pos, bolt_hole, small_bolts, small_hole, tunnel_w, tunnel_z,
-             spigot_len, spigot_od, base_ears=(), ear_r=8.0, ear_hole=6.5, core_right=None):
+             spigot_len, spigot_od, base_ears=(), ear_r=8.0, ear_hole=6.5, core_right=None, bolt_pos_z=None):
     """Finned cylinder block (cylinder frame).
     core: square block w, z in [-core_half, core_half] (left side to -core_left for the cam-chain tunnel),
     from base_s to joint_s; fins at fin_s (the last one = deck flange of thickness deck_t, its top at joint_s);
-    bore through (+ the liner spigot below the base into the case); head-bolt holes at (+-bolt_pos, +-bolt_pos);
+    bore through (+ the liner spigot below the base into the case); head-bolt holes at (+-bolt_pos, +-bolt_pos_z)
+    (w fore-aft, z lateral; bolt_pos_z defaults to bolt_pos);
     small bolts (w, z) on the cam-chain side; tunnel_w / tunnel_z = cam-chain tunnel (w0, w1) / (z0, z1);
     base_ears = [(w, z), ...] lugs on the base flange for the base nuts (studs from the case)."""
     zr = core_half if core_right is None else core_right       # RH side out to the cam-chain tunnel wall if set
+    bz = bolt_pos if bolt_pos_z is None else bolt_pos_z
     core = rbox(-core_half, core_half, base_s, joint_s, -core_left, zr, 6.0, axis="Y")
     over = {len(fin_s) - 1: deck_t}
     fs = list(fin_s)
@@ -140,7 +142,7 @@ def cylinder(*, bore, base_s, joint_s, core_half, core_left, fin_s, fin_t, deck_
     cuts = [bore_y(0.0, 0.0, base_s - spigot_len - 1.0, joint_s + 1.0, bore)]
     for sw in (-1, 1):
         for sz in (-1, 1):
-            cuts.append(bore_y(sw * bolt_pos, sz * bolt_pos, base_s - 1.0, joint_s + 1.0, bolt_hole))
+            cuts.append(bore_y(sw * bolt_pos, sz * bz, base_s - 1.0, joint_s + 1.0, bolt_hole))
     for w, z in small_bolts:
         cuts.append(bore_y(w, z, base_s + 20.0, joint_s + 1.0, small_hole))
     cuts.append(box(tunnel_w[0], tunnel_w[1], base_s - 1.0, joint_s + 1.0, tunnel_z[0], tunnel_z[1]))
@@ -153,7 +155,8 @@ def cylinder(*, bore, base_s, joint_s, core_half, core_left, fin_s, fin_t, deck_
 def head(*, bore, joint_s, top_s, fin_s, fin_t, tip_front, tip_rear, fin_half_width, fin_r,
          core_front, core_rear, core_half, core_left, body_s0, body_front, body_rear, body_half, body_left,
          bolt_pos, bolt_hole, bolt_seat_s, small_bolts, small_hole, tunnel_w, tunnel_z,
-         chamber_depth, cam_axis_s, cam_sprocket_r, valve_cavity, keepouts=(), pads=(), cutters=(), core_right=None):
+         chamber_depth, cam_axis_s, cam_sprocket_r, valve_cavity, keepouts=(), pads=(), cutters=(), core_right=None,
+         bolt_pos_z=None):
     """Cylinder head (cylinder frame): finned lower part (core w [-core_rear, core_front], z [-core_left,
     core_half]) from joint_s to body_s0, upper body (w [-body_rear, body_front], z [-body_left, body_half]) from
     body_s0 to top_s.  `keepouts` are removed from the fins only (ports, caps, plug wells); `pads` are added
@@ -162,6 +165,7 @@ def head(*, bore, joint_s, top_s, fin_s, fin_t, tip_front, tip_rear, fin_half_wi
     disc (radius cam_sprocket_r about a lateral axis at cam_axis_s inside the tunnel's z band), valve-train
     cavity under the cover (valve_cavity = (w0, w1, z0, z1, depth below top_s))."""
     zr = core_half if core_right is None else core_right
+    bz = bolt_pos if bolt_pos_z is None else bolt_pos_z
     core = rbox(-core_rear, core_front, joint_s, body_s0 + 0.5, -core_left, zr, 6.0, axis="Y")
     upper = rbox(-body_rear, body_front, body_s0, top_s, -body_left, body_half, 8.0, axis="Y")
     fl = fins(fin_s, fin_t, tip_front, tip_rear, fin_half_width, fin_r)
@@ -170,7 +174,7 @@ def head(*, bore, joint_s, top_s, fin_s, fin_t, tip_front, tip_rear, fin_half_wi
     cuts = [bore_y(0.0, 0.0, joint_s - 1.0, joint_s + chamber_depth, bore)]
     for sw in (-1, 1):
         for sz in (-1, 1):
-            cuts.append(bore_y(sw * bolt_pos, sz * bolt_pos, joint_s - 1.0, bolt_seat_s, bolt_hole))
+            cuts.append(bore_y(sw * bolt_pos, sz * bz, joint_s - 1.0, bolt_seat_s, bolt_hole))
     for w, z in small_bolts:
         cuts.append(bore_y(w, z, joint_s - 1.0, bolt_seat_s, small_hole))
     cuts.append(box(tunnel_w[0], tunnel_w[1], joint_s - 1.0, top_s + 1.0, tunnel_z[0], tunnel_z[1]))

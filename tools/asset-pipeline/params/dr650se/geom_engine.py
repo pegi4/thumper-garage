@@ -202,8 +202,20 @@ est("geom.engine.cyl.core_half", 63.0, "mm", 6.0,
     "half-width of the cylinder core between the fins (square, corners carry the 4 head bolts): bore 100 + liner "
     "~4 + bolt boss around M10 at +-56", src="E")
 est("geom.engine.head_bolt.pos", 56.0, "mm", 6.0,
-    "head bolts (103A refs 12/14/15, M10) at (+-56, +-56) in the bore frame: 4-bolt square around the 100 bore",
-    src="E")
+    "head bolts (103A refs 12/14/15, M10): fore-aft position w = +-56 in the bore frame (lateral position: "
+    "geom.engine.head_bolt.pos_z); keeps the M10 flange heads (r 10.5) clear of the cam-chain strands (|w| <= 41.5 at the "
+    "head top) and the guide / tensioner blades", src="E")
+est("geom.engine.head_bolt.pos_z", 44.0, "mm", 4.0,
+    "head bolts lateral position z = +-44 in the bore frame (task dr-m2-fixes 2026-12-17, was +-56 = the cam-chain "
+    "plane 56.3: the rear-right bolt ran through the tensioner adjuster 12830 and its 6x25 bolts, 5.3 mm deep, which no "
+    "real engine allows). Sources: 107A cylinder deck + gasket drawings and the 103A top-view inset all draw the "
+    "cam-chain slot OUTBOARD of the RH bolt line (gasket, bore-ellipse normalised: slot centre ~1.4 x the bolt "
+    "half-spacing from the bore axis, bolt holes at radius ~61 from the bore axis, lateral spacing ~1.25 x the fore-aft "
+    "spacing). Chosen: the widest lateral spacing that keeps the shank (r 5) >= 3 mm off the adjuster plunger (r 4 in "
+    "the chain plane z 56.3) and the hole wall >= 2.5 mm off the tunnel (z >= 52): 56.3 - 4 - 5 - 3.3 = 44. The "
+    "fore-aft +-56 stays (the fiche's narrower fore-aft spacing would put the flange heads on the chain strands at the "
+    "chain plane 56.3; the fiche proportions imply a chain plane ~10 mm further out than the internals layout - open, "
+    "see geom.engine.int.cam_chain). Bolt radius from the bore axis 71 (fiche ~61, tol)", src="107A")
 est("geom.engine.cyl.deck_flange_t", 6.0, "mm", 2.0, "top cylinder 'fin' = deck flange (107A shows a thick top plate)",
     src="107A")
 est("geom.engine.cam_tunnel", {"w": [-46.0, 46.0], "z": [52.0, 61.0]}, "mm", 6.0,
@@ -298,7 +310,11 @@ est("geom.engine.sprocket_cover", {"r": 52.0, "z_out": 98.0}, "mm", 12.0,
 est("geom.engine.gear_shift_cover", {"c": [-120.0, -95.0], "a": 80.0, "b": 52.0, "z_out": 86.0}, "mm", 15.0,
     "gear-shift cover 11371-12D30 (6 bolts, gasket): LH, below / ahead of the countershaft inside the sprocket cover "
     "(c = engine-local mm; a x b = full oval lengths): the shift-shaft exit; kept outside the magneto-cover flange "
-    "circle", src="112A")
+    "circle; the 6 bolt seats are not dimensioned on the fiche: cad/lib/engine_exterior_build.py searches them on "
+    "rings around c (inside the case outline, outside the magneto flange, each column free of the shift drum / cam "
+    "driven gear / stopper / shaft keepouts for its length, fiche 112A lengths 35 x1, 30 x4, 20 x1) and the cover "
+    "face is the hull of the seats (dr-m2-fixes; seats reported in the manifest checks.gear_shift_cover_bolts)",
+    src="112A")
 # starter, oil pipe, breather
 est("geom.engine.starter", {"axis": [-66.0, 146.0], "z": [-60.0, 44.0], "od": 58.0}, "mm", 15.0,
     "starter motor 31100-32E01 behind the cylinder on the crankcase top, axis lateral, pinion to the LH idle gear "

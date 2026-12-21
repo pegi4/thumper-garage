@@ -64,10 +64,10 @@ class Pkg:
 
     # ------------------------------------------------------------------ parts
     def design(self, node, shape, Mw, *, parent=None, material, lod="exterior", side=None, modelled="full",
-               delay=0.0, extra=None, drill=True, item=None):
+               delay=0.0, extra=None, drill=True, item=None, slot=None):
         self.pending.append({"node": node, "shape": shape, "Mw": Mw, "parent": parent, "material": material,
                              "lod": lod, "side": side, "modelled": modelled, "delay": delay, "extra": extra,
-                             "drill": drill, "item": item or self.cfg["items"].get(node)})
+                             "drill": drill, "item": item or self.cfg["items"].get(node), "slot": slot})
         self.world[node] = Mw
 
     def drill(self, p_seat, v, d, L, extra=0.5):
@@ -117,6 +117,25 @@ class Pkg:
                                 side=side, lod=lod, explode=self.ex(group), delay=delay, extra=extra)
 
     # ------------------------------------------------------------------ export
+    def _drill_cut(self, node, sh, cut):
+        """Cut the drills; a multi-solid compound is cut solid by solid; a drill whose cut is implausible
+        (OCCT partial result) is skipped and recorded in notes["drillSkipped"] instead of failing the build."""
+        solids = sh.solids() if hasattr(sh, "solids") else [sh]
+        if len(solids) == 1:
+            try:
+                return ECY.cut_all(sh, cut)
+            except RuntimeError:
+                pass
+        out = []
+        for so in solids:
+            for c in cut:
+                try:
+                    so = ECY.cut_all(so, [c])
+                except RuntimeError:
+                    self.notes.setdefault("drillSkipped", []).append(node)
+            out.append(so)
+        return out[0] if len(out) == 1 else bd.Compound(out)
+
     def finish(self, extra):
         for P in self.pending:
             sh = P["shape"]
@@ -131,13 +150,14 @@ class Pkg:
                         continue
                     cut.append(ECY.cyl(tuple(p0), tuple(p1), d))
                 if cut:
-                    sh = ECY.cut_all(sh, cut)
+                    sh = self._drill_cut(P["node"], sh, cut)
             local = to_local(sh, P["Mw"])
             if hasattr(local, "solids") and len(local.solids()) > 1:
                 local = bd.Compound(local.solids())
             self.B.part(P["node"], local, parent=P["parent"], matrix=self._rel(P["Mw"], P["parent"]),
                         material=P["material"], item=P["item"], side=P["side"], lod=P["lod"],
-                        modelled=P["modelled"], explode=self.ex(P["node"]), delay=P["delay"], extra=P["extra"])
+                        modelled=P["modelled"], explode=self.ex(P["node"]), delay=P["delay"], extra=P["extra"],
+                        slot=P.get("slot"))
         extra = dict(extra)
         extra.setdefault("rig", self.rig)
         extra.setdefault("notes", self.notes)
@@ -147,10 +167,12 @@ class Pkg:
 
 
 # ---------------------------------------------------------------------- bindings
-def write_bindings(man, path, items, *, rig_parent, aliases=None, untouched_note=None, paint=None, runtime=None):
+def write_bindings(man, path, items, *, rig_parent, aliases=None, untouched_note=None, paint=None, runtime=None,
+                   qty_notes=None):
     """Lock the package's items in bindings/<bike>.json to the nodes of its manifest (file re-read right before
     writing - other packages edit it too).  items: node -> catalogue item; aliases: item -> (target, reason);
-    runtime: item -> binding dict (runtime anchors)."""
+    runtime: item -> binding dict (runtime anchors); qty_notes: item -> why the node count differs from the
+    catalogue qty (fewer mounting points on a neighbouring package, ...)."""
     recs = {r["node"]: r for r in man["parts"] + man["groups"]}
     by_item = {}
     for node, it in items.items():
@@ -162,8 +184,12 @@ def write_bindings(man, path, items, *, rig_parent, aliases=None, untouched_note
         r0 = recs[nodes[0]]
         b = {"modelled": r0.get("modelled") or "full"}
         if "instances" in r0:
-            b["nodes"] = [i["node"] for i in r0["instances"]]
-            b["instancing"] = {"mesh": nodes[0], "count": len(r0["instances"])}
+            # several instanced groups for one item (e.g. one template per size): all their instances
+            grp = [n for n in nodes if "instances" in recs[n]]
+            b["nodes"] = [i["node"] for n in grp for i in recs[n]["instances"]]
+            b["instancing"] = {"mesh": nodes[0], "count": len(b["nodes"])}
+            if len(grp) > 1:
+                b["instancing"]["meshes"] = {n: len(recs[n]["instances"]) for n in grp}
         else:
             b["nodes"] = nodes
         sides = {recs[n].get("side") for n in nodes}
@@ -176,6 +202,8 @@ def write_bindings(man, path, items, *, rig_parent, aliases=None, untouched_note
                   "explodeDelay": float(r0.get("explodeDelay", 0.0))})
         if len(nodes) > 1 and "instances" not in r0:
             b["qtyNote"] = "one catalogue unit modelled as several nodes"
+        if (qty_notes or {}).get(it):
+            b["qtyNote"] = qty_notes[it]
         e = data["items"].setdefault(it, {})
         e.update({"binding": b, "proposedNode": nodes[0], "locked": True})
     for it, (target, why) in (aliases or {}).items():

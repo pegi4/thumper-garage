@@ -13,8 +13,9 @@ export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const _cache = new Map();
 const memo = (k, f) => { if (!_cache.has(k)) _cache.set(k, f()); return _cache.get(k); };
 
-// Sourced hard points (tools/asset-pipeline/params/nx650/geometry.js, target 1991 M EU white/blue):
-// copied here rather than imported so a regeneration of the params can never break the build.
+// Reference hard points from tools/asset-pipeline/params/nx650/geometry.js.
+// The 1,442 mm layout came from a later manual (research/nx650/FOLLOWUP.md).
+// Its steering head coordinates use that same datum. Rebase both ends below.
 export const NX_G = {
   wheelbase: 1.442, frontAxle: [1.442, 0.3477], rearAxle: [0, 0.3239], swingarmPivot: [0.51, 0.408],
   headTop: [0.98821, 1.04758], headBottom: [1.07648, 0.885], forkSpacing: 0.19,
@@ -27,7 +28,8 @@ export const NX_G = {
 /** Key geometry of the NX650 (RD02) from the sourced hard points + the spec sheet. */
 export function computeKeys(specs) {
   const ch = specs.chassis, en = specs.engine;
-  const wb = NX_G.wheelbase;
+  const wb = ch.wheelbase_mm / 1000;
+  const headShift = wb - NX_G.wheelbase;
   const tf = P.parseTireSize(specs.wheels.front_tire);
   const tr = P.parseTireSize(specs.wheels.rear_tire);
   const rF = tf.radius, rR = tr.radius;
@@ -40,7 +42,7 @@ export function computeKeys(specs) {
   const frontAxle = V(wb, rF, 0);
   const A0 = frontAxle.clone().addScaledVector(n, -offset); // steering axis point at the axle "height"
   // steer node = bottom of the head tube (sourced point, projected onto the axis)
-  const headBottom = V(NX_G.headBottom[0], NX_G.headBottom[1], 0);
+  const headBottom = V(NX_G.headBottom[0] + headShift, NX_G.headBottom[1], 0);
   const steerS = headBottom.clone().sub(A0).dot(u);
   const axisPt = (s) => A0.clone().addScaledVector(u, s);
   const clampOffset = 0.030; // fork-tube axis ahead of the steering axis (triple clamp offset)
@@ -85,7 +87,7 @@ export function computeKeys(specs) {
     footpeg: V(0.475, 0.398, 0.165),
   };
   K.steerOrigin = axisPt(steerS);
-  K.headTop = V(NX_G.headTop[0], NX_G.headTop[1], 0);
+  K.headTop = V(NX_G.headTop[0] + headShift, NX_G.headTop[1], 0);
   K.headBottom = headBottom;
   return K;
 }

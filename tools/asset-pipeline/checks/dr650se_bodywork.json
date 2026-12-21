@@ -1,0 +1,542 @@
+{
+ "about": "MODELING-PLAN 6 checks for public/models/dr650se_bodywork.glb (FIG.420A fuel tank, 445A frame covers, 451A headlamp cover + front fender, 474A rear fender, 505A seat; task dr-bodywork). Report rows from tools/asset-pipeline/body_check.py (build/review/dr650se_bodywork/body_report.json); FR3 vs every neighbouring package export.",
+ "assemblies": [
+  "a_420a_fuel_tank",
+  "a_445a_frame_cover",
+  "a_451a_headlamp_housing",
+  "a_474a_rear_fender",
+  "a_505a_seat"
+ ],
+ "allowlist": [],
+ "dims": [
+  {
+   "id": "FR3.bodywork_pairwise",
+   "measure": "penetration",
+   "nodes": "*",
+   "pairwise": true,
+   "epsMm": 0.2,
+   "allow": {
+    "bolt_hex_m6x30_420a": 0.7,
+    "bolt_420a": 0.7,
+    "bolt_hex_m6x12_420a": 0.7,
+    "screw_445a": 3.2,
+    "bolt_505a": 0.7,
+    "bolt_hex_m6x16_451a": 0.7,
+    "screw_451a": 0.7,
+    "bolt_hex_m6x16_474a": 0.7,
+    "bolt_474a": 0.7,
+    "screw_m6x16_474a": 0.7,
+    "fuel_tank_molding": 1.0
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 inside the package; contact allowances: bolt thread engagement 0.7; bolts into frame / under-bracket tabs or weld nuts that the frame / fork packages do not model take their full engaged length (open problem, reported); screw_445a 3.2: the drill through the frame covers (thickened B-spline slabs) leaves them uncut in OCCT (cut_all accepts the unchanged result), so the shank sits in the 2.5 mm wall under its washer (open problem, reported)"
+   },
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "FR3.bodywork_vs_chassis",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_chassis.raw.glb",
+   "otherNodes": "*",
+   "epsMm": 0.2,
+   "allow": {
+    "bolt_hex_m6x30_420a": 2.5,
+    "bolt_420a": 23.0,
+    "bolt_hex_m6x12_420a": 0.7,
+    "screw_445a": 0.7,
+    "bolt_505a": 10.0,
+    "bolt_hex_m6x16_451a": 9.0,
+    "screw_451a": 0.7,
+    "bolt_hex_m6x16_474a": 10.0,
+    "bolt_474a": 14.0,
+    "screw_m6x16_474a": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 / task: no penetration > 0.5 mm into the chassis export (rest pose); contact allowances: bolt thread engagement 0.7; bolts into frame / under-bracket tabs or weld nuts that the frame / fork packages do not model take their full engaged length (open problem, reported); bolt_hex_m6x16_474a 10: the 2 x 2 rear-body bolts thread into rail tabs / weld nuts that the frame package does not model (16 mm bolt through the 2.5-5 mm skirt + boss + 4.8 mm washer: up to 10 mm engaged below the washer seat)"
+   },
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "FR3.bodywork_vs_engine",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_engine_exterior.raw.glb",
+   "otherNodes": "*",
+   "epsMm": 0.2,
+   "allow": {
+    "bolt_hex_m6x30_420a": 2.5,
+    "bolt_420a": 23.0,
+    "bolt_hex_m6x12_420a": 0.7,
+    "screw_445a": 0.7,
+    "bolt_505a": 10.0,
+    "bolt_hex_m6x16_451a": 9.0,
+    "screw_451a": 0.7,
+    "bolt_hex_m6x16_474a": 0.7,
+    "bolt_474a": 14.0,
+    "screw_m6x16_474a": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 / task: no penetration > 0.5 mm into the engine export (rest pose); contact allowances: bolt thread engagement 0.7; bolts into frame / under-bracket tabs or weld nuts that the frame / fork packages do not model take their full engaged length (open problem, reported)"
+   },
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "FR3.bodywork_vs_intake",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_intake.raw.glb",
+   "otherNodes": "*",
+   "epsMm": 0.2,
+   "allow": {
+    "bolt_hex_m6x30_420a": 2.5,
+    "bolt_420a": 23.0,
+    "bolt_hex_m6x12_420a": 0.7,
+    "screw_445a": 0.7,
+    "bolt_505a": 10.0,
+    "bolt_hex_m6x16_451a": 9.0,
+    "screw_451a": 0.7,
+    "bolt_hex_m6x16_474a": 0.7,
+    "bolt_474a": 14.0,
+    "screw_m6x16_474a": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 / task: no penetration > 0.5 mm into the intake export (rest pose); contact allowances: bolt thread engagement 0.7; bolts into frame / under-bracket tabs or weld nuts that the frame / fork packages do not model take their full engaged length (open problem, reported)"
+   },
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "FR3.bodywork_vs_exhaust",
+   "measure": "penetration",
+   "nodes": "*",
+   "otherGlb": "build/dr650se_exhaust.raw.glb",
+   "otherNodes": "*",
+   "epsMm": 0.2,
+   "allow": {
+    "bolt_hex_m6x30_420a": 2.5,
+    "bolt_420a": 23.0,
+    "bolt_hex_m6x12_420a": 0.7,
+    "screw_445a": 0.7,
+    "bolt_505a": 10.0,
+    "bolt_hex_m6x16_451a": 9.0,
+    "screw_451a": 0.7,
+    "bolt_hex_m6x16_474a": 0.7,
+    "bolt_474a": 14.0,
+    "screw_m6x16_474a": 0.7
+   },
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 FR3 / task: no penetration > 0.5 mm into the exhaust export (rest pose); contact allowances: bolt thread engagement 0.7; bolts into frame / under-bracket tabs or weld nuts that the frame / fork packages do not model take their full engaged length (open problem, reported)"
+   },
+   "thresholdMm": 0.5
+  },
+  {
+   "id": "COUNT.bolt_hex_m6x30_420a",
+   "node": "bolt_hex_m6x30_420a",
+   "measure": "count",
+   "catalogQty": "a_420a_fuel_tank__r15"
+  },
+  {
+   "id": "COUNT.collar_m6p5x18_420a",
+   "node": "collar_m6p5x18_420a",
+   "measure": "count",
+   "catalogQty": "a_420a_fuel_tank__r17"
+  },
+  {
+   "id": "COUNT.bolt_420a",
+   "node": "bolt_420a",
+   "measure": "count",
+   "catalogQty": "a_420a_fuel_tank__r11"
+  },
+  {
+   "id": "COUNT.bolt_hex_m6x12_420a",
+   "node": "bolt_hex_m6x12_420a",
+   "measure": "count",
+   "catalogQty": "a_420a_fuel_tank__r8"
+  },
+  {
+   "id": "COUNT.screw_445a",
+   "node": "screw_445a",
+   "measure": "count",
+   "catalogQty": "a_445a_frame_cover__r7"
+  },
+  {
+   "id": "COUNT.washer_09169_06028_445a",
+   "node": "washer_09169_06028_445a",
+   "measure": "count",
+   "catalogQty": "a_445a_frame_cover__r8"
+  },
+  {
+   "id": "COUNT.screw_451a",
+   "node": "screw_451a",
+   "measure": "count",
+   "catalogQty": "a_451a_headlamp_housing__r3"
+  },
+  {
+   "id": "COUNT.washer_09169_06032_451a",
+   "node": "washer_09169_06032_451a",
+   "measure": "count",
+   "catalogQty": "a_451a_headlamp_housing__r4"
+  },
+  {
+   "id": "COUNT.bolt_hex_m6x16_451a",
+   "node": "bolt_hex_m6x16_451a",
+   "measure": "count",
+   "catalogQty": "a_451a_headlamp_housing__r6"
+  },
+  {
+   "id": "COUNT.washer_6p1x17x4p8_451a",
+   "node": "washer_6p1x17x4p8_451a",
+   "measure": "count",
+   "catalogQty": "a_451a_headlamp_housing__r7"
+  },
+  {
+   "id": "COUNT.bolt_hex_m6x16_474a",
+   "node": "bolt_hex_m6x16_474a",
+   "measure": "count",
+   "catalogQty": "a_474a_rear_fender__r6"
+  },
+  {
+   "id": "COUNT.washer_6p1x17x4p8_474a",
+   "node": "washer_6p1x17x4p8_474a",
+   "measure": "count",
+   "catalogQty": "a_474a_rear_fender__r7"
+  },
+  {
+   "id": "COUNT.bolt_474a",
+   "node": "bolt_474a",
+   "measure": "count",
+   "catalogQty": "a_474a_rear_fender__r10"
+  },
+  {
+   "id": "COUNT.cushion_474a",
+   "node": "cushion_474a",
+   "measure": "count",
+   "catalogQty": "a_474a_rear_fender__r11"
+  },
+  {
+   "id": "COUNT.seat_cushion",
+   "node": "seat_cushion",
+   "measure": "count",
+   "catalogQty": "a_505a_seat__r2"
+  },
+  {
+   "id": "COUNT.nut_505a",
+   "node": "nut_505a",
+   "measure": "count",
+   "catalogQty": "a_505a_seat__r4"
+  },
+  {
+   "id": "COUNT.bolt_505a",
+   "node": "bolt_505a",
+   "measure": "count",
+   "catalogQty": "a_505a_seat__r5"
+  },
+  {
+   "id": "MESH.closed_positive",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "MESH.closed_positive_failures",
+    "value"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "lessons: every mesh closed (2 triangles per welded edge) with positive enclosed volume"
+   },
+   "thresholdMm": 0.0
+  },
+  {
+   "id": "MOUNT.no_floating_parts",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "MOUNT.floating_nodes",
+    "value"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "task: every part touches what it mounts to (contact <= 1.0 mm graph to the chassis / engine / intake / exhaust); declared exceptions: headlamp cover set (333A housing not modelled)"
+   },
+   "thresholdMm": 0.0
+  },
+  {
+   "id": "BW1.side_bbox_vs_cgi",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "BW1.worst_face_mm",
+    "value"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 BW1: panel side-view bbox vs its CGI outline bbox +-5 mm"
+   },
+   "thresholdMm": 5.0
+  },
+  {
+   "id": "BW2.tank_capacity",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "BW2.tank_cavity_ratio",
+    "value"
+   ],
+   "param": {
+    "v": 1.0,
+    "unit": "ratio",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 BW2: enclosed tank cavity / fuel.tank.capacity (13.0 L, SM p.1-8) = 1 +-5%"
+   },
+   "threshold": 0.05
+  },
+  {
+   "id": "BW3.seat_low_vs_sm",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "BW3.seat_low_vs_sm_mm",
+    "value"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 BW3: seat low point vs SM seat height 885 mm +-10"
+   },
+   "thresholdMm": 10.0
+  },
+  {
+   "id": "BW3.seat_low_vs_cgi",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "BW3.seat_low_vs_cgi_mm",
+    "value"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 BW3: seat low point vs the calibrated CGI (902.7) +-10"
+   },
+   "thresholdMm": 10.0
+  },
+  {
+   "id": "BW3.seat_top_line",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "BW3.seat_top_line_max_mm",
+    "value"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 BW3: seat top line (centre plane) vs the CGI ortho profile +-10"
+   },
+   "thresholdMm": 10.0
+  },
+  {
+   "id": "G7.bodywork_outline_points",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "G7.outline_points_mean_mm",
+    "value"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 G7: mean distance CGI outline readings -> model silhouette <= 8 mm"
+   },
+   "thresholdMm": 8.0
+  },
+  {
+   "id": "G7.worst_part",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "G7.worst_part_mean_mm",
+    "value"
+   ],
+   "param": {
+    "v": 0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 G7 per panel: mean <= 8 mm"
+   },
+   "thresholdMm": 8.0
+  },
+  {
+   "id": "X1.lock_bodywork_steer",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "X1.steer+43.body_steer_vs_static",
+    "value"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1: >= 15 mm at full lock (fender / cowl vs frame-fixed parts)"
+   },
+   "minMm": 15.0
+  },
+  {
+   "id": "X1.lock_bodywork_steer_l",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "X1.steer-43.body_steer_vs_static",
+    "value"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 (other lock)"
+   },
+   "minMm": 15.0
+  },
+  {
+   "id": "X1.lock_bars_vs_tank",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "X1.steer+43.chassis_steer_vs_tank",
+    "value"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1: handlebar / levers / fork vs tank + front cover at full lock"
+   },
+   "minMm": 15.0
+  },
+  {
+   "id": "X1.lock_bars_vs_tank_l",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "X1.steer-43.chassis_steer_vs_tank",
+    "value"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1 (other lock)"
+   },
+   "minMm": 15.0
+  },
+  {
+   "id": "X1.front_fender_bottom_out",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "X1.frontBottom.fender_vs_tyre",
+    "value"
+   ],
+   "param": {
+    "v": 5.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "front fender vs tyre at full fork compression (static travel - sag): no contact (>= 5 mm)"
+   },
+   "minMm": 5.0
+  },
+  {
+   "id": "X1.rear_front_body_bottom_out",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "X1.rearBottom.rear_fender_front_body_vs_tyre",
+    "value"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "MODELING-PLAN 6 X1: inner fender vs rear tyre at full rear bottom-out"
+   },
+   "minMm": 15.0
+  },
+  {
+   "id": "X1.mud_guard_bottom_out",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "X1.rearBottom.rear_fender_mud_guard_vs_tyre",
+    "value"
+   ],
+   "param": {
+    "v": 5.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "mud guard vs rear tyre at bottom-out"
+   },
+   "minMm": 5.0
+  },
+  {
+   "id": "X1.seat_base_bottom_out",
+   "measure": "json_value",
+   "file": "build/review/dr650se_bodywork/body_report.json",
+   "path": [
+    "rows",
+    "X1.rearBottom.seat_base_vs_tyre",
+    "value"
+   ],
+   "param": {
+    "v": 15.0,
+    "unit": "mm",
+    "tag": "derived",
+    "src": "seat base vs rear tyre at bottom-out"
+   },
+   "minMm": 15.0
+  }
+ ],
+ "externalNodes": {
+  "carb_hose_tie_l248": "build/dr650se_cables.raw.glb"
+ }
+}

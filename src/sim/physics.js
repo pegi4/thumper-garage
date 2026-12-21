@@ -72,7 +72,9 @@
 // BikeModel = ground point under the rear axle in the rest pose. yaw + = left,
 // lean + = right, pitch + = nose up.
 // ─────────────────────────────────────────────────────────────────────────────
+import { autoGear } from './auto-drive.js';
 import * as THREE from 'three';
+import { ShiftPedal } from '../core/shift-pedal.js';
 import { chassisParams, transmissionParams, characterParams } from './params.js';
 import { clamp, smoothstep } from './noise.js';
 import { installDrivetrain, tyreCurve } from './bike/drivetrain.js';
@@ -202,6 +204,7 @@ export class BikePhysics {
     this.ground = ground;
     const c = (this.c = chassisParams(specs, geometry));
     this.tr = transmissionParams(specs);
+    this._shiftPedal = ShiftPedal.forBike(specs?.id);
     this.character = characterParams(specs);
     this.collider = new PropCollider().build(ground);
 
@@ -217,7 +220,7 @@ export class BikePhysics {
       const mc = N / G;
       return {
         name, x, r, travel, rest, k, Nstatic: N, Nq: N,
-        cComp: 2 * 0.5 * Math.sqrt(k * mc), cReb: 2 * 1.4 * Math.sqrt(k * mc),
+        cComp: 2 * c.damping.compression * Math.sqrt(k * mc), cReb: 2 * c.damping.rebound * Math.sqrt(k * mc),
         inertia, profile,
         s: rest, sPrev: rest, sv: 0, approach: 0,
         omega: 0, angle: 0, contact: false, N: 0, Fx: 0, kappa: 0, mu: 1, muS: 1, kp: 0.15, slide: 0.85, crr: 0.03,
@@ -258,7 +261,7 @@ export class BikePhysics {
     this.lean = 0; this.leanRate = 0; this.leanTarget = 0;
     this.drift = 0;                    // chassis yaw relative to the path (rear stepped out), rad
     this.steer = 0;                    // handlebar angle for pose (rad, + = left)
-    this.engagement = 1;               // clutch engagement 0..1
+    this.engagement = this.tr.auto2 ? 0 : 1;               // clutch engagement 0..1
     this.locked = false;               // clutch locked
     this.clutchSlipRpm = 0;
     this._acEngaged = false;
@@ -311,7 +314,7 @@ export class BikePhysics {
     return this;
   }
   get assist() { return this._assistName; }
-  get autoClutch() { return this.config.autoClutch; }
+  get autoClutch() { return this.tr.auto2 || this.config.autoClutch; }
   set autoClutch(v) { this.config.autoClutch = !!v; }
 
   // ───────────────────────────── events ─────────────────────────────
@@ -323,6 +326,7 @@ export class BikePhysics {
   off(name, fn) { this._listeners.get(name)?.delete(fn); }
   /** Record an event: polled list (takeEvents) + emitter (flushed after step()). */
   _event(ev, args) {
+    if (ev.type === 'shift' || ev.type === 'neutral') this._shiftPedal?.shift(ev.from, ev.gear);
     if (this.events.length < 256) this.events.push(ev);
     if (this._listeners.size) this._emitQ.push([ev.type, args]);
   }
@@ -406,9 +410,14 @@ export class BikePhysics {
       w.s = w.sPrev = w.rest + 0.2 * w.travel; w.sv = 0;
       w.omega = speed / w.r; w.domega = 0; w.kappa = 0; w.Fx = 0; w.locked = false; w._gYok = false;
     }
+    if (this.tr.auto2) {
+      this.gear = speed > 0 ? autoGear(1, speed * 3.6) : 0;
+      this.engagement = this.clutchSlipRpm = this.slipRpm = this.loadTorque = 0;
+    }
     this.locked = false;
     this._acEngaged = false;
     this._shiftT = 0; this._blipT = 0; this._syncT = 0;
+    this._shiftPedal?.reset();
     this._emitQ = [];
     this.groundPitch = this.pitch; this._gpS = this.pitch;
     this._acc = 0;
@@ -425,14 +434,14 @@ export class BikePhysics {
     const p = pose?.position || pose || {};
     const heading = pose?.heading ?? 0;
     this.reset(new THREE.Vector3(p.x || 0, p.y || 0, p.z || 0), heading, { speed });
-    const g = gear ?? (speed >= 4 ? Math.min(2, this.tr.gears) : 0);
+    const g = this.tr.auto2 ? this.gear : gear ?? (speed >= 4 ? Math.min(2, this.tr.gears) : 0);
     this.gear = 0;
     if (g > 0) {
       this.gear = g; this._shiftT = 0; this._syncT = 0; this._blipT = 0;
       const eng = this.engine;
       const om = this.ratioFor(g) * (speed / this.rear.r);
       if (eng && Number.isFinite(om) && eng.running) { eng.omega = Math.max(om, eng.omega || 0); eng.rpm = (eng.omega * 30) / Math.PI; }
-      this.locked = true; this._acEngaged = true;
+      this.locked = !this.tr.auto2; this._acEngaged = !this.tr.auto2;
     }
     return this;
   }
@@ -457,6 +466,7 @@ export class BikePhysics {
     }
     if (n >= 60) this._acc = 0;
     if (n > 0) this._snap(this._cur);
+    this._shiftPedal?.advance(n * H);
     // render pose = lerp(prev, cur, acc/H): the state one substep ago, sampled at the exact
     // frame time — no jitter from the frame-to-substep remainder
     this.alpha = clamp(this._acc / H, 0, 1);
@@ -1028,6 +1038,7 @@ export class BikePhysics {
     this._event({ type: 'crash', ...info }, [reason, info]);
     if (this.engine.running && !this.P.keepEngine) this.engine.stop();
     this.gear = 0; this._shiftT = 0; this._blipT = 0;
+    this._shiftPedal?.reset();
     this.locked = false;
     this.drift *= 0.5;
     if (this._wh) this._wh.on = false;
@@ -1087,7 +1098,7 @@ export class BikePhysics {
     s.front = this.front; s.rear = this.rear; s.tr = this.tr;
     s.surface = this.surface; s.assist = this._assistName;
     s.wheelie = !!this._wh?.on; s.stoppie = !!this._st?.on; s.drifting = !!this._dr?.on;
-    s.shiftLight = this.engine.running && this.gear > 0 && this.gear < this.tr.gears && this.engine.rpm > this.engine.redlineRpm - 350;
+    s.shiftLight = !this.tr.auto2 && this.engine.running && this.gear > 0 && this.gear < this.tr.gears && this.engine.rpm > this.engine.redlineRpm - 350;
     s.reversing = this.reversing;
     s.contact = this.contact && this.time - this.contact.t < 0.5 ? this.contact : null;
     const tf = this.ground?.trackFrame;
@@ -1116,6 +1127,7 @@ export class BikePhysics {
     out.frontBrake = this.input.frontBrake;
     out.rearBrake = this.input.rearBrake;
     out.gear = this.gear;
+    out.shiftPedal = this._shiftPedal?.value ?? 0;
     out.kick = eng.kick || 0;
     out.sidestand = 0;
     out.speed = this.speed;

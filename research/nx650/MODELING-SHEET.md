@@ -1,5 +1,7 @@
 # Honda NX650 Dominator (RD02): modelling sheet
 
+**Garage correction, 21 December 2026.** The early RD02 in the simulator uses a 1,435 mm wheelbase. The [manual follow-up](FOLLOWUP.md) identifies the 1,442 mm datum used for the photo measurements below as a later edition. The [1988 Motociclismo road test](https://www.motosclasicas80.com/images/pdf/Honda_NX650_Dominator_Motociclismo_n%C2%BA1061_1988.pdf#page=5) also reports 1,435 mm for the early machine. The garage shifts both ends of the steering head and the front axle together by 7 mm towards the rear, keeping the rake and 115 mm trail. The original drawing and photo coordinates below remain as the reference for that conversion. Steering-head placement is an estimate.
+
 Written by verify-nx650 on 2026-12-16. Every number has a source tag:
 
 - **OEM**: Honda service manual SM88 (US '88-'89), owner's manual OM (EU, c.1991) or the Honda parts book via cmsnl (PC88E). Page images are in `pages/`.

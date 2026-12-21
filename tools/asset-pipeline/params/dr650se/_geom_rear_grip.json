@@ -1,0 +1,216 @@
+{
+ "meta": {
+  "generated": "geom_rear_grip.py",
+  "task": "dr-m3-assemble",
+  "date": "2026-12-18",
+  "frames": "app mm (+X fwd, +Y up, +Z right; rear axle x 0, ground y 0)",
+  "flags": [
+   "the rear tab with the square hole (416A drawing, end of the loop) is hidden under the rear fender / carrier on the CGI and not modelled: the grips are bound 'simplified'",
+   "the lateral position of the tube (geom.rear_grip.tube_z) is not visible in any source (BP top view too coarse): E from the integration scan (top run outboard of the rear fender body)",
+   "the front part of the tube (x 73 -> 40) runs under the seat skirt: the bodywork package cuts a keep-out channel in the seat / seat pan (cad/lib/rear_grip_path.py shared path)",
+   "rear plate bolt moved off the KP grab_bolt_rear witness (muffler mount there, exhaust package)",
+   "LOCK SET,HELMET (ref 5) + SCREW ref 6: position not in any source -> not modelled"
+  ]
+ },
+ "params": {
+  "geom.rear_grip.tube_xy": {
+   "value": [
+    [
+     73.4,
+     870.9
+    ],
+    [
+     58.1,
+     902.7
+    ],
+    [
+     40.5,
+     927.3
+    ],
+    [
+     -3.3,
+     950.9
+    ],
+    [
+     -85.4,
+     964.0
+    ],
+    [
+     -112.8,
+     959.6
+    ],
+    [
+     -123.8,
+     946.5
+    ],
+    [
+     -128.2,
+     919.1
+    ],
+    [
+     -130.4,
+     886.2
+    ]
+   ],
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 5.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "GRIP,RR RH (416A ref 1) tube centre line, side view, front boss -> top run -> rear leg foot; the LH grip (ref 2) is its mirror (416A drawing: the two grips are mirror images)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      570.0,
+      589.0
+     ],
+     [
+      556.0,
+      560.0
+     ],
+     [
+      540.0,
+      537.5
+     ],
+     [
+      500.0,
+      516.0
+     ],
+     [
+      425.0,
+      504.0
+     ],
+     [
+      400.0,
+      508.0
+     ],
+     [
+      390.0,
+      520.0
+     ],
+     [
+      386.0,
+      545.0
+     ],
+     [
+      384.0,
+      575.0
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.rear_grip.front_bolt_x": {
+   "value": 73.4,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 2.0,
+   "source": {
+    "doc": "refs/dr650se_chassis_keypoints.json seatRails (CGI-2027-GY8-R witnesses)",
+    "note": "front grip bolt (416A ref 3) x: KP grab_bolt_front; y follows the model seat rail (bolt axis lateral through the rail centre line, KP assumption)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      570.0,
+      589.0
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.rear_grip.rear_bolt_x": {
+   "value": -98.5,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "refs/dr650se_chassis_keypoints.json seatRails (CGI-2027-GY8-R witnesses)",
+    "note": "KP grab_bolt_rear witness x (identification less certain): anchors the CGI -> model-rail shift of the tube line; the exhaust package's muffler mount sits on it, so the 416A ref 4 bolt is at rear_plate_bolt_x",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png",
+    "px": [
+     [
+      413.1,
+      578.1
+     ]
+    ]
+   },
+   "verified": false
+  },
+  "geom.rear_grip.rear_plate_bolt_x": {
+   "value": -126.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 15.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.416A REAR GRIP",
+    "note": "rear plate bolt (416A ref 4) x, under the rear leg foot (tube_xy last point x -130.4): the KP grab_bolt_rear witness (x -98.5, identification 'less certain') is where the exhaust package hangs the muffler (163A bolt M8 x 30 at x -101.9 through the rail, cushion x -112.9..-90.9, z 90-108): the grip plate bolt goes under the leg instead (416A drawing: the bolt hole is in the plate beside the leg weld); y follows the model seat rail (dr-m3-assemble integration, 2026-12-18)"
+   },
+   "verified": false
+  },
+  "geom.rear_grip.tube_z": {
+   "value": {
+    "z": [
+     96.0,
+     110.0,
+     110.0,
+     110.0,
+     110.0,
+     110.0,
+     110.0,
+     103.0,
+     96.0
+    ]
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 10.0,
+   "source": {
+    "doc": "none (engineering estimate)",
+    "note": "RH grip tube centre z per tube_xy point (front boss -> top run -> rear foot); LH = -z.  E: the top run outboard of the rear fender body side wall, both ends back on the boss / plate at the rail face"
+   },
+   "verified": false
+  },
+  "geom.rear_grip.tube_od": {
+   "value": 16.0,
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "CGI-2027-GY8-R",
+    "note": "grip tube OD: CGI tube image 12-15 px (13-16 mm) with edge highlights; 16 mm steel tube assumed (E)",
+    "url": "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+   },
+   "verified": false
+  },
+  "geom.rear_grip.boss": {
+   "value": {
+    "od": 20.0,
+    "len": 16.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.416A REAR GRIP",
+    "note": "front boss (416A drawing: short cylinder across the tube end, bolt ref 3 through it): OD 20 / length 16 (E); bolt 07130-0825A = M8 x 25 -> 9 mm of thread into the rail"
+   },
+   "verified": false
+  },
+  "geom.rear_grip.plate": {
+   "value": {
+    "t": 4.0,
+    "h": 24.0,
+    "x_rear_pad": 12.0,
+    "x_front_pad": 12.0
+   },
+   "unit": "mm",
+   "tag": "estimated",
+   "tol": 3.0,
+   "source": {
+    "doc": "SUZ-PC-M1-E24 FIG.416A REAR GRIP",
+    "note": "plate under the rear leg (416A drawing: flat plate with two holes, BOLT ref 4 through the front hole): 4 mm steel, 24 mm high, from 12 mm behind the leg to 12 mm ahead of the bolt (E)"
+   },
+   "verified": false
+  }
+ }
+}

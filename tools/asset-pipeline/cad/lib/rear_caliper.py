@@ -243,13 +243,16 @@ def reservoir(*, d, h, cap_t=6.0):
     return parts, {"nozzle": (0.0, -h / 2.0 - 12.0, 0.0), "bolt": (r + 7.0, h / 2.0 - 12.0, 5.0), "lug_z": (-3.0, 3.0)}
 
 
-def hose_guide(*, hole_d, base_l=20.0, base_w=14.0, t=2.0):
-    """Hose guide clip (558A ref 25) standing on a surface at y = 0: base plate + a loop along X."""
-    base = _slab(-base_l / 2.0, base_l / 2.0, 0.0, t, -base_w / 2.0, base_w / 2.0) - cyl_between((0, -1, 0), (0, t + 1, 0), 2.8)
+def hose_guide(*, hole_d, base_l=20.0, base_w=14.0, t=2.0, loop_off=0.0):
+    """Hose guide clip (558A ref 25) standing on a surface at y = 0: base plate + a loop along X.
+    loop_off (mm, +z) moves the loop sideways off the screw so the hose clears the screw head (the screw hole stays at
+    the origin; loop_off 0 = the original layout with the loop straight over the screw)."""
+    zb1 = base_w / 2.0 + loop_off
+    base = _slab(-base_l / 2.0, base_l / 2.0, 0.0, t, -base_w / 2.0, zb1) - cyl_between((0, -1, 0), (0, t + 1, 0), 2.8)
     ro, ri = hole_d / 2.0 + 2.0, hole_d / 2.0
-    loop = cyl_between((-6.0, t + ri + 1.0, base_w / 2.0 - ro), (6.0, t + ri + 1.0, base_w / 2.0 - ro), ro) - \
-        cyl_between((-7.0, t + ri + 1.0, base_w / 2.0 - ro), (7.0, t + ri + 1.0, base_w / 2.0 - ro), ri)
-    return base + loop + _slab(-6.0, 6.0, t - 0.5, t + 1.5, base_w / 2.0 - 2 * ro, base_w / 2.0)
+    loop = cyl_between((-6.0, t + ri + 1.0, zb1 - ro), (6.0, t + ri + 1.0, zb1 - ro), ro) - \
+        cyl_between((-7.0, t + ri + 1.0, zb1 - ro), (7.0, t + ri + 1.0, zb1 - ro), ri)
+    return base + loop + _slab(-6.0, 6.0, t - 0.5, t + 1.5, zb1 - 2 * ro, zb1)
 
 
 def hose_clip(*, d, w=8.0, t=1.2):

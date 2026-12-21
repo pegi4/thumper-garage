@@ -82,15 +82,17 @@ est("geom.exhaust.header.flange", {"t": 9.0, "end_r": 15.0, "hole_d": 8.5, "coll
     "seat 9 mm off the port face (103A ref 16 nuts on ref 10 studs at z +-27); ends r 15 around the holes; collar "
     "welded on the pipe behind the flange OD 46 x 14 (E)", src="163A")
 est("geom.exhaust.heat_cover",
-    {"x": [600.0, 850.0], "outer": {"r": 30.0, "t": 1.0, "ang": [-80.0, 115.0]},
-     "inner": {"r": 24.5, "t": 0.8, "ang": [-60.0, 100.0]}, "screws_x": [640.8, 832.0], "screw_ang": 35.0,
+    {"x": [600.0, 850.0], "outer": {"r": 27.0, "t": 1.0, "ang": [-80.0, 115.0]},
+     "inner": {"r": 23.0, "t": 0.8, "ang": [-60.0, 100.0]}, "screws_x": [640.8, 832.0], "screw_ang": 35.0,
      "boss_od": 12.0},
     "mm", 4.0,
     "outer heat cover 14180-32E00 (ref 4) over the rearward run: CGI outline u 1055-1275 (x 0.605-0.846), top "
     "edge 10 mm above the pipe top (r 30 about the pipe axis), screws (ref 5) at CGI (1088, 820) / (1263, 857) -> "
     "x 640.8 / 832.0, 15-19 mm above the pipe centre (35 deg up from outboard). Inner cover 14186-32E00 (ref 8) "
     "under it (163A drawing: same outline, nested) r 24.5. Angles about the pipe axis from outboard (+z) toward "
-    "up (+y); welded screw bosses OD 12 (E)", src="CGI", px_=[[1088, 820], [1263, 857], [1060, 805], [1250, 835]])
+    "up (+y); welded screw bosses OD 12 (E). dr-m2-fixes 2026-12-17: outer r 30 -> 27 / inner 24.5 -> 23 (inside "
+    "tol): the G7 overlay read the cover top edge 6.7 / 10.3 mm under the model at u 1120 / 1220 (2x zoom); the "
+    "screws stay 16 mm above the pipe centre at 35 deg (CGI 15-19)", src="CGI", px_=[[1088, 820], [1263, 857], [1060, 805], [1250, 835]])
 MUFFLER_PIPE = {"corners": [[560.0, 613.9, 173.0], [490.0, 636.0, 164.0], [150.0, 598.0, 162.0], [90.0, 672.0, 152.0]],
                 "radii": [80.0, 70.0], "overlap": 40.0, "od": 41.0, "wall": 1.2}
 est("geom.exhaust.muffler.pipe", MUFFLER_PIPE, "mm", 15.0,
@@ -114,14 +116,19 @@ est("geom.exhaust.muffler.cover", {"s": [6.0, 255.0], "gap": 5.0, "t": 1.0, "ang
     "at CGI (308, 643) / (416, 673) (16 mm below the axis -> -15 deg) and two on the upper face (60 deg, hidden)",
     src="CGI", px_=[[308, 643], [416, 673], [300, 600], [520, 690]])
 est("geom.exhaust.muffler.mounts",
-    [{"p": [-65.7, 870.0], "zf": 82.4, "on": "frame (seat rail / stay tab)"},
-     {"p": [-101.9, 885.0], "zf": 85.9, "on": "frame (seat rail / stay tab)"},
+    [{"p": [-65.7, 870.0], "zf": 91.24, "on": "frame (seat rail / stay tab)"},
+     {"p": [-101.9, 885.0], "zf": 90.23, "on": "frame (seat rail / stay tab)"},
      {"p": [347.6, 589.3], "zf": 107.2, "on": "pillion_bracket_r"}],
     "mm", 6.0,
     "3 mounts (ref 15 bolt 8x30, 16 spacer 8.6x12x17.5, 17 cushion, 18 washer 8.5x28x1.5): two bolt heads with "
     "large washers at CGI (443, 590) and (410, 576) above the can top (bracket on the can, 163A drawing); the third "
     "hidden behind the pillion footrest, placed on the RH pillion bracket midway between its two bolts (330.6, 612.8) / (364.6, 565.7) of the built swingarm/chassis export (estimate, tol 20 on its position; was (340, 590), which put the bracket plate on a bolt head). zf = "
-    "frame face the spacer seats on, read from the built frame export (outermost frame / bracket surface at p)",
+    "frame face the spacer seats on. A / B: the outer face of the welded muffler tabs of the frame package "
+    "(geom.frame.muffler_tabs: max(seat rail, lower seat stay outer surface at p) + 3 mm; the mounts sit between "
+    "the two tubes). Was 82.4 / 85.9 = the bare tube surface at the bolt point, where the tubes already curve away: "
+    "cushion and bolt went 4-6 mm into the stay / rail (FR3) and the bolt tip came 12.4 mm from the rear tyre at "
+    "full compression (X1); dr-m2-fixes 2026-12-17. C: outer face of the RH pillion bracket (bolt through it into "
+    "a tapped hole of the pillion tab)",
     src="CGI", px_=[[443, 590], [410, 576]])
 est("geom.exhaust.muffler.cushion", {"od": 22.0, "groove_od": 16.0, "groove": [6.75, 10.75]}, "mm", 2.0,
     "CUSHION 09320-12043 (ref 17): rubber grommet around SPACER 8.6x12x17.5 (ref 16; its OD 12 = the grommet bore, "
@@ -151,7 +158,10 @@ est("geom.intake.carb", {"length": 92.0, "body": [60.0, 84.0, 66.0], "top": {"od
     "pipe axis), body block 60 (along the bore) x 84 (across) x 66 (around the bore), diaphragm chamber OD 80 x 34 "
     "under COVER,DIAPHRAGM (ref 5), float bowl 62 x 66 x 40 under the body (CGI: bowl u 1105-1170, v 745-800), "
     "throttle drum boss on the left (choke plunger and throttle-stop screw on the LEFT: OM p.3-3 D), TPS "
-    "(ref 40) on the right (130A drawing)", src="CGI", px_=[[1100, 715], [1180, 800]])
+    "(ref 40) on the right (130A drawing). dr-m2-fixes 2026-12-17: the outlet spigot (OD 50) does not fit the "
+    "intake pipe bore 40 of the engine package (both estimates): modelled as a butt joint on the pipe's carb end "
+    "(outlet.len kept as data, the holder socket is not modelled); diaphragm-cover screws on two flange ears at r "
+    "od/2 + 6 (heads clear of the dome)", src="CGI", px_=[[1100, 715], [1180, 800]])
 BOOT = {"corners": [[664.5, 671.5, 0.0], [628.0, 661.0, 0.0], [604.0, 668.0, -46.0], [575.0, 676.0, -48.0],
                     [548.0, 690.0, -55.0]],
         "radii": [25.0, 30.0, 30.0], "od_carb": 66.0, "od": 44.0, "wall": 3.0}
@@ -176,14 +186,20 @@ est("geom.intake.airbox", {"box": [[340.0, 548.0], [662.0, 822.0], [-94.0, -30.0
     "battery holder (z <= -17) and the rear shock, below the LH seat rail (bottom y 829-845, z -64..-86) and behind "
     "the LH main spar (x >= 570): free-volume scan of the chassis export (CLR). 3 bolts ref 23 (6x12): two into the "
     "LH seat rail (z axis), one forward into the LH spar; snorkel TUBE,INLET (ref 14) on the box top; drain plug "
-    "(ref 16-18) at the bottom rear (155A drawing). tol 25 (no direct view)", src="OM")
-est("geom.intake.fuel_cock", {"flange": [735.0, 800.0, -95.0], "body": [40.0, 30.0, 24.0], "bolt_dx": 16.0,
+    "(ref 16-18) at the bottom rear (155A drawing). tol 25 (no direct view). throat.len is the minimum: the build "
+    "runs the spigot out under the box clamp, which sits where its ring + lug clear the box face for the boot's "
+    "oblique arrival (manifest checks airbox_clamp_offset_mm / airbox_throat_len_mm, dr-m2-fixes); the rail / spar "
+    "bolts thread into tapped holes of the frame package", src="OM")
+est("geom.intake.fuel_cock", {"flange": [735.0, 800.0, -95.0], "body": [40.0, 30.0, 24.0], "bolt_dx": 27.0,
                               "outlet": {"dir": [-0.5, -0.8, 0.33], "od": 9.0, "len": 22.0}, "stem": [7.0, 60.0]},
     "mm", 25.0,
     "COCK ASSY,FUEL 44300-32E01 under the LH rear of the fuel tank: OM p.3-3 left view, fuel valve (C) above the "
     "carburettor at x ~0.73, y ~0.79 (scaled from the drawing, 4.2 mm/px); bolted up into the tank by 2 x 6x20 "
-    "(ref 3) at +-16 mm, outlet spigot down-rear toward the carb fuel inlet (hose 7x11x160 ref 5, runtime); tank "
-    "itself not modelled (the cock mounts to nothing in this export)", src="OM")
+    "(ref 3), outlet spigot down-rear toward the carb fuel inlet (hose 7x11x160 ref 5, runtime); tank "
+    "itself not modelled (the cock mounts to nothing in this export). Bolt spacing: was +-16 (scaled from the OM "
+    "drawing at 4.2 mm/px, i.e. +-4 px), which put both 6x20 bolt heads inside the 40 mm valve body (FR3 5.7 mm); "
+    "the bolts go through the flange ears outside the body: +-27 (body/2 + head r 5.8 + 1.2; dr-m2-fixes), flange "
+    "plate +-(bolt_dx + 9)", src="OM")
 
 # ===================================================================== drivetrain (FIG.206A)
 est("geom.drive.sprocket_front", {"plate": {"od": 46.0, "t": 3.0}, "damper": {"od": 66.0, "id": 54.0, "t": 7.0},
@@ -202,9 +218,13 @@ meta = {"generated": "geom_drive_intake_exhaust.py", "task": "dr-drive-intake-ex
         "flags": [
             "task text says chain pitch 520 / carburettor Mikuni BSR40: the sourced data says DID 525 (15.875 pitch, "
             "110 links) and Mikuni BST40SS (13200-32E31) - the data is used",
-            "port exit vs frame front-mount cross tube (geom.frame.front_mount.cross (0.957, 0.600) +-15, OD 25): "
-            "the header OD 38.1 leaving the port at (941.9, 629.4) along the 16 deg port axis overlaps the cross "
-            "tube by ~2-6 mm whatever the route; lowering the cross tube inside its tol would clear it",
+            "port exit vs frame front-mount cross tube: the header OD 38.1 leaving the port at (941.9, 629.4) along "
+            "the 16 deg port axis overlapped the cross tube (then (0.957, 0.600), OD 25) by ~7 mm whatever the route; "
+            "dr-m2-fixes lowered the tube to 0.578 and the upper front-plate bolt to 0.580 (geom_frame.py)",
+            "header descending leg vs front tyre at fork bottom-out / G7: the leg runs at x 1023-1061 in front of the "
+            "front engine-mount plates (z 39-59) and inboard of the oil-cooler keep-out (z >= 90); behind the plates "
+            "it would meet them, outboard of them the cooler keep-out: over-constrained with the current estimates "
+            "(178A oil cooler not modelled) - open",
             "oil cooler (178A) not modelled by any package: X1 against it uses the provisional keep-out box above",
             "muffler frame tabs are not modelled by the frame package: the mount spacers seat on the outermost "
             "frame / pillion-bracket surface at the CGI bolt positions"]}

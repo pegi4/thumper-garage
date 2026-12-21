@@ -4,21 +4,24 @@
 // UI panels, keyboard shortcuts, URL params and the screenshot report.
 // ─────────────────────────────────────────────────────────────────────────────
 import * as THREE from 'three';
+import { prepareRide, releasePreparation } from './sim/world-jobs.js';
 import { Viewer, VIEW_NAMES, boxOf } from './core/viewer.js';
 import { ExplodeController } from './core/explode.js';
 import { Picker, PartStyler } from './core/picking.js';
 import { GROUPS } from './core/bike-model.js';
 import { BIKES, bikeById } from './bikes/registry.js';
+import { bikeIndexForEvent } from './ui/bike-keys.js';
 import { buildPlaceholder } from './bikes/_placeholder.js';
 import { h, $, clear, icon, groupName, groupColor, GROUP_META, GROUP_KEYS } from './ui/dom.js';
 import { PartTree } from './ui/part-tree.js';
 import { Inspector } from './ui/inspector.js';
 import { SpecSheet } from './ui/spec-sheet.js';
 import { EngineController } from './ui/engine.js';
+import { GarageTouch } from './ui/garage-touch.js';
 import { Labels } from './ui/labels.js';
 import { Toasts, Loading, BikePicker, HelpOverlay, shortYears } from './ui/overlays.js';
 import { SoundHub } from './ui/sound-hub.js';
-import { initConfigurator, decodeConfig, isStock, loadLast, configuredExhaustOutlet } from './config/index.js';
+import { initConfigurator, loadConfiguratorPanel, decodeConfig, isStock, loadLast, configuredExhaustOutlet } from './config/index.js';
 
 // Optional modules written by other agents — resolved lazily so a missing file never breaks the app.
 const OPTIONAL = import.meta.glob(['./sim/ride.js', './sim/engine-sim.js', './audio/engine-sound.js', './audio/physical/index.js', './audio/exhausts.js', './data/specs.js']);
@@ -90,6 +93,7 @@ const state = {
 let model = null;
 let specs = null;
 let loadToken = 0;
+let firstBikeLoad = null;
 let buildWarnings = [];
 
 // sound: one SoundHub (src/ui/sound-hub.js) — physical engine model by default, the classic EngineSound as
@@ -127,6 +131,7 @@ async function unlockSound() {
 const getSound = () => (soundUnlocked ? sound : null);
 
 const engine = new EngineController({ getSound, unlockSound, getHub: () => hub, shot: SHOT, getModel: () => model, getXray: () => state.xray });
+let garageTouch = null;
 engine.mount($('#engine'));
 engine.onEvent = (ev, msg) => {
   if (ev === 'stalled') toasts.show(msg || 'Engine stalled — hit Start again.', { kind: 'warn', timeout: msg ? 6000 : 2500 });
@@ -147,7 +152,46 @@ const inspector = new Inspector($('#inspector'), {
   onIsolateGroup: (g) => isolateGroup(g, false),
   onClose: () => select(null),
 });
-const specSheet = new SpecSheet($('#specs'));
+// Import the technical sheet only when requested. A selection made while it
+// downloads must never open the previous bike or keep that bike's GPU state.
+let drawingDialog = null, drawingRequest = 0;
+function closeDrawing() {
+  drawingRequest++;
+  drawingDialog?.close();
+  drawingDialog = null;
+}
+async function showDrawing(button) {
+  if (!model || !specs || state.mode === 'ride' || drawingDialog?.open) return;
+  const request = ++drawingRequest;
+  const target = model;
+  button.setAttribute('aria-busy', 'true');
+  garageTouch?.cancelHold();
+  engine.setSpace(false);
+  engine.setClutchKey(false);
+  try {
+    const { openDrawingSheet } = await import('./ui/drawing-sheet.js');
+    await nextPaint();
+    if (request !== drawingRequest || target !== model || !button.isConnected || state.mode === 'ride') return;
+    drawingDialog = openDrawingSheet({ viewer, model, specs, styler, colorIndex: state.colorIndex,
+      onClose: () => {
+        if (request === drawingRequest) drawingDialog = null;
+        viewer.requestShadowUpdate();
+      },
+    });
+    // Let the browser handle Tab, Enter and Escape inside the modal without
+    // sending key presses to the engine, garage or configurator.
+    drawingDialog.addEventListener('keydown', event => event.stopPropagation());
+  } catch (error) {
+    if (request !== drawingRequest) return;
+    closeDrawing();
+    toasts.show('The drawing could not be opened. Your bike is still in the garage.', {
+      kind: 'error', title: 'Drawing unavailable', detail: String(error?.message || error),
+    });
+  } finally {
+    if (request === drawingRequest || !drawingDialog) button.removeAttribute('aria-busy');
+  }
+}
+const specSheet = new SpecSheet($('#specs'), showDrawing);
 
 // tabs
 for (const t of document.querySelectorAll('.tab')) t.addEventListener('click', () => showTab(t.dataset.tab));
@@ -160,9 +204,12 @@ function showTab(name) {
 }
 
 // collapse
+const compact = window.matchMedia('(max-width: 1000px), (max-height: 540px)');
 function setCollapsed(side, on) {
+  if (compact.matches && !on) app.classList.add(side === 'right' ? 'left-collapsed' : 'right-collapsed');
   app.classList.toggle(`${side}-collapsed`, on);
-  if (!SHOT) try { localStorage.setItem(`tg.${side}`, on ? '1' : '0'); } catch {}
+  garageTouch?.cancelHold();
+  if (!SHOT && !compact.matches) try { localStorage.setItem(`tg.${side}`, on ? '1' : '0'); } catch {}
   updateInsets();
 }
 for (const b of document.querySelectorAll('[data-collapse]')) {
@@ -175,11 +222,22 @@ for (const b of document.querySelectorAll('[data-collapse]')) {
   else {
     try { left = localStorage.getItem('tg.left') === '1'; right = localStorage.getItem('tg.right') === '1'; } catch {}
     if (innerWidth < 1100) left = true;
+    if (compact.matches) left = right = true;
   }
   app.classList.toggle('left-collapsed', left);
   app.classList.toggle('right-collapsed', right);
   if (P.ui === '0') app.classList.add('ui-hidden');
 }
+
+compact.addEventListener('change', () => {
+  if (SHOT) return;
+  for (const side of ['left', 'right']) {
+    let closed = compact.matches || (side === 'left' && innerWidth < 1100);
+    try { closed ||= localStorage.getItem('tg.' + side) === '1'; } catch {}
+    app.classList.toggle(side + '-collapsed', closed);
+  }
+  updateInsets();
+});
 
 function updateInsets() {
   const cs = getComputedStyle(document.documentElement);
@@ -187,9 +245,9 @@ function updateInsets() {
   const top = parseFloat(cs.getPropertyValue('--top-h')) || 56;
   const hidden = app.classList.contains('ui-hidden') || state.mode === 'ride';
   const cfgOpen = !!cfg?.panel?.isOpen;
-  const left = hidden ? 0 : cfgOpen ? (cfg.panel.el.offsetWidth || 400) + gap * 1.5
+  const left = hidden || compact.matches ? 0 : cfgOpen ? (cfg.panel.el.offsetWidth || 400) + gap * 1.5
     : app.classList.contains('left-collapsed') ? 0 : (parseFloat(cs.getPropertyValue('--left-w')) || 280) + gap * 1.5;
-  const right = hidden || app.classList.contains('right-collapsed') ? 0 : (parseFloat(cs.getPropertyValue('--right-w')) || 330) + gap * 1.5;
+  const right = hidden || compact.matches || app.classList.contains('right-collapsed') ? 0 : (parseFloat(cs.getPropertyValue('--right-w')) || 330) + gap * 1.5;
   const bottom = hidden ? 0 : ($('#bottom').offsetHeight || 40) + gap;
   viewer.setSafeInsets({ left, right, top: hidden ? 0 : top, bottom });
 }
@@ -395,9 +453,11 @@ async function setMode(mode, { instant = false } = {}) {
   if (!model) { state.mode = mode; return; }
   const prev = state.mode;
   if (mode === prev && !instant) return;
+  closeDrawing();
   if (prev === 'ride' && mode !== 'ride') exitRide();
   state.mode = mode;
   app.dataset.mode = mode;
+  garageTouch?.cancelHold();
   for (const b of document.querySelectorAll('#modes button[data-mode]')) b.classList.toggle('on', b.dataset.mode === mode);
   tree.setExplodeMode(mode === 'explode');
   if (mode === 'garage') {
@@ -417,7 +477,10 @@ async function setMode(mode, { instant = false } = {}) {
       viewer.fitBox(box, { dir, padding: 1.08, instant });
     }
   } else if (mode === 'ride') {
-    await enterRide();
+    if (!SHOT) loading.show('Building the trail…', 'Terrain · trees · lighting');
+    const tok = ++rideToken;
+    try { await enterRide(tok); }
+    finally { if (tok === rideToken && state.mode === 'ride') loading.hide(); }
   }
   setTimeout(updateInsets, 0);
   syncUrl();
@@ -433,8 +496,7 @@ function rideMessage(title, text, detail) {
 }
 
 let rideToken = 0;       // bumped on every enter/exit: a ride start that was overtaken (G, bike switch, R again) bails out
-async function enterRide() {
-  const tok = ++rideToken;
+async function enterRide(tok) {
   const stale = () => tok !== rideToken || state.mode !== 'ride';
   // reset garage-only state
   select(null);
@@ -448,6 +510,9 @@ async function enterRide() {
   if (navigator.userActivation?.hasBeenActive ?? true) await Promise.race([unlockSound(), new Promise((r) => setTimeout(r, 1200))]);
   if (stale()) return;
   rideStatus = 'loading';
+  // Give the browser a paint before synchronous world generation, even on a cached re-entry.
+  if (!SHOT && !document.hidden) await nextPaint();
+  if (stale()) return;
   const mod = await loadOptional('./sim/ride.js');
   if (stale()) return;
   if (!mod?.RideMode) {
@@ -492,6 +557,7 @@ async function enterRide() {
 
 function exitRide() {
   rideToken++;
+  loading.hide();
   rideMessage(null);
   if (ride) { try { ride.exit(); } catch (e) { console.warn('[app] ride.exit failed', e); } }
   ride = null; rideActive = false;
@@ -504,7 +570,8 @@ function exitRide() {
     // make sure the bike is back where the studio expects it
     if (state._rootSave) { model.root.position.copy(state._rootSave.p); model.root.quaternion.copy(state._rootSave.q); }
     if (model.root.parent !== viewer.bikeHolder) viewer.bikeHolder.add(model.root);
-    model.pose({ steer: 0, frontTravel: 0, rearTravel: 0, frontBrake: 0, rearBrake: 0, clutch: 0, gear: 0 });
+    model.pose({ steer: 0, frontTravel: 0, rearTravel: 0, frontBrake: 0, rearBrake: 0, clutch: 0, gear: 0,
+      shiftPedal: 0, trip: undefined, running: undefined, daytimeLight: undefined });
   }
   viewer.garage.visible = true;
   try { sound?.setEnvironment?.('garage'); sound?.setSpatial?.(null); sound?.setListener?.(sound.prefListener); } catch {}
@@ -530,18 +597,38 @@ function renderBikeHeader() {
   if (list.length > 1) {
     list.forEach((c, i) => colors.append(h('button.swatch', {
       class: `swatch${i === state.colorIndex ? ' on' : ''}`, title: c.name || `Scheme ${i + 1}`,
+      'aria-label': c.name || `Scheme ${i + 1}`, 'aria-pressed': String(i === state.colorIndex),
       onclick: () => { if (i !== state.colorIndex) switchBike(state.bikeId, { colorIndex: i, keepCamera: true }); },
-    }, h('i', { style: { background: `conic-gradient(${c.primary || '#888'} 0 50%, ${c.secondary || c.primary || '#555'} 50% 75%, ${c.frame || c.accent || '#222'} 75%)` } }))));
+    }, h('i', { style: { background: `conic-gradient(${c.primary || '#888'} 0 50%, ${c.secondary || c.primary || '#555'} 50% 75%, ${c.frame || c.accent || '#222'} 75%)` } }),
+    c.reference && h('b', { 'aria-hidden': 'true' }, c.reference[0].toUpperCase()))));
   }
 }
 
 const nextPaint = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
 
-async function switchBike(id, { colorIndex = 0, keepCamera = false } = {}) {
+function switchBike(id, options, startupImports) {
+  const token = ++loadToken;
+  const job = installBike(token, id, options, startupImports);
+  // During boot a new selection can win before the first loading frame,
+  // or while its module is still in flight. Only the winning selection
+  // opens the workshop, without waiting for any older network requests.
+  const first = firstBikeLoad;
+  if (first) job.then(
+    () => { if (token === loadToken) first.resolve(); },
+    err => { if (token === loadToken) first.reject(err); },
+  );
+  return job;
+}
+
+async function installBike(token, id, { colorIndex, keepCamera = false } = {}, startupImports) {
+  closeDrawing();
   const entry = bikeById(id) || BIKES[0];
   id = entry.id;
-  const token = ++loadToken;
+  // The configurator adopts the paint that was actually built. Load it with
+  // the rest of the saved build when returning via the picker or a shortcut.
+  colorIndex ??= SHOT ? 0 : loadLast(id)?.paint ?? 0;
   const prevMode = state.mode;
+  garageTouch?.cancelHold();
   if (prevMode === 'ride') exitRide();
   const s = specsFor(id);
   // clamp the colour scheme to the ones this bike has (URL color=99 / switching to a bike with fewer schemes)
@@ -553,26 +640,30 @@ async function switchBike(id, { colorIndex = 0, keepCamera = false } = {}) {
 
   // build
   const warnings = [];
-  const origWarn = console.warn;
-  console.warn = (...a) => { warnings.push(a.map((x) => (x instanceof Error ? x.message : String(x))).join(' ')); origWarn.apply(console, a); };
   let m = null;
   const t0 = performance.now();
   try {
-    const mod = await entry.load();
+    const bikeModule = startupImports?.bikeModule ?? entry.load();
+    if (startupImports) startupImports.panelModule = observeImport(loadConfiguratorPanel());
+    const mod = await bikeModule;
+    if (token !== loadToken) return;
     const def = mod.default || mod;
     if (typeof def.build !== 'function') throw new Error(`module for ${id} has no build()`);
-    m = def.build({ THREE, specs: s, colorIndex });
+    // A module download must not capture another bike's build warnings.
+    const origWarn = console.warn;
+    try {
+      console.warn = (...a) => { warnings.push(a.map((x) => (x instanceof Error ? x.message : String(x))).join(' ')); origWarn.apply(console, a); };
+      m = def.build({ THREE, specs: s, colorIndex });
+    } finally { console.warn = origWarn; }
     if (m && typeof m.then === 'function') m = await m;
     if (!m || !m.root || !Array.isArray(m.parts)) throw new Error('build() did not return a BikeModel');
     if (!m._finalized) m.finalize();
   } catch (e) {
-    console.warn = origWarn;
+    if (token !== loadToken) return;
     console.error(`[app] building ${id} failed`, e);
     warnings.push(`build failed: ${e.message}`);
     toasts.show(`${entry.name} failed to build — showing a placeholder instead.`, { kind: 'error', title: 'Bike module error', detail: String(e?.stack || e).split('\n').slice(0, 5).join('\n'), timeout: 12000 });
     try { m = buildPlaceholder({ id, name: `${entry.name} (placeholder)`, specs: s }); } catch (e2) { console.error(e2); }
-  } finally {
-    console.warn = origWarn;
   }
   const buildMs = performance.now() - t0;
   if (token !== loadToken) { m?.dispose?.(); return; }
@@ -589,7 +680,7 @@ async function switchBike(id, { colorIndex = 0, keepCamera = false } = {}) {
   poseErrorShown = false;
   state.bikeId = id;
   state.colorIndex = colorIndex;
-  buildWarnings = warnings.concat(validateModel(m));
+  buildWarnings = warnings.concat(validateModel(m, s));
   viewer.setBike(m);
   styler.setModel(m);
   explode.setModel(m);
@@ -600,8 +691,8 @@ async function switchBike(id, { colorIndex = 0, keepCamera = false } = {}) {
   inspector.clear();
   specSheet.render(s, entry.name);
   if (hub) { try { hub.setBike(id, s); hub.setEngineParams(m.engineParams); } catch (e) { console.warn(e); } }
-  engine.setEngineParams(m.engineParams);
   engine.setBike(s);
+  engine.setEngineParams(m.engineParams);
   renderBikeHeader();
   // keep part isolation only if the ids exist on this bike
   state.isoParts = new Set([...state.isoParts].filter((pid) => m.partById.has(pid)));
@@ -622,7 +713,7 @@ async function switchBike(id, { colorIndex = 0, keepCamera = false } = {}) {
   syncUrl();
 }
 
-function validateModel(m) {
+function validateModel(m, s) {
   const w = [];
   if (!m) return ['no model'];
   const noDesc = m.parts.filter((p) => !p.info?.desc).length;
@@ -632,7 +723,7 @@ function validateModel(m) {
   const still = m.parts.filter((p) => p.group !== 'frame' && !(p.explode && Math.hypot(...p.explode) > 1e-4) && p.parentObject === m.root).length;
   if (still > 3) w.push(`${still} root-level non-frame parts have no explode vector`);
   for (const k of ['crank', 'piston', 'conrod']) if (!m.rig?.[k]) w.push(`rig.${k} missing (engine animation limited)`);
-  if (!m.rig?.cams?.length) w.push('rig.cams empty');
+  if (s?.engine?.cycle !== 2 && !m.rig?.cams?.length) w.push('rig.cams empty');
   return w;
 }
 
@@ -692,10 +783,10 @@ function updateCfgButton() {
   cfgBtn.classList.toggle('on', !!cfg?.panel?.isOpen);
   cfgBtn.classList.toggle('mod', !!cfg?.config && !isStock(cfg.config));
 }
-async function startConfigurator() {
+async function startConfigurator(panelModule) {
   try {
     cfg = await initConfigurator(cfgApp, {
-      mount: app, button: false, dock: 'left', url: !SHOT, persist: !SHOT,
+      mount: app, button: false, dock: 'left', url: !SHOT, persist: !SHOT, panelModule,
       onToggle: () => { updateCfgButton(); updateInsets(); syncUrl(); },
     });
     cfg.on('change', () => { updateCfgButton(); if (appReady) syncUrl(); });
@@ -706,6 +797,9 @@ async function startConfigurator() {
     cfgBtn.disabled = true; cfgBtn.title = `Configurator unavailable: ${e.message}`;
   }
 }
+
+// compact portrait quick engine strip (Start / Stop + hold Rev)
+garageTouch = new GarageTouch({ engine, app, state, shot: SHOT, onLayout: () => updateInsets() });
 
 // ───────────────────────────── report / URL ─────────────────────────────
 let appReady = false;
@@ -750,6 +844,13 @@ function syncUrl() {
   urlTimer = setTimeout(() => {
     const q = new URLSearchParams();
     q.set('bike', state.bikeId);
+    if (Q.has('quality')) q.set('quality', Q.get('quality'));
+    if (Q.get('preload') === '0') q.set('preload', '0');
+    // The lazy ride module reads these at entry, after the garage may have
+    // rewritten the URL for a view change, paint selection or inspection.
+    for (const key of ['game', 'cam', 'assist', 'menu', 'tod', 'internals']) {
+      if (Q.has(key)) q.set(key, Q.get(key));
+    }
     if (state.mode !== 'garage') q.set('mode', state.mode);
     if (state.view && state.view !== 'iso') q.set('view', state.view);
     if (state.mode === 'explode') q.set('explode', String(+state.explodeAmount.toFixed(2)));
@@ -768,9 +869,10 @@ function syncUrl() {
 // ───────────────────────────── frame loop ─────────────────────────────
 const _tmp = new THREE.Vector3();
 let frozen = false;
-let lastCrank = 0;
+let lastCrank = 0, lastShiftPedal = 0;
 let poseErrorShown = false;
 viewer.onFrame((dt) => {
+  garageTouch?.sync();
   if (!model || frozen) return;
   if (rideActive && ride) {
     try { ride.update(dt); } catch (e) {
@@ -787,9 +889,11 @@ viewer.onFrame((dt) => {
     if (!poseErrorShown) { poseErrorShown = true; console.error('[app] model.pose() threw (bike onPose bug?)', e); toasts.show(String(e?.message || e), { kind: 'error', title: 'Bike animation error', timeout: 8000 }); }
   }
   // keep rendering while anything in the engine moves (sim rpm decays asymptotically → thresholds)
-  if (Math.abs(st.rpm) > 1 || st.kick > 0.001 || Math.abs(st.crankAngle - lastCrank) > 1e-4 || st.throttle > 0.001 || st.speed > 0.01) {
+  if (Math.abs(st.rpm) > 1 || st.kick > 0.001 || Math.abs(st.crankAngle - lastCrank) > 1e-4 ||
+      st.throttle > 0.001 || st.speed > 0.01 || st.shiftPedal !== lastShiftPedal) {
     viewer.requestShadowUpdate();
     lastCrank = st.crankAngle;
+    lastShiftPedal = st.shiftPedal;
   }
   // callouts
   const items = [];
@@ -846,12 +950,14 @@ function screenRectOf(box) {
 // ───────────────────────────── keyboard ─────────────────────────────
 const VIEW_CYCLE = ['iso', 'side', 'front', 'left', 'rear', 'top', 'engine', 'cockpit'];
 window.addEventListener('keydown', (e) => {
+  if (drawingDialog?.open || (e.target.closest?.('#specs') && ['Enter', ' ', 'Tab'].includes(e.key))) return;
   const tag = (e.target.tagName || '').toLowerCase();
   if ((tag === 'input' && e.target.type !== 'range') || tag === 'textarea') return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key;
-  // ride mode owns the keyboard except: G / Esc (back to garage), M (mute), B (bike picker), 1–5 (switch bike)
-  if (state.mode === 'ride' && rideActive && !['g', 'm', 'b', 'G', 'M', 'B', 'Escape'].includes(k) && !/^[1-5]$/.test(k)) return;
+  const bikeIndex = bikeIndexForEvent(e, BIKES.length);
+  // ride mode owns the keyboard except: G / Esc (back to garage), M (mute), B (bike picker), number keys (switch bike)
+  if (state.mode === 'ride' && rideActive && !['g', 'm', 'b', 'G', 'M', 'B', 'Escape'].includes(k) && bikeIndex < 0) return;
   if (k === '?' || (k === '/' && e.shiftKey)) { help.toggle(); e.preventDefault(); return; }
   if (k === 'Escape') {
     if (help.isOpen) return help.close();
@@ -860,8 +966,13 @@ window.addEventListener('keydown', (e) => {
     if (state.selected) select(null); else clearIsolation();
     return;
   }
-  if (state.mode === 'ride' && !['g', 'm', 'b', 'e', 'G', 'M', 'B', 'E'].includes(k) && !/^[1-5]$/.test(k)) return;
-  if (/^[1-5]$/.test(k)) { const b = BIKES[+k - 1]; if (b && b.id !== state.bikeId) switchBike(b.id); return; }
+  if (state.mode === 'ride' && !['g', 'm', 'b', 'e', 'G', 'M', 'B', 'E'].includes(k) && bikeIndex < 0) return;
+  if (bikeIndex >= 0) {
+    if (picker.isOpen) picker.close();
+    const bike = BIKES[bikeIndex];
+    if (!e.repeat && bike.id !== state.bikeId) switchBike(bike.id);
+    return;
+  }
   switch (k.toLowerCase()) {
     case ' ': if (!e.repeat) engine.setSpace(true); e.preventDefault(); break;
     case 'g': setMode('garage'); break;
@@ -925,13 +1036,39 @@ document.addEventListener('input', (e) => { if (e.target.type === 'range') paint
 setInterval(() => { for (const r of document.querySelectorAll('input[type=range]')) paintRange(r); }, 250);
 
 // ───────────────────────────── boot ─────────────────────────────
+// The road layout and textures are independent of the selected bike. Prepare
+// them once while the rider inspects the garage. No GPU work or audio starts.
+function warmTrail() {
+  if (SHOT || document.hidden || state.mode === 'ride' || Q.get('preload') === '0') return;
+  const connection = navigator.connection;
+  if (connection?.saveData || /2g/.test(connection?.effectiveType || '') ||
+      navigator.deviceMemory <= 2 || navigator.hardwareConcurrency < 4) return;
+  prepareRide(7, viewer.quality === 'low' ? 'low' : 'high');
+  void loadOptional('./sim/ride.js');
+}
+window.addEventListener('pagehide', releasePreparation);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releasePreparation(); });
+
+// Attach the rejection handler immediately. The startup consumer still gets the original failure.
+function observeImport(promise) {
+  void promise.catch(() => {});
+  return promise;
+}
+
 async function boot() {
   viewer.start();
   updateInsets();
-  const [specMod, simMod, soundMod, physMod, exMod] = await Promise.all([
+  warmTrail();
+  const bootModules = Promise.all([
     loadOptional('./data/specs.js'), loadOptional('./sim/engine-sim.js'), loadOptional('./audio/engine-sound.js'),
     loadOptional('./audio/physical/index.js'), loadOptional('./audio/exhausts.js'),
   ]);
+  const urlCfg = Q.has('cfg') ? decodeConfig(Q.get('cfg')) : null;
+  const id = bikeById(P.bike) ? P.bike : urlCfg && bikeById(urlCfg.bike) ? urlCfg.bike : BIKES[0].id;
+  const connection = navigator.connection;
+  const startupImports = !SHOT && !connection?.saveData && !/2g/.test(connection?.effectiveType || '') ? {} : null;
+  if (startupImports) startupImports.bikeModule = observeImport(bikeById(id).load());
+  const [specMod, simMod, soundMod, physMod, exMod] = await bootModules;
   SPECS_MOD = specMod;
   if (simMod?.EngineSim) engine.setSimClass(simMod.EngineSim);
   const Physical = physMod?.PhysicalEngineSound || null, Legacy = soundMod?.EngineSound || null;
@@ -947,9 +1084,7 @@ async function boot() {
 
   // a ?cfg= build link names its bike + colour scheme (used when the URL has no bike / color of its own);
   // without one, the bike's last build (localStorage) gives the colour scheme, so the bike is built once
-  const urlCfg = Q.has('cfg') ? decodeConfig(Q.get('cfg')) : null;
   if (Q.has('cfg') && !urlCfg) toasts.show('The build code in this link is not valid — showing the stock bike.', { kind: 'warn' });
-  const id = bikeById(P.bike) ? P.bike : urlCfg && bikeById(urlCfg.bike) ? urlCfg.bike : BIKES[0].id;
   const lastCfg = !SHOT && !urlCfg ? loadLast(id) : null;
   const startColor = P.color != null ? P.color : urlCfg?.bike === id ? urlCfg.paint : lastCfg?.paint || 0;
   if (P.bike && !bikeById(P.bike)) toasts.show(`Unknown bike "${P.bike}" — loading ${BIKES[0].name}.`, { kind: 'warn' });
@@ -968,9 +1103,14 @@ async function boot() {
   setMuted(state.muted);
   setLabels(true);
 
-  await switchBike(id, { colorIndex: Math.max(0, startColor || 0) });
+  try {
+    await new Promise((resolve, reject) => {
+      firstBikeLoad = { resolve, reject };
+      switchBike(id, { colorIndex: Math.max(0, startColor || 0) }, startupImports);
+    });
+  } finally { firstBikeLoad = null; }
   if (!model) return;
-  await startConfigurator();
+  await startConfigurator(startupImports?.panelModule);
 
   // apply URL state
   const mode = P.mode || (P.explode != null && P.explode > 0 ? 'explode' : 'garage');

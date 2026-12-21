@@ -117,7 +117,8 @@ export class SoundPanel {
     const hub = this.hub;
     if (!this.el || !hub) return;
     const opts = hub.exhaustOptions();
-    const groups = [['Stock', opts.filter((o) => o.kind === 'stock')], ['Aftermarket', opts.filter((o) => o.kind !== 'stock' && !o.virtual)], ['Virtual (sound-sim archetypes, not real parts)', opts.filter((o) => o.virtual)]];
+    const stock = (o) => o.kind === 'stock' || o.kind === 'stock-variant';
+    const groups = [['Stock', opts.filter(stock)], ['Aftermarket', opts.filter((o) => !stock(o) && !o.virtual)], ['Virtual (sound-sim archetypes, not real parts)', opts.filter((o) => o.virtual)]];
     this.exSel.replaceChildren(...groups.filter(([, l]) => l.length).map(([g, l]) => h('optgroup', { label: g }, l.map((o) => h('option', { value: o.id, title: o.sound || '' }, `${short(o)}${o.virtual && !/virtual/i.test(short(o)) ? ' (virtual)' : ''}${o.status && /discontinued|historic/i.test(o.status) ? ' †' : ''}`)))));
     this.inSel.replaceChildren(...hub.intakeOptions().map((o) => h('option', { value: o.id, title: o.sound || '' }, o.name || o.id)));
     this._sync();
@@ -145,6 +146,7 @@ export class SoundPanel {
     this.chip.title = fb ? `Physical model unavailable: ${hub.fallbackReason}` : kind === 'none' ? 'Audio starts with your first click / key' : '';
     this.note.textContent = kind === 'legacy' ? 'Classic synth ignores exhaust / intake' : kind === 'none' && !this.shot ? 'audio starts on first click' : '';
     this.lab.href = `tools/engine-lab.html?bike=${encodeURIComponent(hub.bikeId || '')}&exhaust=${encodeURIComponent(ex)}${ab.B && ab.B !== ex ? `&b=${encodeURIComponent(ab.A === ex ? ab.B : ab.A)}` : ''}`;
+    if (hub.bikeId === 'sx125') this.lab.href += '&variant=e5';
   }
 
   /** call every frame (cheap: redraws the live view at ≤ 20 Hz while visible) */

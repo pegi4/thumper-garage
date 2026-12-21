@@ -38,8 +38,28 @@
   },
   {
    "match": "(bolts?|screws?|nuts?|washers?|studs?|cotter_pins?|e_rings?)(_|$)",
-   "errorMm": 0.05,
-   "why": "catalogue hardware (hex heads, washer faces, chamfers): ~180 k triangles over the bike; 0.05 mm keeps the head shapes"
+   "errorMm": 0.08,
+   "why": "catalogue hardware (hex heads, washer faces, chamfers): ~215 k triangles over the M3 bike at 0.05 mm; 0.08 mm (a fourteenth of a pixel at the 1.1 mm/px garage scale) keeps the head shapes and brings the garage view under the 600 k budget (M3 assemble 2026-12-18)"
+  },
+  {
+   "match": "^(harness_[a-z0-9_]+|[a-z_]+_cable(_pull|_return)?|[a-z_]+_hose(_[lr]|_rear)?|ht_cord_[lr]|breather_tube)$",
+   "errorMm": 0.3,
+   "why": "M3 cables / hoses / harness (swept tubes, 5-15 mm OD): 0.3 mm on the round section is invisible at garage distance; the cable checks read the raw file"
+  },
+  {
+   "match": "^(fuel_tank_420a|fuel_tank_tape_420a|fuel_tank_molding|fuel_tank_front_cover|frame_cover_[lr]_445a|frame_cover_no_[12]_shield_r|seat|seat_base|seat_cushion|front_fender_451a|headlamp_cover_451a|headlamp_cover_tape_451a|rear_fender_[a-z0-9_]+)$",
+   "errorMm": 0.12,
+   "why": "M3 bodywork panels (B-spline skins exported at the 0.2 mm chord): 0.12 mm keeps the crease lines"
+  },
+  {
+   "match": "^(tail_lamp|headlamp_housing|headlamp_assy|turn_lamp_(front|rear)_[lr]|turn_lens_(front|rear)_[lr]|speedometer|ignition_coil|horn|battery|regulator_rectifier|cdi_unit|starter_relay)$",
+   "errorMm": 0.08,
+   "why": "M3 electrical housings / lamps: 0.08 mm on revolved / filleted shells"
+  },
+  {
+   "match": ".",
+   "errorMm": 0.1,
+   "why": "every other mesh (M1/M2/M3 parts no rule above names; first match wins, so the specific rules keep their tighter bounds): the 0.2 mm absolute export chord leaves flat / gently curved faces over-tessellated; 0.1 mm absolute (borders locked) is a tenth of a pixel at garage distance. Added with M3 (complete bike, 2026-12-18) when the garage view reached 725 k triangles"
   }
  ]
 }

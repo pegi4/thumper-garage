@@ -7,6 +7,9 @@
 //             · spin=<rad> (front wheel rotation, tests the rig) · crank=<deg> (engine crank angle, 0 = firing
 //             TDC: poses crank / piston / conrod / cams / valves + extras.kin spinners and rockers) · list=0
 //             (hide the part list). window.__pose(deg) re-poses the crank after load.
+//             · bike=dr650se: build the whole bike through its bike module instead of a bare GLB (oem=1 the OEM
+//             build incl. colour schemes, scheme=<catalogue scheme id>; oem=0 the hand-built model), so both can
+//             be shot from the same camera · cam=x,y,z&target=x,y,z: fixed camera (metres, app frame) · fov=<deg>.
 // Sets window.__ready = true after the first frame and window.__report = { parts, triangles, drawCalls, ... }.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -43,17 +46,27 @@ async function main() {
   sun.position.set(2, 4, 3);
   scene.add(sun, new THREE.HemisphereLight(0xdde6ff, 0x3a3328, 0.5));
 
-  const bike = modelName.split('_')[0];
-  const catalog = CATALOG_BIKES.includes(bike) ? await loadCatalog(bike).catch((e) => { errors.push(`catalogue: ${e.message}`); return null; }) : null;
-  const model = new BikeModel({ id: modelName, name: modelName });
-  const loader = new GLBPartLoader();
+  const bikeId = q.get('bike');
+  const bike = bikeId || modelName.split('_')[0];
+  let model, res, loadMs;
   const t0 = performance.now();
-  const res = await loader.loadInto(model, `/models/${modelName}.glb`, { catalog });
-  const loadMs = performance.now() - t0;
-  const warn = console.warn;
-  console.warn = () => {};                       // finalize() warns about rig slots a part GLB does not have
-  model.finalize();
-  console.warn = warn;
+  if (bikeId) {                                  // whole bike through its module (hand-built or OEM build)
+    const mod = (await import(`../src/bikes/${bikeId}.js`)).default;
+    model = await mod.build({});
+    loadMs = performance.now() - t0;
+    const L = model.userData?.load || {};
+    res = { rig: L.rig, instanced: {}, triangles: L.triangles, warnings: L.warnings, kin: undefined, engineParams: undefined };
+  } else {
+    const catalog = CATALOG_BIKES.includes(bike) ? await loadCatalog(bike).catch((e) => { errors.push(`catalogue: ${e.message}`); return null; }) : null;
+    model = new BikeModel({ id: modelName, name: modelName });
+    const loader = new GLBPartLoader();
+    res = await loader.loadInto(model, `/models/${modelName}.glb`, { catalog });
+    loadMs = performance.now() - t0;
+    const warn = console.warn;
+    console.warn = () => {};                     // finalize() warns about rig slots a part GLB does not have
+    model.finalize();
+    console.warn = warn;
+  }
   if (q.get('spin')) model.pose({ frontWheelAngle: parseFloat(q.get('spin')) });
   if (q.get('crank')) model.pose({ crankAngle: THREE.MathUtils.degToRad(parseFloat(q.get('crank'))) });
   window.__pose = (deg) => { model.pose({ crankAngle: THREE.MathUtils.degToRad(deg) }); model.root.updateMatrixWorld(true); };
@@ -78,10 +91,15 @@ async function main() {
   const centre = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3()).length();
   const dir = new THREE.Vector3(...(q.get('view') || '0.55,0.32,-1').split(',').map(Number)).normalize();
-  const camera = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 0.01, 50);
-  const dist = (size / 2) / Math.tan(THREE.MathUtils.degToRad(15)) * 0.92;
+  const camera = new THREE.PerspectiveCamera(parseFloat(q.get('fov') || '30'), innerWidth / innerHeight, 0.01, 50);
+  const dist = (size / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.92;
   camera.position.copy(centre).addScaledVector(dir, dist);
   camera.lookAt(centre);
+  if (q.get('cam')) {                            // fixed camera: identical framing for different models
+    const tgt = new THREE.Vector3(...(q.get('target') || '0.7,0.55,0').split(',').map(Number));
+    camera.position.set(...q.get('cam').split(',').map(Number));
+    camera.lookAt(tgt);
+  }
   // shift the target left so the part list does not cover the model
   camera.setViewOffset(innerWidth, innerHeight, 150, 0, innerWidth, innerHeight);
 
@@ -90,7 +108,8 @@ async function main() {
 
   // HUD + part list
   const hud = document.getElementById('hud');
-  hud.innerHTML = `<b>${modelName}</b> · explode ${explode} · ${model.parts.length} parts · ${info.triangles.toLocaleString()} tris · ${info.calls} draw calls · load ${loadMs.toFixed(0)} ms`;
+  const title = bikeId ? `${bikeId} ${model.userData?.oem ? `OEM build${model.userData.schemes ? ` · ${model.userData.schemes.current}` : ''}` : 'hand-built'}` : modelName;
+  hud.innerHTML = `<b>${title}</b> · explode ${explode} · ${model.parts.length} parts · ${info.triangles.toLocaleString()} tris · ${info.calls} draw calls · load ${loadMs.toFixed(0)} ms`;
   const list = document.getElementById('parts');
   if (q.get('list') === '0') list.remove();
   else {
@@ -114,7 +133,8 @@ async function main() {
     }
   }
   window.__report = {
-    model: modelName, explode, parts: model.parts.length, triangles: info.triangles, drawCalls: info.calls,
+    model: bikeId ? `${bikeId}:${model.userData?.oem ? 'oem' : 'hand'}` : modelName, explode, scheme: model.userData?.schemes?.current,
+    variants: model.userData?.load?.variants, cables: model.userData?.cables, parts: model.parts.length, triangles: info.triangles, drawCalls: info.calls,
     loadMs: Math.round(loadMs), rig: res.rig, instanced: Object.fromEntries(Object.entries(res.instanced).map(([k, v]) => [k, v.length])),
     glbTriangles: res.triangles, warnings: res.warnings, errors, kin: res.kin, engineParams: res.engineParams,
     crank: q.get('crank') ? parseFloat(q.get('crank')) : undefined,

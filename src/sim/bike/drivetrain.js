@@ -6,6 +6,7 @@
 // in Easy) and the engine coupling that feeds EngineSim — i.e. the crank speed the
 // physical engine sound is synthesised from. Installed as a mixin on BikePhysics.
 // ─────────────────────────────────────────────────────────────────────────────
+import { autoDrive, autoGear } from '../auto-drive.js';
 import * as THREE from 'three';
 import { clamp, smoothstep } from '../noise.js';
 
@@ -33,6 +34,13 @@ class Drivetrain {
 
   setGear(g) {
     g = clamp(Math.round(g), 0, this.tr.gears);
+    if (this.tr.auto2) {
+      if (!!g === !!this.gear) return false;
+      this.gear = g ? autoGear(1, this.forwardSpeed * 3.6) : 0;
+      this.engagement = this.clutchSlipRpm = this.slipRpm = this.loadTorque = 0;
+      this.locked = false;
+      return true;
+    }
     if (g === this.gear) return false;
     const prev = this.gear;
     // over-rev protection (arcade): refuse a downshift that would blow past the limiter
@@ -86,6 +94,7 @@ class Drivetrain {
     const omega0 = w.omega;
     let omega;
     const Nt = this._tyreLoad(w);
+    let resistanceInertia = I;
     if (w.contact && w.N > 1) {
       const Fpk = w.mu * Nt;
       const vden = Math.max(Math.abs(v), 2.5);
@@ -93,18 +102,39 @@ class Drivetrain {
       const a = (2 * Fpk) / (kp * vden); // initial slope of the curve
       const r = w.r;
       omega = (I * omega0 + dt * (T + r * a * v)) / (I + dt * r * r * a);
-      const k1 = (omega * r - v) / vden;
-      if (Math.abs(k1) > kp) {
+      // Light APN wheels: brake and rolling torques must see the same implicit
+      // tyre reaction as drive torque. Applying them to I alone multiplies
+      // braking as speed falls and pitches the bike over on a full stop.
+      if (this.c.implicitBrakes) resistanceInertia += dt * r * r * a;
+      const braked = this.c.implicitBrakes
+        ? Math.sign(omega) * Math.max(0, Math.abs(omega) - dt * Tf / resistanceInertia)
+        : omega;
+      const k1 = (braked * r - v) / vden;
+      // At sustained high drive torque the linear tangent overstates the
+      // tyre reaction seen by the wheel relative to Fx on the chassis.
+      // Solve tyreCurve's rising quadratic branch exactly for the Fazer and F 900 XR.
+      // |k1| = |k| - b*k². Use the smaller root, stable near zero.
+      let saturated = Math.abs(k1) > kp;
+      if (this.c.quadraticTyre) {
+        const b = (1 - I / resistanceInertia) / (2 * kp);
+        saturated = Math.abs(k1) > kp * (1 - b * kp);
+        if (!saturated) {
+          const k = 2 * k1 / (1 + Math.sqrt(Math.max(0, 1 - 4 * b * Math.abs(k1))));
+          omega += (k - k1) * vden / r;
+        }
+      }
+      if (saturated) {
         // saturated: explicit with the sliding force at the current slip
         const k0 = (omega0 * r - v) / vden;
         const F = Fpk * tyreCurve(Math.abs(k0) > kp ? k0 : Math.sign(k1) * kp * 1.0001, kp, w.slide);
         omega = omega0 + (dt * (T - r * F)) / I;
+        resistanceInertia = I;
       }
     } else {
       omega = omega0 + (dt * T) / I;
     }
     // brakes / rolling resistance (friction: can hold the wheel at zero)
-    const dw = (dt * Tf) / I;
+    const dw = (dt * Tf) / resistanceInertia;
     w.locked = false;
     if (Math.abs(omega) <= dw) { omega = 0; w.locked = Tf > 30; }
     else omega -= Math.sign(omega) * dw;
@@ -127,7 +157,11 @@ class Drivetrain {
     if (this._blipT > 0) this._blipT = Math.max(0, this._blipT - dt);
     if (this._syncT > 0 && this._shiftT <= 0) this._syncT = Math.max(0, this._syncT - dt);
     // arcade: twist the throttle in neutral at a standstill → it clicks into 1st
-    if (P.autoFirst && this.gear === 0 && eng.running && inp.throttle > 0.25 && this.speed < 2.5 && this.config.autoClutch && !this.reversing) this.setGear(1);
+    // Countdown may hold both brakes while the rider revs in neutral.
+    const hold = this.tr.auto2 && (inp.clutch >= 0.99 ||
+      (!this.gear && inp.frontBrake >= 0.99 && inp.rearBrake >= 0.99 && inp.throttle <= 0.25));
+    if (this.tr.auto2 && !hold && !this.reversing && eng.running && inp.throttle > 0.02 && !this.gear) this.setGear(1);
+    if (!this.tr.auto2 && P.autoFirst && this.gear === 0 && eng.running && inp.throttle > 0.25 && this.speed < 2.5 && this.config.autoClutch && !this.reversing) this.setGear(1);
     const Gr = this.G;
     const eff = this.tr.efficiency;
 
@@ -135,7 +169,7 @@ class Drivetrain {
     const lever = clamp(inp.clutch, 0, 1);
     let e = 1 - smoothstep(0.22, 0.82, lever);
     const idle = eng.idleRpm;
-    if (this.config.autoClutch && Gr > 0) {
+    if (!this.tr.auto2 && this.config.autoClutch && Gr > 0) {
       if (this._acEngaged && (eng.rpm < idle + 80 || !eng.running)) this._acEngaged = false;
       let ea = this._acEngaged ? 1 : smoothstep(idle + 300, idle + 2600, eng.rpm) * (eng.running ? 1 : 0);
       // rolling in gear: engage from the wheel side too (engine braking, no free-wheeling)
@@ -157,7 +191,7 @@ class Drivetrain {
     if (wheelieA && rear.contact && !front.contact) thr *= 1 - smoothstep(bal - 0.3 * P.wheelieHold, bal - 0.02, this.wheelieAngle);
     if (rear.contact && rear.kappa > P.tcSlip) thr *= Math.max(0.1, 1 - (rear.kappa - P.tcSlip) * 3);
     // dogs + clutch bite hard after a shift: the revs drop onto the new ratio within ~100 ms of the press
-    const Tcap = e * 1.7 * eng.p.peakTorque * (this._syncT > 0 ? 4.5 : 1);
+    const Tcap = e * 1.7 * eng.p.peakTorque * (this._syncT > 0 ? this.tr.syncBoost : 1);
 
     const vR = this._contactSpeed(rear, fh, l);
     const vF = this._contactSpeed(front, fh, l);
@@ -174,11 +208,23 @@ class Drivetrain {
     let TbF = fb * c.frontBrakeMax;
     // cornering ABS: never more brake torque than the (lean-reduced) tyre grip can take
     if (P.abs && front.contact) TbF = Math.min(TbF, 0.97 * front.mu * front.N * front.r + 20);
+    // Factory front ABS also works in Sim, without linked braking or pitch assistance.
+    else if (c.frontAbs && front.contact) TbF = Math.min(TbF, 0.97 * front.mu * front.N * front.r);
     let TbR = rb * c.rearBrakeMax;
     // linked + ABS (Easy): the rear is held just under lock too (skids only from the pedal alone)
     if (P.linked && P.abs && rear.contact && inp.rearBrake < 0.5) TbR = Math.min(TbR, 0.95 * rear.mu * rear.N * rear.r + 10);
-    const TfR = TbR + (rear.contact ? rear.crr * rear.N * rear.r : 2);
-    const TfF = TbF + (front.contact ? front.crr * front.N * front.r : 2);
+    // Factory rear channel also covers pedal-only stops, independently of ride assists.
+    if (c.rearAbs && rear.contact) TbR = Math.min(TbR, 0.95 * rear.mu * this._tyreLoad(rear) * rear.r);
+    let TfR = TbR + (rear.contact ? rear.crr * rear.N * rear.r : 2);
+    let TfF = TbF + (front.contact ? front.crr * front.N * front.r : 2);
+
+    // The quadratic solve reaches peak grip at the actual tyre force.
+    // On mud, rolling resistance alone consumes nearly 30% of that budget.
+    // Leave room for it before the ABS channels reach sliding friction.
+    if (c.quadraticTyre) {
+      if (c.frontAbs && front.contact) TfF = Math.min(TfF, 0.97 * front.mu * this._tyreLoad(front) * front.r);
+      if (c.rearAbs && rear.contact) TfR = Math.min(TfR, 0.95 * rear.mu * this._tyreLoad(rear) * rear.r);
+    }
 
     // front wheel: free
     this._wheel(front, vF, 0, front.inertia, TfF, dt);
@@ -187,7 +233,10 @@ class Drivetrain {
     // still follows the wheel exactly, so overrun rpm, decel pops and the sound are unchanged
     const ebShare = P.engineBrakeShare ?? 1;
     const wE0 = eng.omega;
-    if (Gr <= 0 || e < 0.005 || Tcap < 0.5) {
+    if (this.tr.auto2) {
+      const axle = autoDrive(this, eng, dt, thr, rear.omega, rear.r, rear.inertia, eff, hold || this.reversing);
+      this._wheel(rear, vR, axle, rear.inertia, TfR, dt);
+    } else if (Gr <= 0 || e < 0.005 || Tcap < 0.5) {
       this.locked = false;
       eng.step(dt, { throttle: thr, loadTorque: 0 });
       this._wheel(rear, vR, 0, rear.inertia, TfR, dt);
@@ -229,7 +278,7 @@ class Drivetrain {
       }
     }
     this._dOmegaE = (eng.omega - wE0) / dt;
-    this.clutchSlipRpm = Gr > 0 ? Math.abs(eng.omega - Gr * rear.omega) * 30 / Math.PI : 0;
+    this.clutchSlipRpm = this.tr.auto2 ? Math.abs(this.slipRpm) : Gr > 0 ? Math.abs(eng.omega - Gr * rear.omega) * 30 / Math.PI : 0;
     this.limiter = eng.limiter;
 
     // skid detection for sound/effects

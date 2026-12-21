@@ -9,6 +9,7 @@
 import { GAME_MODES, MODE_ORDER, fmtTime } from './game.js';
 import { BIKES } from '../bikes/registry.js';
 import { isTextTarget } from './input.js';
+import { bikeIndexForEvent, bikeShortcutLabel } from '../ui/bike-keys.js';
 
 const CSS = `
 .thg-menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:auto;z-index:15;
@@ -240,7 +241,8 @@ export class RideMenu {
     const pad = this.o.device?.() === 'pad';
     if (!pause) {
       const go = el('div', 'go', c);
-      go.innerHTML = pad ? '<span><kbd>RT</kbd> ride now</span><span class="dot">·</span><span><kbd>D-pad</kbd><kbd>A</kbd> pick a mode</span>' : '<span><kbd>W</kbd><kbd>↑</kbd> ride now</span><span class="dot">·</span><span><kbd>Tab</kbd> pick a mode</span>';
+      if (this.o.device?.() === 'touch') go.textContent = 'Hold Gas and slide ↑ forward or ↓ back · Shift with − and +';
+      else go.innerHTML = pad ? '<span><kbd>RT</kbd> ride now</span><span class="dot">·</span><span><kbd>D-pad</kbd><kbd>A</kbd> pick a mode</span>' : '<span><kbd>W</kbd><kbd>↑</kbd> ride now</span><span class="dot">·</span><span><kbd>Tab</kbd> pick a mode</span>';
     } else el('div', 'sub', c, `${GAME_MODES[current]?.name || 'Free Ride'} · the world is paused, the engine idles`);
     const list = el('div', 'list', c);
     let sel = 0;
@@ -264,10 +266,11 @@ export class RideMenu {
     this._item(row, { icon: '⚙', name: 'Settings', onClick: () => this.showSettings(() => this.showMain({ pause, current, last })), cls: 'small' });
     this._item(row, { icon: '⌂', name: 'Garage', onClick: () => this.o.onGarage(), cls: 'small' });
     const f = el('div', 'foot', c);
+    const keyHint = bikeShortcutLabel(BIKES.length).replace(/\d/g, '<kbd>$&</kbd>');
     f.innerHTML = pause
       ? (pad ? '<span><kbd>D-pad</kbd> choose</span><span><kbd>A</kbd> select</span><span><kbd>B</kbd> / <kbd>Start</kbd> resume</span>'
         : '<span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>←</kbd><kbd>→</kbd> bike</span><span><kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> resume</span>')
-      : '<span><kbd>1</kbd>–<kbd>5</kbd> switch bike</span><span><kbd>Esc</kbd> pause any time</span><span><kbd>F1</kbd> controls</span>';
+      : `${keyHint ? `<span>${keyHint} switch bike</span>` : ''}<span><kbd>Esc</kbd> pause any time</span><span><kbd>F1</kbd> controls</span>`;
     this._select(sel, false);
   }
 
@@ -287,7 +290,10 @@ export class RideMenu {
     const step = (d) => { i = (i + d + BIKES.length) % BIKES.length; this.sfx?.play('move'); paint(); };
     const go = () => { if (BIKES[i].id !== cur) this.o.onBike?.(BIKES[i].id); else this.o.onResume(); };
     b.addEventListener('mousemove', (e) => { if ((e.movementX || e.movementY) && this._sel !== idx) this._select(idx, false); }); // real pointer motion only: a menu opening under a resting cursor keeps its keyboard selection
-    b.addEventListener('click', go);
+    if (this.o.device?.() === 'touch') {
+      v.textContent = BIKES[i].name;
+      b.addEventListener('click', () => document.getElementById('bike-btn')?.click());
+    } else b.addEventListener('click', go);
     this._items.push({ el: b, onClick: go, step });
   }
 
@@ -313,7 +319,7 @@ export class RideMenu {
     this._back = back;
     el('div', 'kick', c, 'Settings');
     el('h2', null, c, 'Ride settings');
-    el('div', 'sub', c, '← → to change · saved for next time');
+    el('div', 'sub', c, this.o.device?.() === 'touch' ? 'Tap an option to save it' : '← → to change · saved for next time');
     const list = el('div', 'list', c);
     const s = this.o.settings;
     const camOpts = (this.o.cameraModes || ['chase', 'helmet', 'trackside', 'orbit']).map((m) => [m, (this.o.cameraLabels?.[m] || m).replace(/ cam$/i, '')]);
@@ -434,8 +440,9 @@ export class RideMenu {
       default: handled = false;
     }
     if (handled) { e.preventDefault(); e.stopImmediatePropagation(); }
-    else if (this.kind !== 'entry' && !/^Digit[1-5]$|^Key[GMB]$/.test(code)) {
-      // paused: keep riding keys away from the bike (garage keys G/M/B and 1–5 still work)
+    else if (this.kind !== 'entry' && bikeIndexForEvent(e, BIKES.length) < 0 && !/^Key[GMB]$/.test(code)) {
+      // Keep riding inputs paused while passing through the same bike
+      // shortcuts and garage keys handled by the app shell.
       e.stopImmediatePropagation();
     }
   }

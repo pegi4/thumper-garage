@@ -17,6 +17,9 @@
 // parts are hidden, never deleted; runtime parts are registered with addPart-compatible records so explode, the
 // inspector and the parts tree can see them).
 // ─────────────────────────────────────────────────────────────────────────────
+import { a35Slots } from '../bikes/tomos_a35/workshop.js';
+import { apnSlots } from '../bikes/tomos_apn6/workshop.js';
+import { sm610Slots } from '../bikes/sm610/workshop.js';
 import * as THREE from 'three';
 import { tire as tirePrim } from '../core/primitives.js';
 import { M } from '../core/materials.js';
@@ -154,6 +157,11 @@ function inferAccessories(model) {
 /** Merge the bike's declared slots with inferred ones. */
 export function resolveSlots(model) {
   if (!model) return null;
+  if (model.id === 'tomos_apn6') return apnSlots;
+  if (model.id === 'tomos_a35') return a35Slots;
+  if (model.id === 'sm610') return sm610Slots;
+  // Keep complete workshop definitions in the bike's lazy-loaded module.
+  if (model.completeSlots) return model.completeSlots;
   const declared = model.slots || {};
   const s = {};
   s.paint = declared.paint || null;
@@ -343,18 +351,24 @@ function fitCan(model, holder, can, fit) {
 // ── appliers ─────────────────────────────────────────────────────────────────
 function applyExhaust(model, slots, opt, st, notes) {
   const slot = slots.exhaust;
+  st.outlet = null;
   if (slot && typeof slot.apply === 'function') {
     // bike-specific placement hook: apply(opt, ctx) → undo function (legacy) | { hide:[partIds], notes:[], undo? };
     // runtime parts go through ctx.register(def) so they are tracked, reported and removed like generated ones.
-    const vis = opt ? exhaustVisualSpec(opt, { bikeSilencers: slot.cans?.length || 1 }) : null;
+    const vis = opt?.visual || (opt ? exhaustVisualSpec(opt, { bikeSilencers: slot.cans?.length || 1 }) : null);
     const r = slot.apply(opt, { model, vis, notes, register: (def) => addRuntime(model, st, 'exhaust', def) });
     if (typeof r === 'function' || r == null) { st.undo.exhaust = r || null; return []; }
+    if (r.outlet) st.outlet = V3(...r.outlet);
     st.undo.exhaust = r.undo || null; notes.push(...(r.notes || []));
     return r.hide || [];
   }
   if (!opt) return [];
-  const vis = exhaustVisualSpec(opt, { bikeSilencers: slot?.cans?.length || 1 });
+  const vis = opt.visual || exhaustVisualSpec(opt, { bikeSilencers: slot?.cans?.length || 1 });
   if (vis.kind === 'stock') return [];
+  if (vis.kind === 'sound-only') {
+    notes.push(`${opt.name}: sound-only reference; the stock 3D exhaust is retained.`);
+    return [];
+  }
   if (!slot) { notes.push('No exhaust slot on this bike: sound changes, visual stays stock.'); return []; }
   const label = opt.virtual ? `${opt.name}` : `${opt.brand} ${String(opt.model || '').split(/[(,]/)[0].trim()}`;
   const sys = buildExhaustSystem(vis, slot, { label });
@@ -419,7 +433,7 @@ function swapTyre(model, partId, size, pattern, rimWidthInch, undo) {
   const node = wheelNodeFor(model, p);
   model.root.updateMatrixWorld(true);
   const rel = new THREE.Matrix4().copy(p.object.matrixWorld).invert().multiply(node.matrixWorld); // node frame in part-object frame
-  const t = tirePrim({ size, knobby: true, knobPattern: pattern, rimWidth: rimWidthInch ? rimWidthInch * 0.0254 : undefined, material: M.tire, name: 'cfg_tyre' });
+  const t = tirePrim({ size, knobby: pattern !== 'street', knobPattern: pattern, rimWidth: rimWidthInch ? rimWidthInch * 0.0254 : undefined, material: M.tire, name: 'cfg_tyre' });
   t.userData.partId = partId;
   if (p.object.isMesh) {
     const g0 = p.object.geometry, kids = [...p.object.children];
@@ -552,7 +566,9 @@ function applyAccessories(model, slots, acc, st, notes) {
  */
 export function applyConfig(model, slots, resolved) {
   const st = stateOf(model);
-  const notes = [];
+  // Only rebuild the choices that changed. Keep, for example, the exhaust
+  // fitment warning when switching the intake while the same pipe is fitted.
+  const messages = st.categoryNotes ??= {};
   const key = (x) => JSON.stringify(x ?? null, (k, v) => (v && v.isVector3 ? undefined : v));
   const want = {
     exhaust: key(resolved.exhaust?.id), rims: key(resolved.rimFinish?.id), tyres: key(resolved.tyre?.id),
@@ -561,21 +577,29 @@ export function applyConfig(model, slots, resolved) {
   const hides = { exhaust: st.hides?.exhaust || [], acc: st.hides?.acc || [] };
   if (want.exhaust !== st.applied.exhaust) {
     clearCategory(model, st, 'exhaust');
-    hides.exhaust = applyExhaust(model, slots, resolved.exhaust, st, notes);
+    hides.exhaust = applyExhaust(model, slots, resolved.exhaust, st, messages.exhaust = []);
     st.applied.exhaust = want.exhaust;
   }
-  if (want.rims !== st.applied.rims) { clearCategory(model, st, 'rims'); applyRims(model, slots, resolved.rimFinish, st, notes); st.applied.rims = want.rims; }
-  if (want.tyres !== st.applied.tyres) { clearCategory(model, st, 'tyres'); applyTyres(model, slots, resolved.tyre, resolved.rimSizes, st, notes); st.applied.tyres = want.tyres; }
+  if (want.rims !== st.applied.rims) {
+    clearCategory(model, st, 'rims');
+    applyRims(model, slots, resolved.rimFinish, st, messages.rims = []);
+    st.applied.rims = want.rims;
+  }
+  if (want.tyres !== st.applied.tyres) {
+    clearCategory(model, st, 'tyres');
+    applyTyres(model, slots, resolved.tyre, resolved.rimSizes, st, messages.tyres = []);
+    st.applied.tyres = want.tyres;
+  }
   if (want.acc !== st.applied.acc) {
     for (const cat of [...st.runtime.keys(), ...Object.keys(st.undo)]) if (cat.startsWith('acc_')) clearCategory(model, st, cat);
-    hides.acc = applyAccessories(model, slots, resolved.accessories, st, notes);
+    hides.acc = applyAccessories(model, slots, resolved.accessories, st, messages.acc = []);
     st.applied.acc = want.acc;
   }
   st.hides = hides;
   const all = new Set([...hides.exhaust, ...hides.acc]);
   unhideAll(model, st, all);
   for (const id of all) hidePart(model, id, st);
-  st.notes = notes;
+  const notes = Object.values(messages).flat();
   return { notes, hidden: [...all], runtime: [...st.runtime.values()].flat() };
 }
 
@@ -584,7 +608,8 @@ export function resetModel(model) {
   const st = stateOf(model);
   for (const cat of new Set([...st.runtime.keys(), ...Object.keys(st.undo)])) clearCategory(model, st, cat);
   unhideAll(model, st);
-  st.applied = {}; st.hides = {};
+  st.applied = {}; st.hides = {}; st.outlet = null;
+  st.categoryNotes = {};
 }
 
 /**
@@ -594,6 +619,7 @@ export function resetModel(model) {
  */
 export function configuredExhaustOutlet(model) {
   const st = model?.userData?.__cfg;
+  if (st?.outlet) return st.outlet.clone();
   const ids = st?.runtime?.get('exhaust') || [];
   if (!ids.length) return null;
   model.root.updateMatrixWorld(true);

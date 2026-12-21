@@ -34,12 +34,14 @@ function periodicNoise(px, py, seed) {
   const r = rng(seed);
   const lat = new Float32Array(px * py);
   for (let i = 0; i < lat.length; i++) lat[i] = r();
-  const at = (i, j) => lat[((j % py + py) % py) * px + ((i % px + px) % px)];
   const s = (t) => t * t * t * (t * (t * 6 - 15) + 10); // quintic
   return (x, y) => {
     const xi = Math.floor(x), yi = Math.floor(y);
     const fx = s(x - xi), fy = s(y - yi);
-    const a = at(xi, yi), b = at(xi + 1, yi), c = at(xi, yi + 1), d = at(xi + 1, yi + 1);
+    // fbmTile samples exactly one period, so only the upper neighbors wrap.
+    const right = xi + 1 === px ? 0 : xi + 1;
+    const top = yi * px, bottom = yi + 1 === py ? 0 : top + px;
+    const a = lat[top+xi], b = lat[top+right], c = lat[bottom+xi], d = lat[bottom+right];
     return a + (b - a) * fx + (c - a) * fy + (a - b - c + d) * fx * fy;
   };
 }

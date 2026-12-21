@@ -509,6 +509,90 @@ the rattle is the HF floor the exhaust pulse fronts sit on (4-scenario survey su
 23 / 43 / 505 at 0.7). A
 load-dependent rattle needs a denser, smaller-impact train first (more contact events per revolution), not a louder one.
 
+### 7.10 Bearing rattle at low speed: squeeze-film cushioning, tried and dropped (tomos-round2)
+
+The ω law of §7.9 stays: impact rate ∝ N (RC.4), amplitude ∝ ω, so the rattle power grows as N³.
+
+The tried addition was a cushioning law. Before metal meets metal in a big-end or main-bearing clearance, the oil film
+has to be squeezed out. Its damping force grows as v/h³. A slow take-up is caught by the film and a fast one goes through.
+That is a first-order high-pass in speed on the impulse that reaches the case:
+
+    a_imp = a_ω · x² / (1 + x²),   x = N / N_f
+
+It was motivated by an ablation at the APN 6 YouTube points. At the idle and rider-camera points the bearing train
+alone made 0.5–8 kHz, 10–18 dB over the exhaust. A swap to the expansion chamber moved the model's idle by only 0.8 dB(A),
+against +3.6 dB(A) for the real MF Power vs original swap (iUGm-vXl2qs).
+
+**N_f 3200** took 2–8 kHz 7–10 dB under all three handheld stock idles (2–4 kHz −13.9 re 60–200 Hz against
+−5.4…−12.9 real).
+
+**N_f 1200** kept the bands inside the recordings (1–2 kHz −4.4 → −5.1, real −11.6 / −9.4 / −0.6). It still cost the
+harmonic-amplitude COV 1–4 of the idles 0.04: 0.51–0.53 → 0.47–0.49, against 0.49–0.60 real. The rattle's cycle-to-cycle
+level changes are part of what a listener (and cycana) hears as an irregular idle.
+
+Both were dropped. With the one-third-octave tilts of the APN 6's own idles already inside their spread, the data do not
+ask for less rattle at idle. They ask for more exhaust-borne HF per firing (§19). The low exhaust-swap step at idle is an
+exhaust-side gap, not a rattle excess.
+
+A bearing rate concentrated harder on the load events was also tried and dropped. It used
+λ = λ̄·(0.1 + 0.9·|dF/dt|/⟨|dF/dt|⟩) with cap 12, instead of 0.35 / 0.65 with cap 6. It moved the idle 2 kHz kurtosis
+only 4.5 → 4.6 (recordings 8–12).
+
+### 7.11 The rider's body over the engine (tomos-round2)
+
+On a moped the rider sits right over the crankcase. An ear above the seat sits within the rider's footprint over the
+case: the helmet preset, or a camera on the rider's chest or helmet. The test is |Δx| < 0.7 m and |Δz| < 0.45 m from
+the engine source, and at least 0.6 m above it.
+
+Such an ear hears the case through and around the seat, thighs and torso. That is a thick, absorbing screen right at
+the source, with Fresnel number ≫ 1 above 1 kHz: −10…−15 dB [Maekawa]. The engine path (source 3) gets 0.85 of its
+1.4 kHz low-pass mix (`T2_RZ_SHADE`, the same `lShade` mechanism as the rear shade, −16 dB at HF). The exhaust and intake
+paths are untouched: the outlet has a free line to the side, under the feet.
+
+Calibration: APN 6 rider-camera WOT (Bt_Sy7ssfyk, three pulls). The model had the bearing train and case 8 dB(A) over
+the exhaust at the rider's head.
+
+| re 60–200 Hz | before | after | recording |
+|---|---|---|---|
+| 1–2 kHz | +2.5 / +2.2 / −0.1 dB | +0.4 / +0.1 / −2.2 dB | −4.9 / −0.2 / −2.4 dB |
+| 2–4 kHz | +1.7 / +1.4 / −0.6 dB | −1.2 / −1.6 / −3.0 dB | −11.7 / −6.4 / −6.5 dB |
+
+The camera housing's HF loss is unknown, so the screen is the EST Maekawa value and is not fitted harder.
+
+An engine ground-image cut (× 0.3) was tried with it and dropped: it took 0.5–1 kHz 1.2 dB further from the recordings.
+Even without it, 0.5–1 kHz at the rider camera loses ≈ 1 dB (bt104 +3.2 → +2.1 dB against +2.5…+7.5 real). The model's
+0.5–2 kHz "body" deficit is in the exhaust and intake paths (CALIBRATION §21.4 gap 3), not in the case.
+
+### 7.12 Idle: the pilot circuit's fuel scatter and the idle screw (tomos-round2)
+
+With the slide on its stop, every gram of fuel comes through the pilot jet. It meters at a few mbar of depression into an
+emulsion tube. At idle air speed the fuel is barely atomised: it arrives in slugs and droplets and wets the crankcase
+puddle. The delivered λ then scatters far more per revolution than on the main circuit.
+
+C1's LAM draw (§7.6, AR(1) ρ 0.7) gets its σ × `T2_PILOT_LAM` = 2.2 while the throttle is shut. At idle that is
+σ_λ 0.08 → 0.18, inside the ±30 % clamp. The basis:
+
+- [EST] 2T idle COV(IMEP) is 20–40 % [Blair ch. 4];
+- [CAL] the four APN 6 YouTube idles (CALIBRATION.md §23).
+
+It acts at idle and on closed-throttle overrun only, so the part-throttle and WOT points do not move. The APN 6 misfire
+share at idle goes 0.20 → 0.24.
+
+The idle screw was re-set at the same time. With abyp 1.7e-6 the APN 6 settled at ≈ 1570 rpm against its set 1700: the
+trim moves the screw only after 3 s settled, with τ ≈ 3 s per 10 %. The four YouTube idles read 1592–1777 rpm by the
+same cycle tracker. The new values:
+
+| engine | abyp | free idle |
+|---|---|---|
+| APN 6 | 1.9e-6 | 1627–1737 rpm over 3 seeds |
+| APN 6S kit | × 1.28 (`abypK`, kits-2t.js) | 1687–1691 rpm over 2 seeds, lowest dip 897; was 790–1300 with stalls |
+
+The CR 9 head has a larger closed-throttle compression / pumping loss, so its screw needs turning out further.
+
+The two changes come as a pair. Running the idle at the right speed alone made it more regular than the recordings: the
+harmonic COV 1–4 of the four clips went 0.51–0.53 → 0.45–0.50 against 0.49–0.60 real. A 1570 rpm idle had been hiding
+too little scatter by sitting nearer the stall. The pilot scatter restores it at the right speed.
+
 ## 8. Exhaust: stock baffled silencers and tuned expansion chambers
 
 ### 8.1 Gas temperature and wave speed
@@ -1190,6 +1274,17 @@ Reference costs (MULTI-CYLINDER-DESIGN §9): ≈ 45 ns per waveguide segment per
   - all derived rpm values are unverified by listening;
   - the WWS Commons listing is incomplete (rate-limited).
 - **CDI curve of the A55** is only described qualitatively.
+- **Idle HF per firing (tomos-round2, CALIBRATION.md §23).** On the APN 6's own YouTube idles the HF comes in puffs:
+  2 kHz kurtosis 8–12.5 (one clip 3.4), 0.3–0.65 HF clicks/s, period jitter 6–24 %. The MF Power vs original swap moves
+  the HF bands 2–10 dB. The model is steadier:
+  - kurtosis 4.4–4.8 and 0 clicks/s;
+  - period jitter 2.6–7 %;
+  - the chamber swap moves 4–8 kHz by < 1 dB.
+
+  The model's idle HF is the bearing train, not the blow-down. K_PJ (§8, CALIBRATION §18) was cut 4× because a fired idle
+  cycle after a 4-stroked one made a D1 spark through the straight pipe. The real recordings do have such events, at
+  0.3–0.65 /s. The next step is a port-jet level per fired cycle bounded by the D1 rate of the matched recordings, not a
+  quieter rattle (§7.10).
 
 ## 20. Paid options (not bought)
 

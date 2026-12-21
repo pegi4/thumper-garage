@@ -29,6 +29,8 @@
 //     extras.hex. Unknown names keep the GLB material and are reported.
 //   * instancing: EXT_mesh_gpu_instancing nodes load as THREE.InstancedMesh; extras.instances lists
 //     the catalogue node ids of the instances (index = instanceId) for picking.
+//   * colour schemes: materialVariants(gltf) (below) switches the GLB's KHR_materials_variants (one variant per
+//     catalogue ColourScheme.gltfVariant); call it before register().
 // The GLB's own extras stay on object.userData (three.js GLTFLoader behaviour).
 // ─────────────────────────────────────────────────────────────────────────────
 import * as THREE from 'three';
@@ -117,8 +119,8 @@ function libMaterial(mat, report) {
   if (!lib) return null;
   if (lib in M) return M[lib];
   const hex = u.hex;
-  if (hex && /^paint/.test(lib)) return paint(hex);
-  if (hex && /^plastic/.test(lib)) return plastic(hex);
+  if (hex && /^paint/.test(lib)) return paint(hex, { metallic: u.metallic === true || u.metallic === 'true' });
+  if (hex && /^plastic/.test(lib)) return plastic(hex, { gloss: u.gloss === true || u.gloss === 'true' });
   if (hex && /^powder/.test(lib)) return powder(hex);
   report.unknownMaterials.add(lib);
   return null;
@@ -325,6 +327,54 @@ export class GLBPartLoader {
     delete report.unknownMaterials;
     return report;
   }
+}
+
+/**
+ * KHR_materials_variants of a parsed GLB (three.js' GLTFLoader reads the extension but has no switcher).
+ * Call BEFORE loader.register() (register moves the GLB nodes out of gltf.scene). Variant materials are built the
+ * way register() builds the default ones (extras.lib -> library material / paint / plastic / powder by extras.hex),
+ * else loaded from the GLB. Returns { names, targets, select(name|null), current }; select(null) = default materials.
+ * `onSwap(mesh, material)` (optional) applies a material: a host that caches materials per mesh (PartStyler ghost /
+ * x-ray) can update its cache instead of the mesh.
+ */
+export async function materialVariants(gltf, { libraryMaterials = true, onSwap = null } = {}) {
+  const parser = gltf.parser;
+  const json = parser?.json || {};
+  const names = (json.extensions?.KHR_materials_variants?.variants || []).map((v) => v.name);
+  const ctl = { names, targets: [], current: null, select: () => false };
+  if (!names.length) return ctl;
+  const report = { unknownMaterials: new Set() };
+  const cache = new Map();
+  const matFor = async (mi) => {
+    if (mi == null) return null;
+    if (cache.has(mi)) return cache.get(mi);
+    const ex = json.materials?.[mi]?.extras || {};
+    let m = libraryMaterials ? libMaterial({ userData: ex }, report) : null;
+    if (!m) m = await parser.getDependency('material', mi);
+    cache.set(mi, m);
+    return m;
+  };
+  const meshes = [];
+  gltf.scene.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  for (const o of meshes) {
+    const a = parser.associations?.get(o);
+    if (!a || a.meshes == null) continue;
+    const prim = json.meshes?.[a.meshes]?.primitives?.[a.primitives ?? 0];
+    const maps = prim?.extensions?.KHR_materials_variants?.mappings;
+    if (!maps?.length) continue;
+    const byVariant = new Map();
+    for (const mp of maps) for (const v of mp.variants || []) byVariant.set(v, await matFor(mp.material));
+    ctl.targets.push({ mesh: o, def: await matFor(prim.material) || o.material, byVariant });
+  }
+  const swap = onSwap || ((mesh, m) => { mesh.material = m; });
+  ctl.select = (name) => {
+    const vi = name == null ? -1 : names.indexOf(name);
+    if (name != null && vi < 0) return false;
+    for (const t of ctl.targets) swap(t.mesh, (vi >= 0 && t.byVariant.get(vi)) || t.def);
+    ctl.current = vi >= 0 ? name : null;
+    return true;
+  };
+  return ctl;
 }
 
 /** Catalogue item ids of an instanced pick: (InstancedMesh, instanceId) -> node id. */

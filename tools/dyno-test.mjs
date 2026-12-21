@@ -3,17 +3,20 @@
 //   node tools/dyno-test.mjs [--bikes xr650r,dr650se] [--out build/dyno]
 //
 // Per bike: start the engine (S) → hold Z (clutch) → ↓ into 1st → Space (full throttle) → let Z go → shift
-// 1→2→3→4→5 at the redline (↑; 1→2, 3→4, 4→5 clutchless with the throttle-cut, 2→3 with the clutch and a roll-off)
+// through the gearbox to top gear at the redline (↑; 1→2, 3→4, 4→5… clutchless with the throttle-cut, 2→3 with the clutch and a roll-off)
 // and checks: the rpm drop on each up-shift matches the ratio step, road speed rises gear after gear, the 3D rear
-// and front wheels turn at road speed (rig rotation = ∫ v/r dt), a 'shift' sfx fired on every shift (SoundHub
-// wrapped), SoundHub.update got gear/clutch/speed, the engaged gear glows in x-ray, slow motion slows the wheels,
+// and front wheels turn at road speed (rig rotation = ∫ v/r dt), shift events reach the hub without triggering
+// an artificial click, SoundHub.update got gear/clutch/speed, the engaged gear glows in x-ray, slow motion slows the wheels,
 // the A/B exhaust toggle works in gear, engine braking with the throttle shut, neutral via the panel button
-// (sfx 'neutral') + coast-down, ↓ from neutral at speed refused when 1st would over-rev, a gear button at a
+// + coast-down, ↓ from neutral at speed refused when 1st would over-rev, a gear button at a
 // standstill latching the clutch in (mouse users: no instant stall), a stall when the clutch is let out in 3rd at a
 // standstill (with the hint), the starter interlock in gear, a held ↑ (key auto-repeat) = one shift, no console errors.
 // Top speed (WOT held in top gear until the speed settles, --topRec 7 s recorded from the hub output + the engine voice):
 // drag-limited bikes hold a steady rpm with no ignition cut; limiter-bound ones (XR650R in 5th) cut the same share of
 // cycles in the sound as in the physics; no level stutter in the engine voice; clean output → <bike>-topspeed.wav/.png.
+// Six-speed SM 610 i.e.: the selector, shift ledger, ratio drops and top-gear checks use its 6-speed box.
+// Tomos APN 6 (4-speed magneto two-stroke): shifts at the factory 15/25/35 km/h points, 48 ±2 km/h target under load,
+// no artificial shift sounds reach the engine, physical worklet sound continues at top with no ignition cuts/NaN/stutter.
 // Screenshots + results.json → --out (default build/dyno/).
 // Uses tools/chrome-lock.mjs (max 2 Chromes on fado, GPU only).
 import { createServer } from 'vite';
@@ -24,7 +27,8 @@ import { acquireChromeSlot, GPU_ARGS, assertGpu } from './chrome-lock.mjs';
 import { writeWav, spectrogramPng } from './audio-analyze.mjs';
 
 const args = process.argv.slice(2);
-const opt = { out: 'build/dyno', bikes: 'xr650r,xr650l,xt600,dr650se,nx650', w: 1500, h: 920 };
+// The automatic A35 has a dedicated Drive test in a35-browser-test.mjs.
+const opt = { out: 'build/dyno', bikes: 'xr650r,xr650l,xt600,dr650se,nx650,tomos_apn6,sm610,sx125,vit401g1,fz6,vit401g2,f900xr', w: 1500, h: 920 };
 for (let i = 0; i < args.length; i++) if (args[i].startsWith('--')) opt[args[i].slice(2)] = args[++i];
 const BIKES = opt.bikes.split(',').filter(Boolean);
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -88,7 +92,10 @@ function analyzeTopSpeed(top, p) {
   const stutterDb = Math.sqrt(Rr.reduce((s, v, i) => s + (v - my - b * (i - mx)) ** 2, 0) / Math.max(1, n));
   let nan = 0, peak = 0, e2 = 0;
   for (const ch of [top.L, top.R]) for (const v of ch) { if (!Number.isFinite(v)) { nan++; continue; } const a = Math.abs(v); if (a > peak) peak = a; e2 += v * v; }
-  return { physDuty, audioDuty, rpmMin, rpmMax, kmh: last[3], gear: last[4], kmhAtLimiter, limiterBound, stutterDb, nan, peak, peakDb: 20 * Math.log10(peak + 1e-12), outDb: 10 * Math.log10(e2 / (2 * top.L.length) + 1e-12), gaps: top.gaps };
+  let logNan = 0;
+  for (const r of top.log) for (const v of r) if (!Number.isFinite(v)) logNan++;
+  const minWinDb = Rr.length ? Math.min(...Rr) : -Infinity;
+  return { physDuty, audioDuty, rpmMin, rpmMax, kmh: last[3], gear: last[4], kmhAtLimiter, limiterBound, stutterDb, minWinDb, nan, logNan, peak, peakDb: 20 * Math.log10(peak + 1e-12), outDb: 10 * Math.log10(e2 / (2 * top.L.length) + 1e-12), gaps: top.gaps };
 }
 
 const results = [];
@@ -127,7 +134,8 @@ try {
       return {
         rpm: e.sim.rpm, running: e.sim.running, stalled: !!e.sim.stalled, gear: d.gear, kmh: d.kmh, v: d.v, lever: e.lever, eng: d.engagement, locked: d.locked,
         wheelR: e.wheelR, wheelF: e.wheelF, rigR: a.model.rig.rearWheel?.rotation.z, rigF: a.model.rig.frontWheel?.rotation.z,
-        sGear: c.gear, sClutch: c.clutch, sSpeed: c.speed, sRunning: c.running, sfx: (window.__sfx || []).slice(), stats: { ...e.dynoStats, hints: e.dynoStats.hints.slice() },
+        sGear: c.gear, sClutch: c.clutch, sSpeed: c.speed, sRunning: c.running, sfx: (window.__sfx || []).slice(), innerSfx: (window.__innerSfx || []).slice(), layered: a.sound?.stats?.layered ?? 0,
+        soundKind: a.sound?.kind, soundMode: a.sound?.mode, stats: { ...e.dynoStats, hints: e.dynoStats.hints.slice() },
         glow: e.highlight.overlays.length, timeScale: e.timeScale,
       };
     });
@@ -139,8 +147,46 @@ try {
       await sleep(400);
       if (await E(() => window.__app.viewer.turntable)) await page.keyboard.press('t');
       const p = await E(() => { const d = window.__app.engine.dyno; return { ratios: d.p.ratios, primary: d.p.primary, final: d.p.final, rR: d.p.rR, rF: d.p.rF, gears: d.p.gears, redline: window.__app.engine._redline, limiter: window.__app.engine._limiterRpm, idle: window.__app.engine._idle, gear: d.gear }; });
+      const isApn = bike === 'tomos_apn6';
+      const factoryShiftKmh = isApn ? [15, 25, 35] : null;
       check(bike, 'default is neutral', p.gear === 0, `${p.gears} gears ${p.ratios.join('/')}, primary ${p.primary}, final ${p.final.toFixed(3)}, rR ${p.rR.toFixed(3)} m`);
-      check(bike, 'gear selector shows 1 N 2 3 4 5', (await E(() => [...document.querySelectorAll('.gear-seg')].map((b) => b.textContent).join(' '))) === ['1', 'N', ...p.ratios.slice(1).map((_, i) => String(i + 2))].join(' '));
+      const expectedGears = isApn ? 4 : ['sm610', 'sx125', 'vit401g1', 'fz6', 'vit401g2', 'f900xr'].includes(bike) ? 6 : 5;
+      const segLabel = ['1', 'N', ...Array.from({ length: expectedGears - 1 }, (_, i) => String(i + 2))].join(' ');
+      check(bike, 'gearbox matches the model', p.gears === expectedGears && p.ratios.length === expectedGears, `${p.gears} gears`);
+      check(bike, `gear selector shows ${segLabel}`, (await E(() => [...document.querySelectorAll('.gear-seg')].map((b) => b.textContent).join(' '))) === segLabel);
+      if (isApn) {
+        const overall = p.ratios.map((r) => p.primary * r * p.final);
+        check(bike, 'measured gearing is the 4-speed APN box (overall 50 / 26 / 18.5 / 14.3)', p.gears === 4 && [50, 26, 18.5, 14.3].every((v, i) => Math.abs(overall[i] - v) < 0.2), overall.map((v) => v.toFixed(2)).join(' / '));
+      }
+      if (bike === 'sx125') {
+        const ratios = [33 / 11, 30 / 15, 27 / 18, 24 / 20, 27 / 25, 22 / 23];
+        check(bike, 'Euro 5 six-speed ratios and 13/62 sprockets',
+          ratios.every((r, i) => Math.abs(r - p.ratios[i]) < 1e-6) &&
+          Math.abs(p.primary - 69 / 29) < 1e-6 && Math.abs(p.final - 62 / 13) < 1e-6);
+      }
+
+      if (bike === 'vit401g1') {
+        const ratios = [32 / 12, 26 / 14, 27 / 19, 24 / 21, 22 / 23, 21 / 25];
+        check(bike, 'Gen 1 six-speed ratios, primary drive and 15/45 sprockets',
+          ratios.every((r, i) => Math.abs(r - p.ratios[i]) < 1e-6) &&
+          Math.abs(p.primary - 80 / 30) < 1e-6 && p.final === 3);
+      }
+
+      if (bike === 'fz6') {
+        const ratios = [37 / 13, 37 / 19, 28 / 18, 32 / 24, 25 / 21, 26 / 24];
+        check(bike, '5VX6 six-speed ratios, primary drive and 16/46 sprockets',
+          ratios.every((r, i) => Math.abs(r - p.ratios[i]) < 1e-6) &&
+          Math.abs(p.primary - 86 / 44) < 1e-6 && p.final === 46 / 16);
+      }
+
+      if (bike === 'vit401g2' || bike === 'f900xr') {
+        const vit = bike === 'vit401g2';
+        const ratios = vit ? [32 / 12, 26 / 14, 27 / 19, 24 / 21, 22 / 23, 21 / 25]
+          : [2.833, 2.067, 1.600, 1.308, 1.103, 0.968];
+        check(bike, vit ? 'F1303X1 gearbox and 14/43 sprockets' : '0K21 gearbox and 17/44 sprockets',
+          ratios.every((r,i) => Math.abs(r - p.ratios[i]) < 1e-6) &&
+          Math.abs(p.primary - (vit ? 86 / 33 : 1.821)) < 1e-6 && p.final === (vit ? 43 / 14 : 44 / 17));
+      }
 
       // ── start (trusted key press = audio unlock) ──
       await page.keyboard.press('s');
@@ -149,9 +195,11 @@ try {
       check(bike, 'engine starts', ok);
       await until('window.__app.soundUnlocked === true', 5000);
       await E(() => {
-        window.__sfx = [];
+        window.__sfx = []; window.__innerSfx = [];
         const h = window.__app.sound;
         if (h && !h.__dynoWrapped) { const o = h.sfx.bind(h); h.sfx = (n, s) => { window.__sfx.push(n); return o(n, s); }; h.__dynoWrapped = true; }
+        const inner = h?.inner;
+        if (inner && !inner.__dynoWrapped) { const o = inner.sfx.bind(inner); inner.sfx = (n, s) => { window.__innerSfx.push(n); return o(n, s); }; inner.__dynoWrapped = true; }
       });
       await sleep(1800); // settle at idle
 
@@ -167,10 +215,15 @@ try {
       const w0 = s1.rigR;
       const shiftsAt = [];
       for (let g = 1; g < p.gears; g++) {
-        const target = p.redline - 250;
-        const reached = await until(`window.__app.engine.sim.rpm > ${target} && window.__app.engine.dyno.gear === ${g} && window.__app.engine.dyno.locked`, 20000);
-        if (!reached) { check(bike, `reach ${target} rpm in gear ${g}`, false, JSON.stringify(await snap())); break; }
-        if (g === 3) {
+        // The road bikes can balance drag before redline. Shift close to
+        // peak power or the configured automatic shift point in Ride.
+        const target = bike === 'fz6' ? 12000 : bike === 'vit401g2' ? 8500 :
+          bike === 'f900xr' ? (g === 1 ? 7000 : 8100) : p.redline - 250;
+        const reached = isApn
+          ? await until(`window.__app.engine.dyno.kmh >= ${factoryShiftKmh[g - 1]} && window.__app.engine.dyno.gear === ${g} && window.__app.engine.dyno.locked`, 20000)
+          : await until(`window.__app.engine.sim.rpm > ${target} && window.__app.engine.dyno.gear === ${g} && window.__app.engine.dyno.locked`, 20000);
+        if (!reached) { check(bike, isApn ? `reach ${factoryShiftKmh[g - 1]} km/h factory shift point in gear ${g}` : `reach ${target} rpm in gear ${g}`, false, JSON.stringify(await snap())); break; }
+        if (g === 3 && !isApn) {
           await shot('3rd-xray');
           await E(() => window.__app.setView('engine')); await sleep(900);
           await shot('3rd-xray-engine-closeup');
@@ -189,14 +242,24 @@ try {
         await until(`window.__app.engine.dyno.shiftLog.length >= ${g + 1}`, 4000);
         shiftsAt.push(before);
       }
-      // let 5th pull for a moment
+      if (isApn) {
+        await shot('4th-xray');
+        await E(() => window.__app.setView('engine')); await sleep(900);
+        await shot('4th-xray-engine-closeup');
+        await E(() => window.__app.setView('left'));
+      }
+      // let top gear pull for a moment
       await sleep(1500);
       const s5 = await snap();
-      await shot('5th');
+      await shot(ordinalG(p.gears));
       const log = await E(() => window.__app.engine.dyno.shiftLog.map((e) => ({ from: e.from, to: e.to, kind: e.kind, rpmBefore: e.rpmBefore, rpmAfter: e.rpmAfter, vBefore: e.vBefore, vAfter: e.vAfter, t: e.t })));
       check(bike, 'reached top gear', s5.gear === p.gears, `gear ${s5.gear}, ${s5.kmh.toFixed(1)} km/h @ ${s5.rpm.toFixed(0)} rpm`);
       const ups = log.filter((e) => e.from > 0 && e.to === e.from + 1);
       check(bike, `${p.gears - 1} up-shifts logged`, ups.length === p.gears - 1, ups.map((e) => `${e.from}→${e.to} ${e.kind}`).join(', '));
+      if (isApn) {
+        const pts = ups.map((e) => e.vBefore * 3.6);
+        check(bike, 'upshifts select gears at factory 15 / 25 / 35 km/h points', ups.length === 3 && pts.every((v, i) => Math.abs(v - factoryShiftKmh[i]) <= 2), `${pts.map((v) => v.toFixed(1)).join(' → ')} km/h (${ups.map((e) => `${e.from}→${e.to}`).join(', ')})`);
+      }
       for (const e of ups) {
         const step = p.ratios[e.to - 1] / p.ratios[e.from - 1];
         const drop = e.rpmAfter / e.rpmBefore;
@@ -213,9 +276,10 @@ try {
       check(bike, 'rear wheel rotates forward (pose = engine wheel angle)', dW < -2 * Math.PI * 5 && Math.abs(s5.rigR - s5.wheelR) < 1e-6, `Δ ${(dW / (2 * Math.PI)).toFixed(1)} turns`);
       check(bike, 'front wheel rotates too (on its roller)', s5.rigF < -2 * Math.PI * 3, `${(s5.rigF / (2 * Math.PI)).toFixed(1)} turns`);
       const nShift = s5.sfx.filter((n) => n === 'shift').length;
-      check(bike, 'shift sfx fired on every shift', nShift >= p.gears && s5.stats.shift >= p.gears, `sfx log: ${s5.sfx.join(',')}`);
+      check(bike, 'hub receives each shift event', nShift >= p.gears && s5.stats.shift >= p.gears, `hub events: ${s5.sfx.join(',')}`);
+      check(bike, 'engine sound is the physical AudioWorklet', s5.soundKind === 'physical' && s5.soundMode === 'worklet', `${s5.soundKind}/${s5.soundMode}`);
       check(bike, 'SoundHub gets gear / clutch / speed', s5.sGear === p.gears && s5.sClutch > 0.95 && Math.abs(s5.sSpeed - s5.v) < 2 && s5.sRunning === 1, `gear ${s5.sGear} clutch ${s5.sClutch?.toFixed(2)} speed ${s5.sSpeed?.toFixed(1)} m/s`);
-      check(bike, 'engaged gear pair glows in x-ray', s5.glow > 0, `${s5.glow} overlay meshes`, true);
+      check(bike, 'engaged gear pair glows in x-ray', s5.glow >= 2, `${s5.glow} overlay meshes`);
 
       // ── top speed: WOT in top gear until the speed settles, then record what the user hears ──
       {
@@ -227,7 +291,7 @@ try {
         spectrogramPng(path.join(OUT, `${bike}-topspeed.png`), top.L.subarray(0, Math.min(top.L.length, 3 * top.sr)), top.sr, { hop: 96, N: 2048, h: 300 });
         const head = `${st.kmh.toFixed(1)} km/h in ${ordinalG(st.gear)}, ${st.rpmMin}–${st.rpmMax} rpm (limiter ${p.limiter}; ${st.kmhAtLimiter.toFixed(0)} km/h at the limiter)`;
         if (st.limiterBound) {
-          // geared short (XR650R in 5th): a real bike holds the limiter — the CDI cuts the sparks the drag doesn't need.
+          // geared short (e.g. XR650R in 5th): a real bike holds the limiter — the CDI cuts the sparks the drag doesn't need.
           // The sound must cut the cycles the physics cuts (it used to latch the cut until 180 rpm under the limiter:
           // 2× the cuts + dead spells up to 1.3 s of motoring at full speed — build/topspeed-sound/FIX.md)
           check(bike, 'top speed: limiter-bound — the sound cuts the cycles the physics cuts', st.audioDuty <= 1.35 * st.physDuty + 0.02 && st.audioDuty >= 0.6 * st.physDuty - 0.02,
@@ -241,6 +305,12 @@ try {
         // (stock: steady 0.2–0.3 dB, limiter-bound ≈ 0.4–0.5 dB; the latched cut measured 0.7–1.0 dB)
         check(bike, 'top speed: no stutter in the engine sound', st.stutterDb < 0.6, `100 ms level SD ${st.stutterDb.toFixed(2)} dB (engine tap), output ${st.outDb.toFixed(1)} dBFS, peak ${st.peakDb.toFixed(1)} dBFS → ${bike}-topspeed.wav`);
         check(bike, 'top speed: output clean (no NaN, no clipping, no dropped blocks)', st.nan === 0 && st.peak < 0.999 && st.gaps === 0, `NaN ${st.nan}, peak ${st.peak.toFixed(3)}, recorder gaps ${st.gaps}`, st.gaps > 0 && st.nan === 0 && st.peak < 0.999);
+        if (isApn) {
+          check(bike, 'APN top speed target 48 ±2 km/h under load', Math.abs(st.kmh - 48) <= 2, `${st.kmh.toFixed(1)} km/h in gear ${st.gear}`);
+          check(bike, 'APN top speed: continued physical sound (no silent 100 ms windows)', st.minWinDb > -50 && st.outDb > -45 && st.peak > 0.02, `min window ${st.minWinDb.toFixed(1)} dB, output ${st.outDb.toFixed(1)} dBFS, peak ${st.peakDb.toFixed(1)} dBFS`);
+          check(bike, 'APN top speed: no ignition cuts (magneto, no limiter)', st.physDuty === 0 && st.audioDuty < 0.01, `physics cut ${(st.physDuty * 100).toFixed(1)} %, sound cut ${(st.audioDuty * 100).toFixed(1)} %`);
+          check(bike, 'APN top speed: no NaN in sound or telemetry, no stutter', st.nan === 0 && st.logNan === 0 && st.stutterDb < 0.6, `audio NaN ${st.nan}, telemetry NaN ${st.logNan}, 100 ms SD ${st.stutterDb.toFixed(2)} dB`);
+        }
       }
 
       // ── slow motion: wheels slow down with the crank (sim stays real time) ──
@@ -273,12 +343,12 @@ try {
       check(bike, 'engine braking with the throttle shut in gear', eb1.kmh < eb0.kmh - 3 && eb1.gear === p.gears && eb1.locked && eb1.rpm > p.idle, `${eb0.kmh.toFixed(1)} → ${eb1.kmh.toFixed(1)} km/h in 1.5 s, ${eb1.rpm.toFixed(0)} rpm`);
       const decelGear = (eb0.kmh - eb1.kmh) / 1.5;
 
-      // ── neutral through the panel button: sfx + coast-down ──
+      // ── neutral through the panel button and coast-down ──
       await page.click('.gear-seg[data-g="0"]');
       await sleep(300);
       const n0 = await snap(); await sleep(1500); const n1 = await snap();
       const decelN = (n0.kmh - n1.kmh) / 1.5;
-      check(bike, 'neutral button: neutral sfx, speed coasts down slower than engine braking', n1.gear === 0 && n1.sfx.includes('neutral') && n1.kmh < n0.kmh && decelN < decelGear, `${n0.kmh.toFixed(1)} → ${n1.kmh.toFixed(1)} km/h (${decelN.toFixed(1)} vs ${decelGear.toFixed(1)} km/h/s in gear), idle ${n1.rpm.toFixed(0)} rpm`);
+      check(bike, 'neutral button: speed coasts down slower than engine braking', n1.gear === 0 && n1.sfx.includes('neutral') && n1.kmh < n0.kmh && decelN < decelGear, `${n0.kmh.toFixed(1)} → ${n1.kmh.toFixed(1)} km/h (${decelN.toFixed(1)} vs ${decelGear.toFixed(1)} km/h/s in gear), idle ${n1.rpm.toFixed(0)} rpm`);
       // ↓ from neutral while the rollers still turn fast: 1st would over-rev → refused (it used to drag the engine to 10–13k rpm)
       {
         const need = await E(() => { const e = window.__app.engine; return e.dyno.rpmInGear(1) - e._limiterRpm; });
@@ -329,6 +399,11 @@ try {
       check(bike, 'held ↑ (auto-repeat) = one shift', (await snap()).gear === 2, `gear ${(await snap()).gear}`);
       await page.click('.gear-seg[data-g="0"]'); await page.keyboard.up('z');
       await sleep(300);
+      const end = await snap();
+      const observed = await E(() => window.__app.sound?.inner?.__dynoWrapped === true);
+      check(bike, 'no artificial shift or neutral sounds reach the engine or layer',
+        observed && !end.innerSfx.some((n) => n === 'shift' || n === 'neutral') && end.layered === 0,
+        `observed engine: ${observed}, engine effects: ${end.innerSfx.join(',') || '(none)'}, layered ${end.layered}`);
       const errs = errors.filter((e) => !/favicon|AudioContext was not allowed/i.test(e));
       check(bike, 'no console errors', errs.length === 0, errs.slice(0, 5).join(' | '));
     } catch (e) {

@@ -3,6 +3,7 @@
 // speed planning from the curvature ahead, and simple jump/wheelie technique.
 // Deterministic (no randomness); no DOM.
 import { clamp, smoothstep } from './noise.js';
+import { pilotAutoshift } from './autoshift.js';
 
 export class Autopilot {
   /**
@@ -104,13 +105,7 @@ export class Autopilot {
     }
     inp.throttle = thr; inp.frontBrake = fb; inp.rearBrake = rb;
 
-    // ── gears: 1st to pull away, then 2nd–3rd ──
-    if (p.grounded && p._shiftT <= 0) {
-      if (p.gear === 1 && u > 4.5) p.shiftUp();
-      else if (p.gear === 2 && e.rpm > 5600 && u > 9) p.shiftUp();
-      else if (p.gear === 3 && e.rpm < 2600) p.shiftDown();
-      else if (p.gear === 2 && u < 2.2) p.shiftDown();
-      else if (p.gear > 3) p.shiftDown();
-    }
+    // ── gears (big bikes 2nd–3rd, APN 1st–4th by road speed) ──
+    if (p.grounded && p._shiftT <= 0) pilotAutoshift(p, u, vT);
   }
 }

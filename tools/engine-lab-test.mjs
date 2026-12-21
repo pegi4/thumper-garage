@@ -1005,6 +1005,22 @@ if (want('RC')) {
     ok(d('nobaffle') > 1 && d('homoet4p') > 1 && d('chamber') > 1 && d('straight') > op + 4 && Math.abs(ceR / (0.475 / 0.412) - 1) < 0.05,
       `T11 APN 6 WOT 6250, dB(A)-weighted re stock: nobaffle ${d('nobaffle').toFixed(1)}, Homoet 4P ${d('homoet4p').toFixed(1)}, chamber ${d('chamber').toFixed(1)}, straight ${d('straight').toFixed(1)} (each open pipe > 1, straight > the others + 4; before the core +7.7 / +8.9 / +10.3 / +18.1, evaluate-1 +1.7 / +2.3 / +3.5 / +10.7, REALISM-OVERHAUL §10–§11); chamber / stock CE ${ceR.toFixed(3)} (1.153 ± 5 %)`);
   }
+  // RC.10 (tomos-round2) APN 6 idle speed against its YouTube idles: four warm stock idles (hV2FabhQuY8, iUGm-vXl2qs ×2,
+  // JH3B3QIavpo) read 1592–1777 rpm by the cycle tracker (CALIBRATION.md §23); the old screw idled at ≈ 1570 (set 1700).
+  // The APN 6S head (CR 9) idled at 790–1300 and stalled on the stock screw: it must hold ≥ 1500 with no dip under 750.
+  {
+    const idle = (kit, seed) => {
+      const cfg = compileConfig('tomos_apn6', null, { exhaust: 'tomos_apn6-stock', listener: 'side', kit }); const m = createEngine(sr, seed, cfg); m.configure(cfg); m.setMode('free');
+      m.w = cfg.engine.idle * Math.PI / 30; m.primeCylinder(); m.event({ type: 'warm', value: 1 });
+      let s = 0, n = 0, lo = 1e9;
+      for (let i = 0; i < Math.round(16 * sr / B); i++) { m.setControls(0, 0, 0, 0, 1, 0, 1, 0); m.render(LB, RB, 0, B); const r = m.w * 30 / Math.PI; if (i * B >= 6 * sr) { s += r; n++; lo = Math.min(lo, r); } }
+      return { mean: s / n, lo };
+    };
+    const st = [11, 23].map((sd) => idle(null, sd)), s6 = [11, 23].map((sd) => idle({ cyl: 'apn6s' }, sd));
+    const f = (a) => a.map((q) => `${Math.round(q.mean)} (min ${Math.round(q.lo)})`).join(' / ');
+    ok(st.every((q) => q.mean > 1550 && q.mean < 1850 && q.lo > 850) && s6.every((q) => q.mean > 1500 && q.lo > 750),
+      `APN 6 free idle ${f(st)} rpm (1550–1850, dips > 850: YouTube 1592–1777), APN 6S ${f(s6)} (≥ 1500, no dip < 750: no stall)`);
+  }
 }
 
 // ── VP Husqvarna Vitpilen 401 Gen 1 / Gen 2 (networks-vitpilen.js; research/husqvarna-vitpilen401/SOUND-CALIBRATION.md) ──

@@ -1,5 +1,13 @@
-"""DR650SE bike assembly (MODELING-PLAN 5.2 steps 1-11; Milestones M1 rolling chassis + M2 engine): hard-point
-skeleton + package assembly.
+"""DR650SE bike assembly (MODELING-PLAN 5.2 steps 1-16; Milestones M1 rolling chassis + M2 engine + M3 complete bike):
+hard-point skeleton + package assembly + colour-scheme variants.
+
+M3 (2026-12-18): the bodywork (step 12), electrical + controls (step 13) and cables / hoses / harness (step 14) packages
+are merged like the others (fasteners, step 15, already were); the importer's KHR_materials_variants list replacement is
+undone per import (keep_variants).  Step 16: the bodywork variants are rebuilt on the bike from the catalogue picks
+(2021) + a per-period part allocation (PERIOD_PARTS: K6 / K7-L0 / M0 catalogue notes, brochures, the Suzuki 2027 CGI)
++ slot paint_body fallback; decals without artwork for a period take their panel's colour.  V1 / V2 are measured on
+the scene (report["variants"]["truth"]).  The M1 + M2 bike without the M3 packages is also written to
+build/dr650se_base.raw.glb (the environment of the M3 package pipelines; --no-base skips it).
 
     blender -b --factory-startup --python tools/asset-pipeline/blender/dr650se.py -- \
         [out.raw.glb] [render_dir|-] [--no-overlay] [--no-poses] [--chassis-only]
@@ -50,7 +58,7 @@ from mathutils import Matrix, Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from lib import (REPO_DIR, PIPELINE_DIR, app_to_bl, bl_to_app, assign_variant, empty, ensure_variant,  # noqa: E402
-                 export_glb, paint, plastic, render_ortho, reset_scene, rig_node, script_args)
+                 export_glb, paint, plastic, render_ortho, reset_scene, rig_node, script_args, variant_names)
 from common import glb as G                       # noqa: E402
 from common import params as PR                   # noqa: E402
 from common import chassis_pose as CP             # noqa: E402
@@ -71,8 +79,21 @@ PACKAGES_M2 = [   # MODELING-PLAN 5.2 steps 7-11
     ("drivetrain", "build/dr650se_drivetrain.raw.glb", "build/cad/dr650se/drivetrain/manifest.json"),
     ("intake", "build/dr650se_intake.raw.glb", "build/cad/dr650se/intake/manifest.json"),
     ("exhaust", "build/dr650se_exhaust.raw.glb", "build/cad/dr650se/exhaust/manifest.json"),
+    # MODELING-PLAN 5.2 step 15: catalogue fasteners / fittings no other package places (clutch release arm +
+    # pinch bolt, clutch-cable stopper + bolt), merged here; the cables / hoses / harness stay their own GLB
+    # (public/models/dr650se_cables.glb, runtime re-sweep from node extras.cable)
+    ("fasteners", "build/dr650se_fasteners.raw.glb", "build/cad/dr650se/fasteners/manifest.json"),
 ]
-PACKAGES = PACKAGES_M1 + PACKAGES_M2
+PACKAGES_M3 = [   # MODELING-PLAN 5.2 steps 12-14 (Milestone M3): bodywork, electrical + controls, cables / hoses / harness
+    ("bodywork", "build/dr650se_bodywork.raw.glb", "build/cad/dr650se/bodywork/manifest.json"),
+    ("electrical", "build/dr650se_electrical.raw.glb", "build/cad/dr650se/electrical/manifest.json"),
+    ("cables", "build/dr650se_cables.raw.glb", "build/cad/dr650se/cables/manifest.json"),
+]
+PACKAGES = PACKAGES_M1 + PACKAGES_M2 + PACKAGES_M3
+# the M1 + M2 (+ fasteners) bike without the M3 packages: the environment the bodywork / electrical / cable package
+# pipelines fit and check against (their own parts must not be in it); written next to the full bike
+BASE_STEM = "dr650se_base"
+PKG_OBJECTS = {}      # package -> names of the objects it brought in (after rig merge)
 # skeleton: name -> (rig id or None for a hard point, param key, parent, tilted onto the steering axis)
 SKELETON = [
     ("rig_steer", "steer", "chassis.head.bottom", None, True),
@@ -220,6 +241,13 @@ def _props(idb):
             for k in idb.keys() if not k.startswith("_")}
 
 
+def _same_colour(a, b):
+    pa, pb = _props(a), _props(b)
+    pa.pop("hexSource", None)
+    pb.pop("hexSource", None)
+    return pa == pb and pa.get("colourCode") is not None
+
+
 def _same_mesh(a, b):
     if len(a.vertices) != len(b.vertices) or len(a.polygons) != len(b.polygons):
         return False
@@ -237,14 +265,99 @@ def _props_val(v):
     return v.to_dict() if hasattr(v, "to_dict") else (list(v) if hasattr(v, "__len__") and not isinstance(v, str) else v)
 
 
+BODY_GROUP_FIX = {"front_fender_451a", "headlamp_cover_451a", "headlamp_cover_tape_451a"}
+
+# Shading of the bodywork panels (review 2026-12-18): the bodywork CAD lofts are RULED (body_parts.loft: one ruled
+# B-rep face per pair of dense sections) and the OCCT export writes per-B-rep-face normals, so every section seam is
+# a C0 crease of a few degrees -> visible stripes on the glossy tank / seat / fenders / covers (Blender review renders
+# and the app).  Shading only: weld seam duplicates that are exactly coincident (identical vertex coordinate tuples)
+# and shade smooth with sharp edges above SMOOTH_ANGLE_DEG, so the real design edges stay crisp.  No proximity
+# tolerance: nearby but distinct vertices keep their topology, so geometry checks are unaffected.
+SMOOTH_ANGLE_DEG = 35.0
+
+
+def _transfer_panel_normals(me, welded):
+    """Match triangles by position since BMesh can reorder faces and rotate their loops."""
+    def corners(mesh):
+        coords = [tuple(v.co) for v in mesh.vertices]
+        for face in mesh.polygons:
+            points = tuple(coords[i] for i in face.vertices)
+            for offset, i in enumerate(face.loop_indices):
+                # Rotate to start at this corner, retaining winding for two-sided surfaces.
+                yield i, points[offset:] + points[:offset]
+
+    normals = welded.corner_normals
+    by_corner = {key: tuple(normals[i].vector) for i, key in corners(welded)}
+    # Keep package normals for collapsed triangles and any unmatched reverse faces.
+    result = [tuple(n.vector) for n in me.corner_normals]
+    for i, key in corners(me):
+        result[i] = by_corner.get(key, result[i])
+    for face in me.polygons:
+        face.use_smooth = True
+    me.normals_split_custom_set(result)
+
+
+def smooth_body_panels(objs):
+    import bmesh
+    done = []
+    for o in objs:
+        if o.type != "MESH" or o.data.users > 1 or o.get("group") == "hardware" or "instances" in o.keys():
+            continue
+        me = o.data
+        nv = len(me.vertices)
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        first_by_co = {}
+        targetmap = {}
+        for v in bm.verts:
+            key = (v.co.x, v.co.y, v.co.z)
+            target = first_by_co.setdefault(key, v)
+            if target is not v:
+                targetmap[v] = target
+        if targetmap:
+            bmesh.ops.weld_verts(bm, targetmap=targetmap)
+        # A weld can discard duplicate faces or collapse a zero-length edge. In that case
+        # only use the welded mesh to compute shading, preserving every original triangle.
+        shaded = me if len(bm.faces) == len(me.polygons) else bpy.data.meshes.new("panel_normals")
+        try:
+            bm.to_mesh(shaded)
+            if "custom_normal" in shaded.attributes:
+                shaded.attributes.remove(shaded.attributes["custom_normal"])
+            for p in shaded.polygons:
+                p.use_smooth = True
+            shaded.set_sharp_from_angle(angle=math.radians(SMOOTH_ANGLE_DEG))
+            shaded.update()
+            if shaded != me:
+                _transfer_panel_normals(me, shaded)
+                me.update()
+        finally:
+            bm.free()
+            if shaded != me:
+                bpy.data.meshes.remove(shaded)
+        done.append({"node": o.name, "vertsBefore": nv, "vertsAfter": len(me.vertices)})
+    return done
+
+
 def import_package(pkg, glb_rel, man_rel, sk, report):
     path = os.path.join(REPO_DIR, glb_rel)
     before = set(bpy.data.objects.keys())
     mats_before = set(bpy.data.materials.keys())
+    var_before = variant_names()
     bpy.ops.import_scene.gltf(filepath=path, merge_vertices=False, import_shading="NORMALS")
     new = [bpy.data.objects[n] for n in sorted(set(bpy.data.objects.keys()) - before)]
     rep = {"glb": glb_rel, "objects": len(new), "rigMerged": {}, "instancesRenamed": 0, "materialsMerged": [],
            "meshesMerged": [], "meshesRenamed": []}
+    rep["variantsRemapped"] = keep_variants(var_before, new)
+    # -- app group: the catalogue files the headlamp cover, its tape and the front fender under FIG.451A (an
+    # electrical figure, so the package wrote group 'electrical'); they are painted body panels -> garage group
+    # 'bodywork' (isolation, explode level).  Item / fiche / partNo provenance is unchanged.
+    if pkg == "bodywork":
+        rep["groupFixed"] = []
+        for o in new:
+            if o.get("group") == "electrical" and (o.get("slot") == "paint_body" or str(o.get("partId", o.name)) in BODY_GROUP_FIX):
+                o["group"] = "bodywork"
+                rep["groupFixed"].append(o.get("partId", o.name))
+        rep["smoothShaded"] = smooth_body_panels(new)
 
     # -- materials: a library material imported twice ('castAlu.001') -> the first one (same extras)
     for o in new:
@@ -256,6 +369,11 @@ def import_package(pkg, glb_rel, man_rel, sk, report):
             if b and b in bpy.data.materials and _props(bpy.data.materials[b]) == _props(m):
                 s.material = bpy.data.materials[b]
                 rep["materialsMerged"].append(m.name)
+            elif b and b in bpy.data.materials and _same_colour(bpy.data.materials[b], m):
+                # the same catalogue colour code written by two packages with different provenance wording
+                # (hexSource text only): one material, the first package's provenance kept
+                s.material = bpy.data.materials[b]
+                rep["materialsMerged"].append(f"{m.name} (hexSource text differs)")
             elif b:
                 raise RuntimeError(f"{pkg}: material {m.name} differs from {b} (extras {_props(m)} vs "
                                    f"{_props(bpy.data.materials[b])})")
@@ -388,10 +506,37 @@ def import_package(pkg, glb_rel, man_rel, sk, report):
         nm = o.name
         if not re.match(r"^[a-z][a-z0-9_]*$", nm):
             raise RuntimeError(f"{pkg}: object name {nm!r} after import (clash with an earlier package?)")
+    PKG_OBJECTS[pkg] = [o.name for o in new]
     for m in list(bpy.data.materials):
         if m.users == 0:
             bpy.data.materials.remove(m)
     report["packages"][pkg] = rep
+
+
+def keep_variants(before, new_objs):
+    """The glTF importer REPLACES the scene's KHR_materials_variants list with the imported file's list (blender_gltf
+    manage_material_variants) and the imported meshes index that list.  Restore the earlier variants in their order,
+    append the imported names that are new, and re-point the imported meshes' variant indices -> {imported idx: idx}."""
+    after = variant_names()
+    if after == before or not after:
+        return {}
+    V = bpy.data.scenes[0].gltf2_KHR_materials_variants_variants
+    names = list(before) + [n for n in after if n not in before]
+    V.clear()
+    for i, n in enumerate(names):
+        v = V.add()
+        v.variant_idx = i                         # index before name (the name setter uses it)
+        v.name = n
+    remap = {i: names.index(n) for i, n in enumerate(after)}
+    seen = set()
+    for o in new_objs:
+        if o.type != "MESH" or o.data.name in seen:
+            continue
+        seen.add(o.data.name)
+        for e in o.data.gltf2_variant_mesh_data:
+            for p in e.variants:
+                p.variant.variant_idx = remap[p.variant.variant_idx]
+    return {str(k): v for k, v in remap.items() if k != v}
 
 
 def _rewrite_glb_json(glb_path, gl):
@@ -458,11 +603,86 @@ FRAME_YEAR_RULES = [   # (years, code, confidence, source)
     (range(2011, 2028), "S-YPT", "inferred",
      "inferred: same frame finish as the 2010 L0 and M1 2021 catalogues (41100-32E20/E50-YPT); no per-year frame code"),
 ]
-EXTRA_CODES = {   # colour codes the catalogue's colourCodes table lacks
+EXTRA_CODES = {   # colour codes the catalogue's colourCodes table lacks (every hex is an estimate: no OEM RGB, INDEX 10.7)
     "S-YU8": {"name": "FLINT GRAY METALLIC", "finish": "metallic", "approxHex": "#6E7073",
               "hexSource": "estimated: keyword 'GRAY' -> #6E7073 (build_catalog.keyword_hex rule; no OEM RGB, INDEX 10.7); "
                            "name: research/dr650se/colours.json colourCharts (YU8)"},
+    "S-YC2": {"name": "CANDY GRAND BLUE (2004-2006 blue tank)", "finish": "candy", "approxHex": "#1B3A8C",
+              "hexSource": "estimated: 'Candy Grand Blue' -> deep candy blue #1B3A8C (no OEM RGB); code + name: "
+                           "research/dr650se/colours.json modelYearColours 2004-2006 (K6 catalogue tank 44100-32EK0-YC2)"},
+    "S-YLM": {"name": "BLUE (2007-2008 blue plastics, name not in the sources)", "finish": "gloss", "approxHex": "#1F4E9C",
+              "hexSource": "estimated: same blue as YKY Pearl Vigor Blue (the matching tank colour); code: colours.json "
+                           "modelYearColours 2007-2008 (K7-L0 front fender 53111-13E00-YLM)"},
+    "S-3WX": {"name": "BLACK (2010 black-bike tank)", "finish": "gloss", "approxHex": "#111111",
+              "hexSource": "estimated: keyword 'BLACK' -> #111111; name: colours.json colourCharts M1 3WX 'BLACK'; "
+                           "use: modelYearColours 2010 '019 (tank 3WX)'"},
+    "S-5UX": {"name": "WHITE (2010 white-bike tank; name not in the sources)", "finish": "gloss", "approxHex": "#F2F2EE",
+              "hexSource": "estimated: white bike (30H) -> #F2F2EE; code: colours.json modelYearColours 2010 '30H (tank 5UX)'"},
+    "S-YKS": {"name": "FIERY RED (2004-2006 yellow-bike rear shock spring)", "finish": "gloss", "approxHex": "#C3161C",
+              "hexSource": "estimated: 'Fiery Red' -> #C3161C; code: colours.json modelYearColours 2004-2006 note "
+                           "(K6 catalogue: rear shock spring colour YKS on the yellow bike)"},
+    "S-28W": {"name": "SPECIAL WHITE (2004-2006 blue-bike rear shock spring)", "finish": "gloss", "approxHex": "#F2F2EE",
+              "hexSource": "estimated: 'Special White' -> #F2F2EE; code: colours.json modelYearColours 2004-2006 note "
+                           "(K6 catalogue: rear shock spring colour 28W on the blue bike)"},
 }
+# catalogue approxHex values that the keyword rule got wrong (build_catalog.keyword_hex matched 'white' in the name)
+HEX_OVERRIDE = {
+    "S-YJ4": ("#1F45A0", "estimated: the code names the BLUE plastics of the 2004-2006 blue bike ('Blue (Grand Blue / "
+                         "Candy Grand Blue tank) with white'; K6 front fender 53111-13E00-YJ4) -> Grand Blue #1F45A0; the "
+                         "catalogue's #F2F2EE came from the keyword 'white' in the name"),
+    # review 2026-12-18: the keyword-grey #6E7073 (metallic) renders as a light silver frame; every Suzuki side CGI
+    # shows a near-black frame (2027 GY8 / 019 CGIs: lit main-spar median sRGB 41,47,49, shadow side 1,3,3)
+    "S-YPT": ("#3A3D41", "estimated: MET.THUNDER GRAY NO.2 = dark gunmetal; calibrated to the frame pixels of "
+                         "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png (lit main spar median "
+                         "sRGB 41,47,49); the catalogue's #6E7073 came from the keyword 'GRAY' (no OEM RGB, INDEX 10.7)"),
+}
+
+# Per-period part allocation of the slot-only schemes (no per-part BOM for these years): what the catalogues /
+# brochures in research/dr650se/colours.json and the Suzuki CGI side views say about individual panels.  Every panel
+# not named here takes the scheme's paint_body code (flagged inferred in the rows).  Codes of two-tone schemes are
+# split into their component colours: A8W = Solid Black (019) + Solid Iron Gray (YUD), GY8 = Champion Yellow No.2
+# (= YU1's name, K6 catalogue) + Solid Black (019).
+COLOURS_JSON = "research/dr650se/colours.json"
+CGI_GY8 = "research/_3d-references/ortho/dr650se_suzukiusa_2027_gy8_right_cgi.png"
+PANELS = {"tank": ["fuel_tank_420a"], "covers": ["frame_cover_l_445a", "frame_cover_r_445a"],
+          "cowl": ["headlamp_cover_451a"], "ffender": ["front_fender_451a"], "rfender": ["rear_fender_body_474a"]}
+PERIOD_PARTS = {
+    "2004_2006_yu1": {
+        "tank": ("S-YU1", "oem-catalogue", f"{COLOURS_JSON} 2004-2006: K6 catalogue fuel tank 44100-32EK0-YU1"),
+        "ffender": ("S-YU1", "oem-catalogue", f"{COLOURS_JSON} 2004-2006: K6 front fender -YU1"),
+        "covers": ("S-30H", "oem-catalogue", f"{COLOURS_JSON} 2004-2006: K6 'frame covers 30H white'")},
+    "2004_2006_yj4": {
+        "tank": ("S-YC2", "oem-catalogue", f"{COLOURS_JSON} 2004-2006: K6 catalogue fuel tank 44100-32EK0-YC2 (Candy Grand Blue)"),
+        "ffender": ("S-YJ4", "oem-catalogue", f"{COLOURS_JSON} 2004-2006: K6 front fender -YJ4"),
+        "covers": ("S-30H", "oem-catalogue", f"{COLOURS_JSON} 2004-2006: K6 'frame covers 30H white'")},
+    "2007_2008_yky": {
+        "tank": ("S-YKY", "oem-catalogue", f"{COLOURS_JSON} 2007-2008: K7-L0 catalogue tank 44100-32EP0-YKY"),
+        "ffender": ("S-YLM", "oem-catalogue", f"{COLOURS_JSON} 2007-2008: K7-L0 front fender 53111-13E00-YLM (blue)")},
+    "2007_2008_019": {
+        "tank": ("S-019", "oem-catalogue", f"{COLOURS_JSON} 2007-2008: K7-L0 catalogue tank 44100-32EM0-019"),
+        "ffender": ("S-019", "oem-catalogue", f"{COLOURS_JSON} 2007-2008: K7-L0 front fender 53111-13E00-019")},
+    "2009_019": {"tank": ("S-019", "oem-catalogue", f"{COLOURS_JSON} 2009: tank 44100-32ER0-019")},
+    "2009_30h": {"tank": ("S-30H", "oem-catalogue", f"{COLOURS_JSON} 2009: tank 44100-32ER0-30H")},
+    "2010_019": {"tank": ("S-3WX", "oem-catalogue", f"{COLOURS_JSON} 2010: '019 (tank 3WX)' (K7-L0 catalogue)")},
+    "2010_30h": {"tank": ("S-5UX", "oem-catalogue", f"{COLOURS_JSON} 2010: '30H (tank 5UX)' (K7-L0 catalogue)")},
+    "2020_yud": {"covers": ("S-019", "oem-catalogue", f"{COLOURS_JSON} 2020: M0 E01 fiche frame covers 47111-32E10-019")},
+    "2023_2026_a8w": {
+        "tank": ("S-019", "photo", f"{COLOURS_JSON} 2023-2026: A8W 'Solid Black & Iron Gray'; 2025/2026 US brochure: black bike"),
+        "covers": ("S-019", "photo", f"{COLOURS_JSON} 2023-2026: A8W; 2025/2026 US brochure: black bike"),
+        "rfender": ("S-019", "photo", f"{COLOURS_JSON} 2023-2026: A8W; 2025/2026 US brochure: black bike"),
+        "cowl": ("S-YUD", "photo", f"{COLOURS_JSON} 2023-2026: 2025/2026 US brochure 'grey front fender & headlamp cowl' (Iron Gray)"),
+        "ffender": ("S-YUD", "photo", f"{COLOURS_JSON} 2023-2026: 2025/2026 US brochure 'grey front fender & headlamp cowl' (Iron Gray)")},
+    "2027_gy8": {
+        "tank": ("S-YU1", "photo", f"{CGI_GY8}: yellow tank (GY8 = Champion Yellow No.2 / Solid Black; YU1 = Champion Yellow No.2)"),
+        "cowl": ("S-YU1", "photo", f"{CGI_GY8}: yellow headlamp cowl"),
+        "ffender": ("S-YU1", "photo", f"{CGI_GY8}: yellow front fender"),
+        "covers": ("S-019", "photo", f"{CGI_GY8}: black frame covers"),
+        "rfender": ("S-019", "photo", f"{CGI_GY8}: black rear fender")},
+}
+PERIOD_PARTS["2016_a8w"] = {k: (c, "inferred", f"inferred: same code A8W as 2023-2026 -> same split ({s.split(': ', 1)[-1]})")
+                            for k, (c, _conf, s) in PERIOD_PARTS["2023_2026_a8w"].items()}
+SPRING_BY_SCHEME = {   # rear shock spring colour code (K6 catalogue, colours.json 2004-2006 note)
+    "2004_2006_yu1": "S-YKS", "2004_2006_yj4": "S-28W"}
 
 
 def scheme_years(s):
@@ -488,10 +708,120 @@ def colour_material(cat_codes, code, kind):
     hs = rec.get("hexSource")
     hs = hs if isinstance(hs, str) else f"{(hs or {}).get('tag', 'estimated')}: catalogue colourCodes {code} approxHex " \
                                        f"({(hs or {}).get('note', '')[:120]})"
+    if code in HEX_OVERRIDE:
+        hx, hs = HEX_OVERRIDE[code]
     key = code.lower().replace("-", "_")
     if kind == "paint":
-        return paint(key, hx, metallic=rec.get("finish") == "metallic", colour_code=code, hex_source=hs)
-    return plastic(key, hx, gloss=True, colour_code=code, hex_source=hs)
+        m = paint(key, hx, metallic=rec.get("finish") == "metallic", colour_code=code, hex_source=hs)
+    elif kind == "decal":
+        m = plastic(f"decal_{key}", hx, roughness=0.35, gloss=False, colour_code=code, hex_source=hs)
+    else:
+        m = plastic(key, hx, gloss=True, colour_code=code, hex_source=hs)
+    _force_colour(m, hx, code, hs)
+    return m
+
+
+def _srgb_lin(h):
+    h = int(h.lstrip("#"), 16) if isinstance(h, str) else int(h)
+    out = []
+    for s in (16, 8, 0):
+        c = ((h >> s) & 0xFF) / 255.0
+        out.append(c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4)
+    return tuple(out)
+
+
+def _force_colour(m, hx, code, hs):
+    """lib.materials._make() returns an existing material by name: a same-named material imported from a package GLB
+    (e.g. the bodywork package's plastic_s_yj4, built from the catalogue's keyword hex) would keep its old colour and
+    ignore HEX_OVERRIDE.  The bike's colour truth is this function's hex: write it onto the material."""
+    lin = _srgb_lin(hx)
+    m.diffuse_color = (*lin, m.diffuse_color[3])
+    if m.node_tree is not None:
+        for n in m.node_tree.nodes:
+            if n.type == "BSDF_PRINCIPLED":
+                n.inputs["Base Color"].default_value = (*lin, 1.0)
+    m["hex"] = "#" + (hx.lstrip("#").lower() if isinstance(hx, str) else f"{int(hx):06x}")
+    m["colourCode"] = code
+    m["hexSource"] = hs
+
+
+def _clear_variants(o):
+    me = o.data
+    me.gltf2_variant_mesh_data.clear()
+    me.gltf2_variant_default_materials.clear()
+
+
+def _variant_map(o):
+    """{variant name: {slot: material name}} of a mesh object (from the add-on's mesh data)."""
+    names = variant_names()
+    out = {}
+    for e in o.data.gltf2_variant_mesh_data:
+        for p in e.variants:
+            out.setdefault(names[p.variant.variant_idx], {})[e.material_slot_index] = e.material.name if e.material else None
+    return out
+
+
+def build_body_variants(catalog, schemes, cat_codes, items, report):
+    """Bodywork (step 12 package) colour variants rebuilt on the bike: the package's own per-scheme mappings
+    (2021 picks, slot paint_body elsewhere) + the per-period allocation (PERIOD_PARTS); decals without a pick in a
+    scheme have no artwork in the sources for that period, so they take their panel's colour (hidden)."""
+    man = json.load(open(os.path.join(REPO_DIR, "build", "cad", BIKE, "bodywork", "manifest.json")))
+    kinds = {}
+    for rec in man["parts"]:
+        m = rec.get("material")
+        if isinstance(m, dict) and "colour" in m:
+            kinds[rec["node"]] = m["colour"]["kind"]
+    vnodes = {n: g for n, g in man["variantNodes"].items() if bpy.data.objects.get(n) is not None}
+    panel_of = {n: k for k, ns in PANELS.items() for n in ns}
+    panels = [n for n in vnodes if kinds.get(n) != "decal"]
+    decals = [n for n in vnodes if kinds.get(n) == "decal"]
+
+    def centre(n):
+        o = bpy.data.objects[n]
+        cs = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        return sum(cs, Vector()) / 8.0
+    host = {d: min(panels, key=lambda p: (centre(p) - centre(d)).length) for d in decals}
+    for n in vnodes:
+        _clear_variants(bpy.data.objects[n])
+    rows = []
+    chosen = {}                                       # (node, variant) -> material
+    for s in schemes:
+        v = s["gltfVariant"]
+        period = PERIOD_PARTS.get(s["id"], {})
+        for n in panels:
+            g = vnodes[n]
+            pick = (s.get("picks") or {}).get(g)
+            kind = kinds.get(n, "plastic")
+            if pick:
+                code, conf, how = items[pick].get("colourCode"), "oem", f"pick {pick}"
+            elif panel_of.get(n) in period:
+                code, conf, how = period[panel_of[n]]
+            elif (s.get("slots") or {}).get("paint_body"):
+                code, conf, how = s["slots"]["paint_body"], "inferred", "slot paint_body (no per-part allocation for this period)"
+            else:
+                code, conf, how = None, "default", "default material"
+            m = colour_material(cat_codes, code, kind) if code else bpy.data.objects[n].material_slots[0].material
+            chosen[(n, v)] = m
+            rows.append({"node": n, "scheme": s["id"], "variant": v, "code": code, "confidence": conf, "how": how})
+        for d in decals:
+            g = vnodes[d]
+            pick = (s.get("picks") or {}).get(g)
+            if pick and items[pick].get("colourCode"):
+                code = items[pick]["colourCode"]
+                m = colour_material(cat_codes, code, "decal")
+                rows.append({"node": d, "scheme": s["id"], "variant": v, "code": code, "confidence": "oem", "how": f"pick {pick}"})
+            else:
+                m = chosen[(host[d], v)]
+                rows.append({"node": d, "scheme": s["id"], "variant": v, "code": m.get("colourCode"), "confidence": "hidden",
+                             "how": f"no decal artwork / code for this period in the sources: takes the colour of {host[d]}"})
+            chosen[(d, v)] = m
+    for (n, v), m in chosen.items():
+        assign_variant(bpy.data.objects[n], v, m, slot=0)
+    report["bodyVariants"] = {"nodes": sorted(vnodes), "decalHosts": host, "rows": len(rows),
+                              "byConfidence": {c: sum(1 for r in rows if r["confidence"] == c)
+                                               for c in sorted({r["confidence"] for r in rows})}}
+    bpy.context.scene["bodyVariants"] = json.dumps(rows)
+    return rows
 
 
 def build_variants(catalog, report):
@@ -533,6 +863,17 @@ def build_variants(catalog, report):
                 kn_rows.append({"node": node, "scheme": s["id"], "item": pick, "code": code})
         for code, vs in per.items():
             assign_variant(o, vs, colour_material(cat_codes, code, "plastic"), slot=0)
+    # rear shock spring: the 2004-2006 catalogue gives it a colour per body colour (YKS red / 28W white)
+    sp_rows = []
+    sp = bpy.data.objects.get("rear_shock_spring")
+    if sp is not None and sp.type == "MESH":
+        for sid, code in SPRING_BY_SCHEME.items():
+            s = next((x for x in schemes if x["id"] == sid), None)
+            if s is None:
+                continue
+            assign_variant(sp, s["gltfVariant"], colour_material(cat_codes, code, "paint"), slot=0)
+            sp_rows.append({"node": sp.name, "scheme": sid, "code": code,
+                            "src": f"{COLOURS_JSON} modelYearColours 2004-2006 note (K6 catalogue)"})
     # wheels: rims natural aluminium, hubs black in every period (colours.json nonBodyFinishes: no colour code in any
     # catalogue; brochure photos) -> every scheme maps them explicitly to their (unchanged) material, which also keeps
     # every scheme's variant in the export (the glTF exporter drops variants that map nothing: V1)
@@ -546,9 +887,72 @@ def build_variants(catalog, report):
             if sl.material is not None:
                 assign_variant(o, all_v, sl.material, slot=i)
                 wheel_rows.append({"node": node, "slot": i, "material": sl.material.name})
+    body_rows = build_body_variants(catalog, schemes, cat_codes, items, report) if bpy.data.objects.get("fuel_tank_420a") else []
     report["variants"] = {"schemes": len(schemes), "frame": rows, "knuckleCovers": kn_rows, "wheels": wheel_rows,
+                          "shockSpring": sp_rows,
                           "wheelsSource": "research/dr650se/colours.json nonBodyFinishes 'rims': aluminium natural/silver, "
                                           "no colour code in any catalogue; brochure photos: silver rims, black hubs"}
+    report["variants"]["truth"] = variant_truth(schemes, items, rows, kn_rows, body_rows, sp_rows, catalog)
+
+
+def variant_truth(schemes, items, frame_rows, kn_rows, body_rows, sp_rows, catalog):
+    """V1 / V2 on the Blender scene (MODELING-PLAN 6.3):
+    V1  one variant per scheme, and a variant only touches nodes declared for colour: the bodywork alternative-group
+        nodes, the paint_frame slot (frame), knuckle covers (468A / 469A groups), the rear shock spring (period colour)
+        and the wheels (explicit unchanged mappings).
+    V2  every mapped material's colourCode = the expected code: the picked item's colour suffix (2021 schemes) or the
+        allocation row (period / slot rules)."""
+    names = variant_names()
+    cat_codes_v2 = {c["code"]: c for c in catalog.get("colourCodes", [])}
+    want = {s["gltfVariant"] for s in schemes}
+    declared = {"frame", "knuckle_cover_r", "knuckle_cover_l", "rear_shock_spring", "rim_front", "rim_rear", "hub_front",
+                "hub_rear"} | {r["node"] for r in body_rows}
+    touched, mism, checked = set(), [], 0
+    expect = {}
+    for r in frame_rows:
+        if r["frame"]:
+            expect[("frame", r["gltfVariant"])] = r["frame"]
+    for r in kn_rows:
+        expect[(r["node"], next(s["gltfVariant"] for s in schemes if s["id"] == r["scheme"]))] = r["code"]
+    for r in body_rows:
+        if r["code"]:
+            expect[(r["node"], r["variant"])] = r["code"]
+    for r in sp_rows:
+        expect[(r["node"], next(s["gltfVariant"] for s in schemes if s["id"] == r["scheme"]))] = r["code"]
+    for o in bpy.data.objects:
+        if o.type != "MESH" or not len(o.data.gltf2_variant_mesh_data):
+            continue
+        touched.add(o.name)
+        vm = _variant_map(o)
+        for v, slots in vm.items():
+            for sl, mn in slots.items():
+                key = (o.name, v)
+                if key in expect:
+                    checked += 1
+                    got = bpy.data.materials[mn].get("colourCode") if mn else None
+                    if got != expect[key]:
+                        mism.append({"node": o.name, "variant": v, "slot": sl, "material": mn, "got": got, "want": expect[key]})
+                    elif mn:
+                        # the material's actual base colour must be the code's hex too (a same-named material
+                        # imported from a package can carry another colour under the right code)
+                        rec = cat_codes_v2.get(expect[key]) or EXTRA_CODES.get(expect[key]) or {}
+                        hx = HEX_OVERRIDE[expect[key]][0] if expect[key] in HEX_OVERRIDE else rec.get("approxHex")
+                        bm = bpy.data.materials[mn]
+                        bc = None
+                        if bm.node_tree is not None:
+                            bc = next((tuple(n.inputs["Base Color"].default_value)[:3] for n in bm.node_tree.nodes
+                                       if n.type == "BSDF_PRINCIPLED"), None)
+                        if hx and bc is not None and max(abs(a - b) for a, b in zip(bc, _srgb_lin(hx))) > 0.01:
+                            mism.append({"node": o.name, "variant": v, "slot": sl, "material": mn, "got": got,
+                                         "want": expect[key], "rgb": [round(c, 3) for c in bc], "wantHex": hx})
+    # 2021 picks: the picked item's colour suffix must be the bound node's code
+    pick_rows = [r for r in body_rows if r["how"].startswith("pick ")]
+    pick_bad = [r for r in pick_rows if r["code"] != items[r["how"][5:]].get("colourCode")]
+    return {"variantsInScene": len(names), "schemes": len(want), "missingVariants": sorted(want - set(names)),
+            "missingVariantCount": len(want - set(names)), "undeclaredNodeCount": len(touched - declared),
+            "extraVariants": sorted(set(names) - want), "undeclaredNodes": sorted(touched - declared),
+            "nodesWithVariants": len(touched), "v2Checked": checked, "v2Mismatches": len(mism) + len(pick_bad),
+            "v2Detail": (mism + pick_bad)[:20], "pickRows": len(pick_rows)}
 
 
 # ------------------------------------------------------------------ 4. renders
@@ -672,6 +1076,41 @@ def pose_renders(render_dir, params, kin):
     print("[assemble] pose renders", list(poses))
 
 
+def export_base(path, sk):
+    """The bike without the M3 packages (bodywork / electrical / cables): build/dr650se_base.raw.glb, the environment
+    of the M3 package pipelines (their own parts must not be in it)."""
+    m3 = {n for p, _g, _m in PACKAGES_M3 for n in PKG_OBJECTS.get(p, [])}
+    hide = set()
+    for n in m3:
+        o = bpy.data.objects.get(n)
+        if o is not None:
+            hide.add(o)
+            hide.update(o.children_recursive)
+    for o in hide:
+        o.hide_viewport = True
+    bpy.context.view_layer.update()
+    expect = []
+    for pkg, glb_rel, _ in PACKAGES_M1 + PACKAGES_M2:
+        gl, _b = G.read(os.path.join(REPO_DIR, glb_rel))
+        expect += [n["name"] for n in gl["nodes"]]
+    expect = sorted(set(expect) | set(sk))
+    info = bpy.context.scene["assetInfo"]
+    bpy.context.scene["assetInfo"] = json.dumps({"bike": BIKE, "assembly": "base (rolling_chassis+engine+fasteners, no M3 packages)",
+                                                 "packages": [p[0] for p in PACKAGES_M1 + PACKAGES_M2]})
+    try:
+        summ = export_glb(path, gpu_instances=True, expect_nodes=expect,
+                          copyright="Thumper Garage: OEM-dimension model, not an OEM file")
+        order = verify_instances(path)
+    finally:
+        bpy.context.scene["assetInfo"] = info
+        for o in hide:
+            o.hide_viewport = False
+        bpy.context.view_layer.update()
+    print("[assemble] base export", os.path.relpath(path, REPO_DIR), summ["nodes"], "nodes,", len(hide), "M3 objects hidden")
+    return {"glb": os.path.relpath(path, REPO_DIR), "nodes": summ["nodes"], "meshes": summ["meshes"], "bytes": summ["bytes"],
+            "m3ObjectsHidden": len(hide), "instanceOrder": order}
+
+
 # ------------------------------------------------------------------ main
 def main():
     global PACKAGES
@@ -712,7 +1151,8 @@ def main():
         expect += [n["name"] for n in gl["nodes"]]
     expect = sorted(set(expect) | set(sk))
     bpy.context.scene["assetInfo"] = json.dumps({"bike": BIKE, "assembly": "rolling_chassis" if chassis_only else
-                                                 "rolling_chassis+engine", "packages": [p[0] for p in PACKAGES]})
+                                                 "complete (rolling_chassis+engine+bodywork+electrical+cables+fasteners)",
+                                                 "packages": [p[0] for p in PACKAGES]})
     summ = export_glb(out_glb, gpu_instances=True, expect_nodes=expect,
                       copyright="Thumper Garage: OEM-dimension model, not an OEM file")
     tris = sum(sum(len(pg.vertices) - 2 for pg in o.data.polygons) for o in bpy.context.scene.objects if o.type == "MESH")
@@ -724,7 +1164,16 @@ def main():
     print("[assemble] export", json.dumps({k: v for k, v in report["export"].items() if k not in ("materials", "variants")}),
           f"variants {len(summ['variants'])}")
     report["export"]["instanceOrder"] = verify_instances(out_glb)
-    side = os.path.join(REPO_DIR, "build", f"{stem}.assembly.json")
+    if not chassis_only and "--no-base" not in flags:
+        report["base"] = export_base(os.path.join(REPO_DIR, "build", f"{BASE_STEM}.raw.glb"), sk)
+    side_dir = os.path.dirname(os.path.abspath(out_glb))
+    out_name = os.path.basename(out_glb)
+    if out_name.endswith(".raw.glb"):
+        side = os.path.join(side_dir, out_name[:-len(".raw.glb")] + ".assembly.json")
+    elif out_name.endswith(".glb"):
+        side = os.path.join(side_dir, out_name[:-len(".glb")] + ".assembly.json")
+    else:
+        side = os.path.join(side_dir, out_name + ".assembly.json")
     json.dump(report, open(side, "w"), indent=1)
 
     if render_dir:

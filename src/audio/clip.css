@@ -1,0 +1,9 @@
+.clip { margin: 6px 2px 0 4px; font-size: 11px; color: var(--text-2); overflow-wrap: anywhere; }
+.clip-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.clip-controls .btn { flex: auto; padding: 0 5px; font-size: 11px; min-height: 34px; }
+.clip-controls .btn:disabled { opacity: .5; cursor: default; }
+.clip-controls .btn[aria-pressed=true] { border-color: var(--accent-2); color: var(--accent-2); }
+.clip-controls [role=timer] { font: 11px var(--mono); min-width: 7ch; text-align: center; }
+.clip p { margin: 4px 0; }
+.clip p:empty { display: none; }
+@media (pointer: coarse) { .clip-controls .btn { min-height: 44px; } }

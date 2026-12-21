@@ -755,3 +755,26 @@ Proxies for each bike are listed in `RECORDINGS-FRIENDS.md`. CAL parameters, in 
 - J.B. Heywood, *Internal Combustion Engine Fundamentals*, 2nd ed.
 - S. Allam & M. Åbom, papers on sound propagation in narrow porous channels / monoliths (J. Sound Vib., 2005–2006)
 - A. Selamet et al., SAE papers on catalytic-converter acoustics
+
+## 15. Four-stroke realism core in MultiEngine (realism-core-4t, 2026-12-18)
+
+MultiEngine shares the realism core of SYNTH-DESIGN §23. The same `cal.rc` fields and defaults apply, read through `this.rc`. Per-cylinder and per-port parts:
+
+- **Combustion draws.** `_sparkC(i)` calls `_rcDraw(i, x_c, ℓ_i, efi, rngs[i])` with cylinder i's own AR(1) state (`rcX[i]`, `rcX[8+i]`). EFI engines use lamSigEfi. The draws change burn time, mixture and spark per cylinder per cycle, so cylinders differ from cycle to cycle and from each other. Phase-cloned partners (`_cloneSpark`) take their gain scatter from the master's kernel σ (`cSigK`).
+- **Port volume velocity.** Every exhaust port has its own previous port pressure (`mPP[q]`) for the ṁ/ρ_gas correction. The flow-weighted reference temperature is taken from cylinder 0's first port.
+- **Valve-curtain jet.** One TPT band per port (`mVjF[q]`, up to MC_MAXP = 12). The band only runs while that valve flows, to save CPU on the four.
+- **Tail jet.** Plume memory and the Strouhal band are applied per outlet o (`jetE/jetU/jetF/jetG[o]`, up to MC_MAXO = 6).
+- **Mechanics.**
+  - Valve events (scaled by mkH) go through `_valve4`; the slap arming angle scatters and the slaps go through `_slap4` (× _kS). Both write to the shared contact-pulse rings.
+  - The ring readout clears `qClutch` when the clutch ring is non-zero, so the event-only silent skip still holds.
+  - The cam-chain tension table sums every cylinder's valves at its firing offset (`_chainTable(cphi)`).
+  - In-gear rattle uses the singles' law with _kR.
+- **Afterfire.** Per-cylinder Wiebe pocket burn (`cpopE0/cpopT/cpopDur/cpopXb`) and per-cylinder post-oxidation.
+- **EFI limiter.** A cut cycle sends no fuel to the pipe (`limFuel`).
+- **Two-mass driveline.** Same model as the singles.
+- **ISC.** New spark-lead gain `cal.isc.kignD`. Its default (0.05·kign) reproduces the old law.
+- **FZ6 idle.** The idle wander is a deterministic open-loop limit cycle, not ISC tuning. With the ISC off and every random draw off, the FZ6 idle swings ±11 % with a 2 s period, at x_r 0.73–0.78 and VE 0.10. No P / I / D / spark-gain combination brought it below 3.7 % (0.25 s means; real 1.0–1.35 %). It predates this work (5.3 % before). It is left to the FZ6 gas-exchange calibration (CALIBRATION.md §22.6).
+
+- **Per-bike combustion scatter.** The twins and the 125 need more kernel scatter than the defaults: F 900 XR `cal.rc { kerSig: 0.09, kerDil: 0.8 }` and SX125 `{ kerSig: 0.09, kerDil: 0.6 }` (CALIBRATION.md §22.4). Without them the F 900 XR idle crest fell out of the real spread and the SX125 idle stayed far too uniform (eJit 4.9, real 13–19).
+
+CPU: see CALIBRATION.md §22.8. The singles gained the larger head and clutch banks; the four (N ≥ 3) keeps its fast paths.

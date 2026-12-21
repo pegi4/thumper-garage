@@ -64,6 +64,47 @@
   .ab { display:grid; grid-template-columns: 1fr auto; gap:6px; align-items:center; }
   .knob { display:none; }
   .knob.show { display:flex; }
+  .group { display:contents; }
+  .group:not(:first-child) > h2:first-child { margin-top:12px; }
+
+  @media (max-width: 900px) {
+    html, body { height:auto; min-height:100%; }
+    body { overflow-x:hidden; overflow-y:auto; }
+    header { height:auto; padding:10px 12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; }
+    header h1 { order:1; flex:1 1 auto; min-width:0; font-size:16px; white-space:normal; overflow-wrap:anywhere; }
+    #audio { order:2; flex:0 0 auto; min-height:42px; padding:8px 14px; }
+    header .sub { order:3; flex:1 1 100%; white-space:normal; overflow:visible; overflow-wrap:anywhere; font-size:11.5px; }
+    header .sp { display:none; }
+    header .pill { order:4; flex:0 1 auto; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+    header a.pill { display:inline-flex; align-items:center; min-height:36px; padding:6px 10px; }
+    main { display:block; height:auto; }
+    aside { display:flex; flex-direction:column; border-right:0; border-bottom:1px solid var(--line); padding:12px; overflow:visible; }
+    .group { display:block; }
+    .group-engine { order:1; }
+    .group-machine { order:2; }
+    .group-view { order:3; }
+    .group-engine > h2:first-child { margin-top:2px; }
+    .group + .group { border-top:1px solid var(--line); margin-top:12px; padding-top:2px; }
+    select, button { min-height:40px; }
+    input[type=range] { min-height:28px; }
+    .row { margin:8px 0; gap:8px; }
+    #hold { padding:12px; font-size:14px; }
+    .stage { grid-template-columns:repeat(2, minmax(0,1fr)); grid-template-rows:none; gap:10px; padding:12px; height:auto; }
+    .card { height:240px; }
+    #c-xs { grid-column:1 / -1; grid-row:auto; height:280px; }
+    #c-crank { grid-column:1 / -1; height:240px; }
+    #c-pv, #c-spec { grid-column:auto; }
+    #c-pipe { grid-column:1 / -1; height:260px; }
+  }
+
+  @media (max-width: 600px) {
+    .stage { grid-template-columns:minmax(0,1fr); }
+    #c-xs { height:260px; }
+    #c-crank, #c-pv { height:230px; }
+    #c-spec { height:220px; }
+    #c-pipe { height:240px; }
+    #c-xs, #c-crank, #c-pv, #c-spec, #c-pipe { grid-column:auto; }
+  }
 </style>
 </head>
 <body>
@@ -79,6 +120,7 @@
 </header>
 <main>
   <aside>
+    <section class="group group-machine">
     <h2>Machine</h2>
     <div class="row"><label for="bike">Bike</label><select id="bike"></select></div>
     <div class="row knob" id="k-cyl"><label for="kitCyl">Cylinder</label><select id="kitCyl" title="Two-stroke cylinder kit (src/audio/physical/kits-2t.js; aftermarket port maps are EST)"></select></div>
@@ -94,16 +136,21 @@
     <div class="row"><label for="intake">Intake</label><select id="intake"></select></div>
     <div class="row"><label for="listener">Listener</label><select id="listener"></select></div>
     <div class="row"><label for="quality">Quality</label><select id="quality" title="Multi-cylinder engines: 'low' / 'very low' replay phase-cloned copies of the physical cylinders (cheaper; single-cylinder bikes ignore it)"><option value="high">high (all cylinders physical)</option><option value="low">low (half cloned)</option><option value="verylow">very low (1 physical)</option></select></div>
+    </section>
 
+    <section class="group group-engine">
     <h2>Engine</h2>
     <div class="row"><button id="elec">Electric</button><button id="kick">Kick</button><button id="kill">Kill <kbd>K</kbd></button></div>
     <div class="row"><label>Throttle</label><input type="range" id="thr" min="0" max="1" step="0.01" value="0"><output id="o-thr">0%</output></div>
     <button id="hold" style="width:100%">Hold to rev <kbd>Space</kbd></button>
     <div class="row"><label>Snap to</label><input type="range" id="snap" min="0.1" max="1" step="0.05" value="1"><output id="o-snap">100%</output></div>
-    <div class="row"><label>Gear</label><input type="range" id="gear" min="0" max="5" step="1" value="0"><output id="o-gear">N</output></div>
+    <div class="row"><label>Gear</label><input type="range" id="gear" min="0" max="5" step="1" value="0" title="N / 1–5"><output id="o-gear">N</output></div>
+    <div class="row knob" id="k-speed"><span class="u" id="o-speed" title="Road speed at the current rpm and selected manual gear">— km/h</span></div>
     <div class="row knob" id="k-auto"><span class="u" id="o-auto" title="Two-speed centrifugal automatic on a rolling road (gear ≥ 1 = D): road speed, clutch 1 / 2 torque at the crank (· = open, ~ = slipping, ■ = locked)">D: 0 km/h</span></div>
     <div class="row"><label>Extra load</label><input type="range" id="load" min="0" max="1" step="0.01" value="0"><output id="o-load">0%</output></div>
+    </section>
 
+    <section class="group group-view">
     <h2>View</h2>
     <div class="row"><button id="slow" title="Slow motion (key M): visuals replay one captured cycle slowly; audio stays real-time">Slow motion</button>
       <select id="slowf"><option value="0.05">1/20</option><option value="0.02" selected>1/50</option><option value="0.005">1/200</option></select></div>
@@ -112,14 +159,15 @@
       <div class="big"><div class="k">firing freq</div><span class="v" id="r-f0">0.0</span><span class="u">Hz</span></div>
     </div>
     <div class="kv" id="kv"></div>
-    <div class="hint">Free-running crank: the model's own gas, friction, inertia and load torques set the rpm. Gear adds the bike's reflected inertia + road load. <kbd>B</kbd> A/B · <kbd>M</kbd> slow-mo · <kbd>E</kbd> start · <kbd>1</kbd>–<kbd>5</kbd>/<kbd>N</kbd> gear</div>
+    <div class="hint">Free-running crank: the model's own gas, friction, inertia and load torques set the rpm. Gear adds the bike's reflected inertia + road load. <kbd>B</kbd> A/B · <kbd>M</kbd> slow-mo · <kbd>E</kbd> start · <kbd id="gear-keys">1–5</kbd>/<kbd>N</kbd> gear</div>
+    </section>
   </aside>
   <div class="stage">
     <div class="card" id="c-xs"><h3>Cylinder</h3><canvas></canvas></div>
     <div class="card" id="c-crank"><h3>720° crank-angle diagram</h3><canvas></canvas></div>
     <div class="card" id="c-pv"><h3>p–V diagram (log–log)</h3><canvas></canvas></div>
     <div class="card" id="c-spec"><h3>Spectrum</h3><canvas></canvas></div>
-    <div class="card" id="c-pipe"><h3>Intake ← cylinder → exhaust: pressure waves</h3><canvas></canvas></div>
+    <div class="card" id="c-pipe"><h3>Intake ← cylinder → exhaust</h3><canvas></canvas></div>
   </div>
 </main>
 <script type="module" src="./engine-lab.js"></script>

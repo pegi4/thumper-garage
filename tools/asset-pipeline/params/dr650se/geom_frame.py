@@ -268,10 +268,18 @@ est("geom.frame.shock_mount.cross", [round(_spar_x(0.800) - (19.0 / math.cos(mat
 est("geom.frame.head_mount.frame_boss", [0.805, 0.848, 0.0], "m", 0.02,
     "upper (head-hanger) plates' frame bolt: boss under the backbone (401A plates 41991 hang from the "
     "backbone)", src="401A")
-est("geom.frame.front_mount.cross", [0.957, 0.600, 0.0], "m", 0.015,
-    "cross tube between the cradle rails carrying the front engine-mount tabs", src="fit")
-est("geom.frame.front_mount.frame_bolts", [[0.981, 0.590], [0.976, 0.556]], "m", 0.015,
-    "two 8x100 bolts (401A ref 4) through the front plates and frame tabs, above the engine bolt", src="401A")
+est("geom.frame.front_mount.cross", [0.952, 0.578, 0.0], "m", 0.015,
+    "cross tube between the cradle rails carrying the front engine-mount tabs (no dimension in 401A; hidden behind "
+    "the header's rising leg in the side CGI, u ~1377 v ~836). Was the fit (0.957, 0.600): the header (OD 38.1) "
+    "leaves the exhaust port (engine package, (941.9, 629.4) along the 16 deg port axis) straight over it and its "
+    "underside at x 0.957 is y ~0.606, so the tube top (OD 25) must sit at y <= 0.591 for the MODELING-PLAN X1 15 mm "
+    "-> centre lowered 22 mm to 0.578, and 5 mm rearward to 0.952 so the joggled front plates (hull of the plate "
+    "bolts + engine bolt, r 12) clear it (dr-m2-fixes 2026-12-17)",
+    src="CLR")
+est("geom.frame.front_mount.frame_bolts", [[0.981, 0.580], [0.976, 0.556]], "m", 0.015,
+    "two 8x100 bolts (401A ref 4) through the front plates and frame tabs, above the engine bolt (401A shows the "
+    "order, not the heights). Upper bolt lowered 10 mm inside its tol (was 0.590, dr-m2-fixes 2026-12-17): its "
+    "boss (OD 18) top then sits >= 15 mm under the header leaving the port (X1)", src="401A")
 est("geom.frame.front_mount.engine_bolt", P(1385, 905), "m", 0.006,
     "front engine bolt (SM 3-6 bolt 5, 10x130) = flange bolt head visible below the oil cooler",
     px_=[[1385, 905]])

@@ -213,6 +213,7 @@ export class Path {
     this.gw = Math.ceil((maxX - minX + 2 * radius + 2 * cell) / cell);
     this.gh = Math.ceil((maxZ - minZ + 2 * radius + 2 * cell) / cell);
     const lists = new Array(this.gw * this.gh);
+    const closest = new Float64Array(lists.length).fill(Infinity);
     const segs = this.closed ? this.N : this.N - 1;
     const r = radius + cell * 0.75;
     for (let i = 0; i < segs; i++) {
@@ -224,12 +225,26 @@ export class Path {
       for (let cz = cz0; cz <= cz1; cz++) for (let cx = cx0; cx <= cx1; cx++) {
         if (cx < 0 || cz < 0 || cx >= this.gw || cz >= this.gh) continue;
         const px = this.gx0 + (cx + 0.5) * cell, pz = this.gz0 + (cz + 0.5) * cell;
-        if (segDist(px, pz, this.x[i], this.z[i], this.x[j], this.z[j]) > r) continue;
+        const distance = segDist(px, pz, this.x[i], this.z[i], this.x[j], this.z[j]);
+        if (distance > r) continue;
         const k = cz * this.gw + cx;
-        (lists[k] ||= []).push(i);
+        closest[k] = Math.min(closest[k], distance);
+        (lists[k] ||= []).push(i, distance);
       }
     }
-    this.grid = lists.map((l) => (l ? Int32Array.from(l) : null));
+    // At any point in a cell, each distance differs from its centre value
+    // by at most half the diagonal. A segment farther behind than the full
+    // diagonal can never win. Keep ties in the original order at switchbacks.
+    const diagonal = Math.SQRT2 * cell + 1e-8;
+    this.grid = lists.map((list, k) => {
+      const limit = closest[k] + diagonal;
+      let n = 0;
+      for (let i = 0; i < list.length; i += 2) {
+        if (list[i + 1] <= limit) list[n++] = list[i];
+      }
+      list.length = n;
+      return Int32Array.from(list);
+    });
   }
 
   /**
@@ -241,9 +256,9 @@ export class Path {
     if (cx < 0 || cz < 0 || cx >= this.gw || cz >= this.gh) return null;
     const list = this.grid[cz * this.gw + cx];
     if (!list) return null;
-    let best = Infinity, bi = -1, bt = 0, bd = 0;
+    let best = Infinity, bi = -1, bt = 0, side = 0, length2 = 1;
     for (let k = 0; k < list.length; k++) {
-      const i = list[k], j = this._idx(i + 1);
+      const i = list[k], j = i + 1 === this.N ? 0 : i + 1;
       const ax = this.x[i], az = this.z[i];
       const dx = this.x[j] - ax, dz = this.z[j] - az;
       const L2 = dx * dx + dz * dz || 1;
@@ -253,13 +268,13 @@ export class Path {
       const d2 = qx * qx + qz * qz;
       if (d2 < best) {
         best = d2; bi = i; bt = t;
-        const L = Math.sqrt(L2);
-        bd = ((x - ax) * -dz + (z - az) * dx) / L; // right = (-dz, dx)
+        length2 = L2;
+        side = (x - ax) * -dz + (z - az) * dx; // right = (-dz, dx)
       }
     }
     if (bi < 0) return null;
     out.s = (bi + bt) * this.step;
-    out.d = bd;
+    out.d = side / Math.sqrt(length2);
     out.dist = Math.sqrt(best);
     return out;
   }

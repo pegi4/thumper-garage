@@ -171,7 +171,8 @@ export class RideUI {
       this.coach?.note('pause');
       return true;
     }
-    if (ev.type === 'gearUp') this.coach?.note('gearUp');
+    const auto2 = !!this.ride?.auto2;
+    if (ev.type === 'gearUp') { if (!auto2) this.coach?.note('gearUp'); }
     else if (ev.type === 'respawn') this.coach?.note('respawn');
     if (m?.open) {
       // entry menu: the pad's gear / throttle buttons just start riding (like W/E on the keyboard)
@@ -254,7 +255,7 @@ export class RideUI {
     if (hs) {
       if (g?.mode === 'climb' && this._band) hs.band = this._band;
       // contextual hint (one at a time; never in timed runs or under a menu)
-      if (this.coach && this.hud) {
+      if (this.coach && this.hud && hs.device !== 'touch') {
         const p = hs.phys;
         let off = null;
         if (p?.pos && typeof ride.world?.trackFrame === 'function') {
@@ -266,7 +267,7 @@ export class RideUI {
         const h = this.coach.update(dt, {
           device: hs.device, mode: g?.mode, phase: g?.phase, speed: hs.speed || 0, throttle: hs.throttle || 0,
           steer: inp?.steer ?? 0, gear: hs.gear, gears: hs.gears, rpm: hs.rpm, redline: e?.p?.redline || e?.redlineRpm || 7000,
-          running: hs.running, crashed: hs.crashed, gearbox: hs.gearbox, stuck: ride.respawner?.stuckT || 0,
+          running: hs.running, crashed: hs.crashed, gearbox: hs.gearbox, auto2: hs.auto2 ?? !!ride.auto2, stuck: ride.respawner?.stuckT || 0,
           menuOpen: !!m?.open, offTrack: off,
         });
         this.hud.showHint(h);

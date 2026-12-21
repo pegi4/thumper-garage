@@ -502,22 +502,24 @@ def build(cfg, out_dir):
                     group="hardware", **ex(N["axle_holder_nuts"], hs))
         out["layout"]["axleHolderStudsLeg"] = L["studs"]
 
-    # ---- brake-hose clamp on the caliper-side boot guide lug (537A-15/16)
-    if cfg.get("hose_clamp"):
-        hc = cfg["hose_clamp"]
+    # ---- brake-hose clamp on the caliper-side boot guide lug (537A-15/16); the same clamp on the other leg's lug
+    #      holds the speedometer cable (330A-14/15, cable routing 2026-12-18): loop on the leg's outboard side
+    hcs = cfg.get("hose_clamp") or []
+    for hc in ([hcs] if isinstance(hcs, dict) else hcs):
         L = legs[hc["side"]]
         s = hc["side"].lower()
         n = lambda base: N[base].format(s=s)                     # noqa: E731
         with pv.part(hc["node"]):
             hl, hw_, ht = (mm("fork", "hose_clamp", i) for i in range(3))
             mm("fork", "boot_guide.lug"), mm("fork", "boot_guide.len")
+        zs = -1.0 if hc["side"] == "L" else 1.0                  # outboard = -z on the left leg, +z on the right
         x_rear = -slider_od / 2.0 - L["lug_l"]
         tcl = L["t_g0"] + L["g_len"] * 0.5 + 9.0
         clamp = FK.box(x_rear - ht, x_rear, tcl - hw_ / 2.0, tcl + hw_ / 2.0, -hl / 2.0, hl / 2.0)
-        loop = FK.cyl_y(5.5, tcl - hw_ / 2.0, tcl + hw_ / 2.0, x_rear - 6.0, -hl / 2.0 - 3.0) - \
-            FK.cyl_y(4.0, tcl - hw_, tcl + hw_, x_rear - 6.0, -hl / 2.0 - 3.0)
+        loop = FK.cyl_y(5.5, tcl - hw_ / 2.0, tcl + hw_ / 2.0, x_rear - 6.0, zs * (hl / 2.0 + 3.0)) - \
+            FK.cyl_y(4.0, tcl - hw_, tcl + hw_, x_rear - 6.0, zs * (hl / 2.0 + 3.0))
         B.part(hc["node"], clamp + loop, parent=n("slider_frame"), material=MAT["clamp"], item=hc["item"],
-               side=hc["side"], lod="detail", group="brakes", **ex(hc["node"], hc["side"]))
+               side=hc["side"], lod="detail", group=hc.get("group", "brakes"), **ex(hc["node"], hc["side"]))
         tpl, spec, dims = B.stdp(hc["screw_item"], hc["screw_node"])
         B.instances(hc["screw_node"] + "_grp", tpl, [hc["screw_node"]], [place([x_rear - ht, tcl, 0.0], [-1, 0, 0])],
                     parent=n("slider_frame"), material=MAT["bolt"], item=hc["screw_item"], side=hc["side"],
@@ -730,7 +732,10 @@ def build(cfg, out_dir):
         cw, ch, ct = (mm("tc", "clip", i) for i in range(3))
         pv.mm("fs.tube_top_t"), mm("tc", "stem_boss_od")
     clip = TC.cable_clip(w=cw, h=ch, t=ct)
-    B.part(nd, clip, parent=SF, matrix=m_mul(m_t(sb_od / 2.0 + 0.0, v_ub0 - ch, -18.0), m_ry(90)),
+    # U in the steering plane (thickness along app z): the brake hose passes laterally through it in front of the
+    # head-tube top (step 14 routing; with the former m_ry(90) the hose would have had to run fore-aft into the
+    # head tube)
+    B.part(nd, clip, parent=SF, matrix=m_t(sb_od / 2.0 + 0.0, v_ub0 - ch, -18.0),
            material=MAT["clip"], item=I[nd], side="L", lod="detail", group="front", **ex(nd, "L"))
     # brake-hose guide (lower bracket, caliper side) under the front... clamped by the outer rear pinch bolt
     nd = N["hose_guide"]

@@ -222,6 +222,8 @@ export class Effects {
 
   _headlight() {
     const g = this.model.geometry, r = this.model.rig;
+    this.headlightOn = false;
+    if (g.headlightMount === 'none') return;
     // a real headlight is ~1 % of low sun at 5 m: visible in the forest shade / at dusk, not a floodlight
     const spot = new THREE.SpotLight(0xfff4e0, 9, 60, THREE.MathUtils.degToRad(22), 0.5, 1.6);
     spot.name = 'ride-headlight';
@@ -231,7 +233,7 @@ export class Effects {
     this.model.root.updateMatrixWorld(true);
     let parent = this.model.root;
     const p = hl.clone(), tp = hl.clone().add(new THREE.Vector3(8, -1.4, 0));
-    if (r.steer) {
+    if (r.steer && g.headlightMount !== 'frame') {
       parent = r.steer;
       const toSteer = new THREE.Matrix4().copy(r.steer.matrixWorld).invert().multiply(this.model.root.matrixWorld);
       p.applyMatrix4(toSteer); tp.applyMatrix4(toSteer);
@@ -246,6 +248,7 @@ export class Effects {
   }
 
   setHeadlight(on) {
+    if (!this.headlight) return;
     this.headlightOn = on;
     this.headlight.visible = on;
   }

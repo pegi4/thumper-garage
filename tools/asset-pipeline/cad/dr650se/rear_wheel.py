@@ -130,6 +130,9 @@ CFG = {
     # left spacer outer face: left arm inner face at the axle 97.6 (swingarm_shock GLB, vs the shared nominal
     # swingarm.inner_lat 98) - 0.3
     "spacer_l_outer_z": 97.3,
+    # hose guide (558A-25) loop 9.5 mm outboard of its M5 pan screw (558A-26, head d 9.5): with the loop straight over
+    # the screw the brake hose (OD 8) runs through the screw head (cable routing 2026-12-18; estimated, +-2)
+    "hose_guide_loop_off": 9.5,
     "roles": {
         "axle": "chassis.rear_axle", "pivot": "chassis.swingarm.pivot", "chain_line": "drive.chain_line_z_mm",
         "sprocket.teeth": "drive.sprocket.rear.teeth", "sprocket.centre_bore": "drive.sprocket.rear.centre_bore",

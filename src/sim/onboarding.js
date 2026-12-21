@@ -9,7 +9,7 @@
 //   coach.note(type)      // input / game events: 'gearUp', 'respawn', 'crash', 'land', 'pause', 'steer'
 //
 // ctx: { device, mode, phase, speed, throttle, steer, gear, gears, rpm, redline, running, crashed, gearbox,
-//        stuck (s), menuOpen, offTrack (|d| − hw, m), riding (s since the first throttle) }
+//        auto2, stuck (s), menuOpen, offTrack (|d| − hw, m), riding (s since the first throttle) }
 // No DOM; node-safe.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -76,7 +76,7 @@ export class HintCoach {
     // 2. respawn: crashed or stuck for a moment
     else if (!this.done.respawn && (tick('stuck', (c.stuck || 0) > 0.8 || c.crashed) > 0.6)) want = this._hint('respawn', dev, 'Respawn', 'back on the trail, rolling');
     // 3. revs up near the redline in a low gear: shift up
-    else if (!this.done.shift && c.running && c.gearbox !== 'auto' && c.gear > 0 && c.gear < (c.gears || 5) && tick('rev', c.rpm > (c.redline || 7000) - 400) > 0.25) want = this._hint('shift', dev, 'Shift up', 'every gear is yours: 1 → 2 → 3');
+    else if (!this.done.shift && !c.auto2 && c.gearbox !== 'auto' && c.gear > 0 && c.gear < (c.gears || 5) && tick('rev', c.rpm > (c.redline || 7000) - 400) > 0.25) want = this._hint('shift', dev, 'Shift up', 'every gear is yours: 1 → 2 → 3');
     // 4. drifting off the trail and not steering yet
     else if (!this.done.steer && this._ridingT > 2 && tick('off', (c.offTrack ?? -1) > -0.8 && Math.abs(c.steer || 0) < 0.2) > 0.5) want = this._hint('steer', dev, 'Steer', 'tap to correct, hold to turn');
     // 5. after the first landing: lean back in the air (a tip, shown once)

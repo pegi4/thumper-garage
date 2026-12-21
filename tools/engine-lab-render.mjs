@@ -163,7 +163,9 @@ function rollScenario(eng) {
 
 /** Render one scenario; returns { L, R, fs, model, frames } */
 export function renderScenario(bike, exhaust, scen, { fs = 48000, seed = 7, listener = 'rear', intake = null, knobs = {}, onBlock = null, quality = 'high', physics = null, kit = null } = {}) {
-  const cfg = compileConfig(bike, SPECS[bike], { exhaust, intake, knobs, listener, kit });
+  // Keep the calibrated 2018–20 SX reference for old render jobs.
+  const specs = bike === 'sx125' && exhaust !== 'sx125-stock-e5' ? null : SPECS[bike];
+  const cfg = compileConfig(bike, specs, { exhaust, intake, knobs, listener, kit });
   const m = createEngine(fs, seed, cfg); // single-cylinder configs: the untouched PhysicalEngine
   m.configure(cfg);
   if (physics) m.setPhysics(physics);

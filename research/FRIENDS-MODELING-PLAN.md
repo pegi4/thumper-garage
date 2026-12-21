@@ -2,6 +2,8 @@
 
 Written by the `friends-modeling-plan` task on 2026-12-17.
 
+**Implementation update, 21 December 2026.** The [current garage](../ROADMAP.md) includes the SX 125, SM 610 i.e., FZ6-S, F 900 XR and both Vitpilen 401 generations. The original build order and estimates below are historical. See the [399 cc reference](husqvarna-vitpilen401/GEN2-REFERENCE.md) and [SM 610 trim notes](husqvarna-sm610ie/PHOTO-TRIMS.md) for what the photos establish and which details still need confirmation.
+
 **The four bikes**
 - Aprilia SX 125 (4-stroke, 2018 on)
 - Husqvarna SM 610 i.e. (MY2007-09)

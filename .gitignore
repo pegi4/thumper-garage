@@ -11,3 +11,10 @@ __pycache__/
 
 # YouTube reference audio: local measurement only, never committed or shipped
 research/sounds/yt-raw/
+
+# Credentials stay outside the checkout. Avoid accidentally staging local copies.
+.env
+.env.*
+!.env.example
+*.key
+*.pem

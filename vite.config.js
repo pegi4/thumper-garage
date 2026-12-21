@@ -4,7 +4,7 @@
 //   `npm run dev` / tools/shot.mjs exhaust the OS inotify limit (ENOSPC) on Linux.
 // - three.js lives in its own vendor chunk; the warning limit is raised because three's
 //   minified core alone is ~700 kB and cannot be split further.
-import { defineConfig } from 'vite';
+import { defineConfig, normalizePath } from 'vite';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -13,8 +13,24 @@ const root = dirname(fileURLToPath(import.meta.url));
 // GitHub Pages serves the site from /<repo>/; set BASE_PATH there (see .github/workflows/pages.yml).
 const base = process.env.BASE_PATH || '/';
 
+// Build the ground worker in the same graph as Ride so both can reuse cached
+// World and Three.js modules. Vite still handles the regular worker URL in dev.
+const sharedGroundWorker = {
+  name: 'shared-ground-worker',
+  apply: 'build',
+  enforce: 'pre',
+  transform(source, id) {
+    if (id !== normalizePath(resolve(root, 'src/sim/world-jobs.js'))) return;
+    const url = "new URL('./ground.worker.js', import.meta.url)";
+    if (!source.includes(url)) this.error('Ground worker URL not found in world-jobs.js');
+    const reference = this.emitFile({ type: 'chunk', id: resolve(root, 'src/sim/ground.worker.js') });
+    return source.replace(url, `import.meta.ROLLUP_FILE_URL_${reference}`);
+  },
+};
+
 export default defineConfig({
   base,
+  plugins: [sharedGroundWorker],
   server: {
     watch: {
       ignored: ['**/research/**', '**/.asset-venv/**', '**/build/**', '**/audio-samples/**', '**/audio-out/**', '**/dist/**', '**/shots/**'],
@@ -34,6 +50,7 @@ export default defineConfig({
         main: resolve(root, 'index.html'),
         engineLab: resolve(root, 'tools/engine-lab.html'),
         soundCompare: resolve(root, 'tools/sound-compare.html'),
+        deviceCheck: resolve(root, 'tools/device-check.html'),
       },
     },
   },

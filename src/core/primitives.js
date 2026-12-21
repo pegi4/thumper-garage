@@ -77,7 +77,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import * as THREE from 'three';
-import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { creasePlate } from './plate-normals.js';
+import { DecalProjector } from './decal-projection.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { M, paint, plastic, powder } from './materials.js';
 
@@ -143,6 +144,13 @@ const hasDOM = () => typeof document !== 'undefined' && !!document.createElement
 // §1  GEOMETRY CORE — GeoBuilder, grids with smooth normals, frames, paths
 // ═════════════════════════════════════════════════════════════════════════════
 
+function growArray(array, required) {
+  if (required <= array.length) return array;
+  const grown = new array.constructor(Math.max(required, 2 * array.length));
+  grown.set(array);
+  return grown;
+}
+
 /**
  * Accumulates triangles (position/normal/uv/[color]) and emits one indexed BufferGeometry.
  * `grid()` is the work-horse: a (u × v) lattice of points with area-weighted smooth normals
@@ -151,8 +159,33 @@ const hasDOM = () => typeof document !== 'undefined' && !!document.createElement
  * Exported so bike builders can make their own custom surfaces.
  */
 export class GeoBuilder {
-  constructor() { this.pos = []; this.nor = []; this.uv = []; this.col = []; this.idx = []; this.hasColor = false; }
-  get count() { return this.pos.length / 3; }
+  #positions = new Float32Array();
+  #normals = new Float32Array();
+  #uvs = new Float32Array();
+  #colors = null;
+  #indices = new Float64Array();
+  #vertices = 0;
+  #indexCount = 0;
+
+  get count() { return this.#vertices; }
+
+  #reserve(vertices, indices, colored) {
+    const capacity = this.#positions.length / 3;
+    const required = this.#vertices + vertices;
+    const available = required > capacity ? Math.max(required, capacity * 2) : capacity;
+    this.#positions = growArray(this.#positions, available * 3);
+    this.#normals = growArray(this.#normals, available * 3);
+    this.#uvs = growArray(this.#uvs, available * 2);
+    if (colored && !this.#colors) {
+      this.#colors = new Float32Array(available * 3);
+      this.#colors.fill(1, 0, this.#vertices * 3);
+    } else if (this.#colors) {
+      this.#colors = growArray(this.#colors, available * 3);
+    }
+    if (this.#colors && !colored) this.#colors.fill(1, this.#vertices * 3, required * 3);
+    this.#indices = growArray(this.#indices, this.#indexCount + indices);
+    this.#vertices = required;
+  }
 
   /**
    * @param {THREE.Vector3[][]} rows  rows[u][v]
@@ -163,34 +196,50 @@ export class GeoBuilder {
     const nu = rows.length, nv = rows[0].length;
     if (nu < 2 || nv < 2) return this;
     const base = this.count;
-    const P = new Float32Array(nu * nv * 3);
+    const iu = closedU ? nu : nu - 1, jv = closedV ? nv : nv - 1;
+    this.#reserve(nu * nv, iu * jv * 6, colors);
+    const P = this.#positions.subarray(base * 3, this.count * 3);
+    const N = this.#normals.subarray(base * 3, this.count * 3);
+    const uvs = this.#uvs, col = this.#colors;
     for (let i = 0; i < nu; i++) {
       const r = rows[i];
+      const v = i / iu;
       for (let j = 0; j < nv; j++) {
-        const p = r[j], k = (i * nv + j) * 3;
+        const p = r[j], vtx = i * nv + j, k = vtx * 3;
         P[k] = p.x; P[k + 1] = p.y; P[k + 2] = p.z;
-        this.pos.push(p.x, p.y, p.z);
-        this.uv.push(j / (closedV ? nv : nv - 1), i / (closedU ? nu : nu - 1));
-        if (colors) { const c = colors[i]; this.col.push(c.r, c.g, c.b); }
-        else this.col.push(1, 1, 1);
+        const t = (base + vtx) * 2;
+        uvs[t] = j / jv; uvs[t + 1] = v;
+        if (colors) {
+          const c = colors[i], t = (base + vtx) * 3;
+          col[t] = c.r; col[t + 1] = c.g; col[t + 2] = c.b;
+        }
       }
     }
-    if (colors) this.hasColor = true;
-    const N = new Float32Array(nu * nv * 3);
-    const id = (i, j) => (i % nu) * nv + (j % nv);
-    const iu = closedU ? nu : nu - 1, jv = closedV ? nv : nv - 1;
-    const tris = [];
+
+    // Write indices once and accumulate face normals in the same order.
+    // The flip affects winding here and the normal sign below.
+    const indices = this.#indices;
+    let offset = this.#indexCount;
     for (let i = 0; i < iu; i++) for (let j = 0; j < jv; j++) {
-      const a = id(i, j), b = id(i + 1, j), c = id(i, j + 1), d = id(i + 1, j + 1);
-      tris.push(a, b, c, b, d, c);
+      const row = i * nv, next = ((i + 1) % nu) * nv, col = (j + 1) % nv;
+      const a = row + j, b = next + j, c = row + col, d = next + col;
+      indices[offset++] = base+a;
+      indices[offset++] = base+(flip ? c : b);
+      indices[offset++] = base+(flip ? b : c);
+      indices[offset++] = base+b;
+      indices[offset++] = base+(flip ? c : d);
+      indices[offset++] = base+(flip ? d : c);
+      accumulate(a*3, b*3, c*3);
+      accumulate(b*3, d*3, c*3);
     }
-    // area-weighted face normals (dP/du × dP/dv orientation)
-    for (let t = 0; t < tris.length; t += 3) {
-      const a = tris[t] * 3, b = tris[t + 1] * 3, c = tris[t + 2] * 3;
+    this.#indexCount = offset;
+    function accumulate(a, b, c) {
       const e1x = P[b] - P[a], e1y = P[b + 1] - P[a + 1], e1z = P[b + 2] - P[a + 2];
       const e2x = P[c] - P[a], e2y = P[c + 1] - P[a + 1], e2z = P[c + 2] - P[a + 2];
       const nx = e1y * e2z - e1z * e2y, ny = e1z * e2x - e1x * e2z, nz = e1x * e2y - e1y * e2x;
-      for (const q of [a, b, c]) { N[q] += nx; N[q + 1] += ny; N[q + 2] += nz; }
+      N[a] += nx; N[a + 1] += ny; N[a + 2] += nz;
+      N[b] += nx; N[b + 1] += ny; N[b + 2] += nz;
+      N[c] += nx; N[c + 1] += ny; N[c + 2] += nz;
     }
     // degenerate rows (poles): average normals over the row
     const fixPole = (isRow, idx) => {
@@ -214,13 +263,9 @@ export class GeoBuilder {
     const s = flip ? -1 : 1;
     for (let k = 0; k < N.length; k += 3) {
       let l = Math.hypot(N[k], N[k + 1], N[k + 2]);
-      if (l < 1e-20) { this.nor.push(0, 1, 0); continue; }
+      if (l < 1e-20) { N[k] = 0; N[k + 1] = 1; N[k + 2] = 0; continue; }
       l = s / l;
-      this.nor.push(N[k] * l, N[k + 1] * l, N[k + 2] * l);
-    }
-    for (let t = 0; t < tris.length; t += 3) {
-      if (flip) this.idx.push(base + tris[t], base + tris[t + 2], base + tris[t + 1]);
-      else this.idx.push(base + tris[t], base + tris[t + 1], base + tris[t + 2]);
+      N[k] *= l; N[k + 1] *= l; N[k + 2] *= l;
     }
     return this;
   }
@@ -243,16 +288,25 @@ export class GeoBuilder {
     if (r2.length < 3) return this;
     const faces = THREE.ShapeUtils.triangulateShape(r2, []);
     const base = this.count;
-    for (const p of r3) {
-      this.pos.push(p.x, p.y, p.z); this.nor.push(normal.x, normal.y, normal.z); this.uv.push(0, 0);
-      if (color) { this.col.push(color.r, color.g, color.b); this.hasColor = true; } else this.col.push(1, 1, 1);
+    this.#reserve(r3.length, faces.length * 3, color);
+    const positions = this.#positions, normals = this.#normals, colors = this.#colors;
+    for (let i = 0; i < r3.length; i++) {
+      const p = r3[i], j = (base + i) * 3;
+      positions[j] = p.x; positions[j + 1] = p.y; positions[j + 2] = p.z;
+      normals[j] = normal.x; normals[j + 1] = normal.y; normals[j + 2] = normal.z;
+      if (color) { colors[j] = color.r; colors[j + 1] = color.g; colors[j + 2] = color.b; }
     }
     const e1 = V3(), e2 = V3(), cr = V3();
+    const indices = this.#indices;
+    let offset = this.#indexCount;
     for (const f of faces) {
       e1.subVectors(r3[f[1]], r3[f[0]]); e2.subVectors(r3[f[2]], r3[f[0]]); cr.crossVectors(e1, e2);
-      if (cr.dot(normal) >= 0) this.idx.push(base + f[0], base + f[1], base + f[2]);
-      else this.idx.push(base + f[0], base + f[2], base + f[1]);
+      const forward = cr.dot(normal) >= 0;
+      indices[offset++] = base + f[0];
+      indices[offset++] = base + f[forward ? 1 : 2];
+      indices[offset++] = base + f[forward ? 2 : 1];
     }
+    this.#indexCount = offset;
     return this;
   }
 
@@ -263,44 +317,147 @@ export class GeoBuilder {
     if (!nor) geo.computeVertexNormals();
     const nrm = geo.attributes.normal;
     const base = this.count;
+    const ix = geo.index;
+    const cnt = ix ? ix.count : pos.count;
+    this.#reserve(pos.count, Math.ceil(cnt / 3) * 3, col && pos.count);
+    const positions = this.#positions, normals = this.#normals, uvs = this.#uvs, colors = this.#colors;
     const v = V3(), n = V3();
     const nm = matrix ? new THREE.Matrix3().getNormalMatrix(matrix) : null;
     const flipW = matrix && matrix.determinant() < 0;
     for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i); n.fromBufferAttribute(nrm, i);
       if (matrix) { v.applyMatrix4(matrix); n.applyMatrix3(nm).normalize(); }
-      this.pos.push(v.x, v.y, v.z); this.nor.push(n.x, n.y, n.z);
-      if (uv) this.uv.push(uv.getX(i), uv.getY(i)); else this.uv.push(0, 0);
-      if (col) { this.col.push(col.getX(i), col.getY(i), col.getZ(i)); this.hasColor = true; } else this.col.push(1, 1, 1);
+      const j = (base + i) * 3;
+      positions[j] = v.x; positions[j + 1] = v.y; positions[j + 2] = v.z;
+      normals[j] = n.x; normals[j + 1] = n.y; normals[j + 2] = n.z;
+      if (uv) {
+        const k = (base + i) * 2;
+        uvs[k] = uv.getX(i); uvs[k + 1] = uv.getY(i);
+      }
+      if (col) { colors[j] = col.getX(i); colors[j + 1] = col.getY(i); colors[j + 2] = col.getZ(i); }
     }
-    const ix = geo.index;
-    const cnt = ix ? ix.count : pos.count;
+    const indices = this.#indices;
+    let offset = this.#indexCount;
     for (let t = 0; t < cnt; t += 3) {
-      const a = ix ? ix.getX(t) : t, b = ix ? ix.getX(t + 1) : t + 1, c = ix ? ix.getX(t + 2) : t + 2;
-      if (flipW) this.idx.push(base + a, base + c, base + b);
-      else this.idx.push(base + a, base + b, base + c);
+      const b = ix ? ix.getX(t + 1) : t + 1, c = ix ? ix.getX(t + 2) : t + 2;
+      indices[offset++] = base + (ix ? ix.getX(t) : t);
+      indices[offset++] = base + (flipW ? c : b);
+      indices[offset++] = base + (flipW ? b : c);
     }
+    this.#indexCount = offset;
     return this;
   }
 
   build() {
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
-    g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nor, 3));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
-    if (this.hasColor) g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3));
-    g.setIndex(this.idx);
-    g.computeBoundingSphere();
-    g.computeBoundingBox();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(this.#positions.subarray(0, this.count * 3), 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(this.#normals.subarray(0, this.count * 3), 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(this.#uvs.subarray(0, this.count * 2), 2));
+    if (this.#colors) g.setAttribute('color', new THREE.Float32BufferAttribute(this.#colors.subarray(0, this.count * 3), 3));
+    const indices = this.#indices.subarray(0, this.#indexCount);
+    let wide = false;
+    for (let i = indices.length - 1; i >= 0; i--) {
+      if (indices[i] >= 65535) {
+        wide = true;
+        break;
+      }
+    }
+    g.setIndex(wide ? new THREE.Uint32BufferAttribute(indices, 1) : new THREE.Uint16BufferAttribute(indices, 1));
+    computeBuilderBounds(g);
     return g;
   }
 }
 
 /** Merge several geometries (any mix of indexed / non-indexed) into one. Keeps position/normal/uv(/color). */
 export function mergeGeometryList(list, matrices = null) {
-  const gb = new GeoBuilder();
-  list.forEach((g, i) => g && gb.add(g, matrices ? matrices[i] : null));
-  return gb.build();
+  const entries = [];
+  list.forEach((g, i) => { if (g) entries.push([g, matrices?.[i]]); });
+  return mergeGeometryEntries(entries);
+}
+
+// A complete merge knows its size before copying. Write into the final
+// buffers instead of growing GeoBuilder's JS arrays and converting them.
+function mergeGeometryEntries(entries) {
+  let vertices = 0, indexCount = 0, hasColor = false;
+  for (const [geo] of entries) {
+    const count = geo.attributes.position.count;
+    vertices += count;
+    indexCount += 3 * Math.ceil((geo.index?.count ?? count) / 3);
+    hasColor ||= !!geo.attributes.color && count > 0;
+  }
+  const positions = new Float32Array(vertices * 3);
+  const normals = new Float32Array(vertices * 3);
+  const uvs = new Float32Array(vertices * 2);
+  const colors = hasColor ? new Float32Array(vertices * 3).fill(1) : null;
+  const index = new Uint32Array(indexCount);
+  const v = V3(), n = V3(), nm = new THREE.Matrix3();
+  let base = 0, offset = 0, wideIndex = false;
+
+  for (const [geo, matrix] of entries) {
+    const { position, uv, color } = geo.attributes;
+    if (!geo.attributes.normal) geo.computeVertexNormals();
+    const normal = geo.attributes.normal;
+    if (matrix) nm.getNormalMatrix(matrix);
+    for (let i = 0; i < position.count; i++) {
+      v.fromBufferAttribute(position, i);
+      n.fromBufferAttribute(normal, i);
+      if (matrix) { v.applyMatrix4(matrix); n.applyMatrix3(nm).normalize(); }
+      const j = (base + i) * 3;
+      positions[j] = v.x; positions[j + 1] = v.y; positions[j + 2] = v.z;
+      normals[j] = n.x; normals[j + 1] = n.y; normals[j + 2] = n.z;
+      if (uv) {
+        const k = (base + i) * 2;
+        uvs[k] = uv.getX(i); uvs[k + 1] = uv.getY(i);
+      }
+      if (color) {
+        colors[j] = color.getX(i);
+        colors[j + 1] = color.getY(i);
+        colors[j + 2] = color.getZ(i);
+      }
+    }
+    const ix = geo.index;
+    const count = ix ? ix.count : position.count;
+    const flip = matrix && matrix.determinant() < 0;
+    for (let i = 0; i < count; i += 3) {
+      const a = base + (ix ? ix.getX(i) : i);
+      const b = base + (ix ? ix.getX(i + 1) : i + 1);
+      const c = base + (ix ? ix.getX(i + 2) : i + 2);
+      index[offset++] = a;
+      index[offset++] = flip ? c : b;
+      index[offset++] = flip ? b : c;
+      // Three.js reserves 65535 for primitive restart in 16-bit index buffers.
+      if (a >= 65535 || b >= 65535 || c >= 65535) wideIndex = true;
+    }
+    base += position.count;
+  }
+
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
+  if (colors) g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  g.setIndex(new THREE.BufferAttribute(wideIndex ? index : new Uint16Array(index), 1));
+  computeBuilderBounds(g);
+  return g;
+}
+
+// Both builders produce packed positions without morph targets. Reuse the box
+// center for the sphere so Three.js need not scan the same extrema twice.
+function computeBuilderBounds(geometry) {
+  geometry.computeBoundingBox();
+  const { min, max } = geometry.boundingBox;
+  const positions = geometry.attributes.position.array;
+  if (positions.length && !Number.isFinite(min.x + min.y + min.z + max.x + max.y + max.z)) {
+    geometry.computeBoundingSphere();
+    return;
+  }
+  const center = geometry.boundingBox.getCenter(V3());
+  let radiusSquared = 0;
+  for (let i = 0; i < positions.length; i += 3) {
+    const x = center.x - positions[i], y = center.y - positions[i + 1], z = center.z - positions[i + 2];
+    radiusSquared = Math.max(radiusSquared, x * x + y * y + z * z);
+  }
+  geometry.boundingSphere = new THREE.Sphere(center, Math.sqrt(radiusSquared));
 }
 
 /**
@@ -960,6 +1117,37 @@ export function shellGeometry(points, o = {}) {
   return g;
 }
 
+// Three.js builds disposable flat normals during extrusion. The plate's crease
+// pass supplies its own normals immediately after centering the positions.
+class PlateExtrusion extends THREE.ExtrudeGeometry {
+  // Private fields initialize once super() has finished its initial extrusion.
+  #constructed;
+
+  computeVertexNormals() {
+    if (#constructed in this) super.computeVertexNormals();
+  }
+}
+
+function plateUVGenerator() {
+  const uv = [V2(), V2(), V2(), V2()];
+  return {
+    generateTopUV(_geometry, points, a, b, c) {
+      uv[0].set(points[a * 3], points[a * 3 + 1]);
+      uv[1].set(points[b * 3], points[b * 3 + 1]);
+      uv[2].set(points[c * 3], points[c * 3 + 1]);
+      return uv;
+    },
+    generateSideWallUV(_geometry, points, a, b, c, d) {
+      const axis = Math.abs(points[a * 3 + 1] - points[b * 3 + 1]) < Math.abs(points[a * 3] - points[b * 3]) ? 0 : 1;
+      uv[0].set(points[a * 3 + axis], 1 - points[a * 3 + 2]);
+      uv[1].set(points[b * 3 + axis], 1 - points[b * 3 + 2]);
+      uv[2].set(points[c * 3 + axis], 1 - points[c * 3 + 2]);
+      uv[3].set(points[d * 3 + axis], 1 - points[d * 3 + 2]);
+      return uv;
+    },
+  };
+}
+
 /**
  * Extruded plate: outline in local XY, thickness along Z centred on z = 0. Outline dims are exact
  * (bevel is inset). Normals creased at > creaseAngle.
@@ -968,21 +1156,15 @@ export function plateGeometry(outline, thickness = 0.004, { bevel = 0.0008, hole
   const shape = makeShape(outline, holes);
   const b = Math.max(0, Math.min(bevel, thickness * 0.45));
   const depth = Math.max(1e-5, thickness - 2 * b);
-  let geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: b > 0 ? bevelSegments : 0, curveSegments: 6, steps: 1 });
-  geo.translate(0, 0, -depth / 2);
-  geo = toCreasedNormals(geo, creaseAngle * DEG);
+  const options = { depth, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: b > 0 ? bevelSegments : 0, curveSegments: 6, steps: 1, UVGenerator: plateUVGenerator() };
+  const geo = new PlateExtrusion(shape, options);
+  delete options.UVGenerator;
+  // Only Z changes. The extrusion normals are about to be replaced, so skip
+  // the full matrix transform and normal renormalization on every corner.
+  const positions = geo.attributes.position.array;
+  for (let i = 2; i < positions.length; i += 3) positions[i] -= depth / 2;
+  creasePlate(geo, creaseAngle * DEG, depth / 2 + b);
   fixZeroNormals(geo);
-  // The flat faces are exactly planar: force their normals to ±Z. (Creasing would otherwise blend the
-  // first shallow bevel ring into the face, and large cap triangles then show diagonal shading streaks.)
-  {
-    const p = geo.attributes.position, n = geo.attributes.normal, zt = depth / 2 + b, eps = 1e-7;
-    for (let i = 0; i + 2 < p.count; i += 3) {
-      const z0 = p.getZ(i);
-      if (Math.abs(Math.abs(z0) - zt) > eps || Math.abs(p.getZ(i + 1) - z0) > eps || Math.abs(p.getZ(i + 2) - z0) > eps) continue;
-      for (let k = 0; k < 3; k++) n.setXYZ(i + k, 0, 0, Math.sign(z0));
-    }
-    n.needsUpdate = true;
-  }
   geo.computeBoundingSphere();
   return geo;
 }
@@ -992,8 +1174,9 @@ function fixZeroNormals(geo) {
   const n = geo.attributes.normal, p = geo.attributes.position;
   const a = V3(), b = V3(), c = V3();
   for (let i = 0; i < n.count; i++) {
-    const l = Math.hypot(n.getX(i), n.getY(i), n.getZ(i));
-    if (l > 0.5 && Number.isFinite(l)) continue;
+    const x = n.getX(i), y = n.getY(i), z = n.getZ(i);
+    const lengthSq = x*x + y*y + z*z;
+    if (lengthSq > 0.25 && Number.isFinite(lengthSq)) continue;
     const t = i - (i % 3);
     let f = V3(0, 0, 1);
     if (!geo.index && t + 2 < p.count) {
@@ -1049,9 +1232,7 @@ function plateToY(g) { g.rotateX(-Math.PI / 2); return g; }
 
 /** Place many copies of a geometry with matrices and merge (fast "baked instancing"). */
 export function instanceMerge(geo, matrices) {
-  const gb = new GeoBuilder();
-  for (const m of matrices) gb.add(geo, m);
-  return gb.build();
+  return mergeGeometryEntries(geo ? Array.from(matrices, (m) => [geo, m]) : []);
 }
 
 /** Matrix helper: compose(position[], euler[] radians, scale[]) */
@@ -1281,17 +1462,17 @@ export function decalPlane(material, w = 0.2, h = 0.08, { segW = 24, segH = 10, 
     m.updateMatrixWorld(true);
     const mw = m.matrixWorld, inv = mw.clone().invert();
     const d = dir ? toV3(dir).normalize() : V3(0, 0, -1).transformDirection(mw);
-    const rc = new THREE.Raycaster();
+    const projector = new DecalProjector(meshes, d);
+    const rc = projector.fallback ? new THREE.Raycaster(undefined, d, 0, maxDist * 2) : null;
     const p = g.attributes.position;
-    const v = V3();
+    const origin = V3();
     for (let i = 0; i < p.count; i++) {
-      v.fromBufferAttribute(p, i).applyMatrix4(mw);
-      rc.set(v.clone().addScaledVector(d, -maxDist), d);
-      rc.far = maxDist * 2;
-      const hit = rc.intersectObjects(meshes, false)[0];
-      if (!hit) continue;
-      const q = hit.point.clone().addScaledVector(d, -offset).applyMatrix4(inv);
-      p.setXYZ(i, q.x, q.y, q.z);
+      origin.fromBufferAttribute(p, i).applyMatrix4(mw).addScaledVector(d, -maxDist);
+      if (rc) rc.set(origin, d);
+      const point = rc ? rc.intersectObjects(meshes, false)[0]?.point : projector.nearest(origin, maxDist * 2);
+      if (!point) continue;
+      origin.copy(point).addScaledVector(d, -offset).applyMatrix4(inv);
+      p.setXYZ(i, origin.x, origin.y, origin.z);
     }
     p.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere();
     return m;
@@ -1363,16 +1544,14 @@ export function tire(o = {}) {
   }
   for (let i = 1; i <= nl; i++) { const ps = (i / nl) * (Math.PI / 2); prof.push([Rm - (Rm - Rb) * Math.sin(ps), Wb / 2 + ((Wc - Wb) / 2) * Math.cos(ps)]); }
   prof.push([Rb - 0.003, Wb / 2 - 0.002], [Rb - 0.003, -Wb / 2 + 0.002]);
-  const gb = new GeoBuilder();
   const carcass = latheGeometry(prof, { segments: sg(segments, 24), closed: true, creaseAngle: 70, axis: 'z' });
-  gb.add(carcass);
+  const entries = [[carcass]];
   if (knobby) {
     const kl = kp.l * W, kw = kp.w * W;
     const knob = knobGeometry(kl, kw, kH, 0.004);
     const circ = TAU * Ro;
     let rows = Math.round(circ / (kl * kp.pitch));
     rows += rows % 2;
-    const mats = [];
     const e = 1e-3;
     for (let k = 0; k < rows; k++) {
       const th = (k / rows) * TAU;
@@ -1389,12 +1568,11 @@ export function tire(o = {}) {
         const Z = V3().crossVectors(X, Y);
         const m = new THREE.Matrix4().makeBasis(X, Y, Z);
         m.setPosition(er.clone().multiplyScalar(r).add(V3(0, 0, y)));
-        mats.push(m);
+        entries.push([knob, m]);
       }
     }
-    gb.add(instanceMerge(knob, mats));
   }
-  const m = mesh(gb.build(), material, name);
+  const m = mesh(mergeGeometryEntries(entries), material, name);
   m.userData = { size: S, radius: Ro, beadRadius: Rb, width: W };
   return m;
 }
@@ -2039,10 +2217,10 @@ export function gear(o = {}) {
       n.setXY(i, nn.x * c - nn.y * s, nn.x * s + nn.y * c);
     }
   }
-  const gb = new GeoBuilder().add(geo);
+  const parts = [geo];
   if (o.hub) {
     const hd = o.hub.dia ?? bore + 0.012, hl = o.hub.length ?? width * 1.6;
-    gb.add(cylGeo(hd / 2, hl, { rIn: bore / 2, axis: 'z', seg: 32, ch: 0.0008 }));
+    parts.push(cylGeo(hd / 2, hl, { rIn: bore / 2, axis: 'z', seg: 32, ch: 0.0008 }));
   }
   if (dogs > 0) {
     const r0 = bore / 2 + 0.004, r1 = Math.min(rootRadius - 0.003, r0 + 0.012);
@@ -2050,12 +2228,52 @@ export function gear(o = {}) {
       const a = (i / dogs) * TAU;
       const d = latheGeometry(tubeRingProfile(r0, r1, 0, 0.005, 0.0005), { segments: 8, phiStart: a, phiLength: (TAU / dogs) * 0.35, closed: true, capEnds: true, axis: 'z' });
       d.translate(0, 0, width / 2 - 0.0005);
-      gb.add(d);
+      parts.push(d);
     }
   }
-  const m = mesh(gb.build(), material, o.name ?? 'gear');
+  const m = mesh(joinGear(parts), material, o.name ?? 'gear');
   m.userData = { pitchRadius, tipRadius, teeth, module };
   return m;
+}
+
+// The large, non-indexed gear plate and the optional indexed hub/dogs
+// already share a coordinate system and Float32 layout. Keep the plate's
+// buffers when possible and avoid expanding every corner into JS arrays.
+function joinGear(parts) {
+  const g = new THREE.BufferGeometry();
+  const vertices = parts.reduce((n, p) => n + p.attributes.position.count, 0);
+  const count = parts.reduce((n, p) => n + (p.index ?? p.attributes.position).count, 0);
+  for (const name of ['position', 'normal', 'uv']) {
+    const attr = parts[0].attributes[name];
+    if (parts.length === 1) {
+      g.setAttribute(name, attr);
+      continue;
+    }
+    const data = new Float32Array(vertices * attr.itemSize);
+    let offset = 0;
+    for (const part of parts) {
+      const src = part.attributes[name].array;
+      data.set(src, offset);
+      offset += src.length;
+    }
+    g.setAttribute(name, new THREE.BufferAttribute(data, attr.itemSize));
+  }
+  const indices = vertices > 65535 ? new Uint32Array(count) : new Uint16Array(count);
+  let base = 0, offset = 0;
+  for (const part of parts) {
+    const index = part.index?.array;
+    const n = part.attributes.position.count;
+    if (index) {
+      for (let i = 0; i < index.length; i++) indices[offset++] = base + index[i];
+    } else {
+      for (let i = 0; i < n; i++) indices[offset++] = base + i;
+    }
+    base += n;
+  }
+  g.setIndex(new THREE.BufferAttribute(indices, 1));
+  g.computeBoundingSphere();
+  g.computeBoundingBox();
+  return g;
 }
 
 /**
@@ -4625,9 +4843,7 @@ export function mergeByMaterial(root, { name = null } = {}) {
   const map = collectByMaterial(root);
   let i = 0;
   for (const [mat, list] of map) {
-    const gb = new GeoBuilder();
-    for (const [geo, m] of list) gb.add(geo, m);
-    out.add(mesh(gb.build(), mat, `merged_${i++}`));
+    out.add(mesh(mergeGeometryEntries(list), mat, `merged_${i++}`));
   }
   root.updateMatrixWorld(true);
   root.traverse((o) => { if (o.isInstancedMesh) { const c = o.clone(); o.updateMatrixWorld(); c.applyMatrix4(o.matrixWorld); out.add(c); } });

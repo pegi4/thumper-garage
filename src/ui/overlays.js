@@ -1,5 +1,7 @@
 // Bike picker, colour picker, toasts, loading veil and keyboard help overlay.
 import { h, clear, icon, fmtNum } from './dom.js';
+import { BIKES } from '../bikes/registry.js';
+import { bikeKeyForIndex, bikeShortcutLabel } from './bike-keys.js';
 
 export class Toasts {
   constructor(root) { this.root = root; }
@@ -35,6 +37,7 @@ export class BikePicker {
   }
   open(bikes, specsFor, currentId) {
     clear(this.root);
+    const keys = bikeShortcutLabel(bikes.length);
     const cards = bikes.map((b, i) => {
       const s = specsFor(b.id);
       const e = s?.engine || {};
@@ -45,7 +48,7 @@ export class BikePicker {
         onclick: () => { this.close(); this.cb.onPick(b.id); },
       },
       h('div.bike-stripe', { style: { background: stripe } }),
-      h('div.bike-num', String(i + 1).padStart(2, '0')),
+      h('div.bike-num', bikeKeyForIndex(i) || ''),
       h('div.bike-maker', s?.maker || b.name.split(' ')[0]),
       h('div.bike-title', s?.name?.replace(s?.maker || '', '').trim() || b.name.split(' ').slice(1).join(' ')),
       h('div.bike-years', shortYears(s?.years) || '\u00a0'),
@@ -57,7 +60,7 @@ export class BikePicker {
       );
     });
     this.root.append(h('div.picker-card',
-      h('div.picker-head', h('span.panel-title', 'Choose your thumper'), h('span.muted', 'five big single-cylinder enduros · press 1–5'), h('button.icon-btn', { html: icon('close'), onclick: () => this.close() })),
+      h('div.picker-head', h('span.panel-title', 'Choose your thumper'), h('span.muted', `${bikes.length} bikes${keys ? ` · press ${keys}` : ''}`), h('button.icon-btn', { html: icon('close'), onclick: () => this.close() })),
       h('div.picker-grid', cards)));
     this.root.classList.add('on');
   }
@@ -68,7 +71,7 @@ export class BikePicker {
 /** "1987–1989 (2KF); XT600 family…" → "1987–1989" */
 export function shortYears(y) {
   if (!y) return '';
-  const m = String(y).match(/\d{4}\s*[–—-]\s*(\d{4}|\d{2}|present|now|today)?|\d{4}/i);
+  const m = String(y).match(/\d{4}\s*[–—-]\s*(?:(?:c|ca)\.?\s*)?(?:\d{4}|\d{2}|present|now|today)|\d{4}/i);
   return m ? m[0].replace(/\s+/g, '') : String(y).slice(0, 14);
 }
 
@@ -79,7 +82,7 @@ export class HelpOverlay {
     this.root = root;
     root.addEventListener('click', (e) => { if (e.target === root) this.close(); });
     const rows = [
-      ['Bikes & modes', [['1 – 5', 'switch bike'], ['B', 'bike picker'], ['G', 'garage mode'], ['E', 'exploded view'], ['R', 'ride mode'], ['C', 'configurator (paint, wheels, exhaust…)'], ['P', 'spec sheet']]],
+      ['Bikes & modes', [[bikeShortcutLabel(BIKES.length), 'switch bike'], ['B', 'bike picker'], ['G', 'garage mode'], ['E', 'exploded view'], ['R', 'ride mode'], ['C', 'configurator (paint, wheels, exhaust…)'], ['P', 'spec sheet']]],
       ['Camera', [['Drag', 'orbit'], ['Right-drag / Shift-drag', 'pan'], ['Wheel', 'zoom'], ['V / Shift-V', 'next / prev view'], ['T', 'turntable'], ['F', 'frame selected part / bike']]],
       ['Parts', [['Click', 'select'], ['Double-click', 'fly to part'], ['I', 'isolate selection'], ['Shift-I', 'isolate its group'], ['X', 'x-ray'], ['H', 'ghost / hide others'], ['Esc', 'clear selection & isolation'], ['/', 'search parts'], ['L', 'callout labels']]],
       ['Engine', [['S', 'start / stop'], ['Space (hold)', 'rev'], ['Q', 'blip'], ['A', 'exhaust A ⇄ B'], [', / .', 'slow-motion −/+'], ['[ / ]', 'explode −/+'], ['M', 'mute']]],

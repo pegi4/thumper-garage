@@ -116,6 +116,7 @@ mark { background: var(--accent-dim); color: var(--accent); border-radius: 2px; 
 .swatch:hover { border-color: rgba(255,255,255,0.5); }
 .swatch.on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(255,177,43,0.25); }
 .swatch i { position: absolute; inset: 0; }
+.swatch b { position: relative; display: grid; place-items: center; height: 100%; background: #10111766; color: white; font: 800 11px/1 system-ui; text-shadow: 0 1px 2px #000; }
 
 .modes { display: flex; padding: 3px; gap: 2px; border-radius: 10px; background: rgba(0,0,0,0.35); border: 1px solid var(--line); margin: 0 auto; }
 .modes button { border: 0; background: none; padding: 0 16px; height: 30px; border-radius: 7px; font-weight: 700; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
@@ -254,9 +255,24 @@ table.kv tr.long td { font: 12px/1.45 var(--font); color: var(--text-2); }
 .spec-sub { font: 600 11px var(--mono); color: var(--text-2); margin-top: 3px; }
 .spec-variant { font-size: 11.5px; line-height: 1.45; color: var(--muted); margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
 .spec-variant.open { -webkit-line-clamp: unset; display: block; }
+.spec-tools { display: flex; padding: 6px 12px 0; gap: 7px; }
+.spec-tools .btn { flex: 1 1 auto; min-height: 36px; font-size: 12px; }
+.spec-tools [aria-pressed=true] { color: var(--accent); background: var(--accent-dim); border-color: var(--accent); }
+.spec-tools [aria-busy] { cursor: progress; opacity: .63; }
+.specs table.kv { table-layout: fixed; overflow-wrap: anywhere; }
+.spec-source { display: none; }
+.show-sources .spec-source { display: block; padding-top: 2px; font: 11.5px/1.45 var(--font); color: var(--text-2); }
+.spec-source summary { padding: 6px 0; cursor: pointer; color: var(--cool); font-weight: 600; }
+.spec-source[data-kind="estimate"] summary { color: var(--accent); }
+.spec-source[open] { padding-bottom: 5px; }
+.spec-src { overflow-wrap: anywhere; }
+@media (pointer:coarse) {
+  .spec-tools .btn { min-height: 44px; }
+  .spec-source summary { padding-block: 10px; }
+}
 .spec-bigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(62px, 1fr)); gap: 1px; margin: 10px 12px; border-radius: 8px; overflow: hidden; background: var(--line); }
 .big { background: rgba(10,11,13,0.7); padding: 8px 8px 7px; display: flex; flex-direction: column; }
-.big b { font: 700 17px/1 var(--mono); color: #fff; white-space: nowrap; }
+.big b { font: 700 16px/1 var(--mono); color: #fff; white-space: nowrap; }
 .big .u { font: 600 10px var(--mono); color: var(--accent); margin-top: 2px; }
 .big .l { font-size: 9.5px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .spec-sec { margin-top: 8px; }
@@ -341,6 +357,43 @@ table.kv tr.long td { font: 12px/1.45 var(--font); color: var(--text-2); }
 .bar-label { font: 700 10.5px var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); padding: 0 4px 0 6px; }
 .num { font: 600 12px var(--mono); width: 40px; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
 .sep { width: 1px; height: 18px; background: var(--line-2); }
+
+
+/* ───────────── compact portrait engine quick strip ───────────── */
+#garage-touch { display: none; }
+@media (max-width: 680px) and (min-height: 530px) and (orientation: portrait) {
+  #garage-touch.on { display: flex; }
+  #app.ui-hidden #garage-touch, #app[data-mode="ride"] #garage-touch,
+  #app[data-mode="explode"] #garage-touch, #app.shot #garage-touch { display: none !important; }
+  #garage-touch {
+    flex: 0 0 auto; gap: 6px; padding: 4px 6px; border-radius: 12px;
+    max-width: calc(100vw - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  }
+  #garage-touch .gt-btn {
+    height: 44px; min-width: 44px; padding: 0 16px; gap: 7px; border-radius: 9px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .02em;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  }
+  #garage-touch .gt-btn .ico { width: 15px; height: 15px; }
+  #garage-touch .gt-btn:disabled { opacity: .42; cursor: default; }
+  #garage-touch .gt-btn:active:not(:disabled) { transform: translateY(1px); }
+  #garage-touch .gt-start { min-width: 132px; }
+  #garage-touch .gt-start.running {
+    background: linear-gradient(180deg, rgba(255,80,80,0.28), rgba(255,80,80,0.14));
+    color: #ffd0d0; border-color: rgba(255,80,80,0.55);
+  }
+  #garage-touch .gt-rev {
+    color: var(--text); border-color: var(--line-2);
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    touch-action: none;
+  }
+  #garage-touch .gt-rev.on {
+    color: #1a1205; border-color: #ffc35a;
+    background: linear-gradient(180deg, #ffbe45, #f39b12);
+    box-shadow: 0 0 0 1px rgba(255,177,43,0.25), 0 0 14px rgba(255,177,43,0.22);
+  }
+  #garage-touch .gt-rev.on:active { transform: translateY(1px); }
+}
 
 /* ───────────── callouts / tooltip ───────────── */
 .leader-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -453,4 +506,177 @@ table.kv tr.long td { font: 12px/1.45 var(--font); color: var(--text-2); }
 @media (max-height: 760px) {
   .eng-note, .crank-row { display: none; }
   .tach { width: 128px; height: 77px; }
+}
+
+.side-tab .phone-label { display: none; }
+
+/* Narrow garage. Both inspectors are drawers so the full stage is usable for orbit and pinch. */
+@media (max-width: 1000px), (max-height: 540px) {
+  :root { --top-h: 54px; --right-w: min(340px, calc(100vw - 16px)); --left-w: min(310px, calc(100vw - 16px)); }
+  #topbar { gap: 8px; padding: 0 10px; }
+  #topbar .brand, #topbar #btn-help, #topbar #btn-specs, #topbar .vol input,
+  .picker-head .muted, #topbar #colors { display: none; }
+  #bike-btn { min-width: 0; padding: 0 10px; gap: 6px; align-items: center; }
+  .bb-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+  #modes { flex: none; }
+  #modes button { font-size: 11px; letter-spacing: .03em; height: 34px; padding: 0 8px; }
+  #modes .cfg-mode { margin-left: 0; }
+  #modes .cfg-mode::before, #modes .cfg-mode:not(.mod) .dot { display: none; }
+  .top-right .tbtn { width: 38px; height: 40px; }
+  #app .side-tab { writing-mode: horizontal-tb; top: calc(var(--top-h) + 10px); transform: none; padding: 0 14px; height: 42px; letter-spacing: .1em; }
+  #app .side-tab.right .desktop-label { display: none; }
+  #app .side-tab.right .phone-label { display: inline; }
+  #topbar #oem-toggle { margin: 0; padding: 6px; font-size: 11px; }
+  #oem-toggle sup, #oem-toggle i, #topbar:has(.oem-toggle.show) .bb-maker { display: none; }
+  #topbar #oem-toggle.on { color: var(--accent); }
+  #topbar #oem-scheme { width: 68px; margin: 0; }
+  #topbar:has(.oem-scheme.show) #btn-turn { display: none; }
+  #app:has(.oem-toggle.show) #bike-btn { padding: 0 6px; gap: 2px; }
+  #app:not(.right-collapsed) #left-tab, #app:not(.left-collapsed) #right-tab { visibility: hidden; }
+  #left, #right { z-index: 12; }
+  #right { overflow-y: auto; overscroll-behavior: contain; pointer-events: auto; }
+  #right .side.right { flex: none; max-height: 50vh; min-height: 124px; }
+  #right .engine { margin: 0; }
+  .panel-head .collapse { width: 40px; height: 36px; justify-content: center; }
+  #app #bottom, #app.left-collapsed #bottom, #app.right-collapsed #bottom { left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); }
+  #views, #explode-bar { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; scrollbar-width: none; }
+  #views button, #explode-bar button { flex: none; height: 36px; }
+  #views button { padding: 0 11px; }
+  #explode-bar { min-width: 0; width: 100%; }
+  #explode-bar input[type=range] { min-width: 86px; }
+  #app .cfg.dock-left { width: min(380px, calc(100vw - 16px)); height: auto; }
+  #app .panel { backdrop-filter: none; -webkit-backdrop-filter: none; background-color: rgba(15,18,22,.95); }
+}
+@media (max-width: 740px) {
+  :root { --top-h: 96px; }
+  #topbar { flex-wrap: wrap; align-content: center; row-gap: 2px; }
+  #bike-btn { flex: 1; }
+  #topbar .top-right { margin-left: auto; }
+  #modes { width: 100%; order: 3; }
+  #modes button { flex: 1; padding: 0 3px; font-size: clamp(9px, 2.8vw, 11px); }
+  #modes .cfg-mode .dot { display: none; }
+}
+@media (max-width: 380px) {
+  #topbar { padding: 0 6px; column-gap: 4px; }
+  #topbar .vol { padding-right: 0; }
+  #topbar:has(.oem-toggle.show) .bb-name { font-size: 13px; }
+  #topbar:has(.oem-scheme.show) .bb-chev { display: none; }
+  #topbar #oem-scheme { width: 62px; padding: 3px; }
+}
+
+/* Ride controls stay anchored across orientation changes. Only buttons capture touches. */
+#ride-hud .ride-touch { position: absolute; inset: 0; pointer-events: none; z-index: 5; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ride-touch > div { position: absolute; display: flex; gap: 6px; }
+.ride-touch button {
+  pointer-events: auto; touch-action: none; height: 46px; min-width: 46px; padding: 0 10px;
+  background: rgba(12,16,20,.78); border: 1px solid rgba(255,255,255,.36); border-radius: 14px;
+  color: #fff; font-weight: 750; font-size: 13px; box-shadow: 0 2px 6px #0003;
+}
+.ride-touch .ride-actions { left: max(12px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); }
+.ride-touch .ride-steer, .ride-touch .ride-pedals { bottom: max(16px, env(safe-area-inset-bottom)); }
+.ride-touch .ride-steer { left: max(12px, env(safe-area-inset-left)); }
+.ride-touch .ride-steer button, .ride-touch .ride-pedals button { width: clamp(62px, 17vw, 86px); height: clamp(64px, 17vw, 80px); border-radius: 22px; }
+.ride-touch .ride-steer button { font: 400 44px/1 system-ui; padding-bottom: 8px; }
+.ride-touch .ride-shifts, .ride-touch .ride-pedals { right: max(12px, env(safe-area-inset-right)); }
+.ride-touch .ride-clutch { left: max(12px, env(safe-area-inset-left)); }
+.ride-touch .ride-clutch, .ride-touch .ride-shifts { bottom: calc(max(16px, env(safe-area-inset-bottom)) + clamp(64px, 17vw, 80px) + 8px); }
+.ride-touch .ride-shifts button { width: clamp(62px, 17vw, 86px); font-size: 24px; }
+.ride-touch [data-action="throttle"] { position: relative; background: #ffb12b; border-color: #ffc968; color: #211606; }
+.ride-touch [data-action="throttle"]::before, .ride-touch [data-action="throttle"]::after {
+  position: absolute; inset-inline: 0; font: 800 10px/1 system-ui; opacity: .7;
+}
+.ride-touch [data-action="throttle"]::before { content: '▲'; top: 8px; }
+.ride-touch [data-action="throttle"]::after { content: '▼'; bottom: 8px; }
+.ride-touch[data-shift="forward"] [data-action="throttle"]::before { content: '▲ FWD'; opacity: 1; }
+.ride-touch[data-shift="back"] [data-action="throttle"]::after { content: '▼ BACK'; opacity: 1; }
+.ride-touch button.pressed { color: #fff; background: #aa5604; transform: scale(.95); }
+#app[data-mode="ride"]:has(.ride-touch) #topbar,
+#ride-hud:has(.ride-touch) :is(.foot, .khint, .hint, .help, .map) { display: none; }
+#ride-hud:has(.ride-touch) .thg-menu { padding: 0; justify-content: center; }
+#ride-hud:has(.ride-touch) .thg-menu .card { margin: 0; max-height: calc(100% - 24px); padding: 14px; overscroll-behavior: contain; }
+#ride-hud:has(.ride-touch) .thg-menu .mi.set, #ride-hud:has(.ride-touch) .thg-menu .opts { flex-wrap: wrap; }
+#ride-hud:has(.ride-touch) .thg-menu .opt { padding: 8px; }
+#ride-hud:has(.ride-touch) .thg-menu .go { font-size: 13px; }
+#ride-hud:has(.ride-touch) .thg-hud .gcl { top: 6px; right: 6px; bottom: auto; transform: scale(.64); transform-origin: top right; }
+#ride-hud:has(.ride-touch) .thg-hud .topc { top: 12px; }
+#ride-hud:has(.ride-touch) .thg-hud .htoast { bottom: 38%; }
+#ride-hud:has(.ride-touch) .thg-hud .cluster { top: 0; bottom: auto; right: 0; transform: scale(.43); transform-origin: top right; }
+#ride-hud:has(.ride-touch) .thg-hud .bars { display: none; }
+@media (max-width: 650px) and (orientation: portrait) {
+  #ride-hud:has(.ride-touch) .thg-hud .topc { top: 112px; max-width: 95vw; }
+}
+@media (max-width: 340px) {
+  .ride-touch .ride-actions button { padding-inline: 6px; }
+}
+/* Keep the rider and road clear in timed events. Anchor navigation below
+   the left controls in landscape, and stack the split under the timer. */
+#ride-hud:has(.ride-touch) .thg-hud .topc { gap: 4px; }
+#ride-hud:has(.ride-touch) .thg-hud .gbar { min-width: 0; padding: 4px 10px; }
+#ride-hud:has(.ride-touch) .thg-hud .gt { font-size: 23px; }
+#ride-hud:has(.ride-touch) .thg-hud .gs { font-size: 11px; }
+#ride-hud:has(.ride-touch) .thg-hud .delta.on { position: static; transform: none; margin: 3px 0 0; font-size: 12px; }
+#ride-hud:has(.ride-touch) .thg-hud .cp { padding: 3px 7px; font-size: 11px; }
+#ride-hud:has(.ride-touch) .thg-hud .count { font-size: min(72px, 20vh); }
+#ride-hud:has(.ride-touch) .thg-hud .center { top: 68%; width: 180px; }
+@media (orientation: landscape) {
+  #ride-hud:has(.ride-touch) .thg-hud .topc { left: 0; transform: none; width: 100%; }
+  #ride-hud:has(.ride-touch) .thg-hud .gbar { max-width: clamp(150px, calc(100vw - 370px), 300px); }
+  #ride-hud:has(.ride-touch) .thg-hud .cp { position: absolute; left: max(12px, env(safe-area-inset-left)); top: 52px; }
+}
+@media (max-height: 500px) {
+  #ride-hud:has(.ride-touch) .thg-menu .list { display: grid; grid-template-columns: 1fr 1fr; }
+  #ride-hud:has(.ride-touch) .thg-menu .card { width: min(580px, 94vw); }
+  #ride-hud:has(.ride-touch) .thg-menu :is(.kick, .ds) { display: none; }
+  #ride-hud:has(.ride-touch) .thg-menu .mi.set { grid-column: 1 / -1; flex-wrap: wrap; }
+}
+
+/* Phone bike picker: a compact two-line label (maker above model) keeps full
+   model names readable at 320–390 px, including with the OEM toggle/scheme. */
+@media (max-width: 560px) {
+  #bike-btn {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    align-content: center;
+    column-gap: 4px;
+    row-gap: 0;
+    height: 40px;
+    padding: 3px 8px;
+    min-width: 0;
+  }
+  #bike-btn .bb-maker {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 8.5px;
+    line-height: 1.15;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #bike-btn .bb-name {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 14px;
+    line-height: 1.15;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow: visible;
+    text-overflow: clip;
+  }
+  #bike-btn .bb-chev {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-left: 0;
+  }
+  #topbar:has(.oem-toggle.show) .bb-maker { display: block; }
 }

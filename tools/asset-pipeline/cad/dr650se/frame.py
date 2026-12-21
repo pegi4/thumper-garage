@@ -563,6 +563,50 @@ def build(out_dir):
         "src": "tab welded to the RH seat stay under the rear-brake reservoir lug: bolt = geom.brake.rear.reservoir."
                "centre + (d/2 + 7, h/2 - 12) (lug of rear_caliper.reservoir), outer face = centre z - 3"}
 
+    # ============================================================ muffler-mount tabs + air-cleaner bolt threads
+    # (dr-m2-fixes 2026-12-17) The exhaust package's muffler mounts A / B (163A refs 15-18: bolt 8x30, spacer
+    # 8.6x12x17.5, cushion, washer; no nut -> the bolt threads into the frame) sat on the bare RH seat rail with the
+    # spacer face read at the bolt point, where the rail is already curving away: the cushion (OD 22) and the bolt
+    # shank went 4-6 mm into the rail (FR3) and the bolt tip came within 12.4 mm of the rear tyre at full
+    # compression (X1).  401A draws welded tabs on the rear frame for the muffler: modelled as a 4 mm tab on the
+    # rail's outer side (outer face 3 mm outboard of the rail surface = the spacer seat, geom.exhaust.muffler.mounts
+    # zf), lobe strip from the bolt down to the rail axis, weld nut (boss OD 13 x 6.5) inside, tapped M8.
+    # Mount C seats on the RH pillion bracket (pillion tab under it): tapped M8 through the tab (bracket hole below).
+    # The air-cleaner box bolts 155A ref 23 (6x12) thread into the LH seat rail (2, along z) and the LH spar (1,
+    # along x): tapped M6 holes along their shanks (geom.intake.airbox bolts).
+    with pv.part("frame"):
+        MMT = raw("geom.exhaust.muffler.mounts")
+        ABX = raw("geom.intake.airbox")
+    muf_tabs = []
+    for k, mnt in enumerate(MMT):
+        px_, py_ = float(mnt["p"][0]), float(mnt["p"][1])
+        if "frame" in mnt["on"]:
+            # tab outer face = muffler spacer seat: 3 mm outboard of the rail / lower seat stay (the mounts sit
+            # between the two tubes)
+            z_mt_out = max(SRF[2] + sr_od / 2.0, z_ss(px_) + ss_od / 2.0) + 3.0
+            yr_ = y_sr(px_)
+            members.append({"name": f"muffler_tab_{k}", "kind": "lobes", "r": 12.0,
+                            "lobes": [(px_, py_), (px_, yr_)], "z0": z_mt_out - 4.0, "z1": z_mt_out})
+            members.append({"name": f"muffler_weld_nut_{k}", "kind": "boss", "od": 13.0,
+                            "p0": (px_, py_, z_mt_out - 4.0 - 6.5), "p1": (px_, py_, z_mt_out - 3.5)})
+            holes.append((f"muffler_bolt_{k}", (px_, py_, z_mt_out + 1.0), (px_, py_, z_mt_out - 4.0 - 7.5), 6.8))
+            muf_tabs.append([round(px_, 1), round(py_, 1), round(z_mt_out, 2)])
+        else:                                              # on the pillion bracket: thread in the pillion tab
+            zf_ = float(mnt["zf"])
+            holes.append((f"muffler_bolt_{k}", (px_, py_, zp + tab_t / 2.0 + 0.5), (px_, py_, zf_ - 12.0), 6.8))
+    pv.uses["frame"]["geom.frame.muffler_tabs"] = {
+        "key": "geom.frame.muffler_tabs", "tag": "estimated", "tol": 6.0, "unit": "mm", "v": muf_tabs,
+        "src": "401A welded muffler tabs on the RH rear frame (not dimensioned): 4 mm plate between the seat rail and the "
+               "lower seat stay, outer face = max(rail, stay outer surface) + 3 mm (= geom.exhaust.muffler.mounts zf "
+               "of mounts A / B), weld nut M8 inside"}
+    for k, b in enumerate(ABX["bolts"]):
+        p_ = [float(c) for c in b["p"]]
+        ax_ = [float(c) for c in b["axis"]]
+        d_ = [-c for c in ax_] if ax_[0] else ax_          # shank direction (as cad/lib/intake_parts.py bseats)
+        holes.append((f"airbox_bolt_{k}", tuple(p_[i] - d_[i] for i in range(3)),
+                      tuple(p_[i] + 13.0 * d_[i] for i in range(3)), 5.0))
+    checks["muffler_tabs"] = muf_tabs
+
     # ============================================================ fuse the frame body
     named = FT.build_members(members)
     cut = []
@@ -932,6 +976,11 @@ def build(out_dir):
     for s, sd, it in ((1, "r", FR + "11"), (-1, "l", FR + "12")):
         sh = FF.pillion_bracket(holes=PBB, pivot=(PP[0], PP[1], s * PPz), t=pb_t, z_out=z_pb_out, ear_gap=26.0, ear_t=5.0,
                                 ear_r=9.0, hole_d=8.0 + HOLE, pin_hole=8.0 + HOLE, side=s)
+        if s > 0:                                          # muffler mount C (163A ref 15 bolt 8x30) through the bracket
+            for mnt in MMT:
+                if "pillion" in mnt["on"]:
+                    sh = sh - FT.cyl((mnt["p"][0], mnt["p"][1], z_pb_out + 1.0), (mnt["p"][0], mnt["p"][1], z_pb_out - pb_t - 1.0),
+                                     8.0 + HOLE)
         B.part(f"pillion_bracket_{sd}", sh, parent=None, material=MAT["black"], item=it, side=sd.upper(),
                lod="exterior", group="controls", modelled="simplified", explode=(0.0, 0.0, s * 0.14), delay=0.15)
     hw("pillion_bracket_bolts", FR + "13", [m_z((x, y, s * z_pb_out), s) for s in (1, -1) for x, y in PBB], side="LR",

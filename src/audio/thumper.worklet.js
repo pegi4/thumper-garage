@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Thumper synth core — per-sample physically-motivated synthesis of a big
-// single-cylinder four-stroke ("thumper") plus its starter, transmission and
+// Thumper synth core — per-sample physically-motivated synthesis of a
+// single or multi-cylinder engine plus its starter, transmission and
 // riding-environment sounds.
 //
 // This file is SELF-CONTAINED (no imports) so it can be loaded three ways:
@@ -9,7 +9,8 @@
 //   3. in Node                    → offline rendering / analysis (tools/audio-*.mjs)
 //
 // Signal flow (per sample):
-//   engine cycle phasor φ ∈ [0,1) over 720° crank (φ = 0 at firing TDC), with
+//   engine cycle phasor φ ∈ [0,1) over 720° crank for 4T (default) or 360° for
+//   2T (`twoStroke: true`), φ = 0 at firing TDC, with
 //   intra-cycle crank-speed fluctuation and per-cycle jitter (idle lope)
 //   ├─ exhaust: blowdown pulses (two critically-damped pulse shapes, fast "crack"
 //   │  + slow "thump") + exhaust-stroke displacement + flow turbulence noise
@@ -40,6 +41,7 @@ function softclip(x) {
 export const DEFAULT_VOICE = {
   id: 'generic',
   idleRpm: 1300, redlineRpm: 7000, limiterRpm: 7300,
+  twoStroke: false, limiterCut: true, killBang: true, gearSfx: true, overrunPops: true,
   starter: 'electric', cooling: 'air', boreMm: 100, strokeMm: 82, cc: 644,
   primaryRatio: 2.6, ratios: [2.5, 1.7, 1.3, 1.05, 0.88], balancer: true,
   // exhaust
@@ -56,7 +58,7 @@ export const DEFAULT_VOICE = {
   lope: 1, idleWander: 1, popProb: 0.15, popGain: 1, crackle: 0.3,
   crankRpm: 380, kickRpm: 560, starterGain: 0.5, starterHz: 1, gain: 1,
   flywheel: 1, stage2: 0, // flywheel mass factor (crank-speed fluctuation ∝ 1/flywheel); stage2 = throttle where a 2nd carb barrel opens (0 = none)
-  // valve timing as cycle fractions (0 = firing TDC, 1 = 720°)
+  // valve/port timing as cycle fractions (0 = firing TDC, 1 = 720° 4T / 360° 2T)
   evo: 0.18, evc: 0.53, ivo: 0.47, ivc: 0.80,
   // layer trims (also handy for soloing layers when tuning)
   mixEx: 1, mixIn: 1, mixMech: 1, mixStarter: 1, mixSfx: 1, mixEnv: 1,
@@ -192,6 +194,31 @@ class Burst {
 const CTRL = 32; // control-rate sub-block (samples)
 const kf = (dt, tc) => 1 - Math.exp(-dt / tc); // one-pole smoothing coefficient
 
+// Shared crank and collector. Compile once per voice so per-sample cost stays
+// independent of cylinder count between events, including overlapping intakes.
+function cylinderSchedule(v, phi) {
+  const events = [], suction = new Float32Array(720), displacement = new Float32Array(720);
+  const meanLength = v.primaryLengths.reduce((a, b) => a + b, 0) / v.cylinders;
+  v.firing.forEach((tdc, cylinder) => {
+    // Approximate primary spreading. Longer pipes soften the fast component
+    // and broaden the pulse before the shared collector.
+    const spread = v.primaryLengths[cylinder] / meanLength;
+    for (const kind of ['tdc', 'evo', 'ivo', 'evc', 'ivc']) {
+      const phase = (tdc / 720 + (kind === 'tdc' ? 0 : v[kind])) % 1;
+      events.push({ phase, kind, cylinder, spread });
+    }
+    for (let i = 0; i < 720; i++) {
+      const p = ((i + 720 - tdc) % 720) / 720;
+      if (p > v.ivo && p < v.ivc) suction[i] += Math.sin(Math.PI * (p - v.ivo) / (v.ivc - v.ivo)) ** 2;
+      if (p > 0.25 && p < 0.5) displacement[i] += Math.sin(Math.PI * (p - 0.25) * 4) ** 2;
+    }
+  });
+  events.sort((a, b) => a.phase - b.phase);
+  let next = 0;
+  while (next < events.length && events[next].phase <= phi) next++;
+  return { events, next, suction, displacement, pressure: new Float32Array(v.cylinders) };
+}
+
 export class ThumperSynth {
   constructor(fs, seed = 0x1234567) {
     this.fs = fs;
@@ -238,6 +265,11 @@ export class ThumperSynth {
   applyVoice(voice) {
     const v = (this.v = Object.assign({}, DEFAULT_VOICE, voice || {}));
     const fs = this.fs;
+    this.multi = v.firing?.length > 1 ? cylinderSchedule(v, this.phi) : null;
+    if (this.multi) {
+      this.pendingAfterfire = -1; this.popPending = this.refirePop = false; this.pumpBoost = 0;
+    }
+    this.cycleDiv = v.twoStroke ? 60 : 120; // cycle frequency: rpm/60 for 2T, rpm/120 for 4T
     this.wg1.config(fs, v.headerLen, v.endReflect, v.valveReflect, v.wgLossHz);
     this.wg2.config(fs, v.headerLen2, v.endReflect, v.valveReflect, v.wgLossHz * 0.9);
     const setMuf = (m, k) => {
@@ -305,7 +337,7 @@ export class ThumperSynth {
         break;
       }
       case 'stop': {
-        if (!this.killed && this.rpmEff > 3200 && this.combustion) this.pendingAfterfire = (0.03 + 0.05 * rng.next()) * fs; // kill-switch bang at revs
+        if (this.v.killBang !== false && !this.killed && this.rpmEff > 3200 && this.combustion) this.pendingAfterfire = (0.03 + 0.05 * rng.next()) * fs; // kill-switch bang at revs
         this.killed = true; this.starterOn = false; this.startKind = '';
         break;
       }
@@ -322,12 +354,14 @@ export class ThumperSynth {
   }
 
   _sfx(name, s) {
-    const fs = this.fs, rng = this.rng;
+    const fs = this.fs, rng = this.rng, v = this.v;
     s = clamp(+s || 0, 0, 2);
     switch (name) {
-      case 'shift': this.excT2 += 0.9 * s; this.excT1 += 0.4 * s; this.excLever += 0.3 * s; this.excBlock += 0.08 * s;
+      case 'shift': if (v.gearSfx === false) break;
+        this.excT2 += 0.9 * s; this.excT1 += 0.4 * s; this.excLever += 0.3 * s; this.excBlock += 0.08 * s;
         this.misc.trigger(fs, 0.15 * s, 0.0008, 0.025, 1300, 0.9); break;
-      case 'neutral': this.excLever += 0.18 * s; this.excHead += 0.25 * s; this.excT2 += 0.25 * s; break;
+      case 'neutral': if (v.gearSfx === false) break;
+        this.excLever += 0.18 * s; this.excHead += 0.25 * s; this.excT2 += 0.25 * s; break;
       case 'clutch': this.excHead += 0.18 * s; this.misc.trigger(fs, 0.12 * s, 0.0005, 0.01, 4200, 1.5); break;
       case 'land': this.excT1 += 2.2 * s; this.excT2 += 0.9 * s; this.excLever += 0.25 * s;
         this.dirt.trigger(fs, 0.9 * s, 0.002, 0.12, 380, 0.6, 0, 1200); break;
@@ -351,6 +385,7 @@ export class ThumperSynth {
     const v = this.v, rng = this.rng, rpm = this.rpmS;
     const idleF = clamp((2300 - rpm) / 1000, 0, 1) * (1 - clamp(this.thr * 3, 0, 1));
     let fire = this.combustion;
+    if (this.multi && this.thr < 0.06 && rpm > 2200) fire = false; // EFI overrun cut
     if (fire && this.limitCut) fire = rng.next() < 0.42; // ignition cut on the limiter
     let P = 0;
     if (fire) {
@@ -370,10 +405,10 @@ export class ThumperSynth {
       // afterfire / decel pops
       const popRpm = clamp((rpm - 2400) / 2600, 0, 1);
       let pp = 0;
-      if (overrun) pp = v.popProb * (0.2 + 0.8 * this.overrunHeat) * popRpm;
-      if (this.refirePop) { pp = Math.max(pp, v.popProb * 1.5); this.refirePop = false; }
+      if (overrun && v.overrunPops !== false) pp = v.popProb * (0.2 + 0.8 * this.overrunHeat) * popRpm;
+      if (this.refirePop && v.overrunPops !== false) { pp = Math.max(pp, v.popProb * 1.5); this.refirePop = false; }
       if (pp > 0 && rng.next() < pp) { this.popPending = true; this.popPhase = 0.2 + 0.45 * rng.next(); this.popAmp = 0.5 + 0.8 * rng.next(); }
-      else if (overrun && rng.next() < v.crackle * popRpm * 0.5) { this.popPending = true; this.popPhase = 0.22 + 0.5 * rng.next(); this.popAmp = 0.12 + 0.18 * rng.next(); }
+      else if (overrun && v.overrunPops !== false && rng.next() < v.crackle * popRpm * 0.5) { this.popPending = true; this.popPhase = 0.22 + 0.5 * rng.next(); this.popAmp = 0.12 + 0.18 * rng.next(); }
       if (!this.firstFire) { this.firstFire = true; }
     } else if (this.combustion && this.limitCut) {
       this.refirePop = rng.next() < 0.5;
@@ -384,6 +419,32 @@ export class ThumperSynth {
     this.cycJit = 1 + v.lope * 0.03 * idleF * rng.gauss();
     const rr = clamp(v.idleRpm / Math.max(rpm, 200), 0, 2.5);
     this.aRun = this.cycFired ? clamp((0.06 * rr * (0.5 + this.cycP) * v.lope) / v.flywheel, 0, 0.16) : 0;
+  }
+
+  // Events cross the audio-rate phase, including coincident events and wrap.
+  // Remember each burn until its own exhaust opens, even across a gear change.
+  _cylinderEvent(event, intakeA, tickA, blockA, rattleOn) {
+    const { kind, cylinder, spread } = event;
+    const { v, fs, rng, multi } = this;
+    if (kind === 'tdc') {
+      this._newCycle();
+      multi.pressure[cylinder] = this.cycP;
+      this.excBlock += blockA * 6 * this.cycP;
+      if (rattleOn > 0 && this.cycFired) {
+        this.rattleLeft = 2; this.rattleTimer = (0.004 * fs) | 0; this.rattleAmp = rattleOn;
+      }
+    } else if (kind === 'evo') {
+      const p = multi.pressure[cylinder], t60 = 10 / Math.max(this.rpmS, 300);
+      // Smaller chambers empty faster. Keep a weak pumping pulse on EFI cut.
+      const duration = spread * (v.boreMm / 100) * (1.15 - 0.55 * p * v.bark);
+      const share = 0.2 + 0.45 * p * v.bark;
+      if (p > 0) this.pFast.trigger(1.5 * p * share / spread, duration * (0.00028 + 0.05 * t60), fs);
+      this.pSlow.trigger(0.035 + p * (1 - share) / spread, duration * (0.0006 + 0.32 * t60), fs);
+      this.excHead += tickA * 0.4;
+    } else if (kind === 'ivo') {
+      this.pInt.trigger(intakeA * 0.5, 0.0006 + 0.6 / Math.max(this.rpmS, 300), fs);
+      this.excHead += tickA * 0.35;
+    } else this.excHead += tickA * (0.8 + 0.4 * rng.next());
   }
 
   // ── control rate ──
@@ -443,14 +504,14 @@ export class ThumperSynth {
     this.thr += (p.throttle - this.thr) * kf(dt, 0.012);
     const dThr = p.throttle - this.thrSlow;
     this.thrSlow += dThr * kf(dt, 0.18);
-    if (dThr > 0.25 && this.combustion) this.pumpBoost = Math.max(this.pumpBoost, 0.25); // accelerator pump squirt
+    if (dThr > 0.25 && this.combustion && !this.multi) this.pumpBoost = Math.max(this.pumpBoost, 0.25); // accelerator pump squirt
     if (this.thrSlow - p.throttle > 0.2 && p.throttle < 0.08 && this.rpmEff > 2600) this.overrunHeat = 1;
     this.overrunHeat *= Math.exp(-dt / 1.3);
     this.load += (p.load - this.load) * kf(dt, 0.05);
     this.clutch += (p.clutch - this.clutch) * kf(dt, 0.03);
     this.speed += (p.speed - this.speed) * kf(dt, 0.15);
     if (p.gear !== this.gear) this.gear = p.gear;
-    this.limitCut = this.combustion && (p.limiter > 0 || this.rpmEff > v.limiterRpm);
+    this.limitCut = v.limiterCut !== false && this.combustion && (p.limiter > 0 || this.rpmEff > v.limiterRpm);
     // idle hunting (slow random walk)
     this.wanderT -= dt;
     if (this.wanderT <= 0) { this.wanderT = 0.4 + rng.next() * 0.9; this.wanderTarget = rng.gauss(); }
@@ -489,7 +550,7 @@ export class ThumperSynth {
     if (this.pendingAfterfire >= 0) { this.pendingAfterfire -= n; if (this.pendingAfterfire < 0) { this._pop(1.4); this.pendingAfterfire = -1; } }
   }
 
-  /** Normalise the intra-cycle crank-speed modulation so the mean cycle period stays exactly 120/rpm. */
+  /** Normalise intra-cycle crank modulation so mean cycle period stays exactly cycleDiv/rpm. */
   _updateRateNorm(a, c) {
     this._nA = a; this._nC = c;
     let T = 0;
@@ -504,6 +565,7 @@ export class ThumperSynth {
   /** Render n samples into outL/outR starting at offset. */
   render(outL, outR, offset, n) {
     const v = this.v, fs = this.fs, rng = this.rng;
+    const multi = this.multi;
     const kRpm = 1 - Math.exp(-1 / (0.012 * fs));
     let i = 0;
     while (i < n) {
@@ -513,12 +575,12 @@ export class ThumperSynth {
       const thr = this.thr, rpmNorm = clamp(this.rpmS / v.redlineRpm, 0, 1.3);
       const wander = 1 + 0.018 * v.idleWander * this.idleF * this.wander;
       const cComp = this.cComp, aRunBase = this.aRun;
-      if (cComp !== this._nC || aRunBase !== this._nA) this._updateRateNorm(aRunBase, cComp);
+      if (!multi && (cComp !== this._nC || aRunBase !== this._nA)) this._updateRateNorm(aRunBase, cComp);
       const compNorm = this.rateNorm;
       const st2 = v.stage2 > 0 ? 1 + 0.8 * clamp((thr - v.stage2) / 0.25, 0, 1) : 1;
       const intakeA = st2 * (0.25 + 1.1 * Math.pow(thr, 1.2)) * (0.6 + 0.4 * Math.max(0, this.load)) * (0.5 + 0.7 * rpmNorm) * (this.combustion ? 1 : 0.35);
       const hissA = v.hiss * thr * (0.3 + rpmNorm);
-      const camA = v.camChain * 0.003 * (0.4 + rpmNorm) * this.coolAir * (this.rpmS > 50 ? 1 : 0);
+      const camA = v.twoStroke ? 0 : v.camChain * 0.003 * (0.4 + rpmNorm) * this.coolAir * (this.rpmS > 50 ? 1 : 0);
       const turbA = v.turbulence;
       const dispA = 0.035 + 0.035 * thr;
       const whA = this.whineAmp * 0.02, wF1 = (TAU * this.whF1) / fs, wF2 = (TAU * this.whF2) / fs;
@@ -527,7 +589,7 @@ export class ThumperSynth {
       const tyreA = 0.06 * clamp(this.speed / 20, 0, 1.6);
       const crackP = this.crackleRate / fs;
       const exG = v.exhGain * 0.55, inG = v.honk * 5;
-      const tickA = v.tick * 0.012 * this.coolAir * (0.5 + rpmNorm);
+      const tickA = v.twoStroke ? 0 : v.tick * 0.012 * this.coolAir * (0.5 + rpmNorm);
       const blockA = v.block * 0.012;
       const rattleOn = this.gear === 0 && this.clutch > 0.6 && this.combustion ? v.clutchRattle * this.idleF * (1 - thr) : 0;
       const gain = v.gain * 0.8;
@@ -537,18 +599,31 @@ export class ThumperSynth {
         this.rpmS += (this.rpmEff - this.rpmS) * kRpm;
         const phi0 = this.phi;
         let dphi = 0, mod = 1;
-        if (this.rpmS > 1) {
+        if (multi) {
+          // Follow smoothed shaft speed directly, without single-cylinder compression ripple.
+          if (this.rpmS > 1) dphi = this.rpmS / this.cycleDiv / fs * wander;
+        } else if (this.rpmS > 1) {
           const c = Math.cos(TAU * (phi0 + 0.03));
           let b = 0.5 + 0.5 * c; b *= b; b *= b; b *= b;
           mod = (1 + aRunBase * Math.sin(TAU * phi0) - cComp * b) * compNorm;
-          dphi = (this.rpmS / 120 / fs) * this.cycJit * wander * mod;
+          dphi = (this.rpmS / this.cycleDiv / fs) * this.cycJit * wander * mod;
         }
         let phi = phi0 + dphi, wrapped = false;
-        if (phi >= 1) { phi -= 1; wrapped = true; this.phi = phi; this._newCycle(); }
+        if (phi >= 1) { phi -= 1; wrapped = true; this.phi = phi; if (!multi) this._newCycle(); }
         this.phi = phi;
         // threshold crossing helper inlined: crossed(t) = wrapped ? (t > phi0 || t <= phi) : (phi0 < t && t <= phi)
         const P = this.cycP;
-        if (dphi > 0) {
+        if (multi) {
+          if (wrapped) {
+            while (multi.next < multi.events.length) {
+              this._cylinderEvent(multi.events[multi.next++], intakeA, tickA, blockA, rattleOn);
+            }
+            multi.next = 0;
+          }
+          while (multi.next < multi.events.length && multi.events[multi.next].phase <= phi) {
+            this._cylinderEvent(multi.events[multi.next++], intakeA, tickA, blockA, rattleOn);
+          }
+        } else if (dphi > 0) {
           // combustion knock / piston rock at firing TDC
           if (wrapped ? (0.015 > phi0 || 0.015 <= phi) : (phi0 < 0.015 && 0.015 <= phi)) {
             if (this.cycFired) this.excBlock += blockA * 8 * P * (0.6 + 0.4 * rng.next());
@@ -575,7 +650,7 @@ export class ThumperSynth {
           if (phi0 < v.ivo && v.ivo <= phi) {
             this.pInt.trigger(intakeA * 0.6, 0.0012 + 0.06 * (10 / Math.max(this.rpmS, 300)), fs);
             this.excHead += tickA * 0.35;
-            if (this.cycFired && this.gear > 0) this.excBlock += blockA * 0.8; // piston slap at overlap TDC
+            if (!v.twoStroke && this.cycFired && this.gear > 0) this.excBlock += blockA * 0.8; // piston slap at overlap TDC (4T only)
           }
           if (phi0 < v.ivc && v.ivc <= phi) this.excHead += tickA * (0.9 + 0.4 * rng.next());
           // decompressor puff while cranking / run-down
@@ -590,7 +665,9 @@ export class ThumperSynth {
         // ── exhaust ──
         const bf = this.pFast.run(), bs = this.pSlow.run(), bp = this.pPop.run();
         let disp = 0;
-        if (phi > 0.25 && phi < 0.5) { const s = Math.sin(Math.PI * (phi - 0.25) * 4); disp = s * s * dispA * (this.rpmS > 1 ? 1 : 0); }
+        const degree = (phi * 720) | 0;
+        if (multi) disp = this.rpmS > 1 ? multi.displacement[degree] * dispA : 0;
+        else if (phi > 0.25 && phi < 0.5) { const s = Math.sin(Math.PI * (phi - 0.25) * 4); disp = s * s * dispA * (this.rpmS > 1 ? 1 : 0); }
         const turb = this.turbLP.run(nz) * (bf * 2.2 + bs * 1.1 + disp * 2 + bp * 1.5) * turbA;
         const src = bf + bs + disp + bp + turb;
         let ex1, ex2 = 0;
@@ -617,7 +694,13 @@ export class ThumperSynth {
         // ── intake ──
         const ip = this.pInt.run();
         let suc = 0;
-        if (phi > v.ivo && phi < v.ivc) { const s = Math.sin(Math.PI * (phi - v.ivo) / (v.ivc - v.ivo)); suc = s * s; }
+        const intakeWrapped = v.ivo > v.ivc;
+        const intakeSpan = intakeWrapped ? 1 - v.ivo + v.ivc : v.ivc - v.ivo;
+        if (multi) suc = this.rpmS > 1 ? multi.suction[degree] : 0;
+        else if (intakeWrapped ? (phi > v.ivo || phi < v.ivc) : (phi > v.ivo && phi < v.ivc)) {
+          const pos = intakeWrapped ? (phi >= v.ivo ? phi - v.ivo : 1 - v.ivo + phi) : phi - v.ivo;
+          const s = Math.sin(Math.PI * pos / intakeSpan); suc = s * s;
+        }
         const iSrc = ip + suc * intakeA * 0.08 + this.hissLP.run(nz) * suc * hissA * 0.8;
         let inOut = this.airbox.run(iSrc) * 1.0 + this.runner.run(iSrc) * 0.55;
         inOut = this.intHP.run(inOut + this.hissBP.run(nz) * suc * hissA * 0.05) * inG;

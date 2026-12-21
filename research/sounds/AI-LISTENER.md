@@ -352,7 +352,8 @@ unverified hint and check it against `--spectrogram` and our own metrics (§10.6
   - The cap is `capUSD` in `~/.config/thumper-garage/ai-budget.json`. The tool creates it with 6.0 if it is missing.
   - If only in-flight reservations block a call, the tool waits for them to settle first.
 - Prices come from the public `https://openrouter.ai/api/v1/models` list (no key), cached for 24 h in
-  `build/ai-listen/models-cache.json`. If that fails, a built-in table is used. A model with no known price is refused.
+  `build/ai-listen/audio-models-cache.json` for providers advertising audio input.
+  A small Gemini price table is available offline. The listener refuses models with missing or invalid prices.
 - Measured cost per A/B call (two 8 s clips, about 1.7k prompt tokens incl. 480 audio tokens, 0.6–1.5k output tokens):
 
   | model | cost per call |
@@ -370,9 +371,25 @@ node tools/ai-listen.mjs --idx 21,13 --rerender               # re-render these 
 node tools/ai-listen.mjs --idx 21,13                          # listen (default model, layout, 2 repeats, base controls)
 node tools/ai-listen.mjs --idx 21,13 --spectrogram --controls base   # PNGs only, no API calls
 node tools/ai-listen.mjs --select-model [m1,m2,...]           # controls only, on 3 models by default; writes model-select.md
+node tools/ai-listen.mjs --detect --control-src 05 --clip 5 --control-repeats 1 --model openai/gpt-6.3-astra --dry-run
 node tools/ai-listen.mjs --pool build/ai-listen/runA,build/ai-listen/runB --run pooled   # offline re-analysis, no calls
 node tools/ai-listen.mjs --reanalyse build/ai-listen/<run>    # rewrite one run's report with the current scoring code
 ```
+
+**Direct detection.** With `--detect`, each comparison uses two copies of the same simulated engine.
+The listener chooses unchanged, clicks in A or B, or ringing in A or B. It receives no defect times or frequencies.
+One repeat presents each of the three conditions twice, reversing order. Only generated audio is sent.
+The shared scorer counts the unmodified copy as the preferred one. Check the raw `difference` field for exact
+classification because a correct side with the wrong defect still earns partial credit in the standard report.
+Keep these runs separate from realism judgments when pooling. Add `--dry-run` to prepare clips without paid calls.
+
+**Recording identification.** With `--identify`, exactly one clip is a recording and the model has to choose A or B.
+This tests whether the listener can recognize the original after a reversal. It does not rate rider preference.
+Use `--repeats 1` for one presentation per order, and a distinct `--run` name per model. The listener limits
+starts to 20 per minute within each identification process. If a call fails, rerun with the original options,
+a new run name and `--retry-from <original-run-name>`. Only failed orders from that run will be sent again.
+Use `tools/ai-identify-report.mjs` to merge the successful answers. See [the December test](AI-IDENTIFICATION.md)
+for the exact clips, method and results.
 
 **Pairs.**
 

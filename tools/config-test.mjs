@@ -1,5 +1,5 @@
 // Configurator unit tests (Node): option data, OEM part numbers vs the catalogues, URL encoding, parts lists,
-// slot inference + apply/revert on all five real bike models (headless: canvas/Path2D are stubbed).
+// slot inference + apply/revert on the real bike models (headless: canvas/Path2D are stubbed).
 //   node tools/config-test.mjs            (exit code 1 on failure)
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -21,12 +21,12 @@ const { SPECS } = await imp('src/data/specs.js');
 const { buildOptions, stockConfig, resolveConfig, CONFIG_BIKES } = await imp('src/config/options.js');
 const { encodeConfig, decodeConfig, normalizeConfig, saveBuild, listBuilds, deleteBuild, shareUrl, isStock } = await imp('src/config/state.js');
 const { buildPartsList, schemeParts, partsListText } = await imp('src/config/parts-list.js');
-const { loadCatalog, findByPartNo } = await imp('src/data/catalog/index.js');
+const { loadCatalog, findByPartNo, CATALOG_BIKES } = await imp('src/data/catalog/index.js');
 const { BIKE_DATA } = await imp('src/config/data/bikes.js');
 const { exhaustVisualSpec } = await imp('src/core/aftermarket/visual.js');
 
 section('option data (all bikes)');
-for (const bike of CONFIG_BIKES) {
+for (const bike of CATALOG_BIKES) {
   const specs = SPECS[bike];
   const o = buildOptions(bike, specs);
   const cat = await loadCatalog(bike);
@@ -140,7 +140,7 @@ section('parts lists');
   ok(xr.items.some((i) => /R-134/.test(i.colour) && /Fighting Red/.test(i.colour)), 'XR650R scheme items named "R-134 Fighting Red"');
   const nx = schemeParts(await loadCatalog('nx650'), '1991_m_eu_white_blue');
   ok(nx.items.length >= 20, `NX650 1991 scheme: ${nx.items.length} colour parts`);
-  for (const bike of CONFIG_BIKES) {
+  for (const bike of CATALOG_BIKES) {
     const o = buildOptions(bike, SPECS[bike]);
     const cfg = normalizeConfig({ ...stockConfig(bike), exhaust: o.exhaust[4].id, rims: 'gold', tyres: 'ds5050', intake: o.intake[3].id, acc: { handguards: o.accessories[0].choices.at(-1).id } }, SPECS[bike]);
     const pl = await buildPartsList(cfg, { specs: SPECS[bike] });
@@ -158,7 +158,7 @@ section('slots on real bike models (Node build)');
   const THREE = await import('three');
   globalThis.document ??= { createElement: () => ({ getContext: () => ctx2d, width: 0, height: 0, style: {} }) };
   const { resolveSlots, applyConfig, resetModel } = await imp('src/config/slots.js');
-  for (const bike of CONFIG_BIKES) {
+  for (const bike of CATALOG_BIKES) {
     const mod = await imp(`src/bikes/${bike}.js`);
     const m = (mod.default || mod).build({ THREE, specs: SPECS[bike], colorIndex: 0 });
     const nParts0 = m.parts.length;
@@ -196,6 +196,92 @@ section('slots on real bike models (Node build)');
     let hiddenWraps = 0; m.root.traverse((x) => { if (/^__cfg/.test(x.name)) hiddenWraps++; });
     ok(hiddenWraps === 0, `${bike}: no configurator wrappers left after reset`);
   }
+}
+
+section('Tomos workshops (no dealer JSON)');
+ok(CONFIG_BIKES.join() === 'xr650r,xr650l,xt600,dr650se,nx650,tomos_apn6,tomos_a35,sm610,sx125', 'v1 index order (eight original bikes + SX 125 ninth)');
+{
+  const legacy = [
+    ['1.0.0.0.0.0.0.00000', 'xr650r'],
+    ['1.1.0.0.0.0.0.00000', 'xr650l'],
+    ['1.2.0.0.0.0.0.00000', 'xt600'],
+    ['1.3.0.0.0.0.0.00000', 'dr650se'],
+    ['1.4.0.0.0.0.0.00000', 'nx650'],
+    ['1.5.0.0.0.0.0.00000', 'tomos_apn6'],
+    ['1.6.0.0.0.0.0.00000', 'tomos_a35'],
+    ['1.7.0.0.0.0.0.00000', 'sm610'],
+    ['1.8.0.0.0.0.0.00000', 'sx125'],
+    ['1.3.0.2.1.b.0.01000.c', 'dr650se'],
+  ];
+  for (const [code, bike] of legacy) {
+    const d = decodeConfig(code);
+    ok(d?.bike === bike, `legacy share code ${code} still decodes to ${bike}`);
+  }
+}
+const tomos = [
+  { bike: 'tomos_apn6', tyre: '2.50-18', exhausts: 7, oem: '217.748,222.651,217.655', elbow: .407, shell: -.131, end: -.30 },
+  { bike: 'tomos_a35', tyre: '2.25-16', exhausts: 11, oem: '227571', elbow: .424, shell: -.152, end: -.26 },
+];
+for (const { bike, tyre, exhausts, oem, elbow, shell, end } of tomos) {
+  const { createConfigurator, configuredExhaustOutlet } = await imp('src/config/index.js');
+  const specs = SPECS[bike];
+  const model = (await imp(`src/bikes/${bike}.js`)).default.build({ specs });
+  const sound = { bikeId: bike, setExhaust(id) { this.exhaustId = id; }, setIntake(id) { this.intakeId = id; } };
+  let changed;
+  const app = { model, specs, sound, onModelChange(cb) { changed = cb; } };
+  const ctl = createConfigurator(app, { url: false });
+  const o = ctl.options;
+  ok(o.paint.length === 1 && o.paint[0].label === specs.colors[0].name, bike + ' finish');
+  ok(o.tyres.length === 1 && o.tyres[0].front === tyre && o.tyres[0].rear === tyre, bike + ' tube tyres');
+  ok(o.exhaust.length === exhausts && o.intake.length === 2, 'two-stroke network options');
+  const stock = await buildPartsList(ctl.config, { specs });
+  const numbers = stock.sections.flatMap(s => s.lines).filter(l => l.kind === 'oem').map(l => l.partNo);
+  ok(numbers.join() === oem && partsListText(stock).includes(tyre), 'only documented OEM numbers');
+  const rim = model.partById.get('front_rim').object.children[0], original = rim.material;
+  ctl.setConfig({ rims: 'paint-black', acc: { rack: 'removed' } });
+  ok(rim.material !== original && model.partById.get('rear_rack').configHidden, 'rim paint and rack removal');
+  if (bike === 'tomos_a35') ok(model.partById.get('pillion').configHidden, 'passenger pad follows carrier');
+  for (const ex of o.exhaust) {
+    ctl.setConfig({ exhaust: ex.id, intake: o.intake[1].id });
+    const kind = ex.visual.kind, outlet = configuredExhaustOutlet(model);
+    ok(sound.exhaustId === ex.id && sound.intakeId === o.intake[1].id, ex.id + ' reaches sound hub');
+    ok(!!model.partById.get('silencer_baffle').configHidden === !!outlet, ex.id + ' baffle visibility');
+    ok(model.partById.has('am_exhaust_can') === (kind === 'chamber'), ex.id + ' chamber visibility');
+    if (kind === 'chamber') {
+      ok(Math.abs(outlet.x - end) < 1e-6, 'tailpipe outlet at rear wheel');
+      const mesh = model.partById.get('am_exhaust_can').object.children[0];
+      const {normal, position} = mesh.geometry.attributes;
+      // An open stinger starts on the inside wall. Check the outer belly instead.
+      let outer = 0;
+      const radius = i => Math.hypot(position.getY(i), position.getZ(i));
+      for (let i = 1; i < position.count; i++) if (radius(i) > radius(outer)) outer = i;
+      ok(normal.getY(outer)*position.getY(outer) + normal.getZ(outer)*position.getZ(outer) > 0, 'chamber faces out');
+    }
+    if (kind === 'straight') ok(outlet.x === elbow, 'open header outlet');
+    if (kind === 'insert') ok(outlet.x === shell, 'shell outlet');
+    const list = await buildPartsList(ctl.config, { specs });
+    if (bike === 'tomos_a35') ok(!/APN|213\.280|211\.697|2\.50-18/.test(partsListText(list)), 'A35 parts only');
+    ok(!/D606|undefined|Barkbusters/.test(partsListText(list)), ex.id + ' parts list');
+  }
+  const code = ctl.encode();
+  ok(decodeConfig(new URL(ctl.shareUrl()).searchParams.get('cfg')).bike === bike, 'share URL');
+  ctl.reset();
+  ok(isStock(ctl.config) && rim.material === original && !model.parts.some(p => p.runtime || p.configHidden) && !configuredExhaustOutlet(model), bike + ' reset');
+  ok(ctl.loadCode(code) && ctl.encode() === code, bike + ' reload code');
+  const other = tomos.find(x => x.bike !== bike).bike;
+  app.specs = SPECS[other];
+  app.model = (await imp(`src/bikes/${other}.js`)).default.build({ specs: app.specs });
+  sound.bikeId = other;
+  changed();
+  ok(ctl.config.bike === other && ctl.options.bike === other && sound.exhaustId === other + '-stock', bike + ' switches to ' + other);
+  app.model = { id: 'unsupported' };
+  changed();
+  ok(!ctl.config && !ctl.options && !ctl.slots && !ctl.shareUrl() && !ctl.ab.A && !ctl.reset(), 'unsupported bike clears the workshop');
+  app.model = model;
+  app.specs = specs;
+  sound.bikeId = bike;
+  changed();
+  ctl.dispose();
 }
 
 section('controller (createConfigurator) with a stub app');

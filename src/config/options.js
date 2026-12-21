@@ -19,21 +19,32 @@ export function buildOptions(bikeId, specs = null) {
   if (cache.has(key)) return cache.get(key);
   const D = BIKE_DATA[bikeId];
   if (!D) return null;
-  const colors = Array.isArray(specs?.colors) && specs.colors.length ? specs.colors : D.paintMap.map((m, i) => ({ name: `Scheme ${i + 1}` }));
+  const colors = Array.isArray(specs?.colors) && specs.colors.length ? specs.colors : D.colors || D.paintMap.map((m, i) => ({ name: `Scheme ${i + 1}` }));
   const paint = colors.map((c, i) => {
     const m = D.paintMap[i] || { scheme: null, match: 'none', note: '' };
+    // A null key marks a custom finish without a corresponding OEM wheel.
+    const rimKey = m.rimKey === undefined ? 'partNo' : m.rimKey;
     return { id: `c${i}`, index: i, label: c.name || `Scheme ${i + 1}`, swatch: [c.primary, c.secondary, c.frame || c.accent].filter(Boolean), rimsHex: c.rims || null,
-      oemScheme: m.scheme, match: m.match, note: m.note, provenance: `src/data/specs.js colors[${i}]${m.scheme ? ` ↔ catalogue scheme ${m.scheme} (${m.match})` : ''}` };
+      oemScheme: m.scheme, match: m.match, note: m.note, badge: m.badge ?? D.paintBadge,
+      photo: !!m.photo, exhaustNote: m.exhaustNote, rimLabel: m.rimLabel,
+      wheelNumbers: [D.rims.front, D.rims.rear].map(rim => rimKey ? rim[rimKey] : null),
+      provenance: `src/data/specs.js colors[${i}]${m.scheme ? ` ↔ catalogue scheme ${m.scheme} (${m.match})` : ''}` };
   });
-  const rims = RIM_FINISHES.map((f) => ({ ...f, front: D.rims.front, rear: D.rims.rear,
-    provenance: f.id === 'oem' ? `${D.rims.front.src}; ${D.rims.rear.src}` : 'generic aftermarket anodised aluminium rims in the OEM size and hole count' }));
+  const rims = (D.rims.finishes || RIM_FINISHES).map((f) => ({ ...f, front: D.rims.front, rear: D.rims.rear,
+    provenance: f.id === 'oem' ? `${D.rims.front.src}; ${D.rims.rear.src}` : D.rims.note || 'generic aftermarket anodised aluminium rims in the OEM size and hole count' }));
   const T = D.tyres;
   const tyres = [
     { id: 'oem', label: `OEM — ${T.oem.front} / ${T.oem.rear}`, category: 'OEM fitment', ...T.oem, provenance: T.oem.src },
     ...T.alternatives.map((a) => ({ ...a, label: `${a.brand} ${a.model} — ${a.front} / ${a.rear}`, provenance: a.source })),
   ];
   const silencers = bikeId === 'nx650' ? 2 : 1;
-  const exhaust = exhaustOptions(bikeId).map((o) => ({ ...o, visual: exhaustVisualSpec(o, { bikeSilencers: silencers }) }));
+  const exhaust = exhaustOptions(bikeId).map((o) => ({ ...o, visual: D.exhaustVisual?.(o) || exhaustVisualSpec(o, { bikeSilencers: silencers }) }));
+  // Keep the garage model's stock pipe first without changing the order of
+  // previous share codes or the standalone Engine Lab's earlier reference.
+  if (D.defaultExhaustId) {
+    const stock = exhaust.findIndex(o => o.id === D.defaultExhaustId);
+    if (stock > 0) exhaust.unshift(...exhaust.splice(stock, 1));
+  }
   const intake = intakeOptions(bikeId).map((o) => ({ ...o, label: o.name }));
   const accessories = ACCESSORY_GROUPS.filter((g) => D.accessories[g.id]?.length).map((g) => ({ ...g, choices: D.accessories[g.id].map((c) => ({ ...c })) }));
   const out = { bike: bikeId, paint, rims, tyres, exhaust, intake, accessories, data: D };

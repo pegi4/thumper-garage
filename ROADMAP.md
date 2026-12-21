@@ -1,21 +1,35 @@
 # Roadmap
 
-## Now (in order)
-1. **DR650SE, factory-accurate:** engine internals, drivetrain, intake and exhaust (M2), then bodywork, electrics, cables, fasteners and colour schemes (M3). Then it becomes the default DR650SE.
-2. **Ride game overhaul:** smooth, responsive, forgiving arcade feel (the "GTA-like" bar), with the original engine sound at the centre.
-3. **Friend's bikes:** multi-cylinder sound for the BMW F 900 XR and Yamaha FZ6 Fazer, plus Aprilia SX 125, Husqvarna SM 610 ie and Husqvarna Vitpilen 401 in the Engine Lab. Then 3D (research/FRIENDS-MODELING-PLAN.md): Husqvarna, Aprilia, Yamaha, BMW.
-4. **Tomos:** a 2-stroke sound core (A35 first, then APN 6), then the APN 6 in 3D, then the other families (research/tomos/MODELING-PLAN.md).
+## Goal and development rhythm
+
+Build a browser motorcycle workshop and riding game around recognizable engine sounds, responsive phone controls and individually inspectable parts. Make a [tested local checkpoint](research/DEVELOPMENT.md) after each coherent milestone. Keep publication separate.
+
+## Available in the local build
+
+- Press **B** for all 13 playable bikes. Press **P** for the spec sheet, then choose **Drawing sheet** for side views with measurements, or **Sources** to check the evidence behind the values. The exported SVG includes the fitted finish, dimensions, reference values and differences. See the [drawing checks](research/DEVELOPMENT.md#drawing-and-measurement-checks).
+- **BMW F 900 XR** at `?bike=f900xr` uses the 2020 K84 EU reference, 215 selectable assemblies, a 270° parallel twin and a working TFT. The [powertrain notes](research/bmw-f900xr/POWERTRAIN.md) describe the two ignition intervals and ABS model.
+- **Husqvarna Vitpilen 401** has two separate generations. The [2024 EU 399 cc bike](research/husqvarna-vitpilen401/GEN2-REFERENCE.md) at `?bike=vit401g2` has 195 selectable assemblies. Its Midnight finish is estimated from photos. Use `&color=1` for catalogue white. Press **0** for the [373 cc version](research/husqvarna-vitpilen401/ASSEMBLY.md) at `?bike=vit401g1` with 189 assemblies.
+- **Yamaha FZ6-S Fazer S1** at `?bike=fz6` is based on the 2005 5VX6. It has 199 selectable assemblies, [four-cylinder engine audio](research/yamaha-fz6-fazer/AUDIO.md), six gears and two silencers.
+- **Aprilia SX 125 4T** is bike 9. The 2021 Euro 5 KT has 189 selectable assemblies, two paint schemes, six working gear pairs, front anti-lock braking and an amber dashboard. Press **9** or open `?bike=sx125`. The [assembly notes](research/aprilia-sx125/ASSEMBLY.md) separate the checked geometry from estimates. The [powertrain report](research/aprilia-sx125/POWERTRAIN.md) covers road, rolling-road and demo-rider tests.
+- **Husqvarna SM 610 i.e.** is bike 8. The 2008–09 model has 161 selectable assemblies, two base paint schemes, a six-speed transmission and seven exhaust settings. Test the [workshop and road model](research/husqvarna-sm610ie/RIDE-TESTS.md) with `?bike=sm610`. The [photo-based trims](research/husqvarna-sm610ie/PHOTO-TRIMS.md) add Road at `&color=2` and Track at `&color=3`. Track removes the headlamp and has 155 selectable assemblies. The [assembly checks](research/husqvarna-sm610ie/ASSEMBLY.md) explain the remaining simplifications inside the castings.
+- **Tomos Automatic A35** is bike 7. Select Drive in the garage or hold Gas on the trail. The two centrifugal clutches engage according to engine and road speed. The [model notes](research/tomos/automatic_a3/PROCEDURAL-MODEL.md) describe the high-bar, split-saddle reference and estimates.
+- **Tomos APN 6** is bike 6 in the garage and on the trail. The early 6 V version has 101 selectable parts, four working gear pairs in X-ray, 360° crank control, a two-stroke magneto engine and a working configurator. The [model notes](research/tomos/apn/PROCEDURAL-MODEL.md) distinguish measured dimensions, inferred gearing and grouped hardware. The [measured envelope](research/tomos/apn/ENVELOPE.md) is 53 mm shorter than the listed length.
+- The Sound panel records up to 20 seconds of the stereo game mix for playback and WAV export. The [offline listening demo](research/sounds/GARAGE-AUDITION.md) includes eight simulated engines. The [portable workshop](research/PORTABLE-MODELS.md) includes 12 builds for offline inspection.
+- Phone controls cover steering, throttle, braking, shifting and rider position. The Engine Lab also runs on a narrow phone. The [on-device test](tools/device-check.html) covers all 13 bikes, including audio continuity and first versus last frame timing.
+- [Local verification](research/DEVELOPMENT.md) covers the simulators, drivetrain, geometry and sound. The [parallel review](tools/workflows/README.md) records independent checks and rechecks reproducible findings after interruptions.
+
+## Current priorities
+
+1. **Sound.** Keep the stock APN 6 preset. The [rider path](research/sounds/APN6-RIDER.md) lost body and the [idle port experiment](research/sounds/APN6-IDLE.md) added sharp transients. The [silencer trial](research/sounds/APN6-BODY.md) recovered less than 0.6 dB in the weak 500–1,000 Hz band. Use an additional microphone position and matched RPM before further changes. Collect human feedback on the [APN 6 blind comparison](research/sounds/APN6-TRIAL.md) and [XT600 mechanical layer experiment](research/sounds/XT600-TRIAL.md). The [blind recording test](research/sounds/AI-IDENTIFICATION.md) identified two listeners with strong position bias. The [BMW timing study](research/sounds/F900XR-CONTROL.md) separated the effects of crank motion and unequal headers. Obtain independent data on crank ripple or pipe geometry before retuning the four remaining checks.
+2. **Mobile speed and handling.** [Startup improvements](research/STARTUP.md), worker fallback, touch weight shift and [landing feedback](research/MOTOCROSS-GAMEPLAY.md) are implemented. The [entry experiment](research/RIDE-ENTRY.md) found a loading-screen race. Its fix is in the build. Choose a bike in [Ride performance](tools/device-check.html) on Android, iPhone and integrated laptop graphics. Measure first and repeat entry, ten minutes of riding, forest and crash frames, sound continuity and memory after five transitions. Target at least 30 FPS with 95% of frames within 33.3 ms. The [GPU measurements](research/RIDE-FRAME.md) found the four-layer terrain shader more expensive than bike shadows. Test changes with the same camera and check both pixels and timing. The [shared worker build](research/STARTUP-PAYLOAD.md) avoids downloading duplicate terrain code. The [WebAssembly trial](tools/perf/README.md) did not justify replacing the JavaScript normals implementation.
+3. **DR650SE factory reconstruction.** The new export preserves the smoothed bodywork. The [full sweep](research/dr650se/VALIDATION-STATUS.md) still has 12 failures in component clearances, overlays and cable routing. Resolve the [front fender conflict](research/dr650se/FRONT-FENDER.md) against measurements and keep the original version as default until the checks pass.
+4. **Mechanical accuracy.** Refine the [APN 6](research/tomos/MODELING-PLAN.md) with an owner measurement of its overhang, true port map and gearbox tooth counts. The [A35 load study](research/tomos/automatic_a3/LOAD-TESTS.md) covers three payloads, coasting, braking, hills and reacceleration. Use the [friends' bike research](research/FRIENDS-MODELING-PLAN.md) to plan independent measurements of the new builds, especially exhaust geometry and the photo-based Husqvarna trims.
 5. **XR650L, NX650, XR650R and XT600**, rebuilt from factory documents like the DR650SE (research/MODELING-PLAN.md).
 6. **Small fixes:**
    - XT600 Sebring can: 0.1 mm from the caliper at full travel.
    - XR650L link pipe: slight S-bend.
-   - The ride-camera fix needs a regression test.
    - DR650SE G7 overlay residuals.
-7. **Features:**
-   - drawing-sheet view;
-   - 720° engine-cycle scrubber;
-   - source tag on every number;
-   - clip recorder.
+7. **Reference coverage.** Replace generic model values with field-level sources as measurements become available. Verify the reference convention for mirrors and seat height before changing geometry.
 
 ## Later (not started; don't work on this yet)
 - **Cars.** Add cars to the garage, configurator, sound simulator and ride game, built the same way: original factory documents, part-per-part 3D, physical engine sound. Plan it once the bikes above are done.

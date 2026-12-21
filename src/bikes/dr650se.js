@@ -216,7 +216,7 @@ function oemToggle(model) {
   const on = !!model.userData?.oem;
   btn.classList.toggle('on', on);
   btn.title = on
-    ? 'OEM build (beta): part-per-part CAD model from the Suzuki parts catalogue and service manual (frame, engine with working internals, running gear; bodywork not modelled yet). Click for the hand-built DR650SE.'
+    ? 'OEM build (beta): part-per-part CAD model from the Suzuki parts catalogue and service manual (frame, engine with working internals, running gear, bodywork, electrics, controls, cables; OEM colour schemes 1996 - current in the selector next to this switch). Click for the hand-built DR650SE.'
     : 'Show the OEM build (beta): part-per-part CAD model from the Suzuki parts catalogue and service manual, with OEM part numbers and working engine internals.';
   const token = ++toggleToken;
   btn.classList.add('show');
@@ -235,8 +235,17 @@ async function buildOemOrFallback({ specs, colorIndex }) {
 }
 
 function buildEither({ specs, colorIndex } = {}) {
-  if (!oemWanted()) { const m = build({ specs, colorIndex }); oemToggle(m); return m; }
-  return buildOemOrFallback({ specs, colorIndex }).then((m) => { oemToggle(m); return m; });
+  if (!oemWanted()) {
+    const m = build({ specs, colorIndex });
+    oemToggle(m);
+    globalThis.document?.getElementById?.('oem-scheme')?.classList.remove('show');   // hand-built: no OEM schemes
+    return m;
+  }
+  return buildOemOrFallback({ specs, colorIndex }).then(async (m) => {
+    oemToggle(m);
+    try { const { schemeSelector } = await import('./dr650se/oem-schemes.js'); schemeSelector(m); } catch (e) { console.warn(`[dr650se] scheme selector: ${e?.message || e}`); }
+    return m;
+  });
 }
 
 export default { id: 'dr650se', build: ({ specs, colorIndex } = {}) => buildEither({ specs, colorIndex }) };

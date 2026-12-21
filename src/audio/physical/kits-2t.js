@@ -22,7 +22,7 @@
 const E = 'estimated', C = 'community/dealer', F = 'oem-manual', D = 'derived';
 const vd = (b, s) => Math.PI / 4 * b * b * s / 1000; // cc
 
-// cylinder kits: { v, name, bore, cr, ex {dur, wRatio}, tr {dur, wRatio}, in {…}, limiter, redline, idle, ign, tags }
+// cylinder kits: { v, name, bore, cr, ex {dur, wRatio}, tr {dur, wRatio}, in {…}, limiter, redline, idle, abypK (idle screw × beyond the V_d law), ign, tags }
 // limiter: NOT an ignition cut (Tomos ignitions have none, REALISM-OVERHAUL A1): it sets ign.floatRpm = max(the bike's
 // float onset (7000 on the stock APN 6 / A35 magneto, realism-fix-1; 11 500 if none),
 // limiter − 500), the contact-breaker float onset of twostroke.js (a race kit that revs higher is set up for it)
@@ -54,8 +54,8 @@ const KITS = {
   tomos_apn6: {
     cyl: [
       { v: 'stock', name: 'Stock APN 6 cylinder 38 mm, 49 cc, CR 6.5 (port map EST)', src: `${F} TN-APN6 (38 × 43, CR 6.5); ports ${E} (A35 anchor)` },
-      { v: 'apn6s', name: 'APN 6S / Alpino cylinder + head (CR 9, 1.8 kW @ 6000)', cr: 9, ex: { dur: 140, w: null }, tr: { dur: 100, w: null }, inDur: 136, limiter: 8000, redline: 7000, specs: { powerKw: 1.8, powerRpm: 6000 },
-        src: `${F} OM-APN6S-ALP p.7 (CR 9, 1.8 kW @ 6000); ports ${E} 140 / 100 (TWO-STROKE-DESIGN §15)` },
+      { v: 'apn6s', name: 'APN 6S / Alpino cylinder + head (CR 9, 1.8 kW @ 6000)', cr: 9, ex: { dur: 140, w: null }, tr: { dur: 100, w: null }, inDur: 136, limiter: 8000, redline: 7000, abypK: 1.28, specs: { powerKw: 1.8, powerRpm: 6000 },
+        src: `${F} OM-APN6S-ALP p.7 (CR 9, 1.8 kW @ 6000); ports ${E} 140 / 100 (TWO-STROKE-DESIGN §15); idle screw abypK 1.28 CAL (tomos-round2: the CR 9 head's larger closed-throttle compression / pumping loss idled the APN 6S at 790–1300 rpm on the stock screw and stalled; × 1.28 → 1687–1691 rpm free idle (2 seeds, set 1700, lowest dip 897), no stall)` },
       { v: 'overbore42', name: 'Overbored 42 mm, 60 cc (stock cast-iron barrel bored, community)', bore: 42, keepWin: true, limiter: 7800, redline: 6800,
         src: `${C} slo-tech forum (APN 6 izpuh thread, "42 mm overbore"); same ports (a bored barrel keeps its port timing), CR rises with V_d at the stock head volume ${D}` },
       { v: 'airsal74', name: 'Airsal 47 mm 74 cc (4L / 14 / APN family)', bore: 47, cr: 10, ex: { dur: 160, w: 0.6 }, tr: { dur: 112, w: 0.8 }, inDur: 140, limiter: 9500, redline: 8200, idle: 1900, burn: 44,
@@ -147,6 +147,8 @@ export function applyTwoStrokeKit(e, kit) {
     // Airsal 65 kits starved at idle and stalled after a kick start (APN 6 + Airsal 74: 13 of 16 runs; the trim of
     // twostroke.js can only move the screw 0.6–1.6× and starts after 3 s shut)
     if (Vd !== Vd0 && e.cal && e.cal.abyp > 0) e.cal = Object.assign({}, e.cal, { abyp: e.cal.abyp * Vd / Vd0 });
+    // a kit head with a different squish / CR needs the screw turned again beyond the V_d law (cyl.abypK, CAL per kit)
+    if (cyl.abypK > 0 && e.cal && e.cal.abyp > 0) e.cal = Object.assign({}, e.cal, { abyp: e.cal.abyp * cyl.abypK });
     e.mRec = +(e.mRec * (B / B0) ** 2).toFixed(4);
     if (e.torquePeak) e.torquePeak = +(e.torquePeak * Vd / Vd0).toFixed(2);
     if (cyl.specs) { if (cyl.specs.powerKw) e.powerHp = cyl.specs.powerKw / 0.7457; if (cyl.specs.powerRpm) e.powerRpm = cyl.specs.powerRpm; }

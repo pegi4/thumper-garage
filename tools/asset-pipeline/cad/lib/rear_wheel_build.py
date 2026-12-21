@@ -729,7 +729,7 @@ def _master_cylinder(B, cfg, R, pv, N, I, MAT, ex, cal, axle, pivot, arm_ang, W)
     for x in gx:
         ytop = axle[1] + x * math.tan(a) + (bh / 2.0) / math.cos(a)
         gmats.append(m_mul(m_t(x - pivot[0], ytop - pivot[1], sa_in + arm_w / 2.0 - pivot[2]), m_rz(arm_ang)))
-    gtpl = B.template("hose_guide_rear_" + cfg["bike"], RC.hose_guide(hole_d=9.0))
+    gtpl = B.template("hose_guide_rear_" + cfg["bike"], RC.hose_guide(hole_d=9.0, loop_off=float(cfg.get("hose_guide_loop_off", 0.0))))
     B.instances(comp["guides"], gtpl, [f"{comp['guide_prefix']}{k + 1}" for k in range(len(gx))], gmats, parent="rig_swingarm",
                 material=MAT["bracket_steel"], item=comp["guides_item"], side="R", **ex(comp["guides"]))
     stpl, sspec, sres = _std_est(B, pv, comp["guide_screws"], comp["guide_screws_item"])

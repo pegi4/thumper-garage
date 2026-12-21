@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// Thumper Garage — real technical data for the five big-single enduros.
+// Thumper Garage — real technical data for the garage.
 // Schema: see ARCHITECTURE.md ("Specs schema"). Owner: specs agent.
 //
 // Conventions
@@ -13,6 +13,15 @@
 //  * Colours are approximate sRGB hex values picked from factory photos/paint names.
 //  * Sides: "left"/"right" are the RIDER's left/right (left = −Z in scene space).
 // ─────────────────────────────────────────────────────────────────────────────
+
+import { apn6 } from './tomos-apn6.js';
+import { a35 } from './tomos-a35.js';
+import { sm610 } from './sm610.js';
+import { sx125 } from './sx125.js';
+import { vit401g1 } from './vit401g1.js';
+import { fz6 } from './fz6.js';
+import { vit401g2 } from './vit401g2.js';
+import { f900xr } from './f900xr.js';
 
 export const SPECS = {
   // ═══════════════════════════════════════════════════════════════════════════
@@ -602,6 +611,14 @@ export const SPECS = {
       'electrical.headlight', 'electrical.battery', 'electrical.generator_w', 'colors',
     ],
   },
+  tomos_apn6: apn6,
+  tomos_a35: a35,
+  sm610,
+  sx125,
+  vit401g1,
+  fz6,
+  vit401g2,
+  f900xr,
 };
 
 export const specsFor = (id) => SPECS[id];
@@ -610,7 +627,7 @@ export const specsFor = (id) => SPECS[id];
  * Per-bike hints for the audio engine.
  * @param {string} id
  * @returns {{ firingHzAtIdle:number, exhaustLayout:string, notes:string } | null}
- *   firingHzAtIdle — single-cylinder 4-stroke fires once per 2 revs: idle_rpm / 120
+ *   firingHzAtIdle — mean combustion events per second across all cylinders
  *   exhaustLayout  — 'single' | 'dual' plus a short routing description after a colon
  */
 export function soundHints(id) {
@@ -625,7 +642,7 @@ export function soundHints(id) {
     nx650: 'XR650L-type RFVC engine through TWO small silencers: broad, mellow, slightly stereo chuff; lazy revs. Electric start.',
   }[id] || '';
   return {
-    firingHzAtIdle: Math.round((e.idle_rpm / 120) * 100) / 100,
+    firingHzAtIdle: Math.round((e.idle_rpm * (e.cylinders || 1) / (e.cycle === 2 ? 60 : 120)) * 100) / 100,
     exhaustLayout: `${s.sound.exhaust}: ${s.sound.muffler}`,
     notes: `${extra} ${s.sound.notes}`.trim(),
   };

@@ -1316,6 +1316,12 @@ class Builder:
                 yrs = expand_years(str(e["year"]))
                 for bc in e.get("bodyColours", []):
                     m = re.match(r"^([0-9A-Z]{3})\b", bc.get("code") or "")
+                    inferred = ""
+                    if not m and not bc.get("code") and (bc.get("name") or "").strip().lower() == "black":
+                        # 2017 (L7) lists a plain "Black" with no code: every other black DR650SE year is 019 Solid
+                        # Black (M1 colour chart, K7-L0 / K9 catalogues) -> 019, flagged inferred in the label
+                        m = re.match(r"^(019)$", "019")
+                        inferred = " [code inferred: plain 'Black' without a code = 019 Solid Black, the code of every other black DR650SE year]"
                     if not m:
                         continue
                     code = m.group(1)
@@ -1327,7 +1333,7 @@ class Builder:
                     url = e.get("source") or ""
                     conf = "enthusiast" if "suzukicycles.org" in url else "oem-partial"
                     schemes.append(OrderedDict(
-                        id=sid, label=f"{e['year']} ({e.get('code')}) body colour {code} {bc.get('name')} - slots only (no per-part allocation in BOM)",
+                        id=sid, label=f"{e['year']} ({e.get('code')}) body colour {code} {bc.get('name')} - slots only (no per-part allocation in BOM){inferred}",
                         variantFilter={"years": yrs}, picks=OrderedDict(), slots={"paint_body": "S-" + code},
                         gltfVariant=sid, src=[src(url=url, note=e.get("note"))] if url.startswith("http") else [src(doc="SUZUKICYCLES-ORG")],
                         confidence=conf))

@@ -333,6 +333,7 @@ def build(cfg, out_dir):
         fin_hw = mm(K["fin_half_width"])
         core = mm(K["core_half"])
         bpos = mm(K["head_bolt_pos"])
+        bpos_z = mm(K["head_bolt_pos_z"]) if K.get("head_bolt_pos_z") else bpos
         tun = raw(K["cam_tunnel"])
         wall = mm(K["case_wall"])
         tw, tz = [float(v) for v in tun["w"]], [float(v) for v in tun["z"]]
@@ -356,7 +357,7 @@ def build(cfg, out_dir):
     base_ears = [(-34.0, ears_z), (34.0, ears_z)]
     cyl_sh = ECY.cylinder(bore=bore, base_s=base_s, joint_s=joint, core_half=core, core_left=core_left,
                           fin_s=fin_s_c, fin_t=fin_t, deck_t=deck_t, tip_front=tipF, tip_rear=tipR,
-                          fin_half_width=fin_hw, fin_r=fin_r, bolt_pos=bpos, bolt_hole=10.0 + HOLE,
+                          fin_half_width=fin_hw, fin_r=fin_r, bolt_pos=bpos, bolt_pos_z=bpos_z, bolt_hole=10.0 + HOLE,
                           small_bolts=[], small_hole=6.0 + HOLE, tunnel_w=tw, tunnel_z=tz, spigot_len=spigot_len,
                           spigot_od=spigot_od, base_ears=base_ears, ear_r=8.0, ear_hole=6.0 + HOLE,
                           core_right=core_right)
@@ -478,13 +479,13 @@ def build(cfg, out_dir):
         bore=bore, joint_s=joint, top_s=top_s, fin_s=fin_s_h, fin_t=fin_t, tip_front=tipF, tip_rear=tipR,
         fin_half_width=fin_hw, fin_r=fin_r, core_front=core, core_rear=core, core_half=core, core_left=core_left,
         body_s0=body_s0, body_front=hb_f, body_rear=hb_r, body_half=hb_hw, body_left=body_left,
-        bolt_pos=bpos, bolt_hole=10.0 + HOLE, bolt_seat_s=bolt_seat, small_bolts=[], small_hole=6.0 + HOLE,
+        bolt_pos=bpos, bolt_pos_z=bpos_z, bolt_hole=10.0 + HOLE, bolt_seat_s=bolt_seat, small_bolts=[], small_hole=6.0 + HOLE,
         tunnel_w=tw, tunnel_z=tz, chamber_depth=ch_depth, cam_axis_s=cam_s, cam_sprocket_r=cam_r,
         valve_cavity=(-48.0, 48.0, -52.0, 56.0, 22.0), keepouts=[ex_ko, in_ko] + well_ko,
         pads=[ex_pad, in_pad, top_fin], core_right=core_right,
         cutters=port_cuts + well_cuts + hang_ko + [ECY.box(-400.0, 400.0, top_s, top_s + 300.0, -300.0, 300.0),
                                                    ECY.box(-400.0, 400.0, joint - 300.0, joint, -300.0, 300.0)])
-    head_sh = ECY.cut_all(head_sh, [ECY.bore_y(sw * bpos, sz * bpos, bolt_seat, top_s + 1.0, float(hb_dims["dc"]) + 1.0)
+    head_sh = ECY.cut_all(head_sh, [ECY.bore_y(sw * bpos, sz * bpos_z, bolt_seat, top_s + 1.0, float(hb_dims["dc"]) + 1.0)
                                     for sw in (-1, 1) for sz in (-1, 1)])
     major(N["head"], head_sh, "cyl", material=MAT["head"], item=I[N["head"]], side="C", lod="exterior",
           explode=ex(N["head"]), delay=0.2,
@@ -563,8 +564,11 @@ def build(cfg, out_dir):
         return ECY.cyl(tuple(c2l(w, s0, z)), tuple(c2l(w, s1, z)), d)
     common_cuts = [cyl_l(0.0, base_s - spigot_len - 1.0, base_s + 1.0, 0.0, spigot_od + 1.0),
                    cyl_l(0.0, 20.0, base_s + 1.0, 0.0, bore + 2.0)]
-    hb_pos = [(-bpos, -bpos), (-bpos, bpos), (bpos, -bpos), (bpos, bpos)]
-    hb_len = [180.0, 190.0, 200.0, 180.0]
+    # (w, z): rear-left, rear-right, front-left, front-right.  Lengths by the 103A top-view inset: the two ref 12
+    # 10x180 on the LH, ref 14 (L190) and ref 15 (L200) on the cam-chain (RH) side (task dr-m2-fixes 2026-12-17; the
+    # 200 was on the front-left before).  Which RH bolt is 190 / 200 is not legible: 190 kept rear-right.
+    hb_pos = [(-bpos, -bpos_z), (-bpos, bpos_z), (bpos, -bpos_z), (bpos, bpos_z)]
+    hb_len = [180.0, 190.0, 180.0, 200.0]
     tpoly = [c2l(tw[0], -20.0), c2l(tw[1], -20.0), c2l(tw[1], base_s + 1.0), c2l(tw[0], base_s + 1.0)]
     tunnel = EC.prism(EC.face([(p[0], p[1]) for p in tpoly]), tz[0], tz[1])
     drv_r = pd_drv / 2.0 + 6.0
@@ -775,16 +779,121 @@ def build(cfg, out_dir):
         gs = raw(K["gear_shift_cover"])
     sc_r, sc_z = float(sc["r"]), -float(sc["z_out"])
     gs_c = (float(gs["c"][0]), float(gs["c"][1]))
-    sc_face = EC.lobes([(CS[0], CS[1]), gs_c], sc_r)
+    gs_a, gs_b, gs_z = float(gs["a"]), float(gs["b"]), -float(gs["z_out"])
     # the cover stays above the case bottom (the cradle rail runs alongside below it) and clear of the magneto-cover
     # flange + its bolt heads
     sc_floor = bottom + 4.0
+    kos_int = cfg.get("internalsKeepouts")
+    # ---- gear-shift cover 11371-12D30 (112A ref 22): it covers the gearshift cam pawl / cam driven gear / stopper /
+    # shaft arm (SM 3-1: removable from the LEFT with the engine in place), so its 6 bolts (ref 25 6x35, ref 26 4 x 6x30,
+    # ref 27 6x20) sit AROUND that mechanism and thread into case bosses whose columns are clear of it over each bolt's
+    # reach (kinematics check 2026-12-17: the old ring at 0.78 / 0.74 of the 80 x 52 oval ran 0.7-3.1 mm into the cam
+    # driven gear, shift shaft, cam guide and stopper plate; task dr-m2-fixes).  Search: candidate seats on rings
+    # around the mechanism centre (gs_c), each with its free depth (longest of 35 / 30 / 20 whose r 3.3 shank column
+    # from the seat clears every internals keep-out), 6 target directions, nearest free seat per direction; the cover
+    # outline is the rounded hull of the bolt bosses (r 7) and the param oval.
+    fixed_sc = [(CS[0] + 56.0, CS[1] + 8.0), (CS[0] - 10.0, CS[1] + 56.0)]
+
+    def _free_len(q):
+        for Lq in (35.0, 30.0, 20.0):
+            if not _ko_hits(kos_int, q, 3.3, gs_z - 2.0, gs_z + Lq + 0.5):
+                return Lq
+        return 0.0
+
+    def _in_case(q, m):
+        return FT.inside_polygon(q, outline, margin=m) if hasattr(FT, "inside_polygon") else True
+
+    gs_cands = []
+    for rr in [x * 2.5 for x in range(10, 33)]:
+        for ang in range(0, 360, 4):
+            q = (gs_c[0] + rr * math.cos(math.radians(ang)), gs_c[1] + rr * math.sin(math.radians(ang)) * 0.85)
+            if q[1] < bottom + 9.0 or not _in_case(q, 9.0):
+                continue
+            if math.hypot(q[0], q[1]) < mg_r + fl_off + 9.0 or any(math.hypot(q[0] - o[0], q[1] - o[1]) < 16.0
+                                                                   for o in list(mb) + fixed_sc):
+                continue
+            fl_ = _free_len(q)
+            if fl_ >= 20.0:
+                gs_cands.append((rr, ang, q, fl_))
+    gs_bolts, gs_free, gs_log = [], [], []
+    for k_, a_t in enumerate((25, 85, 145, 205, 265, 325)):
+        need = 20.0 if k_ == 4 else 30.0                     # the 6x20 (ref 27) on the lower ear
+        best = None
+        for rr, ang, q, fl_ in gs_cands:
+            da = abs((ang - a_t + 180) % 360 - 180)
+            if da > 32 or fl_ < need or any(math.hypot(q[0] - o[0], q[1] - o[1]) < 18.0 for o in gs_bolts):
+                continue
+            key = (rr + 0.4 * da, -fl_)
+            if best is None or key < best[0]:
+                best = (key, q, fl_, rr, ang)
+        if best is None:
+            gs_log.append({"target": a_t, "unresolved": True})
+            continue
+        gs_bolts.append(best[1])
+        gs_free.append(best[2])
+        gs_log.append({"target": a_t, "angle": best[4], "r": best[3], "freeLenMm": best[2],
+                       "at": [round(best[1][0], 1), round(best[1][1], 1)]})
+    # catalogue lengths to seats: 6x35 on the deepest free column, 6x20 on the shallowest, 6x30 on the rest
+    gs_order = sorted(range(len(gs_bolts)), key=lambda i: -gs_free[i])
+    i35, i20 = gs_order[0], gs_order[-1]
+    rest_ = [i for i in range(len(gs_bolts)) if i not in (i35, i20)]
+    gs_bolts = [gs_bolts[i35]] + [gs_bolts[i] for i in rest_] + [gs_bolts[i20]]
+    gs_lens = [35.0] + [30.0] * len(rest_) + [20.0]
+    bad = [(q, Lq) for q, Lq in zip(gs_bolts, gs_lens) if _ko_hits(kos_int, q, 3.3, gs_z - 2.0, gs_z + Lq + 0.5)]
+    checks["gear_shift_cover_bolts"] = {"placed": gs_log, "lengths": gs_lens, "unresolved": len(bad)}
+    oval_pts = [(gs_c[0] + gs_a / 2.0 * math.cos(math.radians(t)), gs_c[1] + gs_b / 2.0 * math.sin(math.radians(t)))
+                for t in range(0, 360, 15)]
+    gs_boss_r = 7.0
+    gs_hull = FT._hull2d([(x, y) for x, y in gs_bolts] + [(x, max(y, bottom + 9.0)) for x, y in oval_pts])
+    gs_face = EC.lobes(gs_hull, gs_boss_r)
+    # keep the cover face out of the engine sprocket's swept disc (15T, OD 84 per geom.engine.sprocket_cover, + 2 mm):
+    # the hull's lobe offset otherwise reached 2.1 mm into engine_sprocket_l of the drivetrain package (FR3)
+    spr_clear_r = sc_r - 8.0
+    gs_face = max((gs_face - EC.face([(CS[0] + spr_clear_r * math.cos(math.radians(t)),
+                                       CS[1] + spr_clear_r * math.sin(math.radians(t))) for t in range(0, 360, 5)])).faces(),
+                  key=lambda f_: f_.area)
+    # sprocket cover 11361-32E00: around the countershaft and over the gear-shift cover (+ 3 wall + 1 gap)
+    sc_pts = [(CS[0] + (sc_r - 11.0) * math.cos(math.radians(t)), CS[1] + (sc_r - 11.0) * math.sin(math.radians(t)))
+              for t in range(0, 360, 10)] + list(gs_hull)
+    sc_hull = FT._hull2d(sc_pts)
+    sc_face = EC.lobes(sc_hull, 11.0)
+
+    def in_sc(q, m=0.0):
+        return FT.inside_polygon(q, sc_hull) or min(_seg_dist(q, sc_hull[i], sc_hull[(i + 1) % len(sc_hull)])
+                                                     for i in range(len(sc_hull))) < 11.0 + m
     # cover bolts outside the 15T sprocket + chain envelope (pitch r 38.2 + half plate height 7.5 + 3 mm, + boss r 6):
-    # >= 55 mm from the countershaft (2026-12-17, dr-drive-intake-exhaust: the old (CS + (44, 14)) / (CS + (-6, 44))
-    # bosses cut through the sprocket teeth); front and top bolts sit on small ears outside the r 52 lobe, clear of the gear-shift cover
-    sc_bolts = [(CS[0] + 56.0, CS[1] + 8.0),                  # (also the magneto-cover ring's avoid point)
-                (gs_c[0] + 12.0, max(gs_c[1] - sc_r + 9.0, sc_floor + 9.0)),
-                (CS[0] - 10.0, CS[1] + 56.0)]
+    # >= 55 mm from the countershaft (2026-12-17, dr-drive-intake-exhaust); the lower bolt (was under the gear-shift
+    # cover) on the sprocket-cover rim outside the gear-shift cover, clear of the internals over its 35 mm reach
+    sc_low = None
+    tgt = (gs_c[0] + 12.0, sc_floor + 9.0)
+    rim = []
+    for i in range(len(sc_hull)):
+        p0, p1 = sc_hull[i], sc_hull[(i + 1) % len(sc_hull)]
+        L_ = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+        nx_, ny_ = (p1[1] - p0[1]) / (L_ or 1.0), -(p1[0] - p0[0]) / (L_ or 1.0)   # outward for a CCW hull
+        for k2 in range(int(L_ / 2.0) + 1):
+            f_ = k2 * 2.0 / (L_ or 1.0)
+            rim.append((p0[0] + f_ * (p1[0] - p0[0]) + nx_ * 3.0, p0[1] + f_ * (p1[1] - p0[1]) + ny_ * 3.0))
+    for q in sorted(rim, key=lambda q: math.hypot(q[0] - tgt[0], q[1] - tgt[1])):
+        if q[1] < sc_floor + 8.0 or not _in_case(q, 8.0):
+            continue
+        if math.hypot(q[0] - CS[0], q[1] - CS[1]) < 55.0 or math.hypot(q[0], q[1]) < mg_r + fl_off + 9.0:
+            continue
+        if any(math.hypot(q[0] - o[0], q[1] - o[1]) < 16.0 for o in list(gs_bolts) + list(mb) + fixed_sc):
+            continue
+        if min(_seg_dist(q, gs_hull[i], gs_hull[(i + 1) % len(gs_hull)]) for i in range(len(gs_hull))) < gs_boss_r + 8.0 \
+                or FT.inside_polygon(q, gs_hull):
+            continue
+        if _ko_hits(kos_int, q, 3.3, sc_z - 2.0, sc_z + 35.5):
+            continue
+        sc_low = q
+        break
+    if sc_low is None:
+        sc_low = (gs_c[0] + 12.0, max(gs_c[1] - sc_r + 9.0, sc_floor + 9.0))
+        checks["sprocket_cover_low_bolt"] = "fallback (no free rim seat)"
+    sc_bolts = [fixed_sc[0], sc_low, fixed_sc[1]]
+    shaft = [k_ for k_ in (kos_int or []) if k_.get("kind") == "zcyl" and k_.get("why") == "gearshift shaft"]
+    shaft_cuts = [EC.zcyl(k_["c"][0], k_["c"][1], z_l + 1.0, -400.0, float(k_["d"]) + 2.0) for k_ in shaft]
     sc_sh = EC.round_face_edges(EC.prism(sc_face, z_l, sc_z), sc_z, 4.0)
     sc_sh = ECY.cut_all(sc_sh, [ECY.box(-400.0, 400.0, -400.0, sc_floor, -400.0, 400.0),
                                 EC.prism(EC.offset_face(mg_out, fl_off + 1.0), z_l + 1.0, -400.0),
@@ -794,22 +903,19 @@ def build(cfg, out_dir):
                                                   (CS[0] - 300.0, CS[1] + 70.0), (CS[0] - 25.0, CS[1] + 70.0)]),
                                          z_l + 1.0, sc_z + 3.0), rail_ko[1], plate_ko[1]])
     # bolt bosses trimmed by the magneto-cover flange (+1 mm): the front boss at CS + (56, 8) reached 2.1 mm into it
-    # (FR3 2026-12-17); the boss keeps its seat face above the flange
+    # (FR3 2026-12-17); the boss keeps its seat face above the flange; the lower boss stops at the gear-shift cover
     sc_sh = ECY.union_all([sc_sh] + [ECY.cut_all(EC.zcyl(x, y, z_l, sc_z + 0.5, 12.0),
-                                                 [EC.prism(EC.offset_face(mg_out, fl_off + 1.0), z_l + 1.0, z_l - fl_t - 1.0)])
+                                                 [EC.prism(EC.offset_face(mg_out, fl_off + 1.0), z_l + 1.0, z_l - fl_t - 1.0),
+                                                  EC.prism(EC.offset_face(gs_face, 1.0), z_l + 1.0, gs_z - 1.0)])
                                      for x, y in sc_bolts])
-    sc_sh = ECY.cut_all(sc_sh, [EC.zcyl(x, y, z_l + 1.0, sc_z - 1.0, 6.0 + HOLE) for x, y in sc_bolts])
+    sc_sh = ECY.cut_all(sc_sh, [EC.zcyl(x, y, z_l + 1.0, sc_z - 1.0, 6.0 + HOLE) for x, y in sc_bolts] + shaft_cuts)
     major(N["sprocket_cover"], sc_sh, "local", material=MAT["sprocket_cover"], item=I[N["sprocket_cover"]], side="L",
           lod="exterior", explode=ex(N["sprocket_cover"]), delay=0.0)
-    gs_a, gs_b, gs_z = float(gs["a"]), float(gs["b"]), -float(gs["z_out"])
-    gs_face = EP.oval_face(gs_a, gs_b).moved(bd.Location((gs_c[0], gs_c[1], 0.0)))
-    # bolt ring nudged clear of the shift mechanism under the cover (kinematics check of the internals)
-    gs_bolts, gs_log = _clear_ring(cfg.get("internalsKeepouts"), gs_c, gs_a / 2.0 * 0.78, gs_b / 2.0 * 0.74,
-                                   (20, 80, 140, 200, 260, 320), 3.3, gs_z - 2.0, z_l + 37.0, 14.0)
-    checks["gear_shift_cover_bolts_nudged"] = gs_log
-    gs_sh = ECY.cut_all(EC.prism(gs_face, z_l, gs_z),
-                        [EC.zcyl(x, y, z_l + 1.0, gs_z - 1.0, 6.0 + HOLE) for x, y in gs_bolts] +
-                        [EC.zcyl(gs_c[0], gs_c[1], z_l + 1.0, gs_z + 3.0, 26.0)])
+    gs_wall = 3.0
+    gs_sh = EC.prism(gs_face, z_l, gs_z)
+    gs_sh = ECY.cut_all(gs_sh, [EC.prism(EC.offset_face(gs_face, -gs_wall), z_l + 1.0, gs_z + gs_wall)])
+    gs_sh = ECY.union_all([gs_sh] + [EC.zcyl(x, y, z_l, gs_z, 2.0 * 6.0) for x, y in gs_bolts])
+    gs_sh = ECY.cut_all(gs_sh, [EC.zcyl(x, y, z_l + 1.0, gs_z - 1.0, 6.0 + HOLE) for x, y in gs_bolts] + shaft_cuts)
     major(N["gear_shift_cover"], gs_sh, "local", material=MAT["cover"], item=I[N["gear_shift_cover"]], side="L",
           lod="detail", explode=ex(N["gear_shift_cover"]), delay=0.1)
 
@@ -926,10 +1032,12 @@ def build(cfg, out_dir):
     ears_rel = [(e[0] - st_ax[0], e[1] - st_ax[1]) for e in st_ears]
     st_parts = [EP._zc(st_od / 2.0, 0.0, st_len), EP._zc(st_od / 2.0 + 0.8, st_len - 14.0, st_len - 11.0),
                 EP._zc(10.0, -8.0, 0.0),
-                bd.Solid.make_cylinder(term_r, 14.0, bd.Plane(origin=(0.0, st_od / 2.0 - 2.0, st_len - 22.0), z_dir=(0, 1, 0))),
+                # terminal post pointing rearward (straight up it reached 7 mm into the carburettor float bowl
+                # of the intake package, FR3; dr-m2-fixes)
+                bd.Solid.make_cylinder(term_r, 14.0, bd.Plane(origin=(-(st_od / 2.0 - 2.0), 0.0, st_len - 22.0), z_dir=(-1, 0, 0))),
                 FT._extrude_z(EC.lobes([(0.0, 0.0)] + ears_rel, st_ear_r), 0.0, st_fl_t)]
     st_sh = ECY.cut_all(ECY.union_all(st_parts), [EC.zcyl(x, y, -1.0, st_fl_t + 1.0, 6.0 + HOLE) for x, y in ears_rel])
-    st_term = [st_ax[0], st_ax[1] + st_od / 2.0 + 5.0, st_z0 + st_len - 22.0]
+    st_term = [st_ax[0] - st_od / 2.0 - 5.0, st_ax[1], st_z0 + st_len - 22.0]
     checks["starter_case_top_y"] = round(case_top, 2)
     B.part(N["starter"], st_sh, parent="rig_engine", matrix=m_t(st_ax[0], st_ax[1], st_z0), material=MAT["starter"],
            item=I[N["starter"]], side="C", lod="exterior", group="engine", explode=ex(N["starter"]), delay=0.1,
@@ -937,7 +1045,10 @@ def build(cfg, out_dir):
     # breather cover
     brc = EP.breather_cover(lx=44.0, ly=30.0, h=10.0, screws=[(16.0, 0.0), (-16.0, 0.0)], screw_r=6.0,
                             screw_hole=6.0 + HOLE, spigot_d=10.0, spigot_len=12.0)
-    B.part(N["breather"], brc, parent="rig_engine", matrix=m_frame([br[0], br[1], br[2]], [1, 0, 0], [0, 1, 0]),
+    # spigot points rearward (-x): pointing forward it ended 11 mm short of the starter motor, leaving no room for the
+    # OD 15 breather tube to turn (cable routing 2026-12-18; spigot direction estimated, the hose runs rearward/up to
+    # the air-cleaner box, SM 7-17)
+    B.part(N["breather"], brc, parent="rig_engine", matrix=m_frame([br[0], br[1], br[2]], [-1, 0, 0], [0, 1, 0]),
            material=MAT["plastic"], item=I[N["breather"]], side="L", lod="exterior", group="engine", explode=ex(N["breather"]))
     # oil pipe (117A ref 1): cam-housing union (12x27) -> down behind the cylinder -> junction over the crankcase
     # top -> two 10x24 unions on the case top (crankshaft-side feed forward, countershaft feed rearward)
@@ -1048,7 +1159,7 @@ def build(cfg, out_dir):
     perim = _perimeter_points(outline, inset=9.0, n=72, fillet=fil)
     free = [p for p in perim if not (_in_lobes(p, [(0.0, 0.0)], mg_r + fl_off + 7.0)
                                      or _in_lobes(p, [(0.0, 0.0), mg_lobe], lobe_r + fl_off + 7.0)
-                                     or _in_lobes(p, [(CS[0], CS[1]), gs_c], sc_r + 7.0))
+                                     or in_sc(p, 7.0))
             and all(math.hypot(p[0] - m[0][0], p[1] - m[0][1]) > 26.0 for m in mounts.values())
             and math.hypot(p[0] - st_ax[0], p[1] - st_ax[1]) > st_od / 2.0 + 12.0
             and not (abs(p[0] - br[0]) < 34.0 and abs(p[1] - br[1]) < 34.0)
@@ -1079,6 +1190,7 @@ def build(cfg, out_dir):
     hw(N["sc_bolts"], I[N["sc_bolts"]], [m_dir([x, y, sc_z], [0, 0, 1]) for x, y in sc_bolts], side="L",
        explode=ex("sc_bolts"))
     gsb = [m_dir([x, y, gs_z], [0, 0, 1]) for x, y in gs_bolts]
+    assert gs_lens[:1] == [35.0] and gs_lens[1:5] == [30.0] * 4 and gs_lens[5:6] == [20.0], gs_lens
     hw(N["gs_bolt_35"], I[N["gs_bolt_35"]], gsb[:1], side="L", explode=ex("gs_bolts"))
     hw(N["gs_bolts_30"], I[N["gs_bolts_30"]], gsb[1:5], side="L", explode=ex("gs_bolts"))
     hw(N["gs_bolt_20"], I[N["gs_bolt_20"]], gsb[5:6], side="L", explode=ex("gs_bolts"))
@@ -1087,7 +1199,7 @@ def build(cfg, out_dir):
     hw(N["starter_bolts"], I[N["starter_bolts"]],
        [m_dir([x, y, st_z0 + st_fl_t], [0, 0, -1]) for x, y in st_ears],
        side="C", explode=ex("starter_bolts"))
-    hw(N["starter_nut"], I[N["starter_nut"]], [m_dir(st_term, [0, -1, 0])], side="C", explode=ex("starter_bolts"),
+    hw(N["starter_nut"], I[N["starter_nut"]], [m_dir(st_term, [1, 0, 0])], side="C", explode=ex("starter_bolts"),
        holes=False)
     hw(N["breather_screws"], I[N["breather_screws"]],
        [m_dir([br[0] + x, br[1] + 10.0, br[2]], [0, -1, 0]) for x in (16.0, -16.0)], side="L", explode=ex("breather_screws"))

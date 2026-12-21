@@ -1124,3 +1124,136 @@ not production code: they allocate per sample and have an uncalibrated fuel/heat
 - Akrapovič fitment search (none found for the five bikes): https://www.revzilla.com/motorcycle/akrapovic-off-road-slip-on-exhaust; DG slip-on listing that shows DR650/XR650L-class aftermarket: https://www.revzilla.com/motorcycle/dg-performance-v2-slip-on-exhaust-suzuki-dr650s-se-1997-2019
 - J.O. Smith, PASP: https://ccrma.stanford.edu/~jos/pasp/ · Heywood, *ICE Fundamentals* (2nd ed., 2018) · Munjal, *Acoustics of Ducts and Mufflers* (2nd ed., 2014) · Levine & Schwinger, Phys. Rev. 73 (1948) 383 · Delany & Bazley, Appl. Acoust. 3 (1970) 105 · Woschni, SAE 670931 · Austen & Priede, Proc. IMechE (1958) · Draper, J. Aero. Sci. (1938)
 - Project data: `research/{xr650r,xr650l,nx650,xt600,dr650se}/service-data.json`, `research/*/parts.json`, `tools/asset-pipeline/params/*/exhaust.json` (read only), `src/data/specs.js` (read only), `research/sounds/AUDIT.md`
+
+## 23. Four-stroke realism core (realism-core-4t, 2026-12-18)
+
+This section covers the shared realism layer of the four-stroke engines: `PhysicalEngine` (model.js, the five app singles) and `MultiEngine` (multicyl.js: F 900 XR, FZ6, SX125, SM 610, Vitpilen G1/G2).
+
+- Every term is a per-engine cal field. `engine.cal.rc = { key: value }` in bikes.js overrides `RC_DEFAULTS` in model.js key by key. The defaults, their tags ([LIT] / [EST] / [CAL]) and ranges are documented next to each field in the code.
+- The two-stroke engine (twostroke.js) never calls `PhysicalEngine.configure`, so `this.r4On` stays false. Its renders are byte-identical (sha-256 of the float output, A35 / APN 6 / D7, old vs new model.js + multicyl.js on the same twostroke.js).
+- Results and evidence are in CALIBRATION.md §22.
+
+### 23.1 Per-cycle combustion (problem 1)
+
+`_rcDraw(i, x_r, ℓ, efi, rng)` runs once per cylinder per cycle at the spark. It writes four mean-preserving factors:
+- kernel duration factor `exp(σ_k·x_k − σ_k²/2)`;
+- main-burn factor with σ_b = burnSig·σ_k, correlated with the kernel draw by burnCorr;
+- delivered-mixture factor `1 + σ_λ·x_λ`;
+- spark-timing offset `ignSig·N(0,1)` (degrees).
+
+The kernel σ follows Heywood ch. 9: σ_k = kerSig·(1 + kerLoad·(1 − ℓ)) + kerDil·max(0, x_r − 0.08).
+- ℓ is the trapped fresh charge divided by the WOT charge. The scatter is large at idle and light load, and small at WOT.
+- x_r is the residual fraction (FZ6: minus its xrOff).
+- Both the turbulence and mixture draws are AR(1) across cycles (cycRho, lamRho): wall-film and puddle dynamics span cycles.
+
+The delivered λ changes three things:
+- the burnable fuel;
+- the laminar flame speed, `S_L(φ)/S_L(φ₀)` with the Metghalchi–Keck shape, raised to −0.7 on the burn time;
+- the unburnt fuel left in the pipe.
+
+So the variation reaches the exhaust through the cylinder pressure at EVO, i.e. the blowdown pulse itself. It is not a gain applied after the fact.
+
+The old σ (residual / lean law) now drives only the partial-burn and misfire laws.
+
+**Driveline compliance (dlHz, dlZeta, dlJg).** In gear, the crank and gearbox inertia J·(1 + dlJg) is coupled to the reflected vehicle inertia through a torsional spring and damper (the motorcycle shuffle mode, 7 Hz, ζ 0.3). Above that mode each cycle's work changes that cycle's period. The rigid lumped inertia made the crank a flywheel of the whole bike. In follow mode the PLL now senses the vehicle side: sensing the crank's 720° mean through the spring made the loop self-oscillate (XR650R cruise jitDet 13 %).
+
+**Valve-curtain jet (vjSt, vjQ, vjK).** The old Lighthill amplitude (K_VJ) is unchanged. It is now applied to an independent white stream (xorshift per source, not the shared 2^18 table) through a TPT state-variable band-pass at St·U/D_h, with D_h = 2 × lift. The band is retuned every 8 samples and normalised to unit variance (√(Q·fs/(π·f_c))). Each blowdown's hiss therefore sweeps down as the valve opens.
+
+### 23.2 Structural modes from geometry (problem 2)
+
+`_configureMech4` replaces the fixed head bank (2350 … 9400 Hz) and clutch bank (1180 … 3720 Hz), which had the same frequencies on every bike.
+
+Head bank (≤ 24 modes):
+- valve/cam cover plate (Leissa, simply supported Al plate a × b × coverT; an inline engine's cover spans its cylinders);
+- head outer walls (headT);
+- on air / air-oil cooled engines, 7 graded fins as cantilever strips (1st mode, plus the 2nd mode of the longest).
+
+Clutch bank (≤ 16 modes): basket ring modes n = 3…8, each split ±3.5 % by the finger slots, plus clutch-cover plate modes.
+
+Gains and damping:
+- Gains are √(radiation efficiency) with σ = 1/(1 + (f_c/f)²).
+- Loss factors η (etaCover / etaHead ×1.6 with water / etaFin / etaClutch) give −3 dB bandwidths of 40–200 Hz.
+- Each bank is normalised to the old bank's energy per unit impulse Σg²τ (× headE / clutchE).
+- A deterministic ±4 % scatter per mode, hashed from the bike id, models casting tolerance.
+
+Result: wide fixed lines in the free idles, 6 → 0 at the DR650SE (eval_*.json `wideLines`).
+
+### 23.3 Per-event mechanical detail (problems 3 + 4)
+
+Every former one-sample excitation is now a half-sine contact pulse of the same area (`_p4`), written into a 1024-sample ring:
+- valve lash take-up (lashTau 0.22 ms) and seating (seatTau 0.15 ms). The first values, 0.12 / 0.08 ms, raised the free-idle HF kurtosis of the DR650SE from 8.8 to 27 (7.5 clicks/s, artifact-detect D9). At 0.22 / 0.15 ms it is 9.7 (0.8 clicks/s), and a lash contact of a steel tappet on a cam lobe lasts 0.1–0.3 ms anyway (Hertz contact time at 0.1–0.3 m/s closing speed);
+- piston slap (slapTau 0.6 ms);
+- driveline rattle (rattleTau 0.3 ms: neutral rattle and in-gear rattle, both into their own clutch-basket ring);
+- the afterfire structure kick (1 ms).
+
+Each event has a log-normal level (mechSig).
+
+Valves bounce at speed: a second seating 0.3–0.8 ms later, with probability bounce·(N/redline)⁴.
+
+Piston slap:
+- The arming angle after each side-thrust reversal scatters with slapDeg (secondary piston motion).
+- With probability slap2, a weaker second contact follows 0.5–1.5 ms later.
+
+Cam-chain noise is modulated by two terms:
+- the chain tension over the cycle, i.e. Σ|cam torque| of every valve of every cylinder (`_chainTable`, depth chainMod), phase-locked to the valve events;
+- a per-cycle slap level (chainSig).
+
+In-gear driveline rattle (gearRattle) is the neutral-rattle law applied in gear. It acts when the transmitted torque is below 12 % of peak, between 900 and 3500 rpm.
+
+### 23.4 Port volume velocity of cold gas (problem 7)
+
+The port source term was ṁ/ρ_pipe, with ρ_pipe at the slow Tport. That makes a cold cut-cycle charge (≈ 450 K) radiate as if it were 900 K gas. Now the term is ṁ/ρ_gas, with T_g = T·(p_port/p)^0.25 (isentropic drop to the port).
+
+It is normalised by its own flow-weighted mean over portTau = 2 s, so a firing engine keeps its calibrated level. A limiter or overrun cut shorter than portTau pushes its cold charge out as the small pumping pulse it is.
+
+EFI engines cut fuel with the spark (`limCut`), so the cut cycle pumps out air only.
+
+### 23.5 Tail-pipe jet (problem 5)
+
+Lighthill u⁴ amplitude as before (jetK 0.4 relative to the old level: the old jet was the main reason the DR650SE cruise 2–4 / 4–8 kHz bands sat above the 0.2–2 kHz bands, inverted against the recordings). The spectrum is two cascaded TPT band-passes at St·u/D_out: Tam-like ±9 dB/oct octave-band skirts, St 0.2, Q 0.5.
+
+**Plume memory (jetMem 8 ms for a 38 mm pipe, ∝ D).** The noise source is the turbulent plume 5–20 D downstream. It keeps a puff's turbulence for its convection time, so the jet power decays after each blow-down instead of being gated on and off at the firing rate. The plume builds up over jetAtk = 0.6 ms (∝ D, the time for the puff front to reach the source region) instead of following the outlet velocity sample by sample. Both time constants scale with the outlet diameter (× 38 mm / 2R). This is the main roughness fix: DR650SE cruise Rdw 2.08 → 0.94 (real 0.88).
+
+### 23.6 Idle (problem 6)
+
+The carburettor idle-air trim is now slow (idleTrim 0.12/s, was 1.5/s). An integral governor at 1.5/s hunted with ≈ 1.3 s swells. A carb idle is set by its screw; the wander comes from the combustion draws through the flywheel.
+- `cal.abyp` of every carb / non-ISC engine was re-fitted so that the bypass alone (trim off) settles at the idle target: bisection over 2 seeds, `scripts/abypfit.mjs`.
+- `cal.rc.idleRpm` overrides the specs idle (DR650SE: 1300, the OEM value).
+
+EFI ISC (`cal.isc`): `kignD` is a new spark-lead gain. The default equals the old 0.05·kign, so behaviour is unchanged.
+
+The FZ6 idle swell (±11 %, ≈ 2 s period) is an open-loop limit cycle of the 0-D model: with the ISC off and every random draw off it still oscillates (x_r 0.73–0.78, VE 0.10 at closed throttle, residual feedback through the next cycle's charge). No ISC gain set removes it (σ_rpm 3.7–7.7 %). The core reduces it (0.25 s σ 5.3 → 3.7 %) but it stays a pre-existing issue of the residual-gas model; see CALIBRATION.md §22.6.
+
+### 23.7 Afterfire (problems 7 + 8)
+
+The pocket burn is a Wiebe release (a = 5, m = 2) over a log-normal burn time (popMs 2 ms, popSig 0.5). The old shape was an instantaneous onset with a 0.6 ms decay, which the outlet's dQ/dt radiated as a one-sample spark.
+
+**Post-oxidation (oxMs 50 ms).** Above 650 K the header's HC/CO store meets oxygen and burns slowly with no flame front. Only a sudden large slug (misfire, overrun) outruns it and reaches a poppable concentration. The ignition threshold is `popConc` (was a hard-coded 0.05).
+
+**Cut cycles (problem 7).** Spark-cut cycles of carb engines still pump their fuel into the header (`limCut` '' resolves to 'ign' for carb engines, 'fuel' for EFI). With post-oxidation that unburnt slug mostly burns quietly in the hot header. Only above popConc does it pop, so the afterfire rate follows the slug size and the header temperature, not a per-cycle chance. EFI engines cut the injection, so a cut cycle radiates only the pumping pulse.
+
+**Overrun crackle (problem 8).** On the overrun the closed-throttle mixture is rich and the misfire rate high, so slugs exceed popConc irregularly: SM 610 / NX650 / XR650L overrun pops arrive at irregular intervals (CV 0.3–1.0). Each pop is a band-limited pressure pulse from the Wiebe release (edge sharpness max|Δx|/rms 1.1 → 0.3 at the SM 610).
+
+### 23.8 Parameter table (`cal.rc`, defaults in `RC_DEFAULTS`)
+
+| group | fields (default) |
+|---|---|
+| combustion (1) | kerSig 0.06, kerLoad 0.8, kerDil 0.15, burnSig 0.55, burnCorr 0.6, cycRho 0.15, lamSig 0.025, lamSigEfi 0.012, lamRho 0.3, ignSig 0.3 ° |
+| driveline | dlHz 7, dlZeta 0.3, dlJg 0.35 |
+| valve jet | vjSt 0.2, vjQ 0.6, vjK 1 |
+| tail-pipe jet (5) | jetSt 0.2, jetQ 0.5, jetMem 8 ms, jetAtk 0.6 ms, jetOrd 2, jetK 0.4 |
+| structure (2) | coverT 3.0 mm, headT 6.5 mm, finT 2.2 mm, finL 0 (= from the bore), etaCover 0.05, etaHead 0.025, etaFin 0.02, basketR 0 (= from the bore), etaClutch 0.04, headE 1, clutchE 1 |
+| contacts (3, 4) | seatTau 0.15 ms, lashTau 0.22 ms, slapTau 0.6 ms, mechSig 0.2, slapDeg 2 °, slap2 0.15, bounce 0.25, chainMod 0.8, chainSig 0.35, gearRattle 0.5, rattleTau 0.3 ms |
+| idle (6) | idleRpm 0 (= specs idle), idleTrim 0.12 /s |
+| cut / afterfire (7, 8) | portRho 1, portTau 2 s, limCut '' (= 'fuel' when EFI), oxMs 50 ms, popConc 0.05, popMs 2 ms, popSig 0.5 |
+
+Per-bike overrides: DR650SE `{ idleRpm: 1300 }`, F 900 XR `{ kerSig: 0.09, kerDil: 0.8 }`, SX125 `{ kerSig: 0.09, kerDil: 0.6 }`.
+
+### 23.9 Exhaust A/B swaps and MultiEngine N = 1 identity
+
+**Ghost pipe.** During an A/B swap the outgoing system fades out over 0.12 s as a "ghost". It used to be driven by the cylinder's port mass flow as a forced source. That switched its port from pressure-coupled (the valve orifice) to flow-driven at the promotion. On some firing phases the forced flow pulled the old pipe's open end into −140 m/s inflow, and the open-end inflow non-linearity answered with a 30 Pa spike 2–3 ms after the swap.
+- The ghost now keeps its own valve-orifice boundary to the same cylinder (its own Newton flow, `mdGhost` / `mdGh`). That flow does not act back on the cylinder, so the outgoing system simply continues as it was.
+- The muffler-shell ring input (`pin − shellPrev`) is re-referenced when the can switches systems, because the switch is not a pressure step on the shell.
+- With the smoother realism core the steady p99.9 sample jump is 3× lower, so these pre-existing transients became 10× outliers in engine-lab-test A3 / MC4. They are now 1.0–1.8×.
+
+**MC0.** The valve-curtain band and the tail-jet band run only while their source is non-zero, in both classes. This keeps MultiEngine N = 1 identical to PhysicalEngine (−180…−213 dB) and saves CPU.

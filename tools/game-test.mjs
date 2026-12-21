@@ -10,6 +10,8 @@ import {
   crossed, bestKey, TrickDetector, STUNT_SECONDS, findClimb, du,
 } from '../src/sim/game.js';
 import { LapRecorder, encodeGhost, decodeGhost, sampleGhost } from '../src/sim/replay.js';
+import { RideMenu } from '../src/sim/menu.js';
+import { BIKES } from '../src/bikes/registry.js';
 
 let pass = 0, fail = 0;
 const check = (name, ok, detail = '') => {
@@ -17,6 +19,19 @@ const check = (name, ok, detail = '') => {
   else { fail++; console.log(`  FAIL ${name}${detail ? `  (${detail})` : ''}`); }
 };
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
+{
+  const passes = code => {
+    let passThrough = true;
+    RideMenu.prototype._key.call({ open:true, kind:'pause' }, {
+      code, stopImmediatePropagation() { passThrough = false; }, preventDefault() {},
+    });
+    return passThrough;
+  };
+  check('Pause passes every bike shortcut to the garage',
+    BIKES.slice(0, 10).every((_, i) => passes('Digit' + ((i + 1) % 10))));
+  check('Pause still blocks throttle and shift inputs',
+    ['KeyW','KeyS','KeyE','KeyQ'].every(code => !passes(code)));
+}
 const angDiff = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
 
 // ── a test track: circle-ish loop R=100 m with a hill on the +Z side ──
@@ -259,6 +274,25 @@ console.log('\n── stunt challenge ──');
   for (let i = 0; i < 15; i++) out.push(...d.update(1 / 60, { speed: 10, onGround: { front: false, rear: true }, wheelieAngle: 0.3, pos: new THREE.Vector3() }));
   for (let i = 0; i < 30; i++) out.push(...d.update(1 / 60, { speed: 10, onGround: { front: true, rear: true }, wheelieAngle: 0, pos: new THREE.Vector3() }));
   check('short wheelie (< 3 m) is not a trick', out.length === 0);
+}
+
+{
+  function landing(pitch, groundPitch, both = true) {
+    const d = new TrickDetector(), events = [];
+    for (let k=0;k<45;k++) d.update(1/60,{airborne:true,speed:14});
+    for (let k=0;k<35;k++) {
+      events.push(...d.update(1/60,{speed:14,airborne:false,onGround:{front:both,rear:true},
+        pitch:k===0?pitch:groundPitch,groundPitch}));
+    }
+    return events;
+  }
+  check('a pitch matched to a downhill landing earns a clean bonus', landing(-.41,-.41).some(t=>t.kind==='clean'));
+  for (const sign of [-1,1]) {
+    const jumps = landing(sign*.45,0);
+    check('landing pitch is judged at contact '+sign, !jumps.some(t=>t.kind==='clean') &&
+      jumps.some(t=>t.kind==='air' && t.points>0 && t.label.includes(sign>0?'NOSE HIGH':'NOSE LOW')));
+  }
+  check('a one-wheel landing must settle before the bonus', !landing(0,0,false).some(t=>t.kind==='clean'));
 }
 
 console.log('\n── hill climb ──');
@@ -671,6 +705,50 @@ if (process.argv.includes('--ride')) {
       const inPark = track.inPark(phys.pos);
       check('park autopilot stays in the jump park', inPark, `${phys.pos.x.toFixed(0)}, ${phys.pos.z.toFixed(0)}, top speed ${(maxSpeed * 3.6).toFixed(0)} km/h`);
       check('park autopilot scores airtime in the stunt challenge', !!fin && fin.result.value > 0 && tricks.some((e) => e.kind === 'air'), `${fin?.result.value ?? 0} pts, ${tricks.length} tricks (${[...new Set(tricks.map((e) => e.kind))].join(', ')}), ${crashes} crashes, respawns: ${evs.filter((e) => e.type === 'respawn' && e.reason !== 'start').map((e) => e.reason).join(',') || 'none'}`);
+    }
+
+    console.log('\n── integration: Tomos APN 6 on the real world and physics ──');
+    const apnId = 'tomos_apn6', apnSpecs = specsFor(apnId);
+    const apnModel = (await import('../src/bikes/tomos_apn6.js')).default.build({ specs: apnSpecs });
+    const apnEngine = new EngineSim(apnSpecs, { seed: 7 });
+    const apnPhys = new BikePhysics({ geometry: apnModel.geometry, specs: apnSpecs, engine: apnEngine, ground: w });
+    apnPhys.autoClutch = true;
+    const apnGame = new Game({ track, bikeId: apnId, specs: apnSpecs, storage: memoryStorage(), onRespawn: (pose) => {
+      const a = new THREE.Vector3().copy(pose.position); a.position = pose.position.clone(); a.heading = pose.heading; a.speed = 0;
+      apnPhys.reset(a, pose.heading, { speed: 0 }); apnPhys.setGear(0);
+    } });
+    apnGame.settings.laps = 1;
+    const apnPilot = new TrackPilot(track, apnPhys);
+    const runApn = (mode, maxT) => {
+      apnGame.start(mode);
+      apnPilot.reset();
+      apnPilot.usePark = mode === 'stunt' && !!track.park;
+      const dt = 1 / 60, evs = [], gears = {};
+      let crashes = 0, t = 0;
+      for (; t < maxT && apnGame.phase !== 'finished'; t += dt) {
+        if (apnGame.holding) { apnPhys.input.throttle = 0.2; apnPhys.input.frontBrake = 1; apnPhys.input.rearBrake = 1; if (!apnEngine.running && !apnEngine.starting) apnEngine.start(); }
+        else apnPilot.update(dt, () => apnGame.requestRespawn(apnPhys.pos, apnPhys.yaw));
+        apnPhys.step(dt);
+        apnPhys.takeEvents?.(); gears[apnPhys.gear] = (gears[apnPhys.gear] || 0) + 1;
+        const st = apnPhys.state || {};
+        apnGame.update(dt, { pos: apnPhys.pos, vel: apnPhys.vel, yaw: apnPhys.yaw, speed: apnPhys.speed, lean: apnPhys.lean, pitch: apnPhys.pitch, groundPitch: apnPhys.groundPitch ?? 0,
+          airborne: st.airborne ?? !apnPhys.grounded, onGround: st.onGround ?? { front: apnPhys.front.contact, rear: apnPhys.rear.contact }, wheelieAngle: apnPhys.wheelieAngle,
+          crashed: apnPhys.crashed, drift: apnPhys.drift, throttle: apnPhys.input.throttle, gear: apnPhys.gear, engineRunning: apnEngine.running });
+        for (const e of apnGame.takeEvents()) { evs.push(e); if (e.type === 'crash') crashes++; }
+      }
+      return { evs, crashes, t, gears };
+    };
+    {
+      const { evs, crashes, t, gears } = runApn('trial', 550);
+      const fin = evs.find((e) => e.type === 'finish');
+      check('APN autopilot reaches 4th gear', (gears[4] || 0) > 0, `gear frames ${JSON.stringify(gears)}`);
+      check('APN autopilot finishes a lap', !!fin, fin ? `lap ${fmtTime(fin.result.value)}, ${crashes} crashes, ${t.toFixed(0)} s` : `phase=${apnGame.phase} gate=${apnGame.gateIdx}`);
+    }
+    if (track.park) {
+      const { evs, crashes, t, gears } = runApn('stunt', STUNT_SECONDS + 5);
+      const tricks = evs.filter((e) => e.type === 'trick');
+      const fin = evs.find((e) => e.type === 'finish');
+      check('APN park autopilot scores airtime', !!fin && fin.result.value > 0 && tricks.some((e) => e.kind === 'air'), `${fin?.result.value ?? 0} pts, ${tricks.length} tricks, ${crashes} crashes, ${t.toFixed(0)} s, gear frames ${JSON.stringify(gears)}`);
     }
   } catch (e) { check('integration ride', false, e.stack || e.message); }
 }

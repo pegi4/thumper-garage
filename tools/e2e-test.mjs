@@ -641,6 +641,33 @@ try {
       return { travel: p0.distanceTo(p180), down: p0.y > p180.y, stroke: m.engineParams.stroke, shown, tri };
     });
     check('OEM build: crank pose moves the piston by the stroke; x-ray shows the internals (<= 1.5M triangles)', pz.down && Math.abs(pz.travel - pz.stroke) < 0.001 && pz.stroke > 0.05 && pz.shown && pz.tri <= 1500000, `piston TDC->BDC ${(pz.travel * 1000).toFixed(1)} mm vs engineParams.stroke ${(pz.stroke * 1000).toFixed(1)} mm, x-ray ${pz.tri} triangles`);
+    // M3: complete bike (bodywork / electrical / cables bound with part info), colour schemes, explode by level, cable re-sweep
+    const m3 = await E4(() => {
+      const a = window.__app, m = a.model, P = (id) => m.partById.get(id);
+      const grp = {}; for (const p of m.parts) grp[p.group] = (grp[p.group] || 0) + 1;
+      const info = ['fuel_tank_420a', 'seat', 'headlamp_assy', 'tail_lamp', 'battery', 'front_fender_451a'].map((id) => ({ id, ok: !!P(id), pn: P(id)?.info?.partNo || '' }));
+      const st = m.userData.schemes, sel = document.querySelector('#oem-scheme');
+      const tank = P('fuel_tank_420a')?.object; let mesh = null; tank?.traverse((o) => { if (!mesh && o.isMesh) mesh = o; });
+      const col = () => (a.styler?._orig?.get(mesh)?.material || mesh.material).color.getHexString();
+      const c0 = col(), s0 = st.current; st.select('2027_gy8'); const cy = col(), infoY = P('fuel_tank_420a').info.colour; const okB = st.select('2027_019'); const cb = col(); st.select(s0);
+      // explode by level: at t = 0.3 the bodywork has left, the engine unit has not
+      const W = (o) => o.getWorldPosition(new o.position.constructor());
+      const eng = m.rig.engine, t0 = W(tank).clone(), e0 = W(eng).clone();
+      m.setExplode(0.3); m.root.updateMatrixWorld(true); const t3 = W(tank).distanceTo(t0), e3 = W(eng).distanceTo(e0);
+      const cabHid = m.userData.cables && m.parts.filter((p) => p.object.userData?.cable).every((p) => !p.object.parent.visible);
+      m.setExplode(1); m.root.updateMatrixWorld(true); const e1 = W(eng).distanceTo(e0);
+      m.setExplode(0); m.root.updateMatrixWorld(true);
+      // cable re-sweep: full lock moves the throttle / clutch cables with the bar, back at rest restores the CAD route
+      const thr = m.parts.find((p) => p.object.userData?.cable && /throttle/.test(p.id))?.object;
+      const box = () => { thr.updateMatrixWorld(true); let g = null; thr.traverse((o) => { if (!g && o.isMesh) g = o; }); g.geometry.computeBoundingBox(); return g.geometry.boundingBox.clone().applyMatrix4(g.matrixWorld); };
+      const b0 = box(); m.pose({ steer: 0.6 }); m.root.updateMatrixWorld(true); const b1 = box(); m.pose({ steer: 0 }); m.root.updateMatrixWorld(true); const b2 = box();
+      const sweep = { moved: b1.getCenter(new b0.min.constructor()).distanceTo(b0.getCenter(new b0.min.constructor())), back: b2.getCenter(new b0.min.constructor()).distanceTo(b0.getCenter(new b0.min.constructor())), stats: m.userData.cables };
+      return { grp, info, okB, n: st.list.length, cur: s0, sel: !!sel && sel.classList.contains('show') && sel.options.length === st.list.length, c0, cy, cb, infoY, t3, e3, e1, cabHid, sweep };
+    });
+    check('OEM build M3: complete bike (bodywork, electrics, cables) with OEM part info', m3.info.every((x) => x.ok && /^\d{5}-/.test(x.pn)) && (m3.grp.bodywork || 0) > 20 && (m3.grp.electrical || 0) > 50, `${JSON.stringify(m3.info.map((x) => `${x.id}:${x.pn}`))} groups ${JSON.stringify(m3.grp)}`);
+    check('OEM build M3: colour schemes 1996 -> current as glTF material variants, selector in the garage', m3.n >= 25 && m3.sel && m3.okB && m3.cy !== m3.cb && /GY8/.test(m3.infoY || ''), `${m3.n} schemes, start ${m3.cur} tank #${m3.c0}, 2027 GY8 #${m3.cy}, 2027 019 #${m3.cb}, info "${m3.infoY}"`);
+    check('OEM build M3: explode by assembly level (bodywork first, engine last), cables hidden while exploded', m3.t3 > 0.02 && m3.e3 < 1e-4 && m3.e1 > 0.3 && m3.cabHid, `t=0.3 tank ${(m3.t3 * 1000).toFixed(0)} mm, engine ${(m3.e3 * 1000).toFixed(1)} mm; t=1 engine ${(m3.e1 * 1000).toFixed(0)} mm; cables hidden ${m3.cabHid}`);
+    check('OEM build M3: cable re-sweep follows the steering and restores at rest', m3.sweep.moved > 0.01 && m3.sweep.back < 1e-4, `throttle cable centre moved ${(m3.sweep.moved * 1000).toFixed(0)} mm at 0.6 rad lock, back ${(m3.sweep.back * 1000).toFixed(2)} mm; ${JSON.stringify(m3.sweep.stats)}`);
     // the toggle switches to the hand-built model and remembers it; reload without ?oem gives the hand-built default
     await p4.click('#oem-toggle');
     await p4.waitForFunction('window.__app.model && !window.__app.model.userData?.oem && window.__report?.bike === "dr650se"', { timeout: 60000 }).catch(() => {});

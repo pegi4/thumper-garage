@@ -110,6 +110,12 @@ const T2_DL_FT = 8, T2_DL_ZETA = 0.25, T2_DL_FW = 2.5, T2_DL_WANDER = 0.0025;
 //   IGN spark angle ± ξ (deg)                                (contact-breaker scatter; CDI / battery 0.3°)
 //   TRB turbulence u′: burn duration × exp(ξ), kernel delay × exp(1.5 ξ), σ × (1 + 2·max(0, x_r − 0.3))
 const T2_C1 = { SC: [0.15, 0.35, 0.3], N: [0.05, 0.12, 0.3], TR: [0.04, 0.10, 0.3], LAM: [0.03, 0.08, 0.7], IGN: [0.6, 1.2, 0], TRB: [0.08, 0.20, 0.2] };
+// tomos-round2 (TWO-STROKE-DESIGN §7.12): with the slide on its stop every gram of fuel comes through the pilot jet. It meters
+// at a few mbar of depression into an emulsion tube, and at idle air speed it is barely atomised: the fuel arrives in slugs and
+// droplets and wets the crankcase puddle. The delivered λ then scatters far more per revolution than on the main circuit,
+// so the LAM draw's σ is × T2_PILOT_LAM while the throttle is shut [EST: 2T idle COV(IMEP) 20–40 %, Blair ch. 4; CAL 2.2
+// (σ_λ 0.08 → 0.18) on the four APN 6 YouTube idles, CALIBRATION.md §23]. Idle and closed-throttle overrun only.
+const T2_PILOT_LAM = 2.2;
 // ── C2–C4: cyclostationary turbulent flow-noise sources INSIDE the waveguide graph (REALISM-OVERHAUL.md §3.3) ──
 // Each is unit-RMS band noise (TPT state-variable band-pass, Q 0.7, centre on the Strouhal frequency f_c = St·U/D, St 0.2
 // [LIT Lighthill / Tam]) from its own xorshift stream, times a level law in the local flow state. The pipe fitted filters
@@ -216,6 +222,15 @@ const T2_GF_COS = new Float64Array(T2_GF_NFFT), T2_GF_SIN = new Float64Array(T2_
 for (let i = 0; i < T2_GF_NFFT; i++) { T2_GF_COS[i] = Math.cos(2 * Math.PI * i / T2_GF_NFFT); T2_GF_SIN[i] = Math.sin(2 * Math.PI * i / T2_GF_NFFT); }
 const T2_GND_SIGH = 0.15, T2_GND_APN = 3, T2_GND_APG = 0.5, T2_GND_APMS = [[1.7, 3.1, 4.3], [2.3, 2.9, 3.7]], T2_GND_APLEN = 1024;
 const T2_BRG_L0 = 2000, T2_BRG_TAU = 0.15e-3, T2_BRG_K = 0.09, T2_BRG_SIG = 0.25, T2_TE_AM = 0.2, T2_TE_RUN = 0.15, T2_FAN_BB = 0.8, T2_FAN_AM = 0.05;
+// tomos-round2 (TWO-STROKE-DESIGN §7.11): the rider's body over the engine. An ear above the seat (helmet, a rider-held or
+// chest camera) and inside the rider's footprint over the crankcase (|Δx| < 0.7 m, |Δz| < 0.45 m, ≥ 0.6 m above it) hears
+// the case through / around the seat, thighs and torso: a thick, absorbing screen right at the source, Fresnel number ≫ 1
+// above 1 kHz (−10…−15 dB [Maekawa]). The engine path gets 0.85 of its 1.4 kHz low-pass mix (−16 dB at HF), as the rear
+// shade does for the wheel. Exhaust and intake are not touched (the outlet has a free line to the side, under the feet).
+// APN 6 rider-camera WOT (Bt_Sy7ssfyk, 3 pulls; CALIBRATION.md §23): 1–2 kHz re 60–200 Hz +2.5 / +2.2 / −0.1 → +0.4 / +0.1 /
+// −2.2 dB (recording −4.9 / −0.2 / −2.4), 2–4 kHz +1.7 / +1.4 / −0.6 → −1.2 / −1.6 / −3.0 (−11.7 / −6.4 / −6.5) [EST screen].
+// An engine ground-image cut (× 0.3) was tried with it and dropped (it took 0.5–1 kHz 1.2 dB further from the recordings).
+const T2_RZ_SHADE = 0.85;
 // realism-fix-2: afterfire IGNITION SOURCE. A pocket of unburned HC + O2 in the header is lit by the burned gas of the next
 // FIRED blow-down (≈ 1100–1400 K), not by the pipe: that gas loses its heat to the Ø20–24 mm header in τ_g = ρ·c_p·D/(4·h)
 // ≈ 0.45·1150·0.006/60 ≈ 0.05–0.1 s [D: h ≈ 40–80 W/m²K pulsating pipe flow] and is pushed out by the following
@@ -276,8 +291,8 @@ const T2_TANT = new Float64Array(1026); for (let i = 0; i < 1026; i++) T2_TANT[i
 // orifice flow into T2_OF[0] (a double returned from a non-inlined call is boxed: same pattern as model.js ofl)
 const T2_OF = new Float64Array(1);
 function t2Ofl(CdA, p1, T1, p2, T2, gw) {
-  let sgn = 1, pu = p1, Tu = T1, pr = p2 / p1;
-  if (p1 < p2) { sgn = -1; pu = p2; Tu = T2; pr = p1 / p2; }
+  let sgn = 1, pu = p1, Tu = T1, pr;
+  if (p1 < p2) { sgn = -1; pu = p2; Tu = T2; pr = p1 / p2; } else pr = p2 / p1;
   const LO = T2I.PSI_LO, HI = T2I.PSI_HI, x = pr * T2I.PSI_N, i = x | 0, f = x - i;
   const a = LO[i] + (LO[i + 1] - LO[i]) * f, b = HI[i] + (HI[i + 1] - HI[i]) * f;
   T2_OF[0] = sgn * CdA * pu / Math.sqrt(T2_RG * Tu) * (a + (b - a) * gw);
@@ -312,15 +327,16 @@ function t2ShockRead() {
   const lOff = this.lOff, lMask = this.lMask, lCap = this.lCap, nlK = this.nlK, nlF = this.nlF, nlB = this.nlB, nfE = this.nfE, nbE = this.nbE, Lseg = this.L;
   const kP = kap / T2_PATM;
   for (let i = 0; i < nS; i++) {
-    const off = lOff[i], cap = lCap[i], wl = w & lMask[i];
+    // Net allocates a power-of-two ring per segment. Mask only integer indices.
+    const off = lOff[i], cap = lCap[i], mask = lMask[i], wl = w & mask;
     const kq = nlK[i] * nl, N0 = Na[i], nfP = nfE[i], nbP = nbE[i];
     let nf = N0 / (1 + kq * nlF[i]), nb = N0 / (1 + kq * nlB[i]);
     if (nf > nfP + 0.95) nf = nfP + 0.95; else if (nf < nfP - 1) nf = nfP - 1;
     if (nb > nbP + 0.95) nb = nbP + 0.95; else if (nb < nbP - 1) nb = nbP - 1;
-    nf = t2Clamp(nf, 1, cap - 4); nb = t2Clamp(nb, 1, cap - 4);
+    nf = Math.max(1, Math.min(nf, cap - 4)); nb = Math.max(1, Math.min(nb, cap - 4));
     nfE[i] = nf; nbE[i] = nb;
     let pf = wl - nf; if (pf < 0) pf += cap; let pb = wl - nb; if (pb < 0) pb += cap;
-    const f0 = pf | 0, ff = pf - f0, f1 = f0 + 1 === cap ? 0 : f0 + 1, b0 = pb | 0, bfr = pb - b0, b1 = b0 + 1 === cap ? 0 : b0 + 1;
+    const f0 = pf | 0, ff = pf - f0, f1 = (f0 + 1) & mask, b0 = pb | 0, bfr = pb - b0, b1 = (b0 + 1) & mask;
     // box mean over the overtaken part [p − (a − 1), p] when the read advances a > 1.1 samples (lineBoxMean, inlined: the
     // box spans ≤ 2 cells since a ≤ 2; below 1.1 the box is ≤ 0.1 sample wide and equals the point read to < 5 % of one
     // sample difference, so the switch is seamless)
@@ -338,7 +354,8 @@ function t2ShockRead() {
       if (g0 + wB <= 1) { const g1 = g0 + wB; xb = (v0 * wB + (v1 - v0) * (g1 * g1 - g0 * g0) * 0.5) / wB; }
       else { const st = 1 - g0, r = wB - st, k2 = k1 + 1 === cap ? 0 : k1 + 1; xb = (v0 * st + (v1 - v0) * (1 - g0 * g0) * 0.5 + v1 * r + (lb[off + k2] - v1) * r * r * 0.5) / wB; }
     } else xb = lb[off + b0] + (lb[off + b1] - lb[off + b0]) * bfr;
-    nlF[i] = t2Clamp(xf - dcF[i], -0.6 / kq, 4 / kq); nlB[i] = t2Clamp(xb - dcB[i], -0.6 / kq, 4 / kq);
+    const low = -0.6 / kq, high = 4 / kq;
+    nlF[i] = Math.max(low, Math.min(xf - dcF[i], high)); nlB[i] = Math.max(low, Math.min(xb - dcB[i], high));
     const a = la[i], k = lk[i], g = lg[i];
     lpF[i] += a * (xf - lpF[i]); lpB[i] += a * (xb - lpB[i]);
     const dF = dcF[i] + ad * (xf - dcF[i]), dB = dcB[i] + ad * (xb - dcB[i]);
@@ -396,6 +413,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
   constructor(fs = 48000, seed = 0xC0FFEE) {
     super(fs, seed);
     this.isTwoStroke = true; this.kind = '2T';
+    this.pipeOut = new Float64Array(4);
     this.exG = new Net(); this.exGOld = new Net(); this.exGNext = new Net(); this.inG = new Net();
     // exhaust pipes: weak-shock dissipation (t2ShockRead; κ per net from spec.shockLoss at configure)
     for (const X of [this.exG, this.exGOld, this.exGNext]) { X.read = t2ShockRead; X.kShock = 0; }
@@ -426,7 +444,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.fdn = new Float32Array(4 * T2_FDN_LEN); this.fdnW = 0; this.fdnD = new Int32Array(4); this.fdnG = new Float64Array(4); this.fdnLp = new Float64Array(4); this.fdnA = 0.5; this.fdnWet = 0; this.envName = null;
     this.svf = new Float64Array(16); this.tke = new Float64Array(8); this.teLp = 0; this.fanLp = 0; this.brgThr = 0; this.fanBB = 0; this.fanFc = 1000; this.teA = 1e-3; this.jnJ = new Int32Array(T2_NJN); this.jnA = new Float64Array(T2_NJN); this.jnD = new Float64Array(T2_NJN); this.jnL = new Float64Array(T2_NJN); this.nJn = 0;
     this.kPJ = T2_K_PJ; this.kSH = T2_K_SH; this.kPD = T2_K_PD; this.kOJ = T2_K_OJ; this.pjDh = 0.01; this.pjLk = 2;
-    this.c1x = new Float64Array(6); this.hand1 = 0; this.hand2 = 0; this.hand3 = 0; this.slX = 0; this.slK = 1; this.brgF = 1; this.c1On = 1; this.c1K = 1; this.scNe = 2; this.misMix = 1; this.drS = 0.3; this.burnLamK = 2; this.xrS = 0.3; this.scSk = 0.15; this.scNk = 2; this.cdTrK = 0.68; this.lamK = 1;
+    this.c1x = new Float64Array(6); this.hand1 = 0; this.hand2 = 0; this.hand3 = 0; this.slX = 0; this.slK = 1; this.brgF = 1; this.rzOn = false; this.c1On = 1; this.c1K = 1; this.scNe = 2; this.misMix = 1; this.drS = 0.3; this.burnLamK = 2; this.xrS = 0.3; this.scSk = 0.15; this.scNk = 2; this.cdTrK = 0.68; this.lamK = 1;
   }
   /** unit-RMS band noise: white input x (uniform ±1, RMS 1/√3) through the TPT state-variable band-pass of filter i at f (Hz),
    *  Q T2_SVFQ, normalised by the band's noise bandwidth (π f / (2Q) of fs/2) so the output RMS does not depend on f */
@@ -434,10 +452,13 @@ export class TwoStrokeEngine extends PhysicalEngine {
     let fn = f / this.fs; if (fn < 0.0005) fn = 0.0005; else if (fn > 0.45) fn = 0.45;
     const u = fn * (1024 / 0.45), iu = u | 0, gt = T2_TANT[iu] + (T2_TANT[iu + 1] - T2_TANT[iu]) * (u - iu);
     const S = this.svf, j = 2 * i, k = 1 / T2_SVFQ, a1 = 1 / (1 + gt * (gt + k)), a2 = gt * a1, a3 = gt * a2;
-    const ic1 = S[j], ic2 = S[j + 1], v3 = x - ic2, v1 = a1 * ic1 + a2 * v3, v2 = ic2 + a2 * ic1 + a3 * v3;
+    // Normalize the incoming white noise. Scaling the output also rescales
+    // stored energy when a flow reversal abruptly narrows the band, causing a tick.
+    const input = x * Math.sqrt(3 * T2_SVFQ / (Math.PI * fn));
+    const ic1 = S[j], ic2 = S[j + 1], v3 = input - ic2, v1 = a1 * ic1 + a2 * v3, v2 = ic2 + a2 * ic1 + a3 * v3;
     S[j] = 2 * v1 - ic1; S[j + 1] = 2 * v2 - ic2;
     // k·v1 = unit peak gain; white of RMS 1/√3 through it has RMS √(π f/(2Q)·2/fs)/√3 ⇒ × √(3·Q/(π fn))
-    return k * v1 * Math.sqrt(3 * T2_SVFQ / (Math.PI * fn));
+    return k * v1;
   }
   /** 0-D turbulence state i driven by the jet velocity u (m/s) over length scale L (m): returns u_e² = k / 0.01 */
   _tke(i, u, L) { const K = this.tke, k = K[i], dt = this.dt; let kn = k + dt * (T2_KCP * u * u * u - k * Math.sqrt(k)) / L; if (kn < 0) kn = 0; K[i] = kn; return 100 * kn; }
@@ -452,7 +473,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.scSk = t2Clamp(this.scS * Math.exp(X[0] - 0.5 * sSc * sSc), 0, 0.6);
     step(1, P.N, 1); this.scNk = this.scN * t2Clamp(1 + X[1], 0.5, 1.6);
     step(2, P.TR, 1); this.cdTrK = this.cdTr * t2Clamp(1 + X[2], 0.6, 1.4);
-    step(3, P.LAM, 1); this.lamK = t2Clamp(1 + X[3], 0.7, 1.3);
+    step(3, P.LAM, this.thrS <= 0.02 ? T2_PILOT_LAM : 1); this.lamK = t2Clamp(1 + X[3], 0.7, 1.3);
     step(4, P.IGN, this.ignType === 'magneto' && !this.batteryIgn ? 1 : 0.4);
     step(5, P.TRB, 1 + 2 * Math.max(0, xr - 0.3));
     // slide flutter (T2_SLIDE_*): AR(1) per revolution on the slide lift, not at the stops, not on a CV carb (vacuum piston)
@@ -478,6 +499,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
   configure(cfg) {
     const e = cfg.engine, fs = this.fs, G = twoStrokeGeometry(e);
     this.E = e; this.autoGear = -1; this.geo2 = G;
+    this.wallBoreFactor = 3.26 * Math.pow(G.B, -0.2);
     this.B = G.B; this.S = G.S; this.r = G.r; this.lam = G.r / G.l; this.Ap = G.Ap; this.Vd = G.Vd; this.Vc = G.Vc; this.Vcc0 = G.Vcc0;
     const N = T2_NT, r = G.r, l = G.l;
     const P = e.ports || {}, ex = P.ex || {}, tr = P.tr || {}, inn = P.in || {};
@@ -695,7 +717,10 @@ export class TwoStrokeEngine extends PhysicalEngine {
     // +2.2 dB vs ≤ +0.8, 4–8 kHz −0.1 vs ≤ −1.5; with the stock can's orifice hiss it held the exhaust-swap steps down).
     { const Lp = LISTENER_PRESETS[this.listener]; let ps = Lp && Lp.pos; if (!ps) { const o = this.srcPos[0]; ps = [o[0] - 0.354, o[1], o[2] + 0.354]; }
       const sp3 = this.srcPos[3];
-      if (T2_REAR_SHADE > 0 && ps[0] - sp3[0] < -1 && ps[1] < 1.6 && !(Lp && (Lp.helmet || Lp.onboard))) { this.lShade[6] = Math.max(this.lShade[6], T2_REAR_SHADE); this.lShade[7] = Math.max(this.lShade[7], T2_REAR_SHADE); } }
+      if (T2_REAR_SHADE > 0 && ps[0] - sp3[0] < -1 && ps[1] < 1.6 && !(Lp && (Lp.helmet || Lp.onboard))) { this.lShade[6] = Math.max(this.lShade[6], T2_REAR_SHADE); this.lShade[7] = Math.max(this.lShade[7], T2_REAR_SHADE); }
+      // tomos-round2: the rider's body between the case and an ear above the seat (T2_RZ_SHADE)
+      this.rzOn = Math.abs(ps[0] - sp3[0]) < 0.7 && Math.abs(ps[2] - sp3[2]) < 0.45 && ps[1] - sp3[1] > 0.6;
+      if (this.rzOn) { this.lShade[6] = Math.max(this.lShade[6], T2_RZ_SHADE); this.lShade[7] = Math.max(this.lShade[7], T2_RZ_SHADE); } }
     const L = LISTENER_PRESETS[this.listener] || LISTENER_PRESETS.rear, fs = this.fs, inside = !!(L.helmet || L.onboard);
     const envKey = T2_ENV[this.envName] ? this.envName : 'street', env = T2_ENV[envKey], Rg = env.R, sigG = T2_GND_SIGMA[envKey] || 0;
     this.gFirOn = sigG > 0 && Rg > 0;
@@ -1225,19 +1250,20 @@ export class TwoStrokeEngine extends PhysicalEngine {
   }
 
   // ── the sample loop ────────────────────────────────────────────────────────
+  // Keep the sample stages independent so a newly taken branch (e.g. clutch
+  // engagement) need not deoptimize the gas solver, pipes and listener together.
+  // Pass the original X through even when _pipes2 promotes a new exhaust.
   _step(fs, dt, c, ph) {
-    const nzT = this.nzT, rng = this.nrng, X = this.exG, I = this.inG, RES = T2_RES, NS = this.t2s;
-    let z = 0; // xorshift32 scratch for the independent noise streams (A6): z ^= z << 13; z ^= z >>> 17; z ^= z << 5
+    const X = this.exG, I = this.inG, RES = T2_RES;
     const th = this.th, w = this.w, rpm = w * 60 / T2_TAU;
     let deg = (th % T2_TAU) * T2_R2D; if (deg < 0) deg += 360;
-    const dth = w * dt, thN = th + dth;
-    let degN = (thN % T2_TAU) * T2_R2D; if (degN < 0) degN += 360;
+    const dth = w * dt;
     X.read(); I.read();
     // ── gas exchange + cylinder + crankcase, kSub sub-steps (waveguide boundary waves held) ──
     const kS = this.kSub, h = dt / kS, dthS = dth / kS;
-    const s0 = this.exS0, pm = X.bo[s0], cA = X.c[s0] / X.A[s0], Tp = X.T[s0], Zx = X.Z[s0], rhoX = X.rho[s0];
-    const si = this.inS0, pmi = I.bo[si], cAi = I.c[si] / I.A[si], Ti = I.T[si], Zi = I.Z[si], rhoI = I.rho[si];
-    let mdExSum = 0, miSum = 0, jnSum = 0, dQcSum = 0, pjF = 0, pjR = 0, pjL = 0;
+    const s0 = this.exS0, pm = X.bo[s0], cA = X.c[s0] / X.A[s0], Tp = X.T[s0];
+    const si = this.inS0, pmi = I.bo[si], cAi = I.c[si] / I.A[si], Ti = I.T[si];
+    let mdExSum = 0, miSum = 0, jnSum = 0, pjF = 0, pjR = 0, pjL = 0;
     const p0 = this.p, pc0 = this.pc;
     let d = deg, thS = th;
     for (let ss = 0; ss < kS; ss++) {
@@ -1354,7 +1380,6 @@ export class TwoStrokeEngine extends PhysicalEngine {
         if (x > 1.6) this.burning = false;
       } else if (!this.burning) this.xb = 0;
       if (this.qRemN > 0) { const q = this.qRem / this.qRemN; dQc += q; this.qRem -= q; this.qRemN--; }
-      dQcSum += dQc;
       // wall heat (Woschni) every 4 samples; crankcase: small h (cool gas)
       if (ss === 0 && (this.sampleIndex & 3) === 0) {
         const Sp = Math.max(0.5, 2 * this.S * Math.abs(rpm) / 60);
@@ -1362,7 +1387,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
         let wv = (closed ? 2.28 : 6.18) * Sp;
         // Woschni combustion term: motored pressure from the spark state (p_s, T_s, V_s) along a polytrope n = 1.32
         if (closed && this.burning) wv += 3.24e-3 * this.Vd * this.Ts / (this.ps * this.Vs) * Math.max(0, p - this.ps * Math.pow(this.Vs / V, 1.32));
-        this.hW = 3.26 * Math.pow(this.B, -0.2) * Math.pow(p * 1e-3, 0.8) * Math.pow(T, -0.55) * Math.pow(wv, 0.8);
+        this.hW = this.wallBoreFactor * Math.pow(p * 1e-3, 0.8) * Math.pow(T, -0.55) * Math.pow(wv, 0.8);
       }
       const Awall = 2.2 * this.Ap + Math.PI * this.B * (V - this.Vc) / this.Ap;
       const dQw = this.hW * Awall * (T - this.Twall) * h;
@@ -1423,6 +1448,16 @@ export class TwoStrokeEngine extends PhysicalEngine {
     }
     const mdEx = mdExSum / kS, mi = miSum / kS;
     this.mdExMean += (mdEx - this.mdExMean) * 2e-4;
+    this._pipes2(fs, dt, ph, X, I, mdEx, mi, jnSum, pjF, pjR, pjL);
+    this._crankAndSound(c, ph, deg, p0 - pc0, X, mdEx, mi);
+    return 0;
+  }
+
+  _pipes2(fs, dt, ph, X, I, mdEx, mi, jnSum, pjF, pjR, pjL) {
+    const nzT = this.nzT, rng = this.nrng, NS = this.t2s, kS = this.kSub;
+    let z;
+    const s0 = this.exS0, pm = X.bo[s0], Zx = X.Z[s0], rhoX = X.rho[s0];
+    const si = this.inS0, pmi = I.bo[si], Zi = I.Z[si], rhoI = I.rho[si];
     // ── exhaust network ──
     // C2: unit-RMS band noise at the level-weighted Strouhal centre of this sample's sub-steps
     z = NS[T2_S_PJ]; z ^= z << 13; z ^= z >>> 17; z ^= z << 5; NS[T2_S_PJ] = z;
@@ -1507,11 +1542,22 @@ export class TwoStrokeEngine extends PhysicalEngine {
     const ut = Math.min(300, Math.abs(I.jq[this.thrJ]) / Math.max(1e-7, I.jK[this.thrJ]));
     z = NS[T2_S_HISS]; z ^= z << 13; z ^= z >>> 17; z ^= z << 5; NS[T2_S_HISS] = z;
     const hiss = 4.5e-6 * ut * ut * this.hissGain * ph.noiseGain * this.hissBP.run(nzT[(z >>> 14) & T2_NZM]);
+    const out = this.pipeOut;
+    out[0] = radEx0; out[1] = radEx1; out[2] = radIn; out[3] = hiss;
+  }
+
+  _crankAndSound(c, ph, deg, dp, X, mdEx, mi) {
+    const fs = this.fs, dt = this.dt, w = this.w, rpm = w * 60 / T2_TAU;
+    const dth = w * dt, thN = this.th + dth;
+    let degN = (thN % T2_TAU) * T2_R2D; if (degN < 0) degN += 360;
+    const out = this.pipeOut, radEx0 = out[0], radEx1 = out[1], radIn = out[2], hiss = out[3];
+    const RES = T2_RES, NS = this.t2s, nzT = this.nzT;
+    let z;
     // ── crank dynamics: gas torque (p − p_cc)·dV/dθ (the crankcase pushes on the piston underside) ──
     const xx = deg * RES, ix = xx | 0, fx = xx - ix;
     const dVdth = this.dVt[ix] + (this.dVt[ix + 1] - this.dVt[ix]) * fx;
     const acc = this.accT[ix] + (this.accT[ix + 1] - this.accT[ix]) * fx;
-    const Tgas = (p0 - pc0) * dVdth;
+    const Tgas = dp * dVdth;
     const Tin = -this.mRec * w * w * acc * dVdth / this.Ap;
     const Sp = 2 * this.S * Math.abs(rpm) / 60;
     const fmep = (this.fmep0 + this.fmepA * Sp + this.fmepB * Sp * Sp) * 1e5;
@@ -1599,7 +1645,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
       // piston slap (A3): side-force reversal → impact after the tilt angle (6° ± 3° secondary-motion jitter) as a half-sine
       // contact pulse of the same impulse (area) as the old delta, duration τ_c = τ₀·(δ/δ₀)^½·(v₀/v)^⅕ (0.3–1.2 ms),
       // log-normal impact energy, sometimes a weaker second contact
-      const Fax = (p0 - pc0) * this.Ap - this.mRec * w * w * acc;
+      const Fax = dp * this.Ap - this.mRec * w * w * acc;
       const dF = Math.abs(Fax - this.faxPrev); this.faxPrev = Fax; this.dFn = dF; this.dFm += (dF - this.dFm) * 4e-4;
       const Fs = Fax * (this.slapT[ix] + (this.slapT[ix + 1] - this.slapT[ix]) * fx);
       const sg = Fs > 0 ? 1 : -1;
@@ -1679,6 +1725,15 @@ export class TwoStrokeEngine extends PhysicalEngine {
     const sEx0 = radEx0 + shell, sEx1 = radEx1 + shell;
     const sIn = (radIn + hiss) * this.mouthGain;
     const sEng = mech * ph.mechGain + st + sfx;
+    this._listen2(c, sEx0, sEx1, sIn, sEng);
+    this.sampleIndex++; this.time += dt;
+    { const xv = degN * RES, iv = xv | 0, fv = xv - iv, yE = this.yExT, yI = this.yInT; this.Lex = yE[iv] + (yE[iv + 1] - yE[iv]) * fv; this.Lin = yI[iv] + (yI[iv + 1] - yI[iv]) * fv; }
+    if (this.vizOn) this._viz(d7N, this.p, this.T, this.V, mdEx, mi);
+  }
+
+  _listen2(c, sEx0, sEx1, sIn, sEng) {
+    const NS = this.t2s, nzT = this.nzT;
+    let z;
     const dl = this.dl, wI = this.dlW;
     dl[0][wI] = this.nEx > 1 ? sEx0 : sEx0 + sEx1; dl[1][wI] = this.nEx > 1 ? sEx1 : 0; dl[2][wI] = sIn; dl[3][wI] = sEng;
     let L = 0, R = 0, gdL = 0, gdR = 0; const la = this.lA;
@@ -1779,10 +1834,6 @@ export class TwoStrokeEngine extends PhysicalEngine {
     const ap = Math.abs(this.oL) > Math.abs(this.oR) ? Math.abs(this.oL) : Math.abs(this.oR);
     if (ap > this.out.pmaxAbs) this.out.pmaxAbs = ap;
     if (ap >= 1) this.out.clip++;
-    this.sampleIndex++; this.time += dt;
-    { const xv = degN * RES, iv = xv | 0, fv = xv - iv, yE = this.yExT, yI = this.yInT; this.Lex = yE[iv] + (yE[iv + 1] - yE[iv]) * fv; this.Lin = yI[iv] + (yI[iv + 1] - yI[iv]) * fv; }
-    if (this.vizOn) this._viz(d7N, this.p, this.T, this.V, mdEx, mi);
-    return 0;
   }
 
   _viz(deg, p, T, V, mdEx, mdIn) {

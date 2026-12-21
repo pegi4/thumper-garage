@@ -142,6 +142,7 @@ export class BikeModel {
       frontBrake: 0,       // 0..1
       rearBrake: 0,        // 0..1
       gear: 0,             // 0 = neutral, 1..5/6
+      shiftPedal: 0,       // -1..1, + = toe piece lifts, 0 = centered
       kick: 0,             // 0..1 kickstarter stroke (XR650R etc.)
       sidestand: 0,        // 0 = up, 1 = down
     };

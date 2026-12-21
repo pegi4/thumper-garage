@@ -1,8 +1,8 @@
 // Suzuki DR650SE — "OEM build (beta)": the part-per-part CAD model from factory documents
 // (public/models/dr650se.glb, MODELING-PLAN milestones M1 rolling chassis + M2 engine / intake / exhaust /
-// drivetrain), loaded through GLBPartLoader into a BikeModel. Opt-in: ?bike=dr650se&oem=1 or the garage toggle
-// (src/bikes/dr650se.js); the hand-built DR stays the default. Bodywork, electrics and cables are not modelled yet
-// (milestone M3), so the bike shows its frame, engine and running gear only.
+// drivetrain + M3 bodywork / electrical / controls / cables / fasteners / colour schemes), loaded through
+// GLBPartLoader into a BikeModel. Opt-in: ?bike=dr650se&oem=1 or the garage toggle (src/bikes/dr650se.js); the
+// hand-built DR stays the default.
 //
 // What this module adds on top of the loader:
 //   * rig: steer / forkSlider / frontWheel / swingarm / rearWheel / engine > crank, piston, conrod, cams[], valves
@@ -17,24 +17,36 @@
 //     block first (rig_engine moves), then its parts open up with their own package vectors; the intake rises and
 //     the exhaust swings out on the right.
 //   * part info: OEM part number, catalogue name, fiche figure and ref from the GLB extras / catalogue.
+//   * colour schemes 1996 -> current: the GLB's KHR_materials_variants (one per catalogue scheme) through the loader's
+//     materialVariants(); ./oem-schemes.js keeps the state (model.userData.schemes) and the garage selector;
+//     ?scheme=<id> picks one at load (default: the catalogue's default scheme, 2021 M1 white).
+//   * cables / hoses / harness: re-swept at runtime when steering, fork or swingarm move (./oem-cables.js), hidden
+//     while exploded.
 import * as THREE from 'three';
 import { BikeModel } from '../../core/bike-model.js';
-import { GLBPartLoader } from '../../core/glb-part-loader.js';
+import { GLBPartLoader, materialVariants } from '../../core/glb-part-loader.js';
 import { loadCatalog } from '../../data/catalog/index.js';
 import { chain } from '../../core/primitives.js';
 import { M } from '../../core/materials.js';
 import { layout } from './layout.js';
+import { attachSchemes } from './oem-schemes.js';
+import { cableResweep } from './oem-cables.js';
 
 const BASE = (import.meta.env && import.meta.env.BASE_URL) || '/';
 export const OEM_MODEL_URL = `${BASE}models/dr650se.glb`;
 export const OEM_KIN_URL = `${BASE}models/dr650se_swingarm_shock.kinematics.json`;
 export const OEM_CHAIN_URL = `${BASE}models/dr650se_drivetrain.chain.json`;
 
-// assembly-level explode (MODELING-PLAN 6.5: body -> sub-frame / exhaust -> systems -> engine), metres, bike root
+// assembly-level explode (MODELING-PLAN 6.5: body -> sub-frame / exhaust -> systems -> engine), metres, bike root.
+// Each level starts at `delay` of the explode slider (BikeModel.setExplode: a part moves over [delay, 1]); the
+// bodywork goes first with its package vectors (tank up, covers out, fenders off), then intake / exhaust, then the
+// electrical systems, then the engine unit as one block.
 const LEVELS = {
-  engine: { vec: [0.06, -0.04, -0.62], from: 0.0, to: 0.45 },   // whole engine unit out to the left (chain side)
-  fuel: { vec: [-0.04, 0.26, 0.0], from: 0.0, to: 0.4 },        // carburettor, air box, fuel cock: up
-  exhaust: { vec: [0.0, 0.06, 0.3], from: 0.0, to: 0.4 },       // header + muffler: out to the right
+  bodywork: { vec: [0, 0, 0], delay: 0.0 },
+  fuel: { vec: [-0.04, 0.26, 0.0], delay: 0.18 },               // carburettor, air box, fuel cock: up
+  exhaust: { vec: [0.0, 0.06, 0.3], delay: 0.18 },              // header + muffler: out to the right
+  electrical: { vec: [0, 0, 0], delay: 0.32 },                  // lamps, battery, CDI, switches: their package vectors
+  engine: { vec: [0.06, -0.04, -0.62], from: 0.5, to: 0.95 },   // whole engine unit out to the left (chain side)
 };
 
 const smooth = (k) => k * k * (3 - 2 * k);
@@ -79,6 +91,15 @@ export async function buildOem({ specs, colorIndex = 0 } = {}) {
   const t0 = performance.now();
   const gltf = await loader.load(OEM_MODEL_URL);
   const scene = gltf.scene;
+  const sceneExtras = { ...(scene.userData || {}) };
+  // colour-scheme variants: collected before register() moves the nodes; a mesh the PartStyler is ghosting / x-raying
+  // gets the scheme material in the styler's cache (restored when the style ends)
+  const variants = await materialVariants(gltf, {
+    onSwap: (mesh, m) => {
+      const o = globalThis.window?.__app?.styler?._orig?.get(mesh);
+      if (o && globalThis.window.__app.model === b) o.material = m; else mesh.material = m;
+    },
+  });
 
   // ── pre-pass on the GLB scene (before registration) ──
   const byName = new Map();
@@ -101,6 +122,11 @@ export async function buildOem({ specs, colorIndex = 0 } = {}) {
     const e = o.userData.explode || [0, 0, 0];
     o.userData.explode = e.map((v, k) => v + L.vec[k]);
   });
+  scene.traverse((o) => {                       // level start: every part of a levelled group (any depth)
+    if (!isPartNode(o)) return;
+    const L = LEVELS[o.userData.group];
+    if (L && L.delay != null) o.userData.explodeDelay = Math.max(L.delay, Math.min(0.8, Number(o.userData.explodeDelay) || 0));
+  });
 
   const res = loader.register(b, gltf, { catalog, source: OEM_MODEL_URL });
   b.userData.load = { ms: Math.round(performance.now() - t0), parts: res.parts.length, triangles: res.triangles, rig: res.rig, kin: res.kin, warnings: res.warnings };
@@ -112,6 +138,7 @@ export async function buildOem({ specs, colorIndex = 0 } = {}) {
   for (const p of b.parts) {
     const a = p.info.item ? ass.get(p.info.item) : null;
     if (a) p.info.fiche = `${a.ficheCode} ${a.title}`;
+    if (p.object.userData?.cable) p.info.routing = 'runtime re-sweep with steering / fork / swingarm (SM 7-12 .. 7-21 routing)';
     if (p.info.lod === 'internal') p.info.internal = 'yes (x-ray / explode)';
     p.info.desc = describe(p, a);
     if (!p.info.spec && p.info.partNo) p.info.spec = p.info.partNo;
@@ -146,6 +173,9 @@ export async function buildOem({ specs, colorIndex = 0 } = {}) {
   if (bar) { const bb = new THREE.Box3().setFromObject(bar); g.grip.set(bb.getCenter(new THREE.Vector3()).x - 0.02, bb.max.y - 0.01, bb.max.z - 0.06); }
   g.headlight.set(1.25, 1.026, 0);
   g.tailLight.set(-0.337, 0.975, 0);
+  const hl = b.partById.get('headlamp_assy')?.object, tl = b.partById.get('tail_lamp')?.object;
+  if (hl) { const bb = new THREE.Box3().setFromObject(hl); g.headlight.set(bb.max.x, bb.getCenter(new THREE.Vector3()).y, 0); }
+  if (tl) { const bb = new THREE.Box3().setFromObject(tl); g.tailLight.set(bb.min.x, bb.getCenter(new THREE.Vector3()).y, 0); }
   const muf = b.partById.get('muffler_body_r')?.object;
   if (muf) { const bb = new THREE.Box3().setFromObject(muf); g.exhaustOutlet.set(bb.min.x, bb.getCenter(new THREE.Vector3()).y, bb.getCenter(new THREE.Vector3()).z); } else g.exhaustOutlet.set(-0.302, 0.846, 0.15);
   g.massKg = S.chassis?.wet_weight_kg ?? 166;
@@ -259,8 +289,11 @@ export async function buildOem({ specs, colorIndex = 0 } = {}) {
     const v = window.__app?.viewer; v?.requestShadowUpdate?.(); v?.invalidate?.();
   };
   b.userData.internals = { parts: internalObjs.length, wrappers: internalObjs.filter((p) => p.object).length, get shown() { return internalsShown; }, sync: syncInternals };
+  // ── cables / hoses / harness: runtime re-sweep after the rig moved (steer, fork, swingarm), hidden when exploded ──
+  const cables = cableResweep(b);
+  b.userData.cables = cables.stats;
   const poseHook = b.onPose;
-  b.onPose = (s, m) => { syncInternals(); poseHook(s, m); };
+  b.onPose = (s, m) => { syncInternals(); poseHook(s, m); cables.update(); };
 
   // ── explode by assembly level: the engine unit (rig_engine subtree) moves as one block ──
   const eng = r.engine;
@@ -269,6 +302,7 @@ export async function buildOem({ specs, colorIndex = 0 } = {}) {
   const L = LEVELS.engine;
   b.setExplode = (t, groups = null) => {
     setExplode(t, groups);
+    cables.setHidden(t > 1e-3);
     if (!eng) return;
     const on = !groups || groups.has('engine');
     const k = on ? smooth(THREE.MathUtils.clamp((t - L.from) / (L.to - L.from), 0, 1)) : 0;
@@ -276,6 +310,10 @@ export async function buildOem({ specs, colorIndex = 0 } = {}) {
   };
 
   b.finalize();
-  b.root.userData.oem = { url: OEM_MODEL_URL, ...b.userData.load, colorIndex };
+  // ── colour schemes (KHR_materials_variants): state + part-info colour rows; initial scheme from ?scheme= ──
+  attachSchemes(b, variants, catalog, sceneExtras);
+  b.userData.load.variants = variants.names.length;
+  b.userData.load.variantTargets = variants.targets.length;
+  b.root.userData.oem = { url: OEM_MODEL_URL, ...b.userData.load, colorIndex, scheme: b.userData.schemes?.current };
   return b;
 }

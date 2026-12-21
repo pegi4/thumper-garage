@@ -12,6 +12,15 @@
 // Exhaust + intake options are NOT here: they come from src/audio/exhausts.js (research/sounds/EXHAUSTS.json).
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { a35Workshop } from './a35.js';
+import { apnWorkshop } from './apn6.js';
+import { sm610Workshop } from './sm610.js';
+import { sx125Workshop } from './sx125.js';
+import { vit401g1Workshop } from './vit401g1.js';
+import { fz6Workshop } from './fz6.js';
+import { vit401g2Workshop } from './vit401g2.js';
+import { f900xrWorkshop } from './f900xr.js';
+
 const CAT = (bike, fig, ref) => `src/data/catalog/${bike}.catalog.json · ${fig}${ref ? ` ref ${ref}` : ''}`;
 
 // ── tyres: popular alternatives (real sizes) ─────────────────────────────────
@@ -246,6 +255,15 @@ export const BIKE_DATA = {
       cowl: [{ id: 'stock', label: 'OEM frame-mounted fairing (scheme colour)', oem: true, stock: true, parts: [] }],
     },
   },
+  // Append only. The key order is part of version 1 share codes.
+  tomos_apn6: apnWorkshop,
+  tomos_a35: a35Workshop,
+  sm610: sm610Workshop,
+  sx125: sx125Workshop,
+  vit401g1: vit401g1Workshop,
+  fz6: fz6Workshop,
+  vit401g2: vit401g2Workshop,
+  f900xr: f900xrWorkshop,
 };
 
 /** Labels of the accessory groups, in UI order. */

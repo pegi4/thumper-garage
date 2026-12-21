@@ -209,6 +209,9 @@ def build(cfg, out_dir):
             pts = ER.sample(R_m, 2.0)
             q = min(pts, key=lambda p: (p[0] - px_) ** 2)
             web = ECY.box(px_ - PLATE + 2.0, px_ + PLATE - 2.0, py_ + PLATE - 1.0, q[1], z0 + 1.25, q[2])
+        # keep the web clear of the mount stack outboard of the plate: washer 8.5x28 (ref 18, r 14) at zf + 17.5 and
+        # the bolt head (dr-m2-fixes: the mount-C web reached into the washer, FR3 3.0 mm)
+        web = web - ECY.cyl((px_, py_, z1), (px_, py_, zf + 40.0), 31.0)
         body_w = ECY.union_all([body_w, plate, web])
         M_mounts.append((px_, py_, zf))
     P.design(N["muffler"], body_w, M_can, material=MAT["muffler"], side="R",
@@ -264,11 +267,18 @@ def build(cfg, out_dir):
     rc, tc, lc = float(ccv["r"]), float(ccv["t"]), float(ccv["len"])
     rc = max(rc, math.hypot(cod / 2.0 + float(lug[0]), float(lug[2]) / 2.0 + 14.0) + 2.0)
     shell = RS.sector_shell(rc + tc, rc, ccv["ang"][0], ccv["ang"][1], -lc / 2.0, lc / 2.0)
+    # cover centre: on the connector, moved rearward along the pipe just enough that its front end stays 1.5 mm
+    # behind the heat cover's rear end (x_c0) - the two shells have nearly the same radius (dr-m2-fixes: FR3 1.0 mm)
+    x_front = Jc[0] - 0.5 * lc * u_h[0]
+    s_back = max(0.0, (x_front - (x_c0 - 1.5)) / max(1e-6, -u_h[0]))
+    Jcc = _add(Jc, u_h, s_back)
+    if s_back > 0.5 * (lc - clen):
+        raise AssertionError(f"connector clamp cover would leave the connector ({s_back:.1f} mm shift)")
     # cover frame: local x = outboard, y = up
-    M_jc = axis_frame(Jc, [0.0, 0.0, 1.0], u_h)
+    M_jc = axis_frame(Jcc, [0.0, 0.0, 1.0], u_h)
     ex_j = [M_jc[i][0] for i in range(3)]
     if ex_j[2] < 0:
-        M_jc = axis_frame(Jc, [0.0, 0.0, -1.0], u_h)
+        M_jc = axis_frame(Jcc, [0.0, 0.0, -1.0], u_h)
     # two screws (ref 20) radial at 0 deg (outboard) into the connector band through standoff pads
     seats_c, pads = [], []
     for zz in (-lc / 2.0 + 9.0, lc / 2.0 - 9.0):

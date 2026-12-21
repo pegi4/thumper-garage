@@ -165,10 +165,11 @@ def intake_pipe(*, bore, od, length, flange_face, flange_t, screws, screw_r, scr
     return cut_all(b, [_zc(bore / 2.0, -1.0, length + 1.0)] + [_zc(screw_hole / 2.0, -1.0, flange_t + 1.0, x, y) for x, y in screws])
 
 
-def band_clamp(*, id_, w, t, lug):
-    """Hose clamp band (local z = axis) with a screw lug on +x."""
+def band_clamp(*, id_, w, t, lug, lug_inset=0.5):
+    """Hose clamp band (local z = axis) with a screw lug on +x; lug_inset = how far the lug block reaches inside
+    the band's bore (0 keeps it out of the clamped hose)."""
     ring = cut_all(_zc(id_ / 2.0 + t, 0.0, w), [_zc(id_ / 2.0, -1.0, w + 1.0)])
-    lug_b = bd.Solid.make_box(lug, lug * 0.6, w, bd.Plane(origin=(id_ / 2.0 - 0.5, -lug * 0.3, 0.0)))
+    lug_b = bd.Solid.make_box(lug, lug * 0.6, w, bd.Plane(origin=(id_ / 2.0 - lug_inset, -lug * 0.3, 0.0)))
     return union_all([ring, lug_b])
 
 

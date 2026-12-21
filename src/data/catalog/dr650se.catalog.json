@@ -8942,13 +8942,20 @@
       "page": "FIG.130A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "hose_130a",
-      "rigParent": "engine",
+      "modelled": "full",
+      "nodes": [
+       "carb_overflow_hose"
+      ],
+      "rigParent": "root",
       "params": "a_130a_carburetor",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -9680,13 +9687,20 @@
       }
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "hose_130a_r38",
-      "rigParent": "engine",
+      "modelled": "full",
+      "nodes": [
+       "carb_vent_hose_r"
+      ],
+      "rigParent": "root",
       "params": "a_130a_carburetor",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -9711,13 +9725,20 @@
       "page": "FIG.130A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "hose_130a_r39",
-      "rigParent": "engine",
+      "modelled": "full",
+      "nodes": [
+       "carb_vent_hose_l"
+      ],
+      "rigParent": "root",
       "params": "a_130a_carburetor",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -10236,13 +10257,20 @@
       "page": "FIG.155A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "breather_tube",
+      "modelled": "full",
+      "nodes": [
+       "breather_tube"
+      ],
       "rigParent": "root",
       "params": "a_155a_air_cleaner",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -10282,8 +10310,27 @@
      },
      "group": "hardware",
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "clips on the breather hoses (ref 10, runtime hoses)"
+      "modelled": "full",
+      "nodes": [
+       "breather_hose_clip_1",
+       "breather_hose_clip_2",
+       "breather_hose_clip_3",
+       "breather_hose_clip_4"
+      ],
+      "instancing": {
+       "mesh": "breather_hose_clip",
+       "count": 4
+      },
+      "rigParent": "root",
+      "params": "a_155a_air_cleaner",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -10314,8 +10361,20 @@
       "page": "FIG.155A"
      },
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "breather JOINT: on the runtime breather hose"
+      "modelled": "full",
+      "nodes": [
+       "breather_joint"
+      ],
+      "rigParent": "root",
+      "params": "a_155a_air_cleaner",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -10516,8 +10575,20 @@
      },
      "group": "hardware",
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "drain-hose clip: runtime hose"
+      "modelled": "full",
+      "nodes": [
+       "air_cleaner_drain_clip"
+      ],
+      "rigParent": "root",
+      "params": "a_155a_air_cleaner",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -10778,8 +10849,20 @@
      },
      "group": "hardware",
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "CLAMP (L:80) wire-harness clamp: position not resolved"
+      "modelled": "full",
+      "nodes": [
+       "harness_clamp_l80_155a"
+      ],
+      "rigParent": "root",
+      "params": "a_155a_air_cleaner",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     }
    ]
@@ -14283,8 +14366,22 @@
       "page": "FIG.201A"
      },
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "clutch release arm on the LH case (outside): exterior / controls part, not modelled yet (the internal release camshaft is modelled with the clutch) (task dr-engine-internals 2026-12-17)"
+      "modelled": "full",
+      "nodes": [
+       "clutch_release_arm"
+      ],
+      "side": "R",
+      "rigParent": "engine",
+      "params": "a_201a_clutch",
+      "paintSlot": null,
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.08
+      ],
+      "explodeDelay": 0.0,
+      "rigNode": "rig_engine"
      }
     },
     {
@@ -14314,8 +14411,22 @@
       "page": "FIG.201A"
      },
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "clamp bolt of the clutch release arm (r23, not modelled yet) (task dr-engine-internals 2026-12-17)"
+      "modelled": "full",
+      "nodes": [
+       "clutch_release_arm_bolt_1"
+      ],
+      "side": "R",
+      "rigParent": "engine",
+      "params": "a_201a_clutch",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.04,
+       0.0,
+       0.1
+      ],
+      "explodeDelay": 0.0,
+      "rigNode": "rig_engine"
      }
     },
     {
@@ -18505,7 +18616,13 @@
       "rigParent": "root",
       "params": "a_310a_battery",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -18536,13 +18653,20 @@
       "page": "FIG.310A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "battery_plus_wire",
+      "modelled": "full",
+      "nodes": [
+       "harness_battery_plus"
+      ],
       "rigParent": "root",
       "params": "a_310a_battery",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -18575,12 +18699,19 @@
      "binding": {
       "modelled": "simplified",
       "nodes": [
-       "battery_plus_terminal_cap"
+       "battery_plus_cap"
       ],
+      "side": "R",
       "rigParent": "root",
       "params": "a_310a_battery",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -18611,13 +18742,20 @@
       "page": "FIG.310A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "battery_minus_wire",
+      "modelled": "full",
+      "nodes": [
+       "harness_battery_minus"
+      ],
       "rigParent": "root",
       "params": "a_310a_battery",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -18649,17 +18787,8 @@
       "page": "FIG.310A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "protector_310a_1",
-       "protector_310a_2",
-       "protector_310a_3",
-       "protector_310a_4"
-      ],
-      "rigParent": "root",
-      "params": "a_310a_battery",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "PROTECTOR (170X95X3.0) foam sheets: the frame-package battery holder is fitted to the battery with 0.2 mm play, no room for the 3 mm sheets in this export; position not resolved"
      }
     },
     {
@@ -18691,15 +18820,8 @@
       "page": "FIG.310A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "protector_310a_r6_1",
-       "protector_310a_r6_2"
-      ],
-      "rigParent": "root",
-      "params": "a_310a_battery",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "PROTECTOR (70X100X6) foam pads: same as ref 5 (holder fitted to the battery, position not resolved)"
      }
     }
    ]
@@ -18741,11 +18863,19 @@
      },
      "binding": {
       "modelled": "simplified",
-      "parentNode": "starting_motor_relay",
+      "nodes": [
+       "starter_relay"
+      ],
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "internal",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -18783,7 +18913,13 @@
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -18823,15 +18959,8 @@
       }
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "fuse_312a_1",
-       "fuse_312a_2"
-      ],
-      "rigParent": "root",
-      "params": "a_312a_electrical",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "main fuse 30 A + spare: inside the starter relay under its rubber cover (not visible)"
      }
     },
     {
@@ -18874,18 +19003,24 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "starter_relay_terminal_screw_1",
+       "starter_relay_terminal_screw_2"
+      ],
       "instancing": {
-       "mesh": "std_screw_m6x8",
+       "mesh": "starter_relay_terminal_screw",
        "count": 2
       },
-      "nodes": [
-       "screw_m6x8_312a_1",
-       "screw_m6x8_312a_2"
-      ],
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "internal",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -18918,12 +19053,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "stg_mot_rly_bracket"
+       "starter_relay_bracket"
       ],
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -18951,13 +19092,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_312a_1",
-       "screw_312a_2"
+       "starter_relay_bracket_screw_1",
+       "starter_relay_bracket_screw_2"
       ],
+      "instancing": {
+       "mesh": "starter_relay_bracket_screw",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -18988,13 +19139,20 @@
       "page": "FIG.312A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "starter_motor_wire",
+      "modelled": "full",
+      "nodes": [
+       "harness_starter_motor"
+      ],
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19025,14 +19183,8 @@
       "page": "FIG.312A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "starter_motor_lead_cap"
-      ],
-      "rigParent": "root",
-      "params": "a_312a_electrical",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "CAP,STARTER MOTOR LEAD: the starter terminal (starting_motor top at (725, 617, 22)) lies inside the M2 carburettor body (carburetor vs starting_motor interpenetrate 6.9 mm there); the cap cannot be placed until the M2 intake / engine packages resolve that clash"
      }
     },
     {
@@ -19070,7 +19222,13 @@
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.16,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19098,13 +19256,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_312a_r10_1",
-       "screw_312a_r10_2"
+       "ignition_coil_screw_1",
+       "ignition_coil_screw_2"
       ],
+      "instancing": {
+       "mesh": "ignition_coil_screw",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.16,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19135,14 +19303,20 @@
       "page": "FIG.312A"
      },
      "binding": {
-      "modelled": "simplified",
+      "modelled": "full",
       "nodes": [
        "ignition_coil_bracket"
       ],
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.16,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19170,13 +19344,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_312a_r12_1",
-       "screw_312a_r12_2"
+       "ignition_coil_bracket_screw_1",
+       "ignition_coil_bracket_screw_2"
       ],
+      "instancing": {
+       "mesh": "ignition_coil_bracket_screw",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.16,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19209,13 +19393,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "spark_plug_cap_1",
-       "spark_plug_cap_2"
+       "spark_plug_cap_l",
+       "spark_plug_cap_r"
       ],
+      "side": "LR",
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.16,
+       -0.05
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -19248,13 +19440,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "spark_plug_seal_1",
-       "spark_plug_seal_2"
+       "spark_plug_seal_l",
+       "spark_plug_seal_r"
       ],
+      "instancing": {
+       "mesh": "spark_plug_seal",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.16,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19289,13 +19491,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "high_tension_cord_seal_1",
-       "high_tension_cord_seal_2"
+       "ht_cord_seal_l",
+       "ht_cord_seal_r"
       ],
+      "instancing": {
+       "mesh": "ht_cord_seal",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.16,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19333,7 +19545,13 @@
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19361,13 +19579,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_312a_r17_1",
-       "screw_312a_r17_2"
+       "cdi_screw_1",
+       "cdi_screw_2"
       ],
+      "instancing": {
+       "mesh": "cdi_screw",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19395,13 +19623,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "nut_312a_1",
-       "nut_312a_2"
+       "cdi_nut_1",
+       "cdi_nut_2"
       ],
+      "instancing": {
+       "mesh": "cdi_nut",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19434,12 +19672,19 @@
      "binding": {
       "modelled": "simplified",
       "nodes": [
-       "rectifier"
+       "regulator_rectifier"
       ],
+      "side": "L",
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.02,
+       -0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19467,13 +19712,24 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_312a_r20_1",
-       "screw_312a_r20_2"
+       "regulator_rectifier_screw_1",
+       "regulator_rectifier_screw_2"
       ],
+      "instancing": {
+       "mesh": "regulator_rectifier_screw",
+       "count": 2
+      },
+      "side": "L",
       "rigParent": "root",
       "params": "a_312a_electrical",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.02,
+       -0.16
+      ],
+      "explodeDelay": 0.0
      }
     }
    ]
@@ -19514,12 +19770,20 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "speedometer"
+       "speedometer",
+       "speedometer_dial"
       ],
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -19557,7 +19821,13 @@
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19588,14 +19858,8 @@
       "page": "FIG.330A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "trip_knob_screw"
-      ],
-      "rigParent": "steer",
-      "params": "a_330a_speedometer",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "trip-knob set screw: inside the knob (not visible)"
      }
     },
     {
@@ -19633,7 +19897,13 @@
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19666,12 +19936,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "socket"
+       "meter_socket"
       ],
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19712,14 +19988,8 @@
       }
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "bulb_330a"
-      ],
-      "rigParent": "steer",
-      "params": "a_330a_speedometer",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "meter lamp bulb: inside the speedometer case"
      }
     },
     {
@@ -19752,12 +20022,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "clamp"
+       "meter_harness_clamp"
       ],
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19790,14 +20066,24 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_330a_1",
-       "cushion_330a_2",
-       "cushion_330a_3"
+       "speedometer_cushion_1",
+       "speedometer_cushion_2",
+       "speedometer_cushion_3"
       ],
+      "instancing": {
+       "mesh": "speedometer_cushion",
+       "count": 3
+      },
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19839,19 +20125,25 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "speedometer_nut_1",
+       "speedometer_nut_2",
+       "speedometer_nut_3"
+      ],
       "instancing": {
-       "mesh": "std_nut_m6",
+       "mesh": "speedometer_nut",
        "count": 3
       },
-      "nodes": [
-       "nut_m6_330a_1",
-       "nut_m6_330a_2",
-       "nut_m6_330a_3"
-      ],
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19884,13 +20176,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_330a_r10_1",
-       "cushion_330a_r10_2"
+       "meter_bracket_cushion_1",
+       "meter_bracket_cushion_2"
       ],
+      "instancing": {
+       "mesh": "meter_bracket_cushion",
+       "count": 2
+      },
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19920,13 +20222,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "bolt_330a_1",
-       "bolt_330a_2"
+       "meter_bracket_bolt_1",
+       "meter_bracket_bolt_2"
       ],
+      "instancing": {
+       "mesh": "meter_bracket_bolt",
+       "count": 2
+      },
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19957,13 +20269,20 @@
       "page": "FIG.330A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "speedometer_cable",
-      "rigParent": "steer",
+      "modelled": "full",
+      "nodes": [
+       "speedometer_cable"
+      ],
+      "rigParent": "root",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -19993,14 +20312,8 @@
       "page": "FIG.330A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "screw_330a"
-      ],
-      "rigParent": "steer",
-      "params": "a_330a_speedometer",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "SCREW 02112-0516B (speedometer-cable screw at the gearbox): the M1 speedometer gearbox has no boss / tapped hole for it - not placeable without changing the front-wheel package"
      }
     },
     {
@@ -20031,14 +20344,8 @@
       "page": "FIG.330A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "speedometer_cable_guide"
-      ],
-      "rigParent": "steer",
-      "params": "a_330a_speedometer",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "GUIDE,SPEEDOMETER CABLE: position along the runtime cable not resolved from the sources"
      }
     },
     {
@@ -20080,18 +20387,8 @@
      },
      "group": "hardware",
      "binding": {
-      "modelled": "full",
-      "instancing": {
-       "mesh": "std_bolt_hex_m6x20",
-       "count": 1
-      },
-      "nodes": [
-       "bolt_hex_m6x20_330a"
-      ],
-      "rigParent": "steer",
-      "params": "a_330a_speedometer",
-      "paintSlot": null,
-      "lod": "detail"
+      "modelled": "not-modelled",
+      "reason": "guide bolt 6x20: guide position not resolved"
      }
     },
     {
@@ -20124,12 +20421,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "meter_cable_no_2_guide"
+       "meter_cable_guide_no2"
       ],
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20161,12 +20464,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_330a_r17"
+       "meter_cable_guide_no2_screw_1"
       ],
-      "rigParent": "steer",
+      "rigParent": "root",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20210,17 +20519,19 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_washer_6p5x18x1p6",
-       "count": 1
-      },
       "nodes": [
-       "washer_6p5x18x1p6_330a"
+       "meter_cable_guide_no2_washer_1"
       ],
-      "rigParent": "steer",
+      "rigParent": "root",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20261,17 +20572,19 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_washer_09169_06053",
-       "count": 1
-      },
       "nodes": [
-       "washer_09169_06053_330a"
+       "meter_cable_guide_no2_washer_r19_1"
       ],
-      "rigParent": "steer",
+      "rigParent": "root",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20303,12 +20616,19 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "nut_330a"
+       "pilot_box_holder_nut_1"
       ],
+      "side": "R",
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20340,11 +20660,22 @@
      },
      "binding": {
       "modelled": "full",
-      "parentNode": "pilot_lamp_box",
+      "nodes": [
+       "pilot_lamp_box",
+       "pilot_lamp_lens"
+      ],
+      "side": "R",
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -20376,12 +20707,11 @@
      },
      "binding": {
       "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "socket_cord_330a",
-      "rigParent": "steer",
-      "params": "a_330a_speedometer",
-      "paintSlot": null,
-      "lod": "exterior"
+      "reason": "pilot-box socket & cord: generated at load time by the cables agent along the wiring_harness waypoints (node extras) (branch meter_ignition)",
+      "parentNode": "wiring_harness",
+      "nodes": [],
+      "rigParent": "root",
+      "params": "a_330a_speedometer"
      }
     },
     {
@@ -20421,16 +20751,8 @@
       }
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "bulb_330a_r23_1",
-       "bulb_330a_r23_2",
-       "bulb_330a_r23_3"
-      ],
-      "rigParent": "steer",
-      "params": "a_330a_speedometer",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "pilot-lamp bulbs: inside the pilot box"
      }
     },
     {
@@ -20462,13 +20784,24 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_330a_r24_1",
-       "screw_330a_r24_2"
+       "pilot_box_screw_1",
+       "pilot_box_screw_2"
       ],
+      "instancing": {
+       "mesh": "pilot_box_screw",
+       "count": 2
+      },
+      "side": "R",
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20503,10 +20836,17 @@
       "nodes": [
        "pilot_box_holder"
       ],
+      "side": "R",
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20549,17 +20889,20 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_screw_m6x25",
-       "count": 1
-      },
       "nodes": [
-       "screw_m6x25_330a"
+       "pilot_box_holder_screw_1"
       ],
+      "side": "R",
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20603,18 +20946,25 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "pilot_box_spacer_1",
+       "pilot_box_spacer_2"
+      ],
       "instancing": {
-       "mesh": "std_collar_m4p5x25",
+       "mesh": "pilot_box_spacer",
        "count": 2
       },
-      "nodes": [
-       "collar_m4p5x25_330a_1",
-       "collar_m4p5x25_330a_2"
-      ],
+      "side": "R",
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20658,17 +21008,20 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_collar_m6p1x15p5",
-       "count": 1
-      },
       "nodes": [
-       "collar_m6p1x15p5_330a"
+       "pilot_box_holder_spacer_1"
       ],
+      "side": "R",
       "rigParent": "steer",
       "params": "a_330a_speedometer",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     }
    ]
@@ -20711,11 +21064,19 @@
      },
      "binding": {
       "modelled": "full",
-      "parentNode": "headlamp",
+      "nodes": [
+       "headlamp_assy"
+      ],
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20748,12 +21109,20 @@
      "binding": {
       "modelled": "simplified",
       "nodes": [
-       "unit"
+       "headlamp_unit",
+       "headlamp_lens"
       ],
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -20786,13 +21155,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "adjusting_nut_1",
-       "adjusting_nut_2"
+       "headlamp_adjusting_nut_l",
+       "headlamp_adjusting_nut_r"
       ],
+      "instancing": {
+       "mesh": "headlamp_adjusting_nut",
+       "count": 2
+      },
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20825,12 +21204,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "nut_333a"
+       "headlamp_mounting_nut_1"
       ],
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20863,12 +21248,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "mounting_screw"
+       "headlamp_mounting_screw_1"
       ],
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20901,12 +21292,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_333a"
+       "headlamp_unit_cushion"
       ],
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20939,12 +21336,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "housing"
+       "headlamp_housing"
       ],
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -20977,13 +21380,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "adjusting_screw_1",
-       "adjusting_screw_2"
+       "headlamp_adjusting_screw_l",
+       "headlamp_adjusting_screw_r"
       ],
+      "instancing": {
+       "mesh": "headlamp_adjusting_screw",
+       "count": 2
+      },
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -21016,13 +21429,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "adjusting_spring_1",
-       "adjusting_spring_2"
+       "headlamp_adjusting_spring_l",
+       "headlamp_adjusting_spring_r"
       ],
+      "instancing": {
+       "mesh": "headlamp_adjusting_spring",
+       "count": 2
+      },
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -21055,12 +21478,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "socket_cover"
+       "headlamp_socket_cover"
       ],
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -21101,14 +21530,8 @@
       }
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "bulb_333a"
-      ],
-      "rigParent": "steer",
-      "params": "a_333a_headlamp",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "H4 bulb: inside the headlamp unit (behind the lens / socket cover)"
      }
     },
     {
@@ -21134,15 +21557,8 @@
       "page": "FIG.333A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "headlamp_cushion_1",
-       "headlamp_cushion_2"
-      ],
-      "rigParent": "steer",
-      "params": "a_333a_headlamp",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "CUSHION,HEADLAMP (x2): between the housing and the headlamp cover 451A (bodywork step 12, not modelled); position not resolved"
      }
     },
     {
@@ -21185,20 +21601,25 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_bolt_hex_m6x20",
-       "count": 4
-      },
       "nodes": [
-       "bolt_hex_m6x20_333a_1",
-       "bolt_hex_m6x20_333a_2",
-       "bolt_hex_m6x20_333a_3",
-       "bolt_hex_m6x20_333a_4"
+       "headlamp_bolt_l",
+       "headlamp_bolt_r"
       ],
+      "instancing": {
+       "mesh": "headlamp_bolt",
+       "count": 2
+      },
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "catalogue qty 4 (two per headlamp-housing side ear); the M1 fork_cover ears carry one hole per side, so 2 of 4 bolts / spacers / cushions are placed (open problem: the second ear hole on each M1 cover)"
      }
     },
     {
@@ -21242,20 +21663,25 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_collar_m6p5x10",
-       "count": 4
-      },
       "nodes": [
-       "collar_m6p5x10_333a_1",
-       "collar_m6p5x10_333a_2",
-       "collar_m6p5x10_333a_3",
-       "collar_m6p5x10_333a_4"
+       "headlamp_spacer_l",
+       "headlamp_spacer_r"
       ],
+      "instancing": {
+       "mesh": "headlamp_spacer",
+       "count": 2
+      },
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "catalogue qty 4 (two per headlamp-housing side ear); the M1 fork_cover ears carry one hole per side, so 2 of 4 bolts / spacers / cushions are placed (open problem: the second ear hole on each M1 cover)"
      }
     },
     {
@@ -21288,15 +21714,24 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_333a_r15_1",
-       "cushion_333a_r15_2",
-       "cushion_333a_r15_3",
-       "cushion_333a_r15_4"
+       "headlamp_cushion_l",
+       "headlamp_cushion_r"
       ],
+      "instancing": {
+       "mesh": "headlamp_cushion",
+       "count": 2
+      },
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "catalogue qty 4 (two per headlamp-housing side ear); the M1 fork_cover ears carry one hole per side, so 2 of 4 bolts / spacers / cushions are placed (open problem: the second ear hole on each M1 cover)"
      }
     },
     {
@@ -21325,13 +21760,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "front_side_reflex_reflector_1",
-       "front_side_reflex_reflector_2"
+       "side_reflector_l",
+       "side_reflector_r"
       ],
+      "side": "LR",
       "rigParent": "steer",
       "params": "a_333a_headlamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.04,
+       -0.05
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -21361,15 +21804,8 @@
       "page": "FIG.333A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "nut_333a_r17_1",
-       "nut_333a_r17_2"
-      ],
-      "rigParent": "steer",
-      "params": "a_333a_headlamp",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "side-reflector stud nut: its seat on the inboard face of the M1 reflector-bracket foot lies inside the inner tube / fork boot (the M1 foot itself overlaps the inner tube by 1.5 mm); not placeable until fork_steering moves the bracket"
      }
     },
     {
@@ -21399,15 +21835,8 @@
       "page": "FIG.333A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "lock_washer_1",
-       "lock_washer_2"
-      ],
-      "rigParent": "steer",
-      "params": "a_333a_headlamp",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "side-reflector lock washer: same as ref 17 (inboard of the M1 bracket foot, inside the fork tube)"
      }
     }
    ]
@@ -21449,11 +21878,22 @@
      },
      "binding": {
       "modelled": "full",
-      "parentNode": "front_turnsignal_lamp",
-      "rigParent": "root",
+      "nodes": [
+       "turn_lamp_front_l",
+       "turn_lamp_front_r"
+      ],
+      "side": "LR",
+      "rigParent": "steer",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.04,
+       -0.05
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -21486,13 +21926,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "lens_334a_1",
-       "lens_334a_2"
+       "turn_lens_front_l",
+       "turn_lens_front_r"
       ],
-      "rigParent": "root",
+      "side": "LR",
+      "rigParent": "steer",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.04,
+       -0.05
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -21523,15 +21971,8 @@
       "page": "FIG.334A"
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "gasket_334a_1",
-       "gasket_334a_2"
-      ],
-      "rigParent": "root",
-      "params": "a_334a_turnsignal_lamp",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "lens gasket: between lens and lamp body (inside the joint)"
      }
     },
     {
@@ -21574,20 +22015,26 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "turn_lens_screw_front_l1",
+       "turn_lens_screw_front_l2",
+       "turn_lens_screw_front_r1",
+       "turn_lens_screw_front_r2"
+      ],
       "instancing": {
-       "mesh": "std_screw_m3x30",
+       "mesh": "turn_lens_screw_front",
        "count": 4
       },
-      "nodes": [
-       "screw_m3x30_334a_1",
-       "screw_m3x30_334a_2",
-       "screw_m3x30_334a_3",
-       "screw_m3x30_334a_4"
-      ],
-      "rigParent": "root",
+      "rigParent": "steer",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -21630,18 +22077,24 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "turn_body_screw_front_l",
+       "turn_body_screw_front_r"
+      ],
       "instancing": {
-       "mesh": "std_screw_m3x20",
+       "mesh": "turn_body_screw_front",
        "count": 2
       },
-      "nodes": [
-       "screw_m3x20_334a_1",
-       "screw_m3x20_334a_2"
-      ],
-      "rigParent": "root",
+      "rigParent": "steer",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -21681,15 +22134,8 @@
       }
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "bulb_334a_1",
-       "bulb_334a_2"
-      ],
-      "rigParent": "root",
-      "params": "a_334a_turnsignal_lamp",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "21 W bulb: inside the lamp"
      }
     },
     {
@@ -21722,13 +22168,19 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "front_bracket_r"
+       "turn_bracket_front_r"
       ],
       "side": "R",
-      "rigParent": "root",
+      "rigParent": "steer",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.04,
+       0.05
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -21761,13 +22213,19 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "front_bracket_l"
+       "turn_bracket_front_l"
       ],
       "side": "L",
-      "rigParent": "root",
+      "rigParent": "steer",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.04,
+       -0.05
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -21795,13 +22253,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "nut_334a_1",
-       "nut_334a_2"
+       "turn_nut_front_l",
+       "turn_nut_front_r"
       ],
-      "rigParent": "root",
+      "instancing": {
+       "mesh": "turn_nut_front",
+       "count": 2
+      },
+      "rigParent": "steer",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.16,
+       0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -21833,11 +22301,22 @@
      },
      "binding": {
       "modelled": "full",
-      "parentNode": "rear_turnsignal_lamp",
+      "nodes": [
+       "turn_lamp_rear_l",
+       "turn_lamp_rear_r"
+      ],
+      "side": "LR",
       "rigParent": "root",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.18,
+       0.06,
+       -0.05
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -21870,13 +22349,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "lens_334a_r11_1",
-       "lens_334a_r11_2"
+       "turn_lens_rear_l",
+       "turn_lens_rear_r"
       ],
+      "side": "LR",
       "rigParent": "root",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.18,
+       0.06,
+       -0.05
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -21907,15 +22394,8 @@
       "page": "FIG.334A"
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "gasket_334a_r12_1",
-       "gasket_334a_r12_2"
-      ],
-      "rigParent": "root",
-      "params": "a_334a_turnsignal_lamp",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "lens gasket: between lens and lamp body (inside the joint)"
      }
     },
     {
@@ -21958,20 +22438,26 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "turn_lens_screw_rear_l1",
+       "turn_lens_screw_rear_l2",
+       "turn_lens_screw_rear_r1",
+       "turn_lens_screw_rear_r2"
+      ],
       "instancing": {
-       "mesh": "std_screw_m3x30",
+       "mesh": "turn_lens_screw_rear",
        "count": 4
       },
-      "nodes": [
-       "screw_m3x30_334a_r13_1",
-       "screw_m3x30_334a_r13_2",
-       "screw_m3x30_334a_r13_3",
-       "screw_m3x30_334a_r13_4"
-      ],
       "rigParent": "root",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22014,18 +22500,24 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "turn_body_screw_rear_l",
+       "turn_body_screw_rear_r"
+      ],
       "instancing": {
-       "mesh": "std_screw_m3x20",
+       "mesh": "turn_body_screw_rear",
        "count": 2
       },
-      "nodes": [
-       "screw_m3x20_334a_r14_1",
-       "screw_m3x20_334a_r14_2"
-      ],
       "rigParent": "root",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22065,15 +22557,8 @@
       }
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "bulb_334a_r15_1",
-       "bulb_334a_r15_2"
-      ],
-      "rigParent": "root",
-      "params": "a_334a_turnsignal_lamp",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "21 W bulb: inside the lamp"
      }
     },
     {
@@ -22101,13 +22586,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "nut_334a_r16_1",
-       "nut_334a_r16_2"
+       "turn_nut_rear_l",
+       "turn_nut_rear_r"
       ],
+      "instancing": {
+       "mesh": "turn_nut_rear",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22135,12 +22630,19 @@
      "binding": {
       "modelled": "simplified",
       "nodes": [
-       "relay_334a"
+       "turn_signal_relay"
       ],
+      "side": "L",
       "rigParent": "root",
       "params": "a_334a_turnsignal_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     }
    ]
@@ -22176,11 +22678,19 @@
      },
      "binding": {
       "modelled": "full",
-      "parentNode": "tail_lamp",
+      "nodes": [
+       "tail_lamp"
+      ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22207,12 +22717,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "lens_339a"
+       "tail_lamp_lens"
       ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22239,13 +22755,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_339a_1",
-       "screw_339a_2"
+       "tail_lens_screw_a_1",
+       "tail_lens_screw_a_2"
       ],
+      "instancing": {
+       "mesh": "tail_lens_screw_a",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22272,13 +22798,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_339a_r4_1",
-       "screw_339a_r4_2"
+       "tail_lens_screw_b_1",
+       "tail_lens_screw_b_2"
       ],
+      "instancing": {
+       "mesh": "tail_lens_screw_b",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22303,14 +22839,8 @@
       "page": "FIG.339A"
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "gasket_339a"
-      ],
-      "rigParent": "root",
-      "params": "a_339a_rear_combination_lamp",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "tail-lens gasket: inside the joint"
      }
     },
     {
@@ -22335,14 +22865,8 @@
       "page": "FIG.339A"
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "gasket_339a_r6"
-      ],
-      "rigParent": "root",
-      "params": "a_339a_rear_combination_lamp",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "tail-lamp gasket: inside the joint"
      }
     },
     {
@@ -22368,12 +22892,11 @@
      },
      "binding": {
       "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "socket_cord_339a",
+      "reason": "tail-lamp socket & cord: generated at load time by the cables agent along the wiring_harness waypoints (node extras) (trunk end tail_lamp)",
+      "parentNode": "wiring_harness",
+      "nodes": [],
       "rigParent": "root",
-      "params": "a_339a_rear_combination_lamp",
-      "paintSlot": null,
-      "lod": "exterior"
+      "params": "a_339a_rear_combination_lamp"
      }
     },
     {
@@ -22413,14 +22936,8 @@
       }
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "bulb_339a"
-      ],
-      "rigParent": "root",
-      "params": "a_339a_rear_combination_lamp",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "5/21 W bulb: inside the tail lamp"
      }
     },
     {
@@ -22464,13 +22981,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_339a_1",
-       "cushion_339a_2"
+       "tail_lamp_cushion_1",
+       "tail_lamp_cushion_2"
       ],
+      "instancing": {
+       "mesh": "tail_lamp_cushion",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22508,18 +23035,24 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "tail_lamp_spacer_1",
+       "tail_lamp_spacer_2"
+      ],
       "instancing": {
-       "mesh": "std_collar_m6p5x12p5",
+       "mesh": "tail_lamp_spacer",
        "count": 2
       },
-      "nodes": [
-       "collar_m6p5x12p5_339a_1",
-       "collar_m6p5x12p5_339a_2"
-      ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22563,18 +23096,24 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "tail_lamp_washer_1",
+       "tail_lamp_washer_2"
+      ],
       "instancing": {
-       "mesh": "std_washer_6p5x20x1p6",
+       "mesh": "tail_lamp_washer",
        "count": 2
       },
-      "nodes": [
-       "washer_6p5x20x1p6_339a_1",
-       "washer_6p5x20x1p6_339a_2"
-      ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22601,12 +23140,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_339a_r12"
+       "tail_lamp_pad"
       ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "exterior",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22633,13 +23178,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_339a_r13_1",
-       "screw_339a_r13_2"
+       "tail_lamp_screw_1",
+       "tail_lamp_screw_2"
       ],
+      "instancing": {
+       "mesh": "tail_lamp_screw",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22665,11 +23220,19 @@
      },
      "binding": {
       "modelled": "full",
-      "parentNode": "license_lamp",
+      "nodes": [
+       "license_lamp"
+      ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22696,12 +23259,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "lens_cover"
+       "license_lamp_cover"
       ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22728,12 +23297,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "lens_339a_r16"
+       "license_lamp_lens"
       ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22764,14 +23339,8 @@
       "page": "FIG.339A"
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "gasket_339a_r17"
-      ],
-      "rigParent": "root",
-      "params": "a_339a_rear_combination_lamp",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "license-lens gasket: inside the joint"
      }
     },
     {
@@ -22804,12 +23373,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_339a_r18"
+       "license_lamp_cushion"
       ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22842,13 +23417,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "spacer_339a_1",
-       "spacer_339a_2"
+       "license_lamp_spacer_1",
+       "license_lamp_spacer_2"
       ],
+      "instancing": {
+       "mesh": "license_lamp_spacer",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22888,14 +23473,8 @@
       }
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "bulb_339a_r20"
-      ],
-      "rigParent": "root",
-      "params": "a_339a_rear_combination_lamp",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "5 W bulb: inside the license lamp"
      }
     },
     {
@@ -22936,18 +23515,24 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "license_lamp_nut_1",
+       "license_lamp_nut_2"
+      ],
       "instancing": {
-       "mesh": "std_nut_09140_04006",
+       "mesh": "license_lamp_nut",
        "count": 2
       },
-      "nodes": [
-       "nut_09140_04006_339a_1",
-       "nut_09140_04006_339a_2"
-      ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -22979,7 +23564,13 @@
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23025,20 +23616,26 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "license_bracket_washer_1",
+       "license_bracket_washer_2",
+       "license_bracket_washer_3",
+       "license_bracket_washer_4"
+      ],
       "instancing": {
-       "mesh": "std_washer_6p1x17x4p8",
+       "mesh": "license_bracket_washer",
        "count": 4
       },
-      "nodes": [
-       "washer_6p1x17x4p8_339a_1",
-       "washer_6p1x17x4p8_339a_2",
-       "washer_6p1x17x4p8_339a_3",
-       "washer_6p1x17x4p8_339a_4"
-      ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23082,13 +23679,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_339a_r24_1",
-       "cushion_339a_r24_2"
+       "license_bracket_cushion_1",
+       "license_bracket_cushion_2"
       ],
+      "instancing": {
+       "mesh": "license_bracket_cushion",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23116,13 +23723,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_339a_r25_1",
-       "screw_339a_r25_2"
+       "license_bracket_screw_1",
+       "license_bracket_screw_2"
       ],
+      "instancing": {
+       "mesh": "license_bracket_screw",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23149,12 +23766,18 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_339a_r26"
+       "license_bracket_pad"
       ],
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "exterior",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23182,13 +23805,23 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "nut_339a_1",
-       "nut_339a_2"
+       "license_bracket_nut_1",
+       "license_bracket_nut_2"
       ],
+      "instancing": {
+       "mesh": "license_bracket_nut",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_339a_rear_combination_lamp",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.18,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     }
    ]
@@ -23229,13 +23862,37 @@
       "page": "FIG.350A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "wiring_harness",
+      "modelled": "full",
+      "nodes": [
+       "harness_trunk",
+       "harness_switch_l",
+       "harness_switch_r",
+       "harness_meter_ignition",
+       "harness_speedometer",
+       "harness_turn_front_l",
+       "harness_turn_front_r",
+       "harness_horn",
+       "harness_ignition_coil",
+       "harness_generator",
+       "harness_side_stand_switch",
+       "harness_rear_brake_switch",
+       "harness_regulator",
+       "harness_cdi_relays",
+       "harness_turn_rear_l",
+       "harness_turn_rear_r",
+       "harness_license_lamp"
+      ],
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "HARNESS,WIRING = trunk + branch bundles (one node per bundle); the battery + / - and starter-motor wires are their own rows (310A-2 / 4, 312A-7)"
      }
     },
     {
@@ -23262,14 +23919,12 @@
       "page": "FIG.350A"
      },
      "binding": {
-      "modelled": "simplified",
-      "nodes": [
-       "diode"
-      ],
+      "modelled": "runtime",
+      "reason": "DIODE: in-line in the runtime harness (relay / fuse-box branch)",
+      "parentNode": "wiring_harness",
+      "nodes": [],
       "rigParent": "root",
-      "params": "a_350a_wiring_harness",
-      "paintSlot": null,
-      "lod": "exterior"
+      "params": "a_350a_wiring_harness"
      }
     },
     {
@@ -23296,14 +23951,8 @@
       "page": "FIG.350A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "wiring_harness_cover"
-      ],
-      "rigParent": "root",
-      "params": "a_350a_wiring_harness",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "COVER,WIRING HARNESS: position along the runtime harness not resolved from the sources"
      }
     },
     {
@@ -23340,17 +23989,19 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_clip_09404_08422",
-       "count": 1
-      },
       "nodes": [
-       "clip_09404_08422_350a"
+       "harness_tie_l80"
       ],
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23392,18 +24043,24 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "harness_tie_l45_1",
+       "harness_tie_l45_2"
+      ],
       "instancing": {
-       "mesh": "std_clip_09404_06429",
+       "mesh": "harness_tie_l45",
        "count": 2
       },
-      "nodes": [
-       "clip_09404_06429_350a_1",
-       "clip_09404_06429_350a_2"
-      ],
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23445,21 +24102,21 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_clip_09407_03401",
-       "count": 5
-      },
       "nodes": [
-       "clip_09407_03401_350a_1",
-       "clip_09407_03401_350a_2",
-       "clip_09407_03401_350a_3",
-       "clip_09407_03401_350a_4",
-       "clip_09407_03401_350a_5"
+       "harness_tie_l33_d8",
+       "harness_tie_l33_d10"
       ],
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -23501,19 +24158,25 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "harness_tie_l95_1",
+       "harness_tie_l95_2",
+       "harness_tie_l95_3"
+      ],
       "instancing": {
-       "mesh": "std_clip_09407_11401",
+       "mesh": "harness_tie_l95",
        "count": 3
       },
-      "nodes": [
-       "clip_09407_11401_350a_1",
-       "clip_09407_11401_350a_2",
-       "clip_09407_11401_350a_3"
-      ],
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23555,20 +24218,26 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "harness_tie_l125_1",
+       "harness_tie_l125_2",
+       "harness_tie_l125_3",
+       "harness_tie_l125_4"
+      ],
       "instancing": {
-       "mesh": "std_clip_09407_14403",
+       "mesh": "harness_tie_l125",
        "count": 4
       },
-      "nodes": [
-       "clip_09407_14403_350a_1",
-       "clip_09407_14403_350a_2",
-       "clip_09407_14403_350a_3",
-       "clip_09407_14403_350a_4"
-      ],
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23610,21 +24279,27 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "harness_tie_l165_1",
+       "harness_tie_l165_2",
+       "harness_tie_l165_3",
+       "harness_tie_l165_4",
+       "harness_tie_l165_5"
+      ],
       "instancing": {
-       "mesh": "std_clip_09407_18402",
+       "mesh": "harness_tie_l165",
        "count": 5
       },
-      "nodes": [
-       "clip_09407_18402_350a_1",
-       "clip_09407_18402_350a_2",
-       "clip_09407_18402_350a_3",
-       "clip_09407_18402_350a_4",
-       "clip_09407_18402_350a_5"
-      ],
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23666,17 +24341,19 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_clip_09407_25401",
-       "count": 1
-      },
       "nodes": [
-       "clip_09407_25401_350a"
+       "harness_tie_l235"
       ],
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23718,17 +24395,19 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_clip_09407_11402",
-       "count": 1
-      },
       "nodes": [
-       "clip_09407_11402_350a"
+       "harness_tie_l90"
       ],
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23770,18 +24449,21 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_clip_09407_12402",
-       "count": 2
-      },
       "nodes": [
-       "clip_09407_12402_350a_1",
-       "clip_09407_12402_350a_2"
+       "harness_tie_l120_d8",
+       "harness_tie_l120_d16"
       ],
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -23823,17 +24505,19 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_clip_09407_10404",
-       "count": 1
-      },
       "nodes": [
-       "clip_09407_10404_350a"
+       "harness_tie_l100"
       ],
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23860,11 +24544,20 @@
      },
      "binding": {
       "modelled": "full",
-      "parentNode": "lock",
-      "rigParent": "root",
+      "nodes": [
+       "ignition_switch"
+      ],
+      "side": "R",
+      "rigParent": "steer",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23894,10 +24587,17 @@
       "nodes": [
        "steering_lock"
       ],
+      "side": "L",
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.02,
+       -0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23940,18 +24640,25 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
+      "nodes": [
+       "ignition_switch_bolt_1",
+       "ignition_switch_bolt_2"
+      ],
       "instancing": {
-       "mesh": "std_bolt_hex_m8x20",
+       "mesh": "ignition_switch_bolt",
        "count": 2
       },
-      "nodes": [
-       "bolt_hex_m8x20_350a_1",
-       "bolt_hex_m8x20_350a_2"
-      ],
-      "rigParent": "root",
+      "side": "R",
+      "rigParent": "steer",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.06,
+       0.18,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -23982,12 +24689,21 @@
       "page": "FIG.350A"
      },
      "binding": {
-      "modelled": "hidden",
-      "parentNode": "fuse_box",
+      "modelled": "simplified",
+      "nodes": [
+       "fuse_box"
+      ],
+      "side": "R",
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "internal"
+      "lod": "exterior",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -24027,15 +24743,8 @@
       }
      },
      "binding": {
-      "modelled": "hidden",
-      "nodes": [
-       "fuse_350a_1",
-       "fuse_350a_2"
-      ],
-      "rigParent": "root",
-      "params": "a_350a_wiring_harness",
-      "paintSlot": null,
-      "lod": "internal"
+      "modelled": "not-modelled",
+      "reason": "10 A fuses: inside the fuse box"
      }
     },
     {
@@ -24068,12 +24777,19 @@
      "binding": {
       "modelled": "simplified",
       "nodes": [
-       "stop_lamp_switch"
+       "rear_brake_light_switch"
       ],
+      "side": "R",
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.02,
+       0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -24114,12 +24830,19 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "spring_350a"
+       "rear_brake_light_switch_spring"
       ],
+      "side": "R",
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.02,
+       0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -24154,10 +24877,17 @@
       "nodes": [
        "side_stand_switch"
       ],
+      "side": "L",
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.02,
+       -0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -24185,13 +24915,24 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "screw_350a_1",
-       "screw_350a_2"
+       "side_stand_switch_screw_1",
+       "side_stand_switch_screw_2"
       ],
+      "instancing": {
+       "mesh": "side_stand_switch_screw",
+       "count": 2
+      },
+      "side": "L",
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.02,
+       -0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -24224,12 +24965,19 @@
      "binding": {
       "modelled": "simplified",
       "nodes": [
-       "relay_350a"
+       "starter_interlock_relay"
       ],
+      "side": "R",
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.06,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -24264,10 +25012,17 @@
       "nodes": [
        "horn"
       ],
+      "side": "L",
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.02,
+       -0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -24297,12 +25052,19 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "bolt_350a"
+       "horn_bolt_1"
       ],
+      "side": "L",
       "rigParent": "root",
       "params": "a_350a_wiring_harness",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.02,
+       -0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -24334,14 +25096,8 @@
       "page": "FIG.350A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "blank_key"
-      ],
-      "rigParent": "root",
-      "params": "a_350a_wiring_harness",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "KEY,BLANK: optional spare key blank (not fitted)"
      }
     }
    ]
@@ -27664,7 +28420,7 @@
       "page": "FIG.416A"
      },
      "binding": {
-      "modelled": "full",
+      "modelled": "simplified",
       "nodes": [
        "rear_grip_r"
       ],
@@ -27672,7 +28428,13 @@
       "rigParent": "root",
       "params": "a_416a_rear_grip",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.1,
+       0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -27698,7 +28460,7 @@
       "page": "FIG.416A"
      },
      "binding": {
-      "modelled": "full",
+      "modelled": "simplified",
       "nodes": [
        "rear_grip_l"
       ],
@@ -27706,7 +28468,13 @@
       "rigParent": "root",
       "params": "a_416a_rear_grip",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.1,
+       -0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -27737,10 +28505,20 @@
        "bolt_416a_1",
        "bolt_416a_2"
       ],
+      "instancing": {
+       "mesh": "bolt_416a",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_416a_rear_grip",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.1,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -27771,10 +28549,20 @@
        "bolt_416a_r4_1",
        "bolt_416a_r4_2"
       ],
+      "instancing": {
+       "mesh": "bolt_416a_r4",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_416a_rear_grip",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.1,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -27805,14 +28593,8 @@
       "page": "FIG.416A"
      },
      "binding": {
-      "modelled": "full",
-      "nodes": [
-       "helmet_lock"
-      ],
-      "rigParent": "root",
-      "params": "a_416a_rear_grip",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "LOCK SET,HELMET 95700-41821: its position is not in any source (416A drawing shows the lock alone; not visible on the CGI / BP views) - not modelled"
      }
     },
     {
@@ -27854,18 +28636,8 @@
      },
      "group": "hardware",
      "binding": {
-      "modelled": "full",
-      "instancing": {
-       "mesh": "std_screw_m6x14",
-       "count": 1
-      },
-      "nodes": [
-       "screw_m6x14_416a"
-      ],
-      "rigParent": "root",
-      "params": "a_416a_rear_grip",
-      "paintSlot": null,
-      "lod": "detail"
+      "modelled": "not-modelled",
+      "reason": "SCREW (6X14) of the helmet lock (ref 5, not modelled)"
      }
     }
    ]
@@ -27911,7 +28683,13 @@
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": "paint_body",
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.3,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -27940,15 +28718,9 @@
       "page": "FIG.420A"
      },
      "binding": {
-      "modelled": "full",
-      "rigParent": "root",
-      "params": "a_420a_fuel_tank",
-      "paintSlot": "paint_body",
-      "lod": "exterior",
-      "nodes": [
-       "fuel_tank_420a"
-      ],
-      "qtyNote": "alternative (colour) of a_420a_fuel_tank__r1_1 in group a_420a_fuel_tank__r1: shares its node(s); split if geometry differs"
+      "modelled": "alias",
+      "reason": "colour alternative (-30H white) of TANK ASSY 49100-32E60: same node, glTF material variant per scheme",
+      "aliasOf": "a_420a_fuel_tank__r1_1"
      }
     },
     {
@@ -27978,14 +28750,19 @@
      },
      "binding": {
       "modelled": "texture",
-      "reason": "decal / label / mark: UV decal atlas, not geometry",
       "nodes": [
        "fuel_tank_tape_420a"
       ],
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.3,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28014,16 +28791,9 @@
       "page": "FIG.420A"
      },
      "binding": {
-      "modelled": "texture",
-      "reason": "decal / label / mark: UV decal atlas, not geometry",
-      "rigParent": "root",
-      "params": "a_420a_fuel_tank",
-      "paintSlot": null,
-      "lod": "exterior",
-      "nodes": [
-       "fuel_tank_tape_420a"
-      ],
-      "qtyNote": "alternative (colour) of a_420a_fuel_tank__r2_1 in group a_420a_fuel_tank__r2: shares its node(s); split if geometry differs"
+      "modelled": "alias",
+      "reason": "colour alternative (-B7T) of TAPE SET,FUEL TANK: same decal region node, variant",
+      "aliasOf": "a_420a_fuel_tank__r2_1"
      }
     },
     {
@@ -28056,7 +28826,13 @@
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.42,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28093,8 +28869,14 @@
       ],
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
-      "paintSlot": "paint_body",
-      "lod": "exterior"
+      "paintSlot": null,
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.24,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28133,13 +28915,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_420a_1",
-       "cushion_420a_2"
+       "cushion_420a_r",
+       "cushion_420a_l"
       ],
+      "side": "LR",
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.0,
+       0.04
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -28178,13 +28968,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_420a_r6_1",
-       "cushion_420a_r6_2"
+       "cushion_420a_r6_r",
+       "cushion_420a_r6_l"
       ],
+      "side": "LR",
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.16,
+       0.0,
+       0.04
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -28221,8 +29019,14 @@
       ],
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
-      "paintSlot": "paint_body",
-      "lod": "exterior"
+      "paintSlot": "plastic_trim",
+      "lod": "exterior",
+      "explode": [
+       0.2,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28264,20 +29068,26 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_bolt_hex_m6x12",
-       "count": 4
-      },
       "nodes": [
        "bolt_hex_m6x12_420a_1",
        "bolt_hex_m6x12_420a_2",
        "bolt_hex_m6x12_420a_3",
        "bolt_hex_m6x12_420a_4"
       ],
+      "instancing": {
+       "mesh": "bolt_hex_m6x12_420a",
+       "count": 4
+      },
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.24,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28312,7 +29122,13 @@
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.12,
+       0.0,
+       0.06
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28347,7 +29163,13 @@
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.12,
+       0.0,
+       -0.06
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28380,10 +29202,20 @@
        "bolt_420a_3",
        "bolt_420a_4"
       ],
+      "instancing": {
+       "mesh": "bolt_420a",
+       "count": 4
+      },
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.08,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28416,13 +29248,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "fuel_tank_front_cushion_1",
-       "fuel_tank_front_cushion_2"
+       "fuel_tank_front_cushion_r",
+       "fuel_tank_front_cushion_l"
       ],
+      "side": "LR",
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.1,
+       0.12
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -28460,7 +29300,13 @@
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.14,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28502,17 +29348,19 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_clip_09407_25402",
-       "count": 1
-      },
       "nodes": [
-       "clip_09407_25402_420a"
+       "carb_hose_tie_l248"
       ],
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28554,18 +29402,24 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_bolt_hex_m6x30",
-       "count": 2
-      },
       "nodes": [
        "bolt_hex_m6x30_420a_1",
        "bolt_hex_m6x30_420a_2"
       ],
+      "instancing": {
+       "mesh": "bolt_hex_m6x30_420a",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.44,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28609,13 +29463,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_420a_r16_1",
-       "cushion_420a_r16_2"
+       "cushion_420a_r16_r",
+       "cushion_420a_r16_l"
       ],
+      "side": "LR",
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.36,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -28659,18 +29521,24 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_collar_m6p5x18",
-       "count": 2
-      },
       "nodes": [
        "collar_m6p5x18_420a_1",
        "collar_m6p5x18_420a_2"
       ],
+      "instancing": {
+       "mesh": "collar_m6p5x18_420a",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.12,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28709,13 +29577,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_420a_r18_1",
-       "cushion_420a_r18_2"
+       "cushion_420a_r18_r",
+       "cushion_420a_r18_l"
       ],
+      "side": "LR",
       "rigParent": "root",
       "params": "a_420a_fuel_tank",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.08,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     }
    ]
@@ -28937,13 +29813,20 @@
       }
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "generated at load time (spokes, chain, cables, hoses, wiring)",
-      "parentNode": "hose_421a",
+      "modelled": "full",
+      "nodes": [
+       "fuel_hose"
+      ],
       "rigParent": "root",
       "params": "a_421a_fuel_cock",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -28984,8 +29867,25 @@
      },
      "group": "hardware",
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "hose clips on the runtime fuel hose (ref 5)"
+      "modelled": "full",
+      "nodes": [
+       "fuel_hose_clip_1",
+       "fuel_hose_clip_2"
+      ],
+      "instancing": {
+       "mesh": "fuel_hose_clip",
+       "count": 2
+      },
+      "rigParent": "root",
+      "params": "a_421a_fuel_cock",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29024,8 +29924,20 @@
       }
      },
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "SPRING: hose-clip spring on the runtime fuel hose"
+      "modelled": "simplified",
+      "nodes": [
+       "fuel_hose_spring"
+      ],
+      "rigParent": "root",
+      "params": "a_421a_fuel_cock",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     }
    ]
@@ -29076,8 +29988,14 @@
       "side": "R",
       "rigParent": "root",
       "params": "a_445a_frame_cover",
-      "paintSlot": null,
-      "lod": "exterior"
+      "paintSlot": "paint_body",
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.22
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29111,16 +30029,9 @@
       "page": "FIG.445A"
      },
      "binding": {
-      "modelled": "full",
-      "side": "R",
-      "rigParent": "root",
-      "params": "a_445a_frame_cover",
-      "paintSlot": null,
-      "lod": "exterior",
-      "nodes": [
-       "frame_cover_r_445a"
-      ],
-      "qtyNote": "alternative (colour) of a_445a_frame_cover__r1_1 in group a_445a_frame_cover__r1: shares its node(s); split if geometry differs"
+      "modelled": "alias",
+      "reason": "colour alternative (-30H) of COVER,FRAME RH: same node, material variant",
+      "aliasOf": "a_445a_frame_cover__r1_1"
      }
     },
     {
@@ -29159,7 +30070,13 @@
       "rigParent": "root",
       "params": "a_445a_frame_cover",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29198,7 +30115,13 @@
       "rigParent": "root",
       "params": "a_445a_frame_cover",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.16
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29239,8 +30162,14 @@
       "side": "L",
       "rigParent": "root",
       "params": "a_445a_frame_cover",
-      "paintSlot": null,
-      "lod": "exterior"
+      "paintSlot": "paint_body",
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       -0.22
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29274,16 +30203,9 @@
       "page": "FIG.445A"
      },
      "binding": {
-      "modelled": "full",
-      "side": "L",
-      "rigParent": "root",
-      "params": "a_445a_frame_cover",
-      "paintSlot": null,
-      "lod": "exterior",
-      "nodes": [
-       "frame_cover_l_445a"
-      ],
-      "qtyNote": "alternative (colour) of a_445a_frame_cover__r4_1 in group a_445a_frame_cover__r4: shares its node(s); split if geometry differs"
+      "modelled": "alias",
+      "reason": "colour alternative (-30H) of COVER,FRAME LH: same node, material variant",
+      "aliasOf": "a_445a_frame_cover__r4_1"
      }
     },
     {
@@ -29314,15 +30236,19 @@
      },
      "binding": {
       "modelled": "texture",
-      "reason": "decal / label / mark: UV decal atlas, not geometry",
       "nodes": [
-       "emblem_445a_1",
-       "emblem_445a_2"
+       "emblem_445a"
       ],
       "rigParent": "root",
       "params": "a_445a_frame_cover",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29352,17 +30278,9 @@
       "page": "FIG.445A"
      },
      "binding": {
-      "modelled": "texture",
-      "reason": "decal / label / mark: UV decal atlas, not geometry",
-      "rigParent": "root",
-      "params": "a_445a_frame_cover",
-      "paintSlot": null,
-      "lod": "exterior",
-      "nodes": [
-       "emblem_445a_1",
-       "emblem_445a_2"
-      ],
-      "qtyNote": "alternative (colour) of a_445a_frame_cover__r5_1 in group a_445a_frame_cover__r5: shares its node(s); split if geometry differs"
+      "modelled": "alias",
+      "reason": "colour alternative (-8YM) of EMBLEM \"650\": same decal region nodes, variant",
+      "aliasOf": "a_445a_frame_cover__r5_1"
      }
     },
     {
@@ -29393,15 +30311,8 @@
       "page": "FIG.445A"
      },
      "binding": {
-      "modelled": "texture",
-      "reason": "decal / label / mark: UV decal atlas, not geometry",
-      "nodes": [
-       "tape_lower"
-      ],
-      "rigParent": "root",
-      "params": "a_445a_frame_cover",
-      "paintSlot": null,
-      "lod": "exterior"
+      "modelled": "not-modelled",
+      "reason": "TAPE LOWER 68146-32E00: protective tape, position / outline not resolved from the 445A drawing"
      }
     },
     {
@@ -29436,10 +30347,20 @@
        "screw_445a_1",
        "screw_445a_2"
       ],
+      "instancing": {
+       "mesh": "screw_445a",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_445a_frame_cover",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29480,18 +30401,24 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_washer_09169_06028",
-       "count": 2
-      },
       "nodes": [
        "washer_09169_06028_445a_1",
        "washer_09169_06028_445a_2"
       ],
+      "instancing": {
+       "mesh": "washer_09169_06028_445a",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_445a_frame_cover",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29524,13 +30451,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "cushion_445a_1",
-       "cushion_445a_2"
+       "cushion_445a_r",
+       "cushion_445a_l"
       ],
+      "side": "LR",
       "rigParent": "root",
       "params": "a_445a_frame_cover",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.1
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     }
    ]
@@ -29578,8 +30513,14 @@
       ],
       "rigParent": "steer",
       "params": "a_451a_headlamp_housing",
-      "paintSlot": null,
-      "lod": "exterior"
+      "paintSlot": "paint_body",
+      "lod": "exterior",
+      "explode": [
+       0.18,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29611,15 +30552,9 @@
       "page": "FIG.451A"
      },
      "binding": {
-      "modelled": "full",
-      "rigParent": "steer",
-      "params": "a_451a_headlamp_housing",
-      "paintSlot": null,
-      "lod": "exterior",
-      "nodes": [
-       "headlamp_cover_451a"
-      ],
-      "qtyNote": "alternative (colour) of a_451a_headlamp_housing__r1_1 in group a_451a_headlamp_housing__r1: shares its node(s); split if geometry differs"
+      "modelled": "alias",
+      "reason": "colour alternative (-30H) of COVER,HEADLAMP: same node, material variant",
+      "aliasOf": "a_451a_headlamp_housing__r1_1"
      }
     },
     {
@@ -29648,14 +30583,20 @@
       "page": "FIG.451A"
      },
      "binding": {
-      "modelled": "full",
+      "modelled": "texture",
       "nodes": [
        "headlamp_cover_tape_451a"
       ],
       "rigParent": "steer",
       "params": "a_451a_headlamp_housing",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.18,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29684,15 +30625,9 @@
       "page": "FIG.451A"
      },
      "binding": {
-      "modelled": "full",
-      "rigParent": "steer",
-      "params": "a_451a_headlamp_housing",
-      "paintSlot": null,
-      "lod": "exterior",
-      "nodes": [
-       "headlamp_cover_tape_451a"
-      ],
-      "qtyNote": "alternative (colour) of a_451a_headlamp_housing__r2_1 in group a_451a_headlamp_housing__r2: shares its node(s); split if geometry differs"
+      "modelled": "alias",
+      "reason": "colour alternative (-B7U) of TAPE,HEADLAMP COVER: same decal node, variant",
+      "aliasOf": "a_451a_headlamp_housing__r2_1"
      }
     },
     {
@@ -29728,10 +30663,20 @@
        "screw_451a_2",
        "screw_451a_3"
       ],
+      "instancing": {
+       "mesh": "screw_451a",
+       "count": 3
+      },
       "rigParent": "steer",
       "params": "a_451a_headlamp_housing",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.24,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29767,19 +30712,25 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_washer_09169_06032",
-       "count": 3
-      },
       "nodes": [
        "washer_09169_06032_451a_1",
        "washer_09169_06032_451a_2",
        "washer_09169_06032_451a_3"
       ],
+      "instancing": {
+       "mesh": "washer_09169_06032_451a",
+       "count": 3
+      },
       "rigParent": "steer",
       "params": "a_451a_headlamp_housing",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.21,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29817,7 +30768,13 @@
       "rigParent": "steer",
       "params": "a_451a_headlamp_housing",
       "paintSlot": "paint_body",
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       -0.1,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29846,15 +30803,9 @@
       "page": "FIG.451A"
      },
      "binding": {
-      "modelled": "full",
-      "rigParent": "steer",
-      "params": "a_451a_headlamp_housing",
-      "paintSlot": "paint_body",
-      "lod": "exterior",
-      "nodes": [
-       "front_fender_451a"
-      ],
-      "qtyNote": "alternative (colour) of a_451a_headlamp_housing__r5_1 in group a_451a_headlamp_housing__r5: shares its node(s); split if geometry differs"
+      "modelled": "alias",
+      "reason": "colour alternative (-30H) of FENDER,FRONT: same node, material variant",
+      "aliasOf": "a_451a_headlamp_housing__r5_1"
      }
     },
     {
@@ -29897,20 +30848,26 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_bolt_hex_m6x16",
-       "count": 4
-      },
       "nodes": [
        "bolt_hex_m6x16_451a_1",
        "bolt_hex_m6x16_451a_2",
        "bolt_hex_m6x16_451a_3",
        "bolt_hex_m6x16_451a_4"
       ],
+      "instancing": {
+       "mesh": "bolt_hex_m6x16_451a",
+       "count": 4
+      },
       "rigParent": "steer",
       "params": "a_451a_headlamp_housing",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       -0.16,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -29954,20 +30911,26 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_washer_6p1x17x4p8",
-       "count": 4
-      },
       "nodes": [
        "washer_6p1x17x4p8_451a_1",
        "washer_6p1x17x4p8_451a_2",
        "washer_6p1x17x4p8_451a_3",
        "washer_6p1x17x4p8_451a_4"
       ],
+      "instancing": {
+       "mesh": "washer_6p1x17x4p8_451a",
+       "count": 4
+      },
       "rigParent": "steer",
       "params": "a_451a_headlamp_housing",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       -0.04,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     }
    ]
@@ -30376,9 +31339,20 @@
       "page": "FIG.462A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "JS cable between clutch_cable_adjuster and the engine clutch arm",
-      "rigParent": "root"
+      "modelled": "full",
+      "nodes": [
+       "clutch_cable"
+      ],
+      "rigParent": "root",
+      "params": "a_462a_handlebar",
+      "paintSlot": null,
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -30404,8 +31378,20 @@
       "page": "FIG.462A"
      },
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "deferred to MODELING-PLAN step 14 (cables/harness routing): clutch-cable boot sits on the cable end"
+      "modelled": "full",
+      "nodes": [
+       "clutch_cable_boot"
+      ],
+      "rigParent": "root",
+      "params": "a_462a_handlebar",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -30435,9 +31421,22 @@
       "page": "FIG.462A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "frame-side cable stopper, placed with the runtime cable (step 14)",
-      "rigParent": "root"
+      "modelled": "full",
+      "nodes": [
+       "clutch_cable_stopper"
+      ],
+      "side": "R",
+      "rigParent": "engine",
+      "params": "a_462a_handlebar",
+      "paintSlot": null,
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.1
+      ],
+      "explodeDelay": 0.0,
+      "rigNode": "rig_engine"
      }
     },
     {
@@ -30471,8 +31470,20 @@
      },
      "group": "hardware",
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "deferred to step 14: cable clamp (09403-09328) position follows the cable routing"
+      "modelled": "full",
+      "nodes": [
+       "handlebar_cable_clamp"
+      ],
+      "rigParent": "steer",
+      "params": "a_462a_handlebar",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -30502,9 +31513,22 @@
       "page": "FIG.462A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "JS cables between throttle_case and the carburettor",
-      "rigParent": "root"
+      "modelled": "full",
+      "nodes": [
+       "throttle_cable_pull",
+       "throttle_cable_return"
+      ],
+      "rigParent": "root",
+      "params": "a_462a_handlebar",
+      "paintSlot": null,
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "THROTTLE CABLE ASSY = pull + return cables: 2 nodes for 1 assy"
      }
     },
     {
@@ -30534,9 +31558,20 @@
       "page": "FIG.462A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "JS cable between handle_switch_l (choke) and the carburettor",
-      "rigParent": "root"
+      "modelled": "full",
+      "nodes": [
+       "starter_cable"
+      ],
+      "rigParent": "root",
+      "params": "a_462a_handlebar",
+      "paintSlot": null,
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -30575,8 +31610,20 @@
      },
      "group": "hardware",
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "deferred to step 14: cable clip (09408-00066) position follows the cable routing"
+      "modelled": "full",
+      "nodes": [
+       "handlebar_cable_clip"
+      ],
+      "rigParent": "steer",
+      "params": "a_462a_handlebar",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -30617,8 +31664,20 @@
      },
      "group": "hardware",
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "deferred to step 14: cable tie CLAMP (L:235) position follows the cable routing"
+      "modelled": "full",
+      "nodes": [
+       "handlebar_cable_tie"
+      ],
+      "rigParent": "steer",
+      "params": "a_462a_handlebar",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -30644,8 +31703,22 @@
       "page": "FIG.462A"
      },
      "binding": {
-      "modelled": "not-modelled",
-      "reason": "deferred to step 14: bolt (01550-0612A) of the cable stopper bracket (frame side, routing package)"
+      "modelled": "full",
+      "nodes": [
+       "clutch_cable_stopper_bolt_1"
+      ],
+      "side": "R",
+      "rigParent": "engine",
+      "params": "a_462a_handlebar",
+      "paintSlot": null,
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.16
+      ],
+      "explodeDelay": 0.0,
+      "rigNode": "rig_engine"
      }
     }
    ]
@@ -32202,8 +33275,14 @@
       ],
       "rigParent": "root",
       "params": "a_474a_rear_fender",
-      "paintSlot": "paint_body",
-      "lod": "exterior"
+      "paintSlot": "plastic_trim",
+      "lod": "exterior",
+      "explode": [
+       -0.1,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32239,7 +33318,13 @@
       "rigParent": "root",
       "params": "a_474a_rear_fender",
       "paintSlot": "paint_body",
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.24,
+       0.16,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32268,15 +33353,9 @@
       "page": "FIG.474A"
      },
      "binding": {
-      "modelled": "full",
-      "rigParent": "root",
-      "params": "a_474a_rear_fender",
-      "paintSlot": "paint_body",
-      "lod": "exterior",
-      "nodes": [
-       "rear_fender_body_474a"
-      ],
-      "qtyNote": "alternative (colour) of a_474a_rear_fender__r2_1 in group a_474a_rear_fender__r2: shares its node(s); split if geometry differs"
+      "modelled": "alias",
+      "reason": "colour alternative (-30H) of BODY,REAR FENDER REAR: same node, material variant",
+      "aliasOf": "a_474a_rear_fender__r2_1"
      }
     },
     {
@@ -32309,13 +33388,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "frame_cover_plate_1",
-       "frame_cover_plate_2"
+       "frame_cover_plate_r",
+       "frame_cover_plate_l"
       ],
+      "side": "LR",
       "rigParent": "root",
       "params": "a_474a_rear_fender",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.0,
+       0.12
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -32352,8 +33439,14 @@
       ],
       "rigParent": "root",
       "params": "a_474a_rear_fender",
-      "paintSlot": "paint_body",
-      "lod": "exterior"
+      "paintSlot": "plastic_trim",
+      "lod": "exterior",
+      "explode": [
+       -0.34,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32390,8 +33483,14 @@
       ],
       "rigParent": "root",
       "params": "a_474a_rear_fender",
-      "paintSlot": "paint_body",
-      "lod": "exterior"
+      "paintSlot": "plastic_trim",
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       -0.1,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32434,20 +33533,26 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_bolt_hex_m6x16",
-       "count": 4
-      },
       "nodes": [
        "bolt_hex_m6x16_474a_1",
        "bolt_hex_m6x16_474a_2",
        "bolt_hex_m6x16_474a_3",
        "bolt_hex_m6x16_474a_4"
       ],
+      "instancing": {
+       "mesh": "bolt_hex_m6x16_474a",
+       "count": 4
+      },
       "rigParent": "root",
       "params": "a_474a_rear_fender",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       -0.24,
+       0.24,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32491,20 +33596,26 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_washer_6p1x17x4p8",
-       "count": 4
-      },
       "nodes": [
        "washer_6p1x17x4p8_474a_1",
        "washer_6p1x17x4p8_474a_2",
        "washer_6p1x17x4p8_474a_3",
        "washer_6p1x17x4p8_474a_4"
       ],
+      "instancing": {
+       "mesh": "washer_6p1x17x4p8_474a",
+       "count": 4
+      },
       "rigParent": "root",
       "params": "a_474a_rear_fender",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       -0.24,
+       0.08,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32545,17 +33656,19 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_washer_09169_06053",
-       "count": 1
-      },
       "nodes": [
-       "washer_09169_06053_474a"
+       "washer_09169_06053_474a_1"
       ],
       "rigParent": "root",
       "params": "a_474a_rear_fender",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.04,
+       -0.1,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32593,17 +33706,19 @@
      "group": "hardware",
      "binding": {
       "modelled": "full",
-      "instancing": {
-       "mesh": "std_screw_m6x16",
-       "count": 1
-      },
       "nodes": [
-       "screw_m6x16_474a"
+       "screw_m6x16_474a_1"
       ],
       "rigParent": "root",
       "params": "a_474a_rear_fender",
       "paintSlot": null,
-      "lod": "detail"
+      "lod": "detail",
+      "explode": [
+       0.06,
+       -0.1,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32642,10 +33757,20 @@
        "bolt_474a_5",
        "bolt_474a_6"
       ],
+      "instancing": {
+       "mesh": "bolt_474a",
+       "count": 6
+      },
       "rigParent": "root",
       "params": "a_474a_rear_fender",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.2,
+       0.2,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32686,10 +33811,20 @@
        "cushion_474a_1",
        "cushion_474a_2"
       ],
+      "instancing": {
+       "mesh": "cushion_474a",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_474a_rear_fender",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       -0.3,
+       0.06,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32719,14 +33854,20 @@
      },
      "binding": {
       "modelled": "texture",
-      "reason": "decal / label / mark: UV decal atlas, not geometry",
       "nodes": [
-       "suzuki_silver_black_emblem"
+       "suzuki_emblem_474a"
       ],
+      "side": "R",
       "rigParent": "root",
       "params": "a_474a_rear_fender",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       -0.24,
+       0.16,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32755,16 +33896,9 @@
       "page": "FIG.474A"
      },
      "binding": {
-      "modelled": "texture",
-      "reason": "decal / label / mark: UV decal atlas, not geometry",
-      "rigParent": "root",
-      "params": "a_474a_rear_fender",
-      "paintSlot": null,
-      "lod": "exterior",
-      "nodes": [
-       "suzuki_silver_black_emblem"
-      ],
-      "qtyNote": "alternative (colour) of a_474a_rear_fender__r12_1 in group a_474a_rear_fender__r12: shares its node(s); split if geometry differs"
+      "modelled": "alias",
+      "reason": "colour alternative (-8YM) of EMBLEM \"SUZUKI\": same decal region node, variant",
+      "aliasOf": "a_474a_rear_fender__r12_1"
      }
     }
    ]
@@ -32905,11 +34039,21 @@
      },
      "binding": {
       "modelled": "full",
-      "parentNode": "seat",
+      "nodes": [
+       "seat",
+       "seat_base"
+      ],
       "rigParent": "root",
       "params": "a_505a_seat",
       "paintSlot": "seat",
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.4,
+       0.0
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -32949,10 +34093,20 @@
        "seat_cushion_5",
        "seat_cushion_6"
       ],
+      "instancing": {
+       "mesh": "seat_cushion",
+       "count": 6
+      },
       "rigParent": "root",
       "params": "a_505a_seat",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.22,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -32985,13 +34139,21 @@
      "binding": {
       "modelled": "full",
       "nodes": [
-       "bracket_505a_1",
-       "bracket_505a_2"
+       "bracket_505a_r",
+       "bracket_505a_l"
       ],
+      "side": "LR",
       "rigParent": "root",
       "params": "a_505a_seat",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.3,
+       0.06
+      ],
+      "explodeDelay": 0.0,
+      "qtyNote": "one catalogue unit modelled as several nodes"
      }
     },
     {
@@ -33028,10 +34190,20 @@
        "nut_505a_3",
        "nut_505a_4"
       ],
+      "instancing": {
+       "mesh": "nut_505a",
+       "count": 4
+      },
       "rigParent": "root",
       "params": "a_505a_seat",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.3,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -33062,10 +34234,20 @@
        "bolt_505a_1",
        "bolt_505a_2"
       ],
+      "instancing": {
+       "mesh": "bolt_505a",
+       "count": 2
+      },
       "rigParent": "root",
       "params": "a_505a_seat",
       "paintSlot": null,
-      "lod": "exterior"
+      "lod": "detail",
+      "explode": [
+       0.0,
+       0.3,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     }
    ]
@@ -38397,9 +39579,20 @@
       "page": "FIG.537A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "JS hose between brake_union_front_1 and brake_union_front_2",
-      "rigParent": "steer"
+      "modelled": "full",
+      "nodes": [
+       "front_brake_hose"
+      ],
+      "rigParent": "root",
+      "params": "a_537a_front_master_cylinder",
+      "paintSlot": null,
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -43455,9 +44648,20 @@
       "page": "FIG.558A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "JS hose between reservoir_hose_clip_rear_1 and reservoir_hose_clip_rear_2",
-      "rigParent": "root"
+      "modelled": "full",
+      "nodes": [
+       "reservoir_hose_rear"
+      ],
+      "rigParent": "root",
+      "params": "a_558a_rear_master_cylinder",
+      "paintSlot": null,
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -43540,9 +44744,20 @@
       "page": "FIG.558A"
      },
      "binding": {
-      "modelled": "runtime",
-      "reason": "JS hose between brake_union_rear_1 and brake_union_rear_2",
-      "rigParent": "root"
+      "modelled": "full",
+      "nodes": [
+       "rear_brake_hose"
+      ],
+      "rigParent": "root",
+      "params": "a_558a_rear_master_cylinder",
+      "paintSlot": null,
+      "lod": "exterior",
+      "explode": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "explodeDelay": 0.0
      }
     },
     {
@@ -44825,6 +46040,26 @@
     "paint_body": "S-A8W"
    },
    "gltfVariant": "2016_a8w",
+   "src": [
+    {
+     "url": "https://www.suzukicycles.org/DR-series/DR650.shtml"
+    }
+   ],
+   "confidence": "enthusiast"
+  },
+  {
+   "id": "2017_019",
+   "label": "2017 (L7) body colour 019 Black - slots only (no per-part allocation in BOM) [code inferred: plain 'Black' without a code = 019 Solid Black, the code of every other black DR650SE year]",
+   "variantFilter": {
+    "years": [
+     2017
+    ]
+   },
+   "picks": {},
+   "slots": {
+    "paint_body": "S-019"
+   },
+   "gltfVariant": "2017_019",
    "src": [
     {
      "url": "https://www.suzukicycles.org/DR-series/DR650.shtml"

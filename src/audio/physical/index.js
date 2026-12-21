@@ -19,10 +19,9 @@
 // phase-cloned tier. Single-cylinder configs keep the untouched PhysicalEngine code path. Two-stroke engines
 // (engine def type '2T', bikes.js Tomos entries) run TwoStrokeEngine (twostroke.js), picked by the same createEngine().
 //
-// Transport: AudioWorklet 'thumper-physical' (engine.worklet.js, imports model.js + multicyl.js + twostroke.js). If addModule() of the
-// module URL fails (e.g. `vite build` copies the worklet as a bare asset whose import of model.js does not
-// resolve) the worklet is rebuilt as one Blob module from `?raw` sources; if that fails too, the same model
-// runs on the main thread in a ScriptProcessorNode.
+// The AudioWorklet has its own global scope. Bundle its model dependencies into a
+// single script with Vite's worker pipeline. If worklets are unavailable, the
+// same model still runs on the main thread in a ScriptProcessorNode.
 // ─────────────────────────────────────────────────────────────────────────────
 import { VIZ, LISTENER_PRESETS } from './model.js';
 import { createEngine, engineMatches } from './multicyl.js';
@@ -31,7 +30,11 @@ import { engineFor } from './bikes.js';
 import { buildExhaust, buildIntake, exhaustOptions, intakeOptions, findExhaust } from '../exhausts.js';
 import { twoStrokeKits } from './kits-2t.js';
 
-const WORKLET_URL = new URL('./engine.worklet.js', import.meta.url);
+// The eager URL import is just a string. Only addModule fetches the processor.
+// Plain Node physics tests and unbundled modules can still import this file.
+const WORKLET_URL = import.meta.env
+  ? import.meta.glob('./engine.worklet.js', { query: '?worker&url', eager: true, import: 'default' })['./engine.worklet.js']
+  : new URL(/* @vite-ignore */ './engine.worklet.js', import.meta.url).href;
 const PARAM_NAMES = ['rpm', 'throttle', 'load', 'gear', 'clutch', 'speed', 'running', 'limiter', 'loadTorque', 'extraInertia'];
 const NP = PARAM_NAMES.length;
 // gain staging: the model outputs calibrated pressure × MASTER_GAIN (1.0 FS = 120 dB SPL at the listener).
@@ -57,19 +60,6 @@ function makeImpulse(ctx, seconds, decay, seed) {
     }
   }
   return buf;
-}
-
-async function blobWorkletUrl() {
-  // Vite-only: ?raw imports give the module sources as strings (bundled in production builds)
-  const [{ default: modelSrc }, { default: mcSrc }, { default: tsSrc }, { default: wSrc }] = await Promise.all([import('./model.js?raw'), import('./multicyl.js?raw'), import('./twostroke.js?raw'), import('./engine.worklet.js?raw')]);
-  // one classic-scope module: exports become plain declarations, the relative imports go (multicyl.js / twostroke.js names
-  // are prefixed; twostroke.js is used by multicyl.js createEngine only at call time, so the concatenation order is safe)
-  const strip = (src) => src
-    .replace(/^import\s*\{[^}]*\}\s*from\s*['"]\.\/(model|multicyl|twostroke)\.js['"];?\s*$/gm, '')
-    .replace(/^export\s*\{[^}]*\};?\s*$/gm, '')
-    .replace(/^export\s+(const|function|class|let)\s/gm, '$1 ');
-  const url = URL.createObjectURL(new Blob([strip(modelSrc), '\n', strip(mcSrc), '\n', strip(tsSrc), '\n', strip(wSrc)], { type: 'text/javascript' }));
-  return url;
 }
 
 export class PhysicalEngineSound {
@@ -110,9 +100,10 @@ export class PhysicalEngineSound {
 
   // ── configuration ─────────────────────────────────────────────────────────
   setBike(id, specs) {
-    this.bikeId = id; this.specs = specs || this.specs;
+    this.bikeId = id; this.specs = specs || null;
     const opts = exhaustOptions(id);
-    if (!this.exhaustId || !opts.some((o) => o.id === this.exhaustId)) this.exhaustId = `${id}-stock`;
+    if (!this.exhaustId || !opts.some((o) => o.id === this.exhaustId))
+      this.exhaustId = specs?.sound?.stockExhaustId || `${id}-stock`;
     const ins = intakeOptions(id);
     if (!this.intakeId || !ins.some((o) => o.id === this.intakeId)) this.intakeId = ins[0] ? ins[0].id : null;
     this.cfg = compileConfig(id, specs, { exhaust: this.exhaustId, intake: this.intakeId, knobs: this.knobs, listener: this.listener, kit: this.kit });
@@ -267,20 +258,14 @@ export class PhysicalEngineSound {
     const seed = this.opts.seed || ((Math.random() * 0xffffffff) >>> 0);
     let src = null;
     if (!this.opts.forceFallback && ctx.audioWorklet && typeof AudioWorkletNode !== 'undefined') {
-      const urls = [() => WORKLET_URL.href, blobWorkletUrl];
-      for (const get of urls) {
-        try {
-          const url = await get();
-          await ctx.audioWorklet.addModule(url);
-          src = new AudioWorkletNode(ctx, 'thumper-physical', {
-            numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2],
-            processorOptions: { seed, cfg: this.cfg, mode: this.simMode, viz: this.opts.viz !== false, quality: this.quality },
-          });
-          break;
-        } catch (err) {
-          console.warn('[physical-audio] worklet load failed (' + (get === urls[0] ? 'module URL' : 'blob') + '):', err && err.message);
-          src = null;
-        }
+      try {
+        await ctx.audioWorklet.addModule(WORKLET_URL);
+        src = new AudioWorkletNode(ctx, 'thumper-physical', {
+          numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2],
+          processorOptions: { seed, cfg: this.cfg, mode: this.simMode, viz: this.opts.viz !== false, quality: this.quality },
+        });
+      } catch (err) {
+        console.warn('[physical-audio] worklet load failed:', err && err.message);
       }
       if (src) {
         this._params = PARAM_NAMES.map((n) => src.parameters.get(n));
@@ -450,7 +435,7 @@ export class PhysicalEngineSound {
   // ── per-frame API (EngineSound contract) ─────────────────────────────────
   /**
    * Call every frame. Allocation-free.
-   * {rpm, throttle, load, gear, clutch, speed, running, limiter, loadTorque?, extraInertia?}
+   * {rpm, throttle, load, gear, clutch, speed, running, limiter, limiterDuty?, loadTorque?, extraInertia?}
    */
   update(s) {
     if (!s) return;
@@ -463,7 +448,7 @@ export class PhysicalEngineSound {
     c[4] = cl > 0 ? (cl < 1 ? cl : 1) : 0;
     c[5] = spd > 0 ? (spd < 300 ? spd : 300) : 0;
     c[6] = s.running ? 1 : 0;
-    c[7] = s.limiter ? 1 : 0;
+    c[7] = Number.isFinite(s.limiterDuty) ? Math.min(1, Math.max(0, s.limiterDuty)) : s.limiter ? 1 : 0;
     const lt = +s.loadTorque, xi = +s.extraInertia;
     c[8] = lt === lt ? Math.max(-500, Math.min(500, lt)) : 0;
     c[9] = xi > 0 ? Math.min(10, xi) : 0;
@@ -577,7 +562,11 @@ export class PhysicalEngineSound {
     clearTimeout(this._suspTimer);
     this._stopPreview(false);
     try {
-      if (this.mode === 'worklet') this._node.port.postMessage({ type: 'dispose' });
+      if (this.mode === 'worklet') {
+        // Queued visualization frames must not return buffers to a disposed node.
+        this._node.port.onmessage = null;
+        this._node.port.postMessage({ type: 'dispose' });
+      }
       else if (this._node) this._node.onaudioprocess = null;
       if (this._node) this._node.disconnect();
     } catch { /* ignore */ }
