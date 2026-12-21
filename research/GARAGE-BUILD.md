@@ -1,5 +1,17 @@
 # Garage geometry build
 
+## Rounded cases, levers and controls
+
+The rounded box builder reuses the corner directions and UV angles for each of six tessellation levels. The dimensions and radius still determine each vertex and UV. Each call creates an independent Three.js geometry. Mutating a part or disposing of a bike leaves the next build unchanged. Other segment counts and degenerate inputs go through the Three.js constructor.
+
+The comparison used the source at `5873c5c` and the same tree with just the rounded box change. A cold browser load and a repeated geometry build measure different work.
+
+- **Geometry.** All 102 combinations of bike, finish and detail setting had matching fingerprints for geometry, materials, transforms, assembly order and selectable parts. For the default finishes we alternated 11 builds per version on the same logical core and discarded the first three. Across the 39 pairs the median CPU saving was 7.2%. The range ran from a 0.1% slowdown on reduced-detail XT600 to a 14.3% saving on the Vitpilen.
+- **Startup.** Chrome opened 260 fresh contexts on loopback with the 390 × 844 touch viewport, DPR 3 and RTX 2080 SUPER. Each bike had five pairs at each CPU setting. At 4× slowdown the longest task improved on 11 of 13 bikes, with a median reduction of 4.36% across bikes. The ready flag came sooner on seven bikes, with a median reduction of 2.27%. With no CPU throttle the corresponding median ready-time reduction was 0.38%. Browser startup remains variable. These runs do not establish phone hardware performance.
+- **Rendering.** Each of 34 finishes was checked at both quality settings from six camera angles. The strict image test flagged 24 of 408 comparisons with the new build and 33 of 408 when repeating the baseline. The largest differences were 5 and 6 respectively on a 0–255 channel. All low-quality frames matched exactly. The new build changed 501 pixels across the full sequence, compared with 496 for the baseline repeat.
+
+Run `node tools/perf/rounded-box-test.mjs` to compare individual buffers, groups, parameters, clones, mutation isolation and fallback inputs against the installed addon. Use `tools/perf/garage-build.mjs` as shown below with `5873c5c` as the baseline. The local logs live under `build/iteration-05/geometry/` (round-grid and round-finishes) and `build/iteration-05/projection/` (round-cold and round-pixels).
+
 ## Projecting paint and decals
 
 On 21 December 2026, the XR650L profile showed the cost of projecting each decal vertex onto every triangle of a curved surface. All the rays for one decal point in the same direction. The projector now groups the triangles by their footprints on a plane perpendicular to that direction. Each ray checks one of 40 × 40 cells. It still tests the original triangles in local coordinates with Three.js, applies each mesh's material side, bounds and distance limit, and keeps the nearest intersection. It discards the grid after the projection. Unusual meshes, custom raycasts and scenes exceeding 524,288 triangle references use the regular raycaster.

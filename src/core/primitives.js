@@ -79,7 +79,7 @@
 import * as THREE from 'three';
 import { creasePlate } from './plate-normals.js';
 import { DecalProjector } from './decal-projection.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { roundedBoxGeometry } from './rounded-box.js';
 import { M, paint, plastic, powder } from './materials.js';
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -1338,7 +1338,7 @@ export const boxSection = rectTube;
  */
 export function roundedBox(w = 0.1, h = 0.05, d = 0.05, r = 0.005, { material = M.castAlu, segments = 3, name = 'roundedBox' } = {}) {
   r = Math.min(r, w / 2 - 1e-5, h / 2 - 1e-5, d / 2 - 1e-5);
-  const g = new RoundedBoxGeometry(w, h, d, sg(segments, 1), Math.max(r, 1e-5));
+  const g = roundedBoxGeometry(w, h, d, sg(segments, 1), Math.max(r, 1e-5));
   return mesh(g, material, name);
 }
 
@@ -2448,7 +2448,7 @@ export function liquidCylinder(o = {}) {
   plateToY(bg); bg.translate(0, height / 2, 0);
   const gb = new GeoBuilder().add(bg);
   // water jacket bulge (front)
-  const bulge = new RoundedBoxGeometry(0.02, height * 0.7, s * 0.6, 3, 0.008);
+  const bulge = roundedBoxGeometry(0.02, height * 0.7, s * 0.6, 3, 0.008);
   gb.add(bulge, new THREE.Matrix4().makeTranslation(s / 2, height * 0.5, 0));
   g.add(mesh(gb.build(), material, 'block'));
   g.add(mesh(latheGeometry(tubeRingProfile(bore / 2, bore / 2 + 0.0025, -0.015, height, 0.0005), { segments: 48, closed: true }), linerMaterial, 'liner'));
@@ -2503,7 +2503,7 @@ export function cylinderHead(o = {}) {
       ], { caps: 'flat', samples: sg(16, 6), ring: sg(40, 16) }), coverMaterial, 'camCover');
     } else if (style === 'dohc') {
       const gb = new GeoBuilder();
-      for (const x of [-0.028, 0.028]) gb.add(new RoundedBoxGeometry(0.05, height - hBody + 0.01, S * 0.88, 4, 0.018), new THREE.Matrix4().makeTranslation(x, (hBody + height) / 2, 0));
+      for (const x of [-0.028, 0.028]) gb.add(roundedBoxGeometry(0.05, height - hBody + 0.01, S * 0.88, 4, 0.018), new THREE.Matrix4().makeTranslation(x, (hBody + height) / 2, 0));
       cover = mesh(gb.build(), coverMaterial, 'camCover');
     } else {
       cover = roundedBox(S * 0.72, height - hBody + 0.006, S * 0.88, 0.012, { material: coverMaterial, name: 'camCover' });
@@ -2606,7 +2606,7 @@ export function piston(o = {}) {
   const pb = new GeoBuilder();
   const bossL = ri - 0.012;
   for (const s of [-1, 1]) pb.add(cylGeo(pinDia / 2 + 0.0055, bossL, { rIn: pinDia / 2, axis: 'z', seg: 24, ch: 0.0008 }), new THREE.Matrix4().makeTranslation(0, 0, s * (0.012 + bossL / 2)));
-  pb.add(new RoundedBoxGeometry(0.012, ch - ct + 0.004, ri * 2 - 0.004, 2, 0.003), new THREE.Matrix4().makeTranslation(0, (ch - ct) / 2 - 0.002, 0));
+  pb.add(roundedBoxGeometry(0.012, ch - ct + 0.004, ri * 2 - 0.004, 2, 0.003), new THREE.Matrix4().makeTranslation(0, (ch - ct) / 2 - 0.002, 0));
   g.add(mesh(pb.build(), material, 'pinBosses'));
   const rg = new GeoBuilder();
   for (let i = 0; i < rings; i++) {
@@ -2960,7 +2960,7 @@ export function rockerArm(o = {}) {
   g.add(pad);
   const zs = fork ? [-0.012, 0.012] : [0];
   const ad = new GeoBuilder();
-  if (fork) ad.add(new RoundedBoxGeometry(0.012, 0.008, 0.034, 2, 0.003), new THREE.Matrix4().makeTranslation(b, -0.003, 0));
+  if (fork) ad.add(roundedBoxGeometry(0.012, 0.008, 0.034, 2, 0.003), new THREE.Matrix4().makeTranslation(b, -0.003, 0));
   for (const z of zs) {
     ad.add(cylGeo(0.0028, 0.022, { seg: 10 }), new THREE.Matrix4().makeTranslation(b, -0.004, z));
     ad.add(hexGeo(0.01, 0.004, { axis: 'y' }), new THREE.Matrix4().makeTranslation(b, 0.004, z));
@@ -2981,8 +2981,8 @@ export function sparkPlug(o = {}) {
   sh.add(latheGeometry([[rt * 0.6, -reach], [rt, -reach], [rt, -0.0008], [rt + 0.0025, -0.0008], [rt + 0.0025, 0], [rt * 0.6, 0], [rt * 0.6, -reach]], { segments: 20, closed: true }));
   sh.add(hexGeo(hex, 0.009, { axis: 'y', center: false }), new THREE.Matrix4().makeTranslation(0, 0.0015, 0));
   sh.add(latheGeometry([[0, 0.0105], [hex * 0.5, 0.0105], [hex * 0.42, 0.014], [0, 0.014]], { segments: 20 }));
-  sh.add(new RoundedBoxGeometry(0.0016, 0.0035, 0.0016, 1, 0.0004), new THREE.Matrix4().makeTranslation(rt * 0.55, -reach - 0.0016, 0));
-  sh.add(new RoundedBoxGeometry(rt * 0.75, 0.0014, 0.0016, 1, 0.0004), new THREE.Matrix4().makeTranslation(rt * 0.25, -reach - 0.0032, 0));
+  sh.add(roundedBoxGeometry(0.0016, 0.0035, 0.0016, 1, 0.0004), new THREE.Matrix4().makeTranslation(rt * 0.55, -reach - 0.0016, 0));
+  sh.add(roundedBoxGeometry(rt * 0.75, 0.0014, 0.0016, 1, 0.0004), new THREE.Matrix4().makeTranslation(rt * 0.25, -reach - 0.0032, 0));
   g.add(mesh(sh.build(), M.zincBolt, 'shell'));
   const ins = [[0, -reach + 0.002], [0.0022, -reach + 0.002], [0.003, -reach + 0.006], [0.0035, 0.014], [0.0052, 0.015]];
   for (let i = 0; i < 5; i++) { const y = 0.017 + i * 0.0042; ins.push([0.0052, y], [0.0058, y + 0.0011], [0.0058, y + 0.0025], [0.0052, y + 0.0036]); }
@@ -3052,11 +3052,11 @@ export function stator(o = {}) {
   for (let i = 0; i < poles; i++) {
     const a = (i / poles) * TAU;
     const q = new THREE.Quaternion().setFromAxisAngle(V3(0, 0, 1), a - Math.PI / 2);
-    const arm = new RoundedBoxGeometry(0.007, Ro - rc - 0.004, width, 1, 0.0005);
+    const arm = roundedBoxGeometry(0.007, Ro - rc - 0.004, width, 1, 0.0005);
     core.add(arm, new THREE.Matrix4().compose(V3((rc + (Ro - rc - 0.004) / 2) * Math.cos(a), (rc + (Ro - rc - 0.004) / 2) * Math.sin(a), 0), q, V3(1, 1, 1)));
-    const shoe = new RoundedBoxGeometry((TAU * Ro) / poles * 0.7, 0.004, width, 1, 0.0005);
+    const shoe = roundedBoxGeometry((TAU * Ro) / poles * 0.7, 0.004, width, 1, 0.0005);
     core.add(shoe, new THREE.Matrix4().compose(V3((Ro - 0.002) * Math.cos(a), (Ro - 0.002) * Math.sin(a), 0), q, V3(1, 1, 1)));
-    const w = new RoundedBoxGeometry(0.014, (Ro - rc) * 0.62, width + 0.008, 3, 0.004);
+    const w = roundedBoxGeometry(0.014, (Ro - rc) * 0.62, width + 0.008, 3, 0.004);
     wind.add(w, new THREE.Matrix4().compose(V3((rc + (Ro - rc) * 0.42) * Math.cos(a), (rc + (Ro - rc) * 0.42) * Math.sin(a), 0), q, V3(1, 1, 1)));
   }
   g.add(mesh(core.build(), material, 'core'), mesh(wind.build(), M.copperWinding, 'windings'));
@@ -3211,7 +3211,7 @@ export function carburetor(o = {}) {
   // venturi tube with visible bore
   body.add(latheGeometry([[rb, -bodyL / 2], [rb + 0.006, -bodyL / 2], [rb + 0.006, bodyL / 2], [rb, bodyL / 2], [rb, -bodyL / 2]], { segments: 32, axis: 'x', closed: true }));
   // central block around the slide
-  body.add(new RoundedBoxGeometry(bore * 0.9 + 0.016, bore + 0.026, bore + 0.018, 3, 0.006));
+  body.add(roundedBoxGeometry(bore * 0.9 + 0.016, bore + 0.026, bore + 0.018, 3, 0.006));
   // inlet bell & outlet spigot
   const inL = 0.026, outL = 0.022;
   body.add(latheGeometry([[rb + 0.001, 0], [rb + 0.008, 0], [rb + 0.008, inL - 0.004], [rb + 0.012, inL - 0.002], [rb + 0.012, inL], [rb + 0.004, inL], [rb + 0.001, 0]], { segments: 32, axis: 'x', closed: true }), new THREE.Matrix4().makeRotationZ(Math.PI).premultiply(new THREE.Matrix4().makeTranslation(-bodyL / 2 + 0.002, 0, 0)));
@@ -3220,11 +3220,11 @@ export function carburetor(o = {}) {
   const top = new GeoBuilder();
   const yTop = (bore + 0.026) / 2;
   if (type === 'cv') {
-    top.add(new RoundedBoxGeometry(0.062, 0.012, 0.062, 2, 0.006), new THREE.Matrix4().makeTranslation(0, yTop + 0.004, 0));
+    top.add(roundedBoxGeometry(0.062, 0.012, 0.062, 2, 0.006), new THREE.Matrix4().makeTranslation(0, yTop + 0.004, 0));
     top.add(latheGeometry([[0, 0], [0.034, 0], [0.034, 0.008], [0.03, 0.018], [0.02, 0.026], [0, 0.028]], { segments: 40 }), new THREE.Matrix4().makeTranslation(0, yTop + 0.009, 0));
   } else if (type === 'pumper') {
-    top.add(new RoundedBoxGeometry(0.05, 0.04, 0.056, 3, 0.006), new THREE.Matrix4().makeTranslation(0, yTop + 0.016, 0));
-    top.add(new RoundedBoxGeometry(0.044, 0.006, 0.05, 2, 0.0025), new THREE.Matrix4().makeTranslation(0, yTop + 0.038, 0));
+    top.add(roundedBoxGeometry(0.05, 0.04, 0.056, 3, 0.006), new THREE.Matrix4().makeTranslation(0, yTop + 0.016, 0));
+    top.add(roundedBoxGeometry(0.044, 0.006, 0.05, 2, 0.0025), new THREE.Matrix4().makeTranslation(0, yTop + 0.038, 0));
   } else {
     top.add(latheGeometry([[0, 0], [0.024, 0], [0.024, 0.04], [0.026, 0.042], [0.026, 0.05], [0.012, 0.052], [0.012, 0.058], [0.0045, 0.06], [0, 0.06]], { segments: 32 }), new THREE.Matrix4().makeTranslation(0, yTop - 0.004, 0));
   }
@@ -3236,7 +3236,7 @@ export function carburetor(o = {}) {
   // float bowl
   const bowlY = -(bore + 0.026) / 2 - 0.016;
   const bowl = new GeoBuilder();
-  bowl.add(new RoundedBoxGeometry(0.056, 0.036, 0.054, 3, 0.009), new THREE.Matrix4().makeTranslation(0, bowlY, 0));
+  bowl.add(roundedBoxGeometry(0.056, 0.036, 0.054, 3, 0.009), new THREE.Matrix4().makeTranslation(0, bowlY, 0));
   bowl.add(latheGeometry([[0, 0], [0.006, 0], [0.006, 0.008], [0, 0.009]], { segments: 12 }), new THREE.Matrix4().makeRotationX(Math.PI).premultiply(new THREE.Matrix4().makeTranslation(0.014, bowlY - 0.017, 0)));
   if (type === 'pumper') bowl.add(latheGeometry([[0, 0], [0.012, 0], [0.012, 0.02], [0, 0.021]], { segments: 20 }), new THREE.Matrix4().makeRotationX(Math.PI).premultiply(new THREE.Matrix4().makeTranslation(-0.016, bowlY - 0.012, 0.01)));
   g.add(mesh(bowl.build(), material, 'floatBowl'));
@@ -3322,7 +3322,7 @@ export function intakeBoot(from, to, o = {}) {
 function clampGeometry(r, width = 0.01) {
   const gb = new GeoBuilder();
   gb.add(cylGeo(r + 0.0012, width, { rIn: r, axis: 'z', seg: 32 }));
-  gb.add(new RoundedBoxGeometry(0.014, 0.007, width * 1.1, 2, 0.002), new THREE.Matrix4().makeTranslation(0, r + 0.0035, 0));
+  gb.add(roundedBoxGeometry(0.014, 0.007, width * 1.1, 2, 0.002), new THREE.Matrix4().makeTranslation(0, r + 0.0035, 0));
   gb.add(hexGeo(0.007, 0.006, { axis: 'x' }), new THREE.Matrix4().makeTranslation(0.01, r + 0.0035, 0));
   return gb.build();
 }
@@ -3447,7 +3447,7 @@ export function exhaustClamp(o = {}) {
   const g = grp(o.name ?? 'exhaustClamp');
   const r = dia / 2;
   const gb = new GeoBuilder().add(cylGeo(r + 0.0018, width, { rIn: r, axis: 'z', seg: 36, ch: 0.0004 }));
-  for (const s of [-1, 1]) gb.add(new RoundedBoxGeometry(0.004, 0.014, width, 1, 0.001), new THREE.Matrix4().makeTranslation(s * 0.004, r + 0.007, 0));
+  for (const s of [-1, 1]) gb.add(roundedBoxGeometry(0.004, 0.014, width, 1, 0.001), new THREE.Matrix4().makeTranslation(s * 0.004, r + 0.007, 0));
   g.add(mesh(gb.build(), material, 'band'));
   const b = new GeoBuilder();
   b.add(cylGeo(0.003, 0.026, { axis: 'x', seg: 10 }), new THREE.Matrix4().makeTranslation(0, r + 0.009, 0));
@@ -3492,7 +3492,7 @@ export function fuelTap(o = {}) {
   const fl = plateGeometry(roundedHull([[-0.018, 0, 0.006], [0.018, 0, 0.006]]), 0.004, { holes: [{ x: -0.018, y: 0, r: 0.0025 }, { x: 0.018, y: 0, r: 0.0025 }], bevel: 0.0008 });
   plateToY(fl); fl.translate(0, -0.002, 0);
   const body = new GeoBuilder().add(fl);
-  body.add(new RoundedBoxGeometry(0.024, 0.03, 0.022, 3, 0.005), new THREE.Matrix4().makeTranslation(0, -0.019, 0));
+  body.add(roundedBoxGeometry(0.024, 0.03, 0.022, 3, 0.005), new THREE.Matrix4().makeTranslation(0, -0.019, 0));
   body.add(latheGeometry([[0, 0], [0.008, 0], [0.008, 0.008], [0, 0.009]], { segments: 20, axis: 'z' }), new THREE.Matrix4().makeTranslation(0, -0.02, 0.01));
   g.add(mesh(body.build(), material, 'body'));
   const lever = mesh(plateGeometry(roundedHull([[0, 0, 0.007], [0, -0.022, 0.0045]]), 0.004, { bevel: 0.001 }), M.blackPlastic, 'lever');
@@ -3544,7 +3544,7 @@ export function forkLeg(o = {}) {
     // axle lug
     const lug = new GeoBuilder();
     lug.add(cylGeo(0.021, 0.05, { rIn: axleDia / 2, axis: 'z', seg: 28, ch: 0.002 }), new THREE.Matrix4().makeTranslation(axleOffset, 0, 0));
-    lug.add(new RoundedBoxGeometry(Math.abs(axleOffset) + 0.03, 0.05, 0.042, 2, 0.008), new THREE.Matrix4().makeTranslation(axleOffset / 2, 0.012, 0));
+    lug.add(roundedBoxGeometry(Math.abs(axleOffset) + 0.03, 0.05, 0.042, 2, 0.008), new THREE.Matrix4().makeTranslation(axleOffset / 2, 0.012, 0));
     if (caliperLugs) for (const y of [0.025, 0.105]) lug.add(plateGeometry(roundedHull([[0, 0, 0.012], [-ro - 0.022, 0, 0.011]]), 0.014, { holes: [{ x: -ro - 0.022, y: 0, r: 0.005 }], bevel: 0.002 }), new THREE.Matrix4().makeTranslation(0, y, zs * 0.008));
     sl.add(mesh(lug.build(), sliderMaterial, 'axleLug'));
     const pb = new GeoBuilder();
@@ -3685,7 +3685,7 @@ export function shock(o = {}) {
   // lower: clevis + shaft + spring perch
   const lo = new GeoBuilder();
   lo.add(cylGeo(0.016, 0.03, { rIn: eyeDia / 2, axis: 'z', seg: 28, ch: 0.002 }));
-  lo.add(new RoundedBoxGeometry(0.028, 0.034, 0.03, 2, 0.006), new THREE.Matrix4().makeTranslation(0, 0.024, 0));
+  lo.add(roundedBoxGeometry(0.028, 0.034, 0.03, 2, 0.006), new THREE.Matrix4().makeTranslation(0, 0.024, 0));
   const perchY = 0.05;
   lo.add(latheGeometry([[0.006, 0], [springDia / 2 + wire, 0], [springDia / 2 + wire + 0.002, 0.004], [springDia / 2 - 0.004, 0.008], [0.012, 0.012], [0.006, 0.012], [0.006, 0]], { segments: 36, closed: true }), new THREE.Matrix4().makeTranslation(0, perchY - 0.008, 0));
   lower.add(mesh(lo.build(), M.castAlu, 'clevis'));
@@ -3707,7 +3707,7 @@ export function shock(o = {}) {
     const rr = 0.021, rl = bodyLen * 0.68;
     const res = new GeoBuilder();
     res.add(latheGeometry([[0, -rl], [rr - 0.003, -rl], [rr, -rl + 0.004], [rr, 0], [0, 0]], { segments: 32 }), new THREE.Matrix4().makeTranslation(-(rb + rr + 0.004), -0.03, 0));
-    res.add(new RoundedBoxGeometry(rb + rr + 0.01, 0.028, 0.03, 2, 0.006), new THREE.Matrix4().makeTranslation(-(rb + rr + 0.004) / 2, -0.024, 0));
+    res.add(roundedBoxGeometry(rb + rr + 0.01, 0.028, 0.03, 2, 0.006), new THREE.Matrix4().makeTranslation(-(rb + rr + 0.004) / 2, -0.024, 0));
     upper.add(mesh(res.build(), bodyMaterial, 'reservoir'));
     const cap = mesh(latheGeometry([[0, 0], [rr - 0.002, 0], [rr - 0.002, 0.006], [0.006, 0.008], [0, 0.008]], { segments: 24 }), M.anodizedGold, 'adjuster');
     cap.rotation.x = Math.PI; cap.position.set(-(rb + rr + 0.004), -0.03 - bodyLen * 0.68, 0);
@@ -3785,7 +3785,7 @@ export function swingarmBox(o = {}) {
   arms.add(cylGeo(0.022, pivotWidth + 0.006, { rIn: 0.012, axis: 'z', seg: 28, ch: 0.002 }));
   // cross brace
   const bh = height * 0.85;
-  arms.add(new RoundedBoxGeometry(0.035, bh, 2 * zp + 0.01, 3, 0.006), new THREE.Matrix4().makeTranslation(-braceX, 0, 0));
+  arms.add(roundedBoxGeometry(0.035, bh, 2 * zp + 0.01, 3, 0.006), new THREE.Matrix4().makeTranslation(-braceX, 0, 0));
   g.add(mesh(arms.build(), material, 'arms'));
   // axle end plates with adjuster slots
   const ep = new GeoBuilder();
@@ -3796,7 +3796,7 @@ export function swingarmBox(o = {}) {
   g.add(mesh(ep.build(), material, 'axlePlates'));
   const adj = new GeoBuilder();
   for (const s of [-1, 1]) {
-    adj.add(new RoundedBoxGeometry(0.012, heightAxle * 0.8, armWidth * 0.9, 2, 0.003), new THREE.Matrix4().makeTranslation(-length - 0.032, 0, s * za));
+    adj.add(roundedBoxGeometry(0.012, heightAxle * 0.8, armWidth * 0.9, 2, 0.003), new THREE.Matrix4().makeTranslation(-length - 0.032, 0, s * za));
     adj.add(cylGeo(0.004, 0.06, { axis: 'x', seg: 10 }), new THREE.Matrix4().makeTranslation(-length + 0.0, 0.0, s * za));
     adj.add(hexGeo(0.012, 0.006, { axis: 'x' }), new THREE.Matrix4().makeTranslation(-length - 0.044, 0, s * za));
   }
@@ -3903,7 +3903,7 @@ export function grip(o = {}) {
 function perchGeometry(barDia = 0.0222, width = 0.02) {
   const gb = new GeoBuilder();
   gb.add(cylGeo(barDia / 2 + 0.006, width, { rIn: barDia / 2, axis: 'z', seg: 24, ch: 0.0015 }));
-  gb.add(new RoundedBoxGeometry(0.03, 0.018, width * 0.9, 2, 0.004), new THREE.Matrix4().makeTranslation(0.022, -0.002, 0));
+  gb.add(roundedBoxGeometry(0.03, 0.018, width * 0.9, 2, 0.004), new THREE.Matrix4().makeTranslation(0.022, -0.002, 0));
   return gb.build();
 }
 
@@ -3924,7 +3924,7 @@ export function lever(o = {}) {
     g.add(mesh(perchGeometry(barDia), perchMaterial, 'perch'));
     const adj = new GeoBuilder();
     adj.add(latheGeometry([[0, 0], [0.006, 0], [0.006, 0.012], [0.0045, 0.014], [0.0045, 0.02], [0, 0.02]], { segments: 16 }), new THREE.Matrix4().makeRotationZ(Math.PI / 2).premultiply(new THREE.Matrix4().makeTranslation(0.02, 0.004, -0.006)));
-    adj.add(new RoundedBoxGeometry(0.016, 0.014, 0.006, 1, 0.002), new THREE.Matrix4().makeTranslation(0.04, -0.004, -0.012));
+    adj.add(roundedBoxGeometry(0.016, 0.014, 0.006, 1, 0.002), new THREE.Matrix4().makeTranslation(0.04, -0.004, -0.012));
     g.add(mesh(adj.build(), M.aluminum, 'cableAdjuster'));
   }
   const boss = mesh(cylGeo(0.0085, 0.016, { seg: 18, ch: 0.0015 }), perchMaterial, 'pivotBoss');
@@ -3954,9 +3954,9 @@ export function masterCylinder(o = {}) {
   const g = grp(o.name ?? 'masterCylinder');
   const gb = new GeoBuilder().add(perchGeometry(barDia, 0.022));
   gb.add(cylGeo(0.0105, 0.055, { axis: 'z', seg: 20, ch: 0.002 }), new THREE.Matrix4().makeTranslation(0.022, -0.006, -0.02));
-  gb.add(new RoundedBoxGeometry(0.03, 0.026, 0.044, 3, 0.006), new THREE.Matrix4().makeTranslation(0.016, 0.018, -0.02));
+  gb.add(roundedBoxGeometry(0.03, 0.026, 0.044, 3, 0.006), new THREE.Matrix4().makeTranslation(0.016, 0.018, -0.02));
   g.add(mesh(gb.build(), material, 'body'));
-  const lid = mesh(new RoundedBoxGeometry(0.031, 0.004, 0.045, 2, 0.0015), capMaterial, 'lid');
+  const lid = mesh(roundedBoxGeometry(0.031, 0.004, 0.045, 2, 0.0015), capMaterial, 'lid');
   lid.position.set(0.016, 0.0325, -0.02);
   g.add(lid);
   const sc = new GeoBuilder();
@@ -3982,9 +3982,9 @@ export function switchHousing(o = {}) {
   const bg = new GeoBuilder();
   for (let i = 0; i < buttons; i++) {
     const y = 0.016 - i * 0.014;
-    bg.add(new RoundedBoxGeometry(0.008, 0.009, 0.016, 2, 0.003), new THREE.Matrix4().makeTranslation(-0.026, y, width / 2));
+    bg.add(roundedBoxGeometry(0.008, 0.009, 0.016, 2, 0.003), new THREE.Matrix4().makeTranslation(-0.026, y, width / 2));
   }
-  bg.add(new RoundedBoxGeometry(0.012, 0.006, 0.01, 2, 0.002), new THREE.Matrix4().makeTranslation(0.004, 0.028, width * 0.6));
+  bg.add(roundedBoxGeometry(0.012, 0.006, 0.01, 2, 0.002), new THREE.Matrix4().makeTranslation(0.004, 0.028, width * 0.6));
   g.add(mesh(bg.build(), buttonMaterial, 'buttons'));
   g.add(tube([[0.0, -0.02, width * 0.3], [0.01, -0.045, width * 0.2], [0.03, -0.07, 0.0]], 0.004, { material: M.wire, name: 'wire' }));
   return g;
@@ -3999,7 +3999,7 @@ export function throttleHousing(o = {}) {
   const g = grp(o.name ?? 'throttleHousing');
   const gb = new GeoBuilder();
   gb.add(cylGeo(0.022, width, { rIn: 0.012, axis: 'z', seg: 28, ch: 0.004 }), new THREE.Matrix4().makeTranslation(0, 0, width / 2));
-  gb.add(new RoundedBoxGeometry(0.03, 0.03, width * 0.8, 2, 0.008), new THREE.Matrix4().makeTranslation(0.018, -0.008, width / 2));
+  gb.add(roundedBoxGeometry(0.03, 0.03, width * 0.8, 2, 0.008), new THREE.Matrix4().makeTranslation(0.018, -0.008, width / 2));
   g.add(mesh(gb.build(), material, 'housing'));
   const out = new GeoBuilder();
   for (const z of [width * 0.32, width * 0.68]) out.add(latheGeometry([[0, 0], [0.005, 0], [0.005, 0.016], [0.0035, 0.018], [0, 0.018]], { segments: 14 }), new THREE.Matrix4().compose(V3(0.03, -0.012, z), new THREE.Quaternion().setFromUnitVectors(V3(0, 1, 0), V3(0.7, -0.7, 0).normalize()), V3(1, 1, 1)));
@@ -4171,7 +4171,7 @@ export function gauge(o = {}) {
   g.add(face);
   const needle = grp('needle');
   const nd = new GeoBuilder();
-  nd.add(new RoundedBoxGeometry(0.0022, R * 0.85, 0.0008, 1, 0.0003), new THREE.Matrix4().makeTranslation(0, R * 0.32, 0));
+  nd.add(roundedBoxGeometry(0.0022, R * 0.85, 0.0008, 1, 0.0003), new THREE.Matrix4().makeTranslation(0, R * 0.32, 0));
   nd.add(cylGeo(0.004, 0.002, { axis: 'z', seg: 14 }));
   needle.add(mesh(nd.build(), libMat('needle', () => new THREE.MeshStandardMaterial({ color: 0xff3a10, emissive: 0x401000, roughness: 0.4 })), 'needleMesh'));
   needle.position.z = -0.002;
@@ -4213,7 +4213,7 @@ export function battery(o = {}) {
     const tm = mesh(cylGeo(0.006, 0.012, { seg: 12, center: false }), M.zincBolt, `terminal${n === '+' ? 'Pos' : 'Neg'}`);
     tm.position.set(x, h, 0);
     g.add(tm);
-    const cap = mesh(new RoundedBoxGeometry(0.02, 0.014, 0.02, 2, 0.005), m === M.wireRed ? plastic('#c81414') : M.blackPlastic, `cap${n === '+' ? 'Pos' : 'Neg'}`);
+    const cap = mesh(roundedBoxGeometry(0.02, 0.014, 0.02, 2, 0.005), m === M.wireRed ? plastic('#c81414') : M.blackPlastic, `cap${n === '+' ? 'Pos' : 'Neg'}`);
     cap.position.set(x, h + 0.01, 0);
     g.add(cap);
   }
@@ -4226,8 +4226,8 @@ export function regulator(o = {}) {
   const { w = 0.065, h = 0.05, d = 0.014, fins = 7, material = M.castAlu } = o;
   const g = grp(o.name ?? 'regulator');
   const gb = new GeoBuilder();
-  gb.add(new RoundedBoxGeometry(w, h, d, 2, 0.002));
-  for (let i = 0; i < fins; i++) gb.add(new RoundedBoxGeometry(0.0025, h * 0.9, 0.01, 1, 0.0008), new THREE.Matrix4().makeTranslation(-w * 0.4 + (w * 0.8 * i) / (fins - 1), 0, d / 2 + 0.005));
+  gb.add(roundedBoxGeometry(w, h, d, 2, 0.002));
+  for (let i = 0; i < fins; i++) gb.add(roundedBoxGeometry(0.0025, h * 0.9, 0.01, 1, 0.0008), new THREE.Matrix4().makeTranslation(-w * 0.4 + (w * 0.8 * i) / (fins - 1), 0, d / 2 + 0.005));
   gb.add(plateGeometry(roundedHull([[-w / 2 - 0.01, 0, 0.007], [w / 2 + 0.01, 0, 0.007]]), 0.003, { holes: [{ x: -w / 2 - 0.01, y: 0, r: 0.0032 }, { x: w / 2 + 0.01, y: 0, r: 0.0032 }], bevel: 0.0006 }), new THREE.Matrix4().makeTranslation(0, 0, -d / 2 + 0.0015));
   g.add(mesh(gb.build(), material, 'body'));
   const con = roundedBox(0.022, 0.012, 0.012, 0.002, { material: M.blackPlastic, name: 'connector' });
@@ -4433,12 +4433,12 @@ export function footpeg(o = {}) {
   const g = grp(o.name ?? 'footpeg');
   const cl = new GeoBuilder();
   for (const x of [-0.016, 0.016]) cl.add(plateGeometry(roundedHull([[0, 0, 0.011], [0, 0.03, 0.012]]), 0.005, { holes: [{ x: 0, y: 0, r: 0.004 }], bevel: 0.0008 }), new THREE.Matrix4().compose(V3(x, 0, 0), new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), Math.PI / 2), V3(1, 1, 1)));
-  cl.add(new RoundedBoxGeometry(0.04, 0.012, 0.03, 2, 0.003), new THREE.Matrix4().makeTranslation(0, 0.032, -0.01));
+  cl.add(roundedBoxGeometry(0.04, 0.012, 0.03, 2, 0.003), new THREE.Matrix4().makeTranslation(0, 0.032, -0.01));
   g.add(mesh(cl.build(), material, 'clevis'));
   g.add(mesh(cylGeo(0.0035, 0.044, { axis: 'x', seg: 10 }), M.chrome, 'pin'));
   const peg = grp('peg');
   const pb = new GeoBuilder();
-  pb.add(new RoundedBoxGeometry(0.024, 0.022, 0.026, 2, 0.006), new THREE.Matrix4().makeTranslation(0, 0, 0.004));
+  pb.add(roundedBoxGeometry(0.024, 0.022, 0.026, 2, 0.006), new THREE.Matrix4().makeTranslation(0, 0, 0.004));
   if (serrated) {
     // side rails with cleats: outline drawn in (z, y) then rotated so it lies in the YZ plane
     const pts = [V2(0.012, -0.012)];
@@ -4450,13 +4450,13 @@ export function footpeg(o = {}) {
     for (const x of [-width / 2 + 0.002, width / 2 - 0.002]) pb.add(rail, new THREE.Matrix4().makeTranslation(x, 0, 0));
     for (const z of [0.03, 0.06, length - 0.008]) pb.add(cylGeo(0.0035, width - 0.004, { axis: 'x', seg: 10 }), new THREE.Matrix4().makeTranslation(0, -0.006, z));
   } else {
-    pb.add(new RoundedBoxGeometry(0.03, 0.02, length - 0.01, 2, 0.006), new THREE.Matrix4().makeTranslation(0, -0.002, length / 2 + 0.006));
+    pb.add(roundedBoxGeometry(0.03, 0.02, length - 0.01, 2, 0.006), new THREE.Matrix4().makeTranslation(0, -0.002, length / 2 + 0.006));
   }
   peg.add(mesh(pb.build(), material, 'pegBody'));
   if (rubber) {
     const rb = new GeoBuilder();
-    rb.add(new RoundedBoxGeometry(width * 0.9, 0.024, length - 0.016, 3, 0.008), new THREE.Matrix4().makeTranslation(0, 0.004, length / 2 + 0.01));
-    for (let i = 0; i < 6; i++) rb.add(new RoundedBoxGeometry(width * 0.85, 0.004, 0.005, 1, 0.0015), new THREE.Matrix4().makeTranslation(0, 0.017, 0.025 + i * ((length - 0.035) / 5)));
+    rb.add(roundedBoxGeometry(width * 0.9, 0.024, length - 0.016, 3, 0.008), new THREE.Matrix4().makeTranslation(0, 0.004, length / 2 + 0.01));
+    for (let i = 0; i < 6; i++) rb.add(roundedBoxGeometry(width * 0.85, 0.004, 0.005, 1, 0.0015), new THREE.Matrix4().makeTranslation(0, 0.017, 0.025 + i * ((length - 0.035) / 5)));
     peg.add(mesh(rb.build(), M.rubber, 'rubber'));
   }
   g.add(peg);
@@ -4590,7 +4590,7 @@ export function chainGuide(o = {}) {
   const gb = new GeoBuilder();
   const win = height > 0.035 && length > 0.08 ? [{ slot: [-L + 0.032, -height * 0.48, L - 0.032, -height * 0.48], r: Math.min(0.009, height * 0.18) }] : [];
   for (const s of [-1, 1]) gb.add(plateGeometry(filletPolygon(side, 0.006, 3), 0.006, { bevel: 0.001, holes: win }), new THREE.Matrix4().makeTranslation(0, 0, s * (gap / 2 + 0.003)));
-  gb.add(new RoundedBoxGeometry(length - 0.044, 0.008, gap + 0.012, 2, 0.002), new THREE.Matrix4().makeTranslation(0, -height + 0.004, 0));
+  gb.add(roundedBoxGeometry(length - 0.044, 0.008, gap + 0.012, 2, 0.002), new THREE.Matrix4().makeTranslation(0, -height + 0.004, 0));
   g.add(mesh(gb.build(), material, 'guide'));
   const br = roundedBox(length * 0.7, 0.004, gap + 0.02, 0.0015, { material: M.steel, name: 'bracket' });
   br.position.y = 0.002;
@@ -4643,9 +4643,9 @@ export function radiator(o = {}) {
   const core = roundedBox(w, h - 2 * tankH, d, 0.0015, { material: radiatorCoreMaterial(w, h - 2 * tankH), name: 'core' });
   g.add(core);
   const tb = new GeoBuilder();
-  for (const s of [-1, 1]) tb.add(new RoundedBoxGeometry(w + 0.004, tankH, d + 0.008, 3, 0.008), new THREE.Matrix4().makeTranslation(0, s * (h / 2 - tankH / 2), 0));
+  for (const s of [-1, 1]) tb.add(roundedBoxGeometry(w + 0.004, tankH, d + 0.008, 3, 0.008), new THREE.Matrix4().makeTranslation(0, s * (h / 2 - tankH / 2), 0));
   for (const s of [-1, 1]) {
-    tb.add(new RoundedBoxGeometry(0.008, h - 2 * tankH, d + 0.004, 1, 0.0015), new THREE.Matrix4().makeTranslation(s * (w / 2 + 0.004), 0, 0));
+    tb.add(roundedBoxGeometry(0.008, h - 2 * tankH, d + 0.004, 1, 0.0015), new THREE.Matrix4().makeTranslation(s * (w / 2 + 0.004), 0, 0));
     tb.add(plateGeometry(roundedHull([[0, 0, 0.009], [s * 0.02, 0, 0.009]]), 0.003, { holes: [{ x: s * 0.02, y: 0, r: 0.004 }], bevel: 0.0006 }), new THREE.Matrix4().compose(V3(s * (w / 2 + 0.006), h * 0.25, 0), new THREE.Quaternion().setFromAxisAngle(V3(1, 0, 0), Math.PI / 2), V3(1, 1, 1)));
   }
   const neck = latheGeometry([[0.0105, 0], [0.0135, 0], [0.0135, 0.026], [0.015, 0.029], [0.0135, 0.032], [0.0135, 0.04], [0.0105, 0.04], [0.0105, 0]], { segments: 22, closed: true });
@@ -4673,7 +4673,7 @@ export function radiatorGuard(o = {}) {
   const frame = plateGeometry(roundedRectPoints(w, h, 0.012, 4), 0.003, { holes: [roundedRectPoints(w - 0.024, h - 0.024, 0.006, 3)], bevel: 0.0006 });
   g.add(mesh(frame, material, 'frame'));
   const sl = new GeoBuilder();
-  const slat = new RoundedBoxGeometry(w - 0.022, 0.02, 0.0018, 1, 0.0006);
+  const slat = roundedBoxGeometry(w - 0.022, 0.02, 0.0018, 1, 0.0006);
   for (let i = 0; i < louvres; i++) {
     const y = -h / 2 + 0.02 + ((h - 0.04) * (i + 0.5)) / louvres;
     sl.add(slat, new THREE.Matrix4().compose(V3(0, y, 0.004), new THREE.Quaternion().setFromAxisAngle(V3(1, 0, 0), angle * DEG), V3(1, 1, 1)));

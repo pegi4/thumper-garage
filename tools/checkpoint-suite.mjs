@@ -23,7 +23,7 @@ export const quickTests = [
   'vit2-geometry-test', 'vit2-oem-test', 'vit2-config-test',
   'fz6-config-test', 'fz6-frame-test', 'fz6-systems-test', 'fz6-body-test', 'fz6-controls-test', 'fz6-oem-test', 'fz6-geometry-test',
   'device-measure-test', 'perf/garage-merge-test', 'perf/primitive-builder-test', 'perf/primitive-plate-test',
-  'perf/decal-projection-test', 'workflows/bike-review-test',
+  'perf/decal-projection-test', 'perf/rounded-box-test', 'workflows/bike-review-test',
 ];
 
 export const ficheFiles = [
