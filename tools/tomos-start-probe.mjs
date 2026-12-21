@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Cold kick starts before the speaker chain. All variants follow one
-// 60 Hz rolling-road trace. Save diagnostic data only under build/.
+// rolling-road trace (60 Hz by default). Save diagnostics only under build/.
 // node tools/tomos-start-probe.mjs --bike tomos_a35 --listeners exhaust,onboard
 //   --rates 48000,44100 --pre-sweep 0,0.3,0.5,1 --seed 17 --dur 1.4
-//   --variants full,nofire,nokick,kicktq0 --out build/tomos-start-probe [--dump]
+//   --variants full,norough --drive-seed 30 --control-hz 60 --out build/tomos-start-probe [--dump]
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -17,14 +17,15 @@ import { createEngine } from '../src/audio/physical/multicyl.js';
 import { sparksNP, steps, db } from './artifact-detect.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const BLK = 128, CF = 1 / 60, QUIET = [0, 0, 0, 0, 1, 0, 0, 0];
+const BLK = 128, QUIET = [0, 0, 0, 0, 1, 0, 0, 0];
 const RATES = [44100, 48000];
 const LISTENERS = ['rear', 'side', 'rider', 'front', 'onboard', 'exhaust'];
-const VARIANTS = ['full', 'nofire', 'nokick', 'kicktq0'];
+const VARIANTS = ['full', 'nofire', 'nokick', 'kicktq0', 'norough'];
 
 const { values } = parseArgs({
   options: {
     seed: { type: 'string', default: '17' }, dur: { type: 'string', default: '1.4' },
+    'drive-seed': { type: 'string' }, 'control-hz': { type: 'string', default: '60' },
     bike: { type: 'string', default: 'tomos_a35' }, rates: { type: 'string', default: '48000,44100' },
     listeners: { type: 'string', default: 'exhaust' }, 'pre-sweep': { type: 'string', default: '0,0.3,0.5,1.0' },
     variants: { type: 'string', default: 'full,nofire,nokick,kicktq0' },
@@ -32,6 +33,7 @@ const { values } = parseArgs({
   },
 });
 const seed = Number(values.seed), durS = Number(values.dur), bike = values.bike;
+const driveSeed = Number(values['drive-seed'] ?? seed), controlHz = Number(values['control-hz']);
 function selection(name, allowed, parse = String) {
   const tokens = values[name].split(',');
   const items = tokens.map(parse);
@@ -46,7 +48,9 @@ const variants = selection('variants', VARIANTS);
 const OUT = path.resolve(ROOT, values.out);
 assert.ok(OUT.startsWith(path.resolve(ROOT, 'build') + path.sep), '--out must be under build/');
 assert.ok(['tomos_a35', 'tomos_apn6'].includes(bike), 'bike must be tomos_a35|tomos_apn6');
-assert.ok(Number.isSafeInteger(seed) && seed > 0 && seed <= 0xffffffff && durS >= .5 && durS <= 60, 'Expected a positive uint32 seed and 0.5–60 seconds');
+assert.ok([seed, driveSeed].every(n => Number.isSafeInteger(n) && n > 0 && n <= 0xffffffff), 'Expected positive uint32 seeds');
+assert.ok(durS >= .5 && durS <= 60, 'Expected 0.5–60 seconds');
+assert.ok([30, 60, 120].includes(controlHz), 'Expected 30, 60 or 120 Hz');
 const starterKind = SPECS[bike].engine.starter;
 assert.ok(['kick', 'electric'].includes(starterKind), 'starter kind from SPECS (' + starterKind + ')');
 
@@ -68,8 +72,8 @@ function makeDrive(durS, seed) {
   };
   const sparkCut = SPECS[bike].engine.spark_cut !== false;
   const ctrls = [];
-  for (let f = 0; f < Math.ceil((durS + 0.35) * 60) + 4; f++) {
-    dyno.step(CF, sim, { throttle: 0, lever: 0, brake: 0 });
+  for (let f = 0; f < Math.ceil((durS + 0.35) * controlHz) + 4; f++) {
+    dyno.step(1 / controlHz, sim, { throttle: 0, lever: 0, brake: 0 });
     const c = { rpm: sim.rpm, thr: 0, load: sim.load, gear: dyno.gear, clutch: dyno.engagement,
       speed: dyno.v, running: sim.running, limiter: sparkCut && sim.limiter };
     ctrls.push(c);
@@ -82,7 +86,7 @@ function makeDrive(durS, seed) {
     note: `RR native: gear ${dyno.gear}, clutch(engagement) ${dyno.engagement.toFixed(2)}, v ${dyno.v.toFixed(3)} m/s; limiter gated on spark_cut=${sparkCut}`,
   };
 }
-const drive = makeDrive(durS, seed);
+const drive = makeDrive(durS, driveSeed);
 
 // ───────────────────────────── one render cell ─────────────────────────────
 function render(rate, pre, variant, listener) {
@@ -91,6 +95,9 @@ function render(rate, pre, variant, listener) {
   const m = createEngine(rate, seed, cfg);
   m.configure(cfg); m.setMode('follow'); m.cycleLog = [];
   if (variant === 'kicktq0') m.kickTq = 0;                       // instance-only probe
+  // Isolate the pressure-to-crankcase path without touching gas exchange,
+  // knock, firing, structural impacts or random-number consumption.
+  if (variant === 'norough') m.combHP.run = () => 0;
   const id = `${bike}/${listener}/${rate}Hz/pre${pre}/${variant}`;
   const preN = Math.round(pre * rate), winN = Math.round(durS * rate);
   // cycleLog closes a whole cycle. Record successful ignition at the spark
@@ -102,11 +109,11 @@ function render(rate, pre, variant, listener) {
     spark.call(this, rpm);
     const sample = this.sampleIndex - zero;
     if (this.fired && sample >= 0 && sample < winN)
-      engineFires.push({ sample, t: sample / rate, rpm });
+      engineFires.push({ sample, t: sample / rate, rpm, driveRpm: this.c.rpm, running: !!this.c.running });
   };
   const total = Math.ceil((preN + winN + Math.round(0.2 * rate)) / BLK) * BLK;
   const L = new Float32Array(total), R = new Float32Array(total), frames = [];
-  const ctrlAt = (absT) => absT < 0 ? QUIET : drive.ctrlArr[Math.min(drive.ctrlArr.length - 1, Math.max(0, Math.floor(absT * 60)))];
+  const ctrlAt = (absT) => absT < 0 ? QUIET : drive.ctrlArr[Math.min(drive.ctrlArr.length - 1, Math.max(0, Math.floor(absT * controlHz)))];
   const set = (c, run, i, n) => {
     m.setControls(c[0], c[1], c[2], c[3], c[4], c[5], run == null ? c[6] : run, c[7]);
     m.render(L, R, i, n);
@@ -149,9 +156,10 @@ function render(rate, pre, variant, listener) {
     const d = path.join(OUT, 'cells', id), fw = (b) => Buffer.from(b.buffer, b.byteOffset, b.byteLength);
     mkdirSync(d, { recursive: true });
     writeFileSync(path.join(d, 'left.f32'), fw(winL)); writeFileSync(path.join(d, 'right.f32'), fw(winR));
-    writeFileSync(path.join(d, 'cell.json'), JSON.stringify({ id, bike, rate, pre, variant, listener, seed, engineFires, union, det }, null, 2) + '\n');
+    writeFileSync(path.join(d, 'cell.json'), JSON.stringify({ id, bike, rate, pre, variant, listener, seed, driveSeed, controlHz, engineFires, union, det }, null, 2) + '\n');
   }
-  return { id, rate, pre, variant, listener, det, union, engineFires, cyclePeaks, peakDb, kickBand, kicks: m.kicks, status: { nan: m.stats.nan, af: m.stats.afterfires, cycles: m.stats.cycles } };
+  return { id, rate, pre, variant, listener, det, union, engineFires, cyclePeaks, peakDb, kickBand, kicks: m.kicks,
+    status: { nan: m.stats.nan, af: m.stats.afterfires, cycles: m.stats.cycles, knocks: m.stats.knocks, clip: m.out.clip } };
 }
 
 // ───────────────────────────── matrix + report ─────────────────────────────
@@ -160,7 +168,7 @@ for (const listener of listeners) for (const rate of rates) {
   for (const pre of preSweep) for (const v of variants) cells.push(render(rate, pre, v, listener));
 }
 const fmt = (u) => u.slice(0, 6).map((e) => `${e.kind}${e.ch}@${e.t.toFixed(3)}`).join(' ') || '(none)';
-console.log(`drive ${bike} seed=${seed} start(${starterKind})@0 catch@${drive.startedAt}s kicks=${drive.kickCount} ` +
+console.log(`drive ${bike} seed=${seed} driveSeed=${driveSeed} at ${controlHz} Hz start(${starterKind})@0 catch@${drive.startedAt}s kicks=${drive.kickCount} ` +
   `first fires=${JSON.stringify(drive.fires.slice(0, 6))} | ${drive.note}`);
 for (const c of cells) {
   const n2 = c.union.filter((e) => e.kind === 'D2').length, n3 = c.union.filter((e) => e.kind === 'D3').length;
@@ -170,7 +178,7 @@ for (const c of cells) {
 console.log(`cells=${cells.length} totalEvents=${cells.reduce((s, c) => s + c.union.length, 0)}`);
 mkdirSync(OUT, { recursive: true });
 const report = {
-  kind: 'tomos-start-probe', schema: 2, bike, seed, durS, starterKind,
+  kind: 'tomos-start-probe', schema: 3, bike, seed, driveSeed, controlHz, durS, starterKind,
   detector: 'sparksNP(x,fs,rpmAt,{revs:1}) and steps(x,fs) default thresholds (D2 t0 0.3, D3 t0 0.25) + steps(x,fs,{t0:0}) view; cold interval not excluded',
   exactTiming: 'D2 marks the first sample in a packet. D3 marks a step. Engine fires use the ignition sample and cycle peaks use the cycle end.',
   interpretation: 'A timing match alone cannot identify the cause of a browser transient.',

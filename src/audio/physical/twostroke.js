@@ -910,7 +910,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.pc = T2_PATM; this.Tc = 310; this.mc = 0; this.mbc = 0; this.Vcc = this.Vcc0 || 2e-4;
     this.mdTr = 0; this.mdExP = 0; this.mdIn = 0; this.reedY = 0; this.reedV = 0; this.piH = 0; this.mbRunner = 0;
     this.mdOld = 0; this.mdNext = 0; this.aexNow = 0; this._pf = 0;
-    this.knockI = 0; this.knocked = false; this.knockPrev = 0; this.qRem = 0; this.qRemN = 0; this.Ts = 600; this.ps = T2_PATM; this.Vs = 1e-5;
+    this.knockI = 0; this.knocked = false; this.knockPrev = 0; this.knockSlice = 0; this.knockLeft = 0; this.Ts = 600; this.ps = T2_PATM; this.Vs = 1e-5;
     this.workCC = 0; this.mDel = 0; this.mDelFresh = 0; this.mInCyc = 0; this.trapM = 0; this.trapFresh = 0; this.trapPi = 0;
     this.misPrev = 0; this.fired = 0; this.firedPrev = 1; this.igK = 1; this.Tig = 700; this.Tport = 700; this.cT1[0] = 700; this.cMd1[0] = 0.002;
     this.excKnock = 0; this.fanPh = 0; this.advNow = this.advFix || 18; this.kSub = 1; this.pcMax = T2_PATM; this.pcMin = T2_PATM;
@@ -1063,9 +1063,9 @@ export class TwoStrokeEngine extends PhysicalEngine {
     // misfire stays in the cylinder as charge (it leaves by the exhaust purity rule)
     this.mFuelUnb = (mFuel - burnable) * complete; this.mAirEx = Math.max(0, mAir - burnable * T2_AFRST) * complete;
     this.thB0 = this.th + delay * T2_DEG; this.dthB = dur * T2_DEG;
-    this.burning = complete > 0; this.xbPrev = 0;
+    this.burning = complete > 0; this.xbPrev = 0; this.xb = 0;
     this.knockPrev = this.knocked ? 1 : 0; // the combustion that just ended (logged at the next TDC)
-    this.knockI = 0; this.knocked = false; this.qRem = 0; this.qRemN = 0; this.Ts = this.T; this.ps = this.p; this.Vs = Math.max(this.V, 1e-7);
+    this.knockI = 0; this.knocked = false; this.knockSlice = 0; this.knockLeft = 0; this.Ts = this.T; this.ps = this.p; this.Vs = Math.max(this.V, 1e-7);
     this.sparkFlag = fired ? 1 : 0;
     this.flags = (fired ? 1 : 0) | (complete < 0.6 && fired ? 2 : 0) | (this.limitCut || skip ? 8 : 0);
     this.trapAir = mAir;
@@ -1359,27 +1359,38 @@ export class TwoStrokeEngine extends PhysicalEngine {
       this.mdTr = mt;
       // blow-by past the ring to the crankcase
       let mbb = 0; if (p > pc) { t2Ofl(BLOWBY_AREA * 0.5, p, T, pc, Tc, gwC); mbb = T2_OF[0]; }
-      // heat release: Wiebe (a = 5, m = 2) + knock (end gas burns in ≈ 4 sub-steps)
-      let dQc = 0, dmbB = 0;
+      // Heat release: Wiebe flame (a = 5, m = 2) and rapid end-gas burn over four samples.
+      let released = 0;
       if (this.burning && thS >= this.thB0) {
         const x = (thS - this.thB0) / this.dthB;
         const xbw = 1 - Math.exp(-5 * x * x * x);
-        const dx = xbw - this.xbPrev;
-        dQc = this.Qcyc * dx; dmbB = this.mu0 * this.complete * dx; this.xbPrev = xbw; this.xb = xbw;
+        // The unperturbed flame front and the actual burned fraction only
+        // advance. After knock, 90% of the remaining charge burns separately.
+        const dx = Math.max(0, xbw - this.xbPrev);
+        if (dx > 0) this.xbPrev = xbw;
+        released = this.knocked ? 0.1 * dx : dx;
         if (this.knockOn && !this.knocked && xbw < 0.95) {
           // Livengood-Wu: I = ∫dt/τ, τ = 17.68 ms·(ON/100)^3.402·p[atm]^−1.7·exp(3800/T_u), T_u isentropic from the spark state
           const Tu = this.Ts * Math.pow(Math.max(1, p / this.ps), 0.2593);
           this.knockI += h / (this.knockOnK * Math.pow(p / T2_PATM, -1.7) * Math.exp(3800 / Tu));
           if (this.knockI >= 1) {
             this.knocked = true; this.stats.knocks++;
-            const rem = 1 - xbw;
-            this.qRem = this.Qcyc * rem * 0.9; this.qRemN = 4 * kS; dmbB += this.mu0 * this.complete * rem * 0.9; this.xbPrev = 1 - rem * 0.1;
+            const rem = 1 - this.xbPrev;
+            this.knockLeft = 4 * kS;
+            this.knockSlice = 0.9 * rem * (1 / this.knockLeft);
             this.excKnock += rem * this.mu0 * 3e4 * (p / 4e6);
           }
         }
         if (x > 1.6) this.burning = false;
       } else if (!this.burning) this.xb = 0;
-      if (this.qRemN > 0) { const q = this.qRem / this.qRemN; dQc += q; this.qRem -= q; this.qRemN--; }
+      if (this.knockLeft > 0) {
+        // Use the same fraction for heat and mass. Advancing the Wiebe
+        // cursor to include the end gas would subtract heat on the next step.
+        released += this.knockSlice;
+        this.knockLeft--;
+      }
+      this.xb += released;
+      const dQc = this.Qcyc * released, dmbB = this.mu0 * this.complete * released;
       // wall heat (Woschni) every 4 samples; crankcase: small h (cool gas)
       if (ss === 0 && (this.sampleIndex & 3) === 0) {
         const Sp = Math.max(0.5, 2 * this.S * Math.abs(rpm) / 60);

@@ -2,7 +2,7 @@
 export const quickTests = [
   'model-trailers-test', 'model-history-test', 'model-history-view-test', 'publish-snapshot-test',
   'ai-identify-test', 'garage-test', 'limiter-test', 'feel-sound-test', 'clip-test', 'clone-combustion-test',
-  'engine-continuity-test', 'multi-voice-test', 'decompressor-test', 'road-tap-test', 'audio-clock-test', 'startup-transients-test',
+  'engine-continuity-test', 'multi-voice-test', 'decompressor-test', 'road-tap-test', 'audio-clock-test', 'startup-transients-test', 'tomos-combustion-test',
   'measurement-sources-test',
   'terrain-test', 'mobile-world-test', 'game-test', 'bike-keys-test', 'hud-update-test', 'engine-lab-gearing-test',
   'apn-classic-test', 'tomos-apn6-geometry-test', 'apn-powertrain-test',
