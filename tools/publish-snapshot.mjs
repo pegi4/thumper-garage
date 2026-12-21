@@ -16,6 +16,10 @@ const blocks = /(^|\/)(?:\.env|\.git|\.t3|\.codex|\.pi|\.ssh|\.claude|node_modul
 const local = /\/(?:home|Users)\/[\w.-]+\/|[a-z]:[\\/]Users[\\/]\w+[\\/]|t3-(?:thread|context):\/\/|\.t3\/userdata\//i;
 const secret = /(?:sk-(?:or-v1-|proj-)?[a-z0-9_-]{24,}|gh[pours]_[a-z0-9]{28,}|github_pat_[a-z0-9_]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|https?:\/\/[^\s/@:]+:[^\s/@]+@|AKIA[A-Z0-9]{16}\b)/i;
 
+// Only reviewed garage renders may be shipped as images in the public build.
+const previews = JSON.parse(readFileSync(new URL('./bike-preview-hashes.json', import.meta.url), 'utf8'));
+const previewId = name => /^(?:public\/)?bikes\/(\w+)\.webp$/.exec(name)?.[1];
+
 // These are the reviewed public demo excerpts already distributed in the
 // Sound Compare page. A different or additional recording needs review.
 const clips = new Map([
@@ -41,6 +45,7 @@ export function eligible(name) {
   if (omit(name)) return false;
   if (/^(?:ARCHITECTURE\.md|LICENSE|README\.md|ROADMAP\.md|index\.html|package(?:-lock)?\.json|vite\.config\.js)$/.test(name)) return true;
   if (/^public\/(?:models\/[\w.-]+\.(?:glb|json)|sound-refs\/(?:refs\.json|[\w-]+\.ogg))$/.test(name)) return true;
+  if (name.startsWith('public/bikes/')) return Object.hasOwn(previews, previewId(name));
   if (/^(?:tools|src)\//.test(name)) return text.test(name);
   if (!name.startsWith('research/')) return false;
   // Include authored notes and derived data. No images, scans, reference
@@ -52,7 +57,10 @@ export function eligible(name) {
 export function audit(name, data) {
   if (secret.test(data.toString('latin1'))) throw Error('Possible credential in ' + name);
   if (local.test(data.toString('latin1'))) throw Error('Local path in ' + name);
-  if (name.endsWith('.ogg')) {
+  if (name.endsWith('.webp')) {
+    if (createHash('sha256').update(data).digest('hex') !== previews[previewId(name)])
+      throw Error('Unreviewed bike preview in ' + name);
+  } else if (name.endsWith('.ogg')) {
     if (!/^(?:public\/)?sound-refs\/[\w-]+\.ogg$/.test(name) ||
         createHash('sha256').update(data).digest('hex') !== clips.get(name.split('/').pop()))
       throw Error('Unreviewed sound reference in ' + name);
@@ -93,7 +101,7 @@ export function copyPublic(source, destination) {
 export function auditSite(dir) {
   let total = 0;
   visit(dir, (file, name) => {
-    if (omit(name) || !/\.(?:html|css|js|json|glb|ogg)$/.test(name)) throw Error('Unreviewed site file: ' + name);
+    if (omit(name) || !/\.(?:html|css|js|json|glb|ogg|webp)$/.test(name)) throw Error('Unreviewed site file: ' + name);
     audit(name, readFileSync(file));
     total++;
   });

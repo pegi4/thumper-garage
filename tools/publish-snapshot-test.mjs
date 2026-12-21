@@ -1,8 +1,9 @@
 import { strict as assert } from 'node:assert';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { audit, auditSite, copyPublic, eligible } from './publish-snapshot.mjs';
+import { BIKES } from '../src/bikes/registry.js';
 
 for (const name of [
   '.env', 'tools/.env.local.js', 'src/../other.js', 'src/.t3/' + 'userdata/cache.json',
@@ -18,6 +19,20 @@ assert.throws(() => audit('src/app.js', Buffer.from('sk-' + 'x'.repeat(40))), /c
 assert.throws(() => audit('README.md', Buffer.from('/' + 'home' + '/example/secret')), /Local path/);
 assert.throws(() => audit('public/sound-refs/automatic.ogg', Buffer.from('unexpected replacement')), /Unreviewed/);
 assert.throws(() => audit('extra.json', Buffer.from([0])), /binary/);
+const previews = JSON.parse(readFileSync('tools/bike-preview-hashes.json', 'utf8'));
+assert.deepEqual(Object.keys(previews).sort(), BIKES.map(b => b.id).sort());
+assert.equal(new Set(Object.values(previews)).size, BIKES.length);
+for (const { id } of BIKES) {
+  const name = 'bikes/' + id + '.webp';
+  const image = readFileSync('public/' + name);
+  assert.equal(eligible('public/' + name), true);
+  audit('public/' + name, image);
+  audit(name, image);
+  assert.throws(() => audit(name, Buffer.from('replacement')), /Unreviewed/);
+  assert.throws(() => audit('uploads/' + name, image), /Unreviewed/);
+}
+assert.equal(eligible('public/bikes/unreviewed.webp'), false);
+assert.equal(eligible('public/bikes/xr650r.png'), false);
 const dir = mkdtempSync(join(tmpdir(), 'public-filter-'));
 try {
   const dst = join(dir, 'result');

@@ -42,25 +42,37 @@ export class BikePicker {
       const s = specsFor(b.id);
       const e = s?.engine || {};
       const c = s?.colors?.[0];
+      const travel = s?.suspension?.rear?.travel_mm;
       const stripe = c ? `linear-gradient(90deg, ${c.primary || '#888'} 0 55%, ${c.secondary || c.primary || '#666'} 55% 80%, ${c.accent || c.secondary || '#444'} 80%)` : 'linear-gradient(90deg,#555,#333)';
       return h('button.bike-card', {
         class: `bike-card${b.id === currentId ? ' current' : ''}`,
+        'aria-current': b.id === currentId ? 'true' : null,
+        title: [s?.years, s?.variant].filter(Boolean).join(' · '),
         onclick: () => { this.close(); this.cb.onPick(b.id); },
       },
+      h('img.bike-preview', {
+        alt: '', width: 512, height: 320, loading: 'lazy', decoding: 'async', draggable: 'false',
+        onerror: event => event.currentTarget.remove(),
+        src: `${import.meta.env.BASE_URL}bikes/${b.id}.webp`,
+      }),
       h('div.bike-stripe', { style: { background: stripe } }),
       h('div.bike-num', bikeKeyForIndex(i) || ''),
-      h('div.bike-maker', s?.maker || b.name.split(' ')[0]),
+      h('div.bike-meta',
+        h('span.bike-maker', s?.maker || b.name.split(' ')[0]),
+        h('span.bike-years', shortYears(s?.years))),
       h('div.bike-title', s?.name?.replace(s?.maker || '', '').trim() || b.name.split(' ').slice(1).join(' ')),
-      h('div.bike-years', shortYears(s?.years) || '\u00a0'),
-      h('div.bike-variant', { title: [s?.years, s?.variant].filter(Boolean).join(' · ') }, s?.variant || ''),
       h('div.bike-figs',
         fig(e.displacement_cc, 'cc'), fig(e.power_hp, 'hp'), fig(e.torque_nm, 'N·m'),
         fig(s?.chassis?.wet_weight_kg ?? s?.chassis?.dry_weight_kg, 'kg')),
-      h('div.bike-tags', e.cooling ? h('span', e.cooling) : null, e.starter ? h('span', e.starter) : null, e.valves ? h('span', `${e.valves}v`) : null, s?.suspension?.rear?.travel_mm ? h('span', `${s.suspension.rear.travel_mm} mm travel`) : null),
+      h('div.bike-tags',
+        e.cooling ? h('span', e.cooling) : null,
+        e.starter ? h('span', e.starter) : null,
+        e.valves ? h('span', `${e.valves}v`) : null,
+        travel ? h('span', { title: 'Rear suspension travel' }, `${travel} mm`) : null),
       );
     });
     this.root.append(h('div.picker-card',
-      h('div.picker-head', h('span.panel-title', 'Choose your thumper'), h('span.muted', `${bikes.length} bikes${keys ? ` · press ${keys}` : ''}`), h('button.icon-btn', { html: icon('close'), onclick: () => this.close() })),
+      h('div.picker-head', h('span.panel-title', 'Choose your thumper'), h('span.muted', `${bikes.length} bikes${keys ? ` · press ${keys}` : ''}`), h('button.icon-btn', { 'aria-label': 'Close bike picker', html: icon('close'), onclick: () => this.close() })),
       h('div.picker-grid', cards)));
     this.root.classList.add('on');
   }

@@ -429,24 +429,42 @@ table.kv tr.long td { font: 12px/1.45 var(--font); color: var(--text-2); }
 @keyframes fade { from { opacity: 0; } }
 .picker-card, .help-card { width: min(1100px, calc(100vw - 40px)); max-height: calc(100vh - 60px); overflow: auto; background: var(--panel-solid); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
 .help-card { width: min(860px, calc(100vw - 40px)); }
-.picker-head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 20px; border-bottom: 1px solid var(--line); }
+.picker-head { position: sticky; top: 0; z-index: 1; background: var(--panel-solid); display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 20px; border-bottom: 1px solid var(--line); }
 .picker-head .icon-btn { margin-left: auto; }
+.picker-card { max-height: calc(100dvh - 32px); scroll-padding-top: 60px; overscroll-behavior: contain; }
 .picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 12px; padding: 16px; }
-.bike-card { position: relative; text-align: left; padding: 0 14px 14px; border-radius: 11px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01)); overflow: hidden; display: flex; flex-direction: column; gap: 2px; transition: border-color .15s, transform .15s; }
+.bike-card { --pad: 12px; position: relative; text-align: left; padding: 0 0 var(--pad); border-radius: 11px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.01)); overflow: hidden; display: flex; flex-direction: column; transition: border-color .15s, transform .15s; }
 .bike-card:hover { border-color: rgba(255,177,43,0.6); transform: translateY(-2px); }
 .bike-card.current { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(255,177,43,0.3); }
-.bike-stripe { height: 5px; margin: 0 -14px 12px; }
-.bike-num { position: absolute; right: 12px; top: 14px; font: 700 11px var(--mono); color: var(--muted); }
-.bike-maker { font: 700 10px var(--font); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
-.bike-title { font: 800 21px/1.15 var(--font); color: #fff; }
-.bike-years { font: 600 11.5px var(--mono); color: var(--text-2); margin-top: 1px; }
-.bike-variant { font-size: 11px; line-height: 1.4; color: var(--muted); min-height: 46px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; }
-.bike-figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 8px 0 8px; }
+.bike-preview { width: 100%; height: auto; aspect-ratio: 8 / 5; background: var(--panel-solid); }
+.bike-stripe { height: 3px; margin-bottom: 10px; }
+.bike-num:not(:empty) { position: absolute; left: 7px; top: 7px; padding: 2px 6px; border-radius: 5px; background: #101216db; color: var(--text); font: 700 11px/1.4 var(--mono); }
+.bike-card.current .bike-num { background: var(--accent); color: var(--bg); }
+.bike-stripe:first-child ~ .bike-num { display: none; }
+.bike-meta, .bike-title, .bike-figs, .bike-tags { margin-inline: var(--pad); }
+.bike-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 3px; }
+.bike-maker { font: 700 10px var(--font); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.bike-title { font: 800 17px/1.2 var(--font); color: #fff; margin-block: 3px 8px; text-wrap: balance; }
+.bike-years { font: 600 10px var(--mono); color: var(--text-2); }
+.bike-figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-block: auto 8px; }
 .fig { display: flex; flex-direction: column; }
 .fig b { font: 700 14px/1.1 var(--mono); color: var(--text); }
 .fig span { font: 600 9px var(--mono); color: var(--muted); }
-.bike-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-.bike-tags span { font: 600 9.5px var(--mono); padding: 2px 6px; border-radius: 9px; background: rgba(255,255,255,0.05); color: var(--text-2); }
+.bike-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+.bike-tags span { font: 600 9.5px var(--mono); padding: 2px 4px; border-radius: 9px; background: rgba(255,255,255,0.05); color: var(--text-2); }
+@media (max-width: 700px), (max-height: 540px) {
+  .picker-card { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  .picker-head { padding: 6px 8px 6px 12px; }
+  .picker-grid { grid-template-columns: repeat(auto-fill, minmax(min(158px, 48%), 1fr)); gap: 8px; padding: 8px; }
+  .bike-card { --pad: 8px; }
+  .bike-num { display: none; }
+  .bike-stripe { margin-bottom: 7px; }
+  .bike-meta { align-items: start; flex-direction: column; }
+  .bike-title { font-size: 15px; }
+  .bike-figs { margin-bottom: 0; display: flex; justify-content: space-between; }
+  .fig b { font-size: 12px; }
+  .bike-tags { display: none; }
+}
 .help-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px 26px; padding: 14px 20px 20px; }
 .help-sec h4 { margin: 8px 0 8px; font: 700 10.5px var(--font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
 .help-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--text-2); }
