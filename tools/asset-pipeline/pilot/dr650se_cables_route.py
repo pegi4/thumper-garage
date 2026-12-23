@@ -112,6 +112,37 @@ def pose_key(state):
     return "rest" if not state else json.dumps(state, sort_keys=True)
 
 
+def refit_plan(previous, seed):
+    """Move the front union and taper its translation to zero at the first guide."""
+    anchors = [i for i, w in enumerate(previous) if w["kind"] in CR.ANCHORED]
+    fixed = [w for w in seed if w["kind"] in CR.ANCHORED]
+    names = [(w["name"], w["kind"], w.get("frame")) for w in fixed]
+    if names != [(previous[i]["name"], previous[i]["kind"], previous[i].get("frame")) for i in anchors]:
+        raise ValueError("Anchor identities or carriers changed. Recompute the route.")
+    if anchors[:2] != [0, 1] or [a[:2] for a in names[:3]] != [
+            ("mc", "end"), ("mc_out", "stub"), ("clip_in", "guide")]:
+        raise ValueError("Expected the front hose from the banjo to the bracket clip")
+    for route in (previous, fixed):
+        pts = np.asarray([w["p"] for w in route], dtype=float)
+        if pts.shape != (len(route), 3) or not np.isfinite(pts).all():
+            raise ValueError("Invalid hose coordinates")
+    shifts = np.asarray([w["p"] for w in fixed]) - np.asarray([previous[i]["p"] for i in anchors])
+    if not np.allclose(shifts[0], shifts[1], rtol=0, atol=1e-5):
+        raise ValueError("The end and stub must translate together")
+    if np.any(np.abs(shifts[2:]) > 1e-5):
+        raise ValueError("Downstream attachments moved. Recompute the route.")
+    split = anchors[2]
+    result = [dict(w) for w in previous]
+    if not np.any(shifts[:2]):
+        return result
+    for i in range(2):
+        result[i]["p"] = list(fixed[i]["p"])
+    for i in range(2, split):
+        weight = (split - i) / (split - 2)
+        result[i]["p"] = np.round(np.asarray(previous[i]["p"]) + shifts[0] * weight, 2).tolist()
+    return result
+
+
 class Solver:
     def __init__(self, E, K, poses, others):
         self.E, self.K, self.poses, self.others = E, K, poses, others
@@ -631,6 +662,10 @@ class Solver:
             hist += h2
             wps = self.span_lengthen(spec, wps, poses)
         wps, _ = self.fair(spec, wps, poses, L_req)
+        return self.measure(spec, wps, poses, hist)
+
+    def measure(self, spec, wps, poses, hist):
+        L_req = 0.0
         if poses:
             rt = CR.Route({**spec, "waypoints": wps})
             rest = {(a, b): Lr for a, b, Lr in rt.span_rest()}
@@ -671,19 +706,70 @@ def clusters(ev, clear, thr):
     return out
 
 
+def fit_arc_spline(wps, radius):
+    """Fit a tangent line/arc spline without moving fittings or shared stations.
+
+    Each adjacent arc consumes R tan(turn/2) of a straight run. Solve all
+    shared runs together, penalising trim deficits and control displacement.
+    Extra room covers centi-mm serialization and the CAD run-end margin.
+    Infeasible fits are candidates only, screened by the actual route builder.
+    """
+    from scipy.optimize import least_squares
+
+    base = np.array([w["p"] for w in wps], dtype=float)
+    free = [i for i, w in enumerate(wps) if 0 < i < len(wps) - 1
+            and w.get("kind", "free") not in CR.ANCHORED and not w.get("keep") and not w.get("station")]
+    if not free:
+        return wps
+    points = base.copy()
+
+    def residual(x):
+        points[free] = base[free] + x.reshape(-1, 3)
+        runs = np.diff(points, axis=0)
+        lengths = np.linalg.norm(runs, axis=1)
+        unit = runs / np.maximum(lengths[:, None], 1e-8)
+        cosine = np.clip((unit[1:] * unit[:-1]).sum(axis=1), -0.999999, 1)
+        trim = (radius + 0.4) * np.sqrt((1 - cosine) / (1 + cosine))
+        used = np.r_[0, trim] + np.r_[trim, 0]
+        return np.r_[x, 30 * np.maximum(used + 0.15 - lengths * 0.999, 0)]
+
+    fit = least_squares(residual, np.zeros(3 * len(free)), max_nfev=60)
+    points[free] = base[free] + fit.x.reshape(-1, 3)
+    return [dict(w, p=p.round(2).tolist()) if i in free else w for i, (w, p) in enumerate(zip(wps, points))]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="")
     ap.add_argument("--iters", type=int, default=70)
+    ap.add_argument("--refit-start", choices=["front_brake_hose"],
+                    help="Update the solved front hose prefix from the translated master cylinder")
+    ap.add_argument("--fit-bends", action="store_true", help="refine solved routes with constrained arc splines")
     a = ap.parse_args()
+    if a.fit_bends and a.refit_start:
+        ap.error("refit the master cylinder before fitting bends")
+    if a.refit_start:
+        if a.only and a.only != a.refit_start:
+            ap.error("--refit-start processes only its named hose")
+        a.only = a.refit_start
     t0 = time.time()
     P, seeds, sizes, poses, K = load_inputs()
+    prev = json.load(open(OUT)) if os.path.isfile(OUT) else {"params": {}}
+    only = set(x for x in a.only.split(",") if x)
+    if a.refit_start:
+        key = f"geom.cables.route.{a.refit_start}"
+        if key not in prev["params"]:
+            ap.error("--refit-start needs an existing solved route")
+        original = V(prev["params"][key])["waypoints"]
+        seed = next(s["waypoints"] for s in seeds if s["name"] == a.refit_start)
+        refitted = refit_plan(original, seed)
+        if refitted == original:
+            print("Front union is already in position. No cable routes changed.")
+            return
     E = CE.Env.load(GLBS, spacing=1.5)
     print(f"env: {len(E.P)} samples, {len(E.names)} nodes, {time.time() - t0:.1f} s", flush=True)
     others = Others()
     S = Solver(E, K, poses, others)
-    prev = json.load(open(OUT)) if os.path.isfile(OUT) else {"params": {}}
-    only = set(x for x in a.only.split(",") if x)
     specs = []
     for sd in seeds:
         sz = sizes[sd["size"]]
@@ -718,7 +804,45 @@ def main():
             st0 = sp["waypoints"][0]["station"]
             if st0 in trunk_final:
                 sp = {**sp, "waypoints": [{**sp["waypoints"][0], "p": trunk_final[st0]}] + sp["waypoints"][1:]}
-        wps, ev, L_req, hist = S.solve(sp, a.iters)
+        refitting = sp["name"] == a.refit_start
+        if a.fit_bends:
+            old = V(recs[key])
+            sp["rpref"] = old["rpref"]
+            wps = old["waypoints"]
+            states = [st for st in poses.get(sp["poses"], [{}]) if st and any(st.values())]
+            score, ev, count = S._score(sp, wps, states, 0)
+            if count or score > 0:
+                trial = wps
+                for _ in range(3):
+                    trial = fit_arc_spline(trial, sp["rmin"])
+                    cost, candidate, bends = S._score(sp, trial, states, 0)
+                    if cost < score and bends <= count:
+                        score, wps, count = cost, trial, bends
+                    if cost < 1e-6:
+                        break
+                    trial, _ = S.relax(sp, [dict(w) for w in trial], 5, poses=states, pose_gain=0.5)
+            if wps == old["waypoints"]:
+                for st in [{}] + states:
+                    o = CR.Route(old).build(K, st, length=old["lengthMm"] if st else None)
+                    others.add(pose_key(st), samples(o)[0], sp["od"] / 2.0, sp["group"], sp["name"])
+                continue
+            wps, ev, L_req, hist = S.measure(sp, wps, states, [])
+        elif refitting:
+            old = V(recs[key])
+            sp["rpref"] = old["rpref"]
+            wps = refitted
+            end = next(i for i, w in enumerate(wps) if w["name"] == "clip_out")
+            prefix = wps[:end + 1]
+            # Both clip ends are fixed on the same carrier. Include the
+            # second one to preserve the tangent at entry during relaxation.
+            local = {**sp, "waypoints": prefix}
+            prefix, hist = S.relax(local, prefix, a.iters // 2)
+            prefix, _ = S.fair(local, prefix, [], 0.0, rounds=16)
+            wps = prefix + wps[end + 1:]
+            states = [st for st in poses.get(sp["poses"], [{}]) if st and any(st.values())]
+            wps, ev, L_req, hist = S.measure(sp, wps, states, hist)
+        else:
+            wps, ev, L_req, hist = S.solve(sp, a.iters)
         if sp["name"] == "harness_trunk":
             trunk_final.update(stations(sp, ev["pts"]))
         L = ev["out"]["length"]
@@ -760,6 +884,12 @@ def main():
                                 "built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
                      "inputs": ["geom.cables.routes.seed", "geom.cables.poses"] + GLBS,
                      "source": {"doc": "derived", "note": "pilot/dr650se_cables_route.py"}, "verified": False}
+        if a.fit_bends:
+            recs[key]["formula"] = "fit tangent arc spline trims to solved controls, screen against rest and posed clearance"
+        if refitting:
+            recs[key]["formula"] = ("translate end and stub to new master-cylinder seed, taper the displacement "
+                                   "to clip_in, relax controls on this prefix only, preserve the solved lower span, "
+                                   "then independently measure length, bends, clearances and slack")
         print(f"{sp['name']:28s} L {L:7.1f} (req {L_req:6.1f})  rest clear {clear[j]:6.2f} @ {ev['who'][j]}  "
               f"bend viol {len(ev['out']['bendViolations'])}  poses min "
               f"{min([x['minClearMm'] for x in res], default=float('nan')):6.2f} slack min "

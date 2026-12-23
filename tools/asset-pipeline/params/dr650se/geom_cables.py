@@ -115,8 +115,38 @@ anchor("carb_fuel_nipple", {"tip": [653.7, 622.9, -10.0], "dir": carb_rear, "len
        "fuel inlet nipple, carb local (-45, 10, 94), pointing rearward (carb +z)", ["geom.intake.carb"])
 anchor("fuel_cock_outlet", {"tip": [730.0, 757.4, -87.7], "dir": [-0.5, -0.8, 0.33], "len": 22.0, "od": 9.0},
        "fuel cock outlet spigot (intake package, 421A-1): tip + axis", ["geom.intake.fuel_cock"])
-anchor("front_mc_eye", {"c": [913.6, 1111.75, 182.0], "axis": [0, 1, 0], "t": 7.5},
-       "front MC banjo eye between the union-bolt washers (brake_union_front_1, vertical bolt)", ["geom.front_mc"])
+# Follow the modelled master cylinder at the right grip. The union points
+# down below the boss. Keep the 1.5 mm washer and existing 7.5 mm hose eye.
+def front_mc_eye():
+    def params(file):
+        with open(os.path.join(HERE, file + ".json")) as f:
+            return json.load(f)["params"]
+
+    def dimension(records, key, unit="mm"):
+        record = records[key]
+        if record["unit"] != unit:
+            raise ValueError(f"{key} must be in {unit}")
+        return record["value"]
+
+    wheel = params("_geom_front_wheel")
+    grip = dimension(params("controls"), "rider.grip_r", "m")
+    x, y, z = (v * 1000 for v in grip)
+    bar = dimension(params("triple_clamp"), "handlebar.dia")
+    mc = "geom.brake.front.mc."
+    offset, length, width, height = (dimension(wheel, mc + k) for k in
+                                     ("inboard_from_grip", "body_len", "body_w", "body_h"))
+    # See cad/lib/front_wheel_build.py and cad/lib/brake.py, master_cylinder.
+    eye = 7.5
+    centre = [x + bar / 2 + width * 0.55 + 2, y - 2 - height / 2 - 8 - 1.5 - eye / 2,
+              z - offset + 8 - length / 4]
+    return {"c": [round(c, 2) for c in centre], "axis": [0, 1, 0], "t": eye}
+
+
+anchor("front_mc_eye", front_mc_eye(),
+       "front MC banjo eye at the downward outlet, set by the grip, clamp and boss position "
+       "(brake_union_front_1, 1.5 mm sealing washer and 7.5 mm eye)",
+       ["rider.grip_r", "handlebar.dia", "geom.brake.front.mc.inboard_from_grip", "geom.brake.front.mc.body_len",
+        "geom.brake.front.mc.body_w", "geom.brake.front.mc.body_h"])
 anchor("front_caliper_eye", {"c": [1376.0, 395.2, -95.25], "axis": [0, 0, 1], "t": 7.5},
        "caliper banjo eye (brake_union_front_2, bolt along z)", ["geom.front_caliper"])
 anchor("upper_bracket_clip", {"c": [1045.21, 1078.19, -18.0], "axis": [0.0, 0.0, 1.0], "w_in": 10.0},

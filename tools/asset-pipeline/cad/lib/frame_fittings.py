@@ -207,7 +207,7 @@ def bar_peg(*, pivot, length, od, knuckle_w, bore, side=1, drop=0.0):
     return out - cyl((px - knuckle_w, py, pz), (px + knuckle_w, py, pz), bore)
 
 
-def pillion_bracket(*, holes, pivot, t, z_out, ear_gap, ear_t, ear_r, hole_d, pin_hole, side=1):
+def pillion_bracket(*, holes, pivot, t, z_out, ear_gap, ear_t, ear_r, hole_d, pin_hole, side=1, offset=0.0):
     """Pillion footrest bracket: plate (outer face z_out, thickness t) on the frame bolts with a
     two-ear clevis around the pillion pin (axis app x)."""
     zo = side * z_out
@@ -216,7 +216,21 @@ def pillion_bracket(*, holes, pivot, t, z_out, ear_gap, ear_t, ear_r, hole_d, pi
     # pivot lobe + one lobe per ear, so both ears stand on the plate (lobe radius 12 reaches the ear's outer face)
     xe = ear_gap / 2.0 + ear_t - 12.0
     f = lobe_face(list(holes) + [(px, py + ear_r), (px - xe, py + ear_r), (px + xe, py + ear_r)], 12.0)
-    out = _extrude_z(f, min(zi, zo), max(zi, zo))
+    if offset:
+        # Keep the bolt pads flat. Clip the plate outline with a folded YZ
+        # section, moving both the lower web and the clevis outboard.
+        high = min(y for x, y in holes) - 12.0
+        low = py + 30.0
+        section = [(py - 20, offset), (low, offset), (high, 0), (max(y for x, y in holes) + 15, 0)]
+        profile = [(y, zo + side * dz) for y, dz in section]
+        profile += [(y, zi + side * dz) for y, dz in reversed(section)]
+        plane = bd.Plane(origin=(px - 30, 0, 0), x_dir=(0, 1, 0), z_dir=(1, 0, 0))
+        fold = plane * bd.Polygon(*profile, align=None)
+        zo += side * offset
+        out = _extrude_z(f, min(zi, zo), max(zi, zo)) & bd.extrude(
+            fold, amount=max(x for x, y in holes) - px + 50, dir=(1, 0, 0))
+    else:
+        out = _extrude_z(f, min(zi, zo), max(zi, zo))
     for sx in (-1, 1):
         x0 = px + sx * ear_gap / 2.0
         x1 = x0 + sx * ear_t

@@ -143,11 +143,12 @@ def dr650se():
         "geom.front_wheel.axle.head_hex": E(22.0, 3.0, "EST", "axle head across flats (head on the RIGHT, axle pulled to the right in FIG.530A)"),
         "geom.front_wheel.axle.head_len": E(10.0, 3.0, "EST", "axle head length"),
         # master cylinder (537A)
-        "geom.brake.front.mc.inboard_from_grip": E(243.0, 15.0, "EST", "MC clamp centre inboard of the right grip end (grip + perch). "
-                                                   "Was 175 +-30; set by task dr-fork_steering 2026-12-16 from the OM 2020 p.23 "
-                                                   "cockpit drawing (reservoir 182-200 mm from the bar centre at 1.82 mm/px) and "
-                                                   "the bar-end stack: weight 30 + grip 122 + RH switch/throttle case 42 + MC "
-                                                   "body outboard reach"),
+        "geom.brake.front.mc.inboard_from_grip": E(253.0, 15.0, "EST", "The 2020 owner manual cockpit view (p.23, 1.82 mm/px) places the "
+                                                   "reservoir centre 182-200 mm from the bar centre. In this model the reservoir "
+                                                   "sits 0.25 * 62 + 2 = 17.5 mm outboard of the clamp. With a 432.5 mm half-span, "
+                                                   "a clamp 253 mm from the grip end puts the reservoir at 197 mm and leaves "
+                                                   "2.5 mm between the switch and piston boot. The earlier 243 mm estimate put "
+                                                   "the boot 7.5 mm into the switch. Clamp position remains an estimate."),
         "geom.brake.front.mc.body_len": E(62.0, 8.0, "fiche", "MC body length along the bar"),
         "geom.brake.front.mc.body_w": E(30.0, 6.0, "fiche", "MC body depth (fore-aft)"),
         "geom.brake.front.mc.body_h": E(34.0, 6.0, "fiche", "MC body height"),
@@ -178,7 +179,8 @@ def dr650se():
                  "the slider body. The front-wheel GLB built before 2026-12-16 used lug_inner_lat 70.",
         "chosen": "values updated here; disc.lat left at -60 EST until the fork package (step 4) sets the slider shape; rebuild "
                   "the dr650se front wheel and re-run its checks. RESOLVED 2026-12-16 by task dr-fork_steering: disc.lat -54 "
-                  "+-6 (heads clear the slider foot), mc.inboard_from_grip 243 +-15 (OM cockpit drawing); front wheel rebuilt",
+                  "+-6 (heads clear the slider foot). The 2026-12-21 control layout uses 253 +-15 mm for the master "
+                  "cylinder after accounting for the reservoir offset and piston boot.",
         "owner": "params dr650se / front wheel + fork packages"}]
     return P, conflicts
 

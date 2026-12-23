@@ -1,7 +1,7 @@
 {
  "meta": {
   "generated": "pilot/dr650se_cables_route.py",
-  "date": "2026-12-18",
+  "date": "2026-12-23",
   "glbs": [
    "build/dr650se_base.raw.glb",
    "build/dr650se_electrical.raw.glb",
@@ -208,9 +208,9 @@
      {
       "name": "cock_tip_g0",
       "p": [
-       652.0,
-       661.67,
-       -61.7
+       616.3,
+       644.03,
+       -51.65
       ],
       "frame": "frame",
       "kind": "free",
@@ -247,35 +247,38 @@
       ]
      }
     ],
-    "lengthMm": 215.2,
+    "lengthMm": 240.3,
     "lengthReqMm": 0.0,
-    "bendViolations": [
-     {
-      "corner": 3,
-      "radiusMm": 17.31,
-      "rminMm": 33.0,
-      "turnDeg": 108.3
-     }
-    ],
+    "bendViolations": [],
     "rest": {
-     "minClearMm": 3.36,
-     "at": "cap_130a",
-     "minCableClearMm": 255.19
+     "minClearMm": 0.96,
+     "at": "outlet_tube",
+     "minCableClearMm": 245.92
     },
     "poses": [],
-    "iterations": 1,
-    "history": [
-     [
-      0.0,
-      0.0
-     ]
+    "iterations": 0,
+    "history": [],
+    "collisions": [
+     {
+      "s": [
+       168.8,
+       170.7
+      ],
+      "node": "outlet_tube",
+      "minClearMm": 0.96,
+      "minCableMm": 257.55,
+      "at": [
+       626.2,
+       648.1,
+       -48.9
+      ]
+     }
     ],
-    "collisions": [],
     "mounts": {}
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -1071,9 +1074,9 @@
      {
       "name": "carb_out_g0",
       "p": [
-       725.0,
-       701.0,
-       68.28
+       739.82,
+       699.27,
+       74.91
       ],
       "frame": "frame",
       "kind": "free",
@@ -1086,9 +1089,9 @@
      {
       "name": "carb_out_g1",
       "p": [
-       597.0,
-       497.0,
-       128.28
+       597.66,
+       496.8,
+       129.26
       ],
       "frame": "frame",
       "kind": "free",
@@ -1170,41 +1173,30 @@
       "touch": []
      }
     ],
-    "lengthMm": 540.8,
+    "lengthMm": 552.3,
     "lengthReqMm": 0.0,
     "bendViolations": [
      {
       "corner": 1,
-      "radiusMm": 12.97,
+      "radiusMm": 23.61,
       "rminMm": 25.5,
-      "turnDeg": 75.6
-     },
-     {
-      "corner": 2,
-      "radiusMm": 24.5,
-      "rminMm": 25.5,
-      "turnDeg": 58.2
+      "turnDeg": 50.9
      }
     ],
     "rest": {
      "minClearMm": 1.61,
      "at": "footrest_bracket_r",
-     "minCableClearMm": 94.6
+     "minCableClearMm": 101.73
     },
     "poses": [],
-    "iterations": 1,
-    "history": [
-     [
-      0.0,
-      0.0
-     ]
-    ],
+    "iterations": 0,
+    "history": [],
     "collisions": [],
     "mounts": {}
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -2202,9 +2194,9 @@
      {
       "name": "bar_clamp_l_f1",
       "p": [
-       1056.02,
-       1119.64,
-       -74.62
+       1056.42,
+       1119.44,
+       -74.5
       ],
       "frame": "frame",
       "kind": "free",
@@ -2217,9 +2209,9 @@
      {
       "name": "bar_clamp_l_f2",
       "p": [
-       1132.73,
-       1110.53,
-       -50.98
+       1134.02,
+       1116.54,
+       -47.13
       ],
       "frame": "frame",
       "kind": "free",
@@ -2232,9 +2224,9 @@
      {
       "name": "bar_clamp_l_f3",
       "p": [
-       1069.23,
-       1051.36,
-       -63.17
+       1069.06,
+       1051.4,
+       -64.4
       ],
       "frame": "frame",
       "kind": "free",
@@ -2247,9 +2239,9 @@
      {
       "name": "bar_clamp_l_f4",
       "p": [
-       1071.15,
+       1071.11,
        1011.12,
-       -60.55
+       -61.49
       ],
       "frame": "frame",
       "kind": "free",
@@ -2262,9 +2254,9 @@
      {
       "name": "bar_clamp_l_f5",
       "p": [
-       1066.2,
+       1066.19,
        969.03,
-       -57.27
+       -57.28
       ],
       "frame": "frame",
       "kind": "free",
@@ -2488,7 +2480,7 @@
       ]
      }
     ],
-    "lengthMm": 1210.0,
+    "lengthMm": 1212.4,
     "lengthReqMm": 1198.4,
     "bendViolations": [],
     "rest": {
@@ -2501,15 +2493,15 @@
       "state": {
        "steerDeg": -43.0
       },
-      "slackMm": 131.3,
-      "minClearMm": -0.14,
+      "slackMm": 139.4,
+      "minClearMm": 0.76,
       "at": "upper_bracket",
-      "atS": 447.9,
+      "atS": 448.8,
       "spanSlack": [
        [
         "bar_clamp_l",
         "frame_clamp",
-        131.3
+        139.4
        ]
       ],
       "minCableClearMm": -3.0
@@ -2518,15 +2510,15 @@
       "state": {
        "steerDeg": -35.0
       },
-      "slackMm": 134.2,
-      "minClearMm": 0.39,
-      "at": "upper_bracket",
-      "atS": 448.7,
+      "slackMm": 142.3,
+      "minClearMm": 0.84,
+      "at": "inner_tube_l",
+      "atS": 554.0,
       "spanSlack": [
        [
         "bar_clamp_l",
         "frame_clamp",
-        134.2
+        142.3
        ]
       ],
       "minCableClearMm": -3.0
@@ -2535,7 +2527,7 @@
       "state": {
        "steerDeg": 35.0
       },
-      "slackMm": 159.1,
+      "slackMm": 167.2,
       "minClearMm": 1.02,
       "at": "handlebar",
       "atS": 201.2,
@@ -2543,7 +2535,7 @@
        [
         "bar_clamp_l",
         "frame_clamp",
-        159.1
+        167.2
        ]
       ],
       "minCableClearMm": -3.0
@@ -2552,41 +2544,28 @@
       "state": {
        "steerDeg": 43.0
       },
-      "slackMm": 160.8,
-      "minClearMm": 0.56,
+      "slackMm": 168.9,
+      "minClearMm": 0.64,
       "at": "meter_bracket",
-      "atS": 444.2,
+      "atS": 444.4,
       "spanSlack": [
        [
         "bar_clamp_l",
         "frame_clamp",
-        160.8
+        168.9
        ]
       ],
       "minCableClearMm": -3.0
      }
     ],
-    "iterations": 46,
-    "history": [
-     [
-      0.0,
-      1.79
-     ],
-     [
-      0.0,
-      1.97
-     ],
-     [
-      0.0,
-      1.14
-     ]
-    ],
+    "iterations": 0,
+    "history": [],
     "collisions": [],
     "mounts": {}
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -3265,9 +3244,9 @@
      {
       "name": "lever_out_f1",
       "p": [
-       919.52,
-       1111.79,
-       -212.83
+       920.12,
+       1099.7,
+       -211.91
       ],
       "frame": "frame",
       "kind": "free",
@@ -3690,18 +3669,11 @@
       ]
      }
     ],
-    "lengthMm": 1141.2,
-    "lengthReqMm": 1162.7,
-    "bendViolations": [
-     {
-      "corner": 1,
-      "radiusMm": 11.51,
-      "rminMm": 15.0,
-      "turnDeg": 111.8
-     }
-    ],
+    "lengthMm": 1146.5,
+    "lengthReqMm": 1165.0,
+    "bendViolations": [],
     "rest": {
-     "minClearMm": -1.5,
+     "minClearMm": -1.51,
      "at": "horn",
      "minCableClearMm": 3.01
     },
@@ -3711,9 +3683,9 @@
        "steerDeg": -43.0
       },
       "slackMm": 71.1,
-      "minClearMm": -1.5,
+      "minClearMm": -1.51,
       "at": "horn",
-      "atS": 746.2,
+      "atS": 751.4,
       "spanSlack": [
        [
         "bar_tie",
@@ -3728,9 +3700,9 @@
        "steerDeg": -35.0
       },
       "slackMm": 70.6,
-      "minClearMm": -1.5,
+      "minClearMm": -1.51,
       "at": "horn",
-      "atS": 746.1,
+      "atS": 751.4,
       "spanSlack": [
        [
         "bar_tie",
@@ -3747,7 +3719,7 @@
       "slackMm": 69.2,
       "minClearMm": -1.84,
       "at": "frame",
-      "atS": 443.7,
+      "atS": 449.0,
       "spanSlack": [
        [
         "bar_tie",
@@ -3761,40 +3733,27 @@
       "state": {
        "steerDeg": 43.0
       },
-      "slackMm": 69.4,
-      "minClearMm": -1.5,
+      "slackMm": 69.5,
+      "minClearMm": -1.51,
       "at": "horn",
-      "atS": 746.3,
+      "atS": 751.6,
       "spanSlack": [
        [
         "bar_tie",
         "frame_clamp",
-        69.4
+        69.5
        ]
       ],
       "minCableClearMm": 2.97
      }
     ],
-    "iterations": 70,
-    "history": [
-     [
-      3.09,
-      3.09
-     ],
-     [
-      3.28,
-      3.28
-     ],
-     [
-      2.94,
-      2.94
-     ]
-    ],
+    "iterations": 0,
+    "history": [],
     "collisions": [
      {
       "s": [
-       682.2,
-       688.1
+       687.4,
+       693.4
       ],
       "node": "horn",
       "minClearMm": -1.45,
@@ -3807,11 +3766,11 @@
      },
      {
       "s": [
-       740.3,
-       747.8
+       745.5,
+       753.1
       ],
       "node": "horn",
-      "minClearMm": -1.5,
+      "minClearMm": -1.51,
       "minCableMm": 49.62,
       "at": [
        1006.4,
@@ -3824,7 +3783,7 @@
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -5099,7 +5058,7 @@
       "p": [
        924.8,
        1111.75,
-       170.57
+       160.57
       ],
       "frame": "steer",
       "kind": "end",
@@ -5113,7 +5072,7 @@
       "p": [
        943.0,
        1111.75,
-       152.01
+       142.01
       ],
       "frame": "steer",
       "kind": "stub",
@@ -5124,9 +5083,9 @@
      {
       "name": "mc_out_f1",
       "p": [
-       970.1,
-       1110.63,
-       124.92
+       970.86,
+       1106.99,
+       116.74
       ],
       "frame": "frame",
       "kind": "free",
@@ -5139,9 +5098,9 @@
      {
       "name": "mc_out_f2",
       "p": [
-       996.9,
-       1109.53,
-       98.14
+       998.34,
+       1106.57,
+       92.03
       ],
       "frame": "frame",
       "kind": "free",
@@ -5154,9 +5113,9 @@
      {
       "name": "mc_out_f3",
       "p": [
-       1026.65,
-       1113.53,
-       72.22
+       1028.68,
+       1111.35,
+       67.93
       ],
       "frame": "frame",
       "kind": "free",
@@ -5171,7 +5130,7 @@
       "p": [
        1034.11,
        1103.47,
-       37.41
+       34.91
       ],
       "frame": "frame",
       "kind": "free",
@@ -5512,13 +5471,13 @@
       ]
      }
     ],
-    "lengthMm": 1114.2,
-    "lengthReqMm": 1126.5,
+    "lengthMm": 1107.0,
+    "lengthReqMm": 1120.2,
     "bendViolations": [],
     "rest": {
-     "minClearMm": 1.25,
-     "at": "upper_bracket",
-     "minCableClearMm": 4.82
+     "minClearMm": 1.46,
+     "at": "under_bracket",
+     "minCableClearMm": 4.67
     },
     "poses": [
      {
@@ -5527,9 +5486,9 @@
        "frontTravel": -25.0
       },
       "slackMm": 39.9,
-      "minClearMm": 1.25,
-      "at": "upper_bracket",
-      "atS": 175.2,
+      "minClearMm": 1.46,
+      "at": "under_bracket",
+      "atS": 467.8,
       "spanSlack": [
        [
         "guide_out",
@@ -5537,7 +5496,7 @@
         39.9
        ]
       ],
-      "minCableClearMm": 92.18
+      "minCableClearMm": 92.23
      },
      {
       "state": {
@@ -5545,9 +5504,9 @@
        "frontTravel": 0.0
       },
       "slackMm": 64.8,
-      "minClearMm": 1.25,
-      "at": "upper_bracket",
-      "atS": 175.2,
+      "minClearMm": 1.46,
+      "at": "under_bracket",
+      "atS": 467.8,
       "spanSlack": [
        [
         "guide_out",
@@ -5555,7 +5514,7 @@
         64.8
        ]
       ],
-      "minCableClearMm": 92.18
+      "minCableClearMm": 92.23
      },
      {
       "state": {
@@ -5565,7 +5524,7 @@
       "slackMm": 295.2,
       "minClearMm": -2.56,
       "at": "fork_boot_l",
-      "atS": 1019.6,
+      "atS": 1012.5,
       "spanSlack": [
        [
         "guide_out",
@@ -5573,7 +5532,7 @@
         295.2
        ]
       ],
-      "minCableClearMm": 92.18
+      "minCableClearMm": 92.23
      },
      {
       "state": {
@@ -5583,7 +5542,7 @@
       "slackMm": 39.9,
       "minClearMm": 0.21,
       "at": "fuel_tank_front_cover",
-      "atS": 592.1,
+      "atS": 584.9,
       "spanSlack": [
        [
         "guide_out",
@@ -5591,7 +5550,7 @@
         39.9
        ]
       ],
-      "minCableClearMm": 92.18
+      "minCableClearMm": 92.23
      },
      {
       "state": {
@@ -5601,7 +5560,7 @@
       "slackMm": 295.2,
       "minClearMm": -2.56,
       "at": "fork_boot_l",
-      "atS": 1019.6,
+      "atS": 1012.5,
       "spanSlack": [
        [
         "guide_out",
@@ -5609,7 +5568,7 @@
         295.2
        ]
       ],
-      "minCableClearMm": 92.18
+      "minCableClearMm": 92.23
      },
      {
       "state": {
@@ -5619,7 +5578,7 @@
       "slackMm": 39.9,
       "minClearMm": -3.56,
       "at": "horn",
-      "atS": 554.4,
+      "atS": 547.3,
       "spanSlack": [
        [
         "guide_out",
@@ -5627,7 +5586,7 @@
         39.9
        ]
       ],
-      "minCableClearMm": 92.18
+      "minCableClearMm": 92.23
      },
      {
       "state": {
@@ -5637,7 +5596,7 @@
       "slackMm": 64.8,
       "minClearMm": -3.48,
       "at": "horn",
-      "atS": 550.7,
+      "atS": 543.5,
       "spanSlack": [
        [
         "guide_out",
@@ -5645,7 +5604,7 @@
         64.8
        ]
       ],
-      "minCableClearMm": 92.18
+      "minCableClearMm": 92.23
      },
      {
       "state": {
@@ -5655,7 +5614,7 @@
       "slackMm": 295.2,
       "minClearMm": -3.35,
       "at": "horn",
-      "atS": 550.1,
+      "atS": 543.0,
       "spanSlack": [
        [
         "guide_out",
@@ -5663,22 +5622,18 @@
         295.2
        ]
       ],
-      "minCableClearMm": 92.18
+      "minCableClearMm": 92.23
      }
     ],
-    "iterations": 44,
+    "iterations": 2,
     "history": [
      [
-      0.0,
-      4.72
+      3.02,
+      0.0
      ],
      [
       0.0,
-      4.67
-     ],
-     [
-      0.0,
-      4.6
+      0.0
      ]
     ],
     "collisions": [],
@@ -5686,7 +5641,7 @@
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "translate end and stub to new master-cylinder seed, taper the displacement to clip_in, relax controls on this prefix only, preserve the solved lower span, then independently measure length, bends, clearances and slack",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -7356,9 +7311,9 @@
      {
       "name": "trunk_f8",
       "p": [
-       923.37,
-       1098.73,
-       -235.04
+       909.68,
+       1077.19,
+       -246.37
       ],
       "frame": "frame",
       "kind": "free",
@@ -7419,20 +7374,13 @@
       }
      }
     ],
-    "lengthMm": 371.9,
-    "lengthReqMm": 381.7,
-    "bendViolations": [
-     {
-      "corner": 9,
-      "radiusMm": 14.24,
-      "rminMm": 30.0,
-      "turnDeg": 91.8
-     }
-    ],
+    "lengthMm": 384.6,
+    "lengthReqMm": 393.3,
+    "bendViolations": [],
     "rest": {
-     "minClearMm": 1.09,
+     "minClearMm": 1.13,
      "at": "knuckle_cover_l",
-     "minCableClearMm": 7.9
+     "minCableClearMm": 10.51
     },
     "poses": [
      {
@@ -7440,67 +7388,54 @@
        "steerDeg": -43.0
       },
       "slackMm": 0.0,
-      "minClearMm": 1.09,
+      "minClearMm": 1.13,
       "at": "knuckle_cover_l",
-      "atS": 308.9,
+      "atS": 310.8,
       "spanSlack": [],
-      "minCableClearMm": 7.9
+      "minCableClearMm": 15.27
      },
      {
       "state": {
        "steerDeg": -35.0
       },
       "slackMm": -0.0,
-      "minClearMm": 1.09,
+      "minClearMm": 1.13,
       "at": "knuckle_cover_l",
-      "atS": 308.9,
+      "atS": 310.8,
       "spanSlack": [],
-      "minCableClearMm": 7.9
+      "minCableClearMm": 15.27
      },
      {
       "state": {
        "steerDeg": 35.0
       },
       "slackMm": 0.0,
-      "minClearMm": 1.09,
+      "minClearMm": 1.13,
       "at": "knuckle_cover_l",
-      "atS": 308.9,
+      "atS": 310.8,
       "spanSlack": [],
-      "minCableClearMm": 2.6
+      "minCableClearMm": 3.37
      },
      {
       "state": {
        "steerDeg": 43.0
       },
       "slackMm": 0.0,
-      "minClearMm": 1.09,
+      "minClearMm": 1.13,
       "at": "knuckle_cover_l",
-      "atS": 308.9,
+      "atS": 310.8,
       "spanSlack": [],
       "minCableClearMm": 0.57
      }
     ],
-    "iterations": 70,
-    "history": [
-     [
-      0.62,
-      5.23
-     ],
-     [
-      0.0,
-      5.23
-     ],
-     [
-      2.5,
-      5.23
-     ]
-    ],
+    "iterations": 0,
+    "history": [],
     "collisions": [],
     "mounts": {}
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -7546,9 +7481,9 @@
      {
       "name": "trunk_f1",
       "p": [
-       1101.71,
-       1023.58,
-       16.14
+       1102.77,
+       1023.4,
+       12.82
       ],
       "frame": "frame",
       "kind": "free",
@@ -7561,9 +7496,9 @@
      {
       "name": "trunk_f2",
       "p": [
-       1070.98,
-       1044.21,
-       22.9
+       1069.59,
+       1043.7,
+       25.85
       ],
       "frame": "frame",
       "kind": "free",
@@ -7576,9 +7511,9 @@
      {
       "name": "trunk_f3",
       "p": [
-       1048.15,
-       1022.03,
-       53.62
+       1049.35,
+       1023.44,
+       52.44
       ],
       "frame": "frame",
       "kind": "free",
@@ -7591,9 +7526,9 @@
      {
       "name": "trunk_f4",
       "p": [
-       1051.83,
-       1011.54,
-       67.11
+       1050.57,
+       1011.1,
+       68.91
       ],
       "frame": "frame",
       "kind": "free",
@@ -7606,9 +7541,9 @@
      {
       "name": "trunk_f5",
       "p": [
-       1016.75,
-       1000.99,
-       133.42
+       1018.68,
+       999.65,
+       129.82
       ],
       "frame": "frame",
       "kind": "free",
@@ -7621,9 +7556,9 @@
      {
       "name": "trunk_f6",
       "p": [
-       979.53,
-       1008.28,
-       132.35
+       978.23,
+       1009.6,
+       135.68
       ],
       "frame": "frame",
       "kind": "free",
@@ -7636,9 +7571,9 @@
      {
       "name": "trunk_f7",
       "p": [
-       983.77,
-       1053.65,
-       186.4
+       982.56,
+       1053.78,
+       186.39
       ],
       "frame": "frame",
       "kind": "free",
@@ -7729,48 +7664,11 @@
       }
      }
     ],
-    "lengthMm": 500.9,
-    "lengthReqMm": 578.1,
-    "bendViolations": [
-     {
-      "corner": 1,
-      "radiusMm": 24.97,
-      "rminMm": 30.0,
-      "turnDeg": 73.6
-     },
-     {
-      "corner": 2,
-      "radiusMm": 24.97,
-      "rminMm": 30.0,
-      "turnDeg": 74.3
-     },
-     {
-      "corner": 3,
-      "radiusMm": 20.6,
-      "rminMm": 30.0,
-      "turnDeg": 43.3
-     },
-     {
-      "corner": 4,
-      "radiusMm": 20.6,
-      "rminMm": 30.0,
-      "turnDeg": 48.6
-     },
-     {
-      "corner": 5,
-      "radiusMm": 23.53,
-      "rminMm": 30.0,
-      "turnDeg": 66.3
-     },
-     {
-      "corner": 6,
-      "radiusMm": 23.53,
-      "rminMm": 30.0,
-      "turnDeg": 87.5
-     }
-    ],
+    "lengthMm": 496.1,
+    "lengthReqMm": 570.4,
+    "bendViolations": [],
     "rest": {
-     "minClearMm": -2.9,
+     "minClearMm": -3.43,
      "at": "headlamp_socket_cover",
      "minCableClearMm": 1.6
     },
@@ -7780,9 +7678,9 @@
        "steerDeg": -43.0
       },
       "slackMm": 0.0,
-      "minClearMm": -4.09,
+      "minClearMm": -4.23,
       "at": "fuel_tank_420a",
-      "atS": 377.7,
+      "atS": 190.7,
       "spanSlack": [],
       "minCableClearMm": 1.6
      },
@@ -7791,9 +7689,9 @@
        "steerDeg": -35.0
       },
       "slackMm": -0.0,
-      "minClearMm": -4.73,
+      "minClearMm": -4.27,
       "at": "fuel_tank_420a",
-      "atS": 313.4,
+      "atS": 208.5,
       "spanSlack": [],
       "minCableClearMm": 1.6
      },
@@ -7802,9 +7700,9 @@
        "steerDeg": 35.0
       },
       "slackMm": 0.0,
-      "minClearMm": -2.9,
+      "minClearMm": -3.43,
       "at": "headlamp_socket_cover",
-      "atS": 48.7,
+      "atS": 47.7,
       "spanSlack": [],
       "minCableClearMm": 1.6
      },
@@ -7813,41 +7711,28 @@
        "steerDeg": 43.0
       },
       "slackMm": 0.0,
-      "minClearMm": -2.9,
+      "minClearMm": -3.43,
       "at": "headlamp_socket_cover",
-      "atS": 48.7,
+      "atS": 47.7,
       "spanSlack": [],
-      "minCableClearMm": -0.41
+      "minCableClearMm": -0.34
      }
     ],
-    "iterations": 70,
-    "history": [
-     [
-      4.11,
-      6.78
-     ],
-     [
-      4.12,
-      6.57
-     ],
-     [
-      4.11,
-      6.73
-     ]
-    ],
+    "iterations": 0,
+    "history": [],
     "collisions": [
      {
       "s": [
-       21.5,
-       63.8
+       21.0,
+       62.9
       ],
       "node": "headlamp_socket_cover",
-      "minClearMm": -2.9,
-      "minCableMm": 23.49,
+      "minClearMm": -3.43,
+      "minCableMm": 23.39,
       "at": [
-       1099.9,
-       1017.5,
-       0.6
+       1100.4,
+       1018.0,
+       -0.8
       ]
      }
     ],
@@ -7855,7 +7740,7 @@
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -8437,9 +8322,9 @@
      {
       "name": "trunk_f9",
       "p": [
-       1102.54,
-       1106.55,
-       -40.49
+       1102.12,
+       1106.54,
+       -39.86
       ],
       "frame": "frame",
       "kind": "free",
@@ -8452,9 +8337,9 @@
      {
       "name": "trunk_f10",
       "p": [
-       1103.34,
-       1119.82,
-       -38.75
+       1103.07,
+       1119.29,
+       -39.0
       ],
       "frame": "frame",
       "kind": "free",
@@ -8467,9 +8352,9 @@
      {
       "name": "trunk_f11",
       "p": [
-       1105.32,
-       1132.33,
-       -41.41
+       1106.42,
+       1131.52,
+       -41.84
       ],
       "frame": "frame",
       "kind": "free",
@@ -8482,9 +8367,9 @@
      {
       "name": "trunk_f12",
       "p": [
-       1109.16,
-       1141.51,
-       -48.59
+       1116.01,
+       1139.46,
+       -50.56
       ],
       "frame": "frame",
       "kind": "free",
@@ -8497,9 +8382,9 @@
      {
       "name": "trunk_f13",
       "p": [
-       1121.39,
-       1151.95,
-       -62.59
+       1118.07,
+       1148.16,
+       -57.81
       ],
       "frame": "frame",
       "kind": "free",
@@ -8564,32 +8449,26 @@
       }
      }
     ],
-    "lengthMm": 193.1,
-    "lengthReqMm": 197.8,
+    "lengthMm": 190.3,
+    "lengthReqMm": 195.1,
     "bendViolations": [
      {
-      "corner": 12,
-      "radiusMm": 23.86,
+      "corner": 11,
+      "radiusMm": 23.05,
       "rminMm": 24.0,
-      "turnDeg": 21.6
+      "turnDeg": 38.8
      },
      {
       "corner": 13,
-      "radiusMm": 11.57,
+      "radiusMm": 23.96,
       "rminMm": 24.0,
-      "turnDeg": 70.0
-     },
-     {
-      "corner": 14,
-      "radiusMm": 13.83,
-      "rminMm": 24.0,
-      "turnDeg": 27.5
+      "turnDeg": 19.3
      }
     ],
     "rest": {
      "minClearMm": 5.32,
      "at": "speedometer",
-     "minCableClearMm": 4.93
+     "minCableClearMm": 4.08
     },
     "poses": [
      {
@@ -8599,9 +8478,9 @@
       "slackMm": -0.0,
       "minClearMm": 5.32,
       "at": "speedometer",
-      "atS": 193.1,
+      "atS": 190.2,
       "spanSlack": [],
-      "minCableClearMm": 19.43
+      "minCableClearMm": 18.67
      },
      {
       "state": {
@@ -8610,9 +8489,9 @@
       "slackMm": 0.0,
       "minClearMm": 5.32,
       "at": "speedometer",
-      "atS": 193.1,
+      "atS": 190.2,
       "spanSlack": [],
-      "minCableClearMm": 17.36
+      "minCableClearMm": 16.56
      },
      {
       "state": {
@@ -8621,9 +8500,9 @@
       "slackMm": 0.0,
       "minClearMm": 5.32,
       "at": "speedometer",
-      "atS": 193.1,
+      "atS": 190.2,
       "spanSlack": [],
-      "minCableClearMm": 0.77
+      "minCableClearMm": 0.56
      },
      {
       "state": {
@@ -8632,32 +8511,19 @@
       "slackMm": -0.0,
       "minClearMm": 5.32,
       "at": "speedometer",
-      "atS": 193.1,
+      "atS": 190.2,
       "spanSlack": [],
       "minCableClearMm": 0.57
      }
     ],
-    "iterations": 36,
-    "history": [
-     [
-      2.68,
-      5.99
-     ],
-     [
-      3.5,
-      6.0
-     ],
-     [
-      1.58,
-      5.79
-     ]
-    ],
+    "iterations": 0,
+    "history": [],
     "collisions": [],
     "mounts": {}
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -9788,9 +9654,9 @@
      {
       "name": "trunk_g0",
       "p": [
-       661.59,
-       609.51,
-       -103.06
+       659.45,
+       609.14,
+       -104.9
       ],
       "frame": "frame",
       "kind": "free",
@@ -9803,9 +9669,9 @@
      {
       "name": "trunk_g1",
       "p": [
-       701.81,
-       557.25,
-       -118.06
+       691.47,
+       541.1,
+       -128.36
       ],
       "frame": "frame",
       "kind": "free",
@@ -9866,45 +9732,23 @@
       }
      }
     ],
-    "lengthMm": 302.9,
+    "lengthMm": 318.0,
     "lengthReqMm": 0.0,
-    "bendViolations": [
-     {
-      "corner": 2,
-      "radiusMm": 19.59,
-      "rminMm": 24.0,
-      "turnDeg": 20.6
-     },
-     {
-      "corner": 3,
-      "radiusMm": 10.16,
-      "rminMm": 24.0,
-      "turnDeg": 98.0
-     }
-    ],
+    "bendViolations": [],
     "rest": {
-     "minClearMm": 1.67,
+     "minClearMm": 10.32,
      "at": "magneto_cover",
-     "minCableClearMm": 9.41
+     "minCableClearMm": 6.62
     },
     "poses": [],
-    "iterations": 2,
-    "history": [
-     [
-      0.75,
-      0.0
-     ],
-     [
-      0.0,
-      0.0
-     ]
-    ],
+    "iterations": 0,
+    "history": [],
     "collisions": [],
     "mounts": {}
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -9950,9 +9794,9 @@
      {
       "name": "trunk_g0",
       "p": [
-       622.0,
-       411.64,
-       -126.62
+       635.25,
+       428.62,
+       -139.63
       ],
       "frame": "frame",
       "kind": "free",
@@ -10017,35 +9861,23 @@
       }
      }
     ],
-    "lengthMm": 548.2,
+    "lengthMm": 536.5,
     "lengthReqMm": 0.0,
-    "bendViolations": [
-     {
-      "corner": 2,
-      "radiusMm": 19.92,
-      "rminMm": 24.0,
-      "turnDeg": 60.8
-     }
-    ],
+    "bendViolations": [],
     "rest": {
-     "minClearMm": 8.37,
-     "at": "sprocket_cover_bolts",
-     "minCableClearMm": 7.36
+     "minClearMm": 9.06,
+     "at": "frame",
+     "minCableClearMm": 4.84
     },
     "poses": [],
-    "iterations": 1,
-    "history": [
-     [
-      0.0,
-      0.0
-     ]
-    ],
+    "iterations": 0,
+    "history": [],
     "collisions": [],
     "mounts": {}
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -10379,9 +10211,9 @@
      {
       "name": "s0",
       "p": [
-       400.0,
-       790.0,
-       55.0
+       414.31,
+       814.83,
+       52.19
       ],
       "frame": "frame",
       "kind": "free",
@@ -10446,41 +10278,23 @@
       }
      }
     ],
-    "lengthMm": 97.9,
+    "lengthMm": 94.9,
     "lengthReqMm": 0.0,
-    "bendViolations": [
-     {
-      "corner": 1,
-      "radiusMm": 19.02,
-      "rminMm": 24.0,
-      "turnDeg": 90.5
-     },
-     {
-      "corner": 2,
-      "radiusMm": 10.61,
-      "rminMm": 24.0,
-      "turnDeg": 95.6
-     }
-    ],
+    "bendViolations": [],
     "rest": {
-     "minClearMm": 13.37,
-     "at": "battery_fitting_plate",
-     "minCableClearMm": 179.68
+     "minClearMm": 14.14,
+     "at": "battery_holder",
+     "minCableClearMm": 179.69
     },
     "poses": [],
-    "iterations": 1,
-    "history": [
-     [
-      0.0,
-      0.0
-     ]
-    ],
+    "iterations": 0,
+    "history": [],
     "collisions": [],
     "mounts": {}
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -10526,9 +10340,9 @@
      {
       "name": "s0",
       "p": [
-       330.0,
-       790.0,
-       55.0
+       332.32,
+       812.65,
+       43.81
       ],
       "frame": "frame",
       "kind": "free",
@@ -10589,41 +10403,23 @@
       }
      }
     ],
-    "lengthMm": 105.9,
+    "lengthMm": 114.6,
     "lengthReqMm": 0.0,
-    "bendViolations": [
-     {
-      "corner": 1,
-      "radiusMm": 4.75,
-      "rminMm": 24.0,
-      "turnDeg": 57.9
-     },
-     {
-      "corner": 2,
-      "radiusMm": 4.75,
-      "rminMm": 24.0,
-      "turnDeg": 130.9
-     }
-    ],
+    "bendViolations": [],
     "rest": {
      "minClearMm": 13.48,
      "at": "battery_holder",
      "minCableClearMm": 189.18
     },
     "poses": [],
-    "iterations": 1,
-    "history": [
-     [
-      0.0,
-      0.0
-     ]
-    ],
+    "iterations": 0,
+    "history": [],
     "collisions": [],
     "mounts": {}
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",
@@ -10863,9 +10659,9 @@
      {
       "name": "trunk_g0",
       "p": [
-       230.0,
-       867.96,
-       32.56
+       228.62,
+       882.45,
+       37.18
       ],
       "frame": "frame",
       "kind": "free",
@@ -10926,41 +10722,23 @@
       }
      }
     ],
-    "lengthMm": 77.3,
+    "lengthMm": 87.9,
     "lengthReqMm": 0.0,
-    "bendViolations": [
-     {
-      "corner": 1,
-      "radiusMm": 23.15,
-      "rminMm": 24.0,
-      "turnDeg": 57.2
-     },
-     {
-      "corner": 2,
-      "radiusMm": 15.58,
-      "rminMm": 24.0,
-      "turnDeg": 73.7
-     }
-    ],
+    "bendViolations": [],
     "rest": {
-     "minClearMm": 3.33,
+     "minClearMm": 10.24,
      "at": "cdi_unit",
      "minCableClearMm": 295.86
     },
     "poses": [],
-    "iterations": 1,
-    "history": [
-     [
-      0.0,
-      0.0
-     ]
-    ],
+    "iterations": 0,
+    "history": [],
     "collisions": [],
     "mounts": {}
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "seed waypoints (geom.cables.routes.seed) relaxed for clearance r + 1.5 mm to the built bike + 1 mm to the routes before it, rest length >= max over poses of the taut (anchor-only) length + 5 mm",
+   "formula": "fit tangent arc spline trims to solved controls, screen against rest and posed clearance",
    "inputs": [
     "geom.cables.routes.seed",
     "geom.cables.poses",

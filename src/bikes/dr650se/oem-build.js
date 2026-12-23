@@ -31,6 +31,7 @@ import { M } from '../../core/materials.js';
 import { layout } from './layout.js';
 import { attachSchemes } from './oem-schemes.js';
 import { cableResweep } from './oem-cables.js';
+import { forkGaiters } from './fork-gaiters.js';
 
 const BASE = (import.meta.env && import.meta.env.BASE_URL) || '/';
 export const OEM_MODEL_URL = `${BASE}models/dr650se.glb`;
@@ -292,8 +293,11 @@ export async function buildOem({ specs, colorIndex = 0 } = {}) {
   // ── cables / hoses / harness: runtime re-sweep after the rig moved (steer, fork, swingarm), hidden when exploded ──
   const cables = cableResweep(b);
   b.userData.cables = cables.stats;
+  // ── fork gaiters: the boot's bottom cuff follows the fork slider through frontTravel, top cuff stays fixed ──
+  const gaiters = forkGaiters(b);
+  b.userData.gaiters = gaiters.stats;
   const poseHook = b.onPose;
-  b.onPose = (s, m) => { syncInternals(); poseHook(s, m); cables.update(); };
+  b.onPose = (s, m) => { syncInternals(); poseHook(s, m); cables.update(); gaiters.update(s.frontTravel || 0); };
 
   // ── explode by assembly level: the engine unit (rig_engine subtree) moves as one block ──
   const eng = r.engine;

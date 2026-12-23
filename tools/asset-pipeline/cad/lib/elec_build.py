@@ -465,13 +465,17 @@ def build(cfg, out_dir):
     rl = rw["relay"]
     cw = float(rw["cover_wall"])
     bt2 = float(rw["bracket_t"])
-    y_fl = float(hwall["y"][0])                                    # flange top = holder floor level
+    y_fl = float(rl["y"][0]) - cw
     xb = xw - bt2
     rz0, rz1 = rl["z"]
     ry0, ry1 = y_fl + cw, rl["y"][1]
     rx0 = xb - cw - rl["depth"]
     brk = ECY.union_all([ECY.box(xb, xw, y_fl - bt2, ry1 + 2.0, rz0 - cw - 4.0, rz1 + cw + 4.0),
                          ECY.box(rx0 - cw - 14.0, xw, y_fl - bt2, y_fl, rz0 - cw - 12.0, rz1 + cw + 12.0)])
+    # Return the offset relay carrier to the battery wall above the tyre
+    # shoulder. Keep its two flange screws and the rubber cover together.
+    if rz1 < hwall["z"][0]:
+        brk = brk + ECY.box(xb, xw, y_fl + 14.0, hwall["y"][1], rz1, hwall["z"][0] + 15.0)
     P.design(N["relay_bracket"], brk, m_t(xb, y_fl, 0.5 * (rz0 + rz1)), material=MAT["bracket"], side="C")
     P.hw(N["relay_bracket_screws"], I[N["relay_bracket_screws"]],
          [([rx0 - cw - 7.0, y_fl, z_], [0.0, -1.0, 0.0]) for z_ in (rz0 - cw - 6.0, rz1 + cw + 6.0)],

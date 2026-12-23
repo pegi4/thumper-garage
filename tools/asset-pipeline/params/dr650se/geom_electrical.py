@@ -181,11 +181,11 @@ est("geom.elec.battery", {"plus": [444.0, 60.0], "minus": [316.0, 60.0], "termin
                           "cap": {"d": 22.0, "h": 18.0}},
     10.0, "YTX9-BS terminals at both ends of the right long side (E, Yuasa drawing); CAP,BATTERY PLUS TERMINAL "
     "33624-32E00 over the + terminal", src="310A")
-est("geom.elec.rear_wall", {"relay": {"z": [-10.0, 32.0], "y": [668.0, 708.0], "depth": 28.0},
+est("geom.elec.rear_wall", {"relay": {"z": [-120.0, -78.0], "y": [684.0, 724.0], "depth": 28.0},
                             "cover_wall": 2.0, "bracket_t": 2.0,
-                            "fuse_box": {"z": [40.0, 74.0], "y": [670.0, 716.0], "depth": 20.0}},
+                            "fuse_box": {"z": [64.0, 98.0], "y": [670.0, 716.0], "depth": 20.0}},
     20.0, "RELAY ASSY,STARTING MOTOR 31800-26E00 (main fuse 30 A + spare inside) in its rubber cover on BRACKET "
-    "31890-32E00, fuse box 36740-32E00 beside it, both on the battery-holder rear wall (SM 7-12 battery area)",
+    "31890-32E00, estimated left offset to clear the bottomed tyre, fuse box 36740-32E00 on the battery-holder rear wall (SM 7-12 battery area)",
     src="SM")
 est("geom.elec.under_seat", {"cdi": {"c": [232.0, 846.0, 0.0], "size": [100.0, 22.0, 64.0]},
                              "turn_relay": {"c": [157.0, 852.0, -30.0], "size": [30.0, 30.0, 26.0]},
@@ -216,7 +216,7 @@ WP = {
     "head_tube_left": [1058.0, 1012.0, -40.0], "backbone_left_front": [1000.0, 990.0, -26.0],
     "backbone_left_mid": [860.0, 922.0, -26.0], "backbone_left_rear": [700.0, 858.0, -34.0],
     "spar_junction_left": [620.0, 836.0, -40.0], "airbox_top": [520.0, 832.0, -20.0],
-    "battery_top_left": [400.0, 790.0, -12.0], "relay_area": [292.0, 732.0, 10.0],
+    "battery_top_left": [400.0, 790.0, -12.0], "relay_area": [284.0, 725.0, -99.0],
     "under_seat_tray": [220.0, 866.0, 0.0], "rear_fender_front": [0.0, 905.0, 0.0], "tail_lamp": [-205.0, 928.0, 0.0]}
 BR = {
     "handlebar_switch_l": ["steering_head_front", [1078.0, 1088.0, -50.0], [940.0, 1122.0, -170.0], [890.0, 1144.0, -257.0]],

@@ -968,14 +968,16 @@ def build(out_dir):
     pb_t = 6.0
     z_pb_out = zp + tab_t / 2.0 + pb_t
     pk_od = 16.0 * 1.15                                    # FF.bar_peg knuckle OD
-    PPz = max(PP[2], z_pb_out + pk_od / 2.0 + 0.5)         # pin clear of the bracket plate
+    # Estimated bend beyond the swingarm and chain buffer (outer Z 129 mm).
+    offset = 40.0
+    PPz = max(PP[2], z_pb_out + offset + pk_od / 2.0 + 0.5)         # pin clear of the bracket plate
     pv.uses["pillion_bracket_r"]["geom.pillion.pivot_z"] = {
         "key": "geom.pillion.pivot_z", "tag": "estimated", "tol": 15.0, "unit": "mm", "v": round(PPz, 2),
-        "src": "max(geom.pillion.pivot z, bracket outer face + peg knuckle radius + 0.5): the bracket sits on the "
+        "src": "max(geom.pillion.pivot z, bracket outer face + 40 mm estimated offset + peg knuckle radius + 0.5): the bracket sits on the "
                "pillion tab on the seat stay's outer side"}
     for s, sd, it in ((1, "r", FR + "11"), (-1, "l", FR + "12")):
         sh = FF.pillion_bracket(holes=PBB, pivot=(PP[0], PP[1], s * PPz), t=pb_t, z_out=z_pb_out, ear_gap=26.0, ear_t=5.0,
-                                ear_r=9.0, hole_d=8.0 + HOLE, pin_hole=8.0 + HOLE, side=s)
+                                ear_r=9.0, hole_d=8.0 + HOLE, pin_hole=8.0 + HOLE, side=s, offset=offset)
         if s > 0:                                          # muffler mount C (163A ref 15 bolt 8x30) through the bracket
             for mnt in MMT:
                 if "pillion" in mnt["on"]:

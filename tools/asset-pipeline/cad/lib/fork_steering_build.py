@@ -24,6 +24,7 @@ import os
 
 import build123d as bd
 
+from . import brake as BR
 from . import fork as FK
 from . import handlebar as HB
 from . import std_parts as SP
@@ -894,12 +895,17 @@ def build(cfg, out_dir):
         mc_bh, lb_r = R.mm("mc_body_h"), R.mm("mc_lever_boss_r")
         R.mm("grip"), R.mm("bar_d")
     z_mc = G[2] - mc_inb                                        # as cad/lib/front_wheel_build._master_cylinder
-    mc_z1 = z_mc + bd_len * 0.75
-    rh_gap = z_sw0 - mc_z1
-    out["layout"]["rhStack"] = {"mcClampZ": z_mc, "mcBodyOutboardZ": mc_z1, "switchZ": [z_sw0, z_case0],
-                                "caseZ": [z_case0, z_g0], "gripZ": [z_g0, z_end], "gapMcToSwitch": round(rh_gap, 2)}
+    mc_z1 = z_mc + bd_len * 0.75                                # MC body outboard end
+    mc_boot_z1 = mc_z1 + BR.MC_BOOT_OVERHANG                    # piston-rod boot reach (brake.master_cylinder)
+    rh_gap = z_sw0 - mc_z1                                      # switch inboard edge .. body end
+    rh_boot_gap = z_sw0 - mc_boot_z1                            # .. boot outer face
+    out["layout"]["rhStack"] = {"mcClampZ": z_mc, "mcBodyOutboardZ": mc_z1, "mcBootOutboardZ": mc_boot_z1,
+                                "switchZ": [z_sw0, z_case0], "caseZ": [z_case0, z_g0], "gripZ": [z_g0, z_end],
+                                "gapMcToSwitch": round(rh_gap, 2), "gapMcBootToSwitch": round(rh_boot_gap, 2)}
     if rh_gap < 0:
-        raise RuntimeError(f"RH controls overlap the master cylinder by {-rh_gap:.1f} mm")
+        raise RuntimeError(f"RH controls overlap the master-cylinder body by {-rh_gap:.1f} mm")
+    if rh_boot_gap < 0:
+        raise RuntimeError(f"RH controls overlap the master-cylinder boot by {-rh_boot_gap:.1f} mm")
     nd = N["throttle_grip"]
     pv.uses[nd] = dict(ctl_prov)
     put(nd, HB.grip(bar_d=bar_d, od=g_od, z0=z_g0, z1=z_end, flange_od=g_fl, flange_t=4.0, throttle=True), "R",

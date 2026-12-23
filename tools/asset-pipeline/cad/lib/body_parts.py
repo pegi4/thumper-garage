@@ -768,6 +768,11 @@ def build(cfg, out_dir):
         cell = 1.8 * max(gx[1] - gx[0], gy[1] - gy[0])
         Zc = E.zfield(gx, gy, side, cell=cell)
         req = np.where(np.isfinite(Zc), Zc + WALL_CLEAR + fct, -np.inf)
+        if side > 0:
+            # Reserve the X1 air gap at the hot can plus room for the
+            # shield, panel slope and interpolation between grid stations.
+            hot = E.zfield(gx, gy, side, cell=cell, names=["muffler_body_r"])
+            req = np.maximum(req, hot + 15.0 + 5.0 + fct)
         Zs = np.array([[base_z(x, y) for y in gy] for x in gx])
         bump = np.maximum(0.0, req - Zs)
         for _ in range(3):
@@ -824,7 +829,12 @@ def build(cfg, out_dir):
         zs_max = E.zmax_disk(peg_xy[0], py, 9.0, side, names=["frame"])
         zf_ = side * max(zp - t, zs_max if math.isfinite(zs_max) else -1e9)
         grom.append(((peg_xy[0], py, zf_), (peg_xy[0], py, zf_ + side * 10.0)))
-        pegs_fc[side] = cyl([peg_xy[0], py, zf_ + side * 10.0], [peg_xy[0], py, side * (zp + 1.0)], 8.0)
+        # Keep the grommet seated on the stay, incline the RH moulded
+        # boss upwards within the 8 mm trace uncertainty over the inlet.
+        root_y = py + (8.0 if side > 0 else 0.0)
+        root_z = cover_in(side, peg_xy[0], root_y)
+        pegs_fc[side] = cyl([peg_xy[0], py, zf_ + side * 10.0],
+                            [peg_xy[0], root_y, side * (root_z + 1.0)], 8.0)
     for side in (1, -1):
         covers[side] = ECY.union_all([covers[side], pegs_fc[side]])
     # tessellated cover points (the seat skirt clears the real slab, which departs from the bilinear grid)

@@ -48,6 +48,7 @@ from common import glb as G                       # noqa: E402
 from common import params as PR                   # noqa: E402
 from common import chassis_pose as CP             # noqa: E402
 from common import frame_measures as FM           # noqa: E402
+from common import fork_boot as FB                # noqa: E402
 
 
 def local_of(node):
@@ -73,9 +74,9 @@ def world_with(model, over):
 
 
 class Scene:
-    """Bike GLB + per-node prepared meshes, cached by (node, world matrix)."""
+    """Bike GLB + per-node prepared meshes, cached by node, world matrix and any deformation."""
 
-    def __init__(self, path, spacing):
+    def __init__(self, path, spacing, bike=None):
         self.m = V.Model(path)
         self.rest_world = dict(self.m.world)
         self.spacing = spacing
@@ -85,23 +86,41 @@ class Scene:
         for i, n in enumerate(self.m.nodes):
             for c in n.get("children", []):
                 self.parent[c] = i
+        # DR front fork gaiters: their mesh deforms with front travel while their node stays on the steer side,
+        # so they are keyed by travel as well as world matrix.
+        self.boot = FB.NAMES.intersection(self.mesh_nodes) if bike == "dr650se" else frozenset()
+        self.front_travel = 0.0
 
-    def set_pose(self, over):
+    def set_pose(self, over, front_travel=0.0):
+        self.front_travel = front_travel
         self.m.world = world_with(self.m, over) if over else dict(self.rest_world)
 
     def _key(self, name):
         i = self.m.index(name)
         W = self.m.world[i]
-        return (name, tuple(round(W[r][c], 9) for r in range(3) for c in range(4)))
+        wkey = tuple(round(W[r][c], 9) for r in range(3) for c in range(4))
+        if name in self.boot:
+            return (name, round(self.front_travel, 9), wkey)
+        return (name, wkey)
 
     def prep(self, name):
         k = self._key(name)
         p = self.cache.get(k)
         if p is None:
             Vv, F = FM._tris(self.m, [name], V._mul)
+            if name in self.boot and self.front_travel:
+                Vv = FB.deform(Vv, self.m.world[self.m.index("rig_steer")], self.front_travel)
             p = FM._Prep(Vv, F, self.spacing)
             self.cache[k] = p
         return p
+
+    def sweep_pairs(self, meshes, bodies, changed):
+        # A gaiter can move relative to either cuff, even with no relative motion
+        # of its parent and the other part. Test those neighbours on both legs.
+        flex = self.boot if self.front_travel else frozenset()
+        return [(x, y) for i, x in enumerate(meshes) for y in meshes[i + 1:]
+                if (x in flex or y in flex or tuple(sorted((bodies[x], bodies[y]))) in changed)
+                and boxes_overlap(self, x, y)]
 
     def body(self, name, posed):
         i = self.m.index(name)
@@ -114,6 +133,22 @@ class Scene:
 
 
 CAP_MM = 40.0
+
+
+def nearest_triangle_distances(points, neighbors, tid, tri):
+    """Same nearest-sample triangles as the scalar loop, in bounded batches."""
+    result = np.empty(len(points))
+    for start in range(0, len(points), 256):
+        block = points[start:start + 256]
+        ids = np.sort(tid[neighbors[start:start + len(block)]].reshape(len(block), -1), axis=1)
+        # Unique triangle indices within each row. Grouping by row lets
+        # reduceat compute the same per-point minimum without Python loops.
+        rows, cols = np.nonzero(np.diff(ids, axis=1, prepend=-1))
+        faces = ids[rows, cols]
+        distances = FM._point_tri_dist(block[rows], *(t[faces] for t in tri))
+        starts = np.flatnonzero(np.diff(rows, prepend=-1))
+        result[start:start + len(block)] = np.minimum.reduceat(distances, starts)
+    return result
 
 
 def depth_one_way(Vq, P, eps, cap=CAP_MM):
@@ -141,7 +176,7 @@ def depth_one_way(Vq, P, eps, cap=CAP_MM):
     if len(qc) > 3000:                                  # deepest-first by the sample distance, then exact
         qc = qc[np.argsort(-dist[cand])[:3000]]
     _, jj = tree.query(qc, k=min(48, len(S_)))
-    dc = np.array([FM._point_tri_dist(p, *(t[np.unique(tid[r])] for t in tri)).min() for p, r in zip(qc, jj)])
+    dc = nearest_triangle_distances(qc, jj, tid, tri)
     keep = dc > eps
     qc, dc = qc[keep], dc[keep]
     if len(qc) == 0:
@@ -421,7 +456,7 @@ def main(argv=None):
     spacing = float(cfg.get("spacingMm", 1.0))
     eps = float(cfg.get("epsMm", 0.2))
     allow = cfg.get("allow", [])
-    S = Scene(raw, spacing)
+    S = Scene(raw, spacing, b)
     rep = {"bike": b, "generated": datetime.datetime.now().isoformat(timespec="seconds"), "raw": os.path.relpath(raw, REPO),
            "spacingMm": spacing, "epsMm": eps}
     prev = json.load(open(outp)) if os.path.isfile(outp) else {}
@@ -481,12 +516,12 @@ def main(argv=None):
     rest_bw = body_world()
 
     def sweep(states, label):
-        """Test every mesh pair on two rigid bodies whose relative transform differs from the rest pose."""
+        """Test mesh pairs whose relative pose or shape has changed since rest."""
         res = []
         for sid, st in states:
             t1 = time.time()
             over = CP.overrides(rest_local, kin, st, linkage_origin=(D[0], D[1]), spring_rest_m=spring_m)
-            S.set_pose(over)
+            S.set_pose(over, front_travel=float(st.get("frontTravel", 0.0)))
             bw = body_world()
 
             def rel_changed(p, q):
@@ -494,8 +529,7 @@ def main(argv=None):
                 B = np.linalg.solve(rest_bw[p], rest_bw[q])
                 return float(np.abs(A - B).max()) > 1e-9
             changed = {(p, q) for p in body_names for q in body_names if p < q and rel_changed(p, q)}
-            pairs = [(x, y) for i, x in enumerate(meshes) for y in meshes[i + 1:]
-                     if tuple(sorted((bodies[x], bodies[y]))) in changed and boxes_overlap(S, x, y)]
+            pairs = S.sweep_pairs(meshes, bodies, changed)
             r = interfere(S, pairs, allow, eps, sid, t1)
             r["state"] = st
             r["movedBodyPairs"] = len(changed)
@@ -553,7 +587,7 @@ def main(argv=None):
                   (kin["bottomOut"]["travel"] if v == "bottom" else (kin["topOut"]["travel"] if v == "topout" else v))
                   if k == "rearTravel" else v for k, v in st.items()}
             over = CP.overrides(rest_local, kin, st, linkage_origin=(D[0], D[1]), spring_rest_m=spring_m)
-            S.set_pose(over)
+            S.set_pose(over, front_travel=float(st.get("frontTravel", 0.0)))
             d, pa, pb = min_distance(S, c["a"], c["b"])
             res.append({"id": c["id"], "state": st, "minMm": round(d, 1), "atA": pa, "atB": pb, "what": c.get("what")})
             print(f"[chassis] clearance {c['id']}: {d:.1f} mm")

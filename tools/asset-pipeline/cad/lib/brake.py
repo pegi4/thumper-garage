@@ -16,6 +16,11 @@ import build123d as bd
 
 from .wheel import cyl_z, cyl_between, revolve_rz
 
+# Outboard reach of the modelled piston-rod boot past the MC body outboard end (z1 = 0.75 * body_len,
+# see master_cylinder()). The RH-switch clearance guard in fork_steering_build reads this same constant so
+# the guard and the modelled boot never drift apart.
+MC_BOOT_OVERHANG = 10.0
+
 
 def _rrect(w, h, r, t, z0):
     """Rounded rectangle (w along X, h along Y) extruded t along Z from z0."""
@@ -222,8 +227,9 @@ def master_cylinder(*, bar_d, bore, body_len, body_w, body_h, bore_x, bore_y, re
     parts["cap_screws"] = sc
     # piston + cup set inside the bore, boot at the outboard mouth
     parts["piston"] = cyl_z(bore / 2.0 - 0.05, z1 - 2.0, z1 - 2.0 - 30.0, bore_x, bore_y)
-    parts["boot"] = cyl_z(bore / 2.0 + 3.5, z1 + 4.0, z1 + 10.0, bore_x, bore_y) - \
-        cyl_z(3.0, z1 + 3.0, z1 + 11.0, bore_x, bore_y)
+    boot_reach = z1 + MC_BOOT_OVERHANG
+    parts["boot"] = cyl_z(bore / 2.0 + 3.5, z1 + 4.0, boot_reach, bore_x, bore_y) - \
+        cyl_z(3.0, z1 + 3.0, boot_reach + 1.0, bore_x, bore_y)
     parts["_frame"] = {"outlet": (bore_x + 2.0, bore_y - body_h / 2.0 - 8.0, outlet_z), "bolt_dy": bolt_dy,
                        "rb": rb, "holder_t": holder_t}
     return parts

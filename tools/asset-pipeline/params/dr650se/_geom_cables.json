@@ -209,7 +209,7 @@
     "c": [
      913.6,
      1111.75,
-     182.0
+     172.0
     ],
     "axis": [
      0,
@@ -220,13 +220,18 @@
    },
    "unit": "mm",
    "tag": "derived",
-   "formula": "front MC banjo eye between the union-bolt washers (brake_union_front_1, vertical bolt)",
+   "formula": "front MC banjo eye at the downward outlet, set by the grip, clamp and boss position (brake_union_front_1, 1.5 mm sealing washer and 7.5 mm eye)",
    "inputs": [
-    "geom.front_mc"
+    "rider.grip_r",
+    "handlebar.dia",
+    "geom.brake.front.mc.inboard_from_grip",
+    "geom.brake.front.mc.body_len",
+    "geom.brake.front.mc.body_w",
+    "geom.brake.front.mc.body_h"
    ],
    "source": {
     "doc": "derived",
-    "note": "front MC banjo eye between the union-bolt washers (brake_union_front_1, vertical bolt)"
+    "note": "front MC banjo eye at the downward outlet, set by the grip, clamp and boss position (brake_union_front_1, 1.5 mm sealing washer and 7.5 mm eye)"
    },
    "verified": false
   },
@@ -1791,7 +1796,7 @@
        "p": [
         924.8,
         1111.75,
-        170.57
+        160.57
        ],
        "frame": "steer",
        "kind": "end",
@@ -1805,7 +1810,7 @@
        "p": [
         943.0,
         1111.75,
-        152.01
+        142.01
        ],
        "frame": "steer",
        "kind": "stub",
