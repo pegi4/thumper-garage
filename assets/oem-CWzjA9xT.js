@@ -1,0 +1,1 @@
+export{a as stockPaint}from"./oem-C8vvBZ-T.js";

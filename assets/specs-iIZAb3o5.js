@@ -1,0 +1,1 @@
+export{t as SPECS,n as soundHints,r as specsFor}from"./specs-o8oB5d3W.js";

@@ -1,0 +1,1 @@
+var e=e=>{let t=[];return e.object.traverse(n=>{n.isMesh&&n.userData.partId===e.id&&t.push(n)}),t};export{e as t};
