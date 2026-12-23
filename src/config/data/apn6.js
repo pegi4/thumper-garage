@@ -23,7 +23,7 @@ export const apnWorkshop = {
   },
   tyres: {
     oem: { brand: 'Tube tyre', front: apn6.wheels.front_tire, rear: apn6.wheels.rear_tire,
-      knobPattern: 'chevron (illustrative)', src: sheet + ' §0 · TN / 1986 factory leaflet' },
+      knobPattern: 'street block (illustrative)', src: sheet + ' §0 · TN / 1986 factory leaflet' },
     alternatives: [],
   },
   stockExhaustParts: [{ partNo: '217.748', name: 'Complete exhaust with baffle and end piece', src: sheet + ' §2 · PC6 group 8' }],

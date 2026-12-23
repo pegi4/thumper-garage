@@ -4,6 +4,7 @@ import { Vector3, Box3, Triangle } from 'three';
 import bike from '../src/bikes/tomos_apn6.js';
 import { GearHighlight } from '../src/ui/dyno-highlight.js';
 import { apn6 } from '../src/data/tomos-apn6.js';
+import { apnSlots } from '../src/bikes/tomos_apn6/workshop.js';
 import { countTriangles } from '../src/core/primitives.js';
 
 const model=bike.build();
@@ -12,7 +13,8 @@ const world=node=>node.getWorldPosition(new Vector3());
 const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,`${x} differs from ${y}`);
 const part=id=>model.partById.get(id).object;
 const triangles=countTriangles(root),calls=model.pickables().length;
-assert.ok(calls<=150 && triangles<300000);
+// The dyno X-ray adds two overlays to these calls.
+assert.ok(calls<=148 && triangles<280000);
 assert.equal(part('drive_chain').userData.links,94);
 assert.ok(Math.abs(part('drive_chain').userData.length-94*.0127)<.003);
 near(world(rig.frontWheel).distanceTo(world(rig.rearWheel)),1.18);
@@ -97,7 +99,7 @@ glow.clear();
 glow.mat.dispose();
 
 // Sample the tyre centre plane and shoulders at both suspension limits.
-// The tread envelope narrows beyond the central band.
+// The modelled blocks reach 290 mm at the crown and 288 mm at 18 mm out.
 function clearance(node,ids) {
   const centre=world(node), tri=new Triangle(),closest=new Vector3();
   let min=Infinity;
@@ -110,7 +112,7 @@ function clearance(node,ids) {
       for(const z of [-.018,0,.018]) {
         const sample=centre.clone();sample.z+=z;
         tri.closestPointToPoint(sample,closest);
-        if(Math.abs(closest.z-sample.z)<.007) min=Math.min(min,closest.distanceTo(sample)-(z?.282:.286));
+        if(Math.abs(closest.z-sample.z)<.007) min=Math.min(min,closest.distanceTo(sample)-(z?.288:.29));
       }
     }
   });
@@ -132,10 +134,100 @@ for(const travel of [0,.03,.06]) {
     }
   }
 }
+
+// Outline points measured in the 1986 leaflet cameras, in metres. The two
+// views disagree by up to 25 mm, so this guards shape and not a tolerance.
+model.pose({steer:0,frontTravel:0,rearTravel:0});
+root.updateMatrixWorld(true);
+const extent=id=>new Box3().setFromObject(part(id),true);
+const spans=[
+  ['fuel_tank','x',.515,.861],['fuel_tank','y',.553,.823],['seat','x',-.049,.379],['seat','y',.667,.826],
+  ['silencer','x',-.143,.428],['rear_rack','x',-.336,.214],['handlebar','y',.8,1.03],
+];
+for(const [id,axis,low,high] of spans) {
+  const box=extent(id);
+  assert.ok(Math.abs(box.min[axis]-low)<.025,`${id} starts at ${box.min[axis]}`);
+  assert.ok(Math.abs(box.max[axis]-high)<.025,`${id} ends at ${box.max[axis]}`);
+}
+assert.ok(Math.abs(size.x-1.82)<.015,'Overall length must stay near the published 1820 mm');
+
+// The stand, brake cable and footrest bar once ran through the tyre or pipe.
+function surfacePoints(id) {
+  const points=[];
+  part(id).traverse(mesh=>{
+    if(!mesh.isMesh) return;
+    const position=mesh.geometry.attributes.position;
+    for(let i=0;i<position.count;i++) points.push(new Vector3().fromBufferAttribute(position,i).applyMatrix4(mesh.matrixWorld));
+  });
+  return points;
+}
+const inTyre=p=>Math.abs(p.z)<.034 && Math.hypot(p.x-geometry.rearAxle.x,p.y-geometry.rearAxle.y)<.291;
+const pipe=surfacePoints('exhaust_header').filter(p=>p.z>.1 && p.x>.4 && p.x<.45);
+const pipeLow=Math.min(...pipe.map(p=>p.y));
+for(const sidestand of [0,.5,1]) {
+  model.pose({sidestand});
+  root.updateMatrixWorld(true);
+  for(const id of ['center_stand','rear_brake_link']) assert.equal(surfacePoints(id).filter(inTyre).length,0,id+' cuts the rear tyre');
+}
+model.pose({sidestand:0});
+root.updateMatrixWorld(true);
+assert.ok(Math.max(...surfacePoints('footpegs').filter(p=>p.z>.1 && p.z<.133).map(p=>p.y))<pipeLow,'Footrest bar must pass under the exhaust');
+
+// Control cables once stopped short of the controls and hung in the air.
+// Every cable end must meet its fitting, also with the controls worked.
+function gap(from,to) {
+  const boxed=[];
+  part(to).traverse(mesh=>{
+    if(!mesh.isMesh) return;
+    const {index,attributes:{position}}=mesh.geometry;
+    for(let i=0;i<(index?.count??position.count);i+=3) {
+      const [a,b,c]=[0,1,2].map(k=>new Vector3().fromBufferAttribute(position,index?index.getX(i+k):i+k).applyMatrix4(mesh.matrixWorld));
+      boxed.push([new Triangle(a,b,c),new Box3().setFromPoints([a,b,c])]);
+    }
+  });
+  const closest=new Vector3();
+  let min=Infinity;
+  for(const p of surfacePoints(from)) for(const [tri,box] of boxed) {
+    if(box.distanceToPoint(p)<min) min=Math.min(min,tri.closestPointToPoint(p,closest).distanceTo(p));
+  }
+  return min;
+}
+const joints=[
+  ['clutch_cable','switchgear_left'],['clutch_cable','clutch_cover'],
+  ['front_brake_cable','throttle_housing'],['front_brake_cable','front_brake_plate'],['front_brake_cable','front_brake_arm'],
+  ['throttle_cables','throttle_housing'],['throttle_cables','carburettor'],
+  ['rear_brake_link','rear_brake_arm'],['rear_brake_link','rear_brake_plate'],['rear_brake_link','rear_brake_pedal'],
+];
+let looseEnd=0;
+for(const pose of [{},{steer:.6,frontTravel:.06,rearTravel:.06},{steer:-.6,frontBrake:1,rearBrake:1,clutch:1}]) {
+  model.pose({steer:0,frontTravel:0,rearTravel:0,frontBrake:0,rearBrake:0,clutch:0,...pose});
+  root.updateMatrixWorld(true);
+  for(const [from,to] of joints) {
+    const loose=gap(from,to);
+    looseEnd=Math.max(looseEnd,loose);
+    assert.ok(loose<.0025,`${from} ends ${(loose*1000).toFixed(1)} mm from ${to}`);
+  }
+  const damper=Math.min(...surfacePoints('rear_shock_lower_left').map(p=>-p.z));
+  const guard=Math.max(...surfacePoints('chain_guard').filter(p=>p.x>.02 && p.x<.2).map(p=>-p.z));
+  assert.ok(damper>guard,'Left damper must stand clear of the chain guard');
+}
+model.pose({steer:0,frontTravel:0,rearTravel:0,frontBrake:0,rearBrake:0,clutch:0});
+root.updateMatrixWorld(true);
+
+// Alternative exhausts start at the header end and vent at the shell rim.
+const outletOf=kind=>new Vector3(...apnSlots.exhaust.apply({visual:{kind}},{register() {}}).outlet);
+const ringCentre=(id,pick)=>{
+  const box=new Box3().setFromPoints(surfacePoints(id).filter(pick));
+  return box.getCenter(new Vector3());
+};
+const headerEnd=Math.min(...surfacePoints('exhaust_header').filter(p=>p.z>.1).map(p=>p.x));
+assert.ok(outletOf('straight').distanceTo(ringCentre('exhaust_header',p=>p.x<headerEnd+.002 && p.z>.1))<.003);
+assert.ok(outletOf('insert').distanceTo(ringCentre('silencer',p=>p.x<-.138))<.004);
+
 model.setExplode(1);
 for(const p of model.parts) near(p.object.position.distanceTo(p.basePos),p.explodeLocal.length());
 model.setExplode(0);
 for(const p of model.parts) near(p.object.position.distanceTo(p.basePos),0);
-console.log({parts:model.parts.length,calls,triangles,size:size.toArray(),front,rear});
+console.log({parts:model.parts.length,calls,triangles,size:size.toArray(),front,rear,looseEnd});
 assert.ok(front>0 && rear>0);
 model.dispose();

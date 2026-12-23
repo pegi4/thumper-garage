@@ -11,7 +11,7 @@ export const apn6 = {
     ignition: '6 V magneto, breaker points fixed at 1.5 mm BTDC', spark_cut: false, starter: 'kick',
     power_hp: 1.85 / 0.7457, power_rpm: 5000, torque_nm: 4.02, torque_rpm: 3500,
     idle_rpm: 1700, redline_rpm: 6500, limiter_rpm: 7500,
-    conrod_mm: 90, cylinder_tilt_deg: 65, balancer: false, inertia_kgm2: 0.0028,
+    conrod_mm: 90, cylinder_tilt_deg: 60, balancer: false, inertia_kgm2: 0.0028,
     valve_lift_in_mm: 0, valve_lift_ex_mm: 0, oil_system: 'Premix, 1 part oil to 25 parts petrol',
     // Estimated brake torque between factory anchors. Port and pipe losses
     // above peak power, then weak sparks and fan drag at no-load speed.

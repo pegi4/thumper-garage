@@ -6,6 +6,7 @@ Earlier credits come from explicit co-author footers, recorded checkpoint sessio
 
 | Date | Milestone | Contributions |
 |---|---|---|
+| 2026-12-23 | Rebuild the Tomos APN 6 against the 1986 leaflet photos and seat every control cable | **claude-opus-5-6** (claude-code, high) · implementation, tests, documentation, review, integration, verification |
 | 2026-12-23 | Record Tomos APN 6 factory measurements and the open engine questions | **claude-sonnet-5-6** (claude-code, medium) · research, documentation<br>**claude-opus-5-6** (claude-code, high) · verification |
 | 2026-12-23 | Compress DR650SE fork boots with travel and give the optional factory build more clearance | **gpt-6.3-astra** (codex, medium) · implementation, tests, documentation, verification<br>**claude-opus-5-6** (claude-code, high) · review, integration, verification |
 | 2026-12-23 | Render distant bikes and riders in a few packed draws on low quality | **gpt-6.3-astra** (codex, high) · implementation, tests, documentation<br>**claude-opus-5-6** (claude-code, high) · review, integration, verification |
