@@ -16,6 +16,7 @@ export class ExplodeController {
     this.speed = 1.25;   // units per second (eased)
     this.enabledGroups = new Set(Object.keys(GROUPS)); // groups that explode
     this.onChange = null;
+    this.mix = null;     // (part) → 0..1 scales one part's share of the spread (src/ui/strip-down.js)
     this._localCenters = new Map(); // partId → local-space centre of the part's meshes
   }
 
@@ -77,9 +78,12 @@ export class ExplodeController {
   _apply() {
     if (!this.model) return;
     const all = this.enabledGroups.size === Object.keys(GROUPS).length;
-    this.model.setExplode(this.value, all ? null : this.enabledGroups);
+    this.model.setExplode(this.value, all ? null : this.enabledGroups, this.mix);
     this.onChange?.(this.value);
   }
+
+  /** Re-apply after `mix` changed. */
+  refresh() { this._apply(); }
 
   /** World-space centre of a part (uses cached local centre). */
   partCenter(partId, out = new THREE.Vector3()) {

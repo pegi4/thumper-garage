@@ -124,6 +124,30 @@ const START_ZONE = { x0: -125, x1: 95, z0: -64, z1: 14 };
 const PADDOCK = { x0: -88, x1: 6, z0: -54, z1: -16 };
 const PARK = { x0: -150, x1: 110, z0: -230, z1: -78 };
 
+// Motocross course in the jump park (metres from the park centre; it links the three jump lines into one lap):
+// start straight west with whoops → north along the edge → east over the first line → fast sweeper → west over
+// the big table and the gap → left-hander → rhythm section and step-up → hairpin back to the start straight.
+const MX_START = { x: 52, z: 57 };
+const MX_HW = 4.5;
+const MX_RUTS = [[1.9, 0.1], [-1.9, 0.12]]; // [metres to the outside of the centre line, depth]
+const mxArc = (cx, cz, R, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => {
+  const a = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180;
+  return [cx + Math.cos(a) * R, cz + Math.sin(a) * R];
+});
+const mxLine = (x0, z0, x1, z1) => {
+  const n = Math.max(1, Math.round(Math.hypot(x1 - x0, z1 - z0) / 12));
+  return Array.from({ length: n - 1 }, (_, i) => [x0 + ((x1 - x0) * (i + 1)) / n, z0 + ((z1 - z0) * (i + 1)) / n]);
+};
+const mxPoints = () => [
+  [MX_START.x, MX_START.z],
+  ...mxLine(MX_START.x, 57, -89, 57), ...mxArc(-89, 41, 16, 90, 180, 5),       // right 90
+  ...mxLine(-105, 41, -105, -34), ...mxArc(-89, -34, 16, 180, 270, 5),         // right 90
+  ...mxLine(-89, -50, 70, -50), ...mxArc(70, -25, 25, -90, 90, 10),            // right-hand sweeper
+  ...mxLine(70, 0, -66, 0), ...mxArc(-66, 18, 18, 270, 90, 8),                 // left-hander
+  ...mxLine(-66, 36, 74, 36), ...mxArc(74, 46.5, 10.5, -90, 90, 6),            // hairpin right
+  ...mxLine(74, 57, MX_START.x, 57),
+];
+
 // ───────────────────────────── path helper ─────────────────────────────
 export class Path {
   /**
@@ -380,7 +404,7 @@ export class Track {
     this.world = world;
     this.name = 'Thumper Valley Enduro Loop';
     this.seed = world?.seed ?? 7;
-    this._q = {}; this._qh = {}; this._qc = {};
+    this._q = {}; this._qh = {}; this._qc = {}; this._qm = {};
     // areas
     this.startZone = rect(START_ZONE);
     this.paddockRect = rect(PADDOCK);
@@ -462,30 +486,81 @@ export class Track {
     const R = this.parkRect, cx = (R.x0 + R.x1) / 2, cz = (R.z0 + R.z1) / 2;
     const pads = [];
     const pad = (x, z, heading, kind, o) => pads.push({ x: cx + x, z: cz + z, heading, kind, ...o });
-    // three parallel jump lines heading east, berms at each end to link them
-    pad(-58, -38, 0, 'table', { H: 0.9, up: 5, top: 6, down: 7, hw: 3.2 });              // beginner table
-    pad(-18, -38, 0, 'kicker', { H: 1.0, up: 5, gap: 7, down: 8, hw: 2.8 });              // small gap jump
-    pad(26, -38, 0, 'table', { H: 1.2, up: 6, top: 7, down: 8, hw: 3.2 });
-    pad(-62, 0, 0, 'kicker', { H: 1.5, up: 7, gap: 10, down: 10, hw: 3 });                // medium gap
-    pad(4, 0, 0, 'table', { H: 2.3, up: 9, top: 12, down: 13, hw: 3.6 });                // big table
-    pad(-66, 36, 0, 'rollers', { H: 0.75, wl: 7, n: 7, hw: 3.4 });                       // rhythm section
-    pad(10, 36, 0, 'step', { H: 1.8, up: 7, top: 14, down: 10, hw: 3.4 });               // step-up / drop
-    pad(-86, 0, Math.PI, 'berm', { R: 15, H: 1.7, wid: 7, side: -1 });                   // west berm (turn)
-    pad(70, 0, 0, 'berm', { R: 15, H: 1.7, wid: 7, side: 1 });                           // east berm
-    pad(-86, -38, Math.PI, 'berm', { R: 9, H: 1.3, wid: 6, side: -1, half: true });
-    pad(64, 38, 0, 'berm', { R: 9, H: 1.3, wid: 6, side: 1, half: true });
+    // jump lines of the motocross course (heading = its riding direction), all of them rideable on their own
+    pad(-105, 22, Math.PI / 2, 'table', { H: 0.9, up: 6, top: 5, down: 8, hw: 4.2 });    // west edge
+    pad(-66, -50, 0, 'table', { H: 0.9, up: 5, top: 6, down: 7, hw: 4.2 });              // beginner table
+    pad(-26, -50, 0, 'kicker', { H: 1.0, up: 5, gap: 7, down: 8, hw: 4 });               // small gap jump
+    pad(22, -50, 0, 'table', { H: 1.2, up: 6, top: 7, down: 8, hw: 4.2 });
+    pad(46, 0, Math.PI, 'table', { H: 2.3, up: 9, top: 12, down: 13, hw: 4.4 });         // big table
+    pad(-10, 0, Math.PI, 'kicker', { H: 1.5, up: 7, gap: 10, down: 10, hw: 4 });         // medium gap
+    pad(-56, 36, 0, 'rollers', { H: 0.75, wl: 7, n: 7, hw: 4.2 });                       // rhythm section
+    pad(16, 36, 0, 'step', { H: 1.8, up: 7, top: 14, down: 10, hw: 4.2 });               // step-up / drop
+    pad(-28, 57, Math.PI, 'rollers', { H: 0.32, wl: 4.5, n: 7, hw: 4.4 });               // start-straight whoops
     for (const p of pads) {
       p.cos = Math.cos(p.heading); p.sin = Math.sin(p.heading);
-      const len = p.kind === 'berm' ? p.R + p.wid + 4 : p.kind === 'rollers' ? p.wl * p.n + 2 : (p.up + (p.top ?? p.gap + 6.4 + 1.5) + p.down + 2);
+      const len = p.kind === 'rollers' ? p.wl * p.n + 2 : (p.up + (p.top ?? p.gap + 6.4 + 1.5) + p.down + 2);
       p.len = len;
       p.fn = p.kind === 'table' ? tableFn(p.H, p.up, p.top, p.down)
         : p.kind === 'kicker' ? doubleFn(p.H, p.up, p.gap, 0, p.down)
           : p.kind === 'rollers' ? wavesFn(p.wl * p.n, p.H, p.wl, 0.06)
             : p.kind === 'step' ? stepUpFn(p.H, p.up, p.top, p.down) : null;
-      const r = p.kind === 'berm' ? p.R + p.wid + 4 : Math.max(len, p.hw + 4);
+      const r = Math.max(len, p.hw + 4);
       p.box = { x0: p.x - r - 4, x1: p.x + r + 4, z0: p.z - r - 4, z1: p.z + r + 4 };
     }
     this.pads = pads;
+    this._genMx(cx, cz);
+  }
+
+  /**
+   * The motocross lap: a closed centre line with a half-width and, in every corner, a berm on the outside
+   * and two shallow ruts (height function `_mxHeight`; the park mesh samples the same function).
+   */
+  _genMx(cx, cz) {
+    const path = new Path(mxPoints().map(([x, z]) => [cx + x, cz + z]), { closed: true, step: 1 });
+    path.buildGrid(15, 8);
+    const N = path.N;
+    this.mxHW = new Float32Array(N).fill(MX_HW);
+    // corner strength 0…1 from the curvature (R 45 m and wider = flat, R 22 m and tighter = full berm)
+    let berm = new Float32Array(N);
+    for (let i = 0; i < N; i++) berm[i] = Math.sign(path.kappa[i]) * smoothstep(1 / 60, 1 / 27, Math.abs(path.kappa[i]));
+    // no berm where a jump is: the take-offs stay straight and square
+    for (const p of this.pads) for (let i = 0; i < N; i++) {
+      const dx = path.x[i] - p.x, dz = path.z[i] - p.z;
+      const lx = dx * p.cos - dz * p.sin, lz = dx * p.sin + dz * p.cos;
+      if (Math.abs(lz) < 3 && lx > -5 && lx < p.len + 2) berm[i] = 0;
+    }
+    berm = path.smooth(berm, 5, 2);
+    this.mxBerm = berm;
+    this.mxPath = path;
+  }
+
+  /** Corner shaping of the motocross course at (x,z): berm outside, ruts on the two lines (m, 0 elsewhere). */
+  _mxHeight(x, z) {
+    const path = this.mxPath, q = path.nearest(x, z, this._qm);
+    if (!q) return 0;
+    const b = path.at(this.mxBerm, q.s), w = Math.abs(b);
+    if (w < 0.01) return 0;
+    const out = b > 0 ? q.d : -q.d; // + = outside of the bend (d is + to the right, a left bend turns left)
+    let h = 1.75 * smoothstep(1.0, 6.4, out) * (1 - smoothstep(6.6, 10.2, out));
+    // ruts: worn grooves on the outside line (foot of the berm) and on the inside line
+    for (const [c, dep] of MX_RUTS) { const u = (out - c) / 1.0; if (u > -1 && u < 1) h -= dep * (1 - u * u) ** 2; }
+    return h * w;
+  }
+
+  /** 1 on the motocross course and its berms, 0 on the grass infield between the lanes. */
+  mxLane(x, z) {
+    const q = this.mxPath.nearest(x, z, this._qm);
+    return q ? 1 - smoothstep(MX_HW + 3.5, MX_HW + 7.5, Math.abs(q.d)) : 0;
+  }
+
+  /** How worn the motocross line is at (x,z): 0 = off the course, 1 = the groove everyone rides. */
+  mxWear(x, z) {
+    const q = this.mxPath.nearest(x, z, this._qm);
+    if (!q) return 0;
+    const b = this.mxPath.at(this.mxBerm, q.s), out = b > 0 ? q.d : -q.d;
+    const edge = 1 - smoothstep(MX_HW - 0.8, MX_HW + 1.2, Math.abs(q.d));
+    const line = Math.max(Math.exp(-((out / 1.6) ** 2)), Math.abs(b) * Math.exp(-(((out - 2.2) / 1.6) ** 2)));
+    return edge * (0.35 + 0.65 * line);
   }
 
   /** Height of the park pads at (x,z) (0 outside). */
@@ -497,19 +572,8 @@ export class Track {
       // local: lx along heading (cos h, −sin h), lz right (sin h, cos h)
       const lx = dx * p.cos - dz * p.sin, lz = dx * p.sin + dz * p.cos;
       let v = 0;
-      if (p.kind === 'berm') {
-        // half-ring berm: banked U-turn around the pad centre, open towards −lx. Every cut-off
-        // is a smooth fade: a hard edge here was a vertical wall in the heightfield (1.3–1.7 m)
-        // that the wheels "hit" — the physics blew up / the park autopilot got stuck on it.
-        const r = Math.hypot(lx, lz);
-        const ang = Math.atan2(lz, lx); // −π..π, 0 = apex
-        const arc = p.half ? smoothstep(-0.55, 0.05, p.side > 0 ? ang : -ang) : 1;
-        if (arc <= 0) continue;
-        const reach = 1 - smoothstep(Math.PI * 0.5, Math.PI * 0.62, Math.abs(ang));
-        const prof = smoothstep(p.R - 2, p.R + p.wid, r) * (1 - smoothstep(p.R + p.wid, p.R + p.wid + 3.5, r));
-        v = p.H * prof * arc * (lx < 0 ? reach : 1);
-      } else {
-        const lat = 1 - smoothstep(p.hw, p.hw + 3, Math.abs(lz));
+      {
+        const lat = 1 - smoothstep(p.hw, p.hw + 2.4 + p.H, Math.abs(lz)); // sides under 40°
         if (lat <= 0) continue;
         v = p.fn(lx) * lat;
       }
@@ -527,7 +591,7 @@ export class Track {
       const wp = rectW(R, x, z, 36);
       if (wp > 0) {
         h = lerp(h, this.parkH + 0.4 * Math.sin(x * 0.05) * Math.sin(z * 0.07), wp);
-        if (wp > 0.99) h += this.padHeight(x, z);
+        if (wp > 0.97) h += this.padHeight(x, z) + this._mxHeight(x, z);
       }
     }
     return h;
@@ -901,7 +965,7 @@ export class Track {
     const cq = this.creek.nearest(x, z, this._qc);
     if (cq && Math.abs(cq.d) < this.creekHW + 1.5) return this._inWater(x, z) ? 'water' : 'mud';
     const R = this.parkRect;
-    if (x > R.x0 - 2 && x < R.x1 + 2 && z > R.z0 - 2 && z < R.z1 + 2) return 'dirt';
+    if (x > R.x0 - 2 && x < R.x1 + 2 && z > R.z0 - 2 && z < R.z1 + 2 && this.mxLane(x, z) > 0.4) return 'dirt';
     const Pd = this.paddockRect;
     if (x > Pd.x0 && x < Pd.x1 && z > Pd.z0 && z < Pd.z1) return 'gravel';
     return null; // let the world decide (grass / dirt patches / rock slopes)
@@ -980,9 +1044,10 @@ export class Track {
       center: new THREE.Vector3((R.x0 + R.x1) / 2, this.parkH, (R.z0 + R.z1) / 2),
       heading: 0,
       bounds: { ...R },
-      spawn: { position: new THREE.Vector3((R.x0 + R.x1) / 2 - 85, this.parkH, (R.z0 + R.z1) / 2), heading: 0 },
+      spawn: { position: new THREE.Vector3((R.x0 + R.x1) / 2 + 76, this.parkH, (R.z0 + R.z1) / 2), heading: Math.PI }, // facing the big table
       pads: this.pads.map((p) => ({ x: p.x, z: p.z, heading: p.heading, kind: p.kind })),
     };
+    this._mxMeta();
     this.paddock = { center: new THREE.Vector3((Pd.x0 + Pd.x1) / 2, this.startH, (Pd.z0 + Pd.z1) / 2), bounds: { ...Pd }, heading: 0 };
     {
       const h = this.hill;
@@ -1001,6 +1066,29 @@ export class Track {
       const wrap = (u) => ((u % 1) + 1) % 1;
       if (rs && ds) this.climb = { name: 'Rocky Climb', startU: wrap(rs.u0 - 25 / L), endU: wrap(ds.u0 + 12 / L) };
     }
+  }
+
+  /** Contract-shaped description of the motocross lap (game.js, ride.js): start gate, gates, spline, jumps. */
+  _mxMeta() {
+    const p = this.mxPath, L = p.length, h = (x, z) => this.applyAreas(x, z, this.world.base(x, z));
+    const at = (s) => { const q = p.sample(s); return { position: new THREE.Vector3(q.x, h(q.x, q.z), q.z), forward: new THREE.Vector3(Math.cos(q.heading), 0, -Math.sin(q.heading)), heading: q.heading, u: q.s / L, s: q.s, width: MX_HW * 2 }; };
+    // gates on the straights between the obstacles (metres from the park centre)
+    const R = this.parkRect, cx = (R.x0 + R.x1) / 2, cz = (R.z0 + R.z1) / 2;
+    const near = (x, z) => p.nearestGlobal(cx + x, cz + z).s;
+    const marks = [['First turn', -105, 34], ['West table', -86, -50], ['Back straight', 60, -50], ['Sweeper', 62, 0], ['Big table', -56, 0], ['Left-hander', -62, 36], ['Step-up', 64, 36]];
+    const pts = [];
+    for (let i = 0, m = Math.round(L / 4); i < m; i++) { const q = p.sample((i * L) / m); pts.push(new THREE.Vector3(q.x, h(q.x, q.z), q.z)); }
+    const spline = new THREE.CatmullRomCurve3(pts, true, 'centripetal', 0.5);
+    const checkpoints = [{ ...at(0), index: 0, name: 'Finish' }, ...marks.map(([name, x, z], i) => ({ ...at(near(x, z)), index: i + 1, name }))];
+    const st = at(L - 1.5);
+    this.mx = {
+      name: 'Motocross', path: p, hw: this.mxHW, halfWidth: MX_HW, length: L, spline, checkpoints,
+      start: { position: st.position, heading: st.heading, u: st.u },
+      nearestU: (pos) => { const q = p.nearest(pos.x, pos.z, this._qm); return (q ? q.s : p.nearestGlobal(pos.x, pos.z).s) / L; },
+      widthAt: () => MX_HW * 2,
+      surfaceAt: () => 'dirt',
+      pads: this.pads,
+    };
   }
 
   /**
@@ -1057,6 +1145,7 @@ export class Track {
       road: pts(this.hill, step),
       creek: pts(this.creek, step * 2),
       park: { ...this.parkRect },
+      mx: pts(this.mxPath, step),
       paddock: { ...this.paddockRect },
       features: this.features.filter((f) => f.type !== 'start').map((f) => { const q = t.sample(f.s0 + f.len / 2); return { type: f.type, kind: f.kind, x: q.x, z: q.z }; }),
       checkpoints: this.checkpoints.map((c) => ({ x: c.position.x, z: c.position.z, index: c.index })),

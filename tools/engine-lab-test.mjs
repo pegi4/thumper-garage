@@ -913,8 +913,9 @@ if (want('RC')) {
       const { m, cfg } = mk2('tomos_apn6', 'tomos_apn6-stock', { rpm: 5300, hook });
       let started = false; cruise(m, cfg, 5300, 4, 0.5, 5, 3, (on) => { if (on && !started) { started = true; m.cycleLog = []; } });
       // C1 alone: revolutions away from a misfire (a cycle-log row carries the previous revolution's IMEP, and the one after
-      // a misfire burns the retained charge, 1.5× the IMEP; the rare logistic misfires at cruise otherwise set COV, realism-fix-1)
-      r[k] = cov(m.cycleLog.filter((c, i, A) => i > 1 && A[i - 2].fired && A[i - 1].fired && c.fired && (!A[i + 1] || A[i + 1].fired)).map((c) => c.imep));
+      // a misfire burns the retained charge, 1.5× the IMEP; both lags together put it in the THIRD row after the misfire, which the
+      // filter let through until 2T sound round 3: every row off by more than 3 % with C1 off was that one; the rare logistic misfires at cruise otherwise set COV, realism-fix-1)
+      r[k] = cov(m.cycleLog.filter((c, i, A) => i > 2 && A[i - 3].fired && A[i - 2].fired && A[i - 1].fired && c.fired && (!A[i + 1] || A[i + 1].fired)).map((c) => c.imep));
     }
     // off: < 1.5 % (the compliant driveline's 8 Hz torsional mode and follow wander move the operating point, realism-fix-1)
     ok(r.on > 0.015 && r.on < 0.08 && r.off < 0.015, `C1 APN 6 5300 rpm / 4th: COV(IMEP) ${(100 * r.on).toFixed(1)} % (1.5–8 %), with cal.c1 = 0 ${(100 * r.off).toFixed(2)} % (< 1.5 %)`);
@@ -927,15 +928,15 @@ if (want('RC')) {
   }
   // RC.3 C3 junction dipoles exist only where the network has a screen / orifice junction, and carry the stock can's HF
   {
-    const nj = {}; for (const ex of ['tomos_apn6-stock', 'tomos_apn6-nobaffle', 'tomos_apn6-15slc']) nj[ex] = mk2('tomos_apn6', ex).m.nJn;
+    const nj = {}; for (const ex of ['tomos_apn6-stock', 'tomos_apn6-nobaffle', 'tomos_apn6-15slc', 'tomos_apn6-straight']) nj[ex] = mk2('tomos_apn6', ex).m.nJn;
     const hf = {};
     for (const [k, hook] of [['on', null], ['off', { kPD: 0 }]]) {
       const { m, cfg } = mk2('tomos_apn6', 'tomos_apn6-stock', { rpm: 5300, hook }); const x = new Float32Array(sr * 3); let w = 0;
       cruise(m, cfg, 5300, 4, 0.5, 5, 3, (on) => { if (on && w + B <= x.length) { for (let q = 0; q < B; q++) x[w + q] = 0.5 * (LB[q] + RB[q]); w += B; } });
       const y = D.fftBand(x, sr, 3000, 8000); let e = 0; for (const v of y) e += v * v; hf[k] = 10 * Math.log10(e / y.length + 1e-30);
     }
-    ok(nj['tomos_apn6-stock'] === 2 && nj['tomos_apn6-nobaffle'] === 0 && nj['tomos_apn6-15slc'] === 1 && hf.on - hf.off > 1.5,
-      `C3 junction dipoles: stock ${nj['tomos_apn6-stock']} (damper insert orifices), nobaffle ${nj['tomos_apn6-nobaffle']}, 15 SLC ${nj['tomos_apn6-15slc']}; stock 5300 / 4th 3–8 kHz ${(hf.on - hf.off).toFixed(1)} dB above the same render with the dipoles off (> 1.5)`);
+    ok(nj['tomos_apn6-stock'] === 2 && nj['tomos_apn6-nobaffle'] === 1 && nj['tomos_apn6-straight'] === 0 && nj['tomos_apn6-15slc'] === 1 && hf.on - hf.off > 1.5,
+      `C3 junction dipoles: stock ${nj['tomos_apn6-stock']} (damper insert orifices), nobaffle ${nj['tomos_apn6-nobaffle']} (the inner tube's free jet in the open can), straight ${nj['tomos_apn6-straight']}, 15 SLC ${nj['tomos_apn6-15slc']}; stock 5300 / 4th 3–8 kHz ${(hf.on - hf.off).toFixed(1)} dB above the same render with the dipoles off (> 1.5)`);
   }
   // RC.4 C5 fan broadband ∝ N^2.75 and bearing impact rate ∝ N (control-rate terms)
   {
@@ -1001,9 +1002,12 @@ if (want('RC')) {
     // realism-fix-1: every open pipe ≥ 1 dB(A) over the baffled can and the straight pipe ≥ 4 dB over the rest; nobaffle /
     // Homoet 4P / chamber sit within ≈ 2 dB of each other at WOT (the can's orifice hiss and the bearings are A-weighted
     // HF that all of them share), so their mutual order is no longer asserted (REALISM-OVERHAUL §11)
-    const op = Math.max(d('nobaffle'), d('homoet4p'), d('chamber'));
-    ok(d('nobaffle') > 1 && d('homoet4p') > 1 && d('chamber') > 1 && d('straight') > op + 4 && Math.abs(ceR / (0.475 / 0.412) - 1) < 0.05,
-      `T11 APN 6 WOT 6250, dB(A)-weighted re stock: nobaffle ${d('nobaffle').toFixed(1)}, Homoet 4P ${d('homoet4p').toFixed(1)}, chamber ${d('chamber').toFixed(1)}, straight ${d('straight').toFixed(1)} (each open pipe > 1, straight > the others + 4; before the core +7.7 / +8.9 / +10.3 / +18.1, evaluate-1 +1.7 / +2.3 / +3.5 / +10.7, REALISM-OVERHAUL §10–§11); chamber / stock CE ${ceR.toFixed(3)} (1.153 ± 5 %)`);
+    // 2T sound round 3: 'nobaffle' ("izbit dušilec") is no longer an Ø18 tail but the drawn Ø74 can with its disc knocked
+    // through: a trumpet on the end of the header, which radiates more than the bare Ø24 stub of 'straight'. It moves out of
+    // the packed group (asserted ≥ 8 dB(A) over stock, was > 1) and the straight pipe is compared with the packed chambers.
+    const op = Math.max(d('homoet4p'), d('chamber'));
+    ok(d('nobaffle') > 8 && d('homoet4p') > 1 && d('chamber') > 1 && d('straight') > op + 4 && Math.abs(ceR / (0.475 / 0.412) - 1) < 0.05,
+      `T11 APN 6 WOT 6250, dB(A)-weighted re stock: nobaffle ${d('nobaffle').toFixed(1)}, Homoet 4P ${d('homoet4p').toFixed(1)}, chamber ${d('chamber').toFixed(1)}, straight ${d('straight').toFixed(1)} (nobaffle > 8, chambers > 1, straight > the chambers + 4; before the core +7.7 / +8.9 / +10.3 / +18.1, evaluate-1 +1.7 / +2.3 / +3.5 / +10.7, REALISM-OVERHAUL §10–§11); chamber / stock CE ${ceR.toFixed(3)} (1.153 ± 5 %)`);
   }
   // RC.10 (tomos-round2) APN 6 idle speed against its YouTube idles: four warm stock idles (hV2FabhQuY8, iUGm-vXl2qs ×2,
   // JH3B3QIavpo) read 1592–1777 rpm by the cycle tracker (CALIBRATION.md §23); the old screw idled at ≈ 1570 (set 1700).

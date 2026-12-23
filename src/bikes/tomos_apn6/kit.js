@@ -96,6 +96,8 @@ function shareFinishes(object,blacks) {
 }
 
 export function makeKit(model,c) {
+  // The A35 borrows this kit but has calls to spare, so it keeps every finish.
+  const a35=model.id==='tomos_a35';
   const black=plastic(c.secondary), tank=plastic(c.secondary,{roughness:.4});
   const parts=[], ticks=[];
   function part(id,name,kind,offset,desc,parent=model.root,material='',spec='') {
@@ -116,7 +118,7 @@ export function makeKit(model,c) {
   }
   function finish() {
     for(const entry of parts) {
-      if(!entry.object.userData.ownFinishes) shareFinishes(entry.object,[black,tank]);
+      if(!a35 && !entry.object.userData.ownFinishes) shareFinishes(entry.object,[black,tank]);
       const object=P.mergeByMaterial(entry.object);
       for(const mesh of object.children) mesh.geometry.scale(.001,.001,.001);
       model.addPart({...entry,object});
@@ -128,5 +130,5 @@ export function makeKit(model,c) {
   }
   // Fittings fill cableEnds with a point and an outward direction in mm.
   return {model,part,node,mount,ticks,finish,cableEnds:{},red:powder(c.frame),black,tank,
-    seat:plastic(c.seat,{roughness:.66})};
+    seat:plastic(c.seat,{roughness:a35?.73:.66})};
 }

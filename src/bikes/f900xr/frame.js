@@ -2,10 +2,11 @@ import * as P from '../../core/primitives.js';
 import { M, powder } from '../../core/materials.js';
 import { V, at, batch } from './layout.js';
 
-function pin(p,z,d) {
+function pin(p,z,d,mat=M.darkSteel) {
   const head = at(P.bolt({d,len:2*z+d,head:'flange'}),p.x,p.y,z);
   const nut = at(P.nut({d,type:'flange'}),p.x,p.y,-z);
   nut.rotation.y = Math.PI;
+  for (const o of [head,nut]) o.traverse(m=>{ if (m.isMesh) m.material = mat; });
   return batch(head,nut);
 }
 function fastener(x,y,z,d=.008) {
@@ -37,8 +38,6 @@ export function buildFrame({L,C,part}) {
       [.87,.513],[.806,.566],[.694,.551],[.684,.451],[.642,.432],
       [.634,.305],[.593,.294]];
     bridge.push(plate(cheek,z,.026,shell,.017,[{x:L.pivot.x,y:L.pivot.y,r:.021}],.004),
-      plate([[.547,.602],[.688,.668],[.94,.769],[.942,.74],[.688,.635],[.547,.58]],
-        s*.175,.007,shell,.009),
       P.rectTube([[.978,.808,s*.16],[1.056,.842,s*.135],[1.132,.898,s*.047],head(.081)],
         .047,.088,{bendRadius:.044,cornerRadius:.009,material:shell}),
       boss(L.pivot.x,L.pivot.y,z,.032,.036,shell,.02),
@@ -84,12 +83,13 @@ export function fittings({b,L,part}) {
     'Folding left parking stand.','Steel',.65,pivot);
   const steel = M.blackSteel;
   const stand = [boss(.622,.239,0,.014,.3,steel,.006),boss(.448,.202,0,.012,.201,steel),
-    P.tube([[.392,.185,-.1],[.358,.162,-.171],[.35,.17,-.207]],.008,{material:steel})];
+    P.tube([[.392,.212,-.1],[.358,.162,-.171],[.35,.17,-.207]],.008,{material:steel})];
+  // the feet fold up behind the silencer, so nothing shows below it from the right
   for (const s of [-1,1]) {
     const z = s*.1;
-    stand.push(P.tube([[.622,.239,z],[.47,.202,z],[.387,.185,z]],.013,{material:steel}),
+    stand.push(P.tube([[.622,.239,z],[.47,.202,z],[.387,.215,z]],.013,{material:steel}),
       plate([[.597,.311],[.598,.226],[.642,.225],[.631,.315]],s*.145,.012,steel),
-      at(P.roundedBox(.018,.056,.039,.005,{material:steel,segments:1}),.387,.185,z),
+      at(P.roundedBox(.018,.036,.039,.005,{material:steel,segments:1}),.387,.215,z),
       fastener(.622,.239,s*.152,.012));
   }
   part('centerstand','Centre stand','controls',batch(...stand),[-.21,-.28,0],

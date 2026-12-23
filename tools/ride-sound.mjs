@@ -195,7 +195,7 @@ function recordRun(S, bike, kind) {
     log.wheelspinMax = Math.max(log.wheelspinMax, p.wheelspin ?? 0);
     // SoundFrame exactly as ride.js _sound() builds it (old ride: fewer fields — the old hub ignores the rest anyway)
     frames.push({
-      t, rpm: engine.rpm, gear: p.gear, clutch: 1 - (p.engagement ?? 1),
+      t, rpm: engine.rpm, gear: p.gear, clutch: p.engagement ?? 1,
       throttle: engine.running ? Math.max(p.input.throttle, 0) : 0,
       throttleEff: engine.running ? (engine.throttle ?? p.input.throttle) : 0,
       load: engine.load, speed: p.speed, running: engine.running, limiter: engine.limiter,

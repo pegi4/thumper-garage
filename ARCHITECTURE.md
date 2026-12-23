@@ -345,11 +345,21 @@ Entry point for the app shell: **`initConfigurator(app, opts) → Promise<contro
 | `src/config/slots.js` | **slot runtime**: `resolveSlots(model)` (declared + inferred), `applyConfig(model, slots, resolved)`, `resetModel`, `registerRuntimePart`, `configuredExhaustOutlet(model)` (root-space outlet of the fitted can, for ride effects) |
 | `src/config/parts-list.js` | `buildPartsList(cfg)` (OEM numbers from `src/data/catalog`, aftermarket brand/model/source), `schemeParts`, `partsListText` |
 | `src/config/index.js` | `createConfigurator(app)` controller + `initConfigurator(app)` (controller + panel) |
+| `src/config/data/shop.js`, `data/weights.js` | custom-shop choices for all 13 bikes (bars, mirrors, screens, seats, crash protection, lights, signals, grips, levers, plates, mudguards, luggage, carburettor, 17-inch wheels, stickers; `needs` / `clears` links between groups) and the weight of every part (`pub` = published, else estimate) |
+| `src/config/custom.js` | custom paint data + code segments: zones, finishes, graphics, palette, race number, plate text |
+| `src/config/shop.js` → `shop-kit.js` | lazy chunk (about 28 kB gzip): fitters, paint shader, ready builds. Loaded when a build needs it or the panel opens. `await loadShop()` before calling `applyConfig` directly with shop parts or custom paint |
+| `src/config/shop-fit.js` | one fitter per part kind; positions are measured on the bike at rest, so the same fitter serves every bike. A handlebar leads the cables again and re-applies that after every pose in which the bike bends them itself. `FIT_ORDER` matters: wheels and tank first, stickers last |
+| `src/config/presets.js` | factory colour schemes per model year (each with its research source), ready builds, seeded random build |
+| `src/config/stats.js` | weight, power and sound of a build. `kg.delta` becomes `model.geometry.buildKg`, which `sim/params.js` adds to the bike's mass. Power stays at the stock figure; only published claims are quoted |
+| `src/core/aftermarket/paintwork.js`, `shop-parts.js` | paint shader (one program, no extra draw calls) and the shop's part generators. Patterned paint (graphic, number, candy, patina, carbon, quilting) has its own shader and stays out of the distant ride batches; paint without a pattern is a plain finish and is packed |
 | `src/core/aftermarket/visual.js` | `exhaustVisualSpec(option)` — canister shape/material/end cap/badge derived from the exhaust record |
 | `src/core/aftermarket/exhaust.js` | parametric canisters (round / oval / hex; tapered, reverse cone), end caps (cone, carbon, CNC, cast, SuperTrapp disc stack), spark-arrestor screen, rivets, strap + bracket, text badge (brand text, no logos), heat-tinted header/mid-pipe/collector sweeps, bomb chamber; `buildExhaustSystem(vis, slot)` |
 | `src/core/aftermarket/materials.js` | polished/brushed stainless, titanium (heat-blue vertex gradient), carbon twill, anodised alu (black/gold/silver), chrome, rim finishes, badge plates |
 | `src/core/aftermarket/accessories.js` | `handguard({style:'wrap'|'open'})`, `bashPlate()`, `rearRack()` |
-| `src/ui/configurator.js`, `.css` | panel: Paint · Wheels · Exhaust (A/B compare, disc knob) · Intake · Accessories · Parts list; reset, builds, share |
+| `src/ui/configurator.js`, `.css` | panel: Paint · Parts · Wheels · Exhaust (A/B compare, disc knob) · Intake · Builds · Parts list; live weight/power/sound strip, undo/redo, random, share. Bottom sheet on phones |
+| `tools/shop-config-test.mjs` | Node: code round trips, ready/factory/random builds, every choice fitted and removed on every bike, figures, undo/redo, cable ends at the controls with the bar turned, seats standing on the frame, plates and race numbers whole, no part left in the air (`tools/shop-float.mjs`) |
+| `tools/shop-press-test.mjs`, `tools/shop-touch-test.mjs` | the first tap after typing in the shop panel counts: event orders in Node, real touches in Chrome (390 px) |
+| `tools/config-clash.mjs`, `tools/config-sheet.mjs` | triangle crossings of fitted parts at rest, both locks and full travel; contact sheets of builds |
 | `tools/config-test.mjs` | Node unit tests (data, part numbers vs catalogues, URL codes, parts lists, slots on all five real models, controller) |
 | `tools/e2e-test.mjs --only config` | in-app end-to-end per bike through the panel (paint, rims, tyres, exhaust A/B + sound, intake, accessory, pixel diffs, explode, share link, revisit/reload, ride, reset) |
 | `tools/config-review.mjs` | review stills: close-up cameras on the silencer(s)/headers for any list of `cfg` codes (GPU Chrome, one slot) |
@@ -391,8 +401,10 @@ main.js `syncUrl()` rebuilds the query from scratch and appends `cfg` itself (do
 
 ### Config object & URL code
 `{ bike, paint:<specs.colors index>, rims:'oem'|'black'|'silver'|'gold'|'polished', tyres:'oem'|'mx'|'ds5050'|'trail8020'|'sr244',
-exhaust:<exhausts.js id>, discs:<n|null>, intake:<id>, acc:{handguards,skid,rack,tank,cowl} }`.
-Code: `1.<bike>.<paint>.<rims>.<tyres>.<exhaust>.<intake>.<acc digits>[.<discs>]`, base-36 indices into the per-bike
+exhaust:<exhausts.js id>, discs:<n|null>, intake:<id>, acc:{handguards,skid,rack,tank,cowl,bars,…,stickers},
+custom?:{ t,p,m,f,s,w,e,b:{c:'rrggbb',f}, g:{id,c,d?}, n, r } }`.
+Code: `1.<bike>.<paint>.<rims>.<tyres>.<exhaust>.<intake>.<acc digits>[.<discs>][.<custom segments>]` (custom segments start with an
+upper-case letter, see `custom.js`; trailing zero accessory digits after the fifth are dropped), base-36 indices into the per-bike
 option lists (`ACCESSORY_GROUPS` order). Decoding is total: unknown/out-of-range → stock choice; wrong version → `null`.
 Option lists are append-only per bike (indices in saved codes must stay valid).
 

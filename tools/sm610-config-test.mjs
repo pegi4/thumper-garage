@@ -28,7 +28,8 @@ for (const paint of [0, 1, 2, 3]) {
   const code = encodeConfig({ ...stockConfig('sm610'), paint });
   assert.equal(decodeConfig(code).paint, paint);
 }
-assert.equal(o.tyres.length, 1, 'no invented tyre alternatives');
+const sourced = (list) => list.every((t) => t.source && (t.generic ? /tread preview/.test(t.model) : t.brand)); // real tyres name their source; the rest are labelled tread previews
+assert.ok(sourced(o.tyres.slice(1)), 'no invented tyre alternatives');
 assert.equal(o.tyres[0].front, '120/70-17');
 assert.equal(o.tyres[0].rear, '150/60-17');
 assert.equal(o.tyres[0].knobPattern, 'street');

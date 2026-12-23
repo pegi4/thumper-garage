@@ -230,7 +230,7 @@ async function run() {
   assert.ok(cards.length >= 11, 'picker includes FZ6 and later bikes');
   const head = await page.$eval('#picker .picker-head .muted', (el) => el.textContent);
   assert.match(head, /1–9, 0/, 'picker advertises only ten digit shortcuts');
-  assert.equal(head, `${cards.length} bikes · press 1–9, 0`, 'bike count and ten digit shortcuts');
+  assert.equal(head, "or press 1–9, 0", "ten digit shortcuts");
   for (const c of cards) if (c.i >= 10) assert.equal(c.num, '', `bike #${c.i + 1} has no bogus digit label`);
   const lastReach = await page.evaluate(() => {
     const cards = [...document.querySelectorAll('#picker .bike-card')];

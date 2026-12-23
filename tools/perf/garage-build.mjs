@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as THREE from 'three';
+import './garage-canvas.mjs';
 
 const [id = 'xr650r', setting = 'high', source = 'src', builds = '12', comparison, color = '0'] = process.argv.slice(2);
 const iterations = Number(builds);
@@ -11,48 +12,28 @@ if (!['high', 'low', 'reduced'].includes(setting) || !Number.isInteger(iteration
   throw new Error('Usage: node tools/perf/garage-build.mjs [bike-id] [high|low|reduced] [source-dir] [builds >= 2] [comparison-source-dir] [color-index]');
 }
 
-// Keep the normal decal meshes in the scene without running a browser or
-// including paint costs in geometry timings.
-const context = new Proxy({}, {
-  get(_target, key) {
-    if (key === 'measureText') return () => ({ width: 10 });
-    if (/create(Linear|Radial)Gradient|createPattern/.test(String(key))) return () => ({ addColorStop() {} });
-    return () => {};
-  },
-});
-globalThis.document = {
-  createElement: () => ({ width: 0, height: 0, style: {}, data: new Uint8Array(), getContext: () => context }),
-};
-globalThis.Path2D = class {
-  moveTo() {}
-  lineTo() {}
-  bezierCurveTo() {}
-  quadraticCurveTo() {}
-  closePath() {}
-  arc() {}
-  rect() {}
-  ellipse() {}
-  addPath() {}
-};
-
 const quality = setting === 'high' ? 'high' : 'low';
-const detail = setting === 'reduced' ? 0.5 : 1;
 
 async function loadSource(directory) {
   const src = pathToFileURL(resolve(directory) + '/');
   const load = (file) => import(new URL(file, src));
-  const [{ default: bike }, { specsFor }, { setDetail }, { enhanceMaterials, finishUniforms, setDetailQuality }] = await Promise.all([
+  const [{ default: bike }, { specsFor }, { setDetail, setBikeDetail }, { enhanceMaterials, finishUniforms, setDetailQuality }] = await Promise.all([
     load(`bikes/${id}.js`),
     load('data/specs.js'),
     load('core/primitives.js'),
     load('core/materials.js'),
   ]);
-  setDetail(detail);
+  // Keep the legacy uniform multiplier as an explicit comparison. Older
+  // source trees used full tessellation for both Low and High.
+  const detail = setting === 'reduced' || (setBikeDetail && quality === 'low') ? 0.5 : 1;
+  if (setting === 'reduced') setDetail(detail);
+  else if (setBikeDetail) setBikeDetail(quality);
+  else setDetail(1);
   setDetailQuality(quality);
   const specs = specsFor(id);
   assert.ok(Number.isInteger(colorIndex) && colorIndex >= 0 && colorIndex < specs.colors.length, 'Invalid paint index');
   return {
-    source: directory,
+    source: directory, detail,
     timesMs: [],
     cpuMs: [],
     build: () => bike.build({ THREE, specs, colorIndex }),
@@ -149,7 +130,7 @@ for (let i = 0; i < iterations; i++) {
 }
 const fingerprints = [];
 for (const variant of variants) {
-  const { model, timesMs, cpuMs } = variant;
+  const { model, timesMs, cpuMs, detail } = variant;
   const evidence = variant.fingerprint(model);
   fingerprints.push(evidence);
   model.dispose();

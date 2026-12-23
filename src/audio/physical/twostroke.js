@@ -87,7 +87,9 @@ const T2_HAND_SIG = 0.015, T2_HAND_F1 = 0.5, T2_HAND_F2 = 5, T2_SLIDE_SIG = 0.00
 // realism-fix-2 tried a bearing-rattle impact law (amplitude ∝ √(v_g² + v_i²), v_g ∝ (F_gas·ω)^⅓ from the clearance
 // take-up, TWO-STROKE-DESIGN §7.9) and dropped it: at low speed and high load (pulling away) the gas term made each
 // impact of the sparse train an audible click (D7 roll D1 sparks 4 → 16, homoet6p slowsweep 121 → 170). The amplitude
-// stays ∝ ω (inertia reversal), `brgF` = |ω| / 523.6 at control rate.
+// stays independent of the load; `brgF` = √(|ω| / 523.6) at control rate (2T sound round 3, was ∝ ω: at idle the clatter of
+// clearances under gas load does not vanish with ω; with ∝ ω an idle fitted to the recordings' 2–8 kHz put 5–8 dB too much
+// steady hiss into the pull).
 
 // ── driveline compliance and road / rider speed wander (realism-fix-1; TWO-STROKE-DESIGN §12.7) ──
 // In gear the crank does not carry the reflected vehicle rigidly: primary gears, chain, the rear hub's rubber cush drive and
@@ -161,6 +163,22 @@ const T2_KCP = 1e-3, T2_KLMIN = 0.01;
 // bore law mechK); gear transmission error: the straight-cut primary's whine AM from a ≈ 5 Hz low-passed stream (±20 %) and a
 // once-per-revolution runout sideband (15 %); cooling fan: broadband turbulence-ingestion noise, amplitude ∝ N^2.75 on a band at
 // f ∝ N (own stream), the blade-pass line keeps its rpm-locked phase with ±5 % AM [EST, CAL fs-488695 Simson fan-cooled stand]
+// ── gear train (2T sound round 3) ──
+// Every mesh the crank turns whines at its own tooth-passing order (teeth × shaft speed / crank speed), not one fixed order.
+// `gearMesh` of the engine def: { crank: pinion teeth, clutch: driven teeth, z: [driving teeth per gear], in: 'clutch' | 'crank' }.
+//   'clutch' (APN 6: pinion → clutch on the countershaft → gear pair): orders crank, and z_g·crank/clutch once a gear is in
+//   'crank' (A35: two clutched pinions on the crank, a countershaft pinion to the chain side): orders z_g and out·z_g/z'_g
+// Level: the transmission-error force ∝ transmitted torque; without load only the lash is chatted across (floor 0.06). The
+// case answers with a broad structure resonance (f_c 1.7 kHz, Q 4 [CAL: order 15 of the APN 6 dyno sweeps peaks at
+// 5500–7000 rpm = 1.4–1.75 kHz; the rider clip has no line at 5300 rpm = 1.3 kHz and 3 dB at 6100 = 1.5 kHz]); 2nd harmonic of the mesh 0.45 (order 30 stands as far over the comb as order 15).
+// sine table (2048 steps, linear interpolation, error < 1.2e-6): x in turns, 0 ≤ x < 32
+const T2_SIN = Float64Array.from({ length: 2049 }, (_, i) => Math.sin(2 * Math.PI * i / 2048));
+const t2Sin = (x) => { const y = x * 2048, i = y | 0, k = i & 2047; return T2_SIN[k] + (T2_SIN[k + 1] - T2_SIN[k]) * (y - i); };
+const T2_GM_FC = 1700, T2_GM_Q = 4, T2_GM_H2 = 0.45, T2_GM_FLOOR = 0.06, T2_GM_BOX = 0.45;
+// bearing rattle: share radiated per band. A moped case (≈ 0.2 m) is a poor radiator and stiff at the bearing seats below
+// ≈ 2.5 kHz; with the flat bank the random rattle filled 0.5–2 kHz and drowned the crank-synchronous firing sound there (8-rev
+// synchronous energy share 0.5–1 kHz: 0.38 against 0.80 in the ride and dyno recordings) [CAL]
+const T2_BRG_FR = 2600, T2_BRG_LO = 0.06;
 // ── C6: two-circuit slide carburettor with wall-film fuel transport (REALISM-OVERHAUL.md §3.3 C6; Aquino SAE 810494 [LIT]) ──
 // Fuel into the runner per control block from the crankcase air flow ṁ_a (cycle-mean) and two circuits:
 //   main (needle + main jet, slide open): AFR_main(t) = afr0 + 0.9 − 0.9·min(1, 1.5 t) (the former table, CAL to WOT 12.8)
@@ -298,6 +316,11 @@ function t2Ofl(CdA, p1, T1, p2, T2, gw) {
   T2_OF[0] = sgn * CdA * pu / Math.sqrt(T2_RG * Tu) * (a + (b - a) * gw);
 }
 
+/** flags of the segments that are read linearly (seg.lin), in Net's segment order; undefined when there are none */
+function t2LinSeg(net) {
+  const f = []; for (const b of net.branches) for (const g of b.segs) f.push(g.lin ? 1 : 0);
+  return f.includes(1) ? Uint8Array.from(f) : undefined;
+}
 /**
  * Exhaust read() of the 2T pipes (installed on the engine's exhaust Net instances; the intake and every other engine keep
  * multicyl.js Net.read). Identical to Net.read's finite-amplitude branch plus WEAK-SHOCK DISSIPATION (two-stroke-fixes,
@@ -326,9 +349,21 @@ function t2ShockRead() {
   const Na = this.N, la = this.la, lk = this.lk, lg = this.lg, lpF = this.lpF, lpB = this.lpB, dcF = this.dcF, dcB = this.dcB, fo = this.fo, bo = this.bo, ad = this.dcA;
   const lOff = this.lOff, lMask = this.lMask, lCap = this.lCap, nlK = this.nlK, nlF = this.nlF, nlB = this.nlB, nfE = this.nfE, nbE = this.nbE, Lseg = this.L;
   const kP = kap / T2_PATM;
+  const lin = this.linSeg;
   for (let i = 0; i < nS; i++) {
     // Net allocates a power-of-two ring per segment. Mask only integer indices.
     const off = lOff[i], cap = lCap[i], mask = lMask[i], wl = w & mask;
+    if (lin !== undefined && lin[i] === 1) {
+      // small-signal segment (seg.lin, networks-2t.js): fixed delay, no steepening, no shock loss; the delay still slews
+      let n = Na[i]; const nP = nfE[i]; if (n > nP + 0.95) n = nP + 0.95; else if (n < nP - 0.95) n = nP - 0.95;
+      if (n > cap - 4) n = cap - 4; if (n < 1) n = 1; nfE[i] = n; nbE[i] = n;
+      let q = wl - n; if (q < 0) q += cap; const q0 = q | 0, qf = q - q0, a0 = off + q0, a1 = off + ((q0 + 1) & mask);
+      const xf = lf[a0] + (lf[a1] - lf[a0]) * qf, xb = lb[a0] + (lb[a1] - lb[a0]) * qf, a = la[i], k = lk[i], g = lg[i];
+      const lF = lpF[i] + a * (xf - lpF[i]), lB = lpB[i] + a * (xb - lpB[i]), dF = dcF[i] + ad * (xf - dcF[i]), dB = dcB[i] + ad * (xb - dcB[i]);
+      lpF[i] = lF; lpB[i] = lB; dcF[i] = dF; dcB[i] = dB;
+      fo[i] = dF + g * (xf + k * (lF - xf) - dF); bo[i] = dB + g * (xb + k * (lB - xb) - dB);
+      continue;
+    }
     const kq = nlK[i] * nl, N0 = Na[i], nfP = nfE[i], nbP = nbE[i];
     let nf = N0 / (1 + kq * nlF[i]), nb = N0 / (1 + kq * nlB[i]);
     if (nf > nfP + 0.95) nf = nfP + 0.95; else if (nf < nfP - 1) nf = nfP - 1;
@@ -412,16 +447,19 @@ export const TWO_STROKE_FIRINGS_PER_720 = 2;
 export class TwoStrokeEngine extends PhysicalEngine {
   constructor(fs = 48000, seed = 0xC0FFEE) {
     super(fs, seed);
-    this.isTwoStroke = true; this.kind = '2T';
+    this.isTwoStroke = true; this.kind = '2T'; this.dcOn = false;
     this.pipeOut = new Float64Array(4);
     this.exG = new Net(); this.exGOld = new Net(); this.exGNext = new Net(); this.inG = new Net();
     // exhaust pipes: weak-shock dissipation (t2ShockRead; κ per net from spec.shockLoss at configure)
     for (const X of [this.exG, this.exGOld, this.exGNext]) { X.read = t2ShockRead; X.kShock = 0; }
-    this.nExOldG = 0; this.nExNextG = 0;
+    this.nExOldG = 0; this.nExNextG = 0; this.oldHold = false; this.inTail = 0; this.engTail = 0; this.tailOn = 0; this.tailK = 1 - 1 / (0.004 * this.fs);
     // port-gas temperature / flow for Net.temps(); seeded hot so the first updateGas(true) (configure → setExhaust)
     // snaps the pipe to sane delays (a 0 K port made c → 0 and the delay outgrew the segment's line → NaN)
     this.cT1 = new Float64Array(1); this.cMd1 = new Float64Array(1); this.cT1[0] = 700; this.cMd1[0] = 0.002;
-    this.knockB = new T2I.Modal(2); this.shellB = new T2I.Modal(6); this.nShell = 0;
+    this.knockB = new T2I.Modal(2); this.shellB = new T2I.Modal(6); this.nShell = 0; this.shellDP = 0;
+    // gear train (T2_GM_*): orders, levels and phases live here, not in configure(): a pipe swap on the running engine must not
+    // cut the whine off in mid-cycle (a click); another gearbox comes in through _gearMesh's order change
+    this.whO1 = 0; this.whO2 = 0; this.whA1 = 0; this.whA2 = 0; this.whS1 = 0; this.whS2 = 0; this.whH1 = T2_GM_H2; this.whH2 = T2_GM_H2; this.whPh2 = 0;
     this.fanBP = new T2I.Biquad(); this.ringHP = new T2I.Biquad();
     this.wBins2 = new Float64Array(360);
     this.stats.knocks = 0; this.stats.dr = 0; this.stats.te = 0; this.stats.se = 0; this.stats.ce = 0; this.stats.pccMax = 0; this.stats.pccMin = 0;
@@ -442,7 +480,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.facOn = false; this.facZ = new Float64Array(2); this.facR = 0; this.facN = new Float64Array(8); this.facD = new Float64Array(4); this.facDd = new Float64Array(4); this.facG = new Float64Array(4); this.facGd = new Float64Array(4); this.facEar = new Float64Array(6); this.facSrc = new Float64Array(3); this.facGref = new Float64Array(2); this.em = new Float32Array(T2_DLEN);
     this.lDelG = new Float64Array(8); this.lGainG = new Float64Array(8); this.lLpG = new Float64Array(8); this.gA = 1; this.lLpC = new Float64Array(8); this.lCA = new Float64Array(8).fill(1); this.lLpC2 = new Float64Array(8); this.gFir = new Float64Array(8 * T2_GF_N); this.gFirOn = false; this.gFirB = new Int32Array(8); this.gAp = new Float64Array(2 * T2_GND_APN * T2_GND_APLEN); this.gApD = new Int32Array(2 * T2_GND_APN).fill(1); this.gApW = 0; this.airA = 1; this.airL = 0; this.airR = 0; this.airL2 = 0; this.airR2 = 0;
     this.fdn = new Float32Array(4 * T2_FDN_LEN); this.fdnW = 0; this.fdnD = new Int32Array(4); this.fdnG = new Float64Array(4); this.fdnLp = new Float64Array(4); this.fdnA = 0.5; this.fdnWet = 0; this.envName = null;
-    this.svf = new Float64Array(16); this.tke = new Float64Array(8); this.teLp = 0; this.fanLp = 0; this.brgThr = 0; this.fanBB = 0; this.fanFc = 1000; this.teA = 1e-3; this.jnJ = new Int32Array(T2_NJN); this.jnA = new Float64Array(T2_NJN); this.jnD = new Float64Array(T2_NJN); this.jnL = new Float64Array(T2_NJN); this.nJn = 0;
+    this.svf = new Float64Array(16); this.tke = new Float64Array(8); this.teLp = 0; this.fanLp = 0; this.brgThr = 0; this.fanBB = 0; this.fanFc = 1000; this.teA = 1e-3; this.jnJ = new Int32Array(T2_NJN); this.jnA = new Float64Array(T2_NJN); this.jnD = new Float64Array(T2_NJN); this.jnL = new Float64Array(T2_NJN); this.jnS = new Int32Array(T2_NJN).fill(-1); this.jnG = new Float64Array(T2_NJN).fill(1); this.nJn = 0;
     this.kPJ = T2_K_PJ; this.kSH = T2_K_SH; this.kPD = T2_K_PD; this.kOJ = T2_K_OJ; this.pjDh = 0.01; this.pjLk = 2;
     this.c1x = new Float64Array(6); this.hand1 = 0; this.hand2 = 0; this.hand3 = 0; this.slX = 0; this.slK = 1; this.brgF = 1; this.rzOn = false; this.c1On = 1; this.c1K = 1; this.scNe = 2; this.misMix = 1; this.drS = 0.3; this.burnLamK = 2; this.xrS = 0.3; this.scSk = 0.15; this.scNk = 2; this.cdTrK = 0.68; this.lamK = 1;
   }
@@ -497,6 +535,11 @@ export class TwoStrokeEngine extends PhysicalEngine {
 
   // ── configuration ──────────────────────────────────────────────────────────
   configure(cfg) {
+    // a whole new engine (bike or kit) on a running one: the old pipe rings out while the new one fades in (_pipes2), the last
+    // samples of the intake and the engine block lead over into the new ones within 4 ms, and the listener's room keeps sounding
+    this.dcOn = this.ready && this.exG.ready; this.ready = false;
+    const mdOld = this.mdExP, iL = this.dlW > 0 ? this.dlW - 1 : T2_DLEN - 1, inLast = this.dl[2][iL], engLast = this.dl[3][iL];
+    if (this.dcOn) { const t = this.exGOld; this.exGOld = this.exG; this.exG = t; }
     const e = cfg.engine, fs = this.fs, G = twoStrokeGeometry(e);
     this.E = e; this.autoGear = -1; this.geo2 = G;
     this.wallBoreFactor = 3.26 * Math.pow(G.B, -0.2);
@@ -601,7 +644,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.maRef = 0.6 * T2_PATM / (T2_RG * T2_TAMB) * this.Vd * 5000 / 60; this.filmX = ec.filmX != null ? ec.filmX : T2_FILM_X; this.filmTau = ec.filmTau > 0 ? ec.filmTau : T2_FILM_TAU; this.pilotDp = ec.pilotDp > 0 ? ec.pilotDp : T2_PILOT_DP;
     this.idleRpm = e.idle; this.limiterRpm = e.limiter;
     this.carbType = e.carb.type === 'cv' ? 'cv' : 'slide'; this.carbA = Math.PI / 4 * (e.carb.boreMm / 1000) ** 2; this.pump = false;
-    this.primaryTeeth = (e.primaryTeeth && e.primaryTeeth[0]) || 20; this.primaryRatio = e.primaryRatio || 3;
+    this.primaryTeeth = (e.primaryTeeth && e.primaryTeeth[0]) || 20; this.primaryRatio = e.primaryRatio || 3; this.gm = e.gearMesh || null; if (!(this.whO1 > 0)) this.whO1 = this.primaryTeeth;
     this.lashIn = 0; this.lashEx = 0;
     this.starterKind = e.starter === 'electric' ? 'electric' : 'kick';
     this.torquePeak = e.torquePeak || 4;
@@ -627,7 +670,9 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.setExhaust(cfg.exhaust, true);
     this.setIntake(cfg.intake);
     this.setListener(cfg.listener || this.listener);
-    this._reset2();
+    const run = this.nExOldG > 0;
+    this._reset2(run);
+    if (run) { this.mdOld = mdOld; this.inTail = inLast; this.engTail = engLast; this.tailOn = 2; }
     this.ready = true;
   }
   /**
@@ -650,8 +695,9 @@ export class TwoStrokeEngine extends PhysicalEngine {
     if (!(hi > lo)) { for (let j = 0; j < NB; j++) this.brgB.set(j, fs, 1000, 0.001, 0); return; }
     const l0 = Math.log(lo * 0.97), l1 = Math.log(hi * 1.03), eta = 0.35;
     for (let j = 0; j < NB; j++) {
-      const a = l0 + (l1 - l0) * j / NB, b = l0 + (l1 - l0) * (j + 1) / NB, fc = Math.exp(0.5 * (a + b));
+      const a = l0 + (l1 - l0) * j / NB, b = l0 + (l1 - l0) * (j + 1) / NB, fc = Math.exp(0.5 * (a + b)), rf = (fc / T2_BRG_FR) ** 4;
       let E = 0; for (let i = 0; i < n; i++) { const lf = Math.log(fE[i]); if (lf >= a && lf < b) E += eE[i]; }
+      E *= (T2_BRG_LO + rf) / (1 + rf);
       // the input is differenced (x[n] − x[n−2]: zeros at DC and Nyquist, a band-pass per mode; a low-Q 2-pole resonator
       // alone passes its input below resonance at only −15 dB and leaked the rattle into 60–300 Hz), so each gain is
       // divided by |1 − e^{−2jω}| = 2 sin ω to keep the energy at the mode
@@ -801,6 +847,30 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.adCap = 30; this.adEps = 3; this.adJud = dr.judder != null ? dr.judder : 0.3; this.adRub = dr.rub != null ? dr.rub : 1;
     this.adGrade = 0; this.adBrake = 0;
   }
+  /** case response to a mesh force at f (Hz): 2nd-order resonance magnitude re 1 at the peak */
+  _gmH(f) { const x = f / T2_GM_FC; return x / (T2_GM_Q * Math.sqrt((1 - x * x) ** 2 + (x / T2_GM_Q) ** 2)); }
+  /** gear train orders and mesh levels at control rate (T2_GM_*) */
+  _gearMesh(rpm, dt) {
+    const c = this.c, M = this.gm, fr = Math.abs(rpm) / 60, slow = Math.min(1, Math.abs(rpm) / 1500), Tl = Math.min(1.5, Math.abs(this.TnetMean) / this.torquePeak);
+    let o1 = this.primaryTeeth, o2 = 0, l1 = T2_GM_FLOOR, l2 = 0;
+    if (M && M.in === 'crank') {
+      // two-speed automatic: each crank pinion turns its driven gear only through its centrifugal clutch
+      const auto = this.autoDrive && this.mode === 'free', g2 = (auto ? this.adC2 > 0.5 : c.gear > 1) ? 1 : 0, z = M.z[g2], zd = M.zd[g2];
+      const T = c.gear > 0 ? auto ? (Math.abs(this.adT1) + Math.abs(this.adT2)) / this.torquePeak : Tl * t2Clamp(c.clutch, 0, 1) : 0;
+      o1 = z; o2 = M.out * z / zd; l1 = T > 0 ? T2_GM_FLOOR + Math.min(1.5, T) : 0; l2 = l1;
+    } else if (M) {
+      const g = c.gear | 0, z = g > 0 ? M.z[Math.min(g, M.z.length) - 1] : 0, on = g > 0 ? t2Clamp(c.clutch, 0, 1) : 0;
+      l1 += on * Tl; if (z > 0) { o2 = z * M.crank / M.clutch; l2 = T2_GM_FLOOR + on * Tl; }
+    } else l1 += c.gear > 0 ? Tl : 0;
+    const a = 1 - Math.exp(-dt / 0.02);
+    // a new gear is a new pair of wheels: its tooth order comes in from silence, the old one stops
+    if (o2 !== this.whO2) { this.whA2 *= Math.exp(-dt / 0.004); if (this.whA2 < 1e-5) this.whO2 = o2; l2 = 0; }
+    if (o1 !== this.whO1) { this.whA1 *= Math.exp(-dt / 0.004); if (this.whA1 < 1e-5) this.whO1 = o1; l1 = 0; }
+    const k = T2I.MECH.whine * this.whineK * slow;
+    this.whA1 += a * (k * l1 * this._gmH(fr * this.whO1) - this.whA1); this.whA2 += a * (k * T2_GM_BOX * l2 * this._gmH(fr * this.whO2) - this.whA2);
+    this.whH1 = T2_GM_H2 * this._gmH(2 * fr * this.whO1) / Math.max(0.05, this._gmH(fr * this.whO1)); this.whH2 = T2_GM_H2 * this._gmH(2 * fr * this.whO2) / Math.max(0.05, this._gmH(fr * this.whO2));
+    if (this.whH1 > 2) this.whH1 = 2; if (this.whH2 > 2) this.whH2 = 2;
+  }
   /** one sample of the automatic driveline: returns the load torque on the crank; integrates the road speed */
   _autoStep(w, dt, nz) {
     const v = this.adV, rw = this.adRw;
@@ -830,15 +900,18 @@ export class TwoStrokeEngine extends PhysicalEngine {
 
   setExhaust(exCfg, instant) {
     const fs = this.fs, net = pathsToNet(exCfg);
-    if (!instant && this.ready && this.exG.ready) {
+    // a running engine always gets the pre-filled crossfade: a hard cut to an empty pipe is a click of up to ±10 Pa at 1 m.
+    // `instant` (the A/B toggle) only halves the pre-fill; a standing engine changes at once
+    if (this.ready && this.exG.ready && (!instant || Math.abs(this.w) > 20)) {
       if (this.nExOldG > 0) { this.nExOldG = 0; this.fadeOld = 0; this.fadeNew = 1; }
-      this.exGNext.configure(net, fs, T2_NPTS, true); this.exGNext.nl = this._nlFor(net); this.exGNext.kShock = t2Clamp(+net.shockLoss || 0, 0, 10);
+      this.exGNext.configure(net, fs, T2_NPTS, true); this.exGNext.nl = this._nlFor(net); this.exGNext.kShock = t2Clamp(+net.shockLoss || 0, 0, 10); this.exGNext.linSeg = t2LinSeg(net);
       this.exGNext.temps(this.cT1, this.cMd1); this.exGNext.updateGas(true);
-      this.nExNextG = 1; this.nextNet = net; this.nextMeta = net.meta || {}; this.nextT = 0.2; this.mdNext = this.mdExP;
+      this.nExNextG = 1; this.nextNet = net; this.nextMeta = net.meta || {}; this.nextT = instant ? 0.1 : 0.2; this.mdNext = this.mdExP;
       return;
     }
-    this.nExOldG = 0; this.fadeOld = 0; this.fadeNew = 1; this.nExNextG = 0;
-    this.exG.configure(net, fs, T2_NPTS, true); this.exG.nl = this._nlFor(net); this.exG.kShock = t2Clamp(+net.shockLoss || 0, 0, 10);
+    const run = this.dcOn; this.dcOn = false; // configure() on a running engine has parked the old pipe in exGOld
+    this.nExOldG = run ? 1 : 0; this.fadeOld = run ? 1 : 0; this.fadeNew = run ? 0 : 1; this.nExNextG = 0; this.oldHold = run;
+    this.exG.configure(net, fs, T2_NPTS, true); this.exG.nl = this._nlFor(net); this.exG.kShock = t2Clamp(+net.shockLoss || 0, 0, 10); this.exG.linSeg = t2LinSeg(net);
     this.exNet = net; this.exMeta = net.meta || {}; this.slotDiscs = 0;
     this.exG.temps(this.cT1, this.cMd1); this.exG.updateGas(true);
     this._afterNet();
@@ -851,28 +924,30 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.nEx = two ? 2 : 1;
     this.exS0 = X.b0[X.pBr[0]];
     // header purity store: gas mass of the first ~0.12 m of the port branch
-    // shell ring modes (§8.5): excited by dp/dt in the belly (chamber) or the can; spec.shell.modes = [[f, Q], …]
+    // shell ring modes (§8.5): excited by dp/dt in the belly (chamber) or the can; spec.shell.modes = [[f, Q, level?], …]
     const sh = spec.shell || {}, modes = sh.modes || [];
     this.nShell = Math.min(6, modes.length);
-    for (let i = 0; i < 6; i++) { if (i < this.nShell) { const f = modes[i][0], Q = modes[i][1] || 30; this.shellB.set(i, this.fs, f, Q / (Math.PI * f), 1 - 0.1 * i); } else this.shellB.set(i, this.fs, 1000, 0.001, 0); }
+    for (let i = 0; i < 6; i++) { if (i < this.nShell) { const f = modes[i][0], Q = modes[i][1] || 30; this.shellB.set(i, this.fs, f, Q / (Math.PI * f), (modes[i][2] != null ? modes[i][2] : 1 - 0.1 * i) / (2 * Math.sin(Math.PI * f / this.fs))); } else this.shellB.set(i, this.fs, 1000, 0.001, 0); }
     // a live swap keeps the ringing state (new coefficients, no reset: zeroing a ringing resonator is a click)
     if (!keep) this.shellB.reset();
     this.shellGainT = sh.gain != null ? sh.gain : 1; if (!keep) this.shellGain = this.shellGainT;
     this.shellSeg = -1;
     for (let b = 0; b < X.nB && this.shellSeg < 0; b++) { const segs = spec.branches && spec.branches[b] ? spec.branches[b].segs : []; for (let k = 0; k < segs.length; k++) if (/belly|chamber|can/.test(segs[k].role || '')) { this.shellSeg = X.b0[b] + k; break; } }
     if (this.shellSeg < 0) this.shellSeg = Math.max(0, X.b1[X.oBr[0]] - 2);
-    this.shellPrev = X.fo[this.shellSeg] || 0; // no dp/dt step when the excitation segment changes
+    this.shellPrev = X.fo[this.shellSeg] || 0; this.shellDP = 0; // no dp/dt step when the excitation segment changes (and the drive fades in with the pipe)
     // C3: the screens and orifices of the fitted pipe (baffle perforation, tail / stinger orifice, restrictor), ≤ T2_NJN
     this.nJn = 0;
     for (let b = 0; b < X.nB; b++) {
       const jc = spec.branches && spec.branches[b] ? spec.branches[b].junc || [] : [];
       for (let j = 0; j < jc.length && this.nJn < T2_NJN; j++) {
-        const jn = jc[j]; if (!jn || (jn.type !== 'orifice' && jn.type !== 'screen')) continue;
+        const jn = jc[j]; if (!jn || (jn.type !== 'orifice' && jn.type !== 'screen' && !jn.jet)) continue;
         const k = X.b0[b] + j; if (k + 1 >= X.b1[b]) continue;
-        const ori = jn.type === 'orifice';
+        const ori = jn.type === 'orifice', jet = jn.jet > 0; // jet: Ø of a free jet that mixes out at this (plain) junction
         this.jnJ[this.nJn] = k;
-        this.jnA[this.nJn] = ori ? Math.PI / 4 * (jn.d * 1e-3) ** 2 * (jn.cd || 0.8) : Math.max(1e-6, 0.75 * (jn.open || 0.5) * (jn.area || 1) * X.A[k + 1]);
-        this.jnD[this.nJn] = ori ? jn.d * 1e-3 : T2_DHOLE; this.jnL[this.nJn] = Math.max(T2_KLMIN, 2 * this.jnD[this.nJn]);
+        this.jnA[this.nJn] = jet ? Math.PI / 4 * (jn.jet * 1e-3) ** 2 : ori ? Math.PI / 4 * (jn.d * 1e-3) ** 2 * (jn.cd || 0.8) : Math.max(1e-6, 0.75 * (jn.open || 0.5) * (jn.area || 1) * X.A[k + 1]);
+        this.jnD[this.nJn] = jet ? (jn.dh || jn.jet) * 1e-3 : ori ? (jn.dh || jn.d) * 1e-3 : T2_DHOLE; // dh: Ø of ONE hole when the orifice is several in parallel
+        this.jnL[this.nJn] = jet ? (jn.mix || 5) * jn.jet * 1e-3 : Math.max(T2_KLMIN, 2 * this.jnD[this.nJn]); // a free jet's turbulence lives on its mixing length (≈ 5 Ø), an orifice's on the hole
+        this.jnS[this.nJn] = jet && b > 0 ? X.b1[0] - 1 : -1; this.jnG[this.nJn] = jet && jn.gain != null ? jn.gain : 1; // jet flow: at the end of the inner tube (branch 0)
         this.nJn++;
       }
     }
@@ -881,7 +956,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.mdOld = this.mdExP; this.mdExP = this.mdNext;
     const t = this.exGOld; this.exGOld = this.exG; this.nExOldG = 1;
     this.exG = this.exGNext; this.exGNext = t; this.nExNextG = 0;
-    this.fadeOld = 1; this.fadeNew = 0;
+    this.fadeOld = 1; this.fadeNew = 0; this.oldHold = false;
     this.exMeta = this.nextMeta; this.exNet = this.nextNet;
     this._afterNet(true);
   }
@@ -906,7 +981,8 @@ export class TwoStrokeEngine extends PhysicalEngine {
     if (!this.cT1) return; // PhysicalEngine's constructor
     this._reset2();
   }
-  _reset2() {
+  /** keepRoom: the ground, early-reflection and air states belong to the listener, not to the engine */
+  _reset2(keepRoom = false) {
     this.pc = T2_PATM; this.Tc = 310; this.mc = 0; this.mbc = 0; this.Vcc = this.Vcc0 || 2e-4;
     this.mdTr = 0; this.mdExP = 0; this.mdIn = 0; this.reedY = 0; this.reedV = 0; this.piH = 0; this.mbRunner = 0;
     this.mdOld = 0; this.mdNext = 0; this.aexNow = 0; this._pf = 0;
@@ -923,7 +999,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.hand1 = 0; this.hand2 = 0; this.hand3 = 0; this.slX = 0; this.slK = 1; this.brgF = 1;
     this.miAcc = 0; this.pinAcc = 0; this.maS = 0; this.depS = this.pilotDp || T2_PILOT_DP; this.filmM = 0; this.afrFilm = 12.8; this.drS = 0.3;
     if (this.em) { this.em.fill(0); this.facN.fill(0); }
-    if (this.fdn) { this.fdn.fill(0); this.fdnLp.fill(0); this.lLpG.fill(0); this.lLpC.fill(0); this.lLpC2.fill(0); this.gAp.fill(0); this.airL = 0; this.airR = 0; this.airL2 = 0; this.airR2 = 0; }
+    if (this.fdn && !keepRoom) { this.fdn.fill(0); this.fdnLp.fill(0); this.lLpG.fill(0); this.lLpC.fill(0); this.lLpC2.fill(0); this.gAp.fill(0); this.airL = 0; this.airR = 0; this.airL2 = 0; this.airR2 = 0; }
     if (this.c1x) { this.c1x.fill(0); this.xrS = 0.3; this.scSk = this.scS; this.scNk = this.scN; this.scNe = this.scN; this.cdTrK = this.cdTr; this.lamK = 1; }
   }
   get Tport() { return this._Tp == null ? 700 : this._Tp; }
@@ -1123,7 +1199,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
     this.Tport = this.Tport + (target - this.Tport) * (1 - Math.exp(-dt / tauT));
     this.cMd1[0] = this.mdExMean > 0 ? this.mdExMean : 0;
     this.exG.temps(this.cT1, this.cMd1); this.exG.updateGas(false);
-    if (this.nExOldG > 0) { this.exGOld.temps(this.cT1, this.cMd1); this.exGOld.updateGas(false); }
+    if (this.nExOldG > 0 && !this.oldHold) { this.exGOld.temps(this.cT1, this.cMd1); this.exGOld.updateGas(false); } // oldHold: cT1 belongs to the new engine
     if (this.nExNextG > 0) { this.exGNext.temps(this.cT1, this.cMd1); this.exGNext.updateGas(false); }
     if (this.limType === 'hard') {
       const limiterOn = c.limiter > 0 || rpm > this.limiterRpm;
@@ -1151,8 +1227,9 @@ export class TwoStrokeEngine extends PhysicalEngine {
       if (this.facOn) { const v = (c.gear > 0 && c.speed > 1) || (this.autoDrive && this.adV > 1) ? Math.max(c.speed || 0, this.adV || 0) : 0; this._facUpdate(v * dt, false, n); } }
     // C5 control-rate terms: bearing impact probability per sample, fan broadband level and band
     { const nr = Math.abs(rpm) / 5000; this.brgThr = Math.min(0.5, T2_BRG_L0 * nr / this.fs) * 4294967296;
-      this.brgF = Math.abs(this.w) / 523.6;
+      this.brgF = Math.sqrt(Math.abs(this.w) / 523.6);
       this.fanBB = this.fanBlades > 0 ? this.fanK * T2_FAN_BB * Math.pow(nr, 2.75) : 0; this.fanFc = 300 + 1500 * nr; }
+    this._gearMesh(rpm, dt);
     this.ignEff = this.ign && (this.mode === 'free' ? true : c.running > 0);
     this.advNow = this._advance(rpm);
     if (this.limType === 'soft') this.advNow -= 5 * t2Clamp((rpm - this.limiterRpm + 300) / 300, 0, 1);
@@ -1509,10 +1586,10 @@ export class TwoStrokeEngine extends PhysicalEngine {
     // −p/2 upstream of the junction); the 'low' tier skips them (REALISM-OVERHAUL §3.6)
     const nJn = this.quality === 'high' ? this.nJn : 0;
     for (let q = 0; q < nJn; q++) {
-      const j = this.jnJ[q], uh = Math.abs(X.jq[j]) / this.jnA[q];
+      const j = this.jnJ[q], js = this.jnS[q], uh = Math.abs(js < 0 ? X.jq[j] : (X.fo[js] - X.bi[js]) * X.Y[js]) / this.jnA[q];
       z = NS[T2_S_JN]; z ^= z << 13; z ^= z >>> 17; z ^= z << 5; NS[T2_S_JN] = z;
       const bn = this._svfBN(1 + q, nzT[(z >>> 14) & T2_NZM], T2_ST * uh / this.jnD[q]);
-      const pd = 0.5 * this.kPD * X.rho[j + 1] * this._tke(1 + q, uh, this.jnL[q]) * ph.noiseGain * bn;
+      const pd = 0.5 * this.kPD * this.jnG[q] * X.rho[j + 1] * this._tke(1 + q, uh, this.jnL[q]) * ph.noiseGain * bn;
       if (pd !== 0) { X.lf[X.lOff[j + 1] + (wOld & X.lMask[j + 1])] += pd; X.lb[X.lOff[j] + (wOld & X.lMask[j])] -= pd; }
     }
     let radEx0 = 0, radEx1 = 0;
@@ -1695,13 +1772,14 @@ export class TwoStrokeEngine extends PhysicalEngine {
     const knock = 0.6 * this.knockB.run(cK);
     const clutch = this.excClutch !== 0 || this.autoDrive ? K.clutch * this.clutchB.run(this.excClutch) : 0; this.excClutch = 0;
     const crankHz = wa / T2_TAU;
-    this.whPh += crankHz * this.primaryTeeth * dt; if (this.whPh > 1) this.whPh -= 1;
-    const whAmp = K.whine * this.whineK * (0.25 + Math.min(1.5, Math.abs(this.TnetMean) / this.torquePeak)) * Math.min(1, rpm / 1500);
+    this.whPh += crankHz * this.whO1 * dt; if (this.whPh > 1) this.whPh -= 1;
+    this.whPh2 += crankHz * this.whO2 * dt; if (this.whPh2 > 1) this.whPh2 -= 1;
     // C5 gear transmission error: ≈ 5 Hz low-passed stream (normalised to unit RMS) + once-per-revolution runout
     z = NS[T2_S_TE]; z ^= z << 13; z ^= z >>> 17; z ^= z << 5; NS[T2_S_TE] = z;
     const teIn = nzT[(z >>> 14) & T2_NZM]; this.teLp += (teIn - this.teLp) * this.teA;
     const teN = this.teLp * 1.732 * Math.sqrt((2 - this.teA) / this.teA);
-    const whine = whAmp * (1 + T2_TE_AM * teN + T2_TE_RUN * Math.sin(thN)) * Math.sin(T2_TAU * this.whPh);
+    this.whS1 += (this.whA1 - this.whS1) * 0.004; this.whS2 += (this.whA2 - this.whS2) * 0.004;
+    const whine = (1 + T2_TE_AM * teN + T2_TE_RUN * t2Sin(degN / 360)) * (this.whS1 * (t2Sin(this.whPh) + this.whH1 * t2Sin(2 * this.whPh + 0.11)) + this.whS2 * (t2Sin(this.whPh2) + this.whH2 * t2Sin(2 * this.whPh2 + 0.3)));
     // C5 bearing rattle: Poisson impacts (own stream), 0.15 ms contact pulses into the crankcase bank
     z = NS[T2_S_BRG]; z ^= z << 13; z ^= z >>> 17; z ^= z << 5; NS[T2_S_BRG] = z;
     // rate (realism-fix-1): the rolling elements / cages rattle when the bearing load changes (gas force rise after the spark,
@@ -1717,7 +1795,7 @@ export class TwoStrokeEngine extends PhysicalEngine {
       const fk = this.fanK * (rpm / 5000) * (rpm / 5000);
       z = NS[T2_S_FAN]; z ^= z << 13; z ^= z >>> 17; z ^= z << 5; NS[T2_S_FAN] = z;
       const fnz = nzT[(z >>> 14) & T2_NZM]; this.fanLp += (fnz - this.fanLp) * this.teA * 4;
-      fan = fk * (1 + T2_FAN_AM * this.fanLp * 20) * (Math.sin(T2_TAU * this.fanPh) + 0.35 * Math.sin(2 * T2_TAU * this.fanPh)) + this.fanBB * this._svfBN(6, fnz, this.fanFc);
+      fan = fk * (1 + T2_FAN_AM * this.fanLp * 20) * (t2Sin(this.fanPh) + 0.35 * t2Sin(2 * this.fanPh)) + this.fanBB * this._svfBN(6, fnz, this.fanFc);
     }
     const ring = this.coolRing * 0.6 + 0.4;
     const mech = (head + block) * ring + whine + lever + thump + knock + fan + clutch;
@@ -1727,15 +1805,21 @@ export class TwoStrokeEngine extends PhysicalEngine {
     if (this.hornT > 0) { this.hornT--; this.hornPh += 420 * dt; if (this.hornPh > 1) this.hornPh -= 1; sfx += K.horn * 0.5 * (this.hornPh < 0.5 ? 1 : -1) * Math.min(1, this.hornT / 400); }
     // shell ring (thin sheet chamber / can): dp/dt of the belly / can gas
     const pin = X.fo[this.shellSeg];
-    const shell = this.nShell > 0 ? K.shell * this.shellGain * this.shellB.run(pin - this.shellPrev) : 0;
-    this.shellPrev = pin;
+    const shell = this.nShell > 0 ? K.shell * this.shellGain * this.shellB.run(this.fadeNew * (pin - this.shellPrev - this.shellDP)) : 0;
+    // the sheet radiates its ACCELERATION: second difference of the gas pressure, normalised at each mode (with the first
+    // difference alone the stiffness-controlled part below the modes leaked out and cancelled the outlet at 0.3–0.4 kHz)
+    this.shellDP = pin - this.shellPrev; this.shellPrev = pin;
     lv[0] += head * head; lv[1] += block * block; lv[3] += lever * lever; lv[4] += thump * thump; lv[5] += whine * whine; lv[8] += sfx * sfx; lv[9] += shell * shell; lv[10] += hiss * hiss;
     lv[11] += this.tnLast * this.tnLast; lv[12] += radEx0 * radEx0; lv[13] += radIn * radIn; lv[14] += knock * knock; lv[15] += fan * fan; lv[2] += clutch * clutch; this.lvlN++;
     this.radExSum = radEx0 + radEx1;
     // ── sources → listener ──
     const sEx0 = radEx0 + shell, sEx1 = radEx1 + shell;
-    const sIn = (radIn + hiss) * this.mouthGain;
-    const sEng = mech * ph.mechGain + st + sfx;
+    let sIn = (radIn + hiss) * this.mouthGain, sEng = mech * ph.mechGain + st + sfx;
+    if (this.tailOn > 0) { // after configure() on a running engine: the jump from the last old to the first new sample decays
+      if (this.tailOn === 2) { this.inTail -= sIn; this.engTail -= sEng; this.tailOn = 1; }
+      sIn += this.inTail; sEng += this.engTail; this.inTail *= this.tailK; this.engTail *= this.tailK;
+      if (Math.abs(this.engTail) + Math.abs(this.inTail) < 1e-7) this.tailOn = 0;
+    }
     this._listen2(c, sEx0, sEx1, sIn, sEng);
     this.sampleIndex++; this.time += dt;
     { const xv = degN * RES, iv = xv | 0, fv = xv - iv, yE = this.yExT, yI = this.yInT; this.Lex = yE[iv] + (yE[iv + 1] - yE[iv]) * fv; this.Lin = yI[iv] + (yI[iv + 1] - yI[iv]) * fv; }

@@ -110,18 +110,27 @@ export function makeMaterials(specs, colorIndex = 0) {
     gaiter: new THREE.MeshStandardMaterial({ color: new THREE.Color(dark ? '#141414' : c.secondary), roughness: 0.65, metalness: 0 }),
     rim: new THREE.MeshStandardMaterial({ color: new THREE.Color(c.rims), metalness: 1, roughness: dark ? 0.25 : 0.3 }),
     swingarm: new THREE.MeshStandardMaterial({ color: 0xc3c6ca, metalness: 0.9, roughness: 0.34 }),
-    // RD02 engine: satin silver-grey painted castings (slightly warm in the studio photos)
-    engine: new THREE.MeshStandardMaterial({ color: 0x8a8780, metalness: 0.7, roughness: 0.52 }),
+    // RD02 engine: bronze-brown painted covers on a near-black crankcase (1988 left photo, 1990 / 1991 studio
+    // photos); the RD08 covers are silver-grey
+    engine: new THREE.MeshStandardMaterial({ color: dark ? 0x93938f : 0x75614a, metalness: 0.6, roughness: 0.5 }),
+    crankcase: new THREE.MeshStandardMaterial({ color: 0x2c2b2a, metalness: 0.55, roughness: 0.58 }),
+    engineInner: new THREE.MeshStandardMaterial({ color: 0x8a8780, metalness: 0.7, roughness: 0.52 }),
     engineDark: new THREE.MeshStandardMaterial({ color: 0x3a3c40, metalness: 0.7, roughness: 0.5 }),
     fins: new THREE.MeshStandardMaterial({ color: 0xc4c6c8, metalness: 0.85, roughness: 0.42 }),
     silencer: new THREE.MeshStandardMaterial({ color: 0x18191a, metalness: 0.55, roughness: 0.55 }),
-    silencerCap: new THREE.MeshStandardMaterial({ color: dark ? 0xc9a24a : 0xb8913f, metalness: 1, roughness: 0.3 }),
+    silencerCap: new THREE.MeshStandardMaterial({ color: dark ? 0xc9a24a : 0xb77d55, metalness: 1, roughness: 0.3 }),
     // RD02 header shield: heat-blued / bronze-tinted pressed steel (reads olive-bronze in reference
     // photo 1, black on the 1990 studio shot); the RD08 has a brushed-alloy one
     heatShield: new THREE.MeshStandardMaterial({ color: dark ? 0xb9bab8 : 0x6c6250, metalness: dark ? 0.8 : 0.6, roughness: dark ? 0.38 : 0.56 }),
     headerPipe: new THREE.MeshStandardMaterial({ color: 0x1d1e20, metalness: 0.45, roughness: 0.62 }),
     // screen tint: blue (photo 1), teal (photo 2 white/teal scheme), smoked grey (RD08)
     smoked: new THREE.MeshPhysicalMaterial({ color: dark ? 0x30343a : colorIndex === 1 ? 0x2f93ad : 0x2d4fb8, metalness: 0, roughness: 0.05, transmission: 0.45, transparent: true, opacity: 0.82, thickness: 0.003 }),
+    lampReflector: new THREE.MeshStandardMaterial({ color: 0x6d7276, metalness: 0.9, roughness: 0.42 }),
+    // opaque stand-ins for the lamp glass and amber lenses: they read right without a transmission pass
+    lampGlass: new THREE.MeshStandardMaterial({ color: 0x7d878c, metalness: 0.55, roughness: 0.16 }),
+    amberLens: new THREE.MeshStandardMaterial({ color: 0xe06a08, metalness: 0, roughness: 0.25, emissive: 0x2a1000 }),
+    tailLens: new THREE.MeshStandardMaterial({ color: 0xb4100f, metalness: 0, roughness: 0.22, emissive: 0x2a0000 }),
+    discCover: plastic('#cfcfc6', { roughness: 0.45 }),
     rack: M.blackCastAlu,
     rubberBlack: M.rubber,
     skid: M.aluminum,

@@ -25,7 +25,7 @@ import { exhaustMaterial, rimMaterial, bracketMat } from '../../core/aftermarket
 import { handguard, bashPlate } from '../../core/aftermarket/accessories.js';
 import { latheGeometry } from '../../core/primitives.js';
 import { M, plastic } from '../../core/materials.js';
-import { knuckleGuardShell, rackGroup } from './body.js';
+import { knuckleGuardShell, rackGroup, GUARD_DIST, GUARD_ROLL } from './body.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const mesh = (geo, mat, name) => { const m = new THREE.Mesh(geo, mat); m.name = name; m.castShadow = true; m.receiveShadow = true; return m; };
@@ -144,6 +144,12 @@ function nearestRailPoint(model, p, ok = () => true) {
   let best = null, bd = Infinity;
   for (const v of rail) { const d = v.distanceToSquared(p); if (d < bd && v.y > p.y - 0.01 && ok(v)) { bd = d; best = v; } }
   return best ? best.clone() : null;
+}
+/** the nearest rail point a straight stay from `p` reaches past the side cover (one try per 2 cm of rail) */
+function reachableRailPoint(model, p, ok = () => true) {
+  const list = obstacleCloud(model).rail.filter((v) => v.y > p.y - 0.01 && ok(v)).sort((a, b) => a.distanceToSquared(p) - b.distanceToSquared(p)), tried = [];
+  for (const v of list) { if (tried.some((q) => q.distanceTo(v) < 0.02)) continue; if (stayClear(model, p, v)) return v.clone(); if (tried.push(v) > 24) break; }
+  return null;
 }
 /** a Ø9 mm stay from a (on the can) to b (on the rail) keeps 3 mm to the side cover: five rays (axis + four
  *  offset by radius + 3 mm) against the cover's triangles, the last 8 mm at the rail excepted */
@@ -403,9 +409,9 @@ export function buildSlots(K) {
         band.position.copy(C);
         holder.add(band);
         const top = C.clone().addScaledVector(Y, H + 0.002);
-        const rail = nearestRailPoint(ctx.model, top, (v) => v.x < E.rearBracket.x + 0.05) || E.rearBracket.clone();
-        if (stayClear(ctx.model, top, rail)) stay(top, rail, 'hangerStay');
-        else stay(top, E.rearBracket.clone(), 'hangerStay');
+        // it always ends on the rail: the stock bracket goes with the stock silencer
+        const rail = reachableRailPoint(ctx.model, top, (v) => v.x < E.rearBracket.x + 0.05) || reachableRailPoint(ctx.model, top) || nearestRailPoint(ctx.model, top);
+        if (rail) stay(top, rail, 'hangerStay');
       }
       reg('am_exhaust_can', `${label} — silencer`, holder, 'silencer',
         `${Math.round(vis.canister.length * 1000)} mm × Ø${Math.round(vis.canister.od * 1000)} mm can · ${vis.canister.shape} · ${vis.endCap.type}${vis.endCap.discs ? ` (${vis.endCap.discs} discs)` : ''} · mounted ${(best.angleDeg).toFixed(0)}° nose-up, outlet x ${Math.round(best.outlet.x * 1000)} mm`);
@@ -462,7 +468,7 @@ export function buildSlots(K) {
             desc = choice.oem ? 'Honda knuckle guard in R-134 Fighting Red, bolted to the bar end and the lever perch.' : `${choice.brand || ''} ${choice.model || ''}`.trim();
             if (choice.oem) extra = { Honda_part_no: side === 'left' ? '53185-MK5-000-ZB — GUARD, L. KNUCKLE *R-134* (fiche F03/21)' : '53180-KF0-770-ZD — GUARD, R. KNUCKLE *R-134* (fiche F04/12)' };
           }
-          const o = K.mountOnBar(obj, side, 0, 0);
+          const o = choice.visual === 'handguards-wrap' ? K.mountOnBar(obj, side, 0, 0) : K.mountOnBar(obj, side, GUARD_DIST, s * GUARD_ROLL); // shells sit where the stock pair does
           objects.push({ id: `am_handguard_${side}`, name, group: 'controls', object: o, parent: K.handlebarNode, explode: [0.4, 0.8, s * 0.55], explodeDelay: 0.12,
             info: { desc, material: choice.visual === 'handguards-wrap' ? 'Aluminium backbone, polypropylene deflector' : 'Polypropylene', spec: 'bar-end + perch mount, 7/8" bar', source: choice.source, aftermarket: !choice.oem, ...extra } });
         }
@@ -489,7 +495,7 @@ export function buildSlots(K) {
         return {
           objects: [{ id: 'am_rear_rack', name: choice.label, group: 'bodywork', object: rk, parent: K.model.root, explode: [-0.55, 0.55, 0], explodeDelay: 0,
             info: { desc: `${choice.brand || ''} ${choice.model || ''}: tubular rack on the subframe rails behind the seat (as on reference photo 1).`.trim(), material: 'Steel tube, black powder coat', spec: '≈ 460 × 180 mm', source: choice.source, aftermarket: !choice.oem } }],
-          hide: ['rear_rack'].filter((id) => K.model.partById.has(id)),
+          hide: ['rear_rack', 'tool_bag' /* its place is under the deck */].filter((id) => K.model.partById.has(id)),
         };
       },
     },

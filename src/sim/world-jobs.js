@@ -1,24 +1,31 @@
 // One-use module workers. Failure, timeout and cancellation all unblock the
 // consumer. A missing result uses the same generator on the main thread.
-function launch(makeWorker, input) {
+// `ready` resolves with the first message (or its failure). A texture worker keeps
+// delivering full pictures into job.data after that; `settled` resolves at the end.
+function launch(makeWorker, input, more = null) {
   if (typeof Worker === 'undefined') return null;
-  let worker, timer, resolve;
+  let worker, timer, ready, settled;
   const job = {
     data: null,
-    ready: new Promise(done => { resolve = done; }),
-    cancel: () => finish(null),
+    ready: new Promise(done => { ready = done; }),
+    settled: new Promise(done => { settled = done; }),
+    cancel() {
+      clearTimeout(timer);
+      worker?.terminate();
+      worker = null;
+      ready();
+      settled();
+    },
   };
-  function finish(data) {
-    if (!resolve) return;
-    clearTimeout(timer);
-    worker?.terminate();
-    job.data = data;
-    resolve();
-    worker = resolve = null;
-  }
   try {
     worker = makeWorker();
-    worker.onmessage = event => finish(event.data);
+    worker.onmessage = ({ data }) => {
+      if (!worker) return; // already cancelled
+      if (job.data) more(job.data, data);
+      else job.data = data;
+      clearTimeout(timer);
+      if (!more || data.done) job.cancel(); else ready();
+    };
     worker.onmessageerror = job.cancel;
     worker.onerror = event => { event.preventDefault(); job.cancel(); };
     timer = setTimeout(job.cancel, 12000);
@@ -29,12 +36,20 @@ function launch(makeWorker, input) {
   return job;
 }
 
-export function startTextureJob(seed) {
-  return launch(() => new Worker(new URL('./world-textures.worker.js', import.meta.url), { type: 'module' }), seed);
+/** Store one late picture. `full` lists what has replaced its small copy (world.js adoptPhotos). */
+function addPhoto({ photos }, { photo, slopes }) {
+  if (photo) photos.images[photo.name] = photo.image;
+  if (slopes) photos.slopes[slopes.key] = slopes;
+  const name = photo?.name ?? (slopes && 'slopes-' + slopes.key);
+  if (name) (photos.full ??= new Set()).add(name);
+}
+
+export function startTextureJob(seed, quality = 'high') {
+  return launch(() => new Worker(new URL('./world-textures.worker.js', import.meta.url), { type: 'module' }), { seed, quality }, addPhoto);
 }
 
 function create(seed, quality, parallel) {
-  const textures = startTextureJob(seed);
+  const textures = startTextureJob(seed, quality);
   const ground = parallel ? launch(() => new Worker(new URL('./ground.worker.js', import.meta.url), { type: 'module' }), { seed, quality }) : null;
   return { seed, quality, textures, ground,
     cancel() { textures?.cancel(); ground?.cancel(); },
@@ -60,7 +75,10 @@ export function prepareRide(seed, quality) {
 // BufferAttributes and DataTextures are recreated, but they can reference
 // the same read-only arrays after a restart or a bike switch.
 export function returnRideBuffers(jobs) {
-  if (!jobs?.ground?.data || !jobs.textures?.data || pending || globalThis.document?.hidden) return;
+  if (!jobs?.ground?.data || !jobs.textures?.data || pending || globalThis.document?.hidden) {
+    jobs?.cancel(); // pictures may still be downloading for a ride that is over
+    return;
+  }
   pending = jobs;
   expiry = setTimeout(releasePreparation, 60000);
 }

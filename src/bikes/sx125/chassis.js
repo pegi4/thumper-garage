@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import * as P from '../../core/primitives.js';
-import { M, powder } from '../../core/materials.js';
+import { M, plastic, powder } from '../../core/materials.js';
+import { panelShell } from '../xr650r/surf.js';
 import { V, at, batch } from './layout.js';
 import { buildWheel } from './wheels.js';
 
@@ -8,9 +9,9 @@ const Z = V(0,0,1);
 const up = V(0,1);
 const xy = p => [p.x,p.y];
 
-function pin(p,z,d) {
-  const head = at(P.bolt({d,len:2*z+d,head:'flange'}),p.x,p.y,z);
-  const nut = at(P.nut({d,type:'flange'}),p.x,p.y,-z);
+function pin(p,z,d,material=M.zincBolt) {
+  const head = at(P.bolt({d,len:2*z+d,head:'flange',material}),p.x,p.y,z);
+  const nut = at(P.nut({d,type:'flange',material}),p.x,p.y,-z);
   nut.rotation.y = Math.PI;
   return batch(head,nut);
 }
@@ -27,17 +28,19 @@ function frame({L,C,part}) {
     pipe([[.435,.302,-.102],[.435,.302,.102]],.016),
   ];
   const tail = [rail([[-.17,.933,-.059],[-.17,.933,.059]],.021,.021)];
-  const hardware = [pin(L.frontMount,.092,.01),pin(L.rearMount,.092,.01),pin(L.shockTop,.032,.012)];
+  const hardware = [pin(L.frontMount,.092,.01,M.blackSteel),
+    pin(L.rearMount,.092,.01,M.blackSteel),pin(L.shockTop,.032,.012,M.blackSteel)];
   for (const s of [-1,1]) {
     const z = .106*s;
     chassis.push(
-      // Terminate on the pivot plate above its rear engine bolt recess.
-      rail([head(-.071),[.92,.887,z*.66],[.713,.797,z],[.55,.69,z],[.493,.550,z]],.039,.072),
+      // Knee of the spar read from the 2021 right-side photo. It ends on the pivot plate.
+      rail([head(-.071),[.92,.887,z*.66],[.79,.804,z*.94],[.70,.735,z],[.598,.672,z],[.566,.600,z]],.033,.072),
       rail([[.717,.794,z],[.555,.766,z],[.411,.783,z]],.034,.052),
       pipe([[.976,.693,0],[.96,.586,.065*s],[.907,.387,.081*s],[.808,.285,.081*s],
         [.617,.285,.088*s],[.514,.335,z],[.435,.428,z]],.015),
-      at(P.plate(P.roundedHull([[.428,.424,.032],[.435,.302,.019],[.534,.349,.017],
-        [.513,.604,.03],[.45,.562,.02]]),.012,{material,holes:[
+      // Waisted behind the engine bolt so the exhaust can pass outwards.
+      at(P.plate(P.filletPolygon([[.397,.392],[.418,.283],[.452,.283],[.549,.330],[.549,.500],
+        [.592,.590],[.552,.628],[.476,.560],[.467,.470],[.441,.458],[.397,.456]],.012,4),.012,{material,holes:[
           {x:L.pivot.x,y:L.pivot.y,r:.0085},
           {x:L.rearMount.x,y:L.rearMount.y,r:.014}, // estimated socket access to the recessed engine bolt
         ]}),0,0,.123*s),
@@ -45,7 +48,7 @@ function frame({L,C,part}) {
     );
     for (const point of [L.frontMount,L.rearMount]) {
       const corners = point===L.frontMount ? [[.918,.413,.014],[.872,.351,.015]] :
-        [[.46,.425,.016],[.472,.532,.019]];
+        [[.46,.425,.016],[.512,.480,.012]];
       const tab = P.plate(P.roundedHull([[point.x,point.y,.017],...corners]),.009,
         {material,holes:[{x:point.x,y:point.y,r:.0055}]});
       chassis.push(at(tab,0,0,s*.0875));
@@ -55,14 +58,32 @@ function frame({L,C,part}) {
       rail([[.472,.559,z],[.314,.658,z*1.13],[.104,.876,z*.86]],.022,.025),
       rail([[.408,.604,z],[.386,.81,z]],.02,.022)
     );
-    for (const [x,y,d] of [[.477,.552,.129],[.553,.773,.124],[.107,.873,.104],[.53,.348,.129]]) {
-      const bolt = at(P.bolt({d:.008,len:.023,head:'flange'}),x,y,s*d);
+    for (const [x,y,d] of [[.503,.550,.129],[.553,.773,.124],[.107,.873,.104],[.53,.348,.129]]) {
+      const bolt = at(P.bolt({d:.008,len:.023,head:'flange',material:M.blackSteel}),x,y,s*d);
       if (s<0) bolt.rotation.y = Math.PI;
       hardware.push(bolt);
     }
   }
   part('frame','Twin-spar steel frame','frame',batch(...chassis),[0,.21,.08],
     'Box-section spars, split lower cradle and engine mounting tabs.','Painted steel',8.9);
+  // Factory plastic covers 865963 / 865964 over the lower spar. Outline and crease read from the
+  // 2021 right and 2025 left photos (estimate, about 15 mm).
+  const satin = plastic('#17181a',{roughness:.46});
+  for (const s of [-1,1]) {
+    const side = s<0 ? 'left' : 'right', foot = s<0 ? .388 : .292;
+    const crease = (x,y) => .1385+.010*Math.max(0,1-Math.abs(x-(.510+.30*Math.max(0,y-.45)))/.05);
+    const outline = [[.503,foot],[.531,foot],[.546,.392],[.562,.430],[.584,.510],[.598,.560],[.606,.612],
+      [.560,.634],[.510,.592],[.474,.520],[.468,.462],[.497,.412]];
+    const cover = new THREE.Mesh(panelShell(outline,crease,{thickness:.0026,roll:.003,flange:.007,
+      side:s,samples:72,rings:8,center:[.532,.500]}),satin);
+    const screws = [[.580,.590],[.517,s<0 ? .415 : .325]].map(([x,y]) => {
+      const screw = at(P.bolt({d:.006,len:.012,head:'flange',material:M.blackSteel}),x,y,s*(crease(x,y)+.0005));
+      if (s<0) screw.rotation.y = Math.PI;
+      return screw;
+    });
+    part('frame_cover_'+side,'Frame lower cover ('+side+')','bodywork',batch(cover,...screws),
+      [-.04,.05,s*.34],'Creased black cover over the spar and pivot plate. Outline is a photo estimate.','Moulded polymer',.16);
+  }
   part('subframe','Rear subframe','frame',batch(...tail),[-.36,.31,0],
     'Triangulated rails carry the seat and rear bodywork.','Steel',2.1);
   part('frame_fasteners','Frame hardware','hardware',batch(...hardware),[.18,.21,.48],
@@ -105,7 +126,7 @@ function frontEnd(ctx) {
   for (const kind of ['top','bottom']) {
     const top = kind==='top';
     const yoke = P.tripleClamp({kind,spacing:.204,offset,tubeDia:.054,barDia:.0286,
-      barX:.025,riserHeight:.035,stemLength:.182});
+      barX:.025,riserHeight:.022,stemLength:.182});
     if (top) ctx.barCenter = yoke.userData.barCenter;
     else yoke.position.y = -.182;
     part(top ? 'triple_top' : 'triple_lower',top ? 'Upper yoke & risers' : 'Lower yoke & stem',
@@ -123,7 +144,7 @@ function frontEnd(ctx) {
     part('fork_inner_'+side,'Slider ('+side+')','front',inner,[.32,-.17,s*.33],
       '41 mm chromed tube with leading axle lug and 240 mm stroke.','Steel and aluminium',1.53,slider);
     protector(ctx,axle,offset,s,side);
-    for (const [a,p] of [[0,V(1.184,1.093,.065*s)],[-.182,V(1.232,.975,.052*s)],[-.182,V(1.176,.829,.039*s)]]) {
+    for (const [a,p] of [[0,V(1.128,1.093,.070*s)],[-.182,V(1.184,.995,.090*s)],[-.182,V(1.176,.829,.039*s)]]) {
       brackets.push(P.rectTube([[offset,a,z*.81],ctx.toSteer(p).toArray()],.013,.018,{material:M.blackSteel}));
     }
   }
@@ -171,10 +192,16 @@ function rearEnd(ctx) {
   b.rig.rearWheel = b.node('rearWheel',sw,[-length,0,0]);
   const arm = P.swingarmBox({length,material:powder(C.frame),pivotWidth:.229,axleWidth:.276,
     armWidth:.029,height:.063,heightAxle:.05,braceX:.109,chainSlider:false,linkMount:false});
+  // Deepen the front two thirds downwards. The chain runs close above the arm. Photo estimate.
+  for (const s of [-1,1]) arm.add(P.rectTube([[-.012,-.024,s*.1],[-.13,-.024,s*.1295],[-.27,-.020,s*.1245]],
+    .027,.036,{material:powder(C.frame),bendRadius:.18}));
+  // Silver chain adjuster blocks behind the spindle head, as in the 2021 right photo.
+  for (const s of [-1,1]) arm.add(at(P.plate(P.filletPolygon([[-.036,-.026],[.026,-.026],[.030,.024],[-.036,.024]],.005,3),.006,
+    {material:M.castAlu,bevel:.001}),-length,0,s*.1405));
   suspension(ctx,arm,local);
   part('swingarm','Steel swingarm','rear',P.mergeByMaterial(arm),[-.39,-.08,0],
     'Black box sections with slotted adjusters and a welded cross brace.','Steel',4.6,sw);
-  part('swingarm_pivot_bolt','Swingarm spindle','hardware',pin(L.pivot,.129,.017),
+  part('swingarm_pivot_bolt','Swingarm spindle','hardware',pin(L.pivot,.129,.017,M.darkSteel),
     [0,0,.52],'Through pin at the frame plates.','Steel',.35);
   part('rear_axle','Rear spindle','rear',pin(V(-length,0),.138,.02),
     [-.56,0,.52],'Through spindle clamping the axle plates.','Steel',.46,sw);
@@ -189,7 +216,10 @@ function rearEnd(ctx) {
   const shield = P.rectTube([[-.106,.102,z],[-.39,.151,z],[-.495,.151,z]],.041,.012,{material:M.blackPlastic});
   const legs = [-.12,-.382].map((x,i) => P.rectTube([[x,.02,-.121],[x,i ? .15 : .103,-.114]],
     .009,.023,{material:M.blackPlastic,up:[1,0,0]}));
-  part('chain_guard','Upper chain guard','drivetrain',batch(shield,...legs),[-.35,.2,-.33],
+  // Broad outer skirt of the guard, read from the 2025 left photo (shape only).
+  const skirt = at(P.plate(P.filletPolygon([[-.104,.062],[-.098,.106],[-.386,.157],[-.500,.157],
+    [-.506,.140],[-.400,.112],[-.290,.092]],.008,3),.003,{material:M.blackPlastic}),0,0,-.1165);
+  part('chain_guard','Upper chain guard','drivetrain',batch(shield,skirt,...legs),[-.35,.2,-.33],
     'Shield fixed to the left swingarm rail.','Polypropylene',.11,sw);
   buildWheel(ctx,false);
 }

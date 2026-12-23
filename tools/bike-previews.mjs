@@ -20,7 +20,7 @@ try {
   for (const { id } of BIKES) {
     const page = await browser.newPage();
     await page.setViewport({ width: 1024, height: 640 });
-    await page.goto(base + '/?shot=1&preload=0&lens=0&exposure=1.36&bike=' + id);
+    await page.goto(base + '/?shot=1&preload=0&lens=0&exposure=1.12&bike=' + id);
     await page.waitForFunction(() => window.__ready, { timeout: 60000 });
     const data = await page.evaluate(id => {
       const { viewer: v, model } = window.__app;
@@ -28,10 +28,6 @@ try {
       v.setSafeInsets({ top: 0, bottom: 0, left: 0, right: 0 });
       const dir = v.camera.position.clone().set(0.52, 0.16, 1).normalize();
       v.fitPoints(v.bikePoints(), { dir, fill: 0.89, fov: 23, instant: true });
-      // Keep dark paint and tyres distinct from the charcoal background.
-      v.dome.material.uniforms.cLow.value.setHex(0x424957);
-      v.dome.material.uniforms.glowCol.value.multiplyScalar(2);
-      v.rimLights[0].intensity *= 1.4;
       v.requestShadowUpdate();
       v.render();
       const canvas = document.createElement('canvas');

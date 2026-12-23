@@ -21,12 +21,14 @@ import { a35Slots } from '../bikes/tomos_a35/workshop.js';
 import { apnSlots } from '../bikes/tomos_apn6/workshop.js';
 import { sm610Slots } from '../bikes/sm610/workshop.js';
 import * as THREE from 'three';
-import { tire as tirePrim } from '../core/primitives.js';
+import { lathe, tire as tirePrim } from '../core/primitives.js';
 import { M } from '../core/materials.js';
 import { buildExhaustSystem } from '../core/aftermarket/exhaust.js';
 import { exhaustVisualSpec } from '../core/aftermarket/visual.js';
-import { handguard, bashPlate, rearRack } from '../core/aftermarket/accessories.js';
-import { rimMaterial } from '../core/aftermarket/materials.js';
+import { handguard, guardFit, bashPlate, rearRack } from '../core/aftermarket/accessories.js';
+import { plasticMat, rimMaterial } from '../core/aftermarket/materials.js';
+import { zonesOf } from './custom.js';
+import { needsShop, ownMeshes, shop } from './shop.js';
 
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const _m = new THREE.Matrix4();
@@ -187,7 +189,12 @@ function hidePart(model, id, st) {
   const p = model.partById.get(id);
   if (!p || st.hidden.has(id)) return;
   const o = p.object;
-  if (o.isMesh) {
+  const mine = model.parts.some((q) => q !== p && isUnder(q.object, o)) ? ownMeshes(p) : null;
+  if (mine) {
+    // other parts hang on this one (grips on a handlebar): put away only its own meshes
+    const undo = mine.map((m) => { const parent = m.parent, wrap = new THREE.Group(); wrap.name = `__cfgHidden_${id}`; wrap.visible = false; parent.add(wrap); wrap.add(m); return () => { parent.add(m); parent.remove(wrap); }; });
+    st.hidden.set(id, () => { for (const u of undo) u(); });
+  } else if (o.isMesh) {
     // wrap the mesh in an invisible identity group (a mesh's own .visible is owned by the picking styler)
     const parent = o.parent;
     const wrap = new THREE.Group(); wrap.name = `__cfgHidden_${id}`; wrap.visible = false;
@@ -217,6 +224,7 @@ export function registerRuntimePart(model, { id, name, group, object, parent = n
   // follow the current explode amount
   const t = model.explodeT || 0, d = explodeDelay || 0;
   let k = THREE.MathUtils.clamp((t - d) / Math.max(1e-3, 1 - d), 0, 1); k = k * k * (3 - 2 * k);
+  rec.k = k;
   object.position.copy(rec.basePos).addScaledVector(rec.explodeLocal, k);
   return rec;
 }
@@ -239,6 +247,8 @@ function clearCategory(model, st, cat) {
   const u = st.undo[cat]; if (u) { u(); delete st.undo[cat]; }
 }
 function addRuntime(model, st, cat, def) {
+  // an oversize tank and the moulded knuckle guards wear the bike's colours like the parts they replace
+  if (def.id === 'am_fuel_tank') def.info = { paintZone: 't', ...def.info };
   registerRuntimePart(model, def);
   if (!st.runtime.has(cat)) st.runtime.set(cat, []);
   st.runtime.get(cat).push(def.id);
@@ -405,6 +415,17 @@ function rimTargets(model, partIds) {
   }
   return out;
 }
+/** meshes that carry the rim finish (for the custom rim colour) */
+function rimMeshes(model, slots) {
+  const s = slots.rims || {}, road = model.parts.filter((p) => p.runtime && p.info?.rimBody).map((p) => p.id);
+  if (s.materialsFront || s.materialsRear) {
+    const set = new Set([...(s.materialsFront || []), ...(s.materialsRear || [])]), out = [];
+    model.root.traverse((o) => { if (o.isMesh && set.has(o.material)) out.push(o); });
+    return [...out, ...rimTargets(model, road)];
+  }
+  const w = s.frontPartIds || s.rearPartIds ? { front: s.frontPartIds || [], rear: s.rearPartIds || [] } : inferWheel(model, /rim/, /lock|flap|tape|band|strip/);
+  return rimTargets(model, [...w.front, ...w.rear].filter((id) => !/spoke|hub/.test(id)).concat(road));
+}
 function applyRims(model, slots, finish, st, notes) {
   const s = slots.rims;
   if (!finish || finish.id === 'oem') { if (s?.setRimFinish) s.setRimFinish(null); return; }
@@ -450,10 +471,29 @@ function swapTyre(model, partId, size, pattern, rimWidthInch, undo) {
   }
   return true;
 }
+/** White side walls: two thin bands laid on the measured side wall of the fitted tyre. */
+function whiteWalls(model, s, st) {
+  for (const id of [s.frontTyrePartId, s.rearTyrePartId]) {
+    const p = model.partById.get(id); if (!p) continue;
+    const node = wheelNodeFor(model, p); model.root.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(node.matrixWorld).invert(), prof = new Map();
+    let R = 0, r0 = Infinity; const pts = [];
+    p.object.traverse((o) => { if (!o.isMesh) return; const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const v = V3().fromBufferAttribute(a, i).applyMatrix4(m), r = Math.hypot(v.x, v.y); R = Math.max(R, r); r0 = Math.min(r0, r); pts.push([r, Math.abs(v.z)]); } });
+    // outline |z|(r) of the carcass, from the rim to the shoulder
+    const N = 26; for (const [r, z] of pts) { const k = Math.round((r - r0) / (R - r0) * N); prof.set(k, Math.max(prof.get(k) || 0, z)); }
+    const ks = [...prof.keys()].sort((a, b) => a - b), at = (t) => { const k = t * N; let i = ks.findIndex((x) => x >= k); if (i <= 0) return prof.get(ks[0]); const a = ks[i - 1], b = ks[i]; return prof.get(a) + (prof.get(b) - prof.get(a)) * (k - a) / (b - a); };
+    const rows = []; for (let i = 0; i <= 10; i++) { const t = 0.2 + 0.44 * i / 10; rows.push([r0 + (R - r0) * t, at(t) + 0.0006 + 0.0009 * Math.sin(Math.PI * i / 10)]); }
+    const g = new THREE.Group(); g.name = 'whiteWall';
+    for (const sg of [1, -1]) g.add(lathe(rows.map(([r, z]) => [r, sg * z]), { axis: 'z', material: plasticMat(0xe9e7dd), segments: 72, name: 'band' }));
+    for (const m of g.children) m.material = m.material.side === THREE.DoubleSide ? m.material : Object.assign(whiteWalls.mat ??= m.material.clone(), { side: THREE.DoubleSide });
+    addRuntime(model, st, 'tyres', { id: `am_whitewall_${id.startsWith('front') ? 'front' : 'rear'}`, name: `White side wall (${id.startsWith('front') ? 'front' : 'rear'})`, group: 'wheels', object: g, parent: node, explode: [...(p.explode || [0, 0, 0.2])], explodeDelay: p.explodeDelay || 0, info: { desc: 'White side wall of the fitted tyre.', material: 'Rubber' } });
+  }
+}
 function applyTyres(model, slots, tyre, rimSizes, st, notes) {
   const s = slots.tyres;
   if (!tyre || tyre.id === 'oem') { if (s?.setTyre) s.setTyre(null); return; }
   if (!s) { notes.push('No tyre slot on this bike.'); return; }
+  if (tyre.wall) { whiteWalls(model, s, st); return; }
   if (s.setTyre) { s.setTyre(tyre); st.undo.tyres = () => s.setTyre(null); return; }
   const undo = [];
   const rw = (sz) => (sz ? +String(sz).split('×')[1] : undefined);
@@ -485,18 +525,57 @@ function scaleParts(model, partIds, scale, st, cat) {
   return true;
 }
 
-function applyAccessories(model, slots, acc, st, notes) {
+/**
+ * Rebuild the generated hand guards around the controls that are on the bar now (the levers differ per bike and move with
+ * a new bar): tube in front of the lever, clamp on a free stretch of bar, inboard leg over or under the perch.
+ */
+function fitGuards(model) {
+  const near = model.parts.filter((p) => !p.configHidden && /lever|perch|master|throttle_h|throttle_s|switch|kill/.test(p.id));
+  for (const part of model.parts) {
+    if (!/^am_handguard_/.test(part.id)) continue;
+    let node = null; part.object.traverse((o) => { if (o.userData.guard) node = o; });
+    if (!node) continue;
+    // some bikes mirror the left guard's geometry, so its bar runs along −Z: work in the unmirrored frame
+    const pad = node.children.find((c) => c.name === 'deflector'); pad?.geometry.computeBoundingBox();
+    const flip = pad && pad.geometry.boundingBox.min.z + pad.geometry.boundingBox.max.z > 0 ? -1 : 1;
+    const inv = rootMatrix(model, node).scale(V3(1, 1, flip)).invert(), levers = [], rest = [];
+    for (const q of near) for (const p of partPoints(model, q, 5000)) {
+      p.applyMatrix4(inv);
+      if (p.z > -0.3 && p.z < 0.08 && Math.abs(p.x) < 0.16 && Math.abs(p.y) < 0.12) (/lever/.test(q.id) ? levers : rest).push(p);
+    }
+    if (!levers.length && !rest.length) continue;
+    const { style, span, color } = node.userData.guard, fit = guardFit(levers, rest, span), next = handguard({ style, color, ...fit });
+    for (const c of node.children.slice()) { node.remove(c); c.geometry?.dispose(); }
+    if (flip < 0) { next.scale.z = -1; next.userData = {}; node.add(next); } else node.add(...next.children.slice());
+    if (part.info) part.info = { ...part.info, spec: `Ø22.2 mm bar clamp ${Math.round(fit.span * 1000)} mm in from the bar end${style === 'wrap' ? ', bar-end mount' : ''}` };
+  }
+}
+
+function applyAccessories(model, slots, resolved, st, notes) {
   const A = slots.accessories || {};
   const hide = [];
-  for (const [group, choice] of Object.entries(acc || {})) {
+  const { SHOP_FIT = {}, FIT_ORDER = [], gripsOf } = shop() || {};
+  const order = (g) => { const i = FIT_ORDER.indexOf(g); return i < 0 ? 99 : i; };
+  for (const [group, choice] of Object.entries(resolved.accessories || {}).sort((a, b) => order(a[0]) - order(b[0]))) {
     if (!choice || choice.stock) continue;
     const slot = A[group];
-    if (slot && typeof slot.attach === 'function') {
+    const fit = SHOP_FIT[choice.visual];
+    if (fit) {
+      // custom-shop part: fitted to the bike as it stands now, so a hidden stock part is out of the way at once
+      const cat = `acc_${group}`, undo = [];
+      st.undo[cat] = () => { for (const u of undo.reverse()) u(); };
+      fit({
+        model, number: resolved.custom?.n || '', text: resolved.custom?.r || '', rim: resolved.rimFinish,
+        add: (def) => addRuntime(model, st, cat, def),
+        hide: (list) => { for (const id of list) if (model.partById.has(id)) { hidePart(model, id, st); hide.push(id); } },
+        undo: (f) => undo.push(f), note: (t) => notes.push(t), stance: (f) => { st.stance = f; },
+      }, choice);
+      continue;
+    }
+    if (slot && typeof slot.attach === 'function' && choice.visual !== 'hide') { // 'hide' fits nothing: the slot's stock parts come off below
       const r = slot.attach(choice, { model }) || {};
       for (const o of r.objects || []) addRuntime(model, st, `acc_${group}`, o);
-      // a "removed" choice the bike hook doesn't handle itself: hide the slot's stock parts
-      const hh = r.hide?.length || r.objects?.length || choice.visual !== 'hide' ? r.hide || [] : slot.partIds || [];
-      hide.push(...hh);
+      hide.push(...(r.hide || []));
       continue;
     }
     const vis = choice.visual;
@@ -504,9 +583,9 @@ function applyAccessories(model, slots, acc, st, notes) {
     if (vis === 'hide') { hide.push(...(slot?.partIds || [])); continue; }
     if (vis.startsWith('handguards')) {
       const grips = slot?.grips || {};
-      let n = 0;
+      let n = 0, own;
       for (const side of ['left', 'right']) {
-        const gid = grips[side]; if (!gid) continue;
+        const gid = grips[side] || (own ??= gripsOf?.(model))?.[side].part.id; if (!gid) continue;
         const gp = model.partById.get(gid);
         const pts = partPoints(model, gp, 2000);
         const sgn = side === 'left' ? -1 : 1;
@@ -542,7 +621,7 @@ function applyAccessories(model, slots, acc, st, notes) {
       addRuntime(model, st, `acc_${group}`, { id: 'am_bash_plate', name: choice.label, group: 'bodywork', object: g, parent: model.root, explode: [0, -0.35, 0], info: { desc: `${choice.brand || ''} — ${choice.model || ''}`, source: choice.source, aftermarket: !choice.oem } });
       hide.push(...skidIds);
     } else if (vis === 'rack-tube') {
-      const seat = A.seat ? model.partById.get(A.seat) : null;
+      const seat = model.partById.get(A.seat || 'seat') || null;
       const sb = seat ? partBox(model, seat) : null;
       const tl = model.geometry?.tailLight;
       if (!sb || sb.isEmpty()) { notes.push('Rack: no seat found to locate the rack.'); continue; }
@@ -550,13 +629,35 @@ function applyAccessories(model, slots, acc, st, notes) {
       const rackY = sb.min.y + (sb.max.y - sb.min.y) * 0.55;
       g.position.set(sb.min.x + 0.03, rackY, 0);
       if (tl && tl.x > sb.min.x - 0.4) g.position.y = Math.max(rackY, tl.y + 0.04);
+      hide.push(...ids(model, /^grab_rail$/)); // the rack bolts to its mounts
+      const tail = model.partById.get('tail'); if (tail) g.position.y = Math.max(g.position.y, partBox(model, tail).max.y + 0.012); // the deck lies above the tail unit
       addRuntime(model, st, `acc_${group}`, { id: 'am_rear_rack', name: choice.label, group: 'bodywork', object: g, parent: model.root, explode: [-0.3, 0.3, 0], info: { desc: `${choice.brand || ''} ${choice.model || ''}`.trim(), source: choice.source, aftermarket: !choice.oem } });
       hide.push(...(slot?.partIds || []));
     } else if (vis === 'tank-scale') {
       if (!scaleParts(model, slot?.partIds || [], choice.scale || [1.05, 1.12, 1.1], st, `acc_${group}`)) notes.push('Tank: no fuel-tank part found.');
     }
   }
+  if (resolved.accessories?.handguards) fitGuards(model);
   return hide;
+}
+
+/** what a resolved configuration asks for, per category (compared with what is fitted) */
+function wantOf(resolved) {
+  const key = (x) => JSON.stringify(x ?? null, (k, v) => (v && v.isVector3 ? undefined : v));
+  return {
+    exhaust: key(resolved.exhaust?.id), rims: key(resolved.rimFinish?.id), tyres: key(resolved.tyre?.id),
+    // a fitted plate carries the custom text, fitted road wheels the rim finish
+    acc: key(Object.fromEntries(Object.entries(resolved.accessories || {}).map(([g, c]) => [g, c?.id + (c?.stock ? '' : g === 'plate' ? `:${resolved.custom?.r || ''}` : g === 'stickers' ? `:${!!resolved.custom?.n}` : g === 'wheels' ? `:${resolved.rimFinish?.id}` : '')]))),
+  };
+}
+const paintKey = (want) => `${want.rims}|${want.acc}`;
+/** Fast path while a colour is being picked: true when only paint colours differ and they were updated in place. */
+export function recolourConfig(model, resolved) {
+  const st = stateOf(model), want = wantOf(resolved);
+  if (!st.paint || !resolved.custom || Object.keys(want).some((k) => want[k] !== st.applied[k])) return false;
+  if (st.paint.key !== shop().paintSignature(resolved.custom, paintKey(want))) return false;
+  st.paint.recolour(resolved.custom);
+  return true;
 }
 
 /**
@@ -565,21 +666,23 @@ function applyAccessories(model, slots, acc, st, notes) {
  * @returns {{notes:string[]}}
  */
 export function applyConfig(model, slots, resolved) {
+  if (needsShop(resolved) && !shop()) throw new Error('this build uses custom shop parts: await loadShop() first');
   const st = stateOf(model);
   // Only rebuild the choices that changed. Keep, for example, the exhaust
   // fitment warning when switching the intake while the same pipe is fitted.
   const messages = st.categoryNotes ??= {};
-  const key = (x) => JSON.stringify(x ?? null, (k, v) => (v && v.isVector3 ? undefined : v));
-  const want = {
-    exhaust: key(resolved.exhaust?.id), rims: key(resolved.rimFinish?.id), tyres: key(resolved.tyre?.id),
-    acc: key(Object.fromEntries(Object.entries(resolved.accessories || {}).map(([g, c]) => [g, c?.id]))),
-  };
+  const want = wantOf(resolved);
   const hides = { exhaust: st.hides?.exhaust || [], acc: st.hides?.acc || [] };
+  // stand the bike back on its own wheels while parts are measured and fitted
+  const refit = Object.keys(want).some((k) => want[k] !== st.applied[k]);
+  if (refit && st.unstance) { st.unstance(); st.unstance = null; }
   if (want.exhaust !== st.applied.exhaust) {
     clearCategory(model, st, 'exhaust');
     hides.exhaust = applyExhaust(model, slots, resolved.exhaust, st, messages.exhaust = []);
     st.applied.exhaust = want.exhaust;
   }
+  // take the custom paint off before parts or rim materials change underneath it
+  if (st.paint && (want.rims !== st.applied.rims || want.acc !== st.applied.acc)) { st.paint.undo(); st.paint = null; }
   if (want.rims !== st.applied.rims) {
     clearCategory(model, st, 'rims');
     applyRims(model, slots, resolved.rimFinish, st, messages.rims = []);
@@ -592,13 +695,19 @@ export function applyConfig(model, slots, resolved) {
   }
   if (want.acc !== st.applied.acc) {
     for (const cat of [...st.runtime.keys(), ...Object.keys(st.undo)]) if (cat.startsWith('acc_')) clearCategory(model, st, cat);
-    hides.acc = applyAccessories(model, slots, resolved.accessories, st, messages.acc = []);
+    st.stance = null;
+    unhideAll(model, st, new Set(hides.exhaust));
+    for (const id of hides.exhaust) hidePart(model, id, st);
+    hides.acc = applyAccessories(model, slots, resolved, st, messages.acc = []);
     st.applied.acc = want.acc;
   }
   st.hides = hides;
   const all = new Set([...hides.exhaust, ...hides.acc]);
   unhideAll(model, st, all);
   for (const id of all) hidePart(model, id, st);
+  // paint goes on last, over whatever parts are fitted now
+  if (shop()) st.paint = shop().applyPaintwork(model, resolved.custom || null, zonesOf(model.id), { rimMeshes: resolved.custom?.w ? rimMeshes(model, slots) : [], key: paintKey(want), prev: st.paint });
+  if (refit && st.stance) st.unstance = st.stance();
   const notes = Object.values(messages).flat();
   return { notes, hidden: [...all], runtime: [...st.runtime.values()].flat() };
 }
@@ -606,6 +715,8 @@ export function applyConfig(model, slots, resolved) {
 /** Remove every configurator change from a model (back to the bike as built). */
 export function resetModel(model) {
   const st = stateOf(model);
+  st.paint?.undo(); st.paint = null;
+  st.unstance?.(); st.unstance = st.stance = null;
   for (const cat of new Set([...st.runtime.keys(), ...Object.keys(st.undo)])) clearCategory(model, st, cat);
   unhideAll(model, st);
   st.applied = {}; st.hides = {}; st.outlet = null;

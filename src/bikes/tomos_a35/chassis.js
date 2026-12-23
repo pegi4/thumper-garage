@@ -1,5 +1,5 @@
 import { M,P,T,group,rad,sides,polar,rod,disc,box,bolt,plate,turn,put,rings } from '../tomos_apn6/kit.js';
-import { powder } from '../../core/materials.js';
+import { plastic, powder } from '../../core/materials.js';
 
 function wheel(K,front,mount) {
   const {model,part,node,ticks}=K;
@@ -8,27 +8,29 @@ function wheel(K,front,mount) {
   const hub=model.rig[id+'Wheel']=node(id+'Wheel',axle);
   const component=(key,name,x,z,desc,material)=>part(id+'_'+key,title+' '+name,'wheels',[sign*x,-45,z],desc,hub,material);
   const tyre=component('tire','tyre',640,0,'2¼–16 tube tyre. Rolling radius 259 mm.','Rubber');
-  turn(tyre,M.tire,[[201,-16],[209,-22],[218,-27],[228,-28.6],[238,-27],[249,-21],[255,-12],[256,0],
-    [255,12],[249,21],[238,27],[228,28.6],[218,27],[209,22],[201,16]],undefined,'z',112);
+  // Road tread: plain shoulders and two shallow rain grooves.
+  const crown=[[201,-16],[209,-22],[218,-27],[228,-28.6],[238,-27],[249,-21.5],[254.5,-15],[257.5,-9],[255.8,-8],[255.8,-6.5],[258.6,-5.5],[259,0]];
+  turn(tyre,M.tire,[...crown,...crown.slice(0,-1).reverse().map(([r,z])=>[r,-z])],undefined,'z',112);
   for(const s of sides) {
     for(const [r,z] of [[216,26],[233,28],[236,27.7]]) {
       turn(tyre,M.tire,[[r-1,z*s],[r,(z+1)*s],[r+1,z*s],[r,(z-1)*s]],undefined,'z',80);
     }
-    for(let i=0;i<72;i++) {
-      const row=group(tyre,[0,0,0],5*i+s*.48);
-      box(row,M.tire,[0,256,s*6.4],[19,5,11.8],0).rotation.set(-s*.083,s*.46,0);
-      box(row,M.tire,[5,250,s*18],[17,5,15],0).rotation.set(-s*.61,s*.2,0);
+    for(let i=0;i<60;i++) {
+      const row=group(tyre,[0,0,0],6*i+s*1.5);
+      box(row,M.tire,[0,251.4,s*17.5],[20,2.4,9.5],0).rotation.set(s*.69,s*.24,0);
     }
   }
   const rim=component('rim','split-spoke wheel',455,0,'Five pairs of tapered ribs cast into the 16-inch rim.','Painted alloy');
-  const alloy=powder(front?'#e1e2e3':'#adafb2',{roughness:.42});
+  const alloy=powder(front?'#e1e2e3':'#c4c6c9',{roughness:.42});
   turn(rim,alloy,[[189,-7],[194,-14],[198,-20],[208,-21],[210,-19],[203.2,-16],
     [203.2,16],[210,19],[208,21],[198,20],[194,14],[189,7]],undefined,'z',112);
   for(let i=0;i<5;i++) {
     const pair=group(rim,[0,0,0],i*72);
-    for(const s of sides) {
-      rings(pair,alloy,[[42,9,24,33],[64,11,14,24],[90,16,10,19],[157,45,8,14],[178,54,10,17],[185,56,19,21]]
-        .map(([x,y,h,w])=>P.roundedRectPoints(h,w,3,3).map(p=>[x,y*s+p.x,p.y])));
+    // The limbs leave the hub side by side. One runs straight to the rim,
+    // the other bends away from it. Read from the left photo.
+    for(const y of [[19,17,15.5,15.5,18,24,31,39,44],[-14,-18,-23.5,-28,-32,-35.5,-38.5,-41.5,-44]]) {
+      rings(pair,alloy,[[42,22,33],[62,14,26],[88,12,21],[112,11,17],[128,11,16],[145,11.5,15],[160,13,15],[176,18,17],[187,28,21]]
+        .map(([x,h,w],k)=>P.roundedRectPoints(h,w,3,3).map(p=>[x,y[k]+p.x,p.y])));
     }
   }
   rod(rim,M.rubber,[0,-190,0],[0,-171,0],3.7,8);
@@ -74,7 +76,7 @@ function wheel(K,front,mount) {
   }
 }
 
-function finalDrive({model,part,node,ticks,black,arm}) {
+function finalDrive({model,part,node,ticks,arm}) {
   const r=model.rig;
   const frontCenter=[.419,.259], rearCenter=[0,.259];
   r.frontSprocket=node('frontSprocket',model.root,[419,259,0]);
@@ -93,9 +95,11 @@ function finalDrive({model,part,node,ticks,black,arm}) {
   const chain=P.chain({pitch:.0127,roller:.00775,innerWidth:.00476,frontCenter,rearCenter,frontTeeth:26,rearTeeth:22,side:-.054});
   model.addPart({id:'drive_chain',name:'Roller chain',group:'drivetrain',object:chain,explode:[-.1,-.05,-.42],
     info:{desc:'415 roller chain. The lower run follows the rear axle through suspension travel.',material:'Steel'}});
-  const guard=part('chain_guard','Upper chain guard','drivetrain',[-130,60,-310],'Covers the returning chain.',arm,'Moulded plastic');
-  plate(guard,black,[[-61,275],[-50,304],[-21,322],[317,340],[326,301],[5,286]],-66,4,1,12);
-  box(guard,black,[149,331,-54],[335,4,28],1,3);
+  const guard=part('chain_guard','Upper chain guard','drivetrain',[-130,60,-310],'Covers the returning chain.',arm,'Grey moulded plastic');
+  const grey=plastic('#6d6e71');
+  const brow=[[-63,276],[-62,300],[-46,321],[-12,335],[28,335],[90,328],[317,340]];
+  plate(guard,grey,[...brow,[326,301],[80,286],[5,286]],-66,4,1,5);
+  plate(guard,grey,[...brow,[317,336],[90,324],[28,331],[-12,331],[-43,318],[-58,299],[-59,276]],-53,28,0,0);
   let lastA,lastY;
   ticks.push(s=>{
     if(lastA===s.rearWheelAngle && lastY===s.rearTravel) return;
@@ -116,17 +120,17 @@ function rear({model,node,mount,part,ticks,enamel}) {
   for(const s of sides) {
     plate(steel,enamel,[[-18,242],[-18,277],[358,297],[365,255]],s*76,13,3,14);
     box(steel,enamel,[176,267,s*83],[303,22,4],1,2.6);
-    bolt(steel,350,275,s*85,10);
+    bolt(steel,350,275,s*79,10);
     const key=s>0?'right':'left';
     const top=node('shock_'+key,model.root,[178,525,s*98]);
     const sleeve=part('rear_shock_'+key,'Damper upper · '+key,'rear',[-85,75,s*260],
       'Piston rod and upper eye of one of the twin dampers.',top);
     rod(sleeve,M.stainless,[0,-17,0],[0,-235,0],7);
-    rod(sleeve,M.blackSteel,[0,-17,0],[0,-29,0],23);
+    rod(sleeve,M.stainless,[0,-15,0],[0,-29,0],22);
     const lower=node('lower_'+key,top);
     const piston=part('rear_shock_lower_'+key,'Damper lower · '+key,'rear',[-130,-100,s*260],'Telescoping lower body with spring seat.',lower);
-    rod(piston,M.stainless,[0,10,0],[0,203,0],13,22);
-    rod(piston,M.stainless,[0,72,0],[0,81,0],23);
+    rod(piston,M.blackSteel,[0,10,0],[0,203,0],13,22);
+    rod(piston,M.blackSteel,[0,72,0],[0,81,0],23);
     for(const obj of [piston,sleeve]) {
       disc(obj,M.stainless,0,0,0,16,24);
       disc(obj,M.blackSteel,0,0,0,11,27);
@@ -135,7 +139,7 @@ function rear({model,node,mount,part,ticks,enamel}) {
     }
     const spring=node('coil_'+key,lower,[0,80,0]);
     const coil=part('spring_'+key,'Coil spring · '+key,'rear',[-100,0,s*370],'Exposed compression spring between damper seats.',spring);
-    put(coil,new T.Mesh(P.springGeometry({coils:14,radius:19,wire:6,length:185,segPerCoil:18,radial:7}),M.blackSteel));
+    put(coil,new T.Mesh(P.springGeometry({coils:11,radius:19,wire:8,length:185,segPerCoil:18,radial:7}),M.blackSteel));
     ticks.push(()=>{
       const a=pivotNode.rotation.z;
       // Rotate the lower eye at (36,261) about the swingarm pivot.
@@ -183,8 +187,8 @@ function fork(K) {
     boot.rotation.z=rake;
     const rubber=part('fork_boot_'+key,'Fork gaiter · '+key,'front',[282,50,s*225],'Accordion cover protects the sliding surface.',boot);
     const profile=[[14,-150],[20,-150]];
-    for(let i=0;i<12;i++) profile.push([22,-146+i*12],[22,-143+i*12],[16,-139+i*12]);
-    turn(rubber,M.rubber,[...profile,[21,-4],[21,0],[14,0]],undefined,'y',22);
+    for(let i=0;i<10;i++) profile.push([24.5,-144+i*14],[24.5,-139+i*14],[17,-134+i*14]);
+    turn(rubber,M.rubber,[...profile,[23,-3],[23,2],[14,2]],undefined,'y',22);
     ticks.push(s=>{boot.scale.y=1-s.frontTravel/.15});
   }
 }
@@ -198,15 +202,15 @@ function fenders({part,slider,enamel}) {
       [40,-19],[40,-10],[37,-5],[30,-1],[17,2],[0,3],[-17,2],[-30,-1],[-37,-5],[-40,-10],[-40,-19]];
     rings(fender,enamel,Array.from({length:57},(_,i)=>{
       const a=(front?49+i*2.7:23+i*2.8)*rad;
-      return section.map(([z,d])=>[x+(r+d)*Math.cos(a),259+(r+d)*Math.sin(a),z]);
+      return section.map(([z,d])=>[x+(r+d)*Math.cos(a),259+(r+d)*Math.sin(a),z*(front?.86:1)]);
     }));
     if(front) {
       for(const s of sides) {
-        rod(fender,enamel,[1080,259,46*s],[812,303,43*s],5);
-        rod(fender,enamel,[995,434,49*s],[955,497,41*s],7);
-        bolt(fender,812,303,46*s,5,enamel);
+        rod(fender,enamel,[1080,259,46*s],[812,303,39*s],5);
+        rod(fender,enamel,[995,434,49*s],[955,497,36*s],7);
+        bolt(fender,812,303,42*s,5,enamel);
       }
-    } else box(fender,M.rubber,[-313,192,0],[5,140,109],2,10);
+    } else box(fender,M.rubber,[-317,248,0],[5,44,80],2,0);
   }
 }
 

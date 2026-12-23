@@ -142,6 +142,9 @@ export const fiche = {
 
   // bodywork - black front mudguard is the only 2021 EU SX fiche option
   frontFender: ['86693000W0N', 'a_front_body #8'],
+  frame_cover_right: ['865963', 'a_front_body #1'],
+  frame_cover_left: ['865964', 'a_front_body #2'],
+  engine_guard: ['865990', 'a_front_body #7'],
 };
 
 // Red Raceway (colourIndex 0): black tank/shroud covers and black tail body.

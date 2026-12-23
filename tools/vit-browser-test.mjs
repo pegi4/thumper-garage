@@ -169,11 +169,13 @@ async function waitStockConfig(page, { paint = 1, count, outlet }) {
       'exhaust_link', 'muffler', 'silencer_protection', 'silencer_hanger'];
     const stockVisible = ids.every(id => { const p = m.partById.get(id); return p && vis(p.object) && !p.configHidden; });
     const noCfgParts = !m.parts.some(p => p.runtime || p.configHidden || /^am_/.test(p.id));
-    const rimHex = a.specs.colors[paint].rims.replace('#', '').toLowerCase();
+    let rimHex = '';
     const rimMats = [];
     for (const id of ['front_rim', 'rear_rim']) {
       m.partById.get(id)?.object.traverse(o => {
-        if (o.isMesh && o.material && !Array.isArray(o.material) && o.material.color) rimMats.push(o.material.color.getHexString());
+        if (!o.isMesh || !o.material?.color) return;
+        rimHex = o.material.color.clone().set(a.specs.colors[paint].rims).multiplyScalar(.9).getHexString();  // anodised metal, wheels.js
+        rimMats.push(o.material.color.getHexString());
       });
     }
     const rimOk = rimMats.includes(rimHex);
@@ -252,6 +254,9 @@ async function run() {
   log('PASS physical worklet starts for Vitpilen stock exhaust/intake', soundStart);
 
   // Garage selector includes 0 (neutral); X-ray glows the engaged gear pair and clears in neutral.
+  // On a phone the open sheet covers the dock, so X-ray is switched before opening and after closing it.
+  await tap(page, '#btn-xray');
+  await page.waitForFunction(() => window.__app.state.xray && document.querySelector('#btn-xray')?.classList.contains('on'), WAIT);
   await tap(page, '#right-tab');
   await page.waitForFunction(() => document.querySelectorAll('.dyno .gear-segs .gear-seg').length === 7, WAIT);
   const gearUi = await page.evaluate(() => {
@@ -261,8 +266,6 @@ async function run() {
   assert.deepEqual(gearUi.labels, ['1', 'N', '2', '3', '4', '5', '6']);
   assert.deepEqual(gearUi.gs, ['1', '0', '2', '3', '4', '5', '6']);
   assert.deepEqual(gearUi.on, ['N']);
-  await tap(page, '#btn-xray');
-  await page.waitForFunction(() => window.__app.state.xray && document.querySelector('#btn-xray')?.classList.contains('on'), WAIT);
   await tap(page, '.dyno .gear-seg[data-g="2"]');
   await page.waitForFunction(() => {
     const a = window.__app, h = a.engine.highlight;
@@ -294,9 +297,9 @@ async function run() {
     return a.engine.dyno?.gear === 0 && document.querySelector('.dyno .gear-seg[data-g="0"]')?.classList.contains('on') &&
       document.querySelector('.dyno .gear-big')?.textContent === 'N' && a.engine.highlight.overlays.length === 0;
   }, WAIT);
+  await tap(page, '#right .collapse');
   await tap(page, '#btn-xray');
   await page.waitForFunction(() => !window.__app.state.xray && !document.querySelector('#btn-xray')?.classList.contains('on'), WAIT);
-  await tap(page, '#right .collapse');
   log('PASS 1-N-2-3-4-5-6 selector includes neutral 0; X-ray glows gear 2 pair and clears on 0', glow);
 
   // Configurator: factory paint (both schemes), gold rim, open intake, sound-only LV-10.
@@ -541,7 +544,8 @@ async function run() {
     const rimMats = [];
     for (const id of ['front_rim', 'rear_rim']) {
       m.partById.get(id)?.object.traverse(o => {
-        if (o.isMesh && o.material && !Array.isArray(o.material) && o.material.color) rimMats.push(o.material.color.getHexString());
+        if (!o.isMesh || !o.material?.color) return;
+        rimMats.push(o.material.color.getHexString());
       });
     }
     const o = m.geometry.exhaustOutlet;

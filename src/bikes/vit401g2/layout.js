@@ -6,6 +6,9 @@ export function at(mesh,x,y,z=0) {
   mesh.position.set(x,y,z);
   return mesh;
 }
+// Rear seat carrier and covers narrow behind the strap. Estimated from the
+// rear three-quarter view.
+export const tailTaper = x => 1-.9*Math.max(0,.12-x);
 export const batch = (...objects) => mergeByMaterial(new Group().add(...objects));
 
 // EU MY24. See research/husqvarna-vitpilen401/MODELING-SHEET.md and
@@ -30,7 +33,7 @@ export function makeLayout() {
     mufflerIn:V(.588,.228,.035),outlet:V(.354,.234,.120),
     abs:V(.536,.691,-.053),airbox:V(.670,.706),
     frontBanjo:V(1.205447,.344116,.09415),rearBanjo:V(.024777,.434378,.128955),
-    rearMaster:V(.486,.407,.155),display:V(1.100,1.016),
+    rearMaster:V(.486,.407,.155),display:V(1.158,1.016),
     headlight:V(1.290,.852),grip:V(.977,1.006,.390),
   };
 }

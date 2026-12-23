@@ -22,7 +22,7 @@ Press **B** in the garage to open the full picker. The 399 cc Vitpilen opens in 
 
 Inspect individual assemblies, separate them in Exploded view or use X-ray to watch the crank, piston and gearbox move. The four-strokes also show valve motion. The same engine speed drives the audio. Wheelbase, steering geometry, suspension and mass affect the ride.
 
-The default models, textures and engine sounds run procedurally in the browser with [Three.js](https://threejs.org) and Vite. The optional DR650SE reconstruction loads separate model files.
+The default bike models and engine sounds run procedurally in the browser with [Three.js](https://threejs.org) and Vite. The optional DR650SE reconstruction loads separate model files.
 
 The [portable models](research/PORTABLE-MODELS.md) cover eight bikes and four extra finishes. Each build has a GLB and a standalone HTML inspector with a short recording from the game. Use the main garage for live throttle, drivetrain and riding controls.
 
@@ -411,6 +411,9 @@ tools/gallery.html, tools/audio-demo.html primitive gallery, sound audition page
 
 MIT, see [LICENSE](LICENSE). This covers the code, generated models and our own research notes; it does not cover third-party
 trademarks or the factory documents cited in `research/`.
+
+The ride world uses CC0 photo textures from ambientCG and Poly Haven ([sources](src/sim/world/assets/CREDITS.md)). The rider is
+built over a CC0 base body by Blender Studio ([source](research/RIDER.md)). The build lists the licences of bundled packages in `licenses.md`.
 
 ## Development
 

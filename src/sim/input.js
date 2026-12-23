@@ -106,6 +106,7 @@ export class RideInput {
     this.down = new Set();
     this.touch = new Set();
     this.touchPitch = 0;
+    this.touchSteer = null; // −1..1 from the steer bar (touch.js), null = no thumb on it
     this.events = [];
     this.state = { throttle: 0, frontBrake: 0, rearBrake: 0, steer: 0, lean: 0, pitch: 0, clutch: 0, lookBack: false };
     this.usingGamepad = false;
@@ -191,7 +192,7 @@ export class RideInput {
     // ── keyboard targets ──
     const thr = (this.touch.has('throttle') || this._any(KEYS.throttle)) ? 1 : 0;
     const fb = (this.touch.has('front') || this._any(KEYS.front)) ? 0.85 : 0;   // keyboard S: strong-but-not-panic brake
-    const rb = this._any(KEYS.rear) ? 1 : 0;
+    const rb = this.touch.has('rear') || this._any(KEYS.rear) ? 1 : 0;
     const dir = ((this.touch.has('right') || this._any(KEYS.right)) ? 1 : 0) - ((this.touch.has('left') || this._any(KEYS.left)) ? 1 : 0);
     let pitch = (this._any(KEYS.back) ? 1 : 0) - (this._any(KEYS.fwd) ? 1 : 0);
     if (!pitch && this.touch.has('throttle')) pitch = this.touchPitch;
@@ -204,7 +205,8 @@ export class RideInput {
     // steer: hold time of the current direction (tap kick), high-speed scale
     if (dir !== this._steerDir) { this._steerDir = dir; this._steerHeld = 0; } else this._steerHeld += dt;
     const hs = 1 - 0.12 * clamp((Math.abs(speed) * 3.6 - 70) / 20, 0, 1);
-    kb.steer = keySteer(kb.steer, dir * hs, this._steerHeld, dt);
+    const want = this.touchSteer != null && dir ? this.touchSteer : dir;
+    kb.steer = keySteer(kb.steer, want * hs, this._steerHeld, dt);
     kb.throttle = approach(kb.throttle, thr, 7, 10, dt);
     kb.frontBrake = approach(kb.frontBrake, fb, 8, 10, dt);
     kb.rearBrake = approach(kb.rearBrake, rb, 8, 10, dt);
@@ -317,12 +319,12 @@ export class RideInput {
 export const CONTROLS_HELP = [
   ['W / ↑', 'Throttle'],
   ['S / ↓', 'Brake (hold when stopped: back up)'],
-  ['Space', 'Rear brake'],
-  ['A D / ← →', 'Steer'],
+  ['Space', 'Rear brake (while steering: slide)'],
+  ['A D / ← →', 'Steer (in the air: whip)'],
   ['E / Q', 'Gear up / down (Shift = up)'],
   ['N', 'Neutral'],
   ['X', 'Clutch lever'],
-  ['I / K', 'Body back / forward (↑ ↓ in the air)'],
+  ['I / K', 'Body back / forward (K, then I at the lip: jump higher)'],
   ['Enter', 'Start engine · stop (hold on the move)'],
   ['Y', 'Exhaust A / B'],
   ['C', 'Camera: chase · helmet · trackside · orbit'],

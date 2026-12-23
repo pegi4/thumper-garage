@@ -121,7 +121,7 @@ export function buildLines(ctx,left,right) {
   add('clutch_cable','Clutch cable','controls',
     [st(left.port),st(V(1.014,1.056,-.180)),st(V(1.047,1.045,-.181)),st(V(1.060,1.007,-.126)),
       fixed(V(1.036,.952,-.071)),fixed(V(1.027,.915,-.046)),fixed(V(1.032,.877,.044)),
-      fixed(V(1.047,.852,.178)),fixed(V(1.054,.764,.199)),fixed(V(1.017,.721,.198)),fixed(V(.919,.628,.219)),fixed(V(.858,.554,.224)),fixed(V(.812,.509,.220)),fixed(V(.767,.486,.198))],
+      fixed(V(1.048,.815,.052)),fixed(V(1.034,.735,.098)),fixed(V(.985,.690,.130)),fixed(V(.905,.672,.133)),fixed(V(.838,.625,.135)),fixed(V(.800,.560,.156)),fixed(V(.767,.486,.198))],
     .0034,'Bowden cable from left lever to the right-side clutch release arm.',[.07,.15,-.35]);
 
   for (const [i,start] of right.throttlePorts.entries()) {
@@ -129,7 +129,7 @@ export function buildLines(ctx,left,right) {
     add(i ? 'throttle_return_cable' : 'throttle_pull_cable',i ? 'Throttle closing cable' : 'Throttle opening cable','controls',
       [st(start),st(V(1.109,1.005,.168+d)),st(V(1.102,.949,.160+d)),fixed(V(1.054+d,.886-d,.139+d)),
         fixed(V(1.057,.890-d,.067+d)),fixed(V(1.054,.883-d*.50,-.052+d)),fixed(V(1.039+d*1.35,.875-d*.50,-.146-d*.45)),
-        fixed(V(1.036+d,.791-d,-.190-d)),fixed(V(.986+d,.729-d,-.192-d)),fixed(V(.950,.660-d,-.174-d*.45)),
+        fixed(V(1.044,.796-d,-.076-d)),fixed(V(1.018,.722-d,-.112-d)),fixed(V(.968,.680-d*.6,-.130)),
         fixed(V(.941,.646-d*1.17,-.127-d*.62)),fixed(i ? V(.911,.646,-.135) : V(.906,.662,-.131))],.003,
       'Twin-cable twist grip routes through the headstock wire guide to the linked Mikuni throttle shaft.',
       [.13,.20,.29+i*.04]);

@@ -13,6 +13,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import * as THREE from 'three';
 import { bentTube, tube, roundedBox, plate, bolt, skidPlate } from '../../core/primitives.js';
+import { openSide } from '../../core/aftermarket/cover.js';
 import { bracketMat, aluMat } from '../../core/aftermarket/materials.js';
 import { trailTyre } from './tyre.js';
 import { dr650Handguard } from './accessories.js';
@@ -171,7 +172,7 @@ function attachHandguards(ctx, choice) {
   const { b, mat } = ctx;
   const vis = choice.visual;
   if (!vis || vis === 'none') return {};
-  if (vis === 'hide') return { hide: [] };
+  if (vis === 'hide') return { hide: ['knuckle_cover_left', 'knuckle_cover_right'] };
   const hbPart = b.partById.get('handlebar');
   const hb = hbPart?.object, ends = hb?.userData?.ends;
   if (!ends) return {};
@@ -207,7 +208,7 @@ function attachHandguards(ctx, choice) {
       }),
     });
   }
-  return { objects, hide: [] };
+  return { objects, hide: ['knuckle_cover_left', 'knuckle_cover_right'] }; // the stock knuckle covers come off the perches
 }
 
 // ── aluminium bash plate ────────────────────────────────────────────────────
@@ -295,12 +296,15 @@ function attachTank(ctx, choice) {
   if (!shell) return {};
   const [sx, sy, sz] = choice.scale || [1.06, 1.18, 1.16];
   const yBot = 0.84, xR = 0.72, xF = 1.0;
+  const open = openSide(b, ['tank_shroud_left', 'tank_shroud_right'], 0.03); // stock size behind the shrouds
   const warp = (p) => {
     let t = Math.min(1, Math.max(0, (p.x - xR) / (xF - xR))); t = t * t * (3 - 2 * t);
-    const x = p.x + Math.max(0, p.x - xR) * (sx - 1) * 0.5;
-    const y = p.y + Math.max(0, p.y - yBot) * (sy - 1) * t;
-    const z = p.z * (1 + (sz - 1) * (0.35 + 0.65 * t));
-    return p.set(x, y, z);
+    let n = Math.min(1, Math.max(0, (p.x - 0.9) / 0.09)); n = 1 - n * n * (3 - 2 * n); // stock size at the nose: the clamps and fork legs swing there
+    const x = p.x + Math.max(0, p.x - xR) * (sx - 1) * 0.5 * n;
+    const y = p.y + Math.max(0, p.y - yBot) * (sy - 1) * t * n;
+    let q = Math.min(1, Math.max(0, (p.x - 0.8) / 0.1)); q = 1 - q * q * (3 - 2 * q); // no wider behind the shrouds, which are re-used
+    const z = p.z * (1 + (sz - 1) * (0.35 + 0.65 * t) * q);
+    const k = open(p.x, p.y); return p.set(p.x + (x - p.x) * k, p.y + (y - p.y) * k, p.z + (z - p.z) * k);
   };
   // shell geometry → root space (as built, not exploded) → warp → back into a root-parented mesh
   b.root.updateMatrixWorld(true);

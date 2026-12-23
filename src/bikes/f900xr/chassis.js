@@ -1,9 +1,10 @@
 import * as P from '../../core/primitives.js';
-import { M, powder } from '../../core/materials.js';
+import { M, plastic, powder } from '../../core/materials.js';
 import { V, at, batch } from './layout.js';
 import { buildWheel, updateFinalDrive } from './wheels.js';
 import { buildFrame, fittings, boss, plate, pin, fastener } from './frame.js';
 
+const amber = plastic(0xb5560c,{gloss:true});
 const Z = V(0,0,1), up = V(0,1);
 function frontEnd(ctx) {
   const {b,L,part} = ctx, rig = b.rig;
@@ -34,10 +35,12 @@ function frontEnd(ctx) {
       length:.784,sliderLength:.390,usd:true,sliderMaterial:M.blackSteel,capMaterial:finish});
     leg.stanchion.add(P.lathe([[.0215,.264],[.031,.268],[.031,.275],[.022,.275]],
       {closed:true,material:M.rubber}),P.lathe([[.027,.274],[.031,.274],[.031,.301],
-        [.029,.307],[.027,.307]],{closed:true,material:finish}));
+        [.029,.307],[.027,.307]],{closed:true,material:finish}),
+      // Side reflector on the outer tube, placed from P90373138.
+      at(P.roundedBox(.027,.066,.004,.0015,{material:amber,segments:1}),0,.356,s*.0285));
     leg.slider.add(P.tube([[0,.032,0],[0,.061,0]],.026,{material:M.blackSteel}));
     part('fork_outer_'+side,'Fork outer ('+side+')','front',at(leg.stanchion,offset,axle.y,z),
-      [.23,.27,s*.36],'Fixed upper tube in both yokes, seal and cap.','Aluminium',1.45,steer);
+      [.23,.27,s*.36],'Fixed upper tube in both yokes, seal, cap and side reflector.','Aluminium',1.45,steer);
     part('fork_inner_'+side,'Fork slider ('+side+')','front',at(leg.slider,offset,axle.y,z),
       [.32,-.17,s*.33],'43 mm inverted fork, 170 mm stroke.','Steel and aluminium',1.28,slider);
   }
@@ -76,7 +79,7 @@ function rearEnd(ctx) {
     arm.push(rail,
       plate([[x+.054,.013],[-.195,.078],[-.125,.064],[-.21,.048]],s*.154,.006,alu),
       plate([[x-.024,-.024],[x+.025,-.024],[x+.025,.024],[x-.024,.024]],
-        s*.156,.006,M.darkSteel,.004,[{x,y:0,r:.0125}]),
+        s*.156,.006,M.castAlu,.004,[{x,y:0,r:.0125}]),
       at(P.roundedBox(.007,.067,.029,.002,{material:M.steel}),x-.046,0,z),
       P.tube([[x-.058,0,z],[x-.031,0,z]],.004,{material:M.steel}),
       plate([[-.252,.006],[-.198,.003],[ctx.eye.x+.016,ctx.eye.y+.014],[ctx.eye.x-.016,ctx.eye.y+.014]],
@@ -89,7 +92,7 @@ function rearEnd(ctx) {
     'Twin tapered beams, slotted adjusters and a direct shock clevis.','Aluminium',4.72,sw);
   part('swingarm_pivot_bolt','Swingarm spindle','hardware',pin(L.pivot,.1895,.020),
     [0,0,.52],'Pivot shaft through both frame halves.','Steel',.52);
-  part('rear_axle','Rear spindle','rear',batch(pin(V(x,0),.159,.024),
+  part('rear_axle','Rear spindle','rear',batch(pin(V(x,0),.159,.024,M.steel),
     boss(x,0,-.11625,.014,.0175,M.steel,.012),
     boss(x,0,.10925,.015,.0315,M.steel,.012)),[-.56,0,.52],'Spindle and hub spacers.','Steel',.53,sw);
   r.extra.shock = b.node('shock',b.root,L.shockBottom.toArray());

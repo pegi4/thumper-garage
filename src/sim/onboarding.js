@@ -20,11 +20,21 @@ const GLYPH = {
   steer: { kb: ['A', 'D'], pad: ['L-stick'] },
   respawn: { kb: ['R'], pad: ['D-pad ↓'] },
   air: { kb: ['I'], pad: ['R-stick ↓'] },
+  whip: { kb: ['A', 'D'], pad: ['L-stick'] },
+  preload: { kb: ['K', 'I'], pad: ['R-stick ↑', '↓'] },
+  slide: { kb: ['Space', 'A'], pad: ['A', 'L-stick'] },
   brake: { kb: ['S'], pad: ['LT'] },
   pause: { kb: ['Esc'], pad: ['Start'] },
 };
 // how many times the player must do it before the hint retires for good
-const DONE_AFTER = { throttle: 1, shift: 3, steer: 3, respawn: 1, air: 1, brake: 2, pause: 1 };
+const DONE_AFTER = { throttle: 1, shift: 3, steer: 3, respawn: 1, air: 1, whip: 1, preload: 1, slide: 1, brake: 2, pause: 1 };
+
+const TIPS = new Set(['air', 'whip', 'preload', 'slide']); // shown once, then done
+const LAND_TIPS = {
+  air: (dev) => ['air', dev, 'Lean back in the air', 'hold to lift the front for the landing'],
+  whip: (dev) => ['whip', dev, 'Whip it', 'steer in the air, let go before you land'],
+  preload: (dev) => ['preload', dev, 'Jump higher', 'crouch forward on the face, pull back at the lip'],
+};
 
 export class HintCoach {
   constructor(storage = null) {
@@ -80,24 +90,28 @@ export class HintCoach {
     // 4. drifting off the trail and not steering yet
     else if (!this.done.steer && this._ridingT > 2 && tick('off', (c.offTrack ?? -1) > -0.8 && Math.abs(c.steer || 0) < 0.2) > 0.5) want = this._hint('steer', dev, 'Steer', 'tap to correct, hold to turn');
     // 5. after the first landing: lean back in the air (a tip, shown once)
-    else if (!this.done.air && this._landed) want = this._hint('air', dev, 'Lean back in the air', 'hold to lift the front for the landing');
+    else if (this._landed && this._landTip()) want = this._hint(...LAND_TIPS[this._landTip()](dev));
+    // 6. leaning hard through a bend at speed: the rear brake lets the bike slide round
+    else if (!this.done.slide && this.done.steer && this._ridingT > 60 && tick('bend', Math.abs(c.steer || 0) > 0.5 && c.speed > 9) > 0.7) want = this._hint('slide', dev, 'Slide the rear', 'rear brake and steer, gas to drive out of it');
 
     // keep a hint up for at least 1.6 s (no flicker), at most 7 s unless still relevant
     if (this.cur && (!want || want.id !== this.cur.id)) {
       if (this._shown < 1.6 && !this.done[this.cur.id]) { this._shown += dt; return this.cur; }
-      if (this.cur.id === 'air') { this.done.air = true; this._save(); this._landed = false; }
+      if (TIPS.has(this.cur.id)) this._tipShown(this.cur.id);
       this.cur = null;
     }
     if (want) {
       if (!this.cur || this.cur.id !== want.id || this.cur.device !== want.device) { this.cur = want; this._shown = 0; }
       this._shown += dt;
-      if (want.id === 'air' && this._shown > 4) { this.done.air = true; this._save(); this._landed = false; this.cur = null; }
+      if (TIPS.has(want.id) && this._shown > 4) { this._tipShown(want.id); this.cur = null; }
     }
     return this.cur;
   }
 
-  /** A landing happened (game / physics event): the 'lean back' tip may show once. */
-  landed(impact = 0) { if (!this.done.air && impact > 1.5) this._landed = true; }
+  /** A landing happened (game / physics event): the next jump tip may show, one per landing. */
+  landed(impact = 0) { if (impact > 1.5 && this._landTip()) this._landed = true; }
+  _landTip() { return ['air', 'whip', 'preload'].find((id) => !this.done[id]); }
+  _tipShown(id) { this.done[id] = true; this._save(); this._landed = false; }
 
   /** First minute on Easy: a one-time toast text, else null. */
   easyToast(assist, ridingFor) {

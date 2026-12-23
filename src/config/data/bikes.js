@@ -20,6 +20,7 @@ import { vit401g1Workshop } from './vit401g1.js';
 import { fz6Workshop } from './fz6.js';
 import { vit401g2Workshop } from './vit401g2.js';
 import { f900xrWorkshop } from './f900xr.js';
+import { SHOP_GROUPS } from './shop.js';
 
 const CAT = (bike, fig, ref) => `src/data/catalog/${bike}.catalog.json · ${fig}${ref ? ` ref ${ref}` : ''}`;
 
@@ -126,18 +127,22 @@ export const BIKE_DATA = {
     stockIntakeParts: [{ partNo: '17214-MY6-670', name: 'ELEMENT,AIR CLEAN', qty: 1, src: CAT('xr650l', 'F 17', '6') }],
     accessories: {
       handguards: [
-        { id: 'stock', label: 'No handguards (stock model)', oem: true, stock: true, parts: [] },
-        { id: 'oem', label: 'OEM knuckle guards (R-134)', oem: true, visual: 'handguards-open', parts: [
+        // the model wears the white OEM shells of the Honda photos; the red pair is the same shell in another colour
+        { id: 'stock', label: 'OEM knuckle guards, white (NH-138)', oem: true, stock: true, parts: [
+          { partNo: '53185-MK5-000-ZA', name: 'GUARD, L. KNUCKLE', qty: 1, src: CAT('xr650l', 'COLOR1-1993', '10') },
+          { partNo: '53180-KF0-770-ZB', name: 'GUARD, R. KNUCKLE', qty: 1, src: CAT('xr650l', 'COLOR1-1993', '11') }] },
+        { id: 'oem', label: 'OEM knuckle guards, red (R-134)', oem: true, visual: 'handguards-open', parts: [
           { partNo: '53185-MK5-000-ZB', name: 'GUARD,L.KN*R-134*', qty: 1, src: CAT('xr650l', 'F 03', '21') },
           { partNo: '53180-KF0-770-ZD', name: 'GUARD,R.KN*R-134*', qty: 1, src: CAT('xr650l', 'F 04', '12') }] },
-        WRAP_GUARDS],
+        WRAP_GUARDS,
+        { id: 'none', label: 'Remove handguards', oem: true, visual: 'hide', parts: [] }], // append only: the place is part of the share code
       skid: [
         { id: 'stock', label: 'OEM skid pipe (NH-146M)', oem: true, stock: true, parts: [{ partNo: '50360-MY6-670-ZB', name: 'PIPE COMP*NH146M*', qty: 1, src: CAT('xr650l', 'F 29', '13') }] },
         ALU_BASH],
       rack: [{ id: 'stock', label: 'No rack (stock)', oem: true, stock: true, parts: [] }, TUBE_RACK],
       tank: [
         { id: 'stock', label: 'Stock 10.5 L tank', oem: true, stock: true, parts: [] },
-        { id: 'large', label: 'IMS 4.0 US gal (15 L) tank', oem: false, brand: 'IMS', model: 'Fuel tank Honda XR650L 1993–2025, 4.0 gal', capacityL: 15.1, scale: [1.05, 1.16, 1.14], visual: 'tank-scale',
+        { id: 'large', label: 'IMS 4.0 US gal (15 L) tank', oem: false, brand: 'IMS', model: 'Fuel tank Honda XR650L 1993–2025, 4.0 gal', capacityL: 15.1, scale: [1.05, 1.06, 1.2], visual: 'tank-scale',
           source: 'https://www.revzilla.com/motorcycle/ims-fuel-tank-honda-xr650l-1993-2023-white-40-gall-1' }],
       cowl: [{ id: 'stock', label: 'OEM headlight cowl / number board', oem: true, stock: true, parts: [] }],
     },
@@ -273,6 +278,7 @@ export const ACCESSORY_GROUPS = [
   { id: 'rack', label: 'Rear rack' },
   { id: 'tank', label: 'Fuel tank' },
   { id: 'cowl', label: 'Headlight / cowl' },
+  ...SHOP_GROUPS, // append only: the order is part of the share code
 ];
 
 /** Rim finishes (generic aftermarket anodised rims; the OEM finish follows the paint scheme). */

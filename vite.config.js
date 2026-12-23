@@ -43,6 +43,8 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 1000,
+    // Minifying strips the licence comments of bundled packages, so list their notices in one file.
+    license: { fileName: 'licenses.md' },
     rollupOptions: {
       // The app plus the Engine Lab (linked from the garage's engine panel) and the Sound Compare page (linked from the
       // Engine Lab: the physical model A/B against real recordings, excerpts in public/sound-refs/).

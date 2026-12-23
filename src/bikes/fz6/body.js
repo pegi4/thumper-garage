@@ -1,6 +1,6 @@
 // 5VX6. Hand-faired stations in mm, estimated from the 2005 press views
 // and S1 photos. Only the overall dimensions / seat datum are specified.
-import { CatmullRomCurve3, DoubleSide, Mesh, MeshStandardMaterial, Raycaster, SphereGeometry } from 'three';
+import { CatmullRomCurve3, DoubleSide, Mesh, MeshStandardMaterial, Raycaster, SphereGeometry, TorusGeometry } from 'three';
 import { M, paint, plastic } from '../../core/materials.js';
 import * as P from '../../core/primitives.js';
 import { V, batch } from './layout.js';
@@ -18,8 +18,21 @@ const glass = (color,opacity) => new MeshStandardMaterial({color,opacity,transpa
   depthWrite:false,roughness:.095,metalness:.21,side:DoubleSide});
 const screen = glass(0x4b5972,.43), clear = glass(0xbde0fc,.17);
 
+// Two-sided sheets still need outward normals: the shadow offset follows them.
+function outward(rows) {
+  const geo=new P.GeoBuilder().grid(rows).build(), p=geo.attributes.position, ix=geo.index.array;
+  const a=V(0,0), b=V(0,0), c=V(0,0), sum=V(0,0), mid=V(0,0); let area=0;
+  for(let i=0;i<ix.length;i+=3) {
+    a.fromBufferAttribute(p,ix[i]); b.fromBufferAttribute(p,ix[i+1]); c.fromBufferAttribute(p,ix[i+2]);
+    const m=a.clone().add(b).add(c).divideScalar(3), n=b.sub(a).cross(c.sub(a)), l=n.length();
+    sum.add(n); mid.addScaledVector(m,l); area+=l;
+  }
+  mid.divideScalar(area||1);
+  mid.sub(V(Math.min(1.25,Math.max(.1,mid.x)),.65,0));
+  return sum.dot(mid)<0 ? new P.GeoBuilder().grid(rows,{flip:true}).build() : geo;
+}
 function grid(material,rows) {
-  return new Mesh(new P.GeoBuilder().grid(rows).build(),material);
+  return new Mesh(outward(rows),material);
 }
 function surface(material,s,rows,n=12,k=3) {
   const traces = rows.map(row=>curve(row.map(([x,y,z])=>mm([x,y,s*z])),n));
@@ -85,60 +98,57 @@ function optic(ctx,s,side) {
     'Swept halogen reflector, bulb socket, perimeter seal and clear cover.','Polycarbonate and metallised resin',.85);
 }
 
+// Swell an ellipsoid towards one end: teardrop mirrors and indicator lenses.
+function drop(mesh,end,small,point=1) {
+  const p=mesh.geometry.attributes.position;
+  for(let i=0;i<p.count;i++) {
+    const t=(1+end*p.getZ(i))/2, k=(small+(1-small)*Math.sin(Math.PI/2*Math.min(1,t*1.5)));
+    p.setXYZ(i,p.getX(i)*k,p.getY(i)*k,p.getZ(i)*(end*p.getZ(i)<0?point:1));
+  }
+  mesh.geometry.computeVertexNormals();
+  return mesh;
+}
+// Straighter outer edge: keep the ellipsoid full until close to its end.
+function squared(mesh,end) {
+  const p=mesh.geometry.attributes.position;
+  for(let i=0;i<p.count;i++) {
+    const u=Math.max(0,end*p.getZ(i)), k=u>.999?1:Math.sqrt((1-u**4)/(1-u*u));
+    p.setXYZ(i,p.getX(i)*Math.min(1.12,k),p.getY(i)*k,p.getZ(i));
+  }
+  return mesh;
+}
 function mirror(ctx,s,side) {
-  const pod = [1362,1144,s*311];
-  const shell = oval(satin,pod,38,43,65), pane = oval(silver,[1337,1143,s*306],7,34,54);
-  for(const mesh of [shell,pane]) {
+  const pod = [1362,1155,s*288];
+  const shell = drop(squared(oval(satin,pod,40,47,83),s),s,.5), pane = drop(squared(oval(silver,pod,40,47,83),s),s,.5);
+  // Flat glass in the open rear of the teardrop housing.
+  for(const [mesh,cut,k] of [[shell,-.44,1],[pane,-.46,.86]]) {
+    const p=mesh.geometry.attributes.position;
+    for(let i=0;i<p.count;i++) p.setXYZ(i,k<1?cut:Math.max(cut,p.getX(i)),p.getY(i)*k,p.getZ(i)*k);
+    mesh.geometry.computeVertexNormals();
     mesh.rotation.order='YXZ';
-    mesh.rotation.y=-s*.21;
-    mesh.rotation.x=-s*.18;
+    mesh.rotation.y=-s*.16;
+    mesh.rotation.x=s*.12;
   }
   ctx.part('mirror_'+side,'Mirror ('+side+')','bodywork',batch(
-    oval(satin,[1333,1024,s*176],38,20,27),
-    rod(satin,23,[[1341,1024,s*179],[1347,1062,s*207]],13),
-    rod(satin,11,[[1347,1059,s*204],[1350,1100,s*238],[1355,1134,s*274]],9),
-    shell,pane),[.17,.27,.39*s],'Folding stalk mounted on the upper cowling.','Resin and glass',.33);
+    oval(satin,[1333,1036,s*172],38,20,25),
+    rod(satin,23,[[1341,1036,s*175],[1347,1068,s*197]],13),
+    rod(satin,12,[[1347,1064,s*194],[1352,1096,s*214],[1360,1130,s*240]],10),
+    shell,pane),[.17,.27,.39*s],'Folding stalk and teardrop housing mounted on the upper cowling.','Resin and glass',.33);
 }
 function indicator(ctx,s,side,front) {
-  const [a,h,z,w] = front?[1213,748,224,293]:[-284,757,49,188];
+  const [a,h,z,w] = front?[1213,748,224,281]:[-284,757,49,193];
   const d=front?1:-1;
   ctx.part((front?'front':'rear')+'_indicator_'+side,(front?'Front':'Rear')+' flasher ('+side+')','electrical',batch(
-    rod(M.rubber,13,[[a,h,s*z],[a,h,s*(w-22)]],10),
-    oval(satin,[a-7*d,h,s*w],21,23,39),
-    oval(signal,[a+6*d,h,s*w],18,21,38),
-    rod(signal,1.3,[[a+15*d,h,s*(w-29)],[a+24*d,h,s*w],[a+15*d,h,s*(w+29)]])
-  ),[.13*d,0,.52*s],'Amber lens on a short flexible stem.','Resin and rubber',.13);
-}
-// Hand-drawn slanted wordmark projected onto the double curvature of the visor.
-function lettering(panel,s) {
-  const paths=[
-    [[0,0],[0,13],[12,13]],[[0,7],[9,7]],
-    [[12,0],[15,13],[25,13],[25,0]],[[14,5],[25,5]],
-    [[29,13],[43,13],[29,0],[43,0]],
-    [[60,13],[47,13],[47,0],[60,0]],[[47,7],[57,7]],
-    [[64,0],[64,13],[76,13],[76,7],[66,7],[76,0]],
-  ];
-  const ray=new Raycaster();
-  function point(x,y) {
-    ray.set(mm([1148+s*(x+.48*y-40),811+y-.12*s*(x-40),350*s]),V(0,0,-s));
-    const hit=ray.intersectObject(panel)[0];
-    if(hit) return hit.point.add(V(0,0,s*.001));
-  }
-  const glyphs=[];
-  for(const path of paths)for(let i=1;i<path.length;i++){
-    const [x,y]=path[i-1],[u,v]=path[i];
-    const corners=Math.abs(u-x)>Math.abs(v-y)?
-      [[x,y-1],[u,v-1],[x,y+1],[u,v+1]]:[[x-1.25,y],[u-1.25,v],[x+1.25,y],[u+1.25,v]];
-    const pts=corners.map(([a,b])=>point(a,b));
-    if(pts.every(Boolean))glyphs.push(grid(silver,[pts.slice(0,2),pts.slice(2)]));
-  }
-  return glyphs;
+    rod(M.rubber,13,[[a,h,s*z],[a,h,s*(w-26)]],9),
+    drop(oval(satin,[a-9*d,h,s*w],38,23,42),-s,.12),
+    drop(oval(signal,[a+4*d,h,s*w],24,25,44),-s,.12)
+  ),[.13*d,0,.52*s],'Amber teardrop lens on a short flexible stem.','Resin and rubber',.13);
 }
 function fairing(ctx,body,trim) {
   const main=[], stay=[], shield=[];
   const ridge=[[1542,842,0],[1536,840,55],[1515,840,117],[1470,849,168],[1393,873,206],[1330,892,226]];
-  const chin=[[1457,790,0],[1444,789,59],[1419,784,113],[1372,760,156],[1302,714,190],[1263,687,207]];
-  const crown=[[1440,1017,0],[1422,1034,60],[1391,1047,119],[1342,1047,168],[1301,1035,194],[1280,1025,204]];
+  const chin=[[1457,790,0],[1444,789,59],[1419,784,113],[1372,760,156],[1300,729,190],[1254,703,207]];
+  const crown=[[1440,1017,0],[1422,1038,60],[1391,1055,119],[1342,1062,166],[1301,1058,190],[1276,1040,201]];
   const brow=[[1510,922,0],[1486,947,60],[1455,975,116],[1413,997,166],[1375,1012,197],[1336,1024,211]];
   const corner=[1376,956,218];
   for(const s of [-1,1]) {
@@ -146,7 +156,12 @@ function fairing(ctx,body,trim) {
     optic(ctx,s,side);
     mirror(ctx,s,side);
     indicator(ctx,s,side,true);
-    main.push(surface(trim,s,[chin,[[1517,820,0],[1507,817,60],[1480,815,116],[1429,821,166],[1372,847,204],[1309,868,224]],ridge,[ [1539,851,0],...lower]]),
+    // Black chin, a body-coloured sliver running to the nose, then the black
+    // surround below the lamp (2005 press photo).
+    const flare=[[1524,824,0],[1513,821,60],[1485,818,116],[1430,820,166],[1372,834,204],[1304,842,221]];
+    const belly=[[1494,804,0],[1482,802,60],[1454,799,115],[1405,789,162],[1338,776,200],[1272,758,217]];
+    main.push(surface(trim,s,[chin,belly]),surface(body,s,[belly,flare]),
+      surface(trim,s,[flare,ridge,[ [1539,851,0],...lower]]),
       surface(trim,s,[[[1537,859,0],...upper],brow,crown]),
       surface(trim,s,[[[1539,851,0],lower[0]],[[1537,859,0],upper[0]]],2),
       surface(trim,s,[[ridge.at(-1),corner,lower.at(-1)],
@@ -155,20 +170,22 @@ function fairing(ctx,body,trim) {
       surface(satin,s,[crown,[[1327,958,0],[1314,969,92],[1285,998,144],[1243,1003,182],[1204,975,202],[1185,910,211]]]),
       surface(satin,s,[chin,[[1334,819,0],[1321,819,82],[1297,800,123],[1260,771,152],[1222,730,180],[1191,715,199]]]));
     const sweep=[[1009,906,209],[1062,928,227],[1170,937,247],[1278,922,244],ridge.at(-1)];
-    const hem=[[969,794,202],[1058,740,216],[1155,701,225],[1226,685,218],chin.at(-1)];
-    const cheek=[[982,796,206],[1060,766,226],[1156,763,239],[1247,810,248],[1309,868,224]];
-    const slash=[[1013,904,212],[1062,899,235],[1162,871,249],[1263,838,254],[1324,881,226]];
+    const hem=[[966,798,202],[1050,752,216],[1140,722,226],[1200,712,222],chin.at(-1)];
+    const cheek=[[972,801,206],[1056,776,227],[1160,768,241],[1262,806,249],[1316,840,227]];
+    const slash=[[1009,900,212],[1062,899,235],[1172,876,249],[1284,842,252],[1324,866,227]];
+    // The painted arm thins towards the rear screw; the band above it is black.
+    const arm=[[1009,902,212],[1066,905,231],[1172,892,249],[1282,868,250],[1327,880,227]];
     const crest=[[1041,919,203],[1152,953,211],[1240,964,209],crown.at(-1),upper.at(-1)];
     const inset=surface(dark,s,[
-      [[982,796,210],[1060,766,231],[1156,763,244],[1247,810,252]],
-      [[1055,841,237],[1107,819,250],[1173,804,259],[1254,831,259]],
-      [[1013,904,216],[1062,899,240],[1162,871,254],[1263,838,259]]]);
-    const panels=[surface(body,s,[hem,cheek,slash,sweep],16),
+      [[972,801,210],[1056,776,231],[1160,768,245],[1254,804,253]],
+      [[1004,848,232],[1080,836,248],[1178,822,258],[1294,828,256]],
+      [[1009,900,216],[1062,899,240],[1172,876,254],[1284,842,256]]]);
+    const panels=[surface(body,s,[hem,cheek,slash,arm],16),surface(trim,s,[arm,sweep],16,4),
       surface(trim,s,[sweep,[[1025,915,208],[1112,938,226],[1204,952,223],[1288,955,219],corner],crest]),
-      inset,...lettering(inset,s),
+      inset,
       surface(satin,s,[hem,[[1009,825,199],[1088,839,197],[1193,845,185],[1252,821,180],[1261,751,183]],crest]),
       sideBolt(1036,791,s*231),sideBolt(1072,881,s*245),
-      rod(body,3,sweep.map(([x,y,z])=>[x,y,s*z]))];
+      rod(trim,3,sweep.map(([x,y,z])=>[x,y,s*z]))];
     ctx.part('fairing_'+side,'Side visor ('+side+')','bodywork',batch(...panels),[.11,.1,s*.53],
       'Painted side blade, inset deflector and inner return around the steering head.','ABS',.64);
     stay.push(rod(M.blackSteel,9,[[1178,842,s*13],[1245,863,s*14],[1286,902,s*57],[1316,1011,s*176]]),
@@ -186,7 +203,7 @@ function fairing(ctx,body,trim) {
     'Twin headlamp apertures, chin spoiler and inner dash surround.','ABS',1.14);
   const rows=samples(12,t=>samples(20,u=>{
     const v=2*u-1;
-    return mm([1546-324*t+46*Math.sin(Math.PI*t)-v*v*(10+70*t-36*t**3),853+360.5*t+v*v*(43*Math.sin(Math.PI*t)-46*t**3),v*(9+153*Math.sin(1.95*t))]);
+    return mm([1546-324*t+46*Math.sin(Math.PI*t)-v*v*(10+70*t-36*t**3),853+360.5*t+v*v*(43*Math.sin(Math.PI*t)-82*t**3),v*(9+153*Math.sin(1.95*t))]);
   }));
   shield.push(grid(screen,rows),P.tube(rows.at(-1),.0017,{material:dark,radial:6,segments:20}));
   for(const i of [0,20]) {
@@ -217,16 +234,17 @@ function shell(material,sections) {
 function tank(ctx,body) {
   // x, crown, shoulder, widest point, knee pocket, pinch weld, tunnel
   const tank=shell(body,[
-    [557,[785,0],[784,16],[778,28],[767,27],[762,24],[761,20],[761,0]],
-    [589,[847,0],[842,48],[808,92],[769,101],[738,86],[729,79],[729,0]],
-    [658,[937,0],[924,80],[885,129],[830,132],[745,113],[714,109],[746,0]],
-    [737,[982,0],[974,99],[937,158],[890,166],[790,134],[745,130],[839,0]],
-    [817,[995,0],[988,112],[945,182],[894,192],[837,171],[786,156],[864,0]],
-    [883,[996,0],[986,119],[935,194],[878,201],[828,192],[798,172],[856,0]],
-    [933,[989,0],[973,120],[921,186],[871,190],[826,180],[805,153],[855,0]],
-    [982,[958,0],[940,104],[897,156],[862,163],[835,148],[817,120],[846,0]],
-    [1012,[920,0],[911,69],[885,108],[856,110],[843,100],[837,69],[844,0]],
-    [1025,[889,0],[887,38],[877,49],[866,51],[859,47],[856,42],[856,0]],
+    [500,[812,0],[811,30],[803,54],[790,62],[774,60],[764,48],[764,0]],
+    [532,[872,0],[865,54],[838,92],[796,108],[758,104],[738,92],[742,0]],
+    [582,[934,0],[923,74],[884,121],[826,137],[758,131],[722,116],[734,0]],
+    [652,[988,0],[975,90],[930,146],[864,164],[786,149],[718,130],[746,0]],
+    [725,[1012,0],[998,100],[952,165],[886,183],[808,162],[753,142],[806,0]],
+    [800,[1010,0],[997,112],[953,182],[888,198],[838,184],[797,162],[862,0]],
+    [868,[995,0],[984,118],[938,193],[880,203],[834,195],[808,175],[858,0]],
+    [933,[975,0],[961,118],[914,186],[868,191],[829,181],[806,154],[855,0]],
+    [982,[947,0],[931,103],[893,156],[860,163],[834,148],[816,120],[846,0]],
+    [1012,[914,0],[906,69],[882,108],[855,110],[843,100],[837,69],[844,0]],
+    [1025,[887,0],[885,38],[876,49],[866,51],[859,47],[856,42],[856,0]],
   ]);
   // Level the bolted pump land around the 74 mm flange under the tank.
   const pan=tank.geometry.attributes.position;
@@ -239,72 +257,88 @@ function tank(ctx,body) {
   tank.geometry.computeVertexNormals();
   const parts=[tank,rod(M.blackSteel,9,[[614,727,-112],[614,727,112]])];
   for(const s of [-1,1]) {
-    // Black tank skirt follows the frame spar and wraps the rear hinge.
-    parts.push(surface(satin,s,[
-      [[501,728,143],[526,748,130],[560,784,105],[597,831,68],[650,774,96],[747,789,118],[835,832,155]],
-      [[501,698,157],[525,710,157],[561,720,153],[599,737,103],[658,723,112],[745,755,132],[835,805,160]],
-      [[504,688,165],[524,700,166],[560,697,157],[600,679,136],[658,696,135],[746,730,139],[835,774,145]]
-    ],20));
-    const z=s*201;
-    parts.push(rod(M.rubber,24,[[884,886,s*190],[884,886,z]]),
-      rod(silver,22,[[884,886,z],[884,886,z+s*2]]),
-      rod(dark,19,[[884,886,z+s*2],[884,886,z+s*3]]));
-    // Three interlocking tuning forks on the tank medallion.
+    // Black clip over the lower seam, ahead of the seat.
+    parts.push(block(satin,[618,722,s*119],42,17,8,2));
+    // Tuning-fork medallion laid onto the curved flank.
+    const spot=mm([899,908,s*350]), ray=new Raycaster(spot,V(0,0,-s));
+    const hit=ray.intersectObject(tank)[0];
+    const badge=[new Mesh(new TorusGeometry(.0205,.0016,6,40),silver)];
     for(let i=0;i<3;i++) {
       const a=i*Math.PI*2/3;
-      const symbol=([x,y])=>[884+x*Math.cos(a)-y*Math.sin(a),886+x*Math.sin(a)+y*Math.cos(a),z+s*4];
-      parts.push(rod(silver,1.35,[[0,-16],[0,2]].map(symbol)),
-        rod(silver,1.15,[[-4,15],[-4,5],[0,2],[4,5],[4,15]].map(symbol)));
+      const symbol=([x,y])=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a),0];
+      badge.push(rod(silver,1.5,[[0,-18],[0,2]].map(symbol)),
+        rod(silver,1.3,[[-5,16],[-4,6],[0,2],[4,6],[5,16]].map(symbol)));
     }
+    const medal=batch(...badge);
+    const normal=hit.face.normal.clone().multiplyScalar(Math.sign(hit.face.normal.z)*s);
+    medal.quaternion.setFromUnitVectors(V(0,0,1),normal);
+    medal.position.copy(hit.point).addScaledVector(normal,.0012);
+    parts.push(medal);
   }
   ctx.part('fuel_tank','19.4 L tank','fuel',batch(...parts),[0,.62,0],
     'Pressed knee scallops and a raised underside over the air cleaner. Includes 3.6 L reserve.','Painted steel',4.2);
-  const cap=[rod(M.rubber,58,[[852,986],[852,998]]),rod(M.aluminum,55,[[852,998],[852,1001]]),
+  const cap=[rod(M.rubber,58,[[852,984],[852,998]]),rod(M.aluminum,55,[[852,998],[852,1001]]),
     rod(M.anodizedBlack,40,[[852,1001],[852,1003]]),rod(M.steel,37,[[852,1003],[852,1005]]),
     block(M.aluminum,[849,1007],45,5,26),block(dark,[843,1010],4,1.5,15,.4)];
   for(let i=0;i<7;i++){
     const a=i*Math.PI*2/7,x=852+47*Math.cos(a),z=47*Math.sin(a);
     cap.push(rod(M.blackSteel,3.8,[[x,1001,z],[x,1002,z]]));
   }
-  ctx.part('fuel_cap','Locking filler cap','fuel',batch(...cap),[0,.81,.1],
+  // The cap lies flush with the crown, which falls towards the headstock.
+  const filler=batch(...cap), pivot=mm([852,992]), lean=-.19;
+  filler.rotation.z=lean;
+  filler.position.copy(pivot).sub(pivot.clone().applyAxisAngle(V(0,0,1),lean)).add(V(0,.0065));
+  ctx.part('fuel_cap','Locking filler cap','fuel',batch(filler),[0,.81,.1],
     'Flush cap and keyed latch in the upper tank recess.','Aluminium',.32);
 }
 function saddle(ctx,body,trim) {
-  const stations=[[-176,966,952,42],[-151,979,952,98],[-87,975,944,138],
-    [31,951,897,155],[125,929,856,159],[196,917,819,160],[238,894,799,159],
-    [289,828,789,153],[336,810,778,146],[444,795,759,130],[501,800,746,120],[523,806,726,114],
-    [540,826,713,107],[551,844,772,89],[566,843,829,62]];
+  // Silhouette from the wheelbase-scaled side photo, lowered to the 795 mm datum.
+  const stations=[[-172,968,950,42],[-146,982,948,98],[-87,979,936,138],[0,970,906,154],[62,958,872,160],
+    [112,939,838,162],[146,914,820,161],[182,878,806,159],[222,848,790,157],[275,822,770,152],
+    [335,804,744,146],[390,796,722,141],[444,795,703,136],[492,803,712,130],[526,798,736,116],[553,757,744,88]];
   const cushion=shell(M.seatVinyl,stations.map(([x,h,b,w])=>[x,[h,0],[h-3,.6*w],[h-(h-b)*.19,w*.91],
     [(h+b)/2,w],[b+6,w*.95],[b,w*.83],[b,0]]));
-  const seams=[], rails=[block(body,[-199,962],40,21,187,10)];
+  const seams=[], rails=[shell(body,[
+    [-262,[998,0],[996,46],[987,63],[966,65],[950,60],[948,40],[948,0]],
+    [-218,[1003,0],[1000,62],[988,86],[966,91],[949,82],[946,50],[946,0]],
+    [-165,[993,0],[989,88],[976,116],[960,120],[946,110],[943,60],[943,0]],
+    [-112,[966,0],[964,104],[960,130],[951,134],[942,125],[940,70],[940,0]]])];
   for(const s of [-1,1]) {
     const side=s<0?'left':'right';
     // Pads transfer the rider and pillion load into the subframe rails.
     for(const [x,y,z] of [[37,893,120],[289,776,124],[445,747,118]]) {
       seams.push(block(M.rubber,[x,y,s*z],34,x===445?27:16,30,4));
     }
-    seams.push(rod(satin,1.7,stations.map(([x,h,b,w])=>[x,h-(h-b)*.19,s*w*.91])));
-    rails.push(P.rectTube([[-193,963,65*s],[-163,969,146*s],[-51,963,172*s],[52,931,188*s],[132,862,181*s],[141,825,151*s]].map(mm),
-      .027,.025,{material:body,bendRadius:.044,cornerRadius:.009}),
-      rod(body,13,[[-163,964,s*142],[-121,944,s*135],[-102,938,s*132]]));
-    const top=[[-176,954,119],[-75,951,152],[71,892,166],[200,827,163],[367,783,148],[509,750,133]];
-    const bottom=[[-172,924,123],[-46,856,150],[78,841,157],[215,798,159],[385,719,155],[506,706,152]];
-    const panel=surface(trim,s,[bottom,[[-181,942,124],[-60,893,162],[72,864,173],[202,815,169],[372,743,159],[510,713,151]],top],22);
-    ctx.part('side_panel_'+side,'Tail side cover ('+side+')','bodywork',batch(panel,
-      surface(satin,s,[bottom,bottom.map(([x,y,z])=>[x,y+8,z-5])],22),
-      rod(body,2.4,[[-164,943,126*s],[-64,898,162*s],[77,862,174*s],[203,815,169*s]])),
+    rails.push(P.rectTube([[-214,984,78*s],[-186,985,128*s],[-108,979,164*s],[-38,966,177*s],[30,926,185*s],[92,864,182*s],[112,832,162*s]].map(mm),
+      .031,.022,{material:body,bendRadius:.044,cornerRadius:.009}),
+      rod(body,12,[[-166,980,s*138],[-150,966,s*122],[-140,958,s*104]]));
+    // Long wedge from the frame to the silencer, then the black cover that
+    // cuts diagonally across the silencer shield.
+    const top=[[-70,880,158],[0,867,166],[100,836,170],[200,796,168],[300,750,160],[400,711,150],[458,696,143]];
+    const mid=[[-66,873,161],[0,834,171],[100,788,177],[200,754,174],[300,722,165],[400,700,153],[457,692,145]];
+    const bottom=[[-60,862,153],[-8,790,157],[72,730,159],[190,704,157],[300,693,152],[400,690,147],[456,688,142]];
+    ctx.part('side_panel_'+side,'Tail side cover ('+side+')','bodywork',batch(surface(trim,s,[bottom,mid,top],22),
+      surface(satin,s,[bottom,bottom.map(([x,y,z])=>[x,y+6,z-14])],22),
+      rod(body,2.6,top.map(([x,y,z])=>[x,y,z*s])),
+      surface(satin,s,[
+        [[-258,944,58],[-190,940,104],[-128,921,125],[-92,884,131],[-66,842,132],[-46,808,126]],
+        [[-256,950,72],[-180,946,122],[-104,926,146],[-60,890,154],[-30,846,155],[-4,795,152]],
+        [[-250,955,70],[-170,955,124],[-90,944,150],[-10,914,160],[40,882,164],[74,846,162]]])),
       [-.17,.23,.4*s],'Side trim between seat rails and underseat exhaust.','ABS',.32);
   }
   ctx.part('seat','Dual seat','bodywork',batch(cushion,...seams),[-.17,.56,0],
     'Stepped single-piece seat with a narrow waist at the 795 mm rider datum.','Foam and vinyl',2.4);
   ctx.part('grab_rail','Passenger handgrip','bodywork',batch(...rails),[-.43,.44,0],
-    'Colour-matched arched handgrip around the pillion.','Painted alloy',1.05);
+    'Colour-matched handgrips and tail bridge around the pillion.','Painted alloy',1.05);
 }
 function tail(ctx) {
-  const lamp=shell(red,[[-251,996,955,54],[-244,1001,949,62],[-207,994,945,70],[-172,981,949,60]].map(
-    ([x,t,b,w])=>[x,[t,0],[t-4,w*.9],[t-20,w],[b+16,w*.55],[b,15],[b,0]]));
-  const parts=[lamp,block(satin,[-208,964],73,32,140,12)];
-  for(let i=0;i<4;i++)parts.push(rod(red,1.7,[[-252,969+6*i,-25-i*7],[-252,969+6*i,25+i*7]]));
+  // V-shaped lens that drops between the two silencer outlets.
+  const lens=P.plate(P.filletPolygon([[-55,987],[55,987],[56,957],[37,944],[14,919],[-14,919],[-37,944],[-56,957]]
+    .map(([z,y])=>[z/1000,y/1000]),.006),.040,{material:red,bevel:.005,bevelSegments:2});
+  lens.rotation.y=-Math.PI/2;
+  lens.position.x=-.246;
+  const parts=[lens,block(satin,[-214,958],30,24,90,6)];
+  for(let i=0;i<5;i++)parts.push(rod(red,1.6,[[-267,938+10*i,-(20+Math.min(30,i*11))],[-267,938+10*i,20+Math.min(30,i*11)]]));
   ctx.part('tail_light','Rear combination lamp','electrical',batch(...parts),[-.58,.22,0],
     'Ribbed stop and tail lens above the twin silencers.','Acrylic',.27);
   ctx.tailLight=V(-.252,.976);
@@ -319,25 +353,25 @@ function tail(ctx) {
       [[-296,751,0],[-294,748,51],[-234,739,82]],
       [[-326,666,0],[-321,666,57],[-266,662,69]],
       [[-350,588,0],[-338,589,38],[-306,607,51]]
-    ]),rod(satin,10,[[-146,765,s*104],[-145,785,s*133],[-133,834,s*141],[-109,908,s*132]]));
+    ]),rod(satin,9,[[-150,767,s*84],[-128,786,s*120],[-92,806,s*132],[-62,838,s*138]]));
   }
-  const plate=block(plastic(0xffc72a),[-329,667],5,130,205);
+  // Bare plate carrier as in the 2005 press photos.
+  const plate=block(satin,[-329,667],5,130,168);
   plate.rotation.z=-.31;
   mud.push(plate);
-  for(const z of [-78,78])mud.push(rod(M.blackSteel,4,[[-320,710,z],[-313,710,z]]));
   ctx.part('rear_fender','Rear mudguard and plate carrier','bodywork',batch(...mud),[-.54,-.22,0],
-    'Short European carrier with UK plate blank, reflector and registration light.','Polypropylene',.82);
+    'Short European plate carrier with reflector and registration light.','Polypropylene',.82);
 }
 
 function guards({b,L,part,armAngle},trim) {
   function arch(front) {
     const center=front?L.frontAxle:L.rearAxle;
     const path=samples(8,u=>{
-      const a=front?-.93+1.55*u:-.18+1.65*u;
+      const a=front?-1.00+1.50*u:-.27+1.74*u;
       const r=front?.288+.011*(2*u-1)**6:.299+.012*(2*u-1)**6;
       return V(center.x+r*Math.sin(a),center.y+r*Math.cos(a));
     });
-    const guard=P.shell(path,{material:front?trim:satin,center,width:front?[.113,.151,.149,.143,.115]:[.16,.205,.211,.21],
+    const guard=P.shell(path,{material:front?trim:satin,center,width:front?[.113,.151,.149,.146,.138,.115]:[.16,.205,.211,.21],
       lip:.008,crown:front?.032:.041,thickness:.003,samples:24,across:12});
     if(!front) {
       // The forward left lip turns inward above the top chain run.

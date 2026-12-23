@@ -7,6 +7,7 @@
 //        [--scenarios loop,corner-R-60,offtrack,glance-30,...|all] [--seeds 1,2,3] [--assist arcade]
 //        [--trailAssist 1|0] [--json out.json] [--quiet 1] [--loopCap 300] [--trace prefix]
 //        [--set key=val,...  (overrides of the ASSISTS preset, e.g. taCap=0.8,unpin=0)]
+//        [--course loop|mx|climb] [--cruise km/h]
 //   profiles: novice, intermediate, pad (ride-human.mjs) and pt (tools/playtest.mjs PT.decide, loop/lost)
 //   extra scenarios: wedge (throttle held into 0.15–0.75 m gaps between hard props: pins), lost (dropped
 //   6–28 m off the trail between the creek and checkpoint 8: back-on / 120 m recovery times)
@@ -24,6 +25,7 @@ import { EngineSim } from '../src/sim/engine-sim.js';
 import { BikePhysics, ASSISTS } from '../src/sim/physics.js';
 import { RideInput } from '../src/sim/input.js';
 import { TrailAssist } from '../src/sim/trail-assist.js';
+import { assistShift } from '../src/sim/autoshift.js';
 import { buildPlaceholder } from '../src/bikes/_placeholder.js';
 import { specsFor } from '../src/data/specs.js';
 
@@ -72,14 +74,17 @@ const SCENARIOS = {
   // 6–28 m off the trail anywhere in s 1180–1640 (a third of the drops in the creek bed), random
   // heading, 0–8 m/s; measures back-on time and the time to make 120 m of progress past the drop
   lost: { dur: 60, cruise: 45 * KMH, setup: { kind: 'lost' }, script: 'lost' },
-  loop: { dur: +opt.loopCap, cruise: 55 * KMH, setup: { kind: 'start-line' }, script: 'loop' },
+  loop: { dur: +opt.loopCap, cruise: +(opt.cruise || 55) * KMH, setup: { kind: 'start-line' }, script: 'loop' },
 };
 const SCEN = opt.scenarios === 'all' ? Object.keys(SCENARIOS) : opt.scenarios.split(',');
 
 // ── world ──
 const world = new World({ seed: 7 });
 world.build(null);
-const RT = world.getTrack();
+// --course mx: the same players on the motocross lap of the jump park instead of the valley loop
+const MXC = opt.course === 'mx' ? world.getTrack().mx : null;
+const HC = opt.course === 'climb' ? world.getTrack() : null; // --course climb: the hill-climb side path
+const RT = HC ? { trail: HC.hill, hw: new Float32Array(HC.hill.N).fill(HC.hillHW), start: HC.hillClimb.start, features: [] } : MXC ? { trail: MXC.path, hw: MXC.hw, start: MXC.start, features: [] } : world.getTrack();
 const t = RT.trail;
 
 // virtual pad for the pad profile
@@ -435,7 +440,7 @@ function run(B, prof, name, sd) {
       const d = i < PTm.wait ? { keys: {}, taps: [] } : ptDecide(B, input, PTm.D, PTm.block * DT);
       pl.held.clear();
       for (const [k, on] of Object.entries(d.keys)) if (on) pl.held.add(k);
-      for (const k of d.taps) { if (k === 'KeyE') { autoFirst = false; if (p.gear === 0) p.setGear(1); else p.shiftUp(); } else if (k === 'KeyQ' && p.gear > 1) p.shiftDown(); }
+      for (const k of d.taps) { if (k === 'KeyE') { autoFirst = false; B.as = { hold: 3 }; if (p.gear === 0) p.setGear(1); else p.shiftUp(); } else if (k === 'KeyQ' && p.gear > 1) p.shiftDown(); }
       if (p.speed < 0.6 && pl.held.has('KeyW')) PTm.slowT += PTm.block * DT; else PTm.slowT = 0;
       if (PTm.slowT > 8) { PTm.slowT = 0; pl.rPress = (pl.rPress || 0) + 1; const g = t.nearestGlobal(p.pos.x, p.pos.z); const P = t.sample(g.s); place(B, { x: P.x, z: P.z, heading: P.heading, speed: 0 }); }
     }
@@ -498,7 +503,7 @@ function run(B, prof, name, sd) {
     // gear taps → shifts (ride.js _onEvent)
     for (const k of PTm ? [] : ['KeyE', 'KeyQ']) {
       const was = B._prevKeys?.has(k), is = pl.held.has(k);
-      if (is && !was) { if (k === 'KeyE') { autoFirst = false; if (p.gear === 0) p.setGear(1); else p.shiftUp(); } else if (p.gear > 1) p.shiftDown(); }
+      if (is && !was) { if (k === 'KeyE') { autoFirst = false; B.as = { hold: 3 }; if (p.gear === 0) p.setGear(1); else p.shiftUp(); } else if (p.gear > 1) p.shiftDown(); }
     }
     B._prevKeys = new Set(pl.held);
     input.down.clear();
@@ -508,6 +513,7 @@ function run(B, prof, name, sd) {
     pi.throttle = ins.throttle; pi.frontBrake = ins.frontBrake; pi.rearBrake = ins.rearBrake; pi.lean = ins.steer ?? ins.lean; pi.pitch = ins.pitch; pi.clutch = ins.clutch; pi.curvature = null;
     if (autoFirst) { if (p.gear !== 0 || p.speed > 2) autoFirst = false; else if (pi.throttle > 0.15 && eng.running && p.autoClutch) { p.setGear(1); autoFirst = false; } }
     if (!eng.running && !eng.starting && !p.crashed) eng.start();
+    if (!p.tr.auto2 && opt.assist !== 'sim') assistShift(B.as ||= {}, p, eng, DT); // the game's default gearbox setting
     B.assist.update(DT, p, PROFILE[prof].pad ? 'pad' : 'kb');
     p.step(DT);
     p.takeEvents?.();

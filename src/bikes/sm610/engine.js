@@ -32,7 +32,7 @@ const OUTPUT = [-0.175, 0.035];
 const PRIM_MODULE = 2 * Math.hypot(...MAIN) / (PRIMARY[0] + PRIMARY[1]);
 const TRANSMISSION_DISTANCE = Math.hypot(MAIN[0] - OUTPUT[0], MAIN[1] - OUTPUT[1]);
 const CASE = withFinish(new THREE.MeshStandardMaterial({ color: 0xaaaeb0, metalness: 0.77, roughness: 0.56 }), 'cast');
-const COVER = withFinish(new THREE.MeshStandardMaterial({ color: 0x45464a, metalness: 0.57, roughness: 0.5 }), 'castDark');
+const COVER = withFinish(new THREE.MeshStandardMaterial({ color: 0x474748, metalness: 0.45, roughness: 0.5 }), 'castDark');
 const Z = new THREE.Vector3(0, 0, 1);
 const Y = new THREE.Vector3(0, 1, 0);
 const vector = (coords) => new THREE.Vector3(...coords);
@@ -148,11 +148,16 @@ export function buildEngine({ b, add, S }) {
   part('stator_cover', 'Left generator cover', statorCover, [0, 0.015, -0.53], 'Charcoal alloy casting with inspection cap', 'engine', engine, 0.2);
 
   const clutchCover = P.caseCover({
-    outline: P.roundedHull([[...MAIN, 0.104], [0.003, -0.014, 0.068], [0.058, -0.050, 0.045], [0.066, 0.024, 0.039]]),
+    outline: P.roundedHull([[...MAIN, 0.108], [0.003, -0.014, 0.068], [0.058, -0.050, 0.045], [0.066, 0.024, 0.039]]),
     depth: 0.103, dome: 0.020, material: COVER, boltCount: 11,
   });
   at(clutchCover, [0, 0, 0.064]);
-  clutchCover.add(ring([...MAIN,.102],[...MAIN,.106],.081,.077,COVER,40));
+  // Separate round clutch cover on the case, with its bolts and the cast maker's mark (img-005).
+  const round = P.caseCover({ outline: P.circlePoints(.083, 48, ...MAIN), depth: .012, dome: .005, flange: .010, flangeT: .005, boltCount: 8, material: COVER });
+  clutchCover.add(at(round, [0, 0, .0975]));
+  for (const [x, y, w, h] of [[-.0085, 0, .006, .030], [.0085, 0, .006, .030], [0, 0, .013, .006]]) {
+    clutchCover.add(at(P.roundedBox(w, h, .006, .001, { material: COVER }), [MAIN[0] + x, MAIN[1] + y, .110]));
+  }
   const filter = P.caseCover({ outline: P.circlePoints(0.025, 32, 0.051, -0.039), depth: 0.014, flangeT: 0.004, flange: 0.004, dome: 0.005, boltCount: 3, material: COVER });
   clutchCover.add(at(filter, [0, 0, 0.094]));
   const oilPumpLobe = P.caseCover({
@@ -174,6 +179,14 @@ export function buildEngine({ b, add, S }) {
   clutchCover.add(at(balanceFlange, [0, 0, -0.011]));
   clutchCover.add(at(balanceLobe, [0, 0, -0.009]));
   part('clutch_cover', 'Right clutch and oil filter cover', clutchCover, [0, -0.005, 0.54], 'Charcoal alloy cover, three-screw filter cap', 'engine', engine, 0.2);
+  // Black cover over the output sprocket with the raised H (img-003, img-014). Outline is a photo estimate.
+  const guard = pack(roundPlate(P.filletPolygon([[.655,.392],[.648,.462],[.638,.494],[.600,.501],[.552,.482],[.530,.442],[.528,.372],[.545,.362],[.588,.364],[.606,.384]]
+    .map(([x, y]) => local([x, y, 0]).slice(0, 2)), .007, 3), .006, M.blackPlastic, { bevel: .0018 }));
+  for (const [x, y, w, h] of [[-.010, 0, .006, .032], [.010, 0, .006, .032], [0, 0, .016, .006]]) {
+    guard.add(at(P.roundedBox(w, h, .003, .001, { material: M.blackPlastic }), [.556 - CRANK[0] + x, .428 - CRANK[1] + y, -.0042]));
+  }
+  for (const [x, y] of [[.636, .474], [.612, .398]]) guard.add(ring(local([x, y, -.003]), local([x, y, -.0065]), .0055, 0, M.zincBolt, 12));
+  part('sprocket_cover', 'Output sprocket cover', at(P.mergeByMaterial(guard), [0, 0, -.129]), [-.03, -.05, -.60], 'Moulded cover over the 15-tooth sprocket', 'drivetrain', engine, 0.2);
   const filler = ring([-0.136, 0.137, 0.116], [-0.143, 0.160, 0.121], 0.012, 0, M.blackPlastic, 12);
   part('oil_filler', 'Oil filler cap', filler, [-0.04, 0.12, 0.12], 'Ribbed service cap', 'cooling');
 

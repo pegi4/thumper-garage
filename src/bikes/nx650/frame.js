@@ -79,8 +79,9 @@ export function buildFrame(c) {
     mat: 'Steel tube (29 mm)', kg: 2.2,
   });
   // forged junction where the downtube splits
-  const jn = P.roundedBox(0.058, 0.06, 0.07, 0.018, { material: F, name: 'junction' });
-  jn.position.set(0.952, 0.33, 0); jn.rotation.z = 0.3;
+  // kept behind the front wall of the skid plate
+  const jn = P.roundedBox(0.052, 0.058, 0.07, 0.018, { material: F, name: 'junction' });
+  jn.position.set(0.944, 0.332, 0); jn.rotation.z = -0.14;
   const drain = P.bolt({ d: 0.012, len: 0.012, head: 'hex' }); drain.rotation.x = Math.PI / 2; drain.position.set(0.952, 0.3, 0.035);
   add('frame_downtube_junction', 'Downtube junction & oil outlet', 'frame', c.wrap('junction', jn, drain), {
     desc: 'Forged junction at the foot of the downtube where the cradle rails split; carries the oil-tank outlet strainer fitting and the drain bolt.',
@@ -90,12 +91,14 @@ export function buildFrame(c) {
   // ── rear downtubes: junction above the pivot → pivot plates → cradle ──
   const rd = new THREE.Group(); rd.name = 'rearDown';
   for (const s of [-1, 1]) {
-    rd.add(fr([[J.x + 0.01, J.y + 0.004, s * 0.022], [0.625, 0.79, s * 0.085], [0.59, 0.66, s * 0.1], [0.548, 0.47, s * 0.104], [0.545, 0.36, s * 0.1]], 0.0185, { bend: 0.08 }));
+    // broad flat pressed section in the photos (about 46 mm in side view, estimate), not a round tube; its outer face
+    // stays inside the header pipes that pass it
+    rd.add(P.rectTube([[J.x + 0.006, J.y + 0.004, s * 0.022], [0.624, 0.79, s * 0.078], [0.588, 0.66, s * 0.094], [0.546, 0.47, s * 0.095], [0.543, 0.36, s * 0.094]], 0.024, 0.046, { bendRadius: 0.08, cornerRadius: 0.009, material: F, up: [1, 0, 0] }));
     weld([J.x + 0.012, J.y, s * 0.024], [0.3, -0.3, s * 1], 0.0185);
   }
   add('frame_rear_downtubes', 'Rear downtubes', 'frame', rd, {
-    desc: 'Twin 37 mm tubes from the backbone junction down past the swingarm pivot to the cradle rails; the shock-tower cross-member and the pivot plates are welded between them.',
-    mat: 'Steel tube (37 mm)', kg: 1.8,
+    desc: 'Twin wide flat-sided tubes from the backbone junction down past the swingarm pivot to the cradle rails; the shock-tower cross-member and the pivot plates are welded between them.',
+    mat: 'Pressed steel section', kg: 1.8,
   });
 
   // ── swingarm pivot plates (pressed, welded around the rear downtubes) ──
@@ -119,13 +122,15 @@ export function buildFrame(c) {
 
   // ── seat rails & subframe stays ──
   const rails = new THREE.Group(); rails.name = 'seatRails';
-  for (const s of [-1, 1]) rails.add(fr([[J.x - 0.005, J.y - 0.01, s * 0.03], [0.52, 0.818, s * 0.085], [0.10, 0.826, s * 0.088], [-0.30, 0.852, s * 0.082]], 0.0128, { bend: 0.12 }));
-  rails.add(fr([[-0.30, 0.852, -0.082], [-0.345, 0.856, -0.04], [-0.345, 0.856, 0.04], [-0.30, 0.852, 0.082]], 0.0128, { bend: 0.035 }));
+  for (const s of [-1, 1]) rails.add(fr([[J.x - 0.005, J.y - 0.01, s * 0.03], [0.52, 0.818, s * 0.085], [0.10, 0.826, s * 0.088], [-0.02, 0.846, s * 0.086], [-0.12, 0.89, s * 0.074], [-0.27, 0.912, s * 0.05]], 0.0128, { bend: 0.12 }));
+  rails.add(fr([[-0.262, 0.911, -0.052], [-0.262, 0.911, 0.052]], 0.0115));
   add('frame_seat_rails', 'Seat rails (upper subframe)', 'frame', rails, {
     desc: 'Twin upper rear-frame rails supporting the seat, carrier, tail light and the silencer hangers, closed by a rear loop.',
     mat: 'Steel tube (25.4 mm)', kg: 1.7,
   });
   const stays = new THREE.Group(); stays.name = 'stays';
+  // blue lug under each stay that takes the front bolt of the pillion holder
+  for (const s of [-1, 1]) { const lug = P.plate(P.roundedHull([[0.386, 0.505, 0.013], [0.39, 0.574, 0.012]]), 0.006, { material: F, bevel: 0.001 }); lug.position.z = s * 0.101; stays.add(lug); }
   for (const s of [-1, 1]) stays.add(fr([[0.552, 0.52, s * 0.104], [0.42, 0.57, s * 0.1], [0.26, 0.62, s * 0.094], [0.02, 0.81, s * 0.087]], 0.0115, { bend: 0.09 }));
   add('frame_subframe_stays', 'Subframe lower stays', 'frame', stays, {
     desc: 'Lower stays from the pivot plates to the seat rails, triangulating the rear subframe that carries rider, pillion and luggage.',
@@ -184,8 +189,8 @@ export function buildFrame(c) {
   });
   const ebolts = new THREE.Group(); ebolts.name = 'engineBolts';
   for (const [x, y, len] of [[0.917, 0.395, 0.19], [0.922, 0.475, 0.19], [0.87, 0.825, 0.13], [cx - 0.19, cy + 0.08, 0.242], [cx - 0.16, cy - 0.12, 0.242]]) {
-    const bo = P.bolt({ d: 0.01, len, head: 'flange' }); bo.position.set(x, y, len / 2); ebolts.add(bo);
-    const nu = P.nut({ d: 0.01, type: 'flange' }); nu.rotation.x = Math.PI; nu.position.set(x, y, -len / 2); ebolts.add(nu);
+    const bo = P.bolt({ d: 0.01, len, head: 'flange', material: M.darkSteel }); bo.position.set(x, y, len / 2); ebolts.add(bo);
+    const nu = P.nut({ d: 0.01, type: 'flange', material: M.darkSteel }); nu.rotation.x = Math.PI; nu.position.set(x, y, -len / 2); ebolts.add(nu);
   }
   add('engine_mount_bolts', 'Engine mounting bolts', 'hardware', ebolts, {
     ex: [0, 0, 0.32], d: 0.15,
@@ -196,9 +201,10 @@ export function buildFrame(c) {
   // (and on the right the brake-pedal pivot and rear master cylinder) — silver in the photos ──
   const fb = new THREE.Group(); fb.name = 'stepHolders';
   const pg = K.footpeg;
-  const shOut = [[0.0, 0.0, 0.02], [0.07, 0.075, 0.018], [0.085, -0.06, 0.016], [-0.015, -0.03, 0.015]];
+  // outline kept clear of the black pivot cap at (0.51, 0.408), which stands free on the blue plate in the photos
+  const shOut = [[0.0, 0.0, 0.02], [-0.02, 0.032, 0.014], [0.045, -0.052, 0.014], [-0.012, -0.024, 0.014]];
   for (const s of [-1, 1]) {
-    const br = P.plate(P.roundedHull(shOut), 0.012, { material: M.castAlu, bevel: 0.003, holes: [{ x: 0.07, y: 0.075, r: 0.005 }, { x: 0.085, y: -0.06, r: 0.005 }, { x: 0.035, y: 0.0, r: 0.014 }] });
+    const br = P.plate(P.roundedHull(shOut), 0.012, { material: M.castAlu, bevel: 0.003, holes: [{ x: -0.02, y: 0.032, r: 0.005 }, { x: 0.045, y: -0.052, r: 0.005 }] });
     br.position.set(pg.x, pg.y, s * 0.127);
     fb.add(br);
     // peg clevis
@@ -231,15 +237,17 @@ export function buildFrame(c) {
   // (arm outer face ≈ 0.132 m here) so the arm can swing up behind it over the full travel.
   const ppm = new THREE.Group(); ppm.name = 'pillionMounts';
   const v2 = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
-  const ppOut = P.filletPolygon(v2([[0.448, 0.371], [0.455, 0.44], [0.44, 0.47], [0.3, 0.54], [0.287, 0.61], [0.263, 0.614], [0.245, 0.53], [0.232, 0.455], [0.211, 0.428], [0.212, 0.399], [0.245, 0.384]]), [0.008, 0.012, 0.02, 0.025, 0.008, 0.008, 0.02, 0.03, 0.012, 0.012, 0.02], 4);
-  const ppWin = P.filletPolygon(v2([[0.28, 0.42], [0.405, 0.408], [0.414, 0.428], [0.3, 0.505], [0.283, 0.5]]), 0.009, 3);
+  // Outline off the 1991 M and the white / teal studio photos (estimate): two arms meeting at a bolt boss at
+  // (0.385, 0.505), a drilled foot at the front and the peg boss at the rear.
+  const ppOut = P.filletPolygon(v2([[0.462, 0.374], [0.468, 0.442], [0.402, 0.522], [0.366, 0.52], [0.232, 0.424], [0.208, 0.41], [0.206, 0.386], [0.24, 0.374], [0.4, 0.392]]), [0.01, 0.014, 0.014, 0.014, 0.02, 0.01, 0.01, 0.02, 0.03], 4);
+  const ppWin = P.filletPolygon(v2([[0.268, 0.41], [0.41, 0.424], [0.43, 0.436], [0.388, 0.486]]), 0.007, 3);
   for (const s of [-1, 1]) {
-    const pl = P.plate(ppOut, 0.01, { material: M.castAlu, bevel: 0.0025, holes: [ppWin.map((q) => [q.x, q.y]), { x: 0.432, y: 0.39, r: 0.006 }, { x: 0.437, y: 0.452, r: 0.0055 }, { x: 0.275, y: 0.602, r: 0.0055 }] });
+    const pl = P.plate(ppOut, 0.01, { material: M.castAlu, bevel: 0.0025, holes: [ppWin.map((q) => [q.x, q.y]), { x: 0.422, y: 0.404, r: 0.005 }, { x: 0.444, y: 0.408, r: 0.005 }, { x: 0.448, y: 0.39, r: 0.005 }, { x: 0.386, y: 0.505, r: 0.0055 }] });
     pl.position.z = s * 0.142;
     ppm.add(pl);
     // pillion-peg clevis boss and the spacer bolting the upper arm to the subframe stay
-    const boss = cyl(0.014, 0.022, { axis: 'z', material: M.castAlu, name: 'pegBoss' }); boss.position.set(0.226, 0.413, s * 0.147); ppm.add(boss);
-    const sp = cyl(0.0085, 0.042, { axis: 'z', material: M.blackSteel, name: 'spacer' }); sp.position.set(0.275, 0.602, s * 0.118); ppm.add(sp);
+    const boss = cyl(0.014, 0.022, { axis: 'z', material: M.castAlu, name: 'pegBoss' }); boss.position.set(0.226, 0.4, s * 0.147); ppm.add(boss);
+    const sp = cyl(0.0085, 0.042, { axis: 'z', material: M.blackSteel, name: 'spacer' }); sp.position.set(0.386, 0.505, s * 0.12); ppm.add(sp);
   }
   add('frame_pillion_peg_mounts', 'Pillion step holders', 'frame', ppm, {
     ex: [-0.05, -0.08, 0], d: 0.05,

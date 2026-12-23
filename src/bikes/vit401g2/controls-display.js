@@ -178,7 +178,10 @@ export function buildDisplay({b,L,S,part,steered}) {
   face.name='tft_face';
   face.castShadow=face.receiveShadow=false;
   const meter=at(P.roundedBox(faceW+.007,faceH+.007,.024,.004,{segments:2,material:M.blackPlastic}),...L.display.toArray());
-  face.position.z=.0122;
+  face.position.z=.0127;
+  // Deep housing with a chamfered back, as seen beside the headlamp.
+  const back=(w,h,y,z)=>P.roundedHull([[-w,y-h,.006],[w,y-h,.006],[w,y+h,.006],[-w,y+h,.006]],null,2).map(p=>V(p.x??p[0],p.y??p[1],z));
+  meter.add(P.loft([back(.036,.014,.004,-.034),back(.050,.024,.003,-.026),back(.056,.030,0,-.011)],{material:M.blackPlastic}));
   meter.add(face,at(P.roundedBox(.043,.021,.013,.003,{material:M.rubber,segments:1}),0,-.013,-.016));
   const normal=V(-.61,.792).normalize();
   meter.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(V(0,0,1),V(normal.y,-normal.x),normal));

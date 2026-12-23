@@ -189,7 +189,7 @@ export function buildFrame(ctx) {
   part('subframe_crossmembers', 'Subframe cross-members & battery holder', 'frame', subX, { ex: [-0.25, 0.85, 0], d: dly, desc: 'Cross tubes tying the seat rails together (battery box and fender mounts).', mat: 'Steel', kg: 0.3 });
   // tool holder (tube, rear right — fiche 19/20)
   const th = lathe([[0, 0], [0.019, 0], [0.019, 0.17], [0.017, 0.175], [0, 0.175]], { segments: 18, material: mat.blackPlastic, name: 'toolTube' });
-  th.position.set(0.05, L(0.05, 0.835), 0.1); th.rotation.z = Math.PI / 2 + 0.08;
+  th.position.set(0.09, L(0.05, 0.82), 0.045); th.rotation.z = Math.PI / 2 + 0.08;
   part('tool_holder', 'Tool holder (tube) & tool kit', 'frame', th, { ex: [-0.3, 0.6, 0.45], d: dly, desc: 'Capped tube on the right seat rail carrying the tool kit (box spanner 16, etc.).', mat: 'PP tube', kg: 0.4 });
 
   // mounting bolts (one merged mesh)

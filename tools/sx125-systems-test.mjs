@@ -127,9 +127,9 @@ const containsNear = (box, pt, tol = .035) => box.distanceToPoint(pt) <= tol;
 assert.ok(containsNear(boxOf('throttle_body'), L.intakePort, .06), 'throttle body near intake port');
 assert.ok(containsNear(boxOf('intake_fitting'), L.intakePort, .015), 'intake fitting reaches intake port');
 assert.ok(containsNear(boxOf('coolant_temp_sensor'), new THREE.Vector3(.796, .602, .055), .05), 'temp sensor on thermostat');
-assert.ok(containsNear(boxOf('muffler_protection'), new THREE.Vector3(.62, .24, .116), .06), 'upper catalyst cover at collector');
-assert.ok(containsNear(boxOf('silencer_protection'), new THREE.Vector3(.62, .24, .116), .06), 'lower catalyst cover at collector');
-assert.ok(containsNear(boxOf('lambda_sensor'), new THREE.Vector3(.72, .248, .112), .09), 'lambda sensor on front pipe');
+assert.ok(containsNear(boxOf('muffler_protection'), new THREE.Vector3(.74, .554, .138), .06), 'outer catalyst cover at collector');
+assert.ok(containsNear(boxOf('silencer_protection'), new THREE.Vector3(.74, .554, .138), .06), 'inner catalyst cover at collector');
+assert.ok(containsNear(boxOf('lambda_sensor'), new THREE.Vector3(.887, .569, .057), .09), 'lambda sensor on front pipe');
 const radBox = boxOf('radiator');
 assert.ok(radBox.min.x > .85 && radBox.max.x < 1.05 && radBox.max.y < 1.02, 'radiator behind steering head');
 const airBox = boxOf('airbox');
@@ -161,7 +161,7 @@ const tee = hoses[3].at(-1);
 assert.ok(hoses[1].some((point, i, path) => i > 0 &&
   new THREE.Line3(path[i - 1], point).closestPointToPoint(tee, true, new THREE.Vector3()).distanceTo(tee) < .001),
   'reservoir return joins the pump suction hose');
-assert.ok(hoses[3][0].distanceTo(new THREE.Vector3(.520, .603, -.135)) < .001, 'return leaves reservoir base');
+assert.ok(hoses[3][0].distanceTo(new THREE.Vector3(.505, .603, -.085)) < .001, 'return leaves reservoir base');
 const fuelPath = b.partById.get('fuel_hose').object.userData.paths[0];
 assert.ok(fuelPath[0].distanceTo(new THREE.Vector3(.643, .778, .048)) < .01, 'fuel hose at pump outlet');
 assert.ok(fuelPath.at(-1).distanceTo(new THREE.Vector3(.634, .634, .016)) < .01, 'fuel hose at injector');

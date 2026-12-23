@@ -6,10 +6,11 @@
 // Settings (assists Easy/Normal/Sim, gearbox, camera, HUD, units, volume…) · Garage.
 // Also a tiny WebAudio UI synth (countdown beeps, checkpoint chime, best-lap
 // fanfare) that is independent of src/audio.
-import { GAME_MODES, MODE_ORDER, fmtTime } from './game.js';
+import { GAME_MODES, MODE_ORDER, fmtTime, isLapMode } from './game.js';
 import { BIKES } from '../bikes/registry.js';
 import { isTextTarget } from './input.js';
 import { bikeIndexForEvent, bikeShortcutLabel } from '../ui/bike-keys.js';
+import { t as say, tc, tn, count, lang } from '../ui/i18n.js';
 
 const CSS = `
 .thg-menu{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:auto;z-index:15;
@@ -50,7 +51,9 @@ const CSS = `
 .thg-menu .mi.set{padding:5px 12px 5px 14px}
 .thg-menu .mi.small .nm{font-size:13.5px;font-weight:600}
 .thg-menu .row2{display:flex;gap:7px;margin-top:9px}
-.thg-menu .row2 .mi{justify-content:center}
+.thg-menu .row2 .mi{justify-content:center;flex:1 1 0;min-width:0}
+@media (min-width:481px){.thg-menu.entry .row2 .mi{flex:1 1 auto;width:auto;gap:6px;padding:8px 6px}}
+@media (max-width:480px){.thg-menu .row2 .mi{flex-direction:column;gap:4px;padding:7px 4px;text-align:center}.thg-menu .row2 .mi .tx{flex:none}}
 .thg-menu .foot{margin-top:12px;font-size:11px;color:#77828d;display:flex;gap:14px;flex-wrap:wrap}
 .thg-menu kbd{display:inline-block;padding:0 5px;border-radius:4px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);font:600 10px/1.6 ui-monospace,Menlo,monospace;color:#dfe5ea}
 .thg-menu .medal{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-left:5px;box-shadow:inset 0 -2px 3px rgba(0,0,0,.35)}
@@ -61,7 +64,7 @@ const CSS = `
 .thg-menu .opts{display:flex;gap:4px}
 .thg-menu .opt{padding:4px 9px;border-radius:7px;font-size:12px;background:rgba(255,255,255,.06);color:#aab4be;border:1px solid transparent;cursor:pointer}
 .thg-menu .opt.on{background:#ff8a3d;color:#14110e;font-weight:700}
-.thg-menu .res-medal{width:84px;height:84px;border-radius:50%;margin:6px auto 6px;display:grid;place-items:center;font-size:30px;font-weight:900;color:rgba(0,0,0,.55);
+.thg-menu .res-medal{width:84px;height:84px;border-radius:50%;margin:6px auto 6px;display:grid;place-items:center;text-align:center;line-height:1.15;font-size:30px;font-weight:900;color:rgba(0,0,0,.55);
   box-shadow:0 8px 30px rgba(0,0,0,.5),inset 0 -6px 12px rgba(0,0,0,.3);animation:thgMedal .7s cubic-bezier(.2,1.6,.4,1) both}
 .thg-menu .res-medal.gold{background:radial-gradient(circle at 35% 30%,#fff6b0,#e2b114 55%,#9a6f00)}
 .thg-menu .res-medal.silver{background:radial-gradient(circle at 35% 30%,#fff,#b9c2cc 55%,#6c7680)}
@@ -75,6 +78,15 @@ const CSS = `
 .thg-menu .res-tab td{padding:4px 6px;border-top:1px solid rgba(255,255,255,.06)}
 .thg-menu .res-tab td:last-child{text-align:right;color:#fff}
 .thg-menu .res-tab td.g{color:#ffd23d}.thg-menu .res-tab td.s{color:#d4dbe2}.thg-menu .res-tab td.b{color:#e0975a}
+.thg-menu .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px 18px;margin-top:12px}
+.thg-menu .goal{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.35}
+.thg-menu .goal i{flex:none;width:18px;height:18px;margin-top:1px;border-radius:5px;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800}
+.thg-menu .goal.done i{background:#ff8a3d;border-color:#ff8a3d;color:#14110e}
+.thg-menu .goal b{display:block;font-size:13.5px}
+.thg-menu .row2.stick{position:sticky;bottom:-6px;z-index:1;background:rgba(14,16,20,.94);border-radius:11px}
+/* a low screen scrolls the card under the pinned row: nothing may show through or below it */
+@media (max-height:480px){.thg-menu .row2.stick{background:#0e1014;box-shadow:0 22px 0 #0e1014}.thg-menu .row2.stick+.foot{position:relative;z-index:2}}
+.thg-menu .goal span{color:#aeb8c2}
 .thg-menu .res-tab tr.hit td{background:rgba(255,255,255,.05)}
 `;
 
@@ -94,7 +106,10 @@ const el = (tag, cls, parent, text) => {
   return e;
 };
 
-const ICONS = { free: '⛰', trial: '⏱', stunt: '★', climb: '⚑' };
+/** Key caps and what they do, for the hint lines: keys('↑ ↓', 'choose'). */
+const keys = (caps, text) => `<span>${caps.split(' ').map((k) => `<kbd>${k}</kbd>`).join('')} ${text}</span>`;
+const MEDAL_NAMES = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' };
+const ICONS = { free: '⛰', trial: '⏱', mx: '∞', stunt: '★', climb: '⚑' };
 // Entry board: every riding key rides off (Free Ride) and still reaches the bike — the arrows, Space and
 // S are riding keys too (↑ throttle, ← → steer, Space rear brake), so the board never steals them.
 // Keyboard navigation of the board needs focus first: Tab (then ↑ ↓ Tab Enter), the mouse, or the pad D-pad.
@@ -171,6 +186,7 @@ export class RideMenu {
     this.kind = null; // 'entry' | 'pause' | 'settings' | 'results'
     this._items = [];
     this._sel = 0;
+    this._view = null; // draws the open card again (language change)
     this._onKey = (e) => this._key(e);
     window.addEventListener('keydown', this._onKey, { capture: true });
     this.el.addEventListener('mousedown', (e) => e.stopPropagation());
@@ -204,6 +220,14 @@ export class RideMenu {
     this._items = [];
   }
 
+  /** The language changed while a card is open: draw the same card again, same row selected. */
+  relabel() {
+    if (!this.open || !this._view) return;
+    const sel = this._sel;
+    this._view();
+    this._select(sel, false);
+  }
+
   _item(parent, { icon, name, desc, best, medal, onClick, cls = '' }) {
     const b = el('button', `mi ${cls}`, parent);
     b.type = 'button';
@@ -213,7 +237,7 @@ export class RideMenu {
     if (desc) el('div', 'ds', tx, desc);
     if (best != null || medal) {
       const bs = el('div', 'bs', b);
-      el('small', null, bs, 'BEST');
+      el('small', null, bs, say('BEST'));
       const v = el('span', null, bs, best ?? '—');
       if (medal) el('i', `medal ${medal}`, v);
     }
@@ -235,26 +259,27 @@ export class RideMenu {
   /** Mode board (entry: on entering ride, never blocks riding) or the pause menu (Esc / Start). */
   showMain({ pause = false, current = null, last = 'free' } = {}) {
     this._back = null;
+    this._view = () => this.showMain({ pause, current, last });
     const c = this._show(pause ? 'pause' : 'entry');
-    el('div', 'kick', c, pause ? 'Paused' : 'Ride');
-    el('h2', null, c, this.o.bikeName || 'Ride');
+    el('div', 'kick', c, pause ? say('Paused') : say('Ride'));
+    el('h2', null, c, this.o.bikeName || say('Ride'));
     const pad = this.o.device?.() === 'pad';
     if (!pause) {
       const go = el('div', 'go', c);
-      if (this.o.device?.() === 'touch') go.textContent = 'Hold Gas and slide ↑ forward or ↓ back · Shift with − and +';
-      else go.innerHTML = pad ? '<span><kbd>RT</kbd> ride now</span><span class="dot">·</span><span><kbd>D-pad</kbd><kbd>A</kbd> pick a mode</span>' : '<span><kbd>W</kbd><kbd>↑</kbd> ride now</span><span class="dot">·</span><span><kbd>Tab</kbd> pick a mode</span>';
-    } else el('div', 'sub', c, `${GAME_MODES[current]?.name || 'Free Ride'} · the world is paused, the engine idles`);
+      if (this.o.device?.() === 'touch') go.textContent = say('Hold Gas and slide ↑ forward or ↓ back · Shift with − and +');
+      else go.innerHTML = [pad ? keys('RT', say('ride now')) : keys('W ↑', say('ride now')), pad ? keys('D-pad A', say('pick a mode')) : keys('Tab', say('pick a mode'))].join('<span class="dot">·</span>');
+    } else el('div', 'sub', c, say('{mode} · the world is paused, the engine idles', { mode: say(GAME_MODES[current]?.name || 'Free Ride') }));
     const list = el('div', 'list', c);
     let sel = 0;
     if (pause) {
-      this._item(list, { icon: '▶', name: 'Resume', desc: null, onClick: () => this.o.onResume(), cls: 'small' });
-      if (current && current !== 'free') this._item(list, { icon: '↻', name: `Restart ${GAME_MODES[current].name}`, desc: null, onClick: () => this.o.onRestart(), cls: 'small' });
-      else this._item(list, { icon: '↻', name: 'Back to the start line', desc: null, onClick: () => this.o.onRestart(), cls: 'small' });
+      this._item(list, { icon: '▶', name: say('Resume'), desc: null, onClick: () => this.o.onResume(), cls: 'small' });
+      if (current && current !== 'free') this._item(list, { icon: '↻', name: say('Restart {mode}', { mode: say(GAME_MODES[current].name) }), desc: null, onClick: () => this.o.onRestart(), cls: 'small' });
+      else this._item(list, { icon: '↻', name: say('Back to the start line'), desc: null, onClick: () => this.o.onRestart(), cls: 'small' });
     }
     for (const id of MODE_ORDER) {
       const m = GAME_MODES[id];
       const b = this.o.bestFor?.(id);
-      const it = this._item(list, { icon: ICONS[id], name: m.name, desc: pause ? null : m.short === 'FREE RIDE' ? 'The whole valley, no clock' : null, best: id === 'free' ? null : (b?.text ?? '—'), medal: b?.medal, onClick: () => this.o.onStart(id), cls: 'small' });
+      const it = this._item(list, { icon: ICONS[id], name: say(m.name), desc: !pause && id === 'free' ? say('The whole valley, no clock') : null, best: id === 'free' ? null : (b?.text ?? '—'), medal: b?.medal, onClick: () => this.o.onStart(id), cls: 'small' });
       if (!pause && id === last) sel = this._items.length - 1;
       void it;
     }
@@ -263,14 +288,16 @@ export class RideMenu {
       if (this.o.exhaust) this._exhaustRow(list);
     }
     const row = el('div', 'row2', c);
-    this._item(row, { icon: '⚙', name: 'Settings', onClick: () => this.showSettings(() => this.showMain({ pause, current, last })), cls: 'small' });
-    this._item(row, { icon: '⌂', name: 'Garage', onClick: () => this.o.onGarage(), cls: 'small' });
+    this._item(row, { icon: '⚙', name: say('Settings'), onClick: () => this.showSettings(() => this.showMain({ pause, current, last })), cls: 'small' });
+    const goals = this.o.goals?.();
+    if (goals) this._item(row, { icon: '✓', name: say('Goals {n}/{total}', { n: goals.count, total: goals.total }), onClick: () => this.showGoals(() => this.showMain({ pause, current, last })), cls: 'small' });
+    this._item(row, { icon: '⌂', name: say('Garage'), onClick: () => this.o.onGarage(), cls: 'small' });
     const f = el('div', 'foot', c);
     const keyHint = bikeShortcutLabel(BIKES.length).replace(/\d/g, '<kbd>$&</kbd>');
     f.innerHTML = pause
-      ? (pad ? '<span><kbd>D-pad</kbd> choose</span><span><kbd>A</kbd> select</span><span><kbd>B</kbd> / <kbd>Start</kbd> resume</span>'
-        : '<span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>←</kbd><kbd>→</kbd> bike</span><span><kbd>Enter</kbd> select</span><span><kbd>Esc</kbd> resume</span>')
-      : `${keyHint ? `<span>${keyHint} switch bike</span>` : ''}<span><kbd>Esc</kbd> pause any time</span><span><kbd>F1</kbd> controls</span>`;
+      ? (pad ? keys('D-pad', say('choose')) + keys('A', tc('select', 'menu')) + keys('B Start', say('resume'))
+        : keys('↑ ↓', say('choose')) + keys('← →', say('bike')) + keys('Enter', tc('select', 'menu')) + keys('Esc', say('resume')))
+      : `${keyHint ? `<span>${keyHint} ${say('switch bike')}</span>` : ''}${keys('Esc', say('pause any time'))}${keys('F1', say('controls'))}`;
     this._select(sel, false);
   }
 
@@ -282,7 +309,7 @@ export class RideMenu {
     b.type = 'button';
     el('div', 'ic', b, '🏍');
     const tx = el('div', 'tx', b);
-    el('div', 'nm', tx, 'Bike');
+    el('div', 'nm', tx, say('Bike'));
     const v = el('div', 'val', b, '');
     const paint = () => { v.textContent = `◀ ${BIKES[i].name} ▶`; };
     paint();
@@ -303,7 +330,7 @@ export class RideMenu {
     b.type = 'button';
     el('div', 'ic', b, '♫');
     const tx = el('div', 'tx', b);
-    el('div', 'nm', tx, 'Exhaust A ⇄ B');
+    el('div', 'nm', tx, say('Exhaust A ⇄ B'));
     const v = el('div', 'val', b, '');
     const paint = () => { v.textContent = this.o.exhaustLabel?.() || '—'; };
     paint();
@@ -317,23 +344,26 @@ export class RideMenu {
   showSettings(back) {
     const c = this._show(this.kind === 'entry' ? 'entry' : 'settings');
     this._back = back;
-    el('div', 'kick', c, 'Settings');
-    el('h2', null, c, 'Ride settings');
-    el('div', 'sub', c, this.o.device?.() === 'touch' ? 'Tap an option to save it' : '← → to change · saved for next time');
+    this._view = () => this.showSettings(back);
+    el('div', 'kick', c, say('Settings'));
+    el('h2', null, c, say('Ride settings'));
+    el('div', 'sub', c, this.o.device?.() === 'touch' ? say('Tap an option to save it') : say('← → to change · saved for next time'));
     const list = el('div', 'list', c);
     const s = this.o.settings;
-    const camOpts = (this.o.cameraModes || ['chase', 'helmet', 'trackside', 'orbit']).map((m) => [m, (this.o.cameraLabels?.[m] || m).replace(/ cam$/i, '')]);
+    const camOpts = (this.o.cameraModes || ['chase', 'helmet', 'trackside', 'orbit']).map((m) => [m, tc((this.o.cameraLabels?.[m] || m).replace(/ cam$/i, ''), 'setting')]);
+    const onOff = [[true, say('On')], [false, tc('Off', 'setting')]];
     const rows = [
-      ['assist', 'Riding assists', [['arcade', 'Easy'], ['sport', 'Normal'], ['sim', 'Sim']]],
-      ['gearbox', 'Gearbox', [['auto', 'Automatic'], ['assisted', 'Assisted'], ['manual', 'Manual']]],
-      ['autoClutch', 'Auto-clutch', [[true, 'On'], [false, 'Off']]],
-      ['camera', 'Camera', camOpts],
-      ['hud', 'HUD', [['game', 'Game'], ['sim', 'Dashboard'], ['min', 'Minimal'], ['off', 'Off']]],
-      ['units', 'Units', [['kmh', 'km/h'], ['mph', 'mph']]],
-      ['volume', 'Sound volume', [[0, 'Off'], [0.4, '40%'], [0.7, '70%'], [1, '100%']]],
-      ['laps', 'Time-trial laps', [[1, '1'], [2, '2'], [3, '3'], [5, '5']]],
-      ['ghost', 'Ghost of best lap', [[true, 'On'], [false, 'Off']]],
-      ['showControls', 'Control hints', [[true, 'On'], [false, 'Off']]],
+      ['assist', say('Riding assists'), [['arcade', say('Easy')], ['sport', say('Normal')], ['sim', say('Sim')]]],
+      ['gearbox', say('Gearbox'), [['auto', say('Automatic')], ['assisted', say('Assisted')], ['manual', say('Manual')]]],
+      ['autoClutch', say('Auto-clutch'), onOff],
+      ['camera', say('Camera'), camOpts],
+      ['hud', say('HUD'), [['game', say('Game')], ['sim', say('Dashboard')], ['min', say('Minimal')], ['off', tc('Off', 'none')]]],
+      ['units', say('Units'), [['kmh', 'km/h'], ['mph', 'mph']]],
+      ['volume', say('Sound volume'), [[0, tc('Off', 'none')], [0.4, '40%'], [0.7, '70%'], [1, '100%']]],
+      ...(s.speaker ? [['speaker', say('Sound output'), [['phone', say('Phone speaker')], ['full', say('Headphones')]]]] : []),
+      ['laps', say('Laps (trial, motocross)'), [[1, '1'], [2, '2'], [3, '3'], [5, '5']]],
+      ['ghost', say('Ghost of best lap'), onOff],
+      ['showControls', say('Control hints'), onOff],
     ];
     for (const [key, label, opts] of rows) {
       const b = el('button', 'mi small set', list);
@@ -360,8 +390,29 @@ export class RideMenu {
       this._items.push({ el: b, onClick: () => step(1), step });
     }
     const row = el('div', 'row2', c);
-    this._item(row, { icon: '←', name: 'Back', onClick: () => this._goBack(), cls: 'small' });
-    el('div', 'foot', c).innerHTML = '<span><kbd>↑</kbd><kbd>↓</kbd> choose</span><span><kbd>←</kbd><kbd>→</kbd> change</span><span><kbd>Esc</kbd> back</span>';
+    this._item(row, { icon: '←', name: say('Back'), onClick: () => this._goBack(), cls: 'small' });
+    el('div', 'foot', c).innerHTML = keys('↑ ↓', say('choose')) + keys('← →', say('change')) + keys('Esc', say('back'));
+    this._select(0, false);
+  }
+
+  /** Checklist of this bike's goals (read only; nothing is locked). */
+  showGoals(back) {
+    const c = this._show(this.kind === 'entry' ? 'entry' : 'settings');
+    this._back = back;
+    this._view = () => this.showGoals(back);
+    const book = this.o.goals?.();
+    el('div', 'kick', c, say('Goals · {n} of {total}', { n: book?.count ?? 0, total: book?.total ?? 0 }));
+    el('h2', null, c, this.o.bikeName || say('Goals'));
+    const list = el('div', 'goals', c);
+    for (const g of book?.list?.() || []) {
+      const r = el('div', `goal${g.done ? ' done' : ''}`, list);
+      el('i', null, r, g.done ? '✓' : '');
+      const tx = el('div', null, r);
+      el('b', null, tx, say(g.name));
+      el('span', null, tx, say(g.desc, g.vars && { n: g.vars.n.toLocaleString(lang) }));
+    }
+    const row = el('div', 'row2 stick', c);
+    this._item(row, { icon: '←', name: say('Back'), onClick: () => this._goBack(), cls: 'small' });
     this._select(0, false);
   }
 
@@ -371,36 +422,37 @@ export class RideMenu {
    * @param {object} r  Game.result
    * @param {{onRetry:()=>void, onMenu:()=>void, onFree:()=>void, units?:string}} cb
    */
-  showResults(r, cb) {
+  showResults(r, cb, { again = false } = {}) {
     this._back = null;
+    this._view = () => this.showResults(r, cb, { again: true });
     const c = this._show('results');
     const m = GAME_MODES[r.mode];
-    el('div', 'kick', c, `${m.name} · finished`);
+    el('div', 'kick', c, say('{mode} · finished', { mode: say(m.name) }));
     el('h2', null, c, this.o.bikeName || '');
-    const medal = el('div', `res-medal ${r.medal || 'none'}`, c, r.medal ? r.medal[0].toUpperCase() : 'NO MEDAL');
+    const medal = el('div', `res-medal ${r.medal || 'none'}`, c, r.medal ? tc(MEDAL_NAMES[r.medal], 'medal')[0] : say('NO MEDAL'));
     void medal;
-    const fmt = (v) => (r.kind === 'score' ? `${Math.round(v ?? 0).toLocaleString('en-US')}` : fmtTime(v));
-    el('div', 'res-main', c, r.value == null ? '—' : fmt(r.value) + (r.kind === 'score' ? ' pts' : ''));
-    if (r.newBest) el('div', 'res-nb', c, r.mode === 'trial' ? 'NEW BEST LAP' : r.kind === 'score' ? 'NEW HIGH SCORE' : 'NEW RECORD');
+    const fmt = (v) => (r.kind === 'score' ? count(v) : fmtTime(v));
+    el('div', 'res-main', c, r.value == null ? '—' : r.kind === 'score' ? tn(Math.round(r.value), 'pt', count(r.value)) : fmtTime(r.value));
+    if (r.newBest) el('div', 'res-nb', c, isLapMode(r.mode) ? say('NEW BEST LAP') : r.kind === 'score' ? say('NEW HIGH SCORE') : say('NEW RECORD'));
     const tab = el('table', 'res-tab', c);
     const tr = (a, b, cls = '', hit = false) => { const t = el('tr', hit ? 'hit' : '', tab); el('td', null, t, a); el('td', cls, t, b); };
-    if (r.mode === 'trial') r.laps.forEach((l) => tr(`Lap ${l.lap}`, fmtTime(l.time), '', l.time === r.value));
-    tr(r.kind === 'score' ? 'High score' : 'Best', r.best == null ? '—' : fmt(r.best));
+    if (isLapMode(r.mode)) r.laps.forEach((l) => tr(say('Lap {n}', { n: l.lap }), fmtTime(l.time), '', l.time === r.value));
+    tr(r.kind === 'score' ? say('High score') : say('Best'), r.best == null ? '—' : fmt(r.best));
     if (r.targets) {
-      tr('Gold', fmt(r.targets.gold), 'g', r.medal === 'gold');
-      tr('Silver', fmt(r.targets.silver), 's', r.medal === 'silver');
-      tr('Bronze', fmt(r.targets.bronze), 'b', r.medal === 'bronze');
+      tr(tc('Gold', 'medal'), fmt(r.targets.gold), 'g', r.medal === 'gold');
+      tr(tc('Silver', 'medal'), fmt(r.targets.silver), 's', r.medal === 'silver');
+      tr(tc('Bronze', 'medal'), fmt(r.targets.bronze), 'b', r.medal === 'bronze');
     }
-    tr('Crashes · respawns', `${r.crashes} · ${r.respawns}`);
-    if (r.mode === 'stunt') tr('Tricks', String(r.tricks));
-    const row = el('div', 'row2', c);
-    this._item(row, { icon: '↻', name: 'Retry', onClick: cb.onRetry, cls: 'small' });
-    this._item(row, { icon: '☰', name: 'Modes', onClick: cb.onMenu, cls: 'small' });
-    this._item(row, { icon: '⛰', name: 'Free ride', onClick: cb.onFree, cls: 'small' });
-    el('div', 'foot', c).innerHTML = '<span><kbd>Enter</kbd> retry</span><span><kbd>Esc</kbd> modes</span>';
+    tr(say('Crashes · respawns'), `${r.crashes} · ${r.respawns}`);
+    if (r.mode === 'stunt') tr(say('Tricks'), String(r.tricks));
+    const row = el('div', 'row2 stick', c);
+    this._item(row, { icon: '↻', name: say('Retry'), onClick: cb.onRetry, cls: 'small' });
+    this._item(row, { icon: '☰', name: say('Modes'), onClick: cb.onMenu, cls: 'small' });
+    this._item(row, { icon: '⛰', name: say('Free Ride'), onClick: cb.onFree, cls: 'small' });
+    el('div', 'foot', c).innerHTML = keys('Enter', say('retry')) + keys('Esc', say('modes'));
     this._select(0, false);
     this._resultsCb = cb;
-    this.sfx?.play(r.medal || r.newBest ? 'finish' : 'lap');
+    if (!again) this.sfx?.play(r.medal || r.newBest ? 'finish' : 'lap');
   }
 
   _key(e) {

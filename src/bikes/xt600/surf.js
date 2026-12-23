@@ -40,10 +40,11 @@ export function smoothTable(tab, x) {
  * outside to the top centre-line (z = 0). Mirrored to a full ring. ring = vertices per ring, along = rings.
  * Ends are closed with a smooth dome (the first/last section shrinks to its centroid over capLen).
  */
-export function sectionLoft(sections, { ring = 64, along = 60, capStart = 0.012, capEnd = 0.012, capRings = 5 } = {}) {
+export function sectionLoft(sections, { ring = 64, along = 60, capStart = 0.012, capEnd = 0.012, capRings = 5, aligned = false } = {}) {
   const halfN = ring / 2 + 1;
   const rings = sections.map((s) => {
-    const h = resample(s.half.map(([z, y]) => [s.x, y, z]), halfN);
+    // aligned: the same vertex sits at the same profile point in every section (arc-length spacing drifts and ripples the flanks)
+    const h = aligned ? alignedProfile(s, halfN) : resample(s.half.map(([z, y]) => [s.x, y, z]), halfN);
     const full = h.slice();
     for (let i = halfN - 2; i >= 1; i--) full.push(V(h[i].x, h[i].y, -h[i].z));
     return full; // ring points (length = ring)
@@ -92,6 +93,11 @@ export function sectionLoft(sections, { ring = 64, along = 60, capStart = 0.012,
   g.computeVertexNormals();
   fixWinding(g);
   return g;
+}
+
+function alignedProfile(s, n) {
+  const c = new THREE.CatmullRomCurve3(s.half.map(([z, y]) => V(s.x, y, z)), false, 'centripetal');
+  return Array.from({ length: n }, (_, i) => c.getPoint(i / (n - 1)));
 }
 
 /** Catmull-Rom through pts, sampled at n parameter-uniform points (keeps sections aligned across columns). */
@@ -346,12 +352,16 @@ export function weldBead(p, dir, r, bead = 0.0022) {
  * Faces are smooth-shaded; the four rim strips have their own vertices so the edges stay crisp. The
  * outer face is the side the (∂P/∂u × ∂P/∂v) normal points to. Used for the hand guards.
  */
-export function thickSheet(P, { nu = 24, nv = 10, thick = 0.003 } = {}) {
+export function thickSheet(P, { nu = 24, nv = 10, thick = 0.003, hole = null } = {}) {
   const pos = [], idx = [];
+  // hole: [u0, u1, v0, v1] — the nearest grid lines are moved onto its edges, so the opening has straight sides
+  const line = (n, a, b) => { const t = Array.from({ length: n + 1 }, (_, i) => i / n); if (a == null) return [t, 0, 0]; const i = Math.round(a * n), j = Math.round(b * n);
+    return [t.map((_, k) => (k <= i ? (a * k) / i : k <= j ? a + ((b - a) * (k - i)) / (j - i) : b + ((1 - b) * (k - j)) / (n - j))), i, j]; };
+  const [us, iA, iB] = line(nu, hole?.[0], hole?.[1]), [vs, jA, jB] = line(nv, hole?.[2], hole?.[3]);
   const grid = (sgn) => {
     const base = pos.length / 3, e = 1e-3;
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
-      const u = i / nu, v = j / nv;
+      const u = us[i], v = vs[j];
       const p = P(u, v);
       const du = P(Math.min(1, u + e), v).sub(P(Math.max(0, u - e), v));
       const dv = P(u, Math.min(1, v + e)).sub(P(u, Math.max(0, v - e)));
@@ -363,6 +373,7 @@ export function thickSheet(P, { nu = 24, nv = 10, thick = 0.003 } = {}) {
   const W = nu + 1, at = (b, i, j) => b + j * W + i;
   const o = grid(1), n = grid(-1);
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) {
+    if (hole && i >= iA && i < iB && j >= jA && j < jB) continue;
     idx.push(at(o, i, j), at(o, i + 1, j), at(o, i, j + 1), at(o, i + 1, j), at(o, i + 1, j + 1), at(o, i, j + 1));
     idx.push(at(n, i, j), at(n, i, j + 1), at(n, i + 1, j), at(n, i + 1, j), at(n, i, j + 1), at(n, i + 1, j + 1));
   }
@@ -374,11 +385,22 @@ export function thickSheet(P, { nu = 24, nv = 10, thick = 0.003 } = {}) {
   for (let i = nu; i > 0; i--) loop.push([i, nv]);
   for (let j = nv; j > 0; j--) loop.push([0, j]);
   const P3 = (b, [i, j]) => { const k = at(b, i, j) * 3; return [pos[k], pos[k + 1], pos[k + 2]]; };
-  for (let k = 0; k < loop.length; k++) {
-    const a = loop[k], b = loop[(k + 1) % loop.length];
-    const s = pos.length / 3;
-    pos.push(...P3(o, a), ...P3(o, b), ...P3(n, a), ...P3(n, b));
-    idx.push(s, s + 2, s + 1, s + 1, s + 2, s + 3);
+  const rim = (lp) => {
+    for (let k = 0; k < lp.length; k++) {
+      const a = lp[k], b = lp[(k + 1) % lp.length];
+      const s = pos.length / 3;
+      pos.push(...P3(o, a), ...P3(o, b), ...P3(n, a), ...P3(n, b));
+      idx.push(s, s + 2, s + 1, s + 1, s + 2, s + 3);
+    }
+  };
+  rim(loop);
+  if (hole) { // the other way round: its faces look into the opening
+    const h = [];
+    for (let j = jA; j < jB; j++) h.push([iA, j]);
+    for (let i = iA; i < iB; i++) h.push([i, jB]);
+    for (let j = jB; j > jA; j--) h.push([iB, j]);
+    for (let i = iB; i > iA; i--) h.push([i, jA]);
+    rim(h);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));

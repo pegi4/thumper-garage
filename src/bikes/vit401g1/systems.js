@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import * as P from '../../core/primitives.js';
 import { M, plastic, withFinish } from '../../core/materials.js';
-import { at, V } from './layout.js';
+import { at, V, lettering } from './layout.js';
 import { vitHeadWaterSeat } from './engine.js';
 import { vitExhaustRoutes as exhaust, vitSlots } from './workshop.js';
 
@@ -27,10 +27,10 @@ const endDir = path => path.at(-1).clone().sub(path.at(-2)).normalize();
 
 const shellBlack = withFinish(new THREE.MeshStandardMaterial({ color: 0x333438, metalness: .63, roughness: .44 }), 'powder');
 const brushed = withFinish(new THREE.MeshStandardMaterial({ color: 0x9c9b95, metalness: .87, roughness: .43 }), 'brushed');
-const warmSteel = withFinish(new THREE.MeshStandardMaterial({ color: 0x8e7c68, metalness: .86, roughness: .47 }), 'heatLight');
+const warmSteel = withFinish(new THREE.MeshStandardMaterial({ color: 0x98948d, metalness: .8, roughness: .44 }), 'brushed');
 const innerTube = withFinish(new THREE.MeshStandardMaterial({ color: 0x272423, metalness: .48, roughness: .76 }), 'sooty');
-const headerMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: .85, roughness: .4, vertexColors: true });
-const headerColors = [new THREE.Color(0x9c754e), new THREE.Color(0x836962), new THREE.Color(0x989590)];
+const headerMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: .62, roughness: .38, vertexColors: true });
+const headerColors = [new THREE.Color(0xada18d), new THREE.Color(0xaeaaa3), new THREE.Color(0xa8a6a2)];
 
 function pipe(path, radius, material, colors) {
   const geo = P.sweepGeometry(P.circlePoints(radius, 18), path, { hollow: .0015, creaseAngle: 180, colors });
@@ -62,7 +62,7 @@ function buildHeader(part) {
   const cDir = catalyst.rear.clone().sub(catalyst.front).normalize();
   const cat = P.lathe([
     [.017, 0], [.019, 0], [.019, .008], [.035, .030], [.035, cLen - .023],
-    [.028, cLen - .012], [.028, cLen], [.025, cLen],
+    [.021, cLen - .010], [.019, cLen - .004], [.019, cLen], [.017, cLen],
   ], { axis: 'x', material: warmSteel, segments: 26 });
   const weld = P.lathe([[.034, -.003], [.036, -.002], [.036, .002], [.034, .003]],
     { axis: 'x', material: brushed, segments: 26 });
@@ -91,30 +91,30 @@ function buildHeader(part) {
     'Threaded pre-catalyst oxygen sensor for closed-loop injection.', 'Steel and ceramic', .09);
 
   const { inlet, outlet } = premuffler;
+  // Compact box behind the gearbox with a tall upper chamber between the arms,
+  // after the 2020 exhaust fiche. Sizes are estimates from the MY22 side photos.
   const chamber = loft([
-    { pos: [.661, .215, .029], w: .070, h: .068, n: 2.7 },
-    { pos: [.639, .214, .041], w: .135, h: .105, n: 3.2 },
-    { pos: [.574, .224, .061], w: .157, h: .111, n: 3.2 },
-    { pos: [.497, .224, .071], w: .126, h: .102, n: 3.5 },
-    { pos: [.454, .224, .090], w: .073, h: .069, n: 2.8 },
+    { pos: [.546, .216, .025], w: .066, h: .066, n: 2.7 },
+    { pos: [.527, .221, .028], w: .126, h: .098, n: 3.6 },
+    { pos: [.470, .232, .030], w: .150, h: .108, n: 3.8 },
+    { pos: [.404, .239, .040], w: .138, h: .098, n: 3.8 },
+    { pos: [.376, .241, .046], w: .092, h: .066, n: 2.8 },
   ], shellBlack);
+  const towerRing = (x, y, wx, wz) => P.sectionRing({ w: wz, h: wx, n: 3.6 }, 28).map(p => V(x + p.y, y, .012 + p.x));
+  const tower = P.loft([towerRing(.486, .262, .098, .136), towerRing(.487, .360, .094, .130), towerRing(.496, .432, .078, .116),
+    towerRing(.502, .462, .058, .088), towerRing(.504, .471, .034, .056)], { material: shellBlack, caps: 'flat' });
   const socket = (p, dir, bigR) => along(P.lathe([
     [.024, -.017], [bigR, -.017], [bigR, .018], [.026, .035], [.024, .035],
   ], { axis: 'x', closed: true, material: warmSteel }), p, dir);
-  const seam = loft([
-    { pos: [.594, .221, .059], w: .157, h: .112, n: 3.1 },
-    { pos: [.590, .221, .060], w: .162, h: .114, n: 3.1 },
-    { pos: [.586, .222, .061], w: .158, h: .112, n: 3.1 },
-  ], M.darkSteel, 'none', 4);
   const mounts = [-1, 1].map(s => P.rectTube([
-    [.56, .261, s * .069], [.55, .283, s * .092], [.58, .299, s * .117],
+    [.512, .255, .02 + s * .060], [.545, .278, .008 + s * .092], [.58, .299, s * .117],
   ], .017, .006, { material: shellBlack, bendRadius: .006 }));
-  const chamberPart = group(chamber, seam, socket(inlet, endDir(header), .029),
+  const chamberPart = group(chamber, tower, socket(inlet, endDir(header), .029),
     socket(outlet, portDir(exhaust.link).negate(), .026), ...mounts);
   chamberPart.userData.inlet = inlet;
   chamberPart.userData.outlet = outlet;
   part('premuffler', 'Underslung premuffler', 'exhaust', chamberPart, [-.14, -.35, -.27],
-    'Welded expansion chamber below the gearbox with mount straps and slip sockets.', 'Coated steel', 2.18);
+    'Welded expansion chamber behind the gearbox with a tall upper volume, mount straps and slip sockets.', 'Coated steel', 2.18);
 
   const shield = P.shell([V(.810, .234, .010), V(.758, .235, .010), V(.690, .236, .009)], {
     material: shellBlack, width: .083, thickness: .002, crown: .017, lip: .005, samples: 11, across: 10,
@@ -134,66 +134,93 @@ function buildHeader(part) {
     'Steel bands securing the detachable joints on the expansion chamber.', 'Stainless steel', .14);
 }
 
+// White maker's mark and name on the outer face of the sleeve.
+function scriptOn(sleeve) {
+  const face = (x, y) => {
+    let i = 1;
+    while (i < sleeve.length - 1 && sleeve[i][0] < x) i++;
+    const [p, q] = [sleeve[i - 1], sleeve[i]], t = (x - p[0]) / (q[0] - p[0]);
+    const [cy, cz, w, h] = [1, 2, 3, 4].map(j => p[j] + (q[j] - p[j]) * t);
+    return cz - w / 2 * (1 - Math.abs(2 * (y - cy) / h) ** SLEEVE_N) ** (1 / SLEEVE_N) - .0009;
+  };
+  // Reading direction runs from the rear cap toward the inlet.
+  const line = (text, size, weight, x0, y0) => lettering(text, size, weight,
+    (x, y) => [x0 - x, y0 + y, face(x0 - x, y0 + y)], Z.clone().negate(), plastic('#d9d9d6'));
+  return group(line('Husqvarna', .0135, .95, .078, -.003), line('@', .0165, .8, .139, -.005));
+}
+const SLEEVE_N = 3.6;
+
 function buildSilencer(part) {
   const { inlet, outlet, axis, length: len } = exhaust.can;
   const onCan = obj => along(obj, inlet, axis);
-  const section = (x, z, w, h, n = 2.5) => ({ pos: [x, 0, z], w, h, n });
+  // Traced from the MY20 and MY22 right photos: a long plain cone, a sleeve that
+  // deepens toward the rear and a faceted cap. Width and offset are estimates.
   // The sleeve is eccentric to the exit aperture, leaving room for the swingarm
   // inboard of the can while keeping the acoustic outlet at the tip.
+  const body = (x, y, z, w, h, n = SLEEVE_N) => ({ pos: [x, y, z], w, h, n });
   const taper = loft([
-    section(0, 0, .045, .045, 2),
-    section(.023, -.006, .047, .052, 2),
-    section(.067, -.018, .059, .082, 2.45),
-    section(.086, -.021, .068, .089, 2.55),
-  ], brushed, 'none');
-  const sides = loft([
-    section(.079, -.022, .064, .084),
-    section(.089, -.024, .070, .091),
-    section(.209, -.035, .0715, .091),
-    section(.273, -.040, .067, .087),
-    section(len - .039, -.041, .063, .083),
-  ], shellBlack, 'none', 20);
-  const rearCap = loft([
-    section(len - .040, -.041, .063, .083),
-    section(len - .031, -.039, .060, .078),
-    section(len - .011, -.020, .053, .059, 2.2),
-    section(len, 0, .036, .036, 2),
-  ], shellBlack, 'none');
+    body(-.040, .006, -.004, .047, .047, 2),
+    body(-.012, .010, -.014, .052, .066, 2.4),
+    body(.014, .013, -.021, .062, .088, 3),
+  ], shellBlack, 'none', 6);
+  const sleeve = [[.012, .013, -.021, .067, .094], [.10, .013, -.027, .069, .101],
+    [.19, .013, -.034, .070, .109], [.279, .013, -.040, .067, .117]];
+  const sides = loft(sleeve.map(p => body(...p)), shellBlack, 'none', 12);
+  // The end of the cap leans, so its upper edge runs further back than the lower one.
+  const lean = mesh => {
+    const p = mesh.geometry.attributes.position, mount = new THREE.Matrix4();
+    mesh.updateMatrix();
+    mesh.geometry.applyMatrix4(mount.copy(mesh.matrix));
+    mesh.position.set(0, 0, 0); mesh.quaternion.identity();
+    for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) + .39 * p.getY(i) * THREE.MathUtils.clamp((p.getX(i) - .279) / (len - .283), 0, 1));
+    mesh.geometry.computeVertexNormals();
+    return mesh;
+  };
+  const rearCap = lean(loft([
+    body(.279, .013, -.040, .0665, .1165),
+    body(.288, .012, -.036, .066, .113),
+    body(len - .004, 0, -.013, .058, .084, 3),
+  ], shellBlack, 'none', 5));
+  const face = P.plate(P.sectionRing({ w: .0575, h: .0835, n: 3 }, 28).map(({ x, y }) => [x, y]), .002,
+    { material: shellBlack, bevel: 0, holes: [{ x: .013, y: 0, r: .018 }] });
+  face.rotation.y = -Math.PI / 2;
+  face.position.set(len - .0045, 0, -.013);
+  lean(face);
   const tip = P.lathe([
     [.013, len - .040], [.013, len - .001], [.0145, len], [.018, len], [.0185, len - .004],
     [.017, len - .008], [.017, len - .040],
   ], { axis: 'x', closed: true, material: innerTube, segments: 28 });
-  const seam = loft([
-    section(.080, -.020, .067, .088),
-    section(.085, -.022, .070, .092),
-    section(.091, -.024, .071, .093),
-  ], M.darkSteel, 'none', 5);
-  const inset = at(P.plate(P.roundedHull([[-.011, 0, .007], [.011, 0, .007]]),
-    .0007, { material: brushed, bevel: .00015 }), .158, -.014, -.0595);
-  inset.rotation.y = Math.PI;
-  inset.rotation.z = .13;
+  const seam = loft([[.276, .013, -.0400, .0675, .1175], [.279, .013, -.0400, .0690, .1190], [.282, .013, -.0395, .0675, .1165]]
+    .map(p => body(...p)), M.darkSteel, 'none', 2);
+  const front = loft([[.010, .013, -.021, .067, .094], [.013, .013, -.021, .0695, .0965], [.016, .013, -.021, .068, .095]]
+    .map(p => body(...p)), M.darkSteel, 'none', 2);
+  const inset = scriptOn(sleeve);
+  // Clamping screws round both rims of the sleeve.
+  const screws = [[.024, .046, -.0535], [.024, -.022, -.0535], [.267, .058, -.0715], [.267, -.030, -.0725]]
+    .map(p => bolt(V(...p), V(0, 0, -1), .004));
 
-  const can = onCan(group(taper, sides, rearCap, tip, seam, inset));
+  const can = onCan(group(taper, sides, rearCap, face, tip, seam, front, inset, ...screws));
   can.userData.inlet = { pos: V(0, 0), dir: X.clone() };
   can.userData.outlet = { pos: V(len, 0), dir: X.clone() };
   part('muffler', 'Black right silencer', 'exhaust', can, [-.36, .12, .48],
-    'Short oval silencer with a tapered stainless inlet, rolled black sleeve and recessed rear exhaust tip.', 'Coated and brushed stainless steel', 2.21);
+    'Flat-sided black sleeve that deepens rearward, with a slanted end cap.', 'Coated and brushed stainless steel', 2.21);
 
-  const panel = P.shell([V(.058, -.001, -.035), V(.098, -.001, -.058), V(.135, -.001, -.060)], {
-    material: shellBlack, width: .053, thickness: .0018, crown: .008, lip: .004, lipWidth: .12,
-    up: [0, 0, -1], samples: 12, across: 12,
-  });
-  const fasteners = [[.074, -.013, -.054], [.121, .016, -.067]].map(p =>
-    bolt(V(...p), V(0, 0, -1), .004));
-  part('silencer_protection', 'Silencer inlet heat shield', 'exhaust', onCan(group(panel, ...fasteners)),
-    [-.18, .07, .50], 'Stamped cover over the silencer inlet ferrule.', 'Coated steel', .14);
+  // Exhaust fiche ref 5: the plain stainless cover that wraps the inlet pipe ahead of the sleeve.
+  const cone = loft([
+    body(-.108, .017, -.002, .049, .049, 2),
+    body(-.104, .017, -.003, .051, .051, 2),
+    body(-.050, .015, -.011, .059, .073, 2.5),
+    body(.010, .013, -.021, .066, .0925, 3.4),
+  ], new THREE.MeshStandardMaterial({ color: 0xb4b3af, metalness: .6, roughness: .36 }), 'none', 10);
+  part('silencer_protection', 'Silencer inlet heat shield', 'exhaust', onCan(group(cone)),
+    [-.18, .07, .50], 'Plain stainless cone covering the inlet pipe ahead of the black sleeve.', 'Stainless steel', .14);
 
   const hanger = P.plate(P.roundedHull([[.166, .478, .013], [.151, .442, .011], [.122, .403, .013],
     [.155, .405, .008]]), .006, { material: shellBlack, holes: [{x: .166, y: .478, r: .007}] });
   hanger.position.z = .152;
   const bush = along(P.lathe([[.005, -.008], [.010, -.008], [.010, .008], [.005, .008]],
     { axis: 'z', closed: true, material: M.rubber }), V(.166, .478, .152), Z, 'z');
-  const ear = P.rectTube([[.133, .409, .152], [.140, .407, .174], [.144, .404, .185]], .024, .007,
+  const ear = P.rectTube([[.133, .405, .152], [.140, .397, .172], [.144, .388, .183]], .024, .007,
     { material: shellBlack, bendRadius: .008 });
   part('silencer_hanger', 'Silencer support and isolator', 'exhaust',
     group(hanger, bush, ear, bolt(V(.166, .478, .161), Z, .008)), [-.15, .16, .40],
@@ -209,8 +236,9 @@ export const vitSystemPorts = {
 };
 
 function buildCooling(part) {
-  const centre = V(.986, .622);
-  const tilt = new THREE.Quaternion().setFromAxisAngle(Z, .135);
+  const centre = V(1.003, .598);
+  // The core leans back with the fork, read from the MY22 side photos (estimate).
+  const tilt = new THREE.Quaternion().setFromAxisAngle(Z, -.20);
   const rootPoint = p => V(...p).applyQuaternion(tilt).add(centre);
   const onRadiator = obj => {
     obj.position.copy(centre);
@@ -268,13 +296,18 @@ function buildCooling(part) {
     const pocket = at(P.plate(window, .002, { material: M.blackPlastic, bevel: .00055 }), 0, 0, z - s * .0049);
     const mount = P.rectTube([[-.022, .065, z - s * .006], [-.048, .069, z - s * .018],
       [-.059, .081, z - s * .031]], .012, .006, { material: M.blackSteel });
+    // Black infill in the front triangle of the trellis, side trim fiche refs 21 and 23.
+    const infill = P.plate(P.filletPolygon(s > 0 ? [[.932, .728], [.932, .645], [.948, .648], [1.026, .744], [1.018, .762]]
+      : [[.932, .728], [.932, .645], [.948, .648], [.996, .707], [.992, .752]], .006),
+      .005, { material: shellBlack, bevel: .0015 });
+    infill.geometry.applyMatrix4(new THREE.Matrix4().set(1, 0, 0, 0, 0, 1, 0, 0, -.62 * s, 0, 1, s * (.110 + .62 * .930), 0, 0, 0, 1));
     part('radiator_shroud_' + side, 'Radiator side cover (' + side + ')', 'cooling',
-      onRadiator(group(cover, trim, pocket, mount,
-        bolt(V(-.020, .069, z + s * .005), V(0, 0, s), .005))),
-      [.16, .08, s * .38], 'Moulded side shroud with an inset trim strip and upper frame mount.', 'Polymer and alloy', .15);
+      group(infill, onRadiator(group(cover, trim, pocket, mount,
+        bolt(V(-.020, .069, z + s * .005), V(0, 0, s), .005)))),
+      [.16, .08, s * .38], 'Moulded side shroud with an inset trim strip, upper frame mount and the adjoining frame triangle cover.', 'Polymer and alloy', .15);
   }
 
-  const fanOrigin = V(-.017, .010, -.017);
+  const fanOrigin = V(-.017, .012, -.058);
   const fan = P.lathe([[.057, -.012], [.062, -.012], [.063, .004], [.057, .004]],
     { axis: 'x', closed: true, material: M.blackPlastic });
   const blades = [];
@@ -289,7 +322,7 @@ function buildCooling(part) {
     { axis: 'x', segments: 22, material: coreMat });
   const fanAssembly = group(fan, hub, ...blades);
   fanAssembly.position.copy(fanOrigin);
-  const ears = [-1, 1].map(s => box(.009, .015, .034, .003, M.blackPlastic, [-.016, .046, -.017 + s * .051]));
+  const ears = [-1, 1].map(s => box(.009, .015, .034, .003, M.blackPlastic, [-.016, .058, -.058 + s * .045]));
   const fanPlug = [-.036, .046, .039];
   part('cooling_fan', 'Electric radiator fan', 'cooling', onRadiator(group(fanAssembly, ...ears,
     box(.012, .016, .016, .002, coreMat, fanPlug))), [-.16, .14, .31],
@@ -306,9 +339,9 @@ function buildCooling(part) {
   const hot = [
     P.hose([vitSystemPorts.headWater, V(.925, .546, -.117), V(.944, .554, -.142),
       thermostatC.clone().addScaledVector(Y, -.019)], .012),
-    P.hose([thermostatC.clone().addScaledVector(Y, .019), V(.947, .645, -.145), core.userData.inlet], .012),
+    P.hose([thermostatC.clone().addScaledVector(Y, .019), V(.951, .640, -.142), core.userData.inlet], .012),
   ];
-  const cold = P.hose([core.userData.outlet, V(.972, .493, .119), V(.981, .457, .123),
+  const cold = P.hose([core.userData.outlet, V(.960, .490, .121), V(.974, .455, .125),
     V(.982, .411, .129), V(.962, .388, .113), vitSystemPorts.pumpWater], .012);
   const reserve = V(.858, .699, -.060);
   const reserveTube = P.hose([rootPoint(capPoint), V(.920, .644, -.047), V(.897, .675, -.057),
@@ -326,7 +359,10 @@ function buildCooling(part) {
   ], plastic('#b7b2a1'));
   const lid = P.lathe([[0, 0], [.011, 0], [.012, .008], [.010, .011], [0, .011]],
     { axis: 'y', segments: 18, material: M.blackPlastic });
-  const tank = group(reservoir, at(lid, .013, .028), box(.036, .004, .041, .0015, M.blackSteel, [-.014, -.011, 0]));
+  const tank = group(reservoir, at(lid, .013, .028), box(.036, .004, .041, .0015, M.blackSteel, [-.014, -.011, 0]),
+    // Black outer cover seen through the left side of the frame.
+    box(.092, .064, .004, .0015, M.blackPlastic, [-.010, -.036, -.0295]),
+    ...[[-.044, -.052], [-.020, -.060]].map(([x, y]) => bolt(V(x, y, -.0325), Z.clone().negate(), .005)));
   tank.position.copy(reserve);
   part('coolant_reservoir', 'Coolant expansion tank', 'cooling', tank, [.05, .25, -.40],
     'Moulded expansion reservoir tucked behind the left side of the radiator.', 'Polyethylene', .18);
@@ -509,7 +545,7 @@ function buildElectrical(part, L, terminals) {
     [-.19, .19, -.42], 'Sealed engine controller with mount band and multipin harness connector.', 'Aluminium and sealed electronics', .30);
 
   const regC = V(.555, .612, -.075);
-  const rectifier = at(P.regulator({ w: .059, h: .044, d: .014, fins: 7 }), ...regC.toArray());
+  const rectifier = at(P.regulator({ w: .059, h: .044, d: .014, fins: 7, material: M.blackCastAlu }), ...regC.toArray());
   rectifier.rotation.y = Math.PI;
   part('regulator', 'Voltage regulator and rectifier', 'electrical', rectifier, [-.09, .04, -.44],
     'Finned voltage regulator on the left side behind the cylinder.', 'Aluminium and sealed electronics', .23);
@@ -556,7 +592,7 @@ function buildElectrical(part, L, terminals) {
     'Wrapped harness and branches for lighting, ignition, EFI, cooling fan, charger and oxygen sensor.', 'Insulated copper and loom wrap', .55);
 
   const starterTerminal = L.crank.clone().add(V(-.085, .1405, -.036));
-  const feed = plastic('#8f2722');
+  const feed = M.rubber;
   const starterWires = [
     P.tube([posBat, V(.292, .764, .031), V(.358, .764, .060), relayIn], .0038, { radial: 8, segments: 12, material: feed }),
     P.tube([relayOut, V(.457, .755, .081), V(.491, .690, .090), V(.593, .635, .087),

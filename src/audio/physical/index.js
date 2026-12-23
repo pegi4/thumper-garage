@@ -29,6 +29,9 @@ import { compileConfig } from './config.js';
 import { engineFor } from './bikes.js';
 import { buildExhaust, buildIntake, exhaustOptions, intakeOptions, findExhaust } from '../exhausts.js';
 import { twoStrokeKits } from './kits-2t.js';
+import { OutputBuffer } from './output-buffer.js';
+import { SPEAKER, savedSpeaker, rememberSpeaker } from '../speaker.js';
+import { LiveDrive } from './live.js';
 
 // The eager URL import is just a string. Only addModule fetches the processor.
 // Plain Node physics tests and unbundled modules can still import this file.
@@ -44,6 +47,23 @@ const GAIN = {
   honest: { trim: 0.5, thr: 0, ratio: 1, knee: 0 },
   comfort: { trim: 2.0, thr: -26, ratio: 3, knee: 14 },
 };
+
+const SHELF_HZ = 220; // bass turned down for a phone speaker (../speaker.js)
+/** Time the audio thread may spend compiling the model before the first note (engine.worklet.js _warmUp). */
+const WARM_MS = 180;
+
+/**
+ * Resolves once the audio clock keeps pace with real time. Building and warming the model holds the audio thread up for a
+ * quarter of a second; the browser then renders the backlog in a burst, and a start inside it would lose its first strokes.
+ */
+async function clockSettled(ctx, limit = 250) {
+  const t0 = performance.now();
+  for (let calm = 0, lag = NaN; calm < 4 && performance.now() - t0 < limit && ctx.state === 'running';) {
+    await new Promise((r) => setTimeout(r, 15));
+    const d = performance.now() - 1000 * ctx.currentTime;
+    calm = Math.abs(d - lag) < 12 ? calm + 1 : 0; lag = d;
+  }
+}
 
 function makeImpulse(ctx, seconds, decay, seed) {
   const sr = ctx.sampleRate, len = Math.max(1, Math.floor(sr * seconds));
@@ -72,6 +92,7 @@ export class PhysicalEngineSound {
     this.muted = false;
     this.environment = opts.environment || 'outdoor';
     this.gainMode = opts.gainMode || 'comfort';
+    this.speaker = SPEAKER[opts.speaker] ? opts.speaker : savedSpeaker();
     this.simMode = opts.mode === 'free' ? 'free' : 'follow';
     this.bikeId = null; this.specs = null;
     this.exhaustId = null; this.intakeId = null; this.knobs = {}; this.listener = opts.listener || 'rear';
@@ -82,6 +103,7 @@ export class PhysicalEngineSound {
     this.cfg = null; this.engine = null; this.geometry = null;
     this._shadow = null;          // main-thread PhysicalEngine used for describe() (geometry) — never rendered
     this._local = null;           // main-thread PhysicalEngine (script fallback / silent preview)
+    this._live = new LiveDrive(); // controls and starting for a main-thread model (the worklet has its own)
     this._node = null; this._params = null; this._spN = 0;
     this._vals = new Float64Array(NP).fill(NaN);
     this._cur = new Float64Array(NP); this._cur[4] = 1;
@@ -208,7 +230,9 @@ export class PhysicalEngineSound {
       case 'mode': e.setMode(m.mode); break;
       case 'physics': e.setPhysics(m.p); break;
       case 'event': e.event(m.e); break;
-      case 'start': case 'stop': case 'sfx': case 'strobe': case 'reset': case 'warm': e.event(m); break;
+      case 'start': if (e.mode === 'follow') this._live.start(e, m.kind); else e.event(m); break;
+      case 'stop': this._live.stop(); e.event(m); break;
+      case 'sfx': case 'strobe': case 'reset': case 'warm': e.event(m); break;
       case 'state': for (const k in m.patch) if (typeof e[k] === 'number') e[k] = +m.patch[k]; break;
     }
   }
@@ -227,7 +251,8 @@ export class PhysicalEngineSound {
     if (!ctx) {
       const AC = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
       if (!AC) { console.warn('[physical-audio] Web Audio not supported'); return Promise.resolve(false); }
-      try { ctx = new AC({ latencyHint: 'interactive', sampleRate: 48000 }); } catch { try { ctx = new AC({ latencyHint: 'interactive' }); } catch { ctx = new AC(); } }
+      const latencyHint = (this._buffer = new OutputBuffer()).latencyHint;
+      try { ctx = new AC({ latencyHint, sampleRate: 48000 }); } catch { try { ctx = new AC({ latencyHint }); } catch { ctx = new AC(); } }
       if (ctx.state !== 'running' && ctx.resume) ctx.resume().catch(() => {});
     }
     this.context = ctx;
@@ -247,7 +272,8 @@ export class PhysicalEngineSound {
     verb.normalize = true; verb.buffer = makeImpulse(ctx, 0.9, 6.5, 0xabcdef);
     const master = ctx.createGain();
     master.gain.value = this.muted ? 0 : this.volume;
-    trim.connect(comp); comp.connect(lim); lim.connect(dry); verb.connect(wet); dry.connect(master); wet.connect(master);
+    const shelf = ctx.createBiquadFilter(); shelf.type = 'lowshelf'; shelf.frequency.value = SHELF_HZ; shelf.gain.value = 0;
+    this._shelf = shelf; this._shelfOn = false; trim.connect(comp); comp.connect(lim); lim.connect(dry); verb.connect(wet); dry.connect(master); wet.connect(master);
     this._verb = verb; this._verbOn = false; // the convolver is only in the graph for 'garage' (it costs CPU even when silent)
     master.connect(ctx.destination);
     this._trim = trim; this._comp = comp; this._lim = lim; this._dry = dry; this._wet = wet; this._master = master;
@@ -262,7 +288,7 @@ export class PhysicalEngineSound {
         await ctx.audioWorklet.addModule(WORKLET_URL);
         src = new AudioWorkletNode(ctx, 'thumper-physical', {
           numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2],
-          processorOptions: { seed, cfg: this.cfg, mode: this.simMode, viz: this.opts.viz !== false, quality: this.quality },
+          processorOptions: { seed, cfg: this.cfg, mode: this.simMode, viz: this.opts.viz !== false, quality: this.quality, warmMs: this._offline ? 0 : WARM_MS },
         });
       } catch (err) {
         console.warn('[physical-audio] worklet load failed:', err && err.message);
@@ -275,8 +301,13 @@ export class PhysicalEngineSound {
           this._sab = new Float64Array(new SharedArrayBuffer(8 * 8));
           src.port.postMessage({ type: 'sab', sab: this._sab.buffer });
         }
-        this.mode = 'worklet';
+        this.mode = 'worklet'; this._node = src; // messages and exhaust choices may arrive while it warms up
         if (Object.keys(this.physics).length) src.port.postMessage({ type: 'physics', p: this.physics });
+        // 'ready' comes once the model is built and compiled. Starting before that would put the first kick into the gap.
+        // A suspended context (no gesture yet) never constructs the processor: do not wait for it.
+        if (!this._offline && ctx.state === 'running') await new Promise((done) => { this._onReady = done; setTimeout(done, 1200); });
+        if (!this._offline) await clockSettled(ctx);
+        if (this.context !== ctx) throw new Error('disposed while loading');
       }
     }
     if (!src) {
@@ -288,9 +319,8 @@ export class PhysicalEngineSound {
         const ob = ev.outputBuffer;
         const L = ob.getChannelData(0), R = ob.numberOfChannels > 1 ? ob.getChannelData(1) : L;
         const t0 = performance.now();
-        this._pushLocalControls();
         const mt0 = e.time;
-        e.render(L, R, 0, L.length);
+        for (let i = 0; i < L.length; i += 128) this._renderLocal(L, R, i, 128);
         this._toRing(L, R, L.length);
         // this buffer is HEARD from ev.playbackTime on (currentTime is earlier by the ScriptProcessor's buffering)
         this._pollLocal(ev.playbackTime > 0 ? ev.playbackTime : ctx.currentTime, mt0);
@@ -318,10 +348,14 @@ export class PhysicalEngineSound {
     return e;
   }
 
-  _pushLocalControls() {
+  /** one block of a main-thread model; follow mode goes through the same LiveDrive as the worklet */
+  _renderLocal(L, R, offset, n) {
     const c = this._cur, e = this._local;
+    if (e.mode === 'follow') { this._live.render(e, c, L, R, offset, n); return; }
+    this._live.release(e);
     e.setControls(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7]);
     e.c.loadTorque = c[8]; e.c.extraInertia = c[9];
+    e.render(L, R, offset, n);
   }
 
   _pollLocal(t, mt0) {
@@ -339,7 +373,8 @@ export class PhysicalEngineSound {
       case 'frame': v.frame.set(m.buf); v.frameT = m.buf[1]; v.frameWall = performance.now(); node.port.postMessage({ type: 'ret', kind: 'frame', buf: m.buf }, [m.buf.buffer]); break;
       case 'cycle': v.cycle.set(m.buf); v.cycleN++; node.port.postMessage({ type: 'ret', kind: 'cycle', buf: m.buf }, [m.buf.buffer]); break;
       case 'strobe': if (!v.strobe) v.strobe = new Float32Array(m.buf.length); v.strobe.set(m.buf); v.strobeN++; node.port.postMessage({ type: 'ret', kind: 'strobe', buf: m.buf }, [m.buf.buffer]); break;
-      case 'stats': this.stats = m.stats; this.cpu = m.cpu; this._autoQuality(); break;
+      case 'ready': this._onReady?.(); this._onReady = null; break;
+      case 'stats': this.stats = m.stats; this.cpu = m.cpu; this._autoQuality(); this._buffer?.watch(this.context?.playbackStats, performance.now(), this._cur[6] === 1); break;
     }
   }
 
@@ -387,8 +422,7 @@ export class PhysicalEngineSound {
     let n = Math.round(dt * e.fs);
     while (n > 0) {
       const k = Math.min(n, 128);
-      this._pushLocalControls();
-      e.render(pv.L, pv.R, 0, k);
+      this._renderLocal(pv.L, pv.R, 0, k);
       this._toRing(pv.L, pv.R, k);
       n -= k; pv.t += k / e.fs;
       this._pollLocal(pv.t);
@@ -481,13 +515,23 @@ export class PhysicalEngineSound {
 
   setVolume(v) { this.volume = Math.max(0, Math.min(1.5, +v || 0)); this._applyGain(); }
   setMuted(b) { this.muted = !!b; this._applyGain(); this._suspendIfIdle(); }
+  /** 'full' (headphones, desktop speakers) or 'phone' (../speaker.js) */
+  setSpeaker(name, { remember = false } = {}) {
+    if (!SPEAKER[name]) return;
+    this.speaker = name;
+    if (remember) rememberSpeaker(name);
+    this._applyGainMode();
+  }
   setGainMode(m) { this.gainMode = GAIN[m] ? m : 'comfort'; this._applyGainMode(); }
   setEnvironment(name) { this.environment = name === 'garage' ? 'garage' : 'outdoor'; this._applyEnvironment(); }
 
   _applyGainMode() {
     if (!this._trim) return;
     const g = GAIN[this.gainMode], t = this.context.currentTime;
-    this._trim.gain.setTargetAtTime(g.trim, t, 0.05);
+    const sp = SPEAKER[this.speaker], shelf = sp.shelf !== 0 || this._shelfOn;
+    if (shelf && !this._shelfOn) { this._trim.disconnect(this._comp); this._trim.connect(this._shelf); this._shelf.connect(this._comp); this._shelfOn = true; }
+    this._shelf.gain.setTargetAtTime(sp.shelf, t, 0.05);
+    this._trim.gain.setTargetAtTime(g.trim * sp.gain, t, 0.05);
     this._comp.threshold.value = g.thr; this._comp.ratio.value = g.ratio; this._comp.knee.value = g.knee;
   }
   _applyEnvironment() {
@@ -500,9 +544,10 @@ export class PhysicalEngineSound {
   }
   _applyGain() {
     if (!this._master || !this.context) return;
-    const g = this.muted || this._hidden ? 0 : this.volume, t = this.context.currentTime;
+    // start one output buffer later: the device may be rendering past currentTime already, and a late start is a step
+    const g = this.muted || this._hidden ? 0 : this.volume, t = this.context.currentTime + Math.min(0.05, this.context.baseLatency || 0);
     this._master.gain.cancelScheduledValues(t);
-    this._master.gain.setTargetAtTime(g, t, 0.03);
+    this._master.gain.setTargetAtTime(g, t, 0.02); // −65 dB when the context suspends 150 ms later (_suspendIfIdle)
   }
   _suspendIfIdle() {
     const ctx = this.context;

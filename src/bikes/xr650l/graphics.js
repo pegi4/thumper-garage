@@ -1,5 +1,5 @@
-// Honda XR650L — canvas graphics: tank stripes, shroud "XR" graphics, side-panel "XR650L" lettering,
-// and the speedometer dial (mph outer scale / km/h inner, odometer + trip windows, as in reference photo 3).
+// Honda XR650L — canvas graphics: tank stripes and "XR" lettering, side-cover slots, seat lettering
+// and the speedometer dial (reference photo 3).
 import * as THREE from 'three';
 import { decal } from '../../core/materials.js';
 
@@ -32,92 +32,69 @@ function poly(ctx, w, h, pts, fill, fwdRight) {
   ctx.fill();
 }
 
+// The tank decal covers x 0.65–0.95 m, y 0.845–1.05 m on the bike; shapes below are traced in those metres from the
+// calibrated Honda side photos (hondanews 2024, 2022 and 2014 in research/_3d-references/ortho; ±3 mm estimates).
+export const TANK_DECAL = { x: 0.81, y: 0.94, w: 0.33, h: 0.21 };
+const tankUV = ([x, y]) => [(x - TANK_DECAL.x) / TANK_DECAL.w + 0.5, 0.5 - (y - TANK_DECAL.y) / TANK_DECAL.h];
+/** the cut-letter "XR" of the 2022-on bikes, in bike metres */
+const XR_X = [[0.765, 0.98], [0.8, 0.975], [0.81, 0.967], [0.83, 0.97], [0.859, 0.964], [0.816, 0.954], [0.829, 0.939], [0.862, 0.964], [0.952, 0.951], [0.934, 0.936], [0.912, 0.932], [0.942, 0.908], [0.902, 0.914], [0.877, 0.941], [0.903, 0.944], [0.908, 0.949], [0.888, 0.953], [0.853, 0.928], [0.843, 0.924], [0.8, 0.93], [0.789, 0.944], [0.757, 0.938], [0.718, 0.944], [0.78, 0.957]];
+const XR_14 = [[0.756, 0.994], [0.783, 0.986], [0.792, 0.978], [0.827, 0.976], [0.892, 0.959], [0.889, 0.954], [0.867, 0.955], [0.878, 0.942], [0.852, 0.946], [0.84, 0.959], [0.828, 0.955], [0.81, 0.963], [0.782, 0.968], [0.774, 0.976], [0.726, 0.98], [0.768, 0.98]];
+
 /**
  * Tank side graphic. scheme: { kind, secondary, accent, primary }. fwdRight = front of the bike toward +u.
- * kind 'white24' (red & blue sweep), 'white23' (red & black), 'whiteRef' (2009–22 red/black), 'red' (1990s red: white/black flash).
+ * 'white24': blue and red blocks; 'white23' / 'whiteRef': the same blocks in red and black (2022 photo);
+ * 'red': black and silver sweeps of the red bikes (2014 photo).
  */
 export function tankDecal(scheme, fwdRight) {
   return decal((ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
-    const s1 = scheme.secondary, s2 = scheme.accent;
-    if (scheme.kind === 'white24') {
-      // 2024+ (press photo): slanted blue/red blocks above and below a big outlined black "XR", small red "650L"
-      const P = (pts, col) => poly(ctx, w, h, pts, col, fwdRight);
-      const blue = scheme.accent, red = scheme.secondary;
-      // block corners traced from the calibrated 2024 press photo (decal box x 0.65–0.95 m, y 0.845–1.05 m)
-      P([[0.503, 0.05], [0.607, 0.05], [0.497, 0.302], [0.383, 0.293]], blue);
-      P([[0.627, 0.063], [0.83, 0.093], [0.713, 0.351], [0.51, 0.312]], red);
-      P([[0.293, 0.537], [0.35, 0.537], [0.127, 0.98], [0.04, 0.917]], blue);
-      P([[0.373, 0.571], [0.597, 0.6], [0.453, 0.849], [0.133, 0.98]], red);
-      // very wide, flat, heavily slanted "XR" (≈ 0.23 m × 0.06 m on the real tank) with a grey drop shadow
-      const xr = fwdRight ? w * 0.565 : w * 0.435;
-      const xf = { align: 'center', skew: -0.34, sx: 2.35, font: '"Arial Black", Impact, sans-serif' };
-      ctx.save(); ctx.globalAlpha = 0.45;
-      letter(ctx, 'XR', xr - w * 0.012, h * 0.644 + h * 0.03, h * 0.42, '#5a5a5a', xf);
+    const P = (pts, col) => poly(ctx, w, h, pts.map(tankUV), col, fwdRight);
+    // lettering must read normally on both sides: on the left it keeps its shape and only its place is mirrored
+    const T = (pts, col, mid, line) => {
+      const q = pts.map(tankUV), c = tankUV([mid, 0])[0], off = fwdRight ? 0 : 1 - 2 * c;
+      ctx.beginPath(); q.forEach(([u, v], i) => (i ? ctx.lineTo((u + off) * w, v * h) : ctx.moveTo((u + off) * w, v * h))); ctx.closePath();
+      if (line) { ctx.lineJoin = 'round'; ctx.strokeStyle = line; ctx.lineWidth = 9; ctx.stroke(); }
+      ctx.fillStyle = col; ctx.fill();
+    };
+    // parts = [text, colour] runs set on one baseline; span = printed width in bike metres, measured from the font in use
+    const word = (parts, x, y, size, span, mid, tilt) => {
+      const [u, v] = tankUV([x, y]), c = tankUV([mid, 0])[0];
+      ctx.save(); ctx.translate((fwdRight ? u : u + 1 - 2 * c) * w, v * h); ctx.rotate(tilt);
+      ctx.font = `900 ${size * h}px ${FONT}`;
+      const adv = parts.map(([t]) => ctx.measureText(t).width), sx = (span / TANK_DECAL.w * w) / adv.reduce((a, b) => a + b, 0);
+      let run = 0;
+      parts.forEach(([t, col], i) => { letter(ctx, t, run * sx, 0, size * h, col, { align: 'left', skew: -0.35, sx }); run += adv[i]; });
       ctx.restore();
-      letter(ctx, 'XR', xr, h * 0.644, h * 0.42, '#141414', { ...xf, stroke: '#ffffff', lw: 8 });
-      // "650L": small, dark "650" and red "L", under the R
-      const lx = fwdRight ? w * 0.77 : w * 0.23; // mirrored placement (under the front letter), text itself reads normally
-      letter(ctx, '650', lx - w * 0.018, h * 0.712, h * 0.1, '#1e1e1e', { align: 'center', skew: -0.3, sx: 1.6 });
-      letter(ctx, 'L', lx + w * 0.07, h * 0.712, h * 0.1, red, { align: 'center', skew: -0.3, sx: 1.6 });
-    } else if (scheme.kind === 'red') {
-      // 90s XR650L: white + black flash sweeping back from the knee area, HONDA wordmark in white
-      poly(ctx, w, h, [[1.0, 0.55], [0.55, 0.62], [0.05, 0.80], [0.02, 0.9], [0.6, 0.72], [1.0, 0.68]], '#f4f4f0', fwdRight);
-      poly(ctx, w, h, [[1.0, 0.70], [0.6, 0.74], [0.04, 0.93], [0.06, 0.98], [0.62, 0.80], [1.0, 0.78]], '#151515', fwdRight);
-      letter(ctx, 'HONDA', w * 0.5, h * 0.47, h * 0.24, '#f6f6f2', { align: 'center', skew: -0.12 });
-    } else {
-      // current white bikes: long sweep stripes from the front of the tank down/back toward the seat
-      poly(ctx, w, h, [[1.0, 0.50], [0.62, 0.56], [0.0, 0.78], [0.0, 0.88], [0.64, 0.66], [1.0, 0.62]], s1, fwdRight);
-      poly(ctx, w, h, [[1.0, 0.66], [0.66, 0.70], [0.0, 0.92], [0.0, 0.97], [0.67, 0.77], [1.0, 0.74]], s2, fwdRight);
-      letter(ctx, 'HONDA', w * 0.5, h * 0.42, h * 0.22, s1, { align: 'center', skew: -0.12 });
-      if (scheme.kind === 'whiteRef') letter(ctx, 'HONDA', w * 0.5, h * 0.42, h * 0.22, s2, { align: 'center', skew: -0.12 });
-    }
-  }, { width: 1024, height: 512, key: `xr650l-tank-${scheme.kind}-${scheme.secondary}-${scheme.accent}-${fwdRight}` });
-}
-
-/** Shroud graphic: big "XR" + speed stripes. */
-export function shroudDecal(scheme, fwdRight) {
-  return decal((ctx, w, h) => {
-    ctx.clearRect(0, 0, w, h);
+    };
     if (scheme.kind === 'red') {
-      // reference photo 1: black panel with yellow "XR" and white pin stripe
-      poly(ctx, w, h, [[0.98, 0.2], [0.1, 0.42], [0.04, 0.72], [0.96, 0.52]], '#141414', fwdRight);
-      poly(ctx, w, h, [[0.97, 0.56], [0.06, 0.78], [0.05, 0.83], [0.96, 0.61]], '#f2c200', fwdRight);
-      const x = fwdRight ? w * 0.36 : w * 0.64;
-      letter(ctx, 'XR', x, h * 0.66, h * 0.36, '#f2c200', { align: 'center', stroke: '#141414', lw: 6 });
-    } else {
-      poly(ctx, w, h, [[1.0, 0.30], [0.0, 0.62], [0.0, 0.74], [1.0, 0.42]], scheme.secondary, fwdRight);
-      poly(ctx, w, h, [[1.0, 0.46], [0.0, 0.78], [0.0, 0.83], [1.0, 0.52]], scheme.accent, fwdRight);
-      const x = fwdRight ? w * 0.42 : w * 0.58;
-      letter(ctx, 'XR', x, h * 0.5, h * 0.36, scheme.secondary, { align: 'center', stroke: '#ffffff', lw: 5 });
+      P([[0.852, 1.037], [0.9, 0.99], [0.945, 0.935], [0.962, 0.916], [0.963, 0.904], [0.92, 0.882], [0.84, 0.9], [0.766, 0.914], [0.81, 0.909], [0.92, 0.9], [0.948, 0.912], [0.94, 0.925], [0.9, 0.98]], '#b9bcbf');
+      P([[0.85, 1.036], [0.885, 1.01], [0.94, 0.938], [0.95, 0.913], [0.935, 0.9], [0.91, 0.896], [0.86, 0.9], [0.805, 0.913], [0.91, 0.911], [0.924, 0.917], [0.905, 0.955]], '#141414');
+      P([[0.92, 0.882], [0.885, 0.868], [0.85, 0.849], [0.88, 0.877], [0.86, 0.892]], '#141414');
+      P([[0.71, 0.968], [0.8, 0.949], [0.888, 0.93], [0.913, 0.922], [0.88, 0.945], [0.83, 0.947], [0.76, 0.959]], '#b9bcbf');
+      T(XR_14, '#141414', 0.809, '#e9eaea');
+      word([['650L', '#c3c6c9']], 0.785, 0.893, 0.075, 0.09, 0.83, 0.2);
+      return;
     }
-  }, { width: 512, height: 256, key: `xr650l-shroud-${scheme.kind}-${scheme.secondary}-${scheme.accent}-${fwdRight}` });
+    const first = scheme.kind === 'white24' ? scheme.accent : scheme.secondary, second = scheme.kind === 'white24' ? scheme.secondary : scheme.accent;
+    P([[0.809, 1.035], [0.839, 1.031], [0.8, 0.982], [0.77, 0.987]], first);
+    P([[0.849, 1.029], [0.904, 1.021], [0.864, 0.973], [0.807, 0.981]], second);
+    P([[0.73, 0.935], [0.76, 0.93], [0.687, 0.841], [0.666, 0.856]], first);
+    P([[0.767, 0.929], [0.829, 0.92], [0.79, 0.873], [0.694, 0.841]], second);
+    T(XR_X, '#1d1e1f', 0.835);
+    word([['650', '#1d1e1f'], ['L', scheme.secondary]], 0.851, 0.906, 0.066, 0.09, 0.898, 0.12);
+  }, { width: 1024, height: 640, key: `xr650l-tank-${scheme.kind}-${scheme.secondary}-${scheme.accent}-${fwdRight}` });
 }
 
-/** Side-panel model lettering. */
+/** Side cover: only the two slanted slots under the seat (the stock covers carry no lettering in any Honda photo). */
+export const SIDE_DECAL = { x: 0.217, y: 0.843, w: 0.16, h: 0.05 };
 export function sidePanelDecal(scheme, fwdRight) {
   return decal((ctx, w, h) => {
     ctx.clearRect(0, 0, w, h);
-    // two moulded vent slots in the upper rear of the cover (decal spans x 0.12–0.48, y 0.70–0.85 on the bike)
-    const slot = (u0, u1, v0, v1) => {
-      const x0 = (fwdRight ? u0 : 1 - u1) * w, x1 = (fwdRight ? u1 : 1 - u0) * w;
-      ctx.fillStyle = '#2a2a2c'; ctx.beginPath();
-      const r = (v1 - v0) * h / 2;
-      ctx.moveTo(x0 + r, v0 * h); ctx.lineTo(x1 - r, v0 * h); ctx.arc(x1 - r, (v0 + v1) * h / 2, r, -Math.PI / 2, Math.PI / 2);
-      ctx.lineTo(x0 + r, v1 * h); ctx.arc(x0 + r, (v0 + v1) * h / 2, r, Math.PI / 2, 1.5 * Math.PI); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(x0 + r, v1 * h - 1.5, x1 - x0 - 2 * r, 1.5);
-    };
-    slot(0.03, 0.28, 0.03, 0.075); slot(0.32, 0.58, 0.06, 0.105);
-    if (scheme.kind === 'white24') return;
-    ctx.save(); ctx.translate(0, h * 0.35); ctx.scale(1, 0.55);
-    const red = scheme.kind === 'red' ? '#c8102e' : scheme.secondary;
-    const dark = scheme.kind === 'red' ? '#141414' : scheme.accent;
-    letter(ctx, 'XR', w * 0.08, h * 0.62, h * 0.5, red, { skew: -0.2 });
-    letter(ctx, '650L', w * 0.43, h * 0.62, h * 0.4, dark, { skew: -0.2 });
-    ctx.fillStyle = red;
-    ctx.fillRect(w * 0.08, h * 0.72, w * 0.84, h * 0.06);
-    ctx.restore();
-  }, { width: 1024, height: 448, key: `xr650l-side-${scheme.kind}-${scheme.secondary}-${scheme.accent}-${fwdRight}` });
+    const X = (x) => { const u = (x - SIDE_DECAL.x) / SIDE_DECAL.w + 0.5; return (fwdRight ? u : 1 - u) * w; };
+    const Y = (y) => (0.5 - (y - SIDE_DECAL.y) / SIDE_DECAL.h) * h;
+    ctx.lineCap = 'round'; ctx.strokeStyle = '#1c1c1e'; ctx.lineWidth = 0.0062 / SIDE_DECAL.h * h;
+    for (const [a, b] of [[[0.149, 0.858], [0.207, 0.848]], [[0.227, 0.843], [0.284, 0.829]]]) { ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); ctx.stroke(); }
+  }, { width: 512, height: 160, key: `xr650l-side-${fwdRight}` });
 }
 
 /** White serif HONDA lettering on the seat cover sides (2009+ seats). */
@@ -133,51 +110,32 @@ export function seatDecal() {
   }, { width: 512, height: 108, key: 'xr650l-seat-honda' });
 }
 
-/** Speedometer face like the real XR650L clock (photo 3): 0–85 mph outer, km/h inner, odo + trip. */
+/** Rectangular XR650L clock (reference photo 3): 5–115 mph round a square scale, green km/h inside, odometer + trip. */
+export const speedoAngle = (mph) => (212 - 229 * (mph - 5) / 110) * Math.PI / 180;
 export function speedoFace() {
-  return decal((c, S) => {
-    c.fillStyle = '#0a0a0b'; c.fillRect(0, 0, S, S);
-    c.translate(S / 2, S / 2);
-    const a0 = -220 * Math.PI / 180, a1 = 40 * Math.PI / 180;
-    const ang = (v, max) => a0 + (a1 - a0) * (v / max);
-    // outer mph scale 0..85 (labels every 10 from 5)
-    for (let v = 0; v <= 85; v += 2.5) {
-      const a = ang(v, 85), major = v % 10 === 5, mid = v % 5 === 0;
-      c.strokeStyle = '#f2f2f2'; c.lineWidth = major ? 6 : mid ? 4 : 2;
-      const r0 = major ? 196 : mid ? 205 : 212;
-      c.beginPath(); c.moveTo(Math.cos(a) * 228, Math.sin(a) * 228); c.lineTo(Math.cos(a) * r0, Math.sin(a) * r0); c.stroke();
-      if (major) {
-        c.fillStyle = '#f2f2f2'; c.font = `bold 34px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(String(v), Math.cos(a) * 166, Math.sin(a) * 166);
-      }
+  return decal((c, w, h) => {
+    c.fillStyle = '#0c1014'; c.fillRect(0, 0, w, h);
+    const px = w * 0.48, py = h * 0.5;
+    // distance from the pivot to the square scale line in direction a
+    const box = { l: w * 0.26, r: w * 0.25, t: h * 0.27, b: h * 0.27 };
+    const edge = (a) => { const dx = Math.cos(a), dy = -Math.sin(a); return Math.min(dx > 0 ? box.r / dx : box.l / -dx, dy > 0 ? box.b / dy : box.t / -dy); };
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.strokeStyle = '#f2f2f2'; c.lineWidth = 3; c.beginPath();
+    for (let v = 5; v <= 115; v += 1) { const a = speedoAngle(v), r = edge(a); c[v === 5 ? 'moveTo' : 'lineTo'](px + Math.cos(a) * r, py - Math.sin(a) * r); }
+    c.stroke();
+    for (let v = 5; v <= 115; v += 5) {
+      const a = speedoAngle(v), r = edge(a), major = v % 10 === 5;
+      c.lineWidth = major ? 5 : 3; c.beginPath(); c.moveTo(px + Math.cos(a) * r, py - Math.sin(a) * r); c.lineTo(px + Math.cos(a) * (r + (major ? 20 : 12)), py - Math.sin(a) * (r + (major ? 20 : 12))); c.stroke();
+      if (major) { c.fillStyle = '#f2f2f2'; c.font = `bold 27px ${FONT}`; c.fillText(String(v), px + Math.cos(a) * (r + 46), py - Math.sin(a) * (r + 40)); }
     }
-    // inner km/h scale (green/red digits as on the real dial)
-    for (let k = 20; k <= 130; k += 20) {
-      const v = k * 0.6214, a = ang(v, 85);
-      c.fillStyle = k >= 120 ? '#ff5a3a' : '#5cd25c'; c.font = `bold 20px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText(String(k), Math.cos(a) * 128, Math.sin(a) * 128);
-      c.strokeStyle = c.fillStyle; c.lineWidth = 3;
-      c.beginPath(); c.moveTo(Math.cos(a) * 146, Math.sin(a) * 146); c.lineTo(Math.cos(a) * 140, Math.sin(a) * 140); c.stroke();
-    }
-    // odometer + trip windows
-    const win = (x, y, w, h, digits, red) => {
-      c.fillStyle = '#1b1b1d'; c.fillRect(x, y, w, h);
-      c.strokeStyle = '#555'; c.lineWidth = 2; c.strokeRect(x, y, w, h);
-      const n = digits.length, cw = w / n;
-      for (let i = 0; i < n; i++) {
-        c.fillStyle = red && i === n - 1 ? '#c81818' : '#0d0d0d';
-        c.fillRect(x + i * cw + 2, y + 3, cw - 4, h - 6);
-        c.fillStyle = '#f0f0f0'; c.font = `bold ${Math.round(h * 0.7)}px Arial`; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillText(digits[i], x + i * cw + cw / 2, y + h / 2 + 1);
-      }
-    };
-    win(-95, -55, 190, 42, '007428', true);
-    win(-70, 95, 120, 34, '0384', false);
-    c.fillStyle = '#d0d0d0'; c.font = `16px Arial`; c.textAlign = 'center';
-    c.fillText('TRIP', -10, 150);
-    c.font = `bold 30px ${FONT}`; c.fillText('mph', 120, 150);
-    c.font = `16px Arial`; c.fillText('km/h', 120, 172);
-  }, { width: 512, height: 512, key: 'xr650l-speedo', transparent: false });
+    for (let k = 20; k <= 180; k += 20) { const a = speedoAngle(k * 0.6214), r = edge(a) - 24; c.fillStyle = '#5cd25c'; c.font = `bold 16px ${FONT}`; c.fillText(String(k), px + Math.cos(a) * r, py - Math.sin(a) * r); }
+    const win = (x, y, ww, hh, digits) => { const cw = ww / digits.length; [...digits].forEach((d, i) => { const last = i === digits.length - 1; c.fillStyle = last ? '#e8e8e4' : '#050505'; c.fillRect(x + i * cw + 1, y, cw - 2, hh); c.fillStyle = last ? '#111' : '#f0f0f0'; c.font = `bold ${Math.round(hh * 0.8)}px Arial`; c.fillText(d, x + i * cw + cw / 2, y + hh / 2 + 1); }); };
+    win(px - 72, py - 74, 150, 32, '000742');
+    win(px - 62, py + 78, 124, 32, '6384');
+    c.fillStyle = '#d0d0d0'; c.font = '15px Arial'; c.fillText('TRIP', px, py + 124);
+    c.fillStyle = '#f2f2f2'; c.font = `bold 26px ${FONT}`; c.fillText('mph', px + 165, py + 96);
+    c.fillStyle = '#5cd25c'; c.font = 'bold 17px Arial'; c.fillText('km/h', px + 165, py + 124);
+  }, { width: 512, height: 420, key: 'xr650l-speedo', transparent: false });
 }
 
 /** Indicator console face (turn, high beam, neutral) — small dark strip with coloured windows. */

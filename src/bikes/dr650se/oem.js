@@ -61,6 +61,8 @@ export const OEM_PARTS = {
   throttle_grip: ['57110-12D11', 'GRIP,THROTTLE', 'FIG.468A ref 1'],
   throttle_housing: ['57100-14D00', 'CASE ASSY,THROTTLE', 'FIG.468A ref 2'],
   clutch_lever: ['57500-12E30', 'LEVER ASSY,CLUTCH', 'FIG.469A ref 2'],
+  knuckle_cover_right: ['57341-05D10-{c}', 'COVER,KNUCKLE RH', 'FIG.468A ref 10'],
+  knuckle_cover_left: ['57541-31D20-{c}', 'COVER,KNUCKLE LH', 'FIG.469A ref 12'],
   mirror_right: ['56500-06G30', 'MIRROR ASSY,REAR VIEW RH', 'FIG.462A ref 7'],
   mirror_left: ['56600-06G30', 'MIRROR ASSY,REAR VIEW LH', 'FIG.462A ref 8'],
   clutch_cable: ['58200-32E01', 'CABLE ASSY,CLUTCH', 'FIG.462A ref 9'],
@@ -77,6 +79,7 @@ export const OEM_PARTS = {
   airbox: ['13700-32E00', 'CLEANER ASSY,AIR', 'FIG.155A ref 1'],
   air_filter: ['13780-32E00', 'FILTER', 'FIG.155A ref 2'],
   airbox_boot: ['13881-32E00', 'TUBE,OUTLET', 'FIG.155A ref 15'],
+  tank_front_cover: ['44271-32E00', 'COVER,FUEL TANK,FRONT', 'FIG.420A ref 7'],
   // bodywork
   side_cover_right: ['47111-32E10-{c}', 'COVER,FRAME RH', 'FIG.445A ref 1'],
   side_cover_left: ['47211-32E10-{c}', 'COVER,FRAME LH', 'FIG.445A ref 4'],

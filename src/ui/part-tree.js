@@ -1,5 +1,8 @@
 // Searchable part tree grouped by GROUPS, with isolate / explode toggles per group.
-import { h, clear, icon, GROUP_KEYS, groupName, groupColor } from './dom.js';
+import { h, clear, icon, GROUP_KEYS, GROUP_META, groupColor } from './dom.js';
+import { t, tn, lang } from './i18n.js';
+
+const shortName = (g) => GROUP_META[g]?.short || g;
 
 export class PartTree {
   /**
@@ -20,7 +23,7 @@ export class PartTree {
     this._rows = new Map();
 
     this.search = h('input.tree-search', {
-      type: 'search', placeholder: 'Search parts…  ( / )', spellcheck: 'false', autocomplete: 'off',
+      type: 'search', 'aria-label': t('Find a part'), placeholder: t('Find a part'), spellcheck: 'false', autocomplete: 'off',
       oninput: () => { this.query = this.search.value.trim().toLowerCase(); this.render(); },
       onkeydown: (e) => {
         if (e.key === 'Escape') { this.search.value = ''; this.query = ''; this.render(); this.search.blur(); }
@@ -28,11 +31,22 @@ export class PartTree {
         e.stopPropagation();
       },
     });
+    // everyday names ("muffler", "bat") come with the part notes, fetched when someone starts searching
+    this.names = null;
+    this.search.addEventListener('focus', () => this.loadNames());
     this.summary = h('div.tree-summary');
     this.isoBar = h('div.iso-bar');
     this.list = h('div.tree-list');
     root.append(h('div.tree-head', h('span.search-ico', { html: icon('search') }), this.search), this.summary, this.isoBar, this.list);
   }
+
+  loadNames() {
+    if (this.names) return;
+    import('./part-glossary.js').then((m) => { this.names = m.partAlias; this.render(); }, () => {});
+  }
+
+  relabel() { if (lang === 'sl' && this.expanded.size) this.loadNames();
+    this.search.placeholder = t('Find a part'); this.search.setAttribute('aria-label', t('Find a part')); this.render(); }
 
   setModel(model) {
     this.model = model;
@@ -85,14 +99,14 @@ export class PartTree {
     if (!m) { this.summary.textContent = ''; return; }
     const by = m.partsByGroup();
     const q = this.query;
-    const match = (p) => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || (p.info?.desc || '').toLowerCase().includes(q) || (p.info?.material || '').toLowerCase().includes(q);
+    const match = (p) => !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || (p.info?.desc || '').toLowerCase().includes(q) || (p.info?.material || '').toLowerCase().includes(q) || !!this.names?.(p, lang).toLowerCase().includes(q);
     let total = 0, shown = 0;
     // isolation bar
     clear(this.isoBar);
     const isoActive = (this.isoGroups && this.isoGroups.size) || (this.isoParts && this.isoParts.size);
     if (isoActive) {
-      const what = this.isoParts?.size ? `${this.isoParts.size} part${this.isoParts.size > 1 ? 's' : ''}` : [...this.isoGroups].map((g) => groupName(g).split(' ')[0]).join(', ');
-      this.isoBar.append(h('span', { html: `${icon('isolate')} Isolated: <b>${what}</b>` }), h('button.btn.tiny', { onclick: () => this.cb.onClearIsolation() }, 'Show all'));
+      const what = this.isoParts?.size ? tn(this.isoParts.size, 'part') : [...this.isoGroups].map((g) => t(shortName(g))).join(', ');
+      this.isoBar.append(h('span', { html: `${icon('isolate')} ${t('Only')} <b>${what}</b>` }), h('button.btn.tiny', { onclick: () => this.cb.onClearIsolation() }, t('Show all')));
     }
     this.isoBar.classList.toggle('on', !!isoActive);
 
@@ -107,43 +121,44 @@ export class PartTree {
       const isoOn = this.isoGroups?.has(g);
       const dim = (this.isoGroups?.size && !isoOn) || false;
       const exOn = this.explodeGroups.has(g);
+      const toggle = () => { if (this.expanded.has(g)) this.expanded.delete(g); else this.expanded.add(g); this.render(); };
       const head = h('div.group-row', {
         class: `group-row${open ? ' open' : ''}${dim ? ' dim' : ''}${isoOn ? ' iso' : ''}`,
         onclick: (e) => {
-          if (e.target.closest('button')) return;
-          if (this.expanded.has(g)) this.expanded.delete(g); else this.expanded.add(g);
-          this.render();
+          if (e.target.closest('.icon-btn')) return;
+          toggle();
+          this.list.querySelector(`[data-g="${g}"]`)?.focus({ preventScroll: true });
         },
       },
       h('span.chev', { html: icon('chevron') }),
       h('span.gdot', { style: { background: groupColor(g) } }),
-      h('span.gname', { title: groupName(g) }, groupName(g)),
+      h('button.gname', { type: 'button', dataset: { g }, 'aria-expanded': String(!!open), title: t(shortName(g)) }, t(shortName(g))),
       h('span.gcount', q ? `${vis.length}/${parts.length}` : String(parts.length)),
-      this.explodeMode ? h('button.icon-btn.ex-btn', { class: `icon-btn ex-btn${exOn ? ' on' : ''}`, title: exOn ? 'Explode this group: ON' : 'Explode this group: OFF', html: icon('explode'), onclick: () => this.cb.onExplodeGroup(g, !exOn) }) : null,
-      h('button.icon-btn', { class: `icon-btn${isoOn ? ' on' : ''}`, title: 'Isolate group (shift-click to add)', html: icon('isolate'), onclick: (e) => this.cb.onIsolateGroup(g, e.shiftKey) }),
+      this.explodeMode ? h('button.icon-btn.ex-btn', { class: `icon-btn ex-btn${exOn ? ' on' : ''}`, title: exOn ? t('Keep this group in place') : t('Spread this group'), 'aria-label': exOn ? t('Keep this group in place') : t('Spread this group'), 'aria-pressed': String(exOn), html: icon('explode'), onclick: () => this.cb.onExplodeGroup(g, !exOn) }) : null,
+      h('button.icon-btn', { class: `icon-btn${isoOn ? ' on' : ''}`, title: t('Show only this group (Shift adds)'), 'aria-label': t('Show only this group (Shift adds)'), 'aria-pressed': String(!!isoOn), html: icon('isolate'), onclick: (e) => this.cb.onIsolateGroup(g, e.shiftKey) }),
       );
       this.list.append(head);
       if (!open) continue;
       const box = h('div.group-parts');
       for (const p of vis) {
-        const row = h('div.part-row', {
+        const row = h('button.part-row', {
+          type: 'button',
           class: `part-row${p.id === this.selected ? ' sel' : ''}${this.isoParts?.has(p.id) ? ' iso' : ''}`,
           dataset: { id: p.id },
           title: p.info?.desc || p.name,
-          onclick: () => this.cb.onSelect(p.id, { fly: false }),
-          ondblclick: () => this.cb.onSelect(p.id, { fly: true }),
+          onclick: () => this.cb.onSelect(p.id, { fly: true }),
           onmouseenter: () => this.cb.onHover(p.id),
           onmouseleave: () => this.cb.onHover(null),
-        }, h('span.pname', highlight(p.name, q)), h('span.pid', p.id));
+        }, h('span.pname', highlight(p.name, q)), lang === 'sl' && this.names ? h('span.pid', this.names(p, 'sl')) : null);
         this._rows.set(p.id, row);
         box.append(row);
       }
       this.list.append(box);
     }
     this.summary.innerHTML = q
-      ? `<b>${shown}</b> of ${total} parts match`
-      : `<b>${total}</b> parts · <b>${by.size}</b> groups`;
-    if (!shown && q) this.list.append(h('div.empty', 'No parts match.'));
+      ? t('{n} of {total} parts', { n: shown, total })
+      : tn(total, 'part');
+    if (!shown && q) this.list.append(h('div.empty', t('No part matches. Try another word.')));
   }
 }
 

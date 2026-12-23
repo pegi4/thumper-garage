@@ -160,7 +160,7 @@ export function buildDisplay({b,part,S,steered},pos) {
   const moulding = P.lathe([[0,-.033],[.029,-.033],[.047,-.021],[.055,-.015],[.059,-.007],
     [.060,.002],[.058,.009],[.0565,.015],[0,.015]],{material:M.blackPlastic,segments:44});
   const bezel = P.lathe([[.055,.005],[.058,.004],[.060,.006],[.060,.012],[.0575,.0175],
-    [.0552,.018],[.0549,.016]],{material:M.blackCastAlu,segments:52});
+    [.0552,.018],[.0549,.016]],{material:M.castAlu,segments:52});
   const screws = [-1,1].map(s => at(P.roundedBox(.012,.009,.008,.003,{material:M.rubber}),-.013,.012,s*.053));
   const housing = at(new THREE.Group().add(batch(moulding,bezel,...screws),face),...pos.toArray());
   housing.rotation.z = .43;

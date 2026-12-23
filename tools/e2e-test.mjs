@@ -60,6 +60,14 @@ function check(name, ok, detail = '') {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const page = await browser.newPage();
+// panels start closed since the bike got the stage: open the engine panel the way a returning visitor has it
+const openPanel = (p) => p.evaluateOnNewDocument(() => { try { localStorage.setItem('tg.right', '0'); } catch { /* opaque origin */ } });
+await openPanel(page);
+/** Camera names sit behind the View button when a panel leaves no room for the row. */
+const pickView = async (v) => {
+  if (await page.$eval('#btn-view', (b) => b.offsetParent !== null)) await page.click('#btn-view');
+  await page.click(`#views button[data-view="${v}"]`);
+};
 await page.setViewport({ width: 1400, height: 900 });
 page.on('console', (m) => { if (['error', 'warn', 'warning'].includes(m.type())) logs.push(`[${m.type()}] ${m.text()}`); });
 page.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
@@ -178,7 +186,7 @@ async function configTests() {
     // ── exhaust: pick A, put B in the B slot, A ⇄ B; 3D + sound follow ──
     await openCfg('exhaust');
     // the silencers sit at the back (behind the side plates on some bikes): judge them from the Rear view
-    await page.click('#views button[data-view="rear"]'); await sleep(300); await camStill(); await snap(`${id}-exS`);
+    await pickView('rear'); await sleep(300); await camStill(); await snap(`${id}-exS`);
     const calls0 = await E(() => window.__app.sound.__calls.length);
     await page.click(`.cfg-card[data-set="exhaust"][data-v="${O.A}"]`); await settle();
     await snap(`${id}-exA`);
@@ -195,7 +203,7 @@ async function configTests() {
     const engineAB = await E(() => document.querySelector('.snd-ex')?.value);
     check(`${L}: A ⇄ B swaps to "${O.Bname}" (3D + sound + engine panel)`, ab1.B === O.B && s.cfg.exhaust === O.B && s.hubEx === O.B && s.innerEx === O.B && engineAB === O.B && d > 0.0008, `ab ${JSON.stringify(ab1)} · ${pct(d)} · panel ${engineAB}`);
     await shot(`cfg_${id}_2_exhaustB`);
-    await page.click('#views button[data-view="iso"]'); await sleep(300); await camStill();
+    await pickView('iso'); await sleep(300); await camStill();
     await page.keyboard.press('a'); await settle(); // the A key (engine panel pair = configurator pair) swaps back
     s = await cfgState();
     check(`${L}: key A swaps back to A (visual follows)`, s.cfg.exhaust === O.A && s.innerEx === O.A, `${s.cfg.exhaust}`);
@@ -230,7 +238,7 @@ async function configTests() {
     const built = await cfgState();
     // ── share link round-trip (new tab, same profile) ──
     {
-      const p2 = await browser.newPage();
+      const p2 = await browser.newPage(); await openPanel(p2);
       await p2.setViewport({ width: 1200, height: 800 });
       p2.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
       await p2.goto(url.share, { waitUntil: 'load', timeout: 60000 });
@@ -584,7 +592,7 @@ try {
   if (opt.only !== 'core') await configTests();
   // ── classic-synth fallback: no AudioWorklet in this browser ──
   {
-    const p2 = await browser.newPage();
+    const p2 = await browser.newPage(); await openPanel(p2);
     await p2.setViewport({ width: 1200, height: 800 });
     p2.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
     await p2.evaluateOnNewDocument(() => { delete window.AudioWorkletNode; });

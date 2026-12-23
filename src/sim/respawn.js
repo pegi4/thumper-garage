@@ -8,7 +8,7 @@
 //   rs.rolling(pose, reason) → { speed, gear }        // what a respawn at `pose` should roll at
 //
 // Rules (Easy / Normal; Sim keeps a standing start):
-//   crash   → back after `crashDelay` (1.2 s; the game fades meanwhile)
+//   crash   → back after `crashDelay` (1.2 s; the game fades meanwhile), or as soon as the gas is pressed again (≥ 0.45 s)
 //   stuck   → throttle > 0.35, no brake, < 0.4 m/s, in gear, engine on: a NUDGE away from the prop at 1.2 s
 //             (most "stuck" is a nose against a trunk), a respawn at 3 s
 //   flipped → |lean| > 1.2 rad or pitch off the ground > 1.35 rad for 3 s
@@ -35,8 +35,10 @@ export class Respawner {
     this.crashDelay = crashDelay;
     this.stuckDelay = stuckDelay;
     this.nudgeAt = nudgeAt;
+    this.retryAt = 0.45;     // earliest instant retry (s): long enough to see what happened
     this.bounds = bounds ?? (world?.size ? world.size * 0.5 - 2 : 1e9);
     this.enabled = false;
+    this.course = null;      // {path, hw} of the course being ridden, null = the valley trail (ride.js _syncCourse)
     this._hist = new Float32Array(HIST);
     this._hi = 0; this._hT = 0;
     this.reset();
@@ -64,7 +66,11 @@ export class Respawner {
   onTrail(pose) {
     const p = pose?.position || pose;
     if (!p) return false;
-    const w = this.world;
+    const w = this.world, C = this.course;
+    if (C?.path?.nearest) { // a course of its own (motocross): the valley's trail queries do not know it
+      const q = C.path.nearest(p.x, p.z, {});
+      return !!q && Math.abs(q.d) < C.path.at(C.hw, q.s) + 0.5;
+    }
     if (typeof w?.trackFrame === 'function') {
       try { const f = w.trackFrame(p.x, p.z, {}); if (f && f.onTrack != null) return !!f.onTrack; } catch (e) { /* fall through */ }
     }
@@ -136,9 +142,13 @@ export class Respawner {
 
     if (s.crashed) {
       this.crashT += dt;
+      // instant retry: gas pressed after the crash (let go, then on again) or held through it for 0.7 s
+      const gas = (inp?.throttle ?? 0) > 0.5;
+      if (!gas) this._gasUp = true;
+      if (gas && ((this._gasUp && this.crashT > this.retryAt) || this.crashT > this.retryAt + 0.35)) return this._fire('crash', s);
       return this.crashT >= this.crashDelay ? this._fire('crash', s) : null;
     }
-    this.crashT = 0;
+    this.crashT = 0; this._gasUp = false;
     const w = this.world;
     const gy = w?.height ? w.height(s.pos.x, s.pos.z) : 0;
     if (!Number.isFinite(s.pos.y) || Math.abs(s.pos.x) > this.bounds || Math.abs(s.pos.z) > this.bounds || s.pos.y < gy - 6) return this._fire('offmap', s);

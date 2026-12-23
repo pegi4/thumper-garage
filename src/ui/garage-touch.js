@@ -1,53 +1,47 @@
-// Compact-portrait quick engine strip for Garage (Start / Stop + press-and-hold Rev).
-// Only visible in normal Garage on narrow portrait screens with both drawers and menus closed.
+// The engine dial: one round control at the bottom of Garage and Take apart, on every screen size.
+// Engine off: an amber Start / Kick start button. Running: the same disc is the throttle (press and hold)
+// with the live rpm inside a rev-counter ring, and a red stop switch sits on its shoulder.
 // Reuses EngineController.start/stop/setSpace and never touches the slider or keyboard-owned state.
-import { h, icon } from './dom.js';
+import { h, icon, fmtNum } from './dom.js';
+import { t, onLang } from './i18n.js';
 
-const PORTRAIT = '(max-width: 680px) and (min-height: 530px) and (orientation: portrait)';
+const SVGNS = 'http://www.w3.org/2000/svg';
+const A0 = 135, SWEEP = 270, R = 72, C = 80; // gauge geometry in a 160 × 160 box
+const polar = (deg, r) => [C + Math.cos(deg * Math.PI / 180) * r, C + Math.sin(deg * Math.PI / 180) * r].map((v) => v.toFixed(2));
+const arc = (a, b, r) => `M${polar(a, r)}A${r},${r} 0 ${b - a > 180 ? 1 : 0} 1 ${polar(b, r)}`;
+const LEN = 2 * Math.PI * R * SWEEP / 360;
 
 export class GarageTouch {
   constructor({ engine, app, state, shot = false, onLayout = () => {} }) {
-    this.engine = engine;
-    this.app = app;
-    this.state = state;
-    this.shot = shot;
-    this.onLayout = onLayout;
-    this.mq = window.matchMedia(PORTRAIT);
+    this.engine = engine; this.app = app; this.state = state; this.shot = shot; this.onLayout = onLayout;
+    this._revHeld = false; this._revPointer = null; this._keySpace = false; this._busy = false;
+    this._visible = false; this._lastCheck = -Infinity; this._key = ''; this._gaugeKey = ''; this._rpm = -1;
+    this._learned = shot; try { this._learned ||= localStorage.getItem('tg.revved') === '1'; } catch { /* private mode */ }
 
-    this._revHeld = false;
-    this._revPointer = null;
-    this._keySpace = false;
-    this._busy = false;
-    this._visible = false;
-    this._lastCheck = -Infinity;
-    this._key = '';
-
-    this.el = h('div#garage-touch.panel.bar.garage-touch', {
-      role: 'group', 'aria-label': 'Engine quick controls',
-    });
-    this.startBtn = h('button.btn.primary.gt-btn.gt-start', { type: 'button' });
-    this.revBtn = h('button.btn.gt-btn.gt-rev', {
-      type: 'button', 'aria-pressed': 'false', html: `${icon('bolt')}<span>Rev</span>`,
-    });
-    this.el.append(this.startBtn, this.revBtn);
-
-    const bottom = document.querySelector('#bottom');
-    const views = document.querySelector('#views');
-    if (bottom && views) bottom.insertBefore(this.el, views);
-    else if (bottom) bottom.append(this.el);
-
+    this.el = document.querySelector('#garage-touch');
+    this.el.setAttribute('role', 'group');
+    this.gauge = document.createElementNS(SVGNS, 'svg');
+    this.gauge.setAttribute('viewBox', '0 0 160 160'); this.gauge.setAttribute('aria-hidden', 'true');
+    this.gauge.classList.add('dial-gauge');
+    this.startBtn = h('button.gt-btn.gt-start', { type: 'button', disabled: true });
+    this.rpmEl = h('b.gt-rpm', '0'); this.revLabel = h('span');
+    this.revBtn = h('button.gt-btn.gt-rev', { type: 'button', 'aria-pressed': 'false' }, this.rpmEl, this.rpmUnit = h('i'), this.revLabel);
+    this.stopBtn = h('button.gt-stop', { type: 'button', html: icon('stop') });
+    this.hint = h('div.gt-hint', { 'aria-hidden': 'true' });
+    this.el.replaceChildren(this.gauge, this.startBtn, this.revBtn, this.stopBtn, this.hint);
     this._bind();
+    onLang(() => { this._key = ''; this.sync(true); });
     this.sync(true);
   }
 
   _bind() {
     this.startBtn.addEventListener('click', () => this._onStart());
-
+    this.stopBtn.addEventListener('click', () => { this.cancelHold(); this.engine.stop(); this.sync(true); });
     this.revBtn.addEventListener('pointerdown', (e) => this._onRevDown(e));
     this.revBtn.addEventListener('lostpointercapture', (e) => {
       if (this._revHeld && (this._revPointer == null || e.pointerId === this._revPointer)) this._endRev(true);
     });
-    this.revBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+    this.el.addEventListener('contextmenu', (e) => e.preventDefault());
 
     const end = (force) => (e) => {
       if (this._revHeld && (this._revPointer == null || e.pointerId === this._revPointer)) this._endRev(force);
@@ -58,71 +52,38 @@ export class GarageTouch {
     // Track keyboard Space separately so releasing a touch hold never cancels a held key (and vice versa).
     window.addEventListener('keydown', (e) => {
       if (e.key !== ' ' || e.ctrlKey || e.metaKey || e.altKey) return;
-      const t = e.target;
-      if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'range') || t.isContentEditable)) return;
+      const el = e.target;
+      if (el && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && el.type !== 'range') || el.isContentEditable)) return;
       this._keySpace = true;
     }, true);
-    window.addEventListener('keyup', (e) => {
-      if (e.key !== ' ') return;
-      this._keySpace = false;
-    }, true);
+    window.addEventListener('keyup', (e) => { if (e.key === ' ') this._keySpace = false; }, true);
 
-    const resetForLayout = () => {
-      this.cancelHold();
-      this.sync(true);
-    };
-    window.addEventListener('blur', () => {
-      this._keySpace = false;
-      resetForLayout();
-    });
-    window.addEventListener('resize', resetForLayout);
-    window.addEventListener('orientationchange', resetForLayout);
-    window.visualViewport?.addEventListener('resize', resetForLayout);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        this._keySpace = false;
-        resetForLayout();
-      }
-    });
-    this.mq.addEventListener?.('change', resetForLayout);
+    const reset = () => { this.cancelHold(); this.sync(true); };
+    window.addEventListener('blur', () => { this._keySpace = false; reset(); });
+    window.addEventListener('resize', reset);
+    window.addEventListener('orientationchange', reset);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { this._keySpace = false; reset(); } });
   }
 
   _isVisible() {
-    if (this.shot || !this.mq.matches) return false;
-    const e = this.engine;
-    if (e.forcedRpm != null || e.paused) return false;
-    if (this.state.mode !== 'garage' || this.app.dataset.mode !== 'garage') return false;
-    if (!this.state.bikeId) return false;
-    if (this.app.classList.contains('ui-hidden')) return false;
-    if (!this.app.classList.contains('left-collapsed') || !this.app.classList.contains('right-collapsed')) return false;
-    if (document.body.classList.contains('cfg-open')) return false;
-    if (document.querySelector('#picker.on, #help.on, #loading.on, #ride-msg.on, .cfg.open, .menu.open, .popover.open, .dropdown.open')) return false;
-    return true;
+    return !this.shot && !this.engine.paused && this.app.dataset.mode !== 'ride' && !this.app.classList.contains('ui-hidden');
   }
+
+  /** A dialog in front of the dial takes the finger away from the throttle. */
+  _covered() { return !!document.querySelector('#picker.on, #help.on, #loading.on, #ride-msg.on'); }
 
   _canRev() {
     const e = this.engine;
-    if (!e.sim || e.paused || e.forcedRpm != null) return false;
-    if (!e.sim.running || e.sim.starting) return false;
-    return e.gear === 0;
+    return !!e.sim?.running && !e.sim.starting && !e.paused && e.forcedRpm == null;
   }
 
   _onStart() {
-    if (this._busy || !this._visible) return;
     const e = this.engine;
-    if (!e.sim || e.forcedRpm != null || e.sim.starting) return;
-    if (e.sim.running) {
-      this.cancelHold();
-      e.stop();
-      this.sync(true);
-      return;
-    }
+    if (this._busy || !this._visible || !e.sim || e.sim.running || e.sim.starting) return;
     this._busy = true;
+    navigator.vibrate?.(18);
     this.sync();
-    Promise.resolve(e.toggle()).catch(() => {}).finally(() => {
-      this._busy = false;
-      this.sync(true);
-    });
+    Promise.resolve(e.start()).catch(() => {}).finally(() => { this._busy = false; this.sync(true); });
   }
 
   _onRevDown(e) {
@@ -145,6 +106,7 @@ export class GarageTouch {
       try { if (this.revBtn.hasPointerCapture?.(pid)) this.revBtn.releasePointerCapture(pid); } catch { /* already released */ }
     }
     if (had && (forceClear || !this._keySpace)) this.engine.setSpace(false);
+    if (had && !this._learned) { this._learned = true; try { localStorage.setItem('tg.revved', '1'); } catch { /* private mode */ } }
   }
 
   _endRev(forceClear) {
@@ -153,64 +115,93 @@ export class GarageTouch {
   }
 
   /** Reset and force-clear a held Rev on cancellation, without touching the throttle slider. */
-  cancelHold() {
-    this._endRev(true);
+  cancelHold() { this._endRev(true); }
+
+  /** Ticks, numbers and the red zone for this bike's rev range. */
+  _drawGauge() {
+    const e = this.engine, limit = e._limiterRpm || 8000, red = e._redline || limit - 300;
+    const key = `${limit}|${red}`;
+    if (key === this._gaugeKey) return;
+    this._gaugeKey = key;
+    this.max = Math.ceil((limit + 400) / 1000) * 1000;
+    const ang = (r) => A0 + SWEEP * r / this.max;
+    const every = this.max > 10000 ? 2000 : 1000;
+    let ticks = '';
+    for (let r = 0; r <= this.max; r += every / 2) {
+      const major = r % every === 0, a = ang(r);
+      ticks += `<path class="${r >= red ? 'tick red' : 'tick'}" d="M${polar(a, 66)}L${polar(a, major ? 60 : 63)}"/>`;
+      if (major) { const [x, y] = polar(a, 53); ticks += `<text x="${x}" y="${y}">${r / 1000}</text>`; }
+    }
+    this.gauge.innerHTML = `<path class="track" d="${arc(A0, A0 + SWEEP, R)}"/><path class="zone" d="${arc(ang(red), A0 + SWEEP, R)}"/>` +
+      `<path class="value" d="${arc(A0, A0 + SWEEP, R)}" stroke-dasharray="0 ${LEN}"/>${ticks}`;
+    this.valueArc = this.gauge.querySelector('.value');
+    this.redline = red;
+    this._rpm = -1;
   }
 
   _render() {
     const e = this.engine;
-    const vis = this._visible;
     const starting = !!(this._busy || e.sim?.starting);
-    const running = !!e.sim?.running;
+    const running = !!e.running && !starting;
     const kick = e.starter === 'kick';
-    const canRev = vis && this._canRev();
-    const startDisabled = !vis || starting || !e.sim || e.forcedRpm != null;
-    const startClass = starting ? (kick ? 'kicking' : 'starting') : running ? 'running' : 'off';
-    const revTitle = !running || starting ? 'Start the engine first' : e.gear !== 0 ? 'Shift to neutral to rev' : 'Hold to rev (neutral)';
-    const key = `${vis}|${startClass}|${startDisabled}|${canRev}|${this._revHeld}|${revTitle}|${kick}|${this.state.bikeId}`;
+    const canRev = this._visible && this._canRev();
+    const rpm = Math.max(0, Math.round((e._rpm || 0) / 10) * 10);
+    if (rpm !== this._rpm && this.valueArc) {
+      this._rpm = rpm;
+      this.rpmEl.textContent = fmtNum(rpm);
+      this.valueArc.setAttribute('stroke-dasharray', `${(LEN * Math.min(1, rpm / this.max)).toFixed(1)} ${LEN + 1}`);
+      this.el.classList.toggle('red', rpm >= this.redline);
+    }
+    const mode = !e.sim || !this.state.bikeId ? 'wait' : starting ? 'starting' : running ? 'running' : 'off';
+    const key = `${this._visible}|${mode}|${canRev}|${this._revHeld}|${kick}|${this._learned}|${e.gear > 0}`;
     if (key === this._key) return;
     this._key = key;
-
-    this.el.classList.toggle('on', vis);
-    const label = startClass === 'running' ? 'Stop'
-      : startClass === 'kicking' ? 'Kicking…'
-      : startClass === 'starting' ? 'Starting…'
-      : kick ? 'Kick start' : 'Start';
-    this.startBtn.innerHTML = `${icon(startClass === 'running' ? 'stop' : 'play')}<span>${label}</span>`;
-    this.startBtn.classList.toggle('running', startClass === 'running');
-    this.startBtn.disabled = startDisabled;
-    this.startBtn.title = startClass === 'running' ? 'Stop engine (S)' : kick ? 'Kick-start engine (S)' : 'Start engine (S)';
-
+    this.el.classList.toggle('on', this._visible);
+    this.el.dataset.state = mode;
+    this.el.setAttribute('aria-label', t('Engine'));
+    const label = mode === 'starting' ? (kick ? t('Kicking…') : t('Starting…')) : kick ? t('Kick start') : t('Start');
+    this.startBtn.innerHTML = `${icon('power')}<span>${label}</span>`;
+    this.startBtn.disabled = mode !== 'off' || !this._visible;
+    this.startBtn.setAttribute('aria-label', kick ? t('Kick-start the engine') : t('Start the engine'));
+    this.startBtn.title = `${kick ? t('Kick-start the engine') : t('Start the engine')} (S)`;
     this.revBtn.disabled = !canRev;
     this.revBtn.classList.toggle('on', this._revHeld && canRev);
-    this.revBtn.setAttribute('aria-pressed', this._revHeld && canRev ? 'true' : 'false');
-    this.revBtn.title = revTitle;
+    this.revBtn.setAttribute('aria-pressed', String(this._revHeld && canRev));
+    this.revBtn.setAttribute('aria-label', t('Hold to rev'));
+    this.revBtn.title = `${t('Hold to rev')} (${t('Space')})`;
+    this.rpmUnit.textContent = t('rpm');
+    this.revLabel.textContent = this._learned ? t('Rev') : t('Hold');
+    this.stopBtn.setAttribute('aria-label', t('Stop the engine'));
+    this.stopBtn.title = `${t('Stop the engine')} (S)`;
+    this.hint.textContent = this._learned ? '' : mode === 'off' ? t('Sound on, then start it') : mode === 'running' ? t('Press and hold to rev') : '';
   }
 
   _checkVisibility() {
     const vis = this._isVisible();
     if (vis === this._visible) return;
     this._visible = vis;
-    this.el.classList.toggle('on', vis);
     if (!vis && this._revHeld) this._releaseRev(true);
     this.onLayout();
   }
 
   /** Called from the render loop (throttled visibility checks) and events (force). */
   sync(force = false) {
-    const now = typeof performance !== 'undefined' ? performance.now() : 0;
+    const now = performance.now();
     if (force || now - this._lastCheck >= 100) {
       this._lastCheck = now;
       this._checkVisibility();
+      if (this._revHeld && this._covered()) this._releaseRev(true);
     }
     if (!this._visible) {
       if (this._revHeld) this._releaseRev(true);
+      if (this.el.classList.contains('on')) this._render();
       return;
     }
     if (this._revHeld) {
       if (!this._canRev()) this._releaseRev(false);
       else if (!this.engine.space) this.engine.setSpace(true);
     }
+    this._drawGauge();
     this._render();
   }
 }

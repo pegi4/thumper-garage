@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import * as P from '../../core/primitives.js';
-import { M } from '../../core/materials.js';
+import { M, withFinish } from '../../core/materials.js';
 import { at, batch, V } from './layout.js';
 import { sx125ExhaustRoutes, sx125HeaderBendRadius } from './workshop.js';
 
@@ -35,7 +35,7 @@ function frameQuat(dir) {
 const v3 = (a) => (a && a.isVector3 ? a.clone() : Array.isArray(a) ? V(a[0], a[1], a[2] ?? 0) : V());
 
 // Partial curved heat shield around the cylindrical catalyst. Built in catalyst-local coordinates.
-function catHalfShield(name, { upper = true, length = .145, width = .078, crown = .024, gap = .007, radius = .033, thickness = .0022, material = M.blackSteel } = {}) {
+function catHalfShield(name, { upper = true, length = .145, width = .078, crown = .024, gap = .007, radius = .033, thickness = .0022, slots = false, plain = false, material = M.blackSteel } = {}) {
   const sign = upper ? 1 : -1;
   const yBase = sign * (radius + gap - crown);
   const x0 = .006, x1 = length - .006;
@@ -52,9 +52,15 @@ function catHalfShield(name, { upper = true, length = .145, width = .078, crown 
 
   // Rolled stiffening ribs following the crown on the outer face (merged with the shell material).
   const ribs = new P.GeoBuilder();
-  for (const zOff of [-width * .22, width * .22]) {
+  const span = Array.isArray(width) ? Math.max(...width) : width;
+  if (slots) for (const u of [.40, .50, .60, .70]) {
+    // Slanted pressed louvres on the visible face.
+    const rib = new RoundedBoxGeometry(.008, .0050, .040, 1, .0015);
+    ribs.add(rib, new THREE.Matrix4().makeRotationY(-.62).setPosition(length * u, yBase + sign * (crown * .94 + thickness * .5), 0));
+  }
+  else if (!plain) for (const zOff of [-span * .22, span * .22]) {
     for (const x of [x0 + .018, x1 - .018]) {
-      const y = yBase + crown * (1 - Math.pow((zOff / (width / 2)), 2)) + sign * (thickness * .5 + .0018);
+      const y = yBase + crown * (1 - Math.pow((zOff / (span / 2)), 2)) + sign * (thickness * .5 + .0018);
       ribs.add(new THREE.BoxGeometry(.008, .0024, .022),
         new THREE.Matrix4().makeTranslation(x, y, zOff));
     }
@@ -66,9 +72,9 @@ function catHalfShield(name, { upper = true, length = .145, width = .078, crown 
   // Mounting spacers and bolts down to the catalyst shell / welded lugs.
   const hw = new P.GeoBuilder();
   const bolt = P.boltHeadGeometry(.006, 'flange');
-  for (const x of [x0 + .012, x1 - .012]) for (const s of [-1, 1]) {
-    const z = s * width * .30;
-    const yShield = yBase + crown * (1 - Math.pow((z / (width / 2)), 2)) + sign * (thickness * .5);
+  for (const x of slots ? [x0 + .055, x1 - .050] : [x0 + .012, x1 - .012]) for (const s of slots || plain ? [0] : [-1, 1]) {
+    const z = s * span * .30;
+    const yShield = yBase + crown * (1 - Math.pow((z / (span / 2)), 2)) + sign * (thickness * .5);
     const pShield = V(x, yShield, z);
     const pCat = V(x, sign * .029, z);
     const mid = pShield.clone().lerp(pCat, .5);
@@ -79,27 +85,90 @@ function catHalfShield(name, { upper = true, length = .145, width = .078, crown 
     hw.add(spacer, m);
     hw.add(bolt, new THREE.Matrix4().compose(pShield.clone().addScaledVector(pCat.clone().sub(pShield).normalize(), -.0015), q, V(1, 1, 1)));
   }
-  const hwMesh = new THREE.Mesh(hw.build(), M.zincBolt);
+  const hwMesh = new THREE.Mesh(hw.build(), M.blackSteel);
   hwMesh.name = 'spacersBolts';
   g.add(hwMesh);
   return g;
 }
 
+// Oval can along local X with the inlet at +X, hard seams and a long tapered end cap.
+// Proportions follow the 2021 fiche and right-side photo; the overall length is unchanged.
+function silencer(overall, dia) {
+  const tail = .095, nose = .048, stub = .062, L = (overall - tail - nose - stub) / 2;
+  const W = dia * .72, ring = 40, g = new THREE.Group();
+  const oval = (x, k = 1) => ({ pos: [x, 0, 0], w: W * k, h: dia * k, n: 2.2 });
+  const round = (x, d) => ({ pos: [x, 0, 0], w: d, h: d, n: 2 });
+  const skin = (sections, material, samples) =>
+    g.add(new THREE.Mesh(P.loftGeometry(sections, { caps: 'none', samples, ring }), material));
+  skin([oval(L), oval(-L)], M.stainless, 4);
+  skin([oval(L), round(L + nose, .052)], M.stainless, 3);
+  skin([oval(-L), round(-L - tail, .056)], M.stainless, 4);
+  for (const x of [L, -L]) skin([oval(x + .003, 1.012), oval(x - .003, 1.012)], M.steel, 1);
+  const pipe = (points, material) => g.add(P.lathe(points, { segments: 24, axis: 'x', closed: true, material }));
+  pipe([[.0225, L + nose - .010], [.024, L + nose - .010], [.024, L + nose + stub], [.0225, L + nose + stub]], M.stainless);
+  // Cut end: thin rim around a dark perforated core.
+  const end = -L - tail;
+  pipe([[.0180, end], [.0285, end], [.0285, end + .008], [.0180, end + .008]], M.steel);
+  pipe([[.0165, end + .002], [.0182, end + .002], [.0182, end + .090], [.0165, end + .090]], M.blackSteel);
+  g.add(P.lathe([[0, end + .088], [.0175, end + .088]], { segments: 20, axis: 'x', material: M.blackSteel }));
+  g.userData = { length: 2 * L,
+    inlet: { pos: V(L + nose + stub, 0), dir: V(1, 0) }, outlet: { pos: V(end, 0), dir: V(-1, 0) } };
+  return g;
+}
+
+// The aprilia wordmark on the can as plain black geometry, wrapped onto the oval. No texture.
+function lettering(W, H) {
+  const pos = [], quad = (a, b, c, d) => pos.push(...a, ...b, ...c, ...a, ...c, ...d);
+  let x0 = 0;
+  const rect = (x, y, w, h) => {
+    const n = Math.max(1, Math.round(h / .35));
+    for (let i = 0; i < n; i++) quad([x0 + x, y + h * i / n], [x0 + x + w, y + h * i / n], [x0 + x + w, y + h * (i + 1) / n], [x0 + x, y + h * (i + 1) / n]);
+  };
+  const arc = (cx, cy, rx, ry, from, to, t = .24) => {
+    const n = Math.max(4, Math.round((to - from) / 24));
+    const p = (i, k) => { const a = (from + (to - from) * i / n) * DEG; return [x0 + cx + (rx - k) * Math.cos(a), cy + (ry - k) * Math.sin(a)]; };
+    for (let i = 0; i < n; i++) quad(p(i, t), p(i, 0), p(i + 1, 0), p(i + 1, t));
+  };
+  const a = () => { arc(.42, .30, .42, .30, 0, 360, .19); arc(.42, .62, .42, .38, 0, 160, .22); rect(.60, 0, .24, .64); x0 += .98; };
+  const i = () => { rect(0, 0, .25, 1); rect(0, 1.14, .25, .24); x0 += .39; };
+  a();
+  rect(0, -.40, .25, 1.40); arc(.45, .50, .45, .50, 0, 360); x0 += 1.02; // p
+  rect(0, 0, .25, 1); arc(.52, .48, .52, .52, 85, 160); x0 += .64; // r
+  i(); rect(0, 0, .25, 1.38); x0 += .39; i(); a();
+  const width = x0 - .14, scale = .128 / width;
+  const out = [];
+  for (let k = 0; k < pos.length; k += 2) {
+    // Read from the right side: the word runs forward and down along the can.
+    const x = (pos[k] - width / 2) * scale - .082, y = (pos[k + 1] - .5) * scale * 1.12;
+    out.push(x, y, W / 2 * Math.pow(1 - Math.pow(Math.abs(y) / (H / 2), 2.2), 1 / 2.2) + .0011);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
+  geo.setAttribute('normal', new THREE.Float32BufferAttribute(out.map((_, k) => +(k % 3 === 2)), 3));
+  const n = out.length / 3;
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(n * 2), 2));
+  geo.setIndex([...Array(n).keys()]);
+  return new THREE.Mesh(geo, M.blackPlastic);
+}
+
 // ───────────────────────────── EXHAUST ─────────────────────────────
+// Heat-dulled steel: the front pipe is darker than the brushed silencer in the 2021 photo.
+const pipeSteel = withFinish(new THREE.MeshStandardMaterial({ color: 0x96928d, metalness: 1, roughness: .34 }), 'brushed');
+
 function buildExhaust(ctx) {
   const { part, L } = ctx;
   const route = sx125ExhaustRoutes.header;
 
   // One continuous E5 front pipe from L.exhaustPort to L.mufflerIn.
   const pipe = P.headerPipe(route, .019, {
-    bendRadius: sx125HeaderBendRadius, tint: true, flange: true,
+    bendRadius: sx125HeaderBendRadius, tint: false, flange: true, material: pipeSteel,
   });
   const header = new THREE.Group();
   header.name = 'header';
   header.add(pipe);
 
-  // Underslung catalytic collector body aligned to the under-engine segment (route[7]..route[9]).
-  const c0 = route[7].clone(), c1 = route[9].clone();
+  // Catalytic collector beside the cylinder (route[4]..route[5]), as drawn in the 2021 exhaust fiche.
+  const c0 = route[4].clone(), c1 = route[5].clone();
   const catDir = c1.clone().sub(c0);
   const catLen = catDir.length();
   const catQ = frameQuat(catDir);
@@ -113,7 +182,7 @@ function buildExhaust(ctx) {
   const catBody = P.lathe([
     [0, 0], [.024, 0], [.024, .012], [catR, .040], [catR, catTotal - .040],
     [.024, catTotal - .012], [.024, catTotal], [0, catTotal],
-  ], { segments: 28, axis: 'x', closed: false, material: M.stainless });
+  ], { segments: 28, axis: 'x', closed: false, material: pipeSteel });
   catBody.name = 'catBody';
   catGroup.add(catBody);
   // Heavy weld beads at both ends of the catalyst can.
@@ -129,13 +198,13 @@ function buildExhaust(ctx) {
   const slipSleeve = P.lathe([
     [.0175, -.020], [.019, -.020], [.0225, -.005], [.0225, .033],
     [.021, .033], [.021, -.004], [.0175, -.020],
-  ], { segments: 28, axis: 'x', closed: true, material: M.stainless });
+  ], { segments: 28, axis: 'x', closed: true, material: pipeSteel });
   slipSleeve.name = 'silencerSlipSleeve';
   slipSleeve.position.copy(L.mufflerIn);
   slipSleeve.quaternion.copy(frameQuat(canDir));
   header.add(catGroup, slipSleeve);
   part('header', 'E5 complete exhaust front pipe & catalytic collector', 'exhaust', header, [.17, -.17, .48],
-    'One-piece E5 header pipe 2B007781: leaves the cylinder head, drops down the right side, runs under the engine through the underslung catalytic collector and rises to the silencer slip joint.', 'Heat-tinted stainless steel', 2.35);
+    'One-piece E5 header pipe 2B007781: turns back in front of the cylinder head, passes the catalytic collector on the right of the cylinder and runs behind the frame to the silencer slip joint. Order from the 2021 fiche and photo; coordinates are estimates.', 'Stainless steel', 2.35);
 
   // Port gasket (OEM 2B007065) at the head face.
   const d0 = route[1].clone().sub(route[0]).normalize();
@@ -160,12 +229,8 @@ function buildExhaust(ctx) {
   // High right stainless silencer. Overall inlet-to-outlet span matches L.mufflerIn → L.outlet = 615 mm at 35°.
   const canDia = .128;
   const canOverall = L.mufflerIn.distanceTo(L.outlet);
-  const canBodyLen = canOverall - canDia * .97 - .08;
-  const can = P.muffler({
-    length: canBodyLen, dia: canDia, shape: 'oval', endCap: 'cone',
-    sparkArrestor: false, inletDia: .048, outletDia: .036,
-    material: M.stainless, capMaterial: M.steel, bracket: false, heatShield: false,
-  });
+  const can = silencer(canOverall, canDia);
+  const canBodyLen = can.userData.length;
   can.name = 'muffler';
   const inletLocal = can.userData.inlet.pos.clone();
   const outletLocal = can.userData.outlet.pos.clone();
@@ -175,7 +240,7 @@ function buildExhaust(ctx) {
   const outletWorld = can.position.clone().add(outletLocal.clone().applyQuaternion(canQ));
   ctx.exhaustOutlet = outletWorld.clone();
 
-  // Two retention straps around the can (OEM silencer bands) with rubber-bushed subframe hangers.
+  // Two welded lugs on the can (2021 fiche) with rubber-bushed subframe hangers.
   const W = canDia * .72, Hc = canDia, Lb = canBodyLen / 2;
   const strapXs = [Lb * .48, -Lb * .42];
   const hangerTargets = [
@@ -192,18 +257,13 @@ function buildExhaust(ctx) {
   const strapBits = [];
   for (let i = 0; i < strapXs.length; i++) {
     const x = strapXs[i];
-    const band = new THREE.Mesh(P.loftGeometry([
-      { pos: [x - .009, 0, 0], w: W + .006, h: Hc + .006, n: 2.2 },
-      { pos: [x + .009, 0, 0], w: W + .006, h: Hc + .006, n: 2.2 },
-    ], { caps: 'none', samples: 2, ring: 36 }), M.stainless);
-    band.name = 'retentionStrap';
-    strapBits.push(band);
     const top = V(x, Hc / 2 + .006, 0);
     const tLocal = canLocal(hangerTargets[i]);
     strapBits.push(P.rectTube([top, ...hangerRoutes[i].map(canLocal), tLocal], .004, .020, {
       bendRadius: .012, up: hangerUp, material: M.blackSteel, name: 'hangerArm',
     }));
-    // Rubber bush + bolt at the strap and a mounting foot at the subframe.
+    strapBits.push(at(P.roundedBox(.046, .010, .030, .004, { material: M.stainless }), x, Hc / 2 + .001));
+    // Rubber bush + bolt at the lug and a mounting foot at the subframe.
     const bush = new THREE.Mesh(new THREE.CylinderGeometry(.010, .010, .018, 14).rotateX(Math.PI / 2), M.rubber);
     bush.name = 'hangerBush'; bush.position.copy(top);
     const bolt = new THREE.Mesh(new THREE.CylinderGeometry(.0045, .0045, .032, 6).rotateX(Math.PI / 2), M.zincBolt);
@@ -218,19 +278,15 @@ function buildExhaust(ctx) {
     footBolt.quaternion.copy(foot.quaternion);
     strapBits.push(bush, bolt, foot, footBolt);
   }
-  // Raised oval badge panel on the outboard face (no photo texture / no lettering required).
-  const badge = new THREE.Mesh(P.plateGeometry(P.superellipsePoints(.082, .036, 2.4, 28), .0012, { bevel: .00035 }),
-    new THREE.MeshStandardMaterial({ color: 0x9a9da1, metalness: .9, roughness: .34 }));
-  badge.name = 'canBadge';
-  badge.position.set(-.015, .002, W / 2 + .0012);
-  can.add(badge);
+  can.add(lettering(W, Hc));
   for (const s of strapBits) can.add(s);
   part('muffler', 'High-mount stainless steel silencer', 'exhaust', can, [-.32, .19, .56],
-    'Oval brushed-stainless E5 silencer 2B007007, about 615 mm overall at 35° upsweep on the right, with twin retention straps and rubber-bushed subframe hangers.', 'Stainless steel', 4.25);
+    'Oval brushed-stainless E5 silencer 2B007007, about 615 mm overall at 35° upsweep on the right, with a tapered open end cap, twin welded lugs and rubber-bushed subframe hangers.', 'Stainless steel', 4.25);
 
-  // Three-piece under-engine heat protection (OEM 2B008170 / 2B004444 / 2B008359).
+  // Three-piece heat protection around the collector (OEM 2B008170 / 2B004444 / 2B008359).
   const shieldPlace = (obj) => {
     const g = new THREE.Group();
+    obj.rotation.x = -Math.PI / 2; // the outer half faces the rider's right
     g.add(obj);
     g.position.copy(catOrigin);
     g.quaternion.copy(catQ);
@@ -241,24 +297,24 @@ function buildExhaust(ctx) {
     obj.name = id;
     part(id, name, 'exhaust', obj, explode, desc, material, mass);
   };
-  putCatPart('muffler_protection', 'Catalytic collector upper protection cover', catHalfShield('upperCover', {
-    upper: true, length: catTotal - .012, width: .080, crown: .025, gap: .008,
+  putCatPart('muffler_protection', 'Collector outer protection cover', catHalfShield('upperCover', {
+    upper: true, length: catTotal + .020, width: [.050, .076, .082, .082, .070, .044], crown: .025, gap: .008, slots: true, material: M.blackPlastic,
   }), [-.05, -.12, .40],
-  'Upper dark heat-resistant cover over the underslung catalyst (OEM 2B008170).', 'Pressed steel, dark heat-resistant finish', .22);
+  'Upper dark heat-resistant cover outside the catalyst (OEM 2B008170).', 'Pressed steel, dark heat-resistant finish', .22);
   putCatPart('heat_shield', 'Catalytic collector inner heat shield', catHalfShield('innerShield', {
-    upper: true, length: catTotal - .045, width: .064, crown: .019, gap: .0032, thickness: .0014, material: M.stainless,
+    upper: true, length: catTotal - .045, width: .054, crown: .015, plain: true, gap: .0032, thickness: .0014, material: M.stainless,
   }), [.03, -.10, .33],
-  'Thin stainless inner heat shield under the upper cover, spaced off the catalyst shell (OEM 2B004444).', 'Stainless steel', .11);
-  putCatPart('silencer_protection', 'Catalytic collector lower protection cover', catHalfShield('lowerCover', {
-    upper: false, length: catTotal - .012, width: .080, crown: .025, gap: .008,
+  'Thin stainless inner heat shield under the outer cover, spaced off the catalyst shell (OEM 2B004444).', 'Stainless steel', .11);
+  putCatPart('silencer_protection', 'Collector inner protection cover', catHalfShield('lowerCover', {
+    upper: false, length: catTotal - .012, width: [.044, .068, .074, .074, .066, .040], crown: .020, gap: .004,
   }), [-.03, -.20, .44],
-  'Lower dark heat-resistant cover shielding the catalyst from the road and debris (OEM 2B008359).', 'Pressed steel, dark heat-resistant finish', .22);
+  'Dark heat-resistant half shell between the catalyst and the cylinder (OEM 2B008359).', 'Pressed steel, dark heat-resistant finish', .22);
 
   // Wide-band lambda sensor in the header ahead of the catalyst.
   const lambda = new THREE.Group();
   lambda.name = 'lambda_sensor';
-  const headerSample = route[6].clone().lerp(route[7], .55);
-  const probeAxis = V(.08, -.42, .90).normalize();
+  const headerSample = route[1].clone().lerp(route[2], .5);
+  const probeAxis = V(.22, -.55, -.80).normalize();
   const bossPoint = headerSample.clone().addScaledVector(probeAxis, .019);
   const sensor = new THREE.Group();
   sensor.name = 'lambdaProbe';
@@ -286,12 +342,8 @@ function buildExhaust(ctx) {
   const cableStart = bossPoint.clone().addScaledVector(probeAxis, .070);
   const lambdaCable = P.hose([
     cableStart.toArray(),
-    cableStart.clone().add(V(-.015, .052, -.010)).toArray(),
-    V(.648, .392, .158),
-    V(.628, .485, .132),
-    V(.652, .601, .126),
-    V(.668, .641, .106),
-    V(.668, .648, .096), // outboard face of the engine-harness plug
+    cableStart.clone().addScaledVector(probeAxis, .012).toArray(),
+    V(.886, .500, -.050), V(.858, .540, -.092), V(.834, .610, -.098), V(.815, .690, -.114), // left harness branch
   ], .0034, { clamps: false });
   lambda.add(lambdaCable);
   part('lambda_sensor', 'Lambda oxygen sensor', 'electrical', lambda, [.09, .15, .49],
@@ -304,7 +356,7 @@ function buildCooling(ctx) {
 
   // Single central radiator behind the steering head; local +Z faces forward after Y rotation.
   const radW = .200, radH = .255, radD = .042;
-  const radiator = P.radiator({ w: radW, h: radH, d: radD, filler: false, material: M.aluminum });
+  const radiator = P.radiator({ w: radW, h: radH, d: radD, filler: false, material: M.blackCastAlu });
   radiator.name = 'radiator';
   radiator.position.set(.955, .735, 0);
   radiator.rotation.y = Math.PI / 2;
@@ -404,20 +456,20 @@ function buildCooling(ctx) {
     [.872, .832, -.066], [.847, .790, -.035], [.823, .740, .005],
     [.805, .695, .074], [.790, .645, .090], [.790, .611, .082], ENGINE.thermostat.toArray(),
   ];
-  const returnTee = [.837, .521, .110];
+  const returnTee = [.857, .470, .108];
   const lowerPath = [
     radOut.toArray(),
-    [.876, .585, .101], returnTee, [.824, .490, .112], [.800, .456, .115], ENGINE.pumpInlet.toArray(),
+    [.905, .560, .010], [.906, .505, .045], [.890, .478, .088], returnTee, [.826, .456, .115], [.803, .448, .108], ENGINE.pumpInlet.toArray(),
   ];
   const overflowPath = [
     capBaseWorld.clone().add(V(0, .032, 0)).toArray(),
-    [.935, .858, .020], [.860, .815, -.065], [.742, .775, -.115],
-    [.630, .735, -.130], [.521, .715, -.135],
+    [.935, .858, .020], [.860, .815, -.065], [.742, .775, -.076],
+    [.630, .745, -.078], [.545, .738, -.084], [.491, .716, -.085],
   ];
   // Cross in front of the cases and join the pump suction hose above the inlet.
   const reservoirReturn = [
-    [.520, .603, -.135], [.610, .548, -.127], [.750, .501, -.116],
-    [.842, .484, -.081], [.850, .475, .036], [.846, .488, .092], returnTee,
+    [.505, .603, -.085], [.540, .562, -.080], [.620, .552, -.082], [.750, .518, -.097],
+    [.856, .480, -.081], [.872, .466, .036], [.866, .464, .085], returnTee,
   ];
   const hoses = [
     P.hose(upperPath, .0125, { clamps: true }),
@@ -462,8 +514,9 @@ function buildCooling(ctx) {
   // Coolant expansion reservoir on the left subframe.
   const resGrp = new THREE.Group();
   resGrp.name = 'coolant_reservoir';
-  resGrp.position.set(.535, .655, -.135);
-  const resMat = new THREE.MeshStandardMaterial({ color: 0xd6d7d2, metalness: 0, roughness: .55 });
+  resGrp.position.set(.505, .655, -.085);
+  // The photos never show a white bottle beside the frame. Position and dark finish are estimates.
+  const resMat = new THREE.MeshStandardMaterial({ color: 0x25272a, metalness: 0, roughness: .55 });
   const resTank = new THREE.Mesh(new RoundedBoxGeometry(.062, .102, .048, 3, .010), resMat);
   resTank.name = 'reservoirTank';
   const resCap = P.lathe([[0, 0], [.011, 0], [.013, .004], [.013, .014], [.010, .016], [0, .016]],
@@ -484,7 +537,7 @@ function buildCooling(ctx) {
   resBoltMesh.name = 'mountBolts';
   resGrp.add(resTank, resCap, resNeck, resBracket, resBoltMesh);
   part('coolant_reservoir', 'Coolant expansion reservoir', 'cooling', resGrp, [-.18, .12, -.39],
-    'Translucent white expansion tank (OEM 2B004307) mounted on the left subframe with pressure cap, overflow/return spigots and steel bracket.', 'Polypropylene, black cap, steel bracket', .22);
+    'Expansion tank (OEM 2B004307) tucked inside the left spar. Position and dark finish are estimates. Pressure cap, overflow and return spigots, steel bracket.', 'Polypropylene, black cap, steel bracket', .22);
 }
 
 // ───────────────────────────── INTAKE / EFI ─────────────────────────────
@@ -720,7 +773,7 @@ function buildIntake(ctx) {
   // Evaporative emission canister under the left side of the airbox, with vent and purge hoses.
   const evapGrp = new THREE.Group();
   evapGrp.name = 'evap_canister';
-  evapGrp.position.set(.425, .575, -.142);
+  evapGrp.position.set(.440, .575, -.068);
   const canBody = P.lathe([
     [0, -.052], [.020, -.052], [.025, -.046], [.025, .046], [.020, .052], [0, .052],
   ], { segments: 22, axis: 'y', material: M.blackPlastic });
@@ -729,10 +782,10 @@ function buildIntake(ctx) {
   for (const y of [-.030, .030]) {
     canBands.add(new THREE.CylinderGeometry(.0262, .0262, .006, 22), new THREE.Matrix4().makeTranslation(0, y, 0));
   }
-  const canBandMesh = new THREE.Mesh(canBands.build(), M.steel);
+  const canBandMesh = new THREE.Mesh(canBands.build(), M.blackSteel);
   canBandMesh.name = 'canisterBands';
   const evapBracket = new THREE.Mesh(new THREE.BoxGeometry(.070, .014, .006), M.blackSteel);
-  evapBracket.position.set(0, .010, .029);
+  evapBracket.position.set(0, .010, -.028);
   evapBracket.name = 'evapBracket';
   evapGrp.add(canBody, canBandMesh, evapBracket);
   for (const [x, y] of [[-.010, .052], [.010, .052]]) {
@@ -743,10 +796,10 @@ function buildIntake(ctx) {
     evapGrp.add(sp);
   }
   const ventHose = P.hose([
-    [-.008, .220, .092], [-.013, .150, .037], [-.011, .085, .002], [-.011, .055, 0],
+    [-.023, .220, .018], [-.028, .150, -.037], [-.014, .085, -.018], [-.010, .055, 0],
   ], .0045, { clamps: true });
   const purgeHoseA = P.hose([
-    [.011, .055, 0], [-.023, .070, .014], [-.065, .063, .032], [-.089, .055, .046],
+    [.010, .055, 0], [-.030, .074, -.012], [-.075, .063, -.022], [-.104, .055, -.028],
   ], .0042, { clamps: true });
   evapGrp.add(ventHose, purgeHoseA);
   part('evap_canister', 'Fuel vapour canister', 'fuel', evapGrp, [-.20, .05, -.36],
@@ -827,6 +880,12 @@ function buildFuel(ctx) {
 }
 
 // ───────────────────────────── ELECTRICALS ─────────────────────────────
+// The installed harness is wrapped in black tape. No coloured wires show in the photos.
+function sleeved(loom) {
+  loom.traverse((o) => { if (o.isMesh) o.material = M.blackPlastic; });
+  return loom;
+}
+
 function buildElectrical(ctx) {
   const { part, L } = ctx;
 
@@ -863,14 +922,14 @@ function buildElectrical(ctx) {
       straps.add(new THREE.BoxGeometry(.016, .005, .045), new THREE.Matrix4().makeTranslation(x, .066, side * .078));
     }
   }
-  const strapMesh = new THREE.Mesh(straps.build(), M.steel);
+  const strapMesh = new THREE.Mesh(straps.build(), M.blackSteel);
   strapMesh.name = 'holdDownStraps';
   holder.add(strapMesh);
   const holderBolts = new P.GeoBuilder();
   for (const x of [-.032, .032]) for (const z of [-.086, .086]) {
     holderBolts.add(P.boltHeadGeometry(.005, 'hex'), new THREE.Matrix4().makeTranslation(x, .069, z));
   }
-  const holderBoltMesh = new THREE.Mesh(holderBolts.build(), M.zincBolt);
+  const holderBoltMesh = new THREE.Mesh(holderBolts.build(), M.blackSteel);
   holderBoltMesh.name = 'holderBolts';
   holder.add(holderBoltMesh);
   part('battery_holder', 'Battery holder and hold-down', 'electrical', holder, [-.24, .12, .19],
@@ -898,9 +957,9 @@ function buildElectrical(ctx) {
   part('starter_relay', 'Starter relay 12 V / 80 A', 'electrical', relay, [-.20, .16, .27],
     'Compact 80 A starter solenoid relay (OEM 642318) beside the battery, with two threaded power studs, connector and mounting bracket.', 'Polyamide housing, copper contacts', .14);
 
-  // Regulator/rectifier on the left frame downtube, fins facing outboard.
-  const reg = P.regulator({ w: .065, h: .050, d: .014, fins: 7, material: M.castAlu });
-  reg.position.set(.800, .655, -.112);
+  // Regulator/rectifier behind the left spar, fins facing outboard. No photo shows it, so the place is a guess.
+  const reg = P.regulator({ w: .065, h: .050, d: .014, fins: 7, material: M.blackCastAlu });
+  reg.position.set(.632, .690, -.070);
   reg.rotation.y = Math.PI;
   const regMount = new THREE.Mesh(new THREE.BoxGeometry(.082, .018, .010), M.blackSteel);
   regMount.position.set(0, -.031, -.004);
@@ -909,11 +968,11 @@ function buildElectrical(ctx) {
   const regBolts = new P.GeoBuilder();
   for (const x of [-.042, .042]) regBolts.add(P.boltHeadGeometry(.005, 'flange'),
     new THREE.Matrix4().compose(V(x, 0, -.007), new THREE.Quaternion().setFromUnitVectors(Y, V(0, 0, -1)), V(1, 1, 1)));
-  const regBoltMesh = new THREE.Mesh(regBolts.build(), M.zincBolt);
+  const regBoltMesh = new THREE.Mesh(regBolts.build(), M.blackSteel);
   regBoltMesh.name = 'mountBolts';
   reg.add(regBoltMesh);
   part('regulator', 'Regulator and rectifier', 'electrical', reg, [.10, .17, -.40],
-    'Finned three-phase regulator/rectifier on the left frame downtube converting magneto output for the 12 V system and battery charging.', 'Finned aluminium, sealed electronics', .23);
+    'Finned three-phase regulator/rectifier behind the left frame spar converting magneto output for the 12 V system and battery charging.', 'Finned aluminium, sealed electronics', .23);
 
   // Horn on the left frame near the radiator, facing outboard.
   const horn = P.horn({ dia: .070 });
@@ -963,10 +1022,10 @@ function buildElectrical(ctx) {
     P.wireLoom(backbonePts, { wires: 5 }),
     P.wireLoom([[.830, .818, .094], [.846, .768, .098], [.852, .704, .092], [.868, .655, .074], [.840, .622, .070]], { wires: 3 }),
     P.wireLoom([[.906, .874, .072], [.890, .860, .100], [.888, .804, .108], [.902, .744, .074], [.888, .690, .050]], { wires: 3 }),
-    P.wireLoom([[.966, .944, .034], [.955, .924, -.040], [.905, .875, -.085], [.858, .810, -.104], [.816, .742, -.112], [.815, .690, -.118]], { wires: 3 }),
+    P.wireLoom([[.966, .944, .034], [.955, .924, -.040], [.905, .875, -.085], [.870, .830, -.120], [.835, .785, -.120], [.790, .737, -.095], [.720, .712, -.076], [.655, .694, -.068]], { wires: 3 }),
     P.wireLoom([[.318, .648, -.090], [.321, .627, -.035], [.325, .625, .042], [.341, .647, .086], [.393, .688, .086], [.455, .736, .087]], { wires: 3 }),
   ];
-  for (const l of looms) loom.add(l);
+  for (const l of looms) loom.add(sleeved(l));
   const loomConnector = new THREE.Mesh(new THREE.BoxGeometry(.026, .016, .014), M.greyPlastic);
   loomConnector.position.set(.290, .819, .071);
   loomConnector.name = 'diagnosticConnector';
@@ -982,12 +1041,11 @@ function buildElectrical(ctx) {
     P.wireLoom([[.290, .819, .071], [.304, .794, .088], [.320, .735, .090], [.430, .716, .087], [.545, .680, .110], [.650, .648, .100], [.735, .612, .080]], { wires: 4 }),
     P.wireLoom([[.391, .800, .068], [.359, .783, .088], [.340, .692, .088], [.450, .672, .087], [.545, .628, .080], [.610, .565, .052], [.625, .536, .028]], { wires: 2, r: .0020 }),
     P.wireLoom([[.2616, .816, .063], [.269, .778, .080], [.330, .660, .088], [.410, .590, .050], [.500, .520, .045], [.555, .470, .060]], { wires: 1, r: .0034 }),
-    P.wireLoom([[.700, .648, .088], [.668, .585, .090], [.668, .510, .116], [.728, .420, .158], [.704, .292, .182]], { wires: 1, r: .0026 }),
   ];
-  for (const l of subLooms) sub.add(l);
+  for (const l of subLooms) sub.add(sleeved(l));
   const starterCable = P.hose([
     [.405, .827, .054], [.375, .811, .085], [.345, .702, .087], [.462, .654, .087], [.560, .588, .066], [.610, .550, .038], [.625, .536, .028],
-  ], .0046, { material: new THREE.MeshStandardMaterial({ color: 0x8f1414, roughness: .62 }), clamps: false });
+  ], .0046, { material: new THREE.MeshStandardMaterial({ color: 0x141416, roughness: .62 }), clamps: false });
   starterCable.name = 'starterPowerCable';
   sub.add(starterCable);
   const subConn = new THREE.Mesh(new THREE.BoxGeometry(.020, .022, .016), M.greyPlastic);

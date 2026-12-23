@@ -5,6 +5,11 @@ import { V, at, batch } from './layout.js';
 
 // 525 sealed chain (pitch and width estimated) on the left of the hub.
 export const pitch = .015875;
+// Ground rotor faces read almost white in the press photos.
+const rotorSteel = M.discSteel.clone();
+rotorSteel.color.set(0xdcdedf);
+rotorSteel.metalness = .55;
+rotorSteel.roughness = .36;
 const chainSize = { pitch, roller:.01016, innerWidth:.00794 };
 const tau = 2*Math.PI;
 const polar = (r,a) => [r*Math.cos(a),r*Math.sin(a)];
@@ -18,7 +23,7 @@ function tread({width,height,radius}) {
       const t = j/12, phi = (short ? .49 : .075) + t*(short ? .93 : 1.24);
       const a = (i+.23*sign)*tau/38 - t*(.19-.069*t);
       const r = Math.min(radius,radius-height*.5*(1-Math.cos(phi)**.75)+.00045);
-      const half = .012*Math.sqrt(.04+4*t*(1-t));
+      const half = .017*Math.sqrt(.04+4*t*(1-t));
       const n = pos.length/3, z = sign*width*.5*Math.sin(phi);
       pos.push(...polar(r,a-half*sign),z,...polar(r,a+half*sign),z);
       if (j) indices.push(n-2,n-1,n,n,n-1,n+1);
@@ -105,9 +110,39 @@ function rotor(front) {
     holes.push({x,y,r:.0034,n:8});
   }
   const rotor=batch(P.plate(P.circlePoints(radius,120),thickness,
-    {holes:[edge,...holes],bevel:0,material:M.discSteel}),...fasteners);
+    {holes:[edge,...holes],bevel:0,material:rotorSteel}),...fasteners);
   rotor.userData={radius,thickness,innerRadius,effectiveRadius:(radius+innerRadius)/2};
   return rotor;
+}
+
+// Caliper name in white strokes, reading up on the right and down on the left
+// as in P90373138 / 39. The letters stand on the outermost face below them.
+function lettering(brake,sign) {
+  const o=[[.52,.3],[.44,.54],[.26,.6],[.08,.54],[0,.3],[.08,.06],[.26,0],[.44,.06],[.52,.3]];
+  const b=[[[0,1],[0,0]],o];
+  const glyphs=[[b,.76],[[[[0,.6],[0,0]],[[0,.32],[.1,.54],[.32,.6]]],.5],
+    [[[[.02,.3],[.5,.3],[.44,.54],[.26,.6],[.08,.54],[0,.3],[.08,.06],[.26,0],[.48,.08]]],.74],
+    [[[[0,.6],[0,0]],[[0,.4],[.12,.58],[.3,.54],[.34,.36],[.34,0]],[[.34,.4],[.46,.58],[.64,.54],[.68,.36],[.68,0]]],.92],
+    [b,.76],[[o],.52]];
+  const a=2.50, h=.0135, mid=V(.143*Math.cos(a),.143*Math.sin(a));
+  const up=V(Math.cos(a),Math.sin(a)), along=V(-up.y,up.x).multiplyScalar(-sign);
+  const total=glyphs.reduce((sum,[,w])=>sum+w,0);
+  brake.updateMatrixWorld(true);
+  const ray=new THREE.Raycaster();
+  let face=0;
+  for (let i=-4;i<=4;i++) for (const u of [-.006,0,.006]) {
+    ray.set(mid.clone().addScaledVector(along,i*.006).addScaledVector(up,u).setZ(sign*.3),V(0,0,-sign));
+    const hit=ray.intersectObject(brake,true)[0];
+    if (hit) face=Math.max(face,Math.abs(hit.point.z));
+  }
+  const paint=new THREE.MeshStandardMaterial({color:0xe8e8e6,roughness:.5}), g=new THREE.Group();
+  let x=-total/2;
+  for (const [strokes,w] of glyphs) {
+    for (const s of strokes) g.add(P.tube(s.map(([u,v])=>mid.clone().addScaledVector(along,(x+u)*h)
+      .addScaledVector(up,(v-.42)*h).setZ(sign*(face+.0003))),.0009,{material:paint,segments:s.length===2?1:(s.length-1)*2,radial:6}));
+    x+=w;
+  }
+  return g;
 }
 
 function brakes(ctx,front,node,sign) {
@@ -153,6 +188,7 @@ function brakes(ctx,front,node,sign) {
     brake.add(at(P.plate(P.roundedHull([[0,0,.019],[.118,0,.018],[.061,.080,.019],[.014,.085,.017]]),
       .011,{material:M.darkSteel,holes:[{x:0,y:0,r:.0125}]}),0,0,.114));
   }
+  if (front) brake.add(lettering(brake,sign));
   brake.position.copy(node.position);
   const fitting = cal.getObjectByName('banjo').position.clone()
     .applyQuaternion(cal.quaternion).add(cal.position).add(node.position);
@@ -232,7 +268,10 @@ export function buildWheel(ctx,front) {
   const { b,L,C,part } = ctx, node = front ? b.rig.frontWheel : b.rig.rearWheel;
   const key = front ? 'front' : 'rear', label = front ? 'Front' : 'Rear', x = front ? .7 : -.7;
   const size = front ? '120/70-17' : '180/55-17', width = front ? 3.5 : 5.5;
-  const material = new THREE.MeshStandardMaterial({color:C.rims ?? 0xb9baba,roughness:.36,metalness:.61});
+  // Silver lacquer is brighter than its swatch in half shade; black stays black.
+  const finish = new THREE.Color(C.rims ?? 0xb9baba);
+  if (finish.g>.2) finish.lerp(new THREE.Color(0xffffff),.4);
+  const material = new THREE.MeshStandardMaterial({color:finish,roughness:.4,metalness:.38});
   const tire = P.tire({size,rimWidth:width*.0254,knobby:false});
   tire.add(tread(P.parseTireSize(size)));
   part(key+'_tire',label+' tyre','wheels',tire,[x*1.35,0,0],
@@ -247,7 +286,7 @@ export function buildWheel(ctx,front) {
   if (front) brakes(ctx,true,node,-1);
   else {
     const gear = P.sprocket({...chainSize,teeth:L.sprocketR,bore:.066,boltCircle:.041,
-      thickness:.0072,material:M.steel});
+      thickness:.0072,material:M.darkSteel});
     gear.position.z = L.chainZ;
     ctx.chain = drive(ctx,gear);
   }

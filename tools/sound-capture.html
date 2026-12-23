@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Live sound capture</title></head>
+<body style="background:#111;color:#ccc;font:13px system-ui">
+<p>Used by <code>node tools/sound-capture.mjs</code>. Plays recorded rides through the app's real SoundHub in a real-time
+AudioContext, one update per animation frame, and records three points at once: the engine worklet, the ride layers and
+the speaker feed.</p>
+<script type="module">
+import { SoundHub, CAM_LISTENER } from '/src/ui/sound-hub.js';
+import { PhysicalEngineSound } from '/src/audio/physical/index.js';
+import { EngineSound } from '/src/audio/engine-sound.js';
+import * as exhausts from '/src/audio/exhausts.js';
+import { SPECS } from '/src/data/specs.js';
+
+const TAP = `registerProcessor('tap3', class extends AudioWorkletProcessor {
+  constructor() { super(); this.n = 0; this.b = Array.from({ length: 6 }, () => new Float32Array(4096)); this.gap = 0; this.next = -1; }
+  process(ins) {
+    if (this.next >= 0 && currentFrame !== this.next) this.gap++; this.next = currentFrame + 128;
+    for (let k = 0; k < 3; k++) for (let c = 0; c < 2; c++) { const x = ins[k][c] || ins[k][0]; const d = this.b[k * 2 + c]; if (x) d.set(x, this.n); else d.fill(0, this.n, this.n + 128); }
+    this.n += 128;
+    if (this.n === 4096) { this.port.postMessage({ b: this.b, end: currentFrame + 128, gap: this.gap }); this.n = 0; }
+    return true;
+  }
+});`;
+
+async function play(st, o, seed) {
+  const hub = new SoundHub({ Physical: class extends PhysicalEngineSound { constructor(a) { super({ ...a, seed }); } }, Legacy: EngineSound, exhausts, prefer: 'physical' });
+  hub.setVolume(o.volume ?? 0.8); hub.setBike(st.bike, SPECS[st.bike]);
+  const ok = await hub.unlock();
+  if (!ok || hub.kind !== 'physical') return { error: `engine ${hub.kind} ${hub.fallbackReason}` };
+  hub.setEnvironment('outdoor');
+  if (o.zone) hub.setSpace?.(o.zone);
+  if (o.speaker) hub.inner.setSpeaker?.(o.speaker);
+  const ctx = hub.context;
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([TAP], { type: 'text/javascript' })));
+  const tap = new AudioWorkletNode(ctx, 'tap3', { numberOfInputs: 3, numberOfOutputs: 1, channelCount: 2, channelCountMode: 'explicit' });
+  hub.inner._node.connect(tap, 0, 0); hub._amb?.out.connect(tap, 0, 1); hub._clip.connect(tap, 0, 2);
+  const z = ctx.createGain(); z.gain.value = 0; tap.connect(z); z.connect(ctx.destination);
+  const chunks = []; let end = 0, gap = 0;
+  tap.port.onmessage = (e) => { chunks.push(e.data.b); end = e.data.end; gap = e.data.gap; };
+  await new Promise((r) => setTimeout(r, 300));
+  const c0 = ctx.currentTime, p0 = performance.now(), log = [], ft = []; let last = -1, ei = 0, hidden = false, pl = p0, cpu = [];
+  hub.inner.setVolume(hub.volume);
+  await new Promise((done) => {
+    const tick = () => {
+      const now = performance.now(), t = (now - p0) / 1000; ft.push(now - pl); pl = now;
+      const i = Math.min(st.frames.length - 1, Math.floor(t * 60));
+      if (t >= st.dur || (o.t1 && t >= o.t1)) return done();
+      requestAnimationFrame(tick);
+      if (i === last) return; last = i;
+      const f = st.frames[i];
+      while (ei < st.events.length && st.events[ei].t <= f.t + 1e-6) {
+        const ev = st.events[ei++]; log.push({ at: ctx.currentTime - c0, ...ev });
+        if (ev.type === 'start') hub.playStart(ev.kind);
+        else if (ev.type === 'stop') hub.playStop();
+        else if (ev.type === 'sfx') hub.sfx(ev.name, ev.strength);
+        else if (ev.type === 'exhaust') hub.setExhaust(ev.id);
+        else if (ev.type === 'cam') { hub.setListener(CAM_LISTENER[ev.mode]); hub.setSpatial(ev.distance ? { distance: ev.distance, doppler: ev.mode === 'trackside' } : null); }
+        else if (ev.type === 'blur' || ev.type === 'focus') {
+          hidden = ev.type === 'blur';
+          Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (hidden ? 'hidden' : 'visible') });
+          hub.inner._onVis(); delete document.visibilityState;
+        }
+      }
+      if (hidden) return; // the browser stops animation frames in a hidden tab
+      hub.update(f);
+      if (hub.inner.cpu?.mean) cpu.push(hub.inner.cpu.mean);
+    };
+    requestAnimationFrame(tick);
+  });
+  await new Promise((r) => setTimeout(r, 200));
+  const total = chunks.length * 4096, first = end - total; // context frame of the first recorded sample
+  const out = {};
+  ['raw', 'amb', 'out'].forEach((name, k) => { for (let c = 0; c < 2; c++) { const a = new Float32Array(total); chunks.forEach((b, j) => a.set(b[k * 2 + c], j * 4096)); out[name + (c ? 'R' : 'L')] = a; } });
+  window.__cap[st.bike] = out;
+  const ps = ctx.playbackStats || null;
+  const res = { sr: ctx.sampleRate, n: total, t0: c0 - first / ctx.sampleRate, gap, log, cpu: cpu.reduce((a, b) => a + b, 0) / Math.max(1, cpu.length),
+    ftP50: [...ft].sort((a, b) => a - b)[ft.length >> 1], frames: ft.length, stats: hub.inner.stats,
+    under: ps ? { events: ps.underrunEvents ?? ps.fallbackFramesEvents, dur: ps.underrunDuration ?? ps.fallbackFramesDuration } : null };
+  hub.dispose();
+  return res;
+}
+window.__cap = {};
+window.capture = async (sts, o = {}) => Object.fromEntries(await Promise.all(sts.map(async (st) => [st.bike, await play(st, o, o.seed || 12648430).catch((e) => ({ error: String(e.stack || e) }))])));
+window.take = (bike, name) => { const a = window.__cap[bike][name], b = new Uint8Array(a.buffer); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+window.__ready = true;
+</script>
+</body></html>

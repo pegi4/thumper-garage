@@ -17,6 +17,7 @@
 
 import { ShiftPedal } from '../core/shift-pedal.js';
 import { autoDrive, autoGear } from '../sim/auto-drive.js';
+import { shiftTiming, easeIn } from '../sim/shift-timing.js';
 import { chassisParams, engineParams, transmissionParams } from '../sim/params.js';
 
 export const RPM2W = Math.PI / 30;
@@ -109,7 +110,7 @@ export class RollingRoad {
     this.extraInertia = 0;      // kg·m² crank-referred (locked)
     this.thrEff = 0;            // throttle the cylinder got (after a shift cut)
     this.brake = 0;             // drum brake 0..1
-    this._shiftT = 0; this._syncT = 0; this._cutT = 0;
+    this._shiftT = 0; this._syncT = 0; this._cutT = 0; this._biteT = 0;
     this.events = [];           // { type:'shift'|'neutral'|'denied', from, to, kind, ... } drained by the panel
     this.shiftLog = [];         // completed shifts with rpm before/after (tests, panel)
     this._pending = null;       // shift waiting for the clutch to re-lock (rpm after)
@@ -182,12 +183,14 @@ export class RollingRoad {
     this.gear = to;
     this._shiftPedal?.shift(from, to);
     this.locked = false;
-    // dogs out → (gap) → dogs in: a short torque gap on an up-shift, a little longer down
-    this._shiftT = from !== 0 && to !== 0 ? (to > from ? 0.05 : 0.07) : 0.02;
+    // dogs out → (gap) → dogs in: a short torque gap on an up-shift, a little longer down (per bike: shift-timing.js)
+    const S = shiftTiming(this.specs?.id);
+    this._shiftT = from !== 0 && to !== 0 ? (to > from ? S.up : S.down) : 0.02;
+    this._biteT = from !== 0 && to !== 0 && !clutch ? S.bite : 0; // with the lever, the rider's hand times the bite
     // the dogs + a not-yet-slipping clutch bite hard: the rpm snaps onto the new ratio (crisp drop/rise)
     this._syncT = from !== 0 && to !== 0 && !clutch ? 0.22 : 0;
     // clutchless under load: the rider rolls off for a moment so the dogs unload (or a shift cut does it)
-    this._cutT = kind === 'cut' ? 0.09 : 0;
+    this._cutT = kind === 'cut' ? Math.max(0.09, S.up + 0.5 * S.bite) : 0;
     const ev = { type: to === 0 ? 'neutral' : 'shift', from, to, kind, rpmBefore: rpm, vBefore: this.v, thr, t: 0 };
     // strength for the shift clunk: harder when the box is loaded / a big ratio step at standstill
     ev.strength = to === 0 ? 0.8 : kind === 'cut' ? 1.25 : kind === 'clutch' ? 0.85 : from === 0 ? 1.1 : 1.0;
@@ -235,9 +238,11 @@ export class RollingRoad {
     const p = this.p;
     if (this._shiftT > 0) this._shiftT = Math.max(0, this._shiftT - dt);
     if (this._syncT > 0 && this._shiftT <= 0) this._syncT = Math.max(0, this._syncT - dt);
+    if (this._biteT > 0 && this._shiftT <= 0) this._biteT = Math.max(0, this._biteT - dt);
     if (this._cutT > 0) this._cutT = Math.max(0, this._cutT - dt);
     this.brake = clamp(brake, 0, 1);
-    const e = 1 - smoothstep(0.22, 0.82, clamp(lever, 0, 1));
+    let e = 1 - smoothstep(0.22, 0.82, clamp(lever, 0, 1));
+    if (this._biteT > 0) e *= this._shiftT > 0 ? 0 : easeIn(this._biteT, shiftTiming(this.specs?.id).bite);
     this.engagement = e;
     const thr = this._cutT > 0 ? 0 : clamp(throttle, 0, 1);
     this.thrEff = thr;

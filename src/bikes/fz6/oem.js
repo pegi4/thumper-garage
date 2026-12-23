@@ -112,6 +112,7 @@ export const fiche = {
   alternator_cover: ['5VX-15411-00', f(14, 1)],
   ignition_cover: ['5VX-15418-00', f(14, 6)],
   clutch_cover: ['5VX-15421-00', f(14, 8)],
+  sprocket_cover: ['5VX-15418-00', f(14, 6)],
   water_pump: ['5VX-12421-00', f(5, 1)],
   alternator_rotor: ['5VX-81450-00', f(38, 1)],
   stator: ['5VX-81410-00', f(38, 6)],

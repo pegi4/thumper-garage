@@ -5,7 +5,10 @@ import { preview } from 'vite';
 import puppeteer from 'puppeteer-core';
 import { acquireChromeSlot, GPU_ARGS, assertGpu } from '../chrome-lock.mjs';
 
-const root = 'build/iteration-03/entry-overlap';
+import { startProfile, profileRenderer, finishProfile } from './ride-entry-profile.mjs';
+
+const profile = process.env.PROFILE === '1';
+const root = profile ? 'build/ride-entry' : 'build/iteration-03/entry-overlap';
 const builds = process.argv.slice(2);
 assert.ok(builds.length, 'Pass one or more production build names under ' + root);
 for (const name of builds) assert.match(name, /^[a-z0-9-]+$/);
@@ -34,6 +37,7 @@ try {
     for (const cpu of rates) for (const bike of bikes) {
       const order = round % 2 ? [...builds].reverse() : builds;
       for (const name of order) {
+        const quality = process.env.QUALITY || (profile && cpu === 1 ? 'high' : 'low');
         const context = await browser.createBrowserContext();
         try {
           const page = await context.newPage();
@@ -44,7 +48,8 @@ try {
           const gpu = await assertGpu(page);
           await page.emulateCPUThrottling(cpu);
           const port = servers.get(name).httpServer.address().port;
-          await page.goto(`http://127.0.0.1:${port}/?bike=${bike}&quality=low${cold ? '&preload=0' : ''}`);
+          if (profile) await page.evaluateOnNewDocument(startProfile);
+          await page.goto(`http://127.0.0.1:${port}/?bike=${bike}&quality=${quality}${cold ? '&preload=0' : ''}`);
           await page.waitForFunction(() => window.__ready, { timeout: 90000 });
           assert.equal(await page.evaluate(() => window.__app.model?.id), bike);
           await page.evaluate(() => {
@@ -84,8 +89,9 @@ try {
               finally { window.entry.workletEnd = elapsed(); }
             };
           });
+          if (profile) await page.evaluate(profileRenderer);
           const times = [];
-          for (let j = 0; j < 2; j++) {
+          for (let j = 0; j < (profile ? 1 : 2); j++) {
             await page.tap(mode);
             await page.waitForFunction(() => window.entry.frame != null, { timeout: 30000 });
             const free = '#ride-hud .thg-menu .list button';
@@ -109,6 +115,10 @@ try {
             const { x, y } = button;
             const press = await page.touchscreen.touchStart(x, y);
             await page.waitForFunction(() => window.entry.moving != null, { timeout: 30000 });
+            if (profile) await page.waitForFunction(() => {
+              const frames = window.events;
+              return frames.at(-1).end >= window.entry.tap + window.entry.frame + 5000;
+            });
             await press.end();
             const row = await page.evaluate(() => {
               const { ride, sound } = window.__app;
@@ -124,11 +134,16 @@ try {
             assert.equal(row.engine, 'physical');
             assert.equal(row.worklet, 'worklet');
             assert.ok(row.build.textureWorker && (cold || row.build.groundWorker));
+            if (profile) {
+              row.profile = await page.evaluate(finishProfile);
+              assert.ok(row.build.photos && row.profile.jobs['world-textures'].decode);
+              assert.ok(row.profile.marks.dressed && (quality !== 'low' || row.profile.distant));
+            }
             times.push(row);
             await page.evaluate(() => window.__app.setMode('garage'));
           }
           assert.deepEqual(errors, []);
-          runs.push({ name, round, bike, cpu, gpu, times });
+          runs.push({ name, round, bike, cpu, quality, gpu, times });
           console.log(name, round, bike, cpu, times.map(t => [t.frame, t.response, t.moving].map(Math.round)));
           writeFileSync(root + '/' + (process.env.REPORT || 'timings') + '.json', JSON.stringify(runs, null, 2));
         } finally {

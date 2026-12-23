@@ -88,19 +88,38 @@ import { M, paint, plastic, powder } from './materials.js';
 
 const DEG = Math.PI / 180;
 const TAU = Math.PI * 2;
-let DETAIL = 1;
+let DETAIL = 1, kitDetail = 1;
+// Custom bodywork and routed cables need more samples than the hardware.
+// Several kits also scale the counts they pass back into the primitives.
+export function setBikeDetail(quality) {
+  if (quality === 'low') setDetail(0.5, 0.8);
+  else setDetail(1);
+}
 
 /**
  * Global tessellation multiplier (default 1). 0.5 halves most segment counts, 2 doubles them.
  * Call before building a bike. Affects every primitive built afterwards.
  * @param {number} k
+ * @param {number} [custom=k] detail exposed to custom bike builders
  */
-export function setDetail(k) { DETAIL = Math.max(0.25, k); }
-/** @returns {number} current detail multiplier */
-export function getDetail() { return DETAIL; }
+export function setDetail(k, custom = k) {
+  DETAIL = Math.max(0.25, k);
+  kitDetail = Math.max(0.25, custom);
+}
+/** @returns {number} current custom builder multiplier */
+export function getDetail() { return kitDetail; }
 
 /** segment count scaled by DETAIL */
 const sg = (n, min = 3) => Math.max(min, Math.round(n * DETAIL));
+// Some builders already reduce their requested segment counts. Keep larger
+// circular profiles aligned to the cardinal axes even after both reductions.
+function radialSegments(n, radius) {
+  const count = sg(n, 6);
+  if (DETAIL >= 1 || n <= 6) return count;
+  if (radius > 1) radius /= 1000;
+  if (radius < 0.01) return count;
+  return Math.max(radius < 0.03 ? 8 : 12, Math.ceil(count / 4) * 4);
+}
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
@@ -151,11 +170,15 @@ function growArray(array, required) {
   return grown;
 }
 
+// Squared cross product of two edges below which a triangle is empty: area 1e-12 m², a millionth of a mm².
+const EMPTY_CROSS2 = 4e-24;
+
 /**
  * Accumulates triangles (position/normal/uv/[color]) and emits one indexed BufferGeometry.
  * `grid()` is the work-horse: a (u × v) lattice of points with area-weighted smooth normals
  * that are welded across closed seams. Normal direction = dP/du × dP/dv (flip to invert).
- * Hard creases: repeat a row/column of points (zero-area faces split the normals).
+ * Hard creases: repeat a row/column of points. The empty faces between the copies split the
+ * normals and are left out of the index.
  * Exported so bike builders can make their own custom surfaces.
  */
 export class GeoBuilder {
@@ -193,6 +216,14 @@ export class GeoBuilder {
    *        colors: optional colour per ROW (u) — used for heat tint etc.
    */
   grid(rows, { closedU = false, closedV = false, flip = false, colors = null } = {}) {
+    // Dense moulded panels have many nearly straight radial spans. Keep both
+    // boundaries and skip alternate interior rings only within 0.25 mm.
+    if (DETAIL < 1 && closedV && !closedU && !colors && rows.length >= 16 && rows[0].length >= 100) {
+      rows = rows.filter((row, i) => {
+        if (!(i % 2) || i === rows.length - 1) return true;
+        return row.some((p, j) => !nearChord(p, rows[i - 1][j], rows[i + 1][j], 0.00025));
+      });
+    }
     const nu = rows.length, nv = rows[0].length;
     if (nu < 2 || nv < 2) return this;
     const base = this.count;
@@ -223,14 +254,18 @@ export class GeoBuilder {
     for (let i = 0; i < iu; i++) for (let j = 0; j < jv; j++) {
       const row = i * nv, next = ((i + 1) % nu) * nv, col = (j + 1) % nv;
       const a = row + j, b = next + j, c = row + col, d = next + col;
-      indices[offset++] = base+a;
-      indices[offset++] = base+(flip ? c : b);
-      indices[offset++] = base+(flip ? b : c);
-      indices[offset++] = base+b;
-      indices[offset++] = base+(flip ? c : d);
-      indices[offset++] = base+(flip ? d : c);
-      accumulate(a*3, b*3, c*3);
-      accumulate(b*3, d*3, c*3);
+      // Creases and poles leave empty triangles. Each half of a quad is tested on its own,
+      // because the other half of a pole quad is real.
+      if (accumulate(a*3, b*3, c*3)) {
+        indices[offset++] = base+a;
+        indices[offset++] = base+(flip ? c : b);
+        indices[offset++] = base+(flip ? b : c);
+      }
+      if (accumulate(b*3, d*3, c*3)) {
+        indices[offset++] = base+b;
+        indices[offset++] = base+(flip ? c : d);
+        indices[offset++] = base+(flip ? d : c);
+      }
     }
     this.#indexCount = offset;
     function accumulate(a, b, c) {
@@ -240,6 +275,7 @@ export class GeoBuilder {
       N[a] += nx; N[a + 1] += ny; N[a + 2] += nz;
       N[b] += nx; N[b + 1] += ny; N[b + 2] += nz;
       N[c] += nx; N[c + 1] += ny; N[c + 2] += nz;
+      return nx * nx + ny * ny + nz * nz > EMPTY_CROSS2;
     }
     // degenerate rows (poles): average normals over the row
     const fixPole = (isRow, idx) => {
@@ -711,7 +747,8 @@ export function splinePath(points, segments = null, { closed = false, tension = 
   }
   const curve = new THREE.CatmullRomCurve3(p, closed, type, tension);
   const L = curve.getLength();
-  const n = segments ?? sg(clamp(Math.round(L / 0.012), 8, 160));
+  // End tangents and adjacent samples also position clamps and ferrules.
+  const n = segments ?? Math.round(clamp(Math.round(L / 0.012), 8, 160) * Math.max(1, DETAIL));
   const pts = curve.getSpacedPoints(n);
   if (closed) pts.pop();
   return pts;
@@ -991,7 +1028,7 @@ export function loftGeometry(sections, o = {}) {
   for (const k of keys) arrays[k] = norm.map((s) => s[k]);
   const ups = sections.map((s) => (s.up ? toV3(s.up).normalize() : null));
   const hasUps = ups.some(Boolean);
-  const N = samples;
+  const N = DETAIL < 1 && samples >= 24 ? Math.round(samples * 0.75) : samples;
   const pts = [], params = [];
   for (let i = 0; i <= (closed ? N - 1 : N); i++) {
     const t = i / N;
@@ -1065,7 +1102,7 @@ export function loftGeometry(sections, o = {}) {
  * width/crown/lip may be numbers, arrays per control point, or functions of t∈[0,1].
  */
 export function shellGeometry(points, o = {}) {
-  const { width = 0.12, thickness = 0.003, crown = 0.015, lip = 0.006, lipWidth = 0.18, center = null, up = [0, 1, 0], samples = null, across = sg(14, 6) } = o;
+  const { width = 0.12, thickness = 0.003, crown = 0.015, lip = 0.006, lipWidth = 0.18, center = null, up = [0, 1, 0], samples = null, across = sg(14, 10) } = o;
   const pts = splinePath(points, samples ?? sg(48, 8));
   const n = pts.length;
   const c = center ? toV3(center) : null;
@@ -1148,11 +1185,44 @@ function plateUVGenerator() {
   };
 }
 
+// A point may be removed only if it lies between its neighbours, close to
+// their chord. Preserve coincident points (normal splits) and folded edges.
+function nearChord(p, a, b, tolerance) {
+  const x = b.x - a.x, y = b.y - a.y, z = (b.z ?? 0) - (a.z ?? 0);
+  const dx = p.x - a.x, dy = p.y - a.y, dz = (p.z ?? 0) - (a.z ?? 0);
+  const t = (dx * x + dy * y + dz * z) / (x * x + y * y + z * z);
+  return t > 0 && t < 1 && (dx - t * x) ** 2 + (dy - t * y) ** 2 + (dz - t * z) ** 2 <= tolerance ** 2;
+}
+
+// Keep corners and short arcs of large plates within 0.2 mm. Some kits work in millimetres
+// until the final merge. Never discard adjacent vertices in one pass.
+function simplifyPlate(points, thickness) {
+  if (points.length < 12) return points;
+  const unit = thickness > 1 ? 1 : 0.001;
+  const line = points.map(toV2);
+  // Cam lobes and other small running parts stay within 0.02 mm so they keep touching what they drive.
+  const xs = line.map(p => p.x), ys = line.map(p => p.y);
+  const small = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) < 60 * unit;
+  const tolerance = (small ? 0.02 : 0.2) * unit;
+  return line.filter((p, i) => {
+    if (!(i % 2) || i === line.length - 1) return true;
+    return !nearChord(p, line[i - 1], line[i + 1], tolerance);
+  });
+}
+
 /**
  * Extruded plate: outline in local XY, thickness along Z centred on z = 0. Outline dims are exact
  * (bevel is inset). Normals creased at > creaseAngle.
  */
 export function plateGeometry(outline, thickness = 0.004, { bevel = 0.0008, holes = [], bevelSegments = 2, creaseAngle = 35 } = {}) {
+  if (DETAIL < 1) {
+    // Large polished edges need the original normal transitions in closeups.
+    const metres = thickness > 1 ? bevel / 1000 : bevel;
+    if (metres < 0.002) bevelSegments = sg(bevelSegments, 1);
+    if (metres <= 0.0006) bevel = 0;
+    if (Array.isArray(outline)) outline = simplifyPlate(outline, thickness);
+    holes = holes?.map(h => Array.isArray(h) ? simplifyPlate(h, thickness) : h);
+  }
   const shape = makeShape(outline, holes);
   const b = Math.max(0, Math.min(bevel, thickness * 0.45));
   const depth = Math.max(1e-5, thickness - 2 * b);
@@ -1281,7 +1351,7 @@ function collectByMaterial(root) {
 export function tube(points, r = 0.0125, o = {}) {
   const { material = M.steel, radial = 16, segments = null, closed = false, caps = true, rEnd = null, hollow = 0, name = 'tube', tension = 0.5 } = o;
   const pts = splinePath(points, segments, { closed, tension });
-  const prof = circlePoints(r, sg(radial, 6));
+  const prof = circlePoints(r, radialSegments(radial, Math.max(r, rEnd)));
   const scale = rEnd == null ? null : (t) => lerp(1, rEnd / r, t);
   const g = sweepGeometry(prof, pts, { closedPath: closed, caps, scale, hollow, creaseAngle: 180 });
   const m = mesh(g, material, name);
@@ -1302,7 +1372,7 @@ export function tube(points, r = 0.0125, o = {}) {
 export function bentTube(points, r = 0.0127, o = {}) {
   const { bendRadius = r * 6, material = M.steel, radial = 16, caps = true, hollow = 0, rEnd = null, name = 'bentTube', maxSegLength = 0 } = o;
   const pts = bentPath(points, bendRadius, { maxSegLength: rEnd != null ? Math.max(maxSegLength, 0) || 0.05 : maxSegLength });
-  const prof = circlePoints(r, sg(radial, 6));
+  const prof = circlePoints(r, radialSegments(radial, Math.max(r, rEnd)));
   const scale = rEnd == null ? null : (t) => lerp(1, rEnd / r, t);
   const g = sweepGeometry(prof, pts, { caps, hollow, scale, creaseAngle: 180, colors: o.colorsFn ? pts.map((p, i) => o.colorsFn(i / (pts.length - 1))) : null });
   const m = mesh(g, material, name);
@@ -1338,7 +1408,9 @@ export const boxSection = rectTube;
  */
 export function roundedBox(w = 0.1, h = 0.05, d = 0.05, r = 0.005, { material = M.castAlu, segments = 3, name = 'roundedBox' } = {}) {
   r = Math.min(r, w / 2 - 1e-5, h / 2 - 1e-5, d / 2 - 1e-5);
-  const g = roundedBoxGeometry(w, h, d, sg(segments, 1), Math.max(r, 1e-5));
+  const g = DETAIL < 1 && r <= 0.0015
+    ? new THREE.BoxGeometry(w, h, d)
+    : roundedBoxGeometry(w, h, d, sg(segments, 1), Math.max(r, 1e-5));
   return mesh(g, material, name);
 }
 
@@ -1363,7 +1435,8 @@ export function plate(outline, thickness = 0.004, o = {}) {
  */
 export function lathe(profile, o = {}) {
   const { material = M.aluminum, segments = 32, name = 'lathe' } = o;
-  return mesh(latheGeometry(profile, { ...o, segments: sg(segments, 6) }), material, name);
+  const count = DETAIL < 1 ? radialSegments(segments, profile.reduce((r, p) => Math.max(r, p.x ?? p[0]), 0)) : sg(segments, 6);
+  return mesh(latheGeometry(profile, { ...o, segments: count }), material, name);
 }
 
 /**
@@ -1499,6 +1572,9 @@ export function parseTireSize(size = '80/100-21') {
   return { width, aspect, height, rimInch, rimDia, diameter, radius: diameter / 2 };
 }
 
+// Height of the rim flange above the bead seat, as on an MT/WM rim. The tyre wall comes out above it.
+const RIM_FLANGE = 0.014;
+
 const KNOB = {
   // knob height (× section height), length/width (× section width), pitch (× knob length), rows: [[phi, yawDeg], ...] alternating A/B
   mx: { h: 0.16, l: 0.19, w: 0.21, pitch: 2.05, rows: [[[0, 0], [-0.82, 12], [0.82, -12]], [[-0.42, -6], [0.42, 6], [-1.17, 0], [1.17, 0]]] },
@@ -1533,7 +1609,11 @@ export function tire(o = {}) {
   const upper = (ph) => [Rm + ar * Math.pow(Math.max(0, Math.cos(ph)), pc), (Wc / 2) * Math.sin(ph)];
   const prof = [];
   const nl = 7, nu = sg(20, 8);
-  for (let i = nl; i >= 1; i--) { const ps = (i / nl) * (Math.PI / 2); prof.push([Rm - (Rm - Rb) * Math.sin(ps), -(Wb / 2 + ((Wc - Wb) / 2) * Math.cos(ps))]); }
+  // The bead stands inside the flange, so the visible sidewall starts just above it.
+  const Rs = Math.min(Rb + RIM_FLANGE + 0.0006, Rb + 0.45 * (Rm - Rb)), wb = Wb / 2 - 0.0046;
+  const wall = (i) => { const ps = (i / nl) * (Math.PI / 2); return [Rm - (Rm - Rs) * Math.sin(ps), wb + (Wc / 2 - wb) * Math.cos(ps)]; };
+  prof.push([Rb, -wb]);
+  for (let i = nl; i >= 1; i--) { const [r, y] = wall(i); prof.push([r, -y]); }
   for (let i = 0; i <= nu; i++) {
     const ph = -Math.PI / 2 + (i / nu) * Math.PI;
     let [r, y] = upper(ph);
@@ -1542,9 +1622,9 @@ export function tire(o = {}) {
     }
     prof.push([r, y]);
   }
-  for (let i = 1; i <= nl; i++) { const ps = (i / nl) * (Math.PI / 2); prof.push([Rm - (Rm - Rb) * Math.sin(ps), Wb / 2 + ((Wc - Wb) / 2) * Math.cos(ps)]); }
-  prof.push([Rb - 0.003, Wb / 2 - 0.002], [Rb - 0.003, -Wb / 2 + 0.002]);
-  const carcass = latheGeometry(prof, { segments: sg(segments, 24), closed: true, creaseAngle: 70, axis: 'z' });
+  for (let i = 1; i <= nl; i++) prof.push(wall(i));
+  prof.push([Rb, wb], [Rb - 0.003, wb - 0.002], [Rb - 0.003, -wb + 0.002]);
+  const carcass = latheGeometry(prof, { segments: sg(segments, Math.max(24, Math.min(segments, 64))), closed: true, creaseAngle: 70, axis: 'z' });
   const entries = [[carcass]];
   if (knobby) {
     const kl = kp.l * W, kw = kp.w * W;
@@ -1579,7 +1659,7 @@ export function tire(o = {}) {
 
 /** tyre knob: footprint l (local X) × w (local Z), height h along +Y, sunk `sink` below y=0 */
 function knobGeometry(l, w, h, sink) {
-  const base = roundedRectPoints(l, w, Math.min(l, w) * 0.22, 2);
+  const base = roundedRectPoints(l, w, Math.min(l, w) * 0.22, sg(2, 1));
   const ring = (y, s) => base.map((p) => V3(p.x * s, y, p.y * s));
   const rows = [ring(-sink, 1.08), ring(h * 0.82, 1.0), ring(h * 0.82, 1.0), ring(h, 0.86)];
   const gb = new GeoBuilder().grid(rows, { closedV: true });
@@ -1592,14 +1672,16 @@ function knobGeometry(l, w, h, sink) {
  * @returns {THREE.BufferGeometry} userData.bedRadius (spoke-bed radius)
  */
 function rimGeometry(rimInch, width, segments = 96, depth = 0.019) {
-  const Rb = (rimInch * 0.0254) / 2, h = width / 2, fl = 0.0068;
+  const Rb = (rimInch * 0.0254) / 2, h = width / 2, fl = RIM_FLANGE;
   const wellHalf = Math.max(0.002, h - 0.015);
   const left = [
-    [Rb - depth, -(h - 0.003)],
-    [Rb - depth + 0.004, -(h + 0.0016)],
-    [Rb + fl - 0.002, -(h + 0.0019)],
-    [Rb + fl, -(h + 0.0003)],
-    [Rb + fl - 0.0016, -(h - 0.0012)],
+    [Rb - depth, -(h - 0.009)],
+    [Rb - depth + 0.004, -(h - 0.006)], // the side tapers in from the flange to the spoke bed
+    [Rb - 0.002, -(h + 0.0008)],
+    [Rb + fl - 0.005, -(h + 0.0017)],
+    [Rb + fl - 0.0015, -(h + 0.0026)], // rolled lip, 3.8 mm thick
+    [Rb + fl, -(h + 0.001)],
+    [Rb + fl - 0.0012, -(h - 0.0012)],
     [Rb + 0.0016, -(h - 0.0012)],
     [Rb, -(h - 0.003)],
     [Rb, -(h - 0.009)],
@@ -1607,7 +1689,7 @@ function rimGeometry(rimInch, width, segments = 96, depth = 0.019) {
     [Rb - 0.0086, -wellHalf],
   ];
   const right = left.slice().reverse().map(([r, y]) => [r, -y]);
-  const g = latheGeometry(left.concat(right), { segments: sg(segments, 24), closed: true, creaseAngle: 35, axis: 'z' });
+  const g = latheGeometry(left.concat(right), { segments: sg(segments, Math.max(24, Math.min(segments, 64))), closed: true, creaseAngle: 35, axis: 'z' });
   g.userData.bedRadius = Rb - depth;
   return g;
 }
@@ -2077,7 +2159,7 @@ export function chain(o = {}) {
   ig.add(rollerGeo).add(rollerGeo, new THREE.Matrix4().makeTranslation(pitch, 0, 0));
   const og = new GeoBuilder();
   og.add(outerPlate, new THREE.Matrix4().makeTranslation(0, 0, zo)).add(outerPlate, new THREE.Matrix4().makeTranslation(0, 0, -zo));
-  const pinGeo = cylGeo(0.0026, 2 * zo + pt + 0.0016, { axis: 'z', seg: sg(8, 5), ch: 0.0005 });
+  const pinGeo = cylGeo(0.0026, 2 * zo + pt + 0.0016, { axis: 'z', seg: sg(8, 5), ch: DETAIL < 1 ? 0 : 0.0005 });
   og.add(pinGeo).add(pinGeo, new THREE.Matrix4().makeTranslation(pitch, 0, 0));
   const innerGeo = ig.build(), outerGeo = og.build();
 
@@ -2193,7 +2275,7 @@ export function gearOutline(teeth = 24, module = 0.002, { pressureAngle = 20, fl
  */
 export function gear(o = {}) {
   const { teeth = 24, module = 0.002, width = 0.012, bore = 0.02, helix = 0, material = M.steel, dogs = 0, holes: nHoles = 0 } = o;
-  const { outline, pitchRadius, tipRadius, rootRadius } = gearOutline(teeth, module);
+  const { outline, pitchRadius, tipRadius, rootRadius } = gearOutline(teeth, module, { flankPts: sg(5, 3) });
   const holes = [];
   if (bore > 0) {
     if (o.spline) { const ns = o.spline, pts = []; const br = bore / 2; for (let i = 0; i < ns * 4; i++) { const a = (i / (ns * 4)) * TAU; const t = (i % 4) < 2; pts.push(V2((t ? br : br + 0.0012) * Math.cos(a), (t ? br : br + 0.0012) * Math.sin(a))); } holes.push(pts); }
@@ -2204,7 +2286,7 @@ export function gear(o = {}) {
     const hr = (r1 - r0) / 2 * 0.8;
     if (hr > 0.003) for (let i = 0; i < nHoles; i++) { const a = (i / nHoles) * TAU; holes.push({ x: (r0 + r1) / 2 * Math.cos(a), y: (r0 + r1) / 2 * Math.sin(a), r: hr, n: 16 }); }
   }
-  let geo = plateGeometry(outline, width, { holes, bevel: Math.min(module * 0.3, width * 0.1), bevelSegments: 1, creaseAngle: 30 });
+  let geo = plateGeometry(outline, width, { holes, bevel: DETAIL < 1 ? 0 : Math.min(module * 0.3, width * 0.1), bevelSegments: 1, creaseAngle: 30 });
   if (helix) {
     const twist = (width * Math.tan(helix * DEG)) / pitchRadius;
     const p = geo.attributes.position, n = geo.attributes.normal;
@@ -3130,7 +3212,7 @@ export function slabGeometry(outline, depth = 0.05, { rx = 0.01, rz = null, step
   const ring = (inset, z) => (inset > 1e-6 ? offsetPolygon(base, -inset) : base).map((p) => V3(p.x, p.y, z));
   rows.push(ring(0, 0));
   rows.push(ring(0, depth - rz));
-  const S = sg(steps, 2);
+  const S = sg(steps, Math.max(2, steps));
   for (let k = 1; k <= S; k++) { const a = (k / S) * (Math.PI / 2); rows.push(ring(rx * (1 - Math.cos(a)), depth - rz + rz * Math.sin(a))); }
   const gb = new GeoBuilder().grid(rows, { closedV: true, flip: true });
   const top = rows[rows.length - 1];
@@ -3302,7 +3384,7 @@ export function airbox(o = {}) {
 export function intakeBoot(from, to, o = {}) {
   const { r = 0.026, rEnd = r, ribs = 3, clamps = true, via = [], material = M.rubber } = o;
   const g = grp(o.name ?? 'intakeBoot');
-  const pts = splinePath([from, ...via, to], sg(36, 12));
+  const pts = splinePath([from, ...via, to], Math.max(36, sg(36, 12)));
   const sc = (t) => (lerp(r, rEnd, t) / r) * (1 + (t > 0.2 && t < 0.8 ? 0.08 * Math.pow(Math.sin(((t - 0.2) / 0.6) * Math.PI * ribs), 2) : 0) + (t < 0.12 || t > 0.88 ? 0.05 : 0));
   g.add(mesh(sweepGeometry(circlePoints(r, 28), pts, { scale: sc, hollow: 0.004, creaseAngle: 180 }), material, 'boot'));
   if (clamps) {
@@ -3514,6 +3596,24 @@ export const petcock = fuelTap;
 // §8  SUSPENSION & STEERING
 // ═════════════════════════════════════════════════════════════════════════════
 
+// Leading-axle clamp: front face of its cap ahead of the axle centre.
+const CLAMP_REACH = 0.03;
+
+/**
+ * Split axle clamp on the front of a fork slider (leg axis = Y through x = 0): a cast bracket from the leg to the
+ * axle centre and a separate cap ahead of it, with a 1.6 mm gap between them that the two studs close.
+ */
+function leadingAxleClamp(offset, r, legRadius) {
+  const gap = 0.0008, hh = 0.038, thickness = 0.05, a0 = Math.acos(gap / r), n = sg(16, 8);
+  const gb = new GeoBuilder();
+  const arc = (from, to) => Array.from({ length: n + 1 }, (_, i) => { const a = from + ((to - from) * i) / n; return V2(offset + r * Math.cos(a), r * Math.sin(a)); });
+  const x1 = offset + gap, x2 = offset + CLAMP_REACH;
+  gb.add(plateGeometry([V2(x1, -hh), V2(x2 - 0.009, -hh), V2(x2, -hh + 0.008), V2(x2, hh - 0.008), V2(x2 - 0.009, hh), V2(x1, hh), ...arc(a0, -a0)], thickness, { bevel: 0.0007 }));
+  // The bracket reaches the axle only when the leg stands behind it; otherwise the slider itself is the rear half.
+  if (offset > r + 0.002) gb.add(plateGeometry([V2(offset - gap, hh), V2(legRadius * 0.4, hh + 0.022), V2(0, hh + 0.022), V2(0, -hh - 0.006), V2(offset - gap, -hh), ...arc(-Math.PI + a0, -Math.PI - a0)], thickness * 0.94, { bevel: 0.0007 }));
+  return gb.build();
+}
+
 /**
  * Telescopic fork leg. Origin = AXLE centre; leg axis = local +Y (tilt it by the rake yourself).
  * Conventional (default): chrome stanchion (innerDia) slides in a cast slider (outerDia) at the bottom.
@@ -3521,15 +3621,17 @@ export const petcock = fuelTap;
  * The two halves are exposed separately so they can be parented to different rig nodes
  * (stanchion → steer, slider → forkSlider):  leg.stanchion (Group), leg.slider (Group), leg.gaiter.
  * setCompression(c) moves the stanchion group down by c (in leg space) and squashes the gaiter.
- * @param {{innerDia?:number, outerDia?:number, length?:number, sliderLength?:number, axleOffset?:number, axleDia?:number,
+ * @param {{innerDia?:number, outerDia?:number, length?:number, sliderLength?:number, axleOffset?:number, axleDia?:number, axleDrop?:number,
  *   gaiter?:boolean, usd?:boolean, caliperLugs?:boolean, side?:'left'|'right', tubeMaterial?:THREE.Material, sliderMaterial?:THREE.Material, capMaterial?:THREE.Material}} [o]
  *   length = axle centre → top of fork tube at full extension. axleOffset: axle ahead (+X) of the leg axis.
+ *   axleDrop: leading-axle leg, conventional fork only: the slider runs this far below the axle and holds it in a
+ *   split clamp on its front face (0: the leg ends in a lug on the axle).
  *   caliperLugs: twin caliper-mount ears on the rear of the slider, on the `side` the disc is.
  * @returns {THREE.Group} userData { axle:Vector3, topY, travelMax }
  * @example const fl = forkLeg({ innerDia: 0.043, outerDia: 0.056, length: 0.92, gaiter: true, caliperLugs: true, side: 'left' });
  */
 export function forkLeg(o = {}) {
-  const { innerDia = 0.043, outerDia = 0.056, length = 0.9, sliderLength = 0.45, axleOffset = 0, axleDia = 0.017, gaiter = false, usd = false, caliperLugs = false, side = 'left', tubeMaterial = M.forkTube, sliderMaterial = M.castAlu, capMaterial = M.anodizedBlack } = o;
+  const { innerDia = 0.043, outerDia = 0.056, length = 0.9, sliderLength = 0.45, axleOffset = 0, axleDia = 0.017, gaiter = false, usd = false, caliperLugs = false, side = 'left', axleDrop = 0, tubeMaterial = M.forkTube, sliderMaterial = M.castAlu, capMaterial = M.anodizedBlack } = o;
   const g = grp(o.name ?? 'forkLeg');
   const stan = grp('stanchion'), sl = grp('slider');
   g.add(stan, sl);
@@ -3537,18 +3639,26 @@ export function forkLeg(o = {}) {
   const zs = side === 'left' ? -1 : 1;
   if (!usd) {
     // slider (cast) from below the axle up to sliderLength
-    const sp = [[0, -0.035], [ro * 0.82, -0.035], [ro * 0.92, -0.02], [ro * 0.94, 0.06], [ro, 0.12], [ro, sliderLength - 0.012], [ro + 0.0015, sliderLength - 0.008], [ro + 0.0015, sliderLength], [ri + 0.003, sliderLength], [ri + 0.003, sliderLength - 0.03], [0, sliderLength - 0.03]];
+    const foot = axleDrop > 0 ? [[0, -axleDrop], [ro * 0.86, -axleDrop], [ro * 0.94, -axleDrop + 0.0025], [ro * 0.94, -axleDrop + 0.01]] : [[0, -0.035], [ro * 0.82, -0.035], [ro * 0.92, -0.02]];
+    const sp = [...foot, [ro * 0.94, 0.06], [ro, 0.12], [ro, sliderLength - 0.012], [ro + 0.0015, sliderLength - 0.008], [ro + 0.0015, sliderLength], [ri + 0.003, sliderLength], [ri + 0.003, sliderLength - 0.03], [0, sliderLength - 0.03]];
     sl.add(mesh(latheGeometry(sp, { segments: sg(36, 12), creaseAngle: 45 }), sliderMaterial, 'sliderTube'));
     const seal = mesh(latheGeometry([[ri, sliderLength], [ro + 0.001, sliderLength], [ro, sliderLength + 0.008], [ri + 0.003, sliderLength + 0.014], [ri, sliderLength + 0.014], [ri, sliderLength]], { segments: sg(32, 12), closed: true }), M.rubber, 'dustSeal');
     sl.add(seal);
     // axle lug
     const lug = new GeoBuilder();
-    lug.add(cylGeo(0.021, 0.05, { rIn: axleDia / 2, axis: 'z', seg: 28, ch: 0.002 }), new THREE.Matrix4().makeTranslation(axleOffset, 0, 0));
-    lug.add(roundedBoxGeometry(Math.abs(axleOffset) + 0.03, 0.05, 0.042, 2, 0.008), new THREE.Matrix4().makeTranslation(axleOffset / 2, 0.012, 0));
+    if (axleDrop > 0) lug.add(leadingAxleClamp(axleOffset, axleDia / 2, ro));
+    else {
+      lug.add(cylGeo(0.021, 0.05, { rIn: axleDia / 2, axis: 'z', seg: 28, ch: 0.002 }), new THREE.Matrix4().makeTranslation(axleOffset, 0, 0));
+      lug.add(roundedBoxGeometry(Math.abs(axleOffset) + 0.03, 0.05, 0.042, 2, 0.008), new THREE.Matrix4().makeTranslation(axleOffset / 2, 0.012, 0));
+    }
     if (caliperLugs) for (const y of [0.025, 0.105]) lug.add(plateGeometry(roundedHull([[0, 0, 0.012], [-ro - 0.022, 0, 0.011]]), 0.014, { holes: [{ x: -ro - 0.022, y: 0, r: 0.005 }], bevel: 0.002 }), new THREE.Matrix4().makeTranslation(0, y, zs * 0.008));
     sl.add(mesh(lug.build(), sliderMaterial, 'axleLug'));
     const pb = new GeoBuilder();
-    for (const y of [-0.01, 0.012]) pb.add(boltHeadGeometry(0.008, 'flange'), new THREE.Matrix4().compose(V3(axleOffset - 0.018, y, -zs * 0.02), new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), -Math.PI / 2), V3(1, 1, 1)));
+    if (axleDrop > 0) {
+      const head = boltHeadGeometry(0.008, 'flange'), fwd = new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), Math.PI / 2);
+      for (const y of [-0.027, 0.027]) pb.add(head, new THREE.Matrix4().compose(V3(axleOffset + CLAMP_REACH, y, 0), fwd, V3(1, 1, 1)));
+      pb.add(boltHeadGeometry(0.012, 'hex'), new THREE.Matrix4().compose(V3(0, -axleDrop, 0), new THREE.Quaternion().setFromAxisAngle(V3(1, 0, 0), Math.PI / 2), V3(1, 1, 1)));
+    } else for (const y of [-0.01, 0.012]) pb.add(boltHeadGeometry(0.008, 'flange'), new THREE.Matrix4().compose(V3(axleOffset - 0.018, y, -zs * 0.02), new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), -Math.PI / 2), V3(1, 1, 1)));
     sl.add(mesh(pb.build(), M.zincBolt, 'pinchBolts'));
     // stanchion
     const y0 = sliderLength - 0.16;
@@ -4032,8 +4142,30 @@ export function mirror(o = {}) {
 }
 
 /**
+ * Rectangular lamp reflector facing +X: a shallow bowl with vertical flutes about 13 mm wide. The flutes spread the
+ * reflection sideways, so it reads bright from every side of the bike. It stays ahead of x = -0.0035 because the
+ * cowls of several bikes run straight across behind the lamp, some only 4 mm behind the lens edge.
+ */
+function flutedReflectorGeometry(w, h, r) {
+  const flutes = Math.max(8, Math.min(12, Math.round(w / 0.013))), nz = flutes * sg(6, 4), ny = sg(10, 6), rib = 0.0009;
+  const rows = [];
+  for (let i = 0; i <= ny; i++) {
+    const t = (2 * i) / ny - 1, row = [];
+    for (let j = 0; j <= nz; j++) {
+      const u = (2 * j) / nz - 1, z = (u * w) / 2;
+      const c = Math.max(0, Math.abs(z) - (w / 2 - r)); // inside the rounded corner
+      const y = t * (h / 2 - r + Math.sqrt(r * r - Math.min(c, r) ** 2));
+      const flute = rib * (1 - t ** 6) * (1 - Math.cos((j / nz) * flutes * TAU));
+      row.push(V3(0.002 - 0.0035 * (1 - u * u) * (1 - t * t) - flute, y, z));
+    }
+    rows.push(row);
+  }
+  return new GeoBuilder().grid(rows).build();
+}
+
+/**
  * Headlight facing +X. Origin = lens centre. shape 'round' (dia), 'rect' (w × h), 'twin' (two round of dia).
- * Bowl/shell behind, chrome bezel, clear lens (with fresnel rings) over a mirror reflector and glowing bulb.
+ * Bowl/shell behind, chrome bezel, clear lens over a mirror reflector (fluted when rectangular) and glowing bulb.
  * @returns {THREE.Group} children shell, bezel, lens, reflector, bulb
  * @example const hl = headlight({ shape: 'round', dia: 0.165 });
  */
@@ -4060,12 +4192,13 @@ export function headlight(o = {}) {
   if (shape === 'rect') {
     const out = roundedRectPoints(h, w, Math.min(w, h) * 0.18, 5).map((p) => V2(p.y, p.x)); // (z, y)
     const sec = (x, s) => out.map((p) => V3(x, p.y * s, p.x * s));
-    const ringsRev = [sec(-depth, 0.45), sec(-depth * 0.7, 0.8), sec(-depth * 0.25, 0.98), sec(-0.004, 1)];
-    parts.sh.add(loftRingsGeometry(ringsRev, { caps: true }));
+    // Open at the front: a cap here would be a black sheet between the glass and the reflector.
+    parts.sh.add(loftRingsGeometry([sec(-0.004, 1), sec(-depth * 0.25, 0.98), sec(-depth * 0.7, 0.8), sec(-depth, 0.45), sec(-depth, 0)], { caps: false }));
     const bez = [sec(-0.006, 1.03), sec(0.004, 1.03), sec(0.006, 0.97), sec(-0.004, 0.97)];
     parts.bz.add(loftRingsGeometry(bez, { closed: true, caps: false }));
-    parts.lens.add(loftRingsGeometry([sec(-0.002, 0.97), sec(0.006, 0.9), sec(0.009, 0.5)], { caps: true }));
-    parts.rf.add(loftRingsGeometry([sec(-depth * 0.85, 0.35), sec(-depth * 0.5, 0.75), sec(-0.006, 0.95)], { caps: false, flip: true }));
+    // One domed sheet of glass, without a back wall.
+    parts.lens.add(loftRingsGeometry([sec(-0.002, 0.97), sec(0.004, 0.955), sec(0.0075, 0.8), sec(0.0095, 0.45), sec(0.01, 0)], { caps: false }));
+    parts.rf.add(flutedReflectorGeometry(w * 0.95, h * 0.95, Math.min(w, h) * 0.16));
     parts.bulb.add(latheGeometry([[0, -depth * 0.7], [0.008, -depth * 0.68], [0.009, -depth * 0.6], [0, -depth * 0.52]], { segments: 12, axis: 'x' }));
   } else {
     const units = shape === 'twin' ? [[-(dia / 2 + 0.006), dia / 2], [dia / 2 + 0.006, dia / 2]] : [[0, dia / 2]];
@@ -4073,7 +4206,9 @@ export function headlight(o = {}) {
   }
   g.add(mesh(parts.sh.build(), shellMaterial, 'shell'));
   g.add(mesh(parts.bz.build(), bezelMaterial, 'bezel'));
-  g.add(mesh(parts.rf.build(), M.reflector, 'reflector'));
+  // Mirror chrome behind flat glass shows one dark or one blinding patch of the room. Satin aluminium stays bright.
+  const reflector = shape === 'rect' ? libMat('lampReflector', () => new THREE.MeshStandardMaterial({ color: 0xb8bcc1, metalness: 0.8, roughness: 0.25 })) : M.reflector;
+  g.add(mesh(parts.rf.build(), reflector, 'reflector'));
   g.add(mesh(parts.bulb.build(), M.bulbGlow, 'bulb'));
   const lens = mesh(parts.lens.build(), M.lensClear, 'lens');
   lens.renderOrder = 1;
@@ -4360,16 +4495,16 @@ export function numberPlate(o = {}) {
 export function boltHeadGeometry(d = 0.008, type = 'hex') {
   const gb = new GeoBuilder();
   if (type === 'flange') {
-    gb.add(latheGeometry([[0, 0], [d * 1.05, 0], [d * 1.05, d * 0.12], [d * 0.85, d * 0.2], [0, d * 0.2]], { segments: 20, axis: 'z' }));
+    gb.add(latheGeometry([[0, 0], [d * 1.05, 0], [d * 1.05, d * 0.12], [d * 0.85, d * 0.2], [0, d * 0.2]], { segments: sg(20, 8), axis: 'z' }));
     gb.add(hexGeo(d * 1.25 + 0.0015, d * 0.55, { axis: 'z', center: false }), new THREE.Matrix4().makeTranslation(0, 0, d * 0.18));
   } else if (type === 'allen') {
     const R = d * 0.75, H = d;
-    gb.add(latheGeometry([[0, 0], [R, 0], [R, H * 0.55], [0, H * 0.55]], { segments: 20, axis: 'z' }));
+    gb.add(latheGeometry([[0, 0], [R, 0], [R, H * 0.55], [0, H * 0.55]], { segments: sg(20, 8), axis: 'z' }));
     const hexPts = [];
     for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU; hexPts.push(V2(d * 0.43 * Math.cos(a), d * 0.43 * Math.sin(a))); }
     gb.add(plateGeometry(circlePoints(R, 20), H * 0.45, { holes: [hexPts], bevel: d * 0.06, bevelSegments: 1 }), new THREE.Matrix4().makeTranslation(0, 0, H * 0.55 + H * 0.225 - 0.0001));
   } else if (type === 'button') {
-    gb.add(latheGeometry([[0, 0], [d * 0.88, 0], [d * 0.86, d * 0.18], [d * 0.6, d * 0.45], [0, d * 0.55]], { segments: 20, axis: 'z' }));
+    gb.add(latheGeometry([[0, 0], [d * 0.88, 0], [d * 0.86, d * 0.18], [d * 0.6, d * 0.45], [0, d * 0.55]], { segments: sg(20, 8), axis: 'z' }));
   } else {
     gb.add(hexGeo(d * 1.5 + 0.001, d * 0.65, { axis: 'z', center: false }));
   }
@@ -4391,7 +4526,7 @@ export function bolt(o = {}) {
     for (let i = 0; i < n; i++) { const y = -len + d * 0.1 + i * p; prof.push([r, y], [r - p * 0.55, y + p * 0.5]); }
   }
   prof.push([r, -0.0002], [r * 1.08, 0], [0, 0]);
-  gb.add(latheGeometry(prof, { segments: 16, axis: 'z', creaseAngle: threads ? 80 : 50 }));
+  gb.add(latheGeometry(prof, { segments: sg(16, 8), axis: 'z', creaseAngle: threads ? 80 : 50 }));
   return mesh(gb.build(), material, o.name ?? 'bolt');
 }
 

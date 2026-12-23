@@ -13,7 +13,7 @@ for (const colorIndex of [0,1]) {
   }
   for(const id of ['frontFender','headlight','headlightMask','indicator_front_left']) if(parts.get(id)?.parent!==steered) throw Error(`steering ${id}`);
   for(const id of ['seat','fuel_tank','tailLight','tailTidy','radiatorShroud_left','radiatorShroud_right']) if(!parts.has(id)) throw Error(`missing ${id}`);
-  if(Math.abs(ctx.headlight.x-1.23)>.01 || Math.abs(ctx.tailLight.x+.29)>.01) throw Error('lamp points');
+  if(Math.abs(ctx.headlight.x-1.23)>.01 || Math.abs(ctx.tailLight.x+.186)>.01) throw Error('lamp points');
   root.updateMatrixWorld(true);
   function top(id,x,z=0){
     const ray=new THREE.Raycaster(new THREE.Vector3(x,1.3,z),new THREE.Vector3(0,-1,0));

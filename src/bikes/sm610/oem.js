@@ -53,12 +53,20 @@ export const fiche = {
   rear_caliper: ['800096939', '051020 #1'],
   seat: ['8000B0899', '051021 #19'],
   fuel_tank: ['80A0A7863', '051022 #34'],
+  radiatorCover_left: ['80A0A4733', '051022 #2'],
+  radiatorCover_right: ['80A0A4732', '051022 #35'],
+  passengerPeg_left: ['8000A5261', '051015 #46'],
+  passengerPeg_right: ['8000A5262', '051015 #23'],
   fuelCap: ['8000A9737', '051022 #29'],
   header_left: ['8000A5251', '051023 #1'],
   header_right: ['8000A5252', '051023 #2'],
   collector: ['8000A7907', '051023 #3'],
   lambda_sensor: ['8000A6741', '051023 #5'],
   muffler: ['8000A7909', '051023 #15'],
+  exhaust_guard_front: ['8000A5254', '051023 #19'],
+  exhaust_guard_pipe: ['8000A5255', '051023 #20'],
+  silencer_guard: ['8000A8145', '051023 #22'],
+  sprocket_cover: ['8000H1270', '051008 #21'],
   front_caliper: ['8000A1707', '051024 #2'],
   front_rim: ['800091525', '051025 #2'],
   front_hub: ['8B0096838', '051025 #10'],
@@ -76,6 +84,7 @@ export const fiche = {
 
 const red = {
   headlightMask: ['80A0A4716', '051021 #4'],
+  headlightGuard: ['8000A6205', '051021 #20'],
   frontFender: ['80C0A4711', '051021 #11'],
   sidePanel_right: ['80A0A4738', '051021 #16'],
   sidePanel_left: ['80A0A4739', '051021 #23'],
@@ -86,6 +95,7 @@ const red = {
 
 const grey = {
   headlightMask: ['8000A6156', '051021 #4'],
+  headlightGuard: ['8000A6205', '051021 #20'],
   frontFender: ['8000A6154', '051021 #11'],
   sidePanel_right: ['8000A6168', '051021 #16'],
   sidePanel_left: ['8000A6167', '051021 #23'],
@@ -99,6 +109,7 @@ export function applyFiche(b, colorIndex, reference) {
   const panels = reference ? {} : colorIndex === 1 ? grey : red;
   for (const [id, [partNo, ref]] of Object.entries({...fiche,...panels})) {
     if (reference && custom.has(id)) continue;
+    if (!b.partById.has(id)) continue; // the photo trims have no factory exhaust guards
     Object.assign(b.partById.get(id).info, { partNo, fiche: ref });
   }
 }

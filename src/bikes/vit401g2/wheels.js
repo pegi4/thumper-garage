@@ -9,28 +9,38 @@ const chainSize = { pitch, roller:.01016, innerWidth:.00635 };
 const tau = 2*Math.PI;
 const polar = (r,a) => [r*Math.cos(a),r*Math.sin(a)];
 
-// Sweep dark tapered cuts over the stock road profile. One indexed mesh per tyre.
+// Road sipes and a raised shoulder rib over the stock carcass, as on the
+// Power 6. One indexed mesh per tyre. phi runs from crown to sidewall.
 function tread({width,height,radius}) {
-  const pos = [], indices = [];
-  for (const sign of [-1,1]) for (let i=0;i<38;i++) {
-    const short = i%2;
-    for (let j=0;j<=12;j++) {
-      const t = j/12, phi = (short ? .49 : .075) + t*(short ? .93 : 1.24);
-      const a = (i+.23*sign)*tau/38 - t*(.19-.069*t);
-      const r = Math.min(radius,radius-height*.5*(1-Math.cos(phi)**.75)+.00045);
-      const half = .012*Math.sqrt(.04+4*t*(1-t));
-      const n = pos.length/3, z = sign*width*.5*Math.sin(phi);
-      pos.push(...polar(r,a-half*sign),z,...polar(r,a+half*sign),z);
-      if (j) indices.push(n-2,n-1,n,n,n-1,n+1);
+  const pos=[], index=[];
+  const at=(a,phi,lift)=>[...polar(radius-height*.5*(1-Math.cos(phi)**.75)+lift*Math.cos(phi*.8),a),
+    Math.sign(phi)*(width*.5*Math.sin(Math.abs(phi))+lift*Math.sin(Math.abs(phi)))];
+  const count=22, steps=7;
+  for(const sign of [-1,1]) for(let i=0;i<count;i++) for(const [from,span,sweep,wide,phase] of [
+    [.10,.92,.20,.0125,0],[.62,.58,.12,.010,.5],
+  ]) {
+    for(let j=0;j<=steps;j++) {
+      const t=j/steps, phi=from+t*span;
+      const a=(i+phase+.25*sign)*tau/count-sweep*(t-.35*t*t);
+      const half=wide*Math.sqrt(.03+3.4*t*(1-t))*.5/.29;
+      const n=pos.length/3;
+      pos.push(...at(a-half,sign*phi,.0005),...at(a+half,sign*phi,.0005));
+      if(j) index.push(...(sign>0?[n-2,n-1,n,n,n-1,n+1]:[n-2,n,n-1,n,n+1,n-1]));
     }
   }
-  const geo = new THREE.BufferGeometry();
+  const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
-  geo.setIndex(indices);
+  geo.setIndex(index);
   geo.computeVertexNormals();
-  return new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x070709,roughness:1}));
+  const ribs=[-1,1].map(sign=>{
+    const profile=[[1.17,-.0004],[1.20,.0013],[1.29,.0013],[1.33,-.0004]].map(([phi,lift])=>{
+      const p=at(0,sign*phi,lift);
+      return [p[0],p[2]];
+    });
+    return P.lathe(sign>0?profile.reverse():profile,{axis:'z',segments:96,material:M.tire});
+  });
+  return [new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x050506,roughness:1,side:THREE.DoubleSide})),...ribs];
 }
-
 
 function drive({b,L,part},gear) {
   const shaft = b.rig.frontSprocket = b.node('frontSprocket',b.root,L.countershaft.toArray());
@@ -82,26 +92,35 @@ export function updateFinalDrive(ctx, axles, roll) {
 }
 
 // MY24 PC 24a6160910/1010 shows six front and five rear M8x25
-// rotor fasteners. The drilling patterns and bolt circle radii are estimated.
+// rotor fasteners. Bolt circles, feet and drilling are read from the MY24 and
+// MY25 press views (estimates, about 3 mm).
+// Bright ground steel, plain so that the ride can bake it.
+const discSteel=new THREE.MeshStandardMaterial({color:0xc6c9cc,metalness:.55,roughness:.38});
+function rotorPlan(front) {
+  return front ? {mounts:6,bolts:.088,z:.055,turn:.24} : {mounts:5,bolts:.068,z:.084,turn:.36};
+}
 function rotor(front) {
   const radius=front ? .160 : .120, thickness=front ? .0045 : .005, holes=[], bolts=[];
-  const mounts=front ? 6 : 5;
+  const {mounts,bolts:circle,turn}=rotorPlan(front), sector=tau/mounts;
+  // Inner edge of the ring: one foot per bolt with a round scallop between.
+  const half=front ? [[.130,.0765],[.165,.090],[.225,.1035],[.33,.1165],[.45,.1215]] :
+    [[.155,.0585],[.215,.066],[.31,.0725],[.45,.0745]];
+  const inner=[];
   for (let i=0;i<mounts;i++) {
-    const a=tau*i/mounts, [x,y]=polar(.047,a);
+    const a=turn+i*sector, [x,y]=polar(circle,a);
+    for (const [t,r] of [...half.slice().reverse().map(([t,r])=>[-t,r]),...half]) inner.push(polar(r,a+t));
     holes.push({x,y,r:.0042,n:10});
-    const window=[];
-    for (const r of [radius-.038,.058]) for (let j=-5;j<=5;j++) {
-      window.push(polar(r,a+tau/(2*mounts)+j*(r===.058?-.054:.076)*6/mounts));
-    }
-    holes.push(P.filletPolygon(window,.004,2));
-    bolts.push(at(P.bolt({d:.008,len:.025,head:'flange'}),x,y,thickness/2));
-    for (let j=0;j<4;j++) for (let k=0;k<2;k++) {
-      const [x,y]=polar(radius-.009-k*.014,a+j*tau/(4*mounts)+k*.082);
-      holes.push({x,y,r:.0033,n:8});
+    if (front) holes.push(P.filletPolygon([[.1015,-.075],[.1015,.075],[.1185,.115],[.1185,-.115]].map(([r,t])=>polar(r,a+t)),.003,2));
+    bolts.push(at(P.bolt({d:front ? .0072 : .0065,len:.022,head:'flange'}),x,y,thickness/2));
+    // Two staggered rows in front, one wide-spaced row at the rear.
+    const n=front ? 4 : 3;
+    for (let j=0;j<n;j++) for (let k=0;k<(front ? 2 : 1);k++) {
+      const [x,y]=polar(front ? radius-.010-k*.016 : .104,a+(j+k*.5)*sector/n);
+      holes.push({x,y,r:front ? .0030 : .0027,n:8});
     }
   }
   const disc=batch(P.plate(P.circlePoints(radius,120),thickness,
-    {holes:[{x:0,y:0,r:.035},...holes],bevel:0,material:M.discSteel}),...bolts);
+    {holes:[P.filletPolygon(inner,.003,2),...holes],bevel:0,material:discSteel}),...bolts);
   disc.userData={radius,thickness,mounts,effectiveRadius:radius-.016};
   return disc;
 }
@@ -167,8 +186,9 @@ function brakes(ctx,front,node) {
 function casting(front,width,material) {
   const w = width/2, R = .2159;
   const half = [[.198,0],[.199,w*.51],[.207,w*.69],[.208,w],[.212,w+.005],
-    [.224,w+.005],[.225,w+.001],[R,w],[R,w*.63],[.205,w*.48],[.204,0]];
-  const rim = P.lathe([...half,...half.slice(1,-1).reverse().map(([r,z])=>[r,-z])],
+    [.229,w+.005],[.230,w+.001],[R,w],[R,w*.63],[.205,w*.48],[.204,0]];
+  // Outer face last, so the closed profile is wound outward.
+  const rim = P.lathe([...half,...half.slice(1,-1).reverse().map(([r,z])=>[r,-z])].reverse(),
     {axis:'z',closed:true,material,segments:96});
   const l = front ? -.05275 : -.087, r = front ? .05275 : .0815;
   const bore = front ? .015 : .0085;
@@ -177,14 +197,22 @@ function casting(front,width,material) {
     {axis:'z',closed:true,material});
   const arms=[];
   for (let i=0;i<6;i++) {
-    const blade=P.plate(P.filletPolygon([[.030,-.030],[.074,-.014],[.174,-.011],
-      [.204,-.025],[.204,.025],[.174,.011],[.074,.014],[.030,.030]],.007),
-      front ? .028 : .077,{material,bevel:.002,bevelSegments:1});
+    // Wide V-shaped root, slim shank and a small foot in the rim well.
+    const blade=P.plate(P.filletPolygon([[.030,-.031],[.052,-.027],[.092,-.0135],[.176,-.0085],
+      [.204,-.017],[.204,.017],[.176,.0085],[.092,.0135],[.052,.027],[.030,.031]],[.004,.012,.02,.012,0,0,.012,.02,.012,.004],3),
+      front ? .028 : .077,{material,bevel:.0035,bevelSegments:1});
     const p=blade.geometry.attributes.position;
     for (let j=0;j<p.count;j++) p.setZ(j,p.getZ(j)*(1.12-3.1*p.getX(j)));
     blade.geometry.computeVertexNormals();
     blade.rotation.z=tau*i/6;
     arms.push(blade);
+  }
+  // Lugs behind the disc feet.
+  const {mounts,bolts,z,turn}=rotorPlan(front), depth=front ? .022 : .016;
+  for (let i=0;i<mounts;i++) {
+    const lug=P.plate(P.roundedHull([[.046,0,.017],[bolts,0,.0095]],null,5),depth,{material,bevel:0});
+    lug.rotation.z=turn+tau*i/mounts;
+    arms.push(at(lug,0,0,z-.0028-depth/2));
   }
   return batch(rim,hub,...arms);
 }
@@ -194,23 +222,23 @@ function encoder({part},node,front) {
   const count = 36, z = front ? .0582 : .0875;
   const slots = Array.from({length:count},(_,i)=>{
     const a = i*tau/count;
-    return [.027,.033].flatMap((r,k)=>[1,-1].map(s=>polar(r,a+s*(k?-1:1)*.034)));
+    return [.0385,.0475].flatMap((r,k)=>[1,-1].map(s=>polar(r,a+s*(k?-1:1)*.036)));
   });
   const screws=[];
   for(let i=0;i<5;i++) {
-    const [x,y]=polar(.0215,tau*i/5);
+    const [x,y]=polar(.029,tau*i/5);
     slots.push({x,y,r:.0026,n:8});
     screws.push(at(P.bolt({d:.005,len:.012,head:'allen'}),x,y,.0007));
   }
-  const wheel = at(batch(P.plate(P.circlePoints(.0345,96),.0014,
-    {holes:[{x:0,y:0,r:.017},...slots],bevel:0,material:M.darkSteel}),...screws),0,0,z);
+  const wheel = at(batch(P.plate(P.circlePoints(.0505,96),.0014,
+    {holes:[{x:0,y:0,r:.020},...slots],bevel:0,material:M.darkSteel}),...screws),0,0,z);
   const name = front ? 'Front' : 'Rear', key = front ? 'front' : 'rear';
   part(key+'_abs_ring',name+' ABS ring','brakes',wheel,[0,.08,.49],
     'Slotted wheel speed encoder.','Steel',.084,node);
   const probe = at(P.roundedBox(.018,.021,.022,.004,{material:M.blackPlastic}),
-    node.position.x-.021,node.position.y+.021,z+.019);
+    node.position.x-(front ? .043 : .032),node.position.y+(front ? .023 : .032),z+.019);
   if (!front) {
-    probe.position.x+=.042;
+    probe.position.x+=.064;
     probe.scale.set(.55,.55,1);
   } else {
     probe.add(P.tube([[0,0,.001],[.022,-.021,.016]],.006,{material:M.blackSteel}));
@@ -225,7 +253,7 @@ export function buildWheel(ctx,front) {
   const size = front ? '110/70-17' : '150/60-17', width = front ? 3 : 4;
   const material = new THREE.MeshStandardMaterial({color:C.rims ?? 0x171719,roughness:.36,metalness:.61});
   const tire = P.tire({size,rimWidth:width*.0254,knobby:false});
-  tire.add(tread(P.parseTireSize(size)));
+  tire.add(...tread(P.parseTireSize(size)));
   part(key+'_tire',label+' tyre','wheels',tire,[x*1.35,0,0],
     size.replace('-',' ZR')+' Michelin Power 6 tubeless radial.','Rubber',front ? 4.3 : 6.2,node);
   part(key+'_rim',label+' cast wheel','wheels',casting(front,width*.0254,material),[x,0,0],

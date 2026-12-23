@@ -19,9 +19,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { RideHud } from './hud.js';
 import { RideMenu, UiSfx } from './menu.js';
-import { GAME_MODES, fmtTime } from './game.js';
+import { fmtTime } from './game.js';
 import { HintCoach } from './onboarding.js';
 import { isTextTarget } from './input.js';
+import { t as say, onLang } from '../ui/i18n.js';
 
 const HUD_CYCLE = { game: 'min', min: 'off', off: 'game', sim: 'min' };
 const HUD_NAMES = { game: 'HUD: game', min: 'HUD: minimal', off: 'HUD: off (H)', sim: 'HUD: dashboard' };
@@ -58,6 +59,7 @@ export class RideUI {
         cameraModes: camModes, cameraLabels: camLabels,
         sfx: this.sfx,
         bestFor: (mode) => ride._bestText(mode),
+        goals: () => ride.game?.goals,
         onStart: (mode, o) => {
           // entry board: riding off (W / E / A / D) keeps the Free Ride that is already running — no reset
           if (o?.fromKey && mode === 'free' && this.game.mode === 'free' && this.game.phase === 'running') { this.menu.hide(); return; }
@@ -74,7 +76,7 @@ export class RideUI {
         exhaustLabel: () => {
           const ab = ride.sound?.abState?.();
           const name = ride._exhaustName?.() || '';
-          return ab?.active ? `${ab.active} · ${name || '—'}` : name || 'set A/B in the garage';
+          return ab?.active ? `${ab.active} · ${name || '—'}` : name || say('set A/B in the garage');
         },
       });
     }
@@ -105,6 +107,9 @@ export class RideUI {
       this.hud.setLevel(this.settings.hud || 'game');
       if (shot || !this.settings.showControls || this.hud.level !== 'sim') this.hud.toggleHelp(false);
     }
+    // the language button stays reachable while riding: menu, HUD, touch buttons and trail banners follow it
+    this._offLang = onLang(() => { this.menu?.relabel?.(); this.hud?.relabel?.(); ride.touch?.relabel?.(); ride.world?.relabel?.(); });
+    ride.world?.relabel?.(); // the valley is kept between rides
     // rpm sweet band (torque → power peak) on the hill climb
     const e = specs?.engine || {};
     this._band = Number.isFinite(e.torque_rpm) && Number.isFinite(e.power_rpm) && e.power_rpm > e.torque_rpm ? [e.torque_rpm, e.power_rpm] : null;
@@ -130,7 +135,7 @@ export class RideUI {
     h.setLevel(next);
     this.settings.hud = next;
     try { this.ride._applySettings?.('hud'); } catch (e) { /* */ }
-    h.toast?.(HUD_NAMES[next], 1.2);
+    h.toast?.(say(HUD_NAMES[next]), 1.2);
   }
 
   /** A pause / settings / results menu is open: the world is frozen. */
@@ -197,15 +202,15 @@ export class RideUI {
       case 'go': hud?.countdown('GO'); this.cue('go'); break;
       case 'checkpoint':
         this.cue('checkpoint');
-        hud?.popup(`CHECKPOINT ${ev.index + 1}/${ev.total - 1}`, fmtTime(ev.split), 'info');
+        hud?.popup(say('CHECKPOINT {n}/{total}', { n: ev.index + 1, total: ev.total - 1 }), fmtTime(ev.split), 'info');
         break;
       case 'lap':
         if (ev.newBest) {
           hud?.flash('#ffd23d'); this.cue('best'); this._lapCueT = ride.time;
-          hud?.popup('NEW BEST LAP', fmtTime(ev.time) + (ev.delta != null ? `  ${fmtTime(ev.delta, { plus: true })}` : ''), 'good');
+          hud?.popup(say('NEW BEST LAP'), fmtTime(ev.time) + (ev.delta != null ? `  ${fmtTime(ev.delta, { plus: true })}` : ''), 'good');
         } else {
           this.cue('lap'); this._lapCueT = ride.time;
-          hud?.popup(`LAP ${ev.lap}  ${fmtTime(ev.time)}`, ev.delta != null ? fmtTime(ev.delta, { plus: true }) : '', ev.delta != null && ev.delta <= 0 ? 'good' : 'info');
+          hud?.popup(`${say('LAP')} ${ev.lap}  ${fmtTime(ev.time)}`, ev.delta != null ? fmtTime(ev.delta, { plus: true }) : '', ev.delta != null && ev.delta <= 0 ? 'good' : 'info');
         }
         break;
       case 'finish': {
@@ -225,11 +230,12 @@ export class RideUI {
         }
         break;
       }
-      case 'respawn': this._respawnAt = performance.now(); if (ev.reason !== 'start' && ev.reason !== 'scenario') hud?.popup(ev.reason === 'manual' ? 'RESPAWN' : ev.reason === 'crash' ? 'BACK ON TRACK' : 'RESCUED', '', 'info'); break;
+      case 'respawn': this._respawnAt = performance.now(); if (ev.reason !== 'start' && ev.reason !== 'scenario') hud?.popup(ev.reason === 'manual' ? say('RESPAWN') : ev.reason === 'crash' ? say('BACK ON TRACK') : say('RESCUED'), '', 'info'); break;
       case 'trick': hud?.popup(ev.text, ev.sub, ''); this.cue('trick'); break;
       case 'popup': hud?.popup(ev.text, '', ev.kind || ''); if (ev.kind === 'combo') this.cue('combo'); break;
+      case 'goal': hud?.popup(say('GOAL {n}/{total}', { n: ev.count, total: ev.total }), say(ev.name).toUpperCase(), 'goal'); this.cue('best'); break;
       case 'wrongWay': this.cue('wrong'); break;
-      case 'modeStart': if (ev.mode && ev.mode !== 'free' && GAME_MODES[ev.mode]) { /* toast shown by ride.startMode */ } break;
+      case 'modeStart': hud?.messages?.clear(); break; // the timer names the mode
       default: break;
     }
   }
@@ -253,6 +259,7 @@ export class RideUI {
       if (g.mode === 'free' && g.phase === 'running') m.hide(); else ride.startMode('free');
     }
     if (hs) {
+      hs.menuOpen = !!m?.open;
       if (g?.mode === 'climb' && this._band) hs.band = this._band;
       // contextual hint (one at a time; never in timed runs or under a menu)
       if (this.coach && this.hud && hs.device !== 'touch') {
@@ -272,7 +279,7 @@ export class RideUI {
         });
         this.hud.showHint(h);
         const t = this.coach.easyToast(this.settings.assist, this._ridingT);
-        if (t) this.hud.toast(t, 3.5);
+        if (t) this.hud.toast(say(t), 3.5);
       }
     }
     this.hud?.update(dt, hs);
@@ -284,6 +291,7 @@ export class RideUI {
   }
 
   dispose() {
+    this._offLang?.();
     if (this._onEsc && this.hasDom) window.removeEventListener('keydown', this._onEsc, { capture: true });
     if (this._onMove && this.hasDom) window.removeEventListener('mousemove', this._onMove);
     if (this._onAway && this.hasDom) { window.removeEventListener('blur', this._onAway); document.removeEventListener('visibilitychange', this._onAway); }

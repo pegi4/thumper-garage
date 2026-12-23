@@ -164,7 +164,7 @@ export function trailTyre(o) {
     }
     for (let j = 0; j < nV; j++) for (let i = 0; i < nU; i++) {
       const a = j * (nU + 1) + i, b = a + 1, c = a + nU + 1, d = c + 1;
-      if (s > 0) idx.push(a, b, d, a, d, c); else idx.push(a, d, b, a, c, d);
+      idx.push(a, b, d, a, d, c); // u runs with −s, so one winding faces outward on both walls
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));

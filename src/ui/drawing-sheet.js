@@ -1,19 +1,21 @@
 import { h, escapeHtml as xml, iconEl } from './dom.js';
 import { renderElevation } from './drawing-render.js';
 import { measurementSource } from '../data/measurement-sources.js';
+import { t, tc, dec } from './i18n.js';
 import './drawing-sheet.css';
 
 const paper = '#faf7ee';
 const ink = '#202b30';
 const amber = '#af5908';
-const format = (mm, unit) => unit === 'in' ? (mm / 25.4).toFixed(2) : String(Math.round(mm));
+const format = (mm, unit) => unit === 'in' ? dec(mm / 25.4, 2) : String(Math.round(mm));
 function dimensionNotes(view, unit) {
-  const mirrors = view.bodyHeight == null ? 'Dimensions include the fitted equipment.'
-    : 'Model height without mirrors is ' + format(view.bodyHeight * 1000, unit) +
-      ' ' + unit + '. The overall height includes mirrors. Reference conventions vary.';
-  return [mirrors, 'Seat point uses the rider marker above ground, which can differ from saddle height.'];
+  const mirrors = view.bodyHeight == null ? t('Dimensions include the fitted equipment.')
+    : t('Model height without mirrors is {height} {unit}. The overall height includes mirrors. Reference conventions vary.',
+      { height: format(view.bodyHeight * 1000, unit), unit: tc(unit, 'amount') });
+  return [mirrors, t('Seat point uses the rider marker above ground, which can differ from saddle height.')];
 }
-const caution = 'Illustrative model · Do not scale for fabrication';
+const caution = () => t('Illustrative model · Do not scale for fabrication');
+const sourceLabel = source => tc(source.label, 'source');
 
 function dimensions({ frontAxle, rearAxle, seat }, bounds, specs, unit) {
   function row(key, label, metres) {
@@ -23,16 +25,16 @@ function dimensions({ frontAxle, rearAxle, seat }, bounds, specs, unit) {
     const source = hasRef ? measurementSource(specs, 'chassis.' + key) :
       { kind: 'missing', label: 'No reference', detail: 'No value listed for this model.' };
     const delta = hasRef ? format(Math.abs(value - ref), unit) : null;
-    const sign = Number(delta) === 0 ? '' : value < ref ? '−' : '+';
+    const sign = !/[1-9]/.test(delta) ? '' : value < ref ? '−' : '+';
     return { key, label, source, measured: format(value, unit), reference: hasRef ? format(ref, unit) : '—',
       diff: hasRef ? sign + delta : '—' };
   }
   return [
-    row('wheelbase_mm', 'Wheelbase', Math.abs(frontAxle.x - rearAxle.x)),
-    row('length_mm', 'Length', bounds.maxX - bounds.minX),
-    row('height_mm', 'Height', bounds.maxY - bounds.minY),
-    row('width_mm', 'Width', bounds.maxZ - bounds.minZ),
-    row('seat_height_mm', 'Seat point', seat.y),
+    row('wheelbase_mm', t('Wheelbase'), Math.abs(frontAxle.x - rearAxle.x)),
+    row('length_mm', t('Length'), bounds.maxX - bounds.minX),
+    row('height_mm', t('Height'), bounds.maxY - bounds.minY),
+    row('width_mm', t('Width'), bounds.maxZ - bounds.minZ),
+    row('seat_height_mm', t('Seat point'), seat.y),
   ];
 }
 
@@ -90,24 +92,25 @@ function download(name, id, drawing, side, unit, rows, notes, finish) {
   const height = top + 344;
   const text = (x, y, value, size = 18, anchor = 'start') =>
     `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}">${xml(value)}</text>`;
+  const units = tc(unit, 'unit'), view = t(side + ' elevation');
   const line = y => `<path d="M40 ${y}H1040" stroke="#9e9f99"/>`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="${height}" viewBox="0 0 1080 ${height}" fill="${ink}" font-family="sans-serif">
-    <title>${xml(name)} · ${side} elevation</title>
+    <title>${xml(name)} · ${xml(view)}</title>
     <rect width="100%" height="100%" fill="${paper}"/>
-    <g font-weight="bold">${text(40, 42, 'THUMPER GARAGE    /    TECHNICAL DRAWING', 16)}
+    <g font-weight="bold">${text(40, 42, t('THUMPER GARAGE    /    TECHNICAL DRAWING'), 16)}
       ${text(1040, 42, finish, 16, 'end')}
-      ${text(40, 86, name, 34)}${text(1040, 84, side.toUpperCase() + ' ELEVATION   /   ' + unit, 20, 'end')}</g>
+      ${text(40, 86, name, 34)}${text(1040, 84, view.toUpperCase() + '   /   ' + units, 20, 'end')}</g>
     ${line(108)}<g transform="translate(40 118)">${drawing.content}</g>${line(top - 10)}
-    <g font-weight="bold">${text(40, top + 20, 'Dimension (' + unit + ')')}${text(330, top + 20, 'Model', 18, 'end')}
-      ${text(505, top + 20, 'Reference', 18, 'end')}${text(640, top + 20, 'Difference', 18, 'end')}${text(700, top + 20, 'Reference source')}</g>
+    <g font-weight="bold">${text(40, top + 20, t('Dimension') + ' (' + units + ')')}${text(330, top + 20, t('Model'), 18, 'end')}
+      ${text(505, top + 20, t('Reference'), 18, 'end')}${text(640, top + 20, t('Difference'), 18, 'end')}${text(700, top + 20, t('Reference source'))}</g>
     ${rows.map(({ label, measured, reference, diff, source }, i) => {
       const y = top + 58 + i * 36;
-      return `<g><title>${xml(source.detail)}</title>${line(y - 25)}${text(40, y, label)}
+      return `<g><title>${xml(t(source.detail))}</title>${line(y - 25)}${text(40, y, label)}
         <g font-family="monospace">${text(330, y, measured, 19, 'end')}${text(505, y, reference, 19, 'end')}${text(640, y, diff, 19, 'end')}</g>
-        ${text(700, y, source.label, 16)}</g>`;
+        ${text(700, y, sourceLabel(source), 16)}</g>`;
     }).join('')}
     ${line(top + 218)}${text(40, top + 250, notes[0], 16)}${text(40, top + 276, notes[1], 16)}
-    ${text(40, top + 318, caution, 16)}
+    ${text(40, top + 318, caution(), 16)}
   </svg>`;
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
   const link = h('a', { href: url, download: `${id}-${side}-${unit}.svg` });
@@ -117,18 +120,18 @@ function download(name, id, drawing, side, unit, rows, notes, finish) {
 
 function comparison(rows, unit, notes) {
   return h('section.ds-comparison',
-    h('h3', 'Dimensions', h('span', unit)),
-    h('table', { 'aria-label': 'Model and reference dimensions in ' + unit },
-      h('thead', h('tr', ['Dimension', 'Model', 'Reference', 'Δ'].map((title, i) =>
-        h('th', { scope: 'col', title: i === 3 ? 'Model minus reference' : null }, title)))),
+    h('h3', t('Dimensions'), h('span', tc(unit, 'unit'))),
+    h('table', { 'aria-label': t('Model and reference dimensions in {unit}', { unit: tc(unit, 'unit in') }) },
+      h('thead', h('tr', [t('Dimension'), t('Model'), t('Reference'), 'Δ'].map((title, i) =>
+        h('th', { scope: 'col', title: i === 3 ? t('Model minus reference') : null }, title)))),
       h('tbody', rows.map(({ key, label, measured, reference, diff, source }) =>
         h('tr', { dataset: { dimension: key } },
-          h('th', { scope: 'row' }, label, h('small', { dataset: { source: source.kind } }, source.label)),
+          h('th', { scope: 'row' }, label, h('small', { dataset: { source: source.kind } }, sourceLabel(source))),
           h('td', measured), h('td', reference), h('td', diff))))),
-    h('p', 'Δ = model minus reference. ', notes[0]),
+    h('p', t('Δ = model minus reference.') + ' ', notes[0]),
     h('p', notes[1]),
-    h('details', h('summary', 'Reference notes'), rows.map(({ label, source }) =>
-      h('p', h('strong', label + ' · '), source.detail))));
+    h('details', h('summary', t('Reference notes')), rows.map(({ label, source }) =>
+      h('p', h('strong', label + ' · '), t(source.detail)))));
 }
 
 export function openDrawingSheet({ viewer, model, styler, specs, colorIndex, onClose }) {
@@ -136,18 +139,18 @@ export function openDrawingSheet({ viewer, model, styler, specs, colorIndex, onC
   if (existing) return existing;
   const focus = document.activeElement;
   const name = specs.name || specs.id;
-  const finish = (specs.colors?.[colorIndex]?.name || '').replace(/^\d+\s*—\s*/, '').split(/\s*\(|:\s/)[0].slice(0, 48);
+  const finish = t(specs.colors?.[colorIndex]?.name || '').replace(/^([A-Z\d]): /, '$1 — ').replace(/^\d+\s*—\s*/, '').split(/\s*\(|:\s/)[0].slice(0, 48);
   const fileId = colorIndex ? specs.id + '-c' + colorIndex : specs.id;
   const dialog = h('dialog#drawing-sheet', { 'aria-labelledby': 'drawing-title' });
   let side = 'right', unit = 'mm';
   const views = new Map();
   const body = h('div.ds-body');
-  const save = h('button#drawing-export', { 'aria-label': 'Download SVG' },
+  const save = h('button#drawing-export', { 'aria-label': t('Download SVG') },
     h('span', { 'aria-hidden': 'true' }, '↓'), ' SVG');
   function toggle(key, options, select) {
-    return h('div.ds-toggle', { role: 'group', 'aria-label': key === 'side' ? 'Elevation' : 'Units' },
+    return h('div.ds-toggle', { role: 'group', 'aria-label': t(key === 'side' ? 'Elevation' : 'Units') },
       options.map(value => h('button', { dataset: { [key]: value }, onclick: () => { select(value); draw(); } },
-        key === 'side' ? value[0].toUpperCase() + value.slice(1) : value)));
+        key === 'side' ? t(value[0].toUpperCase() + value.slice(1)) : tc(value, 'unit'))));
   }
   function draw() {
     dialog.querySelectorAll('[data-side], [data-unit]').forEach(button => {
@@ -160,22 +163,22 @@ export function openDrawingSheet({ viewer, model, styler, specs, colorIndex, onC
       const rows = dimensions(model.geometry, view.bounds, specs, unit);
       const notes = dimensionNotes(view, unit);
       const drawing = elevation(view, model.geometry, rows, side);
-      const label = side + ' elevation';
+      const label = t(side + ' elevation');
       const chart = h('div.ds-chart', { html: `<svg xmlns="http://www.w3.org/2000/svg" role="img"
-        aria-label="${xml(name)} ${label} in ${unit === 'mm' ? 'millimetres' : 'inches'}" viewBox="0 0 1000 ${drawing.height}">${drawing.content}</svg>` });
+        aria-label="${xml(t(unit === 'mm' ? '{name} {view} in millimetres' : '{name} {view} in inches', { name, view: label }))}" viewBox="0 0 1000 ${drawing.height}">${drawing.content}</svg>` });
       const caption = [label, finish].filter(Boolean).join(' · ');
-      body.replaceChildren(h('figure', chart, h('figcaption', caption, h('span', caution))), comparison(rows, unit, notes));
+      body.replaceChildren(h('figure', chart, h('figcaption', caption, h('span', caution()))), comparison(rows, unit, notes));
       save.disabled = false;
       save.onclick = () => download(name, fileId, drawing, side, unit, rows, notes, finish);
     } catch (error) {
       console.error('Drawing sheet unavailable', error);
       save.disabled = true;
-      body.replaceChildren(h('p', { role: 'alert' }, 'Could not render this elevation. Try the other side or reopen the sheet.'));
+      body.replaceChildren(h('p', { role: 'alert' }, t('Could not render this elevation. Try the other side or reopen the sheet.')));
     }
   }
-  const close = h('button#drawing-close', { 'aria-label': 'Close drawing', autofocus: true, onclick: () => dialog.close() }, iconEl('close'));
+  const close = h('button#drawing-close', { 'aria-label': t('Close drawing'), autofocus: true, onclick: () => dialog.close() }, iconEl('close'));
   dialog.append(h('header',
-    h('div.ds-title', h('small', 'Thumper Garage  /  Technical drawing'), h('h2#drawing-title', name)),
+    h('div.ds-title', h('small', t('Thumper Garage  /  Technical drawing')), h('h2#drawing-title', name)),
     h('div.ds-tools', toggle('side', ['right', 'left'], value => side = value),
       toggle('unit', ['mm', 'in'], value => unit = value), save), close),
     h('div.ds-scroll', body));

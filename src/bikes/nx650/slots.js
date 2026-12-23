@@ -215,7 +215,10 @@ function hangerBracket(from, to) {
 }
 
 function placeCan(vis, k, { inlet = null, flow = null } = {}) {
-  const f = flow || k.headerExit.dir;
+  // The bay between the side cover's lip, the seat and the inner mudguard is made for the stock Ø100 can: a wider one runs
+  // closer in behind the lip and a taller one drops a little towards the tail.
+  const rad = vis.canister.od / 2, wide = Math.max(0, rad * (vis.canister.shape === 'oval' ? 0.74 : 1) - 0.05), tall = Math.max(0, rad - 0.05);
+  const f = flow || k.headerExit.dir.clone().applyAxisAngle(V(0, 1, 0), (k.side === 'left' ? 1 : -1) * wide * 5).add(V(0, -4 * tall, 0)).normalize();
   const fr = canFrame(f, k.side);
   const cg = buildCanister(vis, { badgeSign: fr.badgeSign });
   // the generic strap tab points straight up into the seat on the NX — replace it with a bracket to the stock hanger
@@ -376,12 +379,21 @@ function attachHandguards(c, choice) {
 // Bike-specific alloy plates are wider (≈ 250 mm, over the cradle rails at z ±0.112) and longer to the rear
 // (past the side-stand bracket at x 0.61); the front wrap stops at x ≈ 1.0 so the 90/90-21 tyre clears it at
 // full 220 mm fork travel. Mounted on four cradle-rail clamps and a strap to the downtube junction.
+/** foremost x of a part between two heights (bike space) */
+function partFront(b, part, y0, y1) {
+  b.root.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(b.root.matrixWorld).invert(), v = V(); let x = -Infinity;
+  part.object.traverse((o) => { if (!o.isMesh) return; const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(m); if (v.y > y0 && v.y < y1) x = Math.max(x, v.x); } });
+  return x;
+}
 function attachBashPlate(c, choice) {
   const vis = choice.visual;
   if (!vis || vis === 'none') return {};
   if (vis === 'hide') return { hide: ['skid_plate'] };
   const g = new THREE.Group(); g.name = 'nx650BashPlate';
-  const L = 0.34, W = 0.25, rise = 0.11, cx = 0.795, cy = 0.237;
+  // the rear edge stops ahead of the stowed side stand, the front stays where the tyre clears it
+  const stand = c.b.partById.get('sidestand'), x1 = 0.965, x0 = Math.max(0.625, stand ? partFront(c.b, stand, 0.24, 0.3) + 0.006 : 0);
+  const L = x1 - x0, W = 0.25, rise = 0.11, cx = (x0 + x1) / 2, cy = 0.237;
   g.add(bashPlate({ length: L, width: W, frontRise: rise }));
   // front strap to the downtube junction (0.95, 0.33)
   const fx = L / 2 + rise * 0.45, fy = rise;
@@ -391,7 +403,7 @@ function attachBashPlate(c, choice) {
   strap.position.copy(a).addScaledVector(d, 0.5); strap.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize());
   g.add(strap);
   // cradle-rail clamps (rails at z ±0.112, bottom y ≈ 0.248)
-  for (const x of [-0.1, 0.08]) for (const s of [-1, 1]) {
+  for (const x of [0.695 - cx, 0.875 - cx]) for (const s of [-1, 1]) {
     const tab = roundedBox(0.028, 0.03, 0.006, 0.002, { material: aluMat() });
     tab.position.set(x, 0.02, s * 0.107); g.add(tab);
     const bt = bolt({ d: 0.008, len: 0.012, head: 'flange' }); bt.position.set(x, 0.028, s * 0.111); bt.rotation.x = s * Math.PI / 2; g.add(bt);
@@ -432,11 +444,20 @@ function attachTank(c, choice) {
   };
   const tb = boxOf(tank.object, tank.basePos);
   const pivot = V(tb.min.x + 0.04, tb.min.y + 0.03, 0);
-  const S = new THREE.Matrix4().makeTranslation(pivot.x, pivot.y, pivot.z).multiply(new THREE.Matrix4().makeScale(sx, sy, sz)).multiply(new THREE.Matrix4().makeTranslation(-pivot.x, -pivot.y, -pivot.z));
+  // the growth fades out at the nose, where the fork legs swing past the tank at full lock
+  const xF = tb.max.x, warp = (p) => {
+    let n = Math.min(1, Math.max(0, (p.x - (xF - 0.13)) / 0.1)); n = 1 - n * n * (3 - 2 * n);
+    return p.set(p.x + (p.x - pivot.x) * (sx - 1) * n, p.y + (p.y - pivot.y) * (sy - 1) * n, p.z * (1 + (sz - 1) * n));
+  };
   const clone = (src) => { const k = src.clone(true); k.traverse((o) => { if (o.isMesh) o.geometry = o.geometry.clone(); }); return k; };
   const t = clone(tank.object);
-  t.position.copy(tank.basePos); t.updateMatrix();
-  new THREE.Matrix4().multiplyMatrices(S, t.matrix).decompose(t.position, t.quaternion, t.scale);
+  t.position.copy(tank.basePos); t.updateMatrixWorld(true);
+  t.traverse((o) => { // t has no parent yet, so its world space is the bike root's
+    if (!o.isMesh) return;
+    const back = o.matrixWorld.clone().invert(), pos = o.geometry.attributes.position, v = V();
+    for (let i = 0; i < pos.count; i++) { warp(v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld)).applyMatrix4(back); pos.setXYZ(i, v.x, v.y, v.z); }
+    o.geometry.computeVertexNormals(); o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere();
+  });
   const objects = [{ id: 'am_fuel_tank', name: choice.label, group: 'fuel', object: t, parent: b.root, explode: tank.explode, explodeDelay: tank.explodeDelay,
     info: infoOf(choice, { material: 'Pressed steel, painted (scheme colour)', massKg: 5.0, spec: `${choice.capacityL ?? 16} L (stock 13 L)`, partNo: '17510-MN9-872 (colour suffix per scheme)', fiche: 'F-1500 #7' }) }];
   const hide = ['fuel_tank'];
@@ -445,7 +466,7 @@ function attachTank(c, choice) {
     k.position.copy(cap.basePos);
     const cb = boxOf(cap.object, cap.basePos);
     const seat = V((cb.min.x + cb.max.x) / 2, cb.min.y, 0);
-    k.position.add(seat.clone().applyMatrix4(S).sub(seat));
+    k.position.add(warp(seat.clone()).sub(seat));
     objects.push({ id: 'am_fuel_cap', name: 'Fuel filler cap (re-used)', group: 'fuel', object: k, parent: b.root, explode: cap.explode, explodeDelay: cap.explodeDelay,
       info: { ...cap.info, desc: 'Stock filler cap (17620-MN9-013) on the 16 L tank neck.' } });
     hide.push('fuel_cap');

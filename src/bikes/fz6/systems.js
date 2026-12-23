@@ -122,10 +122,10 @@ function harness(part, L, terminals) {
   part('main_harness', 'Battery and starter cables', 'electrical', batch(
     cable([posBattery, V(.978, .807, -.035), V(.988, .798, -.089), V(1.002, .792, -.110), relay.clone().add(V(-.010, .020))],
       .0038, M.wireRed),
-    cable([relay.clone().add(V(.010, .020)), V(1.046, .837, -.155), V(1.045, .751, -.201), V(.982, .671, -.211),
-      V(.889, .576, -.217), V(.824, .545, -.208), V(.775, .523, -.177), V(.742, .501, -.113)], .0038, M.wireRed),
-    cable([negBattery, V(1.061, .794, .052), V(1.034, .741, .127), V(1.033, .697, .162),
-      V(1.003, .616, .226), V(.980, .542, .231), V(.943, .489, .207), V(.900, .477, .174)], .0039, M.rubber),
+    cable([relay.clone().add(V(.010, .020)), V(1.046, .837, -.155), V(1.052, .742, -.132), V(.984, .676, -.133),
+      V(.900, .668, -.134), V(.822, .625, -.132), V(.775, .550, -.124), V(.742, .501, -.113)], .0038, M.rubber),
+    cable([negBattery, V(1.061, .794, .052), V(1.034, .741, .127), V(1.020, .700, .130),
+      V(.965, .676, .134), V(.880, .664, .135), V(.836, .600, .128), V(.835, .474, .096)], .0039, M.rubber),
   ), [.13, .13, -.42], 'Heavy-current cables from battery and relay to the starter and engine ground.', 'Insulated copper', .23);
 }
 

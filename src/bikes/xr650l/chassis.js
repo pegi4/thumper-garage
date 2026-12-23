@@ -37,10 +37,14 @@ export function buildFrame(K) {
   // rear uprights + pivot plates (left/right)
   for (const s of [-1, 1]) {
     const g = G('pivotSide');
-    g.add(bentTube([[0.625, 0.877, 0], [0.588, 0.856, s * 0.075], [0.538, 0.70, s * 0.106], [0.5, 0.52, s * 0.112]], 0.0175, { bendRadius: 0.06, material: fm }));
-    const pl = plate(filletPolygon([[0.445, 0.445], [0.535, 0.418], [0.566, 0.45], [0.545, 0.54], [0.53, 0.63], [0.468, 0.545]], 0.014, 4), 0.006, { holes: [{ x: K.pivot.x, y: K.pivot.y, r: 0.009 }], material: fm });
+    g.add(bentTube([[0.656, 0.88, 0], [0.636, 0.835, s * 0.07], [0.615, 0.73, s * 0.116], [0.519, 0.458, s * 0.113]], 0.0165, { bendRadius: 0.06, material: fm }));
+    const pl = plate(filletPolygon([[0.462, 0.45], [0.53, 0.42], [0.55, 0.45], [0.55, 0.525], [0.5, 0.556], [0.462, 0.53]], 0.014, 4), 0.006, { holes: [{ x: K.pivot.x, y: K.pivot.y, r: 0.009 }], material: fm });
     pl.position.z = s * 0.118;
     g.add(pl);
+    // drilled gusset behind the pivot, carrying the lower strut (press photo)
+    const gs = plate(filletPolygon([[0.482, 0.545], [0.44, 0.575], [0.4, 0.562], [0.39, 0.5], [0.42, 0.468], [0.48, 0.468]], 0.01, 4), 0.004, { holes: [[0.41, 0.503], [0.414, 0.528], [0.42, 0.552], [0.436, 0.491], [0.438, 0.516], [0.443, 0.542], [0.462, 0.518]].map(([x, y]) => ({ x, y, r: 0.0065 })), material: fm });
+    gs.position.z = s * 0.1235;
+    g.add(gs);
     const boss = lathe([[0.009, -0.012], [0.022, -0.012], [0.022, 0.012], [0.009, 0.012], [0.009, -0.012]], { axis: 'z', closed: true, material: fm, segments: 24 });
     boss.position.set(K.pivot.x, K.pivot.y, s * 0.118);
     g.add(boss);
@@ -51,7 +55,7 @@ export function buildFrame(K) {
   const smC = V(K.shockTop.x + 0.012, K.shockTop.y + 0.024, 0);
   sm.add(at(lathe([[0, -0.1], [0.013, -0.1], [0.013, 0.1], [0, 0.1]], { axis: 'z', material: fm, segments: 18 }), smC.x, smC.y, 0));
   for (const s of [-1, 1]) { const p = plate(roundedHull([[smC.x, smC.y, 0.016], [K.shockTop.x, K.shockTop.y, 0.014]], null, 8), 0.005, { holes: [{ x: K.shockTop.x, y: K.shockTop.y, r: 0.006 }], material: fm }); p.position.z = s * 0.022; sm.add(p); }
-  for (const s of [-1, 1]) { const p = plate(roundedHull([[smC.x, smC.y, 0.016], [0.545, 0.735, 0.014], [0.548, 0.775, 0.012]], null, 8), 0.004, { material: fm }); p.position.z = s * 0.098; sm.add(p); }
+  for (const s of [-1, 1]) { const p = plate(roundedHull([[smC.x, smC.y, 0.016], [0.612, 0.735, 0.012], [0.618, 0.765, 0.012]], null, 8), 0.004, { material: fm }); p.position.z = s * 0.098; sm.add(p); }
   part('shock_mount', 'Shock upper mount cross-member', 'frame', merged(sm), { ex: [0, 0.1, 0.25], d: 0.08, mat: 'Steel', kg: 0.5, desc: 'Cross tube between the rear uprights with the clevis for the Pro-Link shock’s upper eye.', spec: '' });
   const lm = G('linkMount');
   lm.add(at(lathe([[0, -0.09], [0.013, -0.09], [0.013, 0.09], [0, 0.09]], { axis: 'z', material: fm, segments: 18 }), K.linkF.x + 0.038, K.linkF.y - 0.024, 0));
@@ -70,7 +74,8 @@ export function buildFrame(K) {
   const sf = G('subframe');
   for (const s of [-1, 1]) {
     sf.add(bentTube([[0.615, 0.874, s * 0.05], [0.42, 0.878, s * 0.086], [0.08, 0.9, s * 0.082], [-0.16, 0.935, s * 0.05]], 0.0125, { bendRadius: 0.12, material: fm }));
-    sf.add(bentTube([[0.516, 0.62, s * 0.108], [0.32, 0.79, s * 0.092], [0.16, 0.89, s * 0.084]], 0.011, { bendRadius: 0.1, material: fm }));
+    // lower strut from the pivot plate, visible below the side cover (traced from the 2024 press photo, estimate)
+    sf.add(bentTube([[0.505, 0.512, s * 0.11], [0.35, 0.665, s * 0.1], [0.22, 0.82, s * 0.088], [0.16, 0.89, s * 0.084]], 0.011, { bendRadius: 0.1, material: fm }));
   }
   sf.add(at(lathe([[0, -0.08], [0.009, -0.08], [0.009, 0.08], [0, 0.08]], { axis: 'z', material: fm, segments: 14 }), 0.02, 0.905, 0));
   sf.add(at(lathe([[0, -0.058], [0.009, -0.058], [0.009, 0.058], [0, 0.058]], { axis: 'z', material: fm, segments: 14 }), -0.155, 0.933, 0));
@@ -127,7 +132,7 @@ export function buildFront(K) {
   const stem = take(bot, ['steeringStem'], 'stem');
   part('triple_clamp_lower', 'Lower triple clamp', 'front', merged(bot), { parent: steer, ex: [0.35, -0.05, 0], d: 0.12, mat: 'Forged aluminium', kg: 1.4, desc: 'Lower yoke with double pinch bolts; also carries the high-mount front fender.', spec: `${(legX * 1000).toFixed(0)} mm clamp offset` });
   part('steering_stem', 'Steering stem & bearings', 'front', merged(stem), { parent: steer, ex: [0.35, -0.28, 0], d: 0.18, mat: 'Steel stem, taper-roller bearings', kg: 0.7, desc: 'Stem pressed into the lower clamp, running in two taper-roller bearings in the head tube.', spec: '' });
-  const top = tripleClamp({ kind: 'top', spacing: K.forkSpacing, offset: legX, tubeDia: 0.043, barMounts: true, barMountSpacing: 0.08, riserHeight: 0.028, barDia: 0.0222, material: M.castAlu });
+  const top = tripleClamp({ kind: 'top', spacing: K.forkSpacing, offset: legX, tubeDia: 0.043, barMounts: true, barMountSpacing: 0.08, riserHeight: 0.01, barDia: 0.0222, material: M.castAlu });
   top.position.y = K.clampGap;
   const barC = top.userData.barCenter.clone().add(V(0, K.clampGap, 0));
   part('triple_clamp_upper', 'Upper triple clamp & bar mounts', 'front', merged(top), { parent: steer, ex: [0.3, 0.45, 0], d: 0.15, mat: 'Forged aluminium', kg: 0.9, desc: 'Top yoke with integral handlebar risers and clamps.', spec: '22.2 mm bar' });
@@ -140,7 +145,7 @@ export function buildFront(K) {
   K.gaiters = [];
   for (const s of [-1, 1]) {
     const side = s < 0 ? 'left' : 'right';
-    const leg = forkLeg({ innerDia: 0.043, outerDia: 0.057, length: K.forkLen, sliderLength: K.sliderLen, axleOffset: K.axleLead, axleDia: 0.017, gaiter: true, caliperLugs: s < 0, side, sliderMaterial: M.castAlu });
+    const leg = forkLeg({ innerDia: 0.043, outerDia: 0.057, length: K.forkLen, sliderLength: K.sliderLen, axleDrop: 0.11, axleOffset: K.axleLead, axleDia: 0.017, gaiter: true, caliperLugs: s < 0, side, sliderMaterial: M.castAlu });
     const pos = [legX, axL.y, s * K.forkSpacing / 2];
     const stan = leg.stanchion, sl = leg.slider, gai = leg.gaiter;
     const capM = stan.getObjectByName('cap');
@@ -198,7 +203,7 @@ export function buildRear(K) {
   const rw = model.rig.rearWheel = model.node('rearWheel', sw, axRel.toArray());
   const armLen = axRel.length();
   const ang = Math.atan2(-axRel.y, -axRel.x);
-  const sa = swingarmBox({ length: armLen, style: 'alu', pivotWidth: 0.22, axleWidth: 0.262, height: 0.072, heightAxle: 0.046, armWidth: 0.032, braceX: 0.17, linkMount: false, chainSlider: true, axleSlot: 0.03, material: M.aluminum });
+  const sa = swingarmBox({ length: armLen, style: 'alu', pivotWidth: 0.22, axleWidth: 0.262, height: 0.064, heightAxle: 0.058, armWidth: 0.032, braceX: 0.17, linkMount: false, chainSlider: true, axleSlot: 0.03, material: M.aluminum });
   sa.rotation.z = ang;
   const slid = take(sa, ['chainSlider'], 'chainSlider');
   const adj = take(sa, ['chainAdjusters'], 'chainAdjusters');
@@ -285,11 +290,20 @@ export function buildBrakes(K) {
   const rcg = G('rearCaliperAll', rcw, rbr);
   part('rear_caliper', 'Rear brake caliper & bracket', 'brakes', merged(rcg), { parent: sw, ex: [-0.55, -0.2, 0.42], d: 0.2, mat: 'Cast aluminium', kg: 0.7, desc: 'Single-piston floating caliper riding on top of the disc, on a bracket that pivots on the axle and is located by a stop on the swingarm.', spec: '1 × 34 mm piston' });
 
+  // moulded guard over the lower front of the rear disc (fiche F12, 43330-KZ1-670; outline traced from the 2024 photo)
+  const dc = G('discCover');
+  const dcp = plate(filletPolygon([[0.0, 0.196], [0.045, 0.206], [0.075, 0.224], [0.103, 0.248], [0.12, 0.29], [0.13, 0.326], [0.06, 0.304], [0.02, 0.288], [-0.004, 0.272]], 0.006, 3), 0.0025, { material: powder('#c9ccca', { roughness: 0.5 }), bevel: 0.0006 });
+  dc.add(dcp);
+  for (const [a, b] of [[[0.006, 0.255], [0.045, 0.214]], [[0.036, 0.276], [0.075, 0.234]], [[0.072, 0.29], [0.1, 0.258]]]) { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); dc.add(at(roundedBox(l, 0.007, 0.004, 0.0015, { material: powder('#c9ccca', { roughness: 0.5 }) }), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0.002, 0, 0, Math.atan2(b[1] - a[1], b[0] - a[0]))); }
+  dc.position.set(-K.pivot.x, -K.pivot.y, 0.107);
+  const dcW = G('discCoverW', dc);
+  part('rear_disc_cover', 'Rear brake disc cover', 'brakes', merged(dcW), { parent: sw, ex: [-0.45, -0.25, 0.55], d: 0.18, mat: 'Moulded plastic', kg: 0.1, desc: 'Ribbed guard over the lower front quarter of the rear disc.', spec: '' });
+
   // front brake hose: master cylinder (bars) → caliper (lower leg); modelled on the steer node
   const ft = K.frontAxleL;
   const fcPos = V(ft.x + 0.111 * Math.cos(142 * DEG), ft.y + 0.111 * Math.sin(142 * DEG) + 0.03, -0.066 - 0.03);
-  const fh = hose([[K.mcFrontL.x, K.mcFrontL.y, K.mcFrontL.z], [K.mcFrontL.x + 0.04, K.mcFrontL.y - 0.12, K.mcFrontL.z + 0.03], [0.07, 0.02, -0.14], [0.02, -0.28, -0.135], [fcPos.x, fcPos.y + 0.08, -0.12], fcPos.toArray()], 0.0045, { material: M.rubber, clamps: false });
-  part('front_brake_hose', 'Front brake hose', 'brakes', merged(fh), { parent: model.rig.steer, ex: [0.4, 0.2, -0.4], d: 0.2, mat: 'Reinforced rubber hose, steel banjos', kg: 0.15, desc: 'Hydraulic line from the bar master cylinder to the caliper, guided along the left fork leg.', spec: 'DOT 4' });
+  const fh = hose([[K.mcFrontL.x, K.mcFrontL.y, K.mcFrontL.z], ...[[0.985, 1.225, 0.16], [1.03, 1.275, 0.085], [1.058, 1.255, 0.01], [1.066, 1.19, -0.05], [1.07, 1.1, -0.066], [1.1, 1.03, -0.1]].map((q) => K.toSteer(V(...q)).toArray()), [0.07, 0.0, -0.146], [0.02, -0.28, -0.135], [fcPos.x, fcPos.y + 0.08, -0.12], fcPos.toArray()], 0.0045, { material: M.rubber, clamps: false });
+  part('front_brake_hose', 'Front brake hose', 'brakes', merged(fh), { parent: model.rig.steer, ex: [0.4, 0.2, -0.4], d: 0.2, mat: 'Reinforced rubber hose, steel banjos', kg: 0.15, desc: 'Hydraulic line from the bar master cylinder to the caliper, looping up behind the headlight cowl and down the left fork leg.', spec: 'DOT 4' });
   // rear master cylinder + reservoir + hose
   const rmc = G('rearMC');
   const mc = lathe([[0, 0], [0.011, 0], [0.011, 0.06], [0.009, 0.065], [0, 0.065]], { material: M.blackCastAlu, segments: 18 });
@@ -337,14 +351,17 @@ export function buildFootControls(K) {
   // passenger pegs on the subframe
   for (const s of [-1, 1]) {
     const side = s < 0 ? 'left' : 'right';
-    let pp = footpeg({ length: 0.085, width: 0.04, serrated: false, rubber: true });
+    // bar and rubber folded up beside the bracket, as in the press photos (position traced, estimate)
+    let pp = G('pillionPeg', lathe([[0, 0], [0.009, 0], [0.009, 0.092], [0.013, 0.092], [0.013, 0.097], [0, 0.097]], { axis: 'z', material: M.darkSteel, segments: 18 }),
+      lathe([[0.009, 0.006], ...Array.from({ length: 11 }, (_, i) => [[0.0165, 0.007 + i * 0.0075], [0.0165, 0.0115 + i * 0.0075], [0.0145, 0.0125 + i * 0.0075], [0.0145, 0.0138 + i * 0.0075]]).flat(), [0.009, 0.0905]], { axis: 'z', material: M.rubber, segments: 20 }));
+    pp.quaternion.setFromUnitVectors(V(0, 0, 1), V(-0.64, 0.76, 0.1).normalize());
+    pp = G('pillionPegW', pp);
     if (s < 0) pp = mirrorZ(pp);
-    // on the subframe lower tube just below the side-panel edge (press photo: black folded peg at ≈ y 0.64–0.68)
-    pp.position.set(0.455, 0.668, s * 0.104);
-    // welded peg lug on the subframe lower tube
-    const lug = plate(roundedHull([[0, 0, 0.013], [0.022, -0.01, 0.012]], null, 8), 0.006, { material: K.frameMat });
-    lug.position.z = -s * 0.006;
-    pp.add(lug);
-    part(`passenger_peg_${side}`, `Passenger footpeg — ${side}`, 'controls', pp, { ex: [-0.1, -0.1, s * 0.45], d: 0.12, mat: 'Steel, rubber', kg: 0.3, desc: 'Folding pillion peg on a lug welded to the subframe lower tube.', spec: '' });
+    pp.position.set(0.252, 0.55, s * 0.137);
+    // black V-shaped pillion bracket from the pivot plate and the lower strut back to the peg (fiche F20/7, F20/8)
+    const vb = G('pillionBracket', bentTube([[0.452, 0.538, s * 0.124], [0.4, 0.55, s * 0.128], [0.26, 0.548, s * 0.137], [0.29, 0.585, s * 0.134], [0.352, 0.632, s * 0.122], [0.378, 0.632, s * 0.112]], 0.0065, { bendRadius: 0.014, material: M.blackSteel }));
+    vb.add(at(roundedBox(0.022, 0.026, 0.02, 0.004, { material: M.blackSteel }), 0.256, 0.552, s * 0.137));
+    part(`pillion_bracket_${side}`, `Pillion step bracket — ${side}`, 'frame', merged(vb), { ex: [-0.1, -0.12, s * 0.38], d: 0.12, mat: 'Steel tube, black', kg: 0.4, desc: 'Bolt-on V bracket carrying the folding passenger peg.', spec: '' });
+    part(`passenger_peg_${side}`, `Passenger footpeg — ${side}`, 'controls', pp, { ex: [-0.1, -0.1, s * 0.45], d: 0.12, mat: 'Steel, rubber', kg: 0.3, desc: 'Folding pillion peg on the bolt-on bracket behind the swingarm pivot, shown folded.', spec: '' });
   }
 }

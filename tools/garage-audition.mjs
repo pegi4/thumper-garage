@@ -264,6 +264,7 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e.stack || e)));
   await page.evaluateOnNewDocument(() => {
+    try { localStorage.setItem('tg.right', '0'); } catch { /* opaque origin */ } // engine panel open
     navigator.mediaDevices.getUserMedia = () => { throw new Error('Unexpected microphone request'); };
   });
   const reportPath = resolve(dir, 'report.json');

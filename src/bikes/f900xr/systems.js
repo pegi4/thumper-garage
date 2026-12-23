@@ -17,7 +17,7 @@ const relayContacts = [-1,1].map(s => relay.clone().add(V(.011*s,.017)));
 const ecu = V(.514,.676,.040);
 const ecuPlugs = [V(.537,.676,.010),V(.537,.676,.070)];
 const fusePlug = V(.472,.704,.086);
-const regulatorPlug = V(.551,.587,.104);
+const regulatorPlug = V(.372,.633,.116);
 const starterSeat = V(.844,.508,-.040);
 const engineEarth = V(.814,.491,.085);
 
@@ -66,9 +66,10 @@ function electricalBoxes(part) {
     box(.021,.023,.023,.004,nylon,[.463,.702,.124]),
     ...[-1,1].map(s => box(.007,.005,.011,.002,M.darkSteel,[.469,.717,.086+s*.014]))),
   [-.12,.28,.40],'Covered mini-fuse carrier and relay supply the electrical loom.','Polymer and copper',.13);
-  const regulator = at(P.regulator({ w:.060,h:.042,d:.022,fins:9 }),.551,.614,.104);
+  const regulator = at(P.regulator({ w:.098,h:.078,d:.016,fins:11,material:M.blackCastAlu }),.366,.583,.119);
+  regulator.rotation.z = Math.PI-.14;
   part('regulator','Regulator and rectifier','electrical',batch(regulator),[-.05,.10,.41],
-    'Finned voltage regulator with a sealed connector below its heat sink.','Aluminium and electronics',.23);
+    'Finned voltage regulator with a sealed connector above its heat sink, exposed below the right rear panel (P90373138, position estimated).','Aluminium and electronics',.23);
 }
 
 function ignition(part,L) {
@@ -96,7 +97,7 @@ function harness(part,terminals) {
   ];
   const branches = [
     [spine[1],V(.526,.698,.046),fusePlug],
-    [spine[1],V(.547,.690,.021),V(.549,.645,.069),regulatorPlug],
+    [spine[1],V(.540,.690,.021),V(.470,.690,.100),V(.400,.664,.118),regulatorPlug],
     [spine[2],V(.528,.670,-.098),relay.clone().add(V(.019,-.008))],
     [spine[3],V(.657,.640,-.122),V(.656,.610,-.111)],
     [spine[4],V(.736,.683,-.082),V(.735,.689,.022),pumpPlug],
@@ -127,7 +128,7 @@ function harness(part,terminals) {
     [negative,V(.486,.708,.051),V(.554,.671,.075),V(.634,.635,.105),V(.752,.602,.107),
       V(.805,.531,.095),engineEarth],
   ];
-  const power = batch(...cables.map((path,i) => line(path,.004,i === 2 ? M.rubber : M.wireRed)),
+  const power = batch(...cables.map((path,i) => line(path,.004,i ? M.rubber : M.wireRed)),
     bolt(engineEarth,Y,.006));
   power.userData.paths = cables;
   part('main_harness','Battery and starter cables','electrical',power,[.06,.16,.41],

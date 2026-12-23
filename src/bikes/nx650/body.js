@@ -47,40 +47,59 @@ export function buildBody(c) {
     for (let i = 1; i < tab.length; i++) if (x <= tab[i][0]) { const t = (x - tab[i - 1][0]) / (tab[i][0] - tab[i - 1][0]); const k = t * t * (3 - 2 * t); return tab[i - 1][1] + (tab[i][1] - tab[i - 1][1]) * k; }
     return tab[tab.length - 1][1];
   };
-  // tank: 13 l steel tank; only its crown shows between the seat nose and the cockpit (crest ≈1.04 m)
-  const tankHW = lerpTab([[0.6, 0.07], [0.68, 0.115], [0.78, 0.135], [0.9, 0.13], [0.98, 0.1]]);
-  const tank = mk(S.sideSolidGeometry({
-    top: [[0.6, 0.9], [0.65, 0.962], [0.71, 1.018], [0.79, 1.04], [0.88, 1.034], [0.95, 1.012], [0.99, 0.965]],
-    bottom: [[0.6, 0.9], [0.66, 0.862], [0.76, 0.86], [0.86, 0.875], [0.95, 0.905], [0.99, 0.965]],
-    hw: (x, v) => tankHW(x) * (1 - 0.25 * v * v), nTop: 2.3, nBottom: 3.2, nu: 44, ring: 48, endRound: 0.1,
-  }), mat.tankPaint, 'tank');
+  // tank: its flanks hang down both sides of the backbone and are the white panel between the seat and the
+  // cowl seam. Outline read off the 1991 M photo and the white / teal studio photo (±15 mm, estimate).
+  const tankHW = S.curveY([[0.565, 0.13], [0.66, 0.152], [0.76, 0.172], [0.85, 0.185], [0.91, 0.189], [0.95, 0.184], [0.99, 0.168]]);
+  const TANK = {
+    top: [[0.572, 0.768], [0.60, 0.806], [0.645, 0.878], [0.685, 0.945], [0.715, 0.998], [0.755, 1.034], [0.81, 1.046], [0.87, 1.042], [0.905, 1.016], [0.96, 1.0], [0.985, 0.985]],
+    bottom: [[0.572, 0.757], [0.65, 0.747], [0.73, 0.733], [0.80, 0.717], [0.865, 0.705], [0.90, 0.745], [0.94, 0.80], [0.985, 0.86]],
+    hw: (x, v) => tankHW(x) * (1 - 0.17 * v * v * v), tunnel: () => 0.872, n: 3.3, wall: 0.026, nu: 46, ring: 48, endK: 0.92,
+  };
+  const tank = mk(S.saddleGeometry(TANK), mat.tankPaint, 'tank');
+  // outer skin of the tank flank at (x, y): the side cowls lie flush against it along their rear edge
+  const tankTop = S.curveY(TANK.top), tankBot = S.curveY(TANK.bottom);
+  const tankZ = (x, y) => {
+    const lo = tankBot(x), v = THREE.MathUtils.clamp((y - lo) / Math.max(1e-3, tankTop(x) - lo), 0, 0.985);
+    return TANK.hw(x, v) * Math.pow(1 - Math.pow(v, TANK.n), 1 / TANK.n);
+  };
   add('fuel_tank', 'Fuel tank', 'fuel', tank, {
     ex: [0, 0.72, 0], d: 0.05,
-    desc: 'Steel fuel tank (17510-MN9) straddling the backbone. Its flanks are hidden by the two big side cowls, so only the white crown shows between the seat nose and the cockpit.',
+    desc: 'Steel fuel tank (17510-MN9) straddling the backbone. Its flanks hang down to the cylinder head and form the white panel between the seat and the seam of the side cowls.',
     mat: 'Pressed steel, painted NH-196 white', kg: 4.6, spec: `${c.specs.chassis.fuel_l} l incl. 2.5 l reserve`,
   });
   const capT = wrap('tankCap',
-    P.lathe([[0, 0], [0.04, 0], [0.041, 0.005], [0.038, 0.01], [0.03, 0.012], [0, 0.0125]], { material: M.aluminum, segments: 40 }),
+    P.lathe([[0, 0], [0.04, 0], [0.041, 0.005], [0.038, 0.01], [0.03, 0.012], [0, 0.0125]], { material: M.blackCastAlu, segments: 40 }),
     P.roundedBox(0.014, 0.01, 0.05, 0.004, { material: M.blackPlastic }),
     P.lathe([[0, 0.012], [0.007, 0.012], [0.007, 0.016], [0, 0.016]], { material: M.chrome, segments: 16 }));
   capT.children[1].position.y = 0.016; capT.children[2].position.set(0.022, 0, 0);
-  capT.position.set(0.79, 1.036, 0); capT.rotation.z = -0.06;
+  capT.position.set(0.812, 1.045, 0); capT.rotation.z = 0.03;
   add('fuel_cap', 'Fuel filler cap', 'fuel', capT, { ex: [0, 0.82, 0], d: 0.08, desc: 'Lockable hinged filler cap with breather and key lock.', mat: 'Aluminium / steel', kg: 0.25 });
   const pc = P.mirrorZ(P.fuelTap());
-  pc.position.set(0.665, 0.865, -0.095);
+  pc.position.set(0.668, 0.752, -0.128);
   add('fuel_petcock', 'Fuel tap (petcock)', 'fuel', pc, { ex: [0.0, 0.5, -0.3], d: 0.1, desc: 'Manual tap with ON / RES / OFF positions under the left rear of the tank.', mat: 'Die-cast zinc, nylon lever', kg: 0.15 });
 
-  // side cowls (64200 / 64210-MW2): ONE moulding per side from the tank flank to the headlight —
-  // tank-side panel, Dakar-style flank and half the nose. Plan shape: tucked in at the tank crown,
-  // full width (≈0.40 m) over the cylinder head, wrapping in to the headlight at the nose.
-  const cowlTop = [[0.655, 0.935], [0.70, 0.99], [0.78, 1.008], [0.88, 1.022], [0.98, 1.042], [1.08, 1.062], [1.18, 1.088], [1.25, 1.102], [1.30, 1.098]];
-  const cowlBot = [[0.655, 0.77], [0.72, 0.748], [0.80, 0.736], [0.865, 0.69], [0.905, 0.625], [0.96, 0.605], [1.02, 0.65], [1.08, 0.74], [1.13, 0.83], [1.19, 0.882], [1.25, 0.912], [1.30, 0.948]];
-  const cowlZ = lerpTab([[0.66, 0.15], [0.76, 0.178], [0.9, 0.198], [1.06, 0.198], [1.16, 0.184], [1.23, 0.158], [1.27, 0.135], [1.30, 0.112]]);
-  const cowlGeo = S.panelGeometry(cowlTop, cowlBot, (x, y, v) => {
-    const k = 1 - 0.55 * (v - 0.45) * (v - 0.45); // section crowned outward at ≈45 % height
-    const top = 1 - 0.1 * Math.max(0, (v - 0.75) / 0.25) ** 2; // upper edge rolls in over the tank
-    return cowlZ(x) * k * top;
-  }, { thickness: 0.004, roll: 0.009, nu: 64, nv: 26 });
+  // side cowls (64200 / 64210-MW2): one moulding per side (F-3100 ref 11 / 16) from the seam on the tank flank to
+  // the headlight. Below, a flap reaches down in front of the cylinder head; above, a horn carries the visor.
+  // Outline read off the two studio side photos on a 50 mm grid (estimate, ±15 mm); the plan width is the old one.
+  const cowlRear = [[1.003, 0.594], [0.97, 0.603], [0.938, 0.625], [0.90, 0.655], [0.864, 0.698], [0.893, 0.742], [0.918, 0.785], [0.937, 0.84], [0.941, 0.89], [0.925, 0.94], [0.886, 0.98], [0.85, 1.008], [0.838, 1.026], [0.90, 1.026], [0.97, 1.022], [1.06, 1.026], [1.135, 1.04], [1.160, 1.075], [1.156, 1.12], [1.147, 1.166]];
+  const cowlFront = [[1.014, 0.596], [1.033, 0.625], [1.050, 0.66], [1.070, 0.70], [1.088, 0.74], [1.109, 0.785], [1.129, 0.825], [1.152, 0.862], [1.20, 0.889], [1.25, 0.912], [1.290, 0.934], [1.302, 0.962], [1.308, 0.993], [1.306, 1.022], [1.294, 1.047], [1.279, 1.068], [1.257, 1.092], [1.226, 1.116], [1.192, 1.14], [1.152, 1.168]];
+  const cowlX = S.curveY([[0.84, 0.184], [0.90, 0.191], [0.96, 0.199], [1.06, 0.2], [1.15, 0.188], [1.22, 0.162], [1.26, 0.14], [1.29, 0.12], [1.31, 0.104]]);
+  const step = (a, b2, t) => THREE.MathUtils.smoothstep(t, a, b2);
+  const cowlFree = (x, y) => {
+    const rear = 1 - step(0.90, 0.975, x);
+    return cowlX(x) - 0.034 * Math.pow(Math.max(0, (0.9 - y) / 0.3), 1.4)          // flap tucks in at the bottom
+      + 0.008 * step(0.895, 0.918, y) * step(0.93, 0.98, x)                          // moulded shelf above the script
+      - 0.030 * rear * step(0.955, 1.04, y)                                          // rolls in over the tank shoulder
+      - 0.42 * cowlX(x) * step(0.98, 1.20, y) * (1 - rear);                          // horn leans in to the visor
+  };
+  // rear edge of the cowl as x(y), below the point where it turns forward along the top
+  const seamX = S.curveY(cowlRear.slice(4, 13).map(([x, y]) => [y, x]));
+  const cowlZ = (x, y) => {
+    const free = cowlFree(x, y), near = (1 - step(0.004, 0.085, x - seamX(y))) * step(0.62, 0.70, y);
+    const skin = tankZ(x, y) + 0.0088; // the edge rolls in by 7.6 mm, so it ends 1 mm proud of the tank
+    return Math.max(free + (skin - free) * near, near > 0 && y > 0.7 ? Math.min(skin, free) : 0);
+  };
+  const cowlGeo = S.patchGeometry(cowlRear, cowlFront, cowlZ, { nu: 44 });
   for (const [side, s] of [['left', -1], ['right', 1]]) {
     let sh = mk(cowlGeo.clone(), mat.body, `cowl_${side}`);
     if (s < 0) sh = P.mirrorZ(sh);
@@ -90,37 +109,61 @@ export function buildBody(c) {
       mat: 'ABS plastic, NH-196 white', kg: 1.1,
     });
     if (D.flank) {
-      const dp = P.decalPlane((s < 0 && D.flankL) || D.flank, 0.3, 0.2, { segW: 30, segH: 20 });
-      dp.position.set(1.02, 0.835, s * 0.32);
+      const dp = P.decalPlane((s < 0 && D.flankL) || D.flank, 0.25, 0.17, { segW: 30, segH: 20 });
+      dp.position.set(1.045, 0.815, s * 0.32);
       if (s < 0) dp.rotation.y = Math.PI;
       conform(dp, sh, s, 0.0012);
       sh.add(dp);
     }
     // black flank vent grille (20) high on the cowl
     const vent = P.plate(P.roundedRectPoints(0.022, 0.06, 0.009, 3), 0.006, { material: M.blackPlastic, bevel: 0.0015 });
-    vent.position.set(0.968, 0.968, s * (cowlZ(0.968) * 0.93 - 0.001)); vent.rotation.set(0, s * 0.12, -0.25);
+    { // lies in the skin: normal from the local slopes
+      const dx = (cowlZ(0.99, 0.965) - cowlZ(0.966, 0.965)) / 0.024, dy = (cowlZ(0.978, 0.99) - cowlZ(0.978, 0.94)) / 0.05;
+      vent.position.set(0.978, 0.965, s * cowlZ(0.978, 0.965));
+      vent.quaternion.setFromUnitVectors(V(0, 0, 1), V(-dx * s, -dy * s, 1).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), -0.2));
+    }
     sh.add(vent); vent.userData.partId = sh.userData.partId;
   }
 
   // ═══════════════ NOSE, SCREEN, LIGHTS, INSTRUMENTS ═══════════════
   // headlight sits between the two cowl halves; above it the bridge (6), below it the mesh grille (7)
   const hl = P.headlight({ shape: 'rect', w: 0.19, h: 0.105, depth: 0.1, bezelMaterial: M.blackPlastic });
-  hl.position.set(1.302, 1.028, 0);
+  // lens raked back about 30° and level with the cowl nose (1990 L three-quarter photo, F-3100)
+  const LAMP = [1.281, 1.044, 0], LRAKE = 0.53;
+  const rfl = hl.getObjectByName('reflector'); if (rfl) rfl.material = mat.lampReflector;
+  hl.getObjectByName('lens').material = mat.lampGlass;
+  hl.position.set(...LAMP); hl.rotation.z = LRAKE;
   add('headlight', 'Headlight', 'electrical', hl, { ex: [0.6, 0.3, 0], d: 0.05, desc: 'Rectangular H4 headlight (60/55 W) between the two cowl halves, with the black bridge above and the mesh air grille below.', mat: 'Glass lens, steel reflector', kg: 0.7, spec: c.specs.electrical.headlight });
-  const bridge = P.shell([[1.29, 1.093, -0.12], [1.306, 1.097, 0], [1.29, 1.093, 0.12]], { width: 0.026, crown: 0.003, lip: 0.002, thickness: 0.004, up: [1, 0.4, 0], material: mat.body });
-  const grille = P.plate(P.roundedRectPoints(0.2, 0.05, 0.012, 3), 0.008, { material: M.blackPlastic, bevel: 0.002, holes: Array.from({ length: 14 }, (_, i) => ({ x: -0.084 + (i % 7) * 0.028, y: i < 7 ? 0.009 : -0.011, r: 0.0065 })) });
-  grille.rotation.y = Math.PI / 2; grille.rotation.x = 0; grille.position.set(1.285, 0.958, 0);
-  // nose surround: the moulded front of the fairing that frames the headlight and the grille and
-  // closes the gap between the two cowl halves (without it the lamp stood proud as a bare box)
-  // (bottom kept at 0.94 m: the high fender comes up to ≈0.93 m under it at full fork compression)
-  const nose = P.plate(P.roundedRectPoints(0.236, 0.165, 0.045, 6), 0.05, { material: mat.body, bevel: 0.006, bevelSegments: 3, holes: [P.roundedRectPoints(0.198, 0.136, 0.02, 5, 0, -0.0025)] });
-  nose.rotation.y = Math.PI / 2; nose.position.set(1.293, 1.0225, 0); nose.name = 'noseSurround';
-  add('cowl_front', 'Nose surround, bridge & air grille', 'bodywork', wrap('cowlFront', nose, bridge, grille), { ex: [0.55, 0.25, 0], d: 0.02, desc: 'Moulded bridge joining the two cowl halves above the headlight (F-3100 ref 6) and the black mesh grille below it (ref 7) that feeds air to the cylinder head.', mat: 'ABS plastic', kg: 0.25 });
-  // screen: short blue-tinted screen, 1.105 m at the nose rising to 1.255 m (overall height 1.22–1.25)
-  const scr = P.shell([[1.278, 1.092, 0], [1.2, 1.17, 0], [1.125, 1.245, 0]], { width: [0.255, 0.248, 0.215], crown: 0.04, lip: 0.003, thickness: 0.0035, up: [0.72, 0.69, 0], material: mat.smoked });
-  add('windscreen', 'Windscreen', 'bodywork', scr, { ex: [0.5, 0.66, 0], d: 0, desc: 'Short blue-tinted screen on top of the cowl nose (F-3100).', mat: 'Polycarbonate', kg: 0.3, spec: 'Top ≈ 1.25 m' });
+  const nose = P.plate(P.roundedRectPoints(0.214, 0.124, 0.03, 6), 0.026, { material: mat.body, bevel: 0.005, bevelSegments: 3, holes: [P.roundedRectPoints(0.194, 0.107, 0.02, 5)] });
+  nose.rotation.y = Math.PI / 2; nose.position.x = -0.016; nose.name = 'noseSurround';
+  const lampFrame = wrap('lampFrame', nose); lampFrame.position.set(...LAMP); lampFrame.rotation.z = LRAKE;
+  // chin under the lamp: body-colour frame round the black air mesh (bottom at 0.932 m clears the front mudguard
+  // at full fork travel, as before)
+  const chin = P.plate(P.roundedRectPoints(0.224, 0.056, 0.016, 5), 0.03, { material: mat.body, bevel: 0.005, bevelSegments: 3, holes: [P.roundedRectPoints(0.176, 0.032, 0.008, 4)] });
+  chin.rotation.y = Math.PI / 2; chin.name = 'chin';
+  const grille = P.plate(P.roundedRectPoints(0.186, 0.044, 0.008, 3), 0.008, { material: M.blackPlastic, bevel: 0.001, holes: Array.from({ length: 14 }, (_, i) => ({ x: -0.075 + (i % 7) * 0.025, y: i < 7 ? 0.009 : -0.009, r: 0.006 })) });
+  grille.rotation.y = Math.PI / 2; grille.position.x = -0.004;
+  const chinG = wrap('chinGroup', chin, grille); chinG.position.set(1.284, 0.969, 0); chinG.rotation.z = -0.12;
+  add('cowl_front', 'Nose surround, bridge & air grille', 'bodywork', wrap('cowlFront', lampFrame, chinG), { ex: [0.55, 0.25, 0], d: 0.02, desc: 'Moulded bridge joining the two cowl halves above the headlight (F-3100 ref 6) and the black mesh grille below it (ref 7) that feeds air to the cylinder head.', mat: 'ABS plastic', kg: 0.25 });
+  // visor (F-3100 ref 9, "VISOR ASSY" in the body-colour list): an opaque hood from the lamp to 1.22 m. Its sides come
+  // down over the cowl horns and end in an upright rear edge (1991 M side photo). The black trim (ref 8) lies in the
+  // middle of its upper edge, as on the 1988 and 1990 three-quarter photos. Contour estimated.
+  const visorSide = [[1.247, 1.079], [1.206, 1.102], [1.162, 1.128], [1.113, 1.152]];
+  const visorMid = [[1.274, 1.097], [1.224, 1.136], [1.171, 1.178], [1.119, 1.223]];
+  const visorK = visorMid.map(([x, y], i) => { const [sx, sy] = visorSide[i]; return [x, y, sx, sy, [0.1275, 0.1325, 0.1345, 0.131][i], 0]; });
+  const scr = wrap('visor',
+    mk(S.hoodGeometry(visorK, { n: 3.2 }), mat.accentPlastic, 'visorShell'),
+    mk(S.hoodGeometry(visorK, { n: 3.2, u0: 0.76, u1: 1.03, span: 0.42, lift: 0.0022, thickness: 0.004, nu: 6, nv: 16 }), M.blackPlastic, 'visorTrim'));
+  if (D.visor) { // HONDA over the lamp (1988 / 1990 photos and the F-3100 drawing)
+    const dp = P.decalPlane(D.visor, 0.075, 0.017, { segW: 2, segH: 1 });
+    const up = V(visorMid[1][0] - visorMid[0][0], visorMid[1][1] - visorMid[0][1]).normalize(), out = V(up.y, -up.x);
+    dp.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, -1), up, out));
+    dp.position.set(visorMid[0][0], visorMid[0][1], 0).addScaledVector(up, 0.02).addScaledVector(out, 0.0012);
+    dp.castShadow = false; scr.add(dp);
+  }
+  add('windscreen', 'Windscreen', 'bodywork', scr, { ex: [0.5, 0.66, 0], d: 0, desc: 'Short moulded visor in the scheme colour on top of the cowl nose (F-3100 ref 9), with a dark lip along its upper edge. Outline estimated from photos.', mat: 'ABS plastic', kg: 0.3, spec: 'Top ≈ 1.25 m' });
   // meter visor (9, with "HONDA") and inner cowl (12/13) closing the cockpit
-  const visor = P.shell([[1.13, 1.12, -0.13], [1.11, 1.135, 0], [1.13, 1.12, 0.13]], { width: 0.075, crown: 0.012, lip: 0.006, thickness: 0.004, up: [0.3, 1, 0], material: M.blackPlastic });
+  const visor = P.shell([[1.135, 1.135, -0.1], [1.125, 1.158, 0], [1.135, 1.135, 0.1]], { width: 0.07, crown: 0.012, lip: 0.006, thickness: 0.004, up: [0.3, 1, 0], material: M.blackPlastic });
   const inner = P.plate(P.roundedRectPoints(0.30, 0.14, 0.04, 4), 0.006, { material: M.blackPlastic, bevel: 0.0015 });
   inner.rotation.y = Math.PI / 2; inner.rotation.z = 0.2; inner.position.set(1.105, 0.995, 0);
   const binn = P.roundedBox(0.06, 0.035, 0.22, 0.014, { material: M.blackPlastic, name: 'binnacle' });
@@ -143,7 +186,7 @@ export function buildBody(c) {
   const staysG = wrap('fairingStay', stay, P.mirrorZ(stay), P.bentTube([[hdF.x, hdF.y - 0.07, 0.0], [1.12, 0.93, 0.0], [1.24, 0.94, 0]], 0.009, { bendRadius: 0.04, material: M.blackSteel }));
   add('fairing_stay', 'Fairing stay', 'frame', staysG, { ex: [0.3, 0.3, 0], d: 0.05, desc: 'Tubular stay bolted to the steering head carrying cowl, headlight, screen and instruments — the fairing does not turn with the bars.', mat: 'Steel tube, black', kg: 0.7 });
   // front indicators on short black stalks out of the cowl, just ahead of the knee (photo: x 1.17, y 1.07)
-  const tsF = (s) => { let t = P.turnSignal({ facing: 'front', stalk: 0.035, dia: 0.04 }); if (s < 0) t = P.mirrorZ(t); t.position.set(1.172, 1.07, s * 0.178); return t; };
+  const tsF = (s) => { let t = P.turnSignal({ facing: 'front', stalk: 0.034, dia: 0.052 }); const l = t.getObjectByName('lens'); l.scale.x = 1.5; l.material = mat.amberLens; if (s < 0) t = P.mirrorZ(t); t.position.set(1.172, 1.066, s * 0.15); return t; };
   add('turn_signal_fl', 'Front turn signal, left', 'electrical', tsF(-1), { ex: [0.4, 0.3, -0.3], d: 0.05, desc: 'Amber indicator on the cowl flank.', mat: 'Polycarbonate lens', kg: 0.06, spec: '12 V 21 W' });
   add('turn_signal_fr', 'Front turn signal, right', 'electrical', tsF(1), { ex: [0.4, 0.3, 0.3], d: 0.05, desc: 'Amber indicator on the cowl flank.', mat: 'Polycarbonate lens', kg: 0.06, spec: '12 V 21 W' });
   const horn = P.horn({ dia: 0.07 });
@@ -153,11 +196,13 @@ export function buildBody(c) {
   // ═══════════════ SEAT, SIDE COVERS, TAIL ═══════════════
   // long blue seat: rear 0.975 m, dipping to 0.888 m at the rider, nose climbing over the tank to
   // 0.985 m; deep vinyl skirt down to ≈0.80 m carrying the white HONDA letters
-  const seatHW = lerpTab([[-0.04, 0.1], [0.05, 0.13], [0.3, 0.145], [0.5, 0.15], [0.6, 0.12], [0.69, 0.06]]);
-  const seat = mk(S.sideSolidGeometry({
-    top: [[-0.04, 0.94], [-0.02, 0.968], [0.06, 0.968], [0.18, 0.942], [0.30, 0.917], [0.42, 0.896], [0.5, 0.889], [0.56, 0.904], [0.62, 0.943], [0.67, 0.978], [0.695, 0.975]],
-    bottom: [[-0.04, 0.94], [-0.02, 0.86], [0.06, 0.815], [0.2, 0.802], [0.4, 0.794], [0.55, 0.796], [0.61, 0.84], [0.66, 0.91], [0.695, 0.975]],
-    hw: (x, v) => seatHW(x) * (1 - 0.18 * Math.pow(v, 3)), nTop: 2.6, nBottom: 5, nu: 56, ring: 52, endRound: 0.05,
+  // Contour read off the 1991 M photo (estimate): the lower edge falls from the carrier to the side-cover line and
+  // then climbs the back of the tank. Open underneath, so the rails, airbox and electrics sit in its tunnel.
+  const seatHW = lerpTab([[-0.035, 0.1], [0.04, 0.128], [0.2, 0.146], [0.5, 0.152], [0.6, 0.14], [0.692, 0.112]]);
+  const seat = mk(S.saddleGeometry({
+    top: [[-0.035, 0.935], [-0.018, 0.957], [0.03, 0.957], [0.1, 0.943], [0.2, 0.923], [0.3, 0.905], [0.4, 0.893], [0.5, 0.888], [0.56, 0.901], [0.615, 0.941], [0.655, 0.977], [0.68, 0.98], [0.694, 0.96]],
+    bottom: [[-0.035, 0.925], [0.0, 0.886], [0.05, 0.84], [0.1, 0.804], [0.2, 0.786], [0.3, 0.77], [0.4, 0.755], [0.5, 0.744], [0.55, 0.748], [0.585, 0.778], [0.625, 0.838], [0.66, 0.894], [0.694, 0.948]],
+    hw: (x, v) => seatHW(x) * (1 - 0.16 * v * v * v), tunnel: () => 0.868, n: 3.4, wall: 0.024, nu: 58, ring: 52, endK: 0.86,
   }), mat.seat, 'seat');
   add('seat', 'Dual seat', 'bodywork', seat, {
     ex: [-0.08, 0.6, 0], d: 0.02,
@@ -165,8 +210,9 @@ export function buildBody(c) {
     mat: 'Vinyl over foam, ABS pan', kg: 2.4, spec: `Seat height ${c.specs.chassis.seat_height_mm} mm`,
   });
   if (D.seat) for (const s of [-1, 1]) {
-    const dp = P.decalPlane(D.seat, 0.27, 0.055, { segW: 24, segH: 5 });
-    dp.position.set(0.17, 0.857, s * 0.3); if (s < 0) dp.rotation.y = Math.PI;
+    const dp = P.decalPlane(D.seat, 0.27, 0.062, { segW: 24, segH: 5 });
+    dp.position.set(0.185, 0.853, s * 0.3); if (s < 0) dp.rotation.y = Math.PI;
+    dp.rotation.z = -s * 0.17; // follows the seat's lower edge (photo)
     conform(dp, seat, s); seat.add(dp);
   }
   // side covers (F-1700): white, under the seat skirt from the silencer to the frame. The lower edge is lowest at the
@@ -175,8 +221,8 @@ export function buildBody(c) {
   // x 0.40 / 0.45 / 0.50 / 0.55; same cut on the 1990 photos). It used to run on flat at y ≈ 0.60 to x 0.565,
   // so the front-lower corner hung over the two header pipes where they turn in behind the frame and both
   // pipes came out through it.
-  const scTop = [[0.085, 0.8], [0.3, 0.799], [0.5, 0.794], [0.565, 0.79]];
-  const scBot = [[0.085, 0.69], [0.14, 0.655], [0.26, 0.624], [0.39, 0.6], [0.45, 0.62], [0.5, 0.64], [0.565, 0.668]];
+  const scTop = [[0.086, 0.725], [0.092, 0.768], [0.106, 0.793], [0.2, 0.779], [0.3, 0.763], [0.4, 0.748], [0.5, 0.737], [0.594, 0.747]];
+  const scBot = [[0.086, 0.69], [0.12, 0.668], [0.2, 0.636], [0.27, 0.602], [0.33, 0.572], [0.38, 0.567], [0.45, 0.58], [0.505, 0.594], [0.535, 0.616], [0.558, 0.655], [0.594, 0.735]];
   // rear half stands 4.5 mm further out than the bare silencer envelope: the stock Ø100 silencers (z 0.076–0.181)
   // had ≈1 mm to the cover's inner skin, no heat gap at all, and a Ø110 aftermarket can went through it (the
   // lateral positions here are EST, MODELING-SHEET P93/P94: muffler ±0.16, body Ø≈0.10 from photos)
@@ -193,8 +239,8 @@ export function buildBody(c) {
     // y 0.677–0.757). Conformed onto the skin: the earlier louvre plate sat 3 % under the outer skin,
     // so only its tips (and the silencer behind) showed through as a black smear.
     if (D.vent) {
-      const dp = P.decalPlane(D.vent, 0.098, 0.078, { segW: 14, segH: 10 });
-      dp.position.set(0.158, 0.717, s * 0.3); if (s < 0) dp.rotation.y = Math.PI;
+      const dp = P.decalPlane(D.vent, 0.125, 0.13, { segW: 16, segH: 16 });
+      dp.position.set(0.1625, 0.73, s * 0.3); if (s < 0) dp.rotation.y = Math.PI;
       conform(dp, sc, s, 0.0008); sc.add(dp);
     }
     add(`side_cover_${side}`, `Side cover, ${side}`, 'bodywork', sc, {
@@ -208,64 +254,60 @@ export function buildBody(c) {
     }
   }
   // tail cowl (rear fender upper, F-2500) under the carrier
-  const tailHW = lerpTab([[-0.36, 0.06], [-0.3, 0.085], [-0.15, 0.1], [0.05, 0.11]]);
+  const tailHW = lerpTab([[-0.335, 0.058], [-0.29, 0.074], [-0.15, 0.094], [0.05, 0.108]]);
   const tail = mk(S.sideSolidGeometry({
-    top: [[-0.36, 0.905], [-0.33, 0.93], [-0.2, 0.948], [-0.05, 0.952], [0.05, 0.94]],
-    bottom: [[-0.36, 0.905], [-0.33, 0.876], [-0.2, 0.872], [-0.05, 0.858], [0.05, 0.85]],
-    hw: (x, v) => tailHW(x) * (1 - 0.15 * v * v), nTop: 2.5, nBottom: 4, nu: 30, ring: 40, endRound: 0.06,
+    top: [[-0.335, 0.905], [-0.3, 0.928], [-0.24, 0.944], [-0.1, 0.953], [0.03, 0.942]],
+    bottom: [[-0.335, 0.905], [-0.3, 0.893], [-0.2, 0.882], [-0.05, 0.864], [0.03, 0.856]],
+    hw: (x, v) => tailHW(x) * (1 - 0.15 * v * v), nTop: 2.8, nBottom: 4, nu: 30, ring: 40, endRound: 0.06,
   }), mat.body, 'tail');
   add('rear_fender', 'Rear fender / tail cowl', 'bodywork', tail, { ex: [-0.45, 0.35, 0], d: 0, desc: 'White rear mudguard / tail cowl under the carrier, carrying the tail light, the rear indicators and the number-plate hanger.', mat: 'Polypropylene', kg: 0.7 });
   // 132 mm wide: it sits between the two silencers (inner faces z ±0.076) with a 10 mm heat gap each side
   const innerF = P.shell([[0.3, 0.66, 0], [0.22, 0.76, 0], [0.08, 0.8, 0], [-0.12, 0.84, 0]], { width: 0.132, crown: 0.02, lip: 0.02, thickness: 0.003, center: [0.0, 0.32, 0], material: M.blackPlastic });
   add('inner_rear_fender', 'Inner rear mudguard', 'bodywork', innerF, { ex: [-0.25, 0.1, 0], d: 0, desc: 'Black splash guard shielding the airbox and battery from the rear tyre.', mat: 'Polypropylene', kg: 0.2 });
   // long black number-plate hanger / mud flap sweeping down behind the tyre to 0.43 m
-  const flap = P.shell([[-0.325, 0.88, 0], [-0.375, 0.76, 0], [-0.405, 0.64, 0], [-0.415, 0.54, 0], [-0.41, 0.43, 0]], { width: [0.15, 0.15, 0.16, 0.17, 0.17], crown: 0.0, lip: 0.035, lipWidth: 0.22, thickness: 0.004, up: [-1, 0.25, 0], material: M.blackPlastic });
+  const flap = P.shell([[-0.292, 0.888, 0], [-0.345, 0.765, 0], [-0.388, 0.65, 0], [-0.408, 0.55, 0], [-0.41, 0.43, 0]], { width: [0.14, 0.15, 0.16, 0.17, 0.17], crown: 0.0, lip: [0.05, 0.05, 0.04, 0.032, 0.032], lipWidth: 0.2, thickness: 0.004, up: [-1, 0.25, 0], material: M.blackPlastic });
   const refl = P.plate(P.roundedRectPoints(0.05, 0.026, 0.006, 3), 0.005, { material: M.lensRed, bevel: 0.001 });
-  refl.rotation.y = -Math.PI / 2; refl.position.set(-0.418, 0.5, 0);
-  const plateBr = P.numberPlate({ w: 0.2, h: 0.14, text: 'NX 650' });
-  plateBr.position.set(-0.408, 0.62, 0); plateBr.rotation.z = 0.12;
+  refl.rotation.y = -Math.PI / 2; refl.position.set(-0.414, 0.5, 0);
+  const plateBr = P.numberPlate({ w: 0.2, h: 0.14, text: 'NX650' });
+  plateBr.position.set(-0.388, 0.7, 0); plateBr.rotation.z = -0.35; // lies on the hanger's upper slope
   add('number_plate_holder', 'Number-plate hanger, plate & reflector', 'bodywork', wrap('numberPlate', flap, plateBr, refl), { ex: [-0.42, -0.05, 0], d: 0, desc: 'Long black moulded number-plate hanger / mud flap hanging behind the rear tyre, with the rear reflector at the bottom.', mat: 'ABS plastic', kg: 0.35 });
-  const tl = P.tailLight({ w: 0.16, h: 0.07, d: 0.08 });
-  // the RD02 lens wraps round the sides (the photos show red along ≈0.1 m of the tail from the
-  // side), instead of a flat red face on the end of a black box
-  {
-    const flat = tl.getObjectByName('lens');
-    if (flat) flat.parent.remove(flat);
-    const lens = P.roundedBox(0.058, 0.064, 0.17, 0.016, { material: M.lensRed, name: 'lens' });
-    lens.position.x = -0.036; tl.add(lens);
-  }
-  tl.position.set(-0.345, 0.915, 0); tl.rotation.z = -0.12;
+  // the lens wraps over and round the end of the tail: long along the top, cut away below it (side photos)
+  const lampHW = lerpTab([[-0.366, 0.062], [-0.33, 0.082], [-0.24, 0.092]]);
+  const lens = mk(S.sideSolidGeometry({
+    top: [[-0.366, 0.892], [-0.357, 0.921], [-0.336, 0.945], [-0.29, 0.95], [-0.238, 0.95]],
+    bottom: [[-0.366, 0.888], [-0.36, 0.873], [-0.335, 0.873], [-0.314, 0.896], [-0.29, 0.922], [-0.238, 0.941]],
+    hw: (x) => lampHW(x), nTop: 4, nBottom: 5, nu: 26, ring: 32, endRound: 0.05,
+  }), mat.tailLens, 'lens');
+  const lampBase = P.roundedBox(0.05, 0.02, 0.13, 0.006, { material: M.blackPlastic, name: 'housing' });
+  lampBase.position.set(-0.318, 0.879, 0);
+  const tl = wrap('tailLight', lens, lampBase);
   add('tail_light', 'Tail / brake light', 'electrical', tl, { ex: [-0.6, 0.25, 0], d: 0.05, desc: 'Wedge-shaped combined tail/brake light at the end of the tail cowl, with the number-plate lamp underneath.', mat: 'Polycarbonate', kg: 0.3, spec: '12 V 21/5 W' });
-  const tsR = (s) => { let t = P.turnSignal({ facing: 'rear', stalk: 0.055, dia: 0.04 }); if (s < 0) t = P.mirrorZ(t); t.position.set(-0.245, 0.888, s * 0.085); return t; };
+  const tsR = (s) => { let t = P.turnSignal({ facing: 'rear', stalk: 0.055, dia: 0.052 }); const l = t.getObjectByName('lens'); l.scale.x = 1.5; l.material = mat.amberLens; if (s < 0) t = P.mirrorZ(t); t.position.set(-0.2, 0.895, s * 0.08); return t; };
   add('turn_signal_rl', 'Rear turn signal, left', 'electrical', tsR(-1), { ex: [-0.55, 0.15, -0.3], d: 0.05, desc: 'Rear indicator on a rubber stalk.', mat: 'Polycarbonate', kg: 0.06 });
   add('turn_signal_rr', 'Rear turn signal, right', 'electrical', tsR(1), { ex: [-0.55, 0.15, 0.3], d: 0.05, desc: 'Rear indicator on a rubber stalk.', mat: 'Polycarbonate', kg: 0.06 });
-  // rear carrier (50310/50320-MN9): black alloy, top 0.995 m from −0.235 to 0, side triangles down to the rails
+  // rear carrier (F-1600): slotted base plate 50315 falling from 0.995 m at the back to the seat, on two cast side
+  // brackets 50310 / 50320 with triangular windows, tied by the cross pipe (outline off the 1991 M photo, estimate)
   const rk = new THREE.Group(); rk.name = 'rack';
   const RM = mat.rack;
-  for (const s of [-1, 1]) {
-    rk.add(P.bentTube([[0.045, 0.84, s * 0.09], [0.03, 0.93, s * 0.098], [0.0, 0.985, s * 0.1], [-0.2, 0.996, s * 0.1], [-0.24, 0.994, s * 0.06]], 0.0095, { bendRadius: 0.035, material: RM }));
-    rk.add(P.bentTube([[-0.195, 0.994, s * 0.1], [-0.12, 0.915, s * 0.096], [-0.07, 0.862, s * 0.09]], 0.008, { bendRadius: 0.03, material: RM }));
-  }
-  rk.add(P.bentTube([[-0.24, 0.994, -0.06], [-0.248, 0.994, 0], [-0.24, 0.994, 0.06]], 0.0095, { bendRadius: 0.03, material: RM }));
-  for (const x of [-0.06, -0.12, -0.18]) rk.add(P.bentTube([[x, 0.996, -0.1], [x, 0.996, 0.1]], 0.0055, { material: RM }));
+  const slot = (x, w, h) => P.roundedRectPoints(w, h, 0.006, 3, x, 0);
+  const base = P.plate(P.roundedRectPoints(0.232, 0.212, 0.026, 5), 0.016, { material: RM, bevel: 0.003, holes: [slot(-0.072, 0.03, 0.13), slot(-0.022, 0.022, 0.15), slot(0.022, 0.022, 0.15), slot(0.068, 0.026, 0.14)] });
+  base.rotation.x = -Math.PI / 2;
+  const baseG = wrap('base', base); baseG.position.set(-0.118, 0.971, 0); baseG.rotation.z = -0.13;
+  rk.add(baseG);
+  const brOut = P.filletPolygon([[-0.225, 0.982], [-0.205, 0.958], [-0.138, 0.872], [-0.12, 0.858], [0.035, 0.822], [0.052, 0.832], [0.05, 0.852], [-0.018, 0.905], [-0.022, 0.95], [-0.02, 0.968]].map(([x, y]) => new THREE.Vector2(x, y)), 0.008, 3);
+  const brWin = P.filletPolygon([[-0.165, 0.952], [-0.118, 0.888], [-0.035, 0.868], [-0.02, 0.872], [-0.042, 0.9], [-0.046, 0.936]].map(([x, y]) => new THREE.Vector2(x, y)), 0.007, 3).map((q) => [q.x, q.y]);
+  for (const s of [-1, 1]) { const br = P.plate(brOut, 0.014, { material: RM, bevel: 0.003, holes: [brWin] }); br.position.z = s * 0.116; rk.add(br); }
+  rk.add(P.bentTube([[-0.2, 0.968, -0.114], [-0.2, 0.968, 0.114]], 0.0085, { material: RM }));
   add('rear_rack', 'Rear carrier & grab rail', 'bodywork', rk, { ex: [-0.25, 0.75, 0], d: 0.02, desc: 'Black alloy luggage carrier doubling as the pillion grab handle.', mat: 'Tubular / cast aluminium, black', kg: 1.6, spec: 'Max load ≈ 5 kg' });
 
   // skid plate (F-2900): 4 mm alloy pan under the crankcase, wrapping up the front with big holes
-  const holes = [];
-  for (let i = 0; i < 4; i++) for (let j = -1; j <= 1; j++) if (!(i === 0 && j === 0)) holes.push({ x: -0.11 + i * 0.065, y: j * 0.055, r: 0.013 });
-  const sbot = P.plate(P.roundedRectPoints(0.3, 0.19, 0.03, 4), 0.004, { material: mat.skid, holes, bevel: 0.001 });
-  sbot.rotation.x = Math.PI / 2; sbot.position.set(0.79, 0.245, 0);
-  const fholes = [];
-  for (let i = 0; i < 2; i++) for (let j = -1; j <= 1; j++) fholes.push({ x: -0.03 + i * 0.06, y: j * 0.05, r: 0.013 });
-  const sfr = P.plate(P.roundedRectPoints(0.14, 0.17, 0.03, 4), 0.004, { material: mat.skid, holes: fholes, bevel: 0.001 });
-  sfr.rotation.set(Math.PI / 2, 0, 58 * DEG, 'ZYX');
-  sfr.position.set(0.97, 0.3, 0);
-  const sides = [];
-  for (const s of [-1, 1]) {
-    const sp = P.plate([[-0.15, 0.0], [0.14, 0.0], [0.17, 0.05], [0.12, 0.06], [-0.12, 0.035]], 0.003, { material: mat.skid, bevel: 0.0008, holes: [{ x: 0.1, y: 0.03, r: 0.011 }] });
-    sp.position.set(0.79, 0.247, s * 0.095); sides.push(sp);
-  }
-  const skid = wrap('skidPlate', sbot, sfr, ...sides);
+  // One pan: floor under the cradle rails, curving up in front, with a side cheek that shows six holes on the upswept
+  // part (outline off the studio side photos, estimate; the floor stays at the sourced ground clearance)
+  const pan = P.shell([[0.70, 0.244, 0], [0.80, 0.243, 0], [0.88, 0.2435, 0], [0.935, 0.258, 0], [0.966, 0.296, 0], [0.982, 0.35, 0], [0.988, 0.4, 0]], { width: 0.2, crown: 0, lip: 0, thickness: 0.0035, center: [0.80, 0.5, 0], material: mat.skid });
+  const cheekHoles = [[0.905, 0.372], [0.942, 0.378], [0.895, 0.334], [0.934, 0.338], [0.883, 0.297], [0.922, 0.3]].map(([x, y]) => ({ x, y, r: 0.0105 }));
+  const cheekOut = P.filletPolygon([[0.70, 0.243], [0.80, 0.242], [0.88, 0.2425], [0.935, 0.257], [0.966, 0.296], [0.982, 0.35], [0.988, 0.402], [0.9, 0.398], [0.872, 0.352], [0.852, 0.302], [0.82, 0.284], [0.70, 0.28]].map(([x, y]) => new THREE.Vector2(x, y)), [0.002, 0.02, 0.05, 0.04, 0.04, 0.05, 0.012, 0.03, 0.03, 0.03, 0.03, 0.004], 4);
+  const sides = [-1, 1].map((s) => { const sp = P.plate(cheekOut, 0.0035, { material: mat.skid, bevel: 0.0008, holes: cheekHoles }); sp.position.z = s * 0.1; return sp; });
+  const skid = wrap('skidPlate', pan, ...sides);
   add('skid_plate', 'Engine skid plate', 'bodywork', skid, { ex: [0.05, -0.38, 0], d: 0, desc: 'Aluminium bash plate under the crankcase and up the front, with the characteristic big lightening holes and low side cheeks.', mat: 'Aluminium sheet (4 mm)', kg: 1.1, spec: 'Ground clearance 255 mm' });
 
   // ═══════════════ INTAKE ═══════════════
@@ -288,7 +330,7 @@ export function buildBody(c) {
   filt.position.set(0.40, 0.745, 0);
   add('air_filter', 'Air filter element', 'fuel', filt, { ex: [-0.25, 0.35, 0.3], d: 0.15, desc: 'Oiled polyurethane foam element on a wire cage inside the airbox.', mat: 'Polyurethane foam', kg: 0.12, spec: 'Clean every 5,000 km' });
   // fuel line petcock → carb
-  const fl = P.hose([[0.71, 0.84, -0.085], [0.69, 0.79, -0.07], [cpos.x + 0.01, cpos.y + 0.02, -0.04]], 0.0042, { material: M.rubber, clamps: false });
+  const fl = P.hose([[0.672, 0.728, -0.122], [0.674, 0.712, -0.1], [cpos.x + 0.01, cpos.y + 0.02, -0.04]], 0.0042, { material: M.rubber, clamps: false });
   add('fuel_line', 'Fuel line', 'fuel', fl, { ex: [0, 0.35, -0.2], d: 0.12, desc: 'Fuel hose from the petcock to the float-bowl inlet.', mat: 'Nitrile rubber', kg: 0.04 });
   // throttle cables: throttle housing (on the bars) → carb pulley
   const thR = toRoot(new THREE.Vector3(0.03, -0.016, 0.02), c.handlebar.getObjectByName('throttleHousing') || c.handlebar);
@@ -297,10 +339,10 @@ export function buildBody(c) {
   const thc2 = P.cable([[thR.x, thR.y - 0.008, thR.z], [thR.x + 0.07, thR.y - 0.13, 0.11], [1.0, 0.9, 0.09], [0.82, 0.82, 0.08], [pul.x + 0.04, pul.y + 0.0, 0.06], [pul.x, pul.y - 0.01, pul.z]]);
   add('throttle_cables', 'Throttle cables (pull / return)', 'fuel', wrap('throttleCables', thc, thc2), { ex: [0.05, 0.4, 0.25], d: 0.1, desc: 'Push-pull throttle cable pair from the twist-grip to the carburettor pulley.', mat: 'Steel inner, PVC outer', kg: 0.15 });
   const clR = toRoot(new THREE.Vector3(0.04, -0.004, -0.012), c.levers.clutch);
-  const clc = P.cable([clR.toArray(), [clR.x + 0.08, clR.y - 0.1, -0.16], [1.0, 0.88, -0.12], [0.82, 0.7, -0.1], [0.68, 0.56, -0.095]], { adjuster: true });
+  const clc = P.cable([clR.toArray(), [clR.x + 0.08, clR.y - 0.1, -0.16], [1.0, 0.88, -0.12], [0.84, 0.7, -0.105], [0.72, 0.6, -0.09], [0.662, 0.552, -0.058]], { adjuster: true });
   add('clutch_cable', 'Clutch cable', 'controls', clc, { ex: [0.05, 0.35, -0.3], d: 0.1, desc: 'Clutch cable from the left lever to the lifter arm on the left crankcase.', mat: 'Steel inner, PVC outer', kg: 0.12 });
   const spdP = toRoot(new THREE.Vector3(K.offset - 0.03, -K.steerS + 0.01, 0.084), b.rig.forkSlider);
-  const spc = P.cable([spdP.toArray(), [spdP.x - 0.04, spdP.y + 0.2, 0.11], [1.16, 0.9, 0.06], [1.135, 0.99, -0.04], [1.118, 1.055, -0.052]]);
+  const spc = P.cable([spdP.toArray(), [1.295, 0.42, 0.08], [1.24, 0.54, 0.085], [1.165, 0.67, 0.085], [1.095, 0.78, 0.078], [1.035, 0.87, 0.075], [1.045, 0.97, 0.055], [1.09, 1.03, -0.01], [1.108, 1.058, -0.046]]);
   add('speedo_cable', 'Speedometer cable', 'electrical', spc, { ex: [0.4, 0.1, 0.3], d: 0.1, desc: 'Flexible drive cable from the front-hub gearbox to the speedometer.', mat: 'Steel inner, PVC outer', kg: 0.1 });
 
   // ═══════════════ EXHAUST (F-2000) ═══════════════
@@ -320,13 +362,14 @@ export function buildBody(c) {
   const SIL = { x: 0.075, y: 0.752, z: 0.126, len: 0.27, dia: 0.096 };
   const sil = {};
   for (const [side, s] of [['left', -1], ['right', 1]]) {
-    const m = P.muffler({ length: SIL.len, dia: SIL.dia, shape: 'round', endCap: 'cone', sparkArrestor: false, inletDia: 0.036, outletDia: 0.034, material: mat.silencer, capMaterial: mat.silencerCap, bracket: false });
-    // bronze end: a short band over the body seam running into the bronze end cone (photo: copper
-    // ring and cone at x −0.09…−0.05); the outlet is a dark recessed tube, not a chrome stub
-    const ring = P.lathe([[SIL.dia / 2 - 0.002, 0], [SIL.dia / 2 + 0.002, 0], [SIL.dia / 2 + 0.002, 0.022], [SIL.dia / 2 - 0.002, 0.022]], { axis: 'x', segments: 40, closed: true, material: mat.silencerCap, name: 'endRing' });
-    ring.position.x = -SIL.len / 2 - 0.002; m.add(ring);
+    const m = P.muffler({ length: SIL.len, dia: SIL.dia, shape: 'round', endCap: 'flat', sparkArrestor: false, inletDia: 0.036, outletDia: 0.034, material: mat.silencer, capMaterial: mat.silencer, bracket: false });
+    // bronze end piece: two stepped rings and a flat face round the dark outlet (photos: x −0.045…−0.09)
+    const e0 = -SIL.len / 2;
+    m.add(P.lathe([[0.017, e0 - 0.05], [0.033, e0 - 0.05], [0.037, e0 - 0.046], [0.038, e0 - 0.034], [0.0415, e0 - 0.032], [0.043, e0 - 0.028], [0.043, e0 - 0.018], [0.0465, e0 - 0.016], [0.05, e0 - 0.012], [0.05, e0 + 0.004], [0.017, e0 + 0.004]], { axis: 'x', segments: 40, closed: true, material: mat.silencerCap, name: 'endRing' }));
     const op = m.getObjectByName('outletPipe');
-    if (op) { op.material = M.blackSteel; op.position.x += 0.022; }
+    if (op) { op.material = M.blackSteel; op.position.x = e0 - 0.052; }
+    const rv = m.getObjectByName('rivets'); if (rv) rv.material = M.blackSteel;
+    m.userData.outlet.pos.x = e0 - 0.052;
     // perforated guard on the top/outer rear of the body
     const gHoles = [{ x: -0.045, y: 0.0, r: 0.011 }, { x: -0.012, y: 0.0, r: 0.011 }, { x: 0.021, y: 0.0, r: 0.011 }, { x: 0.052, y: 0.0, r: 0.008 }];
     const gp = P.plate(P.roundedRectPoints(0.14, 0.05, 0.012, 3), 0.0025, { material: M.blackSteel, holes: gHoles, bevel: 0.0006 }).geometry;
@@ -438,7 +481,7 @@ export function buildBody(c) {
   const plugTop = toRoot(c.headPorts.sparkPlug.pos.clone().addScaledVector(c.headPorts.sparkPlug.dir, 0.075), hf);
   const htl = P.tube([[0.765, 0.88, 0], [0.8, 0.84, 0.03], plugTop.toArray()], 0.0035, { material: M.wire });
   add('ht_lead', 'HT lead', 'electrical', htl, { ex: [0.05, 0.4, 0.3], d: 0.12, desc: 'High-tension lead from the coil to the plug cap.', mat: 'Silicone-insulated copper', kg: 0.03 });
-  const loom = P.wireLoom([[1.06, 1.06, 0.04], [0.99, 0.98, 0.045], [0.8, 0.905, 0.04], [0.6, 0.83, 0.05], [0.35, 0.8, 0.06], [0.05, 0.815, 0.05], [-0.38, 0.84, 0.02]], { wires: 5 });
+  const loom = P.wireLoom([[1.06, 1.06, 0.04], [0.99, 0.98, 0.045], [0.8, 0.905, 0.04], [0.6, 0.83, 0.05], [0.35, 0.8, 0.06], [0.05, 0.835, 0.05], [-0.05, 0.885, 0.04], [-0.29, 0.91, 0.02]], { wires: 5 });
   add('wiring_loom', 'Main wiring loom', 'electrical', loom, { ex: [0, 0.38, 0.12], d: 0.15, desc: 'Main harness running along the backbone to the rear electrics.', mat: 'PVC-insulated copper, tape', kg: 1.2 });
   const fuse = P.roundedBox(0.05, 0.03, 0.035, 0.005, { material: M.blackPlastic, name: 'fuseBox' });
   fuse.position.set(0.2, 0.8, -0.06);
@@ -448,7 +491,7 @@ export function buildBody(c) {
   add('starter_relay', 'Starter relay (solenoid)', 'electrical', relay, { ex: [-0.2, 0.42, 0.25], d: 0.15, desc: 'Heavy-duty magnetic switch feeding battery current to the starter motor.', mat: 'Plastic body, copper contacts', kg: 0.12 });
   // down the gap between the battery box and the airbox, under the left link pipe's crossing, then
   // forward outboard of the shock top to the starter terminal
-  const sCable = P.tube([[0.255, 0.8, 0.05], [0.311, 0.72, 0.06], [0.315, 0.64, 0.066], [0.42, 0.61, 0.068], [0.56, 0.612, 0.035], [K.crank.x - 0.098, K.crank.y + 0.185, 0.0]], 0.0045, { material: M.wireRed });
+  const sCable = P.tube([[0.255, 0.8, 0.05], [0.311, 0.72, 0.06], [0.315, 0.64, 0.066], [0.42, 0.61, 0.068], [0.56, 0.612, 0.035], [K.crank.x - 0.098, K.crank.y + 0.185, 0.0]], 0.0045, { material: M.wire });
   add('starter_cable', 'Starter motor cable', 'electrical', sCable, { ex: [-0.05, 0.3, 0.2], d: 0.15, desc: 'Heavy battery cable from the relay to the starter motor terminal.', mat: 'Copper, PVC', kg: 0.15 });
 
   // oil lines (frame tank → engine)

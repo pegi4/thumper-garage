@@ -60,6 +60,8 @@ export class RideHaptics {
       case 'land': { const im = +ev.impact || 0; if (im > 1.2) this._shot(clamp01(im / 7), clamp01(0.25 + im / 6), Math.min(260, 90 + im * 25)); break; }
       case 'contact': { const vn = +ev.vn || 0; if (vn > 0.4) this._shot(clamp01(vn / 6), clamp01(0.2 + vn / 8), 90); break; }
       case 'crash': this._shot(1, 0.8, 380); break;
+      case 'tumble': this._shot(clamp01((+ev.impact || 3) / 7), 0.4, 120); break;
+      case 'preload': this._shot(0.15, 0.35, 70); break;
       case 'skid': this._shot(0.1, 0.3, 120); break;
       default: break;
     }
@@ -106,6 +108,7 @@ export class RideHaptics {
       this._sentS = -1; // the bed is re-sent when the knock ends
       return;
     }
+    if (b && !this._fresh && this._act()) { this._beat = b; return; } // the bed has just been sent: this knock follows within two frames
     this._send(this.out.strong, this.out.weak, now, this._fresh);
     this._fresh = false;
   }

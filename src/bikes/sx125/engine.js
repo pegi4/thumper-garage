@@ -10,6 +10,9 @@ const rod = E.conrod_mm / 1000, bore = E.bore_mm / 1000;
 const tdc = rod + stroke / 2, crown = .022, deck = tdc + crown + .001;
 const black = M.blackCastAlu;
 const charcoal = withFinish(new THREE.MeshStandardMaterial({ color:0x38383c, roughness:.39, metalness:.64 }), 'castDark');
+// Bare round covers and the ribbed cam cover are lighter than the black cases in every factory photo.
+const bareCover = withFinish(new THREE.MeshStandardMaterial({ color:0x77787b, roughness:.42, metalness:.7 }), 'cast');
+const caseGrey = withFinish(new THREE.MeshStandardMaterial({ color:0x3b3c3f, roughness:.5, metalness:.55 }), 'castDark');
 const sides = [-1,1];
 const main = [-.111,.022], timingZ = -.044;
 const pairs = [[11,33],[15,30],[18,27],[20,24],[25,27],[23,22]];
@@ -221,8 +224,10 @@ function castings(top,put,headPoint,ports) {
       at(turned(.015,.051,.052,black),s*.032,.216),stud(s*.032,.216,.052));
   }
   shell('cylinder_head','Four-valve cylinder head',batch(...head),[.11,.46,0],'Single exhaust exit and shared inlet');
-  const cover = [box(.126,.031,.108,0,.2345,-.006,black,.006),
-    box(.124,.005,.108,0,.2215,-.006,black)];
+  const cover = [box(.126,.031,.108,0,.2345,-.006,caseGrey,.006),
+    box(.124,.005,.108,0,.2215,-.006,caseGrey)];
+  // Rounded ends of the two cam tunnels. Proportions are a photo estimate.
+  for (const x of [-.034,.034]) cover.push(at(turned(.0165,-.064,.052,caseGrey),x,.2335));
   for (const x of [-.042,.042]) for (const z of [-.035,.030]) {
     cover.push(at(turned(.008,.247,.251,charcoal,0,'y'),x,0,z),
       at(turned(.005,.251,.255,M.zincBolt,.002,'y',6),x,0,z));
@@ -308,13 +313,13 @@ function buildCases(b,engine,put,local,L) {
   cast('crankcase_gasket','Crankcase joint',P.plate(outline,.0008,{holes,material:M.gasket,bevel:.0002}),
     [0,-.19,0],'Centre joint');
   const cover = [at(P.caseCover({outline:P.roundedHull([[-.111,.022,.092],[0,0,.048],
-    [.073,.026,.036],[-.023,-.049,.033]]),depth:.030,dome:.006,boltCount:15,material:black}),0,0,.0544),
+    [.073,.026,.036],[-.023,-.049,.033]]),depth:.030,dome:.006,boltCount:15,material:caseGrey,boltMaterial:M.darkSteel}),0,0,.0544),
     at(turned(.072,.083,.100,black),...main),
     at(P.lathe([[0,.100],[.072,.100],[.072,.107],[.069,.112],[.064,.116],[.046,.120],[.014,.123],[0,.123]],
-      {axis:'z',material:charcoal,segments:64}),...main)];
+      {axis:'z',material:bareCover,segments:64}),...main)];
   for (let i=0;i<8;i++) {
     const a=TAU*i/8;
-    const rib=box(.053,.0025,.004,0,0,0,charcoal,.001);
+    const rib=box(.053,.0025,.004,0,0,0,bareCover,.001);
     rib.rotation.set(0,.115,a,'ZYX');
     cover.push(at(rib,main[0]+.038*Math.cos(a),main[1]+.038*Math.sin(a),.120));
   }
@@ -342,7 +347,7 @@ function buildCases(b,engine,put,local,L) {
   }
   put('water_pump_impeller','Pump rotor',batch(...blades),[.28,0,.32],'Centrifugal impeller',pump,'cooling','Aluminium');
   put('water_pump_shaft','Water pump shaft',turned(.004,.053,.077),[.26,0,.24],'Impeller spindle',pump,'cooling');
-  cast('water_pump_cover','Water pump cover',batch(at(turned(.022,.082,.091,charcoal),.080,.026),
+  cast('water_pump_cover','Water pump cover',batch(at(turned(.022,.082,.091,bareCover),.080,.026),
     at(turned(.011,.091,.097,black,.007),.080,.026),stud(.063,.024,.091),stud(.097,.024,.091)),
     [.28,0,.40],'Coolant inlet');
   const distance = Math.hypot(.080,.026), module = distance/36;
@@ -355,9 +360,14 @@ function buildCases(b,engine,put,local,L) {
   put('balancer_drive','Balancer drive gear',drive,[.14,-.16,.19],'Matched 1:1 pair',b.rig.crank);
   const generator = [at(turned(.016,-.060,-.053,black),.08,.026),stud(.08,.026,-.060,-1),
     at(P.caseCover({outline:P.roundedHull([[0,0,.071],[-.081,.074,.032]]),
-    side:'left',depth:.036,dome:.012,material:black}),0,0,-.0544),
-    turned(.057,-.109,-.09,charcoal),turned(.05,-.112,-.109,black),
+    side:'left',depth:.036,dome:.012,material:caseGrey,boltMaterial:M.darkSteel}),0,0,-.0544),
+    turned(.057,-.109,-.09,bareCover),turned(.05,-.112,-.109,bareCover),
     turned(.02,-.115,-.112,charcoal),turned(.015,-.118,-.115,M.darkSteel,.006,'z',6)];
+  // Lobes around the flywheel cover, read from the 2025 left photo.
+  for(const a of [-2.5,-1.3,-.1,.75,2.75]) {
+    const [x,y]=[.054*Math.cos(a),.054*Math.sin(a)];
+    generator.push(at(turned(.0135,-.107,-.09,bareCover),x,y),stud(x*1.06,y*1.06,-.107,-1));
+  }
   cast('stator_cover','Generator cover',batch(...generator),[0,0,-.58],'Left flywheel housing and inspection plug');
   const rotor=P.flywheelRotor({od:.096,depth:.036,wall:.004});
   rotor.rotation.y=Math.PI;

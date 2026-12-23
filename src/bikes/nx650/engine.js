@@ -29,13 +29,13 @@ export function buildEngine(c) {
   // side outline traced from the 1991 studio photo (crank at the origin): clutch boss rear edge at
   // −0.23, sump floor −0.15 above the skid plate, front wall +0.14 behind the oil downtube
   const caseOutline = [[-0.140, 0.128], [-0.19, 0.10], [-0.212, 0.045], [-0.214, -0.035], [-0.19, -0.098], [-0.14, -0.138], [-0.04, -0.152], [0.06, -0.142], [0.118, -0.105], [0.142, -0.035], [0.138, 0.04], [0.108, 0.098], [0.05, 0.124], [-0.05, 0.136]];
-  const caseR = P.crankcaseHalf({ outline: caseOutline, depth: 0.075, side: 'right', rimRadius: 0.012, material: EC, boltCount: 0, bolts: [] });
+  const caseR = P.crankcaseHalf({ outline: caseOutline, depth: 0.075, side: 'right', rimRadius: 0.012, material: mat.crankcase, boltCount: 0, bolts: [] });
   add('crankcase_right', 'Crankcase, right half', 'engine', caseR, {
     parent: eng, ex: ex(E0, [0, 0, 0.13]), d: 0.3,
     desc: 'Right half of the vertically split aluminium crankcase: main bearing, gearbox bearings, oil pump and cam-chain tunnel.',
     mat: 'Die-cast aluminium alloy', kg: 5.2,
   });
-  const caseL = P.crankcaseHalf({ outline: caseOutline, depth: 0.075, side: 'left', rimRadius: 0.012, material: EC, boltCount: 0, bolts: [] });
+  const caseL = P.crankcaseHalf({ outline: caseOutline, depth: 0.075, side: 'left', rimRadius: 0.012, material: mat.crankcase, boltCount: 0, bolts: [] });
   add('crankcase_left', 'Crankcase, left half', 'engine', caseL, {
     parent: eng, ex: ex(E0, [0, 0, -0.13]), d: 0.3,
     desc: 'Left crankcase half carrying the magneto side main bearing, countershaft output seal and starter gear train.',
@@ -48,7 +48,7 @@ export function buildEngine(c) {
   });
 
   /** flange-bolt heads (merged) at [x, y] on a face at z, facing +Z (or −Z when s < 0) */
-  const boltHeads = (pts, z, s = 1, d = 0.006, mtl = M.zincBolt) => {
+  const boltHeads = (pts, z, s = 1, d = 0.006, mtl = EC) => {
     const gb = new P.GeoBuilder();
     const head = P.boltHeadGeometry(d, 'flange');
     const flip = new THREE.Matrix4().makeRotationY(Math.PI);
@@ -74,9 +74,6 @@ export function buildEngine(c) {
   const dome = lathZ([[0, DZ], [0.05, DZ], [0.062, DZ - 0.003], [0.07, DZ - 0.009], [0.0745, DZ - 0.018], [0.078, DZ - 0.024], [0.082, DZ - 0.034], [0.086, DZ - 0.05], [0.087, 0.02], [0.087, 0.004], [0.084, 0]], { name: 'clutchDome' });
   dome.position.set(Mn.x, Mn.y, 0);
   rcG.add(dome);
-  // raised ring on the dome face (clutch-lifter boss)
-  const lifter = lathZ([[0, DZ + 0.006], [0.016, DZ + 0.006], [0.02, DZ + 0.002], [0.022, DZ - 0.002], [0.0, DZ - 0.002]], { seg: 32, name: 'lifterBoss' });
-  lifter.position.set(Mn.x, Mn.y, 0); rcG.add(lifter);
   // oil filter cap (3 bolts) and the oil-pump boss ahead of the clutch
   const ofc = lathZ([[0, 0.04], [0.03, 0.04], [0.038, 0.036], [0.041, 0.03], [0.042, 0.022], [0.0, 0.022]], { seg: 40, name: 'filterCap' });
   ofc.position.set(0.0, -0.012, 0); rcG.add(ofc);
@@ -90,17 +87,17 @@ export function buildEngine(c) {
   }
   const ribs = new THREE.Mesh(ribG.build(), EC); ribs.name = 'ribs'; rcG.add(ribs);
   const rcBolts = P.samplePolygon(P.offsetPolygon(rcOutline.map(([x, y]) => new THREE.Vector2(x, y)), -0.0045), 13).map((p) => [p.x, p.y]);
-  rcBolts.push([0.03 * Math.cos(0.4), -0.012 + 0.03 * Math.sin(0.4), 0.041], [0.03 * Math.cos(2.5), -0.012 + 0.03 * Math.sin(2.5), 0.041], [0.03 * Math.cos(4.6), -0.012 + 0.03 * Math.sin(4.6), 0.041]);
+  for (const a of [0.4, 2.5, 4.6]) rcBolts.push([0.0385 * Math.cos(a), -0.012 + 0.0385 * Math.sin(a), 0.036]);
   rcG.add(boltHeads(rcBolts, 0.0065, 1, 0.006));
   if (c.decals?.caseLogo) {
-    const lg = P.decalPlane(c.decals.caseLogo, 0.09, 0.024, { segW: 2, segH: 2 });
-    lg.position.set(Mn.x + 0.002, Mn.y - 0.03, DZ + 0.0006); lg.rotation.z = 0.0; rcG.add(lg);
+    const lg = P.decalPlane(c.decals.caseLogo, 0.092, 0.024, { segW: 2, segH: 2 });
+    lg.position.set(Mn.x, Mn.y, DZ + 0.0006); lg.rotation.z = 0.0; rcG.add(lg);
   }
   rcG.position.z = 0.075;
   add('clutch_cover', 'Right crankcase cover (clutch / oil filter)', 'engine', rcG, {
     parent: eng, ex: ex(E0, [0, 0, 0.5]), d: 0.25,
-    desc: 'One-piece right crankcase cover (E-0600): the domed clutch housing with the cast HONDA script, the primary drive and oil-pump housing ahead of it, the 3-bolt oil-filter cap and the clutch-lifter boss. 13 flange bolts.',
-    mat: 'Die-cast aluminium, satin silver', kg: 2.1, spec: 'Oil filter: paper cartridge 15410-MM9-505',
+    desc: 'One-piece right crankcase cover (E-0600): the domed clutch housing with the cast HONDA script, the primary drive and oil-pump housing ahead of it, the 3-bolt oil-filter cap on the front. 13 flange bolts.',
+    mat: 'Die-cast aluminium, painted', kg: 2.1, spec: 'Oil filter: paper cartridge 15410-MM9-505',
   });
 
   // ── left crankcase cover / generator (E__0900): big alternator dome with the timing and
@@ -128,7 +125,7 @@ export function buildEngine(c) {
   add('stator_cover', 'Left crankcase cover (generator)', 'engine', lcM, {
     parent: eng, ex: ex(E0, [0, 0, -0.52]), d: 0.25,
     desc: 'Left cover (E-0900) over the alternator rotor and stator, with the crank-hole and timing-hole caps and the separate cover over the electric-starter reduction gears.',
-    mat: 'Die-cast aluminium, satin silver', kg: 1.6,
+    mat: 'Die-cast aluminium, painted', kg: 1.6,
   });
   // countershaft sprocket cover (black, two cooling/mud slots)
   const scOut = P.roundedHull([[Cs.x, Cs.y, 0.052], [Cs.x + 0.075, Cs.y + 0.005, 0.04], [Cs.x + 0.03, Cs.y - 0.04, 0.035]]);
@@ -389,7 +386,7 @@ export function buildEngine(c) {
   // ═══ clutch & primary (drivetrain) ═══
   const clNode = b.node('nx_clutch', eng, [Mn.x, Mn.y, 0]);
   c.clutchNode = clNode;
-  const basket = P.clutchBasket({ od: 0.134, depth: 0.05, slots: 8, gearTeeth: pT2, module: primM, material: mat.engine });
+  const basket = P.clutchBasket({ od: 0.134, depth: 0.05, slots: 8, gearTeeth: pT2, module: primM, material: mat.engineInner });
   basket.position.z = 0.082;
   const bgear = take(basket, 'primaryGear');
   add('clutch_basket', 'Clutch basket (outer)', 'drivetrain', basket, {
@@ -420,7 +417,7 @@ export function buildEngine(c) {
   add('clutch_springs', 'Clutch springs & bolts', 'drivetrain', csGrp, {
     parent: clNode, ex: ex(E0, [0, 0.03, 0.49]), d: 0.55, desc: 'Five coil springs clamping the plate stack.', mat: 'Spring steel', kg: 0.1, spec: 'Free length 43 mm',
   });
-  const hub = P.lathe([[0.012, 0], [0.037, 0], [0.04, 0.003], [0.04, 0.034], [0.03, 0.036], [0.012, 0.036]], { axis: 'z', material: mat.engine, segments: 40, closed: true, name: 'clutchHub' });
+  const hub = P.lathe([[0.012, 0], [0.037, 0], [0.04, 0.003], [0.04, 0.034], [0.03, 0.036], [0.012, 0.036]], { axis: 'z', material: mat.engineInner, segments: 40, closed: true, name: 'clutchHub' });
   hub.position.z = 0.09;
   add('clutch_centre', 'Clutch centre (inner hub)', 'drivetrain', hub, {
     parent: clNode, ex: ex(E0, [0, 0.03, 0.33]), d: 0.55, desc: 'Splined inner hub on the mainshaft carrying the steel plates.', mat: 'Cast aluminium', kg: 0.4,
@@ -511,13 +508,13 @@ export function buildEngine(c) {
 
   // ═══ lubrication (cooling group) ═══
   const op = P.oilPump({ dia: 0.042, depth: 0.02 });
-  op.position.set(0.02, -0.088, 0.088);
+  op.position.set(0.02, -0.088, 0.072);
   add('oil_pump', 'Oil pump (trochoid, feed & scavenge)', 'cooling', op, {
     parent: eng, ex: ex(E0, [0.06, -0.14, 0.42]), d: 0.55, desc: 'Double trochoid pump: one rotor set scavenges the crankcase back to the frame tank, the other feeds pressure oil to crank and head (dry sump).',
     mat: 'Cast aluminium housing, sintered rotors', kg: 0.35,
   });
   const of = wrap('oilFilter', P.lathe([[0, 0], [0.033, 0], [0.034, 0.004], [0.034, 0.02], [0.028, 0.026], [0, 0.026]], { axis: 'z', material: mat.engine, segments: 36, name: 'filterCap' }));
-  of.position.set(0.075, -0.045, 0.142);
+  of.position.set(0, -0.012, 0.113); // on its housing in the right cover, over the crank end (it used to hang free further forward)
   add('oil_filter_cover', 'Oil filter & cover', 'cooling', of, {
     parent: eng, ex: ex(E0, [0.1, -0.05, 0.62]), d: 0.35, desc: 'Paper cartridge filter behind a round cover on the clutch cover.', mat: 'Paper element, alu cover', kg: 0.12, spec: 'Replace every 12,000 km',
   });

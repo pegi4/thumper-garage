@@ -111,7 +111,10 @@ export function castings({b,L,part},bank,engine) {
     ...[-1,1].flatMap(s=>[.15,.169,.188].map(y=>box(.139,.004,.308,-.003,y,0))),
     at(turn(.016,-.166,-.147,alloy,.006),-.094,.219),
     line([-.094,.219,-.149],[-.053,.194,-.140],.015,alloy),
-    at(turn(.014,.146,.168,alloy,.009),-.035,.214)),
+    at(turn(.014,.146,.168,alloy,.009),-.035,.214),
+    // Vertical bolt columns and the cast web on both ends of the head.
+    ...[-1,1].flatMap(s=>[...[-.050,.050].map(x=>line([x,.134,s*.149],[x,.236,s*.149],.0085,enamel)),
+      line([-.050,.176,s*.150],[.050,.176,s*.150],.005,enamel)])),
     [.08,.32,-.24],'Cross-flow ports and two overhead cams. A left-side lug provides the fifth frame mount.',5.56,bank);
   shell('valve_cover','Twin-cam head cover',batch(
     box(.155,.006,.32,0,.238,.003,M.darkSteel),
@@ -122,13 +125,18 @@ export function castings({b,L,part},bank,engine) {
   shell('ignition_cover','Timing chest and crank-end cover',batch(
     at(plate(P.roundedHull([[0,0,.027],[.038,.24,.040],[-.038,.24,.040],[-.088,.151,.018]]),.035,enamel,[],.002),0,0,.15),
     ...[-1,1].flatMap(s=>[.075,.152,.227].map(y=>screw(s*(.024+y*.21),y,.167))),
-    at(lid(.058,.034,6),0,0,.172),
+    // Faceted timing cover with the round slotted crank cap.
+    slab([[-.046,-.028],[-.026,-.053],[.030,-.053],[.056,-.026],[.053,.078],[.034,.112],[.012,.108],[-.012,.072],[-.044,.040]],.026,.189,.010,enamel),
+    ...[[-.030,-.036],[.036,-.041],[.043,.072],[-.034,.034]].map(([x,y])=>screw(x,y,.202)),
+    turn(.031,.198,.205,alloy,.0285,'z',40),turn(.0285,.198,.204,enamel,0,'z',40),
     turn(.016,.205,.208,alloy),turn(.008,.208,.209,M.steel,0,'z',6)),
     [.21,.04,.37],'Right crank inspection cap and tapered silent-chain tunnel.',.91,bank);
   shell('alternator_cover','Generator cover',batch(at(lid(.084,.057,9,-1),.880,.350,-.161),
     lettering(.880,.350,-.218,-1)),[.15,0,-.42],'Left crank-end cover encloses the generator and supports the stator.',1.03);
   shell('clutch_cover','Clutch cover and release arm',batch(at(lid(.102,.085,10),.753,.390,.159),
-    lettering(.753,.390,.244,1),
+    lettering(.729,.420,.244,1),
+    // Raised diagonal blade across the clutch cover.
+    slab([[.712,.336],[.719,.331],[.796,.437],[.780,.447]],.006,.2445,.002,alloy),
     at(turn(.018,.450,.48,alloy,0,'y'),.714,0,.191),at(turn(.016,.477,.485,M.blackPlastic,0,'y',12),.714,0,.191),
     line([.753,.412,.230],[.753,.485,.230],.008,alloy),
     line([.753,.485,.230],[.767,.486,.198],.006,M.darkSteel)),
@@ -143,9 +151,19 @@ export function castings({b,L,part},bank,engine) {
   starter.rotation.y=pi;
   part('starter_motor','Electric starter','electrical',starter,[-.14,.14,-.27],
     'Electric motor above the gearbox engages the starter reduction on the left.','Steel and copper',1.36,engine);
-  shell('water_pump','Water pump and inlet',batch(at(lid(.036,.038,5,-1),.832,.257,-.12),
-    at(turn(.014,-.163,-.147,alloy,.009),.832,.257),line([.834,.257,-.135],[.888,.269,-.134],.01)),
-    [.03,-.21,-.31],'A common shaft connects the coolant impeller with the oil pump.',.49,engine,'cooling');
+  shell('water_pump','Water pump and inlet',batch(at(lid(.038,.036,5),.832,.257,.139),
+    // Two forward spigots on the right, plus the closed shaft end and hose joint on the left.
+    line([.836,.270,.170],[.876,.270,.172],.0125,enamel),line([.836,.238,.160],[.876,.238,.162],.0100,enamel),
+    at(turn(.026,-.157,-.120,alloy),.832,.257),at(turn(.014,-.165,-.150,alloy,.009),.832,.257)),
+    [.03,-.21,.31],'A common shaft connects the coolant impeller with the oil pump.',.49,engine,'cooling');
+  // Ribbed plate over the countershaft sprocket, from the 2004 left-side photo (estimate).
+  part('sprocket_cover','Drive sprocket cover','drivetrain',batch(
+    slab([[.638,.394],[.668,.366],[.757,.363],[.779,.386],[.779,.456],[.768,.492],[.716,.520],[.668,.506],[.638,.472]],
+      .008,-.143,.010,enamel),
+    slab([[.650,.400],[.671,.380],[.768,.392],[.768,.425],[.650,.440]],.005,-.1485,.006,enamel),
+    slab([[.650,.452],[.768,.436],[.768,.460],[.748,.485],[.706,.506],[.672,.494]],.005,-.1485,.006,enamel),
+    ...[[.716,.508],[.768,.476],[.771,.380]].map(([x,y])=>batch(at(turn(.006,-.139,-.100,alloy,0,'z',12),x,y),screw(x,y,-.147,-1)))),
+    [-.05,.05,-.44],'Cast plate over the front of the final drive.','Cast aluminium',.29);
   const filter=batch(turn(.031,0,.067,M.blackSteel),turn(.032,.009,.014,M.darkSteel),
     turn(.029,.063,.071,M.blackSteel,0,'z',14),
     ...around(5,(_,i)=>turn(.036,-.006*i-.007,-.006*i-.003,alloy)));

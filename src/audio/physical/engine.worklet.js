@@ -21,8 +21,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { VIZ } from './model.js';
 import { createEngine, engineMatches } from './multicyl.js';
+import { LiveDrive } from './live.js';
 
 const POOL = 4;
+// messages that rebuild ducts or the whole engine: applied inside a short dip (see _msg)
+// New ducts fill from rest and ring for some 15 ms (four times the normal sample step on the FZ6): that stays silent too.
+const CUT_OUT = 0.006, CUT_HOLD = 0.02, CUT_IN = 0.012;
+const now = typeof performance !== 'undefined' && typeof performance.now === 'function' ? () => performance.now() : () => Date.now();
 export const PARAM_NAMES = ['rpm', 'throttle', 'load', 'gear', 'clutch', 'speed', 'running', 'limiter', 'loadTorque', 'extraInertia'];
 const PARAM_RANGE = [[0, 30000], [0, 1], [-1, 1], [0, 9], [0, 1], [0, 300], [0, 1], [0, 1], [-500, 500], [0, 10]];
 
@@ -46,12 +51,27 @@ class PhysicalProcessor extends AudioWorkletProcessor {
     this.statN = 0; this.cpuAcc = 0; this.cpuN = 0; this.cpuMax = 0;
     // performance.now() is not exposed in every AudioWorkletGlobalScope: fall back to Date.now() (ms resolution —
     // fine for a mean over ~190 blocks; the max is then only an upper-bound indicator)
-    this.now = typeof performance !== 'undefined' && typeof performance.now === 'function' ? () => performance.now() : () => Date.now();
+    this.now = now;
     this.hasPerf = true;
     this.port.onmessage = (ev) => this._msg(ev.data);
     if (o.cfg) { this.eng.configure(o.cfg); if (o.mode) this.eng.setMode(o.mode); }
     if (o.quality && this.eng.setQuality) { this.quality = o.quality; this.eng.setQuality(o.quality); }
+    this.live = new LiveDrive(); this.v = new Float64Array(PARAM_NAMES.length);
+    this.queue = []; this.cut = 0; this.gain = 1; this.level = 0; // rebuild dip: 0 none, −1 fading out, −2 silent, 1 fading in
+    this.warmMs = o.warmMs || 0;
+    this._warmUp(o.cfg, this.warmMs);
     this.port.postMessage({ type: 'ready' });
+  }
+
+  /**
+   * Run a scratch engine before the first audible block. Cold, the model's first block takes 25–60 times its budget
+   * (compilation) and the device plays the gap as a crackle at the moment the engine starts.
+   */
+  _warmUp(cfg, ms) {
+    if (!(ms > 0) || !cfg) return;
+    const e = createEngine(sampleRate, 1, cfg), L = new Float32Array(128), R = new Float32Array(128), t0 = now();
+    e.configure(cfg); e.setMode('follow'); e.w = 300; e.primeCylinder();
+    for (let i = 0; i < 480 && now() - t0 < ms; i++) { e.setControls(3000, i & 32 ? 1 : 0, 0.5, 2, 1, 8, 1, 0); e.render(L, R, 0, 128); }
   }
 
   // swap the engine class (single ⇄ multi-cylinder) keeping seed, mode, physics, listener, quality and viz state
@@ -60,6 +80,7 @@ class PhysicalProcessor extends AudioWorkletProcessor {
     const old = this.eng, e = createEngine(sampleRate, this.seed, cfg);
     e.vizOn = this.vizOn;
     e.configure(cfg);
+    this._warmUp(cfg, 0.4 * this.warmMs); // another model class: its code is cold too (the output is faded out here)
     if (this.simMode) e.setMode(this.simMode);
     if (Object.keys(this.physics).length) e.setPhysics(this.physics);
     if (this.listener) e.setListener(this.listener);
@@ -72,7 +93,15 @@ class PhysicalProcessor extends AudioWorkletProcessor {
 
   _msg(m) {
     if (!m) return;
-    let e = this.eng;
+    // a new bike, intake or instant exhaust swap restarts the ducts from rest. Mid-note that is a step in the waveform:
+    // fade out over 6 ms, apply it (and whatever follows it) in silence, fade back in over 12 ms
+    const rebuilds = m.type === 'config' || m.type === 'intake' || (m.type === 'exhaust' && (m.instant || (this.cfg && !engineMatches(this.eng, Object.assign({}, this.cfg, { exhaust: m.ex })))));
+    if (this.queue.length || (rebuilds && this.level > 1e-4)) { this.queue.push(m); if (this.cut >= 0) this.cut = -1; return; }
+    this._apply(m);
+  }
+
+  _apply(m) {
+    const e = this.eng;
     switch (m.type) {
       case 'config':
         this.cfg = m.cfg; if (m.mode) this.simMode = m.mode;
@@ -97,7 +126,9 @@ class PhysicalProcessor extends AudioWorkletProcessor {
       }
       case 'physics': Object.assign(this.physics, m.p || {}); e.setPhysics(m.p || {}); break;
       case 'event': e.event(m.e); break;
-      case 'start': case 'stop': case 'sfx': case 'strobe': case 'reset': case 'warm': e.event(m); break;
+      case 'start': if (this._live()) this.live.start(e, m.kind); else e.event(m); break;
+      case 'stop': this.live.stop(); e.event(m); break;
+      case 'sfx': case 'strobe': case 'reset': case 'warm': e.event(m); break;
       case 'viz': this.vizOn = !!m.on; e.vizOn = this.vizOn; break;
       case 'ret': { const p = this.pool[m.kind]; if (p && m.buf && p.length < POOL + 1) p.push(m.buf); break; }
       case 'sab': this.sab = m.sab ? new Float64Array(m.sab) : null; break;
@@ -106,20 +137,33 @@ class PhysicalProcessor extends AudioWorkletProcessor {
     }
   }
 
+  _live() { return this.useParams && this.eng.mode === 'follow'; }
+
   process(inputs, outputs, params) {
     if (!this.alive) return false;
-    if (this.useParams && params && params.rpm) {
-      const e = this.eng;
-      e.setControls(params.rpm[0], params.throttle[0], params.load[0], params.gear[0], params.clutch[0], params.speed[0], params.running[0], params.limiter[0]);
-      e.c.loadTorque = params.loadTorque[0]; e.c.extraInertia = params.extraInertia[0];
-    }
+    if (this.queue.length && this.cut !== -1) { const q = this.queue; this.queue = []; for (const m of q) this._apply(m); this.cut = 1; this.hold = CUT_HOLD * sampleRate; }
+    const useParams = this.useParams && params && params.rpm;
+    if (useParams) for (let i = 0; i < PARAM_NAMES.length; i++) this.v[i] = params[PARAM_NAMES[i]][0];
     const out = outputs[0];
     const L = out[0], R = out.length > 1 ? out[1] : out[0];
     const t0 = this.now();
     const e = this.eng;
     const mt0 = e.time; // model clock at the first frame of this block (currentTime is the context time of that frame)
-    e.render(L, R, 0, L.length);
-    if (R === L) { /* mono output: nothing to do */ }
+    if (useParams && this._live()) this.live.render(e, this.v, L, R, 0, L.length);
+    else {
+      this.live.release(e);
+      if (useParams) { const v = this.v; e.setControls(v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]); e.c.loadTorque = v[8]; e.c.extraInertia = v[9]; }
+      e.render(L, R, 0, L.length);
+    }
+    if (this.cut) {
+      if (this.cut > 0 && this.hold > 0) this.hold -= L.length;
+      const d = this.cut > 0 && this.hold > 0 ? 0 : this.cut / (sampleRate * (this.cut < 0 ? CUT_OUT : CUT_IN));
+      let g = this.gain;
+      for (let i = 0; i < L.length; i++) { g = Math.min(1, Math.max(0, g + d)); const k = g * g * (3 - 2 * g); L[i] *= k; if (R !== L) R[i] *= k; }
+      this.gain = g;
+      if (g <= 0) this.cut = -2; else if (g >= 1) this.cut = 0;
+    }
+    this.level = Math.max(Math.abs(L[0]), Math.abs(L[31]), Math.abs(L[64]), Math.abs(L[127]), 0.98 * this.level);
     if (this.hasPerf) {
       const dt = this.now() - t0;
       this.cpuAcc += dt; this.cpuN++; if (dt > this.cpuMax) this.cpuMax = dt;

@@ -6,21 +6,25 @@
 import * as THREE from 'three';
 import { prepareRide, releasePreparation } from './sim/world-jobs.js';
 import { Viewer, VIEW_NAMES, boxOf } from './core/viewer.js';
+import { setBikeDetail } from './core/primitives.js';
 import { ExplodeController } from './core/explode.js';
 import { Picker, PartStyler } from './core/picking.js';
 import { GROUPS } from './core/bike-model.js';
 import { BIKES, bikeById } from './bikes/registry.js';
 import { bikeIndexForEvent } from './ui/bike-keys.js';
 import { buildPlaceholder } from './bikes/_placeholder.js';
-import { h, $, clear, icon, groupName, groupColor, GROUP_META, GROUP_KEYS } from './ui/dom.js';
+import { h, $, clear, icon, groupColor, GROUP_META } from './ui/dom.js';
 import { PartTree } from './ui/part-tree.js';
 import { Inspector } from './ui/inspector.js';
 import { SpecSheet } from './ui/spec-sheet.js';
 import { EngineController } from './ui/engine.js';
 import { GarageTouch } from './ui/garage-touch.js';
+import { StripDown, LAYERS } from './ui/strip-down.js';
+import { t, tn, lang, setLang, preferredLang, onLang } from './ui/i18n.js';
+import { eyeParam, applyEye, shareLink } from './ui/share.js';
 import { Labels } from './ui/labels.js';
-import { Toasts, Loading, BikePicker, HelpOverlay, shortYears } from './ui/overlays.js';
-import { SoundHub } from './ui/sound-hub.js';
+import { Toasts, Loading, BikePicker, HelpOverlay, shortYears, keyFacts } from './ui/overlays.js';
+import { SoundHub, reasonText } from './ui/sound-hub.js';
 import { initConfigurator, loadConfiguratorPanel, decodeConfig, isStock, loadLast, configuredExhaustOutlet } from './config/index.js';
 
 // Optional modules written by other agents — resolved lazily so a missing file never breaks the app.
@@ -54,9 +58,14 @@ const P = {
   color: num('color'),
   ui: Q.get('ui'),
   tab: Q.get('tab'),
+  layer: num('layer'),
+  eye: Q.get('eye'),
   sound: ['physical', 'legacy'].includes(Q.get('sound')) ? Q.get('sound') : null, // engine-sound model (default: saved choice → physical)
 };
 const SHOT = P.shot;
+const FLAGSHIP = 'tomos_apn6'; // what a first-time visitor sees when the link names no bike
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+await setLang(preferredLang({ shot: SHOT }), { save: false });
 
 // ───────────────────────────── DOM / components ─────────────────────────────
 const app = $('#app');
@@ -64,6 +73,8 @@ if (SHOT) app.classList.add('shot');
 const viewer = new Viewer($('#stage'), { shot: SHOT });
 const explode = new ExplodeController();
 const styler = new PartStyler();
+const strip = new StripDown({ explode, styler });
+for (const el of document.querySelectorAll('[data-ico]')) el.insertAdjacentHTML('afterbegin', icon(el.dataset.ico));
 const labels = new Labels($('#overlay'));
 const toasts = new Toasts($('#toasts'));
 const loading = new Loading($('#loading'));
@@ -134,7 +145,7 @@ const engine = new EngineController({ getSound, unlockSound, getHub: () => hub, 
 let garageTouch = null;
 engine.mount($('#engine'));
 engine.onEvent = (ev, msg) => {
-  if (ev === 'stalled') toasts.show(msg || 'Engine stalled — hit Start again.', { kind: 'warn', timeout: msg ? 6000 : 2500 });
+  if (ev === 'stalled') toasts.show(msg || t('The engine stalled. Press Start again.'), { kind: 'warn', timeout: msg ? 6000 : 2500 });
   else if (ev === 'hint' && msg) toasts.show(msg, { kind: 'warn', timeout: 4000 });
 };
 
@@ -184,8 +195,8 @@ async function showDrawing(button) {
   } catch (error) {
     if (request !== drawingRequest) return;
     closeDrawing();
-    toasts.show('The drawing could not be opened. Your bike is still in the garage.', {
-      kind: 'error', title: 'Drawing unavailable', detail: String(error?.message || error),
+    toasts.show(t('The drawing could not be opened. Your bike is still in the garage.'), {
+      kind: 'error', title: t('Drawing unavailable'), detail: String(error?.message || error),
     });
   } finally {
     if (request === drawingRequest || !drawingDialog) button.removeAttribute('aria-busy');
@@ -193,39 +204,78 @@ async function showDrawing(button) {
 }
 const specSheet = new SpecSheet($('#specs'), showDrawing);
 
-// tabs
-for (const t of document.querySelectorAll('.tab')) t.addEventListener('click', () => showTab(t.dataset.tab));
-function showTab(name) {
-  for (const t of document.querySelectorAll('.tab')) t.classList.toggle('on', t.dataset.tab === name);
+// tabs: engine and sound · part · specs share one panel (right column on desktop, bottom sheet on phones)
+const tabs = [...document.querySelectorAll('.tab')];
+for (const b of tabs) b.addEventListener('click', () => showTab(b.dataset.tab));
+$('#right .tabs').addEventListener('keydown', (e) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!step || !e.target.matches('.tab')) return;
+  const next = tabs[(tabs.indexOf(e.target) + step + tabs.length) % tabs.length];
+  next.click(); next.focus(); e.preventDefault(); e.stopPropagation();
+});
+let openTab = 'engine';
+function markTab(name) {
+  openTab = name;
+  app.dataset.tab = name;
+  for (const b of tabs) { const on = b.dataset.tab === name; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; }
   for (const b of document.querySelectorAll('.tabbody')) b.classList.toggle('on', b.dataset.tab === name);
-  $('#btn-specs').classList.toggle('on', name === 'specs');
-  if (app.classList.contains('right-collapsed')) setCollapsed('right', false);
+  syncPanelButtons();
+}
+const isShut = (side) => app.classList.contains(`${side}-collapsed`);
+/** Below this width the configurator and a part card together leave a taken-apart bike no room: the newer one stays. */
+const tight = window.matchMedia('(max-width: 1440px)');
+function makeRoom(newer) {
+  if (compact.matches || !tight.matches || state.mode !== 'explode' || !cfg?.panel?.isOpen) return;
+  if (newer === 'card') cfg.toggle();
+  else if (openTab === 'part' && !isShut('right')) { cardOpened = true; select(null); }
+}
+function syncPanelButtons() {
+  $('#btn-specs').classList.toggle('on', openTab === 'specs' && !isShut('right'));
+  $('#right-tab').classList.toggle('on', openTab === 'engine' && !isShut('right'));
+  $('#btn-parts').classList.toggle('on', !isShut('left'));
+}
+function showTab(name) {
+  markTab(name);
+  if (isShut('right')) setCollapsed('right', false); else updateInsets();
   syncUrl();
 }
+/** Dock buttons open their tab, and a second press closes the panel again. */
+function toggleTab(name) { if (openTab === name && !isShut('right')) setCollapsed('right', true); else showTab(name); }
+$('#right-tab').addEventListener('click', () => toggleTab('engine'));
 
 // collapse
 const compact = window.matchMedia('(max-width: 1000px), (max-height: 540px)');
-function setCollapsed(side, on) {
-  if (compact.matches && !on) app.classList.add(side === 'right' ? 'left-collapsed' : 'right-collapsed');
+function setCollapsed(side, on, { save = true } = {}) {
+  if (compact.matches && !on) { app.classList.add(side === 'right' ? 'left-collapsed' : 'right-collapsed'); setViews(false); }
   app.classList.toggle(`${side}-collapsed`, on);
+  for (const [id, key] of [['#left', 'left'], ['#right', 'right']]) $(id).inert = isShut(key);
+  syncPanelButtons();
   garageTouch?.cancelHold();
-  if (!SHOT && !compact.matches) try { localStorage.setItem(`tg.${side}`, on ? '1' : '0'); } catch {}
+  // closing the part sheet on a phone puts the part down again
+  if (side === 'right' && on && compact.matches && openTab === 'part' && state.selected) select(null);
+  if (save && !SHOT && !compact.matches) try { localStorage.setItem(`tg.${side}`, on ? '1' : '0'); } catch {}
   updateInsets();
 }
 for (const b of document.querySelectorAll('[data-collapse]')) {
-  b.addEventListener('click', () => setCollapsed(b.dataset.collapse, !app.classList.contains(`${b.dataset.collapse}-collapsed`)));
+  b.addEventListener('click', () => {
+    const side = b.dataset.collapse;
+    setCollapsed(side, true);
+    if (side === 'right' && openTab === 'part') select(null); // closing the card puts the part down
+  });
 }
 {
-  // initial panel state
-  let left = false, right = false;
+  // initial panel state: the bike has the stage until someone asks for more
+  let left = true, right = true;
   if (SHOT) { left = P.ui !== 'full'; right = P.ui !== 'full' && !P.part; }
   else {
-    try { left = localStorage.getItem('tg.left') === '1'; right = localStorage.getItem('tg.right') === '1'; } catch {}
+    try { left = localStorage.getItem('tg.left') !== '0'; right = localStorage.getItem('tg.right') !== '0'; } catch {}
     if (innerWidth < 1100) left = true;
     if (compact.matches) left = right = true;
   }
   app.classList.toggle('left-collapsed', left);
   app.classList.toggle('right-collapsed', right);
+  $('#left').inert = left; $('#right').inert = right;
+  markTab('engine');
   if (P.ui === '0') app.classList.add('ui-hidden');
 }
 
@@ -233,36 +283,71 @@ compact.addEventListener('change', () => {
   if (SHOT) return;
   for (const side of ['left', 'right']) {
     let closed = compact.matches || (side === 'left' && innerWidth < 1100);
-    try { closed ||= localStorage.getItem('tg.' + side) === '1'; } catch {}
+    try { closed ||= localStorage.getItem('tg.' + side) !== '0'; } catch {}
     app.classList.toggle(side + '-collapsed', closed);
+    $('#' + side).inert = closed;
   }
+  setViews(false); syncPanelButtons();
   updateInsets();
 });
 
+// What the UI covers, so the camera frames the bike in the part of the stage that is left.
 function updateInsets() {
   const cs = getComputedStyle(document.documentElement);
-  const gap = parseFloat(cs.getPropertyValue('--gap')) || 12;
-  const top = parseFloat(cs.getPropertyValue('--top-h')) || 56;
-  const hidden = app.classList.contains('ui-hidden') || state.mode === 'ride';
-  const cfgOpen = !!cfg?.panel?.isOpen;
-  const left = hidden || compact.matches ? 0 : cfgOpen ? (cfg.panel.el.offsetWidth || 400) + gap * 1.5
-    : app.classList.contains('left-collapsed') ? 0 : (parseFloat(cs.getPropertyValue('--left-w')) || 280) + gap * 1.5;
-  const right = hidden || compact.matches || app.classList.contains('right-collapsed') ? 0 : (parseFloat(cs.getPropertyValue('--right-w')) || 330) + gap * 1.5;
-  const bottom = hidden ? 0 : ($('#bottom').offsetHeight || 40) + gap;
-  viewer.setSafeInsets({ left, right, top: hidden ? 0 : top, bottom });
+  const px = (name, fallback) => parseFloat(cs.getPropertyValue(name)) || fallback;
+  const gap = px('--gap', 12), top = $('#topbar').offsetHeight || 64;
+  if (app.classList.contains('ui-hidden') || state.mode === 'ride') { viewer.setSafeInsets({ left: 0, right: 0, top: 0, bottom: 0 }); return; }
+  const cfgEl = cfg?.panel?.isOpen ? cfg.panel.el : null;
+  let left = 0, right = 0, bottom = ($('#bottom').offsetHeight || 40) + (parseFloat(getComputedStyle($('#bottom')).bottom) || 0);
+  if (compact.matches) {
+    const rail = matchMedia('(max-height: 540px)').matches;
+    // the open sheet (or the configurator, when it comes up from the bottom) decides how much stage is left
+    const sheet = !isShut('right') ? $('#right') : !isShut('left') ? $('#left') : cfgEl;
+    const box = sheet && { w: sheet.offsetWidth, h: sheet.offsetHeight, top: sheet.offsetTop };
+    if (rail) {
+      left = $('#modes').offsetWidth;
+      right = box ? (sheet === cfgEl ? 0 : box.w) : $('#bottom .dock').offsetWidth;
+      if (sheet === cfgEl && box) left = box.w + left;
+      bottom = state.mode === 'explode' && !box ? innerHeight - $('#explode-bar').getBoundingClientRect().top : 0;
+    } else if (box && box.w > innerWidth * 0.8) bottom = Math.max(bottom, innerHeight - box.top);
+  } else {
+    if (cfgEl) left = (cfgEl.offsetWidth || 400) + gap * 1.5;
+    else if (!isShut('left')) left = $('#left').offsetWidth + gap * 1.5;
+    if (!isShut('right')) right = $('#right').offsetWidth + gap * 1.5;
+  }
+  viewer.minFree = compact.matches ? { w: 200, h: 130 } : { w: 360, h: 260 }; // panels leave a small stage, and the bike moves into it
+  viewer.setSafeInsets({ left, right, top, bottom });
 }
 window.addEventListener('resize', () => updateInsets());
+new ResizeObserver(() => updateInsets()).observe($('#bottom')); // the take-apart bar wraps when a side panel narrows it
 
 // top bar
-const tb = (id, ic) => { const b = $(id); b.innerHTML = icon(ic); return b; };
-tb('#btn-xray', 'xray').addEventListener('click', () => setXray(!state.xray));
-tb('#btn-turn', 'turntable').addEventListener('click', () => setTurntable(!viewer.turntable));
-tb('#btn-specs', 'specs').addEventListener('click', () => {
-  const on = $('#specs').classList.contains('on') && !app.classList.contains('right-collapsed');
-  showTab(on ? 'part' : 'specs');
-});
-tb('#btn-help', 'help').addEventListener('click', () => help.toggle());
-const muteBtn = tb('#btn-mute', 'sound');
+$('#btn-xray').addEventListener('click', () => setXray(!state.xray));
+$('#btn-turn').addEventListener('click', () => setTurntable(!viewer.turntable));
+$('#btn-specs').addEventListener('click', () => toggleTab('specs'));
+$('#btn-help').addEventListener('click', () => help.toggle());
+$('#btn-lang').addEventListener('click', () => setLang(lang === 'sl' ? 'en' : 'sl'));
+$('#btn-share').addEventListener('click', () => share());
+const popup = (button, on) => { button.setAttribute('aria-expanded', String(on)); button.classList.toggle('on', on); };
+function setViews(on) { app.classList.toggle('views-open', on); popup($('#btn-view'), on); }
+function setMenu(on) { app.classList.toggle('menu-open', on); popup($('#btn-more'), on); }
+$('#btn-view').addEventListener('click', () => setViews(!app.classList.contains('views-open')));
+$('#btn-more').addEventListener('click', () => setMenu(!app.classList.contains('menu-open')));
+window.addEventListener('pointerdown', (e) => {
+  if (!e.target.closest('#menu, #btn-more')) setMenu(false);
+  if (!e.target.closest('#views, #btn-view')) setViews(false);
+}, true);
+// bottom sheets on phones close with a pull down on their header
+for (const sheet of [$('#left'), $('#right')]) {
+  let y0 = null, dy = 0;
+  const head = sheet.querySelector('.panel-head'), grab = sheet.querySelector('.grab');
+  const down = (e) => { if (compact.matches && sheet.offsetWidth > innerWidth * 0.8) { y0 = e.clientY; dy = 0; } };
+  for (const el of [head, grab]) el?.addEventListener('pointerdown', down);
+  window.addEventListener('pointermove', (e) => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); sheet.style.transition = 'none'; sheet.style.translate = `0 ${dy}px`; });
+  const up = () => { if (y0 == null) return; y0 = null; sheet.style.transition = ''; sheet.style.translate = ''; if (dy > 70) setCollapsed(sheet.id, true); };
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+}
+const muteBtn = $('#btn-mute');
 muteBtn.addEventListener('click', () => setMuted(!state.muted));
 const savePref = (k, v) => { if (!SHOT) try { localStorage.setItem(k, String(v)); } catch {} };
 $('#vol').addEventListener('input', (e) => {
@@ -271,7 +356,11 @@ $('#vol').addEventListener('input', (e) => {
   savePref('tg.volume', state.volume);
 });
 $('#bike-btn').addEventListener('click', () => picker.open(BIKES, specsFor, state.bikeId));
-for (const b of document.querySelectorAll('#modes button[data-mode]')) b.addEventListener('click', () => setMode(b.dataset.mode));
+for (const b of document.querySelectorAll('#modes button[data-mode]')) b.addEventListener('click', () => {
+  // on a phone the mode bar also puts away whatever sheet is up
+  if (compact.matches) { if (cfg?.panel?.isOpen) cfg.toggle(); setCollapsed('left', true); setCollapsed('right', true); }
+  setMode(b.dataset.mode);
+});
 
 function setMuted(m) {
   // un-muting with the slider at 0 would still be silent: bring the volume back up
@@ -279,36 +368,92 @@ function setMuted(m) {
   state.muted = m;
   savePref('tg.muted', m ? '1' : '0');
   muteBtn.innerHTML = icon(m ? 'mute' : 'sound');
+  muteBtn.title = `${m ? t('Unmute') : t('Mute')} (M)`; muteBtn.setAttribute('aria-label', m ? t('Unmute') : t('Mute'));
   muteBtn.classList.toggle('on', m);
   getSound()?.setMuted?.(m);
 }
 function setTurntable(on) {
   viewer.setTurntable(on);
   $('#btn-turn').classList.toggle('on', viewer.turntable);
+  $('#btn-turn').setAttribute('aria-pressed', String(viewer.turntable));
 }
 
 // view buttons
-{
-  const views = $('#views');
-  const label = { side: 'Right', left: 'Left', front: 'Front', rear: 'Rear', top: 'Top', iso: '3/4', engine: 'Engine', cockpit: 'Cockpit' };
-  VIEW_NAMES.forEach((v, i) => {
-    if (v === 'engine') views.append(h('span.vsep'));
-    views.append(h('button', { dataset: { view: v }, title: `${label[v]} view`, onclick: () => setView(v) }, label[v]));
-  });
-  views.append(h('span.vsep'), h('button', { title: 'Frame selection / whole bike (F)', onclick: () => frameSelection(), html: `${icon('target')}<span>Frame</span><kbd>F</kbd>` }));
+const VIEW_LABEL = { side: 'Right', left: 'Left', front: 'Front', rear: 'Rear', top: 'Top', iso: 'Classic', engine: 'Engine', cockpit: 'Cockpit' };
+function renderViews() {
+  clear($('#views')).append(...VIEW_NAMES.map((v) => h('button', { type: 'button', class: v === state.view ? 'on' : '', dataset: { view: v }, onclick: () => setView(v) }, t(VIEW_LABEL[v]))),
+    h('button', { type: 'button', title: `${t('Fit to screen')} (F)`, 'aria-label': t('Fit to screen'), onclick: () => frameSelection(), html: `${icon('target')}<span>${t('Fit')}</span>` }));
 }
-function setView(v, { instant = false } = {}) {
+renderViews();
+function setView(v, { instant = calm.matches } = {}) {
   state.view = v;
   for (const b of document.querySelectorAll('#views button[data-view]')) b.classList.toggle('on', b.dataset.view === v);
   viewer.frameView(v, { instant });
   syncUrl();
 }
 
-// explode bar
-const exSlider = $('#explode');
-exSlider.addEventListener('input', () => { state.explodeAmount = +exSlider.value; explode.set(state.explodeAmount); syncUrl(); });
-for (const b of document.querySelectorAll('[data-ex]')) b.addEventListener('click', () => { state.explodeAmount = +b.dataset.ex; explode.set(state.explodeAmount); exSlider.value = state.explodeAmount; syncUrl(); });
-explode.onChange = (v) => { $('#explode-val').textContent = `${Math.round(v * 100)}%`; if (document.activeElement !== exSlider) exSlider.value = explode.target; };
+// take-apart bar: the layer slider peels the bike, the spread slider sets how far parts move
+const exSlider = $('#explode'), layerSlider = $('#layers');
+function setSpread(v) { state.explodeAmount = Math.min(1, Math.max(0, v)); explode.set(state.explodeAmount, { instant: calm.matches }); syncUrl(); }
+exSlider.addEventListener('input', () => setSpread(+exSlider.value));
+explode.onChange = (v) => {
+  const text = `${Math.round(v * 100)}%`;
+  if ($('#explode-val').textContent !== text) $('#explode-val').textContent = text;
+  if (document.activeElement !== exSlider) exSlider.value = explode.target;
+};
+layerSlider.addEventListener('input', () => setLayer(+layerSlider.value, { fit: false }));
+layerSlider.addEventListener('change', () => setLayer(Math.round(+layerSlider.value)));
+let layerFit = 0;
+function setLayer(v, { instant = calm.matches, fit = true } = {}) {
+  const before = strip.stop;
+  strip.set(v, { instant });
+  if (fit || document.activeElement !== layerSlider) layerSlider.value = v;
+  renderLayers();
+  updateInsets(); // the note can take another line
+  // moving on past the chosen part puts it down
+  const held = state.selected && model?.partById.get(state.selected);
+  if (held && strip.stop !== before && strip.style(held, strip.stop) === 'hidden') select(null);
+  if (instant) { strip.styleKey(); refreshStyles(); }
+  if (fit || strip.stop !== before) { clearTimeout(layerFit); if (instant) fitLayers(true); else layerFit = setTimeout(fitLayers, 60); }
+  if (strip.stop !== before) labels.clear();
+  syncUrl();
+}
+/** Everything back on the bike, at once. Part styles follow the slider, so they are refreshed with it. */
+function putTogether() {
+  strip.set(0, { instant: true }); strip.styleKey();
+  layerSlider.value = 0;
+  refreshStyles();
+}
+function renderLayers() {
+  const n = strip.stop, layer = LAYERS[n];
+  if (!$('#layer-stops').children.length) $('#layer-stops').append(...LAYERS.map((l, i) => h('button', { type: 'button', dataset: { layer: i }, onclick: () => setLayer(i) })));
+  [...$('#layer-stops').children].forEach((b, i) => { b.textContent = t(LAYERS[i].name); b.classList.toggle('on', i === n); b.setAttribute('aria-pressed', String(i === n)); });
+  const count = model ? (n ? model.parts.filter((p) => strip.layerOf(p) === n).length : model.parts.length) : 0;
+  $('#strip-name').textContent = `${t(layer.name)} · ${tn(count, 'part')}`;
+  $('#strip-note').textContent = t(layer.text);
+  layerSlider.setAttribute('aria-valuetext', t(layer.name));
+  app.dataset.layer = String(n);
+}
+/** Measure with the parts where they will end up, not where they are on the way. */
+function settled(measure) {
+  if (state.mode !== 'explode' || (!explode.animating && strip.value === strip.target)) { model.root.updateMatrixWorld(true); return measure(); }
+  const ev = explode.value, sv = strip.value;
+  strip.value = strip.target; explode.value = explode.target; strip.apply();
+  model.root.updateMatrixWorld(true);
+  const out = measure();
+  strip.value = sv; explode.value = ev; strip.apply();
+  model.root.updateMatrixWorld(true);
+  return out;
+}
+/** Frame what the slider leaves on show. */
+function fitLayers(instant = false) {
+  if (!model || state.mode !== 'explode' || state.selected) return;
+  const box = settled(() => { const ids = focusIds(); return ids ? partsBox(ids) : viewer.bikeBox(); });
+  const dir = state.view === 'cockpit' ? new THREE.Vector3(0.95, 0.52, 1.05) : viewer.camera.position.clone().sub(viewer.controls.target);
+  viewer.fitBox(box, { dir, padding: 1.04, instant: instant || calm.matches });
+}
+$('#btn-slow').addEventListener('click', () => { engine.setTimeScale(engine.timeScale === 1 ? 0.1 : 1); $('#btn-slow').classList.toggle('on', engine.timeScale !== 1); });
+$('#btn-parts').addEventListener('click', () => { const open = isShut('left'); setCollapsed('left', !open); if (open) tree.focusSearch(); });
 $('#btn-labels').addEventListener('click', () => setLabels(!state.labels));
 $('#btn-ghost').addEventListener('click', () => setHideOthers(!state.hideOthers));
 function setLabels(on) { state.labels = on; $('#btn-labels').classList.toggle('on', on); if (!on) labels.clear(); }
@@ -333,7 +478,7 @@ function setHover(id, hit, fromTree) {
   if (!id || fromTree) labels.hideTip();
   else if (!fromTree && partPicker.pointer.inside) {
     const p = model?.partById.get(id);
-    if (p) labels.showTip(partPicker.pointer.x, partPicker.pointer.y, p.name, GROUP_META[p.group]?.short || p.group, groupColor(p.group));
+    if (p) labels.showTip(partPicker.pointer.x, partPicker.pointer.y, p.name, t(GROUP_META[p.group]?.short || p.group), groupColor(p.group));
   }
 }
 
@@ -345,12 +490,32 @@ function select(id) {
   tree.setSelected(id);
   if (id) {
     const p = model.partById.get(id);
+    // search, the list and links reach every part: go to the stop that shows it
+    const stop = strip.active ? strip.stopFor(p) : strip.stop, moved = stop !== strip.stop;
+    if (moved) setLayer(stop, { instant: calm.matches || !appReady });
     inspector.show(p, describePart(p));
-    if (!$('#inspector').classList.contains('on')) showTab('part');
-    if (app.classList.contains('right-collapsed') && !SHOT) setCollapsed('right', false);
-  } else inspector.clear();
+    if (isShut('right') && !SHOT) cardOpened = true;
+    if (openTab !== 'part') markTab('part');
+    if (!SHOT) makeRoom('card');
+    if (!SHOT) { if (isShut('right')) setCollapsed('right', false, { save: false }); else updateInsets(); }
+    // on a phone the card covers the lower half, so bring the part into view above it; and follow the slider anywhere
+    if ((compact.matches || moved) && !SHOT && appReady) setTimeout(() => { if (state.selected === id) flyToPart(id); }, 60);
+  } else {
+    inspector.clear();
+    // the part card came up for this part: give the stage back when the part is put down
+    if (openTab === 'part' && !SHOT) { if (cardOpened) setCollapsed('right', true, { save: false }); markTab('engine'); updateInsets(); }
+    cardOpened = false;
+  }
   refreshStyles();
   syncUrl();
+}
+let cardOpened = false;
+/** The selected part may have new meshes and details: renew its outline and card, and leave the open tab, panels and camera alone. */
+function refreshSelection() {
+  const p = model.partById.get(state.selected);
+  viewer.setOutline('select', styler.meshesOf(p.id));
+  tree.setSelected(p.id);
+  inspector.show(p, describePart(p));
 }
 
 function describePart(p) {
@@ -373,8 +538,8 @@ function partsBox(ids) {
   for (const id of ids) for (const m of styler.meshesOf(id)) box.union(boxOf(m, true));
   return box;
 }
-function flyToPart(id, { instant = false } = {}) {
-  const box = partsBox([id]);
+function flyToPart(id, { instant = calm.matches } = {}) {
+  const box = settled(() => partsBox([id]));
   if (box.isEmpty()) return;
   // make sure very small parts still get a sensible frame
   const size = box.getSize(new THREE.Vector3());
@@ -386,7 +551,8 @@ function flyToPart(id, { instant = false } = {}) {
 function frameSelection() {
   if (state.selected) flyToPart(state.selected);
   else if (focusIds()) viewer.fitBox(partsBox(focusIds()), { dir: viewer.camera.position.clone().sub(viewer.controls.target), padding: 1.15 });
-  else viewer.frameView(state.view === 'cockpit' ? 'iso' : state.view);
+  else if (state.mode === 'explode') fitLayers();
+  else viewer.frameView(state.view === 'cockpit' ? 'iso' : state.view, { instant: calm.matches });
 }
 
 // ───────────────────────────── isolation / x-ray ─────────────────────────────
@@ -394,6 +560,7 @@ function focusIds() {
   if (!model) return null;
   if (state.isoParts.size) return [...state.isoParts];
   if (state.isoGroups.size) return model.parts.filter((p) => state.isoGroups.has(p.group)).map((p) => p.id);
+  if (state.mode === 'explode' && strip.stop) return strip.visibleIds(model);
   return null;
 }
 viewer.focusBox = () => { const ids = focusIds(); return ids ? partsBox(ids) : null; };
@@ -402,13 +569,17 @@ function refreshStyles() {
   if (!model) return;
   const iso = state.isoParts.size ? state.isoParts : null;
   const isoG = state.isoGroups.size ? state.isoGroups : null;
+  // a chosen part that works inside the engine is seen through the covers on the whole bike, like with the x-ray
+  const held = state.mode === 'garage' && state.selected && model.partById.get(state.selected);
+  const glass = state.xray || (!!held && strip.layerOf(held) === 4);
   styler.apply((p) => {
     const inIso = iso ? iso.has(p.id) : isoG ? isoG.has(p.group) : true;
     if (!inIso && p.id !== state.selected) return state.hideOthers ? 'hidden' : 'ghost';
-    if (state.xray && styler.isShell(p.id) && p.id !== state.selected) return 'xray';
+    if (strip.active && !iso && !isoG) { const style = strip.style(p); if (style === 'xray' || (style !== 'normal' && p.id !== state.selected)) return style; }
+    if (glass && styler.isShell(p.id) && p.id !== state.selected) return 'xray';
     return 'normal';
   });
-  viewer.setContactVisible(!iso && !isoG);
+  viewer.setContactVisible(!iso && !isoG && strip.value < 2);
   viewer.requestShadowUpdate();
   tree.setIsolation(state.isoGroups, state.isoParts);
 }
@@ -434,17 +605,26 @@ function clearIsolation() {
   const had = state.isoGroups.size || state.isoParts.size;
   state.isoGroups.clear(); state.isoParts.clear();
   refreshStyles();
-  if (had) viewer.frameView(state.view === 'cockpit' ? 'iso' : state.view);
+  if (had && state.mode === 'explode') fitLayers();
+  else if (had) viewer.frameView(state.view === 'cockpit' ? 'iso' : state.view);
   syncUrl();
 }
 function setXray(on) {
   state.xray = on;
   $('#btn-xray').classList.toggle('on', on);
+  $('#btn-xray').setAttribute('aria-pressed', String(on));
   refreshStyles();
   syncUrl();
 }
 
 // ───────────────────────────── modes ─────────────────────────────
+function markMode(mode) {
+  for (const b of document.querySelectorAll('#modes button[data-mode]')) {
+    const on = b.dataset.mode === mode;
+    b.classList.toggle('on', on);
+    if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+  }
+}
 let ride = null;
 let rideActive = false;
 let rideStatus = 'idle';
@@ -458,26 +638,27 @@ async function setMode(mode, { instant = false } = {}) {
   state.mode = mode;
   app.dataset.mode = mode;
   garageTouch?.cancelHold();
-  for (const b of document.querySelectorAll('#modes button[data-mode]')) b.classList.toggle('on', b.dataset.mode === mode);
+  markMode(mode);
+  setViews(false); setMenu(false);
   tree.setExplodeMode(mode === 'explode');
   if (mode === 'garage') {
-    explode.set(0, { instant });
+    explode.set(0, { instant: instant || calm.matches });
+    putTogether();
+    engine.setTimeScale(1); $('#btn-slow').classList.remove('on');
     labels.clear();
+    if (prev === 'explode' && !instant) viewer.frameView(state.view === 'cockpit' ? 'iso' : state.view, { instant: calm.matches });
   } else if (mode === 'explode') {
     exSlider.value = state.explodeAmount;
+    if (!SHOT) tree.loadNames();
+    renderLayers();
+    refreshStyles();
+    makeRoom('cfg');
+    updateInsets();
+    explode.set(state.explodeAmount, { instant: instant || calm.matches });
     // frame the fully-exploded bike so the camera pulls back as it opens
-    const keep = explode.value;
-    explode.set(state.explodeAmount, { instant: true });
-    model.root.updateMatrixWorld(true);
-    const box = viewer.focusBox() || viewer.bikeBox();
-    if (!instant) explode.set(keep, { instant: true });
-    explode.set(state.explodeAmount, { instant });
-    if (!P.view || !instant) {
-      const dir = state.view === 'cockpit' ? new THREE.Vector3(0.95, 0.52, 1.05) : viewer.camera.position.clone().sub(viewer.controls.target);
-      viewer.fitBox(box, { dir, padding: 1.08, instant });
-    }
+    if (!P.view || !instant) fitLayers(instant);
   } else if (mode === 'ride') {
-    if (!SHOT) loading.show('Building the trail…', 'Terrain · trees · lighting');
+    if (!SHOT) loading.show(t('Building the trail…'), t('Terrain, trees and light'));
     const tok = ++rideToken;
     try { await enterRide(tok); }
     finally { if (tok === rideToken && state.mode === 'ride') loading.hide(); }
@@ -491,7 +672,7 @@ function rideMessage(title, text, detail) {
   clear(el);
   if (!title) { el.classList.remove('on'); return; }
   el.append(h('div.ride-card', h('h3', title), h('p', text), detail ? h('pre', detail) : null,
-    h('button.btn.primary', { onclick: () => setMode('garage') }, 'Back to the garage')));
+    h('button.btn.primary', { onclick: () => setMode('garage') }, t('Back to the garage'))));
   el.classList.add('on');
 }
 
@@ -503,6 +684,7 @@ async function enterRide(tok) {
   setHover(null);
   state.isoGroups.clear(); state.isoParts.clear();
   const wasX = state.xray; setXray(false); state._xrayBeforeRide = wasX;
+  putTogether();
   explode.set(0, { instant: true });
   labels.clear(); labels.hideTip();
   partPicker.enabled = false;
@@ -517,7 +699,7 @@ async function enterRide(tok) {
   if (stale()) return;
   if (!mod?.RideMode) {
     rideStatus = 'missing';
-    rideMessage('Ride mode is still in the workshop', 'The ride simulator module (src/sim/ride.js) is not available in this build yet. Everything else — garage, exploded view, engine — works.', optionalErrors['./sim/ride.js']);
+    rideMessage(t('Ride mode is not in this build'), t('The rest of the garage works.'), optionalErrors['./sim/ride.js']);
     return;
   }
   let r = null;
@@ -551,7 +733,7 @@ async function enterRide(tok) {
     ride = null; rideActive = false;
     viewer.setCameraLocked(false); viewer.setShadowAutoUpdate(false);
     engine.paused = false;
-    rideMessage('Ride mode failed to start', 'The ride simulator threw an error while starting. You can keep using the garage.', String(e?.stack || e));
+    rideMessage(t('The ride did not start'), t('You can keep using the garage.'), String(e?.stack || e));
   }
 }
 
@@ -581,27 +763,31 @@ function exitRide() {
 }
 
 // ───────────────────────────── bikes ─────────────────────────────
-function renderBikeHeader() {
-  const entry = bikeById(state.bikeId);
-  const s = specs;
-  const name = s?.name || entry?.name || state.bikeId;
+function renderBikeHeader(id = state.bikeId, s = specs) {
+  const entry = bikeById(id);
+  const name = s?.name || entry?.name || id;
   const maker = s?.maker || name.split(' ')[0];
+  const short = name.replace(maker, '').trim() || name;
   $('#bike-btn .bb-maker').textContent = maker;
-  $('#bike-btn .bb-name').textContent = name.replace(maker, '').trim() || name;
+  $('#bike-btn .bb-name').textContent = short;
+  $('#bike-btn .bb-name').classList.toggle('long', short.length > 12);
+  $('#bike-btn .bb-name').classList.toggle('xlong', short.length > 16);
   $('#bike-btn .bb-years').textContent = shortYears(s?.years);
-  $('#bike-btn').title = `${[s?.years, s?.variant].filter(Boolean).join(' · ')}\n\nChoose bike (B)`;
-  document.title = `${name} — Thumper Garage`;
-  const colors = $('#colors');
-  clear(colors);
-  const list = Array.isArray(s?.colors) ? s.colors : [];
-  if (list.length > 1) {
-    list.forEach((c, i) => colors.append(h('button.swatch', {
-      class: `swatch${i === state.colorIndex ? ' on' : ''}`, title: c.name || `Scheme ${i + 1}`,
-      'aria-label': c.name || `Scheme ${i + 1}`, 'aria-pressed': String(i === state.colorIndex),
-      onclick: () => { if (i !== state.colorIndex) switchBike(state.bikeId, { colorIndex: i, keepCamera: true }); },
-    }, h('i', { style: { background: `conic-gradient(${c.primary || '#888'} 0 50%, ${c.secondary || c.primary || '#555'} 50% 75%, ${c.frame || c.accent || '#222'} 75%)` } }),
-    c.reference && h('b', { 'aria-hidden': 'true' }, c.reference[0].toUpperCase()))));
-  }
+  $('#bike-btn .bb-facts').textContent = keyFacts(s).join(' · ') || '\u00a0';
+  $('#bike-btn').title = `${t('Choose a bike')} (B)`;
+  $('#bike-btn').setAttribute('aria-label', `${name}. ${t('Choose a bike')}`);
+  document.title = `${name} · Thumper Garage`;
+}
+function renderColors() {
+  const colors = clear($('#colors'));
+  const list = Array.isArray(specs?.colors) ? specs.colors : [];
+  if (list.length < 2) return;
+  list.forEach((c, i) => colors.append(h('button.swatch', {
+    type: 'button', class: `swatch${i === state.colorIndex ? ' on' : ''}`, title: c.name || `${t('Colour')} ${i + 1}`,
+    'aria-label': c.name || `${t('Colour')} ${i + 1}`, 'aria-pressed': String(i === state.colorIndex),
+    onclick: () => { if (i !== state.colorIndex) switchBike(state.bikeId, { colorIndex: i, keepCamera: true }); },
+  }, h('i', { style: { background: `conic-gradient(${c.primary || '#888'} 0 50%, ${c.secondary || c.primary || '#555'} 50% 75%, ${c.frame || c.accent || '#222'} 75%)` } }),
+  c.reference && h('b', { 'aria-hidden': 'true' }, c.reference[0].toUpperCase()))));
 }
 
 const nextPaint = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
@@ -634,7 +820,9 @@ async function installBike(token, id, { colorIndex, keepCamera = false } = {}, s
   // clamp the colour scheme to the ones this bike has (URL color=99 / switching to a bike with fewer schemes)
   const nColors = Array.isArray(s?.colors) ? s.colors.length : 0;
   colorIndex = nColors ? Math.min(nColors - 1, Math.max(0, colorIndex | 0)) : 0;
-  loading.show(`Building ${s?.name || entry.name}…`, colorIndex ? (s?.colors?.[colorIndex]?.name || '') : 'machining parts · torquing bolts');
+  const sameBike = state.bikeId === id;
+  if (!sameBike) renderBikeHeader(id, s);
+  loading.show(sameBike ? t('Changing the paint…') : t('Building the {bike}…', { bike: s?.name || entry.name }), colorIndex ? s?.colors?.[colorIndex]?.name || '' : '');
   await nextPaint();
   if (token !== loadToken) return;
 
@@ -653,6 +841,9 @@ async function installBike(token, id, { colorIndex, keepCamera = false } = {}, s
     const origWarn = console.warn;
     try {
       console.warn = (...a) => { warnings.push(a.map((x) => (x instanceof Error ? x.message : String(x))).join(' ')); origWarn.apply(console, a); };
+      // Keep geometry stable through manual and automatic quality changes.
+      // Match the next build (including its configurable parts) to the current tier.
+      setBikeDetail(viewer.quality);
       m = def.build({ THREE, specs: s, colorIndex });
     } finally { console.warn = origWarn; }
     if (m && typeof m.then === 'function') m = await m;
@@ -662,7 +853,7 @@ async function installBike(token, id, { colorIndex, keepCamera = false } = {}, s
     if (token !== loadToken) return;
     console.error(`[app] building ${id} failed`, e);
     warnings.push(`build failed: ${e.message}`);
-    toasts.show(`${entry.name} failed to build — showing a placeholder instead.`, { kind: 'error', title: 'Bike module error', detail: String(e?.stack || e).split('\n').slice(0, 5).join('\n'), timeout: 12000 });
+    toasts.show(t('{bike} could not be built. Showing a stand-in.', { bike: entry.name }), { kind: 'error', title: t('Something broke'), detail: String(e?.stack || e).split('\n').slice(0, 5).join('\n'), timeout: 12000 });
     try { m = buildPlaceholder({ id, name: `${entry.name} (placeholder)`, specs: s }); } catch (e2) { console.error(e2); }
   }
   const buildMs = performance.now() - t0;
@@ -694,6 +885,10 @@ async function installBike(token, id, { colorIndex, keepCamera = false } = {}, s
   engine.setBike(s);
   engine.setEngineParams(m.engineParams);
   renderBikeHeader();
+  renderColors();
+  renderLayers();
+  strip._bucket = '';
+  if (strip.active) strip.apply();
   // keep part isolation only if the ids exist on this bike
   state.isoParts = new Set([...state.isoParts].filter((pid) => m.partById.has(pid)));
   refreshStyles();
@@ -706,8 +901,8 @@ async function installBike(token, id, { colorIndex, keepCamera = false } = {}, s
 
   if (prevMode === 'explode') { state.mode = 'garage'; await setMode('explode', { instant: true }); }
   else if (prevMode === 'ride') { state.mode = 'garage'; app.dataset.mode = 'garage'; await setMode('ride'); }
-  else { state.mode = 'garage'; app.dataset.mode = 'garage'; for (const b of document.querySelectorAll('#modes button[data-mode]')) b.classList.toggle('on', b.dataset.mode === 'garage'); }
-  if (!keepCamera && state.mode !== 'ride') setView(state.view, { instant: !appReady });
+  else { state.mode = 'garage'; app.dataset.mode = 'garage'; markMode('garage'); }
+  if (!keepCamera && state.mode === 'garage') setView(state.view, { instant: !appReady || calm.matches });
   if (!SHOT) console.info(`[app] ${id}: ${m.parts.length} parts built in ${buildMs.toFixed(0)} ms`);
   updateReport();
   syncUrl();
@@ -746,6 +941,7 @@ const cfgApp = {
 };
 function refreshAfterConfig() {
   if (!model) return;
+  viewer.finishAddedParts();
   // explode: cache centres of the new parts (keep the current amount), re-apply per-group explode toggles
   const v = explode.value, t = explode.target;
   explode.setModel(model);
@@ -758,7 +954,7 @@ function refreshAfterConfig() {
   if (open.size && tree.expanded) { for (const g of open) tree.expanded.add(g); tree.render?.(); }
   tree.setExplodeGroups(explode.enabledGroups);
   if (state.selected && !model.partById.has(state.selected)) select(null);
-  else if (state.selected) select(state.selected); // outline + inspector on the (possibly regenerated) meshes
+  else if (state.selected) refreshSelection();
   refreshStyles();
   // ride: exhaust puffs / trackside sound distance come from the configured silencer's outlet
   const g = model.geometry;
@@ -772,8 +968,7 @@ function refreshAfterConfig() {
   updateCfgButton();
   if (appReady) { updateReport(); syncUrl(); }
 }
-const cfgBtn = h('button.cfg-mode', { title: 'Configurator: paint, wheels, tyres, exhaust, intake, accessories (C)' }, 'Configure', h('i.dot'));
-$('#modes').append(cfgBtn);
+const cfgBtn = $('#modes .cfg-mode');
 cfgBtn.addEventListener('click', async () => {
   if (!cfg) return;
   if (state.mode === 'ride') { await setMode('garage'); cfg.open(); return; }
@@ -787,18 +982,22 @@ async function startConfigurator(panelModule) {
   try {
     cfg = await initConfigurator(cfgApp, {
       mount: app, button: false, dock: 'left', url: !SHOT, persist: !SHOT, panelModule,
-      onToggle: () => { updateCfgButton(); updateInsets(); syncUrl(); },
+      onToggle: (open) => {
+        if (open && compact.matches) { setCollapsed('left', true); setCollapsed('right', true); }
+        else if (open) makeRoom('cfg');
+        updateCfgButton(); updateInsets(); syncUrl();
+      },
     });
     cfg.on('change', () => { updateCfgButton(); if (appReady) syncUrl(); });
     updateCfgButton();
     updateInsets();
   } catch (e) {
     console.error('[app] configurator failed to start', e);
-    cfgBtn.disabled = true; cfgBtn.title = `Configurator unavailable: ${e.message}`;
+    cfgBtn.disabled = true; cfgBtn.title = `${t('Configurator unavailable')}: ${e.message}`;
   }
 }
 
-// compact portrait quick engine strip (Start / Stop + hold Rev)
+// the engine dial (Start, hold to rev, live rev counter, stop)
 garageTouch = new GarageTouch({ engine, app, state, shot: SHOT, onLayout: () => updateInsets() });
 
 // ───────────────────────────── report / URL ─────────────────────────────
@@ -837,33 +1036,46 @@ function updateReport() {
   };
 }
 
+/** Everything a link needs to bring back what is on screen. */
+function currentQuery() {
+  const q = new URLSearchParams();
+  q.set('bike', state.bikeId);
+  if (Q.has('quality')) q.set('quality', Q.get('quality'));
+  if (Q.get('preload') === '0') q.set('preload', '0');
+  if (Q.has('lang')) q.set('lang', lang);
+  // The lazy ride module reads these at entry, after the garage may have
+  // rewritten the URL for a view change, paint selection or inspection.
+  for (const key of ['game', 'cam', 'assist', 'menu', 'tod', 'internals']) {
+    if (Q.has(key)) q.set(key, Q.get(key));
+  }
+  if (state.mode !== 'garage') q.set('mode', state.mode);
+  if (state.view && state.view !== 'iso') q.set('view', state.view);
+  if (state.mode === 'explode') q.set('explode', String(+state.explodeAmount.toFixed(2)));
+  if (state.mode === 'explode' && strip.stop) q.set('layer', String(strip.stop));
+  if (state.isoGroups.size) q.set('groups', [...state.isoGroups].join(','));
+  if (state.selected) q.set('part', state.selected);
+  if (state.xray) q.set('xray', '1');
+  if (state.colorIndex) q.set('color', String(state.colorIndex));
+  if (openTab === 'specs' && !isShut('right')) q.set('tab', 'specs');
+  // the configurator's build (?cfg=… — written by the configurator too; this rebuild must keep it)
+  if (cfg?.config && cfg.config.bike === state.bikeId && !isStock(cfg.config)) q.set('cfg', cfg.encode());
+  if (cfg?.panel?.isOpen) q.set('config', '1');
+  return q;
+}
 let urlTimer = 0;
 function syncUrl() {
   if (SHOT || !appReady) return;
   clearTimeout(urlTimer);
-  urlTimer = setTimeout(() => {
-    const q = new URLSearchParams();
-    q.set('bike', state.bikeId);
-    if (Q.has('quality')) q.set('quality', Q.get('quality'));
-    if (Q.get('preload') === '0') q.set('preload', '0');
-    // The lazy ride module reads these at entry, after the garage may have
-    // rewritten the URL for a view change, paint selection or inspection.
-    for (const key of ['game', 'cam', 'assist', 'menu', 'tod', 'internals']) {
-      if (Q.has(key)) q.set(key, Q.get(key));
-    }
-    if (state.mode !== 'garage') q.set('mode', state.mode);
-    if (state.view && state.view !== 'iso') q.set('view', state.view);
-    if (state.mode === 'explode') q.set('explode', String(+state.explodeAmount.toFixed(2)));
-    if (state.isoGroups.size) q.set('groups', [...state.isoGroups].join(','));
-    if (state.selected) q.set('part', state.selected);
-    if (state.xray) q.set('xray', '1');
-    if (state.colorIndex) q.set('color', String(state.colorIndex));
-    if ($('#specs').classList.contains('on')) q.set('tab', 'specs');
-    // the configurator's build (?cfg=… — written by the configurator too; this rebuild must keep it)
-    if (cfg?.config && cfg.config.bike === state.bikeId && !isStock(cfg.config)) q.set('cfg', cfg.encode());
-    if (cfg?.panel?.isOpen) q.set('config', '1');
-    history.replaceState(null, '', `${location.pathname}?${q.toString()}`);
-  }, 250);
+  urlTimer = setTimeout(() => history.replaceState(null, '', `${location.pathname}?${currentQuery()}`), 250);
+}
+async function share() {
+  if (!model) return;
+  const q = currentQuery();
+  for (const key of ['preload', 'lang', 'config', 'quality']) q.delete(key);
+  const eye = state.mode === 'ride' ? null : eyeParam(viewer, model);
+  if (eye) q.set('eye', eye);
+  const name = specs?.name || model.name;
+  await shareLink({ url: `${location.origin}${location.pathname}?${q}`, title: `${name} · Thumper Garage`, text: t('Look at this {bike}. You can start it and take it apart.', { bike: name }), toasts });
 }
 
 // ───────────────────────────── frame loop ─────────────────────────────
@@ -877,38 +1089,46 @@ viewer.onFrame((dt) => {
   if (rideActive && ride) {
     try { ride.update(dt); } catch (e) {
       console.error('[app] ride.update failed', e);
-      rideMessage('Ride mode crashed', 'The ride simulator threw an error.', String(e?.stack || e));
+      rideMessage(t('The ride stopped'), t('You can keep using the garage.'), String(e?.stack || e));
       rideActive = false;
     }
     return;
   }
   partPicker.update();
   if (explode.update(dt)) viewer.requestShadowUpdate();
+  const peel = strip.update(dt);
+  if (peel === 'style') refreshStyles(); else if (peel) viewer.requestShadowUpdate();
   const st = engine.update(dt);
   try { model.pose(st); } catch (e) {
-    if (!poseErrorShown) { poseErrorShown = true; console.error('[app] model.pose() threw (bike onPose bug?)', e); toasts.show(String(e?.message || e), { kind: 'error', title: 'Bike animation error', timeout: 8000 }); }
+    if (!poseErrorShown) { poseErrorShown = true; console.error('[app] model.pose() threw (bike onPose bug?)', e); toasts.show(String(e?.message || e), { kind: 'error', title: t('Bike animation error'), timeout: 8000 }); }
   }
   // keep rendering while anything in the engine moves (sim rpm decays asymptotically → thresholds)
   if (Math.abs(st.rpm) > 1 || st.kick > 0.001 || Math.abs(st.crankAngle - lastCrank) > 1e-4 ||
       st.throttle > 0.001 || st.speed > 0.01 || st.shiftPedal !== lastShiftPedal) {
-    viewer.requestShadowUpdate();
+    viewer.requestShadowUpdate({ floor: false });
     lastCrank = st.crankAngle;
     lastShiftPedal = st.shiftPedal;
   }
   // callouts
   const items = [];
   const exMode = state.mode === 'explode';
-  if (exMode && state.labels && explode.value > 0.12) {
+  const narrow = viewer.size.w < 700;
+  // a phone has no room for names around the whole bike: they appear from the first layer on
+  const covered = compact.matches && (!isShut('left') || !isShut('right')); // an open sheet leaves no room for names
+  if (covered) { /* the sheet says it all */ }
+  else if (exMode && state.labels && strip.stop && !state.isoGroups.size && !state.isoParts.size) {
+    if (!state.selected && Math.abs(strip.value - strip.target) < 0.05) for (const p of layerLabels(narrow ? 6 : 12)) items.push(p);
+  } else if (exMode && state.labels && explode.value > 0.12 && !(narrow && !focusIds()) && !(narrow && state.selected)) {
     const vis = (p) => { const s = styler.styleOf(p.id); return s !== 'hidden' && s !== 'ghost'; };
     const { w, h: hh } = viewer.size;
     for (const a of explode.groupAnchors(vis)) {
       _tmp.copy(a.anchor).project(viewer.camera);
       const sx = (_tmp.x * 0.5 + 0.5) * w, sy = (-_tmp.y * 0.5 + 0.5) * hh;
       if (_tmp.z > 1 || sx < viewer._insets.left || sx > w - viewer._insets.right || sy < viewer._insets.top || sy > hh - viewer._insets.bottom) continue;
-      items.push({ key: `g:${a.group}`, title: GROUP_META[a.group]?.short || a.group, sub: `${a.count}`, color: groupColor(a.group), anchor: a.anchor });
+      items.push({ key: `g:${a.group}`, title: t(GROUP_META[a.group]?.short || a.group), sub: `${a.count}`, color: groupColor(a.group), anchor: a.anchor });
     }
   }
-  if (state.selected && state.labels) {
+  if (state.selected && state.labels && !narrow && !covered) {
     const p = model.partById.get(state.selected);
     const anchor = explode.partCenter(p.id, _tmp).clone();
     // no callout for a selected part that is off screen (e.g. the handlebar in the engine close-up):
@@ -918,20 +1138,47 @@ viewer.onFrame((dt) => {
   }
   if (items.length) labels.update(viewer.camera, viewer.size, items, viewer._insets, (key) => {
     if (key.startsWith('g:')) isolateGroup(key.slice(2), false);
-    else if (key.startsWith('p:')) flyToPart(key.slice(2));
+    else if (key.startsWith('p:')) { const id = key.slice(2); if (state.selected !== id) select(id); else flyToPart(id); }
   }, screenRectOf(labelBox()));
   else labels.clear();
   if (state.hovered && state.hovered === state.selected && state.labels) labels.hideTip();
   else if (state.hovered && partPicker.pointer.inside && partPicker.lastHit) {
     const p = model.partById.get(state.hovered);
-    if (p) labels.showTip(partPicker.pointer.x, partPicker.pointer.y, p.name, GROUP_META[p.group]?.short || p.group, groupColor(p.group));
+    if (p) labels.showTip(partPicker.pointer.x, partPicker.pointer.y, p.name, t(GROUP_META[p.group]?.short || p.group), groupColor(p.group));
   }
 });
+
+/** The biggest parts of the current layer, one callout per kind (left and right halves share a name). */
+let _llKey = '', _llIds = [];
+const plainName = (p) => (tree.names && (lang === 'sl' || viewer.size.w < 700) && tree.names(p, lang)) || p.name;
+function layerLabels(max) {
+  const key = `${state.bikeId}|${strip.stop}|${max}|${model.parts.length}|${lang}|${!!tree.names}`;
+  if (key !== _llKey) {
+    _llKey = key;
+    const seen = new Set();
+    _llIds = model.parts.filter((p) => strip.layerOf(p) === strip.stop && !p.configHidden && p.group !== 'hardware' &&
+      !/cable|hose|line\b|harness|loom|script|decal|sticker|nipple|hardware|fixing|bolt|sensor|pickup|speed|\babs\b/i.test(`${p.name} ${tree.names?.(p, 'en') || ''}`))
+      .sort((a, b) => explode.partSize(b.id) - explode.partSize(a.id))
+      .filter((p) => { const k = plainName(p).toLowerCase().replace(/\b(left|right|front|rear|upper|lower|intake|inlet|exhaust|l|r|\d+)\b|[^\p{L}]/gu, ''); return seen.has(k) ? false : seen.add(k); })
+      .slice(0, max).map((p) => p.id);
+  }
+  const { w, h: hh } = viewer.size, out = [];
+  for (const id of _llIds) {
+    const p = model.partById.get(id);
+    if (!p) continue;
+    const anchor = explode.partCenter(id, new THREE.Vector3());
+    _tmp.copy(anchor).project(viewer.camera);
+    const sx = (_tmp.x * 0.5 + 0.5) * w, sy = (-_tmp.y * 0.5 + 0.5) * hh;
+    if (_tmp.z > 1 || sx < 0 || sx > w || sy < viewer._insets.top || sy > hh - viewer._insets.bottom) continue;
+    out.push({ key: `p:${id}`, title: plainName(p), sub: '', color: groupColor(p.group), anchor });
+  }
+  return out;
+}
 
 // model footprint used to keep callout columns clear of the bike (recomputed when the explode changes)
 let _lbBox = null, _lbKey = '';
 function labelBox() {
-  const key = `${explode.value.toFixed(3)}|${state.isoGroups.size}|${state.isoParts.size}|${state.hideOthers}`;
+  const key = `${explode.value.toFixed(3)}|${strip.value.toFixed(2)}|${state.isoGroups.size}|${state.isoParts.size}|${state.hideOthers}`;
   if (key !== _lbKey || !_lbBox) { _lbKey = key; _lbBox = viewer.focusBox() || viewer.bikeBox(); }
   return _lbBox;
 }
@@ -948,6 +1195,11 @@ function screenRectOf(box) {
 }
 
 // ───────────────────────────── keyboard ─────────────────────────────
+let pointerUser = false;
+window.addEventListener('pointerdown', () => { pointerUser = true; tabbed = false; }, true);
+// (:focus-visible cannot tell them apart: any key press after a mouse click turns it on)
+let tabbed = false;
+window.addEventListener('keydown', (e) => { if (e.key === 'Tab') tabbed = !pointerUser || e.shiftKey || help.isOpen; }, true);
 const VIEW_CYCLE = ['iso', 'side', 'front', 'left', 'rear', 'top', 'engine', 'cockpit'];
 window.addEventListener('keydown', (e) => {
   if (drawingDialog?.open || (e.target.closest?.('#specs') && ['Enter', ' ', 'Tab'].includes(e.key))) return;
@@ -955,14 +1207,19 @@ window.addEventListener('keydown', (e) => {
   if ((tag === 'input' && e.target.type !== 'range') || tag === 'textarea') return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const k = e.key;
+  // Space and Enter belong to a button reached with Tab; after a mouse click Space is the throttle
+  if ((k === ' ' || k === 'Enter') && tabbed && e.target.closest?.('button, a, summary, select')) return;
+  if (picker.isOpen && k !== 'Escape' && k.toLowerCase() !== 'b' && bikeIndexForEvent(e, BIKES.length) < 0) return;
   const bikeIndex = bikeIndexForEvent(e, BIKES.length);
   // ride mode owns the keyboard except: G / Esc (back to garage), M (mute), B (bike picker), number keys (switch bike)
   if (state.mode === 'ride' && rideActive && !['g', 'm', 'b', 'G', 'M', 'B', 'Escape'].includes(k) && bikeIndex < 0) return;
   if (k === '?' || (k === '/' && e.shiftKey)) { help.toggle(); e.preventDefault(); return; }
-  if (k === 'Escape') {
+  if (k === 'Escape') { // one press, one layer: the topmost open thing closes (the shop panel has no Escape of its own)
     if (help.isOpen) return help.close();
     if (picker.isOpen) return picker.close();
+    if (app.classList.contains('menu-open') || app.classList.contains('views-open')) { setMenu(false); setViews(false); return; }
     if (state.mode === 'ride') { setMode('garage'); return; }
+    if (cfg?.panel?.isOpen) return cfg.close();
     if (state.selected) select(null); else clearIsolation();
     return;
   }
@@ -999,7 +1256,7 @@ window.addEventListener('keydown', (e) => {
     case 'a': { // A/B exhaust compare
       if (!hub) break;
       const id = hub.toggleAB(), ab = hub.abState(), o = hub.describeExhaust(id);
-      toasts.show(`${ab.active}: ${o?.name || id}${o?.virtual ? ' — virtual (sound-sim archetype)' : ''}`, { timeout: 1800 });
+      toasts.show(`${ab.active}: ${o?.name || id}${o?.virtual ? ` (${t('virtual')})` : ''}`, { timeout: 1800 });
       break;
     }
     case 'm': setMuted(!state.muted); break;
@@ -1007,12 +1264,14 @@ window.addEventListener('keydown', (e) => {
     case '.': engine.cycleSlowmo(-1); break;
     case '[': case ']': {
       if (state.mode !== 'explode') setMode('explode');
-      state.explodeAmount = Math.min(1, Math.max(0, state.explodeAmount + (k === ']' ? 0.1 : -0.1)));
-      explode.set(state.explodeAmount); exSlider.value = state.explodeAmount; syncUrl();
+      setSpread(state.explodeAmount + (k === ']' ? 0.1 : -0.1)); exSlider.value = state.explodeAmount;
       break;
     }
-    case '/': tree.focusSearch(); if (app.classList.contains('left-collapsed')) setCollapsed('left', false); e.preventDefault(); break;
+    case '/': if (isShut('left')) setCollapsed('left', false); tree.focusSearch(); e.preventDefault(); break;
     case 'tab': {
+      // with a mouse in play Tab opens and closes the panels; a keyboard visitor (or Shift+Tab) walks the controls
+      if (e.shiftKey) pointerUser = false;
+      if (!pointerUser || help.isOpen) return;
       e.preventDefault();
       const both = app.classList.contains('left-collapsed') && app.classList.contains('right-collapsed');
       setCollapsed('left', !both); setCollapsed('right', !both);
@@ -1058,13 +1317,14 @@ function observeImport(promise) {
 async function boot() {
   viewer.start();
   updateInsets();
+  loading.show(t('Opening the garage…'));
   warmTrail();
   const bootModules = Promise.all([
     loadOptional('./data/specs.js'), loadOptional('./sim/engine-sim.js'), loadOptional('./audio/engine-sound.js'),
     loadOptional('./audio/physical/index.js'), loadOptional('./audio/exhausts.js'),
   ]);
   const urlCfg = Q.has('cfg') ? decodeConfig(Q.get('cfg')) : null;
-  const id = bikeById(P.bike) ? P.bike : urlCfg && bikeById(urlCfg.bike) ? urlCfg.bike : BIKES[0].id;
+  const id = bikeById(P.bike) ? P.bike : urlCfg && bikeById(urlCfg.bike) ? urlCfg.bike : P.bike ? BIKES[0].id : FLAGSHIP;
   const connection = navigator.connection;
   const startupImports = !SHOT && !connection?.saveData && !/2g/.test(connection?.effectiveType || '') ? {} : null;
   if (startupImports) startupImports.bikeModule = observeImport(bikeById(id).load());
@@ -1076,7 +1336,7 @@ async function boot() {
   hub = new SoundHub({
     Physical, Legacy, exhausts: exMod, prefer: P.sound,
     onEngineChange: (kind, reason) => {
-      if (kind === 'legacy' && hub.prefer === 'physical' && reason) toasts.show(`Using the classic engine sound: ${reason}.`, { kind: 'warn', title: 'Physical sound unavailable', timeout: 5000 });
+      if (kind === 'legacy' && hub.prefer === 'physical' && reason) toasts.show(t('Using the classic engine sound: {reason}.', { reason: reasonText(reason) }), { kind: 'warn', title: t('Physical sound unavailable'), timeout: 5000 });
       updateReport();
     },
   });
@@ -1084,11 +1344,12 @@ async function boot() {
 
   // a ?cfg= build link names its bike + colour scheme (used when the URL has no bike / color of its own);
   // without one, the bike's last build (localStorage) gives the colour scheme, so the bike is built once
-  if (Q.has('cfg') && !urlCfg) toasts.show('The build code in this link is not valid — showing the stock bike.', { kind: 'warn' });
+  if (Q.has('cfg') && !urlCfg) toasts.show(t('The build in this link is not valid. Showing the stock bike.'), { kind: 'warn' });
   const lastCfg = !SHOT && !urlCfg ? loadLast(id) : null;
   const startColor = P.color != null ? P.color : urlCfg?.bike === id ? urlCfg.paint : lastCfg?.paint || 0;
-  if (P.bike && !bikeById(P.bike)) toasts.show(`Unknown bike "${P.bike}" — loading ${BIKES[0].name}.`, { kind: 'warn' });
+  if (P.bike && !bikeById(P.bike)) toasts.show(t('No bike called "{id}". Showing the {bike}.', { id: P.bike, bike: BIKES[0].name }), { kind: 'warn' });
   if (P.view && VIEW_NAMES.includes(P.view)) state.view = P.view;
+  if (P.layer) { strip.set(P.layer, { instant: true }); layerSlider.value = strip.target; }
   if (P.explode != null) state.explodeAmount = Math.min(1, Math.max(0, P.explode));
   state.xray = P.xray;
   $('#btn-xray').classList.toggle('on', state.xray);
@@ -1113,19 +1374,22 @@ async function boot() {
   await startConfigurator(startupImports?.panelModule);
 
   // apply URL state
-  const mode = P.mode || (P.explode != null && P.explode > 0 ? 'explode' : 'garage');
+  const mode = P.mode || ((P.explode != null && P.explode > 0) || P.layer ? 'explode' : 'garage');
   if (mode === 'explode') await setMode('explode', { instant: true });
+  else if (strip.active) putTogether(); // a layer in the link means nothing outside take apart
   if (P.rpm != null) engine.forcedRpm = Math.max(0, P.rpm);
   if (P.part) {
     if (model.partById.has(P.part)) select(P.part);
-    else toasts.show(`No part "${P.part}" on this bike.`, { kind: 'warn' });
+    else toasts.show(t('This bike has no part "{id}".', { id: P.part }), { kind: 'warn' });
   }
   refreshStyles();
   model.root.updateMatrixWorld(true);
   if (mode !== 'ride') {
     if (P.part && model.partById.has(P.part) && !P.view) flyToPart(P.part, { instant: true });
     else if (state.isoGroups.size && !P.view) viewer.fitBox(partsBox(focusIds()), { dir: new THREE.Vector3(0.95, 0.52, 1.05), padding: 1.12, instant: true });
+    else if (mode === 'explode' && !P.view) fitLayers(true);
     else setView(state.view, { instant: true });
+    if (P.eye) applyEye(viewer, model, P.eye);
   }
   if (mode === 'ride') {
     await setMode('ride');
@@ -1150,20 +1414,41 @@ async function boot() {
   }
   for (const r of document.querySelectorAll('input[type=range]')) paintRange(r);
   appReady = true;
+  app.classList.remove('booting');
   updateReport();
   window.__ready = true;
   syncUrl();
 }
 
+// everything written by code (not by data-t) follows a language change too
+function relabel() {
+  $('#btn-lang').title = lang === 'sl' ? 'English' : 'Slovenščina';
+  $('#btn-lang').setAttribute('aria-label', $('#btn-lang').title);
+  $('#btn-lang').querySelector('span').textContent = lang === 'sl' ? 'English' : 'Slovenščina';
+  for (const [sel, name, key] of [['garage', 'Garage', 'G'], ['explode', 'Take apart', 'E'], ['ride', 'Ride', 'R']]) $(`#modes [data-mode=${sel}]`).title = `${t(name)} (${key})`;
+  $('#modes .cfg-mode').title = `${t('Configure')} (C)`;
+}
+relabel();
+onLang(() => {
+  relabel(); renderViews(); setMuted(state.muted);
+  if (!model) return;
+  renderBikeHeader(); renderColors(); renderLayers();
+  tree.relabel(); specSheet.render(specs, bikeById(state.bikeId)?.name);
+  engine.relabel();
+  if (state.selected) inspector.show(model.partById.get(state.selected), describePart(model.partById.get(state.selected))); else inspector.clear();
+  help.render(); if (picker.isOpen) picker.open(BIKES, specsFor, state.bikeId);
+  labels.clear(); updateInsets();
+});
+
 window.__app = {
-  viewer, explode, styler, engine, state, get model() { return model; }, get specs() { return specs; }, get config() { return cfg; },
+  viewer, explode, strip, setLayer, query: currentQuery, styler, engine, state, get model() { return model; }, get specs() { return specs; }, get config() { return cfg; },
   get sound() { return sound; }, get soundUnlocked() { return soundUnlocked; }, get ride() { return ride; }, get rideActive() { return rideActive; },
   select, setMode, setView, switchBike, setXray, isolateGroup, isolateParts, clearIsolation, flyToPart, updateReport,
 };
 
 boot().catch((e) => {
   console.error('[app] boot failed', e);
-  toasts.show(String(e?.message || e), { kind: 'error', title: 'Startup failed', timeout: 0 });
+  toasts.show(String(e?.message || e), { kind: 'error', title: t('The garage did not open'), timeout: 0 });
   window.__report = { error: String(e?.message || e) };
   window.__ready = true;
 });

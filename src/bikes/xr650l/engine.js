@@ -9,7 +9,7 @@ import {
   plateGeometry, latheGeometry, GeoBuilder, bolt, filletPolygon,
 } from '../../core/primitives.js';
 import { M, powder } from '../../core/materials.js';
-import { V, G, at, take, merged, mesh, wrap, DEG } from './util.js';
+import { V, G, at, take, merged, mesh, wrap, DEG, blockLetters } from './util.js';
 
 export function buildEngine(K) {
   const { model, part } = K;
@@ -30,7 +30,7 @@ export function buildEngine(K) {
 
   // ═══ CRANKCASES & COVERS ═══════════════════════════════════════════════════
   // long, low RD03E cases: balancer in front of the crank, clutch above-behind it, gearbox & shift drum at the rear
-  const caseOutline = [[0.168, 0.03], [0.12, 0.084], [-0.05, 0.122], [-0.105, 0.11], [-0.16, 0.08], [-0.188, 0.02], [-0.185, -0.05], [-0.158, -0.097], [-0.1, -0.12], [0.05, -0.13], [0.128, -0.131], [0.172, -0.078]];
+  const caseOutline = [[0.158, 0.03], [0.12, 0.084], [-0.05, 0.122], [-0.105, 0.11], [-0.16, 0.08], [-0.188, 0.02], [-0.185, -0.05], [-0.158, -0.097], [-0.1, -0.12], [0.05, -0.13], [0.116, -0.131], [0.158, -0.078]];
   const caseR = crankcaseHalf({ outline: caseOutline, depth: 0.068, side: 'right', rimRadius: 0.012, material: caseMat, boltCount: 12, smoothOutline: 0.025 });
   part('crankcase_right', 'Crankcase — right half', 'engine', merged(caseR), { parent: engine, ex: ez(0.2, [0, -0.04, 0]), d: 0.25, mat: 'Pressure-die-cast aluminium alloy', kg: 6.8, desc: 'Right half of the vertically split crankcases: carries the right main bearing, gearbox bearings, oil-pump and clutch side. Dry-sump: the oil is pumped out to the frame tank.', spec: 'Vertically split, 12 × M6 flange bolts' });
   const caseL = crankcaseHalf({ outline: caseOutline, depth: 0.072, side: 'left', rimRadius: 0.012, material: caseMat, boltCount: 12, smoothOutline: 0.025, bosses: [{ x: -0.135, y: -0.04, r: 0.03, h: 0.004 }] });
@@ -38,34 +38,38 @@ export function buildEngine(K) {
 
   // clutch cover (right) — a fairly flat cover carrying the big round clutch dome (rear) and the oil-filter
   // cap (front), as on the RD03E: the dome is the most recognisable casting on the bike's right side
-  const ccOutline = roundedHull([[-0.098, 0.048, 0.092], [-0.01, 0.0, 0.07], [0.075, -0.035, 0.052], [-0.05, -0.068, 0.05]], null, 14);
-  const ccDepth = 0.046;
+  const ccOutline = roundedHull([[-0.095, 0.047, 0.085], [0.0, 0.0, 0.066], [0.07, 0.008, 0.05], [0.052, -0.066, 0.042], [-0.075, -0.066, 0.046]], null, 14);
+  const ccDepth = 0.046, ofX = 0.072, ofY = 0.014;
   const cc = caseCover({ outline: ccOutline, depth: ccDepth, dome: 0.014, side: 'right', material: caseMat, boltCount: 12 });
   cc.position.z = 0.068;
   const ccg = G('clutchCover', cc);
-  const domeC = [-0.088, 0.036], domeR = 0.079, domeZ = 0.068 + ccDepth - 0.002;
-  const dome = lathe([[0, 0], [domeR + 0.004, 0], [domeR + 0.004, 0.004], [domeR, 0.008], [domeR - 0.004, 0.022], [domeR - 0.012, 0.031], [domeR - 0.03, 0.036], [0, 0.038]], { axis: 'z', material: caseMat, segments: 64 });
+  // drawn as far forward as the clutch inside allows; the 2024 photo reads about 2 cm further (estimate)
+  const domeC = [-0.078, 0.034], domeR = 0.079, domeZ = 0.068 + ccDepth - 0.002;
+  // flat disc with an 8 mm rounded, polished rim, tight on the case (1993 and 2024 photos)
+  const rim = Array.from({ length: 7 }, (_, i) => { const a = (i / 6) * Math.PI / 2; return [domeR - 0.008 + 0.008 * Math.cos(a), 0.03 + 0.008 * Math.sin(a)]; });
+  const dome = lathe([[0, 0], [domeR, 0], ...rim, [domeR - 0.0095, 0.0374], [0, 0.0374]], { axis: 'z', material: M.aluminum, segments: 64 });
   dome.position.set(domeC[0], domeC[1], domeZ);
   ccg.add(dome);
-  // machined (polished) face of the dome
-  const face = lathe([[0, 0.0386], [0.049, 0.0368], [domeR - 0.02, 0.0346], [domeR - 0.02, 0.0325]], { axis: 'z', material: M.aluminum, segments: 64 });
+  const face = lathe([[domeR - 0.0095, 0.0372], [domeR - 0.0095, 0.0376], [0, 0.0378]], { axis: 'z', material: caseMat, segments: 64 });
   face.position.set(domeC[0], domeC[1], domeZ);
   ccg.add(face);
-  // dome screws (6) on the shoulder
-  const dsg = new GeoBuilder();
-  const dsh = latheGeometry([[0, 0], [0.0045, 0], [0.0045, 0.002], [0.003, 0.0038], [0, 0.0042]], { segments: 12, axis: 'z' });
-  for (let i = 0; i < 6; i++) {
-    const a = 0.5 + i * Math.PI / 3;
-    dsg.add(dsh, new THREE.Matrix4().makeTranslation(domeC[0] + Math.cos(a) * (domeR - 0.004), domeC[1] + Math.sin(a) * (domeR - 0.004), domeZ + 0.009));
-  }
-  ccg.add(mesh(dsg.build(), M.zincBolt, 'domeScrews'));
+  // raised HONDA on the face, as on every Honda photo of this cover
+  const lettering = blockLetters('HONDA', 0.0145, powder('#5f6265', { roughness: 0.5 }), { depth: 0.0026 });
+  lettering.position.set(domeC[0], domeC[1] + 0.004, domeZ + 0.0378);
+  ccg.add(lettering);
+  // cast ribs low on the cover, a raised web round the filter cap and two round plugs behind the dome (1993 photo, estimate)
+  const topZ = 0.068 + ccDepth, cast = new GeoBuilder();
+  for (let i = 0; i < 6; i++) cast.add(new THREE.BoxGeometry(0.082 - i * 0.004, 0.0028, 0.005), new THREE.Matrix4().makeTranslation(0.012 - i * 0.002, -0.052 - i * 0.0075, topZ + 0.0005));
+  const web = Array.from({ length: 15 }, (_, i) => { const a = 0.95 - (i / 14) * 2.15; return [ofX + 0.042 * Math.cos(a), ofY + 0.042 * Math.sin(a)]; });
+  for (let i = 1; i < web.length; i++) { const [x0, y0] = web[i - 1], [x1, y1] = web[i]; cast.add(new THREE.BoxGeometry(Math.hypot(x1 - x0, y1 - y0) + 0.001, 0.004, 0.006), new THREE.Matrix4().makeRotationZ(Math.atan2(y1 - y0, x1 - x0)).setPosition((x0 + x1) / 2, (y0 + y1) / 2, topZ - 0.001)); }
+  for (const [x, y, r] of [[-0.128, -0.038, 0.011], [-0.108, -0.066, 0.014]]) cast.add(latheGeometry([[0, 0], [r, 0], [r, 0.004], [r - 0.002, 0.006], [r - 0.004, 0.0045], [0, 0.0045]], { segments: 24, axis: 'z' }), new THREE.Matrix4().makeTranslation(x, y, topZ - 0.002));
+  ccg.add(mesh(cast.build(), caseMat, 'castRibs'));
   // clutch-lifter boss at the rear-top of the cover
   const lift = lathe([[0, 0], [0.016, 0], [0.016, 0.008], [0.012, 0.012], [0, 0.012]], { axis: 'z', material: caseMat, segments: 24 });
   lift.position.set(-0.16, 0.098, 0.068 + 0.02);
   ccg.add(lift);
-  part('clutch_cover', 'Clutch / right crankcase cover', 'engine', merged(ccg), { parent: engine, ex: ez(0.6, [0, -0.04, 0]), d: 0.2, mat: 'Die-cast aluminium', kg: 2.3, desc: 'Right side cover enclosing the clutch, primary drive and oil filter chamber: big round clutch dome with a machined face, the clutch lifter arm in its rear boss.', spec: 'Gasketed, 12 bolts + 6 dome screws' });
+  part('clutch_cover', 'Clutch / right crankcase cover', 'engine', merged(ccg), { parent: engine, ex: ez(0.6, [0, -0.04, 0]), d: 0.2, mat: 'Die-cast aluminium', kg: 2.3, desc: 'Right side cover enclosing the clutch, primary drive and oil filter chamber: big round clutch dome with a machined face, the clutch lifter arm in its rear boss.', spec: 'Gasketed, 12 bolts' });
 
-  const ofX = 0.07, ofY = -0.03;
   const ofc = caseCover({ outline: circlePoints(0.036, 40, ofX, ofY), depth: 0.014, dome: 0.006, side: 'right', material: caseMat, bolts: [[ofX + 0.028, ofY], [ofX - 0.014, ofY + 0.024], [ofX - 0.014, ofY - 0.024]] });
   ofc.position.z = 0.068 + ccDepth - 0.006;
   part('oil_filter_cover', 'Oil filter cover', 'cooling', merged(ofc), { parent: engine, ex: ez(0.74, [0.04, -0.06, 0]), d: 0.25, mat: 'Die-cast aluminium', kg: 0.15, desc: 'Three-bolt cover over the paper oil-filter element in the right crankcase cover.', spec: '3 × M6' });
@@ -135,7 +139,7 @@ export function buildEngine(K) {
   const crank = model.rig.crank = model.node('crank', engine);
   const crankInner = model.node('crankInner', crank);
   crankInner.rotation.z = -tilt; // crank pin (+Y of the primitive) on the cylinder axis at TDC
-  const cs = crankshaft({ stroke, flywheelDia: 0.125, flywheelWidth: 0.022, pinDia: 0.038, mainDia: 0.04, gap: 0.026, leftLength: 0.13, rightLength: 0.11, camTeeth: 16, primaryTeeth: 33 });
+  const cs = crankshaft({ stroke, flywheelDia: 0.125, flywheelWidth: 0.022, pinDia: 0.038, mainDia: 0.04, gap: 0.026, leftLength: 0.13, rightLength: 0.066, camTeeth: 16, primaryTeeth: 33 });
   const pg0 = cs.getObjectByName('primaryGear'); if (pg0) cs.remove(pg0);
   const camSp = take(cs, ['camSprocket'], 'camDriveSprocket');
   camSp.children[0].position.z = 0.066;
@@ -411,7 +415,7 @@ export function buildEngine(K) {
   K.mainC = toW(mainC); K.ctrC = toW(ctrC);
   K.clutchLifter = toW(V(-0.16, 0.098, 0.1));
   K.headMount = toW(hp(0.09, 0.075, 0));
-  K.crankPoints = { rearMount: toW(V(-0.172, -0.035, 0)), caseFrontLow: toW(V(0.135, -0.108, 0)), caseRearLow: toW(V(-0.158, -0.097, 0)), caseRearTop: toW(V(-0.16, 0.072, 0)), caseFront: toW(V(0.168, 0.0, 0)) };
+  K.crankPoints = { rearMount: toW(V(-0.172, -0.035, 0)), caseFrontLow: toW(V(0.135, -0.108, 0)), caseRearLow: toW(V(-0.158, -0.097, 0)), caseRearTop: toW(V(-0.16, 0.072, 0)), caseFront: toW(V(0.158, 0.0, 0)) };
   return engine;
 }
 

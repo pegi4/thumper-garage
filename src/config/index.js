@@ -18,14 +18,17 @@
 // A sound with abState()/setAB()/toggleAB() (SoundHub) owns the A/B pair: the configurator, the engine panel and the
 // A / Y keys then share one pair. opts.persist: remember the current build per bike (localStorage, restored on load).
 // Returns a controller: { config, options, slots, notes, open(), close(), toggle(), setConfig(partial), reset(),
-//   setAB(slot,id), toggleAB(), encode(), shareUrl(), on(evt, cb), refresh(), dispose() }
+//   setAB(slot,id), toggleAB(), encode(), shareUrl(), undo(), redo(), random(seed), stats(), on(evt, cb), refresh(), dispose() }
 // Events: 'change' (cfg), 'applied' ({notes, hidden, runtime}), 'sound' ({ok, reason}), 'model' (model).
 // ─────────────────────────────────────────────────────────────────────────────
 import { buildOptions, resolveConfig, stockConfig, CONFIG_BIKES } from './options.js';
-import { normalizeConfig, encodeConfig, decodeConfig, shareUrl, isStock, loadLast, saveLast } from './state.js';
-import { resolveSlots, applyConfig, resetModel } from './slots.js';
+import { normalizeConfig, encodeConfig, decodeConfig, shareUrl, isStock, loadLast, saveLast, yieldTo } from './state.js';
+import { resolveSlots, applyConfig, recolourConfig, resetModel } from './slots.js';
+import { loadShop, needsShop, shop } from './shop.js';
+import { buildStats } from './stats.js';
 
 export { buildOptions, resolveConfig, stockConfig, CONFIG_BIKES } from './options.js';
+export { loadShop } from './shop.js';
 export { normalizeConfig, encodeConfig, decodeConfig, saveBuild, listBuilds, deleteBuild, shareUrl, isStock, loadLast, saveLast } from './state.js';
 export { resolveSlots, applyConfig, resetModel, registerRuntimePart, unregisterRuntimePart, configuredExhaustOutlet } from './slots.js';
 export { buildPartsList, schemeParts, partsListText } from './parts-list.js';
@@ -111,12 +114,22 @@ export function createConfigurator(app, opts = {}) {
   function applyVisual() {
     const m = app.model;
     if (!m || !ctl.config || m.id !== ctl.config.bike && bikeOf() !== ctl.config.bike) return;
-    if (ctl.model !== m) { ctl.model = m; ctl.slots = resolveSlots(m); emit('model', m); }
+    if (ctl.model !== m) {
+      ctl.model = m; ctl.slots = resolveSlots(m);
+      m.geometry.stock ??= { rearWheelRadius: m.geometry.rearWheelRadius, seatY: m.geometry.seat?.y ?? 0 }; // stock stance, for the summary
+      emit('model', m);
+    }
     const R = resolveConfig(ctl.config, specsOf());
+    if (needsShop(R) && !shop()) { // first custom build of this visit: the bike changes as soon as the shop has arrived
+      ctl.settled = loadShop().then(applyVisual, (e) => { console.error('[config] custom shop failed to load', e); ctl.notes = ['The custom shop could not be loaded. Check the connection and try again.']; emit('applied', { notes: ctl.notes, hidden: [], runtime: [] }); });
+      return;
+    }
+    if (ctl.slots && recolourConfig(m, R)) { app.viewer?.invalidate(); return; } // only colours moved: nothing was rebuilt, the picture still has to be drawn
     let res = { notes: [], hidden: [], runtime: [] };
     try { app.beforeConfigApply?.(); } catch (e) { console.warn(e); }
     try { res = applyConfig(m, ctl.slots, R); } catch (e) { console.error('[config] apply failed', e); res.notes.push(`apply failed: ${e.message}`); }
     ctl.notes = res.notes;
+    m.geometry.buildKg = buildStats(ctl.config, specsOf())?.kg.delta || 0; // Ride rides the built weight
     try { app.viewer?.requestShadowUpdate?.(); } catch {}
     try { app.onConfigPartsChanged?.(res); } catch (e) { console.warn(e); }
     emit('applied', res);
@@ -155,11 +168,37 @@ export function createConfigurator(app, opts = {}) {
     } catch {}
   }
 
-  ctl.setConfig = (partial = {}, { instantSound = false } = {}) => {
+  // ── undo / redo: whole configurations of this bike, newest last. Quick changes of the same thing (dragging a colour)
+  // collapse into one step. ──
+  const past = [], future = [];
+  let lastEdit = { what: null, at: 0 };
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const remember = (prev, what) => {
+    const now = Date.now();
+    if (!(what && what === lastEdit.what && now - lastEdit.at < 1200)) { past.push(prev); if (past.length > 60) past.shift(); }
+    lastEdit = { what, at: now }; future.length = 0;
+  };
+  ctl.canUndo = () => past.some((c) => c.bike === ctl.config?.bike);
+  ctl.canRedo = () => future.some((c) => c.bike === ctl.config?.bike);
+  const step = (from, to) => {
+    while (from.length && from.at(-1).bike !== ctl.config?.bike) from.pop();
+    const c = from.pop();
+    if (!c) return false;
+    to.push(ctl.config); lastEdit = { what: null, at: 0 };
+    ctl.replaceConfig(c, { history: false });
+    return true;
+  };
+  ctl.undo = () => step(past, future);
+  ctl.redo = () => step(future, past);
+
+  /** Change some fields. `custom` replaces the whole paint job (null = factory paint); left out, it stays. */
+  ctl.setConfig = (partial = {}, { instantSound = false, history = true, edit = null } = {}) => {
     if (!ensureBike()) return null;
     const prev = ctl.config;
     if (partial.exhaust || partial.intake || partial.discs != null) touched = true;
-    const next = normalizeConfig({ ...prev, ...partial, acc: { ...prev.acc, ...(partial.acc || {}) }, bike: prev.bike }, specsOf());
+    const picks = Object.entries(partial.acc || {}), give = picks.length === 1 ? yieldTo(prev, ...picks[0]) : partial.intake && !picks.length ? yieldTo(prev, 'intake', partial.intake) : {};
+    const next = normalizeConfig({ ...prev, ...partial, acc: { ...prev.acc, ...give, ...(partial.acc || {}) }, bike: prev.bike }, specsOf());
+    if (history && !same(prev, next)) remember(prev, edit);
     ctl.config = next;
     if (partial.exhaust && !hubAB() && localAB.active) localAB[localAB.active] = next.exhaust;
     if (next.paint !== prev.paint) applyPaint(next.paint); // rebuild → model change → applyVisual
@@ -170,7 +209,13 @@ export function createConfigurator(app, opts = {}) {
     emit('change', next);
     return next;
   };
-  ctl.reset = () => ctl.setConfig({ ...stockConfig(ctl.config?.bike || bikeOf(), { colorIndex: ctl.config?.paint ?? 0 }) });
+  /** Fit a complete build: everything it does not mention goes back to stock. */
+  ctl.replaceConfig = (cfg, o) => {
+    const st = stockConfig(ctl.config?.bike || bikeOf());
+    return ctl.setConfig({ ...st, ...cfg, acc: { ...st.acc, ...(cfg.acc || {}) }, custom: cfg.custom || null }, o);
+  };
+  ctl.reset = () => ctl.replaceConfig(stockConfig(ctl.config?.bike || bikeOf(), { colorIndex: ctl.config?.paint ?? 0 }));
+  ctl.random = async (seed) => { const { randomConfig } = await loadShop(); return ctl.config && ctl.replaceConfig(randomConfig(ctl.config.bike, seed, specsOf())); };
   ctl.setAB = (slot, id) => {
     const s = hubAB();
     if (s) { touched = true; s.setAB(slot, id); } // the hub swaps the sound if `slot` is the active one → 'tg:sound' → setConfig
@@ -192,13 +237,17 @@ export function createConfigurator(app, opts = {}) {
     localAB.active = nextSlot;
     return ctl.setConfig({ exhaust: id }, { instantSound: true });
   };
-  ctl.encode = () => ctl.config && encodeConfig(ctl.config);
+  /** @param {object} [cfg] a partial build (a preset); left out: the current one */
+  ctl.encode = (cfg) => ctl.config && encodeConfig(cfg ? ctl.normalize({ ...stockConfig(ctl.config.bike), ...cfg, acc: { ...stockConfig(ctl.config.bike).acc, ...cfg.acc } }) : ctl.config);
+  ctl.normalize = (cfg) => normalizeConfig({ ...cfg, bike: ctl.config.bike }, specsOf());
+  /** weight, power, sound and stance of the current build */
+  ctl.stats = () => ctl.config && buildStats(ctl.config, specsOf(), app.model?.id === ctl.config.bike ? app.model.geometry : null);
   ctl.shareUrl = () => ctl.config && shareUrl(ctl.config);
   ctl.loadCode = (code) => {
     const c = decodeConfig(code);
     if (!c) return false;
     if (c.bike !== bikeOf()) { pendingUrl = c; app.switchBike?.(c.bike, { colorIndex: c.paint, keepCamera: false }); return true; }
-    ctl.setConfig(c);
+    ctl.replaceConfig(c);
     return true;
   };
   ctl.refresh = () => { if (!ensureBike()) return; ctl.model = null; applyVisual(); applySound(true); };
@@ -243,7 +292,7 @@ export function createConfigurator(app, opts = {}) {
   return ctl;
 }
 
-export const loadConfiguratorPanel = () => import('../ui/configurator.js');
+export const loadConfiguratorPanel = () => import('../ui/configurator.js').then(async (m) => { await m.textReady; return m; });
 
 /**
  * Create the configurator and its UI panel. The UI module is loaded lazily (keeps CSS out of Node tests).
@@ -255,6 +304,8 @@ export const loadConfiguratorPanel = () => import('../ui/configurator.js');
 export async function initConfigurator(app, opts = {}) {
   const ctl = createConfigurator(app, opts);
   if (typeof document === 'undefined') return ctl;
+  const wantOpen = opts.open || /[?&](config=1|cfgtab=)/.test(globalThis.location?.search || '');
+  await Promise.all([ctl.settled, wantOpen && loadShop().catch(() => {})]);
   const { ConfiguratorPanel } = await (opts.panelModule ?? loadConfiguratorPanel());
   ctl.panel = new ConfiguratorPanel(ctl, { mount: opts.mount || document.body, button: opts.button, app, dock: opts.dock });
   ctl.panel.onToggle = (on) => { try { opts.onToggle?.(on); } catch (e) { console.warn(e); } ctl._emit?.('panel', on); };

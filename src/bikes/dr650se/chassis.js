@@ -26,19 +26,26 @@ export function buildChassis(ctx) {
 
   for (const s of [-1, 1]) {
     const side = s < 0 ? 'left' : 'right';
-    const leg = forkLeg({ innerDia: D.forkInner, outerDia: 0.058, length: D.sForkTop, sliderLength: 0.36, gaiter: false, caliperLugs: s < 0, side,
-      sliderMaterial: mat.goldLeg, tubeMaterial: M.forkTube, capMaterial: M.blackCastAlu });
+    const leg = forkLeg({ innerDia: D.forkInner, outerDia: 0.058, length: D.sForkTop, sliderLength: 0.302, axleDrop: 0.07, gaiter: false, caliperLugs: s < 0, side,
+      sliderMaterial: mat.forkCast, tubeMaterial: M.forkTube, capMaterial: M.blackCastAlu });
     const stan = leg.stanchion, sl = leg.slider;
     leg.remove(stan); leg.remove(sl);
+    // CGI: silver cast foot past the axle up to y ≈ 0.36, champagne-gold tube, silver clamp ring under the gaiter
+    take(sl, 'sliderTube')?.geometry.dispose();
+    const rs = 0.029, ri0 = D.forkInner / 2;
+    const seg = (pr, m, nm) => sl.add(mesh(latheGeometry(pr, { segments: 36, creaseAngle: 45 }), m, nm));
+    seg([[0, -0.07], [rs * 0.88, -0.07], [rs * 0.98, -0.0675], [rs, -0.06], [rs, 0.034], [rs - 0.002, 0.038], [rs - 0.002, 0.04], [0, 0.04]], mat.forkCast, 'sliderFoot');
+    seg([[rs - 0.002, 0.036], [rs - 0.002, 0.27]], mat.goldLeg, 'sliderTube');
+    seg([[rs - 0.002, 0.262], [rs + 0.003, 0.262], [rs + 0.0042, 0.264], [rs + 0.0042, 0.3], [rs + 0.003, 0.302], [ri0 + 0.003, 0.302], [ri0 + 0.003, 0.272], [0, 0.272]], mat.forkCast, 'sliderClamp');
     stan.position.set(off, 0, s * half); sl.position.set(off, 0, s * half);
     part(`fork_tube_${side}`, `Fork tube (stanchion), ${side}`, 'front', stan, { parent: steer, ex: EXF(0, 0.35, s * 0.22), d: 0.1,
       desc: 'Hard-chromed 43 mm inner tube clamped in the triple clamps; houses the damper rod and coil spring, preload via the cap spacer.', mat: 'Hard-chromed steel tube', kg: 1.6, spec: `Ø${D.forkInner * 1000} mm, ${D.frontTravel * 1000} mm travel` });
     part(`fork_slider_${side}`, `Fork lower leg (slider), ${side}`, 'front', sl, { parent: fsl, ex: EXF(0.05, -0.05, s * 0.22), d: 0.1,
-      desc: `Gold-finished cast lower leg sliding on the stanchion via bushings; carries the axle${s < 0 ? ' and the front brake caliper' : ''}.`, mat: 'Cast aluminium, gold anodised', kg: 1.3 });
+      desc: `Lower leg with a gold-finished tube between a silver clamp ring and the cast axle foot, sliding on the stanchion via bushings; carries the axle${s < 0 ? ' and the front brake caliper' : ''}.`, mat: 'Cast aluminium, gold anodised', kg: 1.3 });
     // gaiter (rubber boot) between the slider top and the bottom clamp
-    const gb = 0.372, gt = D.sBot - 0.024, ri = D.forkInner / 2, ro = 0.031;
+    const gb = 0.316, gt = D.sBot - 0.024, ri = D.forkInner / 2, ro = 0.031;
     const pr = [[ri + 0.0005, 0], [ro, 0]];
-    const ribs = 13;
+    const ribs = 16; // CGI: boot bottom at y ≈ 0.59 m
     for (let i = 0; i < ribs; i++) { const y = 0.012 + ((gt - gb - 0.03) * (i + 0.5)) / ribs; pr.push([ro + 0.0045, y - 0.0045], [ro + 0.0045, y + 0.0005], [ro - 0.001, y + 0.0045]); }
     pr.push([ri + 0.004, gt - gb - 0.006], [ri + 0.0025, gt - gb], [ri + 0.0005, gt - gb], [ri + 0.0005, 0]);
     const gm = mesh(latheGeometry(pr, { segments: 28, closed: true, creaseAngle: 60 }), mat.M.rubber, 'gaiter');
@@ -75,7 +82,7 @@ export function buildChassis(ctx) {
 
   // ── front wheel ──
   const fwg = spokeWheel({ rimInch: D.ft.rimInch, rimWidth: 1.6, tireSize: specs?.wheels?.front_tire ?? '90/90-21', spokes: specs?.wheels?.spokes_front ?? 36, lacing: 'cross3', knobby: true, knobPattern: 'dualsport', hubLength: 0.13,
-    rimMaterial: mat.rim, hubMaterial: M.castAlu, spokeMaterial: M.stainless, rimLocks: 0, disc: { diameter: (specs?.brakes?.front?.disc_mm ?? 290) / 1000, side: 'left', pattern: 'holes', carrierBolts: 6, thickness: 0.004 } });
+    rimMaterial: mat.rim, hubMaterial: M.castAlu, spokeMaterial: M.stainless, rimLocks: 0, disc: { diameter: (specs?.brakes?.front?.disc_mm ?? 290) / 1000, material: mat.disc, side: 'left', pattern: 'holes', carrierBolts: 6, thickness: 0.004 } });
   splitWheel(fwg, 'front', fw, [1.05, -0.05, 0], [0.8, -0.05, 0], -1, 'left');
 
   // front caliper (rear of the left leg) on the slider
@@ -91,7 +98,7 @@ export function buildChassis(ctx) {
   const sa = b.node('swingarm', b.root, D.pivot.toArray()); b.rig.swingarm = sa;
   const rwN = b.node('rearWheel', sa, [D.rearAxle.x - D.pivot.x, D.rearAxle.y - D.pivot.y, 0]); b.rig.rearWheel = rwN;
   const armRot = D.armAngle + Math.PI;
-  const arm = swingarmBox({ length: D.armLen, style: 'alu', pivotWidth: 0.232, axleWidth: 0.25, height: 0.072, heightAxle: 0.05, armWidth: 0.036, braceX: 0.25, linkMount: false, chainSlider: true, axleSlot: 0.035, material: mat.swingarm });
+  const arm = swingarmBox({ length: D.armLen, style: 'alu', pivotWidth: 0.232, axleWidth: 0.25, height: 0.075, heightAxle: 0.066, armWidth: 0.036, braceX: 0.25, linkMount: false, chainSlider: true, axleSlot: 0.035, material: mat.swingarm });
   const adj = take(arm, 'chainAdjusters'), slider = take(arm, 'chainSlider');
   arm.rotation.z = armRot;
   const EXR = (x, y, z) => [-0.5 + x, -0.05 + y, z];
@@ -135,17 +142,17 @@ export function buildChassis(ctx) {
   // ── rear wheel ──
   const rwg = spokeWheel({ rimInch: D.rt.rimInch, rimWidth: 2.15, tireSize: specs?.wheels?.rear_tire ?? '120/90-17', spokes: specs?.wheels?.spokes_rear ?? 36, lacing: 'cross3', knobby: true, knobPattern: 'dualsport', hubLength: 0.166,
     rimMaterial: mat.rim, hubMaterial: M.castAlu, spokeMaterial: M.stainless, rimLocks: 0,
-    disc: { diameter: (specs?.brakes?.rear?.disc_mm ?? 240) / 1000, side: 'right', pattern: 'holes', carrierBolts: 5, thickness: 0.0045 },
+    disc: { diameter: (specs?.brakes?.rear?.disc_mm ?? 240) / 1000, material: mat.disc, side: 'right', pattern: 'holes', carrierBolts: 5, thickness: 0.0045 },
     sprocket: { teeth: D.rearTeeth, side: 'left', material: M.steel, bolts: 6 } });
   splitWheel(rwg, 'rear', rwN, [-1.15, -0.05, 0], [-0.9, -0.05, 0], 1, 'right');
-  // rear caliper on its floating bracket (mounted to the swingarm, below the arm)
+  // rear caliper on its floating bracket (CGI: above the arm, at the upper front of the disc)
   const rDisc = { r: rwg.userData.discR, z: rwg.userData.discZ };
   const rcal = caliper({ pistons: 2, type: 'floating', discThickness: 0.0045, material: M.castAlu });
-  placeOnCircle(rcal, rDisc.r, -55 * DEG, 0);
+  placeOnCircle(rcal, rDisc.r, 76 * DEG, 0);
   rcal.position.add(V(D.rearAxle.x - D.pivot.x, D.rearAxle.y - D.pivot.y, rDisc.z));
   part('rear_brake_caliper', 'Rear brake caliper', 'brakes', rcal, { parent: sa, ex: EXR(-0.3, -0.1, 0.35), d: 0.2,
     desc: 'Pin-slide caliper on a bracket that floats on the rear axle, torque-stayed to the swingarm.', mat: 'Cast aluminium', kg: 0.7, spec: `Ø${specs?.brakes?.rear?.disc_mm ?? 240} mm disc` });
-  const rbr = plate(roundedHull([[D.rearAxle.x - D.pivot.x, D.rearAxle.y - D.pivot.y, 0.022], [rcal.position.x, rcal.position.y, 0.02], [D.rearAxle.x - D.pivot.x + 0.09, D.rearAxle.y - D.pivot.y + 0.01, 0.012]]), 0.006, { bevel: 0.001, material: M.castAlu, holes: [{ x: D.rearAxle.x - D.pivot.x, y: D.rearAxle.y - D.pivot.y, r: 0.0105 }] });
+  const rbr = plate(roundedHull([[D.rearAxle.x - D.pivot.x, D.rearAxle.y - D.pivot.y, 0.022], [rcal.position.x, rcal.position.y, 0.02], [D.rearAxle.x - D.pivot.x + 0.075, D.rearAxle.y - D.pivot.y + 0.055, 0.012]]), 0.006, { bevel: 0.001, material: M.castAlu, holes: [{ x: D.rearAxle.x - D.pivot.x, y: D.rearAxle.y - D.pivot.y, r: 0.0105 }] });
   rbr.position.z = rDisc.z + 0.022;
   part('rear_caliper_bracket', 'Rear caliper bracket', 'brakes', rbr, { parent: sa, ex: EXR(-0.3, -0.1, 0.26), d: 0.2, desc: 'Cast bracket locating the rear caliper on the axle.', mat: 'Cast aluminium', kg: 0.25 });
   const raxle = mesh(latheGeometry([[0, -0.15], [0.0095, -0.15], [0.0095, 0.14], [0.014, 0.142], [0.014, 0.152], [0, 0.152]], { axis: 'z', segments: 18 }), M.steel, 'rearAxle');

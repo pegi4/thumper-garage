@@ -35,6 +35,9 @@ import { ignitionOrdinal, unevenFiringPhases } from './ignition-schedule.js';
 
 const TAU = Math.PI * 2;
 const RPM2W = Math.PI / 30;
+// A leg turns a kick-started crank at roughly 500 rpm near the end of the stroke. The stroke takes about a third of a
+// second on a 50 cc moped and longer against a 650's compression. Estimates from start clips; no measured lever data.
+const KICK_RPM = 540, KICK_S = { small: 0.34, big: 0.44 }, KICK_AGAIN = 1.0; // s, s
 
 export class EngineSim {
   /** @param {object} specs SPECS[id] @param {{rng?:Function, seed?:number}} [opts] */
@@ -68,6 +71,7 @@ export class EngineSim {
     this._cycle = 0;
     this._cut = false;
     this._cutHard = false;
+    this.shiftCut = this._assistCut = false; // the shift assistant's ignition cut: asked for, and in this step
     this._fireRun = 0;
     this._limHold = 0;
     this._t = 0;
@@ -92,13 +96,23 @@ export class EngineSim {
     this._trackLimiterDuty = specs?.id === 'fz6' || this._ignitionPhases !== null;
     this.lastCylinder = null;
     this._nmPerBar = (this.p.cc * 1e-6 * 1e5) / this.cycleAngle;
+    this._stroke = this.p.cc < 150 ? KICK_S.small : KICK_S.big;
     this._compression = this.p.cycle === 2 ? 0.45 : 6;
     this.idleThrottle = this._solveIdleThrottle();
   }
 
+  /**
+   * Share of the recent ignition decisions that were cut, 0..1: the last 16 on the multi-cylinder engines, the last 4
+   * on a single (67 ms at 7,200 rpm). The sound places the cut cycles from it, so the limiter sounds the same at any
+   * frame rate. undefined = this engine has no spark cut.
+   */
   get limiterDuty() {
-    if (!this._trackLimiterDuty) return undefined;
-    return this.running ? this._recentCuts / 16 : 0;
+    if (!this.p.sparkCut) return undefined;
+    if (!this.running) return 0;
+    if (this._assistCut) return 1;
+    if (this._trackLimiterDuty) return this._recentCuts / 16;
+    const h = this._cutHistory;
+    return ((h & 1) + (h >> 1 & 1) + (h >> 2 & 1) + (h >> 3 & 1)) / 4;
   }
   get idleRpm() { return this.p.idle; }
   get redlineRpm() { return this.p.redline; }
@@ -184,10 +198,10 @@ export class EngineSim {
   _starterTorque() {
     const p = this.p;
     if (this.startKind === 'electric') return Math.max(0, 34 * (1 - this.rpm / 380));
-    // kick: during each 0.22 s stroke the rider's leg drives the crank towards ~540 rpm
-    const ph = this._startT - this._kickT0;
-    if (ph >= 0 && ph < 0.22) {
-      const wT = 540 * RPM2W;
+    // kick: the lever takes up its slack, then the leg winds the crank up through the stroke
+    const ph = (this._startT - this._kickT0) / this._stroke;
+    if (ph >= 0 && ph < 1) {
+      const wT = KICK_RPM * (0.35 + 0.65 * Math.sin(Math.min(1, ph / 0.7) * Math.PI / 2)) * RPM2W;
       return Math.max(0, this.friction(this.rpm) + this.pumping(this.rpm) + this._compression + (p.inertia * (wT - this.omega)) / 0.05);
     }
     return 0;
@@ -203,8 +217,12 @@ export class EngineSim {
     this._startT = 0;
     this._kicks = 0;
     this._kickT0 = 0;
-    if (this.startKind === 'electric') this._catchAt = 0.45 + this.rng() * 0.45;
-    else this._catchAt = this.rng() < 0.8 ? 0.2 : 1.05; // first kick usually catches
+    const r = this.rng();
+    if (this.startKind === 'electric') this._catchAt = 0.55 + r * 0.45;
+    else { // the first kick usually catches, late in the stroke
+      const at = this._stroke * (0.62 + 0.36 * (r < 0.8 ? r / 0.8 : (r - 0.8) / 0.2));
+      this._catchAt = r < 0.8 ? at : KICK_AGAIN + at;
+    }
     this.events.push(this.startKind === 'kick' ? 'kick' : 'crank');
     return true;
   }
@@ -223,12 +241,16 @@ export class EngineSim {
    */
   step(dt, { throttle = 0, loadTorque = 0, clutch = 1, extraInertia = 0 } = {}) {
     if (!(dt > 0)) return { rpm: this.rpm, torque: this.torque, fired: false };
+    // The shift assistant asks for the ignition cut step by step (bike/drivetrain.js). Whoever steps the engine without
+    // it, such as the pause menu, gets the spark back.
+    const assist = this.shiftCut;
+    this._assistCut = assist; this.shiftCut = false;
     // The free-rev panel can send a whole display frame. Run the same
     // feedback loop as the 480 Hz driveline and retain any fire in the frame.
     if (this.firingOrder.length > 1 && dt > 1 / 480) {
       const steps = Math.ceil(dt * 480), before = this.fires;
       for (let i = 0; i < steps; i++) this.step(dt / steps, { throttle, loadTorque, clutch, extraInertia });
-      this.fired = this.fires > before;
+      this.fired = this.fires > before; this._assistCut = assist;
       return { rpm: this.rpm, torque: this.torque, fired: this.fired };
     }
     const thr = Math.min(1, Math.max(0, throttle));
@@ -240,8 +262,8 @@ export class EngineSim {
       this._startT += dt;
       if (this.startKind === 'kick') {
         const ph = this._startT - this._kickT0;
-        this.kick = ph < 0.22 ? Math.sin((ph / 0.22) * Math.PI / 2) : Math.max(0, 1 - (ph - 0.22) / 0.3);
-        if (ph > 0.85 && this._startT < this._catchAt) { this._kickT0 = this._startT; this.events.push('kick'); }
+        this.kick = ph < this._stroke ? Math.sin((ph / this._stroke) * Math.PI / 2) : Math.max(0, 1 - (ph - this._stroke) / 0.3);
+        if (ph > KICK_AGAIN && this._startT < this._catchAt) { this._kickT0 = this._startT; this.events.push('kick'); }
       }
       if (this._startT >= this._catchAt && this.rpm > 160) {
         this.starting = false;
@@ -293,10 +315,8 @@ export class EngineSim {
         for (let i = cyc - count + 1; i <= cyc; i++) {
           this.lastCylinder = this.firingOrder[((i % this.firingOrder.length) + this.firingOrder.length) % this.firingOrder.length];
           this._cut = p.sparkCut && this._limiterDecide();
-          if (this._trackLimiterDuty) {
-            this._recentCuts += Number(this._cut) - (this._cutHistory >>> 15);
-            this._cutHistory = ((this._cutHistory << 1) | Number(this._cut)) & 0xffff;
-          }
+          this._recentCuts += Number(this._cut) - (this._cutHistory >>> 15);
+          this._cutHistory = ((this._cutHistory << 1) | Number(this._cut)) & 0xffff;
           if (this._cut) { this.cuts++; this._fireRun = 0; this._limHold = 0.25; }
           else {
             this.fired = true;

@@ -1,4 +1,5 @@
 import { h } from '../ui/dom.js';
+import { t, dec, onLang } from '../ui/i18n.js';
 import { ClipWav, clipName } from './clip-wav.js';
 import tapUrl from './clip.worklet.js?worker&url';
 import './clip.css';
@@ -8,26 +9,37 @@ const UNAVAILABLE = 'Recording needs a browser with AudioWorklet on HTTPS or loc
 
 // One control per garage, reattached when the engine panel rebuilds for a new bike.
 export function createClipRecorder(unlockSound) {
-  let take = null, url = '', filename = '';
+  let take = null, url = '', filename = '', seconds = 0;
+  // the recorder outlives the panel around it: every caption remembers its English text for a language change
+  const said = new Map();
+  const say = (el, text, vars) => { said.set(el, [text, vars]); el.textContent = t(text, vars); };
+  const max = () => say(elapsed, '{n}s max', { n: LIMIT });
   const player = h('audio', { preload: 'none' }); // separate from the captured Web Audio graph
-  const record = h('button.btn', { onclick: () => take ? stop() : start() }, 'Start recording');
-  const elapsed = h('span', { role: 'timer', 'aria-label': 'Clip duration' }, LIMIT + 's max');
+  const record = h('button.btn', { onclick: () => take ? stop() : start() });
+  const elapsed = h('span', { role: 'timer', 'aria-label': t('Clip duration') });
   const play = h('button.btn', { disabled: true, onclick: async () => {
     if (!player.paused) return player.pause();
     try { await player.play(); }
-    catch (error) { if (error.name !== 'AbortError') notice.textContent = 'Preview unavailable. Save the WAV to listen.'; }
-  } }, 'Play');
-  player.onplay = () => { play.textContent = 'Pause'; };
-  player.onpause = () => { play.textContent = 'Play'; };
-  const save = h('button.btn', { disabled: true, onclick: () => h('a', { href: url, download: filename }).click() }, 'Save WAV');
+    catch (error) { if (error.name !== 'AbortError') say(notice, 'Preview unavailable. Save the WAV to listen.'); }
+  } });
+  player.onplay = () => { say(play, 'Pause'); };
+  player.onpause = () => { say(play, 'Play'); };
+  const save = h('button.btn', { disabled: true, onclick: () => h('a', { href: url, download: filename }).click() });
   const notice = h('p', { role: 'status' });
   const label = h('p');
-  const el = h('div.clip', { role: 'group', 'aria-label': 'Engine sound clip',
+  const el = h('div.clip', { role: 'group', 'aria-label': t('Engine sound clip'),
     // Keep Space available for revving after a pointer click, and for native button
     // activation when a keyboard user tabs into the controls.
     onclick: e => { if (e.detail && e.target.tagName === 'BUTTON') e.target.blur(); },
     onkeydown: e => { if (e.key === ' ') e.stopPropagation(); } },
     h('div.clip-controls', record, elapsed, play, save), notice, label);
+  const clipText = () => { label.textContent = url ? filename + ' · ' + dec(seconds) + ' s' : ''; };
+  say(record, 'Start recording'); say(play, 'Play'); say(save, 'Save WAV'); max();
+  onLang(() => {
+    for (const [node, [text, vars]] of said) if (text) node.textContent = t(text, vars);
+    elapsed.setAttribute('aria-label', t('Clip duration')); el.setAttribute('aria-label', t('Engine sound clip'));
+    clipText();
+  });
 
   function finish(session, message = '') {
     if (take !== session) return;
@@ -51,15 +63,15 @@ export function createClipRecorder(unlockSound) {
         if (url) URL.revokeObjectURL(url);
         player.src = url = next;
         filename = session.name;
-        label.textContent = filename + ' · ' + (wav.frames / wav.rate).toFixed(1) + ' s';
+        seconds = wav.frames / wav.rate; clipText();
       }
     }
-    notice.textContent = message;
+    say(notice, message);
     play.disabled = save.disabled = !url;
     record.disabled = false;
-    record.textContent = 'Start recording';
+    say(record, 'Start recording');
     record.setAttribute('aria-pressed', 'false');
-    elapsed.textContent = LIMIT + 's max';
+    max();
   }
 
   function stop() {
@@ -79,10 +91,10 @@ export function createClipRecorder(unlockSound) {
     if (url) player.currentTime = 0;
     const session = take = {};
     play.disabled = save.disabled = true;
-    record.textContent = 'Stop recording';
+    say(record, 'Stop recording');
     record.setAttribute('aria-pressed', 'true');
-    notice.textContent = '';
-    elapsed.textContent = 'Wait…';
+    say(notice, '');
+    say(elapsed, 'Wait…');
     session.timeout = setTimeout(finish, 5000, session, 'Audio did not start. Try again.');
     try {
       const hub = await unlockSound();
@@ -104,7 +116,7 @@ export function createClipRecorder(unlockSound) {
       node.port.onmessage = ({ data }) => {
         if (take !== session) return;
         wav.append(data);
-        elapsed.textContent = (wav.frames / wav.rate).toFixed(1) + 's';
+        say(elapsed, '{n}s', { n: dec(wav.frames / wav.rate) });
         if (data.done) finish(session);
       };
       ctx.addEventListener('statechange', stop);

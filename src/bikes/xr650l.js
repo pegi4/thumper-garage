@@ -64,13 +64,14 @@ function build({ specs, colorIndex = 0 } = {}) {
   const K = {
     toSteer, model, specs, scheme, frameMat, rimMat,
     wb, rF, rR, rake, rakeDeg, trailMm: ch.trail_mm, axisPt, steerO, frontAxleL,
-    axleLead: 0.02, forkSpacing: 0.21, forkLen: 0.93, sliderLen: 0.37, clampGap: 0.2,
+    axleLead: 0.02, forkSpacing: 0.21, forkLen: 0.93, sliderLen: 0.29, // slider top and boot from the calibrated 2024 photo (estimate)
+    clampGap: 0.2,
     tilt: specs.engine.cylinder_tilt_deg * DEG, bore: specs.engine.bore_mm / 1000, stroke: specs.engine.stroke_mm / 1000,
     rod: (specs.engine.conrod_mm ?? 140) / 1000,
     // Hard points from the Honda owner's-manual right-side illustration (research/xr650l/MODELING-SHEET.md §3):
     // crank ≈ (0.70, 0.48) ±0.04, clutch dome centre ≈ (0.62, 0.53), swingarm pivot (0.486, 0.500), footpeg
-    // (0.503, 0.415). Crank put at 0.72 so the 112.5 mm primary centre lands the clutch on the drawn dome.
-    crank: V(0.72, 0.485, 0),
+    // (0.503, 0.415). The crank x puts the countershaft 630 mm from the rear axle: 110-link 520 chain, 15/45 T.
+    crank: V(0.7355, 0.485, 0),
     pivot: V(0.486, 0.5, 0), rearAxle,
     chainZ: -0.083, frontTeeth: specs.transmission.final_drive.front, rearTeeth: specs.transmission.final_drive.rear,
     // Pro-Link: rocker A (on the swingarm), shock eye C and rod eye B on the rocker, rod frame eye F, shock top.
@@ -154,7 +155,7 @@ function buildDriveAndHardware(K) {
     ['shock_upper_bolt', 'Shock upper mounting bolt', [K.shockTop.x, K.shockTop.y], 0.01, 0.06, 0.03],
     ['link_frame_bolt', 'Pro-Link rod-to-frame bolt', [K.linkF.x, K.linkF.y], 0.012, 0.075, 0.037],
     ['subframe_bolts_upper', 'Subframe upper mounting bolts', [0.615, 0.874], 0.008, 0.13, 0.065],
-    ['subframe_bolts_lower', 'Subframe lower mounting bolts', [0.516, 0.62], 0.008, 0.24, 0.12],
+    ['subframe_bolts_lower', 'Subframe lower mounting bolts', [0.47, 0.55], 0.008, 0.24, 0.124],
   ];
   for (const [id, name, [x, y], d, len, zH] of bolts) {
     const b = bolt({ d, len, head: 'flange' });
@@ -246,7 +247,7 @@ function makeOnPose(K) {
       } else speedSm = 0;
     }
     lastWheel = s.frontWheelAngle; lastT = now;
-    K.speedo.setValue((speedSm * 2.23694) / 85);
+    K.speedo.setValue((speedSm * 2.23694) / K.speedoMax);
   };
 }
 

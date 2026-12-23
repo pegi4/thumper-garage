@@ -19,7 +19,7 @@ function bake(parts) {
   const motion = new Uint8Array(vertices);
   const ends = [];
   let v = 0, k = 0;
-  for (const { pos, norm, rgb, tint, params, matrix: m, normalMatrix: n, index: src, omit, pivot } of parts) {
+  for (const { pos, norm, rgb, tint, params, matrix: m, normalMatrix: n, index: src, omit, pivot, lift = 0, tyre = 0 } of parts) {
     const count = pos.length / 3;
     const remap = new Uint32Array(count);
     let size = 16;
@@ -54,7 +54,17 @@ function bake(parts) {
       const d = 3 * v;
       position[d] = x; position[d+1] = y; position[d+2] = z;
       normal[d] = Math.round(nx*32767); normal[d+1] = Math.round(ny*32767); normal[d+2] = Math.round(nz*32767);
-      for (let q = 0; q < 3; q++) color[d+q] = Math.round(65535 * tint[q] * (rgb ? rgb[j+q] : 1));
+      // The same black floor and tyre shading as the finish shader (materials.js), once per vertex.
+      const r = tint[0] * (rgb ? rgb[j] : 1), g = tint[1] * (rgb ? rgb[j+1] : 1), l = tint[2] * (rgb ? rgb[j+2] : 1);
+      const peak = Math.max(r, g, l), add = lift > 0 ? Math.sqrt(peak*peak + lift*lift) - peak : 0;
+      let gain = 1;
+      if (tyre > 0) {
+        const e = Math.min(1, Math.max(0, (Math.abs(t) / (Math.sqrt(u*u + w*w + t*t) || 1) - 0.55) / 0.35));
+        gain = 1.35 - 0.55 * e*e*(3 - 2*e);
+      }
+      color[d] = Math.round(65535 * Math.min(1, (r+add)*gain));
+      color[d+1] = Math.round(65535 * Math.min(1, (g+add)*gain));
+      color[d+2] = Math.round(65535 * Math.min(1, (l+add)*gain));
       finish.set(params, 4*v);
       remap[i] = v++;
     }

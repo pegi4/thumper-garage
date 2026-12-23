@@ -27,10 +27,15 @@
 //   setExhaust(id, {instant, knobs}) setIntake(id) setListener(name) exhaustOptions(bike) intakeOptions(bike)
 //   setAB('A'|'B', exhaustId) toggleAB() → id      getVisualState() getCrank()
 //   crankAngle(prevAccumulated, dt) → accumulated BikeModel crank angle locked to the audio clock (or null)
+//   setSpeaker('full'|'phone')
 //   setSpatial({ distance, enabled } | null)  setEngine('physical'|'legacy')  controls (last update(), for tests)
-// Events: window 'tg:sound' CustomEvent { detail: { type: 'exhaust'|'intake'|'listener'|'engine'|'ab', … } }
+// Events: window 'tg:sound' CustomEvent { detail: { type: 'exhaust'|'intake'|'listener'|'engine'|'speaker'|'ab', … } }
 // so the configurator / HUD can follow exhaust changes made elsewhere.
 // ─────────────────────────────────────────────────────────────────────────────
+import { Space, Glide } from '../audio/space.js';
+import { SPEAKER, savedSpeaker, rememberSpeaker } from '../audio/speaker.js';
+import { t } from './i18n.js';
+
 // sound-layers.js pulls in the classic synth (ThumperSynth) to render the clunk: loaded lazily with the physical engine
 let LAYERS = null;
 const loadLayers = () => import('./sound-layers.js').then((m) => { LAYERS = m; return m; }).catch((e) => { console.warn('[sound] layers', e); return null; });
@@ -48,6 +53,9 @@ export function crankOffsetFor(ep) {
 }
 /** Ride camera → listener preset of the physical model. */
 export const CAM_LISTENER = { chase: 'rear', helmet: 'rider', trackside: 'side', orbit: 'side' };
+/** Why the classic synth took over, for the reader. The reason itself stays English for the console; its number is a placeholder. */
+export function reasonText(reason = '') { const n = reason.match(/\d+/)?.[0]; return n ? t(reason.replace(n, '{n}'), { n }) : t(reason); }
+
 export const LISTENER_LABELS = { rear: 'Behind (3 m)', side: 'Side (3.5 m)', rider: 'Rider (helmet)', front: 'Front (4 m)', onboard: 'Onboard cam', exhaust: 'At the outlet (0.5 m)' };
 const SPEED_OF_SOUND = 343;
 const TAU4 = 4 * Math.PI;
@@ -98,12 +106,17 @@ class Ambience {
     }
     const src = (buf) => { const b = ctx.createBufferSource(); b.buffer = buf; b.loop = true; b.start(); return b; };
     this.out = ctx.createGain(); this.out.gain.value = 0; this.out.connect(dest);
-    const chain = (srcNode, nodes, gain0 = 0) => { let x = srcNode; for (const nd of nodes) { x.connect(nd); x = nd; } const g = ctx.createGain(); g.gain.value = gain0; x.connect(g); g.connect(this.out); return g; };
+    // everything outside the helmet passes through its shell; the wind roar is made at the shell and does not
+    this.shell = ctx.createBiquadFilter(); this.shell.type = 'lowpass'; this.shell.frequency.value = 20000; this.shell.Q.value = -3; this.shell.connect(this.out);
+    const chain = (srcNode, nodes, gain0 = 0, to = this.shell) => { let x = srcNode; for (const nd of nodes) { x.connect(nd); x = nd; } const g = ctx.createGain(); g.gain.value = gain0; x.connect(g); g.connect(to); return g; };
     const bq = (type, f, q = 0.7) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b; };
     this.nz = src(noise); this.cr = src(crk); this.gr = src(grit);
     this.humF = bq('bandpass', 300, 2.2);
     this.hum = chain(this.nz, [this.humF]);
     this.rumble = chain(this.nz, [bq('lowpass', 180, 0.8)]);
+    // chain rollers landing on the sprocket teeth: the second harmonic of the tooth rate, just above the tyre hum
+    this.chainF = bq('bandpass', 400, 6);
+    this.chain = chain(this.nz, [this.chainF]);
     this.hissF = bq('bandpass', 2200, 0.6);
     this.hiss = chain(this.nz, [this.hissF]);
     this.crackle = chain(this.cr, [bq('highpass', 900, 0.7)]);
@@ -116,7 +129,7 @@ class Ambience {
     this.windAM = ctx.createGain(); this.windAM.gain.value = 0.7;
     const gust = ctx.createOscillator(); gust.frequency.value = 0.37; const gustG = ctx.createGain(); gustG.gain.value = 0.3; gust.connect(gustG); gustG.connect(this.windAM.gain); gust.start();
     this.gust = gust;
-    this.wind = chain(this.nz, [bq('lowpass', 260, 0.6), this.windAM]);
+    this.wind = chain(this.nz, [bq('lowpass', 260, 0.6), this.windAM], 0, this.out);
     // ── tyre-at-the-limit layers (driven by the SoundFrame: wheelspin, skid, waterDepth, scrape) ──
     // roost: a spinning rear wheel throwing dirt / stones (grit train, bright) + the knobs tearing the surface (mid noise)
     this.roostF = bq('bandpass', 2600, 0.8);
@@ -164,6 +177,9 @@ class Ambience {
     this._to(this.slosh.gain, 0.55 * road * S.slosh);
     this._to(this.humF.frequency, Math.min(1800, 60 + v * 16), 0.08); // knob pitch ≈ v / tread pitch
     this._to(this.hissF.frequency, S.hissHz, 0.2);
+    this._to(this.chain.gain, on ? 0.13 * Math.min(1.2, v / 14) * L : 0);
+    this._to(this.chainF.frequency, Math.min(2400, 90 + v * 48), 0.08); // 15.9 mm pitch, sprocket at 0.38 of the wheel radius
+    this._to(this.shell.frequency, listener === 'rider' ? 1500 : 20000, 0.05);
     this._to(this.cr.playbackRate, Math.max(0.2, Math.min(3, v / 10)), 0.08);
     // wind = air speed past the listener (f.airSpeed, default the road speed); the garage rolling road sends 0
     const va = f.airSpeed != null ? Math.max(0, +f.airSpeed || 0) : v;
@@ -229,7 +245,7 @@ export class SoundHub {
     this.bikeId = null; this.specs = null;
     this.volume = 0.8; this.muted = false; this.environment = 'garage';
     this.listener = 'rear'; this.prefListener = lsGet('tg.listener') || 'rear';
-    this.listener = this.prefListener;
+    this.listener = this.prefListener; this.speaker = savedSpeaker();
     this.exhaustByBike = {}; this.intakeByBike = {}; this.ab = {}; // ab[bike] = { A, B, active }
     this.knobsByExhaust = {}; // `${bike}|${exhaustId}` → configurator knobs (disc count, insert …), so they survive an unlock / A/B swap
     try { Object.assign(this.exhaustByBike, JSON.parse(lsGet('tg.exhausts') || '{}')); Object.assign(this.intakeByBike, JSON.parse(lsGet('tg.intakes') || '{}')); Object.assign(this.knobsByExhaust, JSON.parse(lsGet('tg.exhaustKnobs') || '{}')); } catch { /* */ }
@@ -279,7 +295,7 @@ export class SoundHub {
     const C = kind === 'physical' ? this.Physical : this.Legacy;
     let inner = null;
     try {
-      inner = kind === 'physical' ? new C({ gainMode: 'comfort', listener: this.listener, environment: this.environment }) : new C();
+      inner = kind === 'physical' ? new C({ gainMode: 'comfort', listener: this.listener, environment: this.environment, speaker: this.speaker }) : new C();
       inner.setVolume?.(this.volume); inner.setMuted?.(this.muted);
       if (this.bikeId) inner.setBike(this.bikeId, this.specs);
       inner.setEnvironment?.(this.environment);
@@ -317,7 +333,7 @@ export class SoundHub {
 
   _teardown() {
     const inner = this.inner;
-    this._amb?.dispose(); this._amb = null;
+    this._amb?.dispose(); this._amb = null; this._space?.dispose(); this._space = null; this._glide = null;
     try { this._bus?.disconnect(); this._safe?.disconnect(); this._clip?.disconnect(); } catch { /* */ }
     this._bus = null; this._delay = null; this._air = null; this._clip = null; this._clipIn = null; this._sfxBuf = {};
     this.inner = null; this.kind = 'none';
@@ -352,6 +368,8 @@ export class SoundHub {
     // …and a soft clipper behind it: the compressor's 1 ms attack lets the first peaks of a hot transient through
     this._clipIn = ctx.createGain(); this._clipIn.gain.value = 0.5;
     this._clip = ctx.createWaveShaper(); this._clip.curve = softClipCurve(); this._clip.oversample = '2x';
+    this._glide = new Glide(this._delay.delayTime);
+    this._space = new Space(ctx, this._bus, this._safe); this._space.setZone(this._zone || 'open', this.listener === 'rider');
     out.connect(this._air); this._air.connect(this._delay); this._delay.connect(this._bus); this._bus.connect(this._safe);
     this._safe.connect(this._clipIn); this._clipIn.connect(this._clip); this._clip.connect(ctx.destination);
     if (this.kind === 'physical') {
@@ -461,7 +479,16 @@ export class SoundHub {
     this.listener = name;
     if (this.kind === 'physical') { try { this.inner.setListener(name); } catch { /* */ } }
     this._applySpatial(false); // listener trim
+    this._space?.setZone(this._zone || 'open', name === 'rider');
     emit({ type: 'listener', listener: name });
+  }
+
+  /** what the player listens on: 'full' (headphones, speakers with bass) or 'phone' (src/audio/speaker.js); remembered */
+  setSpeaker(name) {
+    if (!Object.hasOwn(SPEAKER, name)) return;
+    this.speaker = name; rememberSpeaker(name);
+    try { this.inner?.setSpeaker?.(name); } catch { /* */ }
+    emit({ type: 'speaker', speaker: name });
   }
 
   /** BikeModel.engineParams of the current bike → crank-angle convention offset (see crankOffsetFor). */
@@ -493,6 +520,7 @@ export class SoundHub {
       }
       this._watchdog();
     } else inner.update(c);
+    this._space?.setGround(s.surface, this.environment === 'outdoor' ? this.listener : '', this._spatial?.distance ?? null, this.kind === 'physical' && this.specs?.engine?.cycle === 2);
   }
 
   _watchdog() {
@@ -554,6 +582,11 @@ export class SoundHub {
     this._spatial = sp && sp.enabled !== false ? { distance: Math.max(0.5, +sp.distance || 3.5), doppler: sp.doppler !== false } : null;
     this._applySpatial(false);
   }
+  /** Where the bike is: 'open' | 'forest' | 'valley' | 'rock' | 'tunnel', or { zone, wet 0..1 } (src/audio/space.js zoneAt). */
+  setSpace(z) {
+    this._zone = z && typeof z === 'object' ? { zone: z.zone, wet: z.wet } : z || 'open';
+    this._space?.setZone(this._zone, this.listener === 'rider');
+  }
   _applySpatial(instant) {
     if (!this._bus || !this.inner?.context) return;
     const t = this.inner.context.currentTime, sp = this._spatial;
@@ -564,23 +597,25 @@ export class SoundHub {
     const mute = this.muted ? 0 : 1;
     const prevDelay = this._delayT ?? 0;
     this._delayT = delay;
-    if (instant) { this._bus.gain.value = g * mute; this._delay.delayTime.value = delay; this._air.frequency.value = lp; this._cutUntil = 0; return; }
+    if (instant) { this._bus.gain.value = g * mute; this._delay.delayTime.value = delay; this._glide.jump(delay, t); this._air.frequency.value = lp; this._cutUntil = 0; return; }
     if (t < (this._cutUntil || 0)) return; // a camera cut is being bridged (below): its end state is already scheduled
     if (Math.abs(delay - prevDelay) > 0.02) {
       // camera CUT (trackside / orbit on or off, a new trackside spot): the listener jumped ≥ 7 m at once. Gliding that
       // much delay in a few ms reads the delay line backwards and splices (a click — tools/ride-sound.mjs --scen cams);
       // a cut has no doppler anyway. Dip the bus for 20 ms, jump delay + air filter while silent, fade back in.
-      const bg = this._bus.gain, dl = this._delay.delayTime, af = this._air.frequency;
-      for (const prm of [bg, dl, af]) { const v = prm.value; prm.cancelScheduledValues(t); prm.setValueAtTime(v, t); }
-      bg.linearRampToValueAtTime(0, t + 0.02);
-      dl.setValueAtTime(delay, t + 0.021); af.setValueAtTime(lp, t + 0.021);
-      bg.setValueAtTime(0, t + 0.022); bg.linearRampToValueAtTime(g * mute, t + 0.045);
-      this._cutUntil = t + 0.05; this.stats.cuts = (this.stats.cuts || 0) + 1;
+      // The device renders a whole buffer ahead in one burst. A ramp that starts "now" may already be half over when the
+      // burst reads it, and the dip starts with a step: start one buffer later.
+      const bg = this._bus.gain, dl = this._delay.delayTime, af = this._air.frequency, s = t + Math.min(0.05, this.inner.context.baseLatency || 0);
+      for (const prm of [bg, dl, af]) { const v = prm.value; prm.cancelScheduledValues(t); prm.setValueAtTime(v, s); }
+      bg.linearRampToValueAtTime(0, s + 0.02);
+      dl.setValueAtTime(delay, s + 0.021); this._glide.jump(delay, s + 0.021); af.setValueAtTime(lp, s + 0.021);
+      bg.setValueAtTime(0, s + 0.022); bg.linearRampToValueAtTime(g * mute, s + 0.045);
+      this._cutUntil = s + 0.05; this.stats.cuts = (this.stats.cuts || 0) + 1;
       return;
     }
     this._bus.gain.setTargetAtTime(g * mute, t, 0.05);
     // the delay must glide (an abrupt change is a click); its rate of change IS the doppler shift
-    this._delay.delayTime.setTargetAtTime(delay, t, sp ? 0.03 : 0.25);
+    this._glide.to(delay, t);
     this._air.frequency.setTargetAtTime(lp, t, 0.1);
   }
 
@@ -650,6 +685,7 @@ export class SoundHub {
   setMuted(b) { this.muted = !!b; this.inner?.setMuted?.(this.muted); this._cutUntil = 0; this._applySpatial(false); }
   setEnvironment(name) {
     this.environment = name === 'outdoor' ? 'outdoor' : 'garage';
+    if (this.environment === 'garage') { this.setSpace('open'); this._space?.setGround('dirt', ''); }
     this.inner?.setEnvironment?.(this.environment);
     if (this.environment === 'garage' && this._amb) { this._amb.set({ speed: 0, surface: 'dirt', airborne: true }, this.listener, false); this._ambOn = false; }
   }

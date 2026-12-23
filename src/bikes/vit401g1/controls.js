@@ -55,7 +55,9 @@ function lighting({part,steered}) {
     box(.009,.0018,.0016,.0005,M.castAlu,0,.001,.001));
   const lens = lathe([[.087,.0005],[.084,.008],[.073,.013],[.056,.016],[.029,.018],[0,.019]],cover,'x',56);
   const heatsink = Array.from({length:6},(_,i) => box(.017,.048,.004,.001,M.blackCastAlu,-.070,0,(i-2.5)*.010));
-  const lamp = at(group(batch(housing,seam,surround,running,mask,upper,lower,...fins,divider,centerMark,...heatsink),lens),1.205,.868,0);
+  const lamp = at(group(batch(housing,seam,surround,running,mask,upper,lower,...fins,divider,centerMark,...heatsink),lens),1.224-.019*1.09,.868,0);
+  // About 200 mm across the rim in the MY22 side photos (estimate).
+  lamp.scale.setScalar(1.09);
   part('headlight','Round LED headlight','electrical',lamp,[.34,.1,0],
     'Split reflector optics inside a circular daytime-running light and shallow lamp shell.','Polycarbonate and aluminium',.77,steered);
   lens.castShadow = false;
@@ -84,6 +86,27 @@ function lighting({part,steered}) {
   part('headlight_bracket','Headlight carrier','electrical',batch(...bracket),[.20,.04,0],
     'Steel carrier joins side-mounted lamp bushes to the dashboard support and lower yoke.','Steel and rubber',.29,steered);
   return {headlight:lamp.localToWorld(V(.019,0)),signalGlow,runningMaterial,optic};
+}
+
+// Domed teardrop shell over a round glass, after the MY22 side photos and the 2020 handlebar fiche.
+function mirrorHead() {
+  const ring = (x,k,drop=0) => Array.from({length:36},(_,i) => {
+    const a = i*Math.PI/18, c = Math.cos(a), low = Math.max(0,-c);
+    return V(x,k*.056*c*(1+.07*low)-drop,k*.0515*Math.sin(a)*(1-.09*low*low));
+  });
+  const shell = P.loft([ring(-.003,.97),ring(0,1),ring(.007,1),ring(.017,.88,.001),ring(.026,.66,.004),
+    ring(.032,.38,.008),ring(.034,.12,.010)],{material:M.blackPlastic,caps:'flat'});
+  const glass = P.loft([ring(-.0036,.93),ring(-.0042,.92)],{material:M.chrome,caps:'flat'});
+  const socket = [V(.010,-.050,-.002),V(.007,-.076,-.010)];
+  const head = group(shell,glass,tube(socket.map(p => p.toArray()),.0085,M.blackPlastic));
+  head.position.set(-.029,.188,.088);
+  head.rotation.set(-.12,-.29,0);
+  head.updateMatrix();
+  // The stem turns onto the socket axis below its mouth and ends 14 mm inside it.
+  const [root,mouth] = socket.map(p => p.clone().applyMatrix4(head.matrix));
+  const axis = root.clone().sub(mouth).normalize(), along = d => mouth.clone().addScaledVector(axis,d).toArray();
+  return group(head,P.bentTube([[0,0,0],[0,.052,.016],along(-.016),along(.014)],.0048,{bendRadius:.028,material:M.blackSteel}),
+    tube([[0,0,0],[0,.018,0]],.008,M.blackPlastic));
 }
 
 function makeBar(ctx,s) {
@@ -155,12 +178,9 @@ function makeBar(ctx,s) {
   hand(left ? 'clutch_lever' : 'front_brake_lever',left ? 'Clutch lever' : 'Front brake lever',left ? 'controls' : 'brakes',
     group(bladeMount),perchDist,'Pivoting dark alloy lever with a rounded end.','Cast aluminium',.085,[.17,.12,s*.37]);
 
-  const mirror = P.mirror({stemLength:.144,headW:.103,headH:.112,stemMaterial:M.blackSteel});
-  mirror.getObjectByName('head').rotation.y = -.29;
-  mirror.getObjectByName('glass').position.x = -.0018;
-  mirror.add(tube([[0,0,0],[0,.018,0]],.008,M.blackPlastic));
+  const mirror = mirrorHead();
   hand('mirror_'+side,`${label} stalk mirror`,'controls',opposite(batch(mirror)),.178,
-    'Near-round rear-view mirror on an outward bent steel stalk.','Glass, plastic and steel',.24,[-.06,.22,s*.27]);
+    'Rounded teardrop mirror with a domed back on an outward bent steel stalk.','Glass, plastic and steel',.24,[-.06,.22,s*.27]);
   const pointOnSteered = (obj,p) => p.applyQuaternion(obj.quaternion).add(obj.position);
   return {
     grip: point(gripLen*.48), gripPivot, bladePivot,

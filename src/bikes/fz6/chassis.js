@@ -1,3 +1,4 @@
+import { CatmullRomCurve3, Mesh } from 'three';
 import * as P from '../../core/primitives.js';
 import { M, powder } from '../../core/materials.js';
 import { V, at, batch } from './layout.js';
@@ -24,6 +25,25 @@ function boss(x,y,z,r,length,material,bore=0) {
   return P.tube([[x,y,z-length/2],[x,y,z+length/2]],r,{material,hollow:bore ? r-bore : 0,radial:bore===.011 ? 32 : 16});
 }
 
+// Loft between two edge curves with a rounded, crowned casting section.
+// Station: edge A x,y, edge B x,y, distance from the centre plane, half thickness.
+function beam(s,material,stations) {
+  const line = i => new CatmullRomCurve3(stations.map(p=>i<2 ? V(p[2*i],p[2*i+1],s*p[4]) : V(p[5],0)))
+    .getPoints((stations.length-1)*4);
+  const [a,b,thick] = [line(0),line(1),line(2)];
+  const mid = a.map((p,i)=>p.clone().lerp(b[i],.5));
+  const soft = v => Math.sign(v)*Math.abs(v)**.58;
+  return new Mesh(P.loftRingsGeometry(mid.map((c,i)=>{
+    const half = a[i].clone().sub(c);
+    const run = mid[Math.min(i+1,mid.length-1)].clone().sub(mid[Math.max(0,i-1)]);
+    const out = run.cross(half).normalize();
+    return Array.from({length:28},(_,k)=>{
+      const t = k*Math.PI/14;
+      return c.clone().addScaledVector(half,soft(Math.cos(t))).addScaledVector(out,thick[i].x*soft(Math.sin(t)));
+    });
+  })),material);
+}
+
 function frame({L,C,part}) {
   const alloy = powder(C.frame), dark = M.darkSteel;
   const head = t => L.headTop.clone().addScaledVector(V(Math.sin(L.rake),-Math.cos(L.rake)),t).toArray();
@@ -32,30 +52,26 @@ function frame({L,C,part}) {
   const tail = [boss(.285,.759,0,.013,.234,dark),boss(-.111,.932,0,.011,.238,dark)];
   for (const s of [-1,1]) {
     const z = .161*s;
-    // Open arch over the clutch case. Stepped pivot tower and arched
-    // down-leg are characteristic of the first 5VX casting.
-    const arch = [[.547,.289],[.535,.554],[.529,.630],[.608,.672],
-      [.765,.738],[.866,.784],[.970,.787],[.970,.693],[.926,.683],
-      [.891,.643],[.873,.586],[.880,.531],[.932,.474],[.921,.443],
-      [.897,.448],[.825,.508],[.803,.569],[.812,.645],[.697,.600],
-      [.647,.562],[.624,.519],[.620,.435],[.614,.388],[.614,.359],[.613,.287]];
-    const spar = plate(arch,z,.043,alloy,.022,[{x:L.pivot.x,y:L.pivot.y,r:.021}],.006);
-    // Flare the front leg around the cylinder bank and right timing cover.
-    const positions = spar.geometry.attributes.position;
-    for (let i=0;i<positions.count;i++) {
-      const t = Math.min(1,Math.max(0,(positions.getX(i)-.74)/.08),
-        Math.max(0,(.72-positions.getY(i))/.10));
-      positions.setZ(i,positions.getZ(i)+t*(s<0 ? -.021 : .034));
-    }
-    spar.geometry.computeVertexNormals();
-    cast.push(spar,
-      P.rectTube([ [.920,.738,s*.159],[1.003,.757,s*.154],[1.084,.817,s*.052],
-        head(.087)],.056,.094,{bendRadius:.045,cornerRadius:.013,material:alloy}),
+    // Cast spar and slim front leg as crowned sections. The edge pairs are read
+    // from the 2005 press photo and the side photo scaled by the wheelbase (estimates).
+    const z2 = s<0 ? .021 : .034, neck = head(.087);
+    cast.push(beam(s,alloy,[
+        [neck[0]-.012,neck[1]+.046,neck[0]+.012,neck[1]-.046,0,.024],
+        [1.070,.856,1.094,.768,.052,.026],[1.026,.818,1.044,.727,.112,.026],
+        [.968,.803,.966,.712,.153,.024],[.905,.804,.898,.698,.161,.0215],[.836,.793,.838,.684,.161,.0215],
+        [.742,.764,.770,.668,.161,.0215],[.640,.713,.700,.626,.161,.0215],[.548,.655,.648,.575,.161,.0215],
+        [.505,.575,.621,.515,.161,.0215],[.503,.440,.614,.440,.161,.0215],[.508,.350,.612,.350,.161,.0215],
+        [.512,.288,.606,.288,.161,.0215]]),
+      beam(s,alloy,[
+        [.945,.752,.806,.738,.157,.012],[.931,.708,.808,.696,.160,.0185],[.895,.658,.822,.642,.161+.6*z2,.0205],
+        [.878,.598,.823,.590,.161+z2,.0205],[.878,.542,.830,.530,.161+z2,.0205],
+        [.897,.507,.856,.496,.161+z2,.0205],[.917,.484,.896,.462,.161+z2,.0205]]),
       boss(L.pivot.x,.438,z,.031,.056,alloy,.020),
       boss(.609,.597,z,.017,.05,alloy),
       boss(.550,.648,z,.018,.041,alloy),
-      plate([[.537,.578],[.498,.693],[.522,.705],[.670,.639]],s*.138,.025,alloy,.013,
-        [P.filletPolygon([[.535,.673],[.604,.642],[.551,.617]],.011)]),
+      // Rear Y-brace with its open pocket under the seat nose.
+      plate([[.506,.585],[.436,.692],[.447,.710],[.560,.704],[.690,.722],[.640,.625]],s*.138,.025,alloy,.012,
+        [P.filletPolygon([[.482,.684],[.588,.681],[.568,.648],[.518,.630]],.011)]),
       P.rectTube([[.540,.660,.139*s],[.477,.688,.102*s],[.429,.688,.022*s]],
         .034,.037,{material:alloy,bendRadius:.025}),
       boss(.429,.688,.023*s,.018,.014,alloy,.006)
@@ -72,9 +88,9 @@ function frame({L,C,part}) {
     const rail = (...points) => P.rectTube(points,.023,.028,{material:dark,bendRadius:.040});
     tail.push(rail([.554,.670,s*.132],[.451,.720,s*.122],[.281,.759,s*.113],
       [.135,.830,s*.115],[.039,.870,s*.134],[-.111,.932,s*.119]),
-      rail([.552,.526,s*.144],[.300,.661,s*.136],[.085,.821,s*.138],[.015,.885,s*.132]),
+      P.tube([[.552,.526,s*.144],[.300,.661,s*.138],[.085,.821,s*.138],[.015,.885,s*.132]],.0125,{material:alloy,radial:12}),
       rail([.290,.666,s*.135],[.281,.759,s*.113]),
-      boss(.55,.526,s*.138,.019,.035,dark));
+      boss(.55,.526,s*.138,.019,.035,alloy));
     bolts.push(fastener(.552,.526,s*.184,.010));
   }
   part('frame','CF die-cast frame','frame',batch(...cast),[.04,.49,0],
@@ -110,7 +126,9 @@ function frontEnd(ctx) {
     const leg = P.forkLeg({side,innerDia:.043,outerDia:.056,axleDia:.020,
       length:.735,sliderLength:.366,caliperLugs:true,capMaterial:M.stainless});
     leg.slider.add(plate([[-.009,.187],[-.046,.202],[-.045,.223],[-.012,.230]],
-      0,.016,M.castAlu),fastener(-.036,.214,s*.009));
+      0,.016,M.castAlu),fastener(-.036,.214,s*.009),
+      // Black dust cover over the top quarter of the slider.
+      P.lathe([[.0285,.268],[.0302,.270],[.0302,.350],[.0295,.3685],[.0225,.3695],[.0225,.268]],{material:M.blackPlastic,closed:true,segments:28}));
     part('fork_inner_'+side,'Fork stanchion ('+side+')','front',at(leg.stanchion,offset,axle.y,z),
       [.23,.27,s*.36],'43 mm chromed tube clamped at both yokes.','Steel',1.45,steer);
     part('fork_outer_'+side,'Fork slider ('+side+')','front',at(leg.slider,offset,axle.y,z),
@@ -137,7 +155,7 @@ function rearEnd(ctx) {
   for (const s of [-1,1]) {
     const z = .139*s;
     // S1 box-section rails with elongated axle slots and separate adjuster plates.
-    const rail = plate([[x-.043,-.035],[x-.043,.035],[-.19,.041],[-.015,.026],[-.015,-.026],[-.2,-.038]],
+    const rail = plate([[x-.043,-.036],[x-.043,.036],[-.2,.041],[-.152,.041],[-.052,.037],[-.015,.026],[-.015,-.026],[-.052,-.037],[-.152,-.040],[-.2,-.040]],
       z,.028,alu,.006,[P.roundedHull([[x-.019,0,.011],[x+.026,0,.011]])],.0025);
     // Taper the outer face into the gap between the frame's pivot towers.
     const pos = rail.geometry.attributes.position;
@@ -146,6 +164,9 @@ function rearEnd(ctx) {
       pos.setZ(i,pos.getZ(i)-t*.83*(pos.getZ(i)+s*.014));
     }
     rail.geometry.computeVertexNormals();
+    // Keep the wide side faces flat; averaged corner normals drew a white wedge.
+    const nor = rail.geometry.attributes.normal;
+    for (let i=0;i<nor.count;i++) if (Math.abs(nor.getZ(i))>.8) nor.setXYZ(i,0,0,Math.sign(nor.getZ(i)));
     arm.push(rail,
       plate([[x-.024,-.024],[x+.025,-.024],[x+.025,.024],[x-.024,.024]],
         s*.156,.006,M.darkSteel,.004,[{x,y:0,r:.0105}]),
@@ -165,15 +186,15 @@ function rearEnd(ctx) {
     boss(x,0,-.11625,.0115,.0175,M.steel,.010),
     boss(x,0,.10925,.013,.0315,M.steel,.010)),[-.56,0,.52],'Spindle and hub spacers.','Steel',.53,sw);
   r.extra.shock = b.node('shock',b.root,L.shockBottom.toArray());
-  ctx.shock = P.shock({length:L.shockTop.distanceTo(L.shockBottom),springColor:'#b22621',
+  ctx.shock = P.shock({length:L.shockTop.distanceTo(L.shockBottom),springColor:'#2a2b2d',
     springDia:.068,coils:7,reservoir:'none',wire:.010});
   part('rear_shock','Monocross shock','rear',ctx.shock,[.02,.37,.34],
     'Linkless monoshock. 50 mm damper stroke for 130 mm rear wheel travel.','Steel and aluminium',3.24,r.extra.shock);
   buildWheel(ctx,false);
 }
 
-function footControls({b,L,part}) {
-  const alu = M.castAlu;
+function footControls({b,L,C,part}) {
+  const alu = M.castAlu, heel = powder('#c9cbcc'), tubeMat = powder(C.frame);
   for (const s of [-1,1]) {
     const side = s<0 ? 'left' : 'right';
     const peg = folded => {
@@ -187,8 +208,9 @@ function footControls({b,L,part}) {
     const bracket = batch(
       plate([[.593,.290],[.584,.410],[.517,.417],[.408,.477],[.437,.397],[.478,.327]],
         s*.188,.018,alu,.014,[P.filletPolygon([[.504,.351],[.553,.389],[.558,.329]],.008)]),
-      plate([[.423,.461],[.452,.412],[.502,.406],[.550,.406]],s*.199,.005,M.darkSteel,.008),
-      fastener(.468,.422,s*.203),fastener(.512,.413,s*.203),
+      // Bright triangular heel guard, bolted to the hanger.
+      plate([[.334,.516],[.350,.516],[.449,.470],[.512,.418],[.504,.404],[.402,.408],[.386,.420]],s*.2035,.005,heel,.008,[],.0015),
+      fastener(.402,.448,s*.206),fastener(.468,.424,s*.206),
       ...[.311,.392].map(y => fastener(.566,y,s*.198,.010)),
       at(peg(false),L.peg.x,L.peg.y,s*L.peg.z),
       boss(.473,.352,s*.20,.015,.022,alu),
@@ -196,13 +218,13 @@ function footControls({b,L,part}) {
     part('footpeg_'+side,'Rider footrest ('+side+')','controls',bracket,[0,-.08,s*.4],
       'Folding rubber-topped peg with heel guard and pivot bracket.','Aluminium and rubber',.63);
     const hanger = batch(
-      plate([[.104,.826],[.183,.534],[.217,.532],[.390,.693],[.354,.722],[.179,.801]],
-        s*.160,.016,alu,.012,[P.filletPolygon([[.154,.773],[.206,.577],[.343,.697]],.013)]),
-      ...[[.135,.790],[.362,.692]].flatMap(([x,y])=>[
-        boss(x,y,s*.143,.012,.030,alu),fastener(x,y,s*.169,.009)]),
-      at(peg(true),.201,.552,s*.171));
+      ...[[[.222,.719],[.137,.571]],[[.352,.633],[.137,.545]]].map(([from,to]) =>
+        P.tube([[...from,s*.139],[from[0]-.018,from[1]-.016,s*.147],[...to,s*.158]],.0095,{material:tubeMat,radial:12})),
+      plate([[.150,.592],[.158,.530],[.128,.531],[.108,.552],[.122,.592]],s*.160,.012,tubeMat,.008),
+      fastener(.144,.557,s*.167,.008),
+      at(peg(true),.128,.558,s*.171));
     part('passenger_peg_'+side,'Pillion footrest ('+side+')','controls',hanger,[-.2,.09,s*.43],
-      'Open triangular hanger with folding passenger peg.','Cast aluminium',.52);
+      'Two welded tubes in a V carry the folding passenger peg.','Cast aluminium',.52);
   }
   const brake = b.rig.extra.pedal = at(P.brakePedal({length:.138,material:alu}),.49,.332,.216);
   brake.rotation.z = -.26;

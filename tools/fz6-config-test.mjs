@@ -78,7 +78,8 @@ assert.equal(o.paint[2].rimsHex.toLowerCase(), specs.colors[2].rims.toLowerCase(
 assert.deepEqual(o.rims.map((r) => r.id), ['oem', 'silver', 'low-gloss-black', 'black', 'polished']);
 assert.equal(o.data.rims.front.size, '17 × MT3.50');
 assert.equal(o.data.rims.rear.size, '17 × MT5.50');
-assert.equal(o.tyres.length, 1, 'no invented road-tyre alternatives');
+const sourced = (list) => list.every((t) => t.source && (t.generic ? /tread preview/.test(t.model) : t.brand)); // real tyres name their source; the rest are labelled tread previews
+assert.ok(sourced(o.tyres.slice(1)), 'no invented road-tyre alternatives');
 assert.equal(o.exhaust.length, 11, 'all 11 FZ6 exhaust options exposed');
 assert.equal(o.exhaust[0].id, 'fz6-stock', 'stock 2005 exhaust is first/default');
 assert.deepEqual(o.intake.map((x) => x.id), ['fz6-intake-stock', 'fz6-intake-panel-filter']);

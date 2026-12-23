@@ -65,25 +65,52 @@ const FMEP0 = 0.95; // bar (CAL against specs.js torque)
 // Tags: [LIT] literature value, [EST] estimate (range in the comment), [CAL] fitted to the YouTube / CC recordings.
 export const RC_DEFAULTS = {
   // (1) per-cycle stochastic combustion, per cylinder (SYNTH-DESIGN §23.1)
-  kerSig: 0.06,     // σ (log) of the flame-kernel (0–10 % burn) duration at full load, high turbulence [LIT Heywood §9.4: 0.06–0.15;
-                    //    CAL low end: DR650SE idle period jitter 4.3 % at 0.09 vs real 2.7–5.3 %, hfLock 0.39 vs 0.64]
-  kerLoad: 0.8,     // × (1 + kerLoad·(1 − ℓ)), ℓ = trapped fresh charge / WOT charge: low charge density and turbulence [EST 0.8–2]
+  kerSig: 0.1,      // σ (log) of the flame-kernel (0–10 % burn) duration at full load, high turbulence [LIT Heywood §9.4: 0.06–0.15;
+                    //    four-stroke-life: mid-range; 0.06 left every loaded firing alike (cycle energy σ 0.12 dB, real 0.3–1.3)]
+  kerLoad: 0.2,     // × (1 + kerLoad·(1 − ℓ)), ℓ = trapped fresh charge / WOT charge: low charge density and turbulence [EST 0–2; CAL: idle and load σ of the
+                    //    recorded cycle energy differ far less than 0.8 gave]
   kerDil: 0.15,     // + kerDil·max(0, x_r − 0.08): residual-gas dilution slows and scatters the kernel [EST 0.1–1.5; CAL DR650SE
                     //    idle: 0.4 gave idle wobble 2.7–3.3 % (real 1.4–2.6), 0.15 gives 1.7–2.9 % with jitDet 2.5–3.2 % (real 2.7–5.3)]
   burnSig: 0.55,    // σ of the main (10–90 %) burn = burnSig × σ_kernel [LIT Heywood fig. 9-36: COV(main) ≈ ½ COV(kernel)]
   burnCorr: 0.6,    // correlation of the main-burn draw with the kernel draw [LIT 0.5–0.7]
-  cycRho: 0.15,     // AR(1) memory of the turbulence draw from one cycle to the next [EST 0–0.3]
+  cycRho: -0.3,     // AR(1) memory of the draw from one cycle to the next: a weak cycle leaves unburnt charge that feeds the next
+                    //    one [LIT prior-cycle anti-correlation −0.2 … −0.5, lean / diluted SI]; also cuts the slow hunting
   lamSig: 0.025,    // σ of the per-cycle λ (fuel actually delivered / mean) of a carburettor: wall film, droplets [EST 0.02–0.05]
   lamSigEfi: 0.012, // same for port injection (per-cycle injector scatter, film) [EST 0.005–0.02]
   lamRho: 0.3,      // AR(1) memory of the mixture draw (film / puddle dynamics span cycles) [EST 0.2–0.8; slow idle wander]
   ignSig: 0.3,      // spark-timing scatter, ° crank (CDI / ECU pickup jitter) [EST 0.2–0.5]
+  heatSig: 0.04,    // σ (log) of the heat a cycle releases at a given mean charge: per-cycle trapped mass, stratification, quench;
+                    //    follows the kernel draw (slow kernel → weaker cycle) [LIT COV(IMEP) 2–5 % part load, 1–2 % WOT]
+  // four-stroke life (2026-12-23, research/sounds/FOUR-STROKE-LIFE.md): in follow mode the game's rpm is exact, so the crank was a
+  // phase-locked oscillator. The target gets the slow wander of a hand on the grip and a real road, and the lock is
+  // loose while the target is steady, so each cycle's combustion moves its own period.
+  wanRpm: 0.007,    // σ of the slow relative speed wander of a steady follow target [CAL recordings: 1 s rpm σ 0.4–2 %]
+  wanTau: 0.9,      // s, correlation time of the load disturbance behind it [EST 0.3–2]
+  wanLoad: 0.07,    // σ of the matching relative throttle-area wander (rpm lags load, as on the road) [EST 0.05–0.15]
+  regU: 30,         // m/s, velocity below which the silencer's own flow noise (dipole, ∝ u³: separated flow at perforations and
+                    //    baffles) exceeds the free jet's quadrupole u⁴; both share the tail-pipe band [LIT regenerated noise, EST 30–150]
+  hissA0: 150,      // mm², throttle area at which the intake hiss has its calibrated level; the source is the jet's turbulent area,
+                    //    p_rms ∝ √A at a given velocity. 0 = the old law without area: a choked idle gap hissed like an open bore
+  valveDeg: 1.2,    // °, lash and seat mismatch between the two valves of a pair: two contacts instead of one [EST 0.5–2]
+  rollK: 0.02,      // rolling gear / chain / bearing noise: random tooth and roller contacts into the crankcase bank, grows with speed and
+                    //    with the instantaneous torque; the only mechanical source that does not stop between firings [CAL]
+  rollHz: 3000,     // corner of the rolling part's contact filter at 4000 rpm, Hz, ∝ speed (× 0.5–2): a contact patch b passing at the mesh sliding /
+                    //    rolling speed v low-passes the roughness at ≈ v/πb [EST 1–6 kHz; CAL onboard cruises: 4–8 kHz 7–14 dB below 2–4 kHz]
+  rollBr: 0,        // share of the rolling part made by contacts too short for that filter (chain rollers, bearing rolling elements): as bright as the
+                    //    idle chatter, the same level at 1 kHz [CAL per bike: only where a recorded ride has the 2–8 kHz for it]
+  rollI: 1,         // idle part of it: unloaded gears, primary drive and clutch basket chattering in their lash [CAL per bike]
+  roughK: 0.6,      // gain on the pressure-jerk (d²p/dt²) path into the crankcase: identical in every cycle, it was the most regular
+                    //    sound of every cruise (0.3–1 kHz cycle correlation 0.91, real 0.64) [CAL four-stroke-life]
+  pllSoft: 0.4,     // s added to the speed-lock time constant while the target is steady (0 = the old 0.05–0.25 s lock)
   // (1) aperiodic turbulent flow noise. Valve-curtain jet (in the duct at the port): Lighthill amplitude (K_VJ law, as
   // before) through a Strouhal band at St·U/D_h, D_h = 2 × lift (annular gap). Tail-pipe jet (radiated at the outlet):
   // Lighthill u⁴ law (as before) through a Strouhal band at St·U/D_out instead of the fixed 1.8 / 4.2 kHz band-passes.
   vjSt: 0.2,        // Strouhal number of the valve-curtain jet peak [LIT 0.15–0.3, Tam]
   vjQ: 0.6,         // band-pass Q of the valve-jet spectrum (broad hump) [EST 0.5–0.8]
-  vjK: 1.0,         // gain on the K_VJ Lighthill law [CAL]
-  jetSt: 0.2,       // Strouhal number of the tail-pipe jet mixing-noise peak (90° observer) [LIT 0.15–0.25]
+  vjK: 0.25,        // gain on the K_VJ Lighthill law [CAL four-stroke-life: at 1 the port jet was the only sound above 1 kHz under load,
+                    //    chopped by every blow-down (HF envelope locked 0.80, real 0.14–0.4)]
+  jetSt: 0.12,      // Strouhal number of the tail-pipe jet mixing-noise peak (90° observer) [LIT 0.15–0.25 clean jet, lower for the thick turbulent
+                    //    pipe flow behind a silencer]
   jetQ: 0.5,        // band-pass Q of the tail-pipe jet spectrum [EST 0.4–0.7]
   jetMem: 8.0,      // plume memory: decay time of the jet-noise source after a blow-down, ms, for a 38 mm outlet (∝ D): the
                     //    convection time of the 5–20 D noisy plume [EST 3–12; CAL cruise roughness: DR650SE Rdw 1.98 → 0.8, real 0.88]
@@ -105,14 +132,17 @@ export const RC_DEFAULTS = {
   etaFin: 0.02,     // loss factor of the fins [EST 0.01–0.04]
   basketR: 0,       // clutch-basket radius, mm; 0 → clamp(1.25 mm × primary driven teeth, 55, 90) [EST]
   etaClutch: 0.04,  // loss factor of basket + plates + springs (oil-wetted friction stack) [EST 0.02–0.06]
-  headE: 1.0,       // head-bank energy per unit impulse re the old 6-mode bank (level kept, spectrum spread) [CAL]
+  headE: 1.6,       // head-bank energy per unit impulse re the old 6-mode bank (level kept, spectrum spread) [CAL four-stroke-life: + 2 dB,
+                    //    recorded idles have 2–4 kHz 3–6 dB higher; more would bury the quiet exhausts of a bike under its valve train]
   clutchE: 1.0,     // clutch-bank energy per unit impulse re the old 4-mode bank [CAL]
   // (3)+(4) per-event mechanical detail: finite contact pulses (half-sine, area = the old impulse), random per event
   seatTau: 0.15,    // valve-seating contact, ms (steel valve on a hardened seat insert, Hertz, seen through the head) [EST
                     //    0.05–0.2; CAL: 0.08 gave idle HF kurtosis 27 / 7.5 clicks/s at the DR650SE (before 8.8 / 1.5), 0.15 → 9.7 / 0.8]
   lashTau: 0.22,    // lash take-up (tappet / rocker / bucket through an oil film), ms [EST 0.1–0.3; CAL with seatTau]
   slapTau: 0.6,     // piston-slap contact through the oil squeeze film, ms [EST 0.3–1.2; twostroke.js uses the same]
-  mechSig: 0.2,     // σ (log) of every impact amplitude (oil film, lash, piston secondary motion) [EST 0.15–0.4; idle hfLock]
+  valveOil: 0.5,    // oil-film cushion of the valve-train contacts: impact ∝ ω^(1 − valveOil) above 1500 rpm. The squeeze film thickens with the
+                    //    entrainment speed; ∝ ω made the valves of a cruising single 4 dB too loud and too spiky (HF kurtosis 9–12, real 3.4–4.4) [EST 0–0.6; CAL]
+  mechSig: 0.16,    // σ (log) of every impact amplitude (oil film, lash, piston secondary motion) [EST 0.15–0.4; idle hfLock]
   slapDeg: 2.0,     // σ of the slap angle, ° (piston tilt) [EST 1–4]
   slap2: 0.15,      // probability of a second, weaker slap contact 0.5–1.5 ms later [EST 0.1–0.25]
   bounce: 0.25,     // valve-bounce probability at the redline (∝ (N/redline)⁴), second seating 0.3–0.8 ms later [EST]
@@ -304,7 +334,7 @@ class Chain {
     const F = () => new Float64Array(MAXSEG);
     this.L = F(); this.A = F(); this.d = F(); this.x0 = F(); this.hot = F();
     this.T = F(); this.c = F(); this.rho = F(); this.Z = F(); this.Y = F(); this.N = F();
-    this.lg = F(); this.lk = F(); this.la = F(); this.lfc = F(); this.lpF = F(); this.lpB = F(); this.dcF = F(); this.dcB = F(); this.dcA = 0;
+    this.portTransmission = 1; this.lg = F(); this.lk = F(); this.la = F(); this.lfc = F(); this.lpF = F(); this.lpB = F(); this.dcF = F(); this.dcB = F(); this.dcA = 0;
     this.fo = F(); this.bo = F(); this.fi = F(); this.bi = F();
     this.jt = new Int8Array(MAXSEG); this.jp = F(); this.jq = F(); this.js = F(); this.jm = F(); this.jK = F();
     this.jKf = F(); this.jKb = F(); this.jAs = F(); // Borda–Carnot loss coefficients (flow j→j+1 / j+1→j) and the smaller area
@@ -343,6 +373,7 @@ class Chain {
       this.jm[j] = jn.type === 'orifice' ? (jn.L || 0.02) : 0; // slot/neck length → inertance
       this.jq[j] = 0; this.js[j] = 0;
     }
+    this.portTransmission = this.lg[0];
     // quasi-steady separation loss at sudden area changes (plain KL junctions): Δp = ½ρu²K on the small-side
     // velocity, K = (1−σ)² for a sudden expansion and ≈ 0.5(1−σ) for a sudden contraction (σ = A_small/A_large;
     // Idelchik / Munson). Linear acoustics is lossless at such steps; real mufflers are amplitude-limited by exactly
@@ -375,7 +406,8 @@ class Chain {
     this.updateGas(hot ? 650 : 305, true);
   }
   /** per-segment gas temperature → c, ρ, Z, delay. Called at control rate. Tport = header gas T at the port. */
-  updateGas(Tport, snap) {
+  updateGas(Tport, snap, loss = 0, exchange = 0) {
+    if (exchange) this.lg[0] += exchange * (this.portTransmission * (1 - loss) - this.lg[0]);
     const fs = this.fs;
     for (let i = 0; i < this.n; i++) {
       let T;
@@ -404,6 +436,7 @@ class Chain {
     for (let j = 0; j < this.n - 1; j++) if (this.jt[j] === J_ORIFICE) this.js[j] = this.rho[j + 1] * this.jm[j] / Math.max(1e-6, this.jK[j]) * fs;
   }
   clear() {
+    this.lg[0] = this.portTransmission;
     for (let i = 0; i < this.n; i++) { this.f[i].fill(0); this.b[i].fill(0); this.lpF[i] = 0; this.lpB[i] = 0; this.dcF[i] = 0; this.dcB[i] = 0; }
     for (let j = 0; j < this.n; j++) { this.jq[j] = 0; }
     this.rLp = 0; this.Qout = 0; this.Qprev = 0; this.rad = 0; this.qEnd = 0; this.Qm = 0;
@@ -907,6 +940,7 @@ export class PhysicalEngine {
     this.Fpipe = 0; this.Opipe = 0; this.popE = 0; this.popRate = 0; this.popT = 0;
     this.thrS = 0; this.thrEff = 0; this.thrSlow = 0; this.slide2 = 0; this.pumpFuel = 0; this.abyp = 2.5e-5; this.abypTrim = 0;
     this.dlOn = false; this.wv = 0; this.dlPhi = 0;
+    this.hissK = 1; this.rollA = 0; this.rollB = 0; this.rollKz = 0; this.rollL = 0; this.rollZ = 0; this.wanD = 0; this.wanX = 0; this.wanK = 1; this.wanT = 1; this.wanSoft = 0; this.wanSl = 0; this.wanPrev = 0; this.rcHeat = 1;
     this.Ipll = 0; this.wBins = new Float64Array(720); this.wSum = 0; this.binPrev = -1; this.wTargetPrev = 0; this.wTargetS = 0;
     this.ign = true; this.killed = false; this.limitCut = false; this.sparkSkip = false;
     this.starterOn = false; this.starterT = 0; this.kickT = -1; this.kicks = 0; this.kickRot = 0; this.startKind = ''; this.stopped = true;
@@ -928,7 +962,7 @@ export class PhysicalEngine {
     this.popE0 = 0; this.popT = 0; this.popDur = 0.002; this.popXb = 0; this.chainG = 1; this.tgN = 900; this.tgD = 1; this.tgRef = 900;
     if (!this.ppPrev) { this.ppPrev = new Float64Array(2); this.krEx = new Float64Array(2); }
     this.ppPrev.fill(PATM); this.krEx.fill(1);
-    this.thrRaw = 0; this.wMean = 0; this.egtLast = 650; this.vizBin = -1; this.limitCutNow = false; this.ignEff = true; this.portPEx = 0; this.portPIn = 0; this.oL = 0; this.oR = 0; this.mdExMean = 0.005; this.mHdr = 4e-4; this.mbRunner = 0; this.closedT = 0; this.wMeanPrev = 0; this.accPk = 0; this.slapSg = 0; this.slapArm = 0;
+    this.thrRaw = 0; this.wMean = 0; this.egtLast = 650; this.vizBin = -1; this.limitCutNow = false; this.ignEff = true; this.portPEx = 0; this.portPIn = 0; this.oL = 0; this.oR = 0; this.portLoss = 0; this.mdExMean = 0.005; this.mHdr = 4e-4; this.mbRunner = 0; this.closedT = 0; this.wMeanPrev = 0; this.accPk = 0; this.slapSg = 0; this.slapArm = 0;
   }
 
   /** put the cylinder in a sensible equilibrium (and optionally pre-warm the pipe). */
@@ -1046,6 +1080,29 @@ export class PhysicalEngine {
     const sl = (efi ? rc.lamSigEfi : rc.lamSig) * k, rl = rc.lamRho, xl = rl * X[8 + i] + Math.sqrt(1 - rl * rl) * rng.gauss(); X[8 + i] = xl;
     O[2] = clamp(1 + sl * xl, 0.85, 1.15);
     O[3] = rc.ignSig * this.phys.ccv * rng.gauss();
+    const sh = rc.heatSig * k; this.rcHeat = sh > 0 ? clamp(Math.exp(-sh * (0.6 * xk + 0.8 * rng.gauss()) - 0.5 * sh * sh), 0.7, 1.3) : 1;
+  }
+  /**
+   * Follow-mode life at the control rate (both four-stroke engines). A band-limited load disturbance d (OU, wanTau)
+   * moves the throttle area by wanLoad·d and, integrated through the bike's inertia (relaxation 1.5·wanTau), the speed
+   * target by wanRpm·x. wanSoft is the lock's slack: 1 while the target is steady, 0 while it moves or is being caught.
+   */
+  _wander(dt) {
+    const rc = this.rc, c = this.c, wt = c.rpm * TAU / 60;
+    if (this.mode !== 'follow' || !(c.running > 0) || wt < 40) { this.wanK = 1; this.wanT = 1; this.wanSoft = 0; this.wanPrev = wt; return; }
+    if (rc.wanRpm > 0 || rc.wanLoad > 0) {
+      const a = dt / rc.wanTau, b = a / 1.5;
+      this.wanD += -a * this.wanD + Math.sqrt(24 * a) * xs(this.xsS, 14); // unit-variance OU (uniform steps, variance 1/12)
+      this.wanX += b * (1.6 * this.wanD - this.wanX);                     // ≈ unit variance: Var = 1.6²·b/(a + b)
+      // no wander into the limiter; the noise is bounded at 2.5 σ; the same load disturbance moves a slow crank more (Δω/ω = ΔE/Jω²)
+      const h = clamp((this.limiterRpm - c.rpm) / (0.05 * this.limiterRpm), 0, 1) * this.phys.ccv;
+      this.wanK = 1 + rc.wanRpm * h * clamp(3500 / c.rpm, 1, 2) * clamp(this.wanX, -2.5, 2.5);
+      this.wanT = 1 + rc.wanLoad * h * clamp(this.wanD, -2.5, 2.5);
+    } else { this.wanK = 1; this.wanT = 1; }
+    const sl = Math.abs(wt - this.wanPrev) / dt / wt; this.wanPrev = wt;    // relative target slew, 1/s
+    this.wanSl += (sl - this.wanSl) * (sl > this.wanSl ? Math.min(1, dt / 0.02) : dt / 0.25);
+    const e = (this.wMean > 1 ? this.wMean : this.w) / wt - 1, qs = this.wanSl / 0.15, qe = e / 0.06;
+    this.wanSoft = 1 / ((1 + qs * qs) * (1 + qe * qe * qe * qe));
   }
   /** laminar flame-speed factor S_L(φ) / S_L(1.1) (Metghalchi–Keck shape for gasoline), floored */
   _slf(phi) { const d = phi - 1.1; return Math.max(0.35, 1 - 2.1 * d * d); }
@@ -1070,8 +1127,13 @@ export class PhysicalEngine {
    *  random level per event and, at high speed, a bounce (second seating) */
   _valve4(A, seat, rpm, rng) {
     const rc = this.rc;
-    if (!seat) { this._p4(this.r4H, A * this._mj(rng), rc.lashTau, 0); return; }
-    this._p4(this.r4H, A * this._mj(rng), rc.seatTau, 0);
+    const tau = seat ? rc.seatTau : rc.lashTau;
+    if (rpm > 1500) A *= Math.pow(1500 / rpm, rc.valveOil);
+    if (rc.valveDeg > 0) { // the pair's second valve lands later; same total energy
+      A *= 0.7071; this._p4(this.r4H, A * this._mj(rng), tau, rc.valveDeg * (0.6 + 0.8 * rng.next()) / (6 * Math.max(300, rpm)));
+    }
+    this._p4(this.r4H, A * this._mj(rng), tau, 0);
+    if (!seat) return;
     const q = rpm / this.geo4.redline, pb = rc.bounce * q * q * q * q;
     if (pb > 0 && rng.next() < pb) this._p4(this.r4H, A * (0.2 + 0.25 * rng.next()), rc.seatTau, 0.3e-3 + 0.5e-3 * rng.next());
   }
@@ -1081,6 +1143,25 @@ export class PhysicalEngine {
     const rc = this.rc, a = A * this._mj(rng);
     this._p4(this.r4B, a, rc.slapTau, 0);
     if (rng.next() < rc.slap2) this._p4(this.r4B, a * (0.3 + 0.2 * rng.next()), rc.slapTau, 0.5e-3 + 1e-3 * rng.next());
+  }
+
+  /** intake hiss: turbulent area of the throttle jet (rc.hissA0), clamped to + 3 dB */
+  _hissArea(A) { const a0 = this.rc.hissA0; return a0 > 0 ? Math.min(1.41, Math.sqrt(A * 1e6 / a0)) : 1; }
+  /** rolling-contact excitation levels at the control rate. rollA: unloaded gears float in their lash and chatter at idle (short, bright
+   *  impacts); that fades once the shafts run fast enough to press one flank. rollB: loaded tooth and roller contacts, ∝ speed near
+   *  idle, ∝ speed^2.25 (45 log N, Anderton / Priede; the same-mic R6 ride recording rises 18–25 dB from idle to 4470 rpm) well
+   *  above it, with the root of the instantaneous gear / chain load (it breathes with every compression and power stroke) and with
+   *  the transmitted torque (mesh deflection). A finite contact patch averages everything shorter than its passing time, so rollB
+   *  is low-passed at a corner ∝ speed (rc.rollHz). Both are exactly 0 on a crank that does not turn */
+  _rollLevel(rpm) {
+    const n = Math.abs(rpm), rc = this.rc; // cranking can kick back: |rpm|
+    if (n < 5) { this.rollA = 0; this.rollB = 0; return; }
+    const q = Math.min(2.5, n / 4000), i2 = n / 2200 * (n / 2200), s = Math.min(1, n / 700);
+    const t = Math.sqrt(Math.min(10, Math.abs(this.Tgas) / this.torquePeak));
+    const vA = rc.rollK * rc.rollI * s * s * (0.06 + 0.07 * t) / (1 + i2 * i2);
+    const vB = rc.rollK * 0.2 * s * (q + q * q * Math.sqrt(Math.sqrt(q))) * (0.12 + 0.15 * t + 1.6 * Math.min(1.2, Math.abs(this.TnetMean) / this.torquePeak));
+    this.rollA += 0.4 * (vA + 2.5 * rc.rollBr * vB - this.rollA); this.rollB += 0.4 * ((1 - rc.rollBr) * vB - this.rollB);
+    const x = TAU * rc.rollHz * clamp(q, 0.5, 2) / this.fs; this.rollKz = x / (1 + x);
   }
 
   /** (7) post-oxidation of the header's fuel + oxygen store (cylinder i, or the single's store for i < 0) */
@@ -1127,7 +1208,7 @@ export class PhysicalEngine {
     if (!fired) complete = 0;
     this.complete = complete;
     this.mu0 = fresh;
-    this.Qcyc = this.eta * burnable * LHV * complete;
+    this.Qcyc = this.eta * burnable * LHV * complete * this.rcHeat;
     // what leaves at EVO unburned: fuel not burned (rich excess + incomplete) and oxygen not consumed
     // (7) an EFI limiter cuts fuel with the spark (rc.limCut 'fuel'): the cut cycle pumps out air only
     const fuelOut = this.limitCut && this.limFuel ? 0 : mFuel;
@@ -1167,7 +1248,22 @@ export class PhysicalEngine {
     if (this.strobeArmed && !this.strobeActive) { this.strobeActive = true; this.strobeArmed = false; this.strobeIdx = 0; this.strobeNextDeg = 0; }
   }
 
+  // Lumped loss of coherent pressure waves in the first header segment.
+  // With subambient pressure at exhaust opening, the port jet initially runs
+  // backwards. With a cold motored charge the dense slug mixes with hot gas.
+  // A uniform-temperature line resolves neither mixing process. Use the larger
+  // deficit as a proxy for mixing, without counting the same gas twice.
+  // EST (no matched coast-down reference): blend from weak mixing to strong
+  // separation around the critical pressure ratio (~0.54). Leave at least 20%
+  // transmission per pass. The DC flow still passes through the line unchanged.
+  _portLoss(p, T, Tp) {
+    const ratio = Math.min(p / PATM, T / Tp);
+    const x = clamp((0.8 - ratio) / 0.35, 0, 1);
+    return 0.8 * x * x * (3 - 2 * x);
+  }
+
   _evo() {
+    this.portLoss = this._portLoss(this.p, this.T, this.Tport);
     // the cycle's unburned fuel and spare oxygen go into the header
     this.Fpipe += Math.max(0, this.mFuelUnb);
     this.Opipe += Math.max(0, this.mAirEx) * 0.23;
@@ -1194,10 +1290,14 @@ export class PhysicalEngine {
     } else this.thrEff = this.thrS;
     const rpm = this.w * 60 / TAU;
     // throttle orifice area: bore × opening^1.4 + idle bypass (pilot), trimmed like an idle-air screw
-    const open = Math.pow(this.thrEff, 1.4);
+    if (this.r4On) { this._wander(dt); this._rollLevel(this.w * 60 / TAU); }
+    const open = Math.pow(this.thrEff, 1.4) * this.wanT;
     const Athr = this.carbA * open * 0.95 + this.abyp;
-    this.inC.jK[this.throttleJ] = Athr * 0.8;
-    this.inC.updateGas(305, false);
+    // The intake is isothermal. Only the throttle inertance depends on opening.
+    const intake = this.inC, j = this.throttleJ;
+    intake.jK[j] = Athr * 0.8;
+    if (intake.jt[j] === J_ORIFICE) intake.js[j] = intake.rho[j + 1] * intake.jm[j] / Math.max(1e-6, intake.jK[j]) * this.fs;
+    this.hissK = this.r4On ? this._hissArea(Athr) : 1;
     // exhaust gas temperature at the port: cycle EGT smoothed by pipe thermal inertia
     const egt = this.egtLast;
     // port gas temperature: cylinder EGT less port/header heat loss, which dominates at low mass flow
@@ -1205,9 +1305,11 @@ export class PhysicalEngine {
     const target = this.w > 20 ? clamp(TAMB + (egt - TAMB) * fT, 360, 1250) : 300;
     const tau = target > this.Tport ? 2.5 : 7;
     this.Tport += (target - this.Tport) * (1 - Math.exp(-dt / tau));
-    for (let i = 0; i < this.nEx; i++) this.ex[i].updateGas(this.Tport, false);
-    for (let i = 0; i < this.nExOld; i++) this.exOld[i].updateGas(this.Tport, false);
-    for (let i = 0; i < this.nExNext; i++) this.exNext[i].updateGas(this.Tport, false);
+    // ~3 ms for the port gas to turn over (EST 0.15 m at 50 m/s).
+    const exchange = Math.min(1, dt / 0.003);
+    for (let i = 0; i < this.nEx; i++) this.ex[i].updateGas(this.Tport, false, this.portLoss, exchange);
+    for (let i = 0; i < this.nExOld; i++) this.exOld[i].updateGas(this.Tport, false, this.portLoss, exchange);
+    for (let i = 0; i < this.nExNext; i++) this.exNext[i].updateGas(this.Tport, false, this.portLoss, exchange);
     // limiter / ignition
     const firing = this.ign && (this.mode === 'free' ? true : c.running > 0);
     // EngineSim owns ignition in follow mode. The audio crank can briefly cross the
@@ -1500,7 +1602,7 @@ export class PhysicalEngine {
       let u = ch.uOut > 0 ? Math.min(ch.uOut, 320) : 0;
       if (this.nExOld > 0) { const o = this.exOld[j < this.nExOld ? j : 0]; u = u * this.fadeNew + (o.uOut > 0 ? Math.min(o.uOut, 320) : 0) * this.fadeOld; }
       const u2 = u * u;
-      let jet = 2.5e-8 * u2 * u2 * ch.outR * 2 * ph.noiseGain;
+      let jet = 2.5e-8 * u2 * u * (u + this.rc.regU) * ch.outR * 2 * ph.noiseGain;
       if (this.slotDiscs > 0 && j === 0) jet *= 2.2;
       // realism-core-4t (5): Lighthill amplitude as before (same total rms: 0.344 = rms of the old 1.8 + 0.6 × 4.2 kHz
       // band-pair on the table noise), spectrum = a Strouhal hump at St·u/D_out that follows the instantaneous outflow:
@@ -1562,7 +1664,7 @@ export class PhysicalEngine {
     // venturi hiss ∝ throat velocity², injected at the throttle orifice side of the runner
     const radIn = ci.scatter(finI, 0, fs);
     const uthr = Math.abs(ci.jq[this.throttleJ]) / Math.max(1e-6, ci.jK[this.throttleJ]);
-    const hiss = 4.5e-6 * Math.min(uthr, 300) * Math.min(uthr, 300) * this.hissGain * ph.noiseGain * this.hissBP.run(nzT[(this.nzI = (this.nzI + 1) & NZM)]);
+    const hiss = this.hissK * 4.5e-6 * Math.min(uthr, 300) * Math.min(uthr, 300) * this.hissGain * ph.noiseGain * this.hissBP.run(nzT[(this.nzI = (this.nzI + 1) & NZM)]);
     // ── crank dynamics ──
     const Tgas = (p - PATM) * dVdth;
     const acc = this._tab(this.accT, deg);
@@ -1587,7 +1689,7 @@ export class PhysicalEngine {
       Tload = c.loadTorque * c.clutch * (w > 0 ? 1 : 0);
     } else {
       // PLL: cycle-mean speed (exact 720° moving average) locked to EngineSim.rpm
-      const wt = c.rpm * TAU / 60;
+      const wt = c.rpm * TAU / 60 * this.wanK;
       this.wTargetS += (wt - this.wTargetS) * 0.0015;
       const bin = deg | 0;
       if (bin !== this.binPrev) {
@@ -1598,7 +1700,7 @@ export class PhysicalEngine {
       const wMean = w > 40 ? this.wSum / 720 : w;
       const active = wt > 25 || (c.running && wt > 5);
       if (active) {
-        const tp = clamp(1.3 * 4 * Math.PI / Math.max(wt, 30), 0.05, 0.25);
+        const tp = clamp(1.3 * 4 * Math.PI / Math.max(wt, 30), 0.05, 0.25) + this.rc.pllSoft * this.wanSoft;
         // with the two-mass driveline the PLL (= EngineSim moving the bike) senses the vehicle side, which carries no
         // firing ripple; sensing the crank's 720° mean through the spring made a loop that self-oscillated
         const e = wt - (this.dlOn ? this.wv : wMean);
@@ -1677,7 +1779,7 @@ export class PhysicalEngine {
     }
     // combustion roughness: pressure-rise jerk d²p/dt² into the block
     const dpS = pN - this.pPrev; const d2 = dpS - this.dpPrev; this.dpPrev = dpS; this.pPrev = pN;
-    const rough = this.combHP.run(d2) * K_ROUGH;
+    const rough = this.combHP.run(d2) * K_ROUGH * this.rc.roughK;
     // neutral (clutch-basket / primary backlash) rattle: in neutral with the clutch in, the free gear train floats in its
     // backlash; every reversal of the crank acceleration throws it across the gap and it strikes the other flank. The
     // strike velocity ≈ √(2·α·backlash) grows with the PEAK angular acceleration of the phase that just ended (at the
@@ -1702,7 +1804,7 @@ export class PhysicalEngine {
     // valve train: ticks ring the head/rocker-cover modes (air-cooled fins ring longer)
     const head = K.head * this.head.run((this.excHead + eH) * (1 + 0.5 * noise)); this.excHead = 0;
     // structure: piston slap impulses + combustion roughness (d²p/dt²) through the block modes
-    const block = K.block * this.block.run(this.excBlock + eB + rough); this.excBlock = 0;
+    const block = K.block * this.block.run(this.excBlock + eB + rough + this.rollA * (noise - 0.65 * this.rollZ) + this.rollB * (this.rollL += this.rollKz * (noise - this.rollL))); this.rollZ = noise; this.excBlock = 0;
     const clutch = K.clutch * this.clutchB.run(this.excClutch + eC); this.excClutch = 0;
     const lever = K.lever * this.lever.run(this.excLever); this.excLever = 0;
     const thump = K.thump * this.thump.run(this.excThump); this.excThump = 0;

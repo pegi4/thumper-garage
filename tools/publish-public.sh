@@ -16,7 +16,7 @@ if [[ -n "${VERIFIED_COMMIT:-}" && "$HEAD_ID" != "$VERIFIED_COMMIT" ]]; then
 fi
 # Do not mix local uncommitted changes to the filter or credits with a release.
 if (( ! dry )); then
-  git diff --quiet "$HEAD_ID" -- tools/publish-public.sh tools/publish-snapshot.mjs tools/publish-exclude.txt tools/bike-preview-hashes.json tools/model-*.mjs tools/model-evidence.json || {
+  git diff --quiet "$HEAD_ID" -- tools/publish-public.sh tools/publish-snapshot.mjs tools/publish-exclude.txt tools/bike-preview-hashes.json tools/public-asset-hashes.json tools/model-*.mjs tools/model-evidence.json || {
     echo 'Commit the current publishing and attribution tools before release' >&2; exit 1;
   }
 fi

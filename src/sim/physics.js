@@ -85,6 +85,10 @@ import { PropCollider } from './bike/collide.js';
 export { tyreCurve };
 
 const G = 9.81;
+// Rebound damping of the skid plate on the arcade presets, N s/m. Without it a steep
+// jump face landed on the plate like a trampoline and threw the bike 9-17 m up.
+// Only faster than 3.5 m/s, so whoops keep their light skip.
+const BASH = 12000;
 const H = 1 / 480; // internal step
 const DEG = Math.PI / 180;
 
@@ -115,14 +119,25 @@ export const SURFACES = {
  */
 export const ASSISTS = {
   arcade: {
-    controller: 'arcade', tauR: 0.07, kA: 1.0, rCap: 1.05, slideMax: 22 * DEG, slideRecover: 2.5,
+    controller: 'arcade', tauR: 0.07, kA: 1.0, rCap: 1.05, slideMax: 22 * DEG, slideRecover: 3.2,
+    // rollWn: roll quickness (rad/s, × character.roll); berm: share of a banked turn's support the rider
+    // can use; powerSlide / brakeSlide: how far the rear steps out on the gas / on the rear brake while
+    // steering; slideHold: share of a power slide kept with the bars straight; brakeTurn: extra turn while backing it in; hookUp: share of a slide that ends up as heading
+    rollWn: 21, berm: 1, powerSlide: 27 * DEG, brakeSlide: 36 * DEG, brakeTurn: 0.75, hookUp: 0.2, brakeLock: true, slideHold: 0.1,
+    // whip: sideways / laid-over angle a held steer gives in the air; whipReturn: 1 = always straight for the landing
+    whip: 38 * DEG, whipLean: 34 * DEG, whipReturn: 1,
+    preload: 1.35,          // m/s of extra take-off speed from a loaded lip (body forward, then back)
     compress: true, envelope: 1, stepPush: 1.2, stepRise: 0.25, crestStick: 0.8, slipAround: 1.6, sideBias: 0.6, squareSwipe: true, engineBrakeShare: 0.6, engineBrakeMax: 0.45, linked: true, reverse: true, reverseMax: 1.6,
     // trail assist (trail-assist.js + bike/arcade.js): tops a turn the rider makes TOWARD the trail line
     // up by ≤ taCap·rMax, holds ≤ taGrip more grip paid in speed (taScrub). Keys only: a stick already
     // steers proportionally and pad riders were inside every target without it — with it (taPad 1 / 0.4)
     // their off-track rejoin got 0.1–0.15 s slower in the browser harness, so taPad = 0
-    trailAssist: 1, taCap: 0.6, taGrip: 0.25, taScrub: 1, taPad: 0,
-    propCrashVn: Infinity, bobbleVn: 7, softCrashVn: Infinity, washHold: Infinity,
+    trailAssist: 1, legPush: 420, taCap: 0.6, taGrip: 0.25, taScrub: 1, taPad: 0,
+    // late release of a held key (bike/arcade.js _lateRelease): taTrim = share of the turn eased off, for taLate s
+    // after a key that was steering toward a line more than taFollow rad away has brought the bike past it
+    taTrim: 0.65, taLate: 0.5, taFollow: 0.16,
+    // a head-on hit above headOnVn (m/s square on) still throws the rider: 60 km/h into a trunk is a crash
+    propCrashVn: Infinity, headOnVn: 16.5, bobbleVn: 7, softCrashVn: Infinity, washHold: Infinity,
     autoClutch: true, autoBalance: true,
     latGrip: 1.25,          // knobblies dig in: lateral μ multiplier
     leanMax: 45 * DEG,      // most the rider controller will ever lean
@@ -143,12 +158,14 @@ export const ASSISTS = {
     loopHold: Infinity,     // a wheelie past the loop-out angle must be held this long (s) to go over (Easy: never)
     wheelieHold: 1.0,       // balance-point wheelie assist strength
     endoHold: 1.0,          // rider throws his weight back when the rear kicks up (logs, steps)
-    driftMax: 0.38, driftTurn: 2.4, driftRecover: 3.2,
+    driftMax: 0.38, driftTurn: 0.8, driftRecover: 3.2,
     // landings: only a nose-first hit above noseImpact crashes in Easy
     crashImpact: Infinity, noseImpact: 13, noseCrash: -0.95, overBars: -1.15, loopLand: Infinity, landLean: Infinity, washout: Infinity,
   },
   sport: {
     controller: 'arcade', tauR: 0.10, kA: 0.95, rCap: 1.05, slideMax: 30 * DEG, slideRecover: 2.5,
+    rollWn: 17, berm: 0.9, powerSlide: 34 * DEG, brakeSlide: 42 * DEG, brakeTurn: 0.6, hookUp: 0.4, brakeLock: true,
+    whip: 46 * DEG, whipLean: 40 * DEG, whipReturn: 0.75, preload: 1.5, legPush: 340,
     compress: false, envelope: 0.5, stepPush: 2.0, stepRise: 0, slipAround: 1.2, sideBias: 0.35, engineBrakeShare: 1, linked: false, reverse: true, reverseMax: 1.6,
     propCrashVn: 7, bobbleVn: Infinity, softCrashVn: Infinity, washHold: 0.5,
     autoClutch: true, autoBalance: true,
@@ -156,7 +173,7 @@ export const ASSISTS = {
     abs: true, autoFirst: false, shiftProtect: false, blip: true, keepEngine: true, tcSlip: 1.2,
     riderPitch: 700, airPitch: 340, airRate: 1.5, airMaxUp: 0.75, airMaxDn: 0.6, takeoffRate: 0.9, airLimit: 1, airAssist: 0.3, airYaw: 0.35,
     wheelieHold: 0.45, endoHold: 0.85, loopHold: 0.3,
-    driftMax: 0.52, driftTurn: 2.0, driftRecover: 2.6,
+    driftMax: 0.52, driftTurn: 1.6, driftRecover: 2.6,
     crashImpact: 11.5, noseImpact: 3, noseCrash: -0.8, overBars: -0.95, loopLand: 0.95, landLean: 0.95, washout: 2.2,
   },
   sim: {
@@ -189,6 +206,7 @@ const _m1 = new THREE.Matrix4();
 const Y_UP = new THREE.Vector3(0, 1, 0);
 
 /** Pose snapshot used for render interpolation (prev / cur substep). */
+/** drift holds the slide angle plus the whip. */
 function makeSnap() { return { pos: new THREE.Vector3(), yaw: 0, pitch: 0, lean: 0, drift: 0, sR: 0, sF: 0, aR: 0, aF: 0, steer: 0 }; }
 const lerpA = (a, b, t) => a + (b - a) * t;
 const wrapPi = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -200,6 +218,8 @@ export class BikePhysics {
   constructor({ geometry, specs, engine, ground, assist = 'arcade' }) {
     this.geo = geometry;
     this.specs = specs;
+    this._moped = (this.specs?.engine?.power_hp ?? 99) < 5; // the rider helps with his feet on a climb (legPush)
+    this.legs = 0;
     this.engine = engine;
     this.ground = ground;
     const c = (this.c = chassisParams(specs, geometry));
@@ -282,9 +302,11 @@ export class BikePhysics {
     this.groundPitch = 0;
     this._skidding = false;
     this._aCapF = 9;
-    this._dLow = 0;
+    this._dLow = 0; this._lrDir = 0; this._lrFollow = false; this._lrT = 0; // (arcade.js _lateRelease)
     this._wh = null; this._st = null; this._dr = null; // wheelie / stoppie / drift trackers
     // arcade controller state
+    this.whip = 0; this._whipV = 0; this._ttg = -1; this._bank = 0; this._bankN = 0; this._hook = 0; this._brakeSlide = false;
+    this._load = 0; this._push = 0; this._pushT = 0; this._lie = 0;
     this._rF = 0; this._pivot = 0; this._uSlow = 0; this._cYaw = 0; this._bobT = 0; this._jumpZone = true; this._slipHold = 0;
     this.reversing = false; this._revT = 0;
     this.contact = null;              // last prop contact {kind, id, vn, vt, soft, t}
@@ -384,12 +406,14 @@ export class BikePhysics {
     p = p || _v1.set(0, 0, 0);
     const px = p.x || 0, pz = p.z || 0;
     this.yaw = heading; this.yawRate = 0;
-    this.lean = 0; this.leanRate = 0; this.leanTarget = 0; this.drift = 0; this.steer = 0; this._dLow = 0;
+    this.lean = 0; this.leanRate = 0; this.leanTarget = 0; this.drift = 0; this.steer = 0; this._dLow = 0; this._lrDir = 0; this._lrFollow = false; this._lrT = 0;
     this.crashed = false; this.crashReason = ''; this.crashT = 0; this.slideT = 0; this._washT = 0;
     this.lateralSlip = 0; this.overload = 0;
     this.airTime = 0; this._airStart = null; this._loopT = 0; this._wheelieOff = 0;
     this._wh = this._st = this._dr = null;
     this._aCapF = 9;
+    this.whip = 0; this._whipV = 0; this._ttg = -1; this._bank = 0; this._bankN = 0; this._hook = 0; this._brakeSlide = false;
+    this._load = 0; this._push = 0; this._pushT = 0; this._lie = 0;
     this._rF = 0; this._pivot = 0; this._uSlow = 0; this._cYaw = 0; this._bobT = 0; this._jumpZone = true; this._slipHold = 0;
     this.reversing = false; this._revT = 0; this._scrape = 0; this.contact = null;
     const fh = _v1.set(Math.cos(heading), 0, -Math.sin(heading));
@@ -417,6 +441,7 @@ export class BikePhysics {
     this.locked = false;
     this._acEngaged = false;
     this._shiftT = 0; this._blipT = 0; this._syncT = 0;
+    if (this.engine) this.engine.shiftCut = false;
     this._shiftPedal?.reset();
     this._emitQ = [];
     this.groundPitch = this.pitch; this._gpS = this.pitch;
@@ -479,7 +504,7 @@ export class BikePhysics {
 
   /** Copy the render-relevant pose into a snapshot. */
   _snap(o) {
-    o.pos.copy(this.pos); o.yaw = this.yaw; o.pitch = this.pitch; o.lean = this.lean; o.drift = this.drift;
+    o.pos.copy(this.pos); o.yaw = this.yaw; o.pitch = this.pitch; o.lean = this.lean; o.drift = this.drift + this.whip;
     o.sR = this.rear.s; o.sF = this.front.s; o.aR = this.rear.angle; o.aF = this.front.angle; o.steer = this.steer;
   }
 
@@ -531,7 +556,8 @@ export class BikePhysics {
       const pen = hb - bp.y;
       if (pen > 0) {
         const vb = _v1.copy(this.vel).addScaledVector(_cross(_v2.copy(l).multiplyScalar(this.pitchRate), _v3.copy(bp).sub(this.pos)), 1);
-        let Fn = 120000 * pen - 6000 * Math.min(0, vb.y);
+        // (Easy/Normal: a bash plate does not bounce, a light moped used to be thrown metres up by it)
+        let Fn = 120000 * pen - 6000 * Math.min(0, vb.y) - (P.envelope ? BASH : 0) * Math.max(0, vb.y - 3.5);
         Fn = Math.max(0, Fn);
         // skid plate sliding over a crest / log: steel on dirt or wood (Easy/Normal: a smooth bash plate)
         const muB = P.envelope ? 0.1 : 0.3;
@@ -558,20 +584,31 @@ export class BikePhysics {
     }
     // arcade: paddling backwards (reverse)
     if (arcade) { const Fp = this._arcadeForce(dt, fh, anyContact); if (Fp) force.addScaledVector(fh, Fp); }
+    // a moped on a wall of a hill: both feet down, the rider pushes along (full gas, walking pace, uphill only)
+    if (P.legPush && this._moped && anyContact && inp.throttle > 0.7) {
+      const up = smoothstep(0.08, 0.4, this.groundPitch);
+      const v = this.vel.dot(fh);
+      this.legs = up * smoothstep(-1, 0, v) * (1 - smoothstep(2.2, 4.2, v));
+      if (this.legs > 0) force.addScaledVector(fh, P.legPush * this.legs);
+    } else this.legs = 0;
     const sp = this.vel.length();
     if (sp > 0.01) {
       const tuck = smoothstep(22, 30, sp) * (inp.throttle > 0.8 ? 1 : 0);
       this.tuck += (tuck - this.tuck) * Math.min(1, dt * 2);
-      force.addScaledVector(this.vel, -0.5 * c.rhoAir * c.cdA * (1 - 0.13 * this.tuck) * sp);
+      // body forward with the gas held (K, thumb slid up): chin on the tank. Worth 3 to 4 km/h on the Tomos
+      const lie = anyContact && inp.throttle > 0.6 ? clamp(-inp.pitch, 0, 1) * smoothstep(5, 9, sp) : 0;
+      this._lie += (lie - this._lie) * Math.min(1, dt * 3);
+      force.addScaledVector(this.vel, -0.5 * c.rhoAir * c.cdA * (1 - 0.13 * this.tuck) * (1 - 0.2 * this._lie) * sp);
     }
     // power-slide scrub: a sideways-sliding rear tyre costs speed
     if (anyContact && Math.abs(this.drift) > 0.05 && sp > 1) {
-      const scrub = this.rear.N * this.rear.muS * 0.35 * Math.abs(Math.sin(this.drift));
+      const scrub = this.rear.N * this.rear.muS * (this._brakeSlide ? 0.9 : 0.35) * Math.abs(Math.sin(this.drift));
       force.addScaledVector(this.vel, -scrub / sp);
     }
     // rider body English: lean back/forward (I/K, ↑/↓ in the air)
     const pin = clamp(inp.pitch, -1, 1);
-    if (anyContact) torqueP += pin * P.riderPitch;
+    if (anyContact) torqueP += pin * P.riderPitch * (1 - 0.6 * this._lie);
+    if (P.preload) { const Fp = this._preload(dt, pin, anyContact); if (Fp) force.addScaledVector(u, Fp); }
     // gyroscopic / reaction torques of spinning wheels and crank
     torqueP += this.rear.inertia * this.rear.domega + this.front.inertia * this.front.domega + eng.inertia * (this._dOmegaE || 0);
     if (!anyContact) {
@@ -619,7 +656,9 @@ export class BikePhysics {
     } else if (this.front.contact && !this.rear.contact && this.config.autoBalance && P.endoHold > 0) {
       // endo protection: rider throws his weight back when the rear kicks up (logs, steps, stoppies)
       const wa = this.pitch - this.groundPitch;
-      torqueP += P.endoHold * (1800 * smoothstep(-0.12, -0.5, wa) + 320 * Math.max(0, -this.pitchRate) * smoothstep(-0.05, -0.25, wa));
+      // (body forward + front brake asks for it: the balance point moves up to ~25°)
+      const ask = Math.max(0, -pin) * 0.3;
+      torqueP += P.endoHold * (1800 * smoothstep(-0.12 - ask, -0.5 - ask, wa) + 320 * Math.max(0, -this.pitchRate) * smoothstep(-0.05 - ask * 0.6, -0.25 - ask * 0.6, wa));
     }
 
     // ── integrate translation & pitch ──
@@ -696,6 +735,24 @@ export class BikePhysics {
   }
 
   /**
+   * Loading the bike for a jump: body forward on the ground squats it (up to 0.4 s), pulling back within a
+   * third of a second springs it up. The legs push for 0.1 s while a wheel is still down, so off a lip the
+   * bike goes higher and on the flat it hops. Returns the push along the bike's up axis (N).
+   */
+  _preload(dt, pin, grounded) {
+    if (this._pushT > 0) { this._pushT -= dt; return grounded ? this._push : this._push * 0.5; }
+    if (pin < -0.5 && grounded) { this._load = Math.min(1, this._load + dt / 0.4); this._loadT = 0; return 0; }
+    this._loadT = (this._loadT || 0) + dt;
+    if (this._loadT > 0.35) this._load = 0;
+    if (pin > 0.4 && this._load > 0.25 && grounded) {
+      this._push = (this.c.mass * this.P.preload * this._load) / 0.1; this._pushT = 0.1;
+      this._event({ type: 'preload', load: this._load }, [this._load]);
+      this._load = 0;
+    }
+    return 0;
+  }
+
+  /**
    * Is (x, z) on a designed jump (tabletop / double / step-up / kicker + its landing) or in the
    * jump park? Uses the world's track description when there is one (else: everywhere is a jump).
    */
@@ -732,7 +789,7 @@ export class BikePhysics {
     const vn = -res.vn; // approach speed into the prop (≥ 0)
     const P = this.P;
     const crashVn = res.soft ? P.softCrashVn : P.propCrashVn;
-    if (vn > crashVn) {
+    if (vn > crashVn || (!res.soft && Math.max(vn, -(res.vn0 || 0)) > (P.headOnVn ?? Infinity))) {
       this.vel.x = vx0 * 0.3; this.vel.z = vz0 * 0.3;
       this._contactEvent(res, sp0, sp0 * 0.3);
       this._crash(`Hit ${/^[aeiou]/i.test(res.kind || 'x') ? 'an' : 'a'} ${res.kind || 'obstacle'}`, { kind: res.kind, vn });
@@ -1032,12 +1089,20 @@ export class BikePhysics {
     this.crashReason = reason;
     this.crashT = 0;
     this._crashSide = this.lean !== 0 ? Math.sign(this.lean) : 1;
-    this._crashLean0 = this.lean;
+    // the bike tumbles on: it keeps its speed, kicks up a little and spins about its length and its height
+    const hit = Math.min(1, this.speed / 18), nose = /bars|dived|Hit/i.test(reason) ? 1 : 0;
+    this.vel.y = Math.max(this.vel.y, 0.6 + (nose ? 2.6 : 1.1) * hit);
+    this._rollV = this._crashSide * (2.2 + 5.5 * hit);
+    this.pitchRate = nose ? -(1 + 3.2 * hit) : this.pitchRate * 0.4;
+    this.yawRate = (this.yawRate || 0) * 0.5 + this._crashSide * -(0.5 + 2.2 * hit);
+    this.drift += this.whip; this.whip = 0;
+    this._crashAir = 0; this._crashHits = 0;
     this.reversing = false; this._pivot = 0;
     const info = { reason, speed: this.speed, assist: this._assistName, ...(extra || {}) };
     this._event({ type: 'crash', ...info }, [reason, info]);
     if (this.engine.running && !this.P.keepEngine) this.engine.stop();
     this.gear = 0; this._shiftT = 0; this._blipT = 0;
+    this.engine.shiftCut = false; // only _drivetrain writes it, and it no longer runs: the spark would stay off
     this._shiftPedal?.reset();
     this.locked = false;
     this.drift *= 0.5;
@@ -1049,29 +1114,74 @@ export class BikePhysics {
   /** True once the bike has slid to a stop (or ~1.5 s passed): good moment to recover()/respawn. */
   get canRecover() { return this.crashed && (this.crashT > 1.5 || (this.crashT > 0.6 && this.speed < 0.5)); }
 
-  _crashStep(dt) {
-    // simple slide-to-a-stop: bike falls onto its side and slides on the ground
-    this.crashT += dt;
-    const sp = Math.hypot(this.vel.x, this.vel.z);
-    if (sp > 0.01) {
-      const dec = Math.min(sp, 6.5 * dt);
-      this.vel.x -= (this.vel.x / sp) * dec;
-      this.vel.z -= (this.vel.z / sp) * dec;
+  /**
+   * How deep the lowest part of a fallen bike is in the ground (m, < 0 = clear of it). Whatever way up it is, it
+   * rests on its tyres, bar ends, pegs, headlight, seat or tail, so it never sinks in while it rolls over its length.
+   */
+  _crashPen(root, f, u, l) {
+    if (!this._hull) {
+      const g = this.geo || {}, H = (this._hull = []);
+      for (const k of ['grip', 'footpeg', 'headlight', 'seat', 'tailLight']) {
+        const q = g[k]; if (!q || !Number.isFinite(q.x + q.y)) continue;
+        const z = k === 'headlight' ? 0.1 : Math.abs(q.z || 0);
+        H.push([q.x, q.y, z]); if (z) H.push([q.x, q.y, -z]);
+      }
     }
-    this.vel.y = 0;
-    this.pos.addScaledVector(this.vel, dt);
-    const target = this._crashSide * 1.3;
-    this.lean += (target - this.lean) * Math.min(1, dt * 5);
-    this.pitch += (this.groundPitch - this.pitch) * Math.min(1, dt * 5);
-    this.pitchRate = 0; this.leanRate = 0; this.yawRate *= Math.exp(-dt * 2);
-    this.yaw += this.yawRate * dt;
-    this.drift *= Math.exp(-dt * 2);
-    // keep the CoM above ground (lying bike)
+    const c = Math.cos(this.lean), s = Math.sin(this.lean);
+    let pen = -Infinity;
+    const at = (x, y, z) => { // body point → leaned about the tyres' contact line → world
+      const px = root.x + f.x * x + u.x * y + l.x * z, py = root.y + f.y * x + u.y * y, pz = root.z + f.z * x + u.z * y + l.z * z;
+      return this._h(px, pz) - py;
+    };
+    const o = (this.rear.s - this.rear.rest + this.front.s - this.front.rest) / 2, yl = (this.rear.profile + this.front.profile) / 2 + o;
+    for (const [x, y, z] of this._hull) pen = Math.max(pen, at(x, yl + (y - yl) * c - z * s, (y - yl) * s + z * c));
+    // wheels: a ring in the bike's plane; its lowest point, in body axes (forward, "up" of the leaned bike)
+    const nf = -f.y, nu = -u.y * c, n = Math.hypot(nf, nu) || 1;
+    for (const w of this.wheels) {
+      const R = w.r - w.profile, x = w.x + (R * nf) / n, k = w.r + o - yl + (R * nu) / n;
+      pen = Math.max(pen, at(x, yl + k * c, k * s) + w.profile);
+    }
+    return pen;
+  }
+
+  /**
+   * After a crash the bike tumbles: flies with what it had, hits the ground, bounces once or twice, rolls
+   * over its bars / side and slides to a stop on its side. (The thrown rider is rider.js.)
+   */
+  _crashStep(dt) {
+    this.crashT += dt;
     const f = _a.f, u = _a.u, l = _a.l;
     this._axes(f, u, l);
-    const root = this._root(_a.root, f, u);
-    const h = this._h(root.x, root.z);
-    this.pos.y += (h - root.y) * Math.min(1, dt * 10);
+    const pen = this._crashPen(this._root(_a.root, f, u), f, u, l); // m the lowest part of the bike is in the ground
+    const down = pen > -0.015;
+    if (!down) this.vel.y -= G * dt;
+    else {
+      // lands: bounce, lose spin, scrape along
+      if (this.vel.y < -1.2 && this._crashHits < 3) {
+        this._crashHits++;
+        const imp = -this.vel.y;
+        this.vel.y = imp * 0.28;
+        this._rollV *= 0.7; this.yawRate *= 0.75;
+        this._event({ type: 'tumble', impact: imp }, [imp]);
+      } else this.vel.y = Math.max(0, this.vel.y);
+      const sp = Math.hypot(this.vel.x, this.vel.z);
+      if (sp > 0.01) { const dec = Math.min(sp, 6.8 * dt) / sp; this.vel.x -= this.vel.x * dec; this.vel.z -= this.vel.z * dec; }
+      this.pos.y += Math.max(0, pen) * Math.min(1, dt * 60);
+    }
+    this.pos.addScaledVector(this.vel, dt);
+    // roll: spins freely in the air, on the ground gravity lays it on the side it is falling to
+    const e = 0.5, bank = Math.atan((this._h(this.pos.x + l.x * e, this.pos.z + l.z * e) - this._h(this.pos.x - l.x * e, this.pos.z - l.z * e)) / (2 * e));
+    const side = Math.sign(Math.sin(this.lean) || this._crashSide), flat = side * 1.36 - clamp(bank, -0.6, 0.6);
+    const turns = Math.round((this.lean - flat) / (2 * Math.PI)) * 2 * Math.PI;
+    if (down) this._rollV += ((flat + turns - this.lean) * 55 - this._rollV * 9) * dt;
+    this.lean += this._rollV * dt;
+    if (down) { const cy = Math.cos(this.yaw) * e, sy = Math.sin(this.yaw) * e; this.groundPitch = Math.atan((this._h(this.pos.x + cy, this.pos.z - sy) - this._h(this.pos.x - cy, this.pos.z + sy)) / (2 * e)); }
+    this.pitchRate += down ? ((this.groundPitch - this.pitch) * 40 - this.pitchRate * 9) * dt : 0;
+    this.pitch = clamp(this.pitch + this.pitchRate * dt, -1.25, 1.25);
+    this.leanRate = this._rollV;
+    this.yawRate *= Math.exp(-dt * (down ? 2.6 : 0.3));
+    this.yaw += this.yawRate * dt;
+    this.drift *= Math.exp(-dt * 2);
     this.speed = Math.hypot(this.vel.x, this.vel.z);
     this.forwardSpeed = this.speed;
     this.grounded = true;
@@ -1085,7 +1195,7 @@ export class BikePhysics {
   get state() {
     const s = this._state;
     s.pos = this.pos; s.vel = this.vel;
-    s.yaw = this.yaw; s.visualYaw = this.yaw + this.drift; s.yawRate = this.yawRate;
+    s.yaw = this.yaw; s.visualYaw = this.visualYaw; s.whip = this.whip; s.yawRate = this.yawRate;
     s.lean = this.lean; s.pitch = this.pitch;
     s.speed = this.speed; s.forwardSpeed = this.forwardSpeed;
     s.gear = this.gear; s.rpm = this.engine.rpm; s.limiter = this.limiter;
@@ -1177,7 +1287,7 @@ export class BikePhysics {
   }
 
   /** Heading of the visual bike (yaw + drift). */
-  get visualYaw() { return this.yaw + this.drift; }
+  get visualYaw() { return this.yaw + this.drift + this.whip; }
 }
 
 // scratch vectors (module-level, single-threaded)

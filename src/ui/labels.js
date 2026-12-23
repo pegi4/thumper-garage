@@ -42,11 +42,12 @@ export class Labels {
     if (!pts.length) { this.clear(); return; }
     const minX = Math.min(...pts.map((p) => p.x)), maxX = Math.max(...pts.map((p) => p.x));
     const midX = avoid ? (avoid.minX + avoid.maxX) / 2 : (minX + maxX) / 2;
-    const LW = 168;
+    const narrow = size.w < 700, LW = narrow ? 114 : 168, edge = narrow ? 6 : 14;
+    this.box.classList.toggle('narrow', narrow);
     // columns sit just outside the model's screen footprint when there is room
     const aMin = avoid ? Math.min(minX, avoid.minX) : minX, aMax = avoid ? Math.max(maxX, avoid.maxX) : maxX;
-    const leftCol = Math.max(safe.left + 14 + LW, Math.min(aMin - 26, midX - 60));
-    const rightCol = Math.min(size.w - safe.right - 14 - LW, Math.max(aMax + 26, midX + 60));
+    const leftCol = Math.max(safe.left + edge + LW, narrow ? 0 : Math.min(aMin - 26, midX - 60));
+    const rightCol = Math.min(size.w - safe.right - edge - LW, narrow ? size.w : Math.max(aMax + 26, midX + 60));
     const left = [], right = [];
     for (const p of pts) (p.x < midX ? left : right).push(p);
     // balance columns
@@ -55,7 +56,8 @@ export class Labels {
     const top = safe.top + 18, bottom = size.h - safe.bottom - 18;
     const spread = (col) => {
       col.sort((a, b) => a.y - b.y);
-      const gap = 34;
+      const gap = Math.max(28, Math.min(34, (bottom - top) / Math.max(1, col.length - 1)));
+      col.length = Math.min(col.length, Math.max(1, Math.floor((bottom - top) / gap) + 1)); // a short stage shows fewer
       for (let i = 0; i < col.length; i++) col[i].ly = Math.max(col[i].y, i ? col[i - 1].ly + gap : top);
       const over = col.length ? col[col.length - 1].ly - bottom : 0;
       if (over > 0) for (let i = col.length - 1; i >= 0; i--) {
@@ -68,7 +70,7 @@ export class Labels {
       seen.add(p.key);
       let e = this._els.get(p.key);
       if (!e) {
-        const div = h('div.callout', { onclick: () => onClick?.(p.key) }, h('i.cdot'), h('span.ct'), h('span.cs'));
+        const div = h('button.callout', { type: 'button', onclick: () => onClick?.(p.key) }, h('i.cdot'), h('span.ct'), h('span.cs'));
         const path = document.createElementNS(SVGNS, 'path');
         const dot = document.createElementNS(SVGNS, 'circle');
         dot.setAttribute('r', '3.2');

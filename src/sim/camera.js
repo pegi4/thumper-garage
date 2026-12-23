@@ -1,32 +1,36 @@
 // Ride cameras (cycle with C):
-//  • chase     — spring-damped follow cam driven by the PHYSICS heading of the render-interpolated
-//                pose (not the leaned model), so leaning, suspension and drifts don't shake it;
-//                yaw spring ω 11.5 with ramp feed-forward (hairpin lag ≈ 0) + a small look into the
-//                corner; distance 5.0 + 0.03 v (lag-compensated), look-ahead 2 + 0.16 v, FOV 60 → 74°, level horizon;
-//                pulls in when a trunk is between bike and lens (foliage dissolves: world.setViewCut); crash: holds position and
-//                looks at the bike; respawn: 0.4 s ease; B / R3 held: look back.
+//  • chase     — low and close follow cam (3.3 m back at the rider's shoulders, the bike fills about half the
+//                frame height) driven by the PHYSICS heading of the render-interpolated pose, so suspension and
+//                drifts don't shake it. It breathes: falls back under power, closes in on the brakes, FOV
+//                57 → 72° with speed, one soft dip at touchdown, tips with the slope, swings into the corner so
+//                the bike sits to the outside, ≤ 4° of roll. Pulls in when a trunk is between bike and lens
+//                (foliage dissolves: world.setViewCut), never below terrain; crash: follows bike + rider and
+//                drifts round them; respawn: 0.4 s ease; B / R3 held: look back.
 //  • helmet    — rider's-eye / cockpit cam: rolls with the rider's lean, head-stabilised
 //                against suspension chatter, glances into the turn.
-//  • trackside — cinematic cameras along the trail ahead of the bike that pan & zoom
-//                as you pass (world.trackCams, else generated from the track / path).
+//  • trackside — "cinematic": a broadcast shot list — long-lens pans from the trail side (world.trackCams,
+//                else generated from the track / path), tracking shots alongside and ahead, a swingarm-mounted
+//                shot and a drone, cut every few seconds or when something blocks the view.
 //  • orbit     — free OrbitControls that follow the bike: starts behind-left of the bike looking
 //                at it, camera + target carried along with the bike; the viewer's studio pan
 //                box is parked meanwhile (it used to clamp the target back to the garage).
 import * as THREE from 'three';
 
 export const CAM_MODES = ['chase', 'helmet', 'trackside', 'orbit'];
-export const CAM_LABELS = { chase: 'Chase cam', helmet: 'Helmet cam', trackside: 'Trackside cam', orbit: 'Free orbit' };
+export const CAM_LABELS = { chase: 'Chase cam', helmet: 'Helmet cam', trackside: 'Cinematic cam', orbit: 'Free orbit' };
 const ALIASES = { cockpit: 'helmet', fp: 'helmet', first: 'helmet', tv: 'trackside', free: 'orbit' };
 
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3();
+const _keep = new THREE.Vector3();
 const _m4 = new THREE.Matrix4();
 const _cf = new THREE.Vector3();
 
 const wrapPi = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const HELMET_FOV = 80;          // vertical, degrees
 const HELMET_PITCH = -0.3;      // look-down at rest (rad): horizon about a third from the top
-const BAR_NDC = -0.68;          // handlebar centre on screen (−1 = bottom edge)
-const GAUGE_NDC = -0.62;        // gauges at least this high on screen
+const BAR_NDC = -0.62;          // handlebar centre on screen (−1 = bottom edge)
+const CHASE_DIST = 3.3, CHASE_HEIGHT = 0.86, CHASE_FOV = 57; // lens behind / above the focus (CoM + 0.3 m), vertical fov at rest
+const GAUGE_NDC = -0.55;        // gauges at least this high on screen
 /** Critically damped spring step (value, velocity) toward target. */
 function spring(x, v, target, w, dt) {
   const k = w * w, c = 2 * w;
@@ -54,7 +58,9 @@ export class RideCamera {
     this._focus = new THREE.Vector3(); this._focusVy = 0; this._vs = new THREE.Vector3();
     this._roll = 0;
     this._lift = 0;
-    this._dist = 5.0; this._height = 1.35;
+    this._dist = CHASE_DIST; this._height = CHASE_HEIGHT;
+    this._acc = 0; this._lastV = null; this._dip = 0; this._dipV = 0; this._fall = 0; this._slope = 0; this._lead = 0;
+    this._shotN = 0; this._cinYaw = 0; this._cinY = null;
     this._pull = 1; this._lookBack = false; this._snapYaw = false;
     this._ease = 0; this._easeFrom = new THREE.Vector3(); this._easeLook = new THREE.Vector3();
     this._hPitch = 0; this._hPitchV = 0; this._hRoll = 0; this._hRollV = 0; this._hdgV = 0;
@@ -170,7 +176,7 @@ export class RideCamera {
         }
       }
     }
-    return Math.max(0.3, Math.min(1, frac - 0.04));
+    return Math.max(0.42, Math.min(1, frac - 0.04));
   }
 
   /**
@@ -215,6 +221,7 @@ export class RideCamera {
     if (phys.crashed) focusT.copy(root.position).y += 0.6;
     let near = 0.05;
     let roll = 0;
+    let framed = null; // chase: the look point after _keepInFrame
 
     // landing / rough-ground shake (decays)
     const sv = Math.abs(phys.front?.sv || 0) + Math.abs(phys.rear?.sv || 0);
@@ -223,24 +230,18 @@ export class RideCamera {
     this._shakeT += dt;
 
     if (this.mode === 'chase') {
-      // ── chase (PLAN §7 Phase 2 / GAME-DESIGN §9.1) ──
-      // heading: path direction (+30 % of the visual slide angle above 20 km/h, so slides show),
-      // yaw spring ω 11.5 with a ramp feed-forward (a critically damped spring trails a turning
-      // target by 2r/ω — added to the target, the steady hairpin lag goes to ~0) and a small
-      // look-into-the-corner lead; level horizon; distance 5.0 + 0.03 v, height 1.35 → 1.8 m,
-      // FOV 60 → 74°, look-ahead 2 + 0.16 v; trunks / crowns between bike and lens pull it in.
-      // ω 10.5 (r1: 8.5 → hairpin lag p95 10.9° with a novice keyboard): replaying ride-human traces through this
-      // camera (tools/ride-camreplay.mjs) gives lag p95 ≤ 9.3° for +3 % view angular acceleration; dropping the
-      // final lerp instead halves the lag but costs +40 % angular acceleration (a jerkier view) — not worth it
-      // ω 11.5 (fix-r3): the lag-free lens (velocity feed-forward) made the XR650R novice hairpin lag p95
-      // 10.2 → 10.4°; 11.5 gives 9.9° for +3.5 % view angular acceleration (ride-camreplay)
+      // ── chase ──
+      // heading: path direction (+30 % of the visual slide angle above 20 km/h, so slides show), yaw spring
+      // ω 11.5 with a ramp feed-forward (a critically damped spring trails a turning target by 2r/ω — added to
+      // the target, the steady hairpin lag goes to ~0). The look INTO the corner is a separate swing of the
+      // view only (_lead, below). tools/ride-camreplay.mjs over the 36 recorded human traces: heading lag p95
+      // mean 0.7° (worst 6°), view angular acceleration +14 % over the old 5 m rig that showed the bike half as big.
       const W = this.yawW || 11.5;
       const yawRate = phys.crashed ? 0 : phys.yawRate || 0;
       const kv = THREE.MathUtils.clamp((speed - 1) / 2, 0, 1); // full feed-forward from 3 m/s (none in a standstill pivot)
       const slide = (phys.drift || 0) * 0.3 * THREE.MathUtils.smoothstep(speed, 4, 6);
       const ff = THREE.MathUtils.clamp(yawRate * (2 / W), -0.6, 0.6) * kv;
-      const ahead = THREE.MathUtils.clamp(yawRate * 0.2, -0.25, 0.25) * kv;
-      let yawT = phys.crashed ? this._yaw : bikeYaw + slide + ff + ahead;
+      let yawT = phys.crashed ? this._yaw : bikeYaw + slide + ff;
       const look = !!ctx.lookBack && !phys.crashed;
       if (look !== this._lookBack) { this._lookBack = look; this._snapYaw = true; }
       if (look) yawT = bikeYaw + Math.PI;
@@ -250,32 +251,54 @@ export class RideCamera {
       }
       // focus: horizontal follows tightly, vertical is softened (suspension / whoops).
       // Velocity feed-forward (r3 N2): a first-order follower (rate k) trails a moving target by v/k, and
-      // the focus (k 10) + lens (k 9) lags added ~v/5 — the camera sat 11 m back at 100 km/h and the bike
-      // shrank to 40 % of its size. Leading both targets by v/k (smoothed velocity) cancels that steady lag:
-      // the camera keeps its design distance at any speed and still smooths bumps and kicks.
-      const vel = phys.crashed ? null : phys.vel;
+      // the focus (k 10) + lens (k 9) lags added ~v/5. Leading both targets by v/k (smoothed velocity)
+      // cancels that steady lag: the camera keeps its design distance at any speed and still smooths bumps.
+      // The vertical spring gets 3/4 of its lag back the same way: in the air the bike rises in the frame
+      // a little, and stays in it (at 3.3 m the full 2v/ω lag would lose it on a big jump).
+      // A sliding wreck gets 2/3 of it: close enough to see the tumble, no overshoot when it stops dead.
+      const vel = phys.vel, lagK = phys.crashed ? 0.65 : 1;
       const kvs = snap ? 1 : 1 - Math.exp(-dt * 6);
-      this._vs.x += ((vel?.x || 0) - this._vs.x) * kvs;
-      this._vs.z += ((vel?.z || 0) - this._vs.z) * kvs;
+      this._vs.x += ((vel?.x || 0) * lagK - this._vs.x) * kvs;
+      this._vs.z += ((vel?.z || 0) * lagK - this._vs.z) * kvs;
+      this._vs.y += ((phys.crashed ? 0 : vel?.y || 0) - this._vs.y) * (snap ? 1 : 1 - Math.exp(-dt * 9));
+      if (phys.crashed) this._crashFocus(ctx, focusT);
       if (snap) { this._focus.copy(focusT); this._focusVy = 0; } else {
-        const kh = 1 - Math.exp(-dt * 10);
+        const kh = 1 - Math.exp(-dt * (phys.crashed ? 8 : 10));
         this._focus.x += (focusT.x + this._vs.x / 10 - this._focus.x) * kh;
         this._focus.z += (focusT.z + this._vs.z / 10 - this._focus.z) * kh;
-        [this._focus.y, this._focusVy] = spring(this._focus.y, this._focusVy, focusT.y, 7, dt);
+        [this._focus.y, this._focusVy] = spring(this._focus.y, this._focusVy, focusT.y + this._vs.y * (1.5 / 7), 7, dt);
       }
       const f = this._focus;
-      // distance / height grow with speed; big air: pull back (chase far)
-      const air = !phys.crashed && phys.grounded === false && (phys.airTime || 0) > 0.35 ? 1 : 0;
-      // (r3 N2) with the lag gone the design distance is what you get: 5.0 m + a little with speed (5.2 m at
-      // 20 km/h → 5.8 m at 100 km/h), the r3 low-speed framing kept at every speed (bike ~20 % of the screen)
-      const distT = Math.min(5.9, 5.0 + 0.03 * speed) + air * 0.8;
-      const hT = 1.35 + Math.min(0.45, speed * 0.018) + air * 0.5;
-      const kk = snap ? 1 : 1 - Math.exp(-dt * 2);
+      // ── how the rig breathes ──
+      // drive / braking: the lens falls back under power and closes in on the brakes
+      const a = snap || this._lastV == null || dt <= 0 || phys.crashed ? 0 : THREE.MathUtils.clamp((speed - this._lastV) / dt, -14, 14);
+      this._lastV = speed;
+      this._acc += (a - this._acc) * (snap ? 1 : 1 - Math.exp(-dt * 3.5));
+      const surge = phys.crashed ? 0 : THREE.MathUtils.clamp(this._acc * 0.05, -0.42, 0.34);
+      // touchdown: one soft, under-damped dip of the lens (ω 11, ζ 0.5: a single sag, not a rattle)
+      const inAir = !phys.crashed && phys.grounded === false;
+      if (inAir) this._fall = Math.min(this._fall, vel?.y || 0);
+      else { if (this._fall < -0.8 && !snap) this._dipV -= Math.min(1.9, -this._fall * 0.3); this._fall = 0; }
+      if (snap) { this._dip = 0; this._dipV = 0; } else { this._dipV += (-121 * this._dip - 11 * this._dipV) * dt; this._dip += this._dipV * dt; }
+      // hills: the rig tips with 60 % of the (smoothed) slope, so a climb is looked up and a drop down
+      const slT = phys.crashed ? 0 : THREE.MathUtils.clamp(inAir ? (phys.pitch || 0) * 0.3 : phys.groundPitch || 0, -0.5, 0.5);
+      this._slope += (slT - this._slope) * (snap ? 1 : 1 - Math.exp(-dt * 3));
+      const tilt = Math.tan(this._slope) * 0.6;
+      // distance / height: close and low — lens at the rider's shoulders, 3.3 m back (3.6 m flat out);
+      // a portrait phone sits a little further back so the bars stay in the narrow frame
+      const air = inAir && (phys.airTime || 0) > 0.3 ? 1 : 0;
+      const portrait = cam.aspect < 1 ? 1 + (1 - cam.aspect) * 0.55 : 1;
+      const distT = ((phys.crashed ? 2.9 : CHASE_DIST + Math.min(0.3, speed * 0.01)) + air * 0.55) * portrait;
+      const hT = (phys.crashed ? 0.75 : CHASE_HEIGHT + Math.min(0.1, speed * 0.005)) + air * 0.12 + (portrait - 1) * 0.6;
+      const kk = snap ? 1 : 1 - Math.exp(-dt * 2.2);
       this._dist += (distT - this._dist) * kk;
       this._height += (hT - this._height) * kk;
+      const dist = this._dist + surge;
+      if (phys.crashed && !snap) this._yaw += dt * 0.35; // drift round the wreck while it slides
       const fwd = _v.set(Math.cos(this._yaw), 0, -Math.sin(this._yaw));
-      const want = _v3.copy(f).addScaledVector(fwd, -this._dist);
-      want.y = f.y + this._height;
+      const want = _v3.copy(f).addScaledVector(fwd, -dist);
+      const up = this._height - dist * tilt;
+      want.y = f.y + up;
       // props between the bike and the lens (trunks: sphere cast; crowns: canopy discs) → pull in
       const pull = this._propPull(ctx, f, want);
       const kp = snap ? 1 : pull < this._pull ? 1 - Math.exp(-dt * 14) : 1 - Math.exp(-dt * 1.6);
@@ -283,7 +306,7 @@ export class RideCamera {
       if (this._pull < 0.999) {
         want.x = f.x + (want.x - f.x) * this._pull;
         want.z = f.z + (want.z - f.z) * this._pull;
-        want.y = f.y + this._height * (0.75 + 0.25 * this._pull);
+        want.y = f.y + up + (1 - this._pull) * 0.9; // closer: over the shoulder, not into the back
       }
       // terrain clearance along the camera→bike line (no clipping into hills/berms)
       let lift = 0;
@@ -299,27 +322,35 @@ export class RideCamera {
       want.y += this._lift;
       const gh = this._ground(world, want.x, want.z) + 0.45;
       if (want.y < gh) want.y = gh;
-      if (phys.crashed && !snap) {
-        // crash: hold position, look at the bike (follow only if it tumbles out of the frame)
-        const d = this.pos.distanceTo(focusT);
-        if (d > 12) this.pos.lerp(want, 1 - Math.exp(-dt * 2));
-      } else if (snap) this.pos.copy(want); else { want.x += this._vs.x / 9; want.z += this._vs.z / 9; this.pos.lerp(want, 1 - Math.exp(-dt * 9)); } // final polish (+ lag feed-forward)
+      if (snap) this.pos.copy(want); else {
+        want.x += this._vs.x / 9; want.z += this._vs.z / 9; // lag feed-forward of the final polish
+        this.pos.lerp(want, 1 - Math.exp(-dt * (phys.crashed ? 8 : 9)));
+        const gl = this._ground(world, this.pos.x, this.pos.z) + 0.35;
+        if (this.pos.y < gl) this.pos.y = gl;
+      }
       // never inside a trunk / rock (pull-in and polish are smooth; this is the hard limit)
       this._clearOfProps(world);
-      // look target: ahead of the bike along the camera heading
-      // (the look point leads by v/10 too — its follower's lag — so the view direction stays consistent
-      // with the lag-free lens; the look-ahead is what the eye gets: 2 m + 0.06 v ≤ 4.5 m)
-      const lookT = _v4.copy(f).addScaledVector(fwd, look ? 3 : 2 + Math.min(2.5, speed * 0.06));
+      // look target: ahead of the bike along the camera heading, swung a few degrees further INTO the
+      // corner than the rig itself — the bike slides to the outside of the frame and the exit opens up.
+      // (the look point leads by v/10 too — its follower's lag — so the view direction stays consistent)
+      const leadT = look ? 0 : THREE.MathUtils.clamp(yawRate * 0.28, -0.21, 0.21) * kv;
+      this._lead += (leadT - this._lead) * (snap ? 1 : 1 - Math.exp(-dt * 5));
+      const reach = look ? 3 : 2.2 + Math.min(2.5, speed * 0.06);
+      const lookT = _v4.copy(f).addScaledVector(fwd, reach);
+      const side = Math.tan(this._lead) * (reach + dist);
+      lookT.x += -fwd.z * -side; lookT.z += fwd.x * -side;
       if (!look) { lookT.x += this._vs.x / 10; lookT.z += this._vs.z / 10; }
-      lookT.y -= 0.1 + Math.min(0.6, speed * 0.022); // aim a touch lower at speed: the bike stays at the r3 low-speed height in the frame
-      if (phys.crashed) lookT.copy(focusT);
+      lookT.y += -0.34 + (look ? 0 : reach * tilt);
+      if (phys.crashed) { lookT.copy(focusT); lookT.y -= 0.15; }
       if (snap) this.look.copy(lookT); else this.look.lerp(lookT, 1 - Math.exp(-dt * 10));
-      const fovT = 60 + Math.min(14, speed * 0.5) + (this._fovKick || 0);
+      const fovT = (phys.crashed ? 50 : CHASE_FOV + 15 * THREE.MathUtils.smoothstep(speed, 2, 32)) + (this._fovKick || 0);
       this._fovKick = (this._fovKick || 0) * Math.exp(-dt * 6);
       this.fov += (fovT - this.fov) * (snap ? 1 : 1 - Math.exp(-dt * 2.5));
-      // level horizon
-      this._roll = 0;
-      roll = 0;
+      // the horizon tips with the bike, barely (≤ 4°): enough to feel the lean, too little to notice
+      const rT = phys.crashed || look ? 0 : THREE.MathUtils.clamp((phys.lean || 0) * 0.11, -0.07, 0.07);
+      this._roll += (rT - this._roll) * (snap ? 1 : 1 - Math.exp(-dt * 4));
+      roll = this._roll;
+      if (!look && !phys.crashed) framed = this._keepInFrame(focusT, cam.aspect);
     } else if (this.mode === 'helmet') {
       // eye point in bike space: the rider's SEATED eye (seat H-point + torso + head, per bike)
       // plus an attenuated share of the live head motion (standing up, absorbing a landing,
@@ -350,7 +381,7 @@ export class RideCamera {
       // pitch: per-bike framing (bars + gauges in the lower part of the frame), the head follows
       // most of the bike's pitch (wheelies / landings) but stays a little more level
       // when the head moves (standing up, weight back) the look-down follows so the bars stay put
-      const headPitch = (rig.barPitch(_v4.copy(eyeLocal).add(rig.offset)) - rig.barPitch0) * 0.8;
+      const headPitch = (rig.barPitch(_v4.copy(eyeLocal).add(rig.offset)) - rig.barPitch0);
       const pT = headPitch + (phys.pitch || 0) * 0.75;
       if (snap) { this._hPitch = pT; this._hPitchV = 0; } else [this._hPitch, this._hPitchV] = spring(this._hPitch, this._hPitchV, pT, 8, dt);
       const pitch = rig.pitch + this._hPitch;
@@ -364,37 +395,7 @@ export class RideCamera {
       this._roll = roll;
       near = 0.02;
     } else if (this.mode === 'trackside') {
-      const fwd = _v.set(Math.cos(phys.yaw), 0, -Math.sin(phys.yaw));
-      const focus = focusT;
-      const cams = this._trackCams(world, focus, fwd);
-      const cur = this._track;
-      const passed = cur && _v3.copy(cur.pos).sub(focus).dot(fwd) < -25;
-      // lost line of sight (hill crest between lens and bike) for a moment → cut to another camera
-      if (cur && this._blocked(world, cur.pos, focus)) this._blockT = (this._blockT || 0) + dt; else this._blockT = 0;
-      if (!cur || cur.pos.distanceTo(focus) > 110 || passed || this._blockT > 0.7 || (this._trackT += dt) > 16) {
-        this._blockT = 0;
-        // next camera AHEAD of the bike (so it comes towards the lens, then pans past)
-        let best = null, bd = Infinity;
-        for (const c of cams) {
-          const rel = _v3.copy(c.pos).sub(focus);
-          const ahead = rel.dot(fwd), d = rel.length();
-          if (ahead < 8 || d > 140) continue;
-          let score = Math.abs(ahead - 45) + Math.abs(d - ahead) * 0.3;
-          if (c === cur) score += 1000;
-          if (this._blocked(world, c.pos, focus)) score += 500;
-          if (score < bd) { bd = score; best = c; }
-        }
-        if (!best) best = { pos: focus.clone().addScaledVector(fwd, 40).add(_v4.set(fwd.z * 9, 0, -fwd.x * 9)) };
-        best.pos.y = Math.max(best.pos.y, this._ground(world, best.pos.x, best.pos.z) + 1.4);
-        this._track = best;
-        this._trackT = 0;
-        this._snap = true;
-      }
-      this.pos.copy(this._track.pos);
-      this.look.lerp(focus, this._snap ? 1 : 1 - Math.exp(-dt * 9));
-      const d = this.pos.distanceTo(focus);
-      const fovT = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2 * Math.atan(2.8 / Math.max(1, d))), 9, 55);
-      this.fov += (fovT - this.fov) * (this._snap ? 1 : 1 - Math.exp(-dt * 3));
+      near = this._cinema(dt, ctx, focusT) ? 0.03 : 0.05;
     } else if (this.mode === 'orbit') {
       const c = this.controls;
       const focus = focusT;
@@ -444,7 +445,14 @@ export class RideCamera {
     }
     this._lastBike.copy(focusT);
     cam.position.copy(this.pos);
-    let lookAt = this.look;
+    if (this.mode === 'chase') cam.position.y += this._dip;
+    let lookAt = framed || this.look;
+    if (this._ease === 0.4) {
+      // the straight way there leads through the bike (the wreck slid past it): cut instead
+      const d = _v.copy(this.pos).sub(this._easeFrom), to = _v3.copy(this._focus).sub(this._easeFrom);
+      const t = THREE.MathUtils.clamp(to.dot(d) / (d.lengthSq() || 1), 0, 1);
+      if (to.addScaledVector(d, -t).length() < 2.4) this._ease = 0;
+    }
     if (this._ease > 0 && this.mode === 'chase') {
       // after a respawn: 0.4 s ease from where the camera was, not a cut
       const k = THREE.MathUtils.smoothstep(1 - this._ease / 0.4, 0, 1);
@@ -453,7 +461,7 @@ export class RideCamera {
     }
     // shake: small smooth noise (chase/helmet only)
     if (this._shake > 0.01 && this.mode !== 'trackside') {
-      const s = this._shake * (this.mode === 'helmet' ? 0.012 : 0.03), t = this._shakeT;
+      const s = this._shake * (this.mode === 'helmet' ? 0.01 : 0.014), t = this._shakeT;
       cam.position.x += s * Math.sin(t * 37.1) * Math.sin(t * 11.3);
       cam.position.y += s * Math.sin(t * 41.7 + 1.3);
       cam.position.z += s * Math.sin(t * 29.9 + 2.1) * Math.sin(t * 7.7);
@@ -465,6 +473,110 @@ export class RideCamera {
     cam.near = near;
     cam.updateProjectionMatrix();
     this._snap = false;
+  }
+
+  /**
+   * Chase: the bike stays inside the picture. A hard corner, a drop off a bank or a narrow upright phone may
+   * push it off centre, but past 70 % of the allowed angle the view turns with it, softly, up to the limit.
+   */
+  _keepInFrame(f, aspect) {
+    const p = this.pos, l = this.look, half = THREE.MathUtils.degToRad(this.fov / 2);
+    const lx = l.x - p.x, ly = l.y - p.y, lz = l.z - p.z, lr = Math.hypot(lx, lz), dist = Math.hypot(lr, ly);
+    const bx = f.x - p.x, by = f.y - p.y, bz = f.z - p.z, br = Math.hypot(bx, bz);
+    if (lr < 0.1 || br < 0.3) return l;
+    const soft = (v, max) => { const k = max * 0.7, x = Math.abs(v); return x <= k ? v : Math.sign(v) * (k + (max - k) * (1 - Math.exp(-(x - k) / (max - k)))); };
+    const off = Math.atan2(lx * bz - lz * bx, lx * bx + lz * bz), drop = Math.atan2(by, br) - Math.atan2(ly, lr);
+    const yaw = Math.atan2(bz, bx) - soft(off, Math.atan(Math.tan(half) * aspect) * 0.42);
+    const pitch = Math.atan2(by, br) - soft(drop, half * 0.42);
+    return _keep.set(p.x + Math.cos(yaw) * Math.cos(pitch) * dist, p.y + Math.sin(pitch) * dist, p.z + Math.sin(yaw) * Math.cos(pitch) * dist);
+  }
+
+  /** Crash: frame the wreck and the tumbling rider together. */
+  _crashFocus(ctx, out) {
+    const r = ctx.rider?.tb?.p;
+    if (r && r.distanceToSquared(out) < 100) { out.x += (r.x - out.x) * 0.55; out.z += (r.z - out.z) * 0.55; out.y += (r.y + 0.1 - out.y) * 0.4; }
+    return out;
+  }
+
+  /**
+   * Cinematic camera: a small shot list, cut like a broadcast — fixed trackside pan (long lens), then moving
+   * shots (alongside, low front three-quarter, on the swingarm, high drone) that keep the bike big. A shot is
+   * dropped when the terrain hides the bike or a prop stands in the lens. Returns true for the on-bike shot.
+   */
+  _cinema(dt, ctx, focus) {
+    const { phys, world, root } = ctx;
+    const yaw = phys.yaw || 0;
+    const fwd = _v.set(Math.cos(yaw), 0, -Math.sin(yaw));
+    let cur = this._track;
+    const pan = !cur || cur.kind === 'pan';
+    const passed = cur && pan && _v3.copy(cur.pos).sub(focus).dot(fwd) < -25;
+    // lost line of sight (hill crest between lens and bike) for a moment → cut to another camera
+    if (cur && cur.kind !== 'wheel' && this._blocked(world, this.pos, focus)) this._blockT = (this._blockT || 0) + dt; else this._blockT = 0;
+    const slow = (phys.speed || 0) < 1.5;
+    this._trackT += dt;
+    if (!cur || (pan && cur.pos.distanceTo(focus) > 110) || passed || this._blockT > 0.7 || this._trackT > (pan ? 14 : slow ? 9 : 5.5)) {
+      this._blockT = 0; this._trackT = 0;
+      const kinds = ['pan', 'side', 'front', 'pan', 'wheel', 'drone'];
+      const first = !cur;
+      this._shotN = first ? 0 : (this._shotN + 1) % kinds.length;
+      const kind = phys.crashed ? 'drone' : kinds[this._shotN];
+      if (kind === 'pan') cur = { kind, pos: this._panSpot(world, focus, fwd, cur) };
+      else cur = { kind, s: this._shotN % 4 < 2 ? 1 : -1 };
+      this._track = cur;
+      this._cinYaw = yaw; this._cinY = null;
+      this._snap = true;
+    }
+    const snap = this._snap;
+    const k = (r) => (snap ? 1 : 1 - Math.exp(-dt * r));
+    if (cur.kind === 'pan') {
+      this.pos.copy(cur.pos);
+      this.look.lerp(focus, k(9));
+      const d = this.pos.distanceTo(focus);
+      const fovT = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2 * Math.atan(1.9 / Math.max(1, d))), 7, 50);
+      this.fov += (fovT - this.fov) * k(3);
+      return false;
+    }
+    if (cur.kind === 'wheel') {
+      // bolted to the swingarm side, looking past the engine at the trail
+      const g = ctx.model.geometry, x = -0.62, z = cur.s * 0.34;
+      this.pos.copy(_v3.set(x, 0.44, z)).applyMatrix4(root.matrixWorld);
+      this.look.copy(_v3.set((g?.wheelbase || 1.4) + 1.2, 0.62, z * 0.3)).applyMatrix4(root.matrixWorld);
+      const gh = this._ground(world, this.pos.x, this.pos.z) + 0.08;
+      if (this.pos.y < gh) this.pos.y = gh;
+      this.fov = 74;
+      return true;
+    }
+    this._cinYaw += wrapPi(yaw - this._cinYaw) * k(2.2);
+    if (cur.kind === 'drone') this._cinYaw += dt * 0.12;
+    const cx = Math.cos(this._cinYaw), cz = -Math.sin(this._cinYaw);
+    const [ahead, side, h, fov] = cur.kind === 'side' ? [0.35 + Math.sin(this._trackT * 0.5) * 0.7, 3.5, 0.62, 40] : cur.kind === 'front' ? [3.9, 1.7, 0.55, 40] : [-5.2, 1.5, 2.6, 46];
+    const p = _v3.set(focus.x + cx * ahead - cz * side * cur.s, 0, focus.z + cz * ahead + cx * side * cur.s);
+    const yT = Math.max(focus.y - 0.95 + h, this._ground(world, p.x, p.z) + 0.4);
+    this._cinY = this._cinY == null || snap ? yT : this._cinY + (yT - this._cinY) * k(6);
+    p.y = Math.max(this._cinY, this._ground(world, p.x, p.z) + 0.3);
+    this.pos.copy(p);
+    this._clearOfProps(world);
+    if (this.pos.distanceToSquared(p) > 0.25) this._trackT = 99; // a trunk / van in the lens: cut
+    this.look.copy(focus); this.look.x += cx * 0.15; this.look.z += cz * 0.15; this.look.y -= 0.05;
+    this.fov = fov;
+    return false;
+  }
+
+  /** Next fixed trackside spot AHEAD of the bike (it comes towards the lens, then pans past). */
+  _panSpot(world, focus, fwd, cur) {
+    let best = null, bd = Infinity;
+    for (const c of this._trackCams(world, focus, fwd)) {
+      const rel = _v3.copy(c.pos).sub(focus);
+      const ahead = rel.dot(fwd), d = rel.length();
+      if (ahead < 8 || d > 140) continue;
+      let score = Math.abs(ahead - 38) + Math.abs(d - ahead) * 0.3;
+      if (cur?.pos && c.pos.distanceToSquared(cur.pos) < 1) score += 1000;
+      if (this._blocked(world, c.pos, focus)) score += 500;
+      if (score < bd) { bd = score; best = c.pos; }
+    }
+    const pos = best ? best.clone() : focus.clone().addScaledVector(fwd, 34).add(_v4.set(fwd.z * 6, 0, -fwd.x * 6));
+    pos.y = Math.max(best ? pos.y : -Infinity, this._ground(world, pos.x, pos.z) + 1.1);
+    return pos;
   }
 
   /**
@@ -497,17 +609,17 @@ export class RideCamera {
       if (!box.isEmpty()) { gauge = box.getCenter(new THREE.Vector3()); gauge.z = 0; }
     } catch (e) { gauge = null; }
     if (!gauge || gauge.distanceTo(bar) > 0.6) gauge = new THREE.Vector3(bar.x + 0.14, bar.y - 0.02, 0);
-    // camera a little behind the eyes (helmet / chin cam): just far enough back that the bar
-    // centre sits at BAR_NDC with the default look-down — per bike, as seat-to-bar reach differs
+    // chin-guard height, as far behind the eyes as this bike needs for its bar centre to sit at BAR_NDC
+    // with the default look-down: an upright enduro has its bar right under the rider's chin
     const t = Math.tan(THREE.MathUtils.degToRad(HELMET_FOV / 2));
-    const up = 0.03;
+    const up = -0.07;
     const aBar = HELMET_PITCH - Math.atan(-BAR_NDC * t);
     const dxBar = (eye.y + up - bar.y) / Math.tan(-aBar);
-    const back = THREE.MathUtils.clamp(eye.x - (bar.x - dxBar), 0.12, 0.36);
+    const back = THREE.MathUtils.clamp(eye.x - (bar.x - dxBar), 0.06, 0.4);
     const offset = new THREE.Vector3(-back, up, 0);
     const cam = eye.clone().add(offset);
     const ang = (p) => Math.atan2(p.y - cam.y, Math.max(0.05, p.x - cam.x));
-    const pitch = THREE.MathUtils.clamp(Math.min(HELMET_PITCH, ang(bar) + Math.atan(-BAR_NDC * t), ang(gauge) + Math.atan(-GAUGE_NDC * t)), -0.42, -0.18);
+    const pitch = THREE.MathUtils.clamp(Math.min(HELMET_PITCH, ang(bar) + Math.atan(-BAR_NDC * t), ang(gauge) + Math.atan(-GAUGE_NDC * t)), -0.42, -0.16);
     const barPitch = (camLocal) => Math.atan2(bar.y - camLocal.y, Math.max(0.05, bar.x - camLocal.x)) + Math.atan(-BAR_NDC * t);
     this._rig = { model, rider: ctx.rider, eye, bar, gauge, offset, pitch, back, barPitch, barPitch0: barPitch(cam) };
     return this._rig;

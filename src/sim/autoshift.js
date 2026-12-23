@@ -4,6 +4,41 @@ export function roadRpm(p, v) {
   return v * p.ratioFor(p.gear) / p.rear.r * 30 / Math.PI;
 }
 
+/**
+ * Assisted manual gearbox: the rider shifts, the box only steps in after 1.5 s on the limiter with the
+ * throttle open, or when the engine lugs (measured on the gearbox side, so a slipping auto clutch counts).
+ * A small engine (under 20 hp) also gets a lower gear when a climb is winning: uphill, full gas, far below its
+ * power and no longer gaining speed. Never on the flat, and never within 3 s of the rider's own upshift
+ * (start `st` as { hold: 3 } then), so his shifts stand.
+ * `st` keeps the timers {T, lim, lug, hold} and the smoothed acceleration {v, a}. Returns 'up', 'down' or null.
+ */
+export function assistShift(st, p, e, dt, lugRpm = 1800) {
+  st.T = Math.max(0, (st.T || 0) - dt);
+  st.hold = Math.max(0, (st.hold || 0) - dt);
+  const v = p.forwardSpeed || 0;
+  st.a = (st.a || 0) + ((v - (st.v ?? v)) / dt - (st.a || 0)) * Math.min(1, dt / 0.4);
+  st.v = v;
+  if (!e.running || p.crashed || p.gear === 0 || (p._shiftT || 0) > 0 || p.reversing) { st.lim = 0; st.lug = 0; return null; }
+  const gears = p.tr?.gears || 5, thr = p.input.throttle;
+  const onLim = (e.limiterActive || e.rpm > (e.redlineRpm || 7000) + 100) && thr > 0.5 && p.grounded && p.gear < gears;
+  st.lim = onLim ? (st.lim || 0) + dt : 0;
+  const small = e.p?.power_hp < 20 && thr > 0.7 && !st.hold && p.groundPitch > 0.05 && st.a < 0.05;
+  const lug = small ? Math.max(lugRpm, 0.62 * e.p.power_rpm) : lugRpm;
+  const boxRpm = typeof p.rpmInGear === 'function' ? p.rpmInGear(p.gear) : e.rpm;
+  st.lug = p.gear > 1 && p.grounded && boxRpm < lug && p.input.clutch < 0.5 ? (st.lug || 0) + dt : 0;
+  if (st.T > 0) return null;
+  if (st.lim >= 1.5) { p.shiftUp(); st.lim = 0; st.T = 1; return 'up'; }
+  if (st.lug >= (boxRpm < lug * 0.5 ? 0.6 : small ? 0.9 : 1.5)) {
+    // drop to the gear that puts the engine back above the lug speed (straight to 1st when crawling)
+    let g = p.gear - 1;
+    while (g > 1 && p.rpmInGear?.(g) < lug * 1.1) g--;
+    if (g === p.gear - 1) p.shiftDown(); else p.setGear(g);
+    st.lug = 0; st.T = 0.6;
+    return 'down';
+  }
+  return null;
+}
+
 export function pilotAutoshift(p, v, targetSpeed = Infinity) {
   if (p.tr?.auto2) return;
   const e = p.engine;

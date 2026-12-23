@@ -52,18 +52,21 @@ export function buildEngine(K) {
   const dome = lathe([[0, 0], [0.084, 0], [0.084, 0.012], [0.081, 0.024], [0.076, 0.031], [0.065, 0.035], [0.0, 0.036]], { axis: 'z', material: cases, segments: 64 });
   dome.position.set(ms.x, ms.y, ccDepth - 0.004);
   clutchCover.add(dome);
-  const ring = lathe([[0.0665, 0.0], [0.0695, 0.0], [0.0695, 0.0016], [0.0665, 0.0016]], { axis: 'z', material: M.polishedAlu, closed: true, segments: 64 });
+  const ring = lathe([[0.0665, 0.0], [0.0695, 0.0], [0.0695, 0.0016], [0.0665, 0.0016]], { axis: 'z', material: cases, closed: true, segments: 64 });
   ring.position.set(ms.x, ms.y, ccDepth - 0.004 + 0.0335);
   clutchCover.add(ring);
   const logo = decalPlane(decal((ctx, w, h) => {
-    ctx.clearRect(0, 0, w, h); ctx.font = `900 ${h * 0.62}px "Arial Black", Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#c8cbcf'; ctx.fillText('YAMAHA', w / 2, h * 0.55);
-  }, { width: 512, height: 96, key: 'xt600-cc-yamaha' }), 0.1, 0.019, { segW: 2, segH: 1 });
+    ctx.clearRect(0, 0, w, h); ctx.font = `900 ${h * 1.05}px "Arial Black", Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#55585c'; ctx.fillText('YAMAHA', w / 2, h * 0.55, w * 0.98);
+  }, { width: 512, height: 96, key: 'xt600-cc-yamaha3' }), 0.1, 0.019, { segW: 2, segH: 1 });
   logo.position.set(ms.x, ms.y - 0.004, ccDepth - 0.004 + 0.0362);
   clutchCover.add(logo);
   const kickBoss = lathe([[0, 0], [0.021, 0], [0.021, 0.012], [0.016, 0.017], [0, 0.017]], { axis: 'z', material: cases, segments: 32 });
   kickBoss.position.set(-0.075, -0.075, ccDepth - 0.004);
   clutchCover.add(kickBoss);
+  // cast cap over the crank end: the primary-gear nut used to poke through the cover here
+  const crankCap = lathe([[0, 0], [0.027, 0], [0.027, 0.027], [0.024, 0.033], [0, 0.0345]], { axis: 'z', material: cases, segments: 32 });
+  crankCap.position.z = ccDepth - 0.002; clutchCover.add(crankCap);
   add('clutch_cover', 'Clutch / right crankcase cover', 'engine', clutchCover, X({
     explode: ex(0, 0, 0.55, [0.32, 0, 0]), delay: 0.3,
     desc: 'Right-hand crankcase cover (fiche 0012 item 19) over the primary drive, wet clutch, kick-start mechanism and oil pump; the big round clutch dome carries the cast YAMAHA logo.',
@@ -78,12 +81,12 @@ export function buildEngine(K) {
     // generator dome with the two screw plugs (fiche 0012 items 10/12) and a polished ring
     const md = lathe([[0, 0], [0.082, 0], [0.082, 0.01], [0.078, 0.021], [0.07, 0.028], [0.0, 0.03]], { axis: 'z', material: cases, segments: 64 });
     md.rotation.y = Math.PI; md.position.z = -0.032; magCover.add(md);
-    const rg = lathe([[0.06, 0], [0.063, 0], [0.063, 0.0015], [0.06, 0.0015]], { axis: 'z', material: M.polishedAlu, closed: true, segments: 56 });
+    const rg = lathe([[0.06, 0], [0.063, 0], [0.063, 0.0015], [0.06, 0.0015]], { axis: 'z', material: cases, closed: true, segments: 56 });
     rg.rotation.y = Math.PI; rg.position.z = -0.032 - 0.0275; magCover.add(rg);
-    const plugBig = lathe([[0, 0], [0.022, 0], [0.022, 0.004], [0.02, 0.006], [0, 0.006]], { axis: 'z', material: M.polishedAlu, segments: 32 });
+    const plugBig = lathe([[0, 0], [0.022, 0], [0.022, 0.004], [0.02, 0.006], [0, 0.006]], { axis: 'z', material: cases, segments: 32 });
     plugBig.rotation.y = Math.PI; plugBig.position.z = -0.032 - 0.0298; magCover.add(plugBig);
     const slot = mesh(new THREE.BoxGeometry(0.03, 0.004, 0.003), M.blackSteel, 'slot'); slot.position.z = -0.032 - 0.0358; magCover.add(slot);
-    const plugS = lathe([[0, 0], [0.011, 0], [0.011, 0.005], [0, 0.005]], { axis: 'z', material: M.polishedAlu, segments: 6 });
+    const plugS = lathe([[0, 0], [0.011, 0], [0.011, 0.005], [0, 0.005]], { axis: 'z', material: M.blackSteel, segments: 6 });
     plugS.rotation.y = Math.PI; plugS.position.set(0.035, 0.04, -0.032 - 0.024); magCover.add(plugS);
   }
   add('magneto_cover', 'Magneto (generator) cover', 'engine', magCover, X({
@@ -121,15 +124,15 @@ export function buildEngine(K) {
 
   // ═══════════════ CYLINDER (black, polished fin edges) ═══════════════
   const cylBase = A(L.cylBaseDist);
-  const cyl = finnedCylinder({ bore: L.bore, height: L.cylHeight, finCount: 11, finDepth: 0.033, finThickness: 0.0045, shape: 'square', taper: 0.08, camChainTunnel: 'left', material: pal.engineBlack });
+  const cyl = finnedCylinder({ bore: L.bore, height: L.cylHeight, finCount: 10, finDepth: 0.033, finThickness: 0.0036, shape: 'square', taper: 0.08, camChainTunnel: 'left', material: pal.engineBlack });
   // polished fin edges: thin bright rings just proud of each fin
   {
-    const ro = L.bore / 2 + 0.008, full = 2 * (ro + 0.033), n = 11;
+    const ro = L.bore / 2 + 0.008, full = 2 * (ro + 0.033), n = 10;
     const geos = [], mats = [];
-    const y0 = 0.012, y1 = L.cylHeight - 0.004 - 0.0021;
+    const y0 = 0.012, y1 = L.cylHeight - 0.004 - 0.0018;
     for (let i = 0; i < n; i++) {
       const t = i / (n - 1), s = full * (1 - 0.08 * (1 - t));
-      const g = plateGeometry(roundedRectPoints(s + 0.0012, s + 0.0012, (s + 0.0012) * 0.14, 5), 0.0026, { holes: [roundedRectPoints(s - 0.007, s - 0.007, (s - 0.007) * 0.14, 5)], bevel: 0.0008, bevelSegments: 1 });
+      const g = plateGeometry(roundedRectPoints(s + 0.0012, s + 0.0012, (s + 0.0012) * 0.14, 5), 0.0016, { holes: [roundedRectPoints(s - 0.003, s - 0.003, (s - 0.003) * 0.14, 5)], bevel: 0.0004, bevelSegments: 1 });
       g.rotateX(-Math.PI / 2);
       geos.push(g); mats.push(new THREE.Matrix4().makeTranslation(0, y0 + (y1 - y0) * t, 0));
     }
@@ -156,7 +159,7 @@ export function buildEngine(K) {
     const geos = [], mats = [];
     for (let i = 0; i < 6; i++) {
       const t = (i + 0.5) / 6, s = S * (1.04 - 0.05 * Math.abs(t - 0.4));
-      const g = plateGeometry(roundedRectPoints(s + 0.0012, s + 0.0012, s * 0.12, 4), 0.0024, { holes: [roundedRectPoints(s - 0.007, s - 0.007, s * 0.12 - 0.004, 4)], bevel: 0.0007, bevelSegments: 1 });
+      const g = plateGeometry(roundedRectPoints(s + 0.0012, s + 0.0012, s * 0.12, 4), 0.0016, { holes: [roundedRectPoints(s - 0.003, s - 0.003, s * 0.12 - 0.002, 4)], bevel: 0.0004, bevelSegments: 1 });
       g.rotateX(-Math.PI / 2);
       geos.push(g); mats.push(new THREE.Matrix4().makeTranslation(0, 0.008 + t * (hBody - 0.012), 0));
     }
@@ -614,6 +617,9 @@ export function buildEngine(K) {
   add('kickstart_idler_gear', 'Kick-start idler gear', 'drivetrain', idler, X({
     explode: ex(0, 0, 0.18, [-0.05, -0.2, 0]), delay: 0.6, desc: 'Idler gear between the kick gear and the countershaft first gear.', material: 'Steel', mass: 0.06, spec: '20 T',
   }));
+
+  // the brochure engine is black all over: case and cover screws are dark, not bright zinc
+  for (const o of [caseL, caseR, clutchCover, magCover, sprCover, ofc]) o.traverse((m) => { if (m.isMesh && (m.material === M.zincBolt || /bolt|screw/i.test(m.name))) m.material = M.blackSteel; });
 
   return { eng, valves, rockers, springObjs, camNode, crankNode, clutchNode, csNode, balNode, opNode, msNode, kickC, caseDepth, ccDepth };
 }

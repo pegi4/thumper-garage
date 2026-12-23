@@ -3,23 +3,25 @@ import { bentPath } from '../../core/primitives.js';
 import { V, makeLayout } from './layout.js';
 
 const L = makeLayout();
-const premufflerIn = V(.670, .213, .009);
-const premufflerOut = V(.440, .224, .104);
+const catalystRear = V(.670, .213, .009);
+const premufflerIn = V(.548, .216, .024);
+const premufflerOut = V(.405, .236, .118);
 const inlet = L.mufflerIn.clone();
 const outlet = L.outlet.clone();
 const axis = outlet.clone().sub(inlet).normalize();
 const up = V(0, 1).addScaledVector(axis, -axis.y).normalize();
 export const vitExhaustRoutes = {
   header: bentPath([
-    L.exhaustPort, V(.963, .545, .010), V(.977, .489, .032),
-    V(.976, .367, .035), V(.968, .272, .035), V(.921, .219, .028),
-    V(.869, .212, .011), V(.798, .211, .010), premufflerIn,
+    L.exhaustPort, V(.957, .551, .010), V(.9565, .500, .030),
+    V(.972, .378, .035), V(.969, .272, .035), V(.914, .219, .028),
+    V(.866, .212, .011), V(.798, .211, .010), catalystRear, V(.610, .213, .012), premufflerIn,
   ], .039, { maxSegLength: .018 }),
-  catalyst: { front: V(.817, .211, .010), rear: premufflerIn },
+  catalyst: { front: V(.817, .211, .010), rear: catalystRear },
   premuffler: { inlet: premufflerIn, outlet: premufflerOut },
   link: bentPath([
-    premufflerOut, V(.393, .226, .115), V(.333, .249, .161),
-    V(.289, .297, .181), inlet.clone().addScaledVector(axis, -.026), inlet,
+    // Short elbow into the silencer's cone, as in the MY22 right photo.
+    premufflerOut, V(.384, .235, .137), V(.350, .237, .167),
+    V(.318, .251, .178), inlet.clone().addScaledVector(axis, -.040), inlet,
   ], .040, { maxSegLength: .018 }),
   can: { inlet, outlet, axis, up, length: inlet.distanceTo(outlet), od: .092 },
 };

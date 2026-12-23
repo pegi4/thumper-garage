@@ -38,9 +38,9 @@ export const LensShader = {
   uniforms: {
     tDiffuse: { value: null },
     aspect: { value: 1 },
-    vignette: { value: 0.32 },
-    ca: { value: 0.0009 },
-    grain: { value: 0.022 },
+    vignette: { value: 0.35 },
+    ca: { value: 0.0003 },
+    grain: { value: 0.010 },
     resolution: { value: new THREE.Vector2(1, 1) },
   },
   vertexShader: /* glsl */`
@@ -171,7 +171,7 @@ export class PostFX {
       const aw = Math.max(1, Math.round(w * k)), ah = Math.max(1, Math.round(h * k));
       const ao = new GTAOPass(this.scene, this.camera, aw, ah, undefined, {
         radius: 0.16, distanceExponent: 1.6, thickness: 1.2, distanceFallOff: 0.6, scale: 1.15, samples: this.quality === 'high' ? 16 : 10,
-      }, { lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: this.quality === 'high' ? 16 : 8 });
+      }, { lumaPhi: 2, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: this.quality === 'high' ? 16 : 8 });
       ao.blendIntensity = 0.92;
       // Ghosted / x-ray / transparent overlays and helper planes must not occlude.
       const cache = ao._visibilityCache;
@@ -201,7 +201,7 @@ export class PostFX {
 
     // ── bloom (lights only) ──
     if (p.bloom) {
-      const bloom = new UnrealBloomPass(new THREE.Vector2(w * pr * 0.5, h * pr * 0.5), 0.15, 0.25, 4.0);
+      const bloom = new UnrealBloomPass(new THREE.Vector2(w * pr * 0.5, h * pr * 0.5), 0.05, 0.35, 3.0);
       comp.addPass(bloom);
       this.bloom = bloom;
     } else this.bloom = null;

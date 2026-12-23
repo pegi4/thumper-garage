@@ -6,7 +6,9 @@ import { buildWheel } from './wheels.js';
 import { ENGINE_FRONT_MOUNT } from './engine.js';
 
 function frame({L,C,part}) {
-  const coat = powder(C.frame);
+  // Brochure img-003, 011 and 014 show a silver-grey frame with black covers at the pivot.
+  const coat = powder(C.reference ? C.frame : '#a4a7aa');
+  const alloy = C.reference ? coat : powder('#b9bcbe');
   const tube = (points,r) => P.bentTube(points,r,{ material:coat });
   const cradle = [
     tube([[1.032,1.027,0],[1.098,.895,0]],.035),
@@ -28,13 +30,13 @@ function frame({L,C,part}) {
       tube([[1.064,.937,0],[.919,.814,z],[.64,.742,z]],.014),
       tube([[.527,.454,z],[.503,.824,z]],.015),
       at(P.plate(P.roundedHull([[.53,.45,.036],[.566,.37,.025],[.513,.301,.022],[.544,.575,.024]]),
-        .015,{material:coat,holes:[{x:.53,y:.45,r:.01}]}),0,0,s*.118),
+        .015,{material:C.reference ? coat : M.blackPlastic,holes:[{x:.53,y:.45,r:.01}]}),0,0,s*.118),
       at(P.plate(P.roundedHull([[.972,.389,.015],[.960,.350,.014],[mountX,mountY,.014]]),plateThickness,
         {material:coat,holes:[{x:mountX,y:mountY,r:bore}],name:'frontMountPlate'}),0,0,s*plateCenter)
     );
-    sub.push(P.rectTube([[.61,.812,z],[.245,.86,z],[-.18,.925,z*.63]],.025,.026,{material:coat}),
-      P.rectTube([[.53,.54,z],[.305,.684,z*1.14],[.133,.878,z]],.023,.025,{material:coat}),
-      P.rectTube([[.308,.68,z*1.14],[.248,.853,z]],.019,.02,{material:coat}));
+    sub.push(P.rectTube([[.61,.812,z],[.245,.86,z],[.133,.886,z*.86],[.05,.905,z*.76],[-.10,.934,z*.46]],.025,.026,{material:alloy}),
+      P.rectTube([[.53,.54,z],[.305,.684,z*1.14],[.133,.878,z*.86]],.023,.025,{material:alloy}),
+      P.rectTube([[.308,.68,z*1.14],[.248,.853,z]],.019,.02,{material:alloy}));
     for (const [x,y,d] of [[.562,.37,.13],[.53,.55,.13],[.521,.302,.13],[.257,.855,.107],[.314,.695,.12]]) {
       const bolt = at(P.bolt({ d:.009,len:.018,head:'flange' }),x,y,s*d);
       if (s < 0) bolt.rotation.y = Math.PI;
@@ -47,11 +49,26 @@ function frame({L,C,part}) {
   frontNut.name = 'frontMountNut';
   frontNut.rotation.y = Math.PI;
   mounts.push(at(frontNut,mountX,mountY,-outerFace));
-  sub.push(P.rectTube([[-.16,.923,-.062],[-.16,.923,.062]],.022,.022,{material:coat}));
+  sub.push(P.rectTube([[-.087,.931,-.044],[-.087,.931,.044]],.022,.022,{material:alloy}));
   part('frame','Steel double cradle','frame',batch(...cradle),[0,.21,.08],
     'Round steel backbone with a single down tube dividing around the exhaust ports.','Painted steel',9.5);
   part('subframe','Rear subframe','frame',batch(...sub),[-.36,.31,0],
     'Square-section rails support the seat, airbox and tail.','Aluminium',2.2);
+  for (const s of [-1,1]) {
+    // Silver V bracket with the folded rubber passenger rest (img-014 left, img-005 right).
+    const tube = pts => P.bentTube(pts.map(([x,y,z])=>[x,y,s*z]),.0065,{material:alloy,bendRadius:.02,radial:10});
+    const rubber = P.roundedBox(.098,.026,.034,.008,{material:M.rubber});
+    rubber.rotation.z = -.78;
+    const side = s < 0 ? 'left' : 'right';
+    part('passengerPeg_'+side,'Passenger footrest ('+side+')','controls',batch(
+      tube([[.520,.500,.116],[.470,.482,.150],[.300,.436,.172],[.278,.428,.172]]),
+      tube([[.380,.641,.106],[.372,.612,.112],[.360,.555,.142],[.288,.462,.172],[.278,.430,.172]]),
+      tube([[.290,.450,.172],[.268,.530,.176],[.235,.548,.176],[.222,.520,.176]]),
+      at(P.roundedBox(.040,.036,.026,.005,{material:alloy}),.280,.436,s*.176),
+      at(P.roundedBox(.024,.020,.010,.004,{material:alloy}),.380,.640,s*.112),
+      at(rubber,.240,.478,s*.194)),[-.16,-.05,s*.42],
+      'Folding passenger footrest on its tubular silver bracket.','Steel and rubber',.42);
+  }
   part('frame_fasteners','Engine and subframe fasteners','hardware',batch(...mounts),[.18,.21,.48],
     'Flanged bolts at the pivot plates, cradle and rear frame.','Plated steel',.24);
 }
@@ -81,11 +98,11 @@ function frontEnd(ctx) {
   for (const s of [-1,1]) {
     const side = s < 0 ? 'left' : 'right', z = s*.106;
     const leg = P.forkLeg({usd:true,side,innerDia:.045,outerDia:.058,axleOffset:axle.x-offset,
-      length:-axle.y+.036,sliderLength:.47,capMaterial:finish,tubeMaterial:chrome,sliderMaterial:M.blackSteel});
+      length:-axle.y+.036,sliderLength:.47,capMaterial:finish,tubeMaterial:chrome,sliderMaterial:M.castAlu});
     const outer = at(leg.stanchion,offset,axle.y,z);
     outer.add(P.tube([[0,.341,0],[0,.362,0]],.030,{material:M.rubber}));
     const inner = at(leg.slider,offset,axle.y,z);
-    inner.add(at(P.roundedBox(.066,.04,.044,.008,{material:M.blackSteel}),.018,0));
+    inner.add(at(P.roundedBox(.066,.04,.044,.008,{material:M.castAlu}),.018,0)); // bare cast lug, img-003
     part('fork_outer_'+side,'Marzocchi outer tube ('+side+')','front',outer,[.21,.23,s*.37],
       'Black upper fork barrel and dust seal.','Anodised aluminium',1.45,steer);
     part('fork_inner_'+side,'Fork slider ('+side+')','front',inner,[.33,-.18,s*.32],
@@ -104,7 +121,7 @@ function frontEnd(ctx) {
       'Shields the sliding surface from stones.','Polypropylene',.17,slider);
   }
   const brackets = [-1,1].flatMap(s => [
-    P.rectTube([[.032,-.032,s*.11],[.155,-.028,s*.089]],.012,.025,{material:M.blackSteel}),
+    P.rectTube([[.032,-.032,s*.11],[.133,-.028,s*.084]],.012,.025,{material:M.blackSteel}),
     P.rectTube([[.032,-.158,s*.11],[.159,-.111,s*.083]],.012,.025,{material:M.blackSteel}),
     P.rectTube([[.04,-.182,s*.04],[.079,-.26,s*.045]],.018,.032,{material:M.blackSteel}),
   ]);
@@ -124,7 +141,7 @@ function rearEnd(ctx) {
   b.rig.rearWheel = b.node('rearWheel',sw,[-length,0,0]);
   const alloy = withFinish(new THREE.MeshStandardMaterial({color:0xc2c5c6,metalness:.57,roughness:.39}),'brushed');
   const arm = P.swingarmBox({length,material:alloy,style:'alu',pivotWidth:.222,axleWidth:.283,armWidth:.032,
-    height:.076,braceX:.15,chainSlider:false,linkMount:false});
+    height:.083,heightAxle:.056,braceX:.15,chainSlider:false,linkMount:false});
   const A = local(L.linkA), B = local(L.linkB).sub(A), D = local(L.linkC).sub(A);
   for (const z of [-.03,.03]) arm.add(at(P.plate(P.roundedHull([[A.x,A.y,.017],[-.18,0,.022],[-.1,0,.021]]),
     .009,{material:M.castAlu}),0,0,z));
@@ -134,15 +151,20 @@ function rearEnd(ctx) {
     [0,0,.52],'Carries the pivot bearings between the frame plates.','Steel',.38);
   part('rear_axle','Rear axle','rear',at(P.bolt({d:.021,len:.30,head:'flange'}),-length,0,.15),
     [-.56,0,.52],'Through axle and clamp head.','Steel',.46,sw);
-  const guide = at(P.chainGuide(),-.399,-.076,-.101);
+  const guide = at(P.chainGuide({material:M.castAlu}),-.399,-.076,-.101);
   guide.add(P.rectTube([[0,0,-.02],[0,.06,-.02]],.01,.035,{material:M.castAlu,up:[1,0,0]}));
   part('chain_guide','Lower chain guide','drivetrain',guide,
     [-.33,-.20,-.26],'Guides the return run onto the rear sprocket.','Nylon',.13,sw);
-  const shield = P.rectTube([[-.13,.061,-.108],[-.39,.115,-.108],[-.50,.126,-.108]],
-    .036,.015,{material:M.blackPlastic});
-  const supports = [-.15,-.388].map((x,i) => P.rectTube([[x,.012,-.13],[x,i ? .114 : .063,-.13]],
-    .011,.024,{material:M.blackPlastic,up:[1,0,0]}));
-  part('chain_guard','Upper chain guard','drivetrain',batch(shield,...supports),[-.35,.2,-.33],'Shields the upper run.','Polypropylene',.12,sw);
+  // One-piece moulded guard with its rear fin and strut (fiche 051017 #25, img-014). Outline is a photo estimate.
+  const inArm = list => list.map(([x,y]) => { const p = local(V(x,y)); return [p.x,p.y]; });
+  const shield = at(P.plate(P.filletPolygon(inArm([[.475,.500],[.30,.484],[.02,.466],[-.082,.452],[.02,.446],[.075,.436],
+    [.105,.402],[.150,.372],[.225,.392],[.262,.440],[.33,.458],[.475,.470]]),.006,2),.0032,
+    {material:M.blackPlastic,bevel:.0008,holes:[P.filletPolygon(inArm([[.125,.436],[.215,.444],[.200,.410],[.152,.398]]),.005,2)]}),0,0,-.1205);
+  const lip = P.shell([[.470,.499],[.30,.483],[.02,.465],[-.070,.4535]].map(p=>[...inArm([p])[0],-.1035]),
+    {width:[.036,.036,.034,.012],thickness:.003,crown:.001,lip:.001,material:M.blackPlastic,samples:16,across:4});
+  const supports = [at(P.bolt({d:.007,len:.014,head:'flange'}),...inArm([[.180,.386]])[0],-.1225)];
+  supports[0].rotation.y = Math.PI;
+  part('chain_guard','Upper chain guard','drivetrain',batch(shield,lip,...supports),[-.35,.2,-.33],'Shields the upper run.','Polypropylene',.12,sw);
   ex.shockArm = b.node('shockArm',sw,A.toArray());
   ex.linkRods = b.node('linkRods',b.root,L.linkF.toArray());
   ex.shock = b.node('shock',b.root,L.linkC.toArray());
@@ -154,7 +176,8 @@ function rearEnd(ctx) {
     'Pivots under the swingarm and lifts the shock clevis.','Aluminium',.55,ex.shockArm);
   part('link_rods','Tie rods','rear',P.dogbone({length:ctx.rodLength,gap:.058}),[-.1,-.28,-.17],
     'Twin constant-length links from the frame to the rocker.','Aluminium',.3,ex.linkRods);
-  ctx.shock = P.shock({length:L.linkC.distanceTo(L.shockTop),springColor:'#b72822'});
+  ctx.shock = P.shock({length:L.linkC.distanceTo(L.shockTop),
+    ...(ctx.C.reference ? {springColor:'#b72822'} : {springColor:'#1c1d1f',bodyMaterial:M.anodizedGold})});
   part('rear_shock','Sachs monoshock','rear',ctx.shock,[.02,.37,.34],
     'Remote gas chamber and adjustable spring preload, 290 mm wheel travel.','Aluminium and spring steel',4.2,ex.shock);
   buildWheel(ctx,false);

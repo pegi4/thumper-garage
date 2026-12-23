@@ -1,23 +1,22 @@
 /* Rolling road / gearbox block in the engine panel (src/ui/engine.js + src/ui/dyno.js) */
-.dyno { margin-top: 6px; padding-top: 2px; border-top: 1px solid var(--line, rgba(255,255,255,0.08)); }
 .dyno-gauge { padding-top: 0; }
 .speedo { width: 150px; height: 90px; flex: none; }
 .dyno-readout { padding-bottom: 8px; gap: 4px; }
 .dyno-gear-line { display: flex; align-items: flex-end; gap: 10px; }
 .gear-big {
-  font: 800 34px/1 var(--mono, ui-monospace, monospace); color: #fff; min-width: 34px; height: 40px; display: inline-flex;
+  font: 800 34px/1 var(--font); color: #fff; min-width: 34px; height: 40px; display: inline-flex;
   align-items: center; justify-content: center; border-radius: 7px; padding: 0 6px;
   background: rgba(255,177,43,0.14); border: 1px solid rgba(255,177,43,0.5); color: var(--accent, #ffb12b);
   font-variant-numeric: tabular-nums;
 }
 .gear-big.neutral { color: var(--good, #3ddc97); background: rgba(61,220,151,0.1); border-color: rgba(61,220,151,0.45); }
 .dyno-kmh { display: flex; flex-direction: column; align-items: flex-start; }
-.kmh-num { font: 700 24px/1 var(--mono, ui-monospace, monospace); color: #fff; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kmh-num { font: 700 24px/1 var(--font); color: #fff; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .dyno-kmh .rpm-u { color: var(--cool, #7ec8ff); }
-.dyno-st { font-size: 10.5px; color: var(--muted, #8a93a3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.dyno-st { font-size: 12.5px; color: var(--muted, #8a93a3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
 .dyno.auto .dyno-st { max-width: 190px; }
 .dyno-st.slip { color: var(--accent-2, #ff6a3d); }
-.gear-segs .gear-seg { font-weight: 800; font-size: 11.5px; }
+.gear-segs .gear-seg { font-weight: 700; font-size: 14px; }
 .gear-segs .gear-seg[data-g="0"] { color: var(--good, #3ddc97); }
 .gear-segs .gear-seg[data-g="0"].on { background: rgba(61,220,151,0.16); color: var(--good, #3ddc97); }
 .clutch-btn, .brake-btn { flex: none; white-space: nowrap; touch-action: none; user-select: none; }
@@ -26,23 +25,6 @@
 .clutch-slider { flex: 1; min-width: 0; }
 /* automatic (Tomos A35): centrifugal clutches — manual clutch controls are hidden */
 .dyno.auto .clutch-row, .dyno.auto .clutch-btn { display: none; }
-@media (max-height: 760px) {
-  .dyno-load-row { display: none; }
-  .speedo { width: 128px; height: 77px; }
-  .gear-big { font-size: 28px; height: 34px; }
-}
-/* neutral & standing still (the default): only the selector rows, no speedo */
-.dyno.compact .dyno-gauge { display: none; }
-/* the engine panel must stay on screen: the Part/Spec panel above shrinks first (to its 120 px minimum), then the
-   engine panel scrolls — before, in gear at 1440×900 it ran ~80 px past the window bottom (PV loop cut off) */
-.rightcol .engine { flex: none; max-height: calc(100% - 120px - var(--gap, 12px)); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.18) transparent; }
-/* the HUD corner ticks sit 1 px outside the box — inside a scroller that 1 px would always show a scrollbar */
-.rightcol .engine::before { inset: 0; }
-/* neutral at a standstill: rider load / drum brake only matter once a gear is in */
-.dyno.compact .dyno-load-row { display: none; }
-@media (max-height: 1000px) {
-  /* in gear the crank slider is disabled anyway (engine running) — give its room to the speedo */
-  .engine.in-gear.running .crank-row, .engine.in-gear .eng-note { display: none; }
-  .speedo { width: 124px; height: 74px; }
-  .gear-big { font-size: 30px; height: 36px; }
-}
+/* neutral and standing still (the default): only the selector rows, no speedo; rider load and drum brake
+   only matter once a gear is in */
+.dyno.compact .dyno-gauge, .dyno.compact .dyno-load-row { display: none; }

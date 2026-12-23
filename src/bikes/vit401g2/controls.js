@@ -19,7 +19,7 @@ const ring=(r,length,material,axis='z')=>P.lathe([
   [0,-length/2],[r*.86,-length/2],[r,-length*.37],[r,length*.37],[r*.86,length/2],[0,length/2]
 ],{axis,material,segments:16});
 const bolt=(p,d=.007,axis=Y)=>{
-  const mesh=at(P.bolt({d,len:.008,head:'allen'}),...p.toArray());
+  const mesh=at(P.bolt({d,len:.008,head:'allen',material:M.blackSteel}),...p.toArray());
   mesh.quaternion.setFromUnitVectors(Z,axis);
   return mesh;
 };
@@ -69,7 +69,7 @@ function switches(left,width) {
 }
 
 function mirror(base,s) {
-  const post=[V(0,0),V(-.009,.064,s*.001),V(-.018,.123,s*.004),V(-.033,.148,s*.031),V(-.073,.225,s*.115)];
+  const post=[V(0,0),V(-.009,.064,s*.001),V(-.024,.123,s*.004),V(-.045,.148,s*.031),V(-.108,.225,s*.115)];
   const end=post.at(-1);
   const shade=P.lathe([[0,-.018],[.027,-.016],[.045,-.012],[.052,-.007],
     [.055,-.002],[.055,.005],[.050,.008],[0,.008]],{axis:'z',material:M.blackPlastic,segments:30});
@@ -145,24 +145,30 @@ function buildPegs({L,part}) {
   const passenger=V(.160,.493,.199);
   for (const s of [-1,1]) {
     const side=s<0?'left':'right', handed=o=>s<0?P.mirrorZ(o):o;
-    const support=P.plate([[.359,.380],[.382,.397],[.478,.367],[.544,.353],[.568,.319],
-      [.528,.292],[.432,.291],[.411,.327]],.017,
-    {bevel:.005,material:M.blackCastAlu,holes:[P.roundedHull([[.414,.362,.006],[.478,.344,.008],[.508,.317,.006]])]});
-    const heel=P.plate([[.367,.387],[.405,.385],[.448,.362],[.453,.337],[.427,.340],[.400,.359]],.008,
-      {bevel:.003,material:M.blackPlastic});
-    const passengerSupport=new Group().add(tube([V(.311,.649,.142),V(.270,.565,.182),V(.160,.493,.188)],.013,M.blackCastAlu),
-      tube([V(.181,.720,.105),V(.171,.641,.182),V(.160,.493,.188)],.011,M.blackCastAlu),
-      at(P.plate([[.144,.492],[.203,.529],[.211,.560],[.170,.544],[.143,.515]],.009,
-        {bevel:.003,material:M.blackPlastic}),0,0,.183));
+    // The hanger opens around the master cylinder. Its heel guard sits outboard.
+    const support=P.plate(P.filletPolygon([[.384,.330],[.392,.366],[.448,.408],[.468,.402],[.470,.322],[.504,.322],
+      [.506,.398],[.532,.392],[.582,.384],[.584,.300],[.560,.276],[.430,.274],[.398,.294]],.006,3),.014,
+    {bevel:.003,bevelSegments:1,material:M.blackCastAlu,holes:[P.filletPolygon([[.522,.374],[.566,.366],[.566,.320],[.522,.334]],.005,2)]});
+    const heel=P.plate(P.filletPolygon([[.305,.414],[.316,.424],[.352,.424],[.462,.366],[.460,.338],[.424,.336],
+      [.420,.300],[.398,.284],[.366,.300]],.005,3),.010,
+      {bevel:.003,bevelSegments:1,material:M.blackPlastic,holes:[P.filletPolygon([[.384,.352],[.416,.346],[.410,.326],[.392,.330]],.003,2)]});
+    // One flat cast arm sweeps out from the seat carrier to the folding peg.
+    const arm=P.loft([[.298,.622,.124,.034],[.286,.603,.137,.033],[.252,.571,.167,.027],[.220,.538,.187,.021],
+      [.198,.508,.189,.019],[.180,.483,.189,.016]].map(([x,y,z,w])=>
+      [[-1,-.4],[-.8,-1],[.8,-1],[1,-.4],[1,.4],[.8,1],[-.8,1],[-1,.4]].map(([a,b])=>V(x+.82*w*a,y-.57*w*a,z+.007*b))),
+      {material:M.blackCastAlu});
+    const passengerSupport=new Group().add(arm,
+      at(P.plate(P.filletPolygon([[.086,.574],[.106,.586],[.196,.540],[.194,.496],[.150,.497],[.092,.540]],.005,3),.007,
+        {bevel:.002,bevelSegments:1,material:M.blackPlastic}),0,0,.182));
     part('footrest_carrier_'+side,'Rider footrest carrier ('+side+')','frame',
-      batch(at(support,0,0,s*.155),at(heel,0,0,s*.171),
-        ...[V(.528,.315,s*.166),V(.505,.353,s*.166),V(.433,.317,s*.170)].map(p=>bolt(p,.010,V(0,0,s)))),
+      batch(at(support,0,0,s*.155),at(heel,0,0,s*.1695),
+        ...[V(.574,.310,s*.163),V(.574,.375,s*.163),V(.386,.313,s*.1755)].map(p=>bolt(p,.008,V(0,0,s)))),
       [.03,.10,s*.43],'Cast carrier and separate heel guard.','Aluminium and polymer',.53);
     part('passenger_footrest_carrier_'+side,'Passenger footrest carrier ('+side+')','frame',
       batch(handed(passengerSupport)),[-.24,.15,s*.38],
-      'Separate triangular seat-carrier bracket with heel shield.','Aluminium and polymer',.28);
+      'Swept cast arm from the seat carrier with heel shield.','Aluminium and polymer',.28);
     for(const [type,point,length,width] of [['Rider',L.peg,.087,.033],['Passenger',passenger,.072,.028]]) {
-      const peg=P.footpeg({serrated:true,rubber:false,length,width,material:M.castAlu});
+      const peg=P.footpeg({serrated:true,rubber:false,length,width,material:M.blackCastAlu});
       if (type==='Rider') peg.add(at(ring(.0038,.017,M.zincBolt,'y'),0,-.018,length-.008));
       part((type==='Rider'?'footpeg_':'passenger_footpeg_')+side,type+' footrest ('+side+')','controls',
         at(batch(handed(peg)),point.x,point.y,s*point.z),[-.05,-.08,s*.43],

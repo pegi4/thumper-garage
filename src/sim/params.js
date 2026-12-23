@@ -146,7 +146,7 @@ export function chassisParams(specs, geo) {
   const touring = fazer || xr;
   const vit2 = specs?.id === 'vit401g2';
   const vit = vit2 || specs?.id === 'vit401g1';
-  const bikeMass = num(c.wet_weight_kg, num(geo?.massKg, sm610 ? fb.mass : fb.mass + 12));
+  const bikeMass = num(c.wet_weight_kg, num(geo?.massKg, sm610 ? fb.mass : fb.mass + 12)) + num(geo?.buildKg, 0); // buildKg: parts fitted in the configurator
   // APN estimates (research/tomos/MODELING-PLAN.md §9). 75 kg benchmark rider,
   // OM4 rolling radius. Split the wheel masses between the hub and light rim.
   const apn = specs?.id === 'tomos_apn6';
@@ -242,15 +242,20 @@ export function interpTable(tab, x) {
  *   XT600   old-school     — neutral
  *   DR650SE plush & torquey — neutral, forgiving
  */
+//   roll    tips in quicker / slower (mass and wheel size)     slide   how far the rear steps out on the gas
+//   backIn  how far the rear comes round on the rear brake (the BMW's rear ABS keeps it in line)
 const CHARACTER = {
-  vit401g2: { steer: 1.06, tau: 0.90 },
-  vit401g1: { steer: 1.06, tau: 0.90 },
-  sm610: { steer: 1.10, tau: 0.85 },
-  sx125: { steer: 1.08, tau: 0.88 },
-  tomos_apn6: { steer: 1.07, tau: 0.9 },
-  xr650r: { steer: 1.05, tau: 0.9 },  // r3 N1: 1.1 / 0.85 left hold-to-steer keyboard novices weaving at 66°/s
+  f900xr: { steer: 1.0, tau: 1.05, roll: 0.84, slide: 0.55, backIn: 0.3 }, // 219 kg tourer with traction control
+  fz6: { steer: 1.0, tau: 1.0, roll: 0.9, slide: 0.75 },
+  vit401g2: { steer: 1.06, tau: 0.90, roll: 1.08, slide: 0.7 },
+  vit401g1: { steer: 1.06, tau: 0.90, roll: 1.08, slide: 0.7 },
+  sm610: { steer: 1.10, tau: 0.85, roll: 1.1, slide: 1.1, backIn: 1.2 },   // supermoto: backs it in
+  sx125: { steer: 1.08, tau: 0.88, roll: 1.12, backIn: 1.1 },
+  tomos_apn6: { steer: 1.07, tau: 0.9, roll: 1.15, backIn: 0.8 },          // 50 kg: flicks like a bicycle
+  tomos_a35: { steer: 1.0, tau: 1.0, roll: 1.1, backIn: 0.8 },
+  xr650r: { steer: 1.05, tau: 0.9, roll: 1.05, slide: 1.2 },  // r3 N1: 1.1 / 0.85 left hold-to-steer keyboard novices weaving at 66°/s
   xr650l: { steer: 1.0, tau: 1.0 },
-  nx650: { steer: 0.93, tau: 1.12 },
+  nx650: { steer: 0.93, tau: 1.12, roll: 0.9, slide: 0.85 },
   xt600: { steer: 1.0, tau: 1.0 },
   dr650se: { steer: 1.0, tau: 0.95 },
 };

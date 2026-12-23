@@ -149,6 +149,27 @@ const geometries = [
 ];
 
 for (const [name, geometry] of geometries) {
+  // ── Chase framing: a hard corner, a jump off a bank or an upright phone never pushes the bike out of the picture. ──
+  for (const aspect of [390 / 844, 844 / 390, 16 / 9]) for (const turn of [-1, 1]) for (const drop of [0, 3]) {
+    const rig = makeRig(geometry), v = new THREE.Vector3(), worst = { x: 0, y: 0 };
+    rig.camera.aspect = aspect;
+    rig.cam.snap();
+    for (let i = 0; i < 240; i++) {
+      const speed = 24, yawRate = i > 60 ? turn * Math.min(1.5, (i - 60) * 0.06) : 0;
+      rig.pose.yaw += yawRate * DT; rig.phys.yaw = rig.pose.yaw;
+      rig.phys.vel.set(Math.cos(rig.pose.yaw) * speed, i > 90 && rig.pose.pos.y > -drop ? -9 : 0, -Math.sin(rig.pose.yaw) * speed);
+      rig.pose.pos.addScaledVector(rig.phys.vel, DT);
+      rig.phys.speed = speed; rig.phys.yawRate = yawRate; rig.phys.lean = turn * Math.min(0.8, Math.abs(yawRate));
+      rig.world.heightAt = () => rig.pose.pos.y - 0.6;
+      rig.cam.update(DT, rig.ctx);
+      rig.camera.updateMatrixWorld();
+      assertCameraFinite(rig, `${name} framing ${i}`);
+      v.set(rig.pose.pos.x, rig.pose.pos.y + 0.3, rig.pose.pos.z).project(rig.camera);
+      worst.x = Math.max(worst.x, Math.abs(v.x)); worst.y = Math.max(worst.y, Math.abs(v.y));
+    }
+    assert.ok(worst.x < 0.5 && worst.y < 0.5, `${name} aspect ${aspect.toFixed(2)} turn ${turn} drop ${drop}: bike at ${worst.x.toFixed(2)}, ${worst.y.toFixed(2)} of the half frame`);
+  }
+
   // ── Far from the garage: repeated viewer updates must not pull the orbit target back to the origin. ──
   {
     const rig = makeRig(geometry);

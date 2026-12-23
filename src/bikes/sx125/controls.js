@@ -39,7 +39,7 @@ function buildCockpit(ctx) {
   const steer = b.rig.steer;
 
   // Aprilia's high 820 mm tapered bar: 28.6 mm clamp section, 22.2 mm ends.
-  const width = .82, rise = .095, sweep = .063, centerHalf = .105, endLength = .199;
+  const width = .82, rise = .030, sweep = .063, centerHalf = .105, endLength = .199;
   const W = width / 2;
   const bar = P.handlebar({
     width, rise, sweep, crossbar: false, centerHalf, endLength,
@@ -124,19 +124,14 @@ function buildCockpit(ctx) {
 
   for (const side of ['left', 'right']) {
     const left = side === 'left';
-    const mirror = P.mirror({
-      shape: 'rect', stemLength: .128, headW: .073, headH: .106,
-      stemMaterial: M.blackSteel, material: M.blackPlastic,
-    });
-    const glass = mirror.getObjectByName('glass');
-    if (glass) glass.position.x = -.005;
-    const mirrorBase = bar.mount(new THREE.Group(), side, left ? .172 : .2);
+    const mirror = roadMirror();
+    const mirrorBase = bar.mount(new THREE.Group(), side, left ? .185 : .2);
     mirrorBase.position.x += .016;
     mirrorBase.position.y += .005;
     mirrorBase.add(left ? P.mirrorZ(mirror) : mirror);
     part('mirror_' + side, (left ? 'Left' : 'Right') + ' rear-view mirror', 'controls', mirrorBase,
       [-.03, .18, left ? -.38 : .38],
-      'Rectangular road mirror on a bent black stem.', 'Plastic, steel and glass', .21, bar);
+      'Six-sided road mirror on a bent black stem.', 'Plastic, steel and glass', .21, bar);
   }
 
   const display = buildInstrument(ctx, part, steered);
@@ -149,10 +144,29 @@ function buildCockpit(ctx) {
   };
 }
 
+// Six-sided head and cranked stem scaled from the factory front and cockpit photos.
+function roadMirror() {
+  const outline = [[-.057, -.012], [-.030, -.038], [.053, -.022], [.061, .022], [-.018, .039], [-.055, .024]];
+  const shape = (scale) => P.filletPolygon(outline.map(([x, y]) => [x * scale, y * scale]), .007, 3);
+  const head = new THREE.Group();
+  const housing = P.plate(shape(1), .016, { material: M.blackPlastic, bevel: .004, bevelSegments: 3 });
+  const back = at(P.plate(shape(.78), .010, { material: M.blackPlastic, bevel: .004, bevelSegments: 2 }), 0, 0, -.011);
+  const glass = at(P.plate(shape(.90), .002, { material: M.chrome, bevel: .0003 }), 0, 0, .0082);
+  head.add(housing, back, glass);
+  // Local X runs outboard and +Z, the glass side, looks back at the rider.
+  head.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, 1), V(0, 1, 0), V(-1, 0, 0)));
+  const g = new THREE.Group();
+  g.add(P.bentTube([[0, 0, 0], [0, .075, .008], [-.020, .150, .090]], .0048,
+    { bendRadius: .03, material: M.blackSteel }), at(P.roundedBox(.020, .034, .020, .005, { material: M.blackPlastic }), 0, .014));
+  head.position.set(-.012, .172, .139);
+  g.add(head);
+  return g;
+}
+
 function buildInstrument(ctx, part, steered) {
   const { L } = ctx;
   const panel = new THREE.Group();
-  panel.position.set(L.headTop.x + .086, L.headTop.y + .064, 0);
+  panel.position.set(L.headTop.x + .074, L.headTop.y + .060, 0);
   panel.rotation.z = .47;
   panel.add(P.roundedBox(.055, .032, .112, .008, { material: M.blackPlastic }));
   panel.add(at(P.roundedBox(.044, .003, .086, .002, { material: M.greyPlastic }), 0, .016, 0));
@@ -327,7 +341,7 @@ function buildCockpitLines(ctx, brake, clutch, twist, switches, throttle) {
     'Twin EFI throttle cables and the clutch control cable run under the bar to the steering head.',
     'Steel and polymer', .18, steer);
 
-  const panelX = L.headTop.x + .086, panelY = L.headTop.y + .064;
+  const panelX = L.headTop.x + .074;
   part('cockpit_loom', 'Handlebar wiring loom', 'electrical',
     batch(...switchWires, cable([
       toSteer(V(panelX, L.headTop.y + .045, .028)),
@@ -359,19 +373,19 @@ function buildCockpitLines(ctx, brake, clutch, twist, switches, throttle) {
   // The hose slides through an eye on the lower yoke. Compression feeds
   // slack into the loop beside the instrument, clear of the rider's view.
   const eye = V(.084, -.182, -.103);
-  const loop = V(.099, .089, -.104), shoulder = V(.155, .123, -.052);
+  const loop = V(.096, .080, -.104), shoulder = V(.122, .104, -.052);
   const lower = [V(.100, caliper.y + .145, -.098), V(.086, caliper.y + .108, -.146), V(.035, caliper.y + .088, -.154),
     V(-.027, caliper.y + .070, -.140)];
   const heights = lower.map(p => p.y);
   const brakeLine = forkLine([
     steerPoint(brake, .023, -.022, -.044),
-    V(.126, .124, .103), V(.165, .121, .033), shoulder, loop,
+    V(.098, .092, .103), V(.122, .099, .033), shoulder, loop,
     V(.083, -.046, -.108), eye, V(.077, -.311, -.095), ...lower, caliper,
   ], .0038, M.rubber, travel => {
     lower.forEach((p,i) => { p.y = heights[i] + travel; });
-    shoulder.y = .123 + travel * (.54 - .275 * travel);
+    shoulder.y = .104 + travel * (.54 - .275 * travel);
     shoulder.z = -.052 - travel * .21;
-    loop.y = .089 + travel * (.59 - .275 * travel);
+    loop.y = .080 + travel * (.59 - .275 * travel);
     loop.z = -.104 - travel * .25;
   });
   const guide = new THREE.Mesh(new THREE.TorusGeometry(.0075,.0025,6,18), M.blackPlastic);
@@ -401,7 +415,7 @@ function buildFootControls(ctx) {
   const pegLength = .094;
   for (const sign of [-1, 1]) {
     const side = sign < 0 ? 'left' : 'right';
-    const peg = P.footpeg({ length: pegLength, width: .047, serrated: true, material: M.steel });
+    const peg = P.footpeg({ length: pegLength, width: .047, serrated: true, material: M.blackSteel });
     const foot = sign < 0 ? P.mirrorZ(peg) : peg;
     // L.peg is the rider anchor; the clevis sits half a peg inboard of it.
     foot.position.set(L.peg.x, L.peg.y, sign * (L.peg.z - pegLength * .5 - .002));
@@ -409,30 +423,40 @@ function buildFootControls(ctx) {
       [0, -.06, sign * .35], 'Folding cleated supermoto rider footpeg.', 'Steel', .28);
   }
 
-  const shift = at(P.mirrorZ(P.shiftLever({ length: .150, material: M.steel })), .548, .374, -.132);
+  const shift = at(P.mirrorZ(P.shiftLever({ length: .150, material: M.castAlu })), .548, .374, -.132);
   controls.shiftLever = shift;
   part('shift_lever', 'Gear-shift lever', 'controls', shift, [.02, -.06, -.42],
     'Left gear lever with folding toe tip for the six-speed box.',
     'Steel', .25);
 
-  const pedal = at(P.brakePedal({ length: .172 }), .545, .346, .130);
+  // Cast S-shaped pedal that arches over the footpeg root. Contour read from the 2021 right photo.
+  const pedal = at(new THREE.Group(), .487, .306, .130);
+  const rest = .1, bend = (x, y) => [x * Math.cos(rest) - y * Math.sin(rest), x * Math.sin(rest) + y * Math.cos(rest)];
+  const curve = [[0, 0], [.014, .030], [.036, .064], [.066, .078], [.098, .066], [.126, .028], [.152, .006], [.186, -.006], [.220, -.004]];
+  pedal.add(batch(
+    P.rectTube(curve.map(([x, y]) => [...bend(x, y), .028]), .009, .015, { material: M.castAlu, smooth: true, segments: 26 }),
+    P.lathe([[.005, 0], [.012, 0], [.012, .033], [.005, .033]], { axis: 'z', closed: true, segments: 20, material: M.castAlu }),
+    at(P.bolt({ d: .008, len: .012, head: 'flange', material: M.blackSteel }), 0, 0, .033),
+    at(P.roundedBox(.034, .011, .026, .004, { material: M.castAlu }), ...bend(.212, -.004), .034),
+    at(P.plate(P.roundedHull([[0, 0, .009], [-.017, .012, .007]]), .006, { material: M.castAlu }), 0, 0, .004),
+  ));
   controls.brakePedal = pedal;
   part('rear_brake_pedal', 'Rear brake pedal', 'brakes', pedal, [.035, -.08, .41],
     'Right-side pedal actuates the rear hydraulic master cylinder.',
     'Steel', .34);
 
   const master = new THREE.Group();
-  master.position.set(.509, .357, .128);
+  master.position.set(.474, .357, .141);
   const barrel = P.lathe([[0, 0], [.010, 0], [.011, .052], [.009, .069], [0, .069]],
-    { segments: 16, material: M.castAlu });
+    { segments: 16, material: M.blackCastAlu });
   const reservoir = at(P.lathe([[0, 0], [.014, 0], [.014, .035], [.013, .04], [0, .04]],
-    { segments: 16, material: new THREE.MeshStandardMaterial({ color: 0xe1ddc6, roughness: .48 }) }), -.026, .145, .005);
+    { segments: 16, material: new THREE.MeshStandardMaterial({ color: 0x26272a, roughness: .48 }) }), -.074, .178, -.056);
   const cap = at(P.lathe([[0, 0], [.016, 0], [.016, .009], [.014, .012], [0, .012]],
-    { segments: 16, material: M.blackPlastic }), -.026, .183, .005);
+    { segments: 16, material: M.blackPlastic }), -.074, .216, -.056);
   master.add(
     barrel, reservoir, cap,
-    cable([[0, .054, .005], [-.036, .084, .013], [-.026, .145, .005]], .004),
-    P.tube([[.029, -.038, .017], [0, 0, 0]], .0036, { material: M.steel, radial: 8, segments: 1 }),
+    cable([[-.002, .060, 0], [-.013, .088, .001], [-.015, .133, .003], [-.022, .183, -.013], [-.044, .192, -.033], [-.066, .190, -.050]], .004),
+    P.tube([[-.004, -.038, -.007], [0, 0, 0]], .0036, { material: M.steel, radial: 8, segments: 1 }),
   );
   part('rear_master_cylinder', 'Rear master cylinder & reservoir', 'brakes', master, [.01, .12, .43],
     'Rear hydraulic master cylinder with remote reservoir and pedal pushrod.',
@@ -443,7 +467,7 @@ function buildFootControls(ctx) {
   const outlet = rearCaliperOutlet(b, L);
   part('rear_brake_hose_upper', 'Rear brake hose at frame', 'brakes',
     cable([V(master.position.x, master.position.y + .066, master.position.z),
-      V(master.position.x + .012, master.position.y + .092, master.position.z + .013), hoseJoin], .0035),
+      V(master.position.x - .014, master.position.y + .086, master.position.z + .013), hoseJoin], .0035),
     [-.12, .06, .36],
     'Short hose loop from the master cylinder to the swingarm pivot.',
     'Reinforced rubber', .034);

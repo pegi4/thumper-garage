@@ -26,9 +26,9 @@ export function buildFrame(K) {
   const onAx = (y, back = 0) => L.onAxisAtY(y).add(V3(-back * ad.y, back * ad.x, 0));
 
   // ── backbone (main top tube) ──
-  const bb0 = onAx(1.035, 0.02);
+  const bb0 = onAx(0.975, 0.02); // fiche 0018: the main tube meets the head tube at mid height, below the tank crown
   const bbEnd = V3(0.665, 0.882, 0);
-  const backbonePts = [bb0, V3(0.93, 0.99, 0), V3(0.80, 0.935, 0), bbEnd];
+  const backbonePts = [bb0, V3(0.93, 0.948, 0), V3(0.80, 0.918, 0), bbEnd];
   add('frame_backbone', 'Backbone (main top tube)', 'frame', T(backbonePts, 0.021, { bend: 0.15 }), {
     desc: 'Ø 42 mm main top tube from the steering head back to the rear down tubes; the fuel tank straddles it on rubber mounts.',
     material: 'Steel tube, Fire Red gloss paint', mass: 2.6, spec: 'Ø 42 mm EST',
@@ -51,9 +51,9 @@ export function buildFrame(K) {
 
   // ── head gussets (with lightening hole) ──
   const hg = new THREE.Group();
-  const gOut = [[bb0.x - 0.005, bb0.y - 0.012], [0.935, 0.975], [0.975, 0.93], [1.02, 0.86], [dt0.x - 0.006, dt0.y - 0.035], [dt0.x + 0.004, dt0.y + 0.02]];
+  const gOut = [[bb0.x - 0.005, bb0.y - 0.012], [0.935, 0.932], [0.975, 0.905], [1.015, 0.85], [dt0.x - 0.006, dt0.y - 0.035], [dt0.x + 0.004, dt0.y + 0.02]];
   for (const s of [-1, 1]) {
-    const p = plate(gOut, 0.004, { material: fm, bevel: 0.001, holes: [{ x: 0.99, y: 0.935, r: 0.013 }] });
+    const p = plate(gOut, 0.004, { material: fm, bevel: 0.001, holes: [{ x: 1.0, y: 0.912, r: 0.012 }] });
     p.position.z = s * 0.021 - 0.002;
     hg.add(p);
   }
@@ -105,14 +105,15 @@ export function buildFrame(K) {
 
   // ── seat rails, rear loop and lower stays ──
   for (const [side, s] of [['left', -1], ['right', 1]]) {
-    const rails = [[0.672, 0.886, s * 0.03], [0.6, 0.857, s * 0.07], [0.45, 0.833, s * 0.085], [0.1, 0.83, s * 0.085], [-0.15, 0.85, s * 0.075], [-0.27, 0.872, s * 0.055], [-0.295, 0.876, 0.0]];
+    const rails = [[0.672, 0.886, s * 0.03], [0.6, 0.857, s * 0.07], [0.45, 0.833, s * 0.085], [0.1, 0.838, s * 0.087], [0.02, 0.873, s * 0.092], [-0.09, 0.946, s * 0.091], [-0.135, 0.968, s * 0.055], [-0.137, 0.969, 0.0]] // rear loop: photo;
     add(`subframe_rail_${side}`, `Seat rail (${side})`, 'frame', T(rails, 0.0125, { bend: 0.05 }), {
-      desc: 'Welded seat rail carrying the seat, rear fender, carrier and tail light; the two rails join in a rear loop.',
+      desc: 'Welded seat rail carrying the seat, rear fender, carrier and tail light; the two rails rise behind the seat into the visible red rear loop (grab rail).',
       material: 'Steel tube, Fire Red gloss paint', mass: 0.55, spec: 'Ø 25 mm EST',
     });
-    const strut = [[0.562, 0.6, s * 0.105], [0.42, 0.68, s * 0.097], [0.2, 0.775, s * 0.088], [0.02, 0.832, s * 0.085]];
+    // photo + fiche 0018: steep stay from the pivot gusset to the seat rail; with the rear down tube it forms the red V
+    const strut = [[0.497, 0.425, s * 0.133], [0.4, 0.53, s * 0.13], [0.335, 0.645, s * 0.113], [0.235, 0.832, s * 0.088]];
     add(`subframe_strut_${side}`, `Rear frame stay (${side})`, 'frame', T(strut, 0.011, { bend: 0.25 }), {
-      desc: 'Lower rear-frame stay from the rear down tube to the seat rail; triangulates the rear frame and carries the pillion footrest bracket.',
+      desc: 'Rear-frame stay rising from the swingarm pivot gusset to the seat rail; triangulates the rear frame and carries the pillion footrest bracket.',
       material: 'Steel tube, Fire Red gloss paint', mass: 0.4, spec: 'Ø 22 mm EST',
     });
     if (s > 0) K.frameGeom = { railR: rails.map((p) => V3(...p)), strutR: strut.map((p) => V3(...p)), railRadius: 0.0125, strutRadius: 0.011, cradle: [-1, 1].map((k) => cradle(k).map((p) => V3(...p))) }; // configurator slots
@@ -122,7 +123,7 @@ export function buildFrame(K) {
 
   // ── cross-members ──
   const xm = new THREE.Group();
-  for (const [x, y, w, r] of [[0.42, 0.834, 0.17, 0.0105], [-0.08, 0.838, 0.15, 0.0105], [0.587, 0.69, 0.205, 0.0125], [0.55, 0.305, 0.19, 0.0125]]) {
+  for (const [x, y, w, r] of [[0.42, 0.834, 0.17, 0.0105], [0.13, 0.836, 0.172, 0.0105], [0.587, 0.69, 0.205, 0.0125], [0.55, 0.305, 0.19, 0.0125]]) {
     xm.add(T([V3(x, y, -w / 2), V3(x, y, w / 2)], r));
     weld(V3(x, y, w / 2), V3(0, 0, 1), r); weld(V3(x, y, -w / 2), V3(0, 0, 1), r);
   }
@@ -162,7 +163,7 @@ export function buildFrame(K) {
   const hs = new THREE.Group();
   const headTop = cr0.clone().add(L.along(L.deckDist + 0.1));
   for (const s of [-1, 1]) {
-    const p = plate([[headTop.x - 0.03, headTop.y - 0.012], [headTop.x + 0.03, headTop.y - 0.012], [0.86, 0.952], [0.78, 0.922]], 0.005, { material: fm, bevel: 0.001, holes: [{ x: headTop.x, y: headTop.y, r: 0.006 }, { x: 0.815, y: 0.905, r: 0.01 }] });
+    const p = plate([[headTop.x - 0.03, headTop.y - 0.012], [headTop.x + 0.03, headTop.y - 0.012], [0.86, 0.938], [0.78, 0.92]], 0.005, { material: fm, bevel: 0.001, holes: [{ x: headTop.x, y: headTop.y, r: 0.006 }, { x: 0.815, y: 0.905, r: 0.01 }] });
     p.position.z = s * 0.03 - 0.0025;
     hs.add(p);
   }

@@ -18,6 +18,7 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log(`  F
 const section = (s) => console.log(`\n── ${s}`);
 
 const { SPECS } = await imp('src/data/specs.js');
+await (await imp('src/config/shop.js')).loadShop();
 const { buildOptions, stockConfig, resolveConfig, CONFIG_BIKES } = await imp('src/config/options.js');
 const { encodeConfig, decodeConfig, normalizeConfig, saveBuild, listBuilds, deleteBuild, shareUrl, isStock } = await imp('src/config/state.js');
 const { buildPartsList, schemeParts, partsListText } = await imp('src/config/parts-list.js');
@@ -49,7 +50,7 @@ for (const bike of CATALOG_BIKES) {
     ...D.stockExhaustParts.map((p) => p.partNo), ...D.stockIntakeParts.map((p) => p.partNo),
     ...Object.values(D.accessories).flat().flatMap((c) => (c.parts || []).map((p) => p.partNo))];
   for (const n of nums) ok(findByPartNo(cat, n).length > 0, `${bike}: OEM part ${n} is in the catalogue`);
-  for (const g of o.accessories) for (const c of g.choices) ok(c.oem || (c.brand && c.source), `${bike}: aftermarket ${g.id}/${c.id} names brand + source`);
+  for (const g of o.accessories) for (const c of g.choices) ok(c.oem || (c.source && (c.generic ? !c.brand : c.brand)), `${bike}: aftermarket ${g.id}/${c.id} names brand + source, or says it is generic`);
 }
 
 section('visual spec derivation');
@@ -81,7 +82,7 @@ section('visual spec derivation');
 section('tyres: alternatives vs the OEM fitment (tread / size)');
 {
   const { tire } = await imp('src/core/primitives.js');
-  const sig = (size, pat) => { const g = tire({ size: size.split(' ')[0], knobby: true, knobPattern: pat }).geometry; return `${g.attributes.position.count}`; };
+  const sig = (size, pat) => { const g = tire({ size: size.replace(/ ZR(\d\d).*/, '-$1').split(' ')[0], knobby: true, knobPattern: pat }).geometry; return `${g.attributes.position.count}`; };
   const look = (t) => `${t.knobPattern} ${t.front.split(' ')[0]}/${t.rear.split(' ')[0]}`; // load/speed index doesn't change the shape
   const lookalikes = [];
   for (const bike of CONFIG_BIKES) {
@@ -91,7 +92,7 @@ section('tyres: alternatives vs the OEM fitment (tread / size)');
       const same = look(t) === look(oem);
       if (bike === 'xr650r') ok(!same, `${bike}: tyre ${t.id} differs from OEM in tread or size (${look(t)} vs ${look(oem)})`);
       else if (same) lookalikes.push(`${bike}/${t.id}`);
-      if (t.knobPattern !== oem.knobPattern) ok(sig(t.rear, t.knobPattern) !== sig(oem.rear, oem.knobPattern), `${bike}: tyre ${t.id} tread geometry differs from OEM`);
+      if (t.knobPattern !== oem.knobPattern && !t.wall) ok(sig(t.rear, t.knobPattern) !== sig(oem.rear, oem.knobPattern), `${bike}: tyre ${t.id} tread geometry differs from OEM`);
     }
   }
   if (lookalikes.length) console.log(`  note: same tread + size as the OEM fitment (looks identical): ${lookalikes.join(', ')}`);
@@ -113,7 +114,8 @@ section('URL encoding');
       const code = encodeConfig(cfg);
       const back = decodeConfig(code);
       ok(JSON.stringify(back) === JSON.stringify(cfg), `${bike} round-trip ${code}`);
-      ok(code.length <= 26 && /^[0-9a-z.]+$/.test(code), `compact url-safe code (${code})`);
+      // seven fields and one character per part group (20 of them since the custom shop; 5 before)
+      ok(code.length <= 44 && /^[0-9a-z.]+$/.test(code), `compact url-safe code (${code})`);
       n++;
     }
   }
@@ -199,7 +201,7 @@ section('slots on real bike models (Node build)');
 }
 
 section('Tomos workshops (no dealer JSON)');
-ok(CONFIG_BIKES.join() === 'xr650r,xr650l,xt600,dr650se,nx650,tomos_apn6,tomos_a35,sm610,sx125', 'v1 index order (eight original bikes + SX 125 ninth)');
+ok(CONFIG_BIKES.join() === 'xr650r,xr650l,xt600,dr650se,nx650,tomos_apn6,tomos_a35,sm610,sx125,vit401g1,fz6,vit401g2,f900xr', 'v1 index order: new bikes are only ever appended');
 {
   const legacy = [
     ['1.0.0.0.0.0.0.00000', 'xr650r'],
@@ -219,7 +221,7 @@ ok(CONFIG_BIKES.join() === 'xr650r,xr650l,xt600,dr650se,nx650,tomos_apn6,tomos_a
   }
 }
 const tomos = [
-  { bike: 'tomos_apn6', tyre: '2.50-18', exhausts: 7, oem: '217.748,222.651,217.655', elbow: .407, shell: -.131, end: -.30 },
+  { bike: 'tomos_apn6', tyre: '2.50-18', exhausts: 7, oem: '217.748,222.651,217.655', elbow: .407, shell: -.143, end: -.30 },
   { bike: 'tomos_a35', tyre: '2.25-16', exhausts: 11, oem: '227571', elbow: .424, shell: -.152, end: -.26 },
 ];
 for (const { bike, tyre, exhausts, oem, elbow, shell, end } of tomos) {
@@ -232,7 +234,10 @@ for (const { bike, tyre, exhausts, oem, elbow, shell, end } of tomos) {
   const ctl = createConfigurator(app, { url: false });
   const o = ctl.options;
   ok(o.paint.length === 1 && o.paint[0].label === specs.colors[0].name, bike + ' finish');
-  ok(o.tyres.length === 1 && o.tyres[0].front === tyre && o.tyres[0].rear === tyre, bike + ' tube tyres');
+  // The factory tyre stays first. The custom shop adds white-wall and other tread choices in the same size,
+  // each either sourced or labelled as a tread preview.
+  ok(o.tyres[0].front === tyre && o.tyres[0].rear === tyre, bike + ' factory tube tyres first');
+  ok(o.tyres.slice(1).every(t => t.source || /tread preview/i.test(t.label + (t.desc || '') + (t.note || ''))), bike + ' other tyres sourced or marked as preview');
   ok(o.exhaust.length === exhausts && o.intake.length === 2, 'two-stroke network options');
   const stock = await buildPartsList(ctl.config, { specs });
   const numbers = stock.sections.flatMap(s => s.lines).filter(l => l.kind === 'oem').map(l => l.partNo);

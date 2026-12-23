@@ -38,7 +38,8 @@ assert.ok(o, 'SX 125 has configurator options');
 assert.deepEqual(o.paint.map((p) => p.label), ['Red Raceway', 'Rally Tribute']);
 assert.equal(o.paint.length, 2);
 assert.deepEqual(o.rims.map((r) => r.id), ['oem', 'black', 'silver', 'gold', 'polished']);
-assert.equal(o.tyres.length, 1, 'no invented tyre alternatives');
+const sourced = (list) => list.every((t) => t.source && (t.generic ? /tread preview/.test(t.model) : t.brand)); // real tyres name their source; the rest are labelled tread previews
+assert.ok(sourced(o.tyres.slice(1)), 'no invented tyre alternatives');
 assert.equal(o.tyres[0].front, '100/80-17');
 assert.equal(o.tyres[0].rear, '130/70-17');
 assert.equal(o.tyres[0].knobPattern, 'street');

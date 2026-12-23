@@ -5,8 +5,9 @@ import { at, batch } from './layout.js';
 import { pi, around, turn, line, box, plate } from '../fz6/engine-parts.js';
 
 // Estimate the relief from fiche 11_6696, 11_6697, 11_6778 and 11_6780.
-const alloy=withFinish(new MeshStandardMaterial({color:0x393a3b,metalness:.64,roughness:.48}),'cast');
-const enamel=withFinish(new MeshStandardMaterial({color:0x898c8e,metalness:.59,roughness:.39}),'cast');
+const alloy=withFinish(new MeshStandardMaterial({color:0x242527,metalness:.64,roughness:.48}),'cast');
+const enamel=withFinish(new MeshStandardMaterial({color:0x1c1d1f,metalness:.45,roughness:.5}),'cast');
+const relief=withFinish(new MeshStandardMaterial({color:0x515457,metalness:.5,roughness:.45}),'cast');
 const bolt=P.boltHeadGeometry(.006,'flange');
 function screw(x,y,z,side=1) {
   const head=at(new Mesh(bolt,M.zincBolt),x,y,z);
@@ -16,7 +17,8 @@ function screw(x,y,z,side=1) {
 function slab(points,d,z,r=.008,m=alloy) {
   return at(plate(P.filletPolygon(points,r,4),d,m,[],.003),0,0,z);
 }
-function lid(r,depth,count,side=1) {
+// Black covers with a raised diagonal crest (P90373138, P90373153 and fiche 11_6697).
+function lid(r,depth,count,side=1,crest=false) {
   const outline=P.circlePoints(r,48);
   const lip=plate(outline,.004,alloy,[],.001);
   const body=P.lathe([[0,0],[r-.009,0],[r-.01,depth-.014],[r-.012,depth-.009],
@@ -26,7 +28,9 @@ function lid(r,depth,count,side=1) {
     const x=(r-.007)*Math.cos(a+.18),y=(r-.007)*Math.sin(a+.18);
     return at(batch(turn(.007,0,.011,enamel,0,'z',12),screw(0,0,.011)),x,y);
   });
-  const result=batch(lip,body,...bosses,turn(r*.48,depth-.003,depth+.0007,enamel,0,'z',40));
+  const result=batch(lip,body,...bosses,crest
+    ? at(plate(P.filletPolygon([[-.38,.80],[-.28,.55],[-.10,.04],[.42,-.44],[.74,-.42],[.80,.02],[.62,.44],[.10,.70]].map(([x,y])=>[x*r*.92,y*r*.92]),.006,4),.008,enamel,[],.003),0,0,depth-.0008)
+    : turn(r*.48,depth-.003,depth+.0007,enamel,0,'z',40));
   if(side<0) result.rotation.y=pi;
   return result;
 }
@@ -41,7 +45,7 @@ function lettering(x,y,z,side) {
   return batch(...[...'BMW'].flatMap((key,i)=>strokes[key].map(([a,b,c,d])=>{
     const dx=(c-a)*.010,dy=(d-b)*.013;
     const bar=box(Math.hypot(dx,dy)+.0009,.0019,.0014,
-      x+side*((i-1)*.014+(a+c-1)*.005),y+(b+d-1)*.0065,z,M.castAlu);
+      x+side*((i-1)*.014+(a+c-1)*.005),y+(b+d-1)*.0065,z,relief);
     bar.rotation.z=Math.atan2(dy,side*dx);
     return bar;
   })));
@@ -79,6 +83,7 @@ export function castings({b,L,part},bank,engine) {
     at(turn(.053,-.107,.114,alloy),1.0147,.3514),
     at(plate(P.roundedHull([[.805,.272,.032],[.8524,.3092,.027]]),.049,alloy,[],.003),0,0,-.088),
     at(turn(.042,.083,.115,alloy),1.015,.35),
+    at(turn(.037,.080,.136,alloy,0,'z',32),.722,.283),
     ...[-1,1].flatMap(s=>around(6,(_,i)=>at(turn(.009,.259,.365,alloy,0,'y',12),.730+i*.047,0,s*.088+.005)))),
     [0,-.22,.14],'Lower split carries the selector drum, oil galleries and pump mounting faces.',3.1);
   shell('sump','Integral dry-sump reservoir',batch(
@@ -128,16 +133,16 @@ export function castings({b,L,part},bank,engine) {
     at(turn(.016,-.126,-.096,alloy),-.025,.041),
     ...[-1,1].flatMap(s=>[.075,.152,.227].map(y=>screw(s*(.022+y*.15),y,-.125,-1)))),
     [.21,.04,-.37],'Encloses the toothed chain, its guides and tensioner.',.91,bank);
-  shell('alternator_cover','Generator cover',batch(at(lid(.085,.056,9,-1),.924,.367,-.125),
-    lettering(.924,.367,-.182,-1),at(turn(.019,.426,.451,enamel,.011,'y'),.924,0,-.146)),
+  shell('alternator_cover','Generator cover',batch(at(lid(.085,.056,9,-1,true),.924,.367,-.125),
+    lettering(.912,.363,-.1855,-1),at(turn(.019,.426,.451,enamel,.011,'y'),.924,0,-.146)),
     [.15,0,-.42],'Left crank-end cover supports the stator and filler.',1.03);
   part('oil_filler','Oil filler and dipstick','engine',batch(
     at(turn(.017,.451,.463,M.blackPlastic,0,'y',14),.924,0,-.146),
     box(.029,.008,.006,.924,.465,-.146,M.blackPlastic),
     box(.005,.120,.001,.924,.391,-.146,M.steel)),
     [-.04,.23,-.26],'The level gauge withdraws with the cap on the left generator housing.','Polymer and steel',.05,engine);
-  shell('clutch_cover','Clutch cover and release arm',batch(at(lid(.097,.065,10),.793,.390,.130),
-    lettering(.793,.390,.196,1),
+  shell('clutch_cover','Clutch cover and release arm',batch(at(lid(.097,.065,10,1,true),.793,.390,.130),
+    lettering(.812,.392,.1995,1),
     line([.793,.412,.181],[.793,.482,.181],.008,alloy),
     line([.793,.482,.181],[.775,.481,.156],.006,M.darkSteel)),
     [-.14,.02,.58],'Right-hand clutch housing and cable release.',1.41,engine,'drivetrain');

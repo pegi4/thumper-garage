@@ -56,7 +56,7 @@ function build({ specs, colorIndex = 0 } = {}) {
   g.grip.copy(hbEnd);
   g.headlight.set(1.25, 1.026, 0);
   g.tailLight.set(-0.337, 0.975, 0);
-  g.exhaustOutlet.set(-0.302, 0.846, 0.15);
+  g.exhaustOutlet.set(-0.286, 0.842, 0.149);
   g.massKg = S.chassis?.wet_weight_kg ?? 166;
   g.comHeight = 0.6;
 

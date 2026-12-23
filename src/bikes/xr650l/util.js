@@ -115,7 +115,9 @@ export function resampleOutline(pts, n) {
  */
 export function outlinePanel({ outline, zFn, center = null, material, name = 'panel', n = 120, rings = 14, roll = 0.006, flange = 0.008, thickness = 0.0028, rollSteps = 5 }) {
   const P = resampleOutline(outline, n);
-  const C = center ?? P.reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]);
+  // `center` may be a point or a function (outline point → its spine point) for banana-shaped panels
+  const mean = P.reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]);
+  const CC = P.map((p) => (typeof center === 'function' ? center(p) : center ?? mean));
   // inward unit normals (outline is CCW → inward = left normal of the tangent)
   const N = P.map((p, i) => {
     const a = P[(i - 1 + n) % n], b = P[(i + 1) % n];
@@ -128,7 +130,7 @@ export function outlinePanel({ outline, zFn, center = null, material, name = 'pa
   // interior rows from centre outwards (outer skin) — denser near the edge
   const tj = [];
   for (let j = 0; j <= rings; j++) tj.push(1 - Math.pow(1 - j / rings, 1.6));
-  const rowsOuter = tj.map((t) => (i) => { const b = Bp(i); const x = C[0] + (b[0] - C[0]) * t, y = C[1] + (b[1] - C[1]) * t; return V(x, y, zFn(x, y)); });
+  const rowsOuter = tj.map((t) => (i) => { const b = Bp(i), C = CC[i]; const x = C[0] + (b[0] - C[0]) * t, y = C[1] + (b[1] - C[1]) * t; return V(x, y, zFn(x, y)); });
   const rollRows = [];
   for (let k = rollSteps - 1; k >= 0; k--) {
     const ph = (k / rollSteps) * Math.PI / 2; // 90° → 0°
@@ -143,7 +145,7 @@ export function outlinePanel({ outline, zFn, center = null, material, name = 'pa
     innerRoll.push((i) => { const q = ins(i, roll - ri * Math.cos(ph)); return V(q[0], q[1], zFn(q[0], q[1]) - roll + ri * Math.sin(ph)); });
   }
   const innerRows = [];
-  for (let j = 4; j >= 0; j--) { const t = j / 4; innerRows.push((i) => { const b = Bp(i); const x = C[0] + (b[0] - C[0]) * t, y = C[1] + (b[1] - C[1]) * t; return V(x, y, zFn(x, y) - thickness); }); }
+  for (let j = 4; j >= 0; j--) { const t = j / 4; innerRows.push((i) => { const b = Bp(i), C = CC[i]; const x = C[0] + (b[0] - C[0]) * t, y = C[1] + (b[1] - C[1]) * t; return V(x, y, zFn(x, y) - thickness); }); }
   const all = [...rowsOuter, ...rollRows, ...flangeRows, ...innerRoll, ...innerRows];
   const rows = all.map((f) => { const r = []; for (let i = 0; i < n; i++) r.push(f(i)); return r; });
   const g = new GeoBuilder().grid(rows, { closedV: true });
@@ -159,45 +161,70 @@ export function profileSweep(profile2, points, { material, name = 'sweep', up = 
 }
 
 /**
- * Like outlinePanel() but with an opening (e.g. a headlight cut-out): `hole` is a closed outline inside `outline`.
- * Both edges get the moulded roll + return flange; the panel is a closed shell. Right-side / +z facing.
+ * Closed symmetric body (fuel tank) from its side-view outline: flat-ish flanks at z = ±halfW(x, y), an edge
+ * rounded over `round(x, y)` metres and a slightly crowned rim across the bike. hollow(p) may move the rim
+ * vertices, which is how the underside gets its tunnel over the frame spine without touching the silhouette.
  */
-export function holedPanel({ outline, hole, zFn, material, name = 'panel', n = 112, rings = 10, roll = 0.006, flange = 0.008, holeRoll = 0.004, holeFlange = 0.012, thickness = 0.0028, rollSteps = 5 }) {
+export function outlineBody({ outline, halfW, round, center, hollow = null, material, name = 'body', n = 144, rings = 9, arc = 6 }) {
   const P = resampleOutline(outline, n);
-  let H = resampleOutline(hole, n);
-  const cx = H.reduce((a, p) => a + p[0] / n, 0), cy = H.reduce((a, p) => a + p[1] / n, 0);
-  // align the hole's start with the outline's start (by angle about the hole centre)
-  const a0 = Math.atan2(P[0][1] - cy, P[0][0] - cx);
-  let best = 0, bd = Infinity;
-  H.forEach((p, i) => { const d = Math.abs(Math.atan2(Math.sin(Math.atan2(p[1] - cy, p[0] - cx) - a0), Math.cos(Math.atan2(p[1] - cy, p[0] - cx) - a0))); if (d < bd) { bd = d; best = i; } });
-  H = H.slice(best).concat(H.slice(0, best));
-  const normals = (Q, inward) => Q.map((p, i) => {
-    const a = Q[(i - 1 + n) % n], b = Q[(i + 1) % n];
-    const tx = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tx, ty) || 1;
-    return inward ? [-ty / l, tx / l] : [ty / l, -tx / l];
-  });
-  const NP = normals(P, true), NH = normals(H, false); // both point INTO the material
-  const insP = (i, d) => [P[i][0] + NP[i][0] * d, P[i][1] + NP[i][1] * d];
-  const insH = (i, d) => [H[i][0] + NH[i][0] * d, H[i][1] + NH[i][1] * d];
-  const Z = (q, dz = 0) => V(q[0], q[1], zFn(q[0], q[1]) - dz);
-  const rows = [];
-  const push = (f) => { const r = []; for (let i = 0; i < n; i++) r.push(f(i)); rows.push(r); };
-  const between = (t, dz) => (i) => { const a = insH(i, holeRoll), b = insP(i, roll); return Z([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], dz); };
-  for (let j = 0; j <= rings; j++) push(between(j / rings, 0)); // outer skin: hole band → outer band
-  const rollEdge = (ins, r, ri, outer) => {
-    for (let k = rollSteps - 1; k >= 0; k--) { const ph = (k / rollSteps) * Math.PI / 2; push((i) => { const q = ins(i, r - r * Math.cos(ph)); return Z(q, r - r * Math.sin(ph)); }); }
-    push((i) => Z(ins(i, 0), r)); push((i) => Z(ins(i, 0), r + (outer ? flange : holeFlange))); push((i) => Z(ins(i, 0), r + (outer ? flange : holeFlange)));
-    push((i) => Z(ins(i, thickness), r + (outer ? flange : holeFlange))); push((i) => Z(ins(i, thickness), r + (outer ? flange : holeFlange))); push((i) => Z(ins(i, thickness), r));
-    for (let k = 1; k <= rollSteps; k++) { const ph = (k / rollSteps) * Math.PI / 2; push((i) => { const q = ins(i, r - ri * Math.cos(ph)); return Z(q, r - ri * Math.sin(ph)); }); }
+  const across = [1, 0.96, 0.9, 0.8, 0.72, 0.62, 0.4, 0];
+  const cols = [];
+  const inset = (i, d) => { const [x, y] = P[i], dx = center[0] - x, dy = center[1] - y, l = Math.hypot(dx, dy); return [x + dx * d / l, y + dy * d / l]; };
+  const side = (s) => {
+    const list = [];
+    for (let j = 0; j < rings; j++) {
+      const t = 1 - Math.pow(1 - j / rings, 1.4);
+      list.push((i) => { const r = round(...P[i]), e = inset(i, r); const x = lerp(center[0], e[0], t), y = lerp(center[1], e[1], t); return V(x, y, s * halfW(x, y)); });
+    }
+    for (let k = 0; k <= arc; k++) {
+      const a = (k / arc) * Math.PI / 2;
+      list.push((i) => { const r = round(...P[i]), q = inset(i, r * (1 - Math.sin(a))); return V(q[0], q[1], s * (halfW(q[0], q[1]) - r * (1 - Math.cos(a)))); });
+    }
+    return list;
   };
-  rollEdge(insP, roll, Math.max(0.0005, roll - thickness), true);
-  for (let j = rings; j >= 0; j--) push(between(j / rings, thickness)); // inner skin back to the hole
-  // hole edge (reverse direction of the outer one: from inner skin up over the hole lip)
-  const hr = holeRoll, hri = Math.max(0.0005, holeRoll - thickness), hf = holeFlange;
-  for (let k = rollSteps; k >= 1; k--) { const ph = (k / rollSteps) * Math.PI / 2; push((i) => Z(insH(i, hr - hri * Math.cos(ph)), hr - hri * Math.sin(ph))); }
-  push((i) => Z(insH(i, thickness), hr)); push((i) => Z(insH(i, thickness), hr + hf)); push((i) => Z(insH(i, thickness), hr + hf));
-  push((i) => Z(insH(i, 0), hr + hf)); push((i) => Z(insH(i, 0), hr + hf)); push((i) => Z(insH(i, 0), hr));
-  for (let k = 1; k < rollSteps; k++) { const ph = (k / rollSteps) * Math.PI / 2; push((i) => Z(insH(i, hr - hr * Math.cos(ph)), hr - hr * Math.sin(ph))); }
-  const g = new GeoBuilder().grid(rows, { closedU: true, closedV: true });
-  return mesh(g.build(), material, name);
+  const rim = (c) => (i) => { const [x, y] = P[i]; const p = V(x, y, c * (halfW(x, y) - round(x, y))); return hollow ? hollow(p) : p; };
+  cols.push(...side(1), ...across.slice(1).map(rim), ...across.slice(1, -1).reverse().map((c) => rim(-c)), ...side(-1).reverse());
+  const rows = cols.map((f) => P.map((_, i) => f(i)));
+  return mesh(new GeoBuilder().grid(rows, { closedV: true }).build(), material, name);
+}
+
+/**
+ * Moulded trail-bike mudguard: raised centre rib, sloping shoulders and near-vertical skirts (closed thin shell).
+ * top = [[x, y], …] along the crown, width / skirt = one value per point; map() places world points in the parent.
+ */
+export function ribbedFender({ top, width, skirt, map = (p) => p, thickness = 0.0032, samples = 44, material, name = 'fender' }) {
+  const c = new THREE.CatmullRomCurve3(top.map(([x, y]) => V(x, y, 0)), false, 'centripetal');
+  const N = top.length - 1;
+  const val = (a, t) => { const f = clamp(t * N, 0, N - 1e-6), i = Math.floor(f), u = f - i; const g = (k) => a[clamp(k, 0, N)]; const m0 = (g(i + 1) - g(i - 1)) / 2, m1 = (g(i + 2) - g(i)) / 2; return (2 * u ** 3 - 3 * u * u + 1) * g(i) + (u ** 3 - 2 * u * u + u) * m0 + (3 * u * u - 2 * u ** 3) * g(i + 1) + (u ** 3 - u * u) * m1; };
+  // half profile: [z / half width, drop in metres, extra drop as a share of the skirt depth]
+  const half = [[0, 0, 0], [0.2, 0.0006, 0], [0.38, 0.0014, 0], [0.43, 0.0026, 0], [0.48, 0.0052, 0], [0.62, 0.0075, 0.02], [0.76, 0.0105, 0.07], [0.87, 0.0135, 0.18], [0.94, 0.017, 0.36], [0.975, 0.02, 0.62], [1, 0.022, 1]];
+  const rows = [], profs = [], ends = [];
+  for (let k = 0; k <= samples; k++) {
+    const t = k / samples, p = c.getPoint(t), tg = c.getTangent(t);
+    const nx = -tg.y * Math.sign(tg.x || 1), ny = Math.abs(tg.x);
+    const w = val(width, t) / 2, sk = val(skirt, t);
+    const pts = half.map(([z, d, s]) => [z * w, d * Math.min(1, sk / 0.03) + s * Math.max(0, sk - 0.022)]);
+    const outer = [...pts.slice(1).reverse().map(([z, d]) => [-z, d]), ...pts], loop = [...outer, ...outer.slice().reverse().map(([z, d]) => [Math.sign(z) * Math.max(0, Math.abs(z) - thickness), d + thickness * (1 - 0.8 * (Math.abs(z) / w) ** 8)])];
+    profs.push(loop.map(([z, d]) => new THREE.Vector2(z, -d)));
+    rows.push(loop.map(([z, d]) => map(V(p.x - nx * d, p.y - ny * d, z))));
+    if (k === 0 || k === samples) ends.push(map(p.clone().addScaledVector(tg, k ? 1 : -1)).sub(map(p.clone())).normalize());
+  }
+  const gb = new GeoBuilder().grid(top[N][0] > top[0][0] ? rows.map((r) => [...r].reverse()) : rows, { closedV: true });
+  gb.cap(rows[0], profs[0], ends[0]); gb.cap(rows[samples], profs[samples], ends[1]);
+  return mesh(gb.build(), material, name);
+}
+
+/** Raised block lettering (HONDA) as thin bars in the x–y plane, facing +z, centred on the origin. */
+export function blockLetters(text, height, material, { depth = 0.0012, stroke = 0.17, gap = 0.28, aspect = 0.86 } = {}) {
+  const GL = { H: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 0.5, 1, 0.5]], O: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 0, 1, 0], [0, 1, 1, 1]], N: [[0, 0, 0, 1], [1, 0, 1, 1], [0, 1, 1, 0]], D: [[0, 0, 0, 1], [1, 0.15, 1, 0.85], [0, 0, 0.85, 0], [0, 1, 0.85, 1]], A: [[0, 0, 0.5, 1], [1, 0, 0.5, 1], [0.2, 0.38, 0.8, 0.38]] };
+  const gb = new GeoBuilder(), w = height * aspect, st = height * stroke, pitch = w + height * gap + st;
+  const x0 = -((text.length - 1) * pitch + w) / 2;
+  [...text].forEach((ch, k) => {
+    for (const [ax, ay, bx, by] of GL[ch] ?? []) {
+      const A = V(x0 + k * pitch + ax * w, (ay - 0.5) * (height - st), 0), B = V(x0 + k * pitch + bx * w, (by - 0.5) * (height - st), 0);
+      const d = B.clone().sub(A);
+      gb.add(new THREE.BoxGeometry(d.length() + st, st, depth), new THREE.Matrix4().compose(A.add(B).multiplyScalar(0.5), new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.atan2(d.y, d.x)), V(1, 1, 1)));
+    }
+  });
+  return mesh(gb.build(), material, 'lettering');
 }

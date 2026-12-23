@@ -64,33 +64,24 @@ export function buildEngine(ctx) {
     desc: 'Cast engine-mount bosses: front hanger lug and two rear through-bolt lugs at the pivot plates.', mat: 'Cast aluminium', kg: 0.3 });
 
   // clutch cover (right) + oil filter cap
-  const ccOutline = roundedHull([[0.005, 0.0, 0.074], [ms.x, ms.y, 0.088], [-0.11, -0.075, 0.05], [0.02, -0.095, 0.045]]);
+  const ccOutline = roundedHull([[0.005, 0.0, 0.074], [ms.x - 0.012, ms.y + 0.013, 0.097], [-0.11, -0.055, 0.05], [0.02, -0.06, 0.045]]);
   // main right cover (primary/crank side, lower profile) + the big round clutch housing standing proud of it
   const cc = caseCover({ outline: ccOutline, depth: 0.066, dome: 0.02, side: 'right', material: cover, boltCount: 12 });
   cc.position.z = D.z.caseHalf;
-  const domeH = D.z.clutchCoverOut - D.z.caseHalf;
-  const ccDome = lathe([[0, 0.02], [0.084, 0.02], [0.087, 0.03], [0.087, domeH - 0.022], [0.083, domeH - 0.008], [0.072, domeH - 0.001], [0.05, domeH], [0, domeH]], { axis: 'z', segments: 64, material: cover, name: 'clutchDome' });
-  ccDome.position.set(ms.x, ms.y, 0);
+  const domeH = D.z.clutchCoverOut - D.z.caseHalf + 0.0045; // clears the clutch-spring heads, which reach z 0.171
+  const dc = { x: ms.x - 0.012, y: ms.y + 0.013 }; // CGI: the cover circle reaches back to x 0.60 and up to y 0.535, larger than the basket inside
+  const ccDome = lathe([[0, 0.02], [0.096, 0.02], [0.1, 0.03], [0.1, domeH - 0.014], [0.0985, domeH - 0.009], [0.087, domeH], [0, domeH]], { axis: 'z', segments: 64, material: cover, name: 'clutchDome' });
+  ccDome.position.set(dc.x, dc.y, 0);
   cc.add(ccDome);
-  // raised inspection cap over the clutch pressure plate, with its screws
-  const ccBoss = lathe([[0, 0], [0.04, 0], [0.042, 0.003], [0.04, 0.007], [0, 0.007]], { axis: 'z', segments: 48, material: silver, name: 'boss' });
-  ccBoss.position.set(ms.x, ms.y, domeH - 0.002);
-  cc.add(ccBoss);
-  const ccRing = lathe([[0.06, -0.001], [0.0655, -0.001], [0.0665, 0.0015], [0.0615, 0.0015]], { axis: 'z', segments: 64, closed: true, material: mat.finEdge, name: 'ring' });
-  ccRing.position.set(ms.x, ms.y, domeH - 0.0015);
-  cc.add(ccRing);
-  for (let i = 0; i < 6; i++) {
-    const a6 = (i / 6) * Math.PI * 2 + 0.3;
-    const sb = bolt({ d: 0.006, len: 0.01, head: 'allen' });
-    sb.position.set(ms.x + 0.074 * Math.cos(a6), ms.y + 0.074 * Math.sin(a6), domeH - 0.004);
-    cc.add(sb);
-  }
-  // the cast "L" relief across the clutch boss (as on the real cover) and the round crank-end cap with the SUZUKI script
+  // CGI: one flat machined-look face inside the bevel, crossed by a sharp angular rib (no inspection cap, no face screws)
+  const ccFace = lathe([[0, 0], [0.083, 0], [0.084, 0.0006], [0, 0.0006]], { axis: 'z', segments: 64, material: mat.engineFace, name: 'face' });
+  ccFace.position.set(dc.x, dc.y, domeH); cc.add(ccFace);
   {
-    const L = [[-0.012, 0.062], [0.006, 0.062], [0.006, -0.018], [0.064, -0.018], [0.064, -0.036], [-0.004, -0.036], [-0.012, -0.028]].map(([x, y]) => [ms.x + x, ms.y + y]);
-    const rel = plate(L, 0.005, { bevel: 0.0016, material: mat.finEdge, name: 'Lrelief' });
-    rel.position.z = domeH + 0.0015; cc.add(rel);
-    const capC = [-0.025, 0.027]; // CGI: cap centre ≈ (0.80, 0.444) m, just above/behind the crank axis
+    // rib outline read off the CGI relative to the cover centre (0.682, 0.453): vertical leg, then the leg towards the oil-filter cap
+    const L = [[0.001, 0.072], [-0.0215, -0.014], [-0.021, -0.027], [-0.014, -0.034], [0.05, -0.051], [0.054, -0.039], [0.001, -0.024], [-0.0055, -0.016], [0.015, 0.071]].map(([x, y]) => [dc.x + x * 1.12, dc.y + y * 1.12]);
+    const rel = plate(L, 0.0075, { bevel: 0.0026, material: cover, name: 'rib' });
+    rel.position.z = domeH + 0.002; cc.add(rel);
+    const capC = [-0.014, 0.021]; // CGI: cap centre ≈ (0.812, 0.436) m, just above/behind the crank axis
     // the cap stands proud of the clutch dome's flank (it overlaps the dome rim, as on the CGI)
     const capZ = Math.max(0.064, domeH - 0.01), capH = capZ - 0.064;
     const capR = lathe([[0, -capH], [0.041, -capH], [0.041, 0], [0.043, 0.004], [0.042, 0.012], [0.036, 0.016], [0, 0.017]], { axis: 'z', segments: 48, material: cover, name: 'crankCap' });
@@ -115,7 +106,7 @@ export function buildEngine(ctx) {
   const mcOutline = roundedHull([[0, 0, 0.09], [-0.085, 0.07, 0.038]]);
   const mc = caseCover({ outline: mcOutline, depth: -D.z.magCoverOut - D.z.caseHalf, dome: 0.03, side: 'left', material: cover, boltCount: 10 });
   mc.position.z = -D.z.caseHalf;
-  const mcBoss = lathe([[0, 0], [0.04, 0], [0.042, -0.003], [0.04, -0.006], [0, -0.006]], { axis: 'z', segments: 48, material: silver, name: 'boss' });
+  const mcBoss = lathe([[0, -0.006], [0.04, -0.006], [0.042, -0.003], [0.04, 0], [0, 0]], { axis: 'z', segments: 48, material: silver, name: 'boss' });
   mcBoss.position.set(0, 0, -(-D.z.magCoverOut - D.z.caseHalf) + 0.004);
   mc.add(mcBoss);
   part('magneto_cover', 'Generator (magneto) cover', 'engine', mc, { parent: eng, ex: ex(0.62, 0.04, -0.62), d: 0.22,
@@ -135,7 +126,7 @@ export function buildEngine(ctx) {
     desc: 'Metal/fibre gasket sealing the cylinder to the crankcase.', mat: 'Coated steel', kg: 0.02 });
 
   const cyl = finnedCylinder({ bore: D.bore, height: D.cylHeight, finCount: 10, finDepth: 0.042, finThickness: 0.0042, shape: 'square', taper: 0.07,
-    camChainTunnel: 'right', material: silver, linerMaterial: M.castIron });
+    camChainTunnel: 'right', material: mat.engineFin, linerMaterial: M.castIron });
   part('cylinder', 'Cylinder (finned barrel)', 'engine', cyl, { parent: cylFrame, ex: exU(0.3), d: 0.4,
     desc: 'Air-cooled aluminium barrel with a cast-in iron liner and deep square fins; the cam-chain tunnel runs up the right side. Oil jets from the SACS system cool the piston crown.', mat: 'Cast aluminium, iron liner', kg: 4.1, spec: `${D.bore * 1000} mm bore, ${(D.ctxDisp ?? 644)} cc` });
 
@@ -144,7 +135,7 @@ export function buildEngine(ctx) {
   part('cylinder_head_gasket', 'Cylinder head gasket', 'engine', headGasket, { parent: headFrame, ex: exU(0.43), d: 0.45,
     desc: 'Multi-layer steel head gasket sealing the combustion chamber.', mat: 'MLS steel', kg: 0.05 });
 
-  const head = cylinderHead({ bore: D.bore, style: 'sohc4v', height: D.headHeight, exhaustPorts: 1, intakePorts: 1, portDia: 0.042, finCount: 7, material: silver, coverMaterial: silver });
+  const head = cylinderHead({ bore: D.bore, style: 'sohc4v', height: D.headHeight, exhaustPorts: 1, intakePorts: 1, portDia: 0.042, finCount: 7, material: mat.engineFin, coverMaterial: mat.engineFin });
   const camCoverMesh = take(head, 'camCover'), capsMesh = take(head, 'caps'), coverBolts = take(head, 'coverBolts'), acorn = take(head, 'acornNuts');
   const ports = head.userData.ports, HS = head.userData.size;
   part('cylinder_head', 'Cylinder head', 'engine', head, { parent: headFrame, ex: exU(0.5), d: 0.4,

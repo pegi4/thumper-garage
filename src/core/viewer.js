@@ -29,17 +29,17 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
-import { HorizontalBlurShader } from 'three/addons/shaders/HorizontalBlurShader.js';
-import { VerticalBlurShader } from 'three/addons/shaders/VerticalBlurShader.js';
 import { PostFX, QUALITY_LEVELS } from './post.js';
-import { enhanceMaterials, setDetailQuality } from './materials.js';
-import { softboxTexture } from './textures.js';
+import { enhanceMaterials, enhanceAdded, setDetailQuality, setStudioLight } from './materials.js';
+import { buildStudioEnvScene, FloorShadow, installStudioToneMapping, makeBackdrop, makeFloor, makeShadowPlane, SoftReflectorShader } from './studio.js';
+
+installStudioToneMapping();
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 /** Object layer seen by the floor-mirror camera (larger bike meshes, lights, backdrop). */
 export const REFLECT_LAYER = 6;
 const REFLECT_MIN_RADIUS = 0.05; // m — bolts, washers, small brackets are invisible in the faint, blurred mirror
+const _clear = new THREE.Color();
 const smootherstep = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 
 // Camera directions (from target towards camera) for the presets.
@@ -81,10 +81,10 @@ export class Viewer {
     this._qualityDefault = this.quality; // auto-quality may step down under load and back up to this
     this._perfWarmUntil = performance.now() + 4000;
     this.photoMode = Q.get('photo') === '1';
-    const TM = { neutral: THREE.NeutralToneMapping, aces: THREE.ACESFilmicToneMapping, agx: THREE.AgXToneMapping };
-    this.studioToneMapping = TM[Q.get('tm')] ?? THREE.ACESFilmicToneMapping; // Neutral's toe over-saturates near-blacks (tyres turn brown)
+    const TM = { neutral: THREE.NeutralToneMapping, aces: THREE.ACESFilmicToneMapping, agx: THREE.AgXToneMapping, studio: THREE.CustomToneMapping };
+    this.studioToneMapping = TM[Q.get('tm')] ?? THREE.CustomToneMapping; // hue-preserving product curve (studio.js)
     const ex = parseFloat(Q.get('exposure'));
-    this.studioExposure = Number.isFinite(ex) && ex > 0 ? ex : 1.12; // (with tm=neutral use ~1.4)
+    this.studioExposure = Number.isFinite(ex) && ex > 0 ? ex : 1;
     this.rideToneMapping = THREE.ACESFilmicToneMapping;
     this.maxPixelRatio = shot ? 1 : Math.min(window.devicePixelRatio || 1, maxPixelRatio, this.quality === 'low' ? 1.25 : Infinity);
     this.pixelRatio = this.maxPixelRatio;
@@ -95,6 +95,7 @@ export class Viewer {
     this._turntable = false;
     this._cameraLocked = false;
     this._insets = { left: 0, right: 0, top: 0, bottom: 0 };
+    this.minFree = null; // { w, h } px: smallest free area a panel may leave before it counts as an overlay
     this._perf = { acc: 0, n: 0, lastAdjust: 0 };
     this.stats = { fps: 60, frameMs: 16, pixelRatio: this.pixelRatio };
     this.model = null;
@@ -178,91 +179,22 @@ export class Viewer {
     // pre-filtered with PMREM → believable reflections on chrome, paint and alloy.
     const pmrem = new THREE.PMREMGenerator(r);
     const envScene = buildStudioEnvScene();
-    this.envMap = pmrem.fromScene(envScene, 0.015, 0.1, 100).texture;
+    this.envMap = pmrem.fromScene(envScene, 0.006, 0.1, 100).texture;
     envScene.traverse((o) => { o.geometry?.dispose?.(); o.material?.dispose?.(); });
     pmrem.dispose();
     this.scene.environment = this.envMap;
-    this.scene.environmentIntensity = 0.9;
+    this.scene.environmentIntensity = 1;
     this.scene.environmentRotation.set(0, 0, 0);
 
-    // Backdrop: vertical gradient dome (cyclorama feel) with a faint horizon glow.
-    const dome = new THREE.Mesh(
-      new THREE.SphereGeometry(80, 48, 24),
-      new THREE.ShaderMaterial({
-        side: THREE.BackSide,
-        depthWrite: false,
-        uniforms: {
-          cTop: { value: new THREE.Color(0x060708) },
-          cMid: { value: new THREE.Color(0x15171b) },
-          cLow: { value: new THREE.Color(0x09090b) },
-          // "background light": a soft pool on the backdrop behind the subject, following the
-          // camera (horizontal look direction) — separates dark bikes from the dark studio
-          glowDir: { value: new THREE.Vector3(0, 0, -1) },
-          glowCol: { value: new THREE.Color(0.030, 0.032, 0.037) },
-        },
-        vertexShader: /* glsl */`
-          varying vec3 vDir;
-          void main() {
-            vDir = normalize(position);
-            vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-            gl_Position = p.xyww;
-          }`,
-        fragmentShader: /* glsl */`
-          uniform vec3 cTop; uniform vec3 cMid; uniform vec3 cLow;
-          uniform vec3 glowDir; uniform vec3 glowCol;
-          varying vec3 vDir;
-          void main() {
-            float y = vDir.y;
-            vec3 col = y > 0.0 ? mix(cMid, cTop, pow(smoothstep(0.0, 0.75, y), 0.7))
-                               : mix(cMid, cLow, smoothstep(0.0, 0.08, -y));
-            // subtle soft band just above the horizon
-            col += vec3(0.020, 0.022, 0.026) * exp(-pow((y - 0.06) * 9.0, 2.0));
-            // background light pool behind the subject (elliptical: wide, low)
-            vec3 hd = normalize(vec3(vDir.x, 0.0, vDir.z));
-            float a = max(0.0, dot(hd, glowDir));
-            float spot = pow(a, 10.0) * exp(-pow((y - 0.12) * 3.2, 2.0)) * smoothstep(-0.04, 0.03, y);
-            col += glowCol * spot;
-            gl_FragColor = vec4(col, 1.0);
-            #include <tonemapping_fragment>
-            #include <colorspace_fragment>
-          }`,
-      }),
-    );
-    dome.name = 'backdrop';
-    dome.layers.enable(REFLECT_LAYER);
-    dome.renderOrder = -10;
-    dome.frustumCulled = false;
-    g.add(dome);
-    this.dome = dome;
+    // Seamless grey cyclorama: graded backdrop + floor from one set of colours (no textures).
+    this.dome = makeBackdrop();
+    this.floor = makeFloor();
+    g.add(this.dome, this.floor);
 
-    // Floor: dark epoxy with a turntable disc + HUD-ish rings, fading into the backdrop.
-    const floorTex = makeFloorTexture();
-    floorTex.anisotropy = Math.min(8, r.capabilities.getMaxAnisotropy());
-    // Unlit (cyclorama-style) floor: its look is art-directed by the texture, not by the
-    // coloured rim lights; a separate shadow-catcher receives the key-light shadow.
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(16, 96).rotateX(-Math.PI / 2),
-      new THREE.MeshBasicMaterial({ map: floorTex, transparent: true, depthWrite: true, toneMapped: false }),
-    );
-    floor.name = 'floor';
-    floor.renderOrder = -6;
-    g.add(floor);
-    this.floor = floor;
-    const shadowCatcher = new THREE.Mesh(
-      new THREE.CircleGeometry(6, 64).rotateX(-Math.PI / 2),
-      new THREE.ShadowMaterial({ color: 0x000000, opacity: 0.62, transparent: true, depthWrite: false }),
-    );
-    shadowCatcher.position.y = 0.0008;
-    shadowCatcher.receiveShadow = true;
-    shadowCatcher.renderOrder = -5;
-    shadowCatcher.name = 'shadowCatcher';
-    g.add(shadowCatcher);
-    this.shadowCatcher = shadowCatcher;
-
-    // Subtle planar reflection layered on top of the floor (radially faded, slightly blurred).
+    // Satin floor reflection of the bike only (blur and fade grow with height, see studio.js).
     if (this._qualityPinned ? this.quality !== 'low' : !this._lowEnd()) {
       const refl = new Reflector(new THREE.CircleGeometry(7, 64), {
-        textureWidth: 1024, textureHeight: 1024, multisample: 0, clipBias: 0.002, shader: FadedReflectorShader,
+        textureWidth: 1024, textureHeight: 1024, multisample: 0, clipBias: 0.002, shader: SoftReflectorShader,
       });
       refl.rotation.x = -Math.PI / 2;
       refl.position.y = 0.0015;
@@ -270,6 +202,9 @@ export class Viewer {
       refl.material.depthWrite = false;
       refl.renderOrder = -4;
       refl.name = 'floorReflection';
+      const rt = refl.getRenderTarget();
+      rt.texture.generateMipmaps = true;
+      rt.texture.minFilter = THREE.LinearMipmapLinearFilter;
       const orig = refl.onBeforeRender;
       // only render the mirror during the main pass (not during outline/depth passes), and
       // while animating only every other frame (see header)
@@ -278,7 +213,11 @@ export class Viewer {
         if (!this._mainPass) return;
         if (++this._reflAge < 2 && !this.shot) return;
         this._reflAge = 0;
+        const clear = r.getClearColor(_clear), alpha = r.getClearAlpha();
+        r.setClearColor(0x000000, 0); // coverage in alpha: only the bike is composited
         orig.apply(refl, a);
+        r.setClearColor(clear, alpha);
+        refl.material.uniforms.tanHalf.value = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
       };
       refl.getReflectionCamera(this.camera).layers.set(REFLECT_LAYER);
       refl.userData.noAO = true;
@@ -287,25 +226,19 @@ export class Viewer {
       this._reflTagged = new WeakSet();
     }
 
-    // Contact-shadow blobs (cheap AO under tyres and engine)
+    // Area-light floor shadow, grounded at the tyres (studio.js)
     this.contact = new THREE.Group();
     this.contact.name = 'contactShadows';
     g.add(this.contact);
-
-    // Depth-based contact shadows (soft, height-faded) under tyres / engine.
-    this._buildContactShadow();
+    this.floorShadow = new FloorShadow(r, this.quality === 'low' ? { size: 384, samples: 16 } : {});
+    this._shadowPlane = makeShadowPlane(this.floorShadow.out.texture);
+    this.contact.add(this._shadowPlane);
 
     // ── lights ── (the environment carries most of the light; these add shape and shadow)
-    const hemi = new THREE.HemisphereLight(0xe4e8f0, 0x0d0d0f, 0.12);
-    hemi.layers.enable(REFLECT_LAYER);
-    g.add(hemi);
-    this.hemi = hemi;
-
-    const key = new THREE.DirectionalLight(0xfff7f0, 2.1);
-    key.position.set(2.2, 6.5, 3.4);
+    const key = new THREE.DirectionalLight(0xfffcf8, 1.7);
+    key.position.set(1.6, 6.5, 3.6);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
-    key.shadow.radius = 4;
     key.shadow.bias = -0.00025;
     key.shadow.normalBias = 0.012;
     key.shadow.camera.near = 0.5;
@@ -314,106 +247,32 @@ export class Viewer {
     g.add(key, key.target);
     this.keyLight = key;
 
-    // rim / kicker lights: cool from behind-left, warm from behind-right, soft fill from the front-left
-    const rimL = new THREE.DirectionalLight(0xa8c8ff, 1.5);
-    rimL.position.set(-4.5, 3.2, -3.5);
-    const rimR = new THREE.DirectionalLight(0xffe4cc, 0.75);
-    rimR.position.set(-3.5, 2.6, 4.2);
-    const fill = new THREE.DirectionalLight(0xdfe8ff, 0.35);
-    fill.position.set(4.5, 1.2, -2.5);
-    g.add(rimL, rimR, fill);
-    this.rimLights = [rimL, rimR, fill];
-    for (const l of this.rimLights) l.layers.enable(REFLECT_LAYER);
-    for (const l of this.rimLights) { g.add(l.target); }
+    // one cool edge light from behind; the soft boxes in the environment do the rest
+    const rim = new THREE.DirectionalLight(0xeef4ff, 0.7);
+    rim.position.set(-4.5, 3.6, -4.0);
+    rim.layers.enable(REFLECT_LAYER);
+    g.add(rim, rim.target);
+    this.rimLights = [rim];
   }
 
-  // ───────────────────────────── contact shadows ─────────────────────────────
-  _buildContactShadow() {
-    const RES = 512;
-    const rt = new THREE.WebGLRenderTarget(RES, RES, { type: THREE.HalfFloatType });
-    rt.texture.generateMipmaps = false;
-    const rtBlur = rt.clone();
-    const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 0.9);
-    cam.rotation.x = Math.PI / 2; // look straight up from the floor
-    const depthMat = new THREE.MeshDepthMaterial();
-    const darkness = { value: 1.6 };
-    depthMat.onBeforeCompile = (sh) => {
-      sh.uniforms.darkness = darkness;
-      sh.fragmentShader = `uniform float darkness;\n${sh.fragmentShader.replace(
-        'gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );',
-        // fade with height above the floor (fragCoordZ 0 = on the floor); squared → tight dark core at the contact patch
-        'float hh = 1.0 - fragCoordZ; gl_FragColor = vec4( vec3( 0.0 ), hh * hh * darkness );')}`;
-    };
-    depthMat.side = THREE.DoubleSide;
-    depthMat.depthTest = false;
-    depthMat.depthWrite = false;
-    const hBlur = new THREE.ShaderMaterial({ ...HorizontalBlurShader, uniforms: THREE.UniformsUtils.clone(HorizontalBlurShader.uniforms), depthTest: false });
-    const vBlur = new THREE.ShaderMaterial({ ...VerticalBlurShader, uniforms: THREE.UniformsUtils.clone(VerticalBlurShader.uniforms), depthTest: false });
-    const quad = new FullScreenQuad(null);
-    const plane = new THREE.Mesh(
-      new THREE.PlaneGeometry(1, 1).rotateX(Math.PI / 2),
-      new THREE.MeshBasicMaterial({ map: rt.texture, transparent: true, depthWrite: false, opacity: 0.92, color: 0x000000 }),
-    );
-    plane.scale.y = -1;
-    plane.renderOrder = -3;
-    plane.name = 'contactShadow';
-    plane.userData.noBounds = true;
-    plane.userData.noAO = true;
-    plane.position.y = 0.0025;
-    // MeshBasic with black colour: alpha carries the shadow (map.a × opacity)
-    this._cs = { rt, rtBlur, cam, depthMat, darkness, hBlur, vBlur, quad, plane, dirty: true, size: [1, 1] };
+  // ───────────────────────────── floor shadow ─────────────────────────────
+  _layoutFloorShadow(cx, cz, sx, sz, half) {
+    this.floorShadow.layout(cx, cz, sx, sz, half);
+    this._shadowPlane.position.x = cx; this._shadowPlane.position.z = cz;
+    this._shadowPlane.scale.set(sx, 1, sz);
   }
 
-  _layoutContactShadow(cx, cz, sx, sz) {
-    const cs = this._cs;
-    cs.size = [sx, sz];
-    cs.cam.left = -sx / 2; cs.cam.right = sx / 2; cs.cam.top = sz / 2; cs.cam.bottom = -sz / 2;
-    cs.cam.updateProjectionMatrix();
-    cs.cam.position.set(cx, 0, cz);
-    cs.cam.updateMatrixWorld();
-    cs.plane.position.x = cx; cs.plane.position.z = cz;
-    cs.plane.scale.set(sx, -1, sz);
-    cs.dirty = true;
-  }
-
-  _renderContactShadow() {
-    const cs = this._cs;
-    const r = this.renderer;
-    if (!cs || !cs.plane.parent || !this.contact.visible || !cs.plane.visible) return;
-    cs.dirty = false;
-    const garageVis = this.garage.visible;
-    const bg = this.scene.background;
+  /** A few light directions per frame until the estimate is complete (keeps rendering until then). */
+  _refineFloorShadow() {
+    const fs = this.floorShadow;
+    if (!fs?.busy || !this.contact.visible) return;
+    const moving = this._floorTouched && !this.shot;
+    this._floorTouched = false;
+    if (moving && this.quality === 'low') { this.invalidate(1); return; } // phones: only once nothing else moves
+    const n = this.shot ? 99 : this.quality === 'high' ? 4 : this.quality === 'medium' ? 2 : 1;
     this.garage.visible = false;
-    this.scene.background = null;
-    this.scene.overrideMaterial = cs.depthMat;
-    const prevTarget = r.getRenderTarget();
-    const prevAlpha = r.getClearAlpha();
-    const prevColor = r.getClearColor(new THREE.Color());
-    const prevShadowAuto = r.shadowMap.autoUpdate, prevShadowNeeds = r.shadowMap.needsUpdate;
-    r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = false;
-    r.setRenderTarget(cs.rt);
-    r.setClearColor(0x000000, 0);
-    r.clear();
-    r.render(this.scene, cs.cam);
-    this.scene.overrideMaterial = null;
-    this.garage.visible = garageVis;
-    this.scene.background = bg;
-    r.shadowMap.autoUpdate = prevShadowAuto; r.shadowMap.needsUpdate = prevShadowNeeds;
-    // two blur iterations (wide then tight) — penumbra grows naturally with height via the fade
-    const blur = (amount) => {
-      cs.hBlur.uniforms.tDiffuse.value = cs.rt.texture;
-      cs.hBlur.uniforms.h.value = amount / 256;
-      cs.quad.material = cs.hBlur;
-      r.setRenderTarget(cs.rtBlur); cs.quad.render(r);
-      cs.vBlur.uniforms.tDiffuse.value = cs.rtBlur.texture;
-      cs.vBlur.uniforms.v.value = amount / 256 * (cs.size[0] / cs.size[1]);
-      cs.quad.material = cs.vBlur;
-      r.setRenderTarget(cs.rt); cs.quad.render(r);
-    };
-    blur(1.6);
-    blur(0.6);
-    r.setRenderTarget(prevTarget);
-    r.setClearColor(prevColor, prevAlpha);
+    try { fs.refine(this.scene, moving ? 1 : n); } finally { this.garage.visible = true; }
+    if (fs.busy) this.invalidate(2);
   }
 
   // ───────────────────────────── quality ─────────────────────────────
@@ -441,18 +300,10 @@ export class Viewer {
       key.shadow.mapSize.set(map, map);
       key.shadow.map?.dispose(); key.shadow.map = null;
     }
-    if (key) key.shadow.radius = q === 'high' ? 5 : q === 'medium' ? 3 : 1;
+    if (key) key.shadow.radius = q === 'high' ? 9 : q === 'medium' ? 5 : 1.5;
     r.transmissionResolutionScale = q === 'high' ? 1 : 0.5;
     if (this.reflector) { this.reflector.visible = q !== 'low'; this.stats.reflection = this.reflector.visible; }
-    // contact shadows: real depth-based ones on medium/high, cheap blobs on low
-    if (this._cs) {
-      const useCs = q !== 'low';
-      if (useCs && !this._cs.plane.parent) this.contact.add(this._cs.plane);
-      if (!useCs && this._cs.plane.parent) this._cs.plane.parent.remove(this._cs.plane);
-      if (this._contactBlobs) for (const b of Object.values(this._contactBlobs)) b.visible = !useCs || b === this._contactBlobs.body;
-      if (this._contactBlobs?.body) this._contactBlobs.body.material.opacity = useCs ? 0.28 : 0.45;
-      this._cs.dirty = true;
-    }
+    this.floorShadow?.setSamples(q === 'high' ? 48 : q === 'medium' ? 32 : 16);
     this.stats.quality = q;
     this.invalidate();
   }
@@ -473,43 +324,23 @@ export class Viewer {
     const size = box.getSize(V());
     const key = this.keyLight;
     key.target.position.set(c.x, 0.4, c.z);
-    key.position.set(c.x + 2.2, 6.5, c.z + 3.4);
+    key.position.set(c.x + 1.6, 6.5, c.z + 3.6);
     const ext = Math.max(size.x, size.z) * 0.75 + 0.6;
     const cam = key.shadow.camera;
     cam.left = -ext; cam.right = ext; cam.top = ext; cam.bottom = -ext;
     cam.updateProjectionMatrix();
     for (const l of this.rimLights) l.target.position.set(c.x, 0.6, c.z);
     this.floor.position.x = c.x;
-    this.shadowCatcher.position.x = c.x;
     if (this.reflector) this.reflector.position.x = c.x;
     this._centerX = c.x;
 
-    // contact shadows: tyre patches + soft body blob
-    for (const ch of [...this.contact.children]) {
-      if (ch === this._cs?.plane) continue;
-      ch.geometry.dispose(); ch.material.dispose?.(); this.contact.remove(ch);
-    }
-    const m = this.model;
-    const g = m?.geometry;
-    const blobMat = getBlobMaterial();
-    const blob = (x, z, sx, sz, o) => {
-      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), blobMat.clone());
-      mesh.material.opacity = o;
-      mesh.scale.set(sx, 1, sz);
-      mesh.position.set(x, 0.002, z);
-      mesh.renderOrder = -3;
-      this.contact.add(mesh);
-      return mesh;
-    };
-    if (g) {
-      this._contactBlobs = {
-        front: blob(g.frontAxle.x, 0, 0.34, 0.16, 0.85),
-        rear: blob(g.rearAxle.x, 0, 0.38, 0.18, 0.85),
-        body: blob((g.frontAxle.x + g.rearAxle.x) / 2, 0, (g.frontAxle.x - g.rearAxle.x) + 0.9, 0.75, 0.45),
-      };
-    }
-    // depth-based contact shadow covers the bike footprint (+ margin for the exploded view)
-    this._layoutContactShadow(c.x, c.z, size.x + 1.2, Math.max(size.z + 1.2, 1.6));
+    if (this.reflector) this.reflector.material.uniforms.slab.value.set(box.min.x, box.max.x, 0.1, box.max.y);
+    const G = this.model?.geometry;
+    // tank + seat as light blockers for everything below them (materials.js)
+    if (G) this._body = { x0: G.rearAxle.x + 0.05, x1: Math.max(G.seat.x + 0.45, G.frontAxle.x - 0.45), y: G.seat.y - 0.07, w: 0.16, cx: c.x };
+    this._bodyKey = null;
+    // covers the bike footprint, its penumbra and the exploded view
+    this._layoutFloorShadow(c.x, c.z, size.x + 3.0, Math.max(size.z + 2.8, 3.8), size.x * 0.4);
     // keep AO to the bike & the floor around it (never on the distant backdrop)
     const aoBox = box.clone().expandByVector(V(1.5, 0.6, 1.5));
     aoBox.min.y = -0.05;
@@ -534,6 +365,9 @@ export class Viewer {
     }
     this._disposeStale(model);
   }
+
+  /** The studio finish for parts the custom shop has just fitted. */
+  finishAddedParts() { return enhanceAdded(this.model?.root); }
 
   /** Materials + textures of a bike tree (for freeing GPU memory when the bike is replaced). */
   static _resourcesOf(root) {
@@ -595,10 +429,10 @@ export class Viewer {
 
   setContactVisible(on) { this.contact.visible = on; this.requestShadowUpdate(); }
 
-  /** Re-render the shadow map on the next frame (call when anything casting shadows moved). */
-  requestShadowUpdate() {
+  /** Re-render the shadow map on the next frame (call when anything casting shadows moved). floor: false keeps the floor shadow (spinning engine parts do not change it). */
+  requestShadowUpdate({ floor = true } = {}) {
     this.renderer.shadowMap.needsUpdate = true;
-    if (this._cs) this._cs.dirty = true;
+    if (floor && this.floorShadow) { this.floorShadow.touch(); this._floorTouched = true; }
     this.invalidate();
   }
 
@@ -635,14 +469,14 @@ export class Viewer {
     const { w, h } = this._size || { w: 1, h: 1 };
     const pos = (x) => (Number.isFinite(x) && x > 0 ? x : 0);
     let left = pos(this._insets.left), right = pos(this._insets.right), top = pos(this._insets.top), bottom = pos(this._insets.bottom);
-    const minW = Math.min(w, Math.max(360, w * 0.42));
+    const minW = Math.min(w, this.minFree?.w ?? Math.max(360, w * 0.42));
     if (w - left - right < minW) {
       // drop the wider panel first; if that is still too tight, both
       if (right >= left && w - left >= minW) right = 0;
       else if (left > right && w - right >= minW) left = 0;
       else left = right = 0;
     }
-    const minH = Math.min(h, Math.max(220, h * 0.5));
+    const minH = Math.min(h, this.minFree?.h ?? Math.max(220, h * 0.5));
     if (h - top - bottom < minH && top + bottom > 0) {
       const k = Math.max(0, h - minH) / (top + bottom);
       top *= k; bottom *= k;
@@ -1096,7 +930,8 @@ export class Viewer {
       this._studioOn = studio;
       this._perfWarmUntil = performance.now() + 2500;
       r.toneMapping = studio ? this.studioToneMapping : this.rideToneMapping;
-      if (this._cs) this._cs.dirty = true;
+      setStudioLight(studio);
+      this._bodyKey = null;
     }
     const post = this.post;
     post.setStudio(studio);
@@ -1108,14 +943,17 @@ export class Viewer {
       gd.normalize();
     }
     if (studio && this.photoMode) post.setFocus(this.camera.position.distanceTo(this.controls.target));
-    // contact shadow: re-render when something moved, throttled to every 3rd frame while animating
     this._frameNo = (this._frameNo || 0) + 1;
     // parts swapped in after setBike (e.g. GLB parts) join the floor mirror within ~1 s
     if (studio && this.reflector?.visible && this._frameNo % 60 === 0) this._tagReflection();
-    if (studio && this._cs?.dirty && this.quality !== 'low' && (this._frameNo - (this._csFrame || -9) >= 3 || this.shot)) {
-      this._csFrame = this._frameNo;
-      this._renderContactShadow();
+    if (studio) {
+      // the tank/seat light blockers fade out as the bike is taken apart
+      const k = Math.max(0, 1 - (this.model?.explodeT || 0) / 0.2);
+      if (this._bodyKey !== k && this._body) { this._bodyKey = k; setStudioLight(true, k > 0 ? { ...this._body, w: this._body.w * k } : null); }
+      this._refineFloorShadow();
     }
+    // the direct path blends in sRGB, the post chain in linear light: same shadow depth on screen either way
+    this._shadowPlane.material.uniforms.deepen.value = post.active ? 4.4 : 2.8;
     if (post.active) {
       post.render();
     } else {
@@ -1147,6 +985,7 @@ export class Viewer {
     this._ro?.disconnect();
     this.controls.dispose();
     this.post?.dispose();
+    this.floorShadow?.dispose();
     this.renderer.dispose();
   }
 }
@@ -1261,204 +1100,3 @@ export function localBounds(o) {
   if (!geo.boundingBox) geo.computeBoundingBox();
   return geo.boundingBox;
 }
-
-function buildStudioEnvScene() {
-  // A photographic studio "lighting rig" seen from the bike: dark graded walls, a big
-  // overhead soft box, a key soft box front-right, strip lights behind for rim
-  // highlights, low kicker strips for long reflections down tanks & fork tubes,
-  // a cool bounce card and a dim floor. Values are linear radiance (HDR).
-  const s = new THREE.Scene();
-  const roomGeo = new THREE.SphereGeometry(30, 48, 24);
-  const cols = [];
-  const pos = roomGeo.attributes.position;
-  const top = new THREE.Color(0.030, 0.032, 0.036), mid = new THREE.Color(0.055, 0.057, 0.062), low = new THREE.Color(0.018, 0.018, 0.020);
-  const tmp = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i) / 30;
-    if (y > 0) tmp.copy(mid).lerp(top, Math.pow(Math.min(1, y / 0.8), 0.8));
-    else tmp.copy(mid).lerp(low, Math.min(1, -y / 0.15));
-    cols.push(tmp.r, tmp.g, tmp.b);
-  }
-  roomGeo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-  s.add(new THREE.Mesh(roomGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.022, 0.022, 0.024) }));
-  floor.position.y = -1.0;
-  s.add(floor);
-  // a faint warm pool of light on the floor around the bike (bounce from the key)
-  const pool = new THREE.Mesh(new THREE.CircleGeometry(4, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.09, 0.088, 0.086), map: softboxTexture('round') }));
-  pool.position.y = -0.98;
-  s.add(pool);
-  const panel = (w, h, p, look, intensity, color = 0xffffff, kind = 'box') => {
-    const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(intensity), map: softboxTexture(kind), side: THREE.DoubleSide });
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
-    mesh.position.set(...p);
-    mesh.lookAt(...look);
-    s.add(mesh);
-  };
-  // big overhead soft box (slightly forward)
-  panel(8, 4, [0.5, 9, 0], [0.5, 0, 0], 5.5, 0xfff6ec);
-  // key soft box front-right, high
-  panel(4.2, 5.5, [7, 4.5, 8], [0, 1, 0], 8.5, 0xfff6ee);
-  // secondary soft box on the left side (so the left view is lit too)
-  panel(3.5, 4.5, [3, 4, -9], [0, 1, 0], 3.2, 0xe2ecff);
-  // rim strips behind
-  panel(1.0, 7, [-10, 3.5, 4.5], [0, 1, 0], 10, 0xffeedd, 'strip_v');
-  panel(1.0, 7, [-10, 3.5, -4.5], [0, 1, 0], 10, 0xd4e4ff, 'strip_v');
-  // long horizontal strips: long highlights along tanks, fenders and fork tubes
-  panel(12, 0.45, [9, 2.4, -2], [0, 1, 0], 6, 0xffffff, 'strip');
-  panel(12, 0.45, [0, 3.2, 10], [0, 1, 0], 4.5, 0xffffff, 'strip');
-  panel(12, 0.45, [0, 3.2, -10], [0, 1, 0], 3.2, 0xffffff, 'strip');
-  // low kicker strips (catch the underside of the engine, swingarm & rims)
-  panel(10, 0.3, [4, 0.3, 9], [0, 0.4, 0], 2.2, 0xfff4e8, 'strip');
-  panel(10, 0.3, [-4, 0.3, -9], [0, 0.4, 0], 1.6, 0xe8f0ff, 'strip');
-  // cool bounce card front-left
-  panel(5, 3, [9, 1.5, -7], [0, 1, 0], 0.9, 0xcfdcff);
-  return s;
-}
-
-function makeFloorTexture() {
-  const S = 2048;
-  const cv = document.createElement('canvas');
-  cv.width = cv.height = S;
-  const ctx = cv.getContext('2d');
-  const c = S / 2;
-  const R = S / 2; // = 16 m
-  const m2px = R / 16;
-  // base: radial gradient with alpha fading into the backdrop
-  const grd = ctx.createRadialGradient(c, c, 0, c, c, R);
-  grd.addColorStop(0.0, 'rgba(58,59,62,1)');
-  grd.addColorStop(0.07, 'rgba(48,49,52,1)');
-  grd.addColorStop(0.16, 'rgba(32,33,36,1)');
-  grd.addColorStop(0.30, 'rgba(19,20,22,1)');
-  grd.addColorStop(0.48, 'rgba(12,13,14,0.8)');
-  grd.addColorStop(0.75, 'rgba(9,9,11,0.25)');
-  grd.addColorStop(1.0, 'rgba(9,9,11,0)');
-  ctx.fillStyle = grd;
-  ctx.fillRect(0, 0, S, S);
-  // fine speckle (epoxy)
-  const img = ctx.getImageData(0, 0, S, S);
-  const d = img.data;
-  let seed = 1337;
-  for (let i = 0; i < d.length; i += 4) {
-    // Same sequence as (seed * 16807) % (2^31 - 1). Fold the high
-    // bits into the low 31 to avoid a floating remainder for 4M pixels.
-    const product = seed * 16807;
-    seed = (product & 0x7fffffff) + Math.floor(product / 2147483648);
-    if (seed >= 2147483647) seed -= 2147483647;
-    const n = (seed / 2147483647 - 0.5) * 7;
-    d[i] += n; d[i + 1] += n; d[i + 2] += n;
-  }
-  ctx.putImageData(img, 0, 0);
-  // turntable disc
-  const tR = 1.7 * m2px;
-  const tg = ctx.createRadialGradient(c, c, tR * 0.2, c, c, tR);
-  tg.addColorStop(0, 'rgba(255,255,255,0.035)');
-  tg.addColorStop(1, 'rgba(255,255,255,0.06)');
-  ctx.fillStyle = tg;
-  ctx.beginPath(); ctx.arc(c, c, tR, 0, Math.PI * 2); ctx.fill();
-  ctx.lineWidth = 3;
-  ctx.strokeStyle = 'rgba(255,176,40,0.26)';
-  ctx.beginPath(); ctx.arc(c, c, tR, 0, Math.PI * 2); ctx.stroke();
-  ctx.lineWidth = 1.5;
-  ctx.strokeStyle = 'rgba(255,255,255,0.10)';
-  ctx.beginPath(); ctx.arc(c, c, tR + 0.09 * m2px, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.arc(c, c, 3.4 * m2px, 0, Math.PI * 2); ctx.stroke();
-  // degree ticks
-  for (let a = 0; a < 360; a += 5) {
-    const big = a % 30 === 0;
-    const r0 = tR + 0.11 * m2px, r1 = r0 + (big ? 0.12 : 0.05) * m2px;
-    const t = THREE.MathUtils.degToRad(a);
-    ctx.strokeStyle = big ? 'rgba(255,176,40,0.30)' : 'rgba(255,255,255,0.09)';
-    ctx.lineWidth = big ? 2.5 : 1.5;
-    ctx.beginPath();
-    ctx.moveTo(c + Math.cos(t) * r0, c + Math.sin(t) * r0);
-    ctx.lineTo(c + Math.cos(t) * r1, c + Math.sin(t) * r1);
-    ctx.stroke();
-  }
-  // faint 0.5 m grid inside 5 m, fading
-  ctx.save();
-  ctx.beginPath(); ctx.arc(c, c, 5.5 * m2px, 0, Math.PI * 2); ctx.clip();
-  const gstep = 0.5 * m2px;
-  for (let x = -11; x <= 11; x++) {
-    const o = Math.max(0, 0.035 - Math.abs(x) * 0.003);
-    ctx.strokeStyle = `rgba(255,255,255,${o})`;
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(c + x * gstep, c - 5.5 * m2px); ctx.lineTo(c + x * gstep, c + 5.5 * m2px); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(c - 5.5 * m2px, c + x * gstep); ctx.lineTo(c + 5.5 * m2px, c + x * gstep); ctx.stroke();
-  }
-  ctx.restore();
-  const tex = new THREE.CanvasTexture(cv);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  return tex;
-}
-
-let _blobMat = null;
-function getBlobMaterial() {
-  if (_blobMat) return _blobMat;
-  const S = 128;
-  const cv = document.createElement('canvas');
-  cv.width = cv.height = S;
-  const ctx = cv.getContext('2d');
-  const g = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
-  g.addColorStop(0, 'rgba(0,0,0,0.9)');
-  g.addColorStop(0.35, 'rgba(0,0,0,0.55)');
-  g.addColorStop(0.7, 'rgba(0,0,0,0.15)');
-  g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, S, S);
-  const tex = new THREE.CanvasTexture(cv);
-  _blobMat = new THREE.MeshBasicMaterial({ map: tex, color: 0x000000, transparent: true, depthWrite: false, opacity: 1 });
-  return _blobMat;
-}
-
-// Reflector shader: radially faded, lightly blurred, alpha-blended over the floor.
-const FadedReflectorShader = {
-  name: 'FadedReflectorShader',
-  uniforms: {
-    color: { value: null },
-    tDiffuse: { value: null },
-    textureMatrix: { value: null },
-    strength: { value: 0.07 },
-    fadeRadius: { value: 3.2 },
-  },
-  vertexShader: /* glsl */`
-    uniform mat4 textureMatrix;
-    varying vec4 vUv;
-    varying vec2 vLocal;
-    varying vec3 vWorld;
-    #include <common>
-    #include <logdepthbuf_pars_vertex>
-    void main() {
-      vUv = textureMatrix * vec4(position, 1.0);
-      vLocal = position.xy;
-      vWorld = (modelMatrix * vec4(position, 1.0)).xyz;
-      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      #include <logdepthbuf_vertex>
-    }`,
-  fragmentShader: /* glsl */`
-    uniform sampler2D tDiffuse;
-    uniform float strength;
-    uniform float fadeRadius;
-    varying vec4 vUv;
-    varying vec2 vLocal;
-    varying vec3 vWorld;
-    #include <logdepthbuf_pars_fragment>
-    void main() {
-      #include <logdepthbuf_fragment>
-      vec2 uv = vUv.xy / vUv.w;
-      vec2 px = vec2(0.003);
-      vec4 c = texture2D(tDiffuse, uv) * 0.36;
-      c += texture2D(tDiffuse, uv + vec2( px.x, 0.0)) * 0.16;
-      c += texture2D(tDiffuse, uv + vec2(-px.x, 0.0)) * 0.16;
-      c += texture2D(tDiffuse, uv + vec2(0.0,  px.y)) * 0.16;
-      c += texture2D(tDiffuse, uv + vec2(0.0, -px.y)) * 0.16;
-      float d = length(vLocal);
-      float fade = 1.0 - smoothstep(fadeRadius * 0.25, fadeRadius, d);
-      // Fresnel: a glossy epoxy floor reflects much more at grazing angles than looking down
-      float cosV = abs(normalize(cameraPosition - vWorld).y);
-      float fres = 0.3 + 0.7 * pow(1.0 - cosV, 4.0);
-      gl_FragColor = vec4(c.rgb, strength * fade * fres);
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
-    }`,
-};

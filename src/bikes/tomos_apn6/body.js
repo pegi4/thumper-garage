@@ -9,10 +9,6 @@ function glyph(g,char,mat,depth,bevel) {
     case 'O': shape(at(6.1,28,0,0),[{x:0,y:0,r:2.9,n:20}]);break;
     case 'M': shape([[-6.4,-6],[-4.7,6],[-2,6],[0,.6],[2,6],[4.7,6],[6.4,-6],[3.2,-6],[2.3,.6],[.8,-4.4],[-.8,-4.4],[-2.3,.6],[-3.2,-6]]);break;
     case 'S': shape([[-4.4,-6],[1.6,-6],[4,-5],[5,-2.6],[4.2,-.4],[2,.9],[-1.4,1.7],[-1.9,2.4],[-1.3,3.1],[4.2,3.1],[4.2,6],[-1.5,6],[-4,5],[-5,2.6],[-4.3,.5],[-2,-.9],[1.4,-1.7],[1.9,-2.4],[1.3,-3.1],[-4.4,-3.1]]);break;
-    case 'A': shape([[-5.7,-6],[-1.8,6],[1.8,6],[5.7,-6],[2.5,-6],[1.9,-4],[-1.9,-4],[-2.5,-6]],[[[-1,-1.5],[1,-1.5],[0,2]]]);break;
-    case 'P': shape([[-4.6,-6],[-4.6,6],[2,6],[4.6,4],[4.6,0],[2,-2],[-1.6,-2],[-1.6,-6]],[[[-1.6,.6],[1.5,.6],[1.5,3.3],[-1.6,3.3]]]);break;
-    case 'N': shape([[-5,-6],[-5,6],[-2.2,6],[2.1,-.9],[2.1,6],[5,6],[5,-6],[2.2,-6],[-2.1,.9],[-2.1,-6]]);break;
-    case '6': shape(at(4.7,22,0,-1.4),[{x:0,y:-1.4,r:1.9,n:16}]);plate(g,mat,[[-4.6,-.2],[-1,6],[2.5,6],[-.6,1]],0,depth,bevel,0);break;
   }
 }
 
@@ -105,19 +101,43 @@ function fuel({part,tank}) {
 
 function saddle({part,seat,red}) {
   const cushion=part('seat','Hinged saddle','bodywork',[-85,330,0],'Moulded saddle with a raised tail. It tips forward on two hinges above a tool tray.',undefined,'Skinned polyurethane foam','217.492');
-  // Station, lower edge, crown and width, from both leaflet cameras. The nose
-  // is rounded in plan, so its silhouette sits further back than its centre.
-  const stations=[[-50,733,750,60],[-49,728,766,118],[-44,722,784,152],[-33,715,802,176],[-12,707,817,192],[18,697,825,200],[52,686,819,204],
-    [90,677,807,206],[130,671,796,206],[175,668,787,204],[215,667,783,201],[255,670,782,198],[290,677,786,195],[318,685,789,190],
-    [340,692,789,182],[356,698,787,168],[367,702,784,140],[373,705,781,100],[376,707,777,56]];
-  rings(cushion,seat,stations.map(([x,b,t,w])=>{
+  // Station, lower edge, crown and width before the ends are rounded off.
+  // All are estimates from both leaflet cameras.
+  const table=[[-50,718,808,186],[-12,707,817,192],[18,697,825,200],[52,686,819,204],[90,677,807,206],[130,671,796,206],[175,668,787,204],
+    [215,667,783,201],[255,670,782,198],[290,677,786,195],[318,685,789,190],[376,704,789,178]];
+  const [back,nose]=[table[0][0],table.at(-1)[0]];
+  const at=(x,k)=>{
+    // Cubic through the table keeps the crown free of kinks.
+    const i=Math.max(1,table.findIndex(r=>r[0]>=x)), n=table.length-1, y=j=>table[j][k], X=j=>table[j][0];
+    const slope=j=>j===0?(y(1)-y(0))/(X(1)-X(0)):j===n?(y(n)-y(n-1))/(X(n)-X(n-1)):(y(j+1)-y(j-1))/(X(j+1)-X(j-1));
+    const d=X(i)-X(i-1),t=(x-X(i-1))/d;
+    return y(i-1)*(2*t**3-3*t*t+1)+slope(i-1)*d*(t**3-2*t*t+t)+y(i)*(3*t*t-2*t**3)+slope(i)*d*(t**3-t*t);
+  };
+  // Elliptical corners in plan and elevation: how much of a radius is still missing.
+  const drop=(d,run)=>d>=run?0:1-Math.sqrt(1-(1-d/run)**2);
+  const xs=[0,.4,1.2,2.8,5.2,8.6,13,18.5,25,32].map(d=>back+d);
+  for(let x=-8;x<336;x+=15) xs.push(x);
+  xs.push(...[32,25,18.5,13,8.6,5.2,2.8,1.2,.4,0].map(d=>nose-d));
+  const skin=xs.map(x=>{
+    const a=x-back,z=nose-x;
+    const b=at(x,1)+14*drop(a,12)+8*drop(z,10), t=at(x,2)-50*drop(a,40)-20*drop(z,18);
     // Both end faces lean towards the rider.
-    const h=t-b,half=w/2,lean=24*T.MathUtils.smoothstep(x,300,370)-26*(1-T.MathUtils.smoothstep(x,-50,30));
-    // Upper edge is a soft crease. The flanks lean out and tuck in at the pan.
-    const soft=Math.min(12,h*.12);
-    return halfSection([[0,0],[.93*half,0,soft],[half,.16*h,soft],[.985*half,.46*h,soft],[.8*half,.925*h,0],[.4*half,h,20],[0,h+1]])
+    const h=t-b,half=at(x,3)/2-56*drop(a,24)-58*drop(z,32);
+    const lean=24*T.MathUtils.smoothstep(x,300,370)-26*(1-T.MathUtils.smoothstep(x,-50,30));
+    // The flanks lean out and tuck in at the pan. The moulded upper edge turns
+    // in two short steps. Its split normal keeps the vinyl shader from drawing
+    // a stitched welt, which the one-piece skin does not have.
+    const soft=Math.min(12,h*.12), k=Math.min(1,h/95,half/70), edge=[.8*half-1.5*k,.925*h-1.5*k];
+    return halfSection([[0,0],[.93*half,0,soft],[half,.16*h,soft],[.985*half,.46*h,soft],[edge[0]+3.2*k,edge[1]-5.6*k,1.5*k],[...edge,0],[edge[0]-5*k,edge[1]+3.6*k,1.5*k],[.4*half,h,20],[0,h+1]],5)
       .map(([z,y])=>[x-lean*y/95,b+y,z]);
-  }));
+  });
+  // Close both ends with shared normals, so no flat patch shows.
+  // Each cap ring moves out a hair, since the loft reads its direction from them.
+  const shrink=(ring,k,out)=>{
+    const c=[0,1,2].map(i=>ring.reduce((n,p)=>n+p[i],0)/ring.length);
+    return ring.map(p=>p.map((n,i)=>c[i]+(n-c[i])*k+(i?0:out)));
+  };
+  rings(cushion,seat,[shrink(skin[0],.04,-.2),shrink(skin[0],.5,-.1),...skin,shrink(skin.at(-1),.5,.1),shrink(skin.at(-1),.04,.2)]);
   const tray=part('seat_pan','Seat hinges & tool tray','frame',[-45,206,0],'Open pressed tray under the saddle with the hinge at its front edge.');
   for(const s of sides) {
     plate(tray,red,[[40,664],[258,658],[258,673],[215,671],[150,674],[96,681],[52,691],[40,689]],s*49.5,2.4,.5,3);
@@ -161,15 +181,30 @@ function frame({part,red,black}) {
   // Type plate and warning sticker beside the right damper.
   plate(g,black,[[146,626],[172,623],[173,634],[147,637]],48.6,.6,0,0);
   disc(g,black,186,634,48.6,8.5,.6,20);
-  // Self-adhesive APN 6 plates sit on the end of the spine.
+  // Self-adhesive APN 6 plates sit on the end of the spine. The leaflet shows
+  // a plain strip with slim capitals over two thirds of its height. On the right it sits a little further back:
+  // A, P and N stand clear between the shroud and the fuel tap, and the tap hides the 6, as in both leaflet photographs.
+  const [ux,uy]=[.886,.464], label=(u,n)=>[521+u*ux-n*uy,532.5+u*uy+n*ux];
   for(const s of sides) {
-    plate(g,black,[[551,556],[556,538],[472,494],[459,513]],s*40.3,1.2,.3,1.5);
+    const o=s>0?-8:0;
+    plate(g,black,[label(o-46,-11),label(o+46,-11),label(o+46,11),label(o-46,11)],s*40.2,1,.3,1.5);
     [...'APN 6'].forEach((char,i)=>{
-      const k=[-29,-14.6,.4,0,24][i]*s,letter=group(g,[508+k*.886,526+k*.464,s*41.2]);
-      letter.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(v(s*.886,s*.464),v(-.464,.886),v(0,0,s)));
-      letter.scale.set(1.24,1.22,1);
-      glyph(letter,char,M.sparkPlugCeramic,1,.1);
+      const [x,y]=label(o+(s>0?[-34.5,-20.5,-6.2,0,21.5]:[34,16,-3.5,0,-27])[i],0),letter=group(g,[x,y,s*40.8]);
+      letter.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(v(s*ux,s*uy),v(-uy,ux),v(0,0,s)));
+      letter.scale.set(1.32,1.25,1);
+      slim(letter,char,M.sparkPlugCeramic,.7);
     });
+  }
+}
+
+// Slim sticker capitals on the same 12-unit em.
+function slim(g,char,mat,depth) {
+  const flat=(xy,holes=[])=>plate(g,mat,xy,0,depth,0,0,holes);
+  switch(char) {
+    case 'A': flat([[-5.4,-6],[-1.3,6],[1.3,6],[5.4,-6],[3,-6],[2.1,-3.2],[-2.1,-3.2],[-3,-6]],[[[-1.4,-1.1],[1.4,-1.1],[0,3.2]]]);break;
+    case 'P': flat([[-4,-6],[-4,6],[1.2,6],[3.2,5.2],[4.2,3.6],[4.2,1.4],[3.2,-.2],[1.2,-1],[-1.8,-1],[-1.8,-6]],[[[-1.8,1],[.9,1],[1.8,1.7],[1.8,3.3],[.9,4],[-1.8,4]]]);break;
+    case 'N': flat([[-4.7,-6],[-4.7,6],[-2.3,6],[2.5,-2.4],[2.5,6],[4.7,6],[4.7,-6],[2.3,-6],[-2.5,2.4],[-2.5,-6]]);break;
+    case '6': flat(P.circlePoints(4,24,0,-2),[{x:0,y:-2,r:1.9,n:18}]);flat([[-3.9,-1.2],[-3.1,.8],[.6,6],[3.3,6],[-.6,.6],[-1.4,-.8]]);break;
   }
 }
 
@@ -192,7 +227,7 @@ function shroud({part,black}) {
 function guards({part,black,steering}) {
   const rack=part('rear_rack','Luggage carrier','bodywork',[-300,220,0],'One bent tube, flattened at the damper bolts and tied to the rear box by a single cross bar.',undefined,'Plated steel tube','217.655');
   put(rack,P.bentTube([[190,633,-103],[142,645,-93],[50,660,-80],[-60,682,-77],[-336,741,-75],[-336,741,75],[-60,682,77],[50,660,80],[142,645,93],[190,633,103]],7,
-    {material:M.aluminum,bendRadius:26,radial:14}));
+    {material:M.aluminum,bendRadius:[60,260,420,26,26,420,260,60],radial:14}));
   rod(rack,M.aluminum,[-184,708,-76],[-184,708,76],5.5,12);
   box(rack,M.aluminum,[-184,695,0],[24,3,56],1,-7);
   for(const s of sides) {

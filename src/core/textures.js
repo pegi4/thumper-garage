@@ -138,7 +138,8 @@ export function detailTexture(size = 512) {
 /**
  * Soft-box luminance texture for environment light panels: bright flat centre with a
  * diffusion-fabric falloff towards the edges (what you see reflected in chrome & paint).
- * kind: 'box' (rectangular falloff) | 'strip' / 'strip_v' (long thin along U / V) | 'round'.
+ * kind: 'box' (rectangular falloff) | 'strip' / 'strip_v' (long thin along U / V) | 'round' |
+ * 'grad' (box that fades towards its lower edge: smooth gradients on flat vertical panels).
  */
 export function softboxTexture(kind = 'box') {
   return memo(`softbox:${kind}`, () => {
@@ -158,6 +159,7 @@ export function softboxTexture(kind = 'box') {
         // flat-ish centre, soft edge, thin bright inner rim like a real diffusion panel
         let l = 1 - smooth(0.62, 1.0, e);
         l *= 0.86 + 0.14 * (1 - e * e);
+        if (kind === 'grad') l *= 0.10 + 0.90 * smooth(1.0, -0.7, v); // canvas v runs top → bottom
         if (kind === 'box') l += 0.06 * Math.exp(-Math.pow((e - 0.9) * 22, 2));
         const c = Math.max(0, Math.min(255, Math.round(l * 255)));
         const k = (y * W + x) * 4;

@@ -5,10 +5,14 @@
 //     intake:<option id>, acc:{ handguards, skid, rack, tank, cowl: <choice id> } }
 // Compact form (URL-safe, version-prefixed, indices into the per-bike option lists in base 36):
 //   "1.<bike>.<paint>.<rims>.<tyres>.<exhaust>.<intake>.<acc…>[.<discs>]"     e.g. "1.3.0.2.1.b.0.01000.c"
-//   <acc…> = one base-36 digit per accessory group in ACCESSORY_GROUPS order (groups the bike lacks are '0').
+//   <acc…> = one base-36 digit per accessory group in ACCESSORY_GROUPS order (groups the bike lacks are '0'). Groups
+//   added later sit behind the first five and are only written up to the last one in use, so an older build keeps its code.
+//   Custom paint follows as segments that start with a capital letter (src/config/custom.js); <discs> is left empty when
+//   a custom segment follows and the exhaust has no disc stack.
 // Decoding is total: unknown / out-of-range fields fall back to the stock choice.
 import { buildOptions, stockConfig, CONFIG_BIKES } from './options.js';
 import { ACCESSORY_GROUPS } from './data/bikes.js';
+import { normalizeCustom, encodeCustom, decodeCustom, isCustomSegment } from './custom.js';
 
 export const CFG_VERSION = '1';
 const b36 = (n) => Math.max(0, n | 0).toString(36);
@@ -38,6 +42,32 @@ export function normalizeConfig(cfg, specs = null) {
     out.discs = Math.max(ec.discsMin || 1, Math.min(ec.discsMax || 30, Math.round(d)));
   }
   for (const g of o.accessories) out.acc[g.id] = g.choices.some((c) => c.id === cfg?.acc?.[g.id]) ? cfg.acc[g.id] : st.acc[g.id];
+  // a top case brings the rack it stands on, and takes the place of a seat cowl
+  for (const g of o.accessories) {
+    const { needs, clears } = g.choices.find((c) => c.id === out.acc[g.id]) || {};
+    for (const [other, no] of Object.entries(clears || {})) if (no.includes(out.acc[other])) out.acc[other] = st.acc[other];
+    for (const [other, ok] of Object.entries(needs || {})) if (!ok.includes(out.acc[other])) out.acc[other] = ok[0];
+  }
+  // a cone filter takes the place of the filter box, so the intake is open
+  const open = o.accessories.map((g) => g.choices.find((c) => c.id === out.acc[g.id])?.intake).find(Boolean);
+  if (open && out.intake === st.intake) out.intake = o.intake.find((x) => x.id.endsWith(open))?.id || out.intake;
+  const custom = normalizeCustom(cfg?.custom);
+  if (custom) out.custom = custom; // absent on a factory finish
+  return out;
+}
+
+/**
+ * The part the user just chose wins: fitted parts that cannot live with it go back to stock (a top case without its
+ * rack, a roll bag under a new seat cowl, a cone filter with the stock filter box).
+ * @returns {object} acc patch
+ */
+export function yieldTo(cfg, group, id) {
+  const o = buildOptions(cfg.bike), st = stockConfig(cfg.bike), out = {};
+  for (const g of o.accessories) {
+    if (g.id === group) continue;
+    const c = g.choices.find((x) => x.id === cfg.acc?.[g.id]); if (!c || c.stock) continue;
+    if (c.needs?.[group] && !c.needs[group].includes(id) || c.clears?.[group]?.includes(id) || group === 'intake' && c.intake && id === st.intake) out[g.id] = st.acc[g.id];
+  }
   return out;
 }
 
@@ -51,10 +81,12 @@ export function encodeConfig(cfg) {
   const c = normalizeConfig(cfg);
   const o = buildOptions(c.bike);
   const idx = (list, id) => Math.max(0, list.findIndex((x) => x.id === id));
-  const acc = ACCESSORY_GROUPS.map((g) => { const grp = o.accessories.find((a) => a.id === g.id); return grp ? b36(idx(grp.choices, c.acc[g.id])) : '0'; }).join('');
+  const acc = ACCESSORY_GROUPS.map((g) => { const grp = o.accessories.find((a) => a.id === g.id); return grp ? b36(idx(grp.choices, c.acc[g.id])) : '0'; }).join('').replace(/^(.{5})(.*?)0*$/, '$1$2');
   const parts = [CFG_VERSION, b36(CONFIG_BIKES.indexOf(c.bike)), b36(c.paint), b36(idx(o.rims, c.rims)), b36(idx(o.tyres, c.tyres)),
     b36(idx(o.exhaust, c.exhaust)), b36(idx(o.intake, c.intake)), acc];
-  if (c.discs != null) parts.push(b36(c.discs));
+  const custom = encodeCustom(c.custom);
+  if (c.discs != null || custom.length) parts.push(c.discs != null ? b36(c.discs) : '');
+  parts.push(...custom);
   return parts.join('.');
 }
 
@@ -71,7 +103,7 @@ export function decodeConfig(str) {
   ACCESSORY_GROUPS.forEach((g, i) => { const grp = o.accessories.find((a) => a.id === g.id); if (grp) acc[g.id] = grp.choices[p36(f[7][i] || '0')]?.id; });
   return normalizeConfig({
     bike, paint: p36(f[2]), rims: at(o.rims, f[3]), tyres: at(o.tyres, f[4]), exhaust: at(o.exhaust, f[5]), intake: at(o.intake, f[6]),
-    acc, discs: f[8] != null ? p36(f[8]) : null,
+    acc, discs: f[8] && !isCustomSegment(f[8]) ? p36(f[8]) : null, custom: decodeCustom(f.slice(8).filter(isCustomSegment)),
   });
 }
 

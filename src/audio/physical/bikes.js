@@ -61,7 +61,7 @@ export const BIKE_ENGINES = {
     starter: 'kick', decomp: 'auto', exPorts: 2,
     // positions (bike space): exhaust outlet from tools/asset-pipeline/params/xr650r/exhaust.json (EST ±0.03 m)
     pos: { outlet: [-0.198, 0.89, 0.15], outletB: null, intake: [0.42, 0.86, -0.06], engine: [0.80, 0.52, 0.0] },
-    cal: { eta: 0.95, burnDeg: 50, abyp: 6.25e-6, rc: { oxEa: 15000, popConc: 0.07, jetSt: 0.08, jetMem: 24 } },
+    cal: { eta: 0.95, burnDeg: 50, abyp: 6.25e-6, rc: { oxEa: 15000, popConc: 0.07, jetMem: 24, jetSt: 0.08, headE: 1.4, rollK: 0.018, rollI: 4 } },
     tags: {
       rc: 'CAL calibrate-singles (CALIBRATION.md §24): oxEa Arrhenius header post-oxidation + popConc 0.07 (no afterfire at steady load: 22.5 → 0 pops/s summed over 17 exhausts; std decel keeps its overrun pops, 3/5/7 → 8/7/7 over 3 seeds); jetSt 0.08 / jetMem 24 ms: jet band and plume time on the model outlet velocity (acoustic peak ≈ 2–4 × the convective velocity) → 4–8 kHz below 2–4 kHz at cruise / WOT like the recordings, cruise Rdw 1.57 → 0.84',
       bore: 'oem-manual', stroke: 'oem-manual', cr: 'oem-manual', rod: 'estimated ±5 mm',
@@ -80,7 +80,7 @@ export const BIKE_ENGINES = {
     cooling: 'air', J: 0.028, mRec: 0.65, primaryTeeth: [34, 69],
     starter: 'electric', decomp: 'auto', exPorts: 2,
     pos: { outlet: [-0.265, 0.835, 0.15], outletB: null, intake: [0.40, 0.84, -0.06], engine: [0.78, 0.50, 0.0] },
-    cal: { eta: 0.91, burnDeg: 52, abyp: 5.75e-6, rc: { oxEa: 15000, popConc: 0.07, jetSt: 0.08, jetMem: 24 } },
+    cal: { eta: 0.91, burnDeg: 52, abyp: 5.75e-6, rc: { oxEa: 15000, popConc: 0.07, jetMem: 24, jetSt: 0.08, headE: 1.1, rollK: 0.005, rollI: 4.4 } },
     tags: {
       rc: 'CAL calibrate-singles (CALIBRATION.md §24): same rc as the other four singles (Arrhenius post-oxidation, jet band / plume time on the model outlet velocity)',
       rod: 'aftermarket-spec (ProX 03.1660 rod kit c-c 132.00 mm, same crank 13000-MN9-000 as NX650); specs.js carries 140 EST',
@@ -98,7 +98,7 @@ export const BIKE_ENGINES = {
     starter: 'electric', decomp: 'auto', exPorts: 2,
     // twin silencers (2-into-2): right and left outlets
     pos: { outlet: [-0.09, 0.744, 0.16], outletB: [-0.09, 0.744, -0.16], intake: [0.40, 0.84, -0.06], engine: [0.78, 0.50, 0.0] },
-    cal: { eta: 0.9, burnDeg: 52, abyp: 5.9e-6, rc: { oxEa: 15000, popConc: 0.07, jetSt: 0.08, jetMem: 24 } },
+    cal: { eta: 0.9, burnDeg: 52, abyp: 5.9e-6, rc: { oxEa: 15000, popConc: 0.07, jetMem: 24, jetSt: 0.08, rollK: 0.015, rollI: 1.5, rollBr: 0.3 } },
     tags: { rc: 'CAL calibrate-singles (CALIBRATION.md §24): as the other four singles', valves: 'estimated = XR650L family (Ferrea lists 36 mm IN as NX650 stock)', timing: 'oem-manual' },
   },
   xt600: {
@@ -111,7 +111,7 @@ export const BIKE_ENGINES = {
     cooling: 'air', J: 0.025, mRec: 0.62, primaryTeeth: [31, 74],
     starter: 'kick', decomp: 'manual', exPorts: 2,
     pos: { outlet: [-0.22, 0.82, 0.12], outletB: null, intake: [0.40, 0.84, -0.06], engine: [0.78, 0.50, 0.0] },
-    cal: { eta: 0.95, burnDeg: 50, abyp: 5.38e-6, rc: { oxEa: 15000, popConc: 0.07, jetSt: 0.08, jetMem: 24 } },
+    cal: { eta: 0.95, burnDeg: 50, abyp: 5.38e-6, rc: { oxEa: 15000, popConc: 0.07, jetMem: 24, jetSt: 0.08, rollK: 0.017, rollI: 1.8, rollBr: 0.1, headE: 1.8 } },
     tags: { rc: 'CAL calibrate-singles (CALIBRATION.md §24): as the other four singles (no afterfire at steady load: 32.5 → 0 pops/s summed over 12 exhausts; cruise 4–8 kHz now below 2–4 kHz)', timing: 'estimated ±10° (2KF cam timing not found)', rod: 'estimated ±5 mm' },
   },
   dr650se: {
@@ -124,7 +124,7 @@ export const BIKE_ENGINES = {
     cooling: 'air-oil', J: 0.026, mRec: 0.65, primaryTeeth: [28, 61],
     starter: 'electric', decomp: 'auto', exPorts: 1,
     pos: { outlet: [-0.295, 0.845, 0.15], outletB: null, intake: [0.42, 0.84, -0.06], engine: [0.80, 0.50, 0.0] },
-    cal: { eta: 0.95, burnDeg: 52, abyp: 5.64e-6, rc: { idleRpm: 1300, oxEa: 15000, popConc: 0.07, jetSt: 0.08, jetMem: 24 } },
+    cal: { eta: 0.95, burnDeg: 52, abyp: 5.64e-6, rc: { idleRpm: 1300, oxEa: 15000, popConc: 0.07, jetMem: 24, jetSt: 0.08, headE: 1.4, rollK: 0.005, rollI: 7.2 } },
     tags: { rc: 'CAL calibrate-singles (CALIBRATION.md §24): oxEa — 13 of 18 exhausts afterfired 1–3 /s at STEADY cruise (62 pops/s summed over the 18 at 3000–5500 rpm part throttle + WOT) → 1 (straight pipe at 3000 rpm light load), overrun keeps 2.8 pops / run; jetSt / jetMem as the other singles', idleRc: 'oem-manual idle 1300 ±100 rpm (recordings 1303 / 1307); abyp CAL so the bypass alone settles at ≈ 1300 (realism-core-4t, CALIBRATION.md §22)', timing: 'estimated ±10° (DR650 cam timing not found)', advance: 'oem-manual low point; full advance EST 30°@4000 ±5°' },
   },
 };
@@ -143,13 +143,15 @@ export const LAB_ENGINES = {
     timing: { ivo: 17, ivc: 44, evo: 44, evc: 11 },
     advance: [[1250, 10], [4500, 34]],
     idle: 1250, redline: 9000, limiter: 9000,
-    fuel: 'efi', throttle: { type: 'rbw', bores: [48, 48] }, carb: { type: 'efi', boreMm: 48, pump: false },
+    // Progressive grip (EST): at 1250 rpm a direct 5% plate command made 36 Nm
+    // against EngineSim's 4 Nm, distorting the 270° firing intervals in gear.
+    fuel: 'efi', throttle: { type: 'rbw', bores: [48, 48], progressive: true }, carb: { type: 'efi', boreMm: 48, pump: false },
     cooling: 'liquid', J: 0.025, mRec: 0.45, primaryTeeth: [28, 51], primaryRatio: 1.821, balanceShafts: 2,
     starter: 'electric', decomp: 'none', exPorts: 1, exPortsPerCyl: 1,
     pos: { outlet: [0.04, 0.41, 0.17], outletB: null, intake: [1.02, 0.86, 0.0], engine: [0.95, 0.45, 0.0] },
     cal: { eta: 0.95, burnDeg: 45, abyp: 5.3e-6, fmep0: 0.75, xrOff: 0.3, isc: { kp: 0.2, ki: 0.5, kd: 0.3, kign: 5 }, noiseBoreRef: 100,
       // rc CAL (realism-core-4t, CALIBRATION.md §22.4): idle crest 9.0 → 9.5 and both idles' eJit / jitDet / wobble / z50 inside the real-vs-real spread
-      rc: { kerSig: 0.09, kerDil: 0.8,
+      rc: { kerSig: 0.09, kerDil: 0.5, kerLoad: 0.5, heatSig: 0.04, rollK: 0.045, rollI: 1.1, rollBr: 1, hissA0: 40, headE: 2, roughK: 0.3, // research/sounds/FOUR-STROKE-LIFE.md: the median of the six recorded ride points agrees within 4 dB in all four bands above 500 Hz
         // calibrate-friends (CALIBRATION.md §24): popConc 0.05 → 0.1 — at steady cruise the fuelled twin's header residue
         // reached the house afterfire threshold on every exhaust (10–23 pops / 5 s; matched ride points crest 12.7 vs real 8.3);
         // the real steady ride segments have none
@@ -179,7 +181,7 @@ export const LAB_ENGINES = {
       // calibrate-friends (CALIBRATION.md §24): popConc 0.05 → 0.2 — at steady cruise / WOT the fuelled four left enough
       // unburnt residue per header to fire the house afterfire 38–150 times / 5 s (crest spikes, "crackle at cruise"); real
       // steady segments have none. Overrun (fuel-cut) pops keep firing.
-      rc: { popConc: 0.2 } },
+      rc: { popConc: 0.2, rollK: 0.09, rollI: 1.2, rollBr: 0.4, headE: 2.5, valveOil: 0, kerSig: 0.06, heatSig: 0.02 } },
     trims: { ve: 0.03, afr: 0.3, ign: 0.7, burn: 0.03 },
     specs: { torqueNm: 63.1, torqueRpm: 10000, powerKw: 72, powerRpm: 12000, ratios: [2.846, 1.947, 1.556, 1.333, 1.190, 1.083], finalDrive: { front: 16, rear: 46 } },
     tags: {
@@ -208,7 +210,7 @@ export const LAB_ENGINES = {
     pos: { outlet: [-0.172, 0.818, 0.15], outletB: null, intake: [0.85, 0.86, 0.0], engine: [0.72, 0.42, 0.0] },
     cal: { eta: 0.95, burnDeg: 45, abyp: 2.02e-6, fmep0: 1.25, ccv: 0.6, noiseBoreRef: 100,
       // rc CAL (realism-core-4t, CALIBRATION.md §22.4): idle eJit 4.9 → 7.3 and jitDet 1.09 → 1.88 (real 19.4 / 3.44); wobble 29 0.96 → 1.67 is the cost (real 0.99 / 1.70)
-      rc: { kerSig: 0.09, kerDil: 0.6,
+      rc: { kerSig: 0.09, kerDil: 0.6, kerLoad: 0.8, heatSig: 0.07, wanRpm: 0.011, headE: 2.5, rollK: 0.028, rollI: 2.8, rollBr: 0.8,
         // calibrate-friends (CALIBRATION.md §24): popConc 0.05 → 0.15 — steady part-throttle cruise on the LeoVince / sweep on
         // the stock can fired the house afterfire 23–25 times / 5 s (a closed-loop EFI single at steady load does not crackle)
         popConc: 0.15 } },
@@ -235,7 +237,7 @@ export const LAB_ENGINES = {
     cooling: 'liquid', J: 0.025, mRec: 0.60, primaryTeeth: [32, 75], primaryRatio: 75 / 32, balanceShafts: 1,
     starter: 'electric', decomp: 'auto', exPorts: 2,
     pos: { outlet: [-0.12, 0.875, -0.15], outletB: null, intake: [0.45, 0.86, 0.04], engine: [0.75, 0.50, 0.0] },
-    cal: { eta: 0.95, burnDeg: 50, abyp: 6.4e-6, fmep0: 0.95, ccv: 1, noiseBoreRef: 100 }, // calibrate-friends §24: ccv 0.65 → 1 (idle eJit 3.5–5.5 → 8.5–9.9 %, real 8–33 %); abyp 6.14e-6 → 6.4e-6 re-converged to the OEM 1600 idle (the wider CCV costs ≈ 45 rpm)
+    cal: { eta: 0.95, burnDeg: 50, abyp: 6.4e-6, fmep0: 0.95, ccv: 1, noiseBoreRef: 100, rc: { headE: 3, rollBr: 0.8 } }, // calibrate-friends §24: ccv 0.65 → 1 (idle eJit 3.5–5.5 → 8.5–9.9 %, real 8–33 %); abyp 6.14e-6 → 6.4e-6 re-converged to the OEM 1600 idle (the wider CCV costs ≈ 45 rpm)
     specs: { torqueNm: 53, torqueRpm: 6000, powerKw: 39, powerRpm: 7500, ratios: [2.615, 1.812, 1.35, 1.091, 0.916, 0.769], finalDrive: { front: 15, rear: 45 } },
     tags: {
       bore: 'oem-manual (WM 8000 A7918 A.4)', stroke: 'oem-manual', cr: 'oem-manual 11.0', idle: 'oem-manual 1600 (WM D.8)',
@@ -264,15 +266,16 @@ export const LAB_ENGINES = {
     knock: { on: 95 },
     idle: 1900, redline: 7500, limiter: 8500,
     fuel: 'carb', throttle: { type: 'slide', bores: [12] }, carb: { type: 'slide', boreMm: 12, pump: false },
-    cooling: 'air', J: 0.0022, mRec: 0.11, primaryTeeth: [11, 72], primaryRatio: 1, balanceShafts: 0,
+    cooling: 'air', J: 0.0022, mRec: 0.11, primaryTeeth: [24, 53], primaryRatio: 1, gearMesh: { in: 'crank', z: [17, 24], zd: [66, 53], out: 11 }, balanceShafts: 0,
     starter: 'kick', decomp: 'none', exPorts: 1, exPortsPerCyl: 1,
     drive: { type: 'auto2', shift: { kmh: 19 }, mass: 125, rollout: 1.62, cdA: 0.45, crr: 0.018, eta: 0.88, c1: { on: 1900, full: 4300, T: 3.4 }, c2: { onKmh: 16, fullKmh: 20, T: 4 }, judder: 0.3, rub: 1 },
     pos: { outlet: [-0.15, 0.32, 0.14], outletB: null, intake: [0.55, 0.45, -0.05], engine: [0.45, 0.32, 0.0] },
-    cal: { eta: 0.95, burnDeg: 45, abyp: 1.7e-6, fmep0: 0.3, fmepA: 0.02, fmepB: 0.0035, xrOff: 0.2, noiseBoreRef: 48, mechGain: 1, tPortK: 1, kickTorque: 8, accDrag6k: 0.09 },
+    cal: { eta: 0.95, burnDeg: 45, abyp: 1.7e-6, fmep0: 0.3, fmepA: 0.02, fmepB: 0.0035, xrOff: 0.2, noiseBoreRef: 48, mechGain: 1, tPortK: 1, kickTorque: 8, accDrag6k: 0.09, whineGain: 14 },
     specs: { torqueNm: 3.5, torqueRpm: 3500, powerKw: 1.45, powerRpm: 5200, ratios: [25.4117, 16.1189], finalDrive: { front: 26, rear: 22 } },
     tags: {
       bore: 'oem-manual 38 × 43 (WM-A35)', rod: 'community 90 mm (mofakult)', cr: 'oem-manual 9.1 (WM-A35)',
       ports: 'oem-manual EX 135° / TR 94° / IN window 180°, exhaust window 10.0, transfer height 7, intake width 26.0 (WM-A35 p.38 fig. 20); chordal widths EX 21 / TR 2 × 14 estimated (CAL inside the TF-EXP p.27 range: EX 24 gave a power peak far above 5200); corner 0.95, Cd 0.72/0.72/0.7 estimated; transfer duct 90 mm (cylinder 67.0 oem + crankcase passage EST)',
+      gears: 'oem-manual (WM-A35 p.5): 1st 17/66, 2nd 24/53, countershaft 11/72; the whine is the engaged crank pinion: order 24 stands 11–15 dB over the comb in a real top-speed ride (model +0 before, up to +9 now), was order 11 (the countershaft pinion) at crank speed',
       crankcase: 'CAL ccr 1.45 (EST range 1.3–1.5: 1.30 gave −25 % torque at 3500)', reed: 'estimated (petal material and thickness not published): fn 600 Hz, ζ 0.1, stop 7 mm, 2 petals 26 × 20 mm (window width 26.0 oem)',
       scav: 'estimated ns 2.0, σ 0.15 (Blair SE–SR range for loop-scavenged small engines)', ign: 'oem-manual 1.5 ±0.2 mm BTDC flywheel magneto (≈ 19.4°)',
       misfire: 'CAL logistic dilution limit x_r50 0.80, width 0.11 (realism-fix-1; was the linear ramp x_r0 0.40 / k_r 3.0, which 4-stroked 36 % of the revolutions at 6950 rpm and 60 % at 3570 in neutral against the Simson fs-488695 half-order −18.9 / −11.5 dB): misfires ≈ 24 % at idle, 12 % at 3570, 3 % at 6950 (neutral, stand), < 1 % at cruise and WOT', knock: 'estimated ON 95 (premix 1:50, EU95)', idle: 'estimated 1900 ±200 (clutch engages ≈ 1800–2200)',
@@ -297,19 +300,20 @@ export const LAB_ENGINES = {
     knock: { on: 90 },
     idle: 1700, redline: 6500, limiter: 7500,
     fuel: 'carb', throttle: { type: 'slide', bores: [12] }, carb: { type: 'slide', boreMm: 12, pump: false },
-    cooling: 'air', fan: { blades: 10, gain: 0.1, drag6k: 0.09 }, J: 0.0028, mRec: 0.11, primaryTeeth: [20, 60], primaryRatio: 1, balanceShafts: 0,
+    cooling: 'air', fan: { blades: 10, gain: 0.1, drag6k: 0.09 }, J: 0.0028, mRec: 0.11, primaryTeeth: [15, 61], primaryRatio: 1, gearMesh: { in: 'clutch', crank: 15, clutch: 61, z: [9, 15, 22, 25] }, balanceShafts: 0,
     starter: 'kick', decomp: 'none', exPorts: 1, exPortsPerCyl: 1,
     drive: { type: 'manual', mass: 130, rollout: 1.79, cdA: 0.45, crr: 0.018, eta: 0.9 },
     pos: { outlet: [-0.10, 0.30, 0.14], outletB: null, intake: [0.50, 0.45, -0.05], engine: [0.45, 0.32, 0.0] },
-    cal: { eta: 0.95, burnDeg: 45, abyp: 1.9e-6, fmep0: 0.3, fmepA: 0.02, fmepB: 0.0035, xrOff: 0.2, noiseBoreRef: 48, mechGain: 1, tPortK: 1, kickTorque: 8, accDrag6k: 0.06 },
+    cal: { eta: 0.95, burnDeg: 45, abyp: 2.05e-6, fmep0: 0.3, fmepA: 0.02, fmepB: 0.0035, xrOff: 0.2, noiseBoreRef: 48, mechGain: 1, tPortK: 1, kickTorque: 8, accDrag6k: 0.06, whineGain: 11, kPD: 0.12, brgGain: 0.7 },
     specs: { torqueNm: 4.02, torqueRpm: 3500, powerKw: 1.85, powerRpm: 5000, ratios: [17.647, 9.176, 6.529, 5.047], finalDrive: { front: 12, rear: 34 } },
     tags: {
       bore: 'oem-manual 38 × 43', cr: 'oem-manual 6.5 (TN-APN6)', rod: 'community 90 mm (A35 family)',
       ports: 'estimated: A35 anchor 135° / 94°, piston-port intake 130° (no APN port timing published)', scav: 'estimated', ign: 'oem-manual 1.5 mm BTDC magneto (TN-APN6); points bounce from 7000 rpm over 2000 rpm (late, scattered spark, no skips below the end of the span) [EST, realism-fix-1: free-rev ceiling 8.66–8.88k, 0 skips; T9 7500–9000]',
+      gears: 'oem parts catalogue (PC-ALP 2010 / obnovi Alpino): clutch gear Z61 (213774), 3rd 22/35, 4th 25/31; crank pinion 15 derived: 61/15 × 31/25 = 5.04 = the documented overall 4th 5.047, and order 15 stands 10–13 dB over the comb on the APN 6 dyno and ride-by recordings; 1st 9, 2nd 15 driving teeth derived from the overall ratios ± 1 (was 20/60 estimated). cal.whineGain 11 CAL (order 15 over its neighbours: rider camera 0–3 dB recorded, model 1–4; dyno microphone +12 recorded, model +4); kPD 0.12, brgGain 0.7 CAL: hiss from the hole jets (per firing) instead of the bearings (steady)',
       fan: 'oem-manual fan cooled (APN family); drag6k 0.09 Nm at 6000 rpm: radial blower P = C_p·ρ·n³·D⁵, D ≈ 0.15 m, C_p 0.3–0.6 → 27–55 W + shroud losses [EST, realism-fix-1]; blades estimated 10 (8–12); gain CAL 0.1 (was 0.02: inaudible, < 0.1 dB in any band; 0.1 puts the 880 Hz blade-pass line ≈ 15 dB under the 60–200 Hz band at 5300 rpm, an audible whine that does not dominate, EST)', carb: 'oem-manual Bing 1/12/346 (12 mm) / Dell\'Orto SHA 14-12P',
       idle: 'estimated 1700 ±200; YouTube 1700 ±100 (tomos-round2, CALIBRATION.md §23: four warm stock APN 6 idles hV2FabhQuY8 / iUGm-vXl2qs ×2 / JH3B3QIavpo read 1592–1777 rpm by the cycle tracker that reads the model renders within ±60 rpm)', redline: 'estimated', J: 'estimated ±40 %: crank 0.0006 + magneto rotor 0.0013 + fan rotor 0.0006 + clutch 0.0003 kg·m² (two-stroke-fixes 2026-12; was 0.004)', mRec: 'estimated ±25 %',
       specs: 'oem-manual 1.85 kW @ 5000, 4.02 Nm @ 3500 (TN-APN6); ratios = APN 4 overall 50 / 26 / 18.5 / 14.3 ÷ sprockets 34/12 (OM-APN4; the APN 6 box is assumed equal)',
-      pos: 'estimated', misfire: 'CAL x_r50 0.80 / w 0.11 as the A35 (realism-fix-1)', cal: 'CAL; abyp 1.9e-6 (tomos-round2: with 1.7e-6 the free idle settled at ≈ 1570 against the set 1700 (the trim moves the screw only after 3 s settled, τ ≈ 3 s per 10 %); with the pilot-circuit λ scatter (twostroke.js T2_PILOT_LAM) 1.9e-6 idles at 1627–1737 over 3 seeds, the YouTube idles read 1592–1777) — realism-fix-1 history: 1.7e-6 (was 1.2e-6: with the pilot circuit holding its AFR and the slow closed-throttle burn the idle needs the larger gap; closed-throttle torque +0.19 Nm at 900 rpm, 0 at ≈ 2000, so the engine falls back to idle after a blip instead of stalling); accDrag6k 0.06 Nm (primary gears / clutch basket oil churning + lighting coil) [EST]', drive: 'rolling road (tools/engine-lab-render.mjs roll): dry 55 kg (TN-APN6) + rider 75 = 130 kg; roll-out 1.79 m from the 2½-18 dynamic OD 570 mm (OM-APN4) [D]; CdA 0.45 ±0.1, Crr 0.018, η 0.9 estimated',
+      pos: 'estimated', misfire: 'CAL x_r50 0.80 / w 0.11 as the A35 (realism-fix-1)', cal: 'CAL; abyp 2.05e-6 (sound round 3: the drawn silencer breathes a little differently at idle, 1684 / 1542 → 1771 / 1663 rpm); 1.9e-6 before (tomos-round2: with 1.7e-6 the free idle settled at ≈ 1570 against the set 1700 (the trim moves the screw only after 3 s settled, τ ≈ 3 s per 10 %); with the pilot-circuit λ scatter (twostroke.js T2_PILOT_LAM) 1.9e-6 idles at 1627–1737 over 3 seeds, the YouTube idles read 1592–1777) — realism-fix-1 history: 1.7e-6 (was 1.2e-6: with the pilot circuit holding its AFR and the slow closed-throttle burn the idle needs the larger gap; closed-throttle torque +0.19 Nm at 900 rpm, 0 at ≈ 2000, so the engine falls back to idle after a blip instead of stalling); accDrag6k 0.06 Nm (primary gears / clutch basket oil churning + lighting coil) [EST]', drive: 'rolling road (tools/engine-lab-render.mjs roll): dry 55 kg (TN-APN6) + rider 75 = 130 kg; roll-out 1.79 m from the 2½-18 dynamic OD 570 mm (OM-APN4) [D]; CdA 0.45 ±0.1, Crr 0.018, η 0.9 estimated',
     },
   },
   tomos_d7: {
@@ -361,7 +365,8 @@ export const LAB_ENGINES = {
     // outlet: short side can on the RIGHT just behind / above the rear axle (MY2022 press photo, ±0.035 m; z EST);
     // intake mouth: airbox under the tank cover behind the steering head (EST ±0.08 m)
     pos: { outlet: [-0.047, 0.481, 0.15], outletB: null, intake: [0.95, 0.85, 0.0], engine: [0.73, 0.35, 0.0] },
-    cal: { eta: 0.99, burnDeg: 42, abyp: 3.69e-6, fmep0: 1.0, ccv: 1, noiseBoreRef: 100, xrOff: 0.12, rc: { popConc: 0.1 } }, // calibrate-friends §24: ccv 0.6 → 1 (idle firings too regular), abyp 3.55e-6 → 3.69e-6 re-converged to the OEM 1680 idle (−60 rpm from the wider CCV); popConc 0.05 → 0.1 (4–8 steady-cruise pops / 5 s on the LeoVince / Mivv / CW cans)
+    cal: { eta: 0.99, burnDeg: 42, abyp: 3.69e-6, fmep0: 1.0, ccv: 1, noiseBoreRef: 100, xrOff: 0.12, rc: { popConc: 0.1, rollK: 0.017, rollBr: 0.3, headE: 0.45, hissA0: 15 } }, // four-stroke-life: the RDW 82 dB(A) stationary value leaves this quiet bike no room for a louder valve train or gear bed
+    // calibrate-friends §24: ccv 0.6 → 1 (idle firings too regular), abyp 3.55e-6 → 3.69e-6 re-converged to the OEM 1680 idle (−60 rpm from the wider CCV); popConc 0.05 → 0.1 (4–8 steady-cruise pops / 5 s on the LeoVince / Mivv / CW cans)
     specs: { torqueNm: 37, torqueRpm: 7000, powerKw: 32, powerRpm: 9000, ratios: [2.6667, 1.8571, 1.4211, 1.1429, 0.9565, 0.84], finalDrive: { front: 15, rear: 45 } },
     tags: {
       bore: 'oem-manual 89 × 60 (OM18–OM21 tech data)', cr: 'oem-manual 12.6 (OM21 12.4, OM23 12.54: editorial)', idle: 'oem-manual 1680 ±50',
@@ -386,7 +391,7 @@ export const LAB_ENGINES = {
     // outlet: one-piece under-engine silencer, outlet low on the RIGHT ahead of the rear wheel (MY25 press photo ±0.035 m);
     // intake: the new channel draws air from the FRONT (duct beside the steering head, media folder 2024 p.9)
     pos: { outlet: [0.354, 0.234, 0.12], outletB: null, intake: [1.05, 0.80, 0.0], engine: [0.71, 0.37, 0.0] },
-    cal: { eta: 1.0, burnDeg: 42, abyp: 3.55e-6, fmep0: 1.0, ccv: 1, noiseBoreRef: 100, xrOff: 0.12, rc: { popConc: 0.1 } }, // calibrate-friends §24: ccv 0.6 → 1 (idle eJit too regular), abyp 3.38e-6 → 3.55e-6 re-converged to the OEM 1600 idle (−75 rpm from the wider CCV); popConc 0.05 → 0.1 (13 steady-cruise pops / 5 s on the straight pipe)
+    cal: { eta: 1.0, burnDeg: 42, abyp: 3.55e-6, fmep0: 1.0, ccv: 1, noiseBoreRef: 100, xrOff: 0.12, rc: { popConc: 0.1, rollK: 0.017, rollI: 1.9, headE: 1 } }, // calibrate-friends §24: ccv 0.6 → 1 (idle eJit too regular), abyp 3.38e-6 → 3.55e-6 re-converged to the OEM 1600 idle (−75 rpm from the wider CCV); popConc 0.05 → 0.1 (13 steady-cruise pops / 5 s on the straight pipe)
     specs: { torqueNm: 39, torqueRpm: 7000, powerKw: 33, powerRpm: 8500, ratios: [2.6667, 1.8571, 1.4211, 1.1429, 0.9565, 0.84], finalDrive: { front: 14, rear: 43 } },
     tags: {
       bore: 'oem-manual 89 × 64 (OM24/OM25/BA26)', cr: 'oem-manual 12.59', idle: 'oem-manual 1600 ±50 (BA26 1550–1650)',

@@ -54,6 +54,15 @@ function closestOn(poly, p) {
   return best;
 }
 
+/** Vertices of a part in bike-root space. */
+function partVerts(model, id) {
+  const p = model.partById.get(id), out = []; if (!p) return out;
+  model.root.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(model.root.matrixWorld).invert();
+  p.object.traverse((o) => { if (!o.isMesh) return; const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) out.push(V3().fromBufferAttribute(a, i).applyMatrix4(m)); });
+  return out;
+}
+
 const ring = (r, tubeR, mat, name) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, tubeR, 8, 28), mat); m.name = name; m.castShadow = true; return m; };
 const box = (w, h, d, mat, name) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.name = name; m.castShadow = true; m.receiveShadow = true; return m; };
 
@@ -136,6 +145,10 @@ export function createSlots(K, ctl) {
     const r = top === rail ? F.railRadius : F.strutRadius;
     const g = new THREE.Group(); g.name = 'xt600_can_hanger';
     const mat = bracketMat();
+    // the bar goes past the front of the rear indicator, not through it: the clamp moves along the rail until it does
+    const lamp = new THREE.Box3().setFromPoints(partVerts(model, 'turn_signal_rear_right')).expandByScalar(0.004), q = V3();
+    const blocked = (c) => { for (let i = 0; i <= 40; i++) { q.copy(c).lerp(tab, i / 40); if (lamp.min.x - 0.012 < q.x && q.x < lamp.max.x + 0.012 && q.y > lamp.min.y && q.y < lamp.max.y && q.z > lamp.min.z && q.z < lamp.max.z) return true; } return false; };
+    if (top === rail && !lamp.isEmpty()) for (let k = 0; k < 30 && blocked(top); k++) top.copy(closestOn(F.railR, top.clone().add(V3(0.006, -0.002, 0))));
     const clampC = top.clone();
     const out = tab.clone().sub(clampC); out.x = 0; out.normalize();
     const a = clampC.clone().addScaledVector(out, r + 0.004);
@@ -280,17 +293,17 @@ export function createSlots(K, ctl) {
         if (choice.visual !== 'skid-alu' || !F) return { objects: [], hide: [] };
         // under the bolt-on lower cradle: rails bottom at y ≈ 0.271, x 0.55–0.92, track ±0.066–0.088
         const rails = F.cradle.flat();
-        const yBot = Math.min(...rails.map((p) => p.y)) - 0.0135;
+        const yBot = Math.min(...rails.map((p) => p.y - 0.0135), ...partVerts(model, 'lower_cradle').map((p) => p.y - 0.001)); // under the protector too
         const xs = rails.filter((p) => p.y < 0.33).map((p) => p.x);
-        const x0 = Math.min(...xs) + 0.01, x1 = Math.max(...xs) - 0.005;
-        const len = x1 - x0, width = 0.2;
+        const x0 = Math.max(Math.min(...xs) + 0.01, 0.662) /* clear of the sidestand bracket */, x1 = Math.max(...xs) + 0.022;
+        const len = x1 - x0, width = 0.246; // takes in both rails, front bends included
         const g = new THREE.Group(); g.name = 'xt600_bash_plate';
         const plate = bashPlate({ length: len, width, frontRise: 0.13 });
         plate.position.set((x0 + x1) / 2, yBot - 0.003, 0);
         g.add(plate);
         // four clamp brackets round the cradle rails (rail at the two cross-bar stations)
         const mat = bracketMat();
-        for (const x of [0.64, 0.79]) for (const s of [-1, 1]) {
+        for (const x of [0.7, 0.83]) for (const s of [-1, 1]) {
           const rp = closestOn(F.cradle[s < 0 ? 0 : 1], V3(x, 0.28, s * 0.07));
           const c = ring(0.0165, 0.0028, mat, 'railClamp'); c.quaternion.setFromUnitVectors(V3(0, 0, 1), V3(1, 0, 0)); c.position.copy(rp); g.add(c);
           const strap = box(0.018, Math.max(0.004, rp.y - yBot), 0.004, mat, 'clampStrap');
@@ -310,16 +323,19 @@ export function createSlots(K, ctl) {
         if (choice.visual !== 'rack-tube') return { objects: [], hide: [] };
         // OEM SUB CARRIER ASSY 2KF-24830 (fiche 0045 DK/N, 0049 S): flat platform bolted on top of the carrier
         // 33G-24850, for the document box 34L-21170 of those markets. Shape not in the fiche → drawn as a steel
-        // tube frame with a pressed deck the size of the carrier top.
-        const top = 0.982 + 0.0085; // stock carrier top tube (body.js: y 0.982, Ø 17 mm)
+        // tube frame with a pressed deck the size of the carrier top. It lies just above the carrier and the tail loop.
+        const under = [...partVerts(model, 'rear_rack'), ...partVerts(model, 'subframe_rail_left'), ...partVerts(model, 'subframe_rail_right')].filter((p) => p.x < 0.01);
+        const top = Math.max(...under.map((p) => p.y));
+        const feet = [Math.max(...partVerts(model, 'rear_rack').map((p) => p.x)) - 0.018, Math.min(...partVerts(model, 'rear_rack').map((p) => p.x)) + 0.01];
+        const footY = (x, z) => Math.max(...under.filter((p) => Math.abs(p.x - x) < 0.014 && Math.abs(p.z - z) < 0.014).map((p) => p.y), top - 0.06);
         const g = new THREE.Group(); g.name = 'xt600_sub_carrier';
         const mat = pal.rack || bracketMat();
-        const y = top + 0.016, w = 0.105, x0 = 0.0, x1 = -0.27;
+        const y = top + 0.0095, w = 0.105, x0 = 0.0, x1 = -0.27;
         g.add(bentTube([V3(x0, y, w), V3(x1, y, w), V3(x1, y, -w), V3(x0, y, -w), V3(x0, y, w)].map((p) => p), 0.0075, { material: mat, bendRadius: 0.025 }));
         for (const x of [-0.07, -0.135, -0.2]) g.add(tube([V3(x, y, w), V3(x, y, -w)], 0.0055, { material: mat }));
         const deck = box(0.25, 0.003, 0.2, mat, 'deck'); deck.position.set((x0 + x1) / 2, y + 0.006, 0); g.add(deck);
-        for (const x of [-0.04, -0.22]) for (const s of [-1, 1]) {
-          const st = box(0.016, y - top + 0.006, 0.016, mat, 'stand'); st.position.set(x, (y + top) / 2, s * 0.08); g.add(st);
+        for (const x of feet) for (const s of [-1, 1]) { // from the carrier's own rail up to the frame
+          const f = footY(x, s * 0.088) - 0.001, st = box(0.016, y - f, 0.016, mat, 'stand'); st.position.set(x, (y + f) / 2, s * 0.088); g.add(st);
         }
         return {
           objects: [{ id: 'am_sub_carrier', name: choice.label, group: 'bodywork', object: g, parent: root, explode: [-0.42, 1.25, 0], explodeDelay: 0.0,

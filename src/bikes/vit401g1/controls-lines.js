@@ -44,7 +44,7 @@ function flexibleLine(points,radius) {
 function buildAbs({part}) {
   const ports = [V(.823,.674,-.036),V(.823,.674,-.012),V(.770,.674,.012),V(.770,.674,.036)];
   const abs = batch(
-    box(.071,.040,.093,.003,M.castAlu,.796,.650,0),
+    box(.071,.040,.093,.003,M.blackCastAlu,.796,.650,0),
     box(.065,.027,.090,.004,M.blackPlastic,.796,.624,0),
     box(.025,.027,.045,.004,M.blackPlastic,.748,.635,0),
     at(cylinder([[0,-.013],[.017,-.013],[.018,-.009],[.018,.021],[.015,.026],[0,.026]],M.darkSteel),.788,.648,0),
@@ -65,7 +65,7 @@ function buildRearMaster({part}) {
   const lower = V(.408,.352,.165), upper = V(.377,.435,.148), port = V(.374,.450,.145);
   const pushrod = V(.412,.325,.174), length = lower.distanceTo(upper);
   const master = P.placeOnAxis(batch(
-    cylinder([[0,0],[.010,0],[.012,.013],[.012,length-.013],[.010,length],[0,length]],M.castAlu),
+    cylinder([[0,0],[.010,0],[.012,.013],[.012,length-.013],[.010,length],[0,length]],M.blackCastAlu),
     cylinder([[0,-.011],[.007,-.011],[.008,0],[.009,.008],[.010,.012]],M.rubber),
     box(.024,.068,.011,.004,M.blackCastAlu,.002,.048,-.008),
     hex(V(.002,.026,.008),.006),hex(V(.002,.072,.008),.006),
@@ -75,10 +75,10 @@ function buildRearMaster({part}) {
     tube([upper,port],.006,M.darkSteel)),[.02,.13,.38],
   'Inclined rear brake pump, pushrod, dust boot and pedal clevis.','Aluminium and steel',.24);
   const reservoir = batch(
-    at(cylinder([[0,0],[.010,0],[.013,.003],[.015,.021],[.014,.028],[0,.028]],plastic('#e2dfc9')),.402,.506,.122),
-    at(cylinder([[0,-.003],[.015,-.003],[.016,0],[.016,.005],[.014,.007],[0,.007]],M.blackPlastic),.402,.534,.122),
-    tube([[.402,.509,.122],[.408,.486,.126],[.399,.455,.142],[.386,.420,.156]],.005),
-    box(.037,.004,.014,.002,M.blackSteel,.391,.523,.122),
+    at(cylinder([[0,0],[.012,0],[.017,.004],[.020,.021],[.020,.028],[0,.028]],plastic('#8b8a83')),.545,.508,.147),
+    at(cylinder([[0,-.003],[.022,-.003],[.023,0],[.023,.012],[.021,.015],[0,.015]],M.blackPlastic),.545,.536,.147),
+    tube([[.545,.511,.147],[.538,.490,.150],[.470,.474,.152],[.410,.450,.152],[.386,.420,.156]],.005),
+    box(.022,.030,.020,.003,M.blackSteel,.534,.518,.129),
   );
   part('rear_brake_reservoir','Rear brake fluid reservoir','brakes',reservoir,[-.10,.23,.32],
     'Remote translucent reservoir feeds the rear master cylinder by gravity.','Plastic and rubber',.075);
@@ -125,7 +125,7 @@ export function buildHydraulics(ctx,left,right) {
   const sliderLead = ctx.frontCaliperLocal.clone().add(V(.019,.065,-.010));
   const frontSlack = V(1.234,.645,-.132);
   forkChanges.push(s => frontSlack.set(1.234+.16*(s.frontTravel ?? 0),.645+.40*(s.frontTravel ?? 0),-.132-.31*(s.frontTravel ?? 0)).applyMatrix4(steerToRoot));
-  const frontHose = flexibleLine([frontOut,V(.883,.701,-.061),V(.994,.743,-.101),
+  const frontHose = flexibleLine([frontOut,V(.900,.706,-.045),V(.972,.733,-.047),V(1.026,.752,-.058),
     steeredPoint(V(1.112,.787,-.131),forkChanges),steeredPoint(frontGuide,forkChanges),frontSlack,
     slidingPoint(sliderGuide,forkChanges,slideToRoot),slidingPoint(sliderLead,forkChanges,slideToRoot),
     slidingPoint(ctx.frontCaliperLocal,forkChanges,slideToRoot)],.0037);

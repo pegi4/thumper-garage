@@ -2,6 +2,7 @@
 // swingarm, 21"/17" spoked wheels with gold rims, front & rear discs, chain drive.
 import * as THREE from 'three';
 import { V, DEG, cyl } from './ctx.js';
+import { hoodGeometry, sleeveGeometry } from './shapes.js';
 
 /** Build a spoked wheel and split it into separately registered parts under `node`. */
 function wheelParts(c, node, o, ids, exBase, delay) {
@@ -56,7 +57,7 @@ export function buildChassis(c) {
   const legY = -K.steerS;
   const legs = {};
   for (const [side, s] of [['l', -1], ['r', 1]]) {
-    const leg = P.forkLeg({ innerDia: 0.041, outerDia: 0.054, length: K.forkLen, sliderLength: 0.36, axleOffset: K.offset - K.clampOffset, gaiter: true, caliperLugs: s < 0, side: s < 0 ? 'left' : 'right', sliderMaterial: M.castAlu, capMaterial: M.zincBolt });
+    const leg = P.forkLeg({ innerDia: 0.041, outerDia: 0.054, length: K.forkLen, sliderLength: 0.36, axleDrop: 0.09, axleOffset: K.offset - K.clampOffset, gaiter: true, caliperLugs: s < 0, side: s < 0 ? 'left' : 'right', sliderMaterial: M.castAlu, capMaterial: M.zincBolt });
     const stan = leg.stanchion, sl = leg.slider, gai = leg.gaiter;
     leg.remove(stan); leg.remove(sl); if (gai) leg.remove(gai);
     const cap = take(stan, 'cap');
@@ -98,6 +99,8 @@ export function buildChassis(c) {
     hub: 'front_hub', hubName: 'Front hub', hubDesc: 'Single-sided-disc front hub with speedometer drive on the right.', hubKg: 1.2,
     valve: 'front_valve_stem', valveName: 'Front valve stem',
   }, [0.62, 0, 0], 0.05);
+  // both calipers are black in the 1990 / 1991 photos
+  const black = (o) => o.traverse((q) => { if (q.isMesh && q.material === M.castAlu) q.material = M.blackCastAlu; });
   // front disc + caliper (LEFT)
   const fDisc = P.brakeDisc({ diameter: c.specs.brakes.front.disc_mm / 1000, thickness: 0.004, pattern: 'holes', carrierBolts: 6, boltCircle: 0.036 });
   fDisc.position.z = -(0.14 / 2 - 0.004);
@@ -107,7 +110,7 @@ export function buildChassis(c) {
   calHold.position.set(axleL.x, axleL.y, fDisc.position.z);
   const cal = P.mirrorZ(P.caliper({ pistons: 2, type: 'floating', discThickness: 0.004 }));
   P.placeOnCircle(cal, effR, 152 * DEG, 0);
-  calHold.add(cal);
+  black(cal); calHold.add(cal);
   const pads = take(cal, 'pads');
   add('front_brake_caliper', 'Front brake caliper', 'brakes', calHold, { parent: fsl, ex: [0.42, 0.06, -0.36], d: 0.15, desc: 'Nissin twin-piston sliding caliper mounted behind the left fork leg.', mat: 'Cast aluminium, steel pistons', kg: 0.9, spec: '2 × 27 mm pistons' });
   if (pads) add('front_brake_pads', 'Front brake pads', 'brakes', pads, { parent: cal, ex: [0.05, 0.05, -0.1], d: 0.2, desc: 'Sintered/organic pads.', mat: 'Organic resin on steel backing', kg: 0.08, spec: 'Wear limit: groove' });
@@ -124,27 +127,45 @@ export function buildChassis(c) {
   // top (0.745 m) to a long tail behind the fork that drops to ≈0.47 m (1991 photo); slider-mounted
   const fAxR = K.frontAxle;
   const fendPts = [];
-  for (const [aw, r] of [[62, 0.378], [80, 0.378], [98, 0.377], [116, 0.374], [134, 0.371], [150, 0.368], [163, 0.364]]) {
+  // outer contour r ≈ 0.391 m (the crown adds 18 mm to these radii); tip and tail angles off the 1991 M photo
+  for (const [aw, r] of [[63.5, 0.386], [72, 0.38], [84, 0.376], [98, 0.373], [116, 0.369], [134, 0.363], [150, 0.36], [167, 0.364]]) {
     const pr = V(fAxR.x + r * Math.cos(aw * DEG), fAxR.y + r * Math.sin(aw * DEG), 0);
     fendPts.push(toLocal(pr, fsl).toArray());
   }
-  const fender = P.shell(fendPts, { center: axleL.toArray(), width: [0.12, 0.15, 0.152, 0.13, 0.15, 0.15, 0.13], crown: 0.024, lip: 0.014, lipWidth: 0.22, thickness: 0.0035, material: mat.body });
+  const fender = P.shell(fendPts, { center: axleL.toArray(), width: [0.05, 0.118, 0.146, 0.142, 0.13, 0.136, 0.146, 0.13], crown: [0.006, 0.014, 0.018, 0.018, 0.018, 0.018, 0.018, 0.014], lip: [0.002, 0.016, 0.034, 0.052, 0.078, 0.078, 0.064, 0.03], lipWidth: 0.24, thickness: 0.0035, material: mat.body });
   add('front_fender', 'Front fender', 'bodywork', fender, { parent: fsl, ex: [0.5, 0.42, 0], d: 0, desc: 'High white front mudguard bolted to the fork sliders, with a long tail behind the fork legs that keeps spray off the engine.', mat: 'Polypropylene', kg: 0.55 });
-  // white fork-slider guards (front of each slider, below the gaiters)
-  const fg = new THREE.Group(); fg.name = 'forkGuards';
-  for (const s2 of [-1, 1]) {
-    const x0 = K.clampOffset + 0.036, z0 = s2 * fSp;
-    const gpts = [[x0 - 0.004, legY + 0.03, z0], [x0, legY + 0.15, z0], [x0 - 0.002, legY + 0.29, z0]];
-    fg.add(P.shell(gpts, { width: [0.05, 0.06, 0.058], crown: 0.018, lip: 0.012, lipWidth: 0.35, thickness: 0.003, up: [1, 0, 0], material: mat.body }));
+  // white covers over the outer half of each fork leg (F-0700 ref 6, 45340): from the foot of the gaiter to the axle
+  // lug, wider at both ends. Outline off the 1991 M photo (estimate), wrapped round the 54 mm slider.
+  // The foot runs on below the axle to the end of the slider and hides the axle nut; the top is a wider collar with a step.
+  const sleeve = (outA, outF) => sleeveGeometry([[legY - 0.098, 0.004, 0.038, 0.036], [legY - 0.055, 0.014, 0.047, outF], [legY - 0.015, 0.027, 0.057, outA], [legY + 0.025, 0.022, 0.056, outA], [legY + 0.075, 0.005, 0.044, outF], [legY + 0.13, 0, 0.041, 0.036], [legY + 0.21, 0, 0.041, 0.036], [legY + 0.283, 0.002, 0.042, 0.038], [legY + 0.292, 0.003, 0.050, 0.044], [legY + 0.345, 0.004, 0.052, 0.046], [legY + 0.398, 0.005, 0.054, 0.047]], { nu: 40 });
+  const guard = (geo) => { const m = new THREE.Mesh(geo, mat.body); m.castShadow = m.receiveShadow = true; m.name = 'forkGuard'; m.position.set(K.clampOffset, 0, fSp); return m; };
+  const guardR = guard(sleeve(0.05, 0.043)), guardL = guard(sleeve(0.04, 0.038)); // the left one stays under the disc cover
+  add('fork_guards', 'Fork slider guards', 'front', wrap('forkGuards', guardR, P.mirrorZ(guardL)), { parent: fsl, ex: [0.45, -0.1, 0], d: 0.05, desc: 'Moulded covers over the outer half of both fork sliders, from the gaiters down to the axle lugs (F-0700).', mat: 'Polypropylene', kg: 0.4 });
+  // left front disc cover (F-0700 ref 2, with the mesh vents ref 3): the 1988 left-side photo shows the shape, the
+  // 1990 L and 1991 M photos its rim behind the wheel, and stopper 45335-MW2-000 is listed for 1990–94. The RD08
+  // photo shows a bare disc, so the black scheme goes without.
+  if (!mat.dark) {
+    const dcM = mat.colorIndex === 1 ? M.blackPlastic : mat.body;
+    const cv = P.mirrorZ(P.lathe([[0, 0], [0.128, 0], [0.139, -0.004], [0.142, -0.012], [0.139, -0.012], [0.127, -0.004], [0, -0.004]].reverse(), { axis: 'z', segments: 56, material: dcM, name: 'cover' }));
+    const vents = new THREE.Group(); vents.name = 'vents';
+    // raised scoop with three slanted openings, and a block of small holes behind it (1988 left photo)
+    const scoop = P.plate(P.roundedHull([[0.012, 0.075, 0.012], [0.03, -0.062, 0.012], [-0.05, -0.07, 0.012], [-0.075, 0.06, 0.016]]), 0.01, { material: dcM, bevel: 0.004 });
+    scoop.position.z = -0.003; vents.add(scoop);
+    for (const y of [0.05, 0.006, -0.038]) { const vt = P.plate([[0.016, y - 0.02], [-0.022, y - 0.006], [-0.028, y + 0.024], [0.01, y + 0.012]], 0.002, { material: mat.colorIndex === 1 ? M.greyPlastic : M.blackPlastic, bevel: 0.0004 }); vt.position.z = -0.0082; vents.add(vt); }
+    const dots = new P.GeoBuilder();
+    for (const [x, y] of [[-0.1, -0.012], [-0.118, 0.006], [-0.1, 0.02], [-0.118, 0.036], [-0.1, 0.05], [-0.114, -0.028], [-0.096, -0.044]]) dots.add(new THREE.CircleGeometry(0.0058, 14).rotateY(Math.PI), new THREE.Matrix4().makeTranslation(x, y, -0.0008));
+    const dm = new THREE.Mesh(dots.build(), M.blackPlastic); dm.name = 'holes';
+    const dc = wrap('frontDiscCover', cv, vents, dm);
+    dc.position.set(axleL.x, axleL.y, -(fSp + 0.047)); dc.rotation.z = -K.rake;
+    add('front_disc_cover', 'Front disc cover, left', 'front', dc, { parent: fsl, ex: [0.5, -0.05, -0.42], d: 0.05, desc: 'Round moulded cover over the front disc and caliper on the left fork leg, with three meshed air openings.', mat: 'Polypropylene', kg: 0.3 });
   }
-  add('fork_guards', 'Fork slider guards', 'front', fg, { parent: fsl, ex: [0.45, -0.1, 0], d: 0.05, desc: 'Moulded white guards on the front of both fork sliders protecting the seal areas and the disc side from stones.', mat: 'Polypropylene', kg: 0.2 });
 
   // ═══════════════ HANDLEBAR & CONTROLS ═══════════════
   const bc = top.userData.barCenter.clone().add(new THREE.Vector3(0, 0.225, 0));
-  const hb = P.handlebar({ width: 0.80, rise: 0.022, sweep: 0.075, crossbar: false, material: M.chrome, endLength: 0.21 });
+  const hb = P.handlebar({ width: 0.80, rise: 0.022, sweep: 0.075, crossbar: false, material: M.blackSteel, endLength: 0.21 });
   hb.position.copy(bc);
   hb.rotation.z = -K.rake + 4 * DEG; // keep the bar upright in bike space (slightly rolled back)
-  add('handlebar', 'Handlebar', 'controls', hb, { parent: steer, ex: [0.12, 0.72, 0], d: 0.1, desc: 'Chromed 22 mm steel handlebar — wide, flat touring bend.', mat: 'Chromed steel', kg: 1.1, spec: '≈ 800 mm wide' });
+  add('handlebar', 'Handlebar', 'controls', hb, { parent: steer, ex: [0.12, 0.72, 0], d: 0.1, desc: 'Black 22 mm steel handlebar (NH-105) — wide, flat touring bend.', mat: 'Steel, black', kg: 1.1, spec: '≈ 800 mm wide' });
   c.handlebar = hb;
   const mnt = (obj, side, dist, roll = 0) => hb.mount(obj, side, dist, roll);
   const gl = mnt(P.grip({ length: 0.12 }), 'left', 0.12);
@@ -168,9 +189,10 @@ export function buildChassis(c) {
   const swR = mnt(P.switchHousing({ buttons: 2 }), 'right', 0.235);
   add('switchgear_right', 'Right switchgear (start / kill)', 'electrical', swR, { parent: hb, ex: [0.02, 0.1, 0.06], d: 0.15, desc: 'Engine stop switch and electric-start button.', mat: 'ABS plastic', kg: 0.1 });
   for (const [side, s] of [['left', -1], ['right', 1]]) {
-    const mi = mnt(P.mirror({ shape: 'rect', stemLength: 0.17, headW: 0.12, headH: 0.08 }), side, 0.2);
+    const mi = mnt(P.mirror({ shape: 'round', stemLength: 0.17, headW: 0.134, headH: 0.112, stemMaterial: M.blackSteel }), side, 0.2);
     mi.position.x += 0.02;
-    add(`mirror_${side}`, `Mirror, ${side}`, 'controls', mi, { parent: hb, ex: [0, 0.18, s * 0.12], d: 0.05, desc: 'Rectangular rear-view mirror on a long chromed stalk.', mat: 'ABS housing, glass', kg: 0.2 });
+    { const mh = mi.getObjectByName('head'); if (mh) mh.position.x -= 0.008; } // stem ends inside the housing, behind the glass
+    add(`mirror_${side}`, `Mirror, ${side}`, 'controls', mi, { parent: hb, ex: [0, 0.18, s * 0.12], d: 0.05, desc: 'Oval rear-view mirror on a long black stalk.', mat: 'ABS housing, glass', kg: 0.2 });
   }
 
   // blue Dakar-style handguards (53100-MW2 hand-guard set, photo 1991 M): a tall moulded blade
@@ -178,16 +200,17 @@ export function buildChassis(c) {
   for (const [side, s] of [['left', -1], ['right', 1]]) {
     const e = hb.userData.ends[side].pos;
     const ez = Math.abs(e.z);
-    // thin moulded deflector, not a bubble: shallow forward bow (55 mm), 3 mm wall, almost flat
-    // section, taller toward the outer end where it wraps round to the bar-end mount
-    const pts = [[e.x + 0.012, e.y - 0.004, s * (ez - 0.2)], [e.x + 0.045, e.y + 0.02, s * (ez - 0.15)], [e.x + 0.06, e.y + 0.034, s * (ez - 0.075)], [e.x + 0.046, e.y + 0.026, s * (ez - 0.01)], [e.x + 0.012, e.y + 0.004, s * (ez + 0.012)]];
-    const blade = P.shell(pts, { width: [0.03, 0.08, 0.105, 0.085, 0.03], crown: 0.003, lip: 0.004, lipWidth: 0.12, thickness: 0.003, up: [1, 0.35, 0], material: mat.accentPlastic, samples: 28 });
-    const clampB = P.roundedBox(0.03, 0.022, 0.022, 0.006, { material: M.blackPlastic });
-    clampB.position.set(e.x + 0.008, e.y - 0.004, s * (ez - 0.2));
-    const endB = P.roundedBox(0.026, 0.026, 0.02, 0.006, { material: M.blackPlastic });
-    endB.position.set(e.x + 0.004, e.y, s * (ez + 0.004));
-    const hg = new THREE.Group(); hg.name = `handguard_${side}`; hg.add(blade, clampB, endB);
-    add(`handguard_${side}`, `Handguard, ${side}`, 'controls', hg, { parent: hb, ex: [0.08, 0.2, s * 0.2], d: 0.12, desc: 'Moulded blue hand guard (standard on the Dominator) clamped at the lever perch and the bar end, keeping wind and roost off the rider\'s fingers.', mat: 'Polypropylene, scheme colour', kg: 0.18 });
+    // boxy shield: a broad front face and two side walls reaching back to the lever (1991 M side photo, 1990 L
+    // three-quarter photo; outline is an estimate). The outer half of the grip stays open, as in the photos.
+    const zc = s * (ez - 0.13);
+    const blade = new THREE.Mesh(hoodGeometry([[-0.078, 0.104, 0.09, 0.04], [-0.046, 0.143, 0.086, 0.063], [0, 0.149, 0.085, 0.069], [0.034, 0.15, 0.085, 0.069], [0.072, 0.127, 0.085, 0.066], [0.108, 0.101, 0.087, 0.05]].map(([y, xf, xr, hw]) => [e.x + xf, e.y + y, e.x + xr, e.y + y, hw, zc]), { n: 5, nu: 20, nv: 30, thickness: 0.003 }), mat.colorIndex === 1 ? mat.body : mat.accentPlastic);
+    blade.name = 'blade'; blade.castShadow = blade.receiveShadow = true;
+    const clampB = P.roundedBox(0.03, 0.024, 0.024, 0.006, { material: M.blackPlastic });
+    clampB.position.set(e.x + 0.018, e.y - 0.002, s * (ez - 0.172));
+    const arm2 = P.roundedBox(0.112, 0.022, 0.016, 0.005, { material: M.blackPlastic });
+    arm2.position.set(e.x + 0.086, e.y + 0.006, s * (ez - 0.158)); arm2.rotation.y = -s * 0.2;
+    const hg = new THREE.Group(); hg.name = `handguard_${side}`; hg.add(blade, clampB, arm2);
+    add(`handguard_${side}`, `Handguard, ${side}`, 'controls', hg, { parent: hb, ex: [0.08, 0.2, s * 0.2], d: 0.12, desc: 'Tall moulded knuckle guard (standard on the Dominator) on an arm from the lever perch, keeping wind and roost off the rider\'s fingers.', mat: 'Polypropylene, scheme colour', kg: 0.18 });
   }
 
   // brake hose: master cylinder → left caliper (route in steer space)
@@ -214,9 +237,10 @@ export function buildChassis(c) {
   const plDecal = c.decals?.prolink;
   if (plDecal) {
     for (const s of [-1, 1]) {
-      const d = P.decalPlane(plDecal, 0.2, 0.034, { segW: 4, segH: 2 });
-      d.position.set(-0.27, 0.002, s * 0.1305);
-      if (s < 0) d.rotation.y = Math.PI;
+      const d = P.decalPlane(plDecal, 0.235, 0.044, { segW: 4, segH: 2 });
+      // PRO-LINK sits towards the axle, x 0.07–0.29 (1991 M photo); the arm's flat flank slopes 9 mm/m in plan
+      d.position.set(-0.34, 0, s * 0.1262); d.rotation.y = -0.0165 * s;
+      if (s < 0) d.rotation.y += Math.PI;
       arm.add(d);
     }
   }
@@ -284,10 +308,22 @@ export function buildChassis(c) {
   const rcal = P.caliper({ pistons: 1, type: 'floating', discThickness: 0.0045 });
   const rcAng = 62 * DEG - armAng;
   P.placeOnCircle(rcal, rEff, rcAng, 0);
-  rcH.add(rcal);
+  black(rcal); rcH.add(rcal);
   const rpads = take(rcal, 'pads');
   add('rear_brake_caliper', 'Rear brake caliper & bracket', 'brakes', rcH, { parent: sa, ex: [-0.6, 0.2, 0.42], d: 0.15, desc: 'Single-piston sliding caliper on a bracket that floats on the axle, located by the swingarm.', mat: 'Cast aluminium', kg: 0.7, spec: '1 × 34 mm piston' });
   if (rpads) add('rear_brake_pads', 'Rear brake pads', 'brakes', rpads, { parent: rcal, ex: [0, 0.05, 0.12], d: 0.2, desc: 'Rear disc pads.', mat: 'Organic resin', kg: 0.06 });
+
+  // translucent cover under the rear disc (F-1300 ref 14): a sector plate with two windows. Outline off the 1991 M photo
+  // (estimate). It runs up between the disc and the arm; the folded end lips of the fiche drawing are left out.
+  {
+    const v2 = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
+    const out = P.filletPolygon(v2([[-0.008, 0.264], [-0.01, 0.194], [0.034, 0.194], [0.078, 0.211], [0.118, 0.244], [0.148, 0.29], [0.166, 0.343], [0.146, 0.35], [0.088, 0.325], [0.062, 0.297], [0.03, 0.27]]), 0.006, 3);
+    const win = (p) => P.filletPolygon(v2(p), 0.003, 2).map((q) => [q.x, q.y]);
+    const dcr = P.plate(out, 0.0016, { material: mat.discCover, bevel: 0, holes: [win([[0.014, 0.238], [0.014, 0.218], [0.056, 0.222], [0.066, 0.244]]), win([[0.09, 0.262], [0.078, 0.236], [0.1, 0.25], [0.122, 0.28], [0.116, 0.296]])] });
+    dcr.position.z = 0.0853;
+    const hold = wrap('rearDiscCover', dcr); c.localize(hold, sa);
+    add('rear_disc_cover', 'Rear disc cover', 'brakes', hold, { parent: sa, ex: [-0.6, -0.16, 0.42], d: 0.15, desc: 'Pale plastic cover below the rear disc, screwed to the caliper bracket (F-1300 ref 14). Outline estimated from the 1991 side photo.', mat: 'Translucent plastic', kg: 0.06 });
+  }
 
   // ═══════════════ FOOT CONTROLS ═══════════════
   for (const [side, s] of [['left', -1], ['right', 1]]) {
@@ -297,16 +333,17 @@ export function buildChassis(c) {
     add(`footpeg_${side}`, `Rider footpeg, ${side}`, 'controls', fp, { ex: [0.02, -0.12, s * 0.35], d: 0.1, desc: 'Folding steel footpeg with removable rubber cover (serrated steel underneath for off-road).', mat: 'Steel, rubber', kg: 0.35 });
     let pp = P.footpeg({ serrated: false, rubber: true, length: 0.085 });
     if (s < 0) pp = P.mirrorZ(pp);
-    pp.position.set(0.226, 0.413, s * 0.158); // on the cast step holder's rear boss (1991 photo)
+    pp.position.set(0.226, 0.4, s * 0.158); // on the cast step holder's rear boss (1991 photo)
     add(`pillion_peg_${side}`, `Pillion footrest, ${side}`, 'controls', pp, { ex: [-0.05, -0.1, s * 0.3], d: 0.1, desc: 'Folding rubber-covered passenger footrest.', mat: 'Steel, rubber', kg: 0.25 });
   }
   // brake pedal (right) + rear master cylinder
   const bpN = b.node('nx_brakePedal', b.root, [K.footpeg.x + 0.035, K.footpeg.y - 0.012, 0.142]);
   const bp = P.brakePedal({ length: 0.19 });
+  bp.traverse((o) => { if (o.isMesh) o.material = M.blackSteel; });
   bp.rotation.z = -0.27; // forward and down UNDER the clutch dome (it used to cross the cover face)
   add('rear_brake_pedal', 'Rear brake pedal', 'controls', bp, { parent: bpN, ex: [0.12, -0.15, 0.32], d: 0.1, desc: 'Forged steel brake pedal pivoting below the right footpeg, pushing the rear master cylinder.', mat: 'Forged steel', kg: 0.45 });
   c.brakePedal = bp;
-  const rmc = wrap('rearMC', cyl(0.011, 0.07, { material: M.blackCastAlu }), P.lathe([[0, 0], [0.017, 0], [0.017, 0.045], [0.014, 0.05], [0, 0.05]], { material: M.lensClear, segments: 20 }), cyl(0.003, 0.09, { material: M.chrome }));
+  const rmc = wrap('rearMC', cyl(0.011, 0.07, { material: M.blackCastAlu }), P.lathe([[0, 0], [0.017, 0], [0.017, 0.045], [0.014, 0.05], [0, 0.05]], { material: M.lensClear, segments: 20 }), cyl(0.003, 0.09, { material: M.darkSteel }));
   rmc.children[0].position.set(K.footpeg.x + 0.05, K.footpeg.y + 0.06, 0.128);
   rmc.children[0].rotation.z = -0.25;
   rmc.children[1].position.set(0.43, 0.56, 0.118); // reservoir top 15 mm below header B (it used to touch the pipe)

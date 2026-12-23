@@ -97,6 +97,8 @@ export const OEM_PART_NUMBERS = {
   fork_boot_right: [['51611-MBN-305', 'F-8 #22']],
   fork_boot_bands_left: [['51612-MBN-671', 'F-8 #23'], ['51613-MBN-672', 'F-8 #24']],
   fork_boot_bands_right: [['51612-MBN-671', 'F-8 #23'], ['51613-MBN-672', 'F-8 #24']],
+  fork_guard_right: [['44832-MBN-670', 'F-8 #1']],
+  fork_guard_left: [['45461-MG3-650', 'F-8 #2'], ['45462-MG3-650', 'F-8 #3']],
   front_axle: [['44301-MBN-670', 'F-10 #3']],
   // ── wheels / brakes ──
   front_rim: [['44701-MN1-671', 'F-10 #10']],
@@ -115,6 +117,8 @@ export const OEM_PART_NUMBERS = {
   rear_sprocket: [['41201-MBN-650', 'F-13 #3']],
   rear_axle: [['42301-KZ3-B00', 'F-13 #5']],
   rear_caliper: [['43150-KZ3-B01', 'F-12 #7'], ['43110-KZ3-B01', 'F-12 #4']],
+  rear_caliper_guard: [['43340-KZ3-B00ZA', 'F-12 #10']],
+  rear_disc_cover: [['43330-KS6-700', 'F-12 #9']],
   // ── rear suspension / drive ──
   swingarm: [['52200-MBN-650', 'F-20 #19']],
   swingarm_pivot_bolt: [['52101-MBN-670', 'F-20 #7']],
@@ -144,6 +148,7 @@ export const OEM_PART_NUMBERS = {
   rear_fender: [['80120-MBN-840ZA', 'F-22-1 #29']],
   front_fender: [['61100-MBN-670ZB', 'F-7 #1']],
   headlight_cowl: [['61301-KCY-650ZD', 'F-1-1 #12']],
+  front_number_plate: [['61140-MBN-840ZA', 'F-1-1 #11']],
   headlight: [['33120-KCY-651', 'F-1-1 #4']],
   // ── cooling ──
   radiator_right: [['19010-MBN-640', 'F-27 #2']],

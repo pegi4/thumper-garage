@@ -673,7 +673,7 @@ if (process.argv.includes('--ride')) {
     const run = (mode, maxT) => {
       game.start(mode);
       pilot.reset();
-      pilot.usePark = mode === 'stunt' && !!track.park;
+      pilot.usePark = (mode === 'stunt' || mode === 'mx') && !!track.park;
       const dt = 1 / 60, evs = [];
       let crashes = 0, t = 0, maxSpeed = 0;
       for (; t < maxT && game.phase !== 'finished'; t += dt) {
@@ -705,6 +705,29 @@ if (process.argv.includes('--ride')) {
       const inPark = track.inPark(phys.pos);
       check('park autopilot stays in the jump park', inPark, `${phys.pos.x.toFixed(0)}, ${phys.pos.z.toFixed(0)}, top speed ${(maxSpeed * 3.6).toFixed(0)} km/h`);
       check('park autopilot scores airtime in the stunt challenge', !!fin && fin.result.value > 0 && tricks.some((e) => e.kind === 'air'), `${fin?.result.value ?? 0} pts, ${tricks.length} tricks (${[...new Set(tricks.map((e) => e.kind))].join(', ')}), ${crashes} crashes, respawns: ${evs.filter((e) => e.type === 'respawn' && e.reason !== 'start').map((e) => e.reason).join(',') || 'none'}`);
+    }
+
+    if (track.mx) {
+      console.log('\n── integration: motocross laps in the jump park ──');
+      game.settings.laps = 2;
+      const { evs, crashes, t } = run('mx', 260);
+      game.settings.laps = 1;
+      const fin = evs.find((e) => e.type === 'finish'), laps = evs.filter((e) => e.type === 'lap');
+      check('autopilot rides two motocross laps through every gate', !!fin && laps.length === 2 && evs.filter((e) => e.type === 'checkpoint').length === 2 * (track.mx.lapGates.length - 1), fin ? `laps ${laps.map((l) => fmtTime(l.time)).join(', ')} (gold ${fmtTime(fin.result.targets.gold)}), ${crashes} crashes, ${t.toFixed(0)} s` : `gate ${game.gateIdx}/${track.mx.lapGates.length}, ${crashes} crashes, ${game.respawns} respawns`);
+      check('motocross keeps its own best lap and goals', !!storage.getItem('thg.ride.best.v1.mx.dr650se') && game.goals.done.has('mxlap') && evs.some((e) => e.type === 'goal' && e.id === 'mxlap'), [...game.goals.done].join(', '));
+      check('a motocross respawn waits on the course before the next gate, off the jump faces', (() => {
+        game.start('mx'); game.phase = 'running';
+        const L = track.mx.length;
+        for (let s = 30; s < L; s += 23) {
+          game.gateIdx = track.mx.lapGates.findIndex((g) => g.finish || g.u * L > s);
+          game.lastGate = game.gateIdx > 0 ? track.mx.lapGates[game.gateIdx - 1] : null;
+          const p = game.respawnPose(track.mx.pointAt(s / L), 'crash', 0);
+          const u = track.mx.uOf(p.position), off = track.mx.pointAt(u).setY(0).distanceTo(p.position.clone().setY(0));
+          const ahead = w.heightAt(p.position.x + Math.cos(p.heading) * 2, p.position.z - Math.sin(p.heading) * 2) - w.heightAt(p.position.x, p.position.z);
+          if (off > 1.5 || Math.abs(ahead) > 0.5 || du(u, s / L) * L > 70) return false;
+        }
+        return true;
+      })());
     }
 
     console.log('\n── integration: Tomos APN 6 on the real world and physics ──');

@@ -10,19 +10,24 @@ const inlet = [.395, .615, -.15];
 const outlet = [-.12, .875, -.15];
 const flow = v(outlet).sub(v(inlet)).normalize();
 
+// Pressed guards carried by the stock pipe and the stock can.
+const guards = { full: ['exhaust_guard_front', 'exhaust_guard_pipe'], can: ['silencer_guard'] };
+
 export const sm610HeaderBendRadius = .05;
 export const sm610ExhaustRoutes = {
-  // Drop under the left radiator before passing around the cradle tube.
+  // Both primaries leave on the left, as in fiche 051023 and brochure img-003/011. Bend points are photo
+  // estimates; the ports, the join and the collector end are the fixed workshop connections.
+  // Left: drop under the radiator, pass around the cradle tube and run back above the other pipe.
   header_left: [
     [.956, .692, -.040], [.973, .691, -.042], [.975, .671, -.057], [.987, .651, -.102],
-    [1.046, .631, -.108], [1.041, .58, -.123],
-    [.985, .531, -.147], [.795, .538, -.148], [.707, .497, -.146], join,
+    [1.046, .631, -.108], [1.038, .585, -.126],
+    [.985, .552, -.150], [.870, .549, -.154], [.795, .546, -.154], [.707, .508, -.150], join,
   ],
-  // Splay early at the cradle tube, then cross behind the cylinder above the clutch cover.
+  // Right: splay around the right cradle tube, loop down and cross in front of both tubes to the left.
   header_right: [
     [.956, .692, .040], [.973, .691, .042], [.982, .682, .080], [1.052, .665, .085],
-    [1.041, .58, .123], [.985, .531, .147], [.795, .550, .187], [.690, .591, .174],
-    [.662, .611, .102], [.642, .611, -.075], [.643, .571, -.150], join,
+    [1.044, .585, .110], [1.037, .500, .085], [1.037, .456, .020], [1.031, .452, -.085],
+    [.980, .456, -.140], [.900, .480, -.157], [.800, .511, -.157], [.715, .498, -.152], join,
   ],
   collector: [join, [.558, .495, -.16], [.475, .574, -.161], inlet],
 };
@@ -92,7 +97,8 @@ export const sm610Slots = {
           },
         });
       }
-      return { hide: sys.hide };
+      return { hide: [...sys.hide, ...guards.can, ...(vis.kind === 'full' ? guards.full : [])]
+        .filter(id => model.partById.has(id)) };
     },
   },
 };

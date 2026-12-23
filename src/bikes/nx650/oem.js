@@ -43,6 +43,7 @@ const OEM = {
   front_brake_caliper: ['45100-MW2-781', 'CALIPER ASSY.,L.FR', 'F-0900 #3'],
   front_brake_pads: ['45105-MS8-008', 'PAD COMP,FR', 'F-0900 #5'],
   rear_brake_caliper: ['43100-MN9-036', 'CALIPER ASSY,RR', 'F-1300 #2'],
+  rear_disc_cover: ['43330-MN9-000', 'COVER,RR.DISK', 'F-1300 #14'],
   rear_brake_pads: ['43105-KT7-762 / 43106-KT7-762', 'PAD COMP.,A / B RR', 'F-1300 #4, #5'],
   rear_master_cyl: ['43500-MN9-016', 'M/C ASSY.,REAR', 'F-1200 #5'],
   front_brake_lever: ['53175-MN9-670', 'LEVER,R.HANDLE', 'F-0400 #19'],
@@ -67,6 +68,9 @@ const OEM = {
   tank_shroud_left: ['64210-MW2-000', 'COWL (left side cowl)', 'F-3100 #16', { 0: 'ZF' }],
   front_fender: ['61100-MN9-000', 'FENDER,FR.', 'F-0700 #9', { 0: 'ZJ' }],
   rear_fender: ['80100-MN9-000', 'FENDER ASSY (rear)', 'F-2500 #5', { 0: 'ZJ' }],
+  fork_guards: ['45340-MN9-000', 'COVER,BOTTOM CASE (right; the left one is part of the disc cover)', 'F-0700 #6', { 0: 'ZH' }],
+  front_disc_cover: ['45330-MN9-000', 'COVER,FR.DISK (1988–89 number; + 45331-MN9-000 MESH, 1990–94 stopper 45335-MW2-000)', 'F-0700 #2, #3', {}],
+  windscreen: ['61330-MN9-010', 'VISOR ASSY.', 'F-3100 #9', {}],
   // electrics
   headlight: ['33100-MN9-601', 'LIGHT ASSY,HEAD', 'F-0100 #2'],
   tail_light: ['33700-MN9-702', 'TAIL LIGHT ASSY.', 'F-2700 #2'],

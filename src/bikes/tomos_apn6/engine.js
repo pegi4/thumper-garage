@@ -4,6 +4,7 @@ import { outputShaft } from './chassis.js';
 // All internal lengths in mm. Rod c-c is an estimate. The cylinder angle was
 // measured from the cowl edges in both 1986 leaflet cameras (30°, ±2°).
 // Engine group centred on crank. Cylinder assemblies use +X along the bore.
+const mix=(a,b,t)=>a+(b-a)*t;
 const crankAt=[543,318], angle=30, L=90, R=21.5, axis=[Math.cos(angle*rad),Math.sin(angle*rad)];
 function internals({part,node,model,ticks}) {
   const r=model.rig;
@@ -217,37 +218,51 @@ function topEnd({model,part}) {
   const cowl=component('fan_cowl','Cylinder cooling jacket',[205,-63,-236],'Pressed silver jacket, wide at the fan and tapering to the plug. It steers the fan discharge over the head and fins.','Aluminium','207.754','cooling');
   // Station along the bore: half height, right half width, left half width.
   const stations=[[62,51,57,93],[82,51,57.5,87],[106,50,57.5,75],[130,48.6,57,67],[142,48,56,65],[152,47.4,54,63],[162,46.6,51.5,60.8],[170,45.7,49,58.3],[176,44.3,46.2,55.4],[181,41.8,42.6,51],[184.5,37.5,37.2,44.5],[186,32,31,37.5]];
-  const skin=(x,h,right,left,t)=>{
-    const w=right+left-2*t,shift=(right-left)/2;
-    return P.roundedRectPoints(w,2*(h-t),15-t,6,shift,0).map(p=>{
+  // The flat right flank stands slightly proud of the nose. It steps down over
+  // a pressed triangular fold and laps over the lower half along the split.
+  // Fold lines run from an apex near the top edge, read from the leaflet.
+  const apex=36, split=-32;
+  const flankAt=x=>interpolate(x,2), interpolate=(x,k)=>{
+    const i=Math.max(1,stations.findIndex(([at])=>at>=x)),[p,q]=[stations[i-1],stations[i]];
+    return p[k]+(q[k]-p[k])*(x-p[0])/(q[0]-p[0]);
+  };
+  const skin=(x,slant,lap,t)=>{
+    const [h,right,left]=[1,2,3].map(k=>interpolate(x,k)), w=right+left-2*t, shift=(right-left)/2;
+    const ring=P.roundedRectPoints(w,2*(h-t),15-t,6,shift,0).map(p=>[p.x,p.y]);
+    // The first corner ends at the foot of the flank, the second starts at its top.
+    const [foot,top]=[ring[6],ring[7]], flank=[];
+    for(let i=0;i<=8;i++) {
+      const y=mix(split,Math.min(apex,top[1]-.4),i/8), k=(apex-y)/(apex-split);
+      const p=[foot[0]+lap*k,y,slant*k];
+      if(i===0) flank.push([foot[0],split-.2,slant],[foot[0],split-.2,slant],p,p);
+      else flank.push(p);
+    }
+    ring.splice(7,0,...flank);
+    // Below the split the slant fades out round the lower corner.
+    for(let i=1;i<7;i++) ring[i]=[...ring[i],slant*i/6];
+    return ring.map(([z,y,dx=0])=>{
       // The right edge starts behind the carburettor, so the mouth is raked.
-      const open=T.MathUtils.clamp((p.x+20)/60,0,1)*20*T.MathUtils.clamp((112-x)/50,0,1);
-      return [x+open,p.y,p.x];
+      const open=T.MathUtils.clamp((z+20)/60,0,1)*20*T.MathUtils.clamp((112-x)/50,0,1);
+      return [x+open+dx,y,z];
     });
   };
-  const outer=stations.map(([x,...r])=>skin(x,...r,0)), inner=stations.slice(0,-1).map(([x,...r])=>skin(x,...r,2.4)).reverse();
+  const outer=[[62,0,.8],[82,0,1.2],[106,-5,1.8],[128,-10,2.4],[144.5,-12,2.8],[144.5,-12,2.8],[147,-2,0],[147,-2,0],[149.5,6.5,.9],[149.5,6.5,.9],[152.5,6.5,0],[162,3,0],[170,1,0],[176,0,0],[181,0,0],[184.5,0,0],[186,0,0]]
+    .map(([x,slant,lap])=>skin(x,slant,lap,0));
+  const inner=[184.5,181,176,170,162,142,106,82,62].map(x=>skin(x,0,0,2.4));
   rings(cowl,M.castAlu,outer,{caps:false});
   rings(cowl,M.castAlu,inner,{caps:false,flip:true});
   // Rolled lip closes the gap between the two skins at the mouth.
   rings(cowl,M.castAlu,[inner.at(-1),outer[0]],{caps:false});
-  const nose=plate(cowl,M.castAlu,P.roundedRectPoints(68,64,8,5,-3.2,0),0,3,.5,0,[{x:0,y:0,r:15,n:24}]);
+  const nose=plate(cowl,M.castAlu,P.roundedRectPoints(69.5,65,15,6,3.2,0),0,3,1.2,0,[{x:0,y:0,r:15,n:24}]);
   nose.rotation.y=Math.PI/2;
   nose.position.x=184.8;
-  // Nose screws, the pressed ramp on top and the split along the lower edge.
+  // Nose screws.
   for(const y of [26,-26]) {
     rod(cowl,M.zincBolt,[185,y,y>0?18:22],[190,y,y>0?18:22],5.4,14);
     box(cowl,M.darkSteel,[190.2,y,y>0?18:22],[.8,8,1.4],0);
   }
-  rings(cowl,M.castAlu,[[100,43,30,2],[138,43.2,30,9],[168,42,29,9],[180,37,27,3]].map(([x,y,z,w])=>creased([[x,y+3,z-w],[x,y+7,z],[x,y+2.4,z+w],[x,y-3,z]])));
-  // The flat right flank runs on to a slanted fold ahead of the rounded nose.
-  const flank=x=>{
-    const i=stations.findIndex(([at])=>at>=x),[a,b]=[stations[i-1],stations[i]];
-    return a[2]+(b[2]-a[2])*(x-a[0])/(b[0]-a[0]);
-  };
-  rings(cowl,M.castAlu,[[146,33,.1],[148.5,24,.8],[152,10,1.5],[156,-5,2.1],[160,-20,2.6],[162,-27,2.4],[163,-30.4,1.8]].map(([x,y,h])=>[
-    ...creased([[x-30,y,flank(x-30)-.1]]),[x-9,y,flank(x-9)+h*.75],[x,y,flank(x)+h],[x+7,y,flank(x+7)+h*.45],...creased([[x+15,y,flank(x+15)-.2],[x,y,flank(x)-3]])]));
-  // Split between the two halves of the jacket, under the fold.
-  tube(cowl,M.darkSteel,[83,100,124,142,158].map((x,i)=>[x,-32+i*.4,flank(x)+.1]),.9,6);
+  // Shadow gap under the lapped edge.
+  tube(cowl,M.darkSteel,[84,100,118,134,145].map(x=>[x,split-.9,flankAt(x)+.1]),.8,6);
 }
 export function engine(K) {
   K.model.rig.engine=K.node('engine',K.model.root,[...crankAt,0]);
@@ -275,18 +290,20 @@ export function plumbing({part}) {
     rod(intake,M.rubber,p,q,16,16);
   }
   const fuel=part('petcock','Fuel tap & line','fuel',[19,90,269],'Tap in the rear corner of the tank with a clear drop to the float bowl.');
-  rod(fuel,M.zincBolt,[552,572,60],[534,556,64],9,8);
-  box(fuel,M.zincBolt,[527,549,65],[22,20,20],2.5,42);
-  rod(fuel,M.zincBolt,[527,549,72],[527,549,82],6,14);
-  box(fuel,M.zincBolt,[520,545,83],[25,7,4],1.4,32);
-  rod(fuel,M.zincBolt,[533,540,66],[540,530,67],4.2,10);
-  tube(fuel,M.rubber,[[537,534,67],[556,522,76],[579,501,82],[589,471,82],[585,441,72],[572,421,57]],3.6,9);
+  // The body hangs level with the frame sticker and its lever points forward, so only the 6 is covered (leaflet).
+  rod(fuel,M.zincBolt,[552,572,60],[538,550,64],9,8);
+  box(fuel,M.zincBolt,[531,543,65],[22,20,20],2.5,42);
+  rod(fuel,M.zincBolt,[531,543,72],[531,543,82],6,14);
+  box(fuel,M.zincBolt,[538,547,83],[25,7,4],1.4,32);
+  rod(fuel,M.zincBolt,[537,534,66],[544,524,67],4.2,10);
+  tube(fuel,M.rubber,[[541,528,67],[556,522,76],[579,501,82],[589,471,82],[585,441,72],[572,421,57]],3.6,9);
   const spark=part('ht_lead_plug_cap','Ignition coil, lead & cap','electrical',[109,47,-147],'Coil sits above the inlet and feeds the plug through a screened metal elbow.');
   // Elbow follows the bore, then turns up into the rubber boot.
   const nose=n=>[crankAt[0]+n*axis[0],crankAt[1]+n*axis[1],0];
   tube(spark,M.aluminum,[nose(186),nose(213),nose(223),[741,438,0],[743,449,0]],10.6,16);
   rod(spark,M.aluminum,nose(184),nose(194),12.4,18);
-  rod(spark,M.rubber,[744,448,0],[750,474,0],7.8,14,5);
+  rod(spark,M.rubber,[742.2,444,0],[744.2,453,0],11.6,18);
+  rod(spark,M.rubber,[744.2,453,0],[750,474,0],11.6,18,5);
   tube(spark,M.rubber,[[749,470,0],[757,492,-3],[753,518,-8],[731,534,-13],[694,523,-17],[646,490,-20],[614,467,-22]],3.6,9);
   rod(spark,M.blackPlastic,[616,468,-22],[572,443,-26],13,18);
   const pipe=part('exhaust_header','Chromed exhaust elbow','exhaust',[165,-104,185],

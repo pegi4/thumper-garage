@@ -89,6 +89,21 @@ function brakes(ctx,front,node,sign) {
   const disc = P.brakeDisc({diameter:front ? .298 : .245,thickness:.005,
     carrierBolts:5,boltCircle:front ? .056 : .055,bore:.084,
     floating:front,bobbins:10,band:front ? .040 : .034});
+  if (front) {
+    // Black spider with five open windows, as in the press photos.
+    const carrier = disc.getObjectByName('carrier'), edge = [];
+    for (let i=0;i<96;i++) {
+      const a = i*tau/96;
+      edge.push({x:(.103+.010*Math.max(0,Math.cos(a*5))**8)*Math.cos(a),y:(.103+.010*Math.max(0,Math.cos(a*5))**8)*Math.sin(a)});
+    }
+    const holes = [{x:0,y:0,r:.042,n:40}];
+    for (let i=0;i<5;i++) {
+      const arc = (r,span) => Array.from({length:9},(_,k)=>polar(r,i*tau/5+(k/8-.5)*span));
+      holes.push(P.filletPolygon([...arc(.091,.92),...arc(.067,.70).reverse()],.004,2),
+        {x:.056*Math.cos((i+.5)*tau/5),y:.056*Math.sin((i+.5)*tau/5),r:.0042,n:10});
+    }
+    carrier.geometry = P.plateGeometry(edge.map(p=>[p.x,p.y]),.0065,{holes,bevel:.0006});
+  }
   disc.position.z = z;
   if (sign<0) disc.rotation.y = Math.PI;
   part(key+'_disc',label+' brake disc','brakes',disc,[front ? .49 : -.49,0,sign*.31],
@@ -138,8 +153,8 @@ function brakes(ctx,front,node,sign) {
 function casting(front,width,material) {
   const w = width/2, R = .2159;
   const half = [[.198,0],[.199,w*.51],[.207,w*.69],[.208,w],[.212,w+.005],
-    [.224,w+.005],[.225,w+.001],[R,w],[R,w*.63],[.205,w*.48],[.204,0]];
-  const rim = P.lathe([...half,...half.slice(1,-1).reverse().map(([r,z])=>[r,-z])],
+    [.2285,w+.005],[.2295,w+.001],[R,w],[R,w*.63],[.205,w*.48],[.204,0]];
+  const rim = P.lathe([...half,...half.slice(1,-1).reverse().map(([r,z])=>[r,-z])].reverse(),
     {axis:'z',closed:true,material,segments:96});
   const l = front ? -.06475 : -.098, r = front ? .06475 : .0935;
   const hub = P.lathe([[.010,l],[.063,l],[.065,l+.004],[.065,l+.012],[.051,l+.022],

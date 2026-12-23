@@ -155,7 +155,8 @@ for (const section of ['fireroad', 'forest']) {
   verify('all', camera.clone());
   assert.equal(verify(false).removedMain, 0);
 }
-assert.ok(rows.every(row => row.removedMain > 20_000));
+// A far tree is one camera-facing quad (2 triangles) since the impostor atlas: all scenery in view is a quarter of what it was.
+assert.ok(rows.every(row => row.removedMain > (row.mode === 'far' ? 2_000 : 10_000)));
 assert.ok(rows.some(row => row.shadowOnly > 0));
 assert.equal([...world.props()].length, obstacleCount);
 hook.dispose();

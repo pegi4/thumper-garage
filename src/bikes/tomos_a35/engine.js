@@ -8,6 +8,8 @@ const satin=(color,metalness,roughness,finish)=>withFinish(
   new T.MeshStandardMaterial({color,metalness,roughness}),finish);
 const casePaint=satin(0x34363b,.39,.39,'castDark');
 const finPaint=satin(0x393a3c,.46,.48,'castDark');
+// Raised lettering, rubbed a little brighter than the paint around it.
+const letterPaint=satin(0x5f6166,.5,.36,'castDark');
 const stovePaint=satin(0x363539,.35,.47,'sooty');
 
 const angle=30, axis=[Math.cos(angle*rad),Math.sin(angle*rad)];
@@ -127,23 +129,23 @@ function cases({part,model}) {
       const lip=P.filletPolygon(outline,32,6);
       plate(cover,casePaint,lip,48,30,1,0,[P.offsetPolygon(lip,-5)]);
       plate(cover,casePaint,outline,64,15,6,32,[{x:0,y:0,r:47,n:36}]);
-      bolt(cover,-122,-11,75,13);
+      bolt(cover,-122,-11,75,13,casePaint);
     }
     if(s<0) {
       // The left cover flares over the 26-tooth sprocket, leaving
       // the returning and lower chain runs clear behind it.
       plate(cover,casePaint,[[-168,-37],[-143,52],[-11,57],[25,28],[11,-42],[-92,-56]],
         -70,9,3,17,[{x:-118,y:0,r:17,n:24}]);
-      bolt(cover,-83,32,-76,5);
-      bolt(cover,-68,-31,-76,5);
+      bolt(cover,-83,32,-76,5,casePaint);
+      bolt(cover,-68,-31,-76,5,casePaint);
     }
     const offset=s>0?10:0;
     turn(cover,casePaint,[[48,-37],[54,-38],[55,-62],[53,-72],[46,-76],[0,-76],[0,-72],[48,-69]].reverse(),
       [0,0,s*offset]).rotation.y=s>0?Math.PI:0;
-    const label=group(cover,[0,0,s*(77+offset)],s*21);
-    box(label,M.anodizedBlack,[0,0,0],[83,23,3],1);
-    badge(label,casePaint,0,0,2*s,s,.74);
-    for(const a of [23,142,220,319]) bolt(cover,...polar(51,a,s*(70+offset)),4);
+    const label=group(cover,[0,0,s*(77+offset)],30);
+    box(label,letterPaint,[0,-14,0],[92,1.8,3],0);
+    badge(label,letterPaint,0,1,.6*s,s,.84);
+    for(const a of [23,142,220,319]) bolt(cover,...polar(51,a,s*(70+offset)),4,casePaint);
   }
 }
 
@@ -151,27 +153,36 @@ function cylinder({part,model,ticks}) {
   const bore=(id,title,offset,desc,spec,kind='engine')=>
     group(part(id,title,kind,offset,desc,model.rig.engine,'',spec),[0,0,0],angle);
   const barrel=bore('cylinder','Reed-valve cylinder',[202,-75,0],'Air-cooled 67 mm barrel with 38 mm bore.','227333');
-  turn(barrel,M.castIron,[[19,45],[26,45],[26,67],[35,67],[35,134],[19,134]],undefined,'x');
+  turn(barrel,M.castIron,[[19,45],[26,45],[26,67],[41,67],[41,134],[19,134]],undefined,'x');
   const head=bore('cylinder_head','Cylinder head',[319,-15,0],'Finned head clamped by four studs.','223466');
-  for(let i=0;i<9;i++) {
-    const fin=plate(i<7?barrel:head,finPaint,P.roundedRectPoints(106,105,14,4),0,3,.6,0,
-      [{x:0,y:0,r:i<7?31:24,n:24}]);
-    fin.rotation.y=Math.PI/2;
-    fin.position.x=70+i*9.5;
+  // Fiche A and all three photos: the fins lie along the bore, stacked from the
+  // bottom to the top, with one joint between barrel and head. Outline estimated.
+  const fin=(owner,xz,y)=>{plate(owner,finPaint,xz,0,5,0,2).rotation.x=Math.PI/2;
+    owner.children.at(-1).position.y=y};
+  for(let i=0;i<12;i++) {
+    const y=(i-5.5)*10.6,edge=Math.abs(y);
+    // Leave the bore open, and the top face clear for the reed block.
+    const core=Math.max(edge<33?Math.sqrt(33*33-y*y):0,y>30?27:0);
+    const base=edge>50?88:edge>40?79:71;
+    const side=s=>[[base,s*core],[base,s*37],[base+19,s*52],[132,s*52],[132,s*core]];
+    if(core) for(const s of sides) fin(barrel,side(s),y);
+    else fin(barrel,[[base,-37],[base,37],[base+19,52],[132,52],[132,-52],[base+19,-52]],y);
+    const front=182+11*(1-(y/60)**2);
+    if(edge<14) for(const s of sides) fin(head,[[136,s*17],[136,s*52],[front-16,s*52],[front,s*36],[front,s*17]],y);
+    else fin(head,[[136,-52],[136,52],[front-16,52],[front,34],[front,-34],[front-16,-52]],y);
   }
-  rod(head,finPaint,[134,0,0],[165,0,0],28,28);
-  for(let i=-5;i<=5;i++) {
-    const h=54-i*i*.86;
-    plate(head,finPaint,[[145,-h],[179,-h],[194-i*i*.46,-21],[189-i*i*.5,h-9],[146,h]],i*9,3,1,6);
-  }
-  // Shallow steps interrupt the outer fins either side of the plug.
-  for(const s of sides) for(let j=-2;j<=2;j++) {
-    const length=32-3*Math.abs(j);
-    box(head,finPaint,[146+length/2,j*10,s*46.5],[length,2.7,4],1);
+  box(head,finPaint,[154,0,0],[34,112,88],0);
+  // Solid jacket behind the barrel fins, open for the liner and the reed block.
+  plate(barrel,finPaint,[[-44,-56],[44,-56],[44,44],[-44,44]],0,38,0,0,[{x:0,y:0,r:41,n:32}]).rotation.y=Math.PI/2;
+  barrel.children.at(-1).position.x=113;
+  // Plain pad across the upper fins on both sides.
+  for(const s of sides) {
+    box(barrel,finPaint,[107,27,s*46],[48,18,13],1);
+    box(head,finPaint,[155,27,s*46],[37,18,13],1);
   }
   for(const y of sides) for(const z of sides) {
-    rod(head,M.stainless,[49,y*32,z*32],[170,y*32,z*32],3.5,8);
-    rod(head,M.stainless,[164,y*32,z*32],[173,y*32,z*32],7,6);
+    rod(head,M.blackSteel,[49,y*32,z*32],[170,y*32,z*32],3.5,8);
+    rod(head,M.blackSteel,[164,y*32,z*32],[173,y*32,z*32],7,6);
   }
   const plug=bore('spark_plug','Spark plug',[413,22,0],'Central plug between the head fins.','044511','electrical');
   put(plug,P.sparkPlug({thread:.014,hex:.021,reach:.012}),[166,0,0],-90).scale.setScalar(1000);
@@ -207,16 +218,16 @@ function plumbing({part}) {
   const shell=part('silencer','Pressed silencer','exhaust',[-190,-122,267],
     'Tapered shell with a crimped perimeter seam.',undefined,'Steel','227571');
   const can=group(shell,[0,165,99]);
-  turn(can,stovePaint,[[18,-152],[27,-146],[36,-125],[39,-102],[39,204],[34,269],[20,395],[19,424],
-    [13,424],[15,390],[31,267],[36,203],[36,-99],[30,-130],[18,-147]],undefined,'x',40);
-  for(const z of sides) tube(can,stovePaint,[[-145,0,26*z],[-106,0,39*z],[177,0,39*z],[262,0,35*z],[390,0,21*z]],2);
-  for(const [x,r] of [[-144,30],[390,22],[414,20]]) {
+  turn(can,stovePaint,[[18,-152],[23,-146],[30,-125],[33,-102],[33,204],[30,269],[20,395],[19,424],
+    [13,424],[15,390],[27,267],[30,203],[30,-99],[25,-130],[18,-147]],undefined,'x',40);
+  for(const z of sides) tube(can,stovePaint,[[-145,0,23*z],[-106,0,33*z],[177,0,33*z],[262,0,30.5*z],[390,0,21*z]],2);
+  for(const [x,r] of [[-144,26],[390,22],[414,20]]) {
     turn(can,stovePaint,[[r-3,x],[r,x+1],[r,x+5],[r-3,x+6]],undefined,'x');
   }
   const insert=part('silencer_baffle','Removable baffle','exhaust',[-564,-135,260],
     'Inner outlet tube with spacing rings and end seal.',undefined,'Steel','227565');
   turn(insert,M.darkSteel,[[8,-180],[10,-180],[10,245],[8,245]],[0,165,99],'x');
-  for(const [x,r] of [[-151,23],[104,34],[231,31]]) turn(insert,M.darkSteel,[[10,x],[r,x],[r,x+3],[10,x+3]],[0,165,99],'x');
+  for(const [x,r] of [[-151,18],[104,29],[231,28]]) turn(insert,M.darkSteel,[[10,x],[r,x],[r,x+3],[10,x+3]],[0,165,99],'x');
   const clamp=part('silencer_bracket','Silencer support','exhaust',[-102,-120,421],'Supports the silencer at the lower frame.');
   plate(clamp,M.blackSteel,[[233,189],[326,267],[356,260],[305,173]],79,5,1,7);
   bolt(clamp,340,251,84,8,M.blackSteel);

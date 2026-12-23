@@ -83,7 +83,7 @@ export function buildCooling({part}) {
   const outline=[[.695,.547],[.70,.627],[.753,.65],[.875,.614],[.782,.563]];
   const cap=V(.79,.610,.187);
   part('coolant_reservoir','Coolant expansion tank','cooling',batch(
-    panel(outline,.162,.032,plastic('#b5b4ac'),[],.012),
+    panel(outline,.162,.032,plastic('#8a8981'),[],.012),
     panel(outline,.181,.006,M.blackPlastic,[P.roundedHull([[.718,.569,.006],[.725,.6,.006]])]),
     turned(cap,Z,[[0,-.014],[.017,-.014],[.017,.005],[.014,.009],[0,.009]],black,14),
     bolt(V(.847,.61,.184)),bolt(V(.712,.611,.184))),

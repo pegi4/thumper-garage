@@ -1,8 +1,8 @@
 import { strict as assert } from 'node:assert';
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync, existsSync, readFileSync, readdirSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { audit, auditSite, copyPublic, eligible } from './publish-snapshot.mjs';
+import { basename, dirname, join } from 'node:path';
+import { audit, auditAssets, auditSite, copyPublic, eligible } from './publish-snapshot.mjs';
 import { BIKES } from '../src/bikes/registry.js';
 
 for (const name of [
@@ -33,6 +33,61 @@ for (const { id } of BIKES) {
 }
 assert.equal(eligible('public/bikes/unreviewed.webp'), false);
 assert.equal(eligible('public/bikes/xr650r.png'), false);
+// the link preview picture passes only as the exact reviewed render, at its one path
+const link = readFileSync('public/og.jpg');
+assert.equal(eligible('public/og.jpg'), true);
+audit('public/og.jpg', link);
+audit('og.jpg', link);
+assert.throws(() => audit('og.jpg', Buffer.from('replacement')), /Unreviewed/);
+assert.throws(() => audit('photos/og.jpg', link), /Unreviewed/);
+assert.equal(eligible('public/other.jpg'), false);
+assert.equal(eligible('src/og.jpg'), false);
+// Ride-world textures and the rider body: exact path and content, in the source and in the built site.
+const assets = JSON.parse(readFileSync('tools/public-asset-hashes.json', 'utf8'));
+const textures = Object.keys(assets).filter(n => n.startsWith('src/'));
+const built = n => 'assets/' + basename(n, '.webp') + '-Ab_9-xYz.webp';
+const flip = data => { const copy = Buffer.from(data); copy[copy.length >> 1] ^= 1; return copy; };
+assert.deepEqual(textures.map(n => basename(n)).sort(),
+  readdirSync('src/sim/world/assets').filter(n => n.endsWith('.webp')).sort());
+assert.deepEqual(Object.keys(assets).filter(n => !n.startsWith('src/')).sort(),
+  ['tools/asset-pipeline/world/erode.c', 'tools/rider/body-cc0.bin']);
+for (const name of Object.keys(assets)) {
+  const data = readFileSync(name);
+  assert.equal(eligible(name), true, name);
+  audit(name, data);
+  assert.throws(() => audit(name, flip(data)), /Unreviewed asset/, name);
+}
+for (const name of textures) {
+  const data = readFileSync(name), site = built(name);
+  audit(site, data);
+  assert.throws(() => audit(site, flip(data)), /Unreviewed asset/);
+  for (const bad of [basename(name), 'uploads/' + site, site.replace('-Ab_9-xYz', ''), site.replace('xYz', 'xYz12'),
+    'src/sim/other/' + basename(name), 'assets/other-Ab_9-xYz.webp', name.replace('.webp', '.bin')])
+    assert.throws(() => audit(bad, data), /Unreviewed|binary/, bad);
+}
+assert.throws(() => audit(built('grass-hi.webp'), readFileSync('src/sim/world/assets/grass-lo.webp')), /Unreviewed asset/);
+for (const name of ['src/sim/world/assets/extra-hi.webp', 'src/sim/world/assets/grass-hi.png', 'src/sim/world/grass-hi.webp',
+  'src/sim/rider-mesh/mx-high.bin', 'tools/rider/body.bin', 'tools/body-cc0.bin', 'tools/rider/erode.c'])
+  assert.equal(eligible(name), false, name);
+// Each asset has a source and a licence in notes that reach the public copy.
+const credits = readFileSync('src/sim/world/assets/CREDITS.md', 'utf8').split('\n').filter(l => l.startsWith('| '));
+for (const name of textures) {
+  if (basename(name) === 'starter.webp') {
+    // small copies of the other files, which each have their own row
+    assert.equal(credits.filter(l => /^\| starter \| tiny copies of all the files above .*\| as above \|$/.test(l)).length, 1, name);
+    continue;
+  }
+  const rows = credits.filter(l => l.startsWith('| ' + basename(name, '.webp').replace(/-(?:hi|lo)$/, '') + '-hi/lo'));
+  assert.equal(rows.length, 1, name);
+  assert.match(rows[0], /https:\/\/.*\| CC0 \|$|made here.*\| project \|$/, name);
+}
+const rider = readFileSync('research/RIDER.md', 'utf8');
+for (const fact of ['tools/rider/body-cc0.bin', 'Blender Studio', 'licence CC0', 'https://mirror.blender.org/', 'src/sim/rider-mesh/'])
+  assert.ok(rider.includes(fact), fact);
+for (const [name, data] of [['src/sim/world/assets/CREDITS.md', readFileSync('src/sim/world/assets/CREDITS.md')], ['research/RIDER.md', Buffer.from(rider)]]) {
+  assert.equal(eligible(name), true, name);
+  audit(name, data);
+}
 const dir = mkdtempSync(join(tmpdir(), 'public-filter-'));
 try {
   const dst = join(dir, 'result');
@@ -46,5 +101,41 @@ try {
   assert.equal(auditSite(dst), 1);
   symlinkSync(join(src, '.env'), join(dst, 'download.js'));
   assert.throws(() => auditSite(dst), /link/);
+
+  // a full source copy, then a site with one built copy of each texture
+  const tree = join(dir, 'tree'), site = join(dir, 'site');
+  for (const name of Object.keys(assets)) {
+    mkdirSync(dirname(join(tree, name)), { recursive: true });
+    cpSync(name, join(tree, name));
+  }
+  const count = Object.keys(assets).length;
+  assert.deepEqual(copyPublic(tree, join(dir, 'copy')), { copied: count, filtered: 0 });
+  auditAssets(join(dir, 'copy'));
+  const extra = join(tree, 'src/sim/world/assets/extra-hi.webp');
+  cpSync(textures[0], extra);
+  assert.throws(() => copyPublic(tree, join(dir, 'unlisted')), /Unreviewed asset/);
+  rmSync(extra);
+  writeFileSync(join(tree, textures[0]), flip(readFileSync(textures[0])));
+  assert.throws(() => copyPublic(tree, join(dir, 'changed')), /Unreviewed asset/);
+  rmSync(join(tree, textures[0]));
+  assert.throws(() => auditAssets(tree), /Missing asset/);
+  mkdirSync(join(site, 'assets'), { recursive: true });
+  writeFileSync(join(site, 'index.html'), 'game');
+  writeFileSync(join(site, 'licenses.md'), 'notices');
+  const starter = 'src/sim/world/assets/starter.webp', worker = join(site, 'assets/world-textures.worker-Ab_9-xYz.js');
+  for (const name of textures) if (name !== starter) cpSync(name, join(site, built(name)));
+  const embed = data => writeFileSync(worker, 'const s = "data:image/webp;base64,' + data.toString('base64') + '";');
+  embed(flip(readFileSync(starter)));
+  assert.throws(() => auditAssets(site, true), /Expected one built copy/);
+  embed(readFileSync(starter));
+  assert.equal(auditSite(site), textures.length + 2);
+  auditAssets(site, true);
+  for (const name of ['notes.md', 'assets/body-cc0-Ab_9-xYz.bin', 'assets/extra-Ab_9-xYz.webp']) {
+    cpSync(textures[0], join(site, name));
+    assert.throws(() => auditSite(site), /Unreviewed/, name);
+    rmSync(join(site, name));
+  }
+  rmSync(join(site, built(textures[0])));
+  assert.throws(() => auditAssets(site, true), /Expected one built copy/);
 } finally { rmSync(dir, { recursive: true, force: true }); }
-console.log('Publication filter, clip fingerprints, site audit and private-path tests passed');
+console.log('Publication filter, clip and asset fingerprints, asset credits, site audit and private-path tests passed');

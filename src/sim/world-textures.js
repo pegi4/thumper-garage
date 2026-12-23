@@ -146,110 +146,78 @@ export function makeGroundTextures(seed) {
   return out;
 }
 
+/** Stand-in for the photo foliage atlas (same cells: world/foliage.js CELL). */
 export function makeFoliageAtlas(seed) {
   const S = 1024, d = new Uint8Array(S * S * 4);
   const rng = mulberry32(seed + 202);
   const px = (x, y) => (y * S + x) * 4;
-  // bark (x 512..767, y 0..511): neutral light grey with vertical streaks & dark marks
-  {
-    const n = tileNoise(256, 8, rng), n2 = tileNoise(256, 48, rng);
-    for (let y = 0; y < 512; y++) for (let x = 0; x < 256; x++) {
-      const k = (y & 255) * 256 + x;
-      const col = n[((y >> 3) & 255) * 256 + x];
-      const streak = 0.5 + 0.5 * Math.sin(x * 0.55 + col * 12);
-      const v = 0.62 + 0.25 * streak * n2[k] + 0.18 * (n[k] - 0.5);
-      const i = px(512 + x, y);
-      d[i] = c255(225 * v); d[i + 1] = c255(220 * v); d[i + 2] = c255(212 * v); d[i + 3] = 255;
-    }
-    for (let k = 0; k < 260; k++) {
-      const x = 512 + rng() * 256, y = rng() * 512, w = 3 + rng() * 12;
-      line(S, S, x - w, y, x + w, y + (rng() - 0.5) * 2, 1.0, (i) => { d[i] *= 0.35; d[i + 1] *= 0.35; d[i + 2] *= 0.35; }, false);
+  // bark: spruce / larch (x 770..893) and beech (x 898..1021), y 0..509
+  const n = tileNoise(256, 8, rng), n2 = tileNoise(256, 48, rng);
+  for (const [x0, base, rough] of [[768, [92, 74, 62], 1], [896, [128, 124, 114], 0.35]]) {
+    for (let y = 0; y < 512; y++) for (let x = 0; x < 128; x++) {
+      const k = (y & 255) * 256 + x, streak = 0.5 + 0.5 * Math.sin(x * 0.55 + n[((y >> 3) & 255) * 256 + x] * 12);
+      const v = 1 + rough * (0.7 * streak * n2[k] - 0.4) + 0.3 * (n[k] - 0.5), i = px(x0 + x, y);
+      d[i] = c255(base[0] * v); d[i + 1] = c255(base[1] * v); d[i + 2] = c255(base[2] * v); d[i + 3] = 255;
     }
   }
-  // foliage mass (x 768..1023, y 0..511): dense dark clumps with lighter leaf speckles (opaque)
-  {
-    const n = tileNoise(256, 16, rng), n2 = tileNoise(256, 64, rng);
-    for (let y = 0; y < 512; y++) for (let x = 0; x < 256; x++) {
-      const k = (y & 255) * 256 + x;
-      const v = 0.55 + 0.6 * n[k] * n2[k] + 0.25 * (n2[k] - 0.5);
-      const i = px(768 + x, y);
-      d[i] = c255(52 * v); d[i + 1] = c255(78 * v); d[i + 2] = c255(40 * v); d[i + 3] = 255;
-    }
-    for (let k = 0; k < 2600; k++) {
-      const x = 768 + 2 + rng() * 252, y = 2 + rng() * 508, r = 1 + rng() * 2.2, l = 0.8 + rng() * 0.7;
-      disc(S, x, y, r, (i) => { d[i] = c255(60 * l); d[i + 1] = c255(96 * l); d[i + 2] = c255(46 * l); }, S);
-    }
-  }
-  // pine branch spray (x 0..511, y 0..1023): twig from the base (y=0) to the tip, dense needles
-  {
-    const needle = (x0, y0, ang, L, lum) => {
-      const cr = 30 * lum, cg = 58 * lum, cb = 32 * lum;
-      line(S, S, x0, y0, x0 + Math.cos(ang) * L, y0 + Math.sin(ang) * L, 1.05, (i, t) => {
-        const tip = 1 + 0.45 * t;
-        d[i] = c255(cr * tip); d[i + 1] = c255(cg * tip); d[i + 2] = c255(cb * tip); d[i + 3] = 255;
-      }, false);
-    };
-    const twig = (x0, y0, x1, y1, w, depth) => {
-      const len = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / len, uy = (y1 - y0) / len;
-      const a0 = Math.atan2(uy, ux);
-      const nN = Math.floor(len / 0.9);
+  // conifer sprays: twig from the base (y0) to the tip, needles both sides
+  const spray = ([x0, x1, y0, y1], [cr, cg, cb], reach, loose) => {
+    const inside = (x, y) => x > x0 + 2 && x < x1 - 2 && y > y0 + 2 && y < y1 - 2;
+    const twig = (ax, ay, bx, by, depth) => {
+      const len = Math.hypot(bx - ax, by - ay), a0 = Math.atan2(by - ay, bx - ax), nN = Math.floor(len / (loose ? 2.2 : 1.2));
       for (let k = 0; k < nN; k++) {
-        const t = k / nN, cx = x0 + (x1 - x0) * t, cy = y0 + (y1 - y0) * t;
-        const reach = (depth ? 30 : 40) * (0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, t * 1.05 + 0.06)));
+        const t = k / nN, cx = ax + (bx - ax) * t, cy = ay + (by - ay) * t;
         for (const sd of [-1, 1]) {
-          const ang = a0 + sd * (0.75 + rng() * 0.45);
-          needle(cx, cy, ang, reach * (0.55 + rng() * 0.5), 0.7 + rng() * 0.6 + 0.25 * t);
+          const ang = a0 + sd * (0.75 + rng() * 0.45), L = reach * (0.45 + 0.55 * Math.sin(Math.PI * Math.min(1, t * 1.05 + 0.06))) * (0.55 + rng() * 0.5), lum = 0.7 + rng() * 0.6 + 0.25 * t;
+          const ex = cx + Math.cos(ang) * L, ey = cy + Math.sin(ang) * L;
+          if (!inside(cx, cy) || !inside(ex, ey)) continue;
+          line(S, S, cx, cy, ex, ey, 0.8, (i, u) => { const tip = lum * (1 + 0.45 * u); d[i] = c255(cr * tip); d[i + 1] = c255(cg * tip); d[i + 2] = c255(cb * tip); d[i + 3] = 255; }, false);
         }
       }
-      line(S, S, x0, y0, x1, y1, w, (i) => { d[i] = 66; d[i + 1] = 50; d[i + 2] = 36; d[i + 3] = 255; }, false);
-      if (depth === 0) {
-        for (let k = 0; k < 16; k++) {
-          const t = 0.05 + k * 0.056, cx = x0 + (x1 - x0) * t, cy = y0 + (y1 - y0) * t;
-          const sd = k % 2 ? 1 : -1;
-          const ang = a0 + sd * (0.85 + rng() * 0.25);
-          const L = 250 * (1 - t * 0.8);
-          twig(cx, cy, clamp(cx + Math.cos(ang) * L, 30, 482), cy + Math.sin(ang) * L, 1.6, 1);
-        }
+      if (depth === 0) for (let k = 0; k < 14; k++) {
+        const t = 0.05 + k * 0.064, ang = a0 + (k % 2 ? 1 : -1) * (0.85 + rng() * 0.25), L = (x1 - x0) * 0.52 * (1 - t * 0.8);
+        twig(ax + (bx - ax) * t, ay + (by - ay) * t, ax + (bx - ax) * t + Math.cos(ang) * L, ay + (by - ay) * t + Math.sin(ang) * L, 1);
       }
     };
-    twig(256, 8, 256, 1000, 3.2, 0);
-  }
-  // leaf cluster (x 512..1023, y 512..1023)
-  {
-    const cx0 = 768, cy0 = 768;
-    for (let k = 0; k < 12; k++) {
-      const a = rng() * Math.PI * 2, L = 80 + rng() * 140;
-      line(S, S, cx0, cy0, cx0 + Math.cos(a) * L, cy0 + Math.sin(a) * L, 2, (i) => { d[i] = 80; d[i + 1] = 64; d[i + 2] = 44; d[i + 3] = 255; }, false);
-    }
-    for (let k = 0; k < 900; k++) {
-      const a = rng() * Math.PI * 2, r = Math.sqrt(rng()) * 228;
-      const cx = cx0 + Math.cos(a) * r, cy = cy0 + Math.sin(a) * r;
-      const L = 11 + rng() * 12, W = L * (0.42 + rng() * 0.2), ang = rng() * Math.PI;
-      const g = 0.5 + rng() * 0.5 + 0.2 * (1 - r / 228), yel = rng() < 0.06;
-      const ca = Math.cos(ang), sa = Math.sin(ang);
-      for (let y = Math.floor(cy - L); y <= cy + L; y++) for (let x = Math.floor(cx - L); x <= cx + L; x++) {
-        if (x < 516 || x > 1019 || y < 516 || y > 1019) continue;
-        const lx = (x - cx) * ca + (y - cy) * sa, ly = -(x - cx) * sa + (y - cy) * ca;
-        const q = (lx / L) ** 2 + (ly / W) ** 2;
+    twig((x0 + x1) / 2, y0 + 4, (x0 + x1) / 2, y1 - 8, 0);
+  };
+  spray([4, 380, 4, 509], [34, 56, 32], 24, false);
+  spray([388, 764, 4, 509], [30, 50, 30], 24, false);
+  spray([686, 1022, 515, 1022], [84, 104, 46], 14, true);
+  // broadleaf sprays
+  for (const x0 of [2, 344]) {
+    const cx0 = x0 + 168, cy0 = 768;
+    for (let k = 0; k < 420; k++) {
+      const a = rng() * Math.PI * 2, r = Math.sqrt(rng()), cx = cx0 + Math.cos(a) * r * 145, cy = cy0 + Math.sin(a) * r * 225;
+      const L = 9 + rng() * 9, W = L * (0.45 + rng() * 0.2), ang = rng() * Math.PI, g = 0.55 + rng() * 0.6, ca = Math.cos(ang), sa = Math.sin(ang);
+      for (let y = Math.max(515, Math.floor(cy - L)); y <= Math.min(1021, cy + L); y++) for (let x = Math.max(x0 + 2, Math.floor(cx - L)); x <= Math.min(x0 + 334, cx + L); x++) {
+        const lx = (x - cx) * ca + (y - cy) * sa, ly = -(x - cx) * sa + (y - cy) * ca, q = (lx / L) ** 2 + (ly / W) ** 2;
         if (q > 1) continue;
-        const i = px(x, y);
-        const vein = Math.abs(ly) < 0.7 ? 0.82 : 1;
-        const sh = (1.08 - 0.35 * q) * vein * g;
-        d[i] = c255((yel ? 88 : 38) * sh); d[i + 1] = c255((yel ? 92 : 68) * sh); d[i + 2] = c255((yel ? 34 : 24) * sh); d[i + 3] = 255;
+        const i = px(x, y), sh = (1.08 - 0.35 * q) * (Math.abs(ly) < 0.7 ? 0.82 : 1) * g;
+        d[i] = c255(66 * sh); d[i + 1] = c255(92 * sh); d[i + 2] = c255(36 * sh); d[i + 3] = 255;
       }
     }
   }
-  // bleed colour into transparent texels (no dark fringes when mipmapped)
-  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-    const i = px(x, y);
-    if (d[i + 3]) continue;
-    const inLeaf = x >= 512 && y >= 512;
-    d[i] = inLeaf ? 46 : 30; d[i + 1] = inLeaf ? 76 : 56; d[i + 2] = inLeaf ? 30 : 30;
-  }
+  // no dark fringes when mipmapped
+  for (let i = 0; i < d.length; i += 4) if (!d[i + 3]) { d[i] = 44; d[i + 1] = 62; d[i + 2] = 32; }
   return dataTex(d, S, S, { repeat: false });
 }
 
-export function makeMiscTextures(seed) {
+/** Stand-in for the rendered far trees (frames: world/foliage.js TREE). */
+export function makeTreeImpostors(seed) {
+  const W = 320, H = 256, d = new Uint8Array(W * H * 4), n = tileNoise(256, 32, mulberry32(seed + 404));
+  const kinds = [[0, 0, 64, 5, [40, 54, 36], (v, u) => 0.92 * (1 - v) ** 0.85 * (0.72 + 0.28 * Math.sin(v * 60 + Math.abs(u) * 3)), 0.04],
+    [0, 128, 96, 2, [70, 88, 38], (v) => (v < 0.2 ? 0 : 0.95 * Math.sqrt(Math.max(0, 1 - ((v - 0.58) / 0.4) ** 2))), 0.06],
+    [192, 128, 64, 2, [96, 108, 48], (v) => (v < 0.1 ? 0 : 0.8 * (1 - v) ** 0.75), 0.04]];
+  for (const [x0, y0, w, count, c, width, trunk] of kinds) for (let y = 0; y < 128; y++) for (let x = 0; x < w * count; x++) {
+    const i = ((y0 + y) * W + x0 + x) * 4, v = (y + 0.5) / 128, u = ((x % w) + 0.5) / w * 2 - 1, k = n[((y * 3) & 255) * 256 + ((x * 3) & 255)];
+    const on = Math.abs(u) < width(v, u) * (0.72 + 0.5 * k), stem = Math.abs(u) < trunk && v < 0.5, sh = on ? 0.6 + 0.7 * k * (0.6 + 0.5 * v) : 1;
+    d[i] = (on || !stem ? c[0] : 90) * sh; d[i + 1] = (on || !stem ? c[1] : 80) * sh; d[i + 2] = (on || !stem ? c[2] : 70) * sh; d[i + 3] = on || stem ? 255 : 0;
+  }
+  return dataTex(d, W, H, { repeat: false });
+}
+
+export function makeMiscTextures(seed, withBlades = true) {
   const rng = mulberry32(seed + 303);
   const out = {};
   // straw (hay bale) 128²
@@ -306,8 +274,8 @@ export function makeMiscTextures(seed) {
     }
     out.waterN = dataTex(d, S, S, { srgb: false });
   }
-  // grass blades (alpha) 128×128
-  {
+  // stand-in for the photo grass cards: 2 x 2 cells of the same blades
+  if (withBlades) {
     const W = 128, H = 128, d = new Uint8Array(W * H * 4);
     for (let k = 0; k < 64; k++) {
       const x0 = 8 + rng() * (W - 16), h = H * (0.4 + rng() * 0.58);
@@ -329,7 +297,9 @@ export function makeMiscTextures(seed) {
       }
     }
     for (let i = 0; i < W * H; i++) if (!d[i * 4 + 3]) { d[i * 4] = 70; d[i * 4 + 1] = 96; d[i * 4 + 2] = 38; }
-    out.grassBlades = dataTex(d, W, H, { repeat: false });
+    const quad = new Uint8Array(W * H * 16);
+    for (let y = 0; y < H * 2; y++) for (let x = 0; x < W * 2; x++) quad.set(d.subarray(((y % H) * W + (x % W)) * 4, ((y % H) * W + (x % W)) * 4 + 4), (y * W * 2 + x) * 4);
+    out.grassBlades = dataTex(quad, W * 2, H * 2, { repeat: false });
   }
   return out;
 }

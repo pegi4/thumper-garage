@@ -184,7 +184,7 @@ export class BikeModel {
         o.receiveShadow = true;
       }
     });
-    const rec = { explode: [0, 0, 0], explodeDelay: 0, info: {}, ...def, parentObject: parent, basePos: new THREE.Vector3(), explodeLocal: new THREE.Vector3() };
+    const rec = { explode: [0, 0, 0], explodeDelay: 0, info: {}, ...def, parentObject: parent, basePos: new THREE.Vector3(), explodeLocal: new THREE.Vector3(), restQ: parent.quaternion.clone(), k: 0 };
     this.parts.push(rec);
     this.partById.set(def.id, rec);
     return def.object;
@@ -197,6 +197,7 @@ export class BikeModel {
     const rootInv = _m.copy(this.root.matrixWorld).invert();
     for (const p of this.parts) {
       p.basePos.copy(p.object.position);
+      p.restQ.copy(p.parentObject.quaternion);
       // rotation of parent relative to root
       const rel = new THREE.Matrix4().multiplyMatrices(rootInv, p.parentObject.matrixWorld);
       rel.decompose(_v, _q, new THREE.Vector3());
@@ -212,14 +213,22 @@ export class BikeModel {
   }
 
   /** Explode amount 0..1 (eased per part using explodeDelay). Optionally restrict to a set of groups. */
-  setExplode(t, groups = null) {
+  setExplode(t, groups = null, mix = null) {
     this.explodeT = t;
     for (const p of this.parts) {
       const active = !groups || groups.has(p.group);
       const d = p.explodeDelay || 0;
-      let k = active ? THREE.MathUtils.clamp((t - d) / Math.max(1e-3, 1 - d), 0, 1) : 0;
-      k = k * k * (3 - 2 * k); // smoothstep
-      p.object.position.copy(p.basePos).addScaledVector(p.explodeLocal, k);
+      let k = active ? THREE.MathUtils.clamp(((mix ? t * mix(p) : t) - d) / Math.max(1e-3, 1 - d), 0, 1) : 0;
+      p.k = k * k * (3 - 2 * k); // smoothstep
+    }
+    this._placeExploded();
+  }
+
+  /** Move every part out along its own direction, which stays put when the part's wheel or shaft has turned since. */
+  _placeExploded() {
+    for (const p of this.parts) {
+      p.object.position.copy(p.basePos);
+      if (p.k > 0) p.object.position.add(_v.copy(p.explodeLocal).applyQuaternion(p.restQ).applyQuaternion(_q.copy(p.parentObject.quaternion).invert()).multiplyScalar(p.k));
     }
   }
 
@@ -251,6 +260,7 @@ export class BikeModel {
     }
     this._poseEngine(s);
     if (this.onPose) this.onPose(s, this);
+    if (this.explodeT > 0) this._placeExploded();
   }
 
   _poseEngine(s) {

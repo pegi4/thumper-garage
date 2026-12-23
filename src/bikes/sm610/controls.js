@@ -62,6 +62,13 @@ function buildCockpit(ctx) {
     'Rubber grip over the rotating throttle tube.','Rubber and plastic',.08);
   mount('left',.121,0,'grip_left','Left handlebar grip','controls',P.grip(gripOptions),
     'Fixed rubber grip.','Rubber',.07);
+  if (!ctx.C.reference && ctx.colorIndex !== 1) {
+    // Red collars at both ends of the grips on the red and white bike (img-003).
+    const red = new THREE.MeshStandardMaterial({color:0xc21f2c,roughness:.6});
+    for (const grip of [throttle,ctx.b.partById.get('grip_left').object]) for (const [z,r] of [[.0005,.0204],[.1165,.0163]]) {
+      grip.add(P.lathe([[.0112,0],[r,0],[r,.0052],[.0112,.0052]],{segments:24,axis:'z',material:red,name:'gripRing'}));
+    }
+  }
   const twist = mount('right',.155,0,'throttle_housing','Throttle housing','controls',P.throttleHousing({width:.032}),
     'Pull and return cables operate the EFI throttle butterfly.','Plastic and aluminium',.09);
   const brake = mount('right',.198,-12,'front_brake_lever','Front brake lever & master cylinder','brakes',
@@ -225,6 +232,18 @@ function buildCockpitLines(ctx,brake,clutch,twist,switches) {
   return [brakeLine.update,pickupLine.update];
 }
 
+// Forged arm that rises over the footrest and passes outside the clutch cover (img-005).
+function brakePedal() {
+  const arm = new THREE.Group();
+  arm.rotation.z = .1; // the resting pose turns the pedal by -.1
+  const toe = at(P.roundedBox(.040,.012,.028,.003,{material:M.steel}),.181,.005,.050);
+  arm.add(P.bentTube([[0,0,0],[.008,.037,.002],[.030,.038,.016],[.060,.034,.038],[.100,-.002,.048],[.180,.003,.050]],.0062,
+    {material:M.steel,bendRadius:.02,radial:12}),toe);
+  const hub = P.tube([[0,0,-.010],[0,0,.010]],.015,{material:M.steel,segments:1,radial:20});
+  const tab = at(P.plate(P.roundedHull([[0,0,.012],[.006,-.05,.008]]),.007,{material:M.steel}),0,0,-.006);
+  return new THREE.Group().add(batch(arm,hub,tab));
+}
+
 function buildFootControls(ctx) {
   const {b,L,part,controls} = ctx;
   const footFinish = ctx.C.reference ? new THREE.MeshStandardMaterial({
@@ -250,10 +269,11 @@ function buildFootControls(ctx) {
       'Folding cleated rider footpeg.',ctx.C.reference ? 'Coated metal' : 'Steel',.29);
   }
   const shift = at(P.mirrorZ(P.shiftLever({length:.149,material:M.steel})),.574,.408,-.14);
+  shift.add(P.tube([[0,0,-.002],[0,0,.0155]],.0068,{material:M.steel,segments:1,radial:14})); // splined shaft into the case
   controls.shiftLever = shift;
   part('shift_lever','Gear-shift lever','controls',shift,[.02,-.06,-.42],
     'Left gear lever with folding toe tip for the six-speed gearbox.','Steel',.25);
-  const pedal = at(P.brakePedal({length:.177}),.557,.38,.136);
+  const pedal = at(brakePedal(),.557,.38,.136);
   controls.brakePedal = pedal;
   part('rear_brake_pedal','Rear brake pedal','brakes',pedal,[.035,-.08,.41],
     'Right-side pedal actuates the rear hydraulic master cylinder.','Steel',.35);
@@ -262,10 +282,10 @@ function buildFootControls(ctx) {
   const barrel = P.lathe([[0,0],[.010,0],[.011,.052],[.009,.069],[0,.069]],
     {segments:16,material:M.castAlu});
   const reservoir = at(P.lathe([[0,0],[.014,0],[.014,.035],[.013,.04],[0,.04]],
-    {segments:16,material:new THREE.MeshStandardMaterial({color:0xe1ddc6,roughness:.48})}),-.026,.145,.005);
+    {segments:16,material:new THREE.MeshStandardMaterial({color:0xe1ddc6,roughness:.48})}),-.026,.145,.030);
   const cap = at(P.lathe([[0,0],[.016,0],[.016,.009],[.014,.012],[0,.012]],
-    {segments:16,material:M.blackPlastic}),-.026,.183,.005);
-  master.add(barrel,reservoir,cap,cable([[0,.054,.005],[-.036,.084,.013],[-.026,.145,.005]],.004),
+    {segments:16,material:M.blackPlastic}),-.026,.183,.030);
+  master.add(barrel,reservoir,cap,cable([[0,.054,.005],[-.036,.084,.022],[-.026,.145,.030]],.004),
     P.tube([[.029,-.038,.017],[0,0,0]],.0036,{material:M.steel,radial:8,segments:1}));
   part('rear_master_cylinder','Rear master cylinder & reservoir','brakes',master,[.01,.12,.43],
     'Rear hydraulic master cylinder with its remote reservoir and pedal pushrod.','Aluminium and plastic',.26);
@@ -279,7 +299,7 @@ function buildFootControls(ctx) {
   part('rear_brake_hose','Rear brake hose along swingarm','brakes',cable([
     V(0,0,hoseJoin.z),V(-.075,.046,.128),V(-.321,.05,.127),V(outlet.x+.064,.052,.126),outlet,
   ],.0035),[-.25,.09,.43],'Hydraulic hose follows the swingarm to the rear caliper.','Reinforced rubber',.077,arm);
-  const stand = at(P.mirrorZ(P.sidestand({length:.354})),.561,.339,-.146);
+  const stand = at(P.mirrorZ(P.sidestand({length:.354,material:ctx.C.reference ? M.blackSteel : M.castAlu})),.561,.339,-.146);
   // Add the return spring beside the pivot on the stand's outside face.
   const spring = P.spring({length:.075,radius:.005,wire:.0011,coils:10});
   stand.add(P.placeOnAxis(spring,[-.015,-.112,-.029],[.008,-.041,-.028]));

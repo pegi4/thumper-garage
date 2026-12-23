@@ -32,7 +32,9 @@ export function makeLayout(S) {
   // (along the fork) above the 21" tyre, LESS than the 285 mm fork travel — the tyre bottomed into the clamp,
   // fender, downtube and radiators, and the fender sat visibly too close to the tyre. Now the lower-clamp
   // gap is ≈ 0.30 m (tyre just kisses the fender at full bottom-out, like the real bike).
-  const headBottom = onAxisY(0.935), headTop = onAxisY(1.09);
+  // Bike pass 2: both calibrated side photos put the upper clamp at y 1.10 and the grip ends at (0.93, 1.185) (OM 2007
+  // drawing: 0.915, 1.177), so the head tube ends 35 mm lower. The lower clamp, and with it the tyre gap, is unchanged.
+  const headBottom = onAxisY(0.935), headTop = onAxisY(1.055);
   const headLen = headBottom.distanceTo(headTop);
   const clampOffset = 0.040;              // triple-clamp offset (leg axis ahead of steering axis)
   const axleOffset = forkOffset - clampOffset; // leading-axle offset of the KYB lower leg

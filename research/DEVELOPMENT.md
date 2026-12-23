@@ -24,6 +24,8 @@ Earlier records use explicit Claude Opus 5.5 co-author footers, recorded Codex c
 
 Use `npm run publish:check` to test filtering and the built Pages files offline. After checking a milestone and obtaining publication authorization, pin the approved revision with `VERIFIED_COMMIT="$(git rev-parse HEAD)" npm run publish:verified`. This builds from committed files and checks the exported tree, the attribution, and the built site before pushing. Both public branches advance together. The working repository and its reference archives stay local. The full checkpoint suite needs local research fixtures. A filtered copy can run the web app, production build and attribution tests without those fixtures.
 
+Images and other binaries are published only at an exact path with a reviewed sha256. Ride-world textures and the rider's base body are listed in `tools/public-asset-hashes.json`. After reviewing a new bake, run `node tools/public-asset-hashes.mjs`. To add a file, name it on the command line and record its source and licence in `src/sim/world/assets/CREDITS.md` or `research/RIDER.md`. An unlisted file under `src/`, a changed byte or a texture missing from the built site stops the release.
+
 ## Memory limits for worker tests
 
 On the Linux development host, run a focused Node check in its own systemd scope. For example, use

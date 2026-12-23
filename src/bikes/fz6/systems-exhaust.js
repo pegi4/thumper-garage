@@ -1,4 +1,4 @@
-import { Color, MeshStandardMaterial } from 'three';
+import { Color, DoubleSide, Mesh, MeshStandardMaterial } from 'three';
 import * as P from '../../core/primitives.js';
 import { M, withFinish } from '../../core/materials.js';
 import { V, batch } from './layout.js';
@@ -8,11 +8,14 @@ import { endDir, fz6Exhaust as routes, fz6Slots } from './workshop.js';
 const metal = (color, roughness, finish) =>
   withFinish(new MeshStandardMaterial({ color, metalness: .88, roughness }), finish);
 const brushed = metal(0xb7b9b9, .34, 'brushed');
-const warm = metal(0x9b8270, .42, 'heatLight');
+const warm = metal(0x9b958b, .34, 'heatLight');
+const shield = new MeshStandardMaterial({ color: 0xc6c9cb, metalness: .88, roughness: .3 });
+const duct = metal(0x5f5850, .48, 'heatLight');
+const shade = new MeshStandardMaterial({ color: 0x101112, metalness: .2, roughness: .8 });
 const satin = metal(0x616365, .55, 'brushed');
 const soot = metal(0x242223, .74, 'sooty');
-const headerMat = new MeshStandardMaterial({ vertexColors: true, metalness: .84, roughness: .36 });
-const heatColors = [new Color(0x8e7765), new Color(0x8b674b), new Color(0xb09374)];
+const headerMat = new MeshStandardMaterial({ vertexColors: true, metalness: .92, roughness: .19 });
+const heatColors = [new Color(0xc3b7a0), new Color(0xab957a), new Color(0xc9c1b1)];
 
 function headerPipe(path, radius) {
   const colors = path.map((p, i) => {
@@ -37,7 +40,7 @@ function buildHeader(part) {
     ...primary.map(path => headerPipe(path, .0165)),
     ...secondary.map(path => pipe(path, .021, warm)),
     pipe(balance, .009, satin),
-    pipe(collector, .025, warm),
+    pipe(collector, .025, duct),
   ];
   const seals = [];
   for (const [i, { pos, dir }] of fz6Slots.exhaust.ports.entries()) {
@@ -52,7 +55,10 @@ function buildHeader(part) {
     seals.push(axis(radial([[.014, 0], [.018, 0], [.018, .003], [.014, .003]], M.copper), pos, dir));
   }
   for (const path of secondary) header.push(weld(path[0], path[1].clone().sub(path[0]).normalize(), .022));
-  header.push(weld(collector[0], collector[1].clone().sub(collector[0]).normalize(), .026));
+  header.push(weld(collector[0], collector[1].clone().sub(collector[0]).normalize(), .026, duct));
+  // Swaged cone closes the step between the secondaries and the wider collector.
+  header.push(axis(radial([[.018, -.014], [.0215, -.014], [.0262, -.001], [.0262, .006], [.018, .006]], duct),
+    collector[0], collector[1].clone().sub(collector[0]).normalize()));
   const stockHeader = batch(...header);
   stockHeader.userData.paths = [...primary, ...secondary, balance, collector];
   part('header', '4–2–1 exhaust headers', 'exhaust', stockHeader, [.35, -.24, .24],
@@ -90,9 +96,9 @@ function buildSilencer(part, L) {
   ];
   const caseBody = P.loft(sections.map(([x, w, top, bottom, centre = .851]) =>
     ({ pos: [x, centre, 0], w, top, bottom, nTop: 2.8, nBottom: 2.3 })),
-  { samples: 23, ring: 30, material: satin, caps: 'flat' });
+  { samples: 23, ring: 30, material: soot, caps: 'flat' });
   const shellSeam = [-1, 1].map(s => P.tube(sections.map(([x, w, top, bottom, centre = .851]) =>
-    [x, centre, s * w * .496]), .002, { segments: 20, radial: 8, material: warm }));
+    [x, centre, s * w * .496]), .002, { segments: 20, radial: 8, material: soot }));
   const neck = axis(radial([[.023, -.013], [.028, -.013], [.030, .006],
     [.030, .027], [.023, .027]], brushed), L.mufflerIn, endDir(routes.link));
   const caseParts = [caseBody, neck, ...shellSeam];
@@ -103,15 +109,31 @@ function buildSilencer(part, L) {
     // Two actual outlet stubs lead out of one transverse silencer shell.
     caseParts.push(axis(radial([[.018, -.039], [.026, -.039], [.026, -.007],
       [.022, .000], [.019, .000], [.017, -.005], [.017, -.039]], soot, 30), tip, rear));
-    const bezel = axis(radial([[.025, -.023], [.054, -.034], [.057, -.026], [.054, -.016],
-      [.047, -.008], [.033, -.003], [.025, -.004]], brushed, 36), tip, rear);
-    protectors.push(bezel, P.shell([
-      V(-.229, .870, s * .104), V(-.200, .865, s * .106), V(-.143, .851, s * .105),
-      V(-.083, .835, s * .104), V(-.036, .827, s * .094),
-    ], { material: brushed, width: [.091, .104, .093, .064, .040],
-      up: [0, 0, s], crown: [.008, .016, .017, .011, .006], thickness: .0018,
-      lip: .003, lipWidth: .08, samples: 15, across: 10 }));
-    for (const x of [-.201, -.070]) protectors.push(bolt(V(x, x < -.1 ? .874 : .842, s * (x < -.1 ? .123 : .113)), V(0, 0, s), .005));
+    // Rolled rim, dark vent slot and dished centre around each outlet.
+    const bezel = axis(radial([[.056, -.030], [.0585, -.024], [.057, -.014], [.053, -.010], [.0505, -.012], [.0505, -.030]], shield, 40), tip, rear);
+    const vent = axis(radial([[.030, -.022], [.052, -.022], [.052, -.0195], [.030, -.0195]], shade, 32), tip, rear);
+    const cone = axis(radial([[.026, -.034], [.045, -.020], [.0455, -.015], [.043, -.013], [.032, -.002], [.027, -.001], [.026, -.006]], shield, 40), tip, rear);
+    protectors.push(bezel, vent, cone);
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3 + .3, q = r => V(tip.x + .013, tip.y + r * Math.sin(a), tip.z + r * Math.cos(a));
+      protectors.push(P.tube([q(.043), q(.053)], .0022, { material: shield, segments: 1, radial: 6 }));
+    }
+    // Cylindrical shield with the forward edge cut diagonally by the tail cover.
+    const point = (t, a, r = .0585) => {
+      const front = -.082 - .044 * Math.sin(a), x = tip.x + .024 + t * (front - tip.x - .024);
+      const taper = r - .005 * t * t;
+      return V(x, tip.y - .155 * (x - tip.x) + taper * Math.sin(a), tip.z + taper * Math.cos(a));
+    };
+    const rows = Array.from({ length: 7 }, (_, i) =>
+      Array.from({ length: 37 }, (_, j) => point(i / 6, j * Math.PI / 18)));
+    const sleeve = new Mesh(new P.GeoBuilder().grid(rows).build(), Object.assign(shield.clone(), { side: DoubleSide }));
+    protectors.push(sleeve);
+    // Five slanted louvres on the outer face.
+    const outer = a => s > 0 ? a : Math.PI - a;
+    for (let i = 0; i < 5; i++) {
+      protectors.push(P.tube([-.42, -.1, .22].map((a, k) => point(.96 - i * .085 - k * .055, outer(a), .0588)),
+        .0021, { material: shade, segments: 4, radial: 6 }));
+    }
   }
   const silencer = batch(...caseParts);
   silencer.userData.inlet = L.mufflerIn;

@@ -154,7 +154,9 @@ section('accessories');
   const bb = new THREE.Box3().setFromObject(m.partById.get('am_bash_plate').object), cb = new THREE.Box3().setFromObject(m.partById.get('lower_cradle').object);
   ok(bb.min.y < cb.min.y && bb.min.y > cb.min.y - 0.025 && bb.max.y < 0.45, `bash plate under the cradle (plate y ${bb.min.y.toFixed(3)}..${bb.max.y.toFixed(3)}, cradle bottom ${cb.min.y.toFixed(3)})`);
   const gl = new THREE.Box3().setFromObject(m.partById.get('am_handguard_left').object), gr = new THREE.Box3().setFromObject(m.partById.get('am_handguard_right').object);
-  ok(Math.abs(gl.getCenter(new THREE.Vector3()).z + gr.getCenter(new THREE.Vector3()).z) < 0.01 && gr.min.z > 0.2, 'wrap guards mirrored on both bar ends');
+  // the outer ends mirror each other; the inboard clamps do not, because each sits on the first free stretch of bar and
+  // the brake master cylinder takes up more of it than the clutch perch
+  ok(Math.abs(gl.min.z + gr.max.z) < 0.01 && Math.abs(gl.min.y - gr.min.y) < 0.01 && gr.min.z > 0.12 && gl.max.z < -0.12, 'wrap guards mirrored on both bar ends');
   const sc = new THREE.Box3().setFromObject(m.partById.get('am_sub_carrier').object), rk = new THREE.Box3().setFromObject(m.partById.get('rear_rack').object);
   ok(sc.min.y > rk.max.y - 0.02 && sc.max.y < rk.max.y + 0.05, 'sub-carrier sits on the carrier');
   r = set({ handguards: 'stock' });

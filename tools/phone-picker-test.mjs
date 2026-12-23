@@ -73,6 +73,7 @@ function measureLayout() {
   const chev = bike?.querySelector('.bb-chev');
   const topbar = q('#topbar');
   const modes = q('#modes');
+  const modeButtons = [...document.querySelectorAll('#modes button')].filter(visible).map(describe);
   const actions = [...document.querySelectorAll('#topbar button, #topbar select')].filter(visible).map(describe);
   const garageButtons = [...document.querySelectorAll('#garage-touch button')].filter(visible).map(describe);
 
@@ -102,6 +103,7 @@ function measureLayout() {
       chev: chev && visible(chev) ? box(chev) : null,
     },
     actions,
+    modeButtons,
     garageButtons,
     garageTouchVisible: !!q('#garage-touch') && visible(q('#garage-touch')),
     oemToggle: elInfo(q('#oem-toggle')),
@@ -166,16 +168,19 @@ function verifyLayout(caseName, layout, expected, opts = {}) {
       `makerBottom=${maker.box.bottom}, nameTop=${name.box.top}`);
   }
 
-  check(`${tag}: modes row visible`, !!modes, JSON.stringify(modes));
+  // the modes moved from the top bar to a thumb-height bar along the bottom edge
+  check(`${tag}: modes bar visible`, !!modes, JSON.stringify(modes));
   if (modes) {
-    check(`${tag}: modes row inside topbar and viewport`, modes.left >= -0.5 && modes.right <= width + 0.5 &&
-      modes.top >= topbar.top - 0.5 && modes.bottom <= topbar.bottom + 0.5, `modes=${JSON.stringify(modes)} topbar=${JSON.stringify(topbar)}`);
+    check(`${tag}: modes bar along the bottom edge`, modes.left >= -0.5 && modes.right <= width + 0.5 &&
+      modes.top > height * 0.75 && Math.abs(modes.bottom - height) < 1, `modes=${JSON.stringify(modes)}`);
+    check(`${tag}: four modes`, layout.modeButtons.length === 4, layout.modeButtons.map((b) => b.label).join());
+    for (const b of layout.modeButtons) check(`${tag}: mode "${b.label}" touchable`, b.box.width >= 44 && b.box.height >= 44 && b.hitOk, `${JSON.stringify(b.box)} hit=${b.hit}`);
   }
 
   const labels = layout.actions.map((a) => a.label);
-  const required = ['bike-btn', 'garage', 'explode', 'ride', 'Configure', 'btn-xray', 'btn-mute'];
+  const required = ['bike-btn', 'btn-mute', 'btn-share', 'btn-more'];
   if (opts.expectToggle) required.push('oem-toggle');
-  if (opts.expectScheme) required.push('oem-scheme'); else required.push('btn-turn');
+  if (opts.expectScheme) required.push('oem-scheme');
   check(`${tag}: topbar actions present`, required.every((x) => labels.includes(x)),
     `actions=${labels.join(',')} required=${required.join(',')}`);
   if (opts.expectToggle) {
@@ -193,7 +198,7 @@ function verifyLayout(caseName, layout, expected, opts = {}) {
     check(`${tag}: action "${action.label}" inside viewport/topbar`, action.box.left >= -0.5 && action.box.right <= width + 0.5 &&
       action.box.top >= -0.5 && action.box.bottom <= topbar.bottom + 0.5 && action.box.bottom <= height + 0.5,
       JSON.stringify(action.box));
-    check(`${tag}: action "${action.label}" touchable size`, action.box.width >= 24 && action.box.height >= 24,
+    check(`${tag}: action "${action.label}" touchable size`, action.box.width >= 40 && action.box.height >= 40,
       `${action.box.width}x${action.box.height}`);
     check(`${tag}: action "${action.label}" hit-testable`, action.hitOk, `hit=${action.hit}`);
   }
@@ -206,10 +211,10 @@ function verifyLayout(caseName, layout, expected, opts = {}) {
   }
 
   if (opts.expectGarageTouch) {
-    check(`${tag}: garage quick controls visible`, layout.garageTouchVisible && layout.garageButtons.length === 2,
+    check(`${tag}: engine dial offers Start`, layout.garageTouchVisible && layout.garageButtons.length === 1,
       JSON.stringify(layout.garageButtons.map((b) => b.label)));
     for (const b of layout.garageButtons) {
-      check(`${tag}: garage action "${b.label}" touchable`, b.box.width >= 40 && b.box.height >= 40 &&
+      check(`${tag}: garage action "${b.label}" touchable`, b.box.width >= 80 && b.box.height >= 80 &&
         b.box.left >= -0.5 && b.box.right <= width + 0.5 && b.box.bottom <= height + 0.5 && b.hitOk,
         `${JSON.stringify(b.box)} hit=${b.hit}`);
       check(`${tag}: garage action "${b.label}" clear of topbar`, b.box.top >= topbar.bottom - 0.5,

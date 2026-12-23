@@ -3,7 +3,7 @@
 //   const rec = new LapRecorder();        rec.start();
 //   each frame: rec.sample(lapTime, model.root)   (keeps ~15 samples/s)
 //   const data = rec.finish(lapTime);     → { hz, t:Float32Array, p:Float32Array(n*3), q:Float32Array(n*4), time }
-//   saveGhost(storage, bikeId, data) / loadGhost(storage, bikeId)
+//   saveGhost(storage, bikeId, data, mode) / loadGhost(storage, bikeId, mode)
 //   const ghost = new GhostBike(model.geometry); scene.add(ghost.group);
 //   ghost.show(data, lapTime)             // translucent bike + rider at that moment of the best lap
 //
@@ -46,8 +46,8 @@ export function decodeGhost(s) {
     return { hz: o.hz, time: o.time, t: Float32Array.from(o.t), p: Float32Array.from(o.p), q: Float32Array.from(o.q) };
   } catch (e) { return null; }
 }
-export function saveGhost(storage, bikeId, d) { try { storage.setItem(ghostKey(bikeId), encodeGhost(d)); return true; } catch (e) { return false; } }
-export function loadGhost(storage, bikeId) { try { return decodeGhost(storage.getItem(ghostKey(bikeId))); } catch (e) { return null; } }
+export function saveGhost(storage, bikeId, d, mode) { try { storage.setItem(ghostKey(bikeId, mode), encodeGhost(d)); return true; } catch (e) { return false; } }
+export function loadGhost(storage, bikeId, mode) { try { return decodeGhost(storage.getItem(ghostKey(bikeId, mode))); } catch (e) { return null; } }
 
 const _qa = new THREE.Quaternion(), _qb = new THREE.Quaternion();
 /**

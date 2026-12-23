@@ -1,6 +1,6 @@
 // Aprilia SX 125 4T (2021 Euro 5 KT) configurator slot contract.
 // Bike-root metres (+X forward, +Y up, +Z rider's right). The stock E5 exhaust mesh is
-// shared with systems.js: one right-side underslung catalytic front pipe (OEM 2B007781)
+// shared with systems.js: one front pipe with its catalyst beside the cylinder (OEM 2B007781)
 // rising to the high right stainless silencer (OEM 2B007007, ~615 mm assembly at ~35°).
 // The workshop data classifies every alternate SX 125 exhaust as sound-only, so apply()
 // never hides the stock mesh or unrelated parts; it only reports the visual state.
@@ -12,25 +12,23 @@ const L = makeLayout();
 export const sx125HeaderBendRadius = .035;
 
 // Corner route shared by systems.js (the stock 3D geometry) and the slot declaration.
+// Order follows the 2021 exhaust fiche and side photo. Coordinates are photo estimates.
 // Starts at the cylinder-head exhaust port and ends at the silencer inlet joint.
 export const sx125ExhaustRoutes = {
   header: [
     L.exhaustPort.clone(),
-    V(.852, .565, .031),
-    V(.883, .509, .087),
-    V(.893, .428, .127),
-    V(.858, .352, .143),
-    V(.804, .286, .150),
-    V(.752, .252, .153),
-    V(.700, .244, .154), // catalytic collector front
-    V(.625, .240, .156),
-    V(.548, .242, .158), // catalytic collector rear
-    // Swing clear of the right pivot plate below the swingarm, then climb outboard of the brake hose.
-    V(.494, .251, .173),
-    V(.444, .293, .190),
-    V(.414, .373, L.mufflerIn.z),
-    // Lead straight into the slip joint along the silencer axis.
-    L.mufflerIn.clone().lerp(L.outlet, -.08),
+    // U-bend in front of the head, then the catalytic collector beside the cylinder.
+    V(.868, .582, .030),
+    V(.906, .556, .084),
+    V(.882, .528, .128),
+    V(.835, .530, .138), // catalytic collector front
+    V(.645, .578, .138), // catalytic collector rear
+    // Behind the spar and its cover, over the engine bolt, then outwards behind the pivot plate.
+    V(.600, .568, .100),
+    V(.530, .545, .091),
+    V(.470, .510, .092),
+    V(.408, .478, .163),
+    L.mufflerIn.clone().lerp(L.outlet, -.03),
     L.mufflerIn.clone(),
   ],
   can: { inlet: L.mufflerIn.clone(), outlet: L.outlet.clone() },

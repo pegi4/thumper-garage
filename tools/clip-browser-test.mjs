@@ -81,6 +81,7 @@ try {
   await page.keyboard.press('m');
   console.log('Mobile capture, playback, rapid cancellation, unsupported API and mute passed.');
 
+  await page.evaluate(() => localStorage.setItem('tg.right', '0')); // the engine panel starts closed
   await page.setViewport({ width: 1366, height: 768 });
   await page.goto(url);
   await page.waitForFunction(() => window.__ready);

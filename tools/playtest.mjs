@@ -293,7 +293,7 @@ async function rideBike(id, idx) {
     if (laps !== wantLaps) {
       await selectMenu(page, 'Settings');
       if (!(await E(() => window.__pt.r.menu?._kbNav))) { await page.keyboard.press('Tab'); await sleep(30); } // (kept since final: menu._show keepNav)
-      for (let i = 0; i < 12; i++) { if ((await E(() => document.querySelector('.thg-menu .mi.sel .nm')?.textContent)) === 'Time-trial laps') break; await page.keyboard.press('ArrowDown'); }
+      for (let i = 0; i < 12; i++) { if ((await E(() => document.querySelector('.thg-menu .mi.sel .nm')?.textContent)) === 'Laps (trial, motocross)') break; await page.keyboard.press('ArrowDown'); }
       for (let i = 0; i < 6 && (await E(() => window.__pt.r.settings.laps)) !== wantLaps; i++) await page.keyboard.press((await E(() => window.__pt.r.settings.laps)) > wantLaps ? 'ArrowLeft' : 'ArrowRight');
       await page.keyboard.press('Escape');
     }

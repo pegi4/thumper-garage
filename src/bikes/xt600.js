@@ -211,7 +211,7 @@ function makeOnPose(K, ch, ctl) {
     ch.shockNode.quaternion.setFromUnitVectors(yAx, new THREE.Vector3(sdx, sdy, 0).normalize());
     K.shockObj.setLength(Math.hypot(sdx, sdy));
     // ── fork gaiters ──
-    for (const gai of K.gaiters) { gai.userData.L ??= 0.3; gai.scale.y = Math.max(0.25, 1 - (s.frontTravel || 0) / 0.33); }
+    for (const gai of K.gaiters) { gai.userData.L ??= 0.3; gai.scale.y = Math.max(0.25, 1 - (s.frontTravel || 0) / (gai.userData.length || 0.33)); }
     // ── final drive sprockets & gearbox ──
     E.csNode.rotation.z = s.rearWheelAngle * final;
     // ── engine internals beyond the core slider-crank ──
@@ -228,7 +228,7 @@ function makeOnPose(K, ch, ctl) {
       rk.node.quaternion.copy(rk.node.userData.baseQ).multiply(tmpQ.setFromAxisAngle(zAx, -l / rk.b));
     }
     // ── kick start ──
-    ctl.kickPivot.rotation.z = -2.25 + 1.75 * (s.kick || 0);
+    ctl.kickPivot.rotation.z = -2.45 + 1.95 * (s.kick || 0);
     // ── hand & foot controls ──
     if (ctl.brakeBlade) ctl.brakeBlade.rotation.y = -0.28 * (s.frontBrake || 0);
     if (ctl.clutchBlade) ctl.clutchBlade.rotation.y = 0.32 * (s.clutch || 0);

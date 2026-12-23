@@ -7,7 +7,7 @@ import {
 } from '../../core/primitives.js';
 import { M } from '../../core/materials.js';
 import { V3, DEG, wrap, mesh, take } from './kit.js';
-import { sectionLoft } from './surf.js';
+import { sectionLoft, sweepShell } from './surf.js';
 
 export function buildFuelExhaust(K) {
   const { add, L, pal } = K;
@@ -82,9 +82,10 @@ export function buildFuelExhaust(K) {
   const hdrMat = new THREE.MeshStandardMaterial({ color: 0x1b1b1c, metalness: 0.55, roughness: 0.62 });
   const ord = ex[0].pos.z < ex[1].pos.z ? [ex[0], ex[1]] : [ex[1], ex[0]]; // [left port, right port]
   const coll = V3(0.885, 0.548, 0.122); // 2-into-1 joint under the right of the cylinder
+  // brochure, both sides: the left pipe loops round the front of the downtube, the right one stays beside it
   const hdrs = [
-    [ord[0].pos.clone(), ord[0].pos.clone().addScaledVector(ord[0].dir, 0.04), V3(0.935, 0.64, ord[0].pos.z - 0.004), V3(0.94, 0.565, 0.02), V3(0.925, 0.53, 0.085), coll.clone().add(V3(0.02, -0.004, -0.008))],
-    [ord[1].pos.clone(), ord[1].pos.clone().addScaledVector(ord[1].dir, 0.04), V3(0.93, 0.645, ord[1].pos.z + 0.01), V3(0.932, 0.585, 0.08), V3(0.915, 0.556, 0.112), coll.clone().add(V3(0.022, 0.006, 0.004))],
+    [ord[0].pos.clone(), ord[0].pos.clone().addScaledVector(ord[0].dir, 0.04), V3(0.972, 0.605, -0.06), V3(0.996, 0.556, -0.022), V3(0.994, 0.532, 0.034), V3(0.95, 0.52, 0.088), coll.clone().add(V3(-0.006, -0.002, -0.003))],
+    [ord[1].pos.clone(), ord[1].pos.clone().addScaledVector(ord[1].dir, 0.04), V3(0.95, 0.632, 0.056), V3(0.966, 0.588, 0.078), V3(0.93, 0.558, 0.11), coll.clone().add(V3(-0.006, 0.002, 0.002))],
   ];
   const sides = ['left', 'right'];
   hdrs.forEach((pts, i) => {
@@ -97,58 +98,60 @@ export function buildFuelExhaust(K) {
   // link pipe: collector → back along the right above the crankcase → up under the side cover
   // rear end re-measured on the brochure close-up: can spans y ≈ 0.73–0.85 at x ≈ −0.2 (centre ≈ 0.80),
   // i.e. it runs almost level under the tail — the old 0.848 end sat ~5 cm high above the brochure outline
-  const sil0 = V3(0.385, 0.695, 0.098), sil1 = V3(-0.235, 0.803, 0.098);
+  const sil0 = V3(0.385, 0.695, 0.098), sil1 = V3(-0.238, 0.83, 0.098); // photo, 0.97 height scale
   const silDir = sil1.clone().sub(sil0).normalize();
-  const linkPts = [coll.clone(), V3(0.82, 0.556, 0.135), V3(0.68, 0.568, 0.147), V3(0.575, 0.58, 0.152), V3(0.49, 0.615, 0.13), sil0.clone().addScaledVector(silDir, -0.025)];
+  const linkPts = [coll.clone(), V3(0.80, 0.568, 0.138), V3(0.69, 0.588, 0.148), V3(0.59, 0.582, 0.15), V3(0.49, 0.615, 0.13), sil0.clone().addScaledVector(silDir, -0.025)];
   const mid = headerPipe(linkPts, 0.0225, { bendRadius: 0.06, tint: false, flange: false, material: hdrMat });
   add('exhaust_collector', 'Collector & link pipe', 'exhaust', mid, {
     explode: [0.15, -0.18, 0.5], delay: 0.18, desc: '2-into-1 collector and Ø 45 mm link pipe running back along the right of the engine and rising under the side cover to the silencer.', material: 'Steel, black heat-resistant paint', mass: 1.2, spec: 'Ø 45 mm EST',
   });
   // perforated heat guard over the horizontal run (34K-14628)
-  const hsA = V3(0.9, 0.553, 0.13), hsB = V3(0.6, 0.574, 0.152);
-  const hsLen = hsA.distanceTo(hsB);
+  // photo: it follows the arched pipe and has one row of large upright windows, each with a raised rim
+  const hsPath = [V3(0.868, 0.553, 0.126), V3(0.80, 0.568, 0.138), V3(0.69, 0.588, 0.148), V3(0.625, 0.584, 0.149)];
   const hsG = new THREE.Group();
-  const hsShell = mesh(new THREE.CylinderGeometry(0.034, 0.034, hsLen, 28, 1, true, -0.2, Math.PI * 1.15).rotateZ(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x161617, metalness: 0.5, roughness: 0.55, side: THREE.DoubleSide }), 'guard');
-  hsG.add(hsShell);
-  // rows of louvre holes as dark dimples + ribs
-  const holes = new GeoBuilder();
-  const nH = 11;
-  for (let i = 0; i < nH; i++) for (let r = 0; r < 2; r++) {
-    const a = 0.42 + r * 0.6, x = -hsLen / 2 + (i + 0.5) * (hsLen / nH);
-    const g = new THREE.PlaneGeometry(0.014, 0.011);
-    const m = new THREE.Matrix4().makeRotationX(-a).premultiply(new THREE.Matrix4().makeTranslation(x, 0, 0));
-    const off = new THREE.Matrix4().makeTranslation(0, 0, 0.0345);
-    holes.add(g, m.multiply(off));
+  const hsMat = new THREE.MeshStandardMaterial({ color: 0x25272a, metalness: 0.5, roughness: 0.5 });
+  const out = V3(0, 0.45, 0.89);
+  hsG.add(mesh(sweepShell(hsPath, { width: 0.056, crown: 0.031, skirt: 0.004, thick: 0.002, up: out.toArray(), side: [0, 0.89, -0.45], samples: 30, prof: 22, square: 2.6 }), hsMat, 'guard'));
+  const crv = new THREE.CatmullRomCurve3(hsPath, false, 'centripetal');
+  const wins = new GeoBuilder(), rims = new GeoBuilder();
+  const nH = 9;
+  for (let i = 0; i < nH; i++) {
+    const t = (i + 0.5) / nH, c = crv.getPointAt(t), X = crv.getTangentAt(t);
+    const Z = out.clone().addScaledVector(X, -out.dot(X)).normalize(), Y = V3().crossVectors(Z, X);
+    const m = new THREE.Matrix4().makeBasis(X, Y, Z).setPosition(c.addScaledVector(Z, 0.0302));
+    rims.add(roundedBox(0.021, 0.03, 0.0032, 0.0014, { segments: 1 }).geometry, m);
+    wins.add(roundedBox(0.0135, 0.0225, 0.0042, 0.0014, { segments: 1 }).geometry, m);
   }
-  hsG.add(mesh(holes.build(), new THREE.MeshStandardMaterial({ color: 0x030303, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2 }), 'louvres'));
-  hsG.position.copy(hsA).lerp(hsB, 0.5);
-  hsG.rotation.order = 'YZX';
-  hsG.rotation.z = Math.atan2(hsA.y - hsB.y, hsA.x - hsB.x) + Math.PI;
-  hsG.rotation.y = -Math.atan2(hsA.z - hsB.z, hsA.x - hsB.x);
+  hsG.add(mesh(rims.build(), hsMat, 'windowRims'), mesh(wins.build(), new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 1 }), 'windows'));
   add('exhaust_heat_shield', 'Exhaust heat guard', 'exhaust', hsG, { explode: [0.15, -0.1, 0.72], delay: 0.12, desc: 'Perforated black guard over the link pipe beside the rider\u2019s right leg.', material: 'Steel, black', mass: 0.25, spec: '2 band clips' });
 
   // silencer: oval black body (2KF-14711) high on the right under the side cover, ribbed outer guard, end cap + outlet
   const sLen = sil0.distanceTo(sil1);
-  const osec = (x, ry, rz) => ({ x, half: Array.from({ length: 9 }, (_, i) => { const a = -Math.PI / 2 + (Math.PI * i) / 8; return [rz * Math.cos(a), ry * Math.sin(a)]; }) });
-  const mufGeo = sectionLoft([osec(0, 0.028, 0.026), osec(0.05, 0.056, 0.044), osec(0.12, 0.062, 0.046), osec(sLen - 0.07, 0.062, 0.046), osec(sLen - 0.02, 0.058, 0.043), osec(sLen, 0.05, 0.038)], { ring: 40, along: 40, capStart: 0.006, capEnd: 0.012 });
+  // photo: rounded-rectangular can, a guard with six slanted windows on the upper half of its face and a plain square end cap
+  const osec = (x, ry, rz) => ({ x, half: Array.from({ length: 11 }, (_, i) => { const a = -Math.PI / 2 + (Math.PI * i) / 10, p = 0.56; return [rz * Math.pow(Math.max(0, Math.cos(a)), p), ry * Math.sign(Math.sin(a)) * Math.pow(Math.abs(Math.sin(a)), p)]; }) });
+  const mufGeo = sectionLoft([osec(0, 0.027, 0.026), osec(0.05, 0.046, 0.04), osec(0.12, 0.052, 0.043), osec(sLen - 0.07, 0.049, 0.043), osec(sLen - 0.02, 0.047, 0.042), osec(sLen, 0.043, 0.038)], { ring: 40, along: 40, capStart: 0.006, capEnd: 0.008 });
   const muf = new THREE.Group();
   muf.add(mesh(mufGeo, new THREE.MeshStandardMaterial({ color: 0x19191a, metalness: 0.5, roughness: 0.5 }), 'body'));
-  // ribbed heat guard on the outside face (the brochure's black finned cover)
-  const ribs = new GeoBuilder();
-  for (let i = 0; i < 16; i++) { const x = 0.13 + i * ((sLen - 0.25) / 15); ribs.add(new THREE.BoxGeometry(0.008, 0.1, 0.012), new THREE.Matrix4().makeRotationZ(0.35).premultiply(new THREE.Matrix4().makeTranslation(x, 0.0, 0.047))); }
-  ribs.add(new THREE.BoxGeometry(sLen - 0.22, 0.004, 0.006), new THREE.Matrix4().makeTranslation(sLen / 2 + 0.02, 0.048, 0.05));
-  ribs.add(new THREE.BoxGeometry(sLen - 0.22, 0.004, 0.006), new THREE.Matrix4().makeTranslation(sLen / 2 + 0.02, -0.048, 0.05));
-  muf.add(mesh(ribs.build(), new THREE.MeshStandardMaterial({ color: 0x101011, metalness: 0.4, roughness: 0.6 }), 'guardRibs'));
-  const outlet = lathe([[0.0, 0], [0.017, 0], [0.017, 0.07], [0.019, 0.072], [0.019, 0.08], [0.014, 0.08], [0.014, 0.0]], { material: M.chrome, segments: 24 });
-  outlet.rotation.z = -Math.PI / 2; outlet.position.x = sLen - 0.01; muf.add(outlet);
+  const guardMat = new THREE.MeshStandardMaterial({ color: 0x26292c, metalness: 0.45, roughness: 0.5 });
+  const x0 = sLen - 0.32, x1 = sLen - 0.055, nW = 6, pw = (x1 - x0 - 0.012) / nW;
+  const windows = Array.from({ length: nW }, (_, i) => { const x = x0 + 0.012 + i * pw; return [[x + 0.006, -0.002], [x + pw - 0.004, -0.002], [x + pw - 0.012, 0.034], [x - 0.002, 0.034]]; });
+  const face = mesh(plateGeometry([[x0 - 0.01, -0.04], [x1, -0.038], [x1, 0.041], [x0 + 0.006, 0.043]], 0.007, { bevel: 0.0022, holes: windows }), guardMat, 'guardFace');
+  face.position.z = 0.0445; muf.add(face);
+  const dark = mesh(new THREE.PlaneGeometry(x1 - x0 - 0.02, 0.046), new THREE.MeshStandardMaterial({ color: 0x040404, roughness: 1 }), 'guardGap');
+  dark.position.set((x0 + x1) / 2, 0.016, 0.0438); muf.add(dark);
+  const capS = mesh(sectionLoft([osec(sLen - 0.05, 0.051, 0.0455), osec(sLen - 0.004, 0.048, 0.043)], { ring: 40, along: 4, capStart: 0.002, capEnd: 0.005 }), guardMat, 'endCap');
+  muf.add(capS);
+  const outlet = lathe([[0.0, 0], [0.015, 0], [0.0165, 0.002], [0.0165, 0.035], [0.0135, 0.035], [0.0135, 0.004]], { material: M.blackSteel, segments: 24 });
+  outlet.rotation.z = -Math.PI / 2; outlet.position.set(sLen, -0.012, 0); muf.add(outlet);
   muf.position.copy(sil0);
   muf.rotation.z = Math.atan2(sil1.y - sil0.y, sil1.x - sil0.x);
   add('silencer', 'Silencer', 'exhaust', muf, {
-    explode: [-0.25, 0.1, 0.62], delay: 0.15, desc: 'Oval black silencer (2KF-14711) carried high on the right under the side cover and seat, with ribbed outer heat guard and a short outlet pipe under the tail.', material: 'Steel, black heat-resistant paint', mass: 3.4, spec: 'absorption/baffle, spark arrester',
+    explode: [-0.25, 0.1, 0.62], delay: 0.15, desc: 'Black silencer (2KF-14711) carried high on the right under the side cover and seat, with a windowed outer heat guard and a short outlet pipe under the tail.', material: 'Steel, black heat-resistant paint', mass: 3.4, spec: 'absorption/baffle, spark arrester',
   });
   const clamps = new THREE.Group();
   for (const [p, d, dia] of [[sil0.clone().addScaledVector(silDir, -0.012), silDir, 0.05], [coll.clone(), V3(-1, 0, 0), 0.05]]) {
     const c = exhaustClamp({ dia });
+    c.traverse((o) => { if (o.isMesh) o.material = M.blackSteel; }); // black like the pipes in the brochure
     c.position.copy(p); c.quaternion.setFromUnitVectors(V3(0, 0, 1), d.clone().normalize());
     clamps.add(c);
   }
@@ -163,7 +166,7 @@ export function buildFuelExhaust(K) {
   const sbr = plate([[0.0, 0.0], [0.05, 0.0], [0.07, 0.1], [0.04, 0.11]], 0.005, { material: M.blackSteel, bevel: 0.001 });
   sbr.position.set(0.02, 0.74, 0.1);
   add('silencer_bracket', 'Silencer bracket', 'exhaust', sbr, { explode: [-0.25, 0.15, 0.52], delay: 0.14, desc: 'Rubber-mounted bracket hanging the silencer from the right seat rail.', material: 'Steel', mass: 0.1, spec: 'rubber bushed' });
-  K.exhaustOutlet = sil1.clone().addScaledVector(silDir, 0.075);
+  K.exhaustOutlet = sil1.clone().addScaledVector(silDir, 0.035);
   // stock routing for the configurator's exhaust slot (src/bikes/xt600/slots.js) — root space
   K.exhaustGeom = {
     ports: ord.map((p) => ({ pos: p.pos.clone(), dir: p.dir.clone() })), // [left port, right port]
@@ -195,9 +198,9 @@ export function buildFuelExhaust(K) {
   // external oil pipe to the head (right side) with banjo unions
   const hTop = L.crank.clone().add(L.along(L.deckDist + 0.055, -0.072)).setZ(0.075);
   const opStart = L.crank.clone().add(V3(-0.035, 0.118, 0.112));
-  const opipe = bentTube([opStart, opStart.clone().add(V3(0.004, 0.05, 0.0)), V3(hTop.x - 0.012, hTop.y - 0.05, 0.1), V3(hTop.x, hTop.y, 0.095), V3(hTop.x, hTop.y, 0.07)], 0.004, { material: M.chrome, bendRadius: 0.025 });
+  const opipe = bentTube([opStart, opStart.clone().add(V3(0.004, 0.05, 0.0)), V3(hTop.x - 0.012, hTop.y - 0.05, 0.1), V3(hTop.x, hTop.y, 0.095), V3(hTop.x, hTop.y, 0.07)], 0.004, { material: M.blackSteel, bendRadius: 0.025 });
   const banjo = new THREE.Group(); banjo.add(opipe);
-  for (const p of [opStart, V3(hTop.x, hTop.y, 0.07)]) { const b = lathe([[0, 0], [0.008, 0], [0.008, 0.012], [0, 0.012]], { axis: 'z', material: M.zincBolt, segments: 6 }); b.position.copy(p); b.position.z += 0.002; banjo.add(b); }
+  for (const p of [opStart, V3(hTop.x, hTop.y, 0.07)]) { const b = lathe([[0, 0], [0.008, 0], [0.008, 0.012], [0, 0.012]], { axis: 'z', material: M.blackSteel, segments: 6 }); b.position.copy(p); b.position.z += 0.002; banjo.add(b); }
   add('oil_delivery_pipe', 'Cylinder-head oil delivery pipe', 'cooling', banjo, { explode: [0.25, 0.35, 0.45], delay: 0.25, desc: 'External steel pipe carrying pressure oil from the crankcase to the camshaft and rockers.', material: 'Steel pipe, banjo unions', mass: 0.1, spec: '2 banjo bolts' });
   const drain = mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.01, 6), M.zincBolt, 'drain');
   drain.position.set(L.crank.x - 0.03, L.crank.y - 0.122, 0.0);

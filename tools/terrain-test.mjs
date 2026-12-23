@@ -106,11 +106,30 @@ test('texture job settles and terminates on cancellation, error and late deliver
       const job=startTextureJob(7);
       if(mode==='cancel') job.cancel();
       if(mode==='error') active.onerror({preventDefault(){}});
-      if(mode==='success') active.onmessage({data:'pixels'});
+      if(mode==='success') active.onmessage({data:{misc:'pixels',done:true}});
       await job.ready;
-      active.onmessage({data:'late'});
+      await job.settled;
+      active.onmessage({data:{misc:'late'}});
       job.cancel();
-      assert.equal(job.data,mode==='success'?'pixels':null);
+      assert.equal(job.data?.misc??null,mode==='success'?'pixels':null);
+      assert.equal(active.stops,1);
+    }
+    // the small copies start a ride; full pictures follow until the job is done or cancelled
+    for(const end of ['done','cancel']){
+      const job=startTextureJob(7);
+      let settled=false;
+      job.settled.then(()=>{settled=true;});
+      active.onmessage({data:{photos:{images:{dirt:'small',rock:'small'},slopes:{}}}});
+      await job.ready;
+      active.onmessage({data:{photo:{name:'dirt',image:'full'}}});
+      active.onmessage({data:{slopes:{key:'a',size:1}}});
+      await Promise.resolve();
+      assert.equal(settled,false);
+      if(end==='done') active.onmessage({data:{done:true}}); else job.cancel();
+      await job.settled;
+      active.onmessage({data:{photo:{name:'rock',image:'late'}}});
+      assert.deepEqual(job.data.photos.images,{dirt:'full',rock:'small'});
+      assert.deepEqual([...job.data.photos.full],['dirt','slopes-a']);
       assert.equal(active.stops,1);
     }
   } finally {

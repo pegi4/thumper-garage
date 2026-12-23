@@ -7,6 +7,7 @@ import {
 } from '../../core/primitives.js';
 import { M, decal } from '../../core/materials.js';
 import { V3, DEG, take, wrap, mesh } from './kit.js';
+import { ringsToGeometry } from './surf.js';
 
 export function buildChassis(K) {
   const { model, add, L, pal } = K;
@@ -48,9 +49,9 @@ export function buildChassis(K) {
   // ── fork legs ──
   const legs = {};
   for (const [side, s] of [['left', -1], ['right', 1]]) {
-    const leg = forkLeg({ innerDia: F.innerDia, outerDia: F.outerDia, length: F.length, sliderLength: F.sliderLength, gaiter: true, caliperLugs: side === 'left', side, sliderMaterial: M.castAlu });
+    const leg = forkLeg({ innerDia: F.innerDia, outerDia: F.outerDia, length: F.length, sliderLength: F.sliderLength, axleDrop: 0.10, gaiter: true, caliperLugs: side === 'left', side, sliderMaterial: pal.forkLeg });
     const z = s * F.spacing / 2;
-    const stan = take(leg, 'stanchion'), sl = take(leg, 'slider'), gai = leg.gaiter; if (gai) gai.parent.remove(gai);
+    const stan = take(leg, 'stanchion'), sl = take(leg, 'slider'), gai = forkBoot(F, ax, pal.gaiter); leg.gaiter?.removeFromParent();
     const cap = take(stan, 'cap');
     const wS = wrap(`forkTube_${side}`, [stan], [ax.x, ax.y, z]);
     add(`fork_tube_${side}`, `Fork inner tube (${side})`, 'front', wS, S({
@@ -68,7 +69,6 @@ export function buildChassis(K) {
       material: 'Cast aluminium alloy', mass: 1.1, spec: 'damper-rod fork, SAE 10 oil',
     });
     if (gai) {
-      gai.traverse((o) => { if (o.isMesh) o.material = pal.gaiter; });
       gai.position.set(ax.x, ax.y + gai.position.y, z);
       add(`fork_gaiter_${side}`, `Fork gaiter (${side})`, 'front', gai, {
         parent: forkSlider, explode: [0.5, 0.05, s * 0.3], delay: 0.2,
@@ -80,8 +80,8 @@ export function buildChassis(K) {
   K.gaiters = [legs.left.gai, legs.right.gai].filter(Boolean);
 
   // ═══════════════ FRONT WHEEL ═══════════════
-  const fw = spokeWheel({ rimInch: L.tF.rimInch, rimWidth: 1.6, tireSize: L.tireF, spokes: K.specs.wheels.spokes_front || 36, hubLength: 0.14, knobby: true, knobPattern: 'dualsport',
-    rimMaterial: pal.rim, spokeMaterial: pal.spokes, hubMaterial: pal.hub, disc: { diameter: (K.specs.brakes.front.disc_mm || 267) / 1000, pattern: 'holes', carrierBolts: 6, side: 'left', thickness: 0.004 } });
+  const fw = spokeWheel({ rimInch: L.tF.rimInch, rimWidth: 1.6, tireSize: L.tireF, spokes: K.specs.wheels.spokes_front || 36, hubLength: 0.128 /* leaves room for the disc cover between disc and fork leg */, knobby: true, knobPattern: 'dualsport',
+    rimMaterial: pal.rim, spokeMaterial: pal.spokes, hubMaterial: pal.hub, disc: { diameter: (K.specs.brakes.front.disc_mm || 267) / 1000, pattern: 'holes', carrierBolts: 6, side: 'left', thickness: 0.004, material: pal.disc } });
   splitWheel(K, fw, 'front', frontWheel, [0.62, -0.02, 0], 0.2);
   const discZ = fw.userData.discZ;
   // axle & speedo drive (non-rotating, on the slider)
@@ -91,12 +91,12 @@ export function buildChassis(K) {
   spd.add(lathe([[0.012, 0], [0.034, 0], [0.034, 0.018], [0.012, 0.018], [0.012, 0]], { axis: 'z', material: M.castAlu, closed: true, segments: 28 }));
   const spdOut = lathe([[0, 0], [0.006, 0], [0.006, 0.03], [0, 0.03]], { material: M.castAlu, segments: 12 });
   spdOut.position.set(-0.02, 0.02, 0.01); spdOut.rotation.z = 0.5; spd.add(spdOut);
-  spd.position.set(ax.x, ax.y, 0.07);
+  spd.position.set(ax.x, ax.y, 0.064);
   add('speedo_drive', 'Speedometer drive gearbox', 'front', spd, { parent: forkSlider, explode: [0.62, -0.1, 0.32], delay: 0.3, desc: 'Worm-gear speedometer drive clamped between the hub and the right fork leg; drives the speedo cable.', material: 'Cast aluminium, nylon gears', mass: 0.12, spec: 'cable drive' });
 
   // front caliper — behind the left leg
   const eff = ((K.specs.brakes.front.disc_mm || 267) / 1000) / 2 - 0.017;
-  const cal = caliper({ pistons: 1, type: 'floating', pistonDia: 0.038, discThickness: 0.004, material: M.castAlu });
+  const cal = caliper({ pistons: 1, type: 'floating', pistonDia: 0.038, discThickness: 0.004, material: pal.engineBlack }) /* black in the brochure */;
   const pads = take(cal, 'padPlates'); const padsF = take(cal, 'padFriction') || take(cal, 'pads');
   const calAng = 155 * DEG;
   const calG = wrap('frontCaliper', [cal]);
@@ -112,14 +112,15 @@ export function buildChassis(K) {
   const calBr = plate(roundedHull([[0, 0, 0.022], [0.07, -0.02, 0.012], [0.05, 0.05, 0.01]]), 0.007, { material: M.castAlu, holes: [{ x: 0, y: 0, r: 0.009 }] });
   calBr.position.set(ax.x, ax.y, -F.spacing / 2 + 0.02); calBr.rotation.z = calAng - Math.PI / 2 - 0.3;
   add('front_caliper_bracket', 'Front caliper bracket', 'brakes', calBr, { parent: forkSlider, explode: [0.45, -0.18, -0.3], delay: 0.32, desc: 'Bracket locating the sliding caliper on the left fork leg (via the slide pins).', material: 'Cast aluminium', mass: 0.18, spec: '2 × M8 slide pins' });
-  // red disc guard (Ténéré-style plastic) on the outside of the disc
-  const guardShape = [];
-  const gR0 = 0.092, gR1 = (K.specs.brakes.front.disc_mm || 267) / 2000 + 0.01, gA0 = -176, gA1 = 128; // Chappy Red disc cover 1VJ-25715: open only at the caliper
-  for (let i = 0; i <= 28; i++) { const a = (gA0 + ((gA1 - gA0) * i) / 28) * DEG; guardShape.push([gR1 * Math.cos(a), gR1 * Math.sin(a)]); }
-  for (let i = 28; i >= 0; i--) { const a = (gA0 + ((gA1 - gA0) * i) / 28) * DEG; guardShape.push([gR0 * Math.cos(a), gR0 * Math.sin(a)]); }
-  const dg = plate(guardShape, 0.004, { material: pal.redPlastic, bevel: 0.0012 });
-  dg.position.set(ax.x, ax.y, discZ - 0.022);
-  add('front_disc_guard', 'Front disc guard', 'brakes', dg, { parent: forkSlider, explode: [0.45, -0.25, -0.55], delay: 0.08, desc: 'Chappy Red moulded disc cover (1VJ-25715) on the left of the front wheel, open only where the caliper sits.', material: 'Polypropylene, red', mass: 0.15, spec: 'Ténéré style' });
+  // Chappy Red disc cover 1VJ-25715. Both brochure photos and the 2012 photo show a channel over the front half of the
+  // disc: a wide face outside, a narrower one inside, open at the rear for the caliper. Angles and widths are photo estimates.
+  const rO = (K.specs.brakes.front.disc_mm || 267) / 2000 + 0.0075, zO = discZ - 0.0077, zI = discZ + 0.0095, tG = 0.0022;
+  const sec = [[0.086, zO], [0.112, zO], [rO - 0.003, zO], [rO - 0.0008, zO + 0.0008], [rO, zO + 0.003], [rO, zI - 0.003], [rO - 0.0008, zI - 0.0008], [rO - 0.003, zI], [0.102, zI], [0.102, zI - tG], [rO - tG - 0.0012, zI - tG], [rO - tG, zI - tG - 0.0012],
+    [rO - tG, zO + tG + 0.0012], [rO - tG - 0.0012, zO + tG], [0.112, zO + tG], [0.086, zO + tG]];
+  const gRings = Array.from({ length: 65 }, (_, i) => { const a = (-98 + (212 * i) / 64) * DEG, r = sec.map(([q, z]) => V3(q * Math.cos(a), q * Math.sin(a), z)); r.profile2D = sec; return r; });
+  const dg = mesh(ringsToGeometry(gRings, sec.length, true), pal.redPlastic, 'discCover');
+  dg.position.set(ax.x, ax.y, 0);
+  add('front_disc_guard', 'Front disc guard', 'brakes', dg, { parent: forkSlider, explode: [0.45, -0.25, -0.55], delay: 0.08, desc: 'Chappy Red moulded disc cover (1VJ-25715): a channel over the front half of the disc, open at the rear where the caliper sits.', material: 'Polypropylene, red', mass: 0.15, spec: 'Ténéré style' });
 
   // ═══════════════ SWINGARM ═══════════════
   const sa = model.node('swingarm', model.root, L.pivot.toArray());
@@ -131,22 +132,21 @@ export function buildChassis(K) {
   const adjusters = take(arm, 'chainAdjusters');
   // MONOCROSS decal on both arms
   const mono = decal((ctx, w, h) => {
-    // brochure close-up (MC-XT600-88E): wide upright red capitals with a thin white keyline and a red
+    // brochure close-up (MC-XT600-88E): wide upright solid red capitals and a red
     // underline bar, straight on the silver-painted arm
     ctx.clearRect(0, 0, w, h);
-    ctx.font = `900 ${h * 0.7}px Arial Black, Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `900 ${h * 0.98}px Arial Black, Arial, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if ('letterSpacing' in ctx) ctx.letterSpacing = `${h * 0.04}px`;
-    ctx.lineJoin = 'round'; ctx.lineWidth = h * 0.08; ctx.strokeStyle = '#f4f4f0';
-    ctx.strokeText('MONO CROSS', w / 2, h * 0.44);
-    ctx.fillStyle = pal.secondary; ctx.fillText('MONO CROSS', w / 2, h * 0.44);
-    ctx.fillRect(w * 0.02, h * 0.84, w * 0.96, h * 0.1);
-  }, { width: 1024, height: 112, key: `xt600-mono4-${pal.secondary}` });
+    ctx.fillStyle = ctx.strokeStyle = pal.secondary; ctx.lineWidth = h * 0.07; ctx.lineJoin = 'miter'; // wide and heavy in the photo
+    ctx.save(); ctx.translate(w / 2, h * 0.41); ctx.scale(Math.min(2, (w * 0.95) / (ctx.measureText('MONO CROSS').width || 1)), 0.9); ctx.fillText('MONO CROSS', 0, 0); ctx.strokeText('MONO CROSS', 0, 0); ctx.restore();
+    ctx.fillRect(w * 0.02, h * 0.84, w * 0.96, h * 0.12);
+  }, { width: 1024, height: 112, key: `xt600-mono6-${pal.secondary}` });
   // brochure: ~300 mm red outlined lettering along the middle of each arm. The arm's outer face is
   // kinked and tapered (z 0.124 → 0.118), so project the decal onto it instead of a fixed z.
   const armMeshes = arm.children.filter((o) => o.isMesh);
   arm.updateMatrixWorld(true);
   for (const s of [-1, 1]) {
-    const d = decalPlane(mono, 0.3, 0.034, { segW: 24, segH: 2 });
+    const d = decalPlane(mono, 0.27, 0.036, { segW: 24, segH: 2 });
     d.position.set(-0.325, 0.001, s * 0.16);
     if (s < 0) d.rotation.y = Math.PI;
     arm.add(d);
@@ -170,7 +170,7 @@ export function buildChassis(K) {
   model.rig.rearWheel = rearWheel;
   const rw = spokeWheel({ rimInch: L.tR.rimInch, rimWidth: 2.5, tireSize: L.tireR, spokes: K.specs.wheels.spokes_rear || 36, hubLength: 0.17, knobby: true, knobPattern: 'dualsport',
     rimMaterial: pal.rim, spokeMaterial: pal.spokes, hubMaterial: pal.hub,
-    disc: { diameter: (K.specs.brakes.rear.disc_mm || 220) / 1000, pattern: 'holes', carrierBolts: 4, side: 'right', thickness: 0.0045 },
+    disc: { diameter: (K.specs.brakes.rear.disc_mm || 220) / 1000, pattern: 'holes', carrierBolts: 4, side: 'right', thickness: 0.0045, material: pal.disc },
     sprocket: { teeth: L.fd.rear, side: 'left', thickness: 0.007, material: pal.sprocket } });
   splitWheel(K, rw, 'rear', rearWheel, [-0.62, -0.02, 0], 0.2);
   const rDiscZ = rw.userData.discZ, rSprZ = rw.userData.sprocketZ;
@@ -179,7 +179,7 @@ export function buildChassis(K) {
   add('rear_axle', 'Rear axle & nut', 'rear', rAxle, { parent: sa, explode: [-0.75, -0.25, 0.3], delay: 0.35, desc: 'Rear axle through the swingarm end plates and chain adjusters.', material: 'Steel', mass: 0.5, spec: 'Ø 20 mm, 105 Nm' });
   // rear caliper on top of the disc (right side), torque-arm bracket
   const effR = ((K.specs.brakes.rear.disc_mm || 220) / 1000) / 2 - 0.016;
-  const rcal = caliper({ pistons: 1, type: 'floating', pistonDia: 0.034, discThickness: 0.0045, material: M.castAlu });
+  const rcal = caliper({ pistons: 1, type: 'floating', pistonDia: 0.034, discThickness: 0.0045, material: pal.engineBlack });
   const rpads = take(rcal, 'padPlates'); const rpadsF = take(rcal, 'padFriction') || take(rcal, 'pads');
   const rcalAng = 78 * DEG;
   placeOnCircle(rcal, effR, rcalAng, rDiscZ); rcal.position.add(V3(rwPos.x, rwPos.y, 0));
@@ -196,17 +196,17 @@ export function buildChassis(K) {
   const rot = (v, a) => V3(v.x * Math.cos(a) - v.y * Math.sin(a), v.x * Math.sin(a) + v.y * Math.cos(a), v.z);
   const rockerNode = model.node('rocker', sa, lk.rockerPivot.clone().sub(L.pivot).toArray());
   model.rig.extra.rocker = rockerNode;
-  const rk = linkPlate({ pivots: [[0, 0], [lk.rockerShock.x - lk.rockerPivot.x, lk.rockerShock.y - lk.rockerPivot.y], [lk.rockerDog.x - lk.rockerPivot.x, lk.rockerDog.y - lk.rockerPivot.y]], radius: 0.016, thickness: 0.01, boss: 0.05, double: 0.034, material: M.castAlu });
+  const rk = linkPlate({ pivots: [[0, 0], [lk.rockerShock.x - lk.rockerPivot.x, lk.rockerShock.y - lk.rockerPivot.y], [lk.rockerDog.x - lk.rockerPivot.x, lk.rockerDog.y - lk.rockerPivot.y]], radius: 0.016, thickness: 0.01, boss: 0.05, double: 0.034, material: pal.engineBlack });
   add('linkage_rocker', 'Linkage rocker (relay arm)', 'rear', rk, { parent: rockerNode, explode: [0.0, -0.42, 0], delay: 0.4, desc: 'Triangular relay arm under the swingarm: shock bottom, swingarm and dog-bones meet here to give the Monocross its rising rate.', material: 'Forged aluminium, needle bearings', mass: 0.6, spec: '3 pivots, needle bearings' });
   const rmb = new THREE.Group();
-  for (const s of [-1, 1]) { const p = plate(roundedHull([[0, 0, 0.014], [0.015, 0.055, 0.016], [-0.03, 0.05, 0.012]]), 0.006, { material: pal.swingarm, holes: [{ x: 0, y: 0, r: 0.006 }] }); p.position.z = s * 0.031; rmb.add(p); }
+  for (const s of [-1, 1]) { const p = plate(roundedHull([[0, 0, 0.014], [0.015, 0.055, 0.016], [-0.03, 0.05, 0.012]]), 0.006, { material: pal.engineBlack, holes: [{ x: 0, y: 0, r: 0.006 }] }); p.position.z = s * 0.031; rmb.add(p); }
   rmb.position.copy(lk.rockerPivot.clone().sub(L.pivot));
   add('swingarm_link_mount', 'Swingarm linkage lug', 'rear', rmb, { parent: sa, explode: [-0.28, -0.24, 0], delay: 0.3, desc: 'Lug welded under the swingarm carrying the rocker-arm pivot.', material: 'Aluminium', mass: 0.15, spec: 'M12 pivot' });
   const dogNode = model.node('dogbones', model.root, lk.frameDog.toArray());
   model.rig.extra.dogbones = dogNode;
   const dlen = lk.frameDog.distanceTo(lk.rockerDog);
   const dogAng0 = Math.atan2(lk.rockerDog.y - lk.frameDog.y, lk.rockerDog.x - lk.frameDog.x);
-  const db = dogbone({ length: dlen, gap: 0.052, material: M.castAlu });
+  const db = dogbone({ length: dlen, gap: 0.052, material: pal.engineBlack });
   db.rotation.z = dogAng0;
   add('linkage_dogbones', 'Linkage connecting rods (dog-bones)', 'rear', db, { parent: dogNode, explode: [0.12, -0.5, 0], delay: 0.42, desc: 'Pair of connecting links from the frame bracket to the relay arm.', material: 'Forged aluminium', mass: 0.3, spec: `${(dlen * 1000).toFixed(0)} mm centres` });
   const shockNode = model.node('shock', model.root, lk.rockerShock.toArray());
@@ -240,6 +240,17 @@ function placeNut(z) {
   return n;
 }
 
+/** Rubber fork boot: 21 folds from low on the slider up to the lower clamp (photo: y 0.86 to 0.56). Origin = lower end. */
+function forkBoot(F, ax, material) {
+  const y0 = 0.25, y1 = F.bottomClampY - 0.021 - ax.y, H = y1 - y0, n = 21, rb = F.outerDia / 2 + 0.0012;
+  const pr = [[rb, 0], [rb + 0.0055, 0], [rb + 0.0055, 0.012]], pitch = (H - 0.024) / n;
+  for (let i = 0; i < n; i++) { const y = 0.012 + pitch * i; pr.push([rb + 0.0025, y + pitch * 0.18], [rb + 0.0088, y + pitch * 0.5], [rb + 0.0088, y + pitch * 0.72]); }
+  pr.push([rb + 0.004, H - 0.012], [rb + 0.004, H], [F.innerDia / 2 + 0.0008, H], [F.innerDia / 2 + 0.0008, H - 0.004], [rb, H - 0.012], [rb, 0]);
+  const boot = lathe(pr, { material, segments: 36, closed: true, creaseAngle: 60 });
+  const g = new THREE.Group(); g.name = 'gaiter'; g.position.y = y0; g.userData.length = H; g.add(boot);
+  return g;
+}
+
 /** Break a spokeWheel into its individually selectable parts. */
 function splitWheel(K, w, which, node, explodeBase, delay) {
   const { add, L } = K;
@@ -253,7 +264,7 @@ function splitWheel(K, w, which, node, explodeBase, delay) {
     desc: 'Gold-anodised aluminium alloy rim (Takasago/DID style) — a period XT600 hallmark.', material: 'Aluminium alloy, gold anodised', mass: which === 'front' ? 0.85 : 1.1, spec: which === 'front' ? K.specs.wheels.front_rim : K.specs.wheels.rear_rim });
   const sp = wrap(`${which}Spokes`, [take(w, 'spokes'), take(w, 'nipples')]);
   add(`${which}_spokes`, `${which === 'front' ? 'Front' : 'Rear'} spokes & nipples`, 'wheels', sp, { parent: node, explode: ex(0, 0, which === 'front' ? 0.0 : 0.0), delay: delay + 0.05,
-    desc: '36 dark-finished steel spokes, cross-3 lacing, with plated nipples.', material: 'Steel, black finish', mass: 0.7, spec: `${which === 'front' ? K.specs.wheels.spokes_front : K.specs.wheels.spokes_rear} spokes, 3-cross` });
+    desc: '36 bright plated steel spokes, cross-3 lacing, as on both brochure bikes.', material: 'Steel, zinc plated', mass: 0.7, spec: `${which === 'front' ? K.specs.wheels.spokes_front : K.specs.wheels.spokes_rear} spokes, 3-cross` });
   const hub = take(w, 'hub');
   add(`${which}_hub`, `${which === 'front' ? 'Front' : 'Rear'} hub`, 'wheels', hub, { parent: node, explode: ex(0, 0, 0.0), delay: delay + 0.1,
     desc: `Cast aluminium ${which} hub with sealed ball bearings${which === 'rear' ? ' and the rubber-damped sprocket carrier' : ''}.`, material: 'Cast aluminium', mass: which === 'front' ? 1.0 : 1.8, spec: 'sealed bearings' });

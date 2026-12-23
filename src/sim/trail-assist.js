@@ -12,6 +12,7 @@
 //            line needs, never against the rider, nothing at all with the bars straight), and in a bend
 //            taken too fast it trades the missing grip for speed (tyre scrub) instead of running wide.
 //     w      assist share: 1 on keys, taPad on a stick (already proportional).
+//     digital  true on keys: the arcade controller may ease a key let go late (arcade.js _lateRelease).
 //     off    true when the bike is outside the ridden width; offT / onT = seconds off / on (HUD cue).
 //   null when: not Easy, airborne, < 3 m/s, reversing, crashed, nowhere near the loop (> 26 m), or the
 //   bike points more than 100° away from the trail direction (riding elsewhere on purpose). The off /
@@ -70,6 +71,7 @@ export class TrailAssist {
     g.servo = false;
     // a stick already steers proportionally: pad riders get a lighter hand (taPad) than digital keys
     g.w = device === 'pad' ? P.taPad ?? 1 : 1;
+    g.digital = device === 'kb'; // a key is all or nothing; a stick or the phone bar is already proportional
     g.err = err;
     g.rNeed = (2 * v * Math.sin(err)) / ld;
     // off the trail: aim at the line like a rider looking for the way back — a heading servo toward the

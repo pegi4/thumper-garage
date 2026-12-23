@@ -1,7 +1,7 @@
 // Fixed-scene Chrome profile. Run with CHROME_SLOTS=1 node tools/perf/ride-frame.mjs.
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { createServer } from 'vite';
+import { createServer, preview } from 'vite';
 import puppeteer from 'puppeteer-core';
 import { acquireChromeSlot, GPU_ARGS, assertGpu } from '../chrome-lock.mjs';
 
@@ -15,12 +15,23 @@ const candidates = (process.env.CANDIDATES ?? 'lateTerrain').split(',').filter(B
 const knownCandidates = ['lateTerrain', 'tiles', 'pureGrass', 'skipGrass', 'ranges', 'earlyTrees', 'lateStrict', 'shadowPalette', 'leanPalette', 'cacheTerrain', 'runtimePalette', 'sceneryFar', 'sceneryAll'];
 assert.ok(candidates.every(candidate => knownCandidates.includes(candidate)), 'Unknown frame probe');
 assert.ok(!interleave || probesOnly, 'Interleaving requires PROBES_ONLY=1, since cachedShadow depends on a warm baseline');
+// A production entry build has no dev-only shader probes. Profile the
+// unmodified scene and save a PNG with a deterministic camera instead.
+const entry = process.env.ENTRY_BUILD;
+if (entry) {
+  assert.match(entry, /^[a-z0-9-]+$/);
+  assert.ok(probesOnly && !candidates.length, 'Entry captures need PROBES_ONLY=1 CANDIDATES=');
+  mkdirSync(directory, { recursive: true });
+}
 const release = await acquireChromeSlot();
-const server = await createServer({ logLevel: 'error', server: { host: '127.0.0.1', port: 0, hmr: false } });
+const server = entry ? await preview({
+  configFile: false, build: { outDir: 'build/ride-entry/' + entry },
+  preview: { host: '127.0.0.1', port: 4194 }, logLevel: 'error',
+}) : await createServer({ logLevel: 'error', server: { host: '127.0.0.1', port: 0, hmr: false } });
 let browser;
 
 try {
-  await server.listen();
+  if (!entry) await server.listen();
   browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: GPU_ARGS });
   const page = await browser.newPage();
   const errors = [];
@@ -32,14 +43,16 @@ try {
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu });
 
   const results = [];
-  for (const bike of ['sm610', 'xr650r']) {
+  for (const bike of (process.env.BIKES || 'sm610,xr650r').split(',')) {
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/?bike=${bike}&quality=${quality}&game=free`, { timeout: 90000 });
     await page.waitForFunction(() => window.__ready, { timeout: 90000 });
     assert.equal(await page.evaluate(() => window.__app.model.id), bike);
+    if (entry) await page.evaluate(() => window.__app.viewer.stop());
     await page.evaluate(() => window.__app.setMode('ride'));
+    if (entry && quality === 'low') assert.ok(await page.evaluate(() => window.__app.ride._shadowBatch.detail.ready));
     assert.equal(await page.evaluate(() => window.__app.rideActive), true);
     for (const section of ['fireroad', 'forest']) {
-      const row = await page.evaluate(async (section, candidates, probesOnly, framesPerBlock, interleave) => {
+      const row = await page.evaluate(async (section, candidates, probesOnly, framesPerBlock, interleave, entry) => {
         const { viewer, ride, model } = window.__app;
         viewer.stop();
         viewer._setPixelRatio(viewer.maxPixelRatio);
@@ -66,17 +79,17 @@ try {
         const casters = [];
         model.root.traverseVisible(object => { if (object.castShadow) casters.push(object); });
 
-        const { bikeShadowPalette } = await import('/tools/perf/ride-frame-shadow.mjs');
+        const { bikeShadowPalette } = entry ? {} : await import('/tools/perf/ride-frame-shadow.mjs');
         const palette = candidates.includes('shadowPalette') && bikeShadowPalette(viewer, model, world);
         const leanPalette = candidates.includes('leanPalette') && bikeShadowPalette(viewer, model, world, 1024 * 1024);
         const ground = [world.terrain, world.trailMesh, world.hillMesh, world.creekMesh, world.parkMesh];
         const groundMaterials = ground.map(mesh => mesh.material);
         const groundOrder = ground.map(mesh => mesh.renderOrder);
-        const { terrainProbe, grassOnlyGround, terrainTiles, cacheTerrain, terrainDrawRange, LessDepth } = await import('/tools/perf/ride-frame-ground.mjs');
+        const { terrainProbe, grassOnlyGround, terrainTiles, cacheTerrain, terrainDrawRange, LessDepth } = entry ? {} : await import('/tools/perf/ride-frame-ground.mjs');
         const variants = ['plainGround', 'gradGround', 'skipGrass'];
-        const shaders = Object.fromEntries(variants.map(variant =>
+        const shaders = entry ? {} : Object.fromEntries(variants.map(variant =>
           [variant, groundMaterials.map(original => terrainProbe(original, variant))]));
-        const grassOnly = grassOnlyGround(ground, world.groundTex);
+        const grassOnly = entry ? [] : grassOnlyGround(ground, world.groundTex);
         const tiles = !probesOnly && terrainTiles(world.terrain);
         const cache = candidates.includes('cacheTerrain') && cacheTerrain(world.terrain);
         const rangeHooks = candidates.includes('ranges') ? ground.map(mesh => terrainDrawRange(mesh)) : [];
@@ -86,7 +99,7 @@ try {
         const treeOrders = trees.map(mesh => mesh.renderOrder);
         let split = false;
         const setMode = mode => {
-          if (runtime) runtime.enabled = !!scenery || mode === 'runtimePalette';
+          if (runtime) runtime.enabled = !!entry || !!scenery || mode === 'runtimePalette';
           if (scenery) scenery.mode = mode === 'sceneryFar' ? 'far' : mode === 'sceneryAll' ? 'all' : false;
           palette && palette.use(false);
           leanPalette && leanPalette.use(false);
@@ -132,7 +145,35 @@ try {
           return { pixels, maximum, overOne };
         };
         const base = capture('base');
+        const png = entry && renderer.domElement.toDataURL();
         const comparisons = { repeat: difference(base, capture('base')) };
+        // Isolate texture storage from timing-sensitive bike and scenery
+        // changes between page loads. Keep every other object and uniform.
+        let fullMaskPng;
+        if (entry && world.holeMask.tex.image.width !== 2048) {
+          const uniform = renderer.properties.get(world.terrain.material).uniforms.tHole;
+          const packed = uniform.value, { data, width } = packed.image;
+          const pixels = new Uint8Array(2048 * 2048);
+          for (let tile = 0; tile < 1024; tile++) {
+            const code = data[tile], page = code - 1;
+            const source = (2 + (page >> 4) * 66) * width + (page % 16) * 66 + 1;
+            const dest = (tile >> 5) * 64 * 2048 + (tile % 32) * 64;
+            for (let y = 0; y < 64; y++) {
+              const offset = dest + y * 2048;
+              if (code === 0 || code === 255) pixels.fill(code, offset, offset + 64);
+              else pixels.set(data.subarray(source + y * width, source + y * width + 64), offset);
+            }
+          }
+          const full = new packed.constructor(pixels, 2048, 2048, packed.format);
+          full.minFilter = packed.minFilter;
+          full.magFilter = packed.magFilter;
+          full.needsUpdate = true;
+          uniform.value = full;
+          comparisons.fullMask = difference(base, capture('base'));
+          fullMaskPng = renderer.domElement.toDataURL();
+          uniform.value = packed;
+          full.dispose();
+        }
         if (!probesOnly) {
           const gradient = capture('gradGround');
           const candidate = capture('skipGrass');
@@ -227,9 +268,17 @@ try {
         for (const entry of grassOnly) entry.dispose();
         for (const material of Object.values(shaders).flat()) material.dispose();
         renderer.info.autoReset = true;
-        return { section, x: pose.x, z: pose.z, countBikeCasters: casters.length, timer: !!timer,
+        return { section, png, fullMaskPng, programs: renderer.info.programs.length, x: pose.x, z: pose.z, countBikeCasters: casters.length, timer: !!timer,
           pixels: [gl.drawingBufferWidth, gl.drawingBufferHeight], inventory, samples, comparisons, shadowPalette: palette && palette.stats, leanPalette: leanPalette && leanPalette.stats, groundSplit: grassOnly.map(({ mixedTriangles, pureTriangles }) => ({ mixedTriangles, pureTriangles })) };
-      }, section, candidates, probesOnly, framesPerBlock, interleave);
+      }, section, candidates, probesOnly, framesPerBlock, interleave, entry);
+      if (entry) {
+        writeFileSync(`${directory}/${bike}-${quality}-${section}-${entry}.png`, Buffer.from(row.png.split(',')[1], 'base64'));
+        delete row.png;
+        if (row.fullMaskPng) {
+          writeFileSync(`${directory}/${bike}-${quality}-${section}-full-mask.png`, Buffer.from(row.fullMaskPng.split(',')[1], 'base64'));
+          delete row.fullMaskPng;
+        }
+      }
       assert.equal(row.comparisons.repeat.pixels, 0, 'Baseline reads must be deterministic');
       for (const mode of ['runtimePalette', 'sceneryFar', 'sceneryAll']) {
         if (row.comparisons[mode]) assert.equal(row.comparisons[mode].pixels, 0, mode + ' changed the image');
@@ -244,7 +293,7 @@ try {
     }
   }
   mkdirSync(directory, { recursive: true });
-  writeFileSync(`${directory}/${quality}-cpu${cpu}.json`, JSON.stringify({ gpu, quality, cpu, candidates, framesPerBlock, interleave, results }, null, 2));
+  writeFileSync(`${directory}/${quality}-cpu${cpu}${entry ? "-" + entry : ""}.json`, JSON.stringify({ gpu, quality, cpu, candidates, framesPerBlock, interleave, results }, null, 2));
   assert.deepEqual(errors, []);
 } finally {
   await browser?.close();

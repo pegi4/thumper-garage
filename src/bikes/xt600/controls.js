@@ -17,14 +17,16 @@ export function buildControls(K) {
   // ═══════════════ HANDLEBAR ═══════════════
   const barNode = model.node('barFrame', steer, K.barCenterSteer.toArray());
   barNode.rotation.z = -L.rake + 4 * DEG; // bar roughly level, rolled slightly back
-  const bar = mkBar({ width: 0.8, rise: 0.085, sweep: 0.055, crossbar: true, material: K.pal.blackPaint }); // 47N-26111 Yamaha Black
-  const pad = take(bar, 'pad'); const cross = take(bar, 'crossbar');
+  const bar = mkBar({ width: 0.8, rise: 0.031, sweep: 0.055, crossbar: true, material: K.pal.blackPaint }); // 47N-26111 Yamaha Black
+  take(bar, 'pad'); take(bar, 'crossbar');
+  // fiche 0030 item 1: a plain brace welded between the bends, no pad
+  const cross = tube([V3(-0.017, 0.031, -0.168), V3(-0.017, 0.031, 0.168)], 0.008, { material: K.pal.blackPaint });
   add('handlebar', 'Handlebar', 'controls', bar, {
     parent: barNode, explode: [0.25, 0.68, 0], delay: 0.12,
-    desc: 'Wide braced 7/8" steel handlebar in Yamaha Black.', material: 'Steel tube, black paint', mass: 0.95, spec: '800 mm wide, 85 mm rise',
+    desc: 'Wide braced 7/8" steel handlebar in Yamaha Black.', material: 'Steel tube, black paint', mass: 0.95, spec: '800 mm wide, rise about 31 mm (photo estimate)',
   });
-  add('handlebar_crossbar', 'Handlebar cross-brace & pad', 'controls', wrap('crossbarG', [cross, pad]), {
-    parent: barNode, explode: [0.25, 0.8, 0], delay: 0.1, desc: 'Cross-brace with red "RENTHAL"-style pad.', material: 'Steel tube, foam pad', mass: 0.15, spec: 'Ø 22 mm brace',
+  add('handlebar_crossbar', 'Handlebar cross-brace', 'controls', wrap('crossbarG', [cross]), {
+    parent: barNode, explode: [0.25, 0.8, 0], delay: 0.1, desc: 'Plain cross-brace between the bends of the handlebar.', material: 'Steel tube', mass: 0.15, spec: 'Ø 16 mm brace',
   });
   const ends = bar.userData.ends;
   out.barNode = barNode; out.barEnds = ends; // configurator handguard slot (xt600/slots.js)
@@ -64,27 +66,22 @@ export function buildControls(K) {
     const fw = V3(1, 0, 0).addScaledVector(a, -a.x).normalize();
     const up = a.clone().cross(fw).multiplyScalar(s).normalize(); // ≈ +Y on both sides
     if (up.y < 0) up.negate();
-    const sm = (t) => t * t * (3 - 2 * t);
+    // photo: a tall flat shield 0.12–0.16 m ahead of the grip, pointed at the top, leaning back above the lever
     const P = (u, v) => {
-      const k = Math.max(0, (u - 0.68) / 0.32);
-      const g = u <= 0.68 ? -0.15 + (0.14 * u) / 0.68 : -0.01 + 0.026 * Math.sin((k * Math.PI) / 2);
-      let f = 0.05 + 0.028 * sm(Math.min(1, u / 0.3));
-      if (k > 0) f *= Math.cos((k * Math.PI) / 2.15);
-      const yb = -0.024 + 0.008 * u;
-      const yt = 0.026 + 0.058 * Math.pow(Math.sin(Math.PI * Math.min(1, u * 0.95)), 0.9) * (1 - 0.35 * k);
+      const yb = -0.06 + 0.018 * u, yt = 0.025 + 0.042 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.22 + u * 0.66)), 1.5);
       const y = yb + (yt - yb) * v;
-      const ff = f - 0.32 * Math.max(0, y) + 0.006 * Math.sin(Math.PI * v) - 0.02 * v * v * sm(Math.min(1, u * 1.4));
-      return e.clone().addScaledVector(a, g).addScaledVector(fw, ff).addScaledVector(up, y);
+      const f = 0.152 - 0.03 * u * u - (y > -0.02 ? 0.62 * (y + 0.02) : -0.5 * (y + 0.02));
+      return e.clone().addScaledVector(a, -0.17 + 0.165 * u).addScaledVector(fw, f).addScaledVector(up, y);
     };
     const geo = thickSheet(P, { nu: 36, nv: 12, thick: 0.0032 });
     const hg = new THREE.Group();
     hg.add(mesh(geo, pal.whitePlastic, 'guard'));
     // inner mounting strap from the bar (inboard of the perch) to the guard, and the bar-end bolt
     const pin = e.clone().addScaledVector(a, -0.155);
-    hg.add(tube([pin, pin.clone().addScaledVector(fw, 0.025).addScaledVector(up, -0.004), P(0.0, 0.3)], 0.0045, { material: M.blackSteel }));
+    hg.add(tube([pin, pin.clone().addScaledVector(fw, 0.05).addScaledVector(up, -0.006), P(0.06, 0.4)], 0.0075, { material: pal.whitePlastic })); // fiche 0030: one moulded arm to the perch
     const be = lathe([[0, 0], [0.0125, 0], [0.0125, 0.012], [0.009, 0.016], [0, 0.016]], { material: M.blackSteel, segments: 20 });
     be.quaternion.setFromUnitVectors(V3(0, 1, 0), a); be.position.copy(e); hg.add(be);
-    add(`handguard_${side}`, `Handguard (${side})`, 'bodywork', hg, { parent: barNode, explode: [0.45, 0.85, s * 0.42], delay: 0.08, desc: 'White brush guard (1LN-26141/42) clamped to the bar end and the lever perch.', material: 'Polypropylene, white', mass: 0.18, spec: 'open-type' });
+    add(`handguard_${side}`, `Handguard (${side})`, 'bodywork', hg, { parent: barNode, explode: [0.45, 0.85, s * 0.42], delay: 0.08, desc: 'White brush guard (1LN-26141/42) carried on one moulded arm from the lever perch.', material: 'Polypropylene, white', mass: 0.18, spec: 'open-type' });
   }
   // mirrors (round, on the perches)
   for (const [side, s] of [['left', -1], ['right', 1]]) {
@@ -96,7 +93,7 @@ export function buildControls(K) {
   }
 
   // ═══════════════ INSTRUMENTS (behind the fairing screen) ═══════════════
-  const instr = model.node('instruments', steer, L.toSteer(V3(1.118, 1.1, 0)).toArray()); // tucked behind the cowl face (the case rims poked through at x 1.14)
+  const instr = model.node('instruments', steer, L.toSteer(V3(1.098, 1.088, 0)).toArray()); // tucked behind the cowl face (the case rims poked through at x 1.14)
   instr.rotation.z = -L.rake;
   const tilt = -0.55; // dials face the rider (up/back)
   const sp = gauge({ kind: 'speedo', max: 180, dia: 0.088, label: 'km/h' });
@@ -143,7 +140,7 @@ export function buildControls(K) {
   add('rear_master_cylinder', 'Rear brake master cylinder & reservoir', 'brakes', rmc, { explode: [0.1, -0.05, 0.55], delay: 0.16, desc: 'Rear master cylinder behind the right footpeg with remote reservoir under the side panel.', material: 'Aluminium, translucent reservoir', mass: 0.3, spec: 'DOT 3/4' });
   // kick start lever (right)
   const kickPivot = model.node('kickPivot', model.engine ?? model.rig.engine, [-0.075, -0.075, K.engineParts.caseDepth + K.engineParts.ccDepth + 0.018]);
-  const ks = kickstarter({ length: 0.21 });
+  const ks = kickstarter({ length: 0.21, material: pal.uniBlack });
   add('kickstart_lever', 'Kick-start lever', 'controls', ks, { parent: kickPivot, explode: [0.0, -0.05, 0.5], delay: 0.14, desc: 'Folding kick-start lever on the right — the 2KF has no electric starter.', material: 'Forged steel, folding pedal', mass: 0.6, spec: 'with decompressor' });
   out.kickPivot = kickPivot;
   // sidestand (left)
@@ -152,14 +149,26 @@ export function buildControls(K) {
   add('sidestand', 'Sidestand', 'controls', ss, { parent: ssNode, explode: [0.05, -0.12, -0.5], delay: 0.15, desc: 'Spring-loaded side stand on the left cradle rail.', material: 'Forged steel', mass: 0.8, spec: 'over-centre return spring' });
   out.sidestand = ssNode;
   ssNode.rotation.z = -1.82; // rest pose (retracted); onPose drives it
-  // passenger pegs on cast-alloy brackets bolted to the rear-frame stays (brochure: big silver plates)
+  // Passenger pegs on cast-alloy brackets bolted to the rear-frame stays. Fiche 0032 items 18 and 20: the two castings differ.
+  // Left: a slim tapered arm with one long window and a slotted finger behind the peg. Right: a second, open arm above it.
+  // Outlines are photo estimates.
+  const FLANGE = [[0.362, 0.628], [0.405, 0.548], [0.392, 0.528]], bolts = [{ x: 0.342, y: 0.606, r: 0.004 }, { x: 0.379, y: 0.547, r: 0.004 }];
+  const CAST = {
+    right: [[[0.345, 0.636], ...FLANGE, [0.205, 0.474], [0.172, 0.476], [0.157, 0.494], [0.14, 0.565], [0.147, 0.585], [0.222, 0.618], [0.25, 0.617], [0.288, 0.602]],
+      [[[0.162, 0.569], [0.228, 0.599], [0.246, 0.597], [0.272, 0.582], [0.186, 0.524], [0.173, 0.528]], [[0.312, 0.592], [0.334, 0.586], [0.356, 0.546], [0.348, 0.533], [0.214, 0.495], [0.204, 0.508]]]],
+    left: [[[0.345, 0.636], ...FLANGE, [0.205, 0.474], [0.172, 0.476], [0.157, 0.494], [0.138, 0.588], [0.146, 0.6], [0.158, 0.598], [0.177, 0.536], [0.19, 0.53], [0.325, 0.628]],
+      [[[0.318, 0.604], [0.332, 0.594], [0.356, 0.548], [0.348, 0.533], [0.214, 0.495], [0.204, 0.51]], [[0.149, 0.583], [0.155, 0.583], [0.168, 0.535], [0.159, 0.531]]]],
+  };
   for (const [side, s] of [['left', -1], ['right', 1]]) {
     const g = new THREE.Group();
-    const br = plate([[0.37, 0.7], [0.335, 0.705], [0.25, 0.62], [0.2, 0.585], [0.205, 0.56], [0.245, 0.555], [0.3, 0.6], [0.385, 0.665]], 0.008, { material: M.castAlu, bevel: 0.002, holes: [{ x: 0.3, y: 0.64, r: 0.012 }, { x: 0.35, y: 0.682, r: 0.006 }] });
-    br.position.z = s * 0.108 - 0.004; g.add(br);
+    const br = plate(CAST[side][0], 0.013, { material: pal.swingarm, bevel: 0.0035, holes: [...CAST[side][1], ...bolts] });
+    br.position.z = s * 0.1475 - 0.0065; g.add(br);
+    for (const [x, y] of [[0.342, 0.606], [0.379, 0.547]]) { const b = mesh(new THREE.CylinderGeometry(0.0075, 0.0075, 0.046, 6).rotateX(Math.PI / 2), M.blackSteel, 'bolt'); b.position.set(x, y, s * 0.132); g.add(b); }
     const pp = footpeg({ serrated: false, rubber: true, length: 0.075, width: 0.04 });
+    pp.peg.rotation.z = Math.PI; // rubber faces out when folded
     const p = s > 0 ? pp : mirrorZ(pp);
-    p.position.set(0.225, 0.572, s * 0.118); g.add(p);
+    // folded up, as on both brochure photos and the 2012 photo
+    const fold = new THREE.Group(); fold.add(p); p.position.set(0, 0, 0); fold.position.set(0.18, 0.499, s * 0.172); fold.rotation.set(-s * 1.32, 0, 0); g.add(fold);
     add(`passenger_peg_${side}`, `Pillion footrest & bracket (${side})`, 'controls', g, { explode: [-0.1, -0.05, s * 0.4], delay: 0.14, desc: 'Rubber-covered folding pillion peg on a cast-alloy bracket bolted to the rear-frame stay.', material: 'Cast aluminium, steel, rubber', mass: 0.45, spec: 'folding, detent ball' });
   }
 
@@ -169,19 +178,19 @@ export function buildControls(K) {
   model.root.updateMatrixWorld(true);
   const barW = (p) => { barNode.updateMatrixWorld(true); return model.root.worldToLocal(barNode.localToWorld(p.clone())); };
   const rEnd = ends.right.pos.clone(); rEnd.z -= 0.16; const lEnd = ends.left.pos.clone(); lEnd.z += 0.165;
-  const thr = cable([barW(rEnd.clone().add(V3(0.03, -0.015, 0))), V3(1.02, 0.98, 0.14), V3(0.86, 0.9, 0.11), V3(K.carbC.x + 0.02, K.carbC.y + 0.06, 0.04)], { adjuster: true });
+  const thr = cable([barW(rEnd.clone().add(V3(0.03, -0.015, 0))), V3(1.05, 1.02, 0.056), V3(0.97, 0.955, 0.04), V3(0.82, 0.925, 0.038), V3(0.72, 0.865, 0.045), V3(K.carbC.x + 0.02, K.carbC.y + 0.06, 0.04)], { adjuster: true });
   add('throttle_cables', 'Throttle cables', 'fuel', thr, { explode: [0.15, 0.55, 0.3], delay: 0.12, desc: 'Push-pull throttle cables from the twist grip to the primary-barrel throttle pulley.', material: 'Steel inner, PVC outer', mass: 0.1, spec: 'pull + return' });
-  const clc = cable([barW(lEnd.clone().add(V3(0.04, -0.01, 0))), V3(1.04, 0.95, -0.13), V3(0.98, 0.7, -0.1), V3(0.82, 0.55, -0.12), L.crank.clone().add(V3(L.mainshaft.x + 0.05, L.mainshaft.y + 0.03, -0.09))], { adjuster: true });
+  const clc = cable([barW(lEnd.clone().add(V3(0.04, -0.01, 0))), V3(1.065, 0.98, -0.062), V3(1.005, 0.77, -0.085), V3(0.945, 0.61, -0.115), V3(0.85, 0.52, -0.125), L.crank.clone().add(V3(L.mainshaft.x + 0.05, L.mainshaft.y + 0.03, -0.09))], { adjuster: true });
   add('clutch_cable', 'Clutch cable', 'controls', clc, { explode: [0.15, 0.4, -0.35], delay: 0.12, desc: 'Clutch cable from the left lever to the push-lever on the left crankcase.', material: 'Steel inner, PVC outer', mass: 0.1, spec: 'adjuster both ends' });
-  const dc = cable([barW(lEnd.clone().add(V3(0.04, -0.03, -0.035))), V3(1.0, 0.95, -0.08), V3(0.9, 0.86, -0.08), L.crank.clone().add(L.along(L.deckDist + 0.11, 0.03)).setZ(-0.09)], {});
+  const dc = cable([barW(lEnd.clone().add(V3(0.04, -0.03, -0.035))), V3(1.05, 1.0, -0.058), V3(0.96, 0.935, -0.045), V3(0.89, 0.875, -0.07), L.crank.clone().add(L.along(L.deckDist + 0.11, 0.03)).setZ(-0.09)], {});
   add('decompressor_cable', 'Decompressor cable', 'controls', dc, { explode: [0.15, 0.55, -0.3], delay: 0.12, desc: 'Cable from the bar lever to the decompressor shaft in the cylinder head.', material: 'Steel inner, PVC outer', mass: 0.05, spec: 'Bowden cable' });
   out.steerCables = [thr, clc, dc]; // bar ends follow the steering (xt600.js → makeSteerFollower)
-  const spdC = cable([toRoot(V3(L.axleSteer.x - 0.02, L.axleSteer.y + 0.03, 0.08)), toRoot(V3(L.axleSteer.x - 0.02, L.axleSteer.y + 0.35, 0.065)), V3(1.08, 0.92, 0.05), V3(1.12, 1.06, -0.05)], {});
+  const spdC = cable([toRoot(V3(L.axleSteer.x - 0.02, L.axleSteer.y + 0.03, 0.066)), toRoot(V3(L.axleSteer.x - 0.034, L.axleSteer.y + 0.35, 0.06)), V3(1.08, 0.92, 0.05), V3(1.12, 1.06, -0.05)], {});
   add('speedo_cable', 'Speedometer cable', 'controls', inFrameOf(spdC, steer), { parent: steer, explode: [0.6, 0.3, 0.2], delay: 0.12, desc: 'Speedometer drive cable from the front hub gearbox to the speedometer.', material: 'Steel inner, PVC outer', mass: 0.08, spec: 'square-drive inner' });
-  const fh = hose([barW(rEnd.clone().add(V3(0.03, -0.03, -0.05))), V3(1.12, 1.0, 0.0), toRoot(V3(L.fork.offset - 0.03, -0.1, -0.12)), toRoot(V3(L.axleSteer.x - 0.06, L.axleSteer.y + 0.2, -0.1)), toRoot(V3(L.axleSteer.x - 0.09, L.axleSteer.y + 0.07, -0.085))], 0.0045, { material: M.rubber, clamps: false });
+  const fh = hose([barW(rEnd.clone().add(V3(0.03, -0.03, -0.05))), V3(1.12, 1.0, 0.0), toRoot(V3(L.fork.offset - 0.062, -0.03, -0.12)), toRoot(V3(L.fork.offset - 0.054, -0.1, -0.12)), toRoot(V3(L.axleSteer.x - 0.06, L.axleSteer.y + 0.2, -0.1)), toRoot(V3(L.axleSteer.x - 0.09, L.axleSteer.y + 0.07, -0.085))], 0.0045, { material: M.rubber, clamps: false });
   add('front_brake_hose', 'Front brake hose', 'brakes', inFrameOf(fh, steer), { parent: steer, explode: [0.6, 0.3, -0.3], delay: 0.14, desc: 'Rubber hydraulic hose from master cylinder to caliper, routed down the left fork leg.', material: 'Reinforced rubber, banjo ends', mass: 0.15, spec: 'banjo unions' });
   // routed from the master cylinder (beside the pivot) along the top of the right swingarm arm → rides with the swingarm
-  const rh = hose([V3(L.footpeg.x - 0.03, L.footpeg.y + 0.1, 0.12), V3(0.5, 0.47, 0.132), V3(0.3, 0.44, 0.132), V3(0.12, 0.415, 0.13), V3(0.03, 0.43, 0.115)], 0.004, { material: M.rubber, clamps: false });
+  const rh = hose([V3(L.footpeg.x - 0.03, L.footpeg.y + 0.1, 0.12), V3(0.49, 0.475, 0.158), V3(0.4, 0.455, 0.155), V3(0.3, 0.44, 0.136), V3(0.12, 0.415, 0.13), V3(0.03, 0.43, 0.115)], 0.004, { material: M.rubber, clamps: false });
   add('rear_brake_hose', 'Rear brake hose', 'brakes', inFrameOf(rh, model.rig.swingarm), { parent: model.rig.swingarm, explode: [-0.2, 0.0, 0.6], delay: 0.14, desc: 'Rear brake hose along the swingarm to the caliper.', material: 'Reinforced rubber', mass: 0.12, spec: 'banjo unions, DOT 3/4' });
   return out;
 }

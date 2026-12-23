@@ -157,3 +157,129 @@ export function fixZeroNormals(geo, fallback = () => [0, 0, 1]) {
 }
 
 export { clamp };
+
+/**
+ * Saddle-shaped body straddling the frame (fuel tank, seat): crowned outside spanning yBottom(x)…yTop(x) in the
+ * side view, open tunnel underneath up to `tunnel(x)`, so the frame and engine pass through free air.
+ * @param {{top:number[][], bottom:number[][], hw:(x:number,v:number)=>number, tunnel:(x:number)=>number,
+ *   wall?:number, n?:number, nu?:number, ring?:number, endK?:number, endLen?:number}} o
+ *   wall: skirt thickness; endK / endLen: the plan shape narrows to endK over the last endLen metres.
+ */
+export function saddleGeometry(o) {
+  const yt = curveY(o.top), yb = curveY(o.bottom);
+  const x0 = Math.max(yt.x0, yb.x0), x1 = Math.min(yt.x1, yb.x1);
+  const nu = o.nu ?? 48, m = (o.ring ?? 40) >> 1, n = o.n ?? 3, wall = o.wall ?? 0.024, eK = o.endK ?? 0.8, eL = o.endLen ?? 0.03;
+  const rows = stations(x0, x1, nu).map((x) => {
+    const bot = yb(x), H = Math.max(1e-4, yt(x) - bot);
+    const e = Math.min(1, Math.min(x - x0, x1 - x) / eL), k = eK + (1 - eK) * Math.sqrt(Math.max(0, 1 - (1 - e) * (1 - e)));
+    const Hi = Math.max(5e-5, Math.min(o.tunnel(x) - bot, H - 0.014, H * 0.96));
+    const r = [];
+    for (let j = 0; j <= m; j++) {
+      const t = (Math.PI * j) / m, v = Math.pow(Math.max(0, Math.sin(t)), 2 / n);
+      r.push(V(x, bot + H * v, o.hw(x, v) * k * sgnPow(Math.cos(t), 2 / n)));
+    }
+    const wi = Math.max(0.01, o.hw(x, 0) * k - wall), mi = Math.max(4, m >> 1);
+    for (let j = mi; j >= 0; j--) {
+      const t = (Math.PI * j) / mi;
+      r.push(V(x, bot + Hi * Math.pow(Math.max(0, Math.sin(t)), 0.5), wi * sgnPow(Math.cos(t), 0.5)));
+    }
+    return r;
+  });
+  const gb = new GeoBuilder().grid(rows, { closedV: true });
+  const two = (r) => r.map((q) => new THREE.Vector2(q.y, q.z));
+  gb.cap(rows[0], two(rows[0]), V(-1, 0, 0));
+  gb.cap(rows[nu - 1], two(rows[nu - 1]), V(1, 0, 0));
+  return gb.build();
+}
+
+/**
+ * Thin moulded panel with a free side-view outline: the surface runs from the `rear` boundary curve to the `front`
+ * one, both lists of [x, y] knots from bottom to top with the same count (knot i of one joins knot i of the other).
+ * Edges roll inward over `roll` metres wherever the surface comes near the outline. Right side; mirrorZ for the left.
+ */
+export function patchGeometry(rear, front, zOut, { thickness = 0.004, roll = 0.008, nu = 34, nv = 60 } = {}) {
+  const curve = (pts) => new THREE.CatmullRomCurve3(pts.map(([x, y]) => V(x, y, 0)), false, 'catmullrom', 0.4);
+  const R = curve(rear), F = curve(front), edge = [];
+  for (let i = 0; i <= nv * 2; i++) edge.push(R.getPoint(i / (nv * 2)));
+  for (let i = nv * 2; i >= 0; i--) edge.push(F.getPoint(i / (nv * 2)));
+  const dist = (x, y) => {
+    let d = Infinity;
+    for (let i = 0; i < edge.length; i++) {
+      const a = edge[i], b = edge[(i + 1) % edge.length], ux = b.x - a.x, uy = b.y - a.y;
+      const t = clamp(((x - a.x) * ux + (y - a.y) * uy) / Math.max(1e-12, ux * ux + uy * uy), 0, 1);
+      d = Math.min(d, Math.hypot(x - a.x - ux * t, y - a.y - uy * t));
+    }
+    return d;
+  };
+  const rows = [];
+  for (let i = 0; i <= nv; i++) {
+    const a = R.getPoint(i / nv), b = F.getPoint(i / nv), outer = [], inner = [];
+    for (let j = 0; j <= nu; j++) {
+      const u = j / nu, w = u - (0.6 * Math.sin(2 * Math.PI * u)) / (2 * Math.PI);
+      const x = a.x + (b.x - a.x) * w, y = a.y + (b.y - a.y) * w, z = zOut(x, y), d = dist(x, y);
+      const drop = d >= roll ? 0 : roll - Math.sqrt(Math.max(0, roll * roll - (roll - d) * (roll - d)));
+      outer.push(V(x, y, z - drop * 0.95));
+      inner.push(V(x, y, z - thickness - drop * 0.95));
+    }
+    rows.push([...outer, ...inner.reverse()]);
+  }
+  const gb = new GeoBuilder().grid(rows, { closedV: true, flip: true });
+  const two = (r) => r.map((q) => new THREE.Vector2(q.x, q.z));
+  gb.cap(rows[0], two(rows[0]), V(0, -1, 0));
+  gb.cap(rows[nv], two(rows[nv]), V(0, 1, 0));
+  return gb.build();
+}
+
+/**
+ * Moulded cover round the outer half of a tube along +Y (fork slider guard), right side.
+ * @param {number[][]} stations [y, xCentre, halfForeAft, outward] from bottom to top
+ */
+export function sleeveGeometry(stationList, { thickness = 0.003, seg = 18, nu = 26 } = {}) {
+  const c = new THREE.CatmullRomCurve3(stationList.map(([y, x]) => V(x, y, 0)), false, 'catmullrom', 0.4);
+  const s = new THREE.CatmullRomCurve3(stationList.map(([, , a, b]) => V(a, b, 0)), false, 'catmullrom', 0.4);
+  const rows = [];
+  for (let i = 0; i <= nu; i++) {
+    const p = c.getPoint(i / nu), q = s.getPoint(i / nu), arc = (dr) => {
+      const r = [];
+      for (let j = 0; j <= seg; j++) {
+        const t = -0.25 + ((Math.PI + 0.5) * j) / seg;
+        r.push(V(p.x + (q.x - dr) * sgnPow(Math.cos(t), 0.8), p.y, (q.y - dr) * sgnPow(Math.sin(t), 0.8)));
+      }
+      return r;
+    };
+    rows.push([...arc(0), ...arc(thickness).reverse()]);
+  }
+  const gb = new GeoBuilder().grid(rows, { closedV: true });
+  const two = (r) => r.map((k) => new THREE.Vector2(k.x, k.z));
+  gb.cap(rows[0], two(rows[0]), V(0, -1, 0));
+  gb.cap(rows[nu], two(rows[nu]), V(0, 1, 0));
+  return gb.build();
+}
+
+/**
+ * Bent shield, open at the back (visor, knuckle guards). Each knot is [cx, cy, sx, sy, hw, zc]: the middle of the shield
+ * at (cx, cy) in the side view, its two side edges at (sx, sy), half width hw about zc. n > 2 squares the corners.
+ * `span` keeps only the middle part of the arc and `lift` raises it off the surface, for a trim lying on the shield.
+ */
+export function hoodGeometry(knots, { n = 3, nu = 14, nv = 28, thickness = 0.0035, u0 = 0, u1 = 1, span = 1, lift = 0 } = {}) {
+  const curve = (f) => new THREE.CatmullRomCurve3(knots.map(f), false, 'catmullrom', 0.3);
+  const C = curve((k) => V(k[0], k[1], k[4])), S = curve((k) => V(k[2], k[3], k[5] || 0));
+  const rows = [], flat = [];
+  for (let i = 0; i <= nu; i++) {
+    const u = u0 + ((u1 - u0) * i) / nu, c = C.getPoint(u), s = S.getPoint(u);
+    const hw = c.z, zc = s.z, d = V(c.x - s.x, c.y - s.y, 0).normalize();
+    const arc = (off) => Array.from({ length: nv + 1 }, (_, j) => {
+      const t = (span * Math.PI * (j / nv - 0.5)), k = Math.pow(Math.max(0, Math.cos(t)), 2 / n), w = sgnPow(Math.sin(t), 2 / n);
+      return V(s.x + (c.x - s.x) * k + d.x * off * k, s.y + (c.y - s.y) * k + d.y * off * k, zc + (hw + off) * w);
+    });
+    rows.push([...arc(lift), ...arc(lift - thickness).reverse()]);
+    flat.push(rows[i].map((q) => new THREE.Vector2((q.x - s.x) * d.x + (q.y - s.y) * d.y, q.z)));
+  }
+  const vol = (r) => { let v = 0; for (let i = 0; i < nu; i++) for (let j = 0; j < r[0].length; j++) { const a = r[i][j], b = r[i + 1][j], c = r[i + 1][(j + 1) % r[0].length], e = r[i][(j + 1) % r[0].length]; v += a.dot(b.clone().cross(c)) + a.dot(c.clone().cross(e)); } return v; };
+  const mid = rows.flat().reduce((a, b) => a.add(b), V()).divideScalar(rows.length * rows[0].length);
+  const gb = new GeoBuilder().grid(rows, { closedV: true, flip: vol(rows.map((r) => r.map((q) => q.clone().sub(mid)))) < 0 });
+  const along = C.getPoint(u1).sub(C.getPoint(u0)).setZ(0).normalize();
+  gb.cap(rows[0], flat[0], along.clone().negate());
+  gb.cap(rows[nu], flat[nu], along);
+  return gb.build();
+}

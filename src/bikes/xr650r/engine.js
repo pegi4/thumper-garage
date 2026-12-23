@@ -155,6 +155,9 @@ export function buildEngine(ctx) {
   const bh = P.boltHeadGeometry(0.006, 'flange');
   for (const [x, z] of [[0.3, 0.36], [0.3, -0.36], [-0.3, 0.36], [-0.3, -0.36]]) vb.push([bh, M4([x * hS, coverY + 0.046, z * hS], [-Math.PI / 2, 0, 0])]);
   vc.add(mk(mergeGeos(vb), M.zincBolt, 'coverBolts'));
+  // black end plug of the cam box, high on the right side (both side photos, about 45 mm across)
+  const endPlug = P.lathe([[0, 0], [0.0265, 0], [0.0265, 0.009], [0.0235, 0.012], [0.0215, 0.012], [0.0205, 0.0085], [0, 0.0085]], { axis: 'z', segments: 32, material: M.blackPlastic });
+  endPlug.position.set(-0.012, coverY + 0.02, hS * 0.44 - 0.002); vc.add(endPlug);
   vc.position.y = h0;
   add({ id: 'valve_cover', name: 'Cylinder-head cover (cam cover)', group: 'engine', object: vc, parent: cyl, explode: AX(0.82), explodeDelay: 0.3,
     info: { desc: 'Cam-box cover over the camshaft and rocker arms with two screw-in tappet caps for valve-clearance checks (IN 0.15 mm / EX 0.20 mm).', material: 'Die-cast aluminium', massKg: 0.7, spec: '2 tappet hole caps' } });

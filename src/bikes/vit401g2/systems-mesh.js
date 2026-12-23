@@ -16,7 +16,7 @@ export function band(p,n,r,w,m=M.steel,bore=0) {
   return turned(p,n,[[bore,-w/2],[r,-w/2],[r,w/2],[bore,w/2]],m);
 }
 export function bolt(p,n=Z,d=.006) {
-  return P.placeOnAxis(new Mesh(P.boltHeadGeometry(d,low()?'hex':'flange'),M.zincBolt),p,p.clone().add(n),{axis:'z'});
+  return P.placeOnAxis(new Mesh(P.boltHeadGeometry(d,low()?'hex':'flange'),M.blackSteel),p,p.clone().add(n),{axis:'z'});
 }
 export function cable(points,r=.003,m=M.wire) {
   return P.tube(points,r,{segments:(points.length-1)*(low()?2:4),radial:low()?6:8,material:m});

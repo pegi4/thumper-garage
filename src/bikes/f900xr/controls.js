@@ -1,6 +1,6 @@
-import { Group, MathUtils, Matrix4, Quaternion } from 'three';
+import { Group, MathUtils, Matrix4, MeshStandardMaterial, Quaternion } from 'three';
 import * as P from '../../core/primitives.js';
-import { M, plastic } from '../../core/materials.js';
+import { M, plastic, withFinish } from '../../core/materials.js';
 import { at, batch, V } from './layout.js';
 import { buildDisplay } from './controls-display.js';
 import { buildLines } from './controls-lines.js';
@@ -8,7 +8,8 @@ import { buildLines } from './controls-lines.js';
 export { f900xrDisplay, instrumentAspect } from './controls-display.js';
 
 const X=V(1,0), Y=V(0,1), Z=V(0,0,1);
-const red=plastic('#b72621'), marking=plastic('#d7dcdf'), alloy=M.castAlu;
+const red=plastic('#b72621'), marking=plastic('#d7dcdf'), // Pale cast aluminium of the clamps and footrest carriers.
+  alloy=withFinish(new MeshStandardMaterial({color:0xd6d8d9,metalness:.42,roughness:.46}),'cast');
 const box=(w,h,d,r,material,x,y,z)=>at(P.roundedBox(w,h,d,r,{material,segments:1}),x,y,z);
 const tube=(path,r,material=M.blackSteel)=>P.tube(path,r,{radial:8,segments:(path.length-1)*4,material});
 const bolt=(p,d=.006,axis=Y)=>{
@@ -24,7 +25,7 @@ function barAndRisers(ctx) {
   const {b,L,part,steered}=ctx;
   const riser=V(-.009,.047,0);
   const center=riser.clone().applyAxisAngle(Z,L.rake).add(L.headTop);
-  const bar=P.handlebar({width:.815,rise:.078,sweep:.065,centerHalf:.096,endLength:.226,
+  const bar=P.handlebar({width:.815,rise:.064,sweep:.115,centerHalf:.096,endLength:.226,
     crossbar:false,material:M.aluminum});
   const sleeve=P.lathe([[.010,-.105],[.011,-.105],[.0142,-.091],[.0142,.091],
     [.011,.105],[.010,.105]],{axis:'z',material:M.aluminum,segments:20});
@@ -80,13 +81,14 @@ function switchPod(left,width) {
 }
 
 function mirrorHead() {
-  const stemTop=V(-.030,.163,.079);
+  // Pointed inboard, full outboard, with a deep shell (P90373138 and P90373142).
+  const stemTop=V(-.022,.158,.062);
   const housing=[
-    [-.064,-.012],[-.045,-.030],[.045,-.034],[.073,-.015],[.071,.009],
-    [.043,.027],[-.035,.030],[-.062,.018]
+    [-.080,-.034],[-.030,-.044],[.040,-.038],[.070,-.012],[.068,.026],
+    [.034,.052],[-.012,.044],[-.056,.010]
   ];
   const head=new Group();
-  head.position.copy(stemTop).add(V(-.005,.014,.028));
+  head.position.copy(stemTop).add(V(-.012,.032,.058));
   head.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(Z,Y,X.clone().negate()));
   head.quaternion.multiply(new Quaternion().setFromAxisAngle(Z,-.20));
   const lens=M.polishedAlu.clone();
@@ -94,14 +96,16 @@ function mirrorHead() {
   lens.metalness=.51;
   lens.roughness=.24;
   head.add(
-    P.plate(housing,.021,{material:M.blackPlastic,bevel:.005}),
-    at(P.plate(housing.map(([x,y])=>[x*.90,y*.84]),.002,{material:lens,bevel:.001}),0,0,.011)
+    P.loft([[.010,1],[-.002,1],[-.018,.93],[-.034,.72],[-.044,.42]].map(([z,k])=>
+      P.filletPolygon(housing,.017,4).map(p=>V((p.x??p[0])*k-(1-k)*.022,(p.y??p[1])*k-(1-k)*.010,z))),{material:M.blackPlastic}),
+    at(P.plate(P.filletPolygon(housing.map(([x,y])=>[x*.90,y*.86]),.015,4),.002,{material:lens,bevel:.001}),0,0,.011)
   );
   return new Group().add(head,
-    tube([V(0,0),V(-.003,.062,.010),V(-.021,.114,.044),stemTop],.006),
+    P.rectTube([V(0,0),V(-.003,.066,.004),V(-.014,.114,.028),stemTop,stemTop.clone().add(V(-.004,.014,.024))],.010,.015,
+      {material:M.blackSteel,cornerRadius:.004,bendRadius:.022}),
     ring(.012,.024,M.blackSteel,'y'),
     at(ring(.009,.024,M.rubber,'y'),-.001,.024,.003),
-    at(ring(.013,.037,M.blackPlastic,'y'),stemTop.x,stemTop.y-.012,stemTop.z-.007)
+    at(ring(.0115,.034,M.blackPlastic,'y'),-.001,.050,.003)
   );
 }
 
@@ -153,7 +157,7 @@ function barSide(ctx,bar,s) {
       'Sensor collar and connector route throttle demand to the main electrical harness.','Polymer and electronics',.065);
 
   const perchDistance=distance+.013;
-  const lever=handed(P.lever({type:left?'clutch':'brake',length:left?.161:.153,material:M.polishedAlu}));
+  const lever=handed(P.lever({type:left?'clutch':'brake',length:left?.161:.153,material:M.blackCastAlu}));
   const pivot=lever.getObjectByName('blade');
   pivot.name=left?'clutch_blade_pivot':'brake_blade_pivot';
   lever.remove(pivot);
@@ -184,10 +188,14 @@ function footControls({b,L,part}) {
   const passenger=V(.282,.438,.194);
   for (const s of [-1,1]) {
     const side=s<0?'left':'right', handed=o=>s<0?P.mirrorZ(o):o;
-    const carrier=P.plate([[.537,.277],[.572,.255],[.630,.291],[.655,.361],
-      [.655,.465],[.584,.514],[.549,.495],[.575,.369]],.015,
-      {bevel:.004,material:alloy,holes:[{x:.607,y:.389,r:.023}]});
-    const heel=P.plate([[.475,.326],[.534,.325],[.562,.366],[.553,.407],[.488,.393]],.006,
+    // The left casting reaches forward over the front sprocket and leaves a
+    // three-cornered window (P90373153). It stops below the selector arm.
+    const carrier=P.plate(s<0 ? P.filletPolygon([[.530,.262],[.560,.244],[.650,.246],[.688,.296],[.754,.306],[.764,.330],
+      [.760,.424],[.744,.440],[.690,.440],[.682,.486],[.644,.476],[.580,.398],[.570,.302]],.008) : [[.530,.262],[.560,.244],[.650,.246],[.668,.292],
+      [.658,.362],[.682,.452],[.678,.486],[.644,.476],[.580,.398],[.570,.302]],.010,
+      {bevel:.004,material:alloy,holes:[{x:.607,y:.389,r:.023},
+        ...s<0 ? [P.filletPolygon([[.738,.420],[.662,.394],[.704,.338],[.740,.344]],.008)] : []]});
+    const heel=P.plate([[.466,.420],[.522,.428],[.556,.412],[.580,.362],[.566,.330],[.572,.300],[.556,.290],[.502,.316],[.480,.346],[.466,.384]],.006,
       {material:M.blackPlastic,bevel:.003});
     const passengerStay=P.plate([[.260,.439],[.293,.425],[.544,.320],[.558,.351],
       [.500,.430],[.430,.478],[.304,.475]],.016,{material:alloy,bevel:.004,
@@ -195,7 +203,7 @@ function footControls({b,L,part}) {
     part('footrest_carrier_'+side,'Footrest carrier and heel plate ('+side+')','frame',batch(
       at(carrier,0,0,s*.175),at(heel,0,0,s*.186),at(passengerStay,0,0,s*.179),
       tube([V(.302,.479,s*.179),V(.300,.549,s*.172),V(.388,.603,s*.157)],.010),
-      ...[[.551,.493],[.607,.389],[.58,.294],[.503,.356]].map(([x,y])=>bolt(V(x,y,s*.185),.009,V(0,0,s)))
+      ...[[.664,.470],[.607,.389],[.622,.276],[.654,.296],[.562,.372],[.553,.301],...s<0?[[.748,.324]]:[]].map(([x,y])=>bolt(V(x,y,s*.185),.009,V(0,0,s)))
     ),[-.04,.10,s*.43],'Cast carrier with heel shield and triangulated passenger extension.','Aluminium and polymer',.63);
 
     const foot=P.footpeg({serrated:false,rubber:true,length:.089,width:.035,material:alloy});

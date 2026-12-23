@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import * as P from '../../core/primitives.js';
-import { M, withFinish } from '../../core/materials.js';
+import { M, powder, withFinish } from '../../core/materials.js';
 import { vit401g1ValveTimingDeg as timing } from '../../data/vit401g1.js';
 import { V, at, batch } from './layout.js';
 
@@ -12,7 +12,7 @@ const cast = (color,metalness) => withFinish(new THREE.MeshStandardMaterial({
   color, metalness, roughness:.43,
 }), 'cast');
 const black = cast(0x28282a,.49), edge = cast(0x484749,.58);
-const bronze = cast(0xa18573,.68), bright = cast(0xc0a28c,.72);
+const bronze = cast(0x86705f,.62), bright = cast(0xa38e7c,.68);
 const camX = .032, camY = .273, chainZ = -.061, pitch = .00635;
 const axis = V(0,0,1);
 export const vitHeadWaterSeat = V(.922,.546,-.092);
@@ -285,8 +285,21 @@ function castings(put,L,top,headPoint,x) {
       rimRadius:.005,boltCount:11});
     const lug=at(turn(.014,.057,.118,edge,.0052),rear.x,rear.y);
     if(s<0) lug.rotation.x=pi;
-    shell('crankcase_'+side,side+' crankcase',batch(half,lug),[0,-.08,s*.28],
-      'Vertically split case with rear engine mount.');
+    const pieces=[half,lug];
+    if(s<0) {
+      // Large countershaft cover outboard of the frame plate. Contour from the MY22 left photo (estimate).
+      const local=points=>points.map(([u,v])=>[u-L.crank.x,v-L.crank.y]);
+      const rim=local([[.712,.500],[.732,.440],[.728,.345],[.698,.301],[.640,.318],[.588,.395],[.549,.468],[.557,.492],[.602,.474],[.642,.497]]);
+      const field=local([[.703,.486],[.720,.437],[.716,.350],[.692,.317],[.647,.329],[.600,.400],[.566,.466],[.601,.460],[.645,.485]]);
+      const skin=powder('#1d1e20');
+      pieces.push(at(P.plate(P.filletPolygon(rim,.010),.006,{material:skin,bevel:.002}),0,0,-.146),
+        at(P.plate(P.filletPolygon(field,.008),.004,{material:skin,bevel:.0018}),0,0,-.1505));
+      for(const [u,v] of [[.7235,.400],[.700,.314]]) pieces.push(
+        tube([u-L.crank.x,v-L.crank.y,-.055],[u-L.crank.x,v-L.crank.y,-.144],.006),
+        bolt(u-L.crank.x,v-L.crank.y,-.149,-1));
+    }
+    shell('crankcase_'+side,side+' crankcase',batch(...pieces),[0,-.08,s*.28],
+      s<0?'Vertically split case with rear engine mount and countershaft sprocket cover.':'Vertically split case with rear engine mount.');
   }
   const right=[
     at(P.plate(P.roundedHull([[x,-.068,.022],[-.045,-.104,.020],[-.127,-.098,.020]]),.016,

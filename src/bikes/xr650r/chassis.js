@@ -4,15 +4,15 @@ import * as THREE from 'three';
 import * as P from '../../core/primitives.js';
 import { M, powder } from '../../core/materials.js';
 import { V, D2R, mk, group, take, stdMat, M4, mergeGeos, panelGeometry } from './util.js';
-import { panelShell } from './surf.js';
+import { panelShell, pl, smoothClosed } from './surf.js';
 
 export function buildChassis(ctx) {
   const { b, L, C } = ctx;
   const add = ctx.add;
-  const frameMat = stdMat(`xr650r:frame:${C.frame}`, { color: new THREE.Color(C.frame), metalness: 0.92, roughness: 0.3 });
-  const castMat = stdMat(`xr650r:frameCast:${C.frame}`, { color: new THREE.Color(C.frame).multiplyScalar(0.94), metalness: 0.85, roughness: 0.42 });
+  const frameMat = stdMat(`xr650r:frame:${C.frame}`, { color: new THREE.Color(C.frame), metalness: 0.62, roughness: 0.32 });
+  const castMat = stdMat(`xr650r:frameCast:${C.frame}`, { color: new THREE.Color(C.frame).multiplyScalar(1.02), metalness: 0.58, roughness: 0.42 });
   ctx.frameMat = frameMat;
-  const rim = stdMat(`xr650r:rim:${C.rims}`, { color: new THREE.Color(C.rims), metalness: 1, roughness: 0.26 });
+  const rim = stdMat(`xr650r:rim:${C.rims}`, { color: new THREE.Color(C.rims), metalness: 0.72, roughness: 0.28 });
   ctx.rimMat = rim; // configurator rim-finish slot (src/bikes/xr650r/slots.js) swaps this on the rim meshes only
   const hubMat = stdMat('xr650r:hub', { color: 0xc4c7c9, metalness: 0.9, roughness: 0.38 });
   const s = (z, k) => z * k;
@@ -31,7 +31,7 @@ export function buildChassis(ctx) {
 
   for (const side of [-1, 1]) {
     const nm = side < 0 ? 'left' : 'right';
-    const pts = [[ht.x - 0.025, ht.y - 0.065, side * 0.034], [0.96, 0.95, side * 0.088], [0.83, 0.885, side * 0.113], [0.69, 0.812, side * 0.118], [0.628, 0.752, side * 0.118]];
+    const pts = [[ht.x - 0.025, ht.y - 0.065, side * 0.034], [0.96, 0.95, side * 0.088], [0.83, 0.885, side * 0.113], [0.7, 0.832, side * 0.118], [0.605, 0.79, side * 0.118], [0.563, 0.735, side * 0.116]];
     const spar = P.rectTube(pts, 0.03, 0.068, { material: frameMat, cornerRadius: 0.007, bendRadius: 0.12, scaleH: (t) => 1.1 - 0.25 * t });
     add({ id: `frame_spar_${nm}`, name: `Main spar (${nm})`, group: 'frame', object: spar, parent: b.root,
       info: { desc: 'Extruded aluminium box-section spar running from the steering head over the cylinder head to the swingarm pivot section.', material: 'Extruded aluminium alloy (6000 series)', massKg: 1.7, spec: '30 × 68 mm box' } });
@@ -40,19 +40,20 @@ export function buildChassis(ctx) {
     // the carb as a ≈75–90 mm box section, swells only round the pivot boss / peg mount, and keeps a lower lobe
     // for the Pro-Link connecting-rod mount. The face is crowned (box section, not a slab) and carries raised
     // bosses at the pivot and rear engine mount.
-    const po = [[0.585, 0.812], [0.632, 0.802], [0.66, 0.762], [0.642, 0.69], [0.614, 0.6], [0.598, 0.535], [0.594, 0.465], [0.588, 0.39], [0.572, 0.33], [0.535, 0.298], [0.49, 0.312], [0.466, 0.36], [0.455, 0.43], [0.462, 0.5], [0.49, 0.56], [0.53, 0.64], [0.556, 0.71], [0.572, 0.772]];
+    // Bike pass: photo + OM 2007 p56/57 show the upright standing almost vertical (x 0.51 to 0.565 at y 0.67), not
+    // leaning forward to the carburettor. Contour is a photo estimate; pivot, mounts and link points are unchanged.
+    const front = [[0.304, 0.534], [0.33, 0.553], [0.38, 0.566], [0.44, 0.558], [0.485, 0.561], [0.515, 0.582], [0.545, 0.584], [0.575, 0.564], [0.64, 0.556], [0.69, 0.562], [0.74, 0.586], [0.775, 0.625]];
+    const rear = [[0.304, 0.507], [0.318, 0.488], [0.36, 0.468], [0.43, 0.455], [0.5, 0.464], [0.55, 0.489], [0.62, 0.506], [0.69, 0.516], [0.74, 0.527], [0.775, 0.544]];
+    const po = [...front.map(([y, x]) => [x, y]), ...rear.slice().reverse().map(([y, x]) => [x, y])];
     const zCrown = (x, y) => {
-      // distance to the section's medial line (front/back edges) → crown across the box section
-      const yc = Math.min(0.8, Math.max(0.3, y));
-      const xf = yc > 0.6 ? 0.614 + (0.66 - 0.614) * (yc - 0.6) / 0.16 : 0.594 + 0.02 * Math.max(0, (yc - 0.465) / 0.135);
-      const xr = yc > 0.56 ? 0.49 + (0.572 - 0.49) * (yc - 0.56) / 0.21 : yc > 0.5 ? 0.462 + 0.028 * (yc - 0.5) / 0.06 : 0.462 - 0.007 * Math.max(0, (0.5 - yc) / 0.07); // continuous (no crease at y 0.56)
+      const xf = pl(front, y), xr = pl(rear, y);
       const u = Math.min(1, Math.abs((x - (xf + xr) / 2) / Math.max(0.02, (xf - xr) / 2)));
       return 0.006 * (1 - u * u);
     };
     // Realism review: built as a cast shell (smooth radial grid + 8 mm rolled edge) instead of an extruded
     // slab whose long cap triangles showed faceted, streaky shading in every close-up; the pivot / mount
     // holes are covered by the raised bosses and their bolts.
-    const plate = mk(panelShell(P.filletPolygon(po, 0.018, 5), (x, y) => 0.013 + 1.5 * zCrown(x, y), { thickness: 0.004, roll: 0.008, flange: 0.018, side, samples: 150, rings: 16 }), castMat, 'pivotPlate');
+    const plate = mk(panelShell(P.filletPolygon(po, 0.012, 4), (x, y) => 0.013 + 1.5 * zCrown(x, y), { thickness: 0.004, roll: 0.008, flange: 0.018, side, samples: 150, rings: 16 }), castMat, 'pivotPlate');
     plate.position.z = side * (0.118 - 0.003);
     // raised cast bosses: swingarm pivot and rear-upper engine mount
     const bossG = [];
@@ -64,11 +65,11 @@ export function buildChassis(ctx) {
     add({ id: `pivot_plate_${nm}`, name: `Swingarm pivot plate (${nm})`, group: 'frame', object: plate, parent: b.root,
       info: { desc: 'Cast pivot section carrying the swingarm pivot bolt, the rear engine mounts and the footpeg mount.', material: 'Cast aluminium', massKg: 1.4, spec: 'Pivot Ø17 mm bolt' } });
     // cradle rail under the engine
-    const rail = P.bentTube([[0.962, 0.45, 0], [0.952, 0.37, side * 0.045], [0.9, 0.318, side * 0.056], [0.64, 0.318, side * 0.066], [0.545, 0.322, side * 0.106]], 0.016, { material: frameMat, bendRadius: 0.05 });
+    const rail = P.bentTube([[0.962, 0.45, 0], [0.936, 0.388, side * 0.045], [0.872, 0.322, side * 0.056], [0.64, 0.322, side * 0.066], [0.545, 0.325, side * 0.106]], 0.016, { material: frameMat, bendRadius: 0.05 });
     add({ id: `cradle_rail_${nm}`, name: `Lower cradle rail (${nm})`, group: 'frame', object: rail, parent: b.root,
       info: { desc: 'Round aluminium tube splitting off the downtube and running under the engine back to the pivot section (semi-double cradle).', material: 'Aluminium tube', massKg: 0.6, spec: 'Ø32 mm' } });
     // subframe rails (bolt-on)
-    const up = P.rectTube([[0.62, 0.795, side * 0.103], [0.45, 0.85, side * 0.092], [0.15, 0.888, side * 0.083], [-0.11, 0.912, side * 0.075]], 0.022, 0.03, { material: frameMat, bendRadius: 0.1, cornerRadius: 0.005 });
+    const up = P.rectTube([[0.61, 0.772, side * 0.1], [0.45, 0.79, side * 0.092], [0.3, 0.845, side * 0.088], [0.15, 0.895, side * 0.083], [-0.11, 0.925, side * 0.075]], 0.022, 0.03, { material: frameMat, bendRadius: 0.1, cornerRadius: 0.005 });
     add({ id: `subframe_upper_${nm}`, name: `Subframe upper rail (${nm})`, group: 'frame', object: up, parent: b.root, explode: [-0.12, 0.18, side * 0.06], explodeDelay: 0.25,
       info: { desc: 'Bolt-on aluminium subframe rail supporting seat, rear fender and airbox.', material: 'Aluminium square tube', massKg: 0.45, spec: '22 × 30 mm' } });
     const lo = P.rectTube([[0.555, 0.55, side * 0.11], [0.38, 0.65, side * 0.098], [0.18, 0.82, side * 0.087], [0.11, 0.884, side * 0.083]], 0.02, 0.026, { material: frameMat, bendRadius: 0.1, cornerRadius: 0.005 });
@@ -94,12 +95,12 @@ export function buildChassis(ctx) {
     info: { desc: 'Large-diameter round downtube that doubles as the engine-oil reservoir for the dry-sump system, splitting into two cradle rails under the engine.', material: 'Aluminium tube', massKg: 1.1, spec: 'Ø44 mm, holds part of the 2.0 L oil' } });
   const cross = new THREE.Group();
   const ct = (p, len, r) => { const m = mk(new THREE.CylinderGeometry(r, r, len, 16).rotateX(Math.PI / 2), frameMat, 'cross'); m.position.copy(p); cross.add(m); };
-  ct(V(0.585, 0.79, 0), 0.22, 0.014);
+  ct(V(0.585, 0.765, 0), 0.22, 0.014);
   ct(V(0.83, 0.895, 0), 0.2, 0.012);
   ct(V(L.linkF.x, L.linkF.y, 0), 0.19, 0.015);
-  ct(V(-0.105, 0.917, 0), 0.165, 0.01);
+  ct(V(-0.105, 0.93, 0), 0.165, 0.01);
   // shock top clevis
-  const clev = mk(P.plateGeometry(P.roundedHull([[0.585, 0.79, 0.02], [L.shockTop.x, L.shockTop.y, 0.016]]), 0.006, { holes: [{ x: L.shockTop.x, y: L.shockTop.y, r: 0.006 }] }), castMat, 'clevis');
+  const clev = mk(P.plateGeometry(P.roundedHull([[0.585, 0.765, 0.02], [L.shockTop.x, L.shockTop.y, 0.016]]), 0.006, { holes: [{ x: L.shockTop.x, y: L.shockTop.y, r: 0.006 }] }), castMat, 'clevis');
   clev.position.z = 0.022; cross.add(clev);
   const clev2 = clev.clone(); clev2.position.z = -0.022; cross.add(clev2);
   add({ id: 'frame_cross_members', name: 'Cross members & shock mount', group: 'frame', object: cross, parent: b.root,
@@ -147,7 +148,7 @@ export function buildChassis(ctx) {
   const legLen = legTop - axleL.y;
   for (const side of [-1, 1]) {
     const nm = side < 0 ? 'left' : 'right';
-    const leg = P.forkLeg({ innerDia: 0.046, outerDia: 0.058, length: legLen, sliderLength: 0.315, axleOffset: L.axleOffset, axleDia: 0.02, gaiter: false, caliperLugs: side < 0, side: nm, sliderMaterial: stdMat('xr650r:slider2', { color: 0xc3c6c9, metalness: 0.88, roughness: 0.32 }) /* bare cast-aluminium lowers (photo): bright, not dark grey */, capMaterial: M.aluminum });
+    const leg = P.forkLeg({ innerDia: 0.046, outerDia: 0.058, length: legLen, sliderLength: 0.315, axleDrop: 0.07, axleOffset: L.axleOffset, axleDia: 0.02, gaiter: false, caliperLugs: side < 0, side: nm, sliderMaterial: stdMat('xr650r:slider2', { color: 0xd6d9db, metalness: 0.58, roughness: 0.34 }) /* bare cast-aluminium lowers (photo): bright, not dark grey */, capMaterial: M.aluminum });
     const pos = V(L.clampOffset, axleL.y, side * L.forkSpacing / 2);
     const stan = leg.stanchion, sl = leg.slider;
     leg.remove(stan); leg.remove(sl);
@@ -165,10 +166,11 @@ export function buildChassis(ctx) {
     {
       const gTop = yBot - 0.024, gBot = axleL.y + 0.315 + 0.006, gl = gTop - gBot;
       const pr = [[0.0235, 0], [0.0262, 0], [0.0262, -0.016], [0.029, -0.022]];
-      const nC = 13;
-      for (let i = 0; i < nC; i++) { const y0 = -0.026 - ((gl - 0.05) * i) / nC, dy = (gl - 0.05) / nC; pr.push([0.0375, y0 - dy * 0.3], [0.0378, y0 - dy * 0.45], [0.0372, y0 - dy * 0.6], [0.0305, y0 - dy * 0.95]); }
+      const nC = 24; // photo: fine, sharp folds, about 24 on the visible length
+      for (let i = 0; i < nC; i++) { const y0 = -0.026 - ((gl - 0.05) * i) / nC, dy = (gl - 0.05) / nC; pr.push([0.0392, y0 - dy * 0.35], [0.0392, y0 - dy * 0.55], [0.0325, y0 - dy * 0.95]); }
       pr.push([0.0315, -gl + 0.02], [0.0315, -gl], [0.0295, -gl], [0.0235, -gl + 0.004]);
-      const boot = mk(P.latheGeometry(pr, { segments: 36, closed: true, creaseAngle: 70 }), stdMat('xr650r:boot', { color: 0x141414, roughness: 0.82, metalness: 0 }), 'forkBoot');
+      pr.reverse(); // bottom to top, so that the outer skin faces outwards (it was culled: the boot read as a smooth tube)
+      const boot = mk(P.latheGeometry(pr, { segments: 36, closed: true, creaseAngle: 70 }), stdMat('xr650r:boot', { color: 0x1b1b1c, roughness: 0.82, metalness: 0 }), 'forkBoot');
       const bands = new THREE.Group();
       for (const y of [-0.008, -gl + 0.01]) { const bd = mk(P.latheGeometry([[0.027 + (y < -0.02 ? 0.005 : 0), y - 0.004], [0.0292 + (y < -0.02 ? 0.005 : 0), y - 0.004], [0.0292 + (y < -0.02 ? 0.005 : 0), y + 0.004], [0.027 + (y < -0.02 ? 0.005 : 0), y + 0.004]], { segments: 28, closed: true }), M.stainless, 'bootClamp'); bands.add(bd); }
       const bootG = new THREE.Group(); bootG.add(boot); bootG.position.set(pos.x, gTop, pos.z);
@@ -180,11 +182,15 @@ export function buildChassis(ctx) {
       add({ id: `fork_boot_bands_${nm}`, name: `Fork-boot clamp bands (${nm})`, group: 'hardware', object: bandG, parent: steer, explode: [0.46, 0.08, side * 0.34], explodeDelay: 0.12,
         info: { desc: 'Stainless band clamps holding the fork boot on the stanchion and the slider.', material: 'Stainless steel', massKg: 0.01, spec: '' } });
     }
-    // fork guard (black plastic) on the front of the slider
-    const fg = P.shell([[0.0, 0.04, 0], [0.0, 0.17, 0], [0.0, 0.3, 0]], { width: [0.062, 0.066, 0.064], thickness: 0.003, crown: 0.022, lip: 0.004, up: [1, 0, 0], material: M.blackPlastic, samples: 14 });
-    fg.position.set(pos.x + 0.032, pos.y, pos.z);
-    add({ id: `fork_guard_${nm}`, name: `Fork guard (${nm})`, group: 'front', object: fg, parent: fslider, explode: [0.55, 0.0, side * 0.3], explodeDelay: 0.08,
-      info: { desc: 'Black polypropylene guard protecting the fork seals and slider from stones.', material: 'Polypropylene', massKg: 0.15, spec: '' } });
+    // The gaitered XR has no plastic fork guard (none in the catalogue or in any photo). What does sit on the slider is
+    // a black clamp at the top: speedometer cable on the right, front brake hose on the left (F-8 #1, #2, #3).
+    const fg = new THREE.Group(), cz = side * 0.0385;
+    fg.add(P.lathe([[0.0285, 0], [0.0325, 0], [0.0325, 0.012], [0.0285, 0.012]], { segments: 28, closed: true, material: M.blackPlastic }));
+    const eye = P.lathe([[0.0035, -0.008], [0.008, -0.008], [0.008, 0.008], [0.0035, 0.008]], { segments: 16, closed: true, material: M.blackPlastic });
+    eye.position.set(0, 0.006, cz); fg.add(eye);
+    fg.position.set(pos.x, pos.y + 0.262, pos.z);
+    add({ id: `fork_guard_${nm}`, name: side < 0 ? 'Front brake hose clamp (left leg)' : 'Speedometer cable clamp (right leg)', group: 'front', object: fg, parent: fslider, explode: [0.55, 0.0, side * 0.3], explodeDelay: 0.08,
+      info: { desc: side < 0 ? 'Clamp that holds the front brake hose to the left fork slider.' : 'Clamp that holds the speedometer cable to the right fork slider.', material: 'Plastic', massKg: 0.03, spec: '' } });
   }
   // front axle + nut
   const axle = mk(new THREE.CylinderGeometry(0.01, 0.01, L.forkSpacing + 0.07, 16).rotateX(Math.PI / 2), M.steel, 'axle');
@@ -229,7 +235,7 @@ export function buildChassis(ctx) {
   const toArm = (p) => p.clone().sub(pv).applyAxisAngle(V(0, 0, 1), -armAng);
   const rw = b.node('rearWheel', sw, [-armLen, 0, 0]);
   b.rig.rearWheel = rw;
-  const swMat = stdMat('xr650r:swingarm', { color: 0xc5c8cb, metalness: 0.9, roughness: 0.34 });
+  const swMat = stdMat('xr650r:swingarm', { color: 0xd3d6d8, metalness: 0.62, roughness: 0.36 });
   const arm = P.swingarmBox({ length: armLen, pivotWidth: 0.2, axleWidth: 0.252, height: 0.072, heightAxle: 0.046, armWidth: 0.036, braceX: 0.21, style: 'alu', linkMount: false, chainSlider: false, axleSlot: 0.034, material: swMat });
   const adjusters = take(arm, 'chainAdjusters');
   add({ id: 'swingarm', name: 'Swingarm (aluminium)', group: 'rear', object: arm, parent: sw, explode: [-0.32, -0.08, 0], explodeDelay: 0.3,
@@ -305,17 +311,37 @@ export function buildChassis(ctx) {
     sprocket: { teeth: L.sprocketR, side: 'left', material: stdMat('xr650r:sprocketR', { color: 0xbfc2c5, metalness: 0.9, roughness: 0.3 }) } });
   splitWheel(ctx, rwheel, rw, 'rear', 'Rear', '110/100-18 IRC TR8 (US) / 4.50-18', 18, 2.15, -0.75, 1);
   ctx.wheelSpec.rear = { size: '110/100-18', pattern: 'mx', rimInch: 18, rimWidth: 2.15 };
-  const rcal = P.caliper({ pistons: 1, type: 'floating', pistonDia: 0.027, discThickness: 0.004 });
+  const rcA = 60 * D2R - armAng; // photo + OM 2007 p56: the caliper sits ABOVE the axle, over the swingarm
+  // piston side faces the wheel: only the thin outer half stands outside the disc, so the caliper and its guard pass the
+  // inner face of the silencer when the swingarm reaches full travel
+  const rcal = P.mirrorZ(P.caliper({ pistons: 1, type: 'floating', pistonDia: 0.027, discThickness: 0.004 }), { mirrorPosition: false });
+  rcal.scale.z *= 0.8;
   const rcH = new THREE.Group();
   rcH.position.set(-armLen, 0, 0);
-  P.placeOnCircle(rcal, 0.1, -75 * D2R, rwheel.userData.discZ);
+  P.placeOnCircle(rcal, 0.1, rcA, rwheel.userData.discZ);
   rcH.add(rcal);
-  const rbr = mk(P.plateGeometry(P.roundedHull([[0, 0, 0.022], [0.1 * Math.cos(-75 * D2R), 0.1 * Math.sin(-75 * D2R), 0.03], [0.07, -0.06, 0.014]]), 0.006, { holes: [{ x: 0, y: 0, r: 0.011 }] }), castMat, 'bracket');
-  rbr.position.z = rwheel.userData.discZ + 0.032;
+  const rbr = mk(P.plateGeometry(P.roundedHull([[0, 0, 0.022], [0.1 * Math.cos(rcA), 0.1 * Math.sin(rcA), 0.03], [0.115, 0.055, 0.014]]), 0.006, { holes: [{ x: 0, y: 0, r: 0.011 }] }), castMat, 'bracket');
+  rbr.position.z = rwheel.userData.discZ + 0.0095;
   rcH.add(rbr);
   add({ id: 'rear_caliper', name: 'Rear brake caliper & bracket', group: 'brakes', object: rcH, parent: sw, explode: [-0.6, -0.2, 0.35], explodeDelay: 0.2,
     info: { desc: 'Single-piston floating caliper on a bracket that slides on the axle and is located by a guide on the swingarm.', material: 'Cast aluminium', massKg: 0.55, spec: '1 × 27 mm piston' } });
-  ctx.rearCaliperArm = V(-armLen + 0.1 * Math.cos(-75 * D2R), 0.1 * Math.sin(-75 * D2R) + 0.03, rwheel.userData.discZ + 0.03);
+  // caliper guard and disc cover (F-12 #10 and #9), outlines from the studio photo (photo estimate)
+  const dzR = rwheel.userData.discZ, natural = stdMat('xr650r:naturalPP', { color: 0xdcdcd6, roughness: 0.5, metalness: 0 });
+  const arm2 = (pts) => pts.map(([x, y]) => { const q = toArm(V(x, y + (L.rR - 0.336), 0)); return [q.x, q.y]; });
+  const cgOut = arm2(P.filletPolygon([[0.0, 0.392], [0.012, 0.384], [0.06, 0.392], [0.122, 0.421], [0.127, 0.434], [0.075, 0.455], [0.036, 0.464], [0.02, 0.452]].map(([x, y]) => [x, y]), 0.005, 3).map((q) => (Array.isArray(q) ? q : [q.x, q.y])));
+  const cgH = [[[0.03, 0.44], [0.046, 0.447], [0.05, 0.425], [0.036, 0.412]], [[0.06, 0.442], [0.083, 0.438], [0.076, 0.42], [0.06, 0.415]]].map((h) => P.filletPolygon(arm2(h), 0.003, 2));
+  const cgM = mk(P.plateGeometry(cgOut, 0.004, { bevel: 0.001, holes: cgH }), natural, 'caliperGuard'); cgM.position.z = dzR + 0.0165;
+  add({ id: 'rear_caliper_guard', name: 'Rear caliper guard', group: 'brakes', object: cgM, parent: sw, explode: [-0.6, 0.1, 0.5], explodeDelay: 0.12,
+    info: { desc: 'Natural-coloured plastic guard bolted over the outside of the rear caliper.', material: 'Plastic (natural)', massKg: 0.05, spec: '' } });
+  const dcOut = arm2(smoothClosed([[0.012, 0.36], [0.012, 0.3], [0.012, 0.25], [0.014, 0.208], [0.05, 0.206], [0.085, 0.222], [0.115, 0.25], [0.133, 0.29], [0.138, 0.33], [0.13, 0.36], [0.07, 0.364]], 4));
+  const dcM = mk(P.plateGeometry(dcOut, 0.003, { bevel: 0.0008 }), natural, 'discCover'); dcM.position.z = dzR + 0.014;
+  add({ id: 'rear_disc_cover', name: 'Rear disc cover', group: 'brakes', object: dcM, parent: sw, explode: [-0.6, -0.25, 0.45], explodeDelay: 0.12,
+    info: { desc: 'Plastic cover under the right swingarm arm that shields the lower front part of the rear disc.', material: 'Plastic', massKg: 0.08, spec: '' } });
+  // hose banjo on the upper edge of the caliper: outside the disc radius, above the guard outline and inboard of the guard
+  const bjR = 0.145, bjZ = dzR + 0.002;
+  ctx.rearCaliperArm = V(-armLen + bjR * Math.cos(rcA), bjR * Math.sin(rcA), bjZ);
+  const bj = P.lathe([[0, -0.03], [0.006, -0.03], [0.006, -0.006], [0.0085, -0.006], [0.0085, 0.004], [0.006, 0.004], [0.006, 0.009], [0, 0.009]], { segments: 16, material: M.zincBolt });
+  bj.position.copy(ctx.rearCaliperArm).setX(ctx.rearCaliperArm.x + armLen); bj.rotation.z = rcA - Math.PI / 2; rcH.add(bj);
   ctx.armLen = armLen; ctx.armAng = armAng; ctx.toArm = toArm;
   ctx.rearSprocketPitchR = 0.015875 / (2 * Math.sin(Math.PI / L.sprocketR));
 
@@ -328,6 +354,9 @@ export function buildChassis(ctx) {
   ctx.chain = chainObj; ctx.frontSprocketCenter = fsC;
   return { steer, sw };
 }
+
+/** ground stainless brake disc: both photos show it bright, close to white */
+const discMat = () => stdMat('xr650r:disc', { color: 0xdde0e2, metalness: 0.62, roughness: 0.34 });
 
 /** Split a primitive spokeWheel into separate parts parented to the rotating wheel node. */
 function splitWheel(ctx, wheel, node, key, Name, tireSpec, rimInch, rimW, exX, sideDisc) {
@@ -348,6 +377,7 @@ function splitWheel(ctx, wheel, node, key, Name, tireSpec, rimInch, rimW, exX, s
     { desc: 'Rim lock clamping the tyre bead so it cannot creep on the rim at low pressure.', material: 'Aluminium / rubber', massKg: 0.06, spec: '' });
   if (kids.valve) def(`${key}_valve`, `${Name} valve stem`, 'wheels', kids.valve, [exX * 1.1, -0.12, 0], 0.15,
     { desc: 'Inner-tube valve stem with cap.', material: 'Brass / rubber', massKg: 0.01, spec: 'Schrader' });
+  kids.disc?.traverse((o) => { if (o.isMesh && o.material === M.discSteel) o.material = discMat(); });
   if (kids.disc) def(`${key}_disc`, `${Name} brake disc`, 'brakes', kids.disc, [exX * 0.9, 0, sideDisc * 0.25], 0.22,
     { desc: `${key === 'front' ? 240 : 240} mm drilled stainless disc bolted to the ${key === 'front' ? 'left' : 'right'} side of the hub.`, material: 'Stainless steel', massKg: key === 'front' ? 0.7 : 0.75, spec: `Ø240 mm, ${key === 'front' ? '3.0' : '4.0'} mm` });
   if (kids.sprocket) def('rear_sprocket', `Rear sprocket (${ctx.L.sprocketR}T)`, 'drivetrain', kids.sprocket, [exX * 0.9, 0, -0.25], 0.22,
@@ -369,6 +399,7 @@ export function poseChassis(s, b, ctx) {
   if (!sw) return;
   const al = sw.rotation.z - ctx.armAng; // swingarm rotation relative to rest (negative = compression)
   const P0 = L.pivot;
+  ctx.flexHose?.(al);
   const rot = (p, c, a) => { const dx = p.x - c.x, dy = p.y - c.y; return new THREE.Vector3(c.x + dx * Math.cos(a) - dy * Math.sin(a), c.y + dx * Math.sin(a) + dy * Math.cos(a), 0); };
   const A2 = rot(L.linkA, P0, al), B1 = rot(L.linkB, P0, al), C1 = rot(L.linkC, P0, al);
   const F = L.linkF, Ldb = ctx.dbLen ?? (ctx.dbLen = L.linkF.distanceTo(L.linkB));

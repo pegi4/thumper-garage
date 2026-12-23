@@ -5,7 +5,7 @@
 //
 //   const track = resolveTrack(world);            // world.getTrack() or a fallback
 //   const game = new Game({ track, bikeId, specs, storage, onRespawn });
-//   game.start('trial');                          // 'free' | 'trial' | 'stunt' | 'climb'
+//   game.start('trial');                          // 'free' | 'trial' | 'mx' | 'stunt' | 'climb'
 //   each frame: game.update(dt, snapshot(phys, input));
 //   for (const ev of game.takeEvents()) …         // popups, sfx, HUD flashes
 //   game.hud()                                    // what the HUD shows
@@ -17,14 +17,21 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import * as THREE from 'three';
 import { pilotAutoshift } from './autoshift.js';
+import { GoalBook, medalKey } from './goals.js';
+import { t as say, lang } from '../ui/i18n.js';
+
+const num = (v, d) => (lang === 'sl' ? v.toFixed(d).replace('.', ',') : v.toFixed(d));
 
 export const GAME_MODES = {
   free: { id: 'free', name: 'Free Ride', short: 'FREE RIDE', desc: 'Ride the valley at your own pace: the trail loop, the hill climb, the jump park next to the start. Nothing is timed.' },
   trial: { id: 'trial', name: 'Time Trial', short: 'TIME TRIAL', desc: 'Laps of the trail through every checkpoint in order. Beat your best lap and race its ghost.' },
+  mx: { id: 'mx', name: 'Motocross', short: 'MOTOCROSS', desc: 'Gate drop, whoops, tables, a gap and bermed corners: short laps of the motocross course in the jump park. Beat your best lap and race its ghost.' },
   stunt: { id: 'stunt', name: 'Stunt Challenge', short: 'STUNTS', desc: '90 seconds in the jump park: wheelies, stoppies, big air, clean landings. Chain tricks for a combo multiplier.' },
   climb: { id: 'climb', name: 'Hill Climb', short: 'HILL CLIMB', desc: 'Sprint up the climb section to the summit flag against the clock.' },
 };
-export const MODE_ORDER = ['free', 'trial', 'stunt', 'climb'];
+export const MODE_ORDER = ['free', 'trial', 'mx', 'stunt', 'climb'];
+/** Modes ridden in laps with splits, a ghost and a best lap. */
+export const isLapMode = (mode) => mode === 'trial' || mode === 'mx';
 
 export const SETTINGS_VERSION = 2;
 export const DEFAULT_SETTINGS = {
@@ -93,7 +100,7 @@ export function loadSettings(storage = defaultStorage()) {
 export function saveSettings(settings, storage = defaultStorage()) { writeJSON(storage, 'thg.ride.settings', settings); }
 
 export const bestKey = (mode, bikeId) => `thg.ride.best.v1.${mode}.${bikeId || 'bike'}`;
-export const ghostKey = (bikeId) => `thg.ride.ghost.v1.${bikeId || 'bike'}`;
+export const ghostKey = (bikeId, mode = 'trial') => `thg.ride.ghost.v1.${mode === 'trial' ? '' : `${mode}.`}${bikeId || 'bike'}`;
 export function loadBest(storage, mode, bikeId) { return readJSON(storage, bestKey(mode, bikeId)); }
 
 // ───────────────────────────── formatting ─────────────────────────────
@@ -249,31 +256,28 @@ export function augmentTrack(src, world = null) {
   const fr = src.freeRide;
   t.park = fr?.spawn?.position ? { spawn: { position: fr.spawn.position.clone(), heading: fr.spawn.heading ?? 0 }, bounds: fr.bounds || null, name: fr.name || 'Park', center: fr.center ? fr.center.clone() : null } : null;
   t.parkLoop = () => (t._parkLoop ||= parkLoop(t));
+  // the motocross course is a track of its own (gates, laps, respawns on its centre line)
+  t.mx = src.mx?.spline ? augmentTrack(src.mx, world) : null;
+  t.course = (mode) => (mode === 'mx' && t.mx) || t;
   t.inPark = (pos) => { const B = t.park?.bounds; return !!B && pos.x >= B.x0 && pos.x <= B.x1 && pos.z >= B.z0 && pos.z <= B.z1; };
   return t;
 }
 
 /**
- * Demo line through the jump park (autopilot in free ride / stunts): east along the middle
- * jump line (big table), U-turn, west along the north line (step, rollers), U-turn.
- * Closed polyline of { x, z, v (target speed m/s) } in world coordinates, or null.
+ * Demo line through the jump park (autopilot in stunts and motocross): the motocross lap as a closed polyline
+ * of { x, z, v (target speed m/s from the bend ahead) } in world coordinates, or null.
  */
 export function parkLoop(t) {
-  const P = t.park;
-  if (!P?.bounds) return null;
-  const B = P.bounds;
-  const cx = P.center ? P.center.x : (B.x0 + B.x1) / 2, cz = P.center ? P.center.z : (B.z0 + B.z1) / 2;
-  const pts = [];
-  const line = (x0, x1, z, v) => { const n = Math.max(2, Math.round(Math.abs(x1 - x0) / 6)); for (let i = 0; i < n; i++) pts.push({ x: cx + x0 + ((x1 - x0) * i) / n, z: cz + z, v }); };
-  const turn = (ox, oz, R, a0, a1, v) => { const n = 10; for (let i = 0; i < n; i++) { const a = a0 + ((a1 - a0) * i) / n; pts.push({ x: cx + ox + Math.cos(a) * R, z: cz + oz + Math.sin(a) * R, v }); } };
-  // middle line: ride past the gap jump (it needs ~58 km/h at the lip; the run-up from
-  // the spawn is too short), then over the big table
-  line(-90, -74, 0, 12); line(-74, -66, 4, 12); line(-66, -34, 8.5, 12.5); line(-34, -24, 4, 13); line(-24, 52, 0, 13.5);
-  turn(58, 18, 18, -Math.PI / 2, Math.PI / 2, 7.5); // east U-turn (to +Z)
-  line(58, -86, 36, 11);                           // north line: step, rollers
-  turn(-90, 18, 18, Math.PI / 2, Math.PI * 1.5, 7.5);
-  // keep inside the park
-  for (const q of pts) { q.x = Math.min(B.x1 - 4, Math.max(B.x0 + 4, q.x)); q.z = Math.min(B.z1 - 4, Math.max(B.z0 + 4, q.z)); }
+  const path = t.src.mx?.path;
+  if (!path) return null;
+  const pts = [], n = Math.round(path.length / 5), smp = {};
+  for (let i = 0; i < n; i++) {
+    const s = (i * path.length) / n;
+    let k = 0;
+    for (let a = 0; a <= 16; a += 2) k = Math.max(k, Math.abs(path.at(path.kappa, s + a)));
+    path.sample(s, smp);
+    pts.push({ x: smp.x, z: smp.z, v: Math.min(13, Math.sqrt((0.55 * 9.81) / Math.max(k, 1e-3))) });
+  }
   return pts;
 }
 
@@ -340,28 +344,31 @@ export function findClimb(t, given) {
 }
 
 // ───────────────────────────── medals ─────────────────────────────
-/** Bike performance factor from power-to-weight (≈1 for a 45 hp / 160 kg trail bike). */
-export function bikeFactor(specs) {
+const RIDER_KG = 75;
+/** Power, mass with the rider and the share of a big bike's lap speed this bike can hold (1 = 45 hp and more). */
+export function bikePace(specs) {
   const hp = specs?.engine?.power_hp || 45;
-  const kg = specs?.chassis?.wet_weight_kg || (specs?.chassis?.dry_weight_kg ? specs.chassis.dry_weight_kg + 12 : 160);
-  return Math.min(1.15, Math.max(0.88, Math.pow((hp / kg) / (45 / 160), 0.3)));
+  const kg = (specs?.chassis?.wet_weight_kg || (specs?.chassis?.dry_weight_kg ? specs.chassis.dry_weight_kg + 12 : 160)) + RIDER_KG;
+  const w = hp / kg;
+  // fitted to laps ridden by the scripted players of tools/ride-sim.mjs: 45 to 105 hp within 5 %, 15 hp 0.86, Tomos 0.55 to 0.64
+  return { hp, kg, w, lap: 1.058 / (1 + 0.0145 / w) };
 }
 
-/** Medal targets: times (lower is better) or stunt scores (higher is better). */
+/** Medal targets for this bike: times (lower is better) or stunt scores (higher is better). */
 export function medalTargets(mode, { specs, track } = {}) {
-  const f = bikeFactor(specs);
-  if (mode === 'trial') {
-    const L = track?.length || 2800;
-    const v = 13.0 * f; // m/s lap average for gold (the autopilot averages ≈11.4 m/s → silver)
-    return { kind: 'time', gold: L / v, silver: L / (v * 0.86), bronze: L / (v * 0.72) };
+  const b = bikePace(specs);
+  if (mode === 'trial' || mode === 'mx') {
+    const gold = mode === 'mx' ? (track?.length || 890) / (14.4 * b.lap) : (track?.length || 2400) / (18.2 * b.lap);
+    // motocross bronze: about the lap of the sloppy scripted novice of tools/ride-sim.mjs (--course mx)
+    return { kind: 'time', gold, silver: gold * 1.13, bronze: gold * (mode === 'mx' ? 1.42 : 1.33) };
   }
   if (mode === 'climb') {
+    // run-up and gear changes, plus the time the engine needs to lift bike and rider to the summit
     const c = track?.climbInfo?.();
-    const L = c?.length || 400;
-    const v = 12.5 * f;
-    return { kind: 'time', gold: L / v + 2, silver: L / (v * 0.85) + 2.5, bronze: L / (v * 0.7) + 3 };
+    const gold = 0.92 * ((c?.length || 210) / 26 + ((c?.rise || 39) * 9.81 * b.kg) / (0.6 * b.hp * 745.7));
+    return { kind: 'time', gold, silver: gold * 1.15, bronze: gold * 1.4 };
   }
-  if (mode === 'stunt') return { kind: 'score', gold: Math.round(4500 * f), silver: Math.round(2500 * f), bronze: Math.round(1000 * f) };
+  if (mode === 'stunt') { const f = Math.min(1.15, (b.w / 0.2) ** 0.35); return { kind: 'score', gold: Math.round(9000 * f), silver: Math.round(6000 * f), bronze: Math.round(3000 * f) }; }
   return null;
 }
 
@@ -384,7 +391,7 @@ export class TrickDetector {
     this.wh = { on: false, dist: 0, t: 0, off: 0 };
     this.st = { on: false, dist: 0, t: 0, off: 0 };
     this.sl = { on: false, t: 0, off: 0 };
-    this.air = { on: false, t: 0, start: null, maxH: 0 };
+    this.air = { on: false, t: 0, start: null, maxH: 0, whip: 0 };
     this.pendingLanding = null;
     this.inTrick = false;
   }
@@ -406,24 +413,25 @@ export class TrickDetector {
     // wheelie: rear down, front up
     const W = on.rear && !on.front && wa > 0.1 && speed > 1.5;
     this._seg(this.wh, W, dt, speed, 0.18, (d) => {
-      if (d.dist >= 3) out.push({ kind: 'wheelie', dist: d.dist, time: d.t, points: Math.round(d.dist * 8), label: `WHEELIE ${d.dist.toFixed(0)} m` });
+      if (d.dist >= 3) out.push({ kind: 'wheelie', dist: d.dist, time: d.t, points: Math.round(d.dist * 8), label: say('WHEELIE {n} m', { n: num(d.dist, 0) }) });
     });
     // stoppie: front down, rear up, on the front brake (a nose-first landing is not a stoppie)
     const S = on.front && !on.rear && wa < -0.06 && speed > 1 && (s.frontBrake ?? 1) > 0.2 && !this.pendingLanding;
     this._seg(this.st, S, dt, speed, 0.12, (d) => {
-      if (d.dist >= 1) out.push({ kind: 'stoppie', dist: d.dist, time: d.t, points: Math.round(d.dist * 40), label: `STOPPIE ${d.dist.toFixed(1)} m` });
+      if (d.dist >= 1) out.push({ kind: 'stoppie', dist: d.dist, time: d.t, points: Math.round(d.dist * 40), label: say('STOPPIE {n} m', { n: num(d.dist, 1) }) });
     });
     // power slide (rear stepping out on the gas)
     const drift = Math.abs(s.drift || 0);
     const SL = on.front && on.rear && drift > 0.18 && speed > 5;
     this._seg(this.sl, SL, dt, speed, 0.2, (d) => {
-      if (d.t >= 0.8) out.push({ kind: 'slide', time: d.t, points: Math.round(d.t * 60), label: `POWERSLIDE ${d.t.toFixed(1)} s` });
+      if (d.t >= 0.8) out.push({ kind: 'slide', time: d.t, points: Math.round(d.t * 60), label: say('POWERSLIDE {n} s', { n: num(d.t, 1) }) });
     });
     // airtime
     const airborne = s.airborne ?? !(on.front || on.rear);
     if (airborne) {
-      if (!this.air.on) { this.air.on = true; this.air.t = 0; this.air.start = s.pos ? { x: s.pos.x, z: s.pos.z } : null; }
+      if (!this.air.on) { this.air.on = true; this.air.t = 0; this.air.whip = 0; this.air.start = s.pos ? { x: s.pos.x, z: s.pos.z } : null; }
       this.air.t += dt;
+      this.air.whip = Math.max(this.air.whip, Math.abs(s.whip || 0));
     } else if (this.air.on) {
       this.air.on = false;
       const t = this.air.t;
@@ -433,7 +441,7 @@ export class TrickDetector {
         // Compare with the landing slope, so a downhill touchdown can be clean.
         // Capture at first contact, before the suspension brings the bike level.
         const angle = (s.pitch ?? 0) - (s.groundPitch ?? 0);
-        this.pendingLanding = { t, dist, wait: 0.5, angle, lean: Math.abs(s.lean || 0) };
+        this.pendingLanding = { t, dist, wait: 0.5, angle, lean: Math.abs(s.lean || 0), whip: this.air.whip };
       }
     }
     if (this.pendingLanding) {
@@ -443,15 +451,18 @@ export class TrickDetector {
       if (L.wait <= 0) {
         this.pendingLanding = null;
         const big = L.t >= 1.0;
-        let label = `${big ? 'BIG AIR' : 'AIR'} ${L.t.toFixed(1)} s`;
+        let label = `${big ? say('BIG AIR') : say('AIR')} ${num(L.t, 1)} s`;
         let points = Math.round(100 * Math.pow(L.t, 1.6) + L.dist * 4);
         const bigJump = L.dist >= 18;
         if (bigJump) { label += ` · ${L.dist.toFixed(0)} m`; points += Math.round((L.dist - 15) * 10); }
         const level = Math.abs(L.angle) <= Math.PI / 10;
-        if (!level && L.t >= 0.5) label += L.angle > 0 ? ' · NOSE HIGH' : ' · NOSE LOW';
-        out.push({ kind: 'air', time: L.t, dist: L.dist, points, big: big || bigJump, label });
+        if (!level && L.t >= 0.5) label += L.angle > 0 ? ` · ${say('NOSE HIGH')}` : ` · ${say('NOSE LOW')}`;
+        // thrown sideways and brought back: worth most of a big jump
+        const whip = L.whip > 0.26;
+        if (whip) { label += ` · ${say('WHIP')} ${Math.round((L.whip * 180) / Math.PI)}°`; points += Math.round(L.whip * 400); }
+        out.push({ kind: 'air', time: L.t, dist: L.dist, points, whip: L.whip, big: big || bigJump, label });
         if (L.t >= 0.5 && level && L.lean < 0.35 && on.front && on.rear && !airborne)
-          out.push({ kind: 'clean', points: 50, label: 'CLEAN LANDING' });
+          out.push({ kind: 'clean', points: 50, label: say('CLEAN LANDING') });
       }
     }
     this.inTrick = this.wh.on || this.st.on || this.sl.on || this.air.on || !!this.pendingLanding;
@@ -480,6 +491,7 @@ export class Game {
    *          bounds?:number}} o
    */
   constructor({ track, bikeId = 'bike', specs = null, storage = null, onRespawn = null, bounds = 1500 } = {}) {
+    this.valley = track;        // the whole valley; `track` is the course of the current mode (the loop or the motocross lap)
     this.track = track;
     this.bikeId = bikeId;
     this.specs = specs;
@@ -487,6 +499,7 @@ export class Game {
     this.onRespawn = onRespawn;
     this.bounds = bounds;
     this.settings = loadSettings(this.storage);
+    this.goals = new GoalBook({ bikeId, specs, storage: this.storage });
     this.usePark = true;        // the stunt challenge starts in the jump park when the track has one
     // crash / stuck / flipped / off-map detection lives in ride.js's Respawner (PLAN §4.4); the game keeps the
     // crash bookkeeping (combo lost, counts, fade) and decides WHERE a respawn goes (respawnPose)
@@ -504,9 +517,10 @@ export class Game {
     this.countdown = 0;
     this._cdLast = 0;
     this.lap = 0; this.lapStart = 0; this.laps = [];
+    this.lapCrashes = 0; this.lapBrakes = 0;
     this.gateIdx = 0; this.splits = []; this.lastGate = null;
     this.splitDelta = null; this.splitShowT = 0;
-    this.score = 0; this.mult = 1; this.comboN = 0; this.comboT = 0; this.trickCount = 0;
+    this.score = 0; this.mult = 1; this.comboN = 0; this.comboKinds = new Set(); this.comboT = 0; this.trickCount = 0;
     this.crashT = 0; this.crashes = 0; this.respawns = 0;
     this.stuckT = 0; this.flipT = 0; this.lostT = 0; this.wrongT = 0; this.wrongWay = false; this.roamT = 0;
     this.fade = 0; this._fadeDir = 0;
@@ -517,20 +531,23 @@ export class Game {
     this._wasCrashed = false;
   }
 
+  _goals(reached) { for (const g of reached) this.emit('goal', { id: g.id, name: g.name, count: this.goals.count, total: this.goals.total }); }
+
   emit(type, data = {}) { this.events.push({ type, ...data }); }
   takeEvents() { const e = this.events; this.events = []; return e; }
 
   get modeInfo() { return GAME_MODES[this.mode] || GAME_MODES.free; }
   get gates() { return this.mode === 'climb' ? this.track.climbInfo().gates : this.track.lapGates; }
-  get lapsTotal() { return this.mode === 'trial' ? Math.max(1, this.settings.laps | 0) : 1; }
+  get lapsTotal() { return isLapMode(this.mode) ? Math.max(1, this.settings.laps | 0) : 1; }
 
   best(mode = this.mode) { return loadBest(this.storage, mode, this.bikeId); }
-  targets(mode = this.mode) { return medalTargets(mode, { specs: this.specs, track: this.track }); }
+  targets(mode = this.mode) { return medalTargets(mode, { specs: this.specs, track: this.valley.course?.(mode) || this.valley }); }
 
   /** Start (or restart) a mode: places the bike and runs the countdown. */
   start(mode = 'free') {
-    if (!GAME_MODES[mode]) mode = 'free';
+    if (!GAME_MODES[mode] || (mode === 'mx' && !this.valley.mx)) mode = 'free';
     this.mode = mode;
+    this.track = this.valley.course?.(mode) || this.valley;
     this._resetRun();
     this.bestRec = this.best(mode);
     this._bestAtStart = mode === 'stunt' ? this.bestRec?.score ?? null : this.bestRec?.time ?? null;
@@ -562,7 +579,7 @@ export class Game {
    */
   respawnPose(pos, reason = 'manual', yaw = null) {
     const T = this.track, W = T.world;
-    const timed = this.phase !== 'idle' && (this.mode === 'trial' || this.mode === 'climb');
+    const timed = this.phase !== 'idle' && (isLapMode(this.mode) || this.mode === 'climb');
     if (timed && this.mode === 'climb') {
       if (this.lastGate) return { position: this.lastGate.position.clone(), heading: Math.atan2(-this.lastGate.forward.z, this.lastGate.forward.x) };
       return this.startPose();
@@ -576,6 +593,7 @@ export class Game {
       return { position: T.park.spawn.position.clone(), heading: T.park.spawn.heading };
     }
     const u = T.uOf(pos);
+    if (timed && this.mode === 'mx') return this._mxRespawn(u);
     const onTrack = T.pointAt(u).setY(pos.y).distanceTo(pos) < 30;
     // exploring off the trail: pick the bike up where it fell
     if (!timed && !onTrack && (reason === 'crash' || reason === 'flipped') && yaw != null) return here();
@@ -593,13 +611,24 @@ export class Game {
     return timed ? this._beforeNextGate(pose) : pose;
   }
 
+  /** Motocross: on the centre line behind, never on the face of a jump (the run-up is needed to clear it). */
+  _mxRespawn(u) {
+    const T = this.track, L = T.length;
+    let s = u * L - 5;
+    const flat = (x) => { const h = T.pointAt(x / L).y; return [-3, 1.5, 3, 5].every((d) => Math.abs(h - T.pointAt((x + d) / L).y) < 0.25); };
+    for (let k = 0; k < 24 && !flat(s); k++) s -= 2;
+    return this._beforeNextGate({ position: T.pointAt(s / L), heading: T.headingAt(s / L) });
+  }
+
   /** Timed run: a respawn never lands past the next gate (it would skip it). */
   _beforeNextGate(pose) {
     const T = this.track, g = this.gates[this.gateIdx];
     if (!g) return pose;
     const from = this.lastGate ? this.lastGate.u : T.startU;
     const uu = T.uOf(pose.position);
-    if (du(from, uu) > du(from, g.u) - 4 / T.length) {
+    const ahead = du(from, uu);
+    if (ahead > 0.5) return pose; // just behind the last gate: nothing skipped
+    if (ahead > du(from, g.u) - 4 / T.length) {
       const ub = wrap01(g.u - 6 / T.length);
       return { position: T.pointAt(ub), heading: T.headingAt(ub) };
     }
@@ -613,7 +642,7 @@ export class Game {
     this.crashT = 0; this.stuckT = 0; this.flipT = 0; this.lostT = 0; this.wrongT = 0; this.wrongWay = false;
     this._wasCrashed = false;
     this.tricks.reset();
-    if (reason !== 'start') { this.respawns++; this.fade = Math.max(this.fade, 1); this._fadeDir = -1; }
+    if (reason !== 'start') { this.respawns++; this.lapCrashes++; this.fade = Math.max(this.fade, 1); this._fadeDir = -1; }
     this.lastRespawn = { ...p, reason };
     this.onRespawn?.(p, reason);
     this.emit('respawn', { reason });
@@ -645,7 +674,11 @@ export class Game {
       this.prevPos = s.pos.clone();
       return;
     }
-    if (this.phase === 'running') this.time += dt;
+    if (this.phase === 'running') {
+      this.time += dt;
+      if (s.frontBrake > 0.1 || s.rearBrake > 0.1) this.lapBrakes += dt;
+      this._goals(this.goals.ride(dt, s));
+    }
 
     this._watchRespawn(dt, s);
     if (this.phase === 'running' && !s.crashed) {
@@ -663,8 +696,8 @@ export class Game {
     const ext = this.externalRespawn === true;
     if (s.crashed) {
       if (!this._wasCrashed) {
-        this._wasCrashed = true; this.crashes++;
-        if (this.comboN > 0 || this.mult > 1) this.emit('popup', { text: 'COMBO LOST', kind: 'bad' });
+        this._wasCrashed = true; this.crashes++; this.lapCrashes++;
+        if (this.comboN > 0 || this.mult > 1) this.emit('popup', { text: say('COMBO LOST'), kind: 'bad' });
         this.mult = 1; this.comboN = 0; this.comboT = 0;
         this.emit('crash', { reason: s.crashReason || '' });
       }
@@ -682,7 +715,7 @@ export class Game {
     if (this.phase === 'running' && Number.isFinite(s.pos.x)) {
       const far = Math.hypot(s.pos.x, s.pos.z) > ROAM_RADIUS;
       if (far) {
-        if (this.roamT === 0) this.emit('popup', { text: 'RETURN TO THE TRAIL', kind: 'bad' });
+        if (this.roamT === 0) this.emit('popup', { text: say('RETURN TO THE TRAIL'), kind: 'bad' });
         this.roamT += dt;
         if (this.roamT > 5) { this.roamT = 0; this.respawn(this.respawnPose(s.pos, 'lost', s.yaw), 'lost'); return; }
       } else this.roamT = 0;
@@ -706,7 +739,7 @@ export class Game {
 
   // ── checkpoints / laps ──
   _gates(s) {
-    if (this.mode !== 'trial' && this.mode !== 'climb') return;
+    if (!isLapMode(this.mode) && this.mode !== 'climb') return;
     const gates = this.gates;
     const g = gates[this.gateIdx];
     if (!g || !this.prevPos) return;
@@ -733,9 +766,11 @@ export class Game {
     if (isBest) {
       this.runNewBest = true;
       this.bestRec = { time: lapTime, splits: this.splits.slice(), date: Date.now(), bike: this.bikeId };
-      writeJSON(this.storage, bestKey('trial', this.bikeId), this.bestRec);
+      writeJSON(this.storage, bestKey(this.mode, this.bikeId), this.bestRec);
     }
     this.emit('lap', { lap: this.lap, time: lapTime, best: this.bestRec.time, newBest: isBest, delta: prevBest != null ? lapTime - prevBest : null });
+    this._goals(this.goals.lap({ mode: this.mode, time: lapTime, crashes: this.lapCrashes, brakes: this.lapBrakes > 0.15 }));
+    this.lapCrashes = 0; this.lapBrakes = 0;
     this.splits = []; this.gateIdx = 0;
     this.lapStart = this.time;
     if (this.lap >= this.lapsTotal) { this._finish(); return; }
@@ -760,25 +795,27 @@ export class Game {
     if (!this.tricks.inTrick && this.comboT > 0) {
       this.comboT -= dt;
       if (this.comboT <= 0) {
-        if (this.comboN >= 2) this.emit('popup', { text: `COMBO x${this.mult} BANKED`, kind: 'combo' });
+        if (this.comboN >= 2) this.emit('popup', { text: say('COMBO x{n} BANKED', { n: this.mult }), kind: 'combo' });
         this.comboN = 0; this.mult = 1;
       }
     }
     for (const tr of tricks) {
       // clean landing extends the combo but is not a combo step on its own
       if (tr.kind !== 'clean') {
-        this.comboN++;
+        if (!this.comboN) this.comboKinds.clear();
+        this.comboN++; this.comboKinds.add(tr.kind);
         this.mult = Math.min(MAX_MULT, Math.max(1, this.comboN));
       }
       this.comboT = COMBO_WINDOW_S;
+      this._goals(this.goals.trick(tr, this.comboKinds.size));
       const pts = tr.points * this.mult;
       if (this.mode === 'stunt' && this.phase === 'running') this.score += pts;
       this.trickCount++;
       const showPts = this.mode === 'stunt';
       // in timed runs only the big moments pop up
-      if (this.mode === 'trial' || this.mode === 'climb') { if (!tr.big) continue; }
+      if (isLapMode(this.mode) || this.mode === 'climb') { if (!tr.big) continue; }
       this.emit('trick', { ...tr, mult: this.mult, total: pts, text: tr.label, sub: showPts ? `+${pts}` : '' });
-      if (tr.kind !== 'clean' && this.mult >= 2) this.emit('popup', { text: `x${this.mult} COMBO`, kind: 'combo' });
+      if (tr.kind !== 'clean' && this.mult >= 2) this.emit('popup', { text: say('x{n} COMBO', { n: this.mult }), kind: 'combo' });
       if (tr.kind === 'air' && tr.big) this.emit('bigAir', { time: tr.time, dist: tr.dist });
     }
   }
@@ -790,7 +827,7 @@ export class Game {
     const targets = this.targets(mode);
     let value, prevBest = null, newBest = false;
     const rec = loadBest(this.storage, mode, this.bikeId);
-    if (mode === 'trial') {
+    if (isLapMode(mode)) {
       value = this.laps.length ? Math.min(...this.laps.map((l) => l.time)) : null;
       prevBest = this._bestAtStart ?? null;
       newBest = !!this.runNewBest;
@@ -807,11 +844,11 @@ export class Game {
     }
     let best;
     if (mode === 'stunt') best = Math.max(value, prevBest ?? 0);
-    else if (mode === 'trial') best = this.bestRec?.time ?? value;
+    else if (isLapMode(mode)) best = this.bestRec?.time ?? value;
     else best = prevBest != null ? Math.min(value, prevBest) : value;
     const medal = medalFor(value, targets);
     // remember the best medal ever per bike & mode
-    const mk = `thg.ride.medal.v1.${mode}.${this.bikeId}`;
+    const mk = medalKey(mode, this.bikeId);
     const rank = { gold: 3, silver: 2, bronze: 1 };
     const prevMedal = readJSON(this.storage, mk);
     if (medal && (!prevMedal || rank[medal] > rank[prevMedal])) writeJSON(this.storage, mk, medal);
@@ -820,17 +857,23 @@ export class Game {
       laps: this.laps.slice(), total: this.time, crashes: this.crashes, respawns: this.respawns, tricks: this.trickCount,
     };
     this.emit('finish', { result: this.result });
+    this._goals(this.goals.finish({ mode, medal }));
   }
 
-  bestMedal(mode, bikeId = this.bikeId) { return readJSON(this.storage, `thg.ride.medal.v1.${mode}.${bikeId}`); }
+  bestMedal(mode, bikeId = this.bikeId) { return readJSON(this.storage, medalKey(mode, bikeId)); }
 
   /** Next gate position + straight-line distance (for the HUD arrow). */
   nextGate(pos) {
-    if (this.mode !== 'trial' && this.mode !== 'climb') return null;
+    if (!isLapMode(this.mode) && this.mode !== 'climb') return null;
     if (this.phase === 'finished' || this.phase === 'idle') return null;
     const g = this.gates[this.gateIdx];
     if (!g) return null;
     return { position: g.position, index: this.gateIdx, total: this.gates.length, dist: pos ? _v.copy(g.position).sub(pos).setY(0).length() : 0, finish: g.finish };
+  }
+
+  _mxMap() {
+    if (!this._mxPts) { const P = this.track.src.path, q = {}; this._mxPts = { rise: 0, points: [] }; for (let s = 0; s <= P.length; s += 6) { P.sample(s, q); this._mxPts.points.push(q.x, q.z); } }
+    return this._mxPts;
   }
 
   /** Everything the HUD needs, in one object. */
@@ -846,7 +889,7 @@ export class Game {
       splitDelta: this.splitShowT > 0 ? this.splitDelta : undefined,
       score: this.score, mult: this.mult, comboT: this.comboT, comboN: this.comboN, timeLeft,
       next: this.nextGate(pos), wrongWay: this.wrongWay, fade: this.fade,
-      climb: this.mode === 'climb' ? this.track.climbInfo() : null,
+      climb: this.mode === 'climb' ? this.track.climbInfo() : this.mode === 'mx' ? this._mxMap() : null, // course line on the minimap
     };
   }
 }

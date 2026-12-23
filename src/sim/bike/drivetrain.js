@@ -7,6 +7,7 @@
 // physical engine sound is synthesised from. Installed as a mixin on BikePhysics.
 // ─────────────────────────────────────────────────────────────────────────────
 import { autoDrive, autoGear } from '../auto-drive.js';
+import { shiftTiming, easeIn } from '../shift-timing.js';
 import * as THREE from 'three';
 import { clamp, smoothstep } from '../noise.js';
 
@@ -50,10 +51,12 @@ class Drivetrain {
     }
     this.gear = g;
     this.locked = false;
-    // dogs disengaged briefly: torque cut (crisp up-shift), a little longer on a down-shift
-    // (60–120 ms: long enough to be heard as a shift in the physical engine sound)
-    const cut = prev !== 0 && g !== 0 ? (g > prev ? 0.065 : 0.08) : 0.0;
+    // drive open and throttle shut, then the clutch bites: per bike, see shift-timing.js
+    const S = (this._shiftS ||= shiftTiming(this.specs?.id));
+    const cut = prev !== 0 && g !== 0 ? (g > prev ? S.up : S.down) : 0.0;
     this._shiftT = cut;
+    this._biteT = cut > 0 ? Math.max(S.bite, S.gas) : 0;
+    this._ignCut = !!S.cut && g > prev;
     this._syncT = prev !== 0 && g !== 0 ? 0.2 : 0; // dogs + clutch bite hard: crisp rpm drop / kick
     this._blipT = g > 0 && g < prev && this.P.blip && this.config.autoClutch ? 0.16 : 0;
     if (g === 0) this._event({ type: 'neutral', gear: 0, from: prev }, []);
@@ -150,18 +153,32 @@ class Drivetrain {
     return omega;
   }
 
+  /** The rear wheel stops within ~50 ms and slides on (the implicit solve above holds it just under lock). */
+  _lockRear(w, v, dt) {
+    const omega0 = w.omega;
+    w.omega *= Math.exp(-dt / 0.05);
+    if (Math.abs(w.omega) < 1) w.omega = 0;
+    w.kappa = (w.omega * w.r - v) / Math.max(Math.abs(v), 2.5);
+    w.Fx = w.mu * this._tyreLoad(w) * tyreCurve(w.kappa, w.kp, w.slide);
+    w.locked = w.omega === 0;
+    w.domega = 0; // the brake reacts against the frame: no pitch kick
+    w.angle -= (w.omega - omega0) * dt;
+  }
+
   _drivetrain(dt, f, u, l, fh) {
     const inp = this.input, eng = this.engine, c = this.c, P = this.P;
     const rear = this.rear, front = this.front;
     if (this._shiftT > 0) this._shiftT = Math.max(0, this._shiftT - dt);
     if (this._blipT > 0) this._blipT = Math.max(0, this._blipT - dt);
     if (this._syncT > 0 && this._shiftT <= 0) this._syncT = Math.max(0, this._syncT - dt);
+    if (this._biteT > 0 && this._shiftT <= 0) this._biteT = Math.max(0, this._biteT - dt);
     // arcade: twist the throttle in neutral at a standstill → it clicks into 1st
     // Countdown may hold both brakes while the rider revs in neutral.
     const hold = this.tr.auto2 && (inp.clutch >= 0.99 ||
       (!this.gear && inp.frontBrake >= 0.99 && inp.rearBrake >= 0.99 && inp.throttle <= 0.25));
     if (this.tr.auto2 && !hold && !this.reversing && eng.running && inp.throttle > 0.02 && !this.gear) this.setGear(1);
     if (!this.tr.auto2 && P.autoFirst && this.gear === 0 && eng.running && inp.throttle > 0.25 && this.speed < 2.5 && this.config.autoClutch && !this.reversing) this.setGear(1);
+    eng.shiftCut = this._shiftT > 0 && this._ignCut === true;
     const Gr = this.G;
     const eff = this.tr.efficiency;
 
@@ -182,8 +199,19 @@ class Drivetrain {
       if (this.reversing) ea = 0;
       e = Math.min(e, ea);
     }
+    // a gear change: clutch out while the drive is open, then it slips home (shift-timing.js)
+    let gas = 1;
+    if (this._shiftT > 0) e = 0;
+    else if (this._biteT > 0) {
+      const S = this._shiftS, into = Math.max(S.bite, S.gas) - this._biteT;
+      e *= easeIn(S.bite - into, S.bite); gas = easeIn(S.gas - into, S.gas);
+    }
+    // Easy/Normal: rear brake alone while steering (both brakes = just stop hard) = clutch in, rear locked, the bike swings round (arcade.js, brake
+    // slide). Letting go bites the clutch again, so gas right after it carries on as a power slide
+    const slideBrake = P.brakeLock && !c.rearAbs && rear.contact && inp.rearBrake > 0.5 && inp.frontBrake < 0.3 && Math.abs(inp.lean) > 0.2 && this.forwardSpeed > 3.5;
+    if (slideBrake && !this.tr.auto2) { e = 0; this._acEngaged = false; }
     this.engagement = e;
-    let thr = this._shiftT > 0 && !(this._blipT > 0) ? 0 : inp.throttle;
+    let thr = this._shiftT > 0 && !(this._blipT > 0) ? 0 : inp.throttle * gas;
     // auto-blip on a down-shift: lift the revs to the new gear's speed
     if (this._blipT > 0 && eng.running && eng.rpm < this.rpmInGear(this.gear) - 150) thr = Math.max(thr, 0.7);
     const wheelieA = this.config.autoBalance && P.wheelieHold > 0;
@@ -191,7 +219,7 @@ class Drivetrain {
     if (wheelieA && rear.contact && !front.contact) thr *= 1 - smoothstep(bal - 0.3 * P.wheelieHold, bal - 0.02, this.wheelieAngle);
     if (rear.contact && rear.kappa > P.tcSlip) thr *= Math.max(0.1, 1 - (rear.kappa - P.tcSlip) * 3);
     // dogs + clutch bite hard after a shift: the revs drop onto the new ratio within ~100 ms of the press
-    const Tcap = e * 1.7 * eng.p.peakTorque * (this._syncT > 0 ? this.tr.syncBoost : 1);
+    const Tcap = e * 1.7 * eng.p.peakTorque * (this._syncT > 0 ? Math.max(this.tr.syncBoost, this._shiftS?.grip || 1) : 1);
 
     const vR = this._contactSpeed(rear, fh, l);
     const vF = this._contactSpeed(front, fh, l);
@@ -204,7 +232,7 @@ class Drivetrain {
     // wheelie assist: dab the rear brake near the balance point (as a rider would)
     if (wheelieA && rear.contact && !front.contact) rb = Math.max(rb, smoothstep(bal - 0.18, bal + 0.06, this.wheelieAngle));
     // rider assists: ease the front brake in a big stoppie
-    if (P.abs && rear.contact === false && front.contact) fb *= 1 - smoothstep(0.1, 0.3, -this.wheelieAngle);
+    if (P.abs && rear.contact === false && front.contact) { const ask = Math.max(0, -(inp.pitch || 0)) * 0.3; fb *= 1 - smoothstep(0.1 + ask, 0.3 + ask, -this.wheelieAngle); }
     let TbF = fb * c.frontBrakeMax;
     // cornering ABS: never more brake torque than the (lean-reduced) tyre grip can take
     if (P.abs && front.contact) TbF = Math.min(TbF, 0.97 * front.mu * front.N * front.r + 20);
@@ -277,6 +305,7 @@ class Drivetrain {
         if (Math.sign(slip1) !== Math.sign(slip0) || Math.abs(slip1) < 2) this.locked = true;
       }
     }
+    if (slideBrake) this._lockRear(rear, vR, dt);
     this._dOmegaE = (eng.omega - wE0) / dt;
     this.clutchSlipRpm = this.tr.auto2 ? Math.abs(this.slipRpm) : Gr > 0 ? Math.abs(eng.omega - Gr * rear.omega) * 30 / Math.PI : 0;
     this.limiter = eng.limiter;

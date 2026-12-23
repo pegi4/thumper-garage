@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { finishUniforms } from '../core/materials.js';
+import { rideFinish } from '../core/materials.js';
 
 // Slot 0 is the frame (or rider), 1 clips retired sources and 2–6 are
 // the rigid rig pivots. A further 41 slots allow relative motion inside
@@ -46,9 +46,10 @@ function source(o, pivot, model, pixelsPerMetre) {
   if (!m?.isMeshStandardMaterial || !m.visible || m.transparent || m.transmission || m.wireframe ||
       m.emissive.r || m.emissive.g || m.emissive.b || m.alphaTest || m.polygonOffset || m.flatShading || m.shadowSide != null ||
       m.blending !== THREE.NormalBlending || !m.depthWrite || !m.depthTest || m.side === THREE.BackSide ||
-      (m.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile && finishUniforms(m)?.tdOn.value !== 0) ||
       Object.values(m).some(v => v?.isTexture) || g.drawRange.start || g.drawRange.count !== Infinity ||
       g.isInstancedBufferGeometry || g.index?.isInterleavedBufferAttribute) return;
+  const shade = rideFinish(m);
+  if (!shade) return;
   for (const a of m.vertexColors ? [position,normal,color] : [position,normal]) {
     if (!a || a.itemSize !== 3 || a.usage !== THREE.StaticDrawUsage || a.normalized ||
         !(a.array instanceof Float32Array) || a.isInterleavedBufferAttribute) return;
@@ -59,7 +60,7 @@ function source(o, pivot, model, pixelsPerMetre) {
   // Use an upper bound on chase projection at the near-set transition.
   const omit = model.partById.get(o.userData.partId)?.group === 'hardware' &&
     2 * g.boundingSphere?.radius * scale * pixelsPerMetre < 1;
-  const params = [m.roughness,m.metalness,m.clearcoat || 0,m.clearcoatRoughness || 0].map(x => Math.round(x*255));
+  const params = [Math.min(m.roughness, shade.rmax),m.metalness + (1 - m.metalness) * shade.metal,m.clearcoat || 0,m.clearcoatRoughness || 0].map(x => Math.round(x*255));
   const path = [];
   for (let node = o; node !== pivot; node = node.parent) path.push({ node, parent: node.parent, matrix: node.matrix.clone() });
   return { o, g, m, position, normal, positionVersion: position.version, normalVersion: normal.version,
@@ -67,13 +68,16 @@ function source(o, pivot, model, pixelsPerMetre) {
     auto: o.matrixAutoUpdate, pos: o.position.clone(), quat: o.quaternion.clone(), scale: o.scale.clone(),
     path, inverse: bind.clone().invert(), slot: 0, retired: false,
     input: { pos: position.array, norm: normal.array, index: g.index?.array,
-      rgb: m.vertexColors ? color.array : null, tint: m.color.toArray(), params, omit,
+      rgb: m.vertexColors ? color.array : null, tint: m.color.toArray(), params, omit, lift: shade.lift, tyre: shade.tyre,
       matrix: bind.elements, normalMatrix: new THREE.Matrix3().getNormalMatrix(bind).elements } };
 }
 
-const NEAR = 3.5;
+// The chase camera rides 3.3-3.6 m back and closes to about 2.9 m on the brakes or in a crash (camera.js).
+// Everything nearer than this keeps the full bike: first person, swingarm and other close shots.
+// A hard landing brings the camera closer for a moment: a bike already packed stays packed down to KEEP.
+const NEAR = 2.5, KEEP = 1.9;
 function collect(model, viewer) {
-  // Chase FOV starts at 60 degrees. Allow 1.5 m from seat to hardware.
+  // Bound for a 60 degree lens. Allow 1.5 m from seat to hardware.
   const height = viewer.renderer.domElement.height;
   const pixelsPerMetre = height / (2 * Math.tan(Math.PI / 6) * (NEAR - 1.5));
   const { root, rig } = model;
@@ -196,21 +200,46 @@ function install({ pivot, pivots, sources }, data) {
 }
 
 // The entry frame and the near/cockpit set use the original ride meshes.
-// Queue after entry, clone only one group's inputs at a time (the garage
-// still owns those buffers), and transfer the worker's compact outputs.
+// Bake alongside shader warmup. Clone the garage-owned inputs and
+// transfer the compact outputs back one group at a time.
 export function prepareRideDetail(viewer, model) {
   if (model.userData?.internals || typeof Worker === 'undefined' || viewer.quality !== 'low') return null;
   const { scene, camera } = viewer;
-  const previous = scene.onBeforeRender, after = scene.onAfterRender;
+  const previous = scene.onBeforeRender;
   const batches = [];
-  let worker, timer, done, disposed = false;
+  let worker, timer, activation, finish, done, disposed = false;
+  const built = new Promise(resolve => { finish = resolve; });
   const handle = {
     enabled: true, active: false, batches,
     ready: new Promise(resolve => { done = resolve; }),
+    async warmUp() {
+      // Bound the extra wait if the worker has not caught up with the
+      // full-detail draw. On a slow device retain the original fallback.
+      let deadline;
+      const ready = await Promise.race([built, new Promise(resolve => { deadline = setTimeout(resolve, 750); })]);
+      clearTimeout(deadline);
+      if (disposed) return;
+      if (ready) {
+        // Prime both colour and custom shadow passes, including buffer
+        // uploads. Leave the original meshes in place until activation.
+        try {
+          for (const batch of batches) batch.update(true);
+          viewer.renderer.shadowMap.needsUpdate = true;
+          viewer.render();
+        } catch { return handle.dispose(); }
+        finally { for (const batch of batches) batch.update(false); }
+      }
+      activation = setTimeout(async () => {
+        if (!await built || disposed) return;
+        scene.onBeforeRender = beforeRender;
+        done(true);
+      }, 0);
+    },
     dispose() {
       disposed = true;
       handle.active = false;
-      if (scene.onAfterRender === afterWarmup) scene.onAfterRender = after;
+      clearTimeout(activation);
+      finish(false);
       clearTimeout(timer);
       worker?.terminate();
       if (scene.onBeforeRender === beforeRender) scene.onBeforeRender = previous;
@@ -223,27 +252,42 @@ export function prepareRideDetail(viewer, model) {
   function beforeRender(r, scene, cam, target) {
     previous.call(this, r, scene, cam, target);
     center.copy(model.geometry.seat).applyMatrix4(model.root.matrixWorld);
-    handle.active = handle.enabled && cam === camera && viewer.quality === 'low' && camera.position.distanceToSquared(center) > NEAR * NEAR;
+    handle.active = handle.enabled && cam === camera && viewer.quality === 'low' && camera.position.distanceToSquared(center) > (handle.active ? KEEP * KEEP : NEAR * NEAR);
     for (let i = 0; i < batches.length; i++) batches[i].update(handle.active);
-  }
-  function afterWarmup(r, target, cam) {
-    after.call(this, r, target, cam);
-    if (cam !== camera || disposed) return;
-    scene.onAfterRender = after;
-    timer = setTimeout(start, 0);
   }
   function start() {
     try {
       timer = setTimeout(handle.dispose, 15000);
       const queue = collect(model, viewer);
       if (!queue.length) return handle.dispose();
+      for (const group of queue) {
+        const buffers = new Set();
+        for (const { input } of group.sources) {
+          for (const a of [input.pos, input.norm, input.index, input.rgb]) if (a) buffers.add(a.buffer);
+        }
+        group.bytes = 0;
+        for (const buffer of buffers) group.bytes += buffer.byteLength;
+      }
+      queue.sort((a, b) => b.bytes - a.bytes);
       worker = new Worker(new URL('./ride-prep.worker.js', import.meta.url), { type: 'module' });
       worker.onerror = event => { event.preventDefault(); handle.dispose(); };
       worker.onmessageerror = handle.dispose;
-      const send = () => worker.postMessage(queue[0].sources.map(s => s.input));
+      // A second message already in the worker queue can start while
+      // the main thread is still submitting the first full-detail frame.
+      // Keep at most one extra clone, capped at 12 MiB of source buffers.
+      let inFlight = 0;
+      const send = () => {
+        while (inFlight < Math.min(2, queue.length)) {
+          const group = queue[inFlight];
+          if (inFlight && group.bytes > 12 * 1024 * 1024) break;
+          worker.postMessage(group.sources.map(s => s.input));
+          inFlight++;
+        }
+      };
       worker.onmessage = async ({ data }) => {
         if (disposed) return;
         try {
+          inFlight--;
           const group = queue.shift();
           const batch = install(group, data);
           batches.push(batch);
@@ -257,13 +301,12 @@ export function prepareRideDetail(viewer, model) {
           }
           if (disposed) return;
           clearTimeout(timer);
-          scene.onBeforeRender = beforeRender;
-          done(true);
+          finish(true);
         } catch { handle.dispose(); }
       };
       send();
     } catch { handle.dispose(); }
   }
-  scene.onAfterRender = afterWarmup;
+  start();
   return handle;
 }

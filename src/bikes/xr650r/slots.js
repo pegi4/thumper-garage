@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import * as P from '../../core/primitives.js';
 import { M } from '../../core/materials.js';
 import { rimMaterial, aluMat, bracketMat } from '../../core/aftermarket/materials.js';
+import { openSide } from '../../core/aftermarket/cover.js';
 import { V, mk, M4, mergeGeos } from './util.js';
 
 /** @param {object} ctx build context (b, L, C, rimMat, wheelSpec, exhaust) @returns model.slots */
@@ -138,7 +139,7 @@ const info = (choice, extra = {}) => ({
  * wrap the water pump / lower hoses, taller nose up the downtube, frame-rail wrap tabs and countersunk bolts.
  * The rear of the wall line is kept at the OEM height so the shift lever, brake pedal and kick lever clear.
  */
-function bashPanGeometry({ yB = 0.294, T = 0.0048, x0 = 0.535, xN = 0.94, rc = 0.068, noseTop = 0.53, A = [0.74, 0.35], B = [1.0, 0.535], wb = 0.095, flare = 0.52, hMax = 0.22 } = {}) {
+function bashPanGeometry({ yB = 0.294, T = 0.0048, x0 = 0.535, xN = 0.94, rc = 0.068, noseTop = 0.53, A = [0.74, 0.35], B = [1.0, 0.5], wb = 0.095, flare = [0.36, 0.52] /* left: inside the shift lever */, hMax = 0.22 } = {}) {
   const path = [];
   for (let i = 0; i <= 18; i++) path.push(new THREE.Vector2(x0 + (xN - x0) * i / 18, yB));
   const cyN = yB + rc;
@@ -160,7 +161,7 @@ function bashPanGeometry({ yB = 0.294, T = 0.0048, x0 = 0.535, xN = 0.94, rc = 0
     h = Math.min(h, hMax);
     if (p.x < x0 + 0.06) h = 0.034 + 0.008 * (x0 + 0.06 - p.x) / 0.06;
     const bulge = (sd, v) => (sd > 0 ? 0.032 * Math.exp(-(((p.x - 0.862) / 0.075) ** 2) - (((v - 0.085) / 0.075) ** 2)) : 0);
-    const wall = (sd, v) => [sd * (wb + Math.max(0, v - rCorner) * flare + bulge(sd, v)), v];
+    const wall = (sd, v) => [sd * (wb + Math.max(0, v - rCorner) * flare[sd > 0 ? 1 : 0] + bulge(sd, v)), v];
     const prof = [];
     for (let k = 0; k <= 6; k++) prof.push(wall(-1, h - (h - rCorner) * k / 6));
     for (let k = 1; k < 6; k++) { const a = Math.PI + (k / 6) * Math.PI / 2; prof.push([-wb + rCorner + rCorner * Math.cos(a), rCorner + rCorner * Math.sin(a)]); }
@@ -224,14 +225,14 @@ function attachBashPan(ctx, choice) {
 
 // ── rack ─────────────────────────────────────────────────────────────────────
 // Rear-fender top line (bodywork.js rear_fender shell centreline + crown): y_top(x).
-const FENDER_TOP = [[0.12, 0.995], [0.0, 1.011], [-0.1, 1.014], [-0.2, 0.998], [-0.29, 0.976], [-0.365, 0.958]];
+const FENDER_TOP = [[0.12, 0.985], [0.0, 1.001], [-0.09, 1.015], [-0.13, 1.023], [-0.2, 0.984], [-0.29, 0.967], [-0.36, 0.954]];
 const lerpTab = (tab, x) => {
   if (x >= tab[0][0]) return tab[0][1];
   for (let i = 1; i < tab.length; i++) if (x >= tab[i][0]) { const [x0, y0] = tab[i - 1], [x1, y1] = tab[i]; return y0 + (y1 - y0) * (x - x0) / (x1 - x0); }
   return tab[tab.length - 1][1];
 };
-// subframe upper rail (chassis.js): centreline [0.15, 0.888, ±0.083] → [-0.11, 0.912, ±0.075], 30 mm tall
-const railY = (x) => 0.888 + (0.912 - 0.888) * (0.15 - x) / 0.26;
+// subframe upper rail (chassis.js): centreline [0.15, 0.895, ±0.083] → [-0.11, 0.925, ±0.075], 30 mm tall
+const railY = (x) => 0.895 + (0.925 - 0.895) * (0.15 - x) / 0.26;
 const railZ = (x) => 0.083 + (0.075 - 0.083) * (0.15 - x) / 0.26;
 
 function attachRack(ctx, choice) {
@@ -251,7 +252,7 @@ function attachRack(ctx, choice) {
   const legF = (s) => [V(xF + 0.012, railY(xF + 0.01) + 0.012, s * railZ(xF)), V(xF + 0.01, top(xF) - 0.03, s * w)];
   const full = [...legF(1), ...loop, ...legF(-1).reverse()];
   g.add(P.bentTube(full, r, { bendRadius: 0.03, material: tubeMat, name: 'loop' }));
-  // rear struts down to the subframe tail loop (cross tube at x −0.105, y 0.917)
+  // rear struts down to the subframe tail loop (cross tube at x −0.105, y 0.93)
   for (const s of [1, -1]) g.add(P.tube([V(-0.205, top(-0.205), s * w), V(-0.15, 0.97, s * 0.088), V(-0.108, railY(-0.108) + 0.012, s * railZ(-0.108))], r * 0.85, { material: tubeMat, name: 'strut' }));
   // cross bars + slotted deck plate
   for (const x of [-0.04, -0.16]) g.add(P.tube([V(x, top(x), w), V(x, top(x), -w)], r * 0.8, { material: tubeMat, name: 'crossbar' }));
@@ -273,16 +274,18 @@ function attachRack(ctx, choice) {
 }
 
 // ── tank: oversize tank ──────────────────────────────────────────────────────
-/** Warp of the stock tank in bike-root space: wider + deeper flanks ahead of the seat nose, slightly taller cap boss. */
-function tankWarp(p) {
+/** Warp of the stock tank in bike-root space: wider + deeper flanks ahead of the seat nose.
+ *  No higher: the bar pad swings over the cap.
+ *  `open` (cover.js) keeps the part behind the re-used shrouds at its stock size. */
+function tankWarp(p, open) {
   const s = (a, b, t) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
-  const fwd = s(0.66, 0.79, p.x) * (1 - 0.5 * s(0.98, 1.05, p.x)); // nothing changes under the seat nose
+  const fwd = s(0.63, 0.74, p.x) * (1 - 0.5 * s(0.98, 1.05, p.x)); // nothing changes under the seat nose
   const low = 1 - s(0.92, 1.03, p.y); // flanks grow more than the top
-  const q = p.clone();
-  q.z = p.z * (1 + 0.15 * fwd * (0.45 + 0.55 * low));
-  q.y = p.y - 0.02 * fwd * low * s(0.1, 0.18, Math.abs(p.z)) + 0.03 * fwd * s(0.95, 1.06, p.y) * s(0.8, 0.88, p.x);
-  q.x = p.x + 0.015 * s(0.85, 1.02, p.x) * fwd;
-  return q;
+  const q = p.clone(), k = open(p.x, p.y);
+  q.z = p.z * (1 + 0.17 * fwd * (0.45 + 0.55 * low));
+  q.y = p.y - 0.02 * fwd * low * s(0.1, 0.18, Math.abs(p.z));
+  q.x = p.x + 0.015 * s(0.85, 1.02, p.x) * fwd * low;
+  return q.lerp(p, 1 - k);
 }
 
 function attachTank(ctx, choice) {
@@ -294,12 +297,13 @@ function attachTank(ctx, choice) {
   const rootInv = new THREE.Matrix4().copy(b.root.matrixWorld).invert();
   const toRoot = (o) => new THREE.Matrix4().multiplyMatrices(rootInv, o.matrixWorld);
   const g = new THREE.Group(); g.name = 'oversizeTank';
+  const open = openSide(b, ['shroud_left', 'shroud_right'], 0.085);
   tank.traverse((o) => {
     if (!o.isMesh) return;
     const m = toRoot(o), inv = m.clone().invert();
     const geo = o.geometry.clone();
     const pos = geo.attributes.position, v = V();
-    for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(m); const w = tankWarp(v).applyMatrix4(inv); pos.setXYZ(i, w.x, w.y, w.z); }
+    for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(m); const w = tankWarp(v, open).applyMatrix4(inv); pos.setXYZ(i, w.x, w.y, w.z); }
     if (o.name !== 'decal') geo.computeVertexNormals();
     const c = new THREE.Mesh(geo, o.material); c.name = o.name; c.renderOrder = o.renderOrder;
     c.castShadow = o.castShadow; c.receiveShadow = o.receiveShadow;
@@ -311,7 +315,7 @@ function attachTank(ctx, choice) {
   const hide = ['fuel_tank'];
   if (cap) {
     const cp = cap.getWorldPosition(V()).applyMatrix4(rootInv);
-    const lift = tankWarp(cp).sub(cp);
+    const lift = tankWarp(cp, open).sub(cp);
     const capC = cap.clone(true);
     capC.position.add(lift);
     objects.push({ id: 'am_fuel_cap', name: 'Fuel cap (oversize tank)', group: 'fuel', object: capC, parent: b.root, explode: [0, 1.05, 0], explodeDelay: 0.02,

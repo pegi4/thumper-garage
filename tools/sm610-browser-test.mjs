@@ -198,7 +198,7 @@ async function run() {
         rear: m.partById.get('rear_rim').object.material.vertexColors,
         light: m.partById.has('headlight'), mirror: m.partById.has('mirror_right') };
     });
-    assert.deepEqual(trim, { label:'Photo build', parts:index === 2 ? 161 : 155,
+    assert.deepEqual(trim, { label:'Photo build', parts:index === 2 ? 166 : 160,
       front:index === 2, rear:true, light:index === 2, mirror:index === 2 });
     await showTab(page, 'wheels');
     const wheels = await page.$eval('.cfg-body', el => el.innerText);

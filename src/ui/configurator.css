@@ -35,7 +35,7 @@
 .cfg-x { background: none; border: 0; color: var(--muted); width: 28px; height: 28px; border-radius: 6px; font-size: 18px; line-height: 1; }
 .cfg-x:hover { background: rgba(255,255,255,0.07); color: var(--text); }
 
-.cfg-tabs { display: flex; gap: 1px; padding: 6px 6px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.cfg-tabs { position: relative; display: flex; gap: 1px; padding: 6px 6px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .cfg-tab { flex: 1 0 auto; border: 0; background: none; height: 28px; padding: 0 6px; border-radius: 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap; text-transform: uppercase; color: var(--muted); position: relative; }
 .cfg-tab:hover { color: var(--text); }
 .cfg-tab.on { color: var(--accent); background: var(--accent-dim); }
@@ -63,7 +63,7 @@
 .cfg-card .s { color: var(--text-2); font-size: 11.5px; margin-top: 2px; }
 .cfg-card .d { color: var(--muted); font-size: 11px; margin-top: 4px; }
 .cfg-card .row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
-.cfg-card.has-act .t { padding-right: 30px; }
+.cfg-card.has-act .t, .cfg-card.has-act .t + .row { padding-right: 40px; }
 .cfg-card .act { position: absolute; top: 7px; right: 7px; display: flex; gap: 4px; }
 .cfg-card a, .cfg-note a { color: var(--cool); text-decoration: none; }
 .cfg-card a:hover, .cfg-note a:hover { text-decoration: underline; }
@@ -99,8 +99,8 @@
 .cfg-seg button.on { color: #1a1205; background: var(--accent); }
 
 /* exhaust */
-.cfg-ab { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: stretch; padding: 8px; border-radius: 9px; border: 1px solid var(--line-2); background: rgba(0,0,0,0.22); margin-bottom: 10px; }
-.cfg-ab .slot { padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line); min-width: 0; }
+.cfg-ab { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: stretch; padding: 8px; border-radius: 9px; border: 1px solid var(--line-2); background: rgba(0,0,0,0.22); margin-bottom: 10px; }
+.cfg-ab .slot { display: block; width: auto; height: auto; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line); min-width: 0; }
 .cfg-ab .slot.on { border-color: rgba(255,177,43,0.7); background: var(--accent-dim); }
 .cfg-ab .slot b { font: 800 10px/1 var(--mono); color: var(--accent); }
 .cfg-ab .slot div { font-size: 11.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
@@ -124,27 +124,20 @@
 .cfg-pl .sub { color: var(--muted); font-size: 10.5px; }
 .cfg-pl a { color: var(--cool); text-decoration: none; }
 
-/* footer + builds */
+/* footer */
 .cfg-foot { border-top: 1px solid var(--line); padding: 9px 10px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; background: rgba(0,0,0,0.18); }
 .cfg-foot .sp { flex: 1; }
-.cfg-builds { border-top: 1px solid var(--line); padding: 10px; display: none; flex-direction: column; gap: 6px; max-height: 40%; overflow: auto; background: rgba(0,0,0,0.25); }
-.cfg-builds.on { display: flex; }
-.cfg-builds form { display: flex; gap: 6px; }
 .cfg-in { flex: 1; height: 30px; border-radius: 7px; border: 1px solid var(--line-2); background: rgba(0,0,0,0.3); color: var(--text); padding: 0 9px; font: inherit; min-width: 0; }
 .cfg-in:focus { outline: none; border-color: rgba(255,177,43,0.6); }
 .cfg-build { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line); }
 .cfg-build .n { flex: 1; min-width: 0; }
 .cfg-build .n b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cfg-build .n span { font-size: 10.5px; color: var(--muted); font-family: var(--mono); }
-.cfg-toast { position: absolute; left: 50%; bottom: 58px; transform: translate(-50%, 8px); background: #1d2026; border: 1px solid var(--line-2); border-radius: 7px; padding: 7px 12px; font-size: 12px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; }
+.cfg-toast { z-index: 2; position: absolute; left: 50%; bottom: 58px; transform: translate(-50%, 8px); background: #1d2026; border: 1px solid var(--line-2); border-radius: 7px; padding: 7px 12px; font-size: 12px; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; white-space: nowrap; max-width: 90%; overflow: hidden; text-overflow: ellipsis; }
 .cfg-toast.on { opacity: 1; transform: translate(-50%, 0); }
 .cfg-share { display: none; padding: 0 10px 10px; background: rgba(0,0,0,0.18); }
 .cfg-share.on { display: flex; gap: 6px; }
 
-@media (max-width: 720px) {
-  .cfg { top: auto; left: 8px; right: 8px; width: auto; height: 62vh; bottom: 8px; transform: translateY(calc(100% + 16px)); }
-  .cfg-grid { grid-template-columns: 1fr; }
-}
 
 /* engine controls inside the panel (Exhaust / Intake tabs) */
 .cfg-eng { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
@@ -154,7 +147,7 @@
 /* docked on the left (app shell): takes the Parts panel's place, the engine panel stays visible on the right */
 .cfg.dock-left { left: var(--gap, 12px); right: auto; top: calc(var(--top-h, 56px) + 4px); bottom: var(--gap, 12px); width: var(--cfg-w, 400px); transform: translateX(calc(-100% - 24px)); }
 .cfg.dock-left.open { transform: none; }
-body.cfg-open #app #left, body.cfg-open #app #left-tab { opacity: 0; pointer-events: none; }
+body.cfg-open #app #left { opacity: 0; pointer-events: none; }
 body.cfg-open #app #bottom { left: calc(var(--cfg-w, 400px) + var(--gap, 12px) * 2); }
 #app[data-mode="ride"] .cfg, #app.ui-hidden .cfg { display: none !important; }
 /* "Configure" toggle in the mode switcher */
@@ -163,3 +156,103 @@ body.cfg-open #app #bottom { left: calc(var(--cfg-w, 400px) + var(--gap, 12px) *
 .modes .cfg-mode .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-left: 7px; vertical-align: 1px; background: transparent; box-shadow: inset 0 0 0 1px var(--muted); }
 .modes .cfg-mode.mod .dot { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
 @media (max-width: 1080px) { :root { --cfg-w: 360px; } }
+
+/* ── custom shop ─────────────────────────────────────────────────────────── */
+.cfg-ic { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 0; border-radius: 6px; background: none; color: var(--text-2); }
+.cfg-ic:hover:not(:disabled) { background: rgba(255,255,255,0.07); color: var(--text); }
+.cfg-ic:disabled { opacity: .3; }
+.cfg-head { gap: 4px; }
+.cfg-head .state { margin-right: 4px; }
+.cfg-foot .btn svg { margin-right: 5px; vertical-align: -3px; }
+.cfg-grab { display: none; }
+
+/* summary: what the build changes */
+.cfg-stats { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: rgba(0,0,0,0.18); color: var(--text); text-align: left; }
+.cfg-stats[hidden] { display: none; }
+.cfg-stats .cell { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1px 4px; padding: 7px 10px 7px 12px; border-left: 1px solid var(--line); min-width: 0; }
+.cfg-stats .cell:first-child { border-left: 0; }
+.cfg-stats i { grid-column: 1 / -1; font: 700 9px/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cfg-stats b { font: 650 13px/1.3 var(--font); white-space: nowrap; }
+.cfg-stats u { text-decoration: none; font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cfg-stats u.good { color: var(--good); }
+.cfg-stats u.more { color: #ffcf7a; }
+.cfg-stats:hover { background: rgba(255,255,255,0.04); }
+.cfg-statx { flex: none; max-height: 34%; overflow: auto; padding: 8px 12px; border-bottom: 1px solid var(--line); background: rgba(0,0,0,0.25); }
+.cfg-statx ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.cfg-statx li { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; font-size: 11.5px; color: var(--text-2); }
+.cfg-statx li b { font-weight: 600; white-space: nowrap; color: var(--text); }
+.cfg-statx .cfg-note { margin: 3px 0; }
+
+/* ready builds */
+.cfg-strip { display: flex; gap: 8px; overflow-x: auto; margin: 0 -12px; padding: 1px 12px 6px; scrollbar-width: none; scroll-snap-type: x proximity; }
+.cfg-strip .cfg-card { flex: 0 0 132px; scroll-snap-align: start; scroll-margin: 12px; }
+.cfg-preset .cfg-sw { height: 20px; }
+.cfg-preset .d { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* paint booth */
+.cfg-zones { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.cfg-zones .cfg-chip { height: 28px; font-size: 11.5px; padding: 0 9px 0 6px; }
+.cfg-chip .dot.none { background: repeating-linear-gradient(45deg, rgba(255,255,255,.16) 0 2px, transparent 2px 5px); box-shadow: none; }
+.cfg-chip.tight { padding: 0 11px; height: 28px; font-size: 11.5px; }
+.cfg-pal { display: grid; grid-template-columns: repeat(auto-fill, minmax(28px, 1fr)); gap: 6px; margin: 8px 0; }
+.cfg-pal button, .cfg-pal .any { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border-radius: 7px; border: 1px solid rgba(255,255,255,0.18); background: var(--c); box-shadow: inset 0 -5px 8px rgba(0,0,0,.22), inset 0 3px 5px rgba(255,255,255,.18); cursor: pointer; }
+.cfg-pal .on { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cfg-pal .any { background: conic-gradient(#e33, #ec3, #3c5, #3cc, #36e, #c3c, #e33); overflow: hidden; }
+.cfg-pal .any.on::after { content: ""; position: absolute; inset: 5px; border-radius: 4px; background: var(--c); border: 1px solid rgba(0,0,0,.5); }
+.cfg-pal .any input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.cfg-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cfg-row:empty { display: none; }
+.cfg-seg.fin { width: 100%; }
+.cfg-seg button:disabled { opacity: .35; }
+.cfg-form { display: flex; gap: 8px; margin-top: 10px; }
+.cfg-form label { flex: 1; min-width: 0; display: grid; gap: 4px; font-size: 11px; color: var(--muted); }
+.cfg-form .cfg-in { width: 100%; text-transform: uppercase; }
+.cfg-line { display: flex; gap: 6px; }
+.cfg-note .cfg-mono { overflow-wrap: anywhere; }
+
+/* parts: one tap per choice */
+.cfg-sec.grp { margin-bottom: 16px; }
+.cfg-opts { display: flex; flex-wrap: wrap; gap: 5px; }
+.cfg-card.cfg-opt { width: auto; padding: 6px 10px; border-radius: 7px; font-size: 12px; font-weight: 600; line-height: 1.25; }
+.cfg-card.cfg-opt.on { color: var(--accent); }
+.cfg-opt .cfg-badge { margin-left: 6px; height: 14px; }
+.cfg-fit { margin-top: 7px; font-size: 11px; color: var(--text-2); }
+.cfg-fit .d { margin-top: 4px; color: var(--muted); }
+.cfg-badge.fx-look { color: var(--muted); }
+.cfg-badge.fx-ride { color: var(--good); border-color: rgba(61,220,151,0.35); }
+.cfg-build { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line); }
+.cfg-build .cfg-sw { flex: 0 0 44px; height: 28px; margin: 0; }
+.cfg-build .n { flex: 1; min-width: 0; }
+.cfg-build .n b { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cfg-build .n span { font-size: 10.5px; color: var(--muted); }
+
+/* phone: a bottom sheet with the bike in view above it; the grab bar makes it lower still */
+@media (max-width: 720px) and (orientation: portrait) {
+  .cfg, #app .cfg.dock-left { top: auto; left: 8px; right: 8px; width: auto; height: 52dvh; bottom: max(8px, env(safe-area-inset-bottom)); transform: translateY(calc(100% + 16px)); }
+  .cfg.open, #app .cfg.dock-left.open { transform: none; }
+  #app .cfg.dock-left.low { height: 34dvh; }
+  .cfg-grab { display: block; flex: none; width: 100%; height: 22px; border: 0; background: none; padding: 0; }
+  .cfg-grab::after { content: ""; display: block; width: 44px; height: 4px; margin: 0 auto; border-radius: 2px; background: rgba(255,255,255,.28); }
+  .cfg-head { padding: 0 8px 6px 14px; }
+  .cfg-head .ttl b { display: none; }
+  .cfg-ic, .cfg-x { width: 40px; height: 36px; }
+  .cfg-stats .cell { padding: 5px 8px 5px 10px; }
+  .cfg.low .cfg-stats, .cfg.low .cfg-statx { display: none; }
+  .cfg-tabs { padding: 4px 6px; }
+  .cfg-tab { height: 36px; padding: 0 10px; font-size: 11px; }
+  .cfg-body { overscroll-behavior: contain; padding-bottom: 12px; }
+  .cfg-zones { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px 8px; padding: 0 12px; scrollbar-width: none; }
+  .cfg-zones .cfg-chip { flex: none; height: 36px; }
+  .cfg-chip.tight, .cfg-seg button { height: 34px; }
+  .cfg-pal { grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); }
+  .cfg-card.cfg-opt { min-height: 38px; }
+  .cfg-foot { padding: 7px 8px; }
+  .cfg-foot .btn, .cfg-build .btn, .cfg-line .btn, .cfg-row .btn { height: 38px; }
+  .cfg-in { height: 38px; font-size: 16px; }
+}
+/* phone on its side: a narrow column, full height */
+@media (pointer: coarse) { .cfg-ic, .cfg-x { width: 38px; height: 36px; } .cfg-tab { height: 36px; padding: 0 9px; } .cfg-chip, .cfg-opt, .cfg-body .btn, .cfg-foot .btn, .cfg-in { min-height: 36px; } }
+@media (max-height: 540px) and (orientation: landscape) {
+  #app .cfg.dock-left { bottom: 8px; top: calc(var(--top-h, 56px) + 2px); }
+  .cfg-head { padding: 4px 8px 4px 12px; } .cfg-head .ttl b { display: none; } .cfg-foot { padding: 5px 8px; }
+}

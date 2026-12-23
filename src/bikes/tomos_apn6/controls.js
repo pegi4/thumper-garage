@@ -1,4 +1,4 @@
-import { T,P,M,sides,rad,v,put,group,rod,disc,box,plate,bolt,tube,turn,rings,onAxis,steerDir } from './kit.js';
+import { T,P,M,sides,rad,v,polar,put,group,rod,disc,box,plate,bolt,tube,turn,rings,onAxis,steerDir } from './kit.js';
 
 function lamp({part,steering,red}) {
   const support=part('headlight_brackets','Lamp brackets','front',[228,186,0],'Pressed lamp ears welded to the fork shrouds.',steering);
@@ -15,18 +15,20 @@ function lamp({part,steering,red}) {
   const lamp=part('headlight','Round headlamp','electrical',[429,186,0],'Round lamp in a black bowl with a plated bezel.',steering,'Glass and steel','6 V · 15 W');
   const head=group(lamp,[984,809,0],5);
   // Fluted lens uses a single opaque material to avoid a transmission pass on phones.
-  const glass=new T.MeshStandardMaterial({color:0xe6e1d3,roughness:.18,metalness:.5,emissive:0x282620});
+  const glass=new T.MeshStandardMaterial({color:0xdfe1dd,roughness:.18,metalness:.5,emissive:0x242524});
   turn(head,M.blackPlastic,[[0,-66],[14,-66],[30,-62],[45,-54],[54,-36],[58,-16],[59,-4],[0,-4]],undefined,'x',44);
   turn(head,M.polishedAlu,[[52,-9],[60,-9],[63,-6],[63.5,-2],[63,6],[60,12],[56,14],[54,12]],undefined,'x',52);
   turn(head,glass,[[0,-6],[55,-6],[55,11],[47,15],[28,20],[0,22]],undefined,'x',44);
-  for(let i=-7;i<=7;i++) {
-    const z=i*6.6,h=Math.sqrt(50*50-z*z), bulge=y=>21.6-(y*y+z*z)*.0034;
-    tube(head,glass,[[bulge(h),-h,z],[bulge(h/2),-h/2,z],[bulge(0),0,z],[bulge(h/2),h/2,z],[bulge(h),h,z]],1.2,5);
+  for(let i=-9;i<=9;i++) {
+    const z=i*5.2,h=Math.sqrt(50*50-z*z), bulge=y=>21.6-(y*y+z*z)*.0034;
+    tube(head,glass,[[bulge(h),-h,z],[bulge(h/2),-h/2,z],[bulge(0),0,z],[bulge(h/2),h/2,z],[bulge(h),h,z]],.9,4);
   }
   const horn=part('horn','Electric horn','electrical',[389,32,0],'Small diaphragm horn on a bracket below the headlamp.',steering);
   const h=group(horn,[983,690,0],-14);
   turn(h,M.blackSteel,[[0,-30],[14,-30],[16,-14],[31,-12],[33,-8],[33,2],[0,2]],undefined,'x',28);
-  turn(h,M.polishedAlu,[[27,0],[34,0],[34,4],[30,6],[27,5]],undefined,'x',32);
+  // The leaflet shows a black rim with a ring of bright rivets.
+  turn(h,M.blackSteel,[[27,0],[34,0],[34,3],[31,4.5],[27,4]],undefined,'x',32);
+  for(let i=0;i<8;i++) { const [y,z]=polar(30.5,i*45+22); rod(h,M.zincBolt,[3,y,z],[5.6,y,z],2.1,8); }
   turn(h,M.blackSteel,[[0,0],[27,0],[27,3],[14,5],[8,9],[0,10]],undefined,'x',28);
   box(h,M.blackSteel,[-8,33,0],[16,30,22],2);
   bolt(h,-8,36,12,4);
@@ -248,18 +250,18 @@ function footControls({model,node,part,ticks,red,rearBrake,arm}) {
   const stand=node('stand',model.root,[336,216,0]);
   const legs=part('center_stand','Centre stand','frame',[-203,-166,-70],'Twin-leg parking stand. The tubes flare at the feet and share a pressed bridge.',stand);
   for(const s of sides) {
-    tube(legs,red,[[0,0,s*42],[-60,-14,s*48],[-140,-38,s*64],[-252,-66,s*75]],8.5,12);
-    rod(legs,red,[-246,-64.6,s*74.4],[-256,-67,s*76],10,16,12);
+    tube(legs,red,[[0,0,s*42],[-60,-10,s*48],[-140,-26,s*64],[-254,-46,s*75]],8.5,12);
+    rod(legs,red,[-248,-45,s*74.4],[-258,-46.8,s*76],10,16,12);
     disc(legs,red,0,0,s*42,14,18,20);
   }
   disc(legs,red,-38,-10,0,7,94);
   plate(legs,red,[[-8,4],[-44,-4],[-47,-15],[-10,-12]],0,84,1,3);
-  tube(legs,red,[[-150,-40,-66],[-160,-34,-86],[-158,-30,-110]],6,10);
+  tube(legs,red,[[-150,-28,-66],[-160,-22,-86],[-158,-18,-110]],6,10);
   const endpoint=v(),xAxis=v(1),zAxis=v(0,0,1), brakeReach=v(rearBrake.reach[0]/1000,rearBrake.reach[1]/1000,0);
   ticks.push(s=>{
     kick.rotation.z=s.kick*1.94;
     pedal.rotation.z=-s.rearBrake*.17;
-    stand.rotation.z=s.sidestand*1.97;
+    stand.rotation.z=s.sidestand*2.05;
     linkage.position.copy(brakeReach).applyQuaternion(rearBrake.cam.quaternion)
       .add(rearBrake.cam.position).add(rearBrake.cam.parent.position)
       .add(arm.position)

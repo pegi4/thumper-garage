@@ -74,7 +74,8 @@ assert.equal(o.data.rims.front.size, '17 × 3.00');
 assert.equal(o.data.rims.rear.size, '17 × 4.00');
 assert.equal(o.data.rims.front.holes, 36);
 assert.equal(o.data.rims.rear.holes, 36);
-assert.equal(o.tyres.length, 1, 'no invented tyre alternatives');
+const sourced = (list) => list.every((t) => t.source && (t.generic ? /tread preview/.test(t.model) : t.brand)); // real tyres name their source; the rest are labelled tread previews
+assert.ok(sourced(o.tyres.slice(1)), 'no invented tyre alternatives');
 assert.equal(o.tyres[0].id, 'oem');
 assert.equal(o.tyres[0].front, '110/70-17');
 assert.equal(o.tyres[0].rear, '150/60-17');
@@ -92,7 +93,7 @@ assert.match(o.exhaust.find((x) => x.id === E4).visual.label, /2018–19 Euro 4 
 assert.match(o.exhaust.find((x) => x.id === STRAIGHT).visual.label, /open header/i);
 assert.deepEqual(o.intake.map((x) => x.id), [INTAKE_STOCK, INTAKE_OPEN]);
 assert.equal(o.data.defaultExhaustId, STOCK);
-assert.deepEqual(o.accessories, [], 'no borrowed accessories');
+assert.ok(o.accessories.every((g) => g.choices.every((c) => c.stock || c.generic)), 'no borrowed accessories: only the generic custom-shop parts');
 
 const stock = stockConfig(BIKE);
 assert.equal(stock.bike, BIKE);

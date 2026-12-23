@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import * as P from '../../core/primitives.js';
-import { M } from '../../core/materials.js';
+import { M, powder } from '../../core/materials.js';
 import { axleSliders, splitFinish } from './reference.js';
 import { at, batch } from './layout.js';
 
@@ -34,23 +34,28 @@ function tread(size) {
   return new THREE.Mesh(strips.build(), new THREE.MeshStandardMaterial({ color:0x080809, roughness:1 }));
 }
 
-// Pocketed alloy web. The annular swept surface and bobbins are separate
-// meshes in the same selectable rotor. Keep the 6-bolt hub pattern intact.
+// Ten-arm alloy star behind the floating ring (img-003 and img-011; the arm profile is a photo estimate).
+const ARMS = 10, BAND = .040;
 function carrierWeb() {
-  const polar = (r,a) => [r*Math.cos(a),r*Math.sin(a)];
+  const polar = (r,a) => [r*Math.cos(a),r*Math.sin(a)], step = 2*Math.PI/ARMS, outline = [];
+  for (let i=0;i<ARMS;i++) {
+    const a = i*step;
+    for (const [r,w] of [[.078,-.5],[.086,-.27],[.103,-.17],[.112,-.22],[.121,-.18],[.121,.18],[.112,.22],[.103,.17],[.086,.27]]) outline.push(polar(r,a+w*step));
+  }
   const holes = [P.circlePoints(.024,32)];
   for (let i=0;i<6;i++) {
-    const a=i*Math.PI/3;
-    const [x,y] = polar(.0341,a+Math.PI/6);
+    const [x,y] = polar(.0341,(i+.5)*Math.PI/3);
     holes.push({x,y,r:.0042,n:10});
   }
-  for (let i=0;i<8;i++) {
-    const a=(i+.5)*Math.PI/4;
-    holes.push(P.filletPolygon([polar(.046,a-.15),polar(.109,a-.2),polar(.116,a+.05),
-      polar(.109,a+.37),polar(.046,a+.23)],.006,3));
+  for (let i=0;i<ARMS;i++) {
+    const [x,y] = polar(.066,(i+.5)*step);
+    holes.push({x,y,r:.0068,n:12});
   }
-  return P.plateGeometry(P.circlePoints(.126,96),.006,{holes,bevel:.00045,bevelSegments:1});
+  return P.plateGeometry(P.filletPolygon(outline,.003,2),.006,{holes,bevel:.00045,bevelSegments:1});
 }
+
+// Bright ground steel; the drilled band read as dark grey before.
+const DISC = new THREE.MeshStandardMaterial({ color:0xcfd1d3, metalness:.72, roughness:.34 });
 
 export function buildWheel(ctx, front) {
   const { b, C, part, L } = ctx;
@@ -63,6 +68,7 @@ export function buildWheel(ctx, front) {
     rimMaterial, hubLength:front ? .148 : .206, flangeDia:.106, flangeSpacing:.084,
     sprocket:front ? null : { teeth:L.sprocketR, side:'left', material:M.steel },
     disc:{ diameter:front ? .32 : .22, thickness:front ? .005 : .004, floating:true,
+      material:DISC, ...(front ? { band:BAND, bobbins:ARMS } : {}),
       carrierMaterial:front ? M.anodizedGold : M.castAlu, side:front ? 'left' : 'right' },
   });
   const kids = Object.fromEntries(wheel.children.map(o=>[o.name,o]));
@@ -73,11 +79,14 @@ export function buildWheel(ctx, front) {
     const carrier = kids.disc.getObjectByName('carrier');
     carrier.geometry.dispose();
     carrier.geometry = carrierWeb();
-    carrier.material = new THREE.MeshStandardMaterial({color:0xc59342,roughness:.36,metalness:.65});
+    carrier.material = new THREE.MeshStandardMaterial({color:0xbf9648,roughness:.38,metalness:.62});
+    kids.disc.getObjectByName('bobbins').material = M.blackSteel;
   }
   const x = front ? .73 : -.73;
   const split = (id,name,mesh,ex,desc,material,mass,group='wheels') =>
     part(key+'_'+id,label+' '+name,group,mesh,ex,desc,material,mass,node);
+  // Both hubs are black on the brochure bikes.
+  kids.hub.traverse(o => { if (o.isMesh) o.material = powder('#1b1c1f'); });
   kids.tire.add(tread(size));
   split('tire','tyre',kids.tire,[x*1.35,0,0],size+' road tyre on a 17-inch spoked wheel.','Rubber',front ? 4 : 5.6);
   split('rim','rim',kids.rim,[x,0,0], (C.reference ? '' : 'Sanremo ')+width.toFixed(2)+' × 17 rim.','Aluminium',1.45);
@@ -100,7 +109,7 @@ export function buildWheel(ctx, front) {
   const brake = new THREE.Group();
   brake.position.copy(node.position);
   let cal = P.caliper(front ? { pistons:4,type:'fixed',discThickness:.005,padLength:.083,
-    material:M.anodizedGold } : { pistons:1 });
+    material:new THREE.MeshStandardMaterial({color:0xb7aa8c,metalness:.4,roughness:.5}) } : { pistons:1 });
   if (front) cal = P.mirrorZ(cal,{mirrorPosition:false});
   const discZ = wheel.userData.discZ;
   P.placeOnCircle(cal,front ? .143 : .094,front ? 2.67 : 1.04,discZ);

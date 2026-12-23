@@ -1,12 +1,15 @@
 import * as THREE from 'three';
 import * as P from '../../core/primitives.js';
-import { M } from '../../core/materials.js';
-import { V, at, batch } from './layout.js';
+import { M, withFinish } from '../../core/materials.js';
+import { V, at, batch, lettering } from './layout.js';
 
 // 520 X-ring chain on the left of the hub.
 export const pitch = .015875;
 const chainSize = { pitch, roller:.01016, innerWidth:.00635 };
 const tau = 2*Math.PI;
+// Ground stainless: bright from every side in the press photos.
+const rotorSteel = new THREE.MeshStandardMaterial({color:0xc9cbcd,metalness:.42,roughness:.42});
+const tyreRubber = withFinish(new THREE.MeshStandardMaterial({color:0x222223,roughness:.88}),'tyre');
 const polar = (r,a) => [r*Math.cos(a),r*Math.sin(a)];
 
 // Sweep dark tapered cuts over the stock road profile. One indexed mesh per tyre.
@@ -18,7 +21,7 @@ function tread({width,height,radius}) {
       const t = j/12, phi = (short ? .49 : .075) + t*(short ? .93 : 1.24);
       const a = (i+.23*sign)*tau/38 - t*(.19-.069*t);
       const r = Math.min(radius,radius-height*.5*(1-Math.cos(phi)**.75)+.00045);
-      const half = .012*Math.sqrt(.04+4*t*(1-t));
+      const half = .015*Math.sqrt(.04+4*t*(1-t));
       const n = pos.length/3, z = sign*width*.5*Math.sin(phi);
       pos.push(...polar(r,a-half*sign),z,...polar(r,a+half*sign),z);
       if (j) indices.push(n-2,n-1,n,n,n-1,n+1);
@@ -28,7 +31,27 @@ function tread({width,height,radius}) {
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geo.setIndex(indices);
   geo.computeVertexNormals();
-  return new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x070709,roughness:1}));
+  return new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x030304,roughness:1}));
+}
+
+// Maker's name at two places on each sidewall, letter tops toward the hub, readable from either side.
+function sidewallName(tyre,{height,rimDia}) {
+  const mid = (rimDia+height)/2, p = tyre.geometry.attributes.position, wall = [];
+  // Read the wall from the carcass itself, then lay the letters a hair outside it.
+  for (let i=0;i<p.count;i++) if (Math.abs(p.getY(i))<1e-6 && p.getX(i)>rimDia/2+.010 && p.getX(i)<mid+.001 && p.getZ(i)>0)
+    wall.push([p.getX(i),p.getZ(i)]);
+  wall.sort((a,b) => a[0]-b[0]);
+  const wide = r => {
+    let i = 1;
+    while (i<wall.length-1 && wall[i][0]<r) i++;
+    const [a,b] = [wall[i-1],wall[i]];
+    return a[1]+(b[1]-a[1])*(r-a[0])/((b[0]-a[0]) || 1);
+  };
+  const ink = new THREE.MeshStandardMaterial({color:0x98989a,roughness:.9});
+  return [-1,1].flatMap(sign => [-1.02,-1.02+Math.PI].map(centre => lettering('METZELER',.0120,1.15,(x,y) => {
+    const r = mid-.0088-y, a = sign>0 ? centre+x/mid : Math.PI-centre-x/mid;
+    return [...polar(r,a),sign*(wide(r)+.0006)];
+  },V(0,0,sign),ink,4)));
 }
 
 function toneRing() {
@@ -43,6 +66,28 @@ function toneRing() {
     }
   }
   return P.plate(P.circlePoints(.057,96),.0015,{holes,bevel:0,material:M.darkSteel});
+}
+
+// The floating carrier is an open steel spider in the photos, not a black plate.
+// Window sizes are estimates.
+function openCarrier(disc) {
+  const carrier = disc.getObjectByName('carrier'), ri = disc.userData.innerRadius;
+  const outline = Array.from({length:96},(_,i) => {
+    const a = i*tau/96;
+    return polar(ri-.004+.009*Math.max(0,Math.cos(a*4))**8,a);
+  });
+  const holes = [{x:0,y:0,r:.025}];
+  for (let i=0;i<6;i++) {
+    const [x,y] = polar(.034,(i+.5)*tau/6);
+    holes.push({x,y,r:.0042,n:10});
+  }
+  for (let i=0;i<8;i++) {
+    const a = (i+.5)*tau/8, arc = (r,from,to) => Array.from({length:6},(_,k) => polar(r,a+from+(to-from)*k/5));
+    holes.push([...arc(.101,-.24,.24),...arc(.064,.10,-.36)]);
+  }
+  carrier.geometry.dispose();
+  carrier.geometry = P.plate(outline,disc.userData.thickness*1.3,{holes,bevel:.0006}).geometry;
+  carrier.material = rotorSteel;
 }
 
 function drive({b,L,part},gear) {
@@ -140,25 +185,28 @@ export function buildWheel(ctx,front) {
   const {b,C,L,part} = ctx, node = front ? b.rig.frontWheel : b.rig.rearWheel;
   const key = front ? 'front' : 'rear', label = front ? 'Front' : 'Rear', x = front ? .7 : -.7;
   const size = front ? '110/70-17' : '150/60-17', width = front ? 3 : 4;
-  const rimMaterial = new THREE.MeshStandardMaterial({color:C.rims,roughness:.31,metalness:.65});
+  // Satin anodising. The photo sample includes studio highlights, so darken it.
+  const rimMaterial = new THREE.MeshStandardMaterial({color:new THREE.Color(C.rims).multiplyScalar(.9),roughness:.4,metalness:.55});
   const wheel = P.spokeWheel({
     spokes:36,rimLocks:0,rimInch:17,rimWidth:width,tireSize:size,knobby:false,
     rimMaterial,hubMaterial:M.blackSteel,hubLength:front ? .136 : .210,flangeDia:.106,flangeSpacing:front ? .068 : .089,
-    spokeRadius:.002185,lacing:'cross2',
+    spokeRadius:.002185,spokeMaterial:M.blackSteel,nippleMaterial:M.steel,lacing:'cross2',
     // Keep the outside row of drills inside the troughs of the wave profile.
     disc:{diameter:front ? .320 : .230,pattern:front ? 'wave' : 'holes',floating:front,
       band:front ? .044 : undefined,thickness:front ? .0045 : .004,side:front ? 'left' : 'right'},
-    sprocket:front ? null : {...chainSize,teeth:L.sprocketR,bore:.066,boltCircle:.041,material:M.steel},
+    sprocket:front ? null : {...chainSize,teeth:L.sprocketR,bore:.066,boltCircle:.041,material:M.blackSteel},
   });
   const {tire,rim,spokes,nipples,hub,valve,disc,sprocket} = Object.fromEntries(wheel.children.map(o=>[o.name,o]));
   const add = (id,name,obj,explode,desc,material,mass,group='wheels') =>
     part(key+'_'+id,label+' '+name,group,obj,explode,desc,material,mass,node);
   const profile = P.parseTireSize(size);
-  tire.add(tread(profile));
+  tire.material = tyreRubber;
+  tire.add(tread(profile),batch(...sidewallName(tire,profile)));
   add('tire','tyre',tire,[x*1.35,0,0],size+' street tread.','Rubber',front ? 3.6 : 4.9);
   const tube = new THREE.Mesh(new THREE.TorusGeometry(profile.radius-profile.height*.5,profile.height*.42,12,64),M.rubber);
   add('inner_tube','inner tube',tube,[x*1.16,.09,0],'Inflatable tube inside the casing.','Butyl rubber',.36);
   add('rim','rim',rim,[x,0,0],width.toFixed(2)+' × 17 bronze-grey rim.','Aluminium',1.4);
+  valve.traverse(o => { if (o.isMesh) o.material = M.blackPlastic; });
   add('valve','valve',valve,[x,.14,0],'Valve stem through rim.','Brass',.015);
   add('spokes','spokes',batch(spokes,nipples),[x*.73,0,0],'36 cross-laced spokes with threaded nipples.','Steel',.64);
   // Bridge the stepped bearing boss to the back face of the rotor.
@@ -170,7 +218,9 @@ export function buildWheel(ctx,front) {
   const sign = front ? -1 : 1;
   add('abs_ring','speed sensor ring',at(toneRing(),0,0,disc.position.z+sign*.0033),[x*.62,.06,sign*.39],
     'Slotted ring passes the wheel speed pickup.','Steel',.062,'brakes');
+  disc.getObjectByName('rotor').material = rotorSteel;
   if (front) {
+    openCarrier(disc);
     disc.rotation.y = Math.PI;
   } else ctx.chain = drive(ctx,sprocket);
   add('disc','brake disc',disc,[x*.67,0,front ? -.3 : .3],
