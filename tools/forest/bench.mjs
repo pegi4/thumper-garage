@@ -1,0 +1,10 @@
+// node tools/forest/bench.mjs [query ...] : GPU timer per frame at 1920x1080 over 400 ridden frames; several places
+import { execFile } from 'node:child_process';
+import { browser } from './page.mjs';
+// the card slows its clock when it is idle: note the clock with every measurement, or a light setting looks dearer than it is
+const clock = () => new Promise(r => execFile('nvidia-smi', ['--query-gpu=clocks.gr', '--format=csv,noheader,nounits'], (e, o) => r(e ? 0 : +o)));
+const b = await browser(), Q = process.argv.slice(2);
+try { for (const q of Q.length ? Q : ['q=best', 'q=light', 'q=phone', 'q=best&m=2', 'q=light&m=2', 'q=phone&m=2']) { const p = await b.open(q), M = [], tick = setInterval(async () => M.push(await clock()), 400); const res = await p.evaluate(async () => {
+  const f = window.__fa, gl = f.renderer.getContext(), x = gl.getExtension('EXT_disjoint_timer_query_webgl2'), G = [], C = []; const S = a => { a.sort((x, y) => x - y); return [a.reduce((x, y) => x + y, 0) / a.length, a[a.length * .95 | 0]].map(v => +v.toFixed(2)); }, by = {};
+  for (const s of [40, 330, 740, 1490, 2210]) { f.jump(s); const Q = []; for (let i = 0; i < 100; i++) { const t = gl.createQuery(); gl.beginQuery(x.TIME_ELAPSED_EXT, t); const a = performance.now(); f.step(1 / 60); f.draw(); C.push(performance.now() - a); gl.endQuery(x.TIME_ELAPSED_EXT); Q.push(t); if (i % 4 === 3) gl.finish(), gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); if (i % 10 === 9) await new Promise(r => setTimeout(r)); } await new Promise(r => setTimeout(r, 250)); const T = Q.slice(15).filter(t => gl.getQueryParameter(t, gl.QUERY_RESULT_AVAILABLE)).map(t => gl.getQueryParameter(t, gl.QUERY_RESULT) / 1e6); by[s] = S(T.slice())[0]; G.push(...T); }
+  return { gpu_mean_p95: S(G), at: by, cpu: S(C), ...f.info() }; }); clearInterval(tick); M.sort((x, y) => x - y); console.log(q.padEnd(34), JSON.stringify({ ...res, MHz: M[M.length >> 1] })); await p.close(); } } catch (e) { console.log(String(e.stack || e)); } finally { await b.done(); } process.exit(0);

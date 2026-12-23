@@ -26,6 +26,7 @@ Build a browser motorcycle workshop and riding game around recognizable engine s
 - Custom shop, menus and riding are available in English and Slovenian.
 - The ride starts with small pictures and swaps in the full ones as they arrive.
 - Laptops run cooler. The game draws about 60 pictures a second on any screen, 30 where that is enough and none while the garage is still, within a pixel budget. The **Picture** setting offers Cool, Balanced and Best looking. The garage's drawing buffers are freed while riding. On the test PC with a simulated 120 Hz Retina screen, the graphics card used 50 W instead of 180 W on the XR650R ride. `tools/perf/heat-bench.mjs` and `tools/memory-soak.mjs` repeat the measurements.
+- **Forest road** (*Ride* menu): a narrow wet road through a wood, seen from inside the helmet, in rain or low sun, with the game's own physics and engine sound. The Honda XR650R and the Tomos APN 6 have a cockpit for it. Free ride and one timed run.
 
 ## Current priorities
 
@@ -38,6 +39,7 @@ The version above is finished. This list is where to pick up again, in order.
 5. **Looks.** The lowest scores in the last photo review were the SM 610, DR650SE, SX 125 and FZ6. The large FZ6 engine covers need more modelled detail.
 6. **Smaller known faults:**
    - The Picture setting has not been tried on a real MacBook or in Safari.
+   - Forest road: only scripted key presses have ridden it, so nobody has judged the feel, the difficulty of the timed run or the mix of rain and engine. Eleven bikes have no cockpit yet. Memory grows about 2 MB per visit. Leaves and trunks look coarse from very close up. On an upright phone the XR650R's hand guards reach outside the picture.
    - The sound engine keeps computing with the motor off, about 10% of one processor core.
    - The take-apart view lowers the front tyre of the APN 6 about 6 cm into the garage floor.
    - Short grass on slopes shows as separate rows when seen from eye height.

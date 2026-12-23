@@ -69,6 +69,7 @@ export class RideUI {
         onResume: () => this.resume(),
         onRestart: () => ride.startMode(this.game.mode),
         onGarage: () => { this.menu.hide(); try { window.__app?.setMode?.('garage'); } catch (e) { /* */ } },
+        onForest: () => { this.menu.hide(); try { window.__app?.rideForest?.(); } catch (e) { /* */ } },
         onSettings: (s, key) => this._settingChanged(s, key),
         device: () => this.input?.device || 'kb',
         bikeId: () => ride.model?.id || null,

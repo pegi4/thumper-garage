@@ -375,7 +375,7 @@ export class BikePhysics {
   _surfaceProps(name) {
     let S = this._surfCache.get(name);
     if (S) return S;
-    const B = SURFACES[name] || SURFACES.dirt;
+    const B = this.ground?.surfaces?.[name] || SURFACES[name] || SURFACES.dirt; // a place can bring its own (the forest's wet road)
     S = B;
     if (this.P.compress) S = { ...B, mu: 0.6 + 0.4 * B.mu, crr: EASY_CRR[name] ?? B.crr };
     this._surfCache.set(name, S);

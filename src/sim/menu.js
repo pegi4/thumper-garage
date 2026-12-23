@@ -283,6 +283,7 @@ export class RideMenu {
       if (!pause && id === last) sel = this._items.length - 1;
       void it;
     }
+    if (this.o.onForest) this._item(list, { icon: '🌲', name: say('Forest road'), desc: pause ? null : say('Through a wet wood, seen from the helmet'), onClick: () => this.o.onForest(), cls: 'small forest' });
     if (pause) {
       this._bikeRow(list);
       if (this.o.exhaust) this._exhaustRow(list);

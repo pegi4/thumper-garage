@@ -1,0 +1,8 @@
+// node tools/forest/shoot.mjs out-dir [set ...] : stills. Sets: rain slow sun apn apnsun, or a job "name,query,s[,kmh]"
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; import { browser, go } from './page.mjs';
+const [out, ...want] = process.argv.slice(2), X = process.env.Q ? '&' + process.env.Q : '', R = [40, 402, 740, 1100, 1490, 2210], SETS = {
+  rain: R.map((s, i) => [`rain-${i + 1}`, '', s]), slow: [['slow-1', '', 300, 40], ['slow-2', '', 1240, 40]], sun: [330, 905, 1640].map((s, i) => [`sun-${i + 1}`, 'm=2', s]),
+  sunmore: [40, 402, 740, 1100, 1490, 2210].map((s, i) => [`sunr-${i + 1}`, 'm=2', s]), apn: [['apn-1', 'ride=tomos_apn6', 60, 45], ['apn-2', 'ride=tomos_apn6', 1100, 45]], apnsun: [['apn-sun', 'm=2&ride=tomos_apn6', 905, 40]] };
+const jobs = (want.length ? want : ['rain', 'slow', 'sun']).flatMap(w => SETS[w] || [w.split(',')]).sort((a, b) => a[1] < b[1] ? -1 : 1); fs.mkdirSync(out, { recursive: true }); const b = await browser(), files = [];
+try { let p, q; for (const [n, query, s, v] of jobs) { if (query !== q) { await p?.close(); p = await b.open(query + X); q = query; } const at = await go(p, +s, +v || 0); await p.screenshot({ path: `${out}/${n}.jpg`, type: 'jpeg', quality: 92 }); files.push(`${out}/${n}.jpg`); console.log(n, at.join(' m, ') + ' km/h', await p.evaluate(() => JSON.stringify(window.__fa.info()))); } } catch (e) { console.log(String(e.stack || e)); } finally { await b.done(); }
+if (files.length > 1) execFileSync('montage', [...files.sort(), '-tile', files.length > 2 ? '2x' : '1x', '-geometry', '960x540+4+4', `${out}/sheet.jpg`]); process.exit(0);

@@ -1,0 +1,7 @@
+// lists the bike's parts near the bars with their boxes (root space)
+import puppeteer from 'puppeteer-core'; import { serve } from './serve.mjs'; import { acquireChromeSlot, GPU_ARGS } from '../chrome-lock.mjs';
+const free = await acquireChromeSlot(), { server, url } = await serve(0); const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: 'new', args: [...GPU_ARGS, '--window-size=1920,1080'], protocolTimeout: 120000 });
+try { const p = await b.newPage(); await p.goto(`${url}?still&s=40`); await p.waitForFunction('window.__ready', { timeout: 60000 });
+ console.log(await p.evaluate(process.argv[2] || `(()=>{const f=window.__fa,b=f.bike,r=b.model.root;f.bike.place({...f.ride.out,x:0,y:0,z:0,yaw:0,pitch:0,lean:0,steer:0,frontTravel:.08,rearTravel:.08},0);const V=r.position.constructor;const out=[];
+ for(const [id,p] of b.model.partById){const lo=[9,9,9],hi=[-9,-9,-9];let n=0;const v=new V();p.object.traverse(o=>{if(!o.isMesh)return;const a=o.geometry.attributes.position;n+=(o.geometry.index?o.geometry.index.count:a.count)/3;for(let i=0;i<a.count;i+=3){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);['x','y','z'].forEach((k,j)=>{lo[j]=Math.min(lo[j],v[k]);hi[j]=Math.max(hi[j],v[k]);});}});if(hi[0]>.4&&hi[1]>.6)out.push(id+' '+lo.map(x=>x.toFixed(2))+' | '+hi.map(x=>x.toFixed(2))+' t'+n);}
+ return out.join('\\n')+'\\neye '+[b.eye.x,b.eye.y,b.eye.z];})()`)); } catch (e) { console.log(String(e)); } finally { await b.close(); await server.close(); free(); } process.exit(0);

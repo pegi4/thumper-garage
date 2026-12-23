@@ -81,6 +81,7 @@ import { creasePlate } from './plate-normals.js';
 import { DecalProjector } from './decal-projection.js';
 import { roundedBoxGeometry } from './rounded-box.js';
 import { M, paint, plastic, powder } from './materials.js';
+import { materialCache } from './shared-materials.js';
 
 // ═════════════════════════════════════════════════════════════════════════════
 // §0  INTERNAL HELPERS
@@ -152,11 +153,7 @@ function at(obj, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
 }
 
 // Small private material cache for library-specific looks.
-const _matCache = new Map();
-function libMat(key, make) {
-  if (!_matCache.has(key)) _matCache.set(key, make());
-  return _matCache.get(key);
-}
+const libMat = materialCache();
 const hasDOM = () => typeof document !== 'undefined' && !!document.createElement;
 
 // ═════════════════════════════════════════════════════════════════════════════

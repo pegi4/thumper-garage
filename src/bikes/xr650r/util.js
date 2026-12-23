@@ -1,16 +1,14 @@
 // Small local helpers for the XR650R build (kept private to this bike).
 import * as THREE from 'three';
 import { plateGeometry, GeoBuilder } from '../../core/primitives.js';
+import { materialCache } from '../../core/shared-materials.js';
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const D2R = Math.PI / 180;
 
-const matCache = new Map();
+const memo = materialCache();
 /** cached MeshStandardMaterial by key */
-export function stdMat(key, o) {
-  if (!matCache.has(key)) matCache.set(key, new THREE.MeshStandardMaterial(o));
-  return matCache.get(key);
-}
+export const stdMat = (key, o) => memo(key, () => new THREE.MeshStandardMaterial(o));
 
 /** Make a mesh, cast/receive shadows. */
 export function mk(geo, mat, name) {

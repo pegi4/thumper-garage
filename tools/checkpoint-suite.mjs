@@ -8,7 +8,7 @@ export const quickTests = [
   'tomos-exhaust-test',
   'measurement-sources-test',
   'terrain-test', 'mobile-world-test', 'game-test', 'ride-feel-test', 'ride-glue-test', 'bike-keys-test', 'hud-update-test', 'engine-lab-gearing-test',
-  'i18n-test', 'strip-down-test', 'frame-pace-test',
+  'i18n-test', 'strip-down-test', 'frame-pace-test', 'forest-ride-test',
   'garage-bikes-test',
   'apn-classic-test', 'tomos-apn6-geometry-test', 'apn-powertrain-test',
   'tomos-a35-geometry-test', 'a35-powertrain-test', 'ride-camera-test', 'rider-mesh-test', 'rider-fit-test', 'rider-pose-test', 'ride-effects-test',

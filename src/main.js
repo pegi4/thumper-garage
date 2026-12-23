@@ -20,7 +20,7 @@ import { SpecSheet } from './ui/spec-sheet.js';
 import { EngineController } from './ui/engine.js';
 import { GarageTouch } from './ui/garage-touch.js';
 import { StripDown, LAYERS } from './ui/strip-down.js';
-import { t, tn, lang, setLang, preferredLang, onLang } from './ui/i18n.js';
+import { t, tc, tn, lang, setLang, preferredLang, onLang } from './ui/i18n.js';
 import { eyeParam, applyEye, shareLink } from './ui/share.js';
 import { Labels } from './ui/labels.js';
 import { Toasts, Loading, BikePicker, HelpOverlay, shortYears, keyFacts } from './ui/overlays.js';
@@ -28,7 +28,7 @@ import { SoundHub, reasonText } from './ui/sound-hub.js';
 import { initConfigurator, loadConfiguratorPanel, decodeConfig, isStock, loadLast, configuredExhaustOutlet } from './config/index.js';
 
 // Optional modules written by other agents — resolved lazily so a missing file never breaks the app.
-const OPTIONAL = import.meta.glob(['./sim/ride.js', './sim/engine-sim.js', './audio/engine-sound.js', './audio/physical/index.js', './audio/exhausts.js', './data/specs.js']);
+const OPTIONAL = import.meta.glob(['./sim/ride.js', './forest/game.js', './sim/engine-sim.js', './audio/engine-sound.js', './audio/physical/index.js', './audio/exhausts.js', './data/specs.js']);
 async function loadOptional(path) {
   const f = OPTIONAL[path];
   if (!f) return null;
@@ -46,6 +46,8 @@ const num = (k) => (Q.has(k) && Q.get(k) !== '' && !Number.isNaN(+Q.get(k)) ? +Q
 const P = {
   bike: Q.get('bike') || null,
   mode: ['garage', 'explode', 'ride'].includes(Q.get('mode')) ? Q.get('mode') : null,
+  forest: Q.get('ride') === 'forest', // ?ride=forest&bike=xr650r&mood=sun: one Ride button over the garage
+  mood: ['rain', 'sun'].includes(Q.get('mood')) ? Q.get('mood') : null,
   view: Q.get('view') || null,
   explode: num('explode'),
   groups: Q.get('groups') ? Q.get('groups').split(',').map((s) => s.trim()).filter(Boolean) : null,
@@ -642,6 +644,7 @@ function markMode(mode) {
 let ride = null;
 let rideActive = false;
 let rideStatus = 'idle';
+let rideKind = 'trail';    // where Ride goes: the valley trail (src/sim) or the forest road (src/forest)
 
 async function setMode(mode, { instant = false } = {}) {
   if (!model) { state.mode = mode; return; }
@@ -649,6 +652,8 @@ async function setMode(mode, { instant = false } = {}) {
   if (mode === prev && !instant) return;
   closeDrawing();
   if (prev === 'ride' && mode !== 'ride') exitRide();
+  if (mode !== 'ride') rideKind = 'trail';
+  forestInvite?.remove(); forestInvite = null;
   state.mode = mode;
   app.dataset.mode = mode;
   garageTouch?.cancelHold();
@@ -672,13 +677,40 @@ async function setMode(mode, { instant = false } = {}) {
     // frame the fully-exploded bike so the camera pulls back as it opens
     if (!P.view || !instant) fitLayers(instant);
   } else if (mode === 'ride') {
-    if (!SHOT) loading.show(t('Building the trail…'), t('Terrain, trees and light'));
+    if (!SHOT) loading.show(...(rideKind === 'forest' ? [t('Opening the forest road…'), '0 %'] : [t('Building the trail…'), t('Terrain, trees and light')]));
     const tok = ++rideToken;
     try { await enterRide(tok); }
     finally { if (tok === rideToken && state.mode === 'ride') loading.hide(); }
   }
   setTimeout(updateInsets, 0);
   syncUrl();
+}
+
+/** The forest road: from the Ride menu, or from a link. A change of bike keeps the road. */
+async function rideForest() {
+  if (!model || (state.mode === 'ride' && rideKind === 'forest')) return;
+  if (state.mode === 'ride') await setMode('garage');
+  releasePreparation(); // the trail's ground, if it was being prepared, is not needed now
+  rideKind = 'forest';
+  await setMode('ride');
+}
+/** A ?ride=forest link opens the garage with one thing to press: that press also lets the browser play sound. */
+let forestInvite = null;
+function closeInvite() { forestInvite?.remove(); forestInvite = null; }
+function inviteForest() {
+  const go = h('button.btn.primary', { type: 'button', onclick: () => rideForest() }, tc('Ride', 'hint'));
+  const card = forestInvite = h('div.forest-invite', { role: 'dialog', 'aria-label': t('Forest road') }, h('h2', t('Forest road')), h('p', specs?.name || model.name), go,
+    h('button.icon-btn', { type: 'button', 'aria-label': t('Close'), html: icon('close'), onclick: closeInvite }));
+  app.append(card);
+  go.focus({ preventScroll: true });
+  // not every bike has the cockpit this view needs: say so here, and offer the ones that do
+  void loadOptional('./forest/game.js').then((mod) => {
+    if (forestInvite !== card || !mod?.FOREST_BIKES || mod.FOREST_BIKES.includes(state.bikeId)) return;
+    card.querySelector('p').textContent = t('This bike has no cockpit for the forest road yet');
+    const other = mod.FOREST_BIKES.map((id, i) => h(i ? 'button.btn' : 'button.btn.primary', { type: 'button', onclick: async () => { closeInvite(); await switchBike(id); if (state.bikeId === id) await rideForest(); } }, t('Ride the {bike}', { bike: specsFor(id)?.name || bikeById(id).name })));
+    go.replaceWith(...other);
+    other[0].focus({ preventScroll: true });
+  });
 }
 
 function rideMessage(title, text, detail) {
@@ -688,6 +720,25 @@ function rideMessage(title, text, detail) {
   el.append(h('div.ride-card', h('h3', title), h('p', text), detail ? h('pre', detail) : null,
     h('button.btn.primary', { onclick: () => setMode('garage') }, t('Back to the garage'))));
   el.classList.add('on');
+}
+
+/** What the forest needs from the garage besides the bike itself. */
+function forestOptions() {
+  const mood = P.mood; P.mood = null; // the link chooses the weather once; after that the player does
+  return {
+    bikeId: state.bikeId, colorIndex: state.colorIndex, mood,
+    loadBike: (id) => bikeById(id).load(), bikeName: (id) => specsFor(id)?.name || bikeById(id)?.name || id,
+    loading: (share) => { if (share == null) loading.hide(); else loading.show(t('Opening the forest road…'), `${Math.round(share * 100)} %`); },
+    onGarage: () => setMode('garage'),
+    onTrail: async () => { await setMode('garage'); await setMode('ride'); },
+    onBike: (id) => switchBike(id),
+    onMood: () => syncUrl(),
+    onError: async (e) => {
+      console.error('[app] forest ride failed', e);
+      await setMode('garage');
+      toasts.show(t('You can keep using the garage.'), { kind: 'error', title: t('The ride stopped'), detail: String(e?.message || e), timeout: 8000 });
+    },
+  };
 }
 
 let rideToken = 0;       // bumped on every enter/exit: a ride start that was overtaken (G, bike switch, R again) bails out
@@ -709,18 +760,19 @@ async function enterRide(tok) {
   // Give the browser a paint before synchronous world generation, even on a cached re-entry.
   if (!SHOT && !document.hidden) await nextPaint();
   if (stale()) return;
-  const mod = await loadOptional('./sim/ride.js');
+  const forest = rideKind === 'forest', file = forest ? './forest/game.js' : './sim/ride.js';
+  const mod = await loadOptional(file);
   if (stale()) return;
   if (!mod?.RideMode) {
     rideStatus = 'missing';
-    rideMessage(t('Ride mode is not in this build'), t('The rest of the garage works.'), optionalErrors['./sim/ride.js']);
+    rideMessage(t('Ride mode is not in this build'), t('The rest of the garage works.'), optionalErrors[file]);
     return;
   }
   let r = null;
   try {
     const sim = engine.sim;
     engine.paused = true;
-    r = ride = new mod.RideMode({ viewer, sound: ensureSound(), hudRoot: $('#ride-hud') });
+    r = ride = new mod.RideMode({ viewer, sound: ensureSound(), hudRoot: $('#ride-hud'), ...(forest ? forestOptions() : null) });
     const autopilot = () => { if (P.t != null && appReady === false) { r.autopilot = true; r.setAutopilot?.(true); } };
     autopilot();
     viewer.setCameraLocked(true);
@@ -901,6 +953,7 @@ async function installBike(token, id, { colorIndex, keepCamera = false } = {}, s
   renderBikeHeader();
   renderColors();
   renderLayers();
+  if (forestInvite) { closeInvite(); inviteForest(); } // the link's card names the bike
   strip._bucket = '';
   if (strip.active) strip.apply();
   // keep part isolation only if the ids exist on this bike
@@ -1062,7 +1115,7 @@ function currentQuery() {
   for (const key of ['game', 'cam', 'assist', 'menu', 'tod', 'internals']) {
     if (Q.has(key)) q.set(key, Q.get(key));
   }
-  if (state.mode !== 'garage') q.set('mode', state.mode);
+  if (state.mode === 'ride' && rideKind === 'forest') { q.set('ride', 'forest'); if (ride?.set?.mood) q.set('mood', ride.set.mood); } else if (state.mode !== 'garage') q.set('mode', state.mode);
   if (state.view && state.view !== 'iso') q.set('view', state.view);
   if (state.mode === 'explode') q.set('explode', String(+state.explodeAmount.toFixed(2)));
   if (state.mode === 'explode' && strip.stop) q.set('layer', String(strip.stop));
@@ -1232,6 +1285,7 @@ window.addEventListener('keydown', (e) => {
   if (k === '?' || (k === '/' && e.shiftKey)) { help.toggle(); e.preventDefault(); return; }
   if (k === 'Escape') { // one press, one layer: the topmost open thing closes (the shop panel has no Escape of its own)
     if (help.isOpen) return help.close();
+    if (forestInvite) return closeInvite();
     if (picker.isOpen) return picker.close();
     if (app.classList.contains('menu-open') || app.classList.contains('views-open')) { setMenu(false); setViews(false); return; }
     if (state.mode === 'ride') { setMode('garage'); return; }
@@ -1314,7 +1368,7 @@ setInterval(() => { for (const r of document.querySelectorAll('input[type=range]
 // The road layout and textures are independent of the selected bike. Prepare
 // them once while the rider inspects the garage. No GPU work or audio starts.
 function warmTrail() {
-  if (SHOT || document.hidden || state.mode === 'ride' || Q.get('preload') === '0') return;
+  if (SHOT || P.forest || document.hidden || state.mode === 'ride' || Q.get('preload') === '0') return;
   const connection = navigator.connection;
   if (connection?.saveData || /2g/.test(connection?.effectiveType || '') ||
       navigator.deviceMemory <= 2 || navigator.hardwareConcurrency < 4) return;
@@ -1340,7 +1394,7 @@ async function boot() {
     loadOptional('./audio/physical/index.js'), loadOptional('./audio/exhausts.js'),
   ]);
   const urlCfg = Q.has('cfg') ? decodeConfig(Q.get('cfg')) : null;
-  const id = bikeById(P.bike) ? P.bike : urlCfg && bikeById(urlCfg.bike) ? urlCfg.bike : P.bike ? BIKES[0].id : FLAGSHIP;
+  const id = bikeById(P.bike) ? P.bike : urlCfg && bikeById(urlCfg.bike) ? urlCfg.bike : P.bike ? BIKES[0].id : P.forest ? 'xr650r' : FLAGSHIP;
   const connection = navigator.connection;
   const startupImports = !SHOT && !connection?.saveData && !/2g/.test(connection?.effectiveType || '') ? {} : null;
   if (startupImports) startupImports.bikeModule = observeImport(bikeById(id).load());
@@ -1414,6 +1468,7 @@ async function boot() {
       for (let i = 0; i < steps; i++) { try { ride.update(1 / 60); } catch (e) { console.error(e); break; } }
     }
   }
+  if (P.forest && mode === 'garage' && !SHOT) inviteForest();
   setTurntable(false);
   if (P.tab === 'specs' || P.tab === 'part') { showTab(P.tab); }
 
@@ -1459,7 +1514,7 @@ onLang(() => {
 window.__app = {
   viewer, explode, strip, setLayer, query: currentQuery, styler, engine, state, get model() { return model; }, get specs() { return specs; }, get config() { return cfg; },
   get sound() { return sound; }, get soundUnlocked() { return soundUnlocked; }, get ride() { return ride; }, get rideActive() { return rideActive; },
-  select, setMode, setView, switchBike, setXray, isolateGroup, isolateParts, clearIsolation, flyToPart, updateReport,
+  select, setMode, rideForest, get rideKind() { return rideKind; }, setView, switchBike, setXray, isolateGroup, isolateParts, clearIsolation, flyToPart, updateReport,
 };
 
 boot().catch((e) => {

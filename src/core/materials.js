@@ -17,12 +17,9 @@
 //   thinGlass(material)        turn a transmission material into "thin glass" (see below)
 import * as THREE from 'three';
 import { detailTexture } from './textures.js';
+import { materialCache } from './shared-materials.js';
 
-const cache = new Map();
-function memo(key, make) {
-  if (!cache.has(key)) cache.set(key, make());
-  return cache.get(key);
-}
+const memo = materialCache();
 
 // ───────────────────────────── finishes ─────────────────────────────
 // scale: detail tiles per metre (one tile = 512 px of the atlas)

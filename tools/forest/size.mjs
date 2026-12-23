@@ -1,0 +1,5 @@
+// node tools/forest/size.mjs : what a visitor of forest.html downloads, from a minified build into build/forest-site (never published)
+import { build } from 'vite'; import path from 'node:path'; import fs from 'node:fs'; import { gzipSync } from 'node:zlib';
+const root = path.resolve(import.meta.dirname, '../..'), out = path.join(root, 'build/forest-site');
+await build({ configFile: false, root, base: './', publicDir: false, logLevel: 'error', build: { outDir: out, emptyOutDir: true, target: 'esnext', assetsInlineLimit: 0, rollupOptions: { input: path.join(root, 'forest.html') } } });
+let n = 0; const walk = d => { for (const f of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, f.name); if (f.isDirectory()) walk(p); else { const b = fs.readFileSync(p), text = /\.(js|css|html|json)$/.test(p), k = text ? gzipSync(b).length : b.length; n += k; console.log(f.name.padEnd(34), (k / 1e6).toFixed(2), text ? 'MB gzipped' : 'MB'); } } }; walk(out); console.log('total', (n / 1e6).toFixed(1), 'MB');

@@ -18,6 +18,7 @@ export default {
   'Look at this {bike}. You can start it and take it apart.': 'Poglej, {bike}. Lahko ga zaženeš in razstaviš.',
   'Link copied. It opens this bike, colour, exhaust and view.': 'Povezava je kopirana. Odpre ta motor, barvo, izpuh in pogled.',
   'Copy this link': 'Kopiraj povezavo',
+  'Forest road': 'Gozdna cesta', 'This bike has no cockpit for the forest road yet': 'Ta motor še nima kokpita za gozdno cesto', 'Ride the {bike}': 'Pelji {bike}', 'Opening the forest road…': 'Odpiram gozdno cesto …', 'Through a wet wood, seen from the helmet': 'Skozi moker gozd, pogled iz čelade',
 
   // engine dial
   present: 'danes', Start: 'Zaženi', 'Kick start': 'Brcni', 'Start the engine': 'Zaženi motor', 'Kick-start the engine': 'Zaženi motor z nogo',

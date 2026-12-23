@@ -76,6 +76,7 @@ const SURF = {
   water:   { hum: 0.2, rumble: 0.6, hiss: 0.9, crackle: 0, slosh: 1.3, hissHz: 1800, loose: 0.5, squeal: 0 },
   sand:    { hum: 0.4, rumble: 0.7, hiss: 1.0, crackle: 0.1, slosh: 0, hissHz: 4200, loose: 1.2, squeal: 0 },
   asphalt: { hum: 1.3, rumble: 0.5, hiss: 0.2, crackle: 0, slosh: 0, hissHz: 1500, loose: 0.1, squeal: 1.0 },
+  wet:     { hum: 0.9, rumble: 0.5, hiss: 0.6, crackle: 0, slosh: 0, hissHz: 2600, loose: 0.15, squeal: 0 }, // tarmac in the rain (src/forest)
 };
 const LISTENER_AMB = { rear: 0.8, side: 0.7, rider: 1.0, front: 0.7, onboard: 1.2, exhaust: 0.5 };
 /**

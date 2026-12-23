@@ -58,7 +58,7 @@ export function eligible(name) {
   if (name === '.gitignore') return true;
   if (omit(name)) return false;
   if (Object.hasOwn(assets, name)) return true;
-  if (/^(?:ARCHITECTURE\.md|LICENSE|README\.md|ROADMAP\.md|index\.html|package(?:-lock)?\.json|vite\.config\.js)$/.test(name)) return true;
+  if (/^(?:ARCHITECTURE\.md|LICENSE|README\.md|ROADMAP\.md|index\.html|forest\.html|package(?:-lock)?\.json|vite\.config\.js)$/.test(name)) return true;
   if (/^public\/(?:models\/[\w.-]+\.(?:glb|json)|sound-refs\/(?:refs\.json|[\w-]+\.ogg))$/.test(name)) return true;
   if (name === 'public/og.jpg') return true;
   if (name.startsWith('public/bikes/')) return Object.hasOwn(previews, previewId(name));
@@ -144,7 +144,7 @@ export function auditAssets(dir, site = false) {
 export function auditSite(dir) {
   let total = 0;
   visit(dir, (file, name) => {
-    if (omit(name) || (name !== 'og.jpg' && name !== 'licenses.md' && !/\.(?:html|css|js|json|glb|ogg|webp)$/.test(name))) throw Error('Unreviewed site file: ' + name);
+    if (omit(name) || (name !== 'og.jpg' && name !== 'licenses.md' && !/\.(?:html|css|js|json|glb|ogg|webp)$/.test(name) && !siteAssets.some(s => builtFrom(name, s)))) throw Error('Unreviewed site file: ' + name);
     audit(name, readFileSync(file));
     total++;
   });
@@ -176,7 +176,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     auditAssets(site, true);
     const notices = join(site, 'licenses.md');
     if (!existsSync(notices)) throw Error('No third-party licences in the site');
-    const credits = readFileSync(join(root, 'src/sim/world/assets/CREDITS.md'), 'utf8').replace(/^# .*/, '# Pictures and models');
+    const credits = readFileSync(join(root, 'src/sim/world/assets/CREDITS.md'), 'utf8').replace(/^# .*/, '# Pictures and models').trimEnd() + '\n\n' +
+      readFileSync(join(root, 'src/forest/CREDITS.md'), 'utf8').replace(/^# .*/, '# Forest road: pictures and models');
     writeFileSync(notices, readFileSync(notices, 'utf8').trimEnd() + '\n\n' + credits.trimEnd() +
       '\n\nThe rider is based on GEO-body_male_realistic from Human Base Meshes 1.4.1 by Blender Studio, CC0 1.0.\n');
   } else throw Error('Use tools/publish-public.sh');
