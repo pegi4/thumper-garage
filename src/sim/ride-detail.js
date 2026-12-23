@@ -248,7 +248,11 @@ export function batchRideParts(model) {
 export function updateRideBatches(batches, dispose = false) {
   for (let i = batches.length - 1; i >= 0; i--) {
     const { mesh, sources, state } = batches[i];
-    if (!dispose && mesh.parent && state.every(part => unchanged(mesh, part))) continue;
+    if (!dispose && mesh.parent) {
+      let j = 0;
+      while (j < state.length && unchanged(mesh, state[j])) j++;
+      if (j === state.length) continue;
+    }
     for (const o of sources) o.visible = true;
     mesh.removeFromParent();
     mesh.geometry.dispose();

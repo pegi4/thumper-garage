@@ -6,6 +6,9 @@ Earlier credits come from explicit co-author footers, recorded checkpoint sessio
 
 | Date | Milestone | Contributions |
 |---|---|---|
+| 2026-12-23 | Render distant bikes and riders in a few packed draws on low quality | **gpt-6.3-astra** (codex, high) · implementation, tests, documentation<br>**claude-opus-5-6** (claude-code, high) · review, integration, verification |
+| 2026-12-23 | Take several camera angles from one page load and guard worker memory early | **claude-opus-5-6** (claude-code, high) · implementation, tests, verification |
+| 2026-12-23 | Run the checkpoint checks in parallel and report every failure | **claude-opus-5-6** (claude-code, high) · implementation, verification |
 | 2026-12-22 | Show all 13 motorcycles in the bike picker with on-demand garage previews | **gpt-6.3-astra** (codex, high) · implementation, tests, verification |
 | 2026-12-21 | Reuse exact segment vectors for trail and wheel height queries | **gpt-6.3-astra** (codex, high) · coordination, implementation, tests, integration, verification, documentation<br>**deepseek/deepseek-v4-flash-0731** (pi, low) · implementation, tests |
 | 2026-12-21 | Limit focused worker tests to one GiB and keep failures isolated from other agents | **gpt-6.3-astra** (codex, high) · coordination, implementation, tests, verification, documentation |

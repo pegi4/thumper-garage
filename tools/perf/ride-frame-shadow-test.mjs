@@ -7,7 +7,7 @@ import { BIKES } from '../../src/bikes/registry.js';
 
 const directory = process.argv[2] || 'build/iteration-04/terrain/shadow-lifecycle';
 const release = await acquireChromeSlot();
-const server = await createServer({ logLevel: 'error', server: { host: '127.0.0.1', port: 0, hmr: false } });
+const server = await createServer({ cacheDir: 'build/.vite-ride-detail', logLevel: 'error', server: { host: '127.0.0.1', port: 0, hmr: false } });
 let browser;
 
 try {

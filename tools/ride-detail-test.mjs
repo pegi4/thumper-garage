@@ -6,7 +6,7 @@ import { acquireChromeSlot, GPU_ARGS, assertGpu } from './chrome-lock.mjs';
 
 const VIT_ALT = { rims:'gold', intake:'vit401g1-intake-snorkel-out', exhaust:'vit401g1-leovince-lv10' };
 const release = await acquireChromeSlot();
-const server = await createServer({ logLevel:'error', server:{ host:'127.0.0.1', port:0, hmr:false } });
+const server = await createServer({ cacheDir: 'build/.vite-ride-detail', logLevel:'error', server:{ host:'127.0.0.1', port:0, hmr:false } });
 let browser;
 try {
   await server.listen();
@@ -72,9 +72,16 @@ try {
         (await import('/src/sim/world-jobs.js')).releasePreparation();
         window.Worker = class { constructor() {throw Error('Module workers blocked');} };
       }
-      try { await app.setMode('ride'); } finally { window.Worker = WorkerClass; }
+      try {
+        await app.setMode('ride');
+        if (bike==='xt600' && await app.ride._shadowBatch?.detail?.ready) throw Error('Expected worker fallback');
+      } finally { window.Worker = WorkerClass; }
       const ride=app.ride, v=app.viewer, gl=v.renderer.getContext();
       if (!app.rideActive) throw Error('Failed to enter '+bike);
+      const detail=ride._shadowBatch?.detail;
+      // The exact internal-visibility and original batching comparisons
+      // below exercise the full-detail set, also used in helmet view.
+      if (detail) detail.enabled=false;
       const hidden = ride._hiddenInternals;
       const shot = () => {
         v.render();
@@ -209,6 +216,18 @@ try {
       }
       checkViews('posed','all');
       checkViews('posed','specific');
+      let lodPixels=null;
+      if (bike!=='xt600' && !app.model.userData?.internals) {
+        v.stop();
+        if (!await detail?.ready) throw Error('Missing ride mesh on '+bike);
+        ride.cam.setMode('chase');
+        ride.cam.snap();
+        ride.cam.update(0,ride._camCtx());
+        const reference=shot();
+        detail.enabled=true;
+        lodPixels=changedPixels(reference,shot());
+        if (!detail.active || lodPixels>400) throw Error('Chase LOD mismatch '+bike+' '+lodPixels);
+      }
       const worker=ride.world.buildTimes.textureWorker;
       const hiddenIds=[...new Set(hidden.map(o=>o.userData.partId).filter(Boolean))].sort();
       await app.setMode('garage');
@@ -236,7 +255,7 @@ try {
       const finalRestored=[...original].every(([o,[visible,casts]])=>o.visible===visible && o.castShadow===casts);
       const finalSettings=localStorage.getItem('thg.ride.settings')===settingsBefore;
       const finalHudCleared=(document.querySelector('#ride-hud')?.childElementCount ?? 0)===0;
-      return { changed, batchPixels, saved, full:full.triangles, low:low.triangles,
+      return { changed, batchPixels, lodPixels, saved, full:full.triangles, low:low.triangles,
         trianglesSaved:full.triangles-low.triangles, hidden:hidden.length, hiddenIds, viewsChecked,
         restored, internalsVisible, settingsRestored:settingsRestored&&finalSettings,
         garageClean, finalHudCleared,

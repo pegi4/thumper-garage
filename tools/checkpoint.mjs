@@ -1,8 +1,8 @@
 // Local checkpoints only. This project's post-commit hook otherwise publishes.
 import { buildTrailers } from './model-trailers.mjs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, realpathSync, rmSync, symlinkSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { availableParallelism, freemem, tmpdir } from 'node:os';
 import { dirname, join, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -18,9 +18,31 @@ const run = (bin, args, { capture = false, cwd = repoRoot, env = baseEnv } = {})
 });
 const git = (...args) => run('git', args, { capture: true }).trim();
 const exportPaths = ['src','tools','public','index.html','package.json','package-lock.json','vite.config.js'];
-function checkBuild(cwd, env, quickTests) {
-  for (const test of quickTests)
-    run(process.execPath, ['tools/'+test+'.mjs'], { cwd, env });
+// The checks are independent Node processes, so run several at once and print each
+// one's output as a block. Every test runs even after a failure, then the build is skipped.
+// CHECK_JOBS overrides the pool size. Each slot reserves about 1.5 GB of free memory.
+const jobs = Math.max(1, Number(process.env.CHECK_JOBS) || Math.min(8, Math.floor(availableParallelism() / 2), Math.floor(freemem() / 1.5e9)));
+const runTest = (test, cwd, env) => new Promise((resolve) => {
+  const started = Date.now(), chunks = [];
+  const child = spawn(process.execPath, ['tools/'+test+'.mjs'], { cwd, env, stdio: ['ignore','pipe','pipe'] });
+  child.stdout.on('data', c => chunks.push(c));
+  child.stderr.on('data', c => chunks.push(c));
+  child.on('error', e => { chunks.push(Buffer.from(String(e))); });
+  child.on('close', (code, signal) => {
+    process.stdout.write(`\n=== ${test} · ${((Date.now() - started) / 1000).toFixed(1)} s · ${code === 0 ? 'ok' : `FAILED (${signal || code})`}\n${Buffer.concat(chunks)}`);
+    resolve(code === 0 ? null : test);
+  });
+});
+async function checkBuild(cwd, env, quickTests) {
+  const queue = [...quickTests], failed = [];
+  await Promise.all(Array.from({ length: Math.min(jobs, queue.length) }, async () => {
+    while (queue.length) {
+      const bad = await runTest(queue.shift(), cwd, env);
+      if (bad) failed.push(bad);
+    }
+  }));
+  if (failed.length) throw Error(`${failed.length} of ${quickTests.length} checks failed: ${failed.join(', ')}`);
+  console.log(`\n${quickTests.length} checks passed with ${jobs} at a time.`);
   run('npm',['run','build'], { cwd, env });
 }
 
@@ -99,13 +121,13 @@ if (staged) {
       CHECKPOINT_STAGED_EXPORT: '1',
     };
     for (const key of ['GIT_DIR','GIT_WORK_TREE','GIT_INDEX_FILE','GIT_COMMON_DIR']) delete exportEnv[key];
-    checkBuild(exportDir, exportEnv, quickTests);
+    await checkBuild(exportDir, exportEnv, quickTests);
   } finally {
     if (exportDir) rmSync(exportDir, { recursive: true, force: true });
   }
 } else {
   const { quickTests } = await import('./checkpoint-suite.mjs');
-  checkBuild(repoRoot, baseEnv, quickTests);
+  await checkBuild(repoRoot, baseEnv, quickTests);
 }
 
 if (!checkOnly) {

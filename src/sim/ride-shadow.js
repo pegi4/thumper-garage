@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { prepareRideDetail } from './ride-prep.js';
 
 const BUDGET = 1024 * 1024;
 const MAX_SLOTS = 48;
@@ -157,7 +158,9 @@ export function batchRideShadows(viewer, model, sun) {
   const render = shadowMap.render;
   const handle = {
     enabled: true,
+    detail: prepareRideDetail(viewer, model),
     dispose() {
+      handle.detail?.dispose();
       if (shadowMap.render === renderBatches) shadowMap.render = render;
       for (const { proxy } of batches) {
         proxy.removeFromParent();

@@ -6,7 +6,7 @@ import puppeteer from 'puppeteer-core';
 import { acquireChromeSlot, GPU_ARGS, assertGpu } from './chrome-lock.mjs';
 
 const release = await acquireChromeSlot();
-const server = await createServer({logLevel:'error', server:{host:'127.0.0.1',port:0,hmr:false}});
+const server = await createServer({ cacheDir: 'build/.vite-ride-detail',logLevel:'error', server:{host:'127.0.0.1',port:0,hmr:false}});
 let browser;
 try {
   await server.listen();
@@ -36,6 +36,7 @@ try {
       if(!app.rideActive) throw Error('Could not enter ride');
       const ms=Math.round(performance.now()-start);
       const ride=app.ride, w=ride.world, arrays=[w.holeMask.tex.image.data];
+      if (mode.startsWith('high') && ride._shadowBatch?.detail) throw Error('Low detail enabled at high quality');
       for(const mesh of [w.terrain,w.trailMesh,w.hillMesh,w.creekMesh,w.parkMesh]){
         const geo=mesh.geometry;
         for(const name of ['position','uv','normal','splat','color']) arrays.push(geo.attributes[name].array);

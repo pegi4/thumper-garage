@@ -113,3 +113,55 @@ node tools/perf/ride-scenery-visibility-test.mjs golden
 node tools/perf/ride-scenery-visibility-test.mjs day
 CHROME_SLOTS=1 CPU=3 FRAMES=28 CANDIDATES=sceneryFar,sceneryAll PROBES_ONLY=1 node tools/perf/ride-frame.mjs build/iteration-04/scenery-final
 ```
+
+## Iteration 06 · low-quality bike and rider detail
+
+A module worker starts after the low-quality warm-up frame. The original ride meshes render during preparation and within 3.5 m of the seat, including helmet view. They also cover missing workers, timeouts, the OEM internal-visibility rig and unsupported renderers. High quality never schedules the bake. Each ride samples the configured bike afresh.
+
+The worker transforms opaque surfaces to frame, steering, slider, swingarm or wheel coordinates. Meshes sharing a shadow flag and face side share a draw, with one byte per vertex selecting the pivot. The sun uses the same geometry and motion. The rider has separate draws so hiding the rider still works. A lever or linkage that moves relative to its initial pivot gets a correction matrix on its first movement. A changed buffer, missing parent or exhausted palette returns that source to the ordinary path. Glass, instruments, decals, emitters, instancing, special shaders and flexing lines retain their own materials. The packed shader uses linear RGB16, signed 16-bit normals and four normalized bytes for roughness, metalness, clearcoat and coat roughness. Low graphics already disables procedural micro-detail.
+
+The existing enclosed-part lists still apply. The worker merges nearby vertices only within one source, by at most 1.6 mm from an original vertex in pivot coordinates and with normal dot product at least 0.96. Vertex-coloured sources skip welding. The bound covers vertex movement at bake time. Articulation can still affect silhouettes and shading. A separate conservative test omits whole hardware meshes whose bounding diameter projects below one pixel at the assumed nearest chase distance. A bolt already combined into a larger casting stays in the bake.
+
+The scene still updates the live rig. Static leaves skip local matrix composition while the distant set is active. The render hook checks for new movement before drawing and restores the original layer masks and matrix settings on return. The garage picker is already disabled in Ride. No additional picking, pose traversal or per-frame geometry rebuild runs. The render hook walks cached source records, with a preallocated matrix palette and occasional motion-range uploads when a part starts moving. The original near batching check now loops without creating a callback per batch. Three still traverses the original graph and updates world matrices. The geometry count from the viewer's generic visible-tree estimate therefore includes redundant meshes. Use actual submissions for profiling.
+
+### Phone viewport measurements
+
+Chrome, ANGLE Vulkan, RTX 2080 SUPER, 4× CPU throttle, 844 × 390 touch viewport, DPR 3 capped at 1.25 in Ride, 1055 × 487 framebuffer. Each bike entered both sections in one page, 35 m into each section with a stationary chase camera. Nine paired samples per scene alternated which rendered first after three warm-up pairs. Timings are whole-scene median CPU milliseconds around the render call, with `gl.finish` outside the timer. The baseline uses the original ride and sun batches with the new set disabled. Switching sets every sample adds work on both sides. Physics, HUD, audio, GPU completion and adaptive resolution are outside this timing.
+
+Calls, shadow calls, triangles, active programs and materials count the entire model subtree including the rider and shadow pass. Both sections had identical subtree counts. Shadow calls are a subset of calls. The world added 42 draws on the fire road and 61 in the forest. The Vitpilen Gen 2 therefore went from 380 to 89 total calls on the road and 399 to 108 in the forest.
+
+Entry is one warm-world sample per mode per bike, measuring `setMode` through active with the scheduling call removed for the baseline. Order alternated between bikes. The ready column gives additional milliseconds after entry until the worker and asynchronous colour shader compilation completed. First buffer uploads and depth shader linking can still cost time on the first distant frame. Memory counts unique model geometry attribute and index buffers in MiB, including retained original geometry and the new array payload. It excludes worker scratch, driver copies, JS objects and textures. The new arrays also need GPU storage. Texture counts were unchanged.
+
+| Bike | Calls | Shadow | Triangles | Programs | Materials | Road ms | Forest ms | Entry ms | Ready +ms | Buffers MiB | Pixels >8 road / forest |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| dr650se | 519 → 53 | 36 → 6 | 933395 → 846188 | 17 → 16 | 92 → 32 | 38.2 → 22.3 | 29.7 → 15.5 | 990 → 1653 | 512 | 42.8 → 57.9 | 126 / 126 |
+| f900xr | 345 → 51 | 41 → 19 | 760774 → 662947 | 16 → 16 | 74 → 22 | 14.4 → 13.4 | 24 → 10.2 | 1426 → 1867 | 745 | 35.2 → 47.5 | 181 / 164 |
+| fz6 | 334 → 47 | 49 → 17 | 939966 → 784274 | 16 → 15 | 73 → 21 | 12.9 → 10.6 | 22.5 → 8.5 | 1505 → 1284 | 895 | 41.2 → 56.2 | 115 / 123 |
+| nx650 | 499 → 50 | 38 → 5 | 981637 → 895781 | 13 → 11 | 77 → 27 | 75.5 → 20 | 39.9 → 16.5 | 1886 → 1420 | 1077 | 44.8 → 61.5 | 94 / 114 |
+| sm610 | 371 → 33 | 43 → 7 | 905932 → 856263 | 13 → 12 | 71 → 22 | 15.9 → 6.4 | 22.9 → 10.5 | 939 → 652 | 337 | 39.1 → 52.7 | 83 / 94 |
+| sx125 | 423 → 46 | 56 → 16 | 970992 → 854156 | 13 → 11 | 86 → 26 | 49.1 → 18.7 | 38.9 → 14.7 | 1583 → 1155 | 410 | 43.2 → 57.9 | 92 / 97 |
+| tomos_a35 | 114 → 13 | 7 → 4 | 358756 → 339551 | 8 → 6 | 39 → 12 | 11.2 → 6.8 | 13.2 → 8.5 | 735 → 943 | 223 | 15.9 → 21.3 | 18 / 12 |
+| tomos_apn6 | 111 → 13 | 7 → 4 | 318312 → 300756 | 8 → 6 | 34 → 12 | 7.8 → 6.1 | 9.5 → 6.5 | 887 → 680 | 239 | 13.7 → 18.1 | 12 / 10 |
+| vit401g1 | 337 → 28 | 33 → 9 | 753476 → 649109 | 14 → 11 | 89 → 18 | 16.2 → 7.9 | 22.8 → 10.7 | 672 → 954 | 429 | 44.9 → 58.1 | 135 / 164 |
+| vit401g2 | 338 → 47 | 38 → 16 | 676828 → 585700 | 17 → 17 | 84 → 23 | 27.6 → 12.5 | 26.1 → 14.8 | 2394 → 2977 | 836 | 33.4 → 44.7 | 80 / 75 |
+| xr650l | 370 → 34 | 27 → 5 | 977679 → 904261 | 13 → 11 | 69 → 25 | 71.8 → 11.7 | 82.2 → 10.9 | 2515 → 1721 | 918 | 45.0 → 60.6 | 83 / 99 |
+| xr650r | 424 → 37 | 37 → 8 | 1171289 → 1094232 | 16 → 15 | 94 → 30 | 89 → 43.3 | 39.3 → 13.6 | 2062 → 1357 | 1112 | 43.7 → 61.2 | 87 / 82 |
+| xt600 | 482 → 47 | 32 → 6 | 962783 → 897506 | 16 → 14 | 98 → 33 | 44.5 → 17.3 | 45 → 10.4 | 2247 → 900 | 888 | 42.8 → 59.1 | 99 / 89 |
+
+The host was busy with other builds and GPU tests. All 26 render medians improved in this run. The large timing swings, especially on the three Hondas, need a serial recheck. Entry was slower in five pairs and faster in eight. A single pair per bike cannot establish entry parity. Preparation runs after the entry render, with no wait for the worker in the entry path. Sustained phone FPS remains unmeasured. The Ride chunk grew by 7,628 bytes (2,633 gzip level 6) against the iteration base and the deferred worker adds 1,734 bytes (929 gzip). No new textures, assets or dependencies.
+
+The paired captures differed at 285–1,612 pixels out of 513,785. Between 10 and 181 pixels had a maximum channel change above 8/255 and the worst isolated channel change was 123/255. The average per-pixel maximum change stayed below 0.011/255. The chase captures and enlarged crops kept the same bodywork, rider, markings and wheel silhouettes to my eye. Small differences occur around mirror rims, exhaust and wheel highlights, tyre detail and shadows. This is a visual approximation. The original helmet set matched byte for byte in the posed Vitpilen check.
+
+Five successive rides on a Vitpilen Gen 2 with replacement rims returned to 478 geometries, 11 textures and 30 programs each time. The lifecycle check watches each new geometry and material for disposal, compares original parent and render flags, tests a mirrored leaf and an edited position buffer, and cancels a sixth pending entry.
+
+```sh
+npm run worker:test -- tools/perf/ride-lod-worker-test.mjs
+node tools/perf/ride-lod-test.mjs
+node tools/ride-prep-test.mjs
+node tools/ride-detail-test.mjs
+node tools/perf/ride-frame-shadow-test.mjs build/shadow
+FRAMES=9 CPU=4 node tools/perf/ride-lod.mjs build/fleet vit401g2 f900xr fz6
+FRAMES=9 CPU=4 node tools/perf/ride-lod.mjs build/fleet sx125 dr650se xt600
+FRAMES=9 CPU=4 node tools/perf/ride-lod.mjs build/fleet tomos_apn6 tomos_a35 sm610 vit401g1
+FRAMES=9 CPU=4 node tools/perf/ride-lod.mjs build/fleet nx650 xr650l xr650r
+```

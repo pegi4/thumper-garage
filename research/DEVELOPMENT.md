@@ -37,18 +37,22 @@ The test and its children share 1 GiB of RAM, zero swap, one CPU and 64 tasks. T
 
 A failed equality assertion on a Three.js texture can cause Node to serialize the entire object graph for its test report. Check a scalar such as the texture width, or use `assert.ok(actual === expected, 'expected the cached atlas')` for identity. Keep the error useful even if the object is huge. If a worker hits the cap, isolate the failing case and inspect its assertion before retrying.
 
+`tools/mem-guard.sh start` runs an early guard for agent swarms as its own small user service. It checks available memory every second. Below 3.5 GB, or when one process passes 9.5 GB, it stops the largest single node, Chrome, Python, Blender or FFmpeg job that belongs to a linked worktree. Agent CLIs, servers and jobs started from the main checkout are never candidates. Read `build/mem-guard.log` after an unexplained exit code 137.
+
+`tools/shot.mjs` keeps the page open when consecutive queries differ only in `view`, so list the views of one bike together. An extra view took about 0.4 s instead of 4 to 5 s. On six views of two bikes the difference from a full reload matched the difference between two full reloads. Use `--reload 1` to load the page every time.
+
 ## Checkpoint procedure
 
 The [Tomos speaker and clock checks](sounds/TOMOS-SPEAKERS.md) cover a kick start, loaded shifts, terminal speed and throttle release. Use the independent sample counter to investigate a discontinuous browser timestamp. Retain the failing capture as well as a passing control.
 
-Use a small commit for each tested milestone. This working repository has a local post-commit hook which can publish to GitHub and Pages. The checkpoint command sets NO_PUBLISH=1 when it invokes Git. It leaves the existing publication workflow intact.
+Use a small commit for each tested milestone. This working repository has a local post-commit hook which can publish to GitHub and Pages. The hook ignores commits made in linked worktrees. The checkpoint command sets NO_PUBLISH=1 when it invokes Git. It leaves the existing publication workflow intact.
 
 1. Inspect `git status --short` and the diff. Stage related paths explicitly, including any new source files.
 2. Run the relevant browser, geometry or sound tests in addition to the quick checks.
 3. Review `git diff --cached`. Run `npm run checkpoint -- "Describe the milestone"`. This runs the quick checks and production build and commits the staged files locally. It refuses to mix unstaged tracked edits into the test run. Untracked files are not included. Verify that every new dependency is staged.
 4. Inspect the resulting commit and working tree. Release the filtered public snapshot separately only when publication is intended. Never push the private history.
 
-Run `npm run check` to test without committing. The [quick suite](../tools/checkpoint-suite.mjs) covers engine audio, clip capture, drivetrain and geometry checks for the eight most recent bikes, measurement sources, terrain, ride handling, camera, mobile counters, review replay and a production build.
+Run `npm run check` to test without committing. The checks run in parallel, up to eight at a time or as many as free memory allows. Set `CHECK_JOBS=1` to run them serially. Every check runs even when one fails, and the build is skipped after a failure. The [quick suite](../tools/checkpoint-suite.mjs) covers engine audio, clip capture, drivetrain and geometry checks for the eight most recent bikes, measurement sources, terrain, ride handling, camera, mobile counters, review replay and a production build.
 
 When parallel workers are editing other files in the checkout, test the staged build inputs in isolation.
 
