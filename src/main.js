@@ -70,7 +70,8 @@ await setLang(preferredLang({ shot: SHOT }), { save: false });
 // ───────────────────────────── DOM / components ─────────────────────────────
 const app = $('#app');
 if (SHOT) app.classList.add('shot');
-const viewer = new Viewer($('#stage'), { shot: SHOT });
+const savedGraphics = () => { try { return localStorage.getItem('tg.graphics'); } catch { return null; } };
+const viewer = new Viewer($('#stage'), { shot: SHOT, graphics: savedGraphics() });
 const explode = new ExplodeController();
 const styler = new PartStyler();
 const strip = new StripDown({ explode, styler });
@@ -347,6 +348,19 @@ for (const sheet of [$('#left'), $('#right')]) {
   const up = () => { if (y0 == null) return; y0 = null; sheet.style.transition = ''; sheet.style.translate = ''; if (dy > 70) setCollapsed(sheet.id, true); };
   window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
 }
+// how much work the graphics chip gets; the ride settings have the same choice
+const PICTURES = [
+  ['cool', 'Cool', 'Heats least. Motion is less smooth.'],
+  ['balanced', 'Balanced', 'Smooth and sharp without much heat.'],
+  ['best', 'Best looking', 'Full resolution and every effect. Heats more.'],
+];
+function renderGraphics() {
+  const now = viewer.graphicsChoice;
+  clear($('#graphics')).append(...PICTURES.map(([id, name]) => h('button', { type: 'button', class: `seg${id === now ? ' on' : ''}`, 'aria-pressed': String(id === now), dataset: { graphics: id }, onclick: () => { viewer.setGraphics(id); $(`#graphics [data-graphics=${id}]`).focus(); } }, t(name))));
+  $('#graphics-note').textContent = t(PICTURES.find(([id]) => id === now)?.[2] || '');
+}
+renderGraphics();
+viewer.onGraphics = (mode) => { savePref('tg.graphics', mode); renderGraphics(); };
 const muteBtn = $('#btn-mute');
 muteBtn.addEventListener('click', () => setMuted(!state.muted));
 const savePref = (k, v) => { if (!SHOT) try { localStorage.setItem(k, String(v)); } catch {} };
@@ -1092,6 +1106,7 @@ viewer.onFrame((dt) => {
       rideMessage(t('The ride stopped'), t('You can keep using the garage.'), String(e?.stack || e));
       rideActive = false;
     }
+    viewer.resting = rideActive && !!ride.menu?.open;
     return;
   }
   partPicker.update();
@@ -1105,7 +1120,8 @@ viewer.onFrame((dt) => {
   // keep rendering while anything in the engine moves (sim rpm decays asymptotically → thresholds)
   if (Math.abs(st.rpm) > 1 || st.kick > 0.001 || Math.abs(st.crankAngle - lastCrank) > 1e-4 ||
       st.throttle > 0.001 || st.speed > 0.01 || st.shiftPedal !== lastShiftPedal) {
-    viewer.requestShadowUpdate({ floor: false });
+    viewer.requestShadowUpdate({ floor: false, spin: st.rpm > 300 && !(st.kick > 0.001) && st.shiftPedal === lastShiftPedal });
+    if (st.kick > 0.001) viewer.invalidate(); // the kick is quick: draw it at the full rate
     lastCrank = st.crankAngle;
     lastShiftPedal = st.shiftPedal;
   }
@@ -1430,7 +1446,7 @@ function relabel() {
 }
 relabel();
 onLang(() => {
-  relabel(); renderViews(); setMuted(state.muted);
+  relabel(); renderViews(); renderGraphics(); setMuted(state.muted);
   if (!model) return;
   renderBikeHeader(); renderColors(); renderLayers();
   tree.relabel(); specSheet.render(specs, bikeById(state.bikeId)?.name);

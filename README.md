@@ -28,7 +28,7 @@ The [portable models](research/PORTABLE-MODELS.md) cover eight bikes and four ex
 
 The [published demo](https://pegi4.github.io/thumper-garage/) and [Engine Lab](https://pegi4.github.io/thumper-garage/tools/engine-lab.html) can lag this local checkout. Use the local build below to try new work.
 
-> Independent fan project. Honda, Yamaha, Suzuki, Tomos, Husqvarna and Aprilia have no affiliation with this project. Model names and factory colours belong to their owners. The research notes record the sources and estimates behind the models. The public snapshot excludes the scanned manuals. Exhaust options marked “virtual” are simulated designs.
+> Independent fan project. Honda, Yamaha, Suzuki, BMW, Tomos, Husqvarna and Aprilia have no affiliation with this project. Model names and factory colours belong to their owners. The research notes record the sources and estimates behind the models. The public snapshot excludes the scanned manuals. Exhaust options marked “virtual” are simulated designs.
 
 ## Running it
 
@@ -325,7 +325,9 @@ This matches the engine simulation and the sound. The two-strokes use crank-angl
   - Tyre, suspension-damping and rider models are simplified. Wheelies need body lean or a clutch pop, and the
     rider figure is generic.
 - **The trail world is stylised** and shared by all bikes.
-- **Performance.** Phones and devices reporting at most four logical cores or 4 GB of device memory start on low graphics. Try `?quality=low` on a slower computer or `?quality=high` to request full detail. Low reduces pixel density, shadow detail, vegetation distance and ground tessellation. The viewer can still lower resolution under load. The garage starts preparing the trail in the background on supported devices. Entering Ride immediately can still take several seconds.
+- **Performance.** Phones and devices reporting at most four logical cores or 4 GB of device memory start on low graphics. Try `?quality=low` on a slower computer or `?quality=high` to request full detail. Low reduces pixel density, shadow detail, vegetation distance and ground tessellation. The viewer can still lower resolution under load.
+- **Heat and battery.** The menu in the garage and the ride settings have a **Picture** choice, remembered between visits. *Balanced* (default) draws about 60 pictures a second on any screen, 30 for the turntable, an idling engine in the garage and ride menus, and at most 4.2 million pixels in the garage or 2.8 million on the trail. *Cool* draws 30 to 45 with fewer pixels. *Best looking* uses every effect at full screen resolution. A still garage draws nothing. `node tools/perf/heat-bench.mjs <build> <output>` measures the load; see `src/core/frame-pace.js` for the numbers.
+- **Loading the trail.** The garage starts preparing the trail in the background on supported devices. Entering Ride immediately can still take several seconds.
 
 ### Performance checks
 

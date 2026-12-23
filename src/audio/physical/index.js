@@ -610,6 +610,8 @@ export class PhysicalEngineSound {
       if (this.mode === 'worklet') {
         // Queued visualization frames must not return buffers to a disposed node.
         this._node.port.onmessage = null;
+        // Chrome keeps every AudioWorkletNode until the page closes: its handlers must not hold this engine too.
+        this._node.onprocessorerror = null;
         this._node.port.postMessage({ type: 'dispose' });
       }
       else if (this._node) this._node.onaudioprocess = null;

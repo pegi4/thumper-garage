@@ -323,7 +323,9 @@ export class RideMode {
     // The full bike stays visible and selectable on return to the garage.
     this._smallCasters = [];
     this._hiddenInternals = [];
-    if (this.world.quality === 'low') {
+    // Fewer draws for the same picture, on phones and with the Cool and Balanced pictures (null: pinned by the URL).
+    const lean = this.world.quality === 'low' || ['cool', 'balanced'].includes(v.graphicsChoice);
+    if (lean) {
       if (Q.get('internals') !== '1') this._hiddenInternals = hideEnclosedParts(model);
       const scale = new THREE.Vector3();
       model.root.updateWorldMatrix(true, true);
@@ -338,7 +340,7 @@ export class RideMode {
         }
       });
     }
-    this._batches = this.world.quality === 'low' ? batchRideParts(model) : [];
+    this._batches = lean ? batchRideParts(model) : [];
     this.active = true;
 
     // which mode to start in
@@ -362,7 +364,7 @@ export class RideMode {
     this.cam.snap();
     this.cam.update(0, this._camCtx());
     if (v.renderer) this.world.update(0, this.model.root.position);
-    if (this.world.quality === 'low') this._shadowBatch = batchRideShadows(v, model, this.world.sun);
+    if (lean) this._shadowBatch = batchRideShadows(v, model, this.world.sun);
     const continuous = v.continuous;
     v.continuous = false;
     try { await this._warmUp(); }

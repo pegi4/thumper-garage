@@ -11,13 +11,18 @@
 // fitObject(obj, {dir, padding, instant}), flyTo(pos, target, {duration, instant, fov}),
 // setTurntable(on), setOutline(kind, objs), setSafeInsets({left,right,top,bottom}), safeRect(),
 // frameStats() (silhouette vs free area, for tests), setCameraLocked(b), bikeBox(), bikePoints(clip), stats,
-// setQuality('low'|'medium'|'high'), quality, setPhotoMode(b), photoMode.
+// setGraphics('cool'|'balanced'|'best'), graphics, setQuality('low'|'medium'|'high'), quality,
+// setPhotoMode(b), photoMode.
+//
+// Heat: the loop draws about 60 pictures a second on any screen, about 30 when nothing needs more (turntable, engine
+// idling in the garage, ride menus, window without focus) and none while the garage is still. The picture has a pixel
+// budget instead of the screen's full resolution. See frame-pace.js for both and for the three choices.
 //
 // Rendering (studio): procedural HDR studio environment (PMREM of soft boxes and strip
 // lights), key/fill/rim lights with soft PCF shadows, depth-based contact shadows under
 // the tyres, procedural micro-surface finishes on every bike material (materials.js),
 // and a post stack (post.js): MSAA, GTAO, bloom for lights, DOF in photo mode, outlines.
-// URL: quality=low|medium|high (default high on desktop; shot=1 always high) ·
+// URL: quality=low|medium|high (pins the effects at full resolution; shot=1 always high) ·
 // photo=1 (depth of field) · lens=0 (no vignette/grain/CA) · tm=aces|neutral|agx & exposure=<n>
 // (studio tone mapping, debug).
 // Floor mirror: renders only the bike's larger meshes (REFLECT_LAYER) and, while the view is
@@ -30,6 +35,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { PostFX, QUALITY_LEVELS } from './post.js';
+import { GRAPHICS, FramePacer, PixelShedder, budgetRatio, graphicsMode } from './frame-pace.js';
 import { enhanceMaterials, enhanceAdded, setDetailQuality, setStudioLight } from './materials.js';
 import { buildStudioEnvScene, FloorShadow, installStudioToneMapping, makeBackdrop, makeFloor, makeShadowPlane, SoftReflectorShader } from './studio.js';
 
@@ -68,16 +74,17 @@ export const VIEW_NAMES = ['side', 'left', 'front', 'rear', 'top', 'iso', 'engin
 export class Viewer {
   /**
    * @param {HTMLElement} container
-   * @param {{shot?:boolean, maxPixelRatio?:number, quality?:'low'|'medium'|'high'|null}} opts
+   * @param {{shot?:boolean, maxPixelRatio?:number, quality?:'low'|'medium'|'high'|null, graphics?:'cool'|'balanced'|'best'}} opts
    */
-  constructor(container, { shot = false, maxPixelRatio = 2, quality = null } = {}) {
+  constructor(container, { shot = false, maxPixelRatio = 2, quality = null, graphics = 'balanced' } = {}) {
     this.container = container;
     this.shot = shot;
     const Q = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
     const qParam = quality || Q.get('quality');
     this._qualityPinned = shot || QUALITY_LEVELS.includes(qParam);
     // explicit ?quality= wins; screenshots (shot=1) default to high; small devices start on the direct render path
-    this.quality = QUALITY_LEVELS.includes(qParam) ? qParam : shot ? 'high' : (this._lowEnd() ? 'low' : 'high');
+    this.graphics = graphicsMode(graphics);
+    this.quality = QUALITY_LEVELS.includes(qParam) ? qParam : shot ? 'high' : this._graphicsQuality();
     this._qualityDefault = this.quality; // auto-quality may step down under load and back up to this
     this._perfWarmUntil = performance.now() + 4000;
     this.photoMode = Q.get('photo') === '1';
@@ -86,17 +93,29 @@ export class Viewer {
     const ex = parseFloat(Q.get('exposure'));
     this.studioExposure = Number.isFinite(ex) && ex > 0 ? ex : 1;
     this.rideToneMapping = THREE.ACESFilmicToneMapping;
-    this.maxPixelRatio = shot ? 1 : Math.min(window.devicePixelRatio || 1, maxPixelRatio, this.quality === 'low' ? 1.25 : Infinity);
+    this._ratioCap = maxPixelRatio;
+    this._sheds = { garage: new PixelShedder(), ride: new PixelShedder() }; // each scene has its own load
+    this._shed = this._sheds.garage;
+    this._studioOn = true;
+    this._size = { w: Math.max(1, container.clientWidth), h: Math.max(1, container.clientHeight) };
+    this.maxPixelRatio = this._ratioLimit(); // what the budget allows; pixelRatio may be lower while frames come late
     this.pixelRatio = this.maxPixelRatio;
     this.minPixelRatio = Math.min(this.maxPixelRatio, 0.75);
     this._frameCbs = new Set();
     this._last = 0;
+    this._pacer = new FramePacer();
+    this._tickAt = this._drawAt = null; // refresh timestamps (ms) of the last update and the last picture
+    this._camDt = 0;
+    this._urgentUntil = 0;
+    /** Set by the app while a ride menu is open: the world behind it does not need 60 pictures a second. */
+    this.resting = false;
+    this._focused = true;
     this._fly = null;
     this._turntable = false;
     this._cameraLocked = false;
     this._insets = { left: 0, right: 0, top: 0, bottom: 0 };
     this.minFree = null; // { w, h } px: smallest free area a panel may leave before it counts as an overlay
-    this._perf = { acc: 0, n: 0, lastAdjust: 0 };
+    this._perf = { acc: 0, want: 0, n: 0, lastAdjust: 0 };
     this.stats = { fps: 60, frameMs: 16, pixelRatio: this.pixelRatio };
     this.model = null;
     this.time = 0;
@@ -109,7 +128,6 @@ export class Viewer {
     r.toneMappingExposure = this.studioExposure;
     r.shadowMap.enabled = true;
     r.shadowMap.type = THREE.PCFShadowMap;
-    this._studioOn = true;
     // shadows are re-rendered only when something moved (see requestShadowUpdate)
     r.shadowMap.autoUpdate = false;
     r.shadowMap.needsUpdate = true;
@@ -167,6 +185,10 @@ export class Viewer {
       this._ro = new ResizeObserver(() => this.resize());
       this._ro.observe(container);
     }
+    // a visible window behind another one keeps moving, at half the rate
+    this._onFocus = (e) => { if (e.type !== 'blur' || e.target === window) this._focused = e.type !== 'blur'; }; // not a button's blur
+    for (const type of ['blur', 'focus', 'pointerdown']) window.addEventListener(type, this._onFocus, true);
+    this._size = null;
     this.resize();
   }
 
@@ -272,7 +294,7 @@ export class Viewer {
     const n = this.shot ? 99 : this.quality === 'high' ? 4 : this.quality === 'medium' ? 2 : 1;
     this.garage.visible = false;
     try { fs.refine(this.scene, moving ? 1 : n); } finally { this.garage.visible = true; }
-    if (fs.busy) this.invalidate(2);
+    if (fs.busy) this.invalidate(2, { calm: true });
   }
 
   // ───────────────────────────── quality ─────────────────────────────
@@ -286,6 +308,41 @@ export class Viewer {
     this.quality = q;
     this._applyQuality();
     this.requestShadowUpdate();
+  }
+
+  /** The player's choice between a cool computer and the best picture. Replaces a quality pinned by the URL. */
+  setGraphics(mode) {
+    if (this.shot) return;
+    this.graphics = graphicsMode(mode);
+    this._qualityPinned = false;
+    for (const s of Object.values(this._sheds)) s.reset();
+    this.setQuality(this._graphicsQuality(), { pin: false });
+    this._perf.slow = this._perf.fast = 0; this._perf.ceiling = null;
+    this._fitPixelRatio();
+    this.invalidate();
+    this.onGraphics?.(this.graphics);
+  }
+
+  /** The choice in effect, or null while the URL or setQuality() pins the effects. */
+  get graphicsChoice() { return this._qualityPinned ? null : this.graphics; }
+
+  /** Phones and small computers stay on the direct render path whatever the choice. */
+  _graphicsQuality() { return this._lowEnd() ? 'low' : GRAPHICS[this.graphics].quality; }
+
+  /** Highest pixel ratio for the current canvas, scene and choice. */
+  _ratioLimit() {
+    if (this.shot) return 1;
+    const screen = Math.min(window.devicePixelRatio || 1, this._ratioCap);
+    if (this._qualityPinned) return this.quality === 'low' ? Math.min(screen, 1.25) : screen;
+    const g = GRAPHICS[this.graphics], { w, h } = this._size;
+    if (this._lowEnd()) return Math.min(screen, g.phoneRatio);
+    return budgetRatio(w, h, screen, this._studioOn ? g.garage : g.ride);
+  }
+
+  _fitPixelRatio() {
+    this.maxPixelRatio = this._ratioLimit();
+    this.minPixelRatio = Math.min(this.maxPixelRatio, 0.75);
+    this._setPixelRatio(this.maxPixelRatio * this._shed.scale);
   }
 
   _applyQuality() {
@@ -429,19 +486,24 @@ export class Viewer {
 
   setContactVisible(on) { this.contact.visible = on; this.requestShadowUpdate(); }
 
-  /** Re-render the shadow map on the next frame (call when anything casting shadows moved). floor: false keeps the floor shadow (spinning engine parts do not change it). */
-  requestShadowUpdate({ floor = true } = {}) {
-    this.renderer.shadowMap.needsUpdate = true;
+  /** Re-render the shadow map on the next frame (call when anything casting shadows moved). floor: false keeps the floor shadow (spinning engine parts do not change it). spin: a running engine in an assembled bike changes next to nothing, so ten updates a second do. */
+  requestShadowUpdate({ floor = true, spin = false } = {}) {
+    this._spins = spin && !(this.model?.explodeT > 0.001) ? (this._spins || 0) + 1 : 0;
+    if (this._spins % 6 === 0) this.renderer.shadowMap.needsUpdate = true;
     if (floor && this.floorShadow) { this.floorShadow.touch(); this._floorTouched = true; }
-    this.invalidate();
+    this.invalidate(2, { calm: !floor });
   }
 
   /**
    * Request rendering for the next `frames` frames. The viewer skips rendering when
    * nothing changed (camera still, no animation) to keep idle GPU use near zero.
    * Set `viewer.continuous = true` to render every frame (ride mode does).
+   * calm: a motion that looks the same at about 30 pictures a second (turntable, idling engine).
    */
-  invalidate(frames = 2) { this._dirty = Math.max(this._dirty || 0, frames); }
+  invalidate(frames = 2, { calm = false } = {}) {
+    this._dirty = Math.max(this._dirty || 0, frames);
+    if (!calm) this._urgentUntil = performance.now() + 150;
+  }
 
   /** Continuous shadow updates (e.g. while riding). */
   setShadowAutoUpdate(on) { this.renderer.shadowMap.autoUpdate = on; this.renderer.shadowMap.needsUpdate = true; }
@@ -812,20 +874,21 @@ export class Viewer {
 
   resize() {
     const w = Math.max(1, this.container.clientWidth), h = Math.max(1, this.container.clientHeight);
-    if (this._size && this._size.w === w && this._size.h === h) return;
+    if (this._size && this._size.w === w && this._size.h === h) { this._fitPixelRatio(); return; } // another screen, perhaps
     this._size = { w, h };
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this._applyViewOffset();
     this.invalidate();
     this.post?.setSize(w, h, this.pixelRatio);
+    this._fitPixelRatio();
     this._scheduleRefit();
   }
 
   get size() { return this._size; }
 
   _setPixelRatio(pr) {
-    pr = THREE.MathUtils.clamp(Math.round(pr * 4) / 4, this.minPixelRatio, this.maxPixelRatio);
+    pr = THREE.MathUtils.clamp(Math.round(pr * 20) / 20, this.minPixelRatio, this.maxPixelRatio);
     if (pr === this.pixelRatio) return;
     this.invalidate();
     this.pixelRatio = pr;
@@ -836,55 +899,81 @@ export class Viewer {
     this.post.setSize(w, h, pr);
   }
 
-  _adaptPerf(dt) {
+  /** dt: time since the last picture · expected: the time the pacer aims for (s). */
+  _adaptPerf(dt, expected = 1 / 60) {
     if (this.shot) return;
     const p = this._perf;
-    p.acc += dt; p.n++;
+    p.acc += dt; p.want += expected; p.n++;
     if (p.acc < 1.0) return;
     const avg = p.acc / p.n;
+    expected = p.want / p.n; // a second can hold both calm and full-rate pictures
     this.stats.frameMs = avg * 1000;
     this.stats.fps = 1 / avg;
-    p.acc = 0; p.n = 0;
+    p.acc = 0; p.want = 0; p.n = 0;
     const now = performance.now();
     // warm-up: shader compiles / bike builds / mode switches cause one-off hitches that must not
     // knock the quality down for the whole session
     if (document.hidden || now - p.lastAdjust < 1500 || now < (this._perfWarmUntil || 0)) { p.slow = 0; p.fast = 0; return; }
     const auto = !this._qualityPinned && this._studioOn;
-    p.slow = avg > 1 / 45 ? (p.slow || 0) + 1 : 0;
-    p.fast = avg < 1 / 58 ? (p.fast || 0) + 1 : 0;
+    const late = avg > Math.max(1 / 45, expected * 1.33);
+    p.slow = late ? (p.slow || 0) + 1 : 0;
+    p.fast = avg < expected * 1.08 ? (p.fast || 0) + 1 : 0;
     if (auto && p.slow >= 2 && this.quality !== 'low') {
       p.ceiling = this.quality; p.ceilingAt = now; // don't climb straight back to the level that was too slow
       this.quality = this.quality === 'high' ? 'medium' : 'low'; this._applyQuality(); this.stats.autoQuality = this.quality; p.lastAdjust = now; p.slow = 0; return;
     }
-    // recover the default quality once frames are comfortably fast again (at full resolution)
+    // recover the chosen quality once frames have been on time for a while (at full resolution)
     const def = this._qualityDefault, order = QUALITY_LEVELS;
-    if (auto && p.fast >= 4 && this.pixelRatio >= this.maxPixelRatio && order.indexOf(this.quality) < order.indexOf(def)) {
+    if (auto && p.fast >= 20 && this.pixelRatio >= this.maxPixelRatio && order.indexOf(this.quality) < order.indexOf(def)) {
       const next = order[order.indexOf(this.quality) + 1];
-      if (next !== p.ceiling || now - p.ceilingAt > 60000) {
+      if (next !== p.ceiling || now - p.ceilingAt > 300000) {
         this.quality = next; this._applyQuality(); this.stats.autoQuality = next; p.lastAdjust = now; p.fast = 0; this._perfWarmUntil = now + 2500; return;
       }
     }
-    if (avg > 1 / 40 && this._studioOn && this.reflector?.visible && this.pixelRatio <= 1) { this.reflector.visible = false; this.stats.reflection = false; p.lastAdjust = now; }
-    else if (avg > 1 / 40 && this.pixelRatio > this.minPixelRatio) { this._setPixelRatio(this.pixelRatio - 0.25); p.lastAdjust = now; }
-    else if (avg < 1 / 57 && this.pixelRatio < this.maxPixelRatio) { this._setPixelRatio(this.pixelRatio + 0.25); p.lastAdjust = now + 3000; }
+    if (late && this._studioOn && this.reflector?.visible && this.pixelRatio <= 1) { this.reflector.visible = false; this.stats.reflection = false; p.lastAdjust = now; }
+    else if (this._shed.second(avg, expected, now)) { this._setPixelRatio(this.maxPixelRatio * this._shed.scale); p.lastAdjust = now; }
   }
 
   start() {
     if (this._running) return;
     this._running = true;
     this._last = performance.now();
-    const loop = () => {
+    this._pacer.reset();
+    this._tickAt = this._drawAt = null;
+    const loop = (ts) => {
       if (!this._running) return;
       this._raf = requestAnimationFrame(loop);
-      this.frame();
+      this._refresh(ts);
     };
-    loop();
+    this._raf = requestAnimationFrame(loop);
+  }
+
+  /** One screen refresh: nothing at all, an update, or an update with a picture. */
+  _refresh(ts) {
+    const p = this._pacer, g = GRAPHICS[this.graphics];
+    p.observe(ts, !this._rendered);
+    this._rendered = false;
+    // In the garage the engine keeps its 60 updates a second for the sound, however often it is drawn.
+    // On the trail an update without a picture would only waste the simulation's work.
+    const update = this._studioOn ? 60 : g.fps;
+    if (!p.due(ts, this._tickAt, update)) return;
+    const dt = this._tickAt == null ? undefined : Math.min((ts - this._tickAt) / 1000, 0.1);
+    this._tickAt = ts;
+    const calm = !this.shot && (!this._focused || (this._studioOn ? performance.now() > this._urgentUntil && !this._userInteracting && !this._fly : this.resting));
+    const rate = calm ? Math.min(g.fps, this._focused ? g.calmFps : 30) : g.fps;
+    const draw = p.due(ts, this._drawAt, rate, update);
+    this.frame(dt, { draw, expected: this._focused ? p.expected(rate, update) : 0 });
+    if (draw) this._drawAt = ts;
   }
 
   stop() { this._running = false; cancelAnimationFrame(this._raf); }
 
-  /** Advance one frame (callbacks, fly-to, controls) and render. */
-  frame(dtOverride) {
+  /**
+   * Advance one frame (callbacks, fly-to, controls) and render. The loop passes draw: false for an update between two
+   * pictures (the camera then waits as well, so labels stay on the bike) and expected: 0 when the pace says nothing
+   * about the computer's speed.
+   */
+  frame(dtOverride, { draw = true, expected = 1 / 60 } = {}) {
     const now = performance.now();
     let dt = dtOverride ?? Math.min((now - (this._last || now)) / 1000, 0.1);
     this._last = now;
@@ -896,23 +985,26 @@ export class Viewer {
         if (cb.__errs <= 3) console.error('[viewer] onFrame callback failed', e);
       }
     }
+    this._camDt += dt;
+    if (!draw) return;
+    dt = this._camDt;
+    this._camDt = 0;
     if (!this._cameraLocked) {
       if (this._fly) this._stepFly(dt);
       else this._clampTarget();
       this._applyOrbitLimits();
-      if (this.controls.autoRotate) this.invalidate(1); // camera-only motion: shadows stay valid
+      if (this.controls.autoRotate) this.invalidate(1, { calm: true }); // camera-only motion: shadows stay valid
       const changed = this.controls.update(dt) || this._ctrlChanged;
       this._ctrlChanged = false;
       if (this.camera.position.y < FLOOR_EYE) this.camera.position.y = FLOOR_EYE;
-      if (changed && this._cameraMovedSinceRender()) this.invalidate(1);
+      if (changed && this._cameraMovedSinceRender()) this.invalidate(1, { calm: this.controls.autoRotate });
     }
     if (this.continuous || this._dirty > 0 || this._fly || this.shot) {
       this._dirty = Math.max(0, (this._dirty || 0) - 1);
       this.render();
-      this._adaptPerf(dt);
-    } else {
-      this._perf.acc = 0; this._perf.n = 0; // idle frames don't count towards perf stats
+      if (expected) { this._adaptPerf(dt, expected); return; }
     }
+    this._perf.acc = 0; this._perf.want = 0; this._perf.n = 0; // idle and slowed frames don't count towards perf stats
   }
 
   /** Camera pose differs from the last rendered frame (sub-0.01 mm / sub-µrad changes are noise). */
@@ -923,12 +1015,15 @@ export class Viewer {
 
   render() {
     const r = this.renderer;
+    this._rendered = true;
     this._renderedCam.p.copy(this.camera.position); this._renderedCam.q.copy(this.camera.quaternion); this._renderedCam.fov = this.camera.fov;
     const studio = this.garage.visible;
     if (studio !== this._studioOn) {
       // entering / leaving ride mode: the world owns the look there (ACES, its own exposure)
       this._studioOn = studio;
+      this._shed = studio ? this._sheds.garage : this._sheds.ride;
       this._perfWarmUntil = performance.now() + 2500;
+      this._fitPixelRatio();
       r.toneMapping = studio ? this.studioToneMapping : this.rideToneMapping;
       setStudioLight(studio);
       this._bodyKey = null;
@@ -981,6 +1076,7 @@ export class Viewer {
   dispose() {
     this.stop();
     window.removeEventListener('resize', this._onResize);
+    for (const type of ['blur', 'focus', 'pointerdown']) window.removeEventListener(type, this._onFocus, true);
     if (this._refitTimer) clearTimeout(this._refitTimer);
     this._ro?.disconnect();
     this.controls.dispose();

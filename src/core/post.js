@@ -116,7 +116,10 @@ export class PostFX {
     if (this.composer) { this._dispose(); }
   }
 
-  setStudio(on) { this.studio = !!on; }
+  setStudio(on) {
+    if (this.studio && !on) this._freeTargets();
+    this.studio = !!on;
+  }
   setPhoto(on) { this.photo = !!on; }
   /** Vignette / chromatic aberration / grain (studio only; medium & high). */
   setLens(on) { this.lensOn = !!on; }
@@ -157,6 +160,9 @@ export class PostFX {
     const { w, h, pr } = this._size;
     const rt = new THREE.WebGLRenderTarget(Math.max(1, w * pr), Math.max(1, h * pr), { type: THREE.HalfFloatType, samples: p.msaa });
     const comp = new EffectComposer(r, rt);
+    // Only the scene itself needs multisampling, not the full-screen passes after it. render() starts every
+    // frame with the scene in renderTarget2.
+    comp.renderTarget1.samples = 0;
     comp.setPixelRatio(pr);
     comp.setSize(w, h);
 
@@ -249,7 +255,20 @@ export class PostFX {
       b.uniforms.focus.value = this.focusDistance;
       b.uniforms.aspect.value = this.camera.aspect;
     }
+    this.composer.writeBuffer = this.composer.renderTarget1;
+    this.composer.readBuffer = this.composer.renderTarget2;
     this.composer.render();
+  }
+
+  /**
+   * The ride draws straight to the canvas: hand back the studio's buffers (about 1 GB on a 1728×1117 Retina
+   * screen). Passes and programs stay; three.js allocates each target again when the garage next draws into it.
+   */
+  _freeTargets() {
+    const c = this.composer;
+    if (!c) return;
+    c.renderTarget1.dispose(); c.renderTarget2.dispose();
+    for (const p of c.passes) for (const v of Object.values(p).flat()) if (v?.isRenderTarget) v.dispose();
   }
 
   _dispose() {

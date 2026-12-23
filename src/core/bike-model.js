@@ -320,6 +320,7 @@ export class BikeModel {
   }
 
   dispose() {
-    this.root.traverse((o) => { if (o.isMesh) o.geometry?.dispose?.(); });
+    // an InstancedMesh also owns GPU buffers for its matrices and colours
+    this.root.traverse((o) => { if (o.isMesh) o.geometry?.dispose?.(); if (o.isInstancedMesh) o.dispose(); });
   }
 }

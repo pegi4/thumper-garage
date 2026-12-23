@@ -358,6 +358,7 @@ export class RideMenu {
       ['autoClutch', say('Auto-clutch'), onOff],
       ['camera', say('Camera'), camOpts],
       ['hud', say('HUD'), [['game', say('Game')], ['sim', say('Dashboard')], ['min', say('Minimal')], ['off', tc('Off', 'none')]]],
+      ...(this.o.graphics ? [['graphics', say('Picture'), [['cool', say('Cool')], ['balanced', say('Balanced')], ['best', say('Best looking')]]]] : []),
       ['units', say('Units'), [['kmh', 'km/h'], ['mph', 'mph']]],
       ['volume', say('Sound volume'), [[0, tc('Off', 'none')], [0.4, '40%'], [0.7, '70%'], [1, '100%']]],
       ...(s.speaker ? [['speaker', say('Sound output'), [['phone', say('Phone speaker')], ['full', say('Headphones')]]]] : []),
@@ -372,7 +373,7 @@ export class RideMenu {
       const o = el('div', 'opts', b);
       const paint = () => {
         o.replaceChildren();
-        const cur = s[key];
+        const cur = key === 'graphics' ? this.o.graphics.get() : s[key];
         let ci = opts.findIndex(([v]) => v === cur);
         if (ci < 0 && typeof cur === 'number') ci = opts.reduce((bi, [v], i) => (Math.abs(v - cur) < Math.abs(opts[bi][0] - cur) ? i : bi), 0);
         opts.forEach(([v, t], i) => {
@@ -381,7 +382,10 @@ export class RideMenu {
         });
         return ci;
       };
-      const set = (v) => { s[key] = v; this.sfx?.play('move'); paint(); this.o.onSettings?.(s, key); };
+      const set = (v) => {
+        if (key === 'graphics') { this.o.graphics.set(v); this.sfx?.play('move'); paint(); return; } // the garage keeps this one
+        s[key] = v; this.sfx?.play('move'); paint(); this.o.onSettings?.(s, key);
+      };
       const step = (d) => { const ci = paint(); const ni = Math.min(opts.length - 1, Math.max(0, (ci < 0 ? 0 : ci) + d)); if (ni !== ci) set(opts[ni][0]); };
       paint();
       const idx = this._items.length;

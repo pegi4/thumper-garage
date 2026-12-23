@@ -25,6 +25,7 @@ Build a browser motorcycle workshop and riding game around recognizable engine s
 - New studio light in the garage, a new trail landscape, a new rider with hands on the levers, and lighter bike models on phones.
 - Custom shop, menus and riding are available in English and Slovenian.
 - The ride starts with small pictures and swaps in the full ones as they arrive.
+- Laptops run cooler. The game draws about 60 pictures a second on any screen, 30 where that is enough and none while the garage is still, within a pixel budget. The **Picture** setting offers Cool, Balanced and Best looking. The garage's drawing buffers are freed while riding. On the test PC with a simulated 120 Hz Retina screen, the graphics card used 50 W instead of 180 W on the XR650R ride. `tools/perf/heat-bench.mjs` and `tools/memory-soak.mjs` repeat the measurements.
 
 ## Current priorities
 
@@ -36,6 +37,9 @@ The version above is finished. This list is where to pick up again, in order.
 4. **Factory reconstructions.** Only the DR650SE has an optional build from factory drawings. Its [full sweep](research/dr650se/VALIDATION-STATUS.md) still has 12 failures in clearances, overlays and cable routing, and the [front fender](research/dr650se/FRONT-FENDER.md) conflicts with the measurements. The normal version stays the default until those checks pass. XR650L, NX650, XR650R and XT600 come next, in the same way ([plan](research/MODELING-PLAN.md)). The [friends' bikes](research/FRIENDS-MODELING-PLAN.md) need owner measurements, especially the exhausts.
 5. **Looks.** The lowest scores in the last photo review were the SM 610, DR650SE, SX 125 and FZ6. The large FZ6 engine covers need more modelled detail.
 6. **Smaller known faults:**
+   - The Picture setting has not been tried on a real MacBook or in Safari.
+   - The sound engine keeps computing with the motor off, about 10% of one processor core.
+   - The take-apart view lowers the front tyre of the APN 6 about 6 cm into the garage floor.
    - Short grass on slopes shows as separate rows when seen from eye height.
    - F 900 XR: the gear noise covers part of the exhaust at low rpm.
    - High quality: one or two frames of 50 to 70 ms when the largest landscape pictures arrive during the first seconds of a ride.

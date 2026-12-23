@@ -284,7 +284,10 @@ export class EngineSound {
     if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', this._onVis);
     clearTimeout(this._suspTimer);
     try {
-      if (this.mode === 'worklet') this._node.port.postMessage({ type: 'dispose' });
+      if (this.mode === 'worklet') {
+        this._node.port.postMessage({ type: 'dispose' });
+        this._node.onprocessorerror = null; // Chrome keeps the node until the page closes: do not let it hold this engine
+      }
       else if (this._node) this._node.onaudioprocess = null;
       if (this._node) this._node.disconnect();
     } catch { /* ignore */ }

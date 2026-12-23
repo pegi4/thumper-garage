@@ -57,6 +57,7 @@ export class RideUI {
         bikeName: specs?.name || model?.name || model?.id,
         settings: this.settings,
         cameraModes: camModes, cameraLabels: camLabels,
+        graphics: ride.viewer?.setGraphics && { get: () => ride.viewer.graphicsChoice, set: (mode) => ride.viewer.setGraphics(mode) },
         sfx: this.sfx,
         bestFor: (mode) => ride._bestText(mode),
         goals: () => ride.game?.goals,

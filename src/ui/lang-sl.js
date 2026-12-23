@@ -7,6 +7,8 @@ export default {
   // shell
   Garage: 'Garaža', 'Take apart': 'Razstavi', Configure: 'Predelaj', Ride: 'Vožnja', Mode: 'Način', Colour: 'Barva', Volume: 'Glasnost',
   Mute: 'Utišaj', Unmute: 'Vklopi zvok', Share: 'Deli', 'Share this bike': 'Deli ta motor', More: 'Več', Turntable: 'Vrtljiva miza',
+  Picture: 'Slika', Cool: 'Hladno', Balanced: 'Uravnoteženo', 'Best looking': 'Najlepše',
+  'Heats least. Motion is less smooth.': 'Najmanj segreva. Gibanje je manj gladko.', 'Smooth and sharp without much heat.': 'Gladko in ostro, brez večjega segrevanja.', 'Full resolution and every effect. Heats more.': 'Polna ločljivost in vsi učinki. Bolj segreva.',
   'Keyboard shortcuts': 'Bližnjice na tipkovnici', Close: 'Zapri', Filter: 'Filter', Link: 'Povezava', Space: 'Preslednica',
   'Engine and sound': 'Motor in zvok', Engine: 'Motor', Sound: 'Zvok', Part: 'Del', Parts: 'Deli', Specs: 'Podatki',
   View: 'Pogled', Camera: 'Kamera', 'X-ray': 'Rentgen', Fit: 'Celota', 'Fit to screen': 'Prilagodi zaslonu',

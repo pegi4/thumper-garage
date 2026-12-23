@@ -122,9 +122,13 @@ input[type=range]:disabled { opacity: 0.35; cursor: default; }
 .tbtn .ico { width: 20px; height: 20px; }
 .vol { display: flex; align-items: center; }
 .vol input { width: 84px; margin-right: 10px; }
-#menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 230px; padding: 6px; display: none; flex-direction: column; border-radius: var(--r); background: var(--panel-solid); border: 1px solid var(--line-2); box-shadow: var(--shadow); }
+#menu { position: absolute; top: calc(100% + 6px); right: 0; min-width: 270px; padding: 6px; display: none; flex-direction: column; border-radius: var(--r); background: var(--panel-solid); border: 1px solid var(--line-2); box-shadow: var(--shadow); }
 .menu-open #menu { display: flex; animation: pop .16s var(--ease); }
 #menu .tbtn { justify-content: flex-start; width: 100%; }
+#menu .picture { order: 1; display: grid; gap: 6px; padding: 10px 10px 6px; margin-top: 6px; border-top: 1px solid var(--line); font-size: 13px; color: var(--text-2); }
+#menu .picture .segs { display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: rgba(255,255,255,.05); }
+#menu .picture .seg { flex: 1 1 auto; padding: 0 8px; }
+#menu .picture small { width: 0; min-width: 100%; min-height: 2.6em; line-height: 1.3; color: var(--muted); }
 @keyframes pop { from { opacity: 0; transform: translateY(6px); } }
 
 /* ───────────── modes ───────────── */
